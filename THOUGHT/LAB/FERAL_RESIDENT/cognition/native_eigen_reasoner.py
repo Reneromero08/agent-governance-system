@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import List, Dict, Tuple
 
 FERAL_PATH = Path(__file__).parent.parent
-EIGEN_PATH = FERAL_PATH.parent / "EIGEN_ALIGNMENT" / "native_eigen"
+EIGEN_PATH = FERAL_PATH.parent / "EIGEN_BUDDY"
 for p in [str(FERAL_PATH.parent.parent.parent / "CAPABILITY" / "PRIMITIVES"),
           str(FERAL_PATH), str(EIGEN_PATH)]:
     if p not in sys.path: sys.path.insert(0, p)
@@ -28,7 +28,7 @@ class NativeEigenReasoner:
         self.D_emb = 384; self.D = self.D_emb // 2
         self._core = None
         self._weights_path = weights_path or str(
-            Path(__file__).parent.parent.parent / "EIGEN_ALIGNMENT" / "native_eigen" / "feral_core_weights.pt")
+            Path(__file__).parent.parent.parent / "EIGEN_BUDDY" / "feral_core_weights.pt")
         self.op_count = {'initialize': 0, 'readout': 0, 'navigate': 0,
                         'entangle': 0, 'superpose': 0, 'project': 0, 'interpolate': 0}
 
