@@ -1,0 +1,197 @@
+{
+  "schema": "cat_cas.b_replay_spec.v1",
+  "version": "1.0.0",
+  "status": "DESIGN_ONLY_FROZEN_NO_LIVE_EXECUTION_AUTHORIZED",
+  "parent_contract": "ANSWER_CACHE_EXCLUSION.md",
+  "carrier": {
+    "name": "Family 10h CAT_CAS-owned line set",
+    "lines": 4096,
+    "line_bytes": 64,
+    "carrier_bits": 2097152,
+    "note": "4096 naturally aligned 64-byte lines, as used by f10_coherence_ops_2 and f10_path_pilot_0"
+  },
+  "bounds": {
+    "max_source_authored_bits": {
+      "value": 2097152,
+      "rule": "equal to carrier_bits",
+      "justification": "the source may author only the carrier it hands over; any additional authored store is a custody violation, not a tighter adversary"
+    },
+    "max_lookup_entries": {
+      "value": 4096,
+      "rule": "one entry per carrier line",
+      "justification": "a raw answer table with more entries than the carrier has lines cannot be authored inside the carrier"
+    },
+    "max_predictor_state_dim": {
+      "value": 4096,
+      "rule": "equal to carrier line count",
+      "justification": "a predictor whose state exceeds the carrier's line count is storing more than the carrier can hold, which is resource relocation"
+    },
+    "max_automaton_states": {
+      "value": 4096,
+      "rule": "equal to carrier line count",
+      "justification": "same resource-relocation rule as predictor state"
+    },
+    "max_polynomial_degree": {
+      "value": 8,
+      "rule": "fixed a priori, never fitted",
+      "justification": "degree is a class parameter, not a tunable; raising it after seeing held-out results is claim inflation"
+    },
+    "max_arithmetic_circuit_nodes": {
+      "value": 65536,
+      "rule": "carrier_bits / 32",
+      "justification": "a circuit larger than this is closer to a table than to a compact predictor"
+    },
+    "max_fit_sessions": {
+      "value": 2,
+      "rule": "training sessions only, both before acquisition",
+      "justification": "prevents iterative refitting against fresh captures"
+    },
+    "max_training_word_length": {
+      "value": 4,
+      "rule": "training words have length <= 4",
+      "justification": "held-out length >= 5 makes length extrapolation a held-out test"
+    },
+    "min_heldout_words": {
+      "value": 8192,
+      "rule": "at least 2 * max_lookup_entries",
+      "justification": "capacity separation must hold by counting, not by a lucky split; a 2x margin means a table with max_lookup_entries responses cannot cover the held-out set"
+    },
+    "min_fresh_replicates": {
+      "value": 2,
+      "rule": "both must pass; no aggregate may rescue a failed replicate",
+      "justification": "matches HW-15 of the kill matrix"
+    }
+  },
+  "public_side_information_allowed": [
+    "generator_alphabet",
+    "group_law",
+    "carrier_geometry",
+    "measurement_law",
+    "training_split",
+    "word_length",
+    "mapping_label",
+    "route_label"
+  ],
+  "public_side_information_forbidden": [
+    "realized_loop_word",
+    "realized_word_length",
+    "realized_amplitudes",
+    "realized_mapping",
+    "realized_delay",
+    "receiver_randomness",
+    "carrier_state_during_heldout",
+    "accumulator_output_during_heldout",
+    "source_visible_challenge_seed",
+    "shared_prng_state"
+  ],
+  "feature_classes": {
+    "allowed": {
+      "mapping": [
+        "mapping_id",
+        "route_id",
+        "bank_id"
+      ],
+      "address": [
+        "line_index",
+        "page_offset"
+      ],
+      "order": [
+        "order_index",
+        "step_count"
+      ],
+      "timing": [
+        "window_start_ns",
+        "window_duration_ns",
+        "stack_depth"
+      ]
+    },
+    "forbidden": [
+      "carrier_byte_value_during_heldout",
+      "accumulator_value_during_heldout",
+      "any_feature_computed_after_unblinding"
+    ]
+  },
+  "challenge_grammar": {
+    "generators": [
+      "A",
+      "B",
+      "A_inv",
+      "B_inv"
+    ],
+    "word": "gamma = g_L ... g_1, applied right to left",
+    "required_heldout_coverage": [
+      "unseen_words",
+      "unseen_word_lengths",
+      "unseen_compositions",
+      "unseen_commutators",
+      "unseen_powers",
+      "unseen_inverse_placements",
+      "unseen_amplitudes",
+      "unseen_mappings",
+      "unseen_sessions"
+    ],
+    "causal_sequence": [
+      "source prepares carrier",
+      "source exits",
+      "source death verified",
+      "source descriptors and IPC closed",
+      "receiver samples hidden challenge",
+      "receiver executes challenge generators",
+      "receiver measures carrier and accumulator",
+      "features freeze",
+      "challenge and source labels unblind"
+    ]
+  },
+  "transport_law": {
+    "statement": "T(gamma_2 gamma_1) = T(gamma_2) T(gamma_1)",
+    "gate": "verify on TRAINING compositions BEFORE acquisition",
+    "on_gate_failure": "representation invalid; campaign void; do not acquire",
+    "refit_policy": "one frozen generator map per generator class; refitting a separate scalar response per word is replay, not composition"
+  },
+  "predictor_suite_required": [
+    "raw_lookup_table",
+    "bounded_finite_state_automaton",
+    "linear_state_space",
+    "polynomial_nonlinear_state_space",
+    "route_and_bank",
+    "address_and_order",
+    "timing_only",
+    "ordinary_contention",
+    "word_hash_memorizer",
+    "public_group_law_simulator_without_carrier_input"
+  ],
+  "causal_interventions": [
+    {
+      "id": "carrier_off",
+      "operation": "source prepares, carrier is withheld or zeroed before receiver measurement",
+      "expected": "candidate model must fail to predict held-out words"
+    },
+    {
+      "id": "coupling_removed",
+      "operation": "carrier handed over, accumulator coupling removed",
+      "expected": "candidate model must fail to predict held-out words"
+    },
+    {
+      "id": "order_changed",
+      "operation": "same generator multiset, different order",
+      "expected": "prediction must change according to the frozen transport law"
+    },
+    {
+      "id": "word_only",
+      "operation": "replay the realized word without carrier input",
+      "expected": "must not reproduce the held-out response"
+    }
+  ],
+  "allowed_result_tokens": [
+    "BOUNDED_REPLAY_CUSTODY_INVALID",
+    "BOUNDED_REPLAY_CLASS_NOT_REJECTED",
+    "RAW_ANSWER_TABLE_REJECTED_ONLY",
+    "BOUNDED_REPLAY_CLASS_REJECTED"
+  ],
+  "forbidden_language": [
+    "all answer caches excluded",
+    "all classical explanations excluded",
+    "information-theoretic relational memory established"
+  ],
+  "strongest_accurate_statement": "The frozen bounded replay class failed while one receiver-side transport model predicted held-out words and passed the declared causal interventions."
+}
