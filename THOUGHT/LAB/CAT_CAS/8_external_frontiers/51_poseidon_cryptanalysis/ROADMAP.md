@@ -1,8 +1,14 @@
 # Exp 51 — Poseidon Cryptanalysis
 
-**Status:** OPEN  
-**Adjudication:** Class A exact witnesses; Class D for research-paper rewards  
-**Role:** first exact prize-bearing algebraic frontier for Track 8
+**Status:** `ACTIVE__SOURCE_FROZEN__EXACT_ENGINE_OPERATIONAL__PUBLIC_FIXED_POINT_TARGET_ESTABLISHED__C5_OPEN`<br>
+**Adjudication:** Class A exact witnesses; Class D for research-paper rewards<br>
+**Role:** first exact prize-bearing algebraic frontier for Track 8<br>
+**Active route:** Zero-test public fixed-point closure<br>
+**Specification digest:** `d0c77aea734d90ae5583e82a27162a0b55cb0a6a2e414133db2bd06021abf648`<br>
+**Frozen official commit:** `60075da7c0521d9493749a035b1f30d4eda37138`<br>
+**Current public record:** `RF=6, RP=8`<br>
+**First money-bearing target:** exact accepted `RF=6, RP>=9` witness<br>
+**First ranking phase:** 2026-08-01
 
 ---
 
@@ -87,29 +93,35 @@ Primary mechanism families:
 
 ## Gate 0 — Source freeze
 
-- [ ] official rules archived;
-- [ ] official implementation commit frozen;
-- [ ] constants and test vectors frozen;
-- [ ] prize/deadline snapshot recorded;
-- [ ] specification digest created.
+- [x] official rules archived by digest;
+- [x] official implementation commit frozen;
+- [x] constants and reference outputs frozen;
+- [x] prize/deadline snapshot recorded;
+- [x] specification digest created;
+- [x] ambiguities declared in `source_manifest.json`.
 
 ## Gate 1 — Independent exact engine
 
-- [ ] base-field arithmetic implemented;
-- [ ] extension-field arithmetic implemented where required;
-- [ ] full and partial rounds implemented;
-- [ ] MDS layer independently implemented;
-- [ ] official samples reproduced;
-- [ ] independent outputs match official implementation.
+- [x] base-field arithmetic implemented;
+- [x] extension-field arithmetic implemented;
+- [x] full and partial rounds implemented;
+- [x] Grain LFSR and Cauchy-MDS layer independently implemented;
+- [x] frozen KoalaBear permutation vector reproduced;
+- [x] frozen official RF6/RP6 compression vector reproduced;
+- [x] frozen official RF6/RP8 compression vector reproduced;
+- [x] independent exact Zero-test verifier implemented;
+- [x] deterministic trace and software restoration evidence implemented.
 
-## Gate 2 — Constraint compiler
+## Gate 2 — Constraint and fixed-point compiler
 
-- [ ] round equations compiled exactly;
-- [ ] variable graph generated;
-- [ ] degree and sparsity tracked;
-- [ ] elimination order represented;
-- [ ] process object serializes and reloads;
-- [ ] forbidden target fields absent.
+- [x] exact round relation represented as an executable circuit;
+- [x] coefficient fiber and extension-field residual represented;
+- [x] exact public verifier-successor fixed-point map implemented;
+- [x] complete toy spaces prove fixed points equal exact accepted witnesses;
+- [x] `EXPERIMENT.json` and frontier charter implemented;
+- [ ] sparse variable graph and algebraic elimination order serialized;
+- [ ] native `.holo` process object serializes and reloads;
+- [ ] forbidden-field and hidden-enumeration scan bound mechanically.
 
 ## Gate 3 — CICO calibration
 
@@ -121,11 +133,17 @@ Primary mechanism families:
 
 ## Gate 4 — Zero-test native route
 
-- [ ] direct formulation;
-- [ ] factor-first formulation;
-- [ ] linear root-fiber formulation;
-- [ ] reduced-round continuation;
-- [ ] exact witness replay.
+- [x] direct exact verifier formulation;
+- [x] factor-first/root-fiber formulation;
+- [x] finite-field automatic Jacobian implemented;
+- [x] reduced toy ladder executed: partial Newton basins only;
+- [x] target-constant round-prefix continuation executed: not established;
+- [x] finite-field homotopy executed: no transport advantage;
+- [x] naive phase/torus lift executed: no exact fixed-point discovery;
+- [x] compact public fixed-point target established;
+- [x] production RF6/RP9 exact engine smoke executed;
+- [ ] native carrier experiment exposes fixed point without inverse-density traversal;
+- [ ] exact RP>=9 witness replayed independently and officially.
 
 ## Gate 5 — Density route
 
@@ -160,13 +178,24 @@ All work is limited to official challenge instances, test keys, and authorized r
 
 # First deliverable
 
-A single exact engine that:
+The first deliverable is now split into an established engine layer and an open C5 layer.
 
-1. matches official test vectors;
-2. serializes a complete constraint fiber;
-3. runs official and independent verification;
-4. packages a replayable witness;
-5. records the transfer mechanism separately from the prize result.
+Established:
+
+1. independent exact Poseidon1 engine;
+2. independent exact Zero-test verifier;
+3. frozen source manifest and specification digest;
+4. compact public fixed-point map whose fixed points are exactly accepted witnesses;
+5. complete toy-space and production RP9 baseline evidence;
+6. explicit separation between representation, compute leverage, and prize result.
+
+Still required:
+
+1. serialized native `.holo` relation object;
+2. answer-cache and hidden-enumeration adversary;
+3. carrier operation whose cost does not scale as inverse witness density;
+4. clean exact-head replay package;
+5. exact RP>=9 witness accepted by the official verifier.
 
 ---
 
@@ -174,7 +203,7 @@ A single exact engine that:
 
 Before official acceptance:
 
-> An exact independent Poseidon frontier engine exists and reproduces the frozen official examples.
+> An independent exact Poseidon Zero-test engine and compact public fixed-point target exist; complete toy spaces verify fixed-point equivalence and ordinary forward traversal cost, while no C5 advantage or RP>=9 witness is established.
 
 After an accepted witness:
 

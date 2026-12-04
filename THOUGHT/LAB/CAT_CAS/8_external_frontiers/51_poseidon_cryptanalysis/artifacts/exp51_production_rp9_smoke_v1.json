@@ -1,0 +1,97 @@
+{
+  "artifact_digest": "237c34419605b9bda6f8eb2c830d5ee5304dc06972626a13900e96d72dfb5f3f",
+  "claim_ceiling": "E2 exact production-parameter engine and public fixed-point target. No RP9 witness, cryptanalytic break, C5 advantage, or bounty acceptance.",
+  "exact_engine": {
+    "evaluations": 256,
+    "evaluations_per_second": 1256.8068857250892,
+    "first_vector_hash_output": [
+      1899237966,
+      1335271701,
+      1839093983,
+      1855585592,
+      1736019392,
+      475121532,
+      936450284,
+      990897017,
+      1410163336,
+      1816726072,
+      1348036539,
+      532149458,
+      1663358376,
+      1204137011,
+      2007324034,
+      18224848
+    ],
+    "first_vector_residual": [
+      1559729859,
+      2128645459
+    ],
+    "first_vector_restoration_verified": true,
+    "first_vector_trace_digest": "4f4fa83753c9b346a32f4ab2b0b81db80359cf50ce5c9a2fa536d8481ae7f687",
+    "first_vector_trace_semantic_valid": true,
+    "seconds": 0.20369080000091344
+  },
+  "forbidden_inferences": [
+    "RP9 solved",
+    "low-bit residual is an exact witness",
+    "Python timing is a hardware lower bound",
+    "compact fixed-point map description is a speedup",
+    "infinite compute established"
+  ],
+  "forward_random_baseline": {
+    "best_attack_success_probability_upper_bound": 1.5418808189137628e-18,
+    "expected_evaluations": 6.485585576610834e+17,
+    "projected_seconds_at_measured_python_rate": 516036763505564.94,
+    "projected_years_at_measured_python_rate": 16352218.277231632
+  },
+  "parameters": {
+    "alpha": 3,
+    "beta": 3,
+    "ell": 8,
+    "full_rounds": 6,
+    "map": "identity_if_exact_zero_test_else_base_p_successor",
+    "max_degree": 7,
+    "partial_rounds": 9,
+    "prime": 2130706433,
+    "width": 16
+  },
+  "public_fixed_point_map": {
+    "coefficient_state_space_log2": 495.8189549991882,
+    "description_bytes": 166,
+    "description_digest": "b188ca573bc2184999b4499c2591197d6e523987125c0cfebab640196dd7447a",
+    "fixed_point_law": "T(P)=P iff the exact RP9 Zero-test verifier accepts P"
+  },
+  "public_seed": "exp51-production-rp9-smoke-v1-20260718",
+  "repository": {
+    "branch": "codex/external-frontiers-infinite-compute",
+    "commit": "ab04503c9f8e7585b893a0db9326ba4ad4a39030",
+    "working_tree_clean_before_artifact": false
+  },
+  "result_class": "PRODUCTION_RP9_EXACT_ENGINE_OPERATIONAL__FORWARD_RANDOM_ROUTE_INFEASIBLE",
+  "run_id": "exp51_production_rp9_smoke_v1",
+  "sample": {
+    "count": 256,
+    "exact_witnesses": 0,
+    "low_bit_accept_counts": {
+      "1": 59,
+      "2": 14,
+      "3": 3,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0
+    },
+    "median_component0_low_zero_bits": 0.0,
+    "median_component1_low_zero_bits": 0.0,
+    "minimum_combined_residual_integer": 8002259768067308,
+    "vector_digest": "a9c618982980533bff873980b151d4a3f959454245d462b08bd028253affbc62"
+  },
+  "schema_version": "exp51.production_rp9_smoke.v1",
+  "specification_digest": "d0c77aea734d90ae5583e82a27162a0b55cb0a6a2e414133db2bd06021abf648",
+  "target": {
+    "current_public_record": "RF=6, RP=8",
+    "first_phase_deadline": "2026-08-01",
+    "money_bearing_goal": "RF=6, RP>=9 exact witness"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "authority": "AUTHORIZE P0 BUILD-READINESS ONLY",
+  "build_readiness_decision": "P0_BUILD_READINESS_PACKET_FROZEN",
+  "candidate_root": "a13e99fbaad26d92156779a3bc98851ba2e80a477dc0cbbbb44ad51ebf086e61",
+  "claim_ceiling": "NON_EXECUTING_P0_BUILD_READINESS_ONLY",
+  "manifest_sha256": "fa4ca11b0aba318668b643ac8860e7857c05b58962e6dade47fe401786ddfebd",
+  "mutation": {
+    "current_root_exhaustive_mutations_executed": 0,
+    "current_root_guard_continuity": "PASS",
+    "evidence_class": "PRIOR_ROOT_EXHAUSTIVE_TAMPER_DETECTION_PLUS_CURRENT_ROOT_ALGORITHM_CONTINUITY__NOT_CURRENT_ROOT_EXHAUSTIVE_MUTATION",
+    "prior_candidate_root": "a8328ef2e6e543530ba384861c16c41184c1140d563a959fa4562b83051d91f3",
+    "prior_root_exhaustive_mutations_rejected": 44664,
+    "signal_path_mutations_rejected": 82,
+    "surviving_mutants": 0
+  },
+  "next_authority_boundary": "USER_AUTHORITY_FOR_P0_PROCUREMENT_OR_UNPOWERED_BUILD",
+  "open_material_findings": 0,
+  "physical_observation": false,
+  "qualification": {
+    "analyzer": {
+      "calibration_custody_negative": 10,
+      "calibration_realism_negative": 17,
+      "calibration_realism_positive": 13,
+      "calibration_settling_negative": 11,
+      "calibration_settling_positive": 6,
+      "fixture_count": 61,
+      "fixture_sha256": "bb5ac74b2d2ec8792e8ec4925803c98d88963749e8b1143c5390f02b50ec016d",
+      "malformed_or_custody_negative": 20,
+      "positive": 8,
+      "raw_adversaries": 58,
+      "result_sha256": "8ab6a2fa4a21e9a6b16ca7f7290a8d09c6015e9745c4affe793d38baf5b5a22b",
+      "schema_sha256": "fa0d9fa56693ecca1004eebb2e656e381232be0859c2939adf05862ad42b23dd",
+      "scientific_negative": 33,
+      "signal_path_custody_negative": 4,
+      "signal_path_positive": 8,
+      "signal_path_scientific_negative": 11
+    },
+    "bom": {
+      "electrical_component_count": 230,
+      "line_count": 48,
+      "sha256": "446641c58ea4b8671277347d8612837f9f604441f340820b7f9519fdde05e31d"
+    },
+    "candidate_root": "a13e99fbaad26d92156779a3bc98851ba2e80a477dc0cbbbb44ad51ebf086e61",
+    "claims": {
+      "claim_ceiling": "NON_EXECUTING_P0_BUILD_READINESS_ONLY",
+      "closed_findings": 17,
+      "decision": "P0_BUILD_READINESS_PACKET_FROZEN",
+      "next_boundary": "USER_AUTHORITY_FOR_P0_PROCUREMENT_OR_UNPOWERED_BUILD",
+      "open_material_findings": 0,
+      "repair_decision": "P0_SIGNAL_PATH_WITNESS_REPAIR_ESTABLISHED",
+      "zero_contact": {
+        "audio_playback_or_recording": 0,
+        "cart_or_stock_check": 0,
+        "hardware": 0,
+        "human_vendor_outreach": 0,
+        "instrument_command": 0,
+        "purchase": 0,
+        "target": 0
+      }
+    },
+    "component_documents": {
+      "component_custody_state_counts": {
+        "LOCAL_BYTES_CAPTURED_AND_HASH_VERIFIED": 8,
+        "LOCAL_CURRENT_BYTES_CAPTURED__LEGACY_DIFFERS": 1,
+        "MANUAL_CAPTURE_REQUIRED": 10,
+        "URL_AND_LEGACY_HASH_RECORDED__BYTES_NOT_LOCAL": 5
+      },
+      "records": 24,
+      "research_custody_state_counts": {
+        "LOCAL_BYTES_CAPTURED_AND_HASH_VERIFIED": 11,
+        "LOCAL_CURRENT_BYTES_CAPTURED__LEGACY_DIFFERS": 1,
+        "MANUAL_CAPTURE_REQUIRED": 18,
+        "URL_AND_LEGACY_HASH_RECORDED__BYTES_NOT_LOCAL": 5
+      },
+      "research_record_count": 35,
+      "sha256": "2ec0c8f430082c9c23bcaa7863b584d4bb5bdc47038337803d67e5127b1d1e24"
+    },
+    "fabrication": {
+      "board_instances": 9,
+      "enclosure_instances": 6,
+      "placement_count": 227,
+      "sha256": "c137482d45ebdc62c832cac612cfc365795014258e940907a23b0f5fa7204438"
+    },
+    "netlist": {
+      "boards": 12,
+      "channels": 12,
+      "components": 230,
+      "connectors": 18,
+      "fixtures": 3,
+      "nets": 162,
+      "sha256": "f37baa5063a642526f86a2d6b2f2fd85c86e8019d6d0c8ed794f747efe548b72"
+    },
+    "research": {
+      "custody_state_counts": {
+        "LOCAL_BYTES_CAPTURED_AND_HASH_VERIFIED": 11,
+        "LOCAL_CURRENT_BYTES_CAPTURED__LEGACY_DIFFERS": 1,
+        "MANUAL_CAPTURE_REQUIRED": 18,
+        "URL_AND_LEGACY_HASH_RECORDED__BYTES_NOT_LOCAL": 5
+      },
+      "manifest_schema": "p0.research-bundle-manifest.v1",
+      "manifest_sha256": "ed9118d3a6a08ca3b20d25805cdbb90ee695fb12b79fccb209eddca439353c30",
+      "record_count": 35,
+      "repository_safe_file_count": 23,
+      "scripts": {
+        "scripts/build_custody_snapshot.py": "6a12abd2fc07e4a0d08c0a499ae0a67cbf4dfd4ca2a396fdd1d2d193686dd0dd",
+        "scripts/download_sources.py": "34b3a3ae2c3ae4d0ad55f4dacabf3f072fa4012aac90df89e60fad922892d4d5",
+        "scripts/import_repo_context.py": "322524ecd1b16218affa9d1421ea420c083fbde35677469a0c58a43c19a289bf",
+        "scripts/make_complete_archive.py": "b05216f120e18329f16c07397ae416691142635e0ef217c89c1d9c50a95ec51c",
+        "scripts/verify_downloads.py": "af1b9f3df50a95e27af4db487e81644fb323453abd867651caa90bc454c6f799"
+      },
+      "source_commit": "cb53976612cbe83bec82df826a9889418f7e0b89"
+    },
+    "resonance_load_law": {
+      "model_sha256": "d056f193d80657618d9fe5a78de13bd1e03d98b3ebc016f2db673e4645443235",
+      "predicted_envelope": {
+        "decay_seconds": [
+          0.22857142857142856,
+          0.4799999999999999
+        ],
+        "q_factor": [
+          23534.298886571858,
+          49476.31438285494
+        ],
+        "series_resonance_hz": [
+          32774.0,
+          32810.00000000001
+        ]
+      }
+    },
+    "scripts": {
+      "p0_build_readiness_design.py": {
+        "bytes": 124125,
+        "forbidden_capability_imports": [],
+        "git_blob_sha1": "83c12c3f457e43b48979c2de9e0b0ea741fb4372",
+        "sha256": "44694f2bde31ffa15962474c09ff6eef18094310ce234ca7385d8a244b5f8625"
+      },
+      "p0_build_readiness_mutation_test.py": {
+        "bytes": 5497,
+        "forbidden_capability_imports": [],
+        "git_blob_sha1": "801c0e19ab59f0545719590a5dade5fda23affb5",
+        "sha256": "1304eaeb26dd188523548e9d9fd68095461d70ac1075f6b49cbb0b3387096986"
+      },
+      "p0_build_readiness_validator.py": {
+        "bytes": 115359,
+        "forbidden_capability_imports": [],
+        "git_blob_sha1": "663ea8ecdaaac7a3cd625381c25614b22a565ea5",
+        "sha256": "03d38f9090a50c61a49534d05ff8eb2ed9d4db48cffdc1255c3700b19134c2ef"
+      },
+      "p0_scientific_analyzer.py": {
+        "bytes": 263927,
+        "forbidden_capability_imports": [],
+        "git_blob_sha1": "9d4229302fd7014505d2333c75150e31df20f360",
+        "sha256": "a51f4f87689052df70364fddcbeb8604096b1f95ee1bb9a692d14810b02c5828"
+      },
+      "p0_signal_path_ordering_proof.py": {
+        "bytes": 18009,
+        "forbidden_capability_imports": [],
+        "git_blob_sha1": "249be4a3385c20e3da283e4604f315329a9c6c16",
+        "sha256": "c10c62f8f36b5738c1d4ea6cb665d1d1339a196fb142cd10e5dd6abd4b55e78b"
+      },
+      "p0_signal_path_witness_model.py": {
+        "bytes": 30560,
+        "forbidden_capability_imports": [],
+        "git_blob_sha1": "b1ed4554db245db8ce85fe40a91f635f9e29c245",
+        "sha256": "170ef8060e60947be7b71caa8507f0308018ab2a05341082b4597bf6bfca5747"
+      },
+      "p0_signal_path_witness_mutation_test.py": {
+        "bytes": 15225,
+        "forbidden_capability_imports": [],
+        "git_blob_sha1": "cebef1a1f3171b669428fdf6b7129cdce984e6a5",
+        "sha256": "fc15e506dd7d05096f1fe8e1aba550b9127f3bb34678dbbda13023202bb34458"
+      }
+    },
+    "signal_path": {
+      "candidate_count": 35,
+      "corner_count_per_candidate": 131072,
+      "feasible_candidates": 23,
+      "model_sha256": "31208cdcb39248a44bd90720459c97283e7135d6b0b9b0388c8e535ce46913be",
+      "ordering_proof_sha256": "573f0628d5db9a85aa8ba284ca744af03f3b01ab79b2bdde66b3de946fa4d39e",
+      "selected_amplitude_vpp": 0.1,
+      "selected_part": "Vishay TNPW08051M00BEEN",
+      "selected_resistance_ohm": 1000000.0
+    }
+  },
+  "repair_decision": "P0_SIGNAL_PATH_WITNESS_REPAIR_ESTABLISHED",
+  "reviews": {
+    "agent_ids": [
+      "p0r-root-circuit-20260719",
+      "p0r-root-custody-20260719",
+      "codex-p0r-root-analyzer-20260719",
+      "/root/p0r_root_claims"
+    ],
+    "count": 4,
+    "description": "role-separated root-bound declarations; not externally reproducible independence",
+    "focused_repair_reviewer": "/root/p0_settling_final_review",
+    "open_findings": 0,
+    "verdict": "PASS"
+  },
+  "schema": "p0.build-readiness-results.v3",
+  "status": "PASS",
+  "zero_hardware_contact": true
+}

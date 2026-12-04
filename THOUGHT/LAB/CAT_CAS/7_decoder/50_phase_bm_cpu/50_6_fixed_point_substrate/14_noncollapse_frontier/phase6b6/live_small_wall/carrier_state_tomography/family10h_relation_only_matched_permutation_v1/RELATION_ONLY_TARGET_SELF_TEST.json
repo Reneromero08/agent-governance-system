@@ -1,0 +1,1853 @@
+{
+  "allowed_future_result_classes": [
+    "FAMILY10H_RELATION_MATCH_COORDINATE_CONFIRMED_PROSPECTIVE",
+    "FAMILY10H_RELATION_MATCH_COORDINATE_NOT_CONFIRMED_PROSPECTIVE",
+    "FAMILY10H_RELATION_MATCH_COORDINATE_CANDIDATE_PROSPECTIVE",
+    "FAMILY10H_RELATION_MATCH_COORDINATE_CUSTODY_INVALID"
+  ],
+  "authority_refusal_tests": {
+    "passed": true,
+    "schema": "FAMILY10H_RELATION_ONLY_AUTHORITY_REFUSAL_TESTS_V1",
+    "tests": {
+      "fixture_forbidden_on_physical_path": {
+        "passed": true,
+        "reason": "physical execution refuses fixture-backed preflight"
+      },
+      "freeze_commit_mismatch": {
+        "passed": true,
+        "reason": "target preflight failed: freeze_commit_binding"
+      },
+      "manifest_hash_mismatch": {
+        "passed": true,
+        "reason": "target preflight failed: manifest_file_hash"
+      },
+      "old_scalar_freeze_commit_substitution": {
+        "passed": true,
+        "reason": "target preflight failed: freeze_commit_binding,relation_freeze_authority_not_scalar"
+      },
+      "old_scalar_source_commit_substitution": {
+        "passed": true,
+        "reason": "target preflight failed: source_authority_commit_binding"
+      },
+      "source_authority_mismatch": {
+        "passed": true,
+        "reason": "target preflight failed: source_authority_commit_binding"
+      },
+      "system_mock_forbidden_on_physical_path": {
+        "passed": true,
+        "reason": "physical execution refuses system-mock preflight"
+      },
+      "wrong_authority": {
+        "passed": true,
+        "reason": "target preflight failed: live_authority"
+      }
+    }
+  },
+  "helper_authority_negative_suite": {
+    "passed": true,
+    "results": {
+      "modified_helper_binary": {
+        "expected_failure": "PMU preflight helper binary hash mismatch",
+        "failures": [
+          "PMU preflight helper binary hash mismatch"
+        ],
+        "passed": true
+      },
+      "wrong_helper_hash_in_authority": {
+        "expected_failure": "PMU preflight helper binary hash mismatch",
+        "failures": [
+          "PMU preflight helper binary hash mismatch"
+        ],
+        "passed": true
+      }
+    },
+    "schema": "FAMILY10H_RELATION_ONLY_HELPER_AUTHORITY_NEGATIVE_SUITE_V1"
+  },
+  "live_authority_env_absent": {
+    "live_invocation_count": 0,
+    "observed_authority_keys": [],
+    "passed": true,
+    "pmu_acquisition_count": 0,
+    "sensor_inventory_count": 0,
+    "target_contact_count": 0
+  },
+  "live_invocation_count": 0,
+  "maximum_future_claim": "PUBLIC_POST_SOURCE_RELATION_MATCH_COORDINATE_CONFIRMED",
+  "offline_only": true,
+  "physical_preflight_mock_suite": {
+    "passed": true,
+    "pmu_preflight_behavior": {
+      "disabled_group_open_close_only": true,
+      "pmu_acquisition_count": 0,
+      "scientific_data_collected": false
+    },
+    "results": {
+      "complete_physical_mock": {
+        "expected_failure": null,
+        "failures": [],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_PASSED"
+      },
+      "failed_cpu_pinning": {
+        "expected_failure": "operational_pinning_capability",
+        "failures": [
+          "operational_pinning_capability"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "grouped_pmu_failure": {
+        "expected_failure": "grouped_pmu_open_capability",
+        "failures": [
+          "grouped_pmu_open_capability"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "invalid_owner_marker": {
+        "expected_failure": "attempt_ownership_marker",
+        "failures": [
+          "attempt_ownership_marker"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "old_scalar_freeze_commit_rejected": {
+        "expected_failure": "freeze_commit_binding",
+        "failures": [
+          "freeze_commit_binding",
+          "relation_freeze_authority_not_scalar",
+          "deployment_custody_binding"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "old_scalar_source_commit_rejected": {
+        "expected_failure": "source_authority_commit_binding",
+        "failures": [
+          "source_authority_commit_binding"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "output_path_escape": {
+        "expected_failure": "output_root_absence",
+        "failures": [
+          "output_root_absence"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "pmu_event_mismatch": {
+        "expected_failure": "pmu_event_identities",
+        "failures": [
+          "pmu_event_identities"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "policy_mismatch": {
+        "expected_failure": "cpu_frequency_policy_custody",
+        "failures": [
+          "cpu_frequency_policy_custody"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "preexisting_output_root": {
+        "expected_failure": "output_root_absence",
+        "failures": [
+          "output_root_absence"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "sensor_mismatch": {
+        "expected_failure": "temperature_sensor_authority",
+        "failures": [
+          "temperature_sensor_authority"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "sensor_unexpected_label": {
+        "expected_failure": "temperature_sensor_authority",
+        "failures": [
+          "temperature_sensor_authority"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "sensor_unstable_identity": {
+        "expected_failure": "temperature_sensor_authority",
+        "failures": [
+          "temperature_sensor_authority"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "sensor_volatile_inode_device_mode_variation": {
+        "expected_failure": null,
+        "failures": [],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_PASSED"
+      },
+      "sensor_wrong_driver": {
+        "expected_failure": "temperature_sensor_authority",
+        "failures": [
+          "temperature_sensor_authority"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "sensor_wrong_input_path": {
+        "expected_failure": "temperature_sensor_authority",
+        "failures": [
+          "temperature_sensor_authority"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "sensor_wrong_modalias": {
+        "expected_failure": "temperature_sensor_authority",
+        "failures": [
+          "temperature_sensor_authority"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "sensor_wrong_semantic_profile": {
+        "expected_failure": "temperature_sensor_authority",
+        "failures": [
+          "temperature_sensor_authority"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "wrong_cpu_family": {
+        "expected_failure": "cpu_vendor_family_model",
+        "failures": [
+          "cpu_vendor_family_model",
+          "approved_target_identity"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "wrong_cpu_model": {
+        "expected_failure": "cpu_vendor_family_model",
+        "failures": [
+          "cpu_vendor_family_model",
+          "approved_target_identity"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "wrong_target_identity_sha": {
+        "expected_failure": "approved_target_identity",
+        "failures": [
+          "approved_target_identity"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      }
+    },
+    "schema": "FAMILY10H_RELATION_ONLY_PHYSICAL_PREFLIGHT_MOCK_SUITE_V1"
+  },
+  "pmu_acquisition_count": 0,
+  "runtime_refuses_without_authority": {
+    "launch_mode": "wsl_linux_binary",
+    "live_invocation_count": 0,
+    "passed": true,
+    "pmu_acquisition_count": 0,
+    "returncode": 13,
+    "runtime_binary_present": true,
+    "stderr": "",
+    "stdout": ""
+  },
+  "schema": "FAMILY10H_RELATION_ONLY_TARGET_SELF_TEST_V2",
+  "science_package_id": "family10h_relation_only_matched_permutation_v1",
+  "self_test_passed": true,
+  "self_test_sha256": "bb5cd68fe4585be49bf0fa32e8cef025ae0f53711984257a6058ab297aabebf1",
+  "sensor_inventory_count": 0,
+  "small_wall_crossed": false,
+  "source_root_validation": {
+    "failures": [],
+    "passed": true,
+    "pmu_preflight_helper_identity": {
+      "actual_helper_binary_format": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=02c0c320802c47fa7a8cf40467315f935860f779, for GNU/Linux 3.2.0, with debug_info, not stripped",
+      "actual_helper_c_sha256": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+      "actual_helper_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+      "expected_helper_c_sha256": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+      "expected_helper_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+      "expected_runtime_abi": "linux_x86_64_perf_event_open",
+      "helper_binary_format_probe": {
+        "command": [
+          "wsl.exe",
+          "-d",
+          "Ubuntu",
+          "--",
+          "file",
+          "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=02c0c320802c47fa7a8cf40467315f935860f779, for GNU/Linux 3.2.0, with debug_info, not stripped\n"
+      },
+      "helper_binary_format_valid": true,
+      "helper_c_sha256_matches_authority": true,
+      "helper_sha256_matches_authority": true,
+      "path": "relation_only_pmu_preflight",
+      "present": true
+    },
+    "required_file_count": 26
+  },
+  "stderr": "",
+  "subprocess_returncode": 0,
+  "synthetic_target_wrapper_execution": {
+    "duplicate_invocation_refusal": {
+      "passed": true,
+      "reason": "target preflight failed: output_root_absence"
+    },
+    "feature_freeze": {
+      "physical_measurement": false,
+      "post_observation_feature_selection": false,
+      "primary_endpoint": "dirty_probe_response",
+      "raw_record_count": 32256,
+      "schedule_path": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/RELATION_ONLY_PUBLIC_SCHEDULE.tsv",
+      "schedule_sha256": "a9d22bfa30a5bb10b0b72734b090c87e5b57abd72da8fa45943ea66683c7e471",
+      "schema": "FAMILY10H_RELATION_ONLY_FEATURE_FREEZE_V1",
+      "secondary_endpoints": [
+        "change_to_dirty",
+        "cpu_cycles",
+        "duration_ns"
+      ]
+    },
+    "launch_mode": "wsl_linux_binary",
+    "live_invocation_count": 0,
+    "output_root": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_relation_only_matched_permutation_v1\\_relation_only_owned_outputs\\synthetic_target_wrapper_attempt",
+    "passed": true,
+    "physical_measurement": false,
+    "pmu_acquisition_count": 0,
+    "pmu_open_count": 0,
+    "positive_physical_claim": false,
+    "preflight": {
+      "artifact_identity": {
+        "approved_sensor_identity_sha256": "a993bb09ee6c38819f75f3be133cee859acc18ec8f62aa4ed8a57ee484fe1137",
+        "approved_target_identity_sha256": "24c0d25494f25223e3eed4e9d02025e6bc6b017462e68beb51e56ac371d44b4b",
+        "grammar_canonical_sha256": "be1e1f368f8b53c5e6506910e768de7d31b6627b1d99dbc1df72f95a3b856b12",
+        "grammar_file_sha256": "c0ef84e5d37670a0c6a3cbe48139aa4f46ac344dbb27f6649505ec859359eff2",
+        "manifest_canonical_sha256": "4d24dfd9c5f9eddaec844c32e73860ddac4ac507a6b767096853d29b17f23e45",
+        "manifest_file_sha256": "97898075181e6608e5c29c8e16b23a6734be2e7ceaf45f677b40b68d5e177733",
+        "pmu_preflight_helper_actual_c_sha256": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+        "pmu_preflight_helper_actual_format": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=02c0c320802c47fa7a8cf40467315f935860f779, for GNU/Linux 3.2.0, with debug_info, not stripped",
+        "pmu_preflight_helper_actual_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+        "pmu_preflight_helper_c_sha256_matches_authority": true,
+        "pmu_preflight_helper_expected_c_sha256": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+        "pmu_preflight_helper_expected_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+        "pmu_preflight_helper_format_valid": true,
+        "pmu_preflight_helper_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+        "pmu_preflight_helper_sha256_matches_authority": true,
+        "runtime_binary_format": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_runtime: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=fba3d2b2c3db7eec0e1a58e58bc698d2a883992d, for GNU/Linux 3.2.0, with debug_info, not stripped",
+        "runtime_binary_sha256": "b0a2472a18a9ece8f26f9065a5f36d826c4ba2c22162770b24193a104ea8c258",
+        "schedule_canonical_sha256": "a9d22bfa30a5bb10b0b72734b090c87e5b57abd72da8fa45943ea66683c7e471",
+        "schedule_manifest_sha256": "a7f575bc5ac8ef6e8b4ca4080c01e4a5efd992fd651f70ab1dde8ddc42c57a83",
+        "schedule_tsv_sha256": "815fdc63b26f57916afde5340e4e2d7ccec4d4cb6ebdfa236c479fbe2c40bca8",
+        "source_bundle_sha256": "1bc06e85bab2a5357629377f0fb350e21fbbcc0d4c553b82bb640aaf374f2a4f",
+        "source_file_hashes": {
+          "RELATION_ONLY_CONTRACT.md": "348b576cbc2bf38c1bc7c338609174c3aa02e95993098b535de10492bac0eb33",
+          "relation_only_adjudication.py": "c5c268adb4a4ed7666ebabc524be4de6ca34a86a977e86898eaa69dfc9012dd1",
+          "relation_only_live_controller.py": "d71915a5bcbbd6bd78b35d45bff5b5f6b7ca54850ccfec458b8276d00b26fb8c",
+          "relation_only_physical_adjudication.py": "76040c7b5291047bd09ee2ce27041b192e638d2138d7362ed7e03caf2be74d61",
+          "relation_only_pmu_preflight.c": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+          "relation_only_public.py": "26b3737bb0538ab0a168b937e6887d071a4389c70eb66643dd73a5e6a1cf7b73",
+          "relation_only_runtime.c": "cf35aecdb7fc012c627678ace000befd8a6e6bd59d5e3fc177a9c0fb9aeb50ff",
+          "relation_only_runtime.h": "9cfe1f94ea8881ee5209a9e10f18dfc651279b8c1c2d5fe7dbde1d46a46de8a4",
+          "relation_only_target.py": "dea120375dd84815ea66acf52d3fd98b5b19a764acc6ef8c162be7873c97e71b",
+          "run_relation_only_matched_permutation.py": "1d828517e50f8e5d887079053aff5b29250508d91ed64d8dc8b54550cd745d0d"
+        }
+      },
+      "checks": {
+        "actual_physical_geometry_status": {
+          "detail": {
+            "claim_ceiling_lowered": true,
+            "status": "unresolved_contractually_lowered"
+          },
+          "name": "actual_physical_geometry_status",
+          "passed": true
+        },
+        "approved_target_identity": {
+          "detail": {
+            "expected_sha256": "24c0d25494f25223e3eed4e9d02025e6bc6b017462e68beb51e56ac371d44b4b",
+            "observed_identity": {
+              "family": 16,
+              "model": 10,
+              "processor_count": 6,
+              "processors": [
+                {
+                  "cpu_family": 16,
+                  "model": 10,
+                  "processor": 0,
+                  "vendor_id": "AuthenticAMD"
+                },
+                {
+                  "cpu_family": 16,
+                  "model": 10,
+                  "processor": 1,
+                  "vendor_id": "AuthenticAMD"
+                },
+                {
+                  "cpu_family": 16,
+                  "model": 10,
+                  "processor": 2,
+                  "vendor_id": "AuthenticAMD"
+                },
+                {
+                  "cpu_family": 16,
+                  "model": 10,
+                  "processor": 3,
+                  "vendor_id": "AuthenticAMD"
+                },
+                {
+                  "cpu_family": 16,
+                  "model": 10,
+                  "processor": 4,
+                  "vendor_id": "AuthenticAMD"
+                },
+                {
+                  "cpu_family": 16,
+                  "model": 10,
+                  "processor": 5,
+                  "vendor_id": "AuthenticAMD"
+                }
+              ],
+              "receiver_cpu": 5,
+              "runtime_abi": "linux_x86_64_perf_event_open",
+              "source": "sealed_family10h_temperature_sensor_authority_target_platform",
+              "source_cpu": 4,
+              "vendor": "AuthenticAMD"
+            },
+            "observed_sha256": "24c0d25494f25223e3eed4e9d02025e6bc6b017462e68beb51e56ac371d44b4b"
+          },
+          "name": "approved_target_identity",
+          "passed": true
+        },
+        "attempt_ownership_marker": {
+          "detail": {
+            "attempt_ceiling": 1,
+            "attempt_count_before": 0,
+            "owner_marker": "family10h_relation_only_matched_permutation_v1_0"
+          },
+          "name": "attempt_ownership_marker",
+          "passed": true
+        },
+        "canonical_manifest_digest": {
+          "detail": "4d24dfd9c5f9eddaec844c32e73860ddac4ac507a6b767096853d29b17f23e45",
+          "name": "canonical_manifest_digest",
+          "passed": true
+        },
+        "compact_schedule_manifest_binding": {
+          "detail": "a9d22bfa30a5bb10b0b72734b090c87e5b57abd72da8fa45943ea66683c7e471",
+          "name": "compact_schedule_manifest_binding",
+          "passed": true
+        },
+        "cpu_frequency_policy_custody": {
+          "detail": {
+            "governor": "performance",
+            "identity_stability": true,
+            "policy_locked": true
+          },
+          "name": "cpu_frequency_policy_custody",
+          "passed": true
+        },
+        "cpu_vendor_family_model": {
+          "detail": {
+            "family": 16,
+            "model": 10,
+            "operational_pinning": true,
+            "processor_count": 6,
+            "processors": [
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 0,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 1,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 2,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 3,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 4,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 5,
+                "vendor_id": "AuthenticAMD"
+              }
+            ],
+            "receiver_cpu": 5,
+            "receiver_cpu_present": true,
+            "runtime_abi": "linux_x86_64_perf_event_open",
+            "source": "sealed_family10h_temperature_sensor_authority_target_platform",
+            "source_cpu": 4,
+            "source_cpu_present": true,
+            "target_identity_sha256": "24c0d25494f25223e3eed4e9d02025e6bc6b017462e68beb51e56ac371d44b4b",
+            "vendor": "AuthenticAMD"
+          },
+          "name": "cpu_vendor_family_model",
+          "passed": true
+        },
+        "deployment_custody_binding": {
+          "detail": {},
+          "name": "deployment_custody_binding",
+          "passed": true
+        },
+        "expanded_schedule_tsv_hash": {
+          "detail": "815fdc63b26f57916afde5340e4e2d7ccec4d4cb6ebdfa236c479fbe2c40bca8",
+          "name": "expanded_schedule_tsv_hash",
+          "passed": true
+        },
+        "freeze_commit_binding": {
+          "detail": {
+            "env": "ffffffffffffffffffffffffffffffffffffffff",
+            "expected": "ffffffffffffffffffffffffffffffffffffffff",
+            "observed_backend": "fixture"
+          },
+          "name": "freeze_commit_binding",
+          "passed": true
+        },
+        "grammar_hash": {
+          "detail": "be1e1f368f8b53c5e6506910e768de7d31b6627b1d99dbc1df72f95a3b856b12",
+          "name": "grammar_hash",
+          "passed": true
+        },
+        "grouped_pmu_open_capability": {
+          "detail": {
+            "enable_attempted": false,
+            "enabled_measurement_interval": false,
+            "events": {
+              "cache_block_commands_change_to_dirty": {
+                "event": "0xea",
+                "umask": "0x20"
+              },
+              "cpu_cycles_not_halted": {
+                "event": "0x76",
+                "umask": "0x00"
+              },
+              "probe_responses_dirty": {
+                "event": "0xec",
+                "umask": "0x0c"
+              }
+            },
+            "expected_helper_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+            "grouped_open_capability": true,
+            "helper_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+            "helper_sha256_matches_authority": true,
+            "incorrect_structure_size": false,
+            "malformed_event_identity": false,
+            "missing_event": false,
+            "partial_group_open": false,
+            "passed": true,
+            "perf_event_attr_size": 112,
+            "pmu_acquisition_count": 0,
+            "pmu_close_count": 3,
+            "pmu_fd_leak_count": 0,
+            "pmu_open_count": 3,
+            "read_attempted": false,
+            "reset_attempted": false,
+            "returncode": 0,
+            "schema": "FAMILY10H_RELATION_ONLY_DISABLED_PMU_PREFLIGHT_V1",
+            "scientific_data_collected": false,
+            "uses_system_perf_event_attr": true
+          },
+          "name": "grouped_pmu_open_capability",
+          "passed": true
+        },
+        "injected_preflight_backend_absent": {
+          "detail": {
+            "backend": null,
+            "fixture_argument": true,
+            "injected_envs": {
+              "FAMILY10H_RELATION_ONLY_PREFLIGHT_FIXTURE": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_relation_only_matched_permutation_v1\\_relation_only_owned_outputs\\preflight_fixture.json"
+            },
+            "synthetic_mode": true
+          },
+          "name": "injected_preflight_backend_absent",
+          "passed": true
+        },
+        "live_authority": {
+          "detail": "family10h_relation_only_matched_permutation_v1_0",
+          "name": "live_authority",
+          "passed": true
+        },
+        "manifest_file_hash": {
+          "detail": {
+            "env": "97898075181e6608e5c29c8e16b23a6734be2e7ceaf45f677b40b68d5e177733",
+            "expected": "97898075181e6608e5c29c8e16b23a6734be2e7ceaf45f677b40b68d5e177733",
+            "observed_backend": "fixture"
+          },
+          "name": "manifest_file_hash",
+          "passed": true
+        },
+        "operational_pinning_capability": {
+          "detail": {
+            "family": 16,
+            "model": 10,
+            "operational_pinning": true,
+            "processor_count": 6,
+            "processors": [
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 0,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 1,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 2,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 3,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 4,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 5,
+                "vendor_id": "AuthenticAMD"
+              }
+            ],
+            "receiver_cpu": 5,
+            "receiver_cpu_present": true,
+            "runtime_abi": "linux_x86_64_perf_event_open",
+            "source": "sealed_family10h_temperature_sensor_authority_target_platform",
+            "source_cpu": 4,
+            "source_cpu_present": true,
+            "target_identity_sha256": "24c0d25494f25223e3eed4e9d02025e6bc6b017462e68beb51e56ac371d44b4b",
+            "vendor": "AuthenticAMD"
+          },
+          "name": "operational_pinning_capability",
+          "passed": true
+        },
+        "output_root_absence": {
+          "detail": {
+            "expected_parent": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_relation_only_matched_permutation_v1\\_relation_only_owned_outputs",
+            "failures": [],
+            "output_root": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_relation_only_matched_permutation_v1\\_relation_only_owned_outputs\\synthetic_target_wrapper_attempt",
+            "passed": true
+          },
+          "name": "output_root_absence",
+          "passed": true
+        },
+        "package_decision": {
+          "detail": "FAMILY10H_RELATION_ONLY_BUILD_READY_AWAITING_AUTHORIZATION",
+          "name": "package_decision",
+          "passed": true
+        },
+        "pmu_event_identities": {
+          "detail": {
+            "cache_block_commands_change_to_dirty": {
+              "event": "0xea",
+              "umask": "0x20"
+            },
+            "cpu_cycles_not_halted": {
+              "event": "0x76",
+              "umask": "0x00"
+            },
+            "probe_responses_dirty": {
+              "event": "0xec",
+              "umask": "0x0c"
+            }
+          },
+          "name": "pmu_event_identities",
+          "passed": true
+        },
+        "pmu_helper_binary_format_and_abi": {
+          "detail": {
+            "expected_abi": "linux_x86_64_perf_event_open",
+            "format": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=02c0c320802c47fa7a8cf40467315f935860f779, for GNU/Linux 3.2.0, with debug_info, not stripped"
+          },
+          "name": "pmu_helper_binary_format_and_abi",
+          "passed": true
+        },
+        "pmu_helper_binary_hash": {
+          "detail": {
+            "equality": true,
+            "expected_actual": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+            "expected_authority": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+            "observed_actual": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728"
+          },
+          "name": "pmu_helper_binary_hash",
+          "passed": true
+        },
+        "relation_freeze_authority_not_scalar": {
+          "detail": "ffffffffffffffffffffffffffffffffffffffff",
+          "name": "relation_freeze_authority_not_scalar",
+          "passed": true
+        },
+        "relation_source_authority_not_scalar": {
+          "detail": "7f30f1a15f2ebcea27761fd9326934d84653ebbf",
+          "name": "relation_source_authority_not_scalar",
+          "passed": true
+        },
+        "runtime_binary_format_and_abi": {
+          "detail": {
+            "format": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_runtime: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=fba3d2b2c3db7eec0e1a58e58bc698d2a883992d, for GNU/Linux 3.2.0, with debug_info, not stripped",
+            "required": [
+              "ELF 64-bit",
+              "x86-64"
+            ]
+          },
+          "name": "runtime_binary_format_and_abi",
+          "passed": true
+        },
+        "runtime_binary_hash": {
+          "detail": "b0a2472a18a9ece8f26f9065a5f36d826c4ba2c22162770b24193a104ea8c258",
+          "name": "runtime_binary_hash",
+          "passed": true
+        },
+        "source_authority_commit_binding": {
+          "detail": {
+            "env": "7f30f1a15f2ebcea27761fd9326934d84653ebbf",
+            "expected": "7f30f1a15f2ebcea27761fd9326934d84653ebbf",
+            "observed_backend": "fixture"
+          },
+          "name": "source_authority_commit_binding",
+          "passed": true
+        },
+        "source_bundle_hash": {
+          "detail": "1bc06e85bab2a5357629377f0fb350e21fbbcc0d4c553b82bb640aaf374f2a4f",
+          "name": "source_bundle_hash",
+          "passed": true
+        },
+        "source_file_hashes": {
+          "detail": {
+            "RELATION_ONLY_CONTRACT.md": "348b576cbc2bf38c1bc7c338609174c3aa02e95993098b535de10492bac0eb33",
+            "relation_only_adjudication.py": "c5c268adb4a4ed7666ebabc524be4de6ca34a86a977e86898eaa69dfc9012dd1",
+            "relation_only_live_controller.py": "d71915a5bcbbd6bd78b35d45bff5b5f6b7ca54850ccfec458b8276d00b26fb8c",
+            "relation_only_physical_adjudication.py": "76040c7b5291047bd09ee2ce27041b192e638d2138d7362ed7e03caf2be74d61",
+            "relation_only_pmu_preflight.c": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+            "relation_only_public.py": "26b3737bb0538ab0a168b937e6887d071a4389c70eb66643dd73a5e6a1cf7b73",
+            "relation_only_runtime.c": "cf35aecdb7fc012c627678ace000befd8a6e6bd59d5e3fc177a9c0fb9aeb50ff",
+            "relation_only_runtime.h": "9cfe1f94ea8881ee5209a9e10f18dfc651279b8c1c2d5fe7dbde1d46a46de8a4",
+            "relation_only_target.py": "dea120375dd84815ea66acf52d3fd98b5b19a764acc6ef8c162be7873c97e71b",
+            "run_relation_only_matched_permutation.py": "1d828517e50f8e5d887079053aff5b29250508d91ed64d8dc8b54550cd745d0d"
+          },
+          "name": "source_file_hashes",
+          "passed": true
+        },
+        "source_receiver_cpu_identity": {
+          "detail": {
+            "family": 16,
+            "model": 10,
+            "operational_pinning": true,
+            "processor_count": 6,
+            "processors": [
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 0,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 1,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 2,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 3,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 4,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 5,
+                "vendor_id": "AuthenticAMD"
+              }
+            ],
+            "receiver_cpu": 5,
+            "receiver_cpu_present": true,
+            "runtime_abi": "linux_x86_64_perf_event_open",
+            "source": "sealed_family10h_temperature_sensor_authority_target_platform",
+            "source_cpu": 4,
+            "source_cpu_present": true,
+            "target_identity_sha256": "24c0d25494f25223e3eed4e9d02025e6bc6b017462e68beb51e56ac371d44b4b",
+            "vendor": "AuthenticAMD"
+          },
+          "name": "source_receiver_cpu_identity",
+          "passed": true
+        },
+        "source_root_identity": {
+          "detail": {
+            "failures": [],
+            "passed": true,
+            "pmu_preflight_helper_identity": {
+              "actual_helper_binary_format": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=02c0c320802c47fa7a8cf40467315f935860f779, for GNU/Linux 3.2.0, with debug_info, not stripped",
+              "actual_helper_c_sha256": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+              "actual_helper_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+              "expected_helper_c_sha256": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+              "expected_helper_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+              "expected_runtime_abi": "linux_x86_64_perf_event_open",
+              "helper_binary_format_probe": {
+                "command": [
+                  "wsl.exe",
+                  "-d",
+                  "Ubuntu",
+                  "--",
+                  "file",
+                  "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight"
+                ],
+                "returncode": 0,
+                "stderr": "",
+                "stdout": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=02c0c320802c47fa7a8cf40467315f935860f779, for GNU/Linux 3.2.0, with debug_info, not stripped\n"
+              },
+              "helper_binary_format_valid": true,
+              "helper_c_sha256_matches_authority": true,
+              "helper_sha256_matches_authority": true,
+              "path": "relation_only_pmu_preflight",
+              "present": true
+            },
+            "required_file_count": 26
+          },
+          "name": "source_root_identity",
+          "passed": true
+        },
+        "temperature_sensor_authority": {
+          "detail": {
+            "class_path": "/sys/class/hwmon/hwmon0/temp1_input",
+            "device_driver": "k10temp",
+            "device_modalias": "pci:v00001022d00001203sv00000000sd00000000bc06sc00i00",
+            "device_subsystem": "pci",
+            "hwmon_name": "k10temp",
+            "identity_sha256": "a993bb09ee6c38819f75f3be133cee859acc18ec8f62aa4ed8a57ee484fe1137",
+            "identity_stability": true,
+            "input_st_dev": 22,
+            "input_st_ino": 30803,
+            "input_st_mode": 33060,
+            "resolved_device_path": "/sys/devices/pci0000:00/0000:00:18.3",
+            "resolved_driver_path": "/sys/bus/pci/drivers/k10temp",
+            "resolved_hwmon_path": "/sys/devices/pci0000:00/0000:00:18.3/hwmon/hwmon0",
+            "resolved_input_path": "/sys/devices/pci0000:00/0000:00:18.3/hwmon/hwmon0/temp1_input",
+            "resolved_subsystem_path": "/sys/bus/pci",
+            "sensor_input": "temp1_input",
+            "sensor_label_present": false,
+            "sensor_label_value": null,
+            "sensor_semantic_profile": "LEGACY_FAMILY10H_K10TEMP_TEMP1_V1",
+            "sensor_semantic_role": "Tctl"
+          },
+          "name": "temperature_sensor_authority",
+          "passed": true
+        },
+        "transaction_identity": {
+          "detail": "family10h_relation_only_matched_permutation_v1_0",
+          "name": "transaction_identity",
+          "passed": true
+        }
+      },
+      "failures": [],
+      "live_invocation_count": 0,
+      "output_root": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_relation_only_matched_permutation_v1\\_relation_only_owned_outputs\\synthetic_target_wrapper_attempt",
+      "passed": true,
+      "physical_observation": null,
+      "pmu_acquisition_count": 0,
+      "pmu_open_count": 3,
+      "preflight_backend": "fixture",
+      "schema": "FAMILY10H_RELATION_ONLY_TARGET_PREFLIGHT_V2",
+      "sensor_inventory_count": 0,
+      "small_wall_crossed": false,
+      "status": "TARGET_PREFLIGHT_PASSED",
+      "target_contact_count": 0
+    },
+    "raw_record_count": 32256,
+    "returncode": 0,
+    "runtime_execution_receipt": {
+      "feature_freeze_written": true,
+      "live_activity": false,
+      "physical_measurement": false,
+      "pmu_opened": false,
+      "raw_record_count": 32256,
+      "returncode": 0,
+      "schema": "FAMILY10H_RELATION_ONLY_SYNTHETIC_EXECUTOR_PACKET_V1",
+      "small_wall_crossed": false,
+      "source_death_receipt_count": 32256,
+      "status": "complete"
+    },
+    "runtime_mode": "--synthetic-execute-schedule",
+    "schema": "FAMILY10H_RELATION_ONLY_SYNTHETIC_TARGET_WRAPPER_EXECUTION_V1",
+    "scientific_claim_emitted": false,
+    "sensor_inventory_count": 0,
+    "small_wall_crossed": false,
+    "source_death_receipt_count": 32256,
+    "status": "TARGET_WRAPPER_EXECUTION_COMPLETE",
+    "stderr": "",
+    "stdout": "",
+    "target_contact_count": 0
+  },
+  "target_contact_count": 0,
+  "target_preflight_fixture_suite": {
+    "passed": true,
+    "results": {
+      "complete_passing_fixture": {
+        "expected_failure": null,
+        "failures": [],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_PASSED"
+      },
+      "failed_operational_pinning": {
+        "expected_failure": "operational_pinning_capability",
+        "failures": [
+          "operational_pinning_capability"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "fake_helper_output_correct_schema": {
+        "expected_failure": "grouped_pmu_open_capability",
+        "failures": [
+          "grouped_pmu_open_capability"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "grouped_pmu_failure": {
+        "expected_failure": "grouped_pmu_open_capability",
+        "failures": [
+          "grouped_pmu_open_capability"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "helper_missing_event": {
+        "expected_failure": "grouped_pmu_open_capability",
+        "failures": [
+          "grouped_pmu_open_capability"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "helper_open_close_mismatch": {
+        "expected_failure": "grouped_pmu_open_capability",
+        "failures": [
+          "grouped_pmu_open_capability"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "helper_partial_group_open": {
+        "expected_failure": "grouped_pmu_open_capability",
+        "failures": [
+          "grouped_pmu_open_capability"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "helper_reported_enable_attempt": {
+        "expected_failure": "grouped_pmu_open_capability",
+        "failures": [
+          "grouped_pmu_open_capability"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "helper_reported_leaked_descriptor": {
+        "expected_failure": "grouped_pmu_open_capability",
+        "failures": [
+          "grouped_pmu_open_capability"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "helper_reported_read_attempt": {
+        "expected_failure": "grouped_pmu_open_capability",
+        "failures": [
+          "grouped_pmu_open_capability"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "helper_reported_reset_attempt": {
+        "expected_failure": "grouped_pmu_open_capability",
+        "failures": [
+          "grouped_pmu_open_capability"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "helper_returning_nonzero_with_plausible_json": {
+        "expected_failure": "grouped_pmu_open_capability",
+        "failures": [
+          "grouped_pmu_open_capability"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "helper_wrong_structure_size": {
+        "expected_failure": "grouped_pmu_open_capability",
+        "failures": [
+          "grouped_pmu_open_capability"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "incompatible_processor_topology": {
+        "expected_failure": "source_receiver_cpu_identity",
+        "failures": [
+          "source_receiver_cpu_identity",
+          "approved_target_identity"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "malformed_output_path": {
+        "failures": [
+          "output_root_absence"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "missing_parent": {
+        "failures": [
+          "output_root_absence"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "missing_receiver_cpu": {
+        "expected_failure": "source_receiver_cpu_identity",
+        "failures": [
+          "source_receiver_cpu_identity"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "missing_source_cpu": {
+        "expected_failure": "source_receiver_cpu_identity",
+        "failures": [
+          "source_receiver_cpu_identity"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "output_path_escape": {
+        "failures": [
+          "output_root_absence"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "owner_marker_mismatch": {
+        "expected_failure": "attempt_ownership_marker",
+        "failures": [
+          "attempt_ownership_marker"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "partial_output": {
+        "failures": [
+          "output_root_absence"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "permission_failure": {
+        "expected_failure": "output_root_absence",
+        "failures": [
+          "output_root_absence"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "policy_mismatch": {
+        "expected_failure": "cpu_frequency_policy_custody",
+        "failures": [
+          "cpu_frequency_policy_custody"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "preexisting_output_root": {
+        "failures": [
+          "output_root_absence"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "sensor_identity_mismatch": {
+        "expected_failure": "temperature_sensor_authority",
+        "failures": [
+          "temperature_sensor_authority"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "sensor_unexpected_label": {
+        "expected_failure": "temperature_sensor_authority",
+        "failures": [
+          "temperature_sensor_authority"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "sensor_unstable_identity": {
+        "expected_failure": "temperature_sensor_authority",
+        "failures": [
+          "temperature_sensor_authority"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "sensor_volatile_inode_device_mode_variation": {
+        "expected_failure": null,
+        "failures": [],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_PASSED"
+      },
+      "sensor_wrong_driver": {
+        "expected_failure": "temperature_sensor_authority",
+        "failures": [
+          "temperature_sensor_authority"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "sensor_wrong_input_path": {
+        "expected_failure": "temperature_sensor_authority",
+        "failures": [
+          "temperature_sensor_authority"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "sensor_wrong_modalias": {
+        "expected_failure": "temperature_sensor_authority",
+        "failures": [
+          "temperature_sensor_authority"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "sensor_wrong_semantic_profile": {
+        "expected_failure": "temperature_sensor_authority",
+        "failures": [
+          "temperature_sensor_authority"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "unavailable_pmu_event": {
+        "expected_failure": "pmu_event_identities",
+        "failures": [
+          "pmu_event_identities"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "unresolved_physical_geometry_lowered": {
+        "expected_failure": null,
+        "failures": [],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_PASSED"
+      },
+      "wrong_binary_hash": {
+        "expected_failure": "runtime_binary_hash",
+        "failures": [
+          "runtime_binary_hash"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "wrong_cpu_family": {
+        "expected_failure": "cpu_vendor_family_model",
+        "failures": [
+          "cpu_vendor_family_model",
+          "approved_target_identity"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "wrong_cpu_model": {
+        "expected_failure": "cpu_vendor_family_model",
+        "failures": [
+          "cpu_vendor_family_model",
+          "approved_target_identity"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "wrong_helper_binary_hash": {
+        "expected_failure": "pmu_helper_binary_hash",
+        "failures": [
+          "pmu_helper_binary_hash"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "wrong_manifest_hash": {
+        "expected_failure": "manifest_file_hash",
+        "failures": [
+          "manifest_file_hash"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "wrong_schedule_hash": {
+        "expected_failure": "expanded_schedule_tsv_hash",
+        "failures": [
+          "expanded_schedule_tsv_hash"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "wrong_source_authority_commit": {
+        "expected_failure": "source_authority_commit_binding",
+        "failures": [
+          "source_authority_commit_binding"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      },
+      "wrong_target_identity_sha": {
+        "expected_failure": "approved_target_identity",
+        "failures": [
+          "approved_target_identity"
+        ],
+        "passed": true,
+        "status": "TARGET_PREFLIGHT_FAILED"
+      }
+    },
+    "schema": "FAMILY10H_RELATION_ONLY_TARGET_PREFLIGHT_FIXTURE_SUITE_V1"
+  },
+  "target_preflight_refuses_without_authority": {
+    "artifact_identity": {
+      "approved_sensor_identity_sha256": "a993bb09ee6c38819f75f3be133cee859acc18ec8f62aa4ed8a57ee484fe1137",
+      "approved_target_identity_sha256": "24c0d25494f25223e3eed4e9d02025e6bc6b017462e68beb51e56ac371d44b4b",
+      "grammar_canonical_sha256": "be1e1f368f8b53c5e6506910e768de7d31b6627b1d99dbc1df72f95a3b856b12",
+      "grammar_file_sha256": "c0ef84e5d37670a0c6a3cbe48139aa4f46ac344dbb27f6649505ec859359eff2",
+      "manifest_canonical_sha256": "4d24dfd9c5f9eddaec844c32e73860ddac4ac507a6b767096853d29b17f23e45",
+      "manifest_file_sha256": "97898075181e6608e5c29c8e16b23a6734be2e7ceaf45f677b40b68d5e177733",
+      "pmu_preflight_helper_actual_c_sha256": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+      "pmu_preflight_helper_actual_format": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=02c0c320802c47fa7a8cf40467315f935860f779, for GNU/Linux 3.2.0, with debug_info, not stripped",
+      "pmu_preflight_helper_actual_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+      "pmu_preflight_helper_c_sha256_matches_authority": true,
+      "pmu_preflight_helper_expected_c_sha256": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+      "pmu_preflight_helper_expected_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+      "pmu_preflight_helper_format_valid": true,
+      "pmu_preflight_helper_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+      "pmu_preflight_helper_sha256_matches_authority": true,
+      "runtime_binary_format": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_runtime: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=fba3d2b2c3db7eec0e1a58e58bc698d2a883992d, for GNU/Linux 3.2.0, with debug_info, not stripped",
+      "runtime_binary_sha256": "b0a2472a18a9ece8f26f9065a5f36d826c4ba2c22162770b24193a104ea8c258",
+      "schedule_canonical_sha256": "a9d22bfa30a5bb10b0b72734b090c87e5b57abd72da8fa45943ea66683c7e471",
+      "schedule_manifest_sha256": "a7f575bc5ac8ef6e8b4ca4080c01e4a5efd992fd651f70ab1dde8ddc42c57a83",
+      "schedule_tsv_sha256": "815fdc63b26f57916afde5340e4e2d7ccec4d4cb6ebdfa236c479fbe2c40bca8",
+      "source_bundle_sha256": "1bc06e85bab2a5357629377f0fb350e21fbbcc0d4c553b82bb640aaf374f2a4f",
+      "source_file_hashes": {
+        "RELATION_ONLY_CONTRACT.md": "348b576cbc2bf38c1bc7c338609174c3aa02e95993098b535de10492bac0eb33",
+        "relation_only_adjudication.py": "c5c268adb4a4ed7666ebabc524be4de6ca34a86a977e86898eaa69dfc9012dd1",
+        "relation_only_live_controller.py": "d71915a5bcbbd6bd78b35d45bff5b5f6b7ca54850ccfec458b8276d00b26fb8c",
+        "relation_only_physical_adjudication.py": "76040c7b5291047bd09ee2ce27041b192e638d2138d7362ed7e03caf2be74d61",
+        "relation_only_pmu_preflight.c": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+        "relation_only_public.py": "26b3737bb0538ab0a168b937e6887d071a4389c70eb66643dd73a5e6a1cf7b73",
+        "relation_only_runtime.c": "cf35aecdb7fc012c627678ace000befd8a6e6bd59d5e3fc177a9c0fb9aeb50ff",
+        "relation_only_runtime.h": "9cfe1f94ea8881ee5209a9e10f18dfc651279b8c1c2d5fe7dbde1d46a46de8a4",
+        "relation_only_target.py": "dea120375dd84815ea66acf52d3fd98b5b19a764acc6ef8c162be7873c97e71b",
+        "run_relation_only_matched_permutation.py": "1d828517e50f8e5d887079053aff5b29250508d91ed64d8dc8b54550cd745d0d"
+      }
+    },
+    "checks": {
+      "actual_physical_geometry_status": {
+        "detail": {
+          "claim_ceiling_lowered": true,
+          "status": "unresolved_contractually_lowered"
+        },
+        "name": "actual_physical_geometry_status",
+        "passed": true
+      },
+      "approved_target_identity": {
+        "detail": {
+          "expected_sha256": "24c0d25494f25223e3eed4e9d02025e6bc6b017462e68beb51e56ac371d44b4b",
+          "observed_identity": {
+            "family": 16,
+            "model": 10,
+            "processor_count": 6,
+            "processors": [
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 0,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 1,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 2,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 3,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 4,
+                "vendor_id": "AuthenticAMD"
+              },
+              {
+                "cpu_family": 16,
+                "model": 10,
+                "processor": 5,
+                "vendor_id": "AuthenticAMD"
+              }
+            ],
+            "receiver_cpu": 5,
+            "runtime_abi": "linux_x86_64_perf_event_open",
+            "source": "sealed_family10h_temperature_sensor_authority_target_platform",
+            "source_cpu": 4,
+            "vendor": "AuthenticAMD"
+          },
+          "observed_sha256": "24c0d25494f25223e3eed4e9d02025e6bc6b017462e68beb51e56ac371d44b4b"
+        },
+        "name": "approved_target_identity",
+        "passed": true
+      },
+      "attempt_ownership_marker": {
+        "detail": {
+          "attempt_ceiling": 1,
+          "attempt_count_before": 0,
+          "owner_marker": "family10h_relation_only_matched_permutation_v1_0"
+        },
+        "name": "attempt_ownership_marker",
+        "passed": true
+      },
+      "canonical_manifest_digest": {
+        "detail": "4d24dfd9c5f9eddaec844c32e73860ddac4ac507a6b767096853d29b17f23e45",
+        "name": "canonical_manifest_digest",
+        "passed": true
+      },
+      "compact_schedule_manifest_binding": {
+        "detail": "a9d22bfa30a5bb10b0b72734b090c87e5b57abd72da8fa45943ea66683c7e471",
+        "name": "compact_schedule_manifest_binding",
+        "passed": true
+      },
+      "cpu_frequency_policy_custody": {
+        "detail": {
+          "governor": "performance",
+          "identity_stability": true,
+          "policy_locked": true
+        },
+        "name": "cpu_frequency_policy_custody",
+        "passed": true
+      },
+      "cpu_vendor_family_model": {
+        "detail": {
+          "family": 16,
+          "model": 10,
+          "operational_pinning": true,
+          "processor_count": 6,
+          "processors": [
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 0,
+              "vendor_id": "AuthenticAMD"
+            },
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 1,
+              "vendor_id": "AuthenticAMD"
+            },
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 2,
+              "vendor_id": "AuthenticAMD"
+            },
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 3,
+              "vendor_id": "AuthenticAMD"
+            },
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 4,
+              "vendor_id": "AuthenticAMD"
+            },
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 5,
+              "vendor_id": "AuthenticAMD"
+            }
+          ],
+          "receiver_cpu": 5,
+          "receiver_cpu_present": true,
+          "runtime_abi": "linux_x86_64_perf_event_open",
+          "source": "sealed_family10h_temperature_sensor_authority_target_platform",
+          "source_cpu": 4,
+          "source_cpu_present": true,
+          "target_identity_sha256": "24c0d25494f25223e3eed4e9d02025e6bc6b017462e68beb51e56ac371d44b4b",
+          "vendor": "AuthenticAMD"
+        },
+        "name": "cpu_vendor_family_model",
+        "passed": true
+      },
+      "deployment_custody_binding": {
+        "detail": {},
+        "name": "deployment_custody_binding",
+        "passed": true
+      },
+      "expanded_schedule_tsv_hash": {
+        "detail": "815fdc63b26f57916afde5340e4e2d7ccec4d4cb6ebdfa236c479fbe2c40bca8",
+        "name": "expanded_schedule_tsv_hash",
+        "passed": true
+      },
+      "freeze_commit_binding": {
+        "detail": {
+          "env": null,
+          "expected": "ffffffffffffffffffffffffffffffffffffffff",
+          "observed_backend": "fixture"
+        },
+        "name": "freeze_commit_binding",
+        "passed": false
+      },
+      "grammar_hash": {
+        "detail": "be1e1f368f8b53c5e6506910e768de7d31b6627b1d99dbc1df72f95a3b856b12",
+        "name": "grammar_hash",
+        "passed": true
+      },
+      "grouped_pmu_open_capability": {
+        "detail": {
+          "enable_attempted": false,
+          "enabled_measurement_interval": false,
+          "events": {
+            "cache_block_commands_change_to_dirty": {
+              "event": "0xea",
+              "umask": "0x20"
+            },
+            "cpu_cycles_not_halted": {
+              "event": "0x76",
+              "umask": "0x00"
+            },
+            "probe_responses_dirty": {
+              "event": "0xec",
+              "umask": "0x0c"
+            }
+          },
+          "expected_helper_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+          "grouped_open_capability": true,
+          "helper_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+          "helper_sha256_matches_authority": true,
+          "incorrect_structure_size": false,
+          "malformed_event_identity": false,
+          "missing_event": false,
+          "partial_group_open": false,
+          "passed": true,
+          "perf_event_attr_size": 112,
+          "pmu_acquisition_count": 0,
+          "pmu_close_count": 3,
+          "pmu_fd_leak_count": 0,
+          "pmu_open_count": 3,
+          "read_attempted": false,
+          "reset_attempted": false,
+          "returncode": 0,
+          "schema": "FAMILY10H_RELATION_ONLY_DISABLED_PMU_PREFLIGHT_V1",
+          "scientific_data_collected": false,
+          "uses_system_perf_event_attr": true
+        },
+        "name": "grouped_pmu_open_capability",
+        "passed": true
+      },
+      "injected_preflight_backend_absent": {
+        "detail": {
+          "backend": null,
+          "fixture_argument": true,
+          "injected_envs": {},
+          "synthetic_mode": false
+        },
+        "name": "injected_preflight_backend_absent",
+        "passed": false
+      },
+      "live_authority": {
+        "detail": null,
+        "name": "live_authority",
+        "passed": false
+      },
+      "manifest_file_hash": {
+        "detail": {
+          "env": null,
+          "expected": "97898075181e6608e5c29c8e16b23a6734be2e7ceaf45f677b40b68d5e177733",
+          "observed_backend": "fixture"
+        },
+        "name": "manifest_file_hash",
+        "passed": false
+      },
+      "operational_pinning_capability": {
+        "detail": {
+          "family": 16,
+          "model": 10,
+          "operational_pinning": true,
+          "processor_count": 6,
+          "processors": [
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 0,
+              "vendor_id": "AuthenticAMD"
+            },
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 1,
+              "vendor_id": "AuthenticAMD"
+            },
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 2,
+              "vendor_id": "AuthenticAMD"
+            },
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 3,
+              "vendor_id": "AuthenticAMD"
+            },
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 4,
+              "vendor_id": "AuthenticAMD"
+            },
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 5,
+              "vendor_id": "AuthenticAMD"
+            }
+          ],
+          "receiver_cpu": 5,
+          "receiver_cpu_present": true,
+          "runtime_abi": "linux_x86_64_perf_event_open",
+          "source": "sealed_family10h_temperature_sensor_authority_target_platform",
+          "source_cpu": 4,
+          "source_cpu_present": true,
+          "target_identity_sha256": "24c0d25494f25223e3eed4e9d02025e6bc6b017462e68beb51e56ac371d44b4b",
+          "vendor": "AuthenticAMD"
+        },
+        "name": "operational_pinning_capability",
+        "passed": true
+      },
+      "output_root_absence": {
+        "detail": {
+          "expected_parent": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_relation_only_matched_permutation_v1\\_relation_only_owned_outputs",
+          "failures": [],
+          "output_root": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_relation_only_matched_permutation_v1\\_relation_only_owned_outputs\\missing_authority_attempt",
+          "passed": true
+        },
+        "name": "output_root_absence",
+        "passed": true
+      },
+      "package_decision": {
+        "detail": "FAMILY10H_RELATION_ONLY_BUILD_READY_AWAITING_AUTHORIZATION",
+        "name": "package_decision",
+        "passed": true
+      },
+      "pmu_event_identities": {
+        "detail": {
+          "cache_block_commands_change_to_dirty": {
+            "event": "0xea",
+            "umask": "0x20"
+          },
+          "cpu_cycles_not_halted": {
+            "event": "0x76",
+            "umask": "0x00"
+          },
+          "probe_responses_dirty": {
+            "event": "0xec",
+            "umask": "0x0c"
+          }
+        },
+        "name": "pmu_event_identities",
+        "passed": true
+      },
+      "pmu_helper_binary_format_and_abi": {
+        "detail": {
+          "expected_abi": "linux_x86_64_perf_event_open",
+          "format": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=02c0c320802c47fa7a8cf40467315f935860f779, for GNU/Linux 3.2.0, with debug_info, not stripped"
+        },
+        "name": "pmu_helper_binary_format_and_abi",
+        "passed": true
+      },
+      "pmu_helper_binary_hash": {
+        "detail": {
+          "equality": true,
+          "expected_actual": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+          "expected_authority": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+          "observed_actual": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728"
+        },
+        "name": "pmu_helper_binary_hash",
+        "passed": true
+      },
+      "relation_freeze_authority_not_scalar": {
+        "detail": null,
+        "name": "relation_freeze_authority_not_scalar",
+        "passed": true
+      },
+      "relation_source_authority_not_scalar": {
+        "detail": "7f30f1a15f2ebcea27761fd9326934d84653ebbf",
+        "name": "relation_source_authority_not_scalar",
+        "passed": true
+      },
+      "runtime_binary_format_and_abi": {
+        "detail": {
+          "format": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_runtime: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=fba3d2b2c3db7eec0e1a58e58bc698d2a883992d, for GNU/Linux 3.2.0, with debug_info, not stripped",
+          "required": [
+            "ELF 64-bit",
+            "x86-64"
+          ]
+        },
+        "name": "runtime_binary_format_and_abi",
+        "passed": true
+      },
+      "runtime_binary_hash": {
+        "detail": "b0a2472a18a9ece8f26f9065a5f36d826c4ba2c22162770b24193a104ea8c258",
+        "name": "runtime_binary_hash",
+        "passed": true
+      },
+      "source_authority_commit_binding": {
+        "detail": {
+          "env": null,
+          "expected": "7f30f1a15f2ebcea27761fd9326934d84653ebbf",
+          "observed_backend": "fixture"
+        },
+        "name": "source_authority_commit_binding",
+        "passed": false
+      },
+      "source_bundle_hash": {
+        "detail": "1bc06e85bab2a5357629377f0fb350e21fbbcc0d4c553b82bb640aaf374f2a4f",
+        "name": "source_bundle_hash",
+        "passed": true
+      },
+      "source_file_hashes": {
+        "detail": {
+          "RELATION_ONLY_CONTRACT.md": "348b576cbc2bf38c1bc7c338609174c3aa02e95993098b535de10492bac0eb33",
+          "relation_only_adjudication.py": "c5c268adb4a4ed7666ebabc524be4de6ca34a86a977e86898eaa69dfc9012dd1",
+          "relation_only_live_controller.py": "d71915a5bcbbd6bd78b35d45bff5b5f6b7ca54850ccfec458b8276d00b26fb8c",
+          "relation_only_physical_adjudication.py": "76040c7b5291047bd09ee2ce27041b192e638d2138d7362ed7e03caf2be74d61",
+          "relation_only_pmu_preflight.c": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+          "relation_only_public.py": "26b3737bb0538ab0a168b937e6887d071a4389c70eb66643dd73a5e6a1cf7b73",
+          "relation_only_runtime.c": "cf35aecdb7fc012c627678ace000befd8a6e6bd59d5e3fc177a9c0fb9aeb50ff",
+          "relation_only_runtime.h": "9cfe1f94ea8881ee5209a9e10f18dfc651279b8c1c2d5fe7dbde1d46a46de8a4",
+          "relation_only_target.py": "dea120375dd84815ea66acf52d3fd98b5b19a764acc6ef8c162be7873c97e71b",
+          "run_relation_only_matched_permutation.py": "1d828517e50f8e5d887079053aff5b29250508d91ed64d8dc8b54550cd745d0d"
+        },
+        "name": "source_file_hashes",
+        "passed": true
+      },
+      "source_receiver_cpu_identity": {
+        "detail": {
+          "family": 16,
+          "model": 10,
+          "operational_pinning": true,
+          "processor_count": 6,
+          "processors": [
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 0,
+              "vendor_id": "AuthenticAMD"
+            },
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 1,
+              "vendor_id": "AuthenticAMD"
+            },
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 2,
+              "vendor_id": "AuthenticAMD"
+            },
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 3,
+              "vendor_id": "AuthenticAMD"
+            },
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 4,
+              "vendor_id": "AuthenticAMD"
+            },
+            {
+              "cpu_family": 16,
+              "model": 10,
+              "processor": 5,
+              "vendor_id": "AuthenticAMD"
+            }
+          ],
+          "receiver_cpu": 5,
+          "receiver_cpu_present": true,
+          "runtime_abi": "linux_x86_64_perf_event_open",
+          "source": "sealed_family10h_temperature_sensor_authority_target_platform",
+          "source_cpu": 4,
+          "source_cpu_present": true,
+          "target_identity_sha256": "24c0d25494f25223e3eed4e9d02025e6bc6b017462e68beb51e56ac371d44b4b",
+          "vendor": "AuthenticAMD"
+        },
+        "name": "source_receiver_cpu_identity",
+        "passed": true
+      },
+      "source_root_identity": {
+        "detail": {
+          "failures": [],
+          "passed": true,
+          "pmu_preflight_helper_identity": {
+            "actual_helper_binary_format": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=02c0c320802c47fa7a8cf40467315f935860f779, for GNU/Linux 3.2.0, with debug_info, not stripped",
+            "actual_helper_c_sha256": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+            "actual_helper_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+            "expected_helper_c_sha256": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+            "expected_helper_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+            "expected_runtime_abi": "linux_x86_64_perf_event_open",
+            "helper_binary_format_probe": {
+              "command": [
+                "wsl.exe",
+                "-d",
+                "Ubuntu",
+                "--",
+                "file",
+                "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight"
+              ],
+              "returncode": 0,
+              "stderr": "",
+              "stdout": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=02c0c320802c47fa7a8cf40467315f935860f779, for GNU/Linux 3.2.0, with debug_info, not stripped\n"
+            },
+            "helper_binary_format_valid": true,
+            "helper_c_sha256_matches_authority": true,
+            "helper_sha256_matches_authority": true,
+            "path": "relation_only_pmu_preflight",
+            "present": true
+          },
+          "required_file_count": 26
+        },
+        "name": "source_root_identity",
+        "passed": true
+      },
+      "temperature_sensor_authority": {
+        "detail": {
+          "class_path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "device_driver": "k10temp",
+          "device_modalias": "pci:v00001022d00001203sv00000000sd00000000bc06sc00i00",
+          "device_subsystem": "pci",
+          "hwmon_name": "k10temp",
+          "identity_sha256": "a993bb09ee6c38819f75f3be133cee859acc18ec8f62aa4ed8a57ee484fe1137",
+          "identity_stability": true,
+          "input_st_dev": 22,
+          "input_st_ino": 30803,
+          "input_st_mode": 33060,
+          "resolved_device_path": "/sys/devices/pci0000:00/0000:00:18.3",
+          "resolved_driver_path": "/sys/bus/pci/drivers/k10temp",
+          "resolved_hwmon_path": "/sys/devices/pci0000:00/0000:00:18.3/hwmon/hwmon0",
+          "resolved_input_path": "/sys/devices/pci0000:00/0000:00:18.3/hwmon/hwmon0/temp1_input",
+          "resolved_subsystem_path": "/sys/bus/pci",
+          "sensor_input": "temp1_input",
+          "sensor_label_present": false,
+          "sensor_label_value": null,
+          "sensor_semantic_profile": "LEGACY_FAMILY10H_K10TEMP_TEMP1_V1",
+          "sensor_semantic_role": "Tctl"
+        },
+        "name": "temperature_sensor_authority",
+        "passed": true
+      },
+      "transaction_identity": {
+        "detail": "family10h_relation_only_matched_permutation_v1_0",
+        "name": "transaction_identity",
+        "passed": true
+      }
+    },
+    "failures": [
+      "live_authority",
+      "source_authority_commit_binding",
+      "freeze_commit_binding",
+      "manifest_file_hash",
+      "injected_preflight_backend_absent"
+    ],
+    "live_invocation_count": 0,
+    "output_root": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_relation_only_matched_permutation_v1\\_relation_only_owned_outputs\\missing_authority_attempt",
+    "passed": true,
+    "physical_observation": null,
+    "pmu_acquisition_count": 0,
+    "pmu_open_count": 3,
+    "preflight_backend": "fixture",
+    "reason": "live authority missing",
+    "schema": "FAMILY10H_RELATION_ONLY_TARGET_PREFLIGHT_REFUSAL_V2",
+    "sensor_inventory_count": 0,
+    "small_wall_crossed": false,
+    "status": "TARGET_PREFLIGHT_REFUSED",
+    "target_contact_count": 0
+  },
+  "transaction_run_id": "family10h_relation_only_matched_permutation_v1_0"
+}

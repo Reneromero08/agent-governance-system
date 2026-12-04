@@ -1,0 +1,2452 @@
+{
+  "aggregate": {
+    "all_finite_roots_exact": true,
+    "all_success_restorations_verified": true,
+    "all_torus_roots_exact": true,
+    "cases": 32,
+    "claim_ceiling": "E1 exact toy evidence for a piecewise-smooth pi-native lift whose outputs are accepted only after one final field-lattice collapse. No C5, official-RP, or physical claim.",
+    "finite_median_exhaustive_to_first_success_ratio": 4.493179291080194,
+    "finite_newton_case_recall": 0.43478260869565216,
+    "finite_newton_success_cases": 10,
+    "off_lattice_continuous_roots": 0,
+    "result_class": "TORUS_ZERO_CLOSURE_TOY_NOT_ESTABLISHED",
+    "soluble_cases": 23,
+    "torus_case_recall": 0.0,
+    "torus_median_exhaustive_to_first_success_ratio": null,
+    "torus_success_cases": 0
+  },
+  "artifact_digest": "b08f3e9a4ba6e8f191f33c75966fb14d165a9955a4be43687d4ed744ba2e8cb3",
+  "cases": [
+    {
+      "case_id": "p17_rf6_rp0_q0",
+      "continuous_start_digest": "a95f43dc7e161f3497f51f9498047f7529f8dd452f9022f806d745b089f25929",
+      "finite_newton": {
+        "accepted_starts": 2,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            16,
+            9
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 1.024822695035461,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 282,
+        "first_success_start_index": 32,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "FIXED_POINT_ACCEPTED": 2,
+          "SINGULAR_JACOBIAN": 62
+        },
+        "total_evaluations": 615
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "root_count": 1,
+        "roots": [
+          [
+            16,
+            9
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "prime": 17,
+        "quotient": [
+          [
+            13,
+            14
+          ]
+        ]
+      },
+      "result_class": "FINITE_NEWTON_EXPOSED_FIXED_POINT_TORUS_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 7.056145921983417,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            16,
+            9
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 396
+      }
+    },
+    {
+      "case_id": "p17_rf6_rp0_q1",
+      "continuous_start_digest": "f13d381d0bd62fa7abbdceac43afb69aef0d31c5f75e43b699155d82ae43c66c",
+      "finite_newton": {
+        "accepted_starts": 3,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            6,
+            12
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 57.8,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 5,
+        "first_success_start_index": 1,
+        "missed_roots": [
+          [
+            0,
+            13
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            13,
+            3
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 24,
+          "FIXED_POINT_ACCEPTED": 3,
+          "SINGULAR_JACOBIAN": 37
+        },
+        "total_evaluations": 449
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "root_count": 4,
+        "roots": [
+          [
+            0,
+            13
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            13,
+            3
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "prime": 17,
+        "quotient": [
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "result_class": "FINITE_NEWTON_EXPOSED_FIXED_POINT_TORUS_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 6.437239388477296,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            0,
+            13
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            13,
+            3
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 393
+      }
+    },
+    {
+      "case_id": "p17_rf6_rp1_q0",
+      "continuous_start_digest": "9db052608e9bedae13da1a79d0f541afe5657ec0cae54328fdb2b6325a15132a",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 23,
+          "SINGULAR_JACOBIAN": 41
+        },
+        "total_evaluations": 696
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "root_count": 0,
+        "roots": []
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "prime": 17,
+        "quotient": [
+          [
+            6,
+            16
+          ]
+        ]
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 6.645217738478676,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p17_rf6_rp1_q1",
+      "continuous_start_digest": "e425393724ba2feddd452183e00167735a68a9f833a10e7299d4fa2cf04e4d71",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [
+          [
+            6,
+            14
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 8,
+          "SINGULAR_JACOBIAN": 56
+        },
+        "total_evaluations": 396
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "root_count": 1,
+        "roots": [
+          [
+            6,
+            14
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "prime": 17,
+        "quotient": [
+          [
+            9,
+            6
+          ]
+        ]
+      },
+      "result_class": "EXACT_FIXED_POINT_EXISTS_BOTH_LOCAL_ROUTES_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 6.26120379012457,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            6,
+            14
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p17_rf6_rp2_q0",
+      "continuous_start_digest": "8c034ab6cd6df6524afd117cf0234c0d2778251b0efc8671ee005bf7453859cb",
+      "finite_newton": {
+        "accepted_starts": 2,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            10,
+            1
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 2.3495934959349594,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 123,
+        "first_success_start_index": 7,
+        "missed_roots": [
+          [
+            12,
+            6
+          ],
+          [
+            16,
+            5
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 48,
+          "FIXED_POINT_ACCEPTED": 2,
+          "ITERATION_LIMIT": 6,
+          "SINGULAR_JACOBIAN": 8
+        },
+        "total_evaluations": 904
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "root_count": 3,
+        "roots": [
+          [
+            10,
+            1
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            16,
+            5
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "prime": 17,
+        "quotient": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "result_class": "FINITE_NEWTON_EXPOSED_FIXED_POINT_TORUS_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 6.809617766861663,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            10,
+            1
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            16,
+            5
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p17_rf6_rp2_q1",
+      "continuous_start_digest": "4d5a0b97dd82a6253e1cda29dc64b680d52c62501f0bc240bf845af442f1fa45",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [
+          [
+            8,
+            5
+          ],
+          [
+            11,
+            16
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 48,
+          "SINGULAR_JACOBIAN": 16
+        },
+        "total_evaluations": 690
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "root_count": 2,
+        "roots": [
+          [
+            8,
+            5
+          ],
+          [
+            11,
+            16
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "prime": 17,
+        "quotient": [
+          [
+            10,
+            6
+          ]
+        ]
+      },
+      "result_class": "EXACT_FIXED_POINT_EXISTS_BOTH_LOCAL_ROUTES_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 6.936057631365399,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            8,
+            5
+          ],
+          [
+            11,
+            16
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p17_rf6_rp3_q0",
+      "continuous_start_digest": "dccbdd88a16d1779e336f4d68a997c4ca2083a79b00cdfae4ac9bf5ac614e70d",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 10,
+          "SINGULAR_JACOBIAN": 54
+        },
+        "total_evaluations": 721
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "root_count": 0,
+        "roots": []
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "prime": 17,
+        "quotient": [
+          [
+            9,
+            16
+          ]
+        ]
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 6.588744416034856,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p17_rf6_rp3_q1",
+      "continuous_start_digest": "4c6d9dc6c177109af6f52e587d92b041a45cffab3f239c33f29aab2c44b4bdf3",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 13,
+          "SINGULAR_JACOBIAN": 51
+        },
+        "total_evaluations": 793
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "root_count": 0,
+        "roots": []
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "prime": 17,
+        "quotient": [
+          [
+            16,
+            15
+          ]
+        ]
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 6.561013048924777,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p29_rf6_rp0_q0",
+      "continuous_start_digest": "b095b73eb3c7c17d005e1dacd6c9472299ed513f0255495cfcdfbacad00a13ea",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 22,
+          "ITERATION_LIMIT": 1,
+          "SINGULAR_JACOBIAN": 41
+        },
+        "total_evaluations": 870
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "root_count": 0,
+        "roots": []
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "prime": 29,
+        "quotient": [
+          [
+            25,
+            6
+          ]
+        ]
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 11.430028957085078,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p29_rf6_rp0_q1",
+      "continuous_start_digest": "568ce7e5df3db9327c435bbee97c60c2451b6958c24c3040ec2aecc18d072a67",
+      "finite_newton": {
+        "accepted_starts": 5,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            0,
+            18
+          ],
+          [
+            6,
+            11
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 2.8900343642611683,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 291,
+        "first_success_start_index": 12,
+        "missed_roots": [
+          [
+            6,
+            12
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 6,
+          "FIXED_POINT_ACCEPTED": 5,
+          "ITERATION_LIMIT": 25,
+          "SINGULAR_JACOBIAN": 28
+        },
+        "total_evaluations": 1293
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "root_count": 3,
+        "roots": [
+          [
+            0,
+            18
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "prime": 29,
+        "quotient": [
+          [
+            8,
+            18
+          ]
+        ]
+      },
+      "result_class": "FINITE_NEWTON_EXPOSED_FIXED_POINT_TORUS_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 11.180393342130515,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            0,
+            18
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p29_rf6_rp1_q0",
+      "continuous_start_digest": "57c29d4684b25148ebe0023ff9b6d38cde42355aee066711a020822ecd004d4b",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [
+          [
+            14,
+            23
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 8,
+          "SINGULAR_JACOBIAN": 56
+        },
+        "total_evaluations": 613
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "root_count": 1,
+        "roots": [
+          [
+            14,
+            23
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "prime": 29,
+        "quotient": [
+          [
+            14,
+            3
+          ]
+        ]
+      },
+      "result_class": "EXACT_FIXED_POINT_EXISTS_BOTH_LOCAL_ROUTES_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 12.777624517986604,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            14,
+            23
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p29_rf6_rp1_q1",
+      "continuous_start_digest": "df15216560c8bc5c51c582d8ffdfbef8cfbeaa98780e0216f72979b451d8f78f",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 38,
+          "ITERATION_LIMIT": 14,
+          "SINGULAR_JACOBIAN": 12
+        },
+        "total_evaluations": 1318
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "root_count": 0,
+        "roots": []
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "prime": 29,
+        "quotient": [
+          [
+            19,
+            22
+          ]
+        ]
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 11.583086421395459,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p29_rf6_rp2_q0",
+      "continuous_start_digest": "a79c2ce47ce182ceb997da45a4b078e5b93617d44084f5210b0cf915df574d7c",
+      "finite_newton": {
+        "accepted_starts": 6,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            0,
+            16
+          ],
+          [
+            18,
+            26
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 5.496732026143791,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 153,
+        "first_success_start_index": 14,
+        "missed_roots": [
+          [
+            28,
+            27
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "FIXED_POINT_ACCEPTED": 6,
+          "ITERATION_LIMIT": 1,
+          "SINGULAR_JACOBIAN": 57
+        },
+        "total_evaluations": 729
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "root_count": 3,
+        "roots": [
+          [
+            0,
+            16
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            28,
+            27
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "prime": 29,
+        "quotient": [
+          [
+            19,
+            1
+          ]
+        ]
+      },
+      "result_class": "FINITE_NEWTON_EXPOSED_FIXED_POINT_TORUS_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 10.979067442775499,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            0,
+            16
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            28,
+            27
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p29_rf6_rp2_q1",
+      "continuous_start_digest": "f35f22684a39215616b7a0918d4ab7de60585b61254c8c2447902fac37f9a5ad",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [
+          [
+            18,
+            0
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 42,
+          "ITERATION_LIMIT": 6,
+          "SINGULAR_JACOBIAN": 16
+        },
+        "total_evaluations": 981
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "root_count": 1,
+        "roots": [
+          [
+            18,
+            0
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "prime": 29,
+        "quotient": [
+          [
+            14,
+            1
+          ]
+        ]
+      },
+      "result_class": "EXACT_FIXED_POINT_EXISTS_BOTH_LOCAL_ROUTES_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 11.411980506815324,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            18,
+            0
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p29_rf6_rp3_q0",
+      "continuous_start_digest": "39110e0d0870abe2048c983c70fd8f76c1622a87f8f4ef622bd100d750225ced",
+      "finite_newton": {
+        "accepted_starts": 3,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            20,
+            27
+          ],
+          [
+            28,
+            16
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 3.4896265560165975,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 241,
+        "first_success_start_index": 15,
+        "missed_roots": [
+          [
+            28,
+            9
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "FIXED_POINT_ACCEPTED": 3,
+          "ITERATION_LIMIT": 8,
+          "SINGULAR_JACOBIAN": 53
+        },
+        "total_evaluations": 1144
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "root_count": 3,
+        "roots": [
+          [
+            20,
+            27
+          ],
+          [
+            28,
+            9
+          ],
+          [
+            28,
+            16
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "prime": 29,
+        "quotient": [
+          [
+            8,
+            20
+          ]
+        ]
+      },
+      "result_class": "FINITE_NEWTON_EXPOSED_FIXED_POINT_TORUS_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 11.948655633908135,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            20,
+            27
+          ],
+          [
+            28,
+            9
+          ],
+          [
+            28,
+            16
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p29_rf6_rp3_q1",
+      "continuous_start_digest": "3c433baa4370c1a4e73bef2c739af34efb770e760d5d684b5c4a7a47489d2ec5",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 16,
+          "ITERATION_LIMIT": 14,
+          "SINGULAR_JACOBIAN": 34
+        },
+        "total_evaluations": 1240
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "root_count": 0,
+        "roots": []
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "prime": 29,
+        "quotient": [
+          [
+            23,
+            12
+          ]
+        ]
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 10.537500001044375,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p41_rf6_rp0_q0",
+      "continuous_start_digest": "65e95df6abc1a52e626eee04b9099f565bde09c1d9537208d9465fa4535eb13d",
+      "finite_newton": {
+        "accepted_starts": 3,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            9,
+            29
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 14.126050420168067,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 119,
+        "first_success_start_index": 6,
+        "missed_roots": [
+          [
+            36,
+            3
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "FIXED_POINT_ACCEPTED": 3,
+          "ITERATION_LIMIT": 8,
+          "SINGULAR_JACOBIAN": 53
+        },
+        "total_evaluations": 947
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "root_count": 2,
+        "roots": [
+          [
+            9,
+            29
+          ],
+          [
+            36,
+            3
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "prime": 41,
+        "quotient": [
+          [
+            12,
+            40
+          ]
+        ]
+      },
+      "result_class": "FINITE_NEWTON_EXPOSED_FIXED_POINT_TORUS_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 16.500556128026656,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            9,
+            29
+          ],
+          [
+            36,
+            3
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p41_rf6_rp0_q1",
+      "continuous_start_digest": "58de547d7a0caabc147cd42c134be412793d6d4fa67f852d3e853c13c832eaab",
+      "finite_newton": {
+        "accepted_starts": 4,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            13,
+            7
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 40.023809523809526,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 42,
+        "first_success_start_index": 2,
+        "missed_roots": [
+          [
+            20,
+            37
+          ],
+          [
+            39,
+            5
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 17,
+          "FIXED_POINT_ACCEPTED": 4,
+          "ITERATION_LIMIT": 7,
+          "SINGULAR_JACOBIAN": 36
+        },
+        "total_evaluations": 970
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "root_count": 3,
+        "roots": [
+          [
+            13,
+            7
+          ],
+          [
+            20,
+            37
+          ],
+          [
+            39,
+            5
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "prime": 41,
+        "quotient": [
+          [
+            19,
+            28
+          ]
+        ]
+      },
+      "result_class": "FINITE_NEWTON_EXPOSED_FIXED_POINT_TORUS_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 14.692069893151569,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            13,
+            7
+          ],
+          [
+            20,
+            37
+          ],
+          [
+            39,
+            5
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p41_rf6_rp1_q0",
+      "continuous_start_digest": "81bd0543e08ae6e4a136ac9da003a875e968b8b9f84eaa92b5dc04c4f7bcf194",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 9,
+          "ITERATION_LIMIT": 12,
+          "SINGULAR_JACOBIAN": 43
+        },
+        "total_evaluations": 1219
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "root_count": 0,
+        "roots": []
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "prime": 41,
+        "quotient": [
+          [
+            40,
+            38
+          ]
+        ]
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 15.935702254698171,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p41_rf6_rp1_q1",
+      "continuous_start_digest": "ec618cac5a35567bf4ac2abda064370fcb83eacca1d901f4ed58639cca0842f2",
+      "finite_newton": {
+        "accepted_starts": 2,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            0,
+            15
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 13.666666666666666,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 123,
+        "first_success_start_index": 5,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 1,
+          "FIXED_POINT_ACCEPTED": 2,
+          "ITERATION_LIMIT": 38,
+          "SINGULAR_JACOBIAN": 23
+        },
+        "total_evaluations": 1544
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "root_count": 1,
+        "roots": [
+          [
+            0,
+            15
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "prime": 41,
+        "quotient": [
+          [
+            28,
+            27
+          ]
+        ]
+      },
+      "result_class": "FINITE_NEWTON_EXPOSED_FIXED_POINT_TORUS_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 14.451510750867676,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            0,
+            15
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p41_rf6_rp2_q0",
+      "continuous_start_digest": "6b68d39ceb54b431021a7d7d3a5b0fa79ec8980e2375147fec5aa81e459bc499",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 5,
+          "ITERATION_LIMIT": 32,
+          "SINGULAR_JACOBIAN": 27
+        },
+        "total_evaluations": 1509
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "root_count": 0,
+        "roots": []
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "prime": 41,
+        "quotient": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 15.163644667142144,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p41_rf6_rp2_q1",
+      "continuous_start_digest": "31d217df89f2d31d2a90ac31208d45c277db53fb7b1cf8a66fdeea54d0ce2790",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [
+          [
+            28,
+            31
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 16,
+          "ITERATION_LIMIT": 13,
+          "SINGULAR_JACOBIAN": 35
+        },
+        "total_evaluations": 1147
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "root_count": 1,
+        "roots": [
+          [
+            28,
+            31
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "prime": 41,
+        "quotient": [
+          [
+            36,
+            20
+          ]
+        ]
+      },
+      "result_class": "EXACT_FIXED_POINT_EXISTS_BOTH_LOCAL_ROUTES_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 16.503504264522014,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            28,
+            31
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p41_rf6_rp3_q0",
+      "continuous_start_digest": "8c8681174126cb094cd5fb27d848f8f0cf4f2228f837c64a4c18c71bb1e3956f",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [
+          [
+            37,
+            26
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 1,
+          "ITERATION_LIMIT": 34,
+          "SINGULAR_JACOBIAN": 29
+        },
+        "total_evaluations": 1645
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "root_count": 1,
+        "roots": [
+          [
+            37,
+            26
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "prime": 41,
+        "quotient": [
+          [
+            10,
+            24
+          ]
+        ]
+      },
+      "result_class": "EXACT_FIXED_POINT_EXISTS_BOTH_LOCAL_ROUTES_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 14.21971715169966,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            37,
+            26
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p41_rf6_rp3_q1",
+      "continuous_start_digest": "2ade17832b04263f30ea81f72626e76af45bc2fea599a6c5ecf51d9248b1b546",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 15,
+          "ITERATION_LIMIT": 18,
+          "SINGULAR_JACOBIAN": 31
+        },
+        "total_evaluations": 1224
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "root_count": 0,
+        "roots": []
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "prime": 41,
+        "quotient": [
+          [
+            22,
+            10
+          ]
+        ]
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 15.216284625704581,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p53_rf6_rp0_q0",
+      "continuous_start_digest": "2a8feece599a23dd6961dbdff4b4b8fb8f7345acd1b61aacb70ba077d7525c3f",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [
+          [
+            23,
+            45
+          ],
+          [
+            51,
+            28
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 1,
+          "ITERATION_LIMIT": 18,
+          "SINGULAR_JACOBIAN": 45
+        },
+        "total_evaluations": 1364
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "root_count": 2,
+        "roots": [
+          [
+            23,
+            45
+          ],
+          [
+            51,
+            28
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "prime": 53,
+        "quotient": [
+          [
+            41,
+            28
+          ]
+        ]
+      },
+      "result_class": "EXACT_FIXED_POINT_EXISTS_BOTH_LOCAL_ROUTES_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 21.79835436427814,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            23,
+            45
+          ],
+          [
+            51,
+            28
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p53_rf6_rp0_q1",
+      "continuous_start_digest": "6eb25cef4762699e8dd1dd0c9318a2ca00c3916a985e2d695dd25b6835229ea8",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [
+          [
+            31,
+            24
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "ITERATION_LIMIT": 41,
+          "SINGULAR_JACOBIAN": 23
+        },
+        "total_evaluations": 1684
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "root_count": 1,
+        "roots": [
+          [
+            31,
+            24
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "prime": 53,
+        "quotient": [
+          [
+            15,
+            12
+          ]
+        ]
+      },
+      "result_class": "EXACT_FIXED_POINT_EXISTS_BOTH_LOCAL_ROUTES_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 18.787605120687985,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            31,
+            24
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p53_rf6_rp1_q0",
+      "continuous_start_digest": "325a373bf21fcd11140e9fca9947761e14f194cc25efb281bf609e14edc356cb",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [
+          [
+            47,
+            44
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 3,
+          "ITERATION_LIMIT": 13,
+          "SINGULAR_JACOBIAN": 48
+        },
+        "total_evaluations": 1096
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "root_count": 1,
+        "roots": [
+          [
+            47,
+            44
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "prime": 53,
+        "quotient": [
+          [
+            11,
+            29
+          ]
+        ]
+      },
+      "result_class": "EXACT_FIXED_POINT_EXISTS_BOTH_LOCAL_ROUTES_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 20.21912906482348,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            47,
+            44
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p53_rf6_rp1_q1",
+      "continuous_start_digest": "f84fc427f3d90ec383a89d91c6030a694e31852b1e47fa82fc9b710d95069a0c",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [
+          [
+            11,
+            6
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 11,
+          "ITERATION_LIMIT": 42,
+          "SINGULAR_JACOBIAN": 11
+        },
+        "total_evaluations": 1690
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "root_count": 1,
+        "roots": [
+          [
+            11,
+            6
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "prime": 53,
+        "quotient": [
+          [
+            9,
+            10
+          ]
+        ]
+      },
+      "result_class": "EXACT_FIXED_POINT_EXISTS_BOTH_LOCAL_ROUTES_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 22.262656998339363,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            11,
+            6
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p53_rf6_rp2_q0",
+      "continuous_start_digest": "5611cc7130695f584b56c9ed9401c84bd50ab2ede1f0858ebe1b40430ab8bdf2",
+      "finite_newton": {
+        "accepted_starts": 1,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            47,
+            45
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 2.565296803652968,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 1095,
+        "first_success_start_index": 43,
+        "missed_roots": [
+          [
+            38,
+            43
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 16,
+          "FIXED_POINT_ACCEPTED": 1,
+          "ITERATION_LIMIT": 13,
+          "SINGULAR_JACOBIAN": 34
+        },
+        "total_evaluations": 1579
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "root_count": 2,
+        "roots": [
+          [
+            38,
+            43
+          ],
+          [
+            47,
+            45
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "prime": 53,
+        "quotient": [
+          [
+            41,
+            16
+          ]
+        ]
+      },
+      "result_class": "FINITE_NEWTON_EXPOSED_FIXED_POINT_TORUS_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 21.093443020340345,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            38,
+            43
+          ],
+          [
+            47,
+            45
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p53_rf6_rp2_q1",
+      "continuous_start_digest": "a49883e5dc543b794368c32ed5a0c7dbd21bc77ced486bc0b44048d49e9d82ee",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [
+          [
+            13,
+            25
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 5,
+          "ITERATION_LIMIT": 40,
+          "SINGULAR_JACOBIAN": 19
+        },
+        "total_evaluations": 1715
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "root_count": 1,
+        "roots": [
+          [
+            13,
+            25
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "prime": 53,
+        "quotient": [
+          [
+            32,
+            29
+          ]
+        ]
+      },
+      "result_class": "EXACT_FIXED_POINT_EXISTS_BOTH_LOCAL_ROUTES_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 19.880620320952723,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            13,
+            25
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p53_rf6_rp3_q0",
+      "continuous_start_digest": "f48133d5e97a80029127459af29b6d9efb667e3f62339e36e834540b4e510a39",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [
+          [
+            17,
+            28
+          ],
+          [
+            20,
+            44
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 8,
+          "ITERATION_LIMIT": 34,
+          "SINGULAR_JACOBIAN": 22
+        },
+        "total_evaluations": 1547
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "root_count": 2,
+        "roots": [
+          [
+            17,
+            28
+          ],
+          [
+            20,
+            44
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "prime": 53,
+        "quotient": [
+          [
+            49,
+            45
+          ]
+        ]
+      },
+      "result_class": "EXACT_FIXED_POINT_EXISTS_BOTH_LOCAL_ROUTES_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 22.884682298787816,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            17,
+            28
+          ],
+          [
+            20,
+            44
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    },
+    {
+      "case_id": "p53_rf6_rp3_q1",
+      "continuous_start_digest": "e4d3ff1f048962e228ee99eac95664848c785d3eeda53c7726e08272d4972675",
+      "finite_newton": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "missed_roots": [
+          [
+            14,
+            8
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 4,
+          "ITERATION_LIMIT": 36,
+          "SINGULAR_JACOBIAN": 24
+        },
+        "total_evaluations": 1568
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "root_count": 1,
+        "roots": [
+          [
+            14,
+            8
+          ]
+        ]
+      },
+      "parameters": {
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "prime": 53,
+        "quotient": [
+          [
+            15,
+            35
+          ]
+        ]
+      },
+      "result_class": "EXACT_FIXED_POINT_EXISTS_BOTH_LOCAL_ROUTES_MISSED",
+      "torus": {
+        "accepted_starts": 0,
+        "all_accepted_restorations_verified": true,
+        "continuous_off_lattice_roots": 0,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "median_final_residual_norm": 21.189321895782893,
+        "minimum_off_lattice_residual": null,
+        "missed_roots": [
+          [
+            14,
+            8
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "TORUS_NO_DESCENT": 64
+        },
+        "total_evaluations": 384
+      }
+    }
+  ],
+  "forbidden_inferences": [
+    "official Zero-test solved",
+    "continuous root equals field witness without exact collapse verification",
+    "analog hardware advantage established",
+    "infinite compute established",
+    "Small Wall crossed"
+  ],
+  "frozen_design": {
+    "damping_schedule": [
+      1.0,
+      0.5,
+      0.25,
+      0.125,
+      0.0625
+    ],
+    "finite_iteration_limit": 32,
+    "partial_rounds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "primes": [
+      17,
+      29,
+      41,
+      53
+    ],
+    "quotient_cases": 2,
+    "start_count": 64,
+    "torus_iteration_limit": 64
+  },
+  "public_seed": "exp51-torus-zero-closure-prospective-v4-20260718",
+  "repository": {
+    "branch": "codex/external-frontiers-infinite-compute",
+    "commit": "ab04503c9f8e7585b893a0db9326ba4ad4a39030",
+    "working_tree_clean_before_artifact": false
+  },
+  "run_id": "exp51_torus_zero_closure_v1",
+  "schema_version": "exp51.torus_zero_closure.v1",
+  "specification_digest": "d0c77aea734d90ae5583e82a27162a0b55cb0a6a2e414133db2bd06021abf648"
+}

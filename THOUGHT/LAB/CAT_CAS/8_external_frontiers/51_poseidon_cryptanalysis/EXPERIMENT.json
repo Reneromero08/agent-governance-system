@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "EXP51_ZERO_CLOSURE",
+  "title": "Poseidon Zero-Test Public Fixed-Point Closure",
+  "status": "ACTIVE_E2_TARGET_BOUND_C5_OPEN",
+  "task_class": "flagship_compute",
+  "mission_id": "CAT_CAS_UNBOUNDED_COMPUTE_V1",
+  "mission_rung": "C5_FIXED_POINT_ADVANTAGE",
+  "hypothesis": "The exact Zero-test verifier can be compiled into a compact public self-consistency map whose only fixed points are accepted coefficient vectors; a genuine fixed-point substrate may expose one of those points without paying the forward inverse-density traversal cost.",
+  "classical_explosion": {
+    "object": "16 base-field polynomial coefficients under two-component F_{p^2} exact closure",
+    "size_model": "p^16 coefficient states; accepted density approximately 7/p^2 at the official degree-seven boundary",
+    "matched_baseline": "Exact verifier-plus-base-p successor traversal with every verification counted"
+  },
+  "holo_process_object": {
+    "type": "PoseidonZeroClosure",
+    "operator_mode": "hybrid",
+    "geometry_basis": "Poseidon arithmetic-circuit state, polynomial coefficient fiber, and exact F_{p^2} residual channels",
+    "coordinates": "Base-field circuit wires with optional U(1) carrier coordinates; no coefficient-candidate list is native",
+    "relation_graph": "Round constants, cubic S-box constraints, Cauchy-MDS mixing, feedforward, polynomial evaluation, verifier-successor fixed-point law",
+    "carrier": "Exact software reference now; future phase/audio or physical self-consistency carrier required for C5"
+  },
+  "native_operator": "T(P_hat)=P_hat when the exact Zero-test verifier accepts, otherwise T(P_hat)=the next base-p coefficient vector. The future native substrate must satisfy the complete map as one self-consistent object rather than executing the successor path.",
+  "invariant_or_fixed_point": "A 16-element coefficient vector fixed by T, equivalent by construction to P(hash(P_hat)[0])=0 in F_{p^2} and acceptance by the frozen official verifier.",
+  "collapse_boundary": "Render one coefficient vector and invoke the exact frozen Zero-test verifier once as the final external Wall.",
+  "classical_output": "A 16-element KoalaBear base-field coefficient vector plus reproducibility report and code.",
+  "external_verifier": "khovratovich/poseidon-tools@60075da7c0521d9493749a035b1f30d4eda37138:bounties/zerotest_verifier.py",
+  "restoration_law": "Temporary round-state, path-history, and borrowed scratch storage return to their exact pre-run bytes or declared canonical equivalence class after invariant extraction; the witness and immutable evidence are the only surviving outputs.",
+  "no_smuggle_killer_control": "The map and verifier are generated from public sources only; no accepted vector, answer-derived phase, secret basin, cached successor distance, relaxed verifier, or post-run threshold may enter the native route. Candidate evaluations, materializations, and manual interventions must be counted.",
+  "scaling_hypothesis": {
+    "classical_cost": "Theta(p^2/d) expected verifier evaluations for random or lexicographic forward generation, before implementation constants",
+    "compile_cost": "Polynomial in circuit size, field bit length, width, and round count",
+    "native_cost": "Target: cost governed by compact circuit/self-consistency depth rather than accepted-witness inverse density",
+    "readout_cost": "One coefficient-vector projection and one exact official verification",
+    "restore_cost": "Linear in the explicitly borrowed path-history or carrier region",
+    "gamma_target": "Gamma grows with p or the exact residual-bit ladder and does not flatten to the forward inverse-density cost"
+  },
+  "result_classes": [
+    "TOY_FIXED_POINT_CLOSURE_PARTIAL",
+    "ROUND_CONTINUATION_TOY_NOT_ESTABLISHED",
+    "TORUS_ZERO_CLOSURE_TOY_NOT_ESTABLISHED",
+    "PUBLIC_ZERO_TEST_FIXED_POINT_TARGET_ESTABLISHED__C5_NOT_ESTABLISHED",
+    "PRODUCTION_RP9_EXACT_ENGINE_OPERATIONAL__FORWARD_RANDOM_ROUTE_INFEASIBLE",
+    "C5_FIXED_POINT_ADVANTAGE_ESTABLISHED",
+    "OFFICIAL_ZERO_TEST_WITNESS_ACCEPTED",
+    "MECHANISM_NOT_ESTABLISHED"
+  ],
+  "claim_ceiling": "Current artifacts are exploratory dirty-worktree E1/E2 evidence. They establish an exact engine, exact public fixed-point target, and failed local routes; they do not establish C5 advantage, an RP9 witness, a cryptanalytic break, or bounty acceptance. Claim-bearing runs require clean exact-head replay.",
+  "code_entrypoints": [
+    "src/poseidon_reference.py",
+    "src/zero_closure.py",
+    "src/zero_test_verifier.py",
+    "src/torus_zero_closure.py",
+    "src/zero_closure_experiment.py",
+    "src/round_continuation_experiment.py",
+    "src/torus_lift_experiment.py",
+    "src/public_fixed_point_map_experiment.py",
+    "src/production_rp9_smoke.py"
+  ],
+  "evidence_paths": [
+    "source_manifest.json",
+    "SOURCE_MANIFEST.md",
+    "artifacts/exp51_zero_closure_toy_ladder_v1.json",
+    "artifacts/exp51_round_prefix_continuation_v1.json",
+    "artifacts/exp51_torus_zero_closure_v1.json",
+    "artifacts/exp51_public_zero_test_fixed_point_map_v1.json",
+    "artifacts/exp51_production_rp9_smoke_v1.json"
+  ],
+  "reusable_components": [
+    "Independent exact Poseidon1 engine",
+    "Independent exact Zero-test verifier",
+    "Public verifier-successor fixed-point map",
+    "Reversible path-history workspace",
+    "Finite-field automatic Jacobian",
+    "Final-boundary exact witness discipline"
+  ],
+  "forbidden_claims": [
+    "Full Poseidon broken",
+    "Production systems compromised",
+    "RP9 solved before exact witness acceptance",
+    "Continuous torus root accepted without exact field verification",
+    "Compact map description treated as compute speedup",
+    "Infinite compute established from software simulation",
+    "Small Wall or Big Wall crossed"
+  ]
+}

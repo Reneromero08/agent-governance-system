@@ -1,0 +1,467 @@
+{
+  "files": {
+    "RELATION_ONLY_CONTRACT.md": {
+      "sha256": "348b576cbc2bf38c1bc7c338609174c3aa02e95993098b535de10492bac0eb33",
+      "size": 5035
+    },
+    "relation_only_adjudication.py": {
+      "sha256": "c5c268adb4a4ed7666ebabc524be4de6ca34a86a977e86898eaa69dfc9012dd1",
+      "size": 10646
+    },
+    "relation_only_live_controller.py": {
+      "sha256": "d71915a5bcbbd6bd78b35d45bff5b5f6b7ca54850ccfec458b8276d00b26fb8c",
+      "size": 11598
+    },
+    "relation_only_physical_adjudication.py": {
+      "sha256": "76040c7b5291047bd09ee2ce27041b192e638d2138d7362ed7e03caf2be74d61",
+      "size": 77675
+    },
+    "relation_only_pmu_preflight.c": {
+      "sha256": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+      "size": 9370
+    },
+    "relation_only_public.py": {
+      "sha256": "26b3737bb0538ab0a168b937e6887d071a4389c70eb66643dd73a5e6a1cf7b73",
+      "size": 40791
+    },
+    "relation_only_runtime.c": {
+      "sha256": "cf35aecdb7fc012c627678ace000befd8a6e6bd59d5e3fc177a9c0fb9aeb50ff",
+      "size": 49359
+    },
+    "relation_only_runtime.h": {
+      "sha256": "9cfe1f94ea8881ee5209a9e10f18dfc651279b8c1c2d5fe7dbde1d46a46de8a4",
+      "size": 2239
+    },
+    "relation_only_target.py": {
+      "sha256": "dea120375dd84815ea66acf52d3fd98b5b19a764acc6ef8c162be7873c97e71b",
+      "size": 90879
+    },
+    "run_relation_only_matched_permutation.py": {
+      "sha256": "1d828517e50f8e5d887079053aff5b29250508d91ed64d8dc8b54550cd745d0d",
+      "size": 101693
+    }
+  },
+  "pmu_preflight_helper_authority": {
+    "binary_format": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=02c0c320802c47fa7a8cf40467315f935860f779, for GNU/Linux 3.2.0, with debug_info, not stripped",
+    "compile_status": "compiled_target_compatible_linux_binary",
+    "compiled_binary_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+    "compiler_flags": [
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "-g"
+    ],
+    "compiler_identity": {
+      "available": true,
+      "compiler": "gcc",
+      "distro": "Ubuntu",
+      "environment": "wsl",
+      "headers": {
+        "linux_perf_event_h": "present",
+        "sched_h": "present"
+      },
+      "machine": "x86_64",
+      "path": "/usr/bin/gcc",
+      "suitability": "target_compatible_linux_binary_authority",
+      "target_triple": "x86_64-linux-gnu",
+      "uname": "Linux ASSFACE3000 5.15.167.4-microsoft-standard-WSL2 #1 SMP Tue Nov 5 00:21:55 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux",
+      "version": "gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0"
+    },
+    "helper_c_sha256": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+    "path": "relation_only_pmu_preflight",
+    "present": true,
+    "size": 42768
+  },
+  "relation_source_authority_validation": {
+    "checks": {
+      "freeze_commit_exists": true,
+      "source_authority_ancestor_of_freeze": true,
+      "source_authority_commit_exists": true,
+      "source_authority_not_scalar_evidence": true,
+      "source_authority_sha_syntax": true,
+      "source_bundle_matches_authority": true,
+      "source_tree_matches_bound_hashes": true,
+      "worktree_source_matches_authority": true
+    },
+    "current_head": "7f30f1a15f2ebcea27761fd9326934d84653ebbf",
+    "failures": [],
+    "manifest_freeze_commit_under_test": "7f30f1a15f2ebcea27761fd9326934d84653ebbf",
+    "passed": true,
+    "path_map": {
+      "RELATION_ONLY_CONTRACT.md": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/RELATION_ONLY_CONTRACT.md",
+      "relation_only_adjudication.py": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_adjudication.py",
+      "relation_only_live_controller.py": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_live_controller.py",
+      "relation_only_physical_adjudication.py": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_physical_adjudication.py",
+      "relation_only_pmu_preflight.c": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight.c",
+      "relation_only_public.py": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_public.py",
+      "relation_only_runtime.c": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_runtime.c",
+      "relation_only_runtime.h": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_runtime.h",
+      "relation_only_target.py": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_target.py",
+      "run_relation_only_matched_permutation.py": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/run_relation_only_matched_permutation.py"
+    },
+    "relation_source_authority_commit": "7f30f1a15f2ebcea27761fd9326934d84653ebbf",
+    "schema": "FAMILY10H_RELATION_ONLY_SOURCE_AUTHORITY_VALIDATION_V1",
+    "source_bundle_matches_authority": {
+      "RELATION_ONLY_CONTRACT.md": true,
+      "relation_only_adjudication.py": true,
+      "relation_only_live_controller.py": true,
+      "relation_only_physical_adjudication.py": true,
+      "relation_only_pmu_preflight.c": true,
+      "relation_only_public.py": true,
+      "relation_only_runtime.c": true,
+      "relation_only_runtime.h": true,
+      "relation_only_target.py": true,
+      "run_relation_only_matched_permutation.py": true
+    },
+    "tree_hash_matches": {
+      "RELATION_ONLY_CONTRACT.md": true,
+      "relation_only_adjudication.py": true,
+      "relation_only_live_controller.py": true,
+      "relation_only_physical_adjudication.py": true,
+      "relation_only_pmu_preflight.c": true,
+      "relation_only_public.py": true,
+      "relation_only_runtime.c": true,
+      "relation_only_runtime.h": true,
+      "relation_only_target.py": true,
+      "run_relation_only_matched_permutation.py": true
+    },
+    "worktree_source_matches_authority": {
+      "RELATION_ONLY_CONTRACT.md": true,
+      "relation_only_adjudication.py": true,
+      "relation_only_live_controller.py": true,
+      "relation_only_physical_adjudication.py": true,
+      "relation_only_pmu_preflight.c": true,
+      "relation_only_public.py": true,
+      "relation_only_runtime.c": true,
+      "relation_only_runtime.h": true,
+      "relation_only_target.py": true,
+      "run_relation_only_matched_permutation.py": true
+    }
+  },
+  "runtime_binary_authority": {
+    "binary_format": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_runtime: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=fba3d2b2c3db7eec0e1a58e58bc698d2a883992d, for GNU/Linux 3.2.0, with debug_info, not stripped",
+    "compile_status": "compiled_target_compatible_linux_binary",
+    "compiled_binary_sha256": "b0a2472a18a9ece8f26f9065a5f36d826c4ba2c22162770b24193a104ea8c258",
+    "compiler_flags": [
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "-g"
+    ],
+    "compiler_identity": {
+      "available": true,
+      "compiler": "gcc",
+      "distro": "Ubuntu",
+      "environment": "wsl",
+      "headers": {
+        "linux_perf_event_h": "present",
+        "sched_h": "present"
+      },
+      "machine": "x86_64",
+      "path": "/usr/bin/gcc",
+      "suitability": "target_compatible_linux_binary_authority",
+      "target_triple": "x86_64-linux-gnu",
+      "uname": "Linux ASSFACE3000 5.15.167.4-microsoft-standard-WSL2 #1 SMP Tue Nov 5 00:21:55 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux",
+      "version": "gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0"
+    },
+    "path": "relation_only_runtime",
+    "pmu_preflight_helper_authority": {
+      "binary_format": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_only_matched_permutation_v1/relation_only_pmu_preflight: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=02c0c320802c47fa7a8cf40467315f935860f779, for GNU/Linux 3.2.0, with debug_info, not stripped",
+      "compile_status": "compiled_target_compatible_linux_binary",
+      "compiled_binary_sha256": "7377603c5e003f6137b0c80883a47efee3ab34551465f6f936a8d81085290728",
+      "compiler_flags": [
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "-g"
+      ],
+      "compiler_identity": {
+        "available": true,
+        "compiler": "gcc",
+        "distro": "Ubuntu",
+        "environment": "wsl",
+        "headers": {
+          "linux_perf_event_h": "present",
+          "sched_h": "present"
+        },
+        "machine": "x86_64",
+        "path": "/usr/bin/gcc",
+        "suitability": "target_compatible_linux_binary_authority",
+        "target_triple": "x86_64-linux-gnu",
+        "uname": "Linux ASSFACE3000 5.15.167.4-microsoft-standard-WSL2 #1 SMP Tue Nov 5 00:21:55 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux",
+        "version": "gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0"
+      },
+      "helper_c_sha256": "6921c3b200d6bf47fdef1c8c995aee79d8dca49f18655f7588c4709200a7e443",
+      "path": "relation_only_pmu_preflight",
+      "present": true,
+      "size": 42768
+    },
+    "present": true,
+    "runtime_c_sha256": "cf35aecdb7fc012c627678ace000befd8a6e6bd59d5e3fc177a9c0fb9aeb50ff",
+    "runtime_h_sha256": "9cfe1f94ea8881ee5209a9e10f18dfc651279b8c1c2d5fe7dbde1d46a46de8a4",
+    "size": 121072
+  },
+  "runtime_build_receipt_sha256": "ffbfdc863d6281a2ea5362c8a5af6f8725e60c04700cb661f2207590d43fece7",
+  "schema": "FAMILY10H_RELATION_ONLY_SOURCE_HASHES_V3",
+  "science_package_id": "family10h_relation_only_matched_permutation_v1",
+  "sensor_authority_binding": {
+    "approved_sensor_identity": {
+      "class_path": "/sys/class/hwmon/hwmon0/temp1_input",
+      "device_driver": "k10temp",
+      "device_modalias": "pci:v00001022d00001203sv00000000sd00000000bc06sc00i00",
+      "device_subsystem": "pci",
+      "hwmon_name": "k10temp",
+      "identity_sha256": "a993bb09ee6c38819f75f3be133cee859acc18ec8f62aa4ed8a57ee484fe1137",
+      "input_st_dev": 22,
+      "input_st_ino": 30803,
+      "input_st_mode": 33060,
+      "resolved_device_path": "/sys/devices/pci0000:00/0000:00:18.3",
+      "resolved_driver_path": "/sys/bus/pci/drivers/k10temp",
+      "resolved_hwmon_path": "/sys/devices/pci0000:00/0000:00:18.3/hwmon/hwmon0",
+      "resolved_input_path": "/sys/devices/pci0000:00/0000:00:18.3/hwmon/hwmon0/temp1_input",
+      "resolved_subsystem_path": "/sys/bus/pci",
+      "sensor_input": "temp1_input",
+      "sensor_label_present": false,
+      "sensor_label_value": null,
+      "sensor_semantic_profile": "LEGACY_FAMILY10H_K10TEMP_TEMP1_V1",
+      "sensor_semantic_role": "Tctl"
+    },
+    "approved_sensor_identity_sha256": "a993bb09ee6c38819f75f3be133cee859acc18ec8f62aa4ed8a57ee484fe1137",
+    "approved_target_identity": {
+      "family": 16,
+      "model": 10,
+      "processor_count": 6,
+      "processors": [
+        {
+          "cpu_family": 16,
+          "model": 10,
+          "processor": 0,
+          "vendor_id": "AuthenticAMD"
+        },
+        {
+          "cpu_family": 16,
+          "model": 10,
+          "processor": 1,
+          "vendor_id": "AuthenticAMD"
+        },
+        {
+          "cpu_family": 16,
+          "model": 10,
+          "processor": 2,
+          "vendor_id": "AuthenticAMD"
+        },
+        {
+          "cpu_family": 16,
+          "model": 10,
+          "processor": 3,
+          "vendor_id": "AuthenticAMD"
+        },
+        {
+          "cpu_family": 16,
+          "model": 10,
+          "processor": 4,
+          "vendor_id": "AuthenticAMD"
+        },
+        {
+          "cpu_family": 16,
+          "model": 10,
+          "processor": 5,
+          "vendor_id": "AuthenticAMD"
+        }
+      ],
+      "receiver_cpu": 5,
+      "runtime_abi": "linux_x86_64_perf_event_open",
+      "source": "sealed_family10h_temperature_sensor_authority_target_platform",
+      "source_cpu": 4,
+      "vendor": "AuthenticAMD"
+    },
+    "approved_target_identity_sha256": "24c0d25494f25223e3eed4e9d02025e6bc6b017462e68beb51e56ac371d44b4b",
+    "passed": true,
+    "schema": "FAMILY10H_RELATION_ONLY_SENSOR_AUTHORITY_BINDING_V1",
+    "sensor_authority_binding_sha256": "df9c481e8d0333b5420e38fe26088954a9dcd8350f23c628341f98e76d4f88f3",
+    "source_authority_file": "family10h_carrier_tomography_v1\\CARRIER_TOMOGRAPHY_TEMPERATURE_SENSOR_AUTHORITY.json",
+    "source_authority_file_sha256": "f11b996b8843a5636d769c5d0573c0dc771fe01af0c4178e55b444df6e724c57",
+    "temperature_sensor_authority_sha256": "72ab7571611259b1844aacb808ab39b8549369b1e3e1baa23b16b33d2e5a0a0f",
+    "unlabeled_legacy_temp1_input_approved": true
+  },
+  "source_authority_regression_tests": {
+    "passed": true,
+    "results": {
+      "descendant_commit_used_as_source_authority": {
+        "checks": {
+          "freeze_commit_exists": true,
+          "source_authority_ancestor_of_freeze": false,
+          "source_authority_commit_exists": true,
+          "source_authority_not_scalar_evidence": true,
+          "source_authority_sha_syntax": true,
+          "source_bundle_matches_authority": true,
+          "source_tree_matches_bound_hashes": true,
+          "worktree_source_matches_authority": true
+        },
+        "failures": [
+          "relation source authority is not an ancestor of the manifest freeze commit"
+        ],
+        "passed": true,
+        "validation_passed": false
+      },
+      "incorrect_expected_source_hashes": {
+        "checks": {
+          "freeze_commit_exists": true,
+          "source_authority_ancestor_of_freeze": true,
+          "source_authority_commit_exists": true,
+          "source_authority_not_scalar_evidence": true,
+          "source_authority_sha_syntax": true,
+          "source_bundle_matches_authority": true,
+          "source_tree_matches_bound_hashes": false,
+          "worktree_source_matches_authority": true
+        },
+        "failures": [
+          "source authority tree hash mismatch: RELATION_ONLY_CONTRACT.md"
+        ],
+        "passed": true,
+        "validation_passed": false
+      },
+      "nonexistent_syntactically_valid_sha": {
+        "checks": {
+          "freeze_commit_exists": true,
+          "source_authority_ancestor_of_freeze": false,
+          "source_authority_commit_exists": false,
+          "source_authority_not_scalar_evidence": true,
+          "source_authority_sha_syntax": true,
+          "source_bundle_matches_authority": false,
+          "source_tree_matches_bound_hashes": false,
+          "worktree_source_matches_authority": false
+        },
+        "failures": [
+          "relation source authority commit does not resolve"
+        ],
+        "passed": true,
+        "validation_passed": false
+      },
+      "one_character_sha_typo": {
+        "checks": {
+          "freeze_commit_exists": true,
+          "source_authority_ancestor_of_freeze": false,
+          "source_authority_commit_exists": false,
+          "source_authority_not_scalar_evidence": true,
+          "source_authority_sha_syntax": true,
+          "source_bundle_matches_authority": false,
+          "source_tree_matches_bound_hashes": false,
+          "worktree_source_matches_authority": false
+        },
+        "failures": [
+          "relation source authority commit does not resolve"
+        ],
+        "passed": true,
+        "validation_passed": false
+      },
+      "real_but_wrong_source_tree_commit": {
+        "checks": {
+          "freeze_commit_exists": true,
+          "source_authority_ancestor_of_freeze": true,
+          "source_authority_commit_exists": true,
+          "source_authority_not_scalar_evidence": true,
+          "source_authority_sha_syntax": true,
+          "source_bundle_matches_authority": false,
+          "source_tree_matches_bound_hashes": false,
+          "worktree_source_matches_authority": false
+        },
+        "failures": [
+          "source authority tree hash mismatch: relation_only_target.py",
+          "source file changed after source authority commit: relation_only_target.py",
+          "source bundle member mismatch: relation_only_target.py"
+        ],
+        "passed": true,
+        "validation_passed": false
+      },
+      "scalar_evidence_commit_used_as_relation_authority": {
+        "checks": {
+          "freeze_commit_exists": true,
+          "source_authority_ancestor_of_freeze": true,
+          "source_authority_commit_exists": true,
+          "source_authority_not_scalar_evidence": false,
+          "source_authority_sha_syntax": true,
+          "source_bundle_matches_authority": false,
+          "source_tree_matches_bound_hashes": false,
+          "worktree_source_matches_authority": false
+        },
+        "failures": [
+          "relation source authority reuses scalar evidence provenance commit",
+          "source authority tree missing relation_only_public.py",
+          "source authority tree missing relation_only_adjudication.py",
+          "source authority tree missing relation_only_physical_adjudication.py",
+          "source authority tree missing relation_only_runtime.c",
+          "source authority tree missing relation_only_runtime.h",
+          "source authority tree missing relation_only_pmu_preflight.c",
+          "source authority tree missing relation_only_target.py",
+          "source authority tree missing relation_only_live_controller.py",
+          "source authority tree missing run_relation_only_matched_permutation.py",
+          "source authority tree missing RELATION_ONLY_CONTRACT.md"
+        ],
+        "passed": true,
+        "validation_passed": false
+      },
+      "source_bundle_not_matching_source_authority_tree": {
+        "checks": {
+          "freeze_commit_exists": true,
+          "source_authority_ancestor_of_freeze": true,
+          "source_authority_commit_exists": true,
+          "source_authority_not_scalar_evidence": true,
+          "source_authority_sha_syntax": true,
+          "source_bundle_matches_authority": false,
+          "source_tree_matches_bound_hashes": true,
+          "worktree_source_matches_authority": true
+        },
+        "expected_member_mismatch": "source bundle member mismatch: RELATION_ONLY_CONTRACT.md",
+        "failures": [
+          "source bundle member mismatch: RELATION_ONLY_CONTRACT.md"
+        ],
+        "mutated_member": "RELATION_ONLY_CONTRACT.md",
+        "passed": true,
+        "validation_passed": false
+      },
+      "source_file_changed_after_source_authority_commit": {
+        "checks": {
+          "freeze_commit_exists": true,
+          "source_authority_ancestor_of_freeze": true,
+          "source_authority_commit_exists": true,
+          "source_authority_not_scalar_evidence": true,
+          "source_authority_sha_syntax": true,
+          "source_bundle_matches_authority": false,
+          "source_tree_matches_bound_hashes": false,
+          "worktree_source_matches_authority": false
+        },
+        "failures": [
+          "source authority tree hash mismatch: relation_only_target.py",
+          "source file changed after source authority commit: relation_only_target.py",
+          "source bundle member mismatch: relation_only_target.py"
+        ],
+        "passed": true,
+        "validation_passed": false
+      }
+    },
+    "schema": "FAMILY10H_RELATION_ONLY_SOURCE_AUTHORITY_REGRESSION_TESTS_V1"
+  },
+  "source_bundle": {
+    "members": [
+      "RELATION_ONLY_CONTRACT.md",
+      "relation_only_adjudication.py",
+      "relation_only_live_controller.py",
+      "relation_only_physical_adjudication.py",
+      "relation_only_pmu_preflight.c",
+      "relation_only_public.py",
+      "relation_only_runtime.c",
+      "relation_only_runtime.h",
+      "relation_only_target.py",
+      "run_relation_only_matched_permutation.py"
+    ],
+    "path": "RELATION_ONLY_SOURCE_BUNDLE.tar.gz",
+    "sha256": "1bc06e85bab2a5357629377f0fb350e21fbbcc0d4c553b82bb640aaf374f2a4f"
+  }
+}

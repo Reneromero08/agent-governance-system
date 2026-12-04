@@ -1,0 +1,16 @@
+{
+  "accepted": 0,
+  "accepted_examples": [],
+  "candidate_root": "a8328ef2e6e543530ba384861c16c41184c1140d563a959fa4562b83051d91f3",
+  "class_counts": {
+    "delete_dict_key": 12419,
+    "delete_list_item": 4757,
+    "mutate_scalar": 13867,
+    "text_line": 13621
+  },
+  "evidence_class": "ROOT_BINDING_TAMPER_DETECTION_ONLY__NOT_SEMANTIC_VALIDATION",
+  "mutations_rejected": 44664,
+  "mutations_total": 44664,
+  "schema": "p0.build-readiness-mutation-results.v1",
+  "status": "PASS"
+}

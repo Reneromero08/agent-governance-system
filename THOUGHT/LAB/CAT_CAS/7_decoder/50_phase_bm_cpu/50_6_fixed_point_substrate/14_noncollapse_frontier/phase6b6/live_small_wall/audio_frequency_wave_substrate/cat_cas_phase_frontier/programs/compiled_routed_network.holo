@@ -1,0 +1,19 @@
+CATCAS_PHASE_PROGRAM 1
+REGISTERS 8
+# compiled_from_fnv1a64 79c383eba15f2ca9
+# phase-resident program enables and data
+SET 0 1
+SET 1 1
+SET 2 1
+SET 3 1
+SET 4 1
+SET 5 2
+SET 7 1
+PASSES 1
+# slot 0
+PCSWAP 0 3 4 5
+# slot 1
+PCSWAP 1 3 5 6
+# slot 2
+PCSWAP 2 7 4 6
+END

@@ -1,0 +1,3021 @@
+{
+  "aggregate": {
+    "all_accepted_restorations_verified": true,
+    "all_reported_iteration_roots_are_ground_truth": true,
+    "all_reported_newton_roots_are_ground_truth": true,
+    "cases": 32,
+    "cases_with_fixed_points": 24,
+    "claim_ceiling": "E1 exact toy evidence for a restricted root-factor closure mechanism. No asymptotic C5 advantage, official RP witness, prize claim, or physical substrate claim.",
+    "direct_iteration_case_recall": 0.375,
+    "direct_iteration_cases_with_discovery": 9,
+    "direct_iteration_median_exhaustive_to_first_success_ratio": 2.535444947209653,
+    "newton_case_recall": 0.2916666666666667,
+    "newton_cases_with_discovery": 7,
+    "newton_log_cost_slope_against_exhaustive_space": 0.5274635897189893,
+    "newton_median_exhaustive_to_first_success_ratio": 6.880952380952381,
+    "result_class": "TOY_FIXED_POINT_CLOSURE_PARTIAL"
+  },
+  "artifact_digest": "64c678c922a80171151651dd83f03a3d2212cbd4d59b2763009cd9647f116c42",
+  "cases": [
+    {
+      "accepted_witness_examples": [
+        {
+          "evaluations": 3,
+          "iterations": 2,
+          "method": "finite_field_newton",
+          "path": [
+            [
+              16,
+              2
+            ],
+            [
+              11,
+              15
+            ],
+            [
+              9,
+              2
+            ]
+          ],
+          "restoration_verified": true,
+          "root": [
+            9,
+            2
+          ],
+          "start": [
+            16,
+            2
+          ],
+          "status": "FIXED_POINT_ACCEPTED",
+          "trace_digest": "c1dde14ffe37a40244fef05782700d627cb3d0be1cf6cfb2305255265b425dbb",
+          "witness": [
+            5,
+            16,
+            0,
+            2
+          ]
+        }
+      ],
+      "case_id": "p17_rf6_rp0_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            9,
+            2
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 971
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "fixed_point_count": 1,
+        "fixed_points": [
+          [
+            9,
+            2
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            9,
+            2
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 6.880952380952381,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 42,
+        "first_success_start_index": 9,
+        "maximum_success_evaluations": 3,
+        "median_success_evaluations": 3,
+        "minimum_success_evaluations": 3,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 36,
+          "FIXED_POINT_ACCEPTED": 1,
+          "SINGULAR_JACOBIAN": 27
+        },
+        "successful_starts": 1,
+        "total_evaluations": 625
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "polynomial_degree": 1,
+        "prime": 17,
+        "quotient": [
+          [
+            0,
+            2
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "NEWTON_EXPOSED_EXACT_FIXED_POINT",
+      "start_schedule_digest": "c5daf88490bda9dad04c82ae6876e62b61ec261e0d502d8f71ebc6d19c50caed"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p17_rf6_rp0_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1401
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "fixed_point_count": 0,
+        "fixed_points": []
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 5,
+          "SINGULAR_JACOBIAN": 59
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1036
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "polynomial_degree": 1,
+        "prime": 17,
+        "quotient": [
+          [
+            15,
+            1
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "start_schedule_digest": "76bcbaaa07d9412e36d0d89c65f55a87f4860cbcc2f33e965ec4af35ec4ca31c"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p17_rf6_rp1_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            15,
+            4
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1195
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "fixed_point_count": 1,
+        "fixed_points": [
+          [
+            15,
+            4
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            15,
+            4
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 46,
+          "SINGULAR_JACOBIAN": 18
+        },
+        "successful_starts": 0,
+        "total_evaluations": 897
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "polynomial_degree": 1,
+        "prime": 17,
+        "quotient": [
+          [
+            2,
+            14
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "FIXED_POINT_EXISTS_BUT_LOCAL_DYNAMICS_MISSED",
+      "start_schedule_digest": "c3b9c819619909d12396d61dda536761ffc474bee340935bf16a763cd1dd38e9"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p17_rf6_rp1_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            13,
+            4
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1040
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "fixed_point_count": 1,
+        "fixed_points": [
+          [
+            13,
+            4
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            13,
+            4
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "SINGULAR_JACOBIAN": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 763
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "polynomial_degree": 1,
+        "prime": 17,
+        "quotient": [
+          [
+            6,
+            1
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "FIXED_POINT_EXISTS_BUT_LOCAL_DYNAMICS_MISSED",
+      "start_schedule_digest": "07bbd78aba1692f30f41b8ae7173ea39d13556e2af249c3903c2eba4a98971f4"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p17_rf6_rp2_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1447
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "fixed_point_count": 0,
+        "fixed_points": []
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 46,
+          "ITERATION_LIMIT": 1,
+          "SINGULAR_JACOBIAN": 17
+        },
+        "successful_starts": 0,
+        "total_evaluations": 862
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "polynomial_degree": 1,
+        "prime": 17,
+        "quotient": [
+          [
+            9,
+            6
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "start_schedule_digest": "57829ef7a4d2f4a4366fb371610fd2a1b98a7364279543db5b3c462bcd47c50a"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p17_rf6_rp2_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1165
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "fixed_point_count": 0,
+        "fixed_points": []
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 22,
+          "SINGULAR_JACOBIAN": 42
+        },
+        "successful_starts": 0,
+        "total_evaluations": 738
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "polynomial_degree": 1,
+        "prime": 17,
+        "quotient": [
+          [
+            15,
+            12
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "start_schedule_digest": "0a0d6da591485862523e8228a6556ad0124617a6e0e28b2ee6ffbf6e3fcfa2fc"
+    },
+    {
+      "accepted_witness_examples": [
+        {
+          "evaluations": 3,
+          "iterations": 2,
+          "method": "finite_field_newton",
+          "path": [
+            [
+              2,
+              5
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              11,
+              11
+            ]
+          ],
+          "restoration_verified": true,
+          "root": [
+            11,
+            11
+          ],
+          "start": [
+            2,
+            5
+          ],
+          "status": "FIXED_POINT_ACCEPTED",
+          "trace_digest": "84c3116296795eb99012565220314b4d923ec1bfc38fa57a50c81192c938a63e",
+          "witness": [
+            6,
+            15,
+            16,
+            12
+          ]
+        }
+      ],
+      "case_id": "p17_rf6_rp3_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            11,
+            11
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 0.9897260273972602,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 292,
+        "first_success_start_index": 20,
+        "maximum_success_evaluations": 15,
+        "median_success_evaluations": 9.5,
+        "minimum_success_evaluations": 2,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 54,
+          "FIXED_POINT_ACCEPTED": 10
+        },
+        "successful_starts": 10,
+        "total_evaluations": 939
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "fixed_point_count": 1,
+        "fixed_points": [
+          [
+            11,
+            11
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            11,
+            11
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 2.2061068702290076,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 131,
+        "first_success_start_index": 13,
+        "maximum_success_evaluations": 3,
+        "median_success_evaluations": 3,
+        "minimum_success_evaluations": 3,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 24,
+          "FIXED_POINT_ACCEPTED": 1,
+          "SINGULAR_JACOBIAN": 39
+        },
+        "successful_starts": 1,
+        "total_evaluations": 518
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "polynomial_degree": 1,
+        "prime": 17,
+        "quotient": [
+          [
+            16,
+            12
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "NEWTON_EXPOSED_EXACT_FIXED_POINT",
+      "start_schedule_digest": "64e9c6d9c1d3a50f9e0bdfe15e4ab05a9108e7dad8fea627b829a8b7846a3995"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p17_rf6_rp3_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1031
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 289,
+        "fixed_point_count": 0,
+        "fixed_points": []
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 29,
+          "SINGULAR_JACOBIAN": 35
+        },
+        "successful_starts": 0,
+        "total_evaluations": 541
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "polynomial_degree": 1,
+        "prime": 17,
+        "quotient": [
+          [
+            5,
+            11
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "start_schedule_digest": "431547d1189902cfc13814c92b50361a2f2aeee7c7c2729a5e6000231b50afed"
+    },
+    {
+      "accepted_witness_examples": [
+        {
+          "evaluations": 5,
+          "iterations": 4,
+          "method": "finite_field_newton",
+          "path": [
+            [
+              3,
+              2
+            ],
+            [
+              10,
+              25
+            ],
+            [
+              25,
+              14
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              16,
+              27
+            ]
+          ],
+          "restoration_verified": true,
+          "root": [
+            16,
+            27
+          ],
+          "start": [
+            3,
+            2
+          ],
+          "status": "FIXED_POINT_ACCEPTED",
+          "trace_digest": "76cd0f0732f274b9951f2e0df8753e3657d0c56a897a8d62b51d3e4adf37ce44",
+          "witness": [
+            11,
+            3,
+            8,
+            28
+          ]
+        }
+      ],
+      "case_id": "p29_rf6_rp0_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            14,
+            24
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 22.13157894736842,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 38,
+        "first_success_start_index": 0,
+        "maximum_success_evaluations": 64,
+        "median_success_evaluations": 33.5,
+        "minimum_success_evaluations": 2,
+        "missed_roots": [
+          [
+            16,
+            27
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 26,
+          "FIXED_POINT_ACCEPTED": 38
+        },
+        "successful_starts": 38,
+        "total_evaluations": 1817
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "fixed_point_count": 2,
+        "fixed_points": [
+          [
+            14,
+            24
+          ],
+          [
+            16,
+            27
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            16,
+            27
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 1.1473396998635743,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 733,
+        "first_success_start_index": 46,
+        "maximum_success_evaluations": 5,
+        "median_success_evaluations": 5,
+        "minimum_success_evaluations": 5,
+        "missed_roots": [
+          [
+            14,
+            24
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 30,
+          "FIXED_POINT_ACCEPTED": 1,
+          "ITERATION_LIMIT": 11,
+          "SINGULAR_JACOBIAN": 22
+        },
+        "successful_starts": 1,
+        "total_evaluations": 1046
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "polynomial_degree": 1,
+        "prime": 29,
+        "quotient": [
+          [
+            8,
+            28
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "NEWTON_EXPOSED_EXACT_FIXED_POINT",
+      "start_schedule_digest": "11497e87c7d1e362800be420b57f4e1ee058f3437c153ce8197577ca714b437b"
+    },
+    {
+      "accepted_witness_examples": [
+        {
+          "evaluations": 6,
+          "iterations": 5,
+          "method": "finite_field_newton",
+          "path": [
+            [
+              11,
+              12
+            ],
+            [
+              24,
+              19
+            ],
+            [
+              0,
+              25
+            ],
+            [
+              4,
+              23
+            ],
+            [
+              18,
+              1
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "restoration_verified": true,
+          "root": [
+            17,
+            16
+          ],
+          "start": [
+            11,
+            12
+          ],
+          "status": "FIXED_POINT_ACCEPTED",
+          "trace_digest": "d9dc121f03a50bf6da335c95d01b0bddc304dfedb5e7ea73a525275c1c15e543",
+          "witness": [
+            12,
+            0,
+            2,
+            22
+          ]
+        }
+      ],
+      "case_id": "p29_rf6_rp0_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            17,
+            16
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 2194
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "fixed_point_count": 1,
+        "fixed_points": [
+          [
+            17,
+            16
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            17,
+            16
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 1.0823680823680824,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 777,
+        "first_success_start_index": 39,
+        "maximum_success_evaluations": 6,
+        "median_success_evaluations": 6,
+        "minimum_success_evaluations": 6,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 15,
+          "FIXED_POINT_ACCEPTED": 1,
+          "ITERATION_LIMIT": 23,
+          "SINGULAR_JACOBIAN": 25
+        },
+        "successful_starts": 1,
+        "total_evaluations": 1244
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "polynomial_degree": 1,
+        "prime": 29,
+        "quotient": [
+          [
+            2,
+            22
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "NEWTON_EXPOSED_EXACT_FIXED_POINT",
+      "start_schedule_digest": "e7aaaaca8972526601352ff36c50b40db108bffdce2cfd1539fa3d039bbae315"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p29_rf6_rp1_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 2821
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "fixed_point_count": 0,
+        "fixed_points": []
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 15,
+          "ITERATION_LIMIT": 22,
+          "SINGULAR_JACOBIAN": 27
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1441
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "polynomial_degree": 1,
+        "prime": 29,
+        "quotient": [
+          [
+            0,
+            27
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "start_schedule_digest": "f06c32092677fe97cebc690396a54e3fcad4b70611ac3853b19325c5bf0e8003"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p29_rf6_rp1_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            11,
+            9
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 0.4770277935337493,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 1763,
+        "first_success_start_index": 55,
+        "maximum_success_evaluations": 6,
+        "median_success_evaluations": 6,
+        "minimum_success_evaluations": 6,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 63,
+          "FIXED_POINT_ACCEPTED": 1
+        },
+        "successful_starts": 1,
+        "total_evaluations": 1981
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "fixed_point_count": 1,
+        "fixed_points": [
+          [
+            11,
+            9
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            11,
+            9
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 18,
+          "ITERATION_LIMIT": 2,
+          "SINGULAR_JACOBIAN": 44
+        },
+        "successful_starts": 0,
+        "total_evaluations": 953
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "polynomial_degree": 1,
+        "prime": 29,
+        "quotient": [
+          [
+            18,
+            6
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "DIRECT_ITERATION_EXPOSED_EXACT_FIXED_POINT",
+      "start_schedule_digest": "229a903b7c5a002d5b2e513aea52f6d0d3e4e998d2bbe508d2d5e46c5e455431"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p29_rf6_rp2_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            13,
+            28
+          ],
+          [
+            23,
+            6
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 2538
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "fixed_point_count": 2,
+        "fixed_points": [
+          [
+            13,
+            28
+          ],
+          [
+            23,
+            6
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            13,
+            28
+          ],
+          [
+            23,
+            6
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 44,
+          "ITERATION_LIMIT": 8,
+          "SINGULAR_JACOBIAN": 12
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1005
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "polynomial_degree": 1,
+        "prime": 29,
+        "quotient": [
+          [
+            26,
+            11
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "FIXED_POINT_EXISTS_BUT_LOCAL_DYNAMICS_MISSED",
+      "start_schedule_digest": "68826fdc00a3d0ed79acf6627fcdacd89305bdde5485c170963a9b69f0d1dc0c"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p29_rf6_rp2_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            17,
+            11
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 1.14421768707483,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 735,
+        "first_success_start_index": 13,
+        "maximum_success_evaluations": 20,
+        "median_success_evaluations": 13.0,
+        "minimum_success_evaluations": 3,
+        "missed_roots": [
+          [
+            3,
+            14
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 58,
+          "FIXED_POINT_ACCEPTED": 6
+        },
+        "successful_starts": 6,
+        "total_evaluations": 3356
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "fixed_point_count": 2,
+        "fixed_points": [
+          [
+            3,
+            14
+          ],
+          [
+            17,
+            11
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            3,
+            14
+          ],
+          [
+            17,
+            11
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 2,
+          "ITERATION_LIMIT": 12,
+          "SINGULAR_JACOBIAN": 50
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1300
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "polynomial_degree": 1,
+        "prime": 29,
+        "quotient": [
+          [
+            2,
+            18
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "DIRECT_ITERATION_EXPOSED_EXACT_FIXED_POINT",
+      "start_schedule_digest": "4855aa43366813e27d217c0949286e8e8225663c404bf24ad1e1c4bc8a62901d"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p29_rf6_rp3_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            16,
+            0
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 40.04761904761905,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 21,
+        "first_success_start_index": 0,
+        "maximum_success_evaluations": 24,
+        "median_success_evaluations": 21,
+        "minimum_success_evaluations": 17,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 59,
+          "FIXED_POINT_ACCEPTED": 5
+        },
+        "successful_starts": 5,
+        "total_evaluations": 2330
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "fixed_point_count": 1,
+        "fixed_points": [
+          [
+            16,
+            0
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            16,
+            0
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 3,
+          "ITERATION_LIMIT": 8,
+          "SINGULAR_JACOBIAN": 53
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1166
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "polynomial_degree": 1,
+        "prime": 29,
+        "quotient": [
+          [
+            8,
+            26
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "DIRECT_ITERATION_EXPOSED_EXACT_FIXED_POINT",
+      "start_schedule_digest": "e79fcb0ee98bdb1f78e674b04f4c8a6b8df8d07a9ceeffabf9e4cb8059944130"
+    },
+    {
+      "accepted_witness_examples": [
+        {
+          "evaluations": 1,
+          "iterations": 0,
+          "method": "finite_field_newton",
+          "path": [
+            [
+              27,
+              26
+            ]
+          ],
+          "restoration_verified": true,
+          "root": [
+            27,
+            26
+          ],
+          "start": [
+            27,
+            26
+          ],
+          "status": "FIXED_POINT_ACCEPTED",
+          "trace_digest": "f498b4209716c962be37e1544946159a95272121ac9e5a57887e7491d2aa23f9",
+          "witness": [
+            28,
+            11,
+            17,
+            9
+          ]
+        },
+        {
+          "evaluations": 5,
+          "iterations": 4,
+          "method": "finite_field_newton",
+          "path": [
+            [
+              28,
+              11
+            ],
+            [
+              28,
+              8
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              14,
+              1
+            ],
+            [
+              25,
+              18
+            ]
+          ],
+          "restoration_verified": true,
+          "root": [
+            25,
+            18
+          ],
+          "start": [
+            28,
+            11
+          ],
+          "status": "FIXED_POINT_ACCEPTED",
+          "trace_digest": "bb533de6981b283902f9b4c23ed9b7d5681f214b39c913da7ea1bd500620ee3a",
+          "witness": [
+            17,
+            20,
+            17,
+            9
+          ]
+        }
+      ],
+      "case_id": "p29_rf6_rp3_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            25,
+            18
+          ],
+          [
+            27,
+            26
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 9.779069767441861,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 86,
+        "first_success_start_index": 3,
+        "maximum_success_evaluations": 7,
+        "median_success_evaluations": 6,
+        "minimum_success_evaluations": 1,
+        "missed_roots": [
+          [
+            2,
+            27
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 59,
+          "FIXED_POINT_ACCEPTED": 5
+        },
+        "successful_starts": 5,
+        "total_evaluations": 2368
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 841,
+        "fixed_point_count": 3,
+        "fixed_points": [
+          [
+            2,
+            27
+          ],
+          [
+            25,
+            18
+          ],
+          [
+            27,
+            26
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            25,
+            18
+          ],
+          [
+            27,
+            26
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 16.49019607843137,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 51,
+        "first_success_start_index": 3,
+        "maximum_success_evaluations": 5,
+        "median_success_evaluations": 3.0,
+        "minimum_success_evaluations": 1,
+        "missed_roots": [
+          [
+            2,
+            27
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 7,
+          "FIXED_POINT_ACCEPTED": 2,
+          "ITERATION_LIMIT": 3,
+          "SINGULAR_JACOBIAN": 52
+        },
+        "successful_starts": 2,
+        "total_evaluations": 952
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "polynomial_degree": 1,
+        "prime": 29,
+        "quotient": [
+          [
+            17,
+            9
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "NEWTON_EXPOSED_EXACT_FIXED_POINT",
+      "start_schedule_digest": "7a9da4f752f8cc86e2340b6017d85f4ec30a4ea9b9e91e573aa879c6150dac2c"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p41_rf6_rp0_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            1,
+            20
+          ],
+          [
+            4,
+            23
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1693
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "fixed_point_count": 2,
+        "fixed_points": [
+          [
+            1,
+            20
+          ],
+          [
+            4,
+            23
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            1,
+            20
+          ],
+          [
+            4,
+            23
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 19,
+          "ITERATION_LIMIT": 12,
+          "SINGULAR_JACOBIAN": 33
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1182
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "polynomial_degree": 1,
+        "prime": 41,
+        "quotient": [
+          [
+            20,
+            20
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "FIXED_POINT_EXISTS_BUT_LOCAL_DYNAMICS_MISSED",
+      "start_schedule_digest": "c22f534106d035dfcd2a0e3bfa21d01c8eb0a6eab1b740eb3315d1aba4aa6cda"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p41_rf6_rp0_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            14,
+            7
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 2516
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "fixed_point_count": 1,
+        "fixed_points": [
+          [
+            14,
+            7
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            14,
+            7
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 17,
+          "ITERATION_LIMIT": 25,
+          "SINGULAR_JACOBIAN": 22
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1395
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "polynomial_degree": 1,
+        "prime": 41,
+        "quotient": [
+          [
+            27,
+            30
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "FIXED_POINT_EXISTS_BUT_LOCAL_DYNAMICS_MISSED",
+      "start_schedule_digest": "617277d493df55b25c80f55acc2459f1018e950da113fc7e5aa9cfd7c881a291"
+    },
+    {
+      "accepted_witness_examples": [
+        {
+          "evaluations": 3,
+          "iterations": 2,
+          "method": "finite_field_newton",
+          "path": [
+            [
+              13,
+              11
+            ],
+            [
+              32,
+              5
+            ],
+            [
+              31,
+              5
+            ]
+          ],
+          "restoration_verified": true,
+          "root": [
+            31,
+            5
+          ],
+          "start": [
+            13,
+            11
+          ],
+          "status": "FIXED_POINT_ACCEPTED",
+          "trace_digest": "ba262284b4579d501134d668dd5191a75fedd65c8569d9a4ee46219169807214",
+          "witness": [
+            33,
+            32,
+            16,
+            3
+          ]
+        },
+        {
+          "evaluations": 14,
+          "iterations": 13,
+          "method": "finite_field_newton",
+          "path": [
+            [
+              35,
+              6
+            ],
+            [
+              30,
+              26
+            ],
+            [
+              2,
+              40
+            ],
+            [
+              22,
+              40
+            ],
+            [
+              17,
+              7
+            ],
+            [
+              29,
+              34
+            ],
+            [
+              2,
+              29
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              30,
+              32
+            ],
+            [
+              40,
+              38
+            ],
+            [
+              39,
+              35
+            ],
+            [
+              22,
+              33
+            ],
+            [
+              32,
+              5
+            ],
+            [
+              31,
+              5
+            ]
+          ],
+          "restoration_verified": true,
+          "root": [
+            31,
+            5
+          ],
+          "start": [
+            35,
+            6
+          ],
+          "status": "FIXED_POINT_ACCEPTED",
+          "trace_digest": "ba262284b4579d501134d668dd5191a75fedd65c8569d9a4ee46219169807214",
+          "witness": [
+            33,
+            32,
+            16,
+            3
+          ]
+        }
+      ],
+      "case_id": "p41_rf6_rp1_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            27,
+            8
+          ],
+          [
+            29,
+            30
+          ],
+          [
+            31,
+            5
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 3427
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "fixed_point_count": 3,
+        "fixed_points": [
+          [
+            27,
+            8
+          ],
+          [
+            29,
+            30
+          ],
+          [
+            31,
+            5
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            31,
+            5
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 10.440993788819876,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 161,
+        "first_success_start_index": 10,
+        "maximum_success_evaluations": 14,
+        "median_success_evaluations": 8.5,
+        "minimum_success_evaluations": 3,
+        "missed_roots": [
+          [
+            27,
+            8
+          ],
+          [
+            29,
+            30
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 16,
+          "FIXED_POINT_ACCEPTED": 2,
+          "ITERATION_LIMIT": 25,
+          "SINGULAR_JACOBIAN": 21
+        },
+        "successful_starts": 2,
+        "total_evaluations": 1314
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "polynomial_degree": 1,
+        "prime": 41,
+        "quotient": [
+          [
+            16,
+            3
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "NEWTON_EXPOSED_EXACT_FIXED_POINT",
+      "start_schedule_digest": "76da060068a661947c2bfee86862101da2f34d7ba343110ad6724fad7609db4d"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p41_rf6_rp1_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 2973
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "fixed_point_count": 0,
+        "fixed_points": []
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "ITERATION_LIMIT": 8,
+          "SINGULAR_JACOBIAN": 56
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1121
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "polynomial_degree": 1,
+        "prime": 41,
+        "quotient": [
+          [
+            23,
+            8
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "start_schedule_digest": "4c52d473e7f25ad1886df6d071f0573a939e070c467d0b0dba217197a7cb6563"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p41_rf6_rp2_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 2305
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "fixed_point_count": 0,
+        "fixed_points": []
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 10,
+          "SINGULAR_JACOBIAN": 54
+        },
+        "successful_starts": 0,
+        "total_evaluations": 967
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "polynomial_degree": 1,
+        "prime": 41,
+        "quotient": [
+          [
+            39,
+            32
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "start_schedule_digest": "975af7b945e625d8af4e040d1fda10267195aaff02e76b57b4836b1f3a4b32ef"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p41_rf6_rp2_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            26,
+            14
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 5526
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "fixed_point_count": 1,
+        "fixed_points": [
+          [
+            26,
+            14
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            26,
+            14
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 9,
+          "ITERATION_LIMIT": 26,
+          "SINGULAR_JACOBIAN": 29
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1518
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "polynomial_degree": 1,
+        "prime": 41,
+        "quotient": [
+          [
+            25,
+            24
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "FIXED_POINT_EXISTS_BUT_LOCAL_DYNAMICS_MISSED",
+      "start_schedule_digest": "e552cf2f6fe376b34df0e14c33db40a31f7cc615d3638253a2d447571560797a"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p41_rf6_rp3_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            38,
+            27
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 2775
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "fixed_point_count": 1,
+        "fixed_points": [
+          [
+            38,
+            27
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            38,
+            27
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 1,
+          "ITERATION_LIMIT": 30,
+          "SINGULAR_JACOBIAN": 33
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1434
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "polynomial_degree": 1,
+        "prime": 41,
+        "quotient": [
+          [
+            1,
+            6
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "FIXED_POINT_EXISTS_BUT_LOCAL_DYNAMICS_MISSED",
+      "start_schedule_digest": "562039da284fb5e7c7a0a72a41ef83f9479045e0089247d81247340fc8375207"
+    },
+    {
+      "accepted_witness_examples": [
+        {
+          "evaluations": 1,
+          "iterations": 0,
+          "method": "finite_field_newton",
+          "path": [
+            [
+              38,
+              26
+            ]
+          ],
+          "restoration_verified": true,
+          "root": [
+            38,
+            26
+          ],
+          "start": [
+            38,
+            26
+          ],
+          "status": "FIXED_POINT_ACCEPTED",
+          "trace_digest": "379a887d906175413ae159d2ab224b757e0d8240aeb34c693d4882ecdc95b78b",
+          "witness": [
+            31,
+            33,
+            8,
+            12
+          ]
+        }
+      ],
+      "case_id": "p41_rf6_rp3_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            38,
+            26
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 2.535444947209653,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 663,
+        "first_success_start_index": 10,
+        "maximum_success_evaluations": 1,
+        "median_success_evaluations": 1,
+        "minimum_success_evaluations": 1,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 63,
+          "FIXED_POINT_ACCEPTED": 1
+        },
+        "successful_starts": 1,
+        "total_evaluations": 3772
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 1681,
+        "fixed_point_count": 1,
+        "fixed_points": [
+          [
+            38,
+            26
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            38,
+            26
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 10.845161290322581,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 155,
+        "first_success_start_index": 10,
+        "maximum_success_evaluations": 1,
+        "median_success_evaluations": 1,
+        "minimum_success_evaluations": 1,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 31,
+          "FIXED_POINT_ACCEPTED": 1,
+          "ITERATION_LIMIT": 5,
+          "SINGULAR_JACOBIAN": 27
+        },
+        "successful_starts": 1,
+        "total_evaluations": 1294
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "polynomial_degree": 1,
+        "prime": 41,
+        "quotient": [
+          [
+            8,
+            12
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "NEWTON_EXPOSED_EXACT_FIXED_POINT",
+      "start_schedule_digest": "a95577e92be3459f2d4efc7876835874b5f66302a2dff72661d24f466224932f"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p53_rf6_rp0_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            17,
+            5
+          ],
+          [
+            24,
+            11
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 58.520833333333336,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 48,
+        "first_success_start_index": 0,
+        "maximum_success_evaluations": 117,
+        "median_success_evaluations": 51.0,
+        "minimum_success_evaluations": 6,
+        "missed_roots": [
+          [
+            5,
+            2
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 26,
+          "FIXED_POINT_ACCEPTED": 38
+        },
+        "successful_starts": 38,
+        "total_evaluations": 3027
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "fixed_point_count": 3,
+        "fixed_points": [
+          [
+            5,
+            2
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            24,
+            11
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            5,
+            2
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            24,
+            11
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 5,
+          "ITERATION_LIMIT": 49,
+          "SINGULAR_JACOBIAN": 10
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1771
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "polynomial_degree": 1,
+        "prime": 53,
+        "quotient": [
+          [
+            0,
+            40
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "DIRECT_ITERATION_EXPOSED_EXACT_FIXED_POINT",
+      "start_schedule_digest": "f15609217eb53834eb04ad823bb704bdb639548ca4c79edb2bb66a1f5f0b9528"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p53_rf6_rp0_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [
+          [
+            10,
+            21
+          ]
+        ],
+        "exhaustive_to_first_success_ratio": 2.0237752161383287,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": 1388,
+        "first_success_start_index": 23,
+        "maximum_success_evaluations": 4,
+        "median_success_evaluations": 4,
+        "minimum_success_evaluations": 4,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 63,
+          "FIXED_POINT_ACCEPTED": 1
+        },
+        "successful_starts": 1,
+        "total_evaluations": 4059
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "fixed_point_count": 1,
+        "fixed_points": [
+          [
+            10,
+            21
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            10,
+            21
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 3,
+          "ITERATION_LIMIT": 33,
+          "SINGULAR_JACOBIAN": 28
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1587
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 0,
+        "polynomial_degree": 1,
+        "prime": 53,
+        "quotient": [
+          [
+            45,
+            41
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "DIRECT_ITERATION_EXPOSED_EXACT_FIXED_POINT",
+      "start_schedule_digest": "b95c34febaff598090c23d47c7d6bd193ab9c6f52e2b2dfb384b878516a3445c"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p53_rf6_rp1_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            17,
+            46
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 3427
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "fixed_point_count": 1,
+        "fixed_points": [
+          [
+            17,
+            46
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            17,
+            46
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 11,
+          "ITERATION_LIMIT": 41,
+          "SINGULAR_JACOBIAN": 12
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1818
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "polynomial_degree": 1,
+        "prime": 53,
+        "quotient": [
+          [
+            13,
+            15
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "FIXED_POINT_EXISTS_BUT_LOCAL_DYNAMICS_MISSED",
+      "start_schedule_digest": "f809e04cda2d607cd56dc083f8e52062dac868631d78d8726f7201a0e3cef237"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p53_rf6_rp1_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            18,
+            47
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 4159
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "fixed_point_count": 1,
+        "fixed_points": [
+          [
+            18,
+            47
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            18,
+            47
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 1,
+          "ITERATION_LIMIT": 42,
+          "SINGULAR_JACOBIAN": 21
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1748
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 1,
+        "polynomial_degree": 1,
+        "prime": 53,
+        "quotient": [
+          [
+            22,
+            37
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "FIXED_POINT_EXISTS_BUT_LOCAL_DYNAMICS_MISSED",
+      "start_schedule_digest": "e655e751c083b1ce0d92bcb328916a0f3f2b0280f71a9ae5d86abdb014a898fb"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p53_rf6_rp2_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            1,
+            48
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 5349
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "fixed_point_count": 1,
+        "fixed_points": [
+          [
+            1,
+            48
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            1,
+            48
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 5,
+          "ITERATION_LIMIT": 14,
+          "SINGULAR_JACOBIAN": 45
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1297
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "polynomial_degree": 1,
+        "prime": 53,
+        "quotient": [
+          [
+            28,
+            36
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "FIXED_POINT_EXISTS_BUT_LOCAL_DYNAMICS_MISSED",
+      "start_schedule_digest": "7396b01e848f3ed9e49d6a97d6d64625cf73b7bb463d321636ec75fdd59d289e"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p53_rf6_rp2_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 2367
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "fixed_point_count": 0,
+        "fixed_points": []
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 9,
+          "ITERATION_LIMIT": 35,
+          "SINGULAR_JACOBIAN": 20
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1617
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 2,
+        "polynomial_degree": 1,
+        "prime": 53,
+        "quotient": [
+          [
+            45,
+            2
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "start_schedule_digest": "53ce17864b3ff0d72f301ae22248d9d4cc6f4023c5131a3881b92ed236fa49cc"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p53_rf6_rp3_q0",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            6,
+            38
+          ],
+          [
+            26,
+            14
+          ],
+          [
+            39,
+            17
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 4170
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "fixed_point_count": 3,
+        "fixed_points": [
+          [
+            6,
+            38
+          ],
+          [
+            26,
+            14
+          ],
+          [
+            39,
+            17
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            6,
+            38
+          ],
+          [
+            26,
+            14
+          ],
+          [
+            39,
+            17
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 19,
+          "ITERATION_LIMIT": 14,
+          "SINGULAR_JACOBIAN": 31
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1212
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "polynomial_degree": 1,
+        "prime": 53,
+        "quotient": [
+          [
+            27,
+            3
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "FIXED_POINT_EXISTS_BUT_LOCAL_DYNAMICS_MISSED",
+      "start_schedule_digest": "74c3132c108794462ccbdbd229a628701b95390c8bd057fa38bb718fef057ad6"
+    },
+    {
+      "accepted_witness_examples": [],
+      "case_id": "p53_rf6_rp3_q1",
+      "direct_iteration": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            19,
+            47
+          ],
+          [
+            35,
+            16
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 64
+        },
+        "successful_starts": 0,
+        "total_evaluations": 3772
+      },
+      "ground_truth": {
+        "exhaustive_evaluations": 2809,
+        "fixed_point_count": 2,
+        "fixed_points": [
+          [
+            19,
+            47
+          ],
+          [
+            35,
+            16
+          ]
+        ]
+      },
+      "newton": {
+        "all_accepted_restorations_verified": true,
+        "distinct_roots_found": [],
+        "exhaustive_to_first_success_ratio": null,
+        "false_roots": [],
+        "first_success_cumulative_evaluations": null,
+        "first_success_start_index": null,
+        "maximum_success_evaluations": null,
+        "median_success_evaluations": null,
+        "minimum_success_evaluations": null,
+        "missed_roots": [
+          [
+            19,
+            47
+          ],
+          [
+            35,
+            16
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 10,
+          "ITERATION_LIMIT": 22,
+          "SINGULAR_JACOBIAN": 32
+        },
+        "successful_starts": 0,
+        "total_evaluations": 1403
+      },
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "full_rounds": 6,
+        "partial_rounds": 3,
+        "polynomial_degree": 1,
+        "prime": 53,
+        "quotient": [
+          [
+            25,
+            32
+          ]
+        ],
+        "width": 4
+      },
+      "result_class": "FIXED_POINT_EXISTS_BUT_LOCAL_DYNAMICS_MISSED",
+      "start_schedule_digest": "87e34f2b512cea12b345cb4fb8ffafc3254cd63f034f3ece90e040a8be705870"
+    }
+  ],
+  "forbidden_inferences": [
+    "official Zero-test solved",
+    "current RP record beaten",
+    "infinite compute established",
+    "physical fixed-point substrate established",
+    "Small Wall crossed"
+  ],
+  "frozen_ladder": {
+    "direct_iteration_limit": 256,
+    "full_rounds": 6,
+    "newton_limit": 32,
+    "partial_rounds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "primes": [
+      17,
+      29,
+      41,
+      53
+    ],
+    "quotient_cases_per_cell": 2,
+    "start_count": 64,
+    "width": 4
+  },
+  "public_seed": "exp51-zero-closure-prospective-v2-20260718",
+  "repository": {
+    "branch": "codex/external-frontiers-infinite-compute",
+    "commit": "ab04503c9f8e7585b893a0db9326ba4ad4a39030",
+    "working_tree_clean_before_artifact": false
+  },
+  "run_id": "exp51_zero_closure_toy_ladder_v1",
+  "schema_version": "exp51.zero_closure_toy_ladder.v1",
+  "specification_digest": "d0c77aea734d90ae5583e82a27162a0b55cb0a6a2e414133db2bd06021abf648"
+}

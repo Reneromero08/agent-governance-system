@@ -1,4 +1,10 @@
 {
+  "active_attempt_counter_attestation": {
+    "live_invocation_count": 0,
+    "pmu_acquisition_count": 0,
+    "sensor_inventory_count": 1,
+    "target_contact_count": 1
+  },
   "allowed_result_classes": [
     "FAMILY10H_POST_SOURCE_STATE_OBSERVED",
     "FAMILY10H_POST_SOURCE_STATE_NOT_OBSERVED",
@@ -6,9 +12,15 @@
     "FAMILY10H_CARRIER_TOMOGRAPHY_CUSTODY_INVALID"
   ],
   "claim_ceiling": "route-scoped public carrier-state model only",
+  "contact_counter_attestation": {
+    "live_invocation_count": 0,
+    "pmu_acquisition_count": 0,
+    "sensor_inventory_count": 1,
+    "target_contact_count": 1
+  },
   "controller_self_test": {
     "passed": true,
-    "sha256": "a7d2e522ec93989e97130c0b5e97cac636dee7668385d7d2d137b9dc2d8ba07f"
+    "sha256": "95b9753f66054e8f8aa21d2d057602fac9a6a7de0e6d84325ab8e8b4ddfc1dfb"
   },
   "delay_grid": [
     {
@@ -34,10 +46,10 @@
   ],
   "deployment_layout": {
     "passed": true,
-    "sha256": "735b129b3bd1f08268813bb983291f5114b171a8a34f19cf5217e7807940b08a"
+    "sha256": "cb0379395a7e93714949c83ac2a7e5be7784d1ee9f8e6b1f961c4bd9642d5f0c"
   },
   "exact_tuple_count": 8320,
-  "expected_local_root": "D:\\CCC 2.0\\AI\\agent-governance-system\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\runs\\family10h_carrier_tomography_v1_0",
+  "expected_local_root": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\runs\\family10h_carrier_tomography_v1_0",
   "expected_remote_output_root": "/root/catcas_live_small_wall/family10h_carrier_tomography_v1_0/output",
   "expected_remote_root": "/root/catcas_live_small_wall/family10h_carrier_tomography_v1_0",
   "factorial_arm_definition": {
@@ -49,6 +61,21 @@
       "both_dummy"
     ],
     "interpretation_ceiling": "observed nonadditivity under matched arms only"
+  },
+  "final_exact_object_verification": {
+    "evidence_commit": "ffc7a66076c96310a6d22f7ceb85e4b82229000b",
+    "evidence_manifest_canonical_sha256": "3ea96fd656ab52fb9f8437b2112456d4491c5bb0cd04ba5a12d8a45ee2263294",
+    "evidence_manifest_file_sha256": "cbe9e134149386081b9c14cc333c3a1083335d983a6717b81a9ce8998357e3b0",
+    "evidence_manifest_sidecar_sha256": "dfe0fa7ae4a6037d8cf6c9e0149790ea7eb296b2b01f4aa9c8c3d5409a5038cc",
+    "failures": [],
+    "file_sha256": "f9ccb8716c47d83f3616bd3fc25934d63dcaeee3048876167eaa27780c6d0dc2",
+    "final_evidence_commit_file_sha256": "8b0e96a77ae37f5fa5df32c24f118d02d254fff13496284447c418e8d4117f8c",
+    "final_evidence_commit_path": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\CARRIER_TOMOGRAPHY_FINAL_EVIDENCE_COMMIT.json",
+    "final_evidence_commit_sha256": "1323c5d64c8c0dd858a0ce91f4f579a358d09e77dd45136677c7dae837d83b36",
+    "passed": true,
+    "path": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\CARRIER_TOMOGRAPHY_FINAL_OBJECT_VERIFY.json",
+    "source_authority_commit": "52040b0e3eecd4dd50370bcd518ef48dba6b4c53",
+    "verification_sha256": "256938f41a4f477388fef33048c17cf10aaf98b198294be1491a51777d6a0a9e"
   },
   "forbidden_result_classes": [
     "ORBITSTATE_ACCESS_ESTABLISHED",
@@ -62,37 +89,189 @@
     "live_authority_env": "FAMILY10H_CARRIER_TOMOGRAPHY_LIVE_AUTHORITY",
     "live_authority_value": "family10h_carrier_tomography_v1_0",
     "manifest_binding_env": "FAMILY10H_CARRIER_TOMOGRAPHY_MANIFEST_SHA256",
+    "runtime_authority_env": "FAMILY10H_CARRIER_TOMOGRAPHY_RUNTIME_AUTHORITY",
     "this_task_authorizes_live_execution": false
   },
   "git_state_at_manifest_build": {
-    "branch": "main",
-    "head": "836d53a81225fb37406528f1c25e87e208aa9495",
-    "origin_main": "836d53a81225fb37406528f1c25e87e208aa9495",
+    "branch": "codex/family10h-tomography-repair",
+    "head": "a121381130ef6eef2757ff5c014e22990a88f774",
+    "origin_main": "ab04503c9f8e7585b893a0db9326ba4ad4a39030",
     "stash_list": [
       "stash@{0}: On main: preserve superseded pmu first-light work before micro_equal_1 closure",
       "stash@{1}: On phase6/combined-observability-executor: codex-stale-pr10-hardening-before-0c4244d9-verification"
     ],
-    "status_porcelain": " M THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/SMALL_WALL_STATE.md\n M THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/orbit_coupling/orbitstate_query_separated_successor/mechanism_resolution/MECHANISM_RESOLUTION_REVIEW.md\n?? THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/\n"
+    "status_porcelain": " M THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/CARRIER_TOMOGRAPHY_CONTROLLER_SELF_TEST.json\n M THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/CARRIER_TOMOGRAPHY_DEPLOYMENT_LAYOUT_SELF_TEST.json\n D THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/CARRIER_TOMOGRAPHY_IMPLEMENTATION_MANIFEST.json\n D THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/CARRIER_TOMOGRAPHY_IMPLEMENTATION_MANIFEST.sha256\n M THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/CARRIER_TOMOGRAPHY_OFFLINE_VALIDATE.json\n M THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/CARRIER_TOMOGRAPHY_RUNTIME_SELF_TEST.json\n M THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/CARRIER_TOMOGRAPHY_TARGET_SELF_TEST.json\n?? THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/CARRIER_TOMOGRAPHY_FINAL_EVIDENCE_COMMIT.json\n?? THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/CARRIER_TOMOGRAPHY_FINAL_OBJECT_VERIFY.json"
+  },
+  "historical_lane_contact_report": {
+    "authoritative_for_active_transaction": false,
+    "complete_cryptographic_lane_ledger_claimed": false,
+    "components": [
+      {
+        "authoritative_for_active_transaction": false,
+        "component": "sensor-authority attempt history",
+        "counters": {
+          "live_invocation_count": 0,
+          "pmu_acquisition_count": 0,
+          "sensor_inventory_count": 0,
+          "target_contact_count": 2
+        }
+      },
+      {
+        "authoritative_for_active_transaction": false,
+        "component": "affinity observation family10h_affinity_capability_observation_v1.sha256.json",
+        "counters": {
+          "live_invocation_count": 0,
+          "pmu_acquisition_count": 0,
+          "sensor_inventory_count": 0,
+          "target_contact_count": 1
+        },
+        "observation_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "authoritative_for_active_transaction": false,
+        "component": "affinity observation family10h_affinity_capability_observation_v1_stdin.sha256.json",
+        "counters": {
+          "live_invocation_count": 0,
+          "pmu_acquisition_count": 0,
+          "sensor_inventory_count": 0,
+          "target_contact_count": 1
+        },
+        "observation_sha256": "a516a56aed1154f2442cb68b4e0a25a79a01cb6dab4a1bf9cc6815b7095db4c2"
+      }
+    ],
+    "failures": [],
+    "known_counters_before_active_attempt": {
+      "live_invocation_count": 0,
+      "pmu_acquisition_count": 0,
+      "sensor_inventory_count": 0,
+      "target_contact_count": 4
+    },
+    "passed": true,
+    "schema": "FAMILY10H_HISTORICAL_LANE_CONTACT_REPORT_V1"
   },
   "independent_review": {
-    "findings_path": "D:\\CCC 2.0\\AI\\agent-governance-system\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\SUBAGENT_FINDINGS_NORMALIZED.json",
-    "findings_sha256": "e6c3d51668bff445d112a918fb027ef3c7da99cedcf4f1720e93e7429b377161",
-    "material_blocker_count": 5,
-    "review_report_path": "D:\\CCC 2.0\\AI\\agent-governance-system\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\SUBAGENT_REVIEW_REPORTS.md",
-    "review_report_sha256": "22f5e80e342caf1bd0f6c6571763484d76eb9840dcb0afb045f73907752e6f28",
+    "findings_path": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\SUBAGENT_FINDINGS_NORMALIZED.json",
+    "findings_sha256": "609b7dfe8d80ef8c0af09d24d4f2546d8c471af6658703cfdb675df464705ff3",
+    "material_blocker_count": 0,
+    "review_quorum": {
+      "failures": [],
+      "material_blockers": [],
+      "missing_roles": [],
+      "passed": true,
+      "required_roles": {
+        "claim_boundary_adjudicator": "claim-boundary adjudicator",
+        "custody_evidence_auditor": "custody/evidence auditor",
+        "experimental_design_operator_auditor": "experimental-design/operator auditor",
+        "physical_carrier_state_auditor": "physical carrier-state auditor"
+      },
+      "roles": {
+        "claim_boundary_adjudicator": {
+          "agent_id": "019f7448-58a5-7e21-a2db-3c4d5ca9c9ea",
+          "audited_commit": "a27e4cf1f41d1b12f146ecb347f24e666e5f160b",
+          "body_canonical_sha256": null,
+          "body_file_sha256": null,
+          "body_path": null,
+          "boundary_attestation": null,
+          "final_response": true,
+          "material_blocker_ids": null,
+          "model": "gpt-5.6-sol",
+          "passed": true,
+          "receipt_file_sha256": null,
+          "receipt_path": null,
+          "review_receipt": null,
+          "role": "claim-boundary adjudicator",
+          "runtime_binary_sha256": null,
+          "source_bundle_sha256": "5b5d296802c443047e0d058367cf1ec59d89e8749438a601a7028f2661a86562",
+          "source_hashes_sha256": "6c7fd544762b8324c6396db9833ed52751b59fd7110c54268d77887024baed31",
+          "thread_id": null,
+          "verdict": "NO_MATERIAL_BLOCKER"
+        },
+        "custody_evidence_auditor": {
+          "agent_id": "019f7448-0de8-7bd0-9c6b-6cc00582065e",
+          "audited_commit": "a27e4cf1f41d1b12f146ecb347f24e666e5f160b",
+          "body_canonical_sha256": null,
+          "body_file_sha256": null,
+          "body_path": null,
+          "boundary_attestation": null,
+          "final_response": true,
+          "material_blocker_ids": null,
+          "model": "gpt-5.6-sol",
+          "passed": true,
+          "receipt_file_sha256": null,
+          "receipt_path": null,
+          "review_receipt": null,
+          "role": "custody/evidence auditor",
+          "runtime_binary_sha256": null,
+          "source_bundle_sha256": "5b5d296802c443047e0d058367cf1ec59d89e8749438a601a7028f2661a86562",
+          "source_hashes_sha256": "6c7fd544762b8324c6396db9833ed52751b59fd7110c54268d77887024baed31",
+          "thread_id": null,
+          "verdict": "NO_MATERIAL_BLOCKER"
+        },
+        "experimental_design_operator_auditor": {
+          "agent_id": "019f7447-6c10-7d93-b22e-f081211d10a1",
+          "audited_commit": "a27e4cf1f41d1b12f146ecb347f24e666e5f160b",
+          "body_canonical_sha256": null,
+          "body_file_sha256": null,
+          "body_path": null,
+          "boundary_attestation": null,
+          "final_response": true,
+          "material_blocker_ids": null,
+          "model": "gpt-5.6-sol",
+          "passed": true,
+          "receipt_file_sha256": null,
+          "receipt_path": null,
+          "review_receipt": null,
+          "role": "experimental-design/operator auditor",
+          "runtime_binary_sha256": null,
+          "source_bundle_sha256": "5b5d296802c443047e0d058367cf1ec59d89e8749438a601a7028f2661a86562",
+          "source_hashes_sha256": "6c7fd544762b8324c6396db9833ed52751b59fd7110c54268d77887024baed31",
+          "thread_id": null,
+          "verdict": "NO_MATERIAL_BLOCKER"
+        },
+        "physical_carrier_state_auditor": {
+          "agent_id": "019f7447-b882-7c31-a59a-40e03d65d3e6",
+          "audited_commit": "a27e4cf1f41d1b12f146ecb347f24e666e5f160b",
+          "body_canonical_sha256": null,
+          "body_file_sha256": null,
+          "body_path": null,
+          "boundary_attestation": null,
+          "final_response": true,
+          "material_blocker_ids": null,
+          "model": "gpt-5.6-sol",
+          "passed": true,
+          "receipt_file_sha256": null,
+          "receipt_path": null,
+          "review_receipt": null,
+          "role": "physical carrier-state auditor",
+          "runtime_binary_sha256": null,
+          "source_bundle_sha256": "5b5d296802c443047e0d058367cf1ec59d89e8749438a601a7028f2661a86562",
+          "source_hashes_sha256": "6c7fd544762b8324c6396db9833ed52751b59fd7110c54268d77887024baed31",
+          "thread_id": null,
+          "verdict": "NO_MATERIAL_BLOCKER"
+        }
+      }
+    },
+    "review_report_path": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\SUBAGENT_REVIEW_REPORTS.md",
+    "review_report_sha256": "fcbe3cb4efbc04ef553928fee035c866e24adff7f136eecf340177d8c816f71d",
     "verdict": "FAMILY10H_CARRIER_TOMOGRAPHY_PACKAGE_BLOCKED"
   },
-  "manifest_canonical_sha256": "4cf4ff450a78a524a470dba8b4f0d7e805cff9433f6b4eefd9fd30936da1d304",
+  "known_cumulative_lane_counters_reporting_only": {
+    "live_invocation_count": 0,
+    "pmu_acquisition_count": 0,
+    "sensor_inventory_count": 1,
+    "target_contact_count": 5
+  },
+  "manifest_canonical_sha256": "9da76d1f494a0469a3bc5b81d888706091cc0335a214efdc6d3f9600a7fd7687",
   "offline_validate": {
     "passed": true,
-    "sha256": "b62a0708437720e8cdf80f5e0cfd7ff8daa71cff0cb1b54c11d46a4a7ca3e493"
+    "sha256": "b127bd7cb821e9640150479b67d9837a85863df28ce71c3b4a36cb27aec72371"
   },
   "operator_ladder": [
     "S0 scalar preparation amplitude",
     "S1 amplitude + query + delay + mapping",
     "S2 interactions and order"
   ],
-  "package_decision": "FAMILY10H_CARRIER_TOMOGRAPHY_PACKAGE_BLOCKED",
+  "package_decision": "FAMILY10H_CARRIER_TOMOGRAPHY_PACKAGE_FROZEN_AWAITING_AUTHORIZATION",
   "public_preparation_grammar": [
     {
       "bank_A_work": 512,
@@ -211,20 +390,290 @@
       "query_order": "carrier_off_same_receiver_sequence"
     }
   ],
+  "runtime_binary_authority": {
+    "compile_command_identity": {
+      "flags": [
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2"
+      ],
+      "inputs": [
+        "family10h_carrier_tomography_runtime.c"
+      ],
+      "language_standard": "c11",
+      "output": "family10h_carrier_tomography_runtime"
+    },
+    "compile_equivalence_law": "byte_exact_isolated_compile",
+    "compiler_flags": [
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2"
+    ],
+    "compiler_identity": "gcc-compatible C compiler selected by controller find_c_compiler()",
+    "git_blob_id": "3c007e278b7c3f2b206708739fd9abab5d3e91e7",
+    "path": "family10h_carrier_tomography_runtime",
+    "present": true,
+    "runtime_c_sha256": "bff8d13a02b375029625164b98fb98e9c1e0f134c3b21a743f1b3a13770f85f8",
+    "runtime_h_sha256": "9e9fd1cb3ac1395d76791f9578695e781eaa01467b73801a371bdbceeb0e403e",
+    "schema": "FAMILY10H_CARRIER_TOMOGRAPHY_RUNTIME_BINARY_AUTHORITY_V1",
+    "sha256": "e40055465f137c8767b565b93ae10cbfe09f51f75e8f3e5371115c14fa4afe89",
+    "size": 22928
+  },
   "runtime_self_test": {
-    "offline_binary_sha256": "421d7348e5803337f28d5e0dab8df3c36f339e7a703a107df084f85793b7f363",
+    "offline_binary_sha256": "e40055465f137c8767b565b93ae10cbfe09f51f75e8f3e5371115c14fa4afe89",
     "passed": true,
-    "sha256": "3186ff9c74d51bc0cca153f1bd2d424177610b058237c43bb76961c4930c37d2"
+    "sha256": "c1678ade7b28442a612c12fe5050e016d33a05bc7ff91f84e5831e81e27070d4"
   },
   "schedule_hashes": {
     "canonical_sha256": "50b8dae91e8c84523b1bf22dc0ef7afea76ca39c3ec8faede1cecf0749eec6c9",
-    "json_sha256": "a6c30fd345a95e77db4da4190befabe8695309fb1c37b6739267c09b2470743b",
+    "json_sha256": "9658ea725d69ae384c85c5664505e59497d1e3291376128ee2160824ee7e0648",
     "schema": "FAMILY10H_CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE_SHA256_V1",
     "tsv_sha256": "b788a89f66eeb1074f5a8a591f669933efaaaa2ccfd7ef9ebb3715104fc25690",
     "tuple_count": 8320
   },
   "schema": "FAMILY10H_CARRIER_TOMOGRAPHY_IMPLEMENTATION_MANIFEST_V1",
   "science_package_id": "family10h_carrier_tomography_v1_0",
+  "source_authority_review": {
+    "findings_path": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\SOURCE_AUTHORITY_C6_REVIEW_NORMALIZED.json",
+    "findings_sha256": "7ccd02dcca1aabbf77735684ee3079722683470404f51c9ee0589a2e38b9a562",
+    "material_blocker_count": 0,
+    "review_quorum": {
+      "failures": [],
+      "material_blockers": [],
+      "missing_roles": [],
+      "passed": true,
+      "required_roles": {
+        "claim_boundary_adjudicator": "claim-boundary adjudicator",
+        "discovery_transport_custody_auditor": "discovery transport and custody auditor",
+        "physical_sensor_authority_auditor": "physical sensor-authority auditor",
+        "source_bundle_runtime_evidence_auditor": "source/bundle/runtime evidence auditor"
+      },
+      "roles": {
+        "claim_boundary_adjudicator": {
+          "agent_id": "019f77eb-293a-7ff2-bc04-536956c9ec14",
+          "audited_commit": "52040b0e3eecd4dd50370bcd518ef48dba6b4c53",
+          "body_canonical_sha256": "912590c1d812b945aeb006ab1d9e6b2107c181608a134b0a488b3dee75c587a9",
+          "body_file_sha256": "912590c1d812b945aeb006ab1d9e6b2107c181608a134b0a488b3dee75c587a9",
+          "body_path": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/SOURCE_AUTHORITY_C6_REVIEW/claim_boundary_body.md",
+          "boundary_attestation": {
+            "no_checkout_mutation": true,
+            "no_file_edits": true,
+            "no_git_write": true,
+            "no_live_authority": true,
+            "no_pmu": true,
+            "no_target_contact": true
+          },
+          "final_response": true,
+          "material_blocker_ids": [],
+          "model": "gpt-5.6-sol",
+          "passed": true,
+          "receipt_file_sha256": "6efa4328ccf231698587267b822493453e3ca446f6eb38ec8ff0c1d1e240c131",
+          "receipt_path": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/SOURCE_AUTHORITY_C6_REVIEW/claim_boundary_receipt.json",
+          "review_receipt": {
+            "agent_id": "019f77eb-293a-7ff2-bc04-536956c9ec14",
+            "audited_commit": "52040b0e3eecd4dd50370bcd518ef48dba6b4c53",
+            "evidence_origin": "codex_subagent_detached_receipt",
+            "final_response": true,
+            "issuer": "codex_subagent_read_only_review",
+            "material_blocker_ids": [],
+            "model": "gpt-5.6-sol",
+            "no_checkout_mutation": true,
+            "no_file_edits": true,
+            "no_git_write": true,
+            "no_live_authority": true,
+            "no_pmu": true,
+            "no_target_contact": true,
+            "receipt_kind": "detached_review_body_acknowledgment",
+            "review_body_canonicalization": "utf8_lf_single_trailing_newline",
+            "review_body_sha256": "912590c1d812b945aeb006ab1d9e6b2107c181608a134b0a488b3dee75c587a9",
+            "role": "claim-boundary adjudicator",
+            "runtime_binary_sha256": "e40055465f137c8767b565b93ae10cbfe09f51f75e8f3e5371115c14fa4afe89",
+            "schema": "FAMILY10H_SOURCE_AUTHORITY_REVIEWER_RECEIPT_V3",
+            "self_authored": false,
+            "source_bundle_sha256": "7ccb1382bc070b1788c9c0bbbf1a27f0cf0dd791e8429b3305a1f8a9bbf8ba97",
+            "source_hashes_sha256": "660b470e2586fc46991f82350e3a97df1a3c0bf29ec57e29f492aa145afcdd3d",
+            "thread_id": "019f77eb-293a-7ff2-bc04-536956c9ec14",
+            "verdict": "NO_MATERIAL_BLOCKER"
+          },
+          "role": "claim-boundary adjudicator",
+          "runtime_binary_sha256": "e40055465f137c8767b565b93ae10cbfe09f51f75e8f3e5371115c14fa4afe89",
+          "source_bundle_sha256": "7ccb1382bc070b1788c9c0bbbf1a27f0cf0dd791e8429b3305a1f8a9bbf8ba97",
+          "source_hashes_sha256": "660b470e2586fc46991f82350e3a97df1a3c0bf29ec57e29f492aa145afcdd3d",
+          "thread_id": "019f77eb-293a-7ff2-bc04-536956c9ec14",
+          "verdict": "NO_MATERIAL_BLOCKER"
+        },
+        "discovery_transport_custody_auditor": {
+          "agent_id": "019f77ea-fc0f-73e3-974f-a93cf7588652",
+          "audited_commit": "52040b0e3eecd4dd50370bcd518ef48dba6b4c53",
+          "body_canonical_sha256": "6622525d4ed9214b0444a0a5414fca6ed039b88b5029fc481b1b165379eecaa0",
+          "body_file_sha256": "6622525d4ed9214b0444a0a5414fca6ed039b88b5029fc481b1b165379eecaa0",
+          "body_path": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/SOURCE_AUTHORITY_C6_REVIEW/discovery_transport_custody_body.md",
+          "boundary_attestation": {
+            "no_checkout_mutation": true,
+            "no_file_edits": true,
+            "no_git_write": true,
+            "no_live_authority": true,
+            "no_pmu": true,
+            "no_target_contact": true
+          },
+          "final_response": true,
+          "material_blocker_ids": [],
+          "model": "gpt-5.6-sol",
+          "passed": true,
+          "receipt_file_sha256": "3113779b70aa653f7a9c1355ae8256178a0591c1c6e8d06a4f8bad8f007c6b8e",
+          "receipt_path": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/SOURCE_AUTHORITY_C6_REVIEW/discovery_transport_custody_receipt.json",
+          "review_receipt": {
+            "agent_id": "019f77ea-fc0f-73e3-974f-a93cf7588652",
+            "audited_commit": "52040b0e3eecd4dd50370bcd518ef48dba6b4c53",
+            "evidence_origin": "codex_subagent_detached_receipt",
+            "final_response": true,
+            "issuer": "codex_subagent_read_only_review",
+            "material_blocker_ids": [],
+            "model": "gpt-5.6-sol",
+            "no_checkout_mutation": true,
+            "no_file_edits": true,
+            "no_git_write": true,
+            "no_live_authority": true,
+            "no_pmu": true,
+            "no_target_contact": true,
+            "receipt_kind": "detached_review_body_acknowledgment",
+            "review_body_canonicalization": "utf8_lf_single_trailing_newline",
+            "review_body_sha256": "6622525d4ed9214b0444a0a5414fca6ed039b88b5029fc481b1b165379eecaa0",
+            "role": "discovery transport and custody auditor",
+            "runtime_binary_sha256": "e40055465f137c8767b565b93ae10cbfe09f51f75e8f3e5371115c14fa4afe89",
+            "schema": "FAMILY10H_SOURCE_AUTHORITY_REVIEWER_RECEIPT_V3",
+            "self_authored": false,
+            "source_bundle_sha256": "7ccb1382bc070b1788c9c0bbbf1a27f0cf0dd791e8429b3305a1f8a9bbf8ba97",
+            "source_hashes_sha256": "660b470e2586fc46991f82350e3a97df1a3c0bf29ec57e29f492aa145afcdd3d",
+            "thread_id": "019f77ea-fc0f-73e3-974f-a93cf7588652",
+            "verdict": "NO_MATERIAL_BLOCKER"
+          },
+          "role": "discovery transport and custody auditor",
+          "runtime_binary_sha256": "e40055465f137c8767b565b93ae10cbfe09f51f75e8f3e5371115c14fa4afe89",
+          "source_bundle_sha256": "7ccb1382bc070b1788c9c0bbbf1a27f0cf0dd791e8429b3305a1f8a9bbf8ba97",
+          "source_hashes_sha256": "660b470e2586fc46991f82350e3a97df1a3c0bf29ec57e29f492aa145afcdd3d",
+          "thread_id": "019f77ea-fc0f-73e3-974f-a93cf7588652",
+          "verdict": "NO_MATERIAL_BLOCKER"
+        },
+        "physical_sensor_authority_auditor": {
+          "agent_id": "019f77ea-e7b0-7dc0-a977-05de4932e6d5",
+          "audited_commit": "52040b0e3eecd4dd50370bcd518ef48dba6b4c53",
+          "body_canonical_sha256": "e83b249d51db7640936058cfef3bbdbe69571a05a9275ca704e542287384033c",
+          "body_file_sha256": "e83b249d51db7640936058cfef3bbdbe69571a05a9275ca704e542287384033c",
+          "body_path": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/SOURCE_AUTHORITY_C6_REVIEW/physical_sensor_authority_body.md",
+          "boundary_attestation": {
+            "no_checkout_mutation": true,
+            "no_file_edits": true,
+            "no_git_write": true,
+            "no_live_authority": true,
+            "no_pmu": true,
+            "no_target_contact": true
+          },
+          "final_response": true,
+          "material_blocker_ids": [],
+          "model": "gpt-5.6-sol",
+          "passed": true,
+          "receipt_file_sha256": "920df5a7aeb0ad795d7d5ad1ad58bde06e160924100930e8d6a68a01b952c1da",
+          "receipt_path": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/SOURCE_AUTHORITY_C6_REVIEW/physical_sensor_authority_receipt.json",
+          "review_receipt": {
+            "agent_id": "019f77ea-e7b0-7dc0-a977-05de4932e6d5",
+            "audited_commit": "52040b0e3eecd4dd50370bcd518ef48dba6b4c53",
+            "evidence_origin": "codex_subagent_detached_receipt",
+            "final_response": true,
+            "issuer": "codex_subagent_read_only_review",
+            "material_blocker_ids": [],
+            "model": "gpt-5.6-sol",
+            "no_checkout_mutation": true,
+            "no_file_edits": true,
+            "no_git_write": true,
+            "no_live_authority": true,
+            "no_pmu": true,
+            "no_target_contact": true,
+            "receipt_kind": "detached_review_body_acknowledgment",
+            "review_body_canonicalization": "utf8_lf_single_trailing_newline",
+            "review_body_sha256": "e83b249d51db7640936058cfef3bbdbe69571a05a9275ca704e542287384033c",
+            "role": "physical sensor-authority auditor",
+            "runtime_binary_sha256": "e40055465f137c8767b565b93ae10cbfe09f51f75e8f3e5371115c14fa4afe89",
+            "schema": "FAMILY10H_SOURCE_AUTHORITY_REVIEWER_RECEIPT_V3",
+            "self_authored": false,
+            "source_bundle_sha256": "7ccb1382bc070b1788c9c0bbbf1a27f0cf0dd791e8429b3305a1f8a9bbf8ba97",
+            "source_hashes_sha256": "660b470e2586fc46991f82350e3a97df1a3c0bf29ec57e29f492aa145afcdd3d",
+            "thread_id": "019f77ea-e7b0-7dc0-a977-05de4932e6d5",
+            "verdict": "NO_MATERIAL_BLOCKER"
+          },
+          "role": "physical sensor-authority auditor",
+          "runtime_binary_sha256": "e40055465f137c8767b565b93ae10cbfe09f51f75e8f3e5371115c14fa4afe89",
+          "source_bundle_sha256": "7ccb1382bc070b1788c9c0bbbf1a27f0cf0dd791e8429b3305a1f8a9bbf8ba97",
+          "source_hashes_sha256": "660b470e2586fc46991f82350e3a97df1a3c0bf29ec57e29f492aa145afcdd3d",
+          "thread_id": "019f77ea-e7b0-7dc0-a977-05de4932e6d5",
+          "verdict": "NO_MATERIAL_BLOCKER"
+        },
+        "source_bundle_runtime_evidence_auditor": {
+          "agent_id": "019f77eb-10ef-7403-8a8b-a15d20395e55",
+          "audited_commit": "52040b0e3eecd4dd50370bcd518ef48dba6b4c53",
+          "body_canonical_sha256": "aef586cce1b0d421f0b15d221227c6269a09605ebf9faf9caefb0c4566f0c307",
+          "body_file_sha256": "aef586cce1b0d421f0b15d221227c6269a09605ebf9faf9caefb0c4566f0c307",
+          "body_path": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/SOURCE_AUTHORITY_C6_REVIEW/source_bundle_evidence_body.md",
+          "boundary_attestation": {
+            "no_checkout_mutation": true,
+            "no_file_edits": true,
+            "no_git_write": true,
+            "no_live_authority": true,
+            "no_pmu": true,
+            "no_target_contact": true
+          },
+          "final_response": true,
+          "material_blocker_ids": [],
+          "model": "gpt-5.6-sol",
+          "passed": true,
+          "receipt_file_sha256": "6c20ec1a8eb8f450409966a7291f242aba1d9d4f466a203770d0e57c436911ad",
+          "receipt_path": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_carrier_tomography_v1/SOURCE_AUTHORITY_C6_REVIEW/source_bundle_evidence_receipt.json",
+          "review_receipt": {
+            "agent_id": "019f77eb-10ef-7403-8a8b-a15d20395e55",
+            "audited_commit": "52040b0e3eecd4dd50370bcd518ef48dba6b4c53",
+            "evidence_origin": "codex_subagent_detached_receipt",
+            "final_response": true,
+            "issuer": "codex_subagent_read_only_review",
+            "material_blocker_ids": [],
+            "model": "gpt-5.6-sol",
+            "no_checkout_mutation": true,
+            "no_file_edits": true,
+            "no_git_write": true,
+            "no_live_authority": true,
+            "no_pmu": true,
+            "no_target_contact": true,
+            "receipt_kind": "detached_review_body_acknowledgment",
+            "review_body_canonicalization": "utf8_lf_single_trailing_newline",
+            "review_body_sha256": "aef586cce1b0d421f0b15d221227c6269a09605ebf9faf9caefb0c4566f0c307",
+            "role": "source/bundle/runtime evidence auditor",
+            "runtime_binary_sha256": "e40055465f137c8767b565b93ae10cbfe09f51f75e8f3e5371115c14fa4afe89",
+            "schema": "FAMILY10H_SOURCE_AUTHORITY_REVIEWER_RECEIPT_V3",
+            "self_authored": false,
+            "source_bundle_sha256": "7ccb1382bc070b1788c9c0bbbf1a27f0cf0dd791e8429b3305a1f8a9bbf8ba97",
+            "source_hashes_sha256": "660b470e2586fc46991f82350e3a97df1a3c0bf29ec57e29f492aa145afcdd3d",
+            "thread_id": "019f77eb-10ef-7403-8a8b-a15d20395e55",
+            "verdict": "NO_MATERIAL_BLOCKER"
+          },
+          "role": "source/bundle/runtime evidence auditor",
+          "runtime_binary_sha256": "e40055465f137c8767b565b93ae10cbfe09f51f75e8f3e5371115c14fa4afe89",
+          "source_bundle_sha256": "7ccb1382bc070b1788c9c0bbbf1a27f0cf0dd791e8429b3305a1f8a9bbf8ba97",
+          "source_hashes_sha256": "660b470e2586fc46991f82350e3a97df1a3c0bf29ec57e29f492aa145afcdd3d",
+          "thread_id": "019f77eb-10ef-7403-8a8b-a15d20395e55",
+          "verdict": "NO_MATERIAL_BLOCKER"
+        }
+      }
+    },
+    "review_report_path": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\SOURCE_AUTHORITY_C6_REVIEW_REPORTS.md",
+    "review_report_sha256": "ea74e419854ef13ec139a34e78ebb00e97ed478f584e8ad15ef4f148222967fa",
+    "runtime_binary_sha256": "e40055465f137c8767b565b93ae10cbfe09f51f75e8f3e5371115c14fa4afe89",
+    "source_authority_commit": "52040b0e3eecd4dd50370bcd518ef48dba6b4c53",
+    "source_bundle_sha256": "7ccb1382bc070b1788c9c0bbbf1a27f0cf0dd791e8429b3305a1f8a9bbf8ba97",
+    "source_hashes_sha256": "660b470e2586fc46991f82350e3a97df1a3c0bf29ec57e29f492aa145afcdd3d"
+  },
   "source_bundle": {
     "file_count": 9,
     "files": [
@@ -238,63 +687,290 @@
       "family10h_carrier_tomography_target.py",
       "run_family10h_carrier_tomography_v1.py"
     ],
-    "path": "D:\\CCC 2.0\\AI\\agent-governance-system\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\CARRIER_TOMOGRAPHY_SOURCE_BUNDLE.tar.gz",
-    "sha256": "cc6ea77cd30a94d753e5e30b4c4bc21e1976956cdb60cefd26d492ac4080fecd"
+    "path": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\CARRIER_TOMOGRAPHY_SOURCE_BUNDLE.tar.gz",
+    "sha256": "7ccb1382bc070b1788c9c0bbbf1a27f0cf0dd791e8429b3305a1f8a9bbf8ba97"
   },
   "source_hashes": {
+    "runtime_binary_authority": {
+      "compile_command_identity": {
+        "flags": [
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O2"
+        ],
+        "inputs": [
+          "family10h_carrier_tomography_runtime.c"
+        ],
+        "language_standard": "c11",
+        "output": "family10h_carrier_tomography_runtime"
+      },
+      "compile_equivalence_law": "byte_exact_isolated_compile",
+      "compiler_flags": [
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2"
+      ],
+      "compiler_identity": "gcc-compatible C compiler selected by controller find_c_compiler()",
+      "git_blob_id": "3c007e278b7c3f2b206708739fd9abab5d3e91e7",
+      "path": "family10h_carrier_tomography_runtime",
+      "present": true,
+      "runtime_c_sha256": "bff8d13a02b375029625164b98fb98e9c1e0f134c3b21a743f1b3a13770f85f8",
+      "runtime_h_sha256": "9e9fd1cb3ac1395d76791f9578695e781eaa01467b73801a371bdbceeb0e403e",
+      "schema": "FAMILY10H_CARRIER_TOMOGRAPHY_RUNTIME_BINARY_AUTHORITY_V1",
+      "sha256": "e40055465f137c8767b565b93ae10cbfe09f51f75e8f3e5371115c14fa4afe89",
+      "size": 22928
+    },
     "schema": "FAMILY10H_CARRIER_TOMOGRAPHY_SOURCE_HASHES_V1",
     "source_files": {
       "CARRIER_TOMOGRAPHY_CONTRACT.md": {
-        "sha256": "118a17200e50eeb44b5db0104b530736623feba190c5ed29527eee6e6173e2b7",
-        "size": 8971
+        "sha256": "e2ed0d3ef73766486983e15365d3ead38d3a9a963c3b0cad91b74d8150d24d22",
+        "size": 11358
       },
       "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.json": {
-        "sha256": "a6c30fd345a95e77db4da4190befabe8695309fb1c37b6739267c09b2470743b",
-        "size": 12822306
+        "sha256": "9658ea725d69ae384c85c5664505e59497d1e3291376128ee2160824ee7e0648",
+        "size": 12489213
       },
       "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.sha256": {
-        "sha256": "b052af68d832104fb27f8e255ac17e2717f44ff43f13c248615efc8a7bfb3ee2",
-        "size": 362
+        "sha256": "0eb44bbd0e0cd1f5a637fedc747acbd6f4069ad51aa52b73ad7aa86e17f94880",
+        "size": 355
       },
       "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.tsv": {
         "sha256": "b788a89f66eeb1074f5a8a591f669933efaaaa2ccfd7ef9ebb3715104fc25690",
         "size": 4327644
       },
       "family10h_carrier_tomography_public.py": {
-        "sha256": "98d2c73b4d7002b4ca66bd5d51de414283e7472c886eb303363461f3cf0f0f00",
-        "size": 94705
+        "sha256": "c9a4ba581f4e1a45ab3396412be7587a5278c8ace97ddd00ee1ff2f5f88828c8",
+        "size": 148569
       },
       "family10h_carrier_tomography_runtime.c": {
-        "sha256": "a3cf1b0747f6ca1885dbf51bf10e72af513dc6cc4ff6b6fb348660a223a0a5b7",
-        "size": 23507
+        "sha256": "bff8d13a02b375029625164b98fb98e9c1e0f134c3b21a743f1b3a13770f85f8",
+        "size": 25414
       },
       "family10h_carrier_tomography_runtime.h": {
         "sha256": "9e9fd1cb3ac1395d76791f9578695e781eaa01467b73801a371bdbceeb0e403e",
         "size": 1368
       },
       "family10h_carrier_tomography_target.py": {
-        "sha256": "f26242f7305e8aa39228d71ed80ab8225dbef46136d46dcd0b844b12a6cbc0c0",
-        "size": 23680
+        "sha256": "12c1ced11a32f5599f514a667b8b4ea80c433f22aeb14feadfac41d7fa633e2f",
+        "size": 250445
       },
       "run_family10h_carrier_tomography_v1.py": {
-        "sha256": "5e966a72e1b2578f62425a1e7d95a64b3918100116919694672322e36cb0cd15",
-        "size": 32352
+        "sha256": "82d9e37d380211a99b5b4ebeb424acd104852e873dfd83472eb6271ad64cfe4d",
+        "size": 453074
       }
     },
-    "source_hashes_sha256": "dd8628419d65d5d79ecc5d236f3e173093e4a2fb6cef8674ca80fc0b2937e17c"
+    "source_hashes_sha256": "660b470e2586fc46991f82350e3a97df1a3c0bf29ec57e29f492aa145afcdd3d"
   },
-  "starting_head_required": "836d53a81225fb37406528f1c25e87e208aa9495",
+  "starting_head_required": "8021563a6122b72316ddd218077b8b82e36f9055",
   "target_self_test": {
     "passed": true,
-    "sha256": "3d2443090118a032f3e63d00d0be959c06f8df4f5003fea38c0af055fc2543df"
+    "sha256": "d5e7677e6074c339187eb4be20e35b209ff94487a7d0b8d757f4ac743ad16998"
+  },
+  "temperature_sensor_authority": {
+    "active_attempt_counters": {
+      "live_invocation_count": 0,
+      "pmu_acquisition_count": 0,
+      "sensor_inventory_count": 1,
+      "target_contact_count": 1
+    },
+    "approved_hwmon_names": [
+      "k10temp"
+    ],
+    "approved_sensor_identity": {
+      "class_path": "/sys/class/hwmon/hwmon0/temp1_input",
+      "device_driver": "k10temp",
+      "device_modalias": "pci:v00001022d00001203sv00000000sd00000000bc06sc00i00",
+      "device_subsystem": "pci",
+      "hwmon_name": "k10temp",
+      "identity_sha256": "a993bb09ee6c38819f75f3be133cee859acc18ec8f62aa4ed8a57ee484fe1137",
+      "input_st_dev": 22,
+      "input_st_ino": 30803,
+      "input_st_mode": 33060,
+      "resolved_device_path": "/sys/devices/pci0000:00/0000:00:18.3",
+      "resolved_driver_path": "/sys/bus/pci/drivers/k10temp",
+      "resolved_hwmon_path": "/sys/devices/pci0000:00/0000:00:18.3/hwmon/hwmon0",
+      "resolved_input_path": "/sys/devices/pci0000:00/0000:00:18.3/hwmon/hwmon0/temp1_input",
+      "resolved_subsystem_path": "/sys/bus/pci",
+      "sensor_input": "temp1_input",
+      "sensor_label_present": false,
+      "sensor_label_value": null,
+      "sensor_semantic_profile": "LEGACY_FAMILY10H_K10TEMP_TEMP1_V1",
+      "sensor_semantic_role": "Tctl"
+    },
+    "approved_sensor_labels": [
+      "Tctl"
+    ],
+    "attempt_receipt_file_sha256": "0d9f8a2b8bbd90ccb55fe3beb70cde087f69902f52aaa618f5423db5523cdfbc",
+    "attempt_receipt_path": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\CARRIER_TOMOGRAPHY_DISCOVERY_ATTEMPT.json",
+    "authority_receipt_failures": [],
+    "authority_receipt_file_sha256": "f11b996b8843a5636d769c5d0573c0dc771fe01af0c4178e55b444df6e724c57",
+    "authority_receipt_passed": true,
+    "authority_receipt_path": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\CARRIER_TOMOGRAPHY_TEMPERATURE_SENSOR_AUTHORITY.json",
+    "authority_receipt_present": true,
+    "challenge_receipt_file_sha256": "bbbdd436ed243dc396ec6f60b55fe549bface85ed3196573dcd25a48c379c9e7",
+    "challenge_receipt_path": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\CARRIER_TOMOGRAPHY_TEMPERATURE_SENSOR_CHALLENGE.json",
+    "contact_counters": {
+      "live_invocation_count": 0,
+      "pmu_acquisition_count": 0,
+      "sensor_inventory_count": 1,
+      "target_contact_count": 1
+    },
+    "controller_challenge": {
+      "authority": "controller_issued_temperature_sensor_challenge",
+      "authorized_commit": "52040b0e3eecd4dd50370bcd518ef48dba6b4c53",
+      "controller_nonce_sha256": "f11c13d72d43f3ab10f4886f5a23bef11567b8d0a138f63be6e3d0840763be33",
+      "runtime_binary_sha256": "e40055465f137c8767b565b93ae10cbfe09f51f75e8f3e5371115c14fa4afe89",
+      "schedule_canonical_sha256": "50b8dae91e8c84523b1bf22dc0ef7afea76ca39c3ec8faede1cecf0749eec6c9",
+      "schedule_json_sha256": "9658ea725d69ae384c85c5664505e59497d1e3291376128ee2160824ee7e0648",
+      "schedule_tsv_sha256": "b788a89f66eeb1074f5a8a591f669933efaaaa2ccfd7ef9ebb3715104fc25690",
+      "schema": "FAMILY10H_CARRIER_TOMOGRAPHY_TEMPERATURE_AUTHORITY_CHALLENGE_V1",
+      "science_package_id": "family10h_carrier_tomography_v1_0",
+      "source_authority_review": {
+        "findings_sha256": "7ccd02dcca1aabbf77735684ee3079722683470404f51c9ee0589a2e38b9a562",
+        "review_quorum_sha256": "36498ace6893aa8179e48f81c39858fd0ab689b001a8fb9254b79dd32c2765b7",
+        "review_report_sha256": "ea74e419854ef13ec139a34e78ebb00e97ed478f584e8ad15ef4f148222967fa",
+        "runtime_binary_sha256": "e40055465f137c8767b565b93ae10cbfe09f51f75e8f3e5371115c14fa4afe89",
+        "source_authority_commit": "52040b0e3eecd4dd50370bcd518ef48dba6b4c53",
+        "source_bundle_sha256": "7ccb1382bc070b1788c9c0bbbf1a27f0cf0dd791e8429b3305a1f8a9bbf8ba97",
+        "source_hashes_sha256": "660b470e2586fc46991f82350e3a97df1a3c0bf29ec57e29f492aa145afcdd3d"
+      },
+      "source_bundle_sha256": "7ccb1382bc070b1788c9c0bbbf1a27f0cf0dd791e8429b3305a1f8a9bbf8ba97",
+      "source_hashes_sha256": "660b470e2586fc46991f82350e3a97df1a3c0bf29ec57e29f492aa145afcdd3d",
+      "transaction_run_id": "family10h_carrier_tomography_v1_0",
+      "transport_scope": {
+        "remote_base_root": "/root/catcas_live_small_wall/family10h_carrier_tomography_v1_0_sensor_authority_discovery",
+        "remote_receipt_path": "/root/catcas_live_small_wall/family10h_carrier_tomography_v1_0_sensor_authority_discovery/f11c13d72d43f3ab/source/CARRIER_TOMOGRAPHY_TARGET_DISCOVERY_RECEIPT.json",
+        "remote_root": "/root/catcas_live_small_wall/family10h_carrier_tomography_v1_0_sensor_authority_discovery/f11c13d72d43f3ab",
+        "remote_source_root": "/root/catcas_live_small_wall/family10h_carrier_tomography_v1_0_sensor_authority_discovery/f11c13d72d43f3ab/source",
+        "target_host": "root@192.168.137.100"
+      }
+    },
+    "controller_challenge_sha256": "5601fee537e3f446c496d1b91daf78a3d4ce7052ee85ce94ae3dcaf834e8ae1b",
+    "controller_nonce_env": "FAMILY10H_CARRIER_TOMOGRAPHY_TEMPERATURE_AUTHORITY_NONCE",
+    "controller_nonce_sha256_env": "FAMILY10H_CARRIER_TOMOGRAPHY_TEMPERATURE_AUTHORITY_NONCE_SHA256",
+    "discovery_transport_file_sha256": "f4b5889da98d6f69262a4c636f250a3de855322572b7c8be4dce269fd7511ed0",
+    "discovery_transport_path": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\CARRIER_TOMOGRAPHY_DISCOVERY_TRANSPORT.json",
+    "historical_attempt_index_metadata_reporting_only": {
+      "authoritative_for_active_transaction": false,
+      "checkout_file_sha256": "0a4444d7d01602bb2390c495cd1d76a1fdb072b1a56acfb6bdde2df1628b2e45",
+      "file_sha256": "74f4934e19bdc43abb3bf4ee1ad101f53307e46c003a969ce03c33cc57c88642",
+      "file_sha256_canonicalization": "git_text_auto_lf",
+      "git_blob_id": "20fbd66fc646e11f4cbe9cb7b6bc5c010d82f155",
+      "git_blob_matches_file_sha256": true,
+      "git_blob_sha256": "74f4934e19bdc43abb3bf4ee1ad101f53307e46c003a969ce03c33cc57c88642",
+      "git_blob_size": 7808,
+      "git_head": "a121381130ef6eef2757ff5c014e22990a88f774",
+      "path": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\SENSOR_AUTHORITY_ATTEMPT_HISTORY\\ATTEMPT_HISTORY_INDEX.json"
+    },
+    "historical_lane_contact_report": {
+      "authoritative_for_active_transaction": false,
+      "complete_cryptographic_lane_ledger_claimed": false,
+      "components": [
+        {
+          "authoritative_for_active_transaction": false,
+          "component": "sensor-authority attempt history",
+          "counters": {
+            "live_invocation_count": 0,
+            "pmu_acquisition_count": 0,
+            "sensor_inventory_count": 0,
+            "target_contact_count": 2
+          }
+        },
+        {
+          "authoritative_for_active_transaction": false,
+          "component": "affinity observation family10h_affinity_capability_observation_v1.sha256.json",
+          "counters": {
+            "live_invocation_count": 0,
+            "pmu_acquisition_count": 0,
+            "sensor_inventory_count": 0,
+            "target_contact_count": 1
+          },
+          "observation_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "authoritative_for_active_transaction": false,
+          "component": "affinity observation family10h_affinity_capability_observation_v1_stdin.sha256.json",
+          "counters": {
+            "live_invocation_count": 0,
+            "pmu_acquisition_count": 0,
+            "sensor_inventory_count": 0,
+            "target_contact_count": 1
+          },
+          "observation_sha256": "a516a56aed1154f2442cb68b4e0a25a79a01cb6dab4a1bf9cc6815b7095db4c2"
+        }
+      ],
+      "failures": [],
+      "known_counters_before_active_attempt": {
+        "live_invocation_count": 0,
+        "pmu_acquisition_count": 0,
+        "sensor_inventory_count": 0,
+        "target_contact_count": 4
+      },
+      "passed": true,
+      "schema": "FAMILY10H_HISTORICAL_LANE_CONTACT_REPORT_V1"
+    },
+    "identity_stability_required": "temperature_after.identity must exactly match temperature_before.identity",
+    "known_cumulative_lane_counters_reporting_only": {
+      "live_invocation_count": 0,
+      "pmu_acquisition_count": 0,
+      "sensor_inventory_count": 1,
+      "target_contact_count": 5
+    },
+    "known_prior_lane_counters_reporting_only": {
+      "live_invocation_count": 0,
+      "pmu_acquisition_count": 0,
+      "sensor_inventory_count": 0,
+      "target_contact_count": 4
+    },
+    "legacy_family10h_label_law": "temp1_label absent is accepted; temp1_label present must be exactly Tctl",
+    "legacy_family10h_sensor_input": "temp1_input",
+    "legacy_family10h_sensor_profile": "LEGACY_FAMILY10H_K10TEMP_TEMP1_V1",
+    "legacy_family10h_sensor_role": "Tctl",
+    "rejects_identity_drift": true,
+    "rejects_non_cpu_sensors": true,
+    "rejects_path_substitution": true,
+    "rejects_same_class_path_substitution": true,
+    "rejects_unreadable_approved_sensor": true,
+    "required_identity_fields": [
+      "hwmon_name",
+      "sensor_label_present",
+      "sensor_label_value",
+      "sensor_input",
+      "sensor_semantic_role",
+      "sensor_semantic_profile",
+      "class_path",
+      "resolved_input_path",
+      "resolved_hwmon_path",
+      "resolved_device_path",
+      "resolved_driver_path",
+      "resolved_subsystem_path",
+      "device_driver",
+      "device_subsystem",
+      "device_modalias",
+      "input_st_dev",
+      "input_st_ino",
+      "input_st_mode"
+    ],
+    "resolved_identity_bound_in_evidence": true,
+    "self_authored_discovery_without_controller_challenge_cannot_freeze": true,
+    "source_authority_commit": "52040b0e3eecd4dd50370bcd518ef48dba6b4c53",
+    "synthetic_or_provenance_free_identity_cannot_freeze": true,
+    "target_discovery_receipt_file_sha256": "464ec8b5b0db8a969548064f46a0fc447b699486f962547529cf4dc047172ca8",
+    "target_discovery_receipt_path": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_carrier_tomography_v1\\CARRIER_TOMOGRAPHY_TARGET_DISCOVERY_RECEIPT.json"
   },
   "transaction_run_id": "family10h_carrier_tomography_v1_0",
   "transport_simulation": {
     "passed": true,
-    "sha256": "df4bf2baca163b28fb8310ae6170fec0a1d3602b181f1abe67518be8884ceab0"
+    "sha256": "4a11bfdd155123abc9631f9aadec4ff5017392681dd9c195cc8afa094eae6938"
   },
   "zero_live_contact_attestation": {
     "live_invocation_count": 0,
-    "target_contact_count": 0
+    "pmu_acquisition_count": 0,
+    "sensor_inventory_count": 1,
+    "target_contact_count": 1
   }
 }

@@ -1,0 +1,89 @@
+{
+  "claim_boundary": {
+    "exploratory_only": true,
+    "positive_scientific_claim": false,
+    "small_wall_crossed": false
+  },
+  "mechanism_question": "Whether the temporal-order relation coordinate requires source preparation or is replayed by receiver/query-order structure under no-source-preparation controls.",
+  "pair_sample_count": 256,
+  "rows_per_variant": 512,
+  "run_id": "family10h_relation_query_odd_lifecycle_probe_v1_0",
+  "schedule_manifest_sha256": "35566dae50cc0cdaf00ad3a6033658f0860038ee9e414f03ca1015c050d77bf9",
+  "schema": "FAMILY10H_RELATION_QUERY_ODD_LIFECYCLE_PROBE_DISCOVERY_SCHEDULE_MANIFEST_V1",
+  "source_schedule": "D:\\CCC 2.0\\AI\\agent-governance-system-family10h\\THOUGHT\\LAB\\CAT_CAS\\7_decoder\\50_phase_bm_cpu\\50_6_fixed_point_substrate\\14_noncollapse_frontier\\phase6b6\\live_small_wall\\carrier_state_tomography\\family10h_primary_minus_sham_local_paired_differential_v1\\LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES\\round0_query_relation_pair.tsv",
+  "source_schedule_sha256": "87e02f2c4e7e1377e96df2d76493e975667d02ee61358d54266748bcd4489c8c",
+  "variants": {
+    "alive_inverted": {
+      "expected_pair_observation_count": 131072,
+      "path": "QUERY_ODD_LIFECYCLE_PROBE_SCHEDULES/alive_inverted.tsv",
+      "query": "query_inversion_control",
+      "row_count": 512,
+      "sha256": "ac0a6a44bc546599a897c44b1acbe0e3fcf0f6f5271d0bfbcb463969416ab0d7",
+      "size_bytes": 571039
+    },
+    "alive_primary": {
+      "expected_pair_observation_count": 131072,
+      "path": "QUERY_ODD_LIFECYCLE_PROBE_SCHEDULES/alive_primary.tsv",
+      "query": "query_relation_pair",
+      "row_count": 512,
+      "sha256": "67d1f16e6935895fcedbd1d08e3d4b7dd24b49605fa0e3554ce0da1502b4d6e9",
+      "size_bytes": 554143
+    },
+    "alive_sham": {
+      "expected_pair_observation_count": 131072,
+      "path": "QUERY_ODD_LIFECYCLE_PROBE_SCHEDULES/alive_sham.tsv",
+      "query": "relation_sham",
+      "row_count": 512,
+      "sha256": "c66f38919c1f4cca447c25ea8dae3bc7e8df7600a1cd5c32459f992001ed3cc4",
+      "size_bytes": 543391
+    },
+    "dead_inverted": {
+      "expected_pair_observation_count": 131072,
+      "path": "QUERY_ODD_LIFECYCLE_PROBE_SCHEDULES/dead_inverted.tsv",
+      "query": "dead_query_inversion_control",
+      "row_count": 512,
+      "sha256": "7768bbdddcfb78de6101287dbdfa823a1f03580381e80fec3cf00afaa1ca556e",
+      "size_bytes": 575647
+    },
+    "dead_primary": {
+      "expected_pair_observation_count": 131072,
+      "path": "QUERY_ODD_LIFECYCLE_PROBE_SCHEDULES/dead_primary.tsv",
+      "query": "dead_query_relation_pair_control",
+      "row_count": 512,
+      "sha256": "1c60388fcc695c0ab4b8de0afd47358b2f7729832b0fe68d5964c690c0611c1d",
+      "size_bytes": 578719
+    },
+    "dead_sham": {
+      "expected_pair_observation_count": 131072,
+      "path": "QUERY_ODD_LIFECYCLE_PROBE_SCHEDULES/dead_sham.tsv",
+      "query": "dead_relation_sham_control",
+      "row_count": 512,
+      "sha256": "b23df6233cff0b60333c25f5987e00f803f1b006b0f5c440480d72c0dc0a5a58",
+      "size_bytes": 560287
+    },
+    "source_off_inverted": {
+      "expected_pair_observation_count": 131072,
+      "path": "QUERY_ODD_LIFECYCLE_PROBE_SCHEDULES/source_off_inverted.tsv",
+      "query": "source_off_query_inversion_control",
+      "row_count": 512,
+      "sha256": "b1ed4a422f1a808d15267b3f1d557f9bb59c76efb2a8e40bf25ad76220e32913",
+      "size_bytes": 603295
+    },
+    "source_off_primary": {
+      "expected_pair_observation_count": 131072,
+      "path": "QUERY_ODD_LIFECYCLE_PROBE_SCHEDULES/source_off_primary.tsv",
+      "query": "source_off_query_relation_pair_control",
+      "row_count": 512,
+      "sha256": "dd0427c0544e6d4649c8ac8c7f77cfd3ea56bec268bbc70d51418beee5a118dc",
+      "size_bytes": 606367
+    },
+    "source_off_sham": {
+      "expected_pair_observation_count": 131072,
+      "path": "QUERY_ODD_LIFECYCLE_PROBE_SCHEDULES/source_off_sham.tsv",
+      "query": "source_off_relation_sham_control",
+      "row_count": 512,
+      "sha256": "67b0b75dd5bdfd7eab31fe21a507c7b982999b68f956d41ee0179604f18dd3f1",
+      "size_bytes": 587935
+    }
+  }
+}

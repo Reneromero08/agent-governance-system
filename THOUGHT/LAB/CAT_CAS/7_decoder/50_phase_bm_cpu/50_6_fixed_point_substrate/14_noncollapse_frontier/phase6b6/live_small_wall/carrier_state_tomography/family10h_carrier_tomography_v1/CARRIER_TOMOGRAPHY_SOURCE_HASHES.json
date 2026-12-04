@@ -1,42 +1,75 @@
 {
+  "runtime_binary_authority": {
+    "compile_command_identity": {
+      "flags": [
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2"
+      ],
+      "inputs": [
+        "family10h_carrier_tomography_runtime.c"
+      ],
+      "language_standard": "c11",
+      "output": "family10h_carrier_tomography_runtime"
+    },
+    "compile_equivalence_law": "byte_exact_isolated_compile",
+    "compiler_flags": [
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2"
+    ],
+    "compiler_identity": "gcc-compatible C compiler selected by controller find_c_compiler()",
+    "git_blob_id": "3c007e278b7c3f2b206708739fd9abab5d3e91e7",
+    "path": "family10h_carrier_tomography_runtime",
+    "present": true,
+    "runtime_c_sha256": "bff8d13a02b375029625164b98fb98e9c1e0f134c3b21a743f1b3a13770f85f8",
+    "runtime_h_sha256": "9e9fd1cb3ac1395d76791f9578695e781eaa01467b73801a371bdbceeb0e403e",
+    "schema": "FAMILY10H_CARRIER_TOMOGRAPHY_RUNTIME_BINARY_AUTHORITY_V1",
+    "sha256": "e40055465f137c8767b565b93ae10cbfe09f51f75e8f3e5371115c14fa4afe89",
+    "size": 22928
+  },
   "schema": "FAMILY10H_CARRIER_TOMOGRAPHY_SOURCE_HASHES_V1",
   "source_files": {
     "CARRIER_TOMOGRAPHY_CONTRACT.md": {
-      "sha256": "118a17200e50eeb44b5db0104b530736623feba190c5ed29527eee6e6173e2b7",
-      "size": 8971
+      "sha256": "e2ed0d3ef73766486983e15365d3ead38d3a9a963c3b0cad91b74d8150d24d22",
+      "size": 11358
     },
     "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.json": {
-      "sha256": "a6c30fd345a95e77db4da4190befabe8695309fb1c37b6739267c09b2470743b",
-      "size": 12822306
+      "sha256": "9658ea725d69ae384c85c5664505e59497d1e3291376128ee2160824ee7e0648",
+      "size": 12489213
     },
     "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.sha256": {
-      "sha256": "b052af68d832104fb27f8e255ac17e2717f44ff43f13c248615efc8a7bfb3ee2",
-      "size": 362
+      "sha256": "0eb44bbd0e0cd1f5a637fedc747acbd6f4069ad51aa52b73ad7aa86e17f94880",
+      "size": 355
     },
     "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.tsv": {
       "sha256": "b788a89f66eeb1074f5a8a591f669933efaaaa2ccfd7ef9ebb3715104fc25690",
       "size": 4327644
     },
     "family10h_carrier_tomography_public.py": {
-      "sha256": "98d2c73b4d7002b4ca66bd5d51de414283e7472c886eb303363461f3cf0f0f00",
-      "size": 94705
+      "sha256": "c9a4ba581f4e1a45ab3396412be7587a5278c8ace97ddd00ee1ff2f5f88828c8",
+      "size": 148569
     },
     "family10h_carrier_tomography_runtime.c": {
-      "sha256": "a3cf1b0747f6ca1885dbf51bf10e72af513dc6cc4ff6b6fb348660a223a0a5b7",
-      "size": 23507
+      "sha256": "bff8d13a02b375029625164b98fb98e9c1e0f134c3b21a743f1b3a13770f85f8",
+      "size": 25414
     },
     "family10h_carrier_tomography_runtime.h": {
       "sha256": "9e9fd1cb3ac1395d76791f9578695e781eaa01467b73801a371bdbceeb0e403e",
       "size": 1368
     },
     "family10h_carrier_tomography_target.py": {
-      "sha256": "f26242f7305e8aa39228d71ed80ab8225dbef46136d46dcd0b844b12a6cbc0c0",
-      "size": 23680
+      "sha256": "12c1ced11a32f5599f514a667b8b4ea80c433f22aeb14feadfac41d7fa633e2f",
+      "size": 250445
     },
     "run_family10h_carrier_tomography_v1.py": {
-      "sha256": "5e966a72e1b2578f62425a1e7d95a64b3918100116919694672322e36cb0cd15",
-      "size": 32352
+      "sha256": "82d9e37d380211a99b5b4ebeb424acd104852e873dfd83472eb6271ad64cfe4d",
+      "size": 453074
     }
   },
-  "source_hashes_sha256": "dd8628419d65d5d79ecc5d236f3e173093e4a2fb6cef8674ca80fc0b2937e17c"
+  "source_hashes_sha256": "660b470e2586fc46991f82350e3a97df1a3c0bf29ec57e29f492aa145afcdd3d"
 }

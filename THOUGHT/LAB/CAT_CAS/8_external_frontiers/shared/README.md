@@ -1,6 +1,6 @@
 # Shared External Frontier Substrate
 
-**Status:** OPEN  
+**Status:** `ACTIVE__SOURCE_FREEZE_V1_IMPLEMENTED`<br>
 **Purpose:** domain-independent contracts, evidence custody, replay, and transfer infrastructure
 
 ---
@@ -25,7 +25,7 @@ Do not place field arithmetic, CT geometry, ARC logic, theorem generators, ECC c
 
 ---
 
-# 2. Planned module layout
+# 2. Module layout
 
 ```text
 shared/
@@ -37,6 +37,7 @@ shared/
     adjudication_record.schema.json
     transfer_record.schema.json
   source_freeze/
+    manifest.py
   evidence/
   replay/
   adjudication/
@@ -45,6 +46,16 @@ shared/
 ```
 
 Directories are created when executable code lands. Do not commit empty placeholders.
+
+Implemented now:
+
+```text
+source_freeze/manifest.py
+```
+
+It validates required source-manifest fields, exact Git commit shape, HTTPS source
+records, unique artifact roles, SHA-256 values, and the canonical specification digest.
+Exp 51 is its first bound frontier.
 
 ---
 
@@ -209,16 +220,23 @@ forbidden_claims
 
 ---
 
-# 10. First implementation slice
+# 10. Implementation sequence
 
-The smallest useful shared implementation is:
+Completed:
 
 1. source manifest loader;
-2. SHA-256 bundle digest;
-3. run manifest writer;
-4. artifact hash walker;
-5. replay command runner;
-6. adjudication record writer;
-7. transfer-record validator.
+2. canonical specification digest;
+3. required-field and artifact-hash validation;
+4. first real binding to Exp 51.
 
-Build this only after the first active frontier is selected, so the schema is tested against a real object rather than designed indefinitely in abstraction.
+Next shared slice, driven by Exp 51 clean-head replay:
+
+1. run manifest writer;
+2. artifact hash walker;
+3. replay command runner;
+4. adjudication record writer;
+5. transfer-record validator;
+6. generic hidden-enumeration and relaxed-boundary scan.
+
+Shared infrastructure remains subordinate to an active frontier. It must not expand into
+an abstract framework without a real experiment consuming each new contract.

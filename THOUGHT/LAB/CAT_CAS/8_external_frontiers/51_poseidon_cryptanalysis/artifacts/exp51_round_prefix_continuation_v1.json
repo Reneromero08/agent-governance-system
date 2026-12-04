@@ -1,0 +1,1983 @@
+{
+  "aggregate": {
+    "all_continuation_roots_exact": true,
+    "all_success_restorations_verified": true,
+    "cases": 8,
+    "claim_ceiling": "E1 toy evidence for or against target-constant round-prefix continuation. No official witness, C5 asymptotic advantage, or physical claim.",
+    "continuation_case_recall": 0.0,
+    "continuation_target_success_cases": 0,
+    "fresh_case_recall": 0.5,
+    "fresh_target_success_cases": 3,
+    "median_continuation_to_target_exhaustive_ratio": null,
+    "result_class": "ROUND_CONTINUATION_TOY_NOT_ESTABLISHED",
+    "target_soluble_cases": 6
+  },
+  "artifact_digest": "d2da3578b855da28d5e1cf10323ceebc134bfbfecc36dcae0ed2ae540f6c6946",
+  "cases": [
+    {
+      "case_id": "p17_target_rp6_q0",
+      "continuation_target_roots": [],
+      "continuation_to_target_exhaustive_ratio": null,
+      "fresh_target_baseline": {
+        "all_success_restorations_verified": true,
+        "evaluations": 806,
+        "false_roots": [],
+        "found_roots": [
+          [
+            14,
+            16
+          ]
+        ],
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 36,
+          "FIXED_POINT_ACCEPTED": 1,
+          "SINGULAR_JACOBIAN": 27
+        }
+      },
+      "fresh_to_target_exhaustive_ratio": 0.358560794044665,
+      "initial_start_schedule_digest": "27ee32fcee4b836f9aea81c32c47a535f3d0d13f0e6b64df03111aabd8445cf6",
+      "mechanism_evaluations_including_bootstrap": 609,
+      "prime": 17,
+      "quotient": [
+        [
+          7,
+          12
+        ]
+      ],
+      "result_class": "FRESH_NEWTON_REACHED_TARGET_CONTINUATION_FAILED",
+      "stages": [
+        {
+          "active_partial_rounds": 0,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 609,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 64,
+            "status_counts": {
+              "CYCLE": 1,
+              "SINGULAR_JACOBIAN": 63
+            }
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 289,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "27ee32fcee4b836f9aea81c32c47a535f3d0d13f0e6b64df03111aabd8445cf6"
+        },
+        {
+          "active_partial_rounds": 1,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                12,
+                14
+              ],
+              [
+                16,
+                9
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 289,
+            "root_count": 2,
+            "roots": [
+              [
+                12,
+                14
+              ],
+              [
+                16,
+                9
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 2,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                15,
+                14
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 289,
+            "root_count": 1,
+            "roots": [
+              [
+                15,
+                14
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 3,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                10,
+                15
+              ],
+              [
+                13,
+                7
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 289,
+            "root_count": 2,
+            "roots": [
+              [
+                10,
+                15
+              ],
+              [
+                13,
+                7
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 4,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                1,
+                12
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 289,
+            "root_count": 1,
+            "roots": [
+              [
+                1,
+                12
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 5,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                9,
+                4
+              ],
+              [
+                12,
+                7
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 289,
+            "root_count": 2,
+            "roots": [
+              [
+                9,
+                4
+              ],
+              [
+                12,
+                7
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 6,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                14,
+                16
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 289,
+            "root_count": 1,
+            "roots": [
+              [
+                14,
+                16
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "target_exhaustive_space": 289,
+      "target_partial_rounds": 6
+    },
+    {
+      "case_id": "p17_target_rp6_q1",
+      "continuation_target_roots": [],
+      "continuation_to_target_exhaustive_ratio": null,
+      "fresh_target_baseline": {
+        "all_success_restorations_verified": true,
+        "evaluations": 559,
+        "false_roots": [],
+        "found_roots": [
+          [
+            6,
+            3
+          ],
+          [
+            13,
+            6
+          ]
+        ],
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 2,
+          "FIXED_POINT_ACCEPTED": 4,
+          "SINGULAR_JACOBIAN": 58
+        }
+      },
+      "fresh_to_target_exhaustive_ratio": 0.516994633273703,
+      "initial_start_schedule_digest": "c622207382c5606cdf357794cbe3e92dc6415e60e83bf0af8472ae37a0917cd7",
+      "mechanism_evaluations_including_bootstrap": 1101,
+      "prime": 17,
+      "quotient": [
+        [
+          16,
+          14
+        ]
+      ],
+      "result_class": "FRESH_NEWTON_REACHED_TARGET_CONTINUATION_FAILED",
+      "stages": [
+        {
+          "active_partial_rounds": 0,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 1024,
+            "false_roots": [],
+            "found_roots": [
+              [
+                13,
+                0
+              ]
+            ],
+            "missed_roots": [
+              [
+                4,
+                5
+              ]
+            ],
+            "starts": 64,
+            "status_counts": {
+              "FIXED_POINT_ACCEPTED": 45,
+              "SINGULAR_JACOBIAN": 19
+            }
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 289,
+            "root_count": 2,
+            "roots": [
+              [
+                4,
+                5
+              ],
+              [
+                13,
+                0
+              ]
+            ]
+          },
+          "start_schedule_digest": "c622207382c5606cdf357794cbe3e92dc6415e60e83bf0af8472ae37a0917cd7"
+        },
+        {
+          "active_partial_rounds": 1,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 77,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                9,
+                12
+              ],
+              [
+                14,
+                9
+              ]
+            ],
+            "starts": 9,
+            "status_counts": {
+              "SINGULAR_JACOBIAN": 9
+            }
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 289,
+            "root_count": 2,
+            "roots": [
+              [
+                9,
+                12
+              ],
+              [
+                14,
+                9
+              ]
+            ]
+          },
+          "start_schedule_digest": "191396e1a061dbe66c912d5c598741df83672176f0543d8d79d89e7452901995"
+        },
+        {
+          "active_partial_rounds": 2,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 289,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 3,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 289,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 4,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 289,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 5,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                16,
+                10
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 289,
+            "root_count": 1,
+            "roots": [
+              [
+                16,
+                10
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 6,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                6,
+                3
+              ],
+              [
+                13,
+                6
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 289,
+            "root_count": 2,
+            "roots": [
+              [
+                6,
+                3
+              ],
+              [
+                13,
+                6
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "target_exhaustive_space": 289,
+      "target_partial_rounds": 6
+    },
+    {
+      "case_id": "p29_target_rp6_q0",
+      "continuation_target_roots": [],
+      "continuation_to_target_exhaustive_ratio": null,
+      "fresh_target_baseline": {
+        "all_success_restorations_verified": true,
+        "evaluations": 1308,
+        "false_roots": [],
+        "found_roots": [],
+        "missed_roots": [
+          [
+            16,
+            9
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 2,
+          "ITERATION_LIMIT": 12,
+          "SINGULAR_JACOBIAN": 50
+        }
+      },
+      "fresh_to_target_exhaustive_ratio": null,
+      "initial_start_schedule_digest": "2148b20ceb272925dfa87655fcb98961948bcc5ed9b72fc9ed43a616895e6eeb",
+      "mechanism_evaluations_including_bootstrap": 945,
+      "prime": 29,
+      "quotient": [
+        [
+          19,
+          22
+        ]
+      ],
+      "result_class": "TARGET_FIXED_POINT_EXISTS_LOCAL_DYNAMICS_MISSED",
+      "stages": [
+        {
+          "active_partial_rounds": 0,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 945,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 64,
+            "status_counts": {
+              "ITERATION_LIMIT": 3,
+              "SINGULAR_JACOBIAN": 61
+            }
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 841,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "2148b20ceb272925dfa87655fcb98961948bcc5ed9b72fc9ed43a616895e6eeb"
+        },
+        {
+          "active_partial_rounds": 1,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                20,
+                23
+              ],
+              [
+                21,
+                0
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 841,
+            "root_count": 2,
+            "roots": [
+              [
+                20,
+                23
+              ],
+              [
+                21,
+                0
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 2,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                5,
+                3
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 841,
+            "root_count": 1,
+            "roots": [
+              [
+                5,
+                3
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 3,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 841,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 4,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                14,
+                0
+              ],
+              [
+                20,
+                26
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 841,
+            "root_count": 2,
+            "roots": [
+              [
+                14,
+                0
+              ],
+              [
+                20,
+                26
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 5,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 841,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 6,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                16,
+                9
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 841,
+            "root_count": 1,
+            "roots": [
+              [
+                16,
+                9
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "target_exhaustive_space": 841,
+      "target_partial_rounds": 6
+    },
+    {
+      "case_id": "p29_target_rp6_q1",
+      "continuation_target_roots": [],
+      "continuation_to_target_exhaustive_ratio": null,
+      "fresh_target_baseline": {
+        "all_success_restorations_verified": true,
+        "evaluations": 738,
+        "false_roots": [],
+        "found_roots": [],
+        "missed_roots": [
+          [
+            11,
+            28
+          ],
+          [
+            12,
+            0
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 22,
+          "SINGULAR_JACOBIAN": 42
+        }
+      },
+      "fresh_to_target_exhaustive_ratio": null,
+      "initial_start_schedule_digest": "33ce2a0377a0c34a42cb0e272002bc1f22a6dbaa81b1563c8f62cfc43aa60c96",
+      "mechanism_evaluations_including_bootstrap": 1080,
+      "prime": 29,
+      "quotient": [
+        [
+          26,
+          16
+        ]
+      ],
+      "result_class": "TARGET_FIXED_POINT_EXISTS_LOCAL_DYNAMICS_MISSED",
+      "stages": [
+        {
+          "active_partial_rounds": 0,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 1080,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                12,
+                9
+              ],
+              [
+                20,
+                19
+              ]
+            ],
+            "starts": 64,
+            "status_counts": {
+              "ITERATION_LIMIT": 8,
+              "SINGULAR_JACOBIAN": 56
+            }
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 841,
+            "root_count": 2,
+            "roots": [
+              [
+                12,
+                9
+              ],
+              [
+                20,
+                19
+              ]
+            ]
+          },
+          "start_schedule_digest": "33ce2a0377a0c34a42cb0e272002bc1f22a6dbaa81b1563c8f62cfc43aa60c96"
+        },
+        {
+          "active_partial_rounds": 1,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                0,
+                8
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 841,
+            "root_count": 1,
+            "roots": [
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 2,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                23,
+                8
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 841,
+            "root_count": 1,
+            "roots": [
+              [
+                23,
+                8
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 3,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                22,
+                11
+              ],
+              [
+                28,
+                17
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 841,
+            "root_count": 2,
+            "roots": [
+              [
+                22,
+                11
+              ],
+              [
+                28,
+                17
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 4,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                16,
+                11
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 841,
+            "root_count": 1,
+            "roots": [
+              [
+                16,
+                11
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 5,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                14,
+                27
+              ],
+              [
+                17,
+                6
+              ],
+              [
+                18,
+                16
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 841,
+            "root_count": 3,
+            "roots": [
+              [
+                14,
+                27
+              ],
+              [
+                17,
+                6
+              ],
+              [
+                18,
+                16
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 6,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                11,
+                28
+              ],
+              [
+                12,
+                0
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 841,
+            "root_count": 2,
+            "roots": [
+              [
+                11,
+                28
+              ],
+              [
+                12,
+                0
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "target_exhaustive_space": 841,
+      "target_partial_rounds": 6
+    },
+    {
+      "case_id": "p41_target_rp6_q0",
+      "continuation_target_roots": [],
+      "continuation_to_target_exhaustive_ratio": null,
+      "fresh_target_baseline": {
+        "all_success_restorations_verified": true,
+        "evaluations": 1308,
+        "false_roots": [],
+        "found_roots": [
+          [
+            35,
+            40
+          ]
+        ],
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "FIXED_POINT_ACCEPTED": 1,
+          "ITERATION_LIMIT": 18,
+          "SINGULAR_JACOBIAN": 45
+        }
+      },
+      "fresh_to_target_exhaustive_ratio": 1.2851681957186545,
+      "initial_start_schedule_digest": "9cae15651004ec4cc6febe7f49ddb8576d0a0a69f773c9bb54f88c87a95dd1e7",
+      "mechanism_evaluations_including_bootstrap": 1599,
+      "prime": 41,
+      "quotient": [
+        [
+          20,
+          4
+        ]
+      ],
+      "result_class": "FRESH_NEWTON_REACHED_TARGET_CONTINUATION_FAILED",
+      "stages": [
+        {
+          "active_partial_rounds": 0,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 1599,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 64,
+            "status_counts": {
+              "CYCLE": 1,
+              "ITERATION_LIMIT": 38,
+              "SINGULAR_JACOBIAN": 25
+            }
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 1681,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "9cae15651004ec4cc6febe7f49ddb8576d0a0a69f773c9bb54f88c87a95dd1e7"
+        },
+        {
+          "active_partial_rounds": 1,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                7,
+                3
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 1681,
+            "root_count": 1,
+            "roots": [
+              [
+                7,
+                3
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 2,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                21,
+                25
+              ],
+              [
+                36,
+                25
+              ],
+              [
+                40,
+                33
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 1681,
+            "root_count": 3,
+            "roots": [
+              [
+                21,
+                25
+              ],
+              [
+                36,
+                25
+              ],
+              [
+                40,
+                33
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 3,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                2,
+                33
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 1681,
+            "root_count": 1,
+            "roots": [
+              [
+                2,
+                33
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 4,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 1681,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 5,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                33,
+                33
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 1681,
+            "root_count": 1,
+            "roots": [
+              [
+                33,
+                33
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 6,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                35,
+                40
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 1681,
+            "root_count": 1,
+            "roots": [
+              [
+                35,
+                40
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "target_exhaustive_space": 1681,
+      "target_partial_rounds": 6
+    },
+    {
+      "case_id": "p41_target_rp6_q1",
+      "continuation_target_roots": [],
+      "continuation_to_target_exhaustive_ratio": null,
+      "fresh_target_baseline": {
+        "all_success_restorations_verified": true,
+        "evaluations": 1278,
+        "false_roots": [],
+        "found_roots": [],
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 24,
+          "ITERATION_LIMIT": 23,
+          "SINGULAR_JACOBIAN": 17
+        }
+      },
+      "fresh_to_target_exhaustive_ratio": null,
+      "initial_start_schedule_digest": "3d99d95d8c1ad44b91ec7df38c77d2f9bdcd010f9910d960976082016c9f9bb8",
+      "mechanism_evaluations_including_bootstrap": 1101,
+      "prime": 41,
+      "quotient": [
+        [
+          12,
+          14
+        ]
+      ],
+      "result_class": "TARGET_RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "stages": [
+        {
+          "active_partial_rounds": 0,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 940,
+            "false_roots": [],
+            "found_roots": [
+              [
+                4,
+                29
+              ]
+            ],
+            "missed_roots": [],
+            "starts": 64,
+            "status_counts": {
+              "CYCLE": 3,
+              "FIXED_POINT_ACCEPTED": 1,
+              "ITERATION_LIMIT": 14,
+              "SINGULAR_JACOBIAN": 46
+            }
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 1681,
+            "root_count": 1,
+            "roots": [
+              [
+                4,
+                29
+              ]
+            ]
+          },
+          "start_schedule_digest": "3d99d95d8c1ad44b91ec7df38c77d2f9bdcd010f9910d960976082016c9f9bb8"
+        },
+        {
+          "active_partial_rounds": 1,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 161,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                19,
+                38
+              ]
+            ],
+            "starts": 9,
+            "status_counts": {
+              "CYCLE": 2,
+              "ITERATION_LIMIT": 2,
+              "SINGULAR_JACOBIAN": 5
+            }
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 1681,
+            "root_count": 1,
+            "roots": [
+              [
+                19,
+                38
+              ]
+            ]
+          },
+          "start_schedule_digest": "2978c2d37d6c030e5b8662440bcc8e14a91e9e212ed05eec9bcc16659267828b"
+        },
+        {
+          "active_partial_rounds": 2,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                29,
+                9
+              ],
+              [
+                37,
+                30
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 1681,
+            "root_count": 2,
+            "roots": [
+              [
+                29,
+                9
+              ],
+              [
+                37,
+                30
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 3,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                6,
+                5
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 1681,
+            "root_count": 1,
+            "roots": [
+              [
+                6,
+                5
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 4,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 1681,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 5,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 1681,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 6,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 1681,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "target_exhaustive_space": 1681,
+      "target_partial_rounds": 6
+    },
+    {
+      "case_id": "p53_target_rp6_q0",
+      "continuation_target_roots": [],
+      "continuation_to_target_exhaustive_ratio": null,
+      "fresh_target_baseline": {
+        "all_success_restorations_verified": true,
+        "evaluations": 1506,
+        "false_roots": [],
+        "found_roots": [],
+        "missed_roots": [],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 16,
+          "ITERATION_LIMIT": 17,
+          "SINGULAR_JACOBIAN": 31
+        }
+      },
+      "fresh_to_target_exhaustive_ratio": null,
+      "initial_start_schedule_digest": "9eec4d79f4b728edd9462481950983e420fcd6220740b493ea8139e4243d3872",
+      "mechanism_evaluations_including_bootstrap": 1529,
+      "prime": 53,
+      "quotient": [
+        [
+          23,
+          39
+        ]
+      ],
+      "result_class": "TARGET_RESTRICTED_FIBER_HAS_NO_FIXED_POINT",
+      "stages": [
+        {
+          "active_partial_rounds": 0,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 1529,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 64,
+            "status_counts": {
+              "CYCLE": 1,
+              "ITERATION_LIMIT": 27,
+              "SINGULAR_JACOBIAN": 36
+            }
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 2809,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "9eec4d79f4b728edd9462481950983e420fcd6220740b493ea8139e4243d3872"
+        },
+        {
+          "active_partial_rounds": 1,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 2809,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 2,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                12,
+                31
+              ],
+              [
+                14,
+                29
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 2809,
+            "root_count": 2,
+            "roots": [
+              [
+                12,
+                31
+              ],
+              [
+                14,
+                29
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 3,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                15,
+                36
+              ],
+              [
+                29,
+                19
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 2809,
+            "root_count": 2,
+            "roots": [
+              [
+                15,
+                36
+              ],
+              [
+                29,
+                19
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 4,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 2809,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 5,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                31,
+                37
+              ],
+              [
+                47,
+                31
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 2809,
+            "root_count": 3,
+            "roots": [
+              [
+                0,
+                1
+              ],
+              [
+                31,
+                37
+              ],
+              [
+                47,
+                31
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 6,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 2809,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "target_exhaustive_space": 2809,
+      "target_partial_rounds": 6
+    },
+    {
+      "case_id": "p53_target_rp6_q1",
+      "continuation_target_roots": [],
+      "continuation_to_target_exhaustive_ratio": null,
+      "fresh_target_baseline": {
+        "all_success_restorations_verified": true,
+        "evaluations": 1147,
+        "false_roots": [],
+        "found_roots": [],
+        "missed_roots": [
+          [
+            50,
+            4
+          ],
+          [
+            51,
+            4
+          ]
+        ],
+        "starts": 64,
+        "status_counts": {
+          "CYCLE": 3,
+          "ITERATION_LIMIT": 18,
+          "SINGULAR_JACOBIAN": 43
+        }
+      },
+      "fresh_to_target_exhaustive_ratio": null,
+      "initial_start_schedule_digest": "0dc985e0d6e432d15fb3a6d64d94305932f0dacea2b47240620092957504a7f1",
+      "mechanism_evaluations_including_bootstrap": 1299,
+      "prime": 53,
+      "quotient": [
+        [
+          5,
+          21
+        ]
+      ],
+      "result_class": "TARGET_FIXED_POINT_EXISTS_LOCAL_DYNAMICS_MISSED",
+      "stages": [
+        {
+          "active_partial_rounds": 0,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 1299,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 64,
+            "status_counts": {
+              "ITERATION_LIMIT": 16,
+              "SINGULAR_JACOBIAN": 48
+            }
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 2809,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "0dc985e0d6e432d15fb3a6d64d94305932f0dacea2b47240620092957504a7f1"
+        },
+        {
+          "active_partial_rounds": 1,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 2809,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 2,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                7,
+                16
+              ],
+              [
+                26,
+                36
+              ],
+              [
+                34,
+                52
+              ],
+              [
+                41,
+                49
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 2809,
+            "root_count": 4,
+            "roots": [
+              [
+                7,
+                16
+              ],
+              [
+                26,
+                36
+              ],
+              [
+                34,
+                52
+              ],
+              [
+                41,
+                49
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 3,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 2809,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 4,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 2809,
+            "root_count": 0,
+            "roots": []
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 5,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                27,
+                31
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 2809,
+            "root_count": 1,
+            "roots": [
+              [
+                27,
+                31
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "active_partial_rounds": 6,
+          "continuation": {
+            "all_success_restorations_verified": true,
+            "evaluations": 0,
+            "false_roots": [],
+            "found_roots": [],
+            "missed_roots": [
+              [
+                50,
+                4
+              ],
+              [
+                51,
+                4
+              ]
+            ],
+            "starts": 0,
+            "status_counts": {}
+          },
+          "ground_truth": {
+            "diagnostic_exhaustive_evaluations": 2809,
+            "root_count": 2,
+            "roots": [
+              [
+                50,
+                4
+              ],
+              [
+                51,
+                4
+              ]
+            ]
+          },
+          "start_schedule_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "target_exhaustive_space": 2809,
+      "target_partial_rounds": 6
+    }
+  ],
+  "forbidden_inferences": [
+    "official Zero-test solved",
+    "round continuation scales to KoalaBear",
+    "infinite compute established",
+    "Small Wall crossed"
+  ],
+  "frozen_design": {
+    "initial_starts": 64,
+    "neighbor_offsets": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        -1
+      ]
+    ],
+    "newton_limit": 32,
+    "primes": [
+      17,
+      29,
+      41,
+      53
+    ],
+    "quotient_cases": 2,
+    "target_partial_rounds": 6
+  },
+  "public_seed": "exp51-round-prefix-continuation-prospective-v3-20260718",
+  "repository": {
+    "branch": "codex/external-frontiers-infinite-compute",
+    "commit": "ab04503c9f8e7585b893a0db9326ba4ad4a39030",
+    "working_tree_clean_before_artifact": false
+  },
+  "run_id": "exp51_round_prefix_continuation_v1",
+  "schema_version": "exp51.round_prefix_continuation.v1",
+  "specification_digest": "d0c77aea734d90ae5583e82a27162a0b55cb0a6a2e414133db2bd06021abf648"
+}

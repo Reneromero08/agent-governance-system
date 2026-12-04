@@ -1,0 +1,52 @@
+{
+  "passed": false,
+  "pmu_compile": {
+    "command": [
+      "wsl.exe",
+      "--",
+      "gcc",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "-g",
+      "-o",
+      "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_query_odd_lifecycle_probe_v1/generated_source/relation_spatial_pmu_preflight",
+      "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_query_odd_lifecycle_probe_v1/generated_source/relation_spatial_pmu_preflight.c"
+    ],
+    "elapsed_seconds": 1.843,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "pmu_helper_sha256": "1cde7b16e43ed898798c9ef59de188ec7070e75972d040d92fae8bf2fbcf1bd5",
+  "runtime_compile": {
+    "command": [
+      "wsl.exe",
+      "--",
+      "gcc",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "-g",
+      "-o",
+      "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_query_odd_lifecycle_probe_v1/generated_source/relation_spatial_runtime",
+      "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_query_odd_lifecycle_probe_v1/generated_source/relation_spatial_runtime.c",
+      "-lm"
+    ],
+    "elapsed_seconds": 3.485,
+    "returncode": 1,
+    "stderr": "/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_query_odd_lifecycle_probe_v1/generated_source/relation_spatial_runtime.c: In function \u00e2\u20ac\u02dcrelation_spatial_prepare\u00e2\u20ac\u2122:\n/mnt/d/CCC 2.0/AI/agent-governance-system-family10h/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/carrier_state_tomography/family10h_relation_query_odd_lifecycle_probe_v1/generated_source/relation_spatial_runtime.c:311:38: error: implicit declaration of function \u00e2\u20ac\u02dcrelation_spatial_opposite_order\u00e2\u20ac\u2122; did you mean \u00e2\u20ac\u02dcrelation_spatial_origin_index\u00e2\u20ac\u2122? [-Werror=implicit-function-declaration]\n  311 |             effective_source_order = relation_spatial_opposite_order(effective_source_order);\n      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                      relation_spatial_origin_index\ncc1: all warnings being treated as errors\n",
+    "stdout": ""
+  },
+  "runtime_self_test": {
+    "returncode": 1,
+    "stderr": "runtime missing",
+    "stdout": ""
+  },
+  "runtime_sha256": null,
+  "schema": "FAMILY10H_RELATION_QUERY_ODD_LIFECYCLE_PROBE_RUNTIME_BUILD_V1"
+}

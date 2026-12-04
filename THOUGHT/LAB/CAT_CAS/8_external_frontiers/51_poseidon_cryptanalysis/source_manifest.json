@@ -1,0 +1,104 @@
+{
+  "schema_version": "track8.source_manifest.v1",
+  "frontier_id": "51_poseidon_cryptanalysis_zero_test",
+  "official_title": "Poseidon Cryptanalysis Initiative 2026 - Zero-test",
+  "retrieved_at": "2026-07-18",
+  "rules_version": "Phase 2 / Bounty Program 2026 snapshot",
+  "official_urls": [
+    "https://www.poseidon-initiative.info/",
+    "https://github.com/khovratovich/poseidon-tools/blob/60075da7c0521d9493749a035b1f30d4eda37138/bounties/docs/bounty2026.tex",
+    "https://github.com/khovratovich/poseidon-tools/blob/60075da7c0521d9493749a035b1f30d4eda37138/bounties/zerotest_verifier.py"
+  ],
+  "software_repository": "khovratovich/poseidon-tools",
+  "software_commit": "60075da7c0521d9493749a035b1f30d4eda37138",
+  "software_commit_date": "2026-05-14T13:44:55Z",
+  "software_license": "Apache-2.0",
+  "constants": {
+    "base_field_prime": 2130706433,
+    "base_field_name": "KoalaBear",
+    "sbox_exponent": 3,
+    "state_width": 16,
+    "extension_degree": 2,
+    "extension_modulus": "x^2 - 3",
+    "max_polynomial_degree": 7,
+    "coefficient_vector_length": 16,
+    "full_rounds": 6,
+    "partial_rounds_minimum": 6,
+    "current_public_record_partial_rounds": 8,
+    "hash_mode": "Poseidon1 compression mode with feedforward"
+  },
+  "frozen_problem_statement": "Find a degree-one-through-seven polynomial P over F_{p^2} whose 16 flattened base-field coefficients hash under the specified Poseidon1 compression instance to extension-field outputs (a_0,...,a_7), with P(a_0)=0 in F_{p^2}.",
+  "adjudication": {
+    "class": "A_DETERMINISTIC_WITNESS",
+    "official_verifier": "bounties.zerotest_verifier.verify_zerotest_solution",
+    "submission_form": "16-element base-field coefficient vector plus technical report and code",
+    "independent_verifier_required_in_lab": true,
+    "ranking": "highest RP solved; solutions confidential except RP until publication"
+  },
+  "prize_snapshot": {
+    "advertised_zero_test_fund_usd": 40000,
+    "total_2026_bounty_budget_usd": 150000,
+    "current_record": "RF=6, RP=8",
+    "status": "OPEN"
+  },
+  "deadline_snapshot": {
+    "first_ranking_phase": "2026-08-01",
+    "second_ranking_phase": "2026-12-01",
+    "program_end": "2027-01-01"
+  },
+  "eligibility": "Standard Ethereum Foundation rules apply; Poseidon authors are excluded from grants and award participation. Final eligibility must be rechecked before submission.",
+  "publication_requirement": "Within one month after submission, provide a technical report; report and code must enter the public domain no later than 2027-01-01.",
+  "compute_restrictions": "No explicit compute cap is stated in the frozen sources. Resource costs and all manual interventions remain mandatory lab evidence.",
+  "known_ambiguities": [
+    "The official initiative page gives the current Zero-test record as RP=8 but does not publish the confidential witness or attack details.",
+    "The repository README documents RP=6 sample parameters while the bounty accepts RP>5 and ranks the highest RP; the verifier parameters used in every run must be explicit.",
+    "Prize allocation among ranked submissions is discretionary within the stated fund.",
+    "The initiative page is mutable and must be re-frozen before any submission."
+  ],
+  "source_artifacts": [
+    {
+      "role": "initiative_rules_page",
+      "url": "https://www.poseidon-initiative.info/",
+      "sha256": "72b3302b55ee10e0b573ddd06de12936c5def5063469fc93c46608d341262d23"
+    },
+    {
+      "role": "bounty_specification_tex",
+      "url": "https://github.com/khovratovich/poseidon-tools/blob/60075da7c0521d9493749a035b1f30d4eda37138/bounties/docs/bounty2026.tex",
+      "git_blob_sha": "978169c0790b02cce5ab98ff5a5bb25fe7c31736",
+      "sha256": "f9186fcd4cbb440e83a2ff39379ad74600daad1fdbabd53833a137f70c2aba65"
+    },
+    {
+      "role": "poseidon_reference",
+      "url": "https://github.com/khovratovich/poseidon-tools/blob/60075da7c0521d9493749a035b1f30d4eda37138/poseidon/poseidon.py",
+      "git_blob_sha": "a10180aa59733f8d6ac49b62799ef2582680e1f4",
+      "sha256": "a73ff00d02ee3c36690e07ad8cc43389de61e37ce30e32ce087db03d24e827a0"
+    },
+    {
+      "role": "grain_lfsr_reference",
+      "url": "https://github.com/khovratovich/poseidon-tools/blob/60075da7c0521d9493749a035b1f30d4eda37138/poseidon/grain_lfsr.py",
+      "sha256": "63e2a70d9a6e2e9817916f105753e1f5b810835963484fb088328e5b644f7284"
+    },
+    {
+      "role": "mds_reference",
+      "url": "https://github.com/khovratovich/poseidon-tools/blob/60075da7c0521d9493749a035b1f30d4eda37138/poseidon/mds_matrix.py",
+      "sha256": "0d9a53af90d256ee5961d05a7a2766268d814e3b4a1ec777f41f9dfb5cba0f66"
+    },
+    {
+      "role": "official_zero_test_verifier",
+      "url": "https://github.com/khovratovich/poseidon-tools/blob/60075da7c0521d9493749a035b1f30d4eda37138/bounties/zerotest_verifier.py",
+      "git_blob_sha": "fbe8212e48bf79fd5ed03aaaedccca3d635e4abe",
+      "sha256": "8907a3b868b911fc43d0ccda211256adf54a5f41629e8c353e896cf179e9c8d7"
+    },
+    {
+      "role": "repository_readme",
+      "url": "https://github.com/khovratovich/poseidon-tools/blob/60075da7c0521d9493749a035b1f30d4eda37138/README.md",
+      "sha256": "f81118936eb6e9c33a314019fc8df46e6b907004f6bc6983ba07b38e1874ec87"
+    },
+    {
+      "role": "repository_license",
+      "url": "https://github.com/khovratovich/poseidon-tools/blob/60075da7c0521d9493749a035b1f30d4eda37138/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  ],
+  "specification_digest": "d0c77aea734d90ae5583e82a27162a0b55cb0a6a2e414133db2bd06021abf648"
+}

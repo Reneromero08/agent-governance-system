@@ -7,6 +7,11 @@
       "context_source": "control/current_state.json"
     },
     {
+      "pattern": "lab/consolidated",
+      "role": "consolidated_dormant_research_staging",
+      "context_source": "control/branches/lab_consolidated.json"
+    },
+    {
       "pattern": "codex/audio-frequency-wave-substrate",
       "role": "pi_native_audio_and_toroidal_compute",
       "frozen_head": "6c1875b2b4c39588ab5bdc4878a317671329b0f0",
@@ -16,6 +21,11 @@
       "pattern": "codex/cat-cas-phase-lock-control-plane",
       "role": "control_plane_implementation",
       "context_source": "control/current_state.json"
+    },
+    {
+      "pattern": "codex/external-frontiers-infinite-compute",
+      "role": "track8_zero_test_fixed_point_frontier",
+      "context_source": "control/branches/external_frontiers_infinite_compute.json"
     },
     {
       "pattern": "codex/*",

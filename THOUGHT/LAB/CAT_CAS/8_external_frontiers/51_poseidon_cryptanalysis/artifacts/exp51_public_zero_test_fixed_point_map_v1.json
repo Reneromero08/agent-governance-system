@@ -1,0 +1,698 @@
+{
+  "aggregate": {
+    "all_forward_restorations_verified": true,
+    "all_maps_exactly_bound": true,
+    "cases": 2,
+    "claim_ceiling": "E2 complete toy-space evidence that a compact public verifier-successor map has fixed points exactly at accepted Zero-test witnesses, while ordinary forward execution retains the sparse-witness traversal cost. No fixed-point substrate advantage or official witness is established.",
+    "median_inverse_density_over_p_squared": 0.9988868388683887,
+    "result_class": "PUBLIC_ZERO_TEST_FIXED_POINT_TARGET_ESTABLISHED__C5_NOT_ESTABLISHED"
+  },
+  "artifact_digest": "bb2febf90364d3e69e951cd74c6b09f5f98f5412c1ff4b4b0b276eda06f9a81d",
+  "cases": [
+    {
+      "accepted_density": 0.0035919110163910874,
+      "accepted_fixed_points": 300,
+      "accepted_index_digest": "4624f1d7c6c4d17c44d90690cf6b6605dfbb1beba5c4df977a3084fae7f2a960",
+      "all_forward_restorations_verified": true,
+      "all_forward_runs_match_ground_truth_gap": true,
+      "complete_enumeration": {
+        "evaluations": 83521,
+        "seconds": 3.7091814000013983
+      },
+      "forward_runs": [
+        {
+          "evaluations": 49,
+          "expected_steps_from_ground_truth": 48,
+          "fixed_point_index": 34373,
+          "restoration_verified": true,
+          "start_index": 34325,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 48
+        },
+        {
+          "evaluations": 912,
+          "expected_steps_from_ground_truth": 911,
+          "fixed_point_index": 47576,
+          "restoration_verified": true,
+          "start_index": 46665,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 911
+        },
+        {
+          "evaluations": 190,
+          "expected_steps_from_ground_truth": 189,
+          "fixed_point_index": 2891,
+          "restoration_verified": true,
+          "start_index": 2702,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 189
+        },
+        {
+          "evaluations": 873,
+          "expected_steps_from_ground_truth": 872,
+          "fixed_point_index": 30229,
+          "restoration_verified": true,
+          "start_index": 29357,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 872
+        },
+        {
+          "evaluations": 505,
+          "expected_steps_from_ground_truth": 504,
+          "fixed_point_index": 17257,
+          "restoration_verified": true,
+          "start_index": 16753,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 504
+        },
+        {
+          "evaluations": 39,
+          "expected_steps_from_ground_truth": 38,
+          "fixed_point_index": 77199,
+          "restoration_verified": true,
+          "start_index": 77161,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 38
+        },
+        {
+          "evaluations": 456,
+          "expected_steps_from_ground_truth": 455,
+          "fixed_point_index": 78072,
+          "restoration_verified": true,
+          "start_index": 77617,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 455
+        },
+        {
+          "evaluations": 547,
+          "expected_steps_from_ground_truth": 546,
+          "fixed_point_index": 81288,
+          "restoration_verified": true,
+          "start_index": 80742,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 546
+        },
+        {
+          "evaluations": 669,
+          "expected_steps_from_ground_truth": 668,
+          "fixed_point_index": 78072,
+          "restoration_verified": true,
+          "start_index": 77404,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 668
+        },
+        {
+          "evaluations": 656,
+          "expected_steps_from_ground_truth": 655,
+          "fixed_point_index": 57623,
+          "restoration_verified": true,
+          "start_index": 56968,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 655
+        },
+        {
+          "evaluations": 138,
+          "expected_steps_from_ground_truth": 137,
+          "fixed_point_index": 20614,
+          "restoration_verified": true,
+          "start_index": 20477,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 137
+        },
+        {
+          "evaluations": 92,
+          "expected_steps_from_ground_truth": 91,
+          "fixed_point_index": 39943,
+          "restoration_verified": true,
+          "start_index": 39852,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 91
+        },
+        {
+          "evaluations": 119,
+          "expected_steps_from_ground_truth": 118,
+          "fixed_point_index": 26123,
+          "restoration_verified": true,
+          "start_index": 26005,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 118
+        },
+        {
+          "evaluations": 426,
+          "expected_steps_from_ground_truth": 425,
+          "fixed_point_index": 68371,
+          "restoration_verified": true,
+          "start_index": 67946,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 425
+        },
+        {
+          "evaluations": 537,
+          "expected_steps_from_ground_truth": 536,
+          "fixed_point_index": 28136,
+          "restoration_verified": true,
+          "start_index": 27600,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 536
+        },
+        {
+          "evaluations": 12,
+          "expected_steps_from_ground_truth": 11,
+          "fixed_point_index": 14145,
+          "restoration_verified": true,
+          "start_index": 14134,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 11
+        },
+        {
+          "evaluations": 38,
+          "expected_steps_from_ground_truth": 37,
+          "fixed_point_index": 5639,
+          "restoration_verified": true,
+          "start_index": 5602,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 37
+        },
+        {
+          "evaluations": 279,
+          "expected_steps_from_ground_truth": 278,
+          "fixed_point_index": 4595,
+          "restoration_verified": true,
+          "start_index": 4317,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 278
+        },
+        {
+          "evaluations": 8,
+          "expected_steps_from_ground_truth": 7,
+          "fixed_point_index": 62379,
+          "restoration_verified": true,
+          "start_index": 62372,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 7
+        },
+        {
+          "evaluations": 201,
+          "expected_steps_from_ground_truth": 200,
+          "fixed_point_index": 14145,
+          "restoration_verified": true,
+          "start_index": 13945,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 200
+        },
+        {
+          "evaluations": 169,
+          "expected_steps_from_ground_truth": 168,
+          "fixed_point_index": 52431,
+          "restoration_verified": true,
+          "start_index": 52263,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 168
+        },
+        {
+          "evaluations": 234,
+          "expected_steps_from_ground_truth": 233,
+          "fixed_point_index": 6383,
+          "restoration_verified": true,
+          "start_index": 6150,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 233
+        },
+        {
+          "evaluations": 65,
+          "expected_steps_from_ground_truth": 64,
+          "fixed_point_index": 8425,
+          "restoration_verified": true,
+          "start_index": 8361,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 64
+        },
+        {
+          "evaluations": 261,
+          "expected_steps_from_ground_truth": 260,
+          "fixed_point_index": 68862,
+          "restoration_verified": true,
+          "start_index": 68602,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 260
+        },
+        {
+          "evaluations": 42,
+          "expected_steps_from_ground_truth": 41,
+          "fixed_point_index": 66149,
+          "restoration_verified": true,
+          "start_index": 66108,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 41
+        },
+        {
+          "evaluations": 137,
+          "expected_steps_from_ground_truth": 136,
+          "fixed_point_index": 70003,
+          "restoration_verified": true,
+          "start_index": 69867,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 136
+        },
+        {
+          "evaluations": 478,
+          "expected_steps_from_ground_truth": 477,
+          "fixed_point_index": 54324,
+          "restoration_verified": true,
+          "start_index": 53847,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 477
+        },
+        {
+          "evaluations": 164,
+          "expected_steps_from_ground_truth": 163,
+          "fixed_point_index": 29212,
+          "restoration_verified": true,
+          "start_index": 29049,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 163
+        },
+        {
+          "evaluations": 125,
+          "expected_steps_from_ground_truth": 124,
+          "fixed_point_index": 23741,
+          "restoration_verified": true,
+          "start_index": 23617,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 124
+        },
+        {
+          "evaluations": 383,
+          "expected_steps_from_ground_truth": 382,
+          "fixed_point_index": 71174,
+          "restoration_verified": true,
+          "start_index": 70792,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 382
+        },
+        {
+          "evaluations": 584,
+          "expected_steps_from_ground_truth": 583,
+          "fixed_point_index": 35360,
+          "restoration_verified": true,
+          "start_index": 34777,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 583
+        },
+        {
+          "evaluations": 3,
+          "expected_steps_from_ground_truth": 2,
+          "fixed_point_index": 1620,
+          "restoration_verified": true,
+          "start_index": 1618,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 2
+        }
+      ],
+      "forward_start_schedule_digest": "bbf07e01d35f5ef645db787343e1ac26102ff6dc0000a6be586e4e1156bba9f7",
+      "gap_statistics": {
+        "maximum": 2124,
+        "mean": 278.4033333333333,
+        "median": 194.5,
+        "minimum": 1
+      },
+      "inverse_density": 278.4033333333333,
+      "map_description_bytes": 157,
+      "map_description_digest": "b546cc924c85f77aa846a5d3857d09042c8b1d4869748ae33d50a6e39a907a92",
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "ell": 2,
+        "full_rounds": 6,
+        "map": "identity_if_exact_zero_test_else_base_p_successor",
+        "max_degree": 1,
+        "partial_rounds": 0,
+        "prime": 17,
+        "width": 4
+      },
+      "prime": 17,
+      "result_class": "PUBLIC_FIXED_POINT_MAP_EXACTLY_BOUND__FORWARD_TRAVERSAL_REMAINS",
+      "state_space": 83521,
+      "state_space_to_description_byte_ratio": 531.9808917197453
+    },
+    {
+      "accepted_density": 0.0011494724161966743,
+      "accepted_fixed_points": 813,
+      "accepted_index_digest": "ad48da53d647538c0fd697cb31b79d69cd02ae9487775f74940efb8b1a285cb9",
+      "all_forward_restorations_verified": true,
+      "all_forward_runs_match_ground_truth_gap": true,
+      "complete_enumeration": {
+        "evaluations": 707281,
+        "seconds": 35.01754300000175
+      },
+      "forward_runs": [
+        {
+          "evaluations": 246,
+          "expected_steps_from_ground_truth": 245,
+          "fixed_point_index": 258376,
+          "restoration_verified": true,
+          "start_index": 258131,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 245
+        },
+        {
+          "evaluations": 719,
+          "expected_steps_from_ground_truth": 718,
+          "fixed_point_index": 587909,
+          "restoration_verified": true,
+          "start_index": 587191,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 718
+        },
+        {
+          "evaluations": 562,
+          "expected_steps_from_ground_truth": 561,
+          "fixed_point_index": 480024,
+          "restoration_verified": true,
+          "start_index": 479463,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 561
+        },
+        {
+          "evaluations": 1540,
+          "expected_steps_from_ground_truth": 1539,
+          "fixed_point_index": 331312,
+          "restoration_verified": true,
+          "start_index": 329773,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 1539
+        },
+        {
+          "evaluations": 858,
+          "expected_steps_from_ground_truth": 857,
+          "fixed_point_index": 90448,
+          "restoration_verified": true,
+          "start_index": 89591,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 857
+        },
+        {
+          "evaluations": 1359,
+          "expected_steps_from_ground_truth": 1358,
+          "fixed_point_index": 299391,
+          "restoration_verified": true,
+          "start_index": 298033,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 1358
+        },
+        {
+          "evaluations": 1253,
+          "expected_steps_from_ground_truth": 1252,
+          "fixed_point_index": 140074,
+          "restoration_verified": true,
+          "start_index": 138822,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 1252
+        },
+        {
+          "evaluations": 134,
+          "expected_steps_from_ground_truth": 133,
+          "fixed_point_index": 354058,
+          "restoration_verified": true,
+          "start_index": 353925,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 133
+        },
+        {
+          "evaluations": 1171,
+          "expected_steps_from_ground_truth": 1170,
+          "fixed_point_index": 321333,
+          "restoration_verified": true,
+          "start_index": 320163,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 1170
+        },
+        {
+          "evaluations": 1952,
+          "expected_steps_from_ground_truth": 1951,
+          "fixed_point_index": 62729,
+          "restoration_verified": true,
+          "start_index": 60778,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 1951
+        },
+        {
+          "evaluations": 650,
+          "expected_steps_from_ground_truth": 649,
+          "fixed_point_index": 137833,
+          "restoration_verified": true,
+          "start_index": 137184,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 649
+        },
+        {
+          "evaluations": 175,
+          "expected_steps_from_ground_truth": 174,
+          "fixed_point_index": 153744,
+          "restoration_verified": true,
+          "start_index": 153570,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 174
+        },
+        {
+          "evaluations": 85,
+          "expected_steps_from_ground_truth": 84,
+          "fixed_point_index": 289547,
+          "restoration_verified": true,
+          "start_index": 289463,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 84
+        },
+        {
+          "evaluations": 1820,
+          "expected_steps_from_ground_truth": 1819,
+          "fixed_point_index": 55817,
+          "restoration_verified": true,
+          "start_index": 53998,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 1819
+        },
+        {
+          "evaluations": 216,
+          "expected_steps_from_ground_truth": 215,
+          "fixed_point_index": 318576,
+          "restoration_verified": true,
+          "start_index": 318361,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 215
+        },
+        {
+          "evaluations": 2164,
+          "expected_steps_from_ground_truth": 2163,
+          "fixed_point_index": 205454,
+          "restoration_verified": true,
+          "start_index": 203291,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 2163
+        },
+        {
+          "evaluations": 291,
+          "expected_steps_from_ground_truth": 290,
+          "fixed_point_index": 113133,
+          "restoration_verified": true,
+          "start_index": 112843,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 290
+        },
+        {
+          "evaluations": 1429,
+          "expected_steps_from_ground_truth": 1428,
+          "fixed_point_index": 80720,
+          "restoration_verified": true,
+          "start_index": 79292,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 1428
+        },
+        {
+          "evaluations": 2023,
+          "expected_steps_from_ground_truth": 2022,
+          "fixed_point_index": 229898,
+          "restoration_verified": true,
+          "start_index": 227876,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 2022
+        },
+        {
+          "evaluations": 351,
+          "expected_steps_from_ground_truth": 350,
+          "fixed_point_index": 206374,
+          "restoration_verified": true,
+          "start_index": 206024,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 350
+        },
+        {
+          "evaluations": 558,
+          "expected_steps_from_ground_truth": 557,
+          "fixed_point_index": 647481,
+          "restoration_verified": true,
+          "start_index": 646924,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 557
+        },
+        {
+          "evaluations": 2192,
+          "expected_steps_from_ground_truth": 2191,
+          "fixed_point_index": 286953,
+          "restoration_verified": true,
+          "start_index": 284762,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 2191
+        },
+        {
+          "evaluations": 872,
+          "expected_steps_from_ground_truth": 871,
+          "fixed_point_index": 593661,
+          "restoration_verified": true,
+          "start_index": 592790,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 871
+        },
+        {
+          "evaluations": 97,
+          "expected_steps_from_ground_truth": 96,
+          "fixed_point_index": 269546,
+          "restoration_verified": true,
+          "start_index": 269450,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 96
+        },
+        {
+          "evaluations": 1693,
+          "expected_steps_from_ground_truth": 1692,
+          "fixed_point_index": 29521,
+          "restoration_verified": true,
+          "start_index": 27829,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 1692
+        },
+        {
+          "evaluations": 700,
+          "expected_steps_from_ground_truth": 699,
+          "fixed_point_index": 656933,
+          "restoration_verified": true,
+          "start_index": 656234,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 699
+        },
+        {
+          "evaluations": 49,
+          "expected_steps_from_ground_truth": 48,
+          "fixed_point_index": 353285,
+          "restoration_verified": true,
+          "start_index": 353237,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 48
+        },
+        {
+          "evaluations": 1013,
+          "expected_steps_from_ground_truth": 1012,
+          "fixed_point_index": 424437,
+          "restoration_verified": true,
+          "start_index": 423425,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 1012
+        },
+        {
+          "evaluations": 848,
+          "expected_steps_from_ground_truth": 847,
+          "fixed_point_index": 497326,
+          "restoration_verified": true,
+          "start_index": 496479,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 847
+        },
+        {
+          "evaluations": 312,
+          "expected_steps_from_ground_truth": 311,
+          "fixed_point_index": 212540,
+          "restoration_verified": true,
+          "start_index": 212229,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 311
+        },
+        {
+          "evaluations": 383,
+          "expected_steps_from_ground_truth": 382,
+          "fixed_point_index": 656933,
+          "restoration_verified": true,
+          "start_index": 656551,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 382
+        },
+        {
+          "evaluations": 332,
+          "expected_steps_from_ground_truth": 331,
+          "fixed_point_index": 624865,
+          "restoration_verified": true,
+          "start_index": 624534,
+          "status": "PUBLIC_MAP_FIXED_POINT_ACCEPTED",
+          "steps": 331
+        }
+      ],
+      "forward_start_schedule_digest": "c05acc9cd07b0df59fd77ee17ddb39b7330cf68b38b33eb2aa31a8b9e0a52df8",
+      "gap_statistics": {
+        "maximum": 7201,
+        "mean": 869.9643296432964,
+        "median": 584,
+        "minimum": 5
+      },
+      "inverse_density": 869.9643296432964,
+      "map_description_bytes": 157,
+      "map_description_digest": "47fb0f397b3c2c09f54be88d8f0be055f21ea88386c2e9b968c2b457e69258ca",
+      "parameters": {
+        "alpha": 3,
+        "beta": 3,
+        "ell": 2,
+        "full_rounds": 6,
+        "map": "identity_if_exact_zero_test_else_base_p_successor",
+        "max_degree": 1,
+        "partial_rounds": 0,
+        "prime": 29,
+        "width": 4
+      },
+      "prime": 29,
+      "result_class": "PUBLIC_FIXED_POINT_MAP_EXACTLY_BOUND__FORWARD_TRAVERSAL_REMAINS",
+      "state_space": 707281,
+      "state_space_to_description_byte_ratio": 4504.974522292993
+    }
+  ],
+  "forbidden_inferences": [
+    "the compact map description is itself a compute speedup",
+    "a software forward run crossed the Small Wall",
+    "official RP9 witness produced",
+    "infinite compute established"
+  ],
+  "frozen_design": {
+    "ell": 2,
+    "full_rounds": 6,
+    "max_degree": 1,
+    "partial_rounds": 0,
+    "primes": [
+      17,
+      29
+    ],
+    "start_count": 32,
+    "successor_order": "little-endian base-p lexicographic"
+  },
+  "public_seed": "exp51-public-map-prospective-v5-20260718",
+  "repository": {
+    "branch": "codex/external-frontiers-infinite-compute",
+    "commit": "ab04503c9f8e7585b893a0db9326ba4ad4a39030",
+    "working_tree_clean_before_artifact": false
+  },
+  "run_id": "exp51_public_zero_test_fixed_point_map_v1",
+  "schema_version": "exp51.public_fixed_point_map.v1",
+  "specification_digest": "d0c77aea734d90ae5583e82a27162a0b55cb0a6a2e414133db2bd06021abf648",
+  "transfer_target": {
+    "old_boundary": "forward verifier-plus-successor traversal",
+    "preserved_object": "compact exact verifier circuit plus successor law",
+    "required_C5_result": "accepted fixed point exposed with cost not scaling as inverse witness density",
+    "working_boundary": "self-consistency of the complete public map"
+  }
+}
