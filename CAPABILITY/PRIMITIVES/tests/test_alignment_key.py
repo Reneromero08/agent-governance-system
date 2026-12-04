@@ -13,9 +13,12 @@ Or standalone:
     python CAPABILITY/PRIMITIVES/tests/test_alignment_key.py
 """
 
+import os
 import sys
 import tempfile
 from pathlib import Path
+
+import pytest
 
 # Add project root to path for imports
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -244,6 +247,8 @@ def test_aligned_pair_with_mock():
     pair = key_a.align_with(key_b)
     print(f"  Spectrum correlation: {pair.spectrum_correlation:.4f}")
     print(f"  Procrustes residual: {pair.procrustes_residual:.4f}")
+    assert np.isfinite(pair.spectrum_correlation)
+    assert np.isfinite(pair.procrustes_residual) and pair.procrustes_residual >= 0
 
     # Test communication
     candidates = [
@@ -257,17 +262,29 @@ def test_aligned_pair_with_mock():
     msg = "Hello world how are you"
     vec = pair.encode_a_to_b(msg, mock_embed_a)
     match, score = pair.decode_at_b(vec, candidates, mock_embed_b)
+    assert vec.shape == (pair.k,)
+    assert match in candidates
+    assert np.isfinite(score)
     print(f"  A->B: '{msg[:30]}...' -> '{match[:30]}...' (score: {score:.4f})")
 
     # B -> A
     msg2 = "Mathematics is beautiful"
     vec2 = pair.encode_b_to_a(msg2, mock_embed_b)
     match2, score2 = pair.decode_at_a(vec2, candidates, mock_embed_a)
+    assert vec2.shape == (pair.k,)
+    assert match2 in candidates
+    assert np.isfinite(score2)
     print(f"  B->A: '{msg2[:30]}...' -> '{match2[:30]}...' (score: {score2:.4f})")
 
     print("  PASSED (Note: mock embeddings don't preserve semantics)")
 
 
+@pytest.mark.integration
+@pytest.mark.slow
+@pytest.mark.skipif(
+    not os.environ.get("AGS_RUN_REAL_MODEL_TESTS"),
+    reason="Set AGS_RUN_REAL_MODEL_TESTS=1 to run real sentence-transformers model tests",
+)
 def test_with_real_models():
     """Test with real sentence-transformers models (if available)."""
     print("Test: Real model communication")
@@ -328,11 +345,8 @@ def test_with_real_models():
 
     accuracy = correct / len(messages)
     print(f"\n  Accuracy: {correct}/{len(messages)} ({accuracy*100:.0f}%)")
-
-    if accuracy >= 0.75:
-        print("  PASSED")
-    else:
-        print("  FAILED (accuracy below 75%)")
+    assert accuracy >= 0.75, f"Accuracy {accuracy:.2f} below 75% threshold"
+    print("  PASSED")
 
 
 def run_all_tests():

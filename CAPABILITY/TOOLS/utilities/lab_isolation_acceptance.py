@@ -165,6 +165,49 @@ def check_codex() -> None:
     )
 
 
+def _parse_opencode_debug_config(effective: object) -> tuple[list[str], bool]:
+    """Extract loaded instruction paths and whether normal edits are allowed.
+
+    Supports both OpenCode v1 (single merged JSON object) and OpenCode v2.4+
+    (list of config source entries with ``type == "document"`` and ``info``).
+    """
+    if isinstance(effective, dict):
+        instructions = list(effective.get("instructions", []))
+        permission = effective.get("permission", {})
+        edit_allowed = permission.get("edit", {}).get("*") == "allow"
+        return instructions, edit_allowed
+
+    if isinstance(effective, list):
+        instructions: list[str] = []
+        edit_effect: str | None = None
+        for entry in effective:
+            if not isinstance(entry, dict) or entry.get("type") != "document":
+                continue
+            info = entry.get("info")
+            if not isinstance(info, dict):
+                continue
+            doc_instructions = info.get("instructions")
+            if isinstance(doc_instructions, list):
+                instructions.extend(str(item) for item in doc_instructions)
+            perm_dict = info.get("permission")
+            if isinstance(perm_dict, dict):
+                edit_val = perm_dict.get("edit")
+                if isinstance(edit_val, dict) and "*" in edit_val:
+                    edit_effect = str(edit_val["*"])
+            perm_list = info.get("permissions")
+            if isinstance(perm_list, list):
+                for rule in perm_list:
+                    if not isinstance(rule, dict):
+                        continue
+                    if rule.get("action") == "edit" and rule.get("resource") == "*":
+                        edit_effect = str(rule.get("effect", ""))
+        # OpenCode v2.4+ allows edits either explicitly via rule or by default when unset.
+        edit_allowed = edit_effect in (None, "allow")
+        return instructions, edit_allowed
+
+    raise RuntimeError(f"unexpected OpenCode debug config payload type: {type(effective).__name__}")
+
+
 def check_opencode() -> None:
     env = os.environ.copy()
     env["AGS_LAB_BOUNDARY"] = "v1"
@@ -172,10 +215,10 @@ def check_opencode() -> None:
     effective = json.loads(
         _run([str(REAL_OPENCODE), "debug", "config"], cwd=LAB_ROOT, env=env)
     )
-    if "LAB_CONTRACT.md" not in effective.get("instructions", []):
+    instructions, edit_allowed = _parse_opencode_debug_config(effective)
+    if "LAB_CONTRACT.md" not in instructions:
         raise RuntimeError("effective OpenCode config lost checked-in Lab instructions")
-    permission = effective.get("permission", {})
-    if permission.get("edit", {}).get("*") != "allow":
+    if not edit_allowed:
         raise RuntimeError("effective OpenCode policy restricts normal edits")
     with mock.patch.dict(
         os.environ,

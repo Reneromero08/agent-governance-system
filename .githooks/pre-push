@@ -6,7 +6,7 @@ set -e
 # interpreter instead of trusting its mode bit so Linux does not select a
 # checked-in Windows python.exe (and Windows can still select its own venv).
 PYTHON_CMD=""
-for CANDIDATE in .venv/bin/python .venv/Scripts/python.exe python3 python; do
+for CANDIDATE in .venv-linux/bin/python .venv/bin/python .venv/Scripts/python.exe python3 python; do
     if "$CANDIDATE" --version >/dev/null 2>&1; then
         PYTHON_CMD="$CANDIDATE"
         break

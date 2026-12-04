@@ -1,4 +1,5 @@
 {
-  "model_dir": "E:/Reneshizzle SG/Models/deepseek-ai/DeepSeek-V4-Flash",
-  "rank_k": 128
+  "model_dir": "THOUGHT/LAB/HOLO/_models/DeepSeek-V4-Flash",
+  "rank_k": 128,
+  "skip_if_missing": true
 }

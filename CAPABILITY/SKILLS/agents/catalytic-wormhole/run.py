@@ -119,6 +119,15 @@ def main(input_path: Path, output_path: Path, writer=None) -> int:
     payload = json.loads(input_path.read_text())
     model_dir = payload.get("model_dir")
     if model_dir and not Path(model_dir).exists():
+        if payload.get("skip_if_missing"):
+            output = {
+                "skipped": True,
+                "reason": f"Model directory not available locally: {model_dir}",
+            }
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            output_path.write_text(json.dumps(output, indent=2), encoding="utf-8")
+            print(f"[catalytic-wormhole] SKIP: {output['reason']}")
+            return 0
         raise FileNotFoundError(f"Model directory not found: {model_dir}")
     
     print(f"Catalytic Wormhole Compressor — Integrated Lab Pipeline")

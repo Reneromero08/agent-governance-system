@@ -2,6 +2,18 @@
 
 # Changelog
 
+## 2026-12-04: Harden git hooks, primitive tests, OpenCode v2.4 gate, and skill fixtures
+
+- Mark all 5 `.githooks/*` scripts executable (`100755`) in Git and probe `.venv-linux/bin/python` first in `.githooks/pre-commit` and `.githooks/pre-push`.
+
+- Add `CAPABILITY/PRIMITIVES/tests` to `pytest.ini`, add assertions to previously assertion-free mock tests in `test_alignment_key.py` and `test_vector_communication.py`, and gate real HuggingFace model downloads behind `AGS_RUN_REAL_MODEL_TESTS=1`.
+
+- Update `CAPABILITY/TOOLS/utilities/lab_isolation_acceptance.py` (`check_opencode()`) to parse both OpenCode v2.4+ list-of-documents `debug config` JSON and legacy single-object configs.
+
+- Add justified `.criticignore` `M-5` waivers for 8 deterministic CAT_CAS contract validators, independent exact/Krylov oracles, and Phase-QEMU C patch installers.
+
+- Replace the hardcoded Windows `E:/` model path in `CAPABILITY/SKILLS/agents/catalytic-wormhole/fixtures/basic/input.json` with a repo-relative path and opt-in `skip_if_missing` support in `catalytic-wormhole/run.py`.
+
 ## 2026-12-03: INBOX triage, core bug fixes, and LAW Phase 5 hygiene (ADR-036)
 
 - Triage all 87 `INBOX/` files to zero backlog: remove 84 completed, superseded, integrated, or obsolete files (including `3_5_BITNET_BACKEND.md` and stale `INBOX/LEDGER.yaml`), archive `01-01-2026-11-37_SYSTEM_POTENTIAL_REPORT.md` and `12-26-2025-06-39_GPT_52_THINKING_DEEP_RESEARCH_MERGE_1_2.md` to `MEMORY/ARCHIVE/planning/`, integrate confirmed core backlog plus `FUNCTIONAL_SENTIENCE` and `AGS_CLAUDE_SONNET_45_SUGGESTIONS` into `AGS_ROADMAP_V4.md` §§3.11–3.13 (updating `AGENTS.md` to reference `AGS_ROADMAP_V4.md`), and reset `INBOX/INBOX.md` to a clean empty queue.

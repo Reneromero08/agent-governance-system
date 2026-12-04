@@ -15,9 +15,11 @@ Or standalone:
     python CAPABILITY/PRIMITIVES/tests/test_vector_communication.py
 """
 
+import os
 import sys
 from pathlib import Path
 import numpy as np
+import pytest
 
 # Add project root
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -96,6 +98,8 @@ def test_cross_model_communication():
     pair = key_a.align_with(key_b)
     print(f"  Spectrum correlation: {pair.spectrum_correlation:.4f}")
     print(f"  Procrustes residual: {pair.procrustes_residual:.4f}")
+    assert np.isfinite(pair.spectrum_correlation)
+    assert np.isfinite(pair.procrustes_residual) and pair.procrustes_residual >= 0
 
     messages = [
         "Hello world how are you",
@@ -110,9 +114,12 @@ def test_cross_model_communication():
     for msg in messages:
         # A encodes for B
         vector = pair.encode_a_to_b(msg, embed_a)
+        assert vector.shape == (pair.k,)
 
         # B decodes
         match, score = pair.decode_at_b(vector, candidates, embed_b)
+        assert match in candidates
+        assert np.isfinite(score)
 
         ok = match == msg
         correct += ok
@@ -176,9 +183,21 @@ def test_anchor_set_comparison():
     print(f"    Spectrum correlation: {pair_64.spectrum_correlation:.4f}")
     print(f"    Procrustes residual: {pair_64.procrustes_residual:.4f}")
 
+    assert pair_128.k == 48
+    assert pair_64.k == 48
+    assert np.isfinite(pair_128.spectrum_correlation)
+    assert np.isfinite(pair_128.procrustes_residual) and pair_128.procrustes_residual >= 0
+    assert np.isfinite(pair_64.spectrum_correlation)
+    assert np.isfinite(pair_64.procrustes_residual) and pair_64.procrustes_residual >= 0
     print("  PASSED")
 
 
+@pytest.mark.integration
+@pytest.mark.slow
+@pytest.mark.skipif(
+    not os.environ.get("AGS_RUN_REAL_MODEL_TESTS"),
+    reason="Set AGS_RUN_REAL_MODEL_TESTS=1 to run real sentence-transformers model tests",
+)
 def test_with_real_models():
     """Test with real embedding models (if available)."""
     print("\nTest: Real model communication")
@@ -234,11 +253,8 @@ def test_with_real_models():
 
     accuracy = correct / len(messages)
     print(f"\n  Accuracy: {correct}/{len(messages)} ({accuracy*100:.0f}%)")
-
-    if accuracy >= 0.75:
-        print("  PASSED")
-    else:
-        print("  FAILED (accuracy below 75%)")
+    assert accuracy >= 0.75, f"Accuracy {accuracy:.2f} below 75% threshold"
+    print("  PASSED")
 
 
 def run_all_tests():

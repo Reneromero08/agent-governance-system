@@ -1,12 +1,15 @@
 #!/bin/sh
 set -e
 
-# Cross-platform Python detection
-if python3 --version >/dev/null 2>&1; then
-    PYTHON_CMD="python3"
-elif python --version >/dev/null 2>&1; then
-    PYTHON_CMD="python"
-else
+# Cross-platform Python detection (prefer repo virtualenvs, then PATH)
+PYTHON_CMD=""
+for CANDIDATE in .venv-linux/bin/python .venv/bin/python .venv/Scripts/python.exe python3 python; do
+    if "$CANDIDATE" --version >/dev/null 2>&1; then
+        PYTHON_CMD="$CANDIDATE"
+        break
+    fi
+done
+if [ -z "$PYTHON_CMD" ]; then
     echo "[PRE-COMMIT] ERROR: No Python found"
     exit 1
 fi
