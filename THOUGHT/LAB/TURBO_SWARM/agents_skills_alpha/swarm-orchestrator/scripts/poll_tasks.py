@@ -17,12 +17,12 @@ import sys
 from pathlib import Path
 from datetime import datetime
 
-# Navigate up to CATALYTIC-DPT root
-CATALYTIC_ROOT = Path(__file__).parent.parent.parent
-sys.path.insert(0, str(CATALYTIC_ROOT / "MCP"))
+# Navigate up to TURBO_SWARM root
+TURBO_SWARM_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(TURBO_SWARM_ROOT / "MCP_SWARM_SERVER"))
 from server import mcp_server
 
-SKILLS_DIR = CATALYTIC_ROOT / "SKILLS"
+SKILLS_DIR = Path(__file__).resolve().parents[2]
 
 
 def execute_task(agent_id: str, task: dict) -> dict:

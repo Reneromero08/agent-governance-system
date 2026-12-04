@@ -8,8 +8,8 @@ import os
 import shutil
 from pathlib import Path
 
-# Add the MCP directory to sys.path
-sys.path.insert(0, str(Path(__file__).parent / "MCP"))
+# Add the MCP_SWARM_SERVER directory to sys.path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "MCP_SWARM_SERVER"))
 from server import mcp_server
 
 def sanitize_prompt(text):

@@ -402,3 +402,8 @@ data to calibrate fragments, you have enough to fine-tune the model directly.
 4. **Calibration pathway:** nabla_S → semiotic mass → curvature of meaning-space → phase coherence follows geodesics → truth attractors form autonomously. The M-field discriminates truth from falsity at AUROC 0.64-0.69 with no human labels. Cross-model c_sem stability confirmed (Angle 4, hardening battery).
 
 The cross-model spectral geometry serves as its own zero-shot ground truth, unblocking the autonomous alignment tracking loop from domain-bound human data requirements.
+
+## Open Audit Items (Triaged from INBOX 2026-12-03)
+
+- [ ] **Lissajous correlated `.stim` circuits (`CodeRabbit Audit #7`):** All 6 `.stim` files in `THOUGHT/LAB/FORMULA/v4/lissajous/correlated/circuits/` currently contain `0` `CORRELATED_ERROR` instructions; confirm intended correlated noise model and regenerate before re-running correlated circuit benchmarks.
+- [ ] **Master discovery inventory promoted:** `INBOX/reports/05-23-2026-14-30_FORMULA_FINAL_REPORT.md` has been moved to `THOUGHT/LAB/FORMULA/FORMULA_FINAL_REPORT.md`.
