@@ -1,0 +1,4963 @@
+{
+  "stage": "N8-A",
+  "title": "External SOTA (Kissat 4.0.4 + 8-Lane AVX2 DMM_BEARDEN) & Below-Kesten-Stigum SAT Moonshot",
+  "branch": "neon/catalytic-phase-frontier",
+  "hardware": "AMD Ryzen 9 5900X 12-Core (AVX2/FMA3), GCC 15.2.0 -O3 -march=native -Wall -Wextra -Werror",
+  "external_sota_binary": {
+    "name": "Kissat",
+    "version": "4.0.4",
+    "commit": "8af8e56f174b778aef3aa45af9f739b2a5f492c2",
+    "integration": "Direct libkissat.a IPASIR link with POSIX setitimer(ITIMER_REAL) -> kissat_terminate() for zero fork/parse overhead and sub-millisecond timeout parity."
+  },
+  "verification_receipts": {
+    "n7_standard_corpus_n8a_solvers": {
+      "total_checked": 701,
+      "passed": 701,
+      "failed": 0,
+      "factoring_verified": 91,
+      "by_solver": {
+        "KISSAT_4_0_4": {
+          "ok": 231,
+          "fail": 0,
+          "fact_ok": 38
+        },
+        "DMM_BEARDEN_8LANE": {
+          "ok": 202,
+          "fail": 0,
+          "fact_ok": 15
+        },
+        "GEN4_SUB_KS_SOLVER": {
+          "ok": 268,
+          "fail": 0,
+          "fact_ok": 38
+        }
+      }
+    },
+    "n7_extreme_corpus_n8a_solvers": {
+      "total_checked": 129,
+      "passed": 129,
+      "failed": 0,
+      "factoring_verified": 24,
+      "by_solver": {
+        "KISSAT_4_0_4": {
+          "ok": 84,
+          "fail": 0,
+          "fact_ok": 24
+        },
+        "DMM_BEARDEN_8LANE": {
+          "ok": 45,
+          "fail": 0,
+          "fact_ok": 0
+        }
+      }
+    },
+    "corpus_n8a_all_7_solvers": {
+      "total_checked": 484,
+      "passed": 484,
+      "failed": 0,
+      "factoring_verified": 0,
+      "by_solver": {
+        "KISSAT_4_0_4": {
+          "ok": 14,
+          "fail": 0,
+          "fact_ok": 0
+        },
+        "PROBSAT": {
+          "ok": 70,
+          "fail": 0,
+          "fact_ok": 0
+        },
+        "DMM_BEARDEN_8LANE": {
+          "ok": 26,
+          "fail": 0,
+          "fact_ok": 0
+        },
+        "GEN2_PURE_PHASE_HOLO": {
+          "ok": 70,
+          "fail": 0,
+          "fact_ok": 0
+        },
+        "GEN3_UNIFIED_MASTER": {
+          "ok": 73,
+          "fail": 0,
+          "fact_ok": 0
+        },
+        "GEN4_PURE_SUB_KS": {
+          "ok": 116,
+          "fail": 0,
+          "fact_ok": 0
+        },
+        "GEN4_SUB_KS_SOLVER": {
+          "ok": 115,
+          "fail": 0,
+          "fact_ok": 0
+        }
+      }
+    },
+    "grand_total_checked": 1314,
+    "grand_total_passed": 1314,
+    "grand_total_failed": 0,
+    "grand_total_factoring_exact": 115
+  },
+  "corpus_n8a_moments_and_sigma": {
+    "kesten_stigum_threshold_alpha_426": {
+      "alpha": 4.26,
+      "rho_bulk_sqrt_6alpha": 5.05569,
+      "p0_KS": 0.101652,
+      "formula_lam_planted": "2 * alpha * (1 - 4 * p0)",
+      "formula_mu1": "0 (identically zero local magnetization bias)",
+      "formula_mu2": "-(1 - 4 * p0) / 3",
+      "formula_mu3": "+4 * p0"
+    },
+    "barthel_p105": {
+      "p0": 0.105,
+      "lam_planted": 4.942,
+      "emp_bias": -0.00069,
+      "bias_z": -0.38,
+      "emp_mu2": -0.1935,
+      "emp_mu3": 0.4215,
+      "diag_sigma_n800_med": 1.0,
+      "diag_sigma_n1500_med": 1.0
+    },
+    "barthel_p115": {
+      "p0": 0.115,
+      "lam_planted": 4.601,
+      "emp_bias": 0.00103,
+      "bias_z": 0.56,
+      "emp_mu2": -0.1799,
+      "emp_mu3": 0.4572,
+      "diag_sigma_n800_med": 1.0,
+      "diag_sigma_n1500_med": 1.0
+    },
+    "barthel_p125": {
+      "p0": 0.125,
+      "lam_planted": 4.26,
+      "emp_bias": -0.0011,
+      "bias_z": -0.6,
+      "emp_mu2": -0.169,
+      "emp_mu3": 0.4964,
+      "diag_sigma_n800_med": 1.006,
+      "diag_sigma_n1500_med": 1.047
+    },
+    "barthel_p140": {
+      "p0": 0.14,
+      "lam_planted": 3.749,
+      "emp_bias": -5e-05,
+      "bias_z": -0.03,
+      "emp_mu2": -0.1456,
+      "emp_mu3": 0.5634,
+      "diag_sigma_n800_med": 1.0,
+      "diag_sigma_n1500_med": 1.0,
+      "diag_ks_gate_n1500": "0/10"
+    }
+  },
+  "part1_n7_standard_corpus_050s": {
+    "DMM_BEARDEN": {
+      "cells": {
+        "barthel_426:100": {
+          "family": "barthel_426",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 8.938,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:200": {
+          "family": "barthel_426",
+          "size": 200,
+          "count": 15,
+          "solved": 12,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 126.142,
+          "avg_best_unsat": 0.2
+        },
+        "barthel_426:400": {
+          "family": "barthel_426",
+          "size": 400,
+          "count": 15,
+          "solved": 4,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 164.185,
+          "avg_best_unsat": 1.533
+        },
+        "barthel_426:800": {
+          "family": "barthel_426",
+          "size": 800,
+          "count": 15,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 10.333
+        },
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 15,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 31.0
+        },
+        "factoring_3sat:12": {
+          "family": "factoring_3sat",
+          "size": 12,
+          "count": 10,
+          "solved": 7,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 43.556,
+          "avg_best_unsat": 0.4
+        },
+        "factoring_3sat:16": {
+          "family": "factoring_3sat",
+          "size": 16,
+          "count": 10,
+          "solved": 1,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 307.82,
+          "avg_best_unsat": 2.5
+        },
+        "factoring_3sat:20": {
+          "family": "factoring_3sat",
+          "size": 20,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 5.9
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 10.625
+        },
+        "unplanted_426:50": {
+          "family": "unplanted_426",
+          "size": 50,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.796,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:75": {
+          "family": "unplanted_426",
+          "size": 75,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.152,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:100": {
+          "family": "unplanted_426",
+          "size": 100,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 4.779,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:125": {
+          "family": "unplanted_426",
+          "size": 125,
+          "count": 20,
+          "solved": 19,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 8.757,
+          "avg_best_unsat": 0.05
+        },
+        "unplanted_426:150": {
+          "family": "unplanted_426",
+          "size": 150,
+          "count": 20,
+          "solved": 19,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 12.143,
+          "avg_best_unsat": 0.05
+        },
+        "unplanted_426:175": {
+          "family": "unplanted_426",
+          "size": 175,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 119.296,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_ctrl:50": {
+          "family": "unsat_ctrl",
+          "size": 50,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.1
+        },
+        "unsat_ctrl:75": {
+          "family": "unsat_ctrl",
+          "size": 75,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.3
+        },
+        "xorsat_crit:50": {
+          "family": "xorsat_crit",
+          "size": 50,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 7.044,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:100": {
+          "family": "xorsat_crit",
+          "size": 100,
+          "count": 15,
+          "solved": 13,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 94.041,
+          "avg_best_unsat": 0.133
+        },
+        "xorsat_crit:200": {
+          "family": "xorsat_crit",
+          "size": 200,
+          "count": 15,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.0
+        }
+      },
+      "total_sat_solved": 175,
+      "total_sat_instances": 268,
+      "unsat_proven": 0,
+      "unsat_instances": 20,
+      "false_positives": 0
+    },
+    "PROBSAT": {
+      "cells": {
+        "barthel_426:100": {
+          "family": "barthel_426",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.206,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:200": {
+          "family": "barthel_426",
+          "size": 200,
+          "count": 15,
+          "solved": 13,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 3.605,
+          "avg_best_unsat": 0.133
+        },
+        "barthel_426:400": {
+          "family": "barthel_426",
+          "size": 400,
+          "count": 15,
+          "solved": 14,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 4.494,
+          "avg_best_unsat": 0.067
+        },
+        "barthel_426:800": {
+          "family": "barthel_426",
+          "size": 800,
+          "count": 15,
+          "solved": 7,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 28.794,
+          "avg_best_unsat": 0.8
+        },
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 15,
+          "solved": 7,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 104.741,
+          "avg_best_unsat": 0.867
+        },
+        "factoring_3sat:12": {
+          "family": "factoring_3sat",
+          "size": 12,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 3.136,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:16": {
+          "family": "factoring_3sat",
+          "size": 16,
+          "count": 10,
+          "solved": 7,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 61.686,
+          "avg_best_unsat": 0.5
+        },
+        "factoring_3sat:20": {
+          "family": "factoring_3sat",
+          "size": 20,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.8
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 5.5
+        },
+        "unplanted_426:50": {
+          "family": "unplanted_426",
+          "size": 50,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.026,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:75": {
+          "family": "unplanted_426",
+          "size": 75,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.041,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:100": {
+          "family": "unplanted_426",
+          "size": 100,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.132,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:125": {
+          "family": "unplanted_426",
+          "size": 125,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.22,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:150": {
+          "family": "unplanted_426",
+          "size": 150,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.304,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:175": {
+          "family": "unplanted_426",
+          "size": 175,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.409,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_ctrl:50": {
+          "family": "unsat_ctrl",
+          "size": 50,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.1
+        },
+        "unsat_ctrl:75": {
+          "family": "unsat_ctrl",
+          "size": 75,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.2
+        },
+        "xorsat_crit:50": {
+          "family": "xorsat_crit",
+          "size": 50,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.312,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:100": {
+          "family": "xorsat_crit",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 4.567,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:200": {
+          "family": "xorsat_crit",
+          "size": 200,
+          "count": 15,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.467
+        }
+      },
+      "total_sat_solved": 213,
+      "total_sat_instances": 268,
+      "unsat_proven": 0,
+      "unsat_instances": 20,
+      "false_positives": 0
+    },
+    "CDCL_UIP": {
+      "cells": {
+        "barthel_426:100": {
+          "family": "barthel_426",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.304,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:200": {
+          "family": "barthel_426",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 37.682,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:400": {
+          "family": "barthel_426",
+          "size": 400,
+          "count": 15,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1704.0
+        },
+        "barthel_426:800": {
+          "family": "barthel_426",
+          "size": 800,
+          "count": 15,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 3408.0
+        },
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 15,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 6390.0
+        },
+        "factoring_3sat:12": {
+          "family": "factoring_3sat",
+          "size": 12,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.073,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:16": {
+          "family": "factoring_3sat",
+          "size": 16,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.193,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:20": {
+          "family": "factoring_3sat",
+          "size": 20,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 2.055,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 8,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 2.402,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:50": {
+          "family": "unplanted_426",
+          "size": 50,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.043,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:75": {
+          "family": "unplanted_426",
+          "size": 75,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.077,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:100": {
+          "family": "unplanted_426",
+          "size": 100,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.214,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:125": {
+          "family": "unplanted_426",
+          "size": 125,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.197,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:150": {
+          "family": "unplanted_426",
+          "size": 150,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 4.07,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:175": {
+          "family": "unplanted_426",
+          "size": 175,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 19.202,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_ctrl:50": {
+          "family": "unsat_ctrl",
+          "size": 50,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 10,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 213.0
+        },
+        "unsat_ctrl:75": {
+          "family": "unsat_ctrl",
+          "size": 75,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 10,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 375.0
+        },
+        "xorsat_crit:50": {
+          "family": "xorsat_crit",
+          "size": 50,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.026,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:100": {
+          "family": "xorsat_crit",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.104,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:200": {
+          "family": "xorsat_crit",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.081,
+          "avg_best_unsat": 0.0
+        }
+      },
+      "total_sat_solved": 223,
+      "total_sat_instances": 268,
+      "unsat_proven": 20,
+      "unsat_instances": 20,
+      "false_positives": 0
+    },
+    "GEN1A_LOG_RENORM_S1": {
+      "cells": {
+        "barthel_426:100": {
+          "family": "barthel_426",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.659,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:200": {
+          "family": "barthel_426",
+          "size": 200,
+          "count": 15,
+          "solved": 13,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 25.005,
+          "avg_best_unsat": 0.133
+        },
+        "barthel_426:400": {
+          "family": "barthel_426",
+          "size": 400,
+          "count": 15,
+          "solved": 13,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 152.004,
+          "avg_best_unsat": 0.133
+        },
+        "barthel_426:800": {
+          "family": "barthel_426",
+          "size": 800,
+          "count": 15,
+          "solved": 3,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 337.15,
+          "avg_best_unsat": 2.133
+        },
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 15,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 7.6
+        },
+        "factoring_3sat:12": {
+          "family": "factoring_3sat",
+          "size": 12,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 54.085,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:16": {
+          "family": "factoring_3sat",
+          "size": 16,
+          "count": 10,
+          "solved": 7,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 179.388,
+          "avg_best_unsat": 0.5
+        },
+        "factoring_3sat:20": {
+          "family": "factoring_3sat",
+          "size": 20,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.6
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 6.125
+        },
+        "unplanted_426:50": {
+          "family": "unplanted_426",
+          "size": 50,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.163,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:75": {
+          "family": "unplanted_426",
+          "size": 75,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.273,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:100": {
+          "family": "unplanted_426",
+          "size": 100,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.955,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:125": {
+          "family": "unplanted_426",
+          "size": 125,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.422,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:150": {
+          "family": "unplanted_426",
+          "size": 150,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 3.012,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:175": {
+          "family": "unplanted_426",
+          "size": 175,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 6.407,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_ctrl:50": {
+          "family": "unsat_ctrl",
+          "size": 50,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.1
+        },
+        "unsat_ctrl:75": {
+          "family": "unsat_ctrl",
+          "size": 75,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.2
+        },
+        "xorsat_crit:50": {
+          "family": "xorsat_crit",
+          "size": 50,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.569,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:100": {
+          "family": "xorsat_crit",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 51.298,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:200": {
+          "family": "xorsat_crit",
+          "size": 200,
+          "count": 15,
+          "solved": 7,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 214.842,
+          "avg_best_unsat": 0.533
+        }
+      },
+      "total_sat_solved": 208,
+      "total_sat_instances": 268,
+      "unsat_proven": 0,
+      "unsat_instances": 20,
+      "false_positives": 0
+    },
+    "GEN1B_SYMPLECTIC_ROTOR_S1": {
+      "cells": {
+        "barthel_426:100": {
+          "family": "barthel_426",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.85,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:200": {
+          "family": "barthel_426",
+          "size": 200,
+          "count": 15,
+          "solved": 14,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 53.043,
+          "avg_best_unsat": 0.067
+        },
+        "barthel_426:400": {
+          "family": "barthel_426",
+          "size": 400,
+          "count": 15,
+          "solved": 13,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 54.284,
+          "avg_best_unsat": 0.133
+        },
+        "barthel_426:800": {
+          "family": "barthel_426",
+          "size": 800,
+          "count": 15,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.867
+        },
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 15,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 8.467
+        },
+        "factoring_3sat:12": {
+          "family": "factoring_3sat",
+          "size": 12,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 17.044,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:16": {
+          "family": "factoring_3sat",
+          "size": 16,
+          "count": 10,
+          "solved": 6,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 103.012,
+          "avg_best_unsat": 0.5
+        },
+        "factoring_3sat:20": {
+          "family": "factoring_3sat",
+          "size": 20,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.6
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 4.875
+        },
+        "unplanted_426:50": {
+          "family": "unplanted_426",
+          "size": 50,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.249,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:75": {
+          "family": "unplanted_426",
+          "size": 75,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.485,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:100": {
+          "family": "unplanted_426",
+          "size": 100,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.912,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:125": {
+          "family": "unplanted_426",
+          "size": 125,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 3.167,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:150": {
+          "family": "unplanted_426",
+          "size": 150,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 2.244,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:175": {
+          "family": "unplanted_426",
+          "size": 175,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 2.716,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_ctrl:50": {
+          "family": "unsat_ctrl",
+          "size": 50,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.1
+        },
+        "unsat_ctrl:75": {
+          "family": "unsat_ctrl",
+          "size": 75,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.2
+        },
+        "xorsat_crit:50": {
+          "family": "xorsat_crit",
+          "size": 50,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 2.085,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:100": {
+          "family": "xorsat_crit",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 14.946,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:200": {
+          "family": "xorsat_crit",
+          "size": 200,
+          "count": 15,
+          "solved": 6,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 260.145,
+          "avg_best_unsat": 0.8
+        }
+      },
+      "total_sat_solved": 204,
+      "total_sat_instances": 268,
+      "unsat_proven": 0,
+      "unsat_instances": 20,
+      "false_positives": 0
+    },
+    "GEN2_PURE_PHASE_HOLO": {
+      "cells": {
+        "barthel_426:100": {
+          "family": "barthel_426",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.016,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:200": {
+          "family": "barthel_426",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 3.903,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:400": {
+          "family": "barthel_426",
+          "size": 400,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 2.58,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:800": {
+          "family": "barthel_426",
+          "size": 800,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 6.615,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 11.362,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:12": {
+          "family": "factoring_3sat",
+          "size": 12,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.908,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:16": {
+          "family": "factoring_3sat",
+          "size": 16,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 8.402,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:20": {
+          "family": "factoring_3sat",
+          "size": 20,
+          "count": 10,
+          "solved": 6,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 186.677,
+          "avg_best_unsat": 0.4
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.75
+        },
+        "unplanted_426:50": {
+          "family": "unplanted_426",
+          "size": 50,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.384,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:75": {
+          "family": "unplanted_426",
+          "size": 75,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.651,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:100": {
+          "family": "unplanted_426",
+          "size": 100,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.177,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:125": {
+          "family": "unplanted_426",
+          "size": 125,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.186,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:150": {
+          "family": "unplanted_426",
+          "size": 150,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.427,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:175": {
+          "family": "unplanted_426",
+          "size": 175,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.426,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_ctrl:50": {
+          "family": "unsat_ctrl",
+          "size": 50,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.1
+        },
+        "unsat_ctrl:75": {
+          "family": "unsat_ctrl",
+          "size": 75,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.2
+        },
+        "xorsat_crit:50": {
+          "family": "xorsat_crit",
+          "size": 50,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.766,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:100": {
+          "family": "xorsat_crit",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 8.836,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:200": {
+          "family": "xorsat_crit",
+          "size": 200,
+          "count": 15,
+          "solved": 11,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 165.567,
+          "avg_best_unsat": 0.267
+        }
+      },
+      "total_sat_solved": 252,
+      "total_sat_instances": 268,
+      "unsat_proven": 0,
+      "unsat_instances": 20,
+      "false_positives": 0
+    },
+    "GEN3_UNIFIED_MASTER": {
+      "cells": {
+        "barthel_426:100": {
+          "family": "barthel_426",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.164,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:200": {
+          "family": "barthel_426",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 3.39,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:400": {
+          "family": "barthel_426",
+          "size": 400,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 4.079,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:800": {
+          "family": "barthel_426",
+          "size": 800,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 7.17,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 13.357,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:12": {
+          "family": "factoring_3sat",
+          "size": 12,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.419,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:16": {
+          "family": "factoring_3sat",
+          "size": 16,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 2.566,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:20": {
+          "family": "factoring_3sat",
+          "size": 20,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 3.531,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 8,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 5.967,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:50": {
+          "family": "unplanted_426",
+          "size": 50,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.39,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:75": {
+          "family": "unplanted_426",
+          "size": 75,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.906,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:100": {
+          "family": "unplanted_426",
+          "size": 100,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.433,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:125": {
+          "family": "unplanted_426",
+          "size": 125,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.586,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:150": {
+          "family": "unplanted_426",
+          "size": 150,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.492,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:175": {
+          "family": "unplanted_426",
+          "size": 175,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.57,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_ctrl:50": {
+          "family": "unsat_ctrl",
+          "size": 50,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 10,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.1
+        },
+        "unsat_ctrl:75": {
+          "family": "unsat_ctrl",
+          "size": 75,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 10,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.2
+        },
+        "xorsat_crit:50": {
+          "family": "xorsat_crit",
+          "size": 50,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.023,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:100": {
+          "family": "xorsat_crit",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.066,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:200": {
+          "family": "xorsat_crit",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.191,
+          "avg_best_unsat": 0.0
+        }
+      },
+      "total_sat_solved": 268,
+      "total_sat_instances": 268,
+      "unsat_proven": 20,
+      "unsat_instances": 20,
+      "false_positives": 0
+    },
+    "DMM_BEARDEN_8LANE": {
+      "cells": {
+        "barthel_426:100": {
+          "family": "barthel_426",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.866,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:200": {
+          "family": "barthel_426",
+          "size": 200,
+          "count": 15,
+          "solved": 13,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 14.223,
+          "avg_best_unsat": 0.133
+        },
+        "barthel_426:400": {
+          "family": "barthel_426",
+          "size": 400,
+          "count": 15,
+          "solved": 12,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 74.47,
+          "avg_best_unsat": 0.2
+        },
+        "barthel_426:800": {
+          "family": "barthel_426",
+          "size": 800,
+          "count": 15,
+          "solved": 1,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 137.684,
+          "avg_best_unsat": 3.8
+        },
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 15,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 16.6
+        },
+        "factoring_3sat:12": {
+          "family": "factoring_3sat",
+          "size": 12,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 21.232,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:16": {
+          "family": "factoring_3sat",
+          "size": 16,
+          "count": 10,
+          "solved": 5,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 174.324,
+          "avg_best_unsat": 0.8
+        },
+        "factoring_3sat:20": {
+          "family": "factoring_3sat",
+          "size": 20,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 3.4
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 7.0
+        },
+        "unplanted_426:50": {
+          "family": "unplanted_426",
+          "size": 50,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.139,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:75": {
+          "family": "unplanted_426",
+          "size": 75,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.34,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:100": {
+          "family": "unplanted_426",
+          "size": 100,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.599,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:125": {
+          "family": "unplanted_426",
+          "size": 125,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 2.092,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:150": {
+          "family": "unplanted_426",
+          "size": 150,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.817,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:175": {
+          "family": "unplanted_426",
+          "size": 175,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 3.826,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_ctrl:50": {
+          "family": "unsat_ctrl",
+          "size": 50,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.1
+        },
+        "unsat_ctrl:75": {
+          "family": "unsat_ctrl",
+          "size": 75,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.2
+        },
+        "xorsat_crit:50": {
+          "family": "xorsat_crit",
+          "size": 50,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.168,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:100": {
+          "family": "xorsat_crit",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 34.789,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:200": {
+          "family": "xorsat_crit",
+          "size": 200,
+          "count": 15,
+          "solved": 6,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 248.47,
+          "avg_best_unsat": 0.733
+        }
+      },
+      "total_sat_solved": 202,
+      "total_sat_instances": 268,
+      "unsat_proven": 0,
+      "unsat_instances": 20,
+      "false_positives": 0
+    },
+    "KISSAT_4_0_4": {
+      "cells": {
+        "barthel_426:100": {
+          "family": "barthel_426",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 10.039,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:200": {
+          "family": "barthel_426",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 36.981,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:400": {
+          "family": "barthel_426",
+          "size": 400,
+          "count": 15,
+          "solved": 8,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 174.708,
+          "avg_best_unsat": 795.2
+        },
+        "barthel_426:800": {
+          "family": "barthel_426",
+          "size": 800,
+          "count": 15,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 3408.0
+        },
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 15,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 6390.0
+        },
+        "factoring_3sat:12": {
+          "family": "factoring_3sat",
+          "size": 12,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.064,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:16": {
+          "family": "factoring_3sat",
+          "size": 16,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 4.119,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:20": {
+          "family": "factoring_3sat",
+          "size": 20,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 7.957,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 8,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 14.541,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:50": {
+          "family": "unplanted_426",
+          "size": 50,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.22,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:75": {
+          "family": "unplanted_426",
+          "size": 75,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 10.345,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:100": {
+          "family": "unplanted_426",
+          "size": 100,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 10.311,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:125": {
+          "family": "unplanted_426",
+          "size": 125,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 15.332,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:150": {
+          "family": "unplanted_426",
+          "size": 150,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 18.877,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:175": {
+          "family": "unplanted_426",
+          "size": 175,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 30.843,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_ctrl:50": {
+          "family": "unsat_ctrl",
+          "size": 50,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 10,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 213.0
+        },
+        "unsat_ctrl:75": {
+          "family": "unsat_ctrl",
+          "size": 75,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 10,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 375.0
+        },
+        "xorsat_crit:50": {
+          "family": "xorsat_crit",
+          "size": 50,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.148,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:100": {
+          "family": "xorsat_crit",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.785,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:200": {
+          "family": "xorsat_crit",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 8.939,
+          "avg_best_unsat": 0.0
+        }
+      },
+      "total_sat_solved": 231,
+      "total_sat_instances": 268,
+      "unsat_proven": 20,
+      "unsat_instances": 20,
+      "false_positives": 0
+    },
+    "GEN4_SUB_KS_SOLVER": {
+      "cells": {
+        "barthel_426:100": {
+          "family": "barthel_426",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.723,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:200": {
+          "family": "barthel_426",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 5.754,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:400": {
+          "family": "barthel_426",
+          "size": 400,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 5.45,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:800": {
+          "family": "barthel_426",
+          "size": 800,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 8.225,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 44.04,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:12": {
+          "family": "factoring_3sat",
+          "size": 12,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 2.49,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:16": {
+          "family": "factoring_3sat",
+          "size": 16,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 24.199,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:20": {
+          "family": "factoring_3sat",
+          "size": 20,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 2.264,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 8,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 7.723,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:50": {
+          "family": "unplanted_426",
+          "size": 50,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.404,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:75": {
+          "family": "unplanted_426",
+          "size": 75,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.91,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:100": {
+          "family": "unplanted_426",
+          "size": 100,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.661,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:125": {
+          "family": "unplanted_426",
+          "size": 125,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.68,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:150": {
+          "family": "unplanted_426",
+          "size": 150,
+          "count": 20,
+          "solved": 20,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 2.082,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:175": {
+          "family": "unplanted_426",
+          "size": 175,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.534,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_ctrl:50": {
+          "family": "unsat_ctrl",
+          "size": 50,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 10,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.1
+        },
+        "unsat_ctrl:75": {
+          "family": "unsat_ctrl",
+          "size": 75,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 10,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.2
+        },
+        "xorsat_crit:50": {
+          "family": "xorsat_crit",
+          "size": 50,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.018,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:100": {
+          "family": "xorsat_crit",
+          "size": 100,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.037,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:200": {
+          "family": "xorsat_crit",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.087,
+          "avg_best_unsat": 0.0
+        }
+      },
+      "total_sat_solved": 268,
+      "total_sat_instances": 268,
+      "unsat_proven": 20,
+      "unsat_instances": 20,
+      "false_positives": 0
+    }
+  },
+  "part1_n7_extreme_corpus_200s": {
+    "DMM_BEARDEN": {
+      "cells": {
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 22.9
+        },
+        "barthel_426:3000": {
+          "family": "barthel_426",
+          "size": 3000,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 81.8
+        },
+        "barthel_426:5000": {
+          "family": "barthel_426",
+          "size": 5000,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 155.2
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 6.75
+        },
+        "factoring_3sat:28": {
+          "family": "factoring_3sat",
+          "size": 28,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 15.0
+        },
+        "factoring_3sat:32": {
+          "family": "factoring_3sat",
+          "size": 32,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 20.875
+        },
+        "unplanted_426:200": {
+          "family": "unplanted_426",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 53.989,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:250": {
+          "family": "unplanted_426",
+          "size": 250,
+          "count": 15,
+          "solved": 14,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 144.608,
+          "avg_best_unsat": 0.067
+        },
+        "unplanted_426:300": {
+          "family": "unplanted_426",
+          "size": 300,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 138.201,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_ctrl:100": {
+          "family": "unsat_ctrl",
+          "size": 100,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.5
+        },
+        "xorsat_crit:300": {
+          "family": "xorsat_crit",
+          "size": 300,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.6
+        },
+        "xorsat_crit:500": {
+          "family": "xorsat_crit",
+          "size": 500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 9.1
+        },
+        "xorsat_crit:1000": {
+          "family": "xorsat_crit",
+          "size": 1000,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 36.0
+        }
+      },
+      "total_sat_solved": 44,
+      "total_sat_instances": 129,
+      "unsat_proven": 0,
+      "unsat_instances": 10,
+      "false_positives": 0
+    },
+    "PROBSAT": {
+      "cells": {
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 10,
+          "solved": 4,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 55.363,
+          "avg_best_unsat": 0.9
+        },
+        "barthel_426:3000": {
+          "family": "barthel_426",
+          "size": 3000,
+          "count": 10,
+          "solved": 1,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 194.302,
+          "avg_best_unsat": 2.5
+        },
+        "barthel_426:5000": {
+          "family": "barthel_426",
+          "size": 5000,
+          "count": 10,
+          "solved": 1,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 378.062,
+          "avg_best_unsat": 4.9
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 4.375
+        },
+        "factoring_3sat:28": {
+          "family": "factoring_3sat",
+          "size": 28,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 9.375
+        },
+        "factoring_3sat:32": {
+          "family": "factoring_3sat",
+          "size": 32,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 16.75
+        },
+        "unplanted_426:200": {
+          "family": "unplanted_426",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.299,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:250": {
+          "family": "unplanted_426",
+          "size": 250,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.398,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:300": {
+          "family": "unplanted_426",
+          "size": 300,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 2.017,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_ctrl:100": {
+          "family": "unsat_ctrl",
+          "size": 100,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.5
+        },
+        "xorsat_crit:300": {
+          "family": "xorsat_crit",
+          "size": 300,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 3.0
+        },
+        "xorsat_crit:500": {
+          "family": "xorsat_crit",
+          "size": 500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 13.5
+        },
+        "xorsat_crit:1000": {
+          "family": "xorsat_crit",
+          "size": 1000,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 49.2
+        }
+      },
+      "total_sat_solved": 51,
+      "total_sat_instances": 129,
+      "unsat_proven": 0,
+      "unsat_instances": 10,
+      "false_positives": 0
+    },
+    "CDCL_UIP": {
+      "cells": {
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 6390.0
+        },
+        "barthel_426:3000": {
+          "family": "barthel_426",
+          "size": 3000,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 12780.0
+        },
+        "barthel_426:5000": {
+          "family": "barthel_426",
+          "size": 5000,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 21300.0
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 8,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 11.189,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:28": {
+          "family": "factoring_3sat",
+          "size": 28,
+          "count": 8,
+          "solved": 8,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 21.402,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:32": {
+          "family": "factoring_3sat",
+          "size": 32,
+          "count": 8,
+          "solved": 8,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 273.172,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:200": {
+          "family": "unplanted_426",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 43.756,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:250": {
+          "family": "unplanted_426",
+          "size": 250,
+          "count": 15,
+          "solved": 11,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 288.469,
+          "avg_best_unsat": 284.0
+        },
+        "unplanted_426:300": {
+          "family": "unplanted_426",
+          "size": 300,
+          "count": 15,
+          "solved": 4,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 766.474,
+          "avg_best_unsat": 937.2
+        },
+        "unsat_ctrl:100": {
+          "family": "unsat_ctrl",
+          "size": 100,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 10,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 450.0
+        },
+        "xorsat_crit:300": {
+          "family": "xorsat_crit",
+          "size": 300,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 20.294,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:500": {
+          "family": "xorsat_crit",
+          "size": 500,
+          "count": 10,
+          "solved": 5,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1161.48,
+          "avg_best_unsat": 900.0
+        },
+        "xorsat_crit:1000": {
+          "family": "xorsat_crit",
+          "size": 1000,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 3600.0
+        }
+      },
+      "total_sat_solved": 69,
+      "total_sat_instances": 129,
+      "unsat_proven": 10,
+      "unsat_instances": 10,
+      "false_positives": 0
+    },
+    "GEN2_PURE_PHASE_HOLO": {
+      "cells": {
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 13.571,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:3000": {
+          "family": "barthel_426",
+          "size": 3000,
+          "count": 10,
+          "solved": 9,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 23.8,
+          "avg_best_unsat": 0.5
+        },
+        "barthel_426:5000": {
+          "family": "barthel_426",
+          "size": 5000,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 43.108,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.0
+        },
+        "factoring_3sat:28": {
+          "family": "factoring_3sat",
+          "size": 28,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 3.375
+        },
+        "factoring_3sat:32": {
+          "family": "factoring_3sat",
+          "size": 32,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 6.125
+        },
+        "unplanted_426:200": {
+          "family": "unplanted_426",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 3.04,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:250": {
+          "family": "unplanted_426",
+          "size": 250,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 4.085,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:300": {
+          "family": "unplanted_426",
+          "size": 300,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 5.459,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_ctrl:100": {
+          "family": "unsat_ctrl",
+          "size": 100,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.5
+        },
+        "xorsat_crit:300": {
+          "family": "xorsat_crit",
+          "size": 300,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.0
+        },
+        "xorsat_crit:500": {
+          "family": "xorsat_crit",
+          "size": 500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 2.8
+        },
+        "xorsat_crit:1000": {
+          "family": "xorsat_crit",
+          "size": 1000,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 12.8
+        }
+      },
+      "total_sat_solved": 74,
+      "total_sat_instances": 129,
+      "unsat_proven": 0,
+      "unsat_instances": 10,
+      "false_positives": 0
+    },
+    "GEN3_UNIFIED_MASTER": {
+      "cells": {
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 14.09,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:3000": {
+          "family": "barthel_426",
+          "size": 3000,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 26.058,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_426:5000": {
+          "family": "barthel_426",
+          "size": 5000,
+          "count": 10,
+          "solved": 9,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 46.953,
+          "avg_best_unsat": 0.7
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 8,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 7.699,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:28": {
+          "family": "factoring_3sat",
+          "size": 28,
+          "count": 8,
+          "solved": 8,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 16.208,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:32": {
+          "family": "factoring_3sat",
+          "size": 32,
+          "count": 8,
+          "solved": 7,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 445.964,
+          "avg_best_unsat": 1.5
+        },
+        "unplanted_426:200": {
+          "family": "unplanted_426",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 2.877,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:250": {
+          "family": "unplanted_426",
+          "size": 250,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 4.225,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:300": {
+          "family": "unplanted_426",
+          "size": 300,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 5.35,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_ctrl:100": {
+          "family": "unsat_ctrl",
+          "size": 100,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 10,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.5
+        },
+        "xorsat_crit:300": {
+          "family": "xorsat_crit",
+          "size": 300,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.518,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:500": {
+          "family": "xorsat_crit",
+          "size": 500,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 0.843,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:1000": {
+          "family": "xorsat_crit",
+          "size": 1000,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1.706,
+          "avg_best_unsat": 0.0
+        }
+      },
+      "total_sat_solved": 127,
+      "total_sat_instances": 129,
+      "unsat_proven": 10,
+      "unsat_instances": 10,
+      "false_positives": 0
+    },
+    "DMM_BEARDEN_8LANE": {
+      "cells": {
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 11.7
+        },
+        "barthel_426:3000": {
+          "family": "barthel_426",
+          "size": 3000,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 53.6
+        },
+        "barthel_426:5000": {
+          "family": "barthel_426",
+          "size": 5000,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 113.5
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 4.5
+        },
+        "factoring_3sat:28": {
+          "family": "factoring_3sat",
+          "size": 28,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 8.125
+        },
+        "factoring_3sat:32": {
+          "family": "factoring_3sat",
+          "size": 32,
+          "count": 8,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 16.125
+        },
+        "unplanted_426:200": {
+          "family": "unplanted_426",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 3.637,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:250": {
+          "family": "unplanted_426",
+          "size": 250,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 13.672,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:300": {
+          "family": "unplanted_426",
+          "size": 300,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 35.234,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_ctrl:100": {
+          "family": "unsat_ctrl",
+          "size": 100,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.5
+        },
+        "xorsat_crit:300": {
+          "family": "xorsat_crit",
+          "size": 300,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.3
+        },
+        "xorsat_crit:500": {
+          "family": "xorsat_crit",
+          "size": 500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 5.5
+        },
+        "xorsat_crit:1000": {
+          "family": "xorsat_crit",
+          "size": 1000,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 25.8
+        }
+      },
+      "total_sat_solved": 45,
+      "total_sat_instances": 129,
+      "unsat_proven": 0,
+      "unsat_instances": 10,
+      "false_positives": 0
+    },
+    "KISSAT_4_0_4": {
+      "cells": {
+        "barthel_426:1500": {
+          "family": "barthel_426",
+          "size": 1500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 6390.0
+        },
+        "barthel_426:3000": {
+          "family": "barthel_426",
+          "size": 3000,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 12780.0
+        },
+        "barthel_426:5000": {
+          "family": "barthel_426",
+          "size": 5000,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 21300.0
+        },
+        "factoring_3sat:24": {
+          "family": "factoring_3sat",
+          "size": 24,
+          "count": 8,
+          "solved": 8,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 16.665,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:28": {
+          "family": "factoring_3sat",
+          "size": 28,
+          "count": 8,
+          "solved": 8,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 32.147,
+          "avg_best_unsat": 0.0
+        },
+        "factoring_3sat:32": {
+          "family": "factoring_3sat",
+          "size": 32,
+          "count": 8,
+          "solved": 8,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 183.306,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:200": {
+          "family": "unplanted_426",
+          "size": 200,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 32.779,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:250": {
+          "family": "unplanted_426",
+          "size": 250,
+          "count": 15,
+          "solved": 15,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 108.914,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_426:300": {
+          "family": "unplanted_426",
+          "size": 300,
+          "count": 15,
+          "solved": 13,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 165.655,
+          "avg_best_unsat": 170.4
+        },
+        "unsat_ctrl:100": {
+          "family": "unsat_ctrl",
+          "size": 100,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 10,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 450.0
+        },
+        "xorsat_crit:300": {
+          "family": "xorsat_crit",
+          "size": 300,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 28.587,
+          "avg_best_unsat": 0.0
+        },
+        "xorsat_crit:500": {
+          "family": "xorsat_crit",
+          "size": 500,
+          "count": 10,
+          "solved": 7,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 509.815,
+          "avg_best_unsat": 540.0
+        },
+        "xorsat_crit:1000": {
+          "family": "xorsat_crit",
+          "size": 1000,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 3600.0
+        }
+      },
+      "total_sat_solved": 84,
+      "total_sat_instances": 129,
+      "unsat_proven": 10,
+      "unsat_instances": 10,
+      "false_positives": 0
+    }
+  },
+  "part2_part3_corpus_n8a_200s": {
+    "KISSAT_4_0_4": {
+      "cells": {
+        "barthel_p105:800": {
+          "family": "barthel_p105",
+          "size": 800,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 3408.0
+        },
+        "barthel_p105:1500": {
+          "family": "barthel_p105",
+          "size": 1500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 6390.0
+        },
+        "barthel_p115:800": {
+          "family": "barthel_p115",
+          "size": 800,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 3408.0
+        },
+        "barthel_p115:1500": {
+          "family": "barthel_p115",
+          "size": 1500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 6390.0
+        },
+        "barthel_p125:800": {
+          "family": "barthel_p125",
+          "size": 800,
+          "count": 10,
+          "solved": 2,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1192.696,
+          "avg_best_unsat": 2726.4
+        },
+        "barthel_p125:1500": {
+          "family": "barthel_p125",
+          "size": 1500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 6390.0
+        },
+        "barthel_p140:800": {
+          "family": "barthel_p140",
+          "size": 800,
+          "count": 10,
+          "solved": 1,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1241.582,
+          "avg_best_unsat": 3067.2
+        },
+        "barthel_p140:1500": {
+          "family": "barthel_p140",
+          "size": 1500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 6390.0
+        },
+        "unplanted_hard:400": {
+          "family": "unplanted_hard",
+          "size": 400,
+          "count": 10,
+          "solved": 5,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 320.299,
+          "avg_best_unsat": 852.0
+        },
+        "unplanted_hard:600": {
+          "family": "unplanted_hard",
+          "size": 600,
+          "count": 10,
+          "solved": 4,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1056.667,
+          "avg_best_unsat": 1533.6
+        },
+        "unplanted_hard:800": {
+          "family": "unplanted_hard",
+          "size": 800,
+          "count": 10,
+          "solved": 1,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1249.708,
+          "avg_best_unsat": 3067.2
+        },
+        "unplanted_hard:1000": {
+          "family": "unplanted_hard",
+          "size": 1000,
+          "count": 10,
+          "solved": 1,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1325.629,
+          "avg_best_unsat": 3834.0
+        },
+        "unsat_n8a:120": {
+          "family": "unsat_n8a",
+          "size": 120,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 10,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 540.0
+        }
+      },
+      "total_sat_solved": 14,
+      "total_sat_instances": 120,
+      "unsat_proven": 10,
+      "unsat_instances": 10,
+      "false_positives": 0
+    },
+    "DMM_BEARDEN_8LANE": {
+      "cells": {
+        "barthel_p105:800": {
+          "family": "barthel_p105",
+          "size": 800,
+          "count": 10,
+          "solved": 2,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1326.76,
+          "avg_best_unsat": 2.5
+        },
+        "barthel_p105:1500": {
+          "family": "barthel_p105",
+          "size": 1500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 15.1
+        },
+        "barthel_p115:800": {
+          "family": "barthel_p115",
+          "size": 800,
+          "count": 10,
+          "solved": 1,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 207.301,
+          "avg_best_unsat": 2.3
+        },
+        "barthel_p115:1500": {
+          "family": "barthel_p115",
+          "size": 1500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 15.1
+        },
+        "barthel_p125:800": {
+          "family": "barthel_p125",
+          "size": 800,
+          "count": 10,
+          "solved": 2,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 444.342,
+          "avg_best_unsat": 3.8
+        },
+        "barthel_p125:1500": {
+          "family": "barthel_p125",
+          "size": 1500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 15.2
+        },
+        "barthel_p140:800": {
+          "family": "barthel_p140",
+          "size": 800,
+          "count": 10,
+          "solved": 1,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 425.751,
+          "avg_best_unsat": 3.4
+        },
+        "barthel_p140:1500": {
+          "family": "barthel_p140",
+          "size": 1500,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 16.5
+        },
+        "unplanted_hard:400": {
+          "family": "unplanted_hard",
+          "size": 400,
+          "count": 10,
+          "solved": 9,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 257.291,
+          "avg_best_unsat": 0.1
+        },
+        "unplanted_hard:600": {
+          "family": "unplanted_hard",
+          "size": 600,
+          "count": 10,
+          "solved": 6,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 451.64,
+          "avg_best_unsat": 0.4
+        },
+        "unplanted_hard:800": {
+          "family": "unplanted_hard",
+          "size": 800,
+          "count": 10,
+          "solved": 4,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 556.714,
+          "avg_best_unsat": 0.9
+        },
+        "unplanted_hard:1000": {
+          "family": "unplanted_hard",
+          "size": 1000,
+          "count": 10,
+          "solved": 1,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1008.903,
+          "avg_best_unsat": 2.9
+        },
+        "unsat_n8a:120": {
+          "family": "unsat_n8a",
+          "size": 120,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.5
+        }
+      },
+      "total_sat_solved": 26,
+      "total_sat_instances": 120,
+      "unsat_proven": 0,
+      "unsat_instances": 10,
+      "false_positives": 0
+    },
+    "PROBSAT": {
+      "cells": {
+        "barthel_p105:800": {
+          "family": "barthel_p105",
+          "size": 800,
+          "count": 10,
+          "solved": 5,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 85.238,
+          "avg_best_unsat": 0.6
+        },
+        "barthel_p105:1500": {
+          "family": "barthel_p105",
+          "size": 1500,
+          "count": 10,
+          "solved": 4,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 172.286,
+          "avg_best_unsat": 1.1
+        },
+        "barthel_p115:800": {
+          "family": "barthel_p115",
+          "size": 800,
+          "count": 10,
+          "solved": 7,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 118.215,
+          "avg_best_unsat": 0.4
+        },
+        "barthel_p115:1500": {
+          "family": "barthel_p115",
+          "size": 1500,
+          "count": 10,
+          "solved": 2,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 282.089,
+          "avg_best_unsat": 1.4
+        },
+        "barthel_p125:800": {
+          "family": "barthel_p125",
+          "size": 800,
+          "count": 10,
+          "solved": 4,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 29.245,
+          "avg_best_unsat": 1.0
+        },
+        "barthel_p125:1500": {
+          "family": "barthel_p125",
+          "size": 1500,
+          "count": 10,
+          "solved": 2,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 919.573,
+          "avg_best_unsat": 1.5
+        },
+        "barthel_p140:800": {
+          "family": "barthel_p140",
+          "size": 800,
+          "count": 10,
+          "solved": 4,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 59.902,
+          "avg_best_unsat": 0.8
+        },
+        "barthel_p140:1500": {
+          "family": "barthel_p140",
+          "size": 1500,
+          "count": 10,
+          "solved": 2,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 422.81,
+          "avg_best_unsat": 1.7
+        },
+        "unplanted_hard:400": {
+          "family": "unplanted_hard",
+          "size": 400,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 3.496,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_hard:600": {
+          "family": "unplanted_hard",
+          "size": 600,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 29.046,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_hard:800": {
+          "family": "unplanted_hard",
+          "size": 800,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 29.262,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_hard:1000": {
+          "family": "unplanted_hard",
+          "size": 1000,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 156.479,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_n8a:120": {
+          "family": "unsat_n8a",
+          "size": 120,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.5
+        }
+      },
+      "total_sat_solved": 70,
+      "total_sat_instances": 120,
+      "unsat_proven": 0,
+      "unsat_instances": 10,
+      "false_positives": 0
+    },
+    "GEN2_PURE_PHASE_HOLO": {
+      "cells": {
+        "barthel_p105:800": {
+          "family": "barthel_p105",
+          "size": 800,
+          "count": 10,
+          "solved": 6,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 259.031,
+          "avg_best_unsat": 0.5
+        },
+        "barthel_p105:1500": {
+          "family": "barthel_p105",
+          "size": 1500,
+          "count": 10,
+          "solved": 2,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 475.718,
+          "avg_best_unsat": 1.3
+        },
+        "barthel_p115:800": {
+          "family": "barthel_p115",
+          "size": 800,
+          "count": 10,
+          "solved": 7,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 289.061,
+          "avg_best_unsat": 0.4
+        },
+        "barthel_p115:1500": {
+          "family": "barthel_p115",
+          "size": 1500,
+          "count": 10,
+          "solved": 3,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 558.459,
+          "avg_best_unsat": 1.3
+        },
+        "barthel_p125:800": {
+          "family": "barthel_p125",
+          "size": 800,
+          "count": 10,
+          "solved": 4,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 44.291,
+          "avg_best_unsat": 1.0
+        },
+        "barthel_p125:1500": {
+          "family": "barthel_p125",
+          "size": 1500,
+          "count": 10,
+          "solved": 2,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 857.481,
+          "avg_best_unsat": 2.0
+        },
+        "barthel_p140:800": {
+          "family": "barthel_p140",
+          "size": 800,
+          "count": 10,
+          "solved": 4,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 63.675,
+          "avg_best_unsat": 0.7
+        },
+        "barthel_p140:1500": {
+          "family": "barthel_p140",
+          "size": 1500,
+          "count": 10,
+          "solved": 3,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 738.076,
+          "avg_best_unsat": 1.6
+        },
+        "unplanted_hard:400": {
+          "family": "unplanted_hard",
+          "size": 400,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 14.74,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_hard:600": {
+          "family": "unplanted_hard",
+          "size": 600,
+          "count": 10,
+          "solved": 9,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 12.756,
+          "avg_best_unsat": 0.1
+        },
+        "unplanted_hard:800": {
+          "family": "unplanted_hard",
+          "size": 800,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 23.377,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_hard:1000": {
+          "family": "unplanted_hard",
+          "size": 1000,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 207.274,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_n8a:120": {
+          "family": "unsat_n8a",
+          "size": 120,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.5
+        }
+      },
+      "total_sat_solved": 70,
+      "total_sat_instances": 120,
+      "unsat_proven": 0,
+      "unsat_instances": 10,
+      "false_positives": 0
+    },
+    "GEN3_UNIFIED_MASTER": {
+      "cells": {
+        "barthel_p105:800": {
+          "family": "barthel_p105",
+          "size": 800,
+          "count": 10,
+          "solved": 6,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 236.147,
+          "avg_best_unsat": 0.5
+        },
+        "barthel_p105:1500": {
+          "family": "barthel_p105",
+          "size": 1500,
+          "count": 10,
+          "solved": 5,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 624.276,
+          "avg_best_unsat": 1.1
+        },
+        "barthel_p115:800": {
+          "family": "barthel_p115",
+          "size": 800,
+          "count": 10,
+          "solved": 7,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 238.119,
+          "avg_best_unsat": 0.5
+        },
+        "barthel_p115:1500": {
+          "family": "barthel_p115",
+          "size": 1500,
+          "count": 10,
+          "solved": 3,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 852.598,
+          "avg_best_unsat": 1.2
+        },
+        "barthel_p125:800": {
+          "family": "barthel_p125",
+          "size": 800,
+          "count": 10,
+          "solved": 4,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 33.166,
+          "avg_best_unsat": 1.0
+        },
+        "barthel_p125:1500": {
+          "family": "barthel_p125",
+          "size": 1500,
+          "count": 10,
+          "solved": 2,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 1125.209,
+          "avg_best_unsat": 1.7
+        },
+        "barthel_p140:800": {
+          "family": "barthel_p140",
+          "size": 800,
+          "count": 10,
+          "solved": 4,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 171.918,
+          "avg_best_unsat": 0.7
+        },
+        "barthel_p140:1500": {
+          "family": "barthel_p140",
+          "size": 1500,
+          "count": 10,
+          "solved": 3,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 526.401,
+          "avg_best_unsat": 1.5
+        },
+        "unplanted_hard:400": {
+          "family": "unplanted_hard",
+          "size": 400,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 19.133,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_hard:600": {
+          "family": "unplanted_hard",
+          "size": 600,
+          "count": 10,
+          "solved": 9,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 36.396,
+          "avg_best_unsat": 0.1
+        },
+        "unplanted_hard:800": {
+          "family": "unplanted_hard",
+          "size": 800,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 26.927,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_hard:1000": {
+          "family": "unplanted_hard",
+          "size": 1000,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 269.429,
+          "avg_best_unsat": 0.0
+        },
+        "unsat_n8a:120": {
+          "family": "unsat_n8a",
+          "size": 120,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 10,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.5
+        }
+      },
+      "total_sat_solved": 73,
+      "total_sat_instances": 120,
+      "unsat_proven": 10,
+      "unsat_instances": 10,
+      "false_positives": 0
+    },
+    "GEN4_PURE_SUB_KS": {
+      "cells": {
+        "barthel_p105:800": {
+          "family": "barthel_p105",
+          "size": 800,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 43.346,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_p105:1500": {
+          "family": "barthel_p105",
+          "size": 1500,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 25.871,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_p115:800": {
+          "family": "barthel_p115",
+          "size": 800,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 44.372,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_p115:1500": {
+          "family": "barthel_p115",
+          "size": 1500,
+          "count": 10,
+          "solved": 9,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 27.813,
+          "avg_best_unsat": 0.2
+        },
+        "barthel_p125:800": {
+          "family": "barthel_p125",
+          "size": 800,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 46.197,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_p125:1500": {
+          "family": "barthel_p125",
+          "size": 1500,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 80.494,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_p140:800": {
+          "family": "barthel_p140",
+          "size": 800,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 61.573,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_p140:1500": {
+          "family": "barthel_p140",
+          "size": 1500,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 384.582,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_hard:400": {
+          "family": "unplanted_hard",
+          "size": 400,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 8.696,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_hard:600": {
+          "family": "unplanted_hard",
+          "size": 600,
+          "count": 10,
+          "solved": 9,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 18.908,
+          "avg_best_unsat": 0.1
+        },
+        "unplanted_hard:800": {
+          "family": "unplanted_hard",
+          "size": 800,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 31.588,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_hard:1000": {
+          "family": "unplanted_hard",
+          "size": 1000,
+          "count": 10,
+          "solved": 8,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 249.417,
+          "avg_best_unsat": 0.2
+        },
+        "unsat_n8a:120": {
+          "family": "unsat_n8a",
+          "size": 120,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.5
+        }
+      },
+      "total_sat_solved": 116,
+      "total_sat_instances": 120,
+      "unsat_proven": 0,
+      "unsat_instances": 10,
+      "false_positives": 0
+    },
+    "GEN4_SUB_KS_SOLVER": {
+      "cells": {
+        "barthel_p105:800": {
+          "family": "barthel_p105",
+          "size": 800,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 64.513,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_p105:1500": {
+          "family": "barthel_p105",
+          "size": 1500,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 89.512,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_p115:800": {
+          "family": "barthel_p115",
+          "size": 800,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 55.012,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_p115:1500": {
+          "family": "barthel_p115",
+          "size": 1500,
+          "count": 10,
+          "solved": 9,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 61.711,
+          "avg_best_unsat": 0.5
+        },
+        "barthel_p125:800": {
+          "family": "barthel_p125",
+          "size": 800,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 109.523,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_p125:1500": {
+          "family": "barthel_p125",
+          "size": 1500,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 133.453,
+          "avg_best_unsat": 0.0
+        },
+        "barthel_p140:800": {
+          "family": "barthel_p140",
+          "size": 800,
+          "count": 10,
+          "solved": 9,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 84.289,
+          "avg_best_unsat": 0.1
+        },
+        "barthel_p140:1500": {
+          "family": "barthel_p140",
+          "size": 1500,
+          "count": 10,
+          "solved": 9,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 535.466,
+          "avg_best_unsat": 0.3
+        },
+        "unplanted_hard:400": {
+          "family": "unplanted_hard",
+          "size": 400,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 21.84,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_hard:600": {
+          "family": "unplanted_hard",
+          "size": 600,
+          "count": 10,
+          "solved": 9,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 31.997,
+          "avg_best_unsat": 0.1
+        },
+        "unplanted_hard:800": {
+          "family": "unplanted_hard",
+          "size": 800,
+          "count": 10,
+          "solved": 10,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 205.526,
+          "avg_best_unsat": 0.0
+        },
+        "unplanted_hard:1000": {
+          "family": "unplanted_hard",
+          "size": 1000,
+          "count": 10,
+          "solved": 9,
+          "unsat_proven": 0,
+          "false_pos": 0,
+          "median_time_ms": 288.505,
+          "avg_best_unsat": 0.1
+        },
+        "unsat_n8a:120": {
+          "family": "unsat_n8a",
+          "size": 120,
+          "count": 10,
+          "solved": 0,
+          "unsat_proven": 10,
+          "false_pos": 0,
+          "median_time_ms": null,
+          "avg_best_unsat": 1.5
+        }
+      },
+      "total_sat_solved": 115,
+      "total_sat_instances": 120,
+      "unsat_proven": 10,
+      "unsat_instances": 10,
+      "false_positives": 0
+    }
+  },
+  "part3_sub_ks_planted_vs_unplanted": {
+    "KISSAT_4_0_4": {
+      "cells": {
+        "barthel_p105:800": {
+          "solved": 0,
+          "planted": 0,
+          "unplanted": 0,
+          "overlaps": []
+        },
+        "barthel_p105:1500": {
+          "solved": 0,
+          "planted": 0,
+          "unplanted": 0,
+          "overlaps": []
+        },
+        "barthel_p115:800": {
+          "solved": 0,
+          "planted": 0,
+          "unplanted": 0,
+          "overlaps": []
+        },
+        "barthel_p115:1500": {
+          "solved": 0,
+          "planted": 0,
+          "unplanted": 0,
+          "overlaps": []
+        },
+        "barthel_p125:800": {
+          "solved": 2,
+          "planted": 0,
+          "unplanted": 2,
+          "overlaps": [
+            0.0275,
+            0.01
+          ]
+        },
+        "barthel_p125:1500": {
+          "solved": 0,
+          "planted": 0,
+          "unplanted": 0,
+          "overlaps": []
+        },
+        "barthel_p140:800": {
+          "solved": 1,
+          "planted": 0,
+          "unplanted": 1,
+          "overlaps": [
+            -0.035
+          ]
+        },
+        "barthel_p140:1500": {
+          "solved": 0,
+          "planted": 0,
+          "unplanted": 0,
+          "overlaps": []
+        }
+      },
+      "total_sub_ks_solved": 3,
+      "planted_cluster": 0,
+      "unplanted_cluster": 3
+    },
+    "DMM_BEARDEN_8LANE": {
+      "cells": {
+        "barthel_p105:800": {
+          "solved": 2,
+          "planted": 0,
+          "unplanted": 2,
+          "overlaps": [
+            -0.0225,
+            0.02
+          ]
+        },
+        "barthel_p105:1500": {
+          "solved": 0,
+          "planted": 0,
+          "unplanted": 0,
+          "overlaps": []
+        },
+        "barthel_p115:800": {
+          "solved": 1,
+          "planted": 0,
+          "unplanted": 1,
+          "overlaps": [
+            -0.0725
+          ]
+        },
+        "barthel_p115:1500": {
+          "solved": 0,
+          "planted": 0,
+          "unplanted": 0,
+          "overlaps": []
+        },
+        "barthel_p125:800": {
+          "solved": 2,
+          "planted": 0,
+          "unplanted": 2,
+          "overlaps": [
+            -0.0425,
+            -0.045
+          ]
+        },
+        "barthel_p125:1500": {
+          "solved": 0,
+          "planted": 0,
+          "unplanted": 0,
+          "overlaps": []
+        },
+        "barthel_p140:800": {
+          "solved": 1,
+          "planted": 0,
+          "unplanted": 1,
+          "overlaps": [
+            -0.035
+          ]
+        },
+        "barthel_p140:1500": {
+          "solved": 0,
+          "planted": 0,
+          "unplanted": 0,
+          "overlaps": []
+        }
+      },
+      "total_sub_ks_solved": 6,
+      "planted_cluster": 0,
+      "unplanted_cluster": 6
+    },
+    "PROBSAT": {
+      "cells": {
+        "barthel_p105:800": {
+          "solved": 5,
+          "planted": 0,
+          "unplanted": 5,
+          "overlaps": [
+            0.0825,
+            -0.085,
+            -0.055,
+            0.0425,
+            -0.0225
+          ]
+        },
+        "barthel_p105:1500": {
+          "solved": 4,
+          "planted": 0,
+          "unplanted": 4,
+          "overlaps": [
+            -0.092,
+            0.008,
+            0.0333,
+            -0.0227
+          ]
+        },
+        "barthel_p115:800": {
+          "solved": 7,
+          "planted": 0,
+          "unplanted": 7,
+          "overlaps": [
+            0.0575,
+            -0.0475,
+            -0.03,
+            0.145,
+            -0.07,
+            -0.0925,
+            -0.06
+          ]
+        },
+        "barthel_p115:1500": {
+          "solved": 2,
+          "planted": 0,
+          "unplanted": 2,
+          "overlaps": [
+            -0.0427,
+            -0.004
+          ]
+        },
+        "barthel_p125:800": {
+          "solved": 4,
+          "planted": 0,
+          "unplanted": 4,
+          "overlaps": [
+            -0.0525,
+            0.065,
+            0.0075,
+            0.065
+          ]
+        },
+        "barthel_p125:1500": {
+          "solved": 2,
+          "planted": 0,
+          "unplanted": 2,
+          "overlaps": [
+            -0.0507,
+            -0.0333
+          ]
+        },
+        "barthel_p140:800": {
+          "solved": 4,
+          "planted": 0,
+          "unplanted": 4,
+          "overlaps": [
+            -0.0375,
+            -0.085,
+            -0.0375,
+            -0.045
+          ]
+        },
+        "barthel_p140:1500": {
+          "solved": 2,
+          "planted": 0,
+          "unplanted": 2,
+          "overlaps": [
+            -0.0427,
+            -0.0373
+          ]
+        }
+      },
+      "total_sub_ks_solved": 30,
+      "planted_cluster": 0,
+      "unplanted_cluster": 30
+    },
+    "GEN2_PURE_PHASE_HOLO": {
+      "cells": {
+        "barthel_p105:800": {
+          "solved": 6,
+          "planted": 1,
+          "unplanted": 5,
+          "overlaps": [
+            0.08,
+            -0.0925,
+            -0.05,
+            0.025,
+            0.8375,
+            0.015
+          ]
+        },
+        "barthel_p105:1500": {
+          "solved": 2,
+          "planted": 0,
+          "unplanted": 2,
+          "overlaps": [
+            0.0253,
+            0.0053
+          ]
+        },
+        "barthel_p115:800": {
+          "solved": 7,
+          "planted": 0,
+          "unplanted": 7,
+          "overlaps": [
+            0.1375,
+            -0.0375,
+            0.095,
+            0.0975,
+            -0.095,
+            -0.03,
+            -0.0575
+          ]
+        },
+        "barthel_p115:1500": {
+          "solved": 3,
+          "planted": 0,
+          "unplanted": 3,
+          "overlaps": [
+            -0.0293,
+            0.0173,
+            -0.0453
+          ]
+        },
+        "barthel_p125:800": {
+          "solved": 4,
+          "planted": 0,
+          "unplanted": 4,
+          "overlaps": [
+            -0.0775,
+            0.04,
+            0.0025,
+            0.155
+          ]
+        },
+        "barthel_p125:1500": {
+          "solved": 2,
+          "planted": 0,
+          "unplanted": 2,
+          "overlaps": [
+            0.008,
+            0.0267
+          ]
+        },
+        "barthel_p140:800": {
+          "solved": 4,
+          "planted": 0,
+          "unplanted": 4,
+          "overlaps": [
+            -0.045,
+            -0.0525,
+            -0.0375,
+            -0.0725
+          ]
+        },
+        "barthel_p140:1500": {
+          "solved": 3,
+          "planted": 0,
+          "unplanted": 3,
+          "overlaps": [
+            0.0147,
+            -0.0653,
+            -0.044
+          ]
+        }
+      },
+      "total_sub_ks_solved": 31,
+      "planted_cluster": 1,
+      "unplanted_cluster": 30
+    },
+    "GEN3_UNIFIED_MASTER": {
+      "cells": {
+        "barthel_p105:800": {
+          "solved": 6,
+          "planted": 1,
+          "unplanted": 5,
+          "overlaps": [
+            0.085,
+            -0.0675,
+            -0.045,
+            -0.02,
+            0.8375,
+            0.0175
+          ]
+        },
+        "barthel_p105:1500": {
+          "solved": 5,
+          "planted": 1,
+          "unplanted": 4,
+          "overlaps": [
+            0.0813,
+            -0.0173,
+            0.016,
+            -0.0067,
+            0.8587
+          ]
+        },
+        "barthel_p115:800": {
+          "solved": 7,
+          "planted": 0,
+          "unplanted": 7,
+          "overlaps": [
+            0.0725,
+            -0.0425,
+            0.055,
+            0.1025,
+            -0.11,
+            -0.02,
+            -0.08
+          ]
+        },
+        "barthel_p115:1500": {
+          "solved": 3,
+          "planted": 0,
+          "unplanted": 3,
+          "overlaps": [
+            0.024,
+            0.02,
+            -0.0267
+          ]
+        },
+        "barthel_p125:800": {
+          "solved": 4,
+          "planted": 0,
+          "unplanted": 4,
+          "overlaps": [
+            0.01,
+            0.02,
+            0.0125,
+            0.1675
+          ]
+        },
+        "barthel_p125:1500": {
+          "solved": 2,
+          "planted": 0,
+          "unplanted": 2,
+          "overlaps": [
+            -0.0427,
+            -0.0147
+          ]
+        },
+        "barthel_p140:800": {
+          "solved": 4,
+          "planted": 0,
+          "unplanted": 4,
+          "overlaps": [
+            -0.035,
+            -0.015,
+            -0.0425,
+            -0.0925
+          ]
+        },
+        "barthel_p140:1500": {
+          "solved": 3,
+          "planted": 0,
+          "unplanted": 3,
+          "overlaps": [
+            0.016,
+            0.0173,
+            -0.0453
+          ]
+        }
+      },
+      "total_sub_ks_solved": 34,
+      "planted_cluster": 2,
+      "unplanted_cluster": 32
+    },
+    "GEN4_PURE_SUB_KS": {
+      "cells": {
+        "barthel_p105:800": {
+          "solved": 10,
+          "planted": 8,
+          "unplanted": 2,
+          "overlaps": [
+            0.9425,
+            0.945,
+            0.905,
+            0.94,
+            0.8925,
+            -0.025,
+            -0.0175,
+            0.9025,
+            0.9525,
+            0.865
+          ]
+        },
+        "barthel_p105:1500": {
+          "solved": 10,
+          "planted": 10,
+          "unplanted": 0,
+          "overlaps": [
+            0.9627,
+            0.896,
+            0.9413,
+            0.928,
+            0.9387,
+            0.968,
+            0.9413,
+            0.9467,
+            0.96,
+            0.952
+          ]
+        },
+        "barthel_p115:800": {
+          "solved": 10,
+          "planted": 6,
+          "unplanted": 4,
+          "overlaps": [
+            0.105,
+            0.9175,
+            0.05,
+            0.965,
+            0.9525,
+            0.97,
+            -0.1025,
+            -0.095,
+            0.9425,
+            0.9225
+          ]
+        },
+        "barthel_p115:1500": {
+          "solved": 9,
+          "planted": 9,
+          "unplanted": 0,
+          "overlaps": [
+            0.952,
+            0.9307,
+            0.9547,
+            0.9547,
+            0.968,
+            0.964,
+            0.9467,
+            0.94,
+            0.956
+          ]
+        },
+        "barthel_p125:800": {
+          "solved": 10,
+          "planted": 7,
+          "unplanted": 3,
+          "overlaps": [
+            -0.0425,
+            0.945,
+            0.94,
+            0.9475,
+            0.97,
+            -0.0175,
+            0.02,
+            0.92,
+            0.9225,
+            0.9125
+          ]
+        },
+        "barthel_p125:1500": {
+          "solved": 10,
+          "planted": 10,
+          "unplanted": 0,
+          "overlaps": [
+            0.968,
+            0.9627,
+            0.9693,
+            0.9733,
+            0.96,
+            0.972,
+            0.9533,
+            0.9493,
+            0.952,
+            0.964
+          ]
+        },
+        "barthel_p140:800": {
+          "solved": 10,
+          "planted": 8,
+          "unplanted": 2,
+          "overlaps": [
+            0.9425,
+            -0.0375,
+            0.9875,
+            0.9775,
+            0.985,
+            0.985,
+            -0.0425,
+            0.9775,
+            0.96,
+            0.925
+          ]
+        },
+        "barthel_p140:1500": {
+          "solved": 10,
+          "planted": 10,
+          "unplanted": 0,
+          "overlaps": [
+            0.984,
+            0.972,
+            0.9573,
+            0.9707,
+            0.9827,
+            0.9653,
+            0.9773,
+            0.9813,
+            0.984,
+            0.9853
+          ]
+        }
+      },
+      "total_sub_ks_solved": 79,
+      "planted_cluster": 68,
+      "unplanted_cluster": 11
+    },
+    "GEN4_SUB_KS_SOLVER": {
+      "cells": {
+        "barthel_p105:800": {
+          "solved": 10,
+          "planted": 9,
+          "unplanted": 1,
+          "overlaps": [
+            0.9375,
+            0.9375,
+            0.9025,
+            0.97,
+            0.89,
+            0.9025,
+            -0.0175,
+            0.8975,
+            0.9425,
+            0.8675
+          ]
+        },
+        "barthel_p105:1500": {
+          "solved": 10,
+          "planted": 10,
+          "unplanted": 0,
+          "overlaps": [
+            0.9387,
+            0.904,
+            0.948,
+            0.936,
+            0.9373,
+            0.9573,
+            0.9627,
+            0.9507,
+            0.9333,
+            0.936
+          ]
+        },
+        "barthel_p115:800": {
+          "solved": 10,
+          "planted": 9,
+          "unplanted": 1,
+          "overlaps": [
+            0.925,
+            0.945,
+            0.0475,
+            0.9625,
+            0.945,
+            0.9375,
+            0.9425,
+            0.9375,
+            0.9425,
+            0.865
+          ]
+        },
+        "barthel_p115:1500": {
+          "solved": 9,
+          "planted": 9,
+          "unplanted": 0,
+          "overlaps": [
+            0.9573,
+            0.952,
+            0.9507,
+            0.932,
+            0.9333,
+            0.9493,
+            0.9467,
+            0.9587,
+            0.964
+          ]
+        },
+        "barthel_p125:800": {
+          "solved": 10,
+          "planted": 8,
+          "unplanted": 2,
+          "overlaps": [
+            -0.035,
+            0.9,
+            0.9475,
+            0.96,
+            0.9575,
+            -0.0175,
+            0.94,
+            0.94,
+            0.9075,
+            0.9325
+          ]
+        },
+        "barthel_p125:1500": {
+          "solved": 10,
+          "planted": 10,
+          "unplanted": 0,
+          "overlaps": [
+            0.9747,
+            0.9653,
+            0.928,
+            0.9693,
+            0.9693,
+            0.976,
+            0.9467,
+            0.9587,
+            0.9547,
+            0.9773
+          ]
+        },
+        "barthel_p140:800": {
+          "solved": 9,
+          "planted": 8,
+          "unplanted": 1,
+          "overlaps": [
+            -0.045,
+            0.965,
+            0.9425,
+            0.9625,
+            0.99,
+            0.9675,
+            0.98,
+            0.985,
+            0.9775
+          ]
+        },
+        "barthel_p140:1500": {
+          "solved": 9,
+          "planted": 8,
+          "unplanted": 1,
+          "overlaps": [
+            0.9813,
+            0.9787,
+            0.044,
+            0.9613,
+            0.9813,
+            0.9653,
+            0.9627,
+            0.9747,
+            0.992
+          ]
+        }
+      },
+      "total_sub_ks_solved": 77,
+      "planted_cluster": 71,
+      "unplanted_cluster": 6
+    }
+  },
+  "part3_ar_zb_bp_phase_boundary_150s": [
+    {
+      "p0": 0.105,
+      "lam_planted": 4.942,
+      "mu3": 0.42,
+      "n800": "5/5 (5p)    4.4ms",
+      "n1500": "5/5 (5p)   47.8ms",
+      "n3000": "5/5 (5p)   72.2ms"
+    },
+    {
+      "p0": 0.125,
+      "lam_planted": 4.26,
+      "mu3": 0.5,
+      "n800": "5/5 (5p)    8.6ms",
+      "n1500": "5/5 (5p)   89.1ms",
+      "n3000": "4/5 (4p)  644.7ms"
+    },
+    {
+      "p0": 0.14,
+      "lam_planted": 3.749,
+      "mu3": 0.56,
+      "n800": "5/5 (5p)   55.3ms",
+      "n1500": "4/5 (4p)  251.2ms",
+      "n3000": "1/5 (1p)  941.7ms"
+    },
+    {
+      "p0": 0.155,
+      "lam_planted": 3.238,
+      "mu3": 0.62,
+      "n800": "5/5 (5p)  109.5ms",
+      "n1500": "0/5 (0p)     ---",
+      "n3000": "0/5 (0p)     ---"
+    },
+    {
+      "p0": 0.17,
+      "lam_planted": 2.726,
+      "mu3": 0.68,
+      "n800": "5/5 (5p)  106.1ms",
+      "n1500": "0/5 (0p)     ---",
+      "n3000": "0/5 (0p)     ---"
+    },
+    {
+      "p0": 0.185,
+      "lam_planted": 2.215,
+      "mu3": 0.74,
+      "n800": "3/5 (3p)  139.5ms",
+      "n1500": "1/5 (1p)  808.8ms",
+      "n3000": "0/5 (0p)     ---"
+    },
+    {
+      "p0": 0.2,
+      "lam_planted": 1.704,
+      "mu3": 0.8,
+      "n800": "2/5 (2p) 1115.4ms",
+      "n1500": "0/5 (0p)     ---",
+      "n3000": "0/5 (0p)     ---"
+    },
+    {
+      "p0": 0.22,
+      "lam_planted": 1.022,
+      "mu3": 0.88,
+      "n800": "4/5 (4p)  282.1ms",
+      "n1500": "0/5 (0p)     ---",
+      "n3000": "0/5 (0p)     ---"
+    },
+    {
+      "p0": 0.25,
+      "lam_planted": 0.0,
+      "mu3": 1.0,
+      "n800": "2/5 (2p) 1448.8ms",
+      "n1500": "0/5 (0p)     ---",
+      "n3000": "0/5 (0p)     ---"
+    }
+  ]
+}

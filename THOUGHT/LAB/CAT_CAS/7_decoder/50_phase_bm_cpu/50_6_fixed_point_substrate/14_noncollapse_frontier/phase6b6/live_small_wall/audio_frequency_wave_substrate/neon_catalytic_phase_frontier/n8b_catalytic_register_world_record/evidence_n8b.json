@@ -1,0 +1,566 @@
+{
+  "stage": "N8-B",
+  "title": "Assault on the Catalytic Register Powering World Record",
+  "all_checks_passed": true,
+  "witnesses_sha256": "bd25963ba86132e5f4927744119f7f25f6a4b1ee1fe8082ed62bdad1c3d09918",
+  "lean_file_present": true,
+  "lean_file_sha256": "eab4f49b70d76ce7235e93f481d939f1718d8b2bebf7e0e8a92b02506dafb1b3",
+  "lean_locally_compiled": false,
+  "world_records": {
+    "record_1_r4_passive_and_5reg_powering": {
+      "program": "prog4reg_t8_x19",
+      "model": "RP^{pass}_K(4, 8) (parallel Pascal-row 7 shears, w does not read v)",
+      "result": "x^19 in 8 accesses",
+      "new_exponent": 0.7062267401,
+      "prior_world_record": 0.7124143742,
+      "prior_source": "Vinciguerra arXiv:2609.18692 Thm. 2.3 / Cor. 4.3.1 / Cor. 5.1.1 (x^7 in 4 accesses)",
+      "rational_separator": "17/24",
+      "nat_certificate": "8^24 < 19^17 and 7^17 < 4^24",
+      "companion_refutation": "prog4reg_t7_x15 (x^15 in 7 accesses, refutes Donahue Remark 5.5)",
+      "infinite_family_confirmation": "prog4reg_t10_x25 (x^25 in 10 accesses, slope 3: x^{3t-5} for even t >= 8)"
+    },
+    "record_2_theta_m4_matrix_powering": {
+      "program": "prog8_d2_x13",
+      "model": "Pass3InstrR with quadratic shear degree d=2 (lifts to 3m^2 + m^2(m^2+1)/2 = Theta(m^4) scalars)",
+      "result": "x^13 in 8 accesses at d=2",
+      "new_exponent": 0.8107144633,
+      "prior_world_record_at_theta_m4": 0.8270874753,
+      "prior_source": "Donahue v1.1.0 Cor. 5.3 (prog5_x7 at Theta(m^4); Donahue's prog8_x13 used d=6 -> Theta(m^12))",
+      "rational_separator": "30/37",
+      "nat_certificate": "8^37 < 13^30 and 7^30 < 5^37",
+      "max_bad_prime_reduction": "4762259 vs Donahue 1602207194491 (336,438x smaller)"
+    },
+    "r3_scalar_powering_status": {
+      "best_known_exponent": 0.8107144633,
+      "status": "UNBROKEN across Frontiers 1-3; proved obstructions O1-O4 recorded"
+    }
+  },
+  "verified_programs": {
+    "prog6_d2_x9": {
+      "name": "prog6_d2_x9",
+      "r": 3,
+      "t": 6,
+      "degree": 9,
+      "deg_v": 2,
+      "exponent": 0.8154648768,
+      "nonzero_terms": 30,
+      "D": "715671450000",
+      "D_digits": 12,
+      "bad_primes": [
+        2,
+        3,
+        5,
+        13,
+        23,
+        197
+      ],
+      "sympy_exact_u_restored": true,
+      "sympy_exact_v_restored": true,
+      "sympy_exact_o_monomial": true,
+      "strictly_passive": true,
+      "accesses_verified": 6,
+      "prime_random_tests": {
+        "1000000007": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000009": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000021": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000033": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000087": {
+          "trials": 1000,
+          "passed": 1000
+        }
+      },
+      "elapsed_sec": 0.179
+    },
+    "prog7_d2_x11": {
+      "name": "prog7_d2_x11",
+      "r": 3,
+      "t": 7,
+      "degree": 11,
+      "deg_v": 2,
+      "exponent": 0.811507563,
+      "nonzero_terms": 39,
+      "D": "48908137018215024000",
+      "D_digits": 20,
+      "bad_primes": [
+        2,
+        3,
+        5,
+        11,
+        19,
+        180563445191
+      ],
+      "sympy_exact_u_restored": true,
+      "sympy_exact_v_restored": true,
+      "sympy_exact_o_monomial": true,
+      "strictly_passive": true,
+      "accesses_verified": 7,
+      "prime_random_tests": {
+        "1000000007": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000009": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000021": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000033": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000087": {
+          "trials": 1000,
+          "passed": 1000
+        }
+      },
+      "elapsed_sec": 0.247
+    },
+    "prog8_d2_x13": {
+      "name": "prog8_d2_x13",
+      "r": 3,
+      "t": 8,
+      "degree": 13,
+      "deg_v": 2,
+      "exponent": 0.8107144633,
+      "nonzero_terms": 56,
+      "D": "899016088645559943087737664978000000",
+      "D_digits": 36,
+      "bad_primes": [
+        2,
+        3,
+        5,
+        7,
+        51859,
+        96179,
+        3603953,
+        4762259
+      ],
+      "sympy_exact_u_restored": true,
+      "sympy_exact_v_restored": true,
+      "sympy_exact_o_monomial": true,
+      "strictly_passive": true,
+      "accesses_verified": 8,
+      "prime_random_tests": {
+        "1000000007": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000009": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000021": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000033": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000087": {
+          "trials": 1000,
+          "passed": 1000
+        }
+      },
+      "elapsed_sec": 0.445
+    },
+    "prog4reg_t7_x15": {
+      "name": "prog4reg_t7_x15",
+      "r": 4,
+      "t": 7,
+      "degree": 15,
+      "deg_v": 2,
+      "deg_w": 4,
+      "parallel_shears_only": true,
+      "exponent": 0.7185650208,
+      "nonzero_terms": 138,
+      "D": "76141784106405198676454682464112871797782008642475047041284213470643741739242787976088880000000",
+      "D_digits": 95,
+      "small_bad_primes_le_1e5": [
+        2,
+        3,
+        5,
+        439,
+        6793,
+        145934556915155980203326043319236409598997029916869868399081379287618872032139
+      ],
+      "fully_factored": true,
+      "sympy_exact_u_restored": true,
+      "sympy_exact_v_restored": true,
+      "sympy_exact_w_restored": true,
+      "sympy_exact_o_monomial": true,
+      "strictly_passive": true,
+      "accesses_verified": 7,
+      "prime_random_tests": {
+        "1000000007": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000009": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000021": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000033": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000087": {
+          "trials": 1000,
+          "passed": 1000
+        }
+      },
+      "elapsed_sec": 0.486
+    },
+    "prog4reg_t8_x19": {
+      "name": "prog4reg_t8_x19",
+      "r": 4,
+      "t": 8,
+      "degree": 19,
+      "deg_v": 3,
+      "deg_w": 6,
+      "parallel_shears_only": true,
+      "exponent": 0.7062267401,
+      "nonzero_terms": 128,
+      "D": "262806297047641115932726316444881489095881475235912514295008744392678783776144064943157633641029981688139364646878591852944870334619712460800",
+      "D_digits": 141,
+      "small_bad_primes_le_1e5": [
+        2,
+        3,
+        5,
+        7,
+        97,
+        2113
+      ],
+      "fully_factored": false,
+      "sympy_exact_u_restored": true,
+      "sympy_exact_v_restored": true,
+      "sympy_exact_w_restored": true,
+      "sympy_exact_o_monomial": true,
+      "strictly_passive": true,
+      "accesses_verified": 8,
+      "prime_random_tests": {
+        "1000000007": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000009": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000021": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000033": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000087": {
+          "trials": 1000,
+          "passed": 1000
+        }
+      },
+      "elapsed_sec": 0.587
+    },
+    "prog4reg_t10_x25": {
+      "name": "prog4reg_t10_x25",
+      "r": 4,
+      "t": 10,
+      "degree": 25,
+      "deg_v": 3,
+      "deg_w": 6,
+      "parallel_shears_only": true,
+      "exponent": 0.715338279,
+      "nonzero_terms": 250,
+      "D": "3163269732960575917277582796299362964364510529568504048914529319105061332586980238327648586590214599442362377843860045798537200202882290327428592301298879008336878439803973079693120765424396180324130520151789606958765942156664960508337102703458388109755519634393603116684787526776170395720416133639634672655282192632180938356572288472688573105966441746248111311428102623951413005725759111636971969969512601339195659147157566022069799162236727925395923002249665041766259530990165212986368000",
+      "D_digits": 490,
+      "small_bad_primes_le_1e5": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "fully_factored": false,
+      "sympy_exact_u_restored": true,
+      "sympy_exact_v_restored": true,
+      "sympy_exact_w_restored": true,
+      "sympy_exact_o_monomial": true,
+      "strictly_passive": true,
+      "accesses_verified": 10,
+      "prime_random_tests": {
+        "1000000007": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000009": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000021": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000033": {
+          "trials": 1000,
+          "passed": 1000
+        },
+        "1000000087": {
+          "trials": 1000,
+          "passed": 1000
+        }
+      },
+      "elapsed_sec": 2.147
+    }
+  },
+  "nat_inequalities": {
+    "all_passed": true,
+    "checks": {
+      "r4_record_lt_17_24": true,
+      "vinciguerra_r4_gt_17_24": true,
+      "r4_t10_x25_gt_17_24": true,
+      "r4_t7_x15_gt_17_24": true,
+      "r4_slope3_t9_to_t14_gt_17_24": true,
+      "r4_slope3_asymptotic_tail_3pow17_lt_15pow7": true,
+      "r4_slope3_checked_t9_to_t1000": true,
+      "matrix_m4_record_lt_30_37": true,
+      "donahue_m4_prog5_gt_30_37": true
+    },
+    "values": {
+      "log_19_8": 0.7062267401,
+      "sep_17_24": 0.7083333333,
+      "log_7_4": 0.7124143742,
+      "log_25_10": 0.715338279,
+      "log_15_7": 0.7185650208,
+      "log_13_8": 0.8107144633,
+      "sep_30_37": 0.8108108108,
+      "log_7_5": 0.8270874753
+    }
+  },
+  "obstructions_and_finite_field": {
+    "O1a_r3_t4_d2_N6_cokernel": {
+      "matrix_shape": [
+        16,
+        16
+      ],
+      "rank": 12,
+      "coker_dim": 4,
+      "x6_coeff": 120,
+      "orthogonal_to_all_16_generators": true,
+      "certificate_nonzero_entries": [
+        [
+          [
+            1,
+            1,
+            2
+          ],
+          1053
+        ],
+        [
+          [
+            1,
+            3,
+            1
+          ],
+          603
+        ],
+        [
+          [
+            1,
+            5,
+            0
+          ],
+          -3000
+        ],
+        [
+          [
+            2,
+            0,
+            2
+          ],
+          -702
+        ],
+        [
+          [
+            2,
+            2,
+            1
+          ],
+          136
+        ],
+        [
+          [
+            2,
+            4,
+            0
+          ],
+          1912
+        ],
+        [
+          [
+            3,
+            1,
+            1
+          ],
+          -135
+        ],
+        [
+          [
+            3,
+            3,
+            0
+          ],
+          -540
+        ],
+        [
+          [
+            6,
+            0,
+            0
+          ],
+          120
+        ]
+      ]
+    },
+    "O1b_partition_and_t9_syzygy": {
+      "veff_lt_M_all_4_to_14": true,
+      "unique_sym_boundary_equalities": [
+        {
+          "t": 9,
+          "d": 3,
+          "N": 16,
+          "sym_v": -1,
+          "C_even": 30,
+          "M_even": 30
+        },
+        {
+          "t": 9,
+          "d": 5,
+          "N": 16,
+          "sym_v": -1,
+          "C_even": 20,
+          "M_even": 20
+        }
+      ],
+      "middle_step_AP_syzygy_verified_d3_and_d5": true
+    },
+    "O3_prog4_x5_nonpassive_rigidity": {
+      "total_perturbation_params": 35,
+      "tangent_space_dim": 5,
+      "first_order_output_delta": "0",
+      "verified": true
+    },
+    "finite_characteristic_r4_t6_x13": {
+      "w_int": [
+        20007,
+        -1573085,
+        3420,
+        78660,
+        555300,
+        -2059200
+      ],
+      "exact_Q_rank_M": 55,
+      "exact_Q_rank_Maug": 56,
+      "solvable_over_Q": false,
+      "solvable_primes_in_17_to_101": [
+        29,
+        31,
+        37,
+        53,
+        61
+      ],
+      "exponent_over_Fp": 0.6985554955,
+      "gf_table": {
+        "17": {
+          "rank_M": 55,
+          "rank_Maug": 56,
+          "solvable": false
+        },
+        "23": {
+          "rank_M": 55,
+          "rank_Maug": 56,
+          "solvable": false
+        },
+        "29": {
+          "rank_M": 55,
+          "rank_Maug": 55,
+          "solvable": true
+        },
+        "31": {
+          "rank_M": 55,
+          "rank_Maug": 55,
+          "solvable": true
+        },
+        "37": {
+          "rank_M": 55,
+          "rank_Maug": 55,
+          "solvable": true
+        },
+        "41": {
+          "rank_M": 55,
+          "rank_Maug": 56,
+          "solvable": false
+        },
+        "43": {
+          "rank_M": 55,
+          "rank_Maug": 56,
+          "solvable": false
+        },
+        "47": {
+          "rank_M": 55,
+          "rank_Maug": 56,
+          "solvable": false
+        },
+        "53": {
+          "rank_M": 55,
+          "rank_Maug": 55,
+          "solvable": true
+        },
+        "59": {
+          "rank_M": 55,
+          "rank_Maug": 56,
+          "solvable": false
+        },
+        "61": {
+          "rank_M": 55,
+          "rank_Maug": 55,
+          "solvable": true
+        },
+        "67": {
+          "rank_M": 55,
+          "rank_Maug": 56,
+          "solvable": false
+        },
+        "71": {
+          "rank_M": 55,
+          "rank_Maug": 56,
+          "solvable": false
+        },
+        "101": {
+          "rank_M": 55,
+          "rank_Maug": 56,
+          "solvable": false
+        }
+      }
+    }
+  },
+  "total_elapsed_sec": 8.739
+}

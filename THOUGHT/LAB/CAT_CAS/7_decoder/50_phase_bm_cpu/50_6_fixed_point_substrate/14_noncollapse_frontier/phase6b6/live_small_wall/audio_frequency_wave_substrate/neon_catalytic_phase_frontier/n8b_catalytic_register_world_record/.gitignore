@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+ref_donahue/
+
+# Compiled scratch binaries
+fast_r4_t6_sweep
+check_t6_primes
+check_t6_primes2
+
+# Exploratory sweep/diagnostic scripts (canonical synthesis + verifier are generate_witnesses_n8b.py & verify_n8b.py)
+analyze_*.py
+attack_*.py
+check_*.py
+check_*.c
+diag_*.py
+explore_*.py
+fast_*.c
+optimize_*.py
+solve_*.py
+sweep_*.py
+test_*.py
+verify_r4_*.py

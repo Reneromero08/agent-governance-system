@@ -1,0 +1,13 @@
+# Never commit compiled binaries or scratch outputs
+*.o
+*.so
+*.out
+*.exe
+poseidon_attack
+test_poseidon_c
+probe_degrees
+probe_annihilate
+test_modeB
+__pycache__/
+*.pyc
+/tmp/

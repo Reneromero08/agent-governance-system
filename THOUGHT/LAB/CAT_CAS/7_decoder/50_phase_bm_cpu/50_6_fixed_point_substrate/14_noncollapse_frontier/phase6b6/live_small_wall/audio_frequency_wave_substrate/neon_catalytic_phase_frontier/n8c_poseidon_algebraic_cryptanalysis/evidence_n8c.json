@@ -1,0 +1,2339 @@
+{
+  "summary": {
+    "specification_digest": "d0c77aea734d90ae5583e82a27162a0b55cb0a6a2e414133db2bd06021abf648",
+    "prime": 2130706433,
+    "frozen_vectors_passed": {
+      "zero_state_rf8_rp20": true,
+      "range16_rf6_rp6": true,
+      "range16_rf6_rp8": true,
+      "smoke0_rf6_rp9": true
+    },
+    "total_entries": 51,
+    "cico1_verified_pass": 27,
+    "zerotest_verified_pass": 24,
+    "failed_or_unsolved": 0,
+    "all_verified": true
+  },
+  "threads": 24,
+  "results": [
+    {
+      "problem": "CICO-1",
+      "rf": 2,
+      "rp": 0,
+      "total_rounds": 2,
+      "solved": true,
+      "deg_inner": 3,
+      "deg_univariate": 3,
+      "attempts": 1,
+      "elapsed_sec": 5e-05,
+      "method": "R0-skip + 0-PR-affine-bypass + NTT-CZ",
+      "witness": [
+        1964244624,
+        2123896326,
+        624111716,
+        1285733829,
+        285488584,
+        841313708,
+        453800126,
+        619609853,
+        530777918,
+        65345495,
+        561718186,
+        1246137852,
+        1539664806,
+        723715858,
+        1516664587,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 141367946,
+        "witness_sha256": "9cdcd577b61dc3b4a6b57ed3b8ba48ee7a002a3b3df5f1d6bed962558ab472ec"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 2,
+      "rp": 7,
+      "total_rounds": 9,
+      "solved": true,
+      "deg_inner": 3,
+      "deg_univariate": 3,
+      "attempts": 1,
+      "elapsed_sec": 7.2e-05,
+      "method": "R0-skip + 7-PR-affine-bypass + NTT-CZ",
+      "witness": [
+        823547408,
+        210609993,
+        191312191,
+        1299790580,
+        1297312732,
+        480460174,
+        60098710,
+        1515956994,
+        836368196,
+        1507416830,
+        1259952892,
+        1591865162,
+        1974048429,
+        1332724559,
+        402873898,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 2069441952,
+        "witness_sha256": "416da264d8685db7653b7053567bc40bc1d4c7aa83f78f4c85692248bcbebac2"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 2,
+      "rp": 14,
+      "total_rounds": 16,
+      "solved": true,
+      "deg_inner": 3,
+      "deg_univariate": 3,
+      "attempts": 2,
+      "elapsed_sec": 0.000145,
+      "method": "R0-skip + 14-PR-affine-bypass + NTT-CZ",
+      "witness": [
+        1363902136,
+        1566504257,
+        1552092264,
+        1458692015,
+        626946655,
+        1401158496,
+        1715708343,
+        1346504221,
+        542189339,
+        1874870480,
+        70719488,
+        1830914125,
+        1947378465,
+        360077217,
+        1678704434,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 1868056929,
+        "witness_sha256": "8b5e55d0ab2c4b9353f290d15cc5caf375e331f4b33a0701bb27f2e825696fcc"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 2,
+      "rp": 15,
+      "total_rounds": 17,
+      "solved": true,
+      "deg_inner": 9,
+      "deg_univariate": 9,
+      "attempts": 3,
+      "elapsed_sec": 0.00022,
+      "method": "R0-skip + 14-PR-affine-bypass + NTT-CZ",
+      "witness": [
+        696588079,
+        1381168112,
+        659539527,
+        1199582053,
+        403344212,
+        228739349,
+        1399698637,
+        580614178,
+        523988315,
+        1604582302,
+        445424499,
+        1326924025,
+        1785485633,
+        502890021,
+        162465660,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 504249462,
+        "witness_sha256": "930d61dff86be8ea4fd3e8b837b795ae78a88934107cdd7debc6763a0d41d13c"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 2,
+      "rp": 16,
+      "total_rounds": 18,
+      "solved": true,
+      "deg_inner": 27,
+      "deg_univariate": 27,
+      "attempts": 2,
+      "elapsed_sec": 0.000253,
+      "method": "R0-skip + 14-PR-affine-bypass + NTT-CZ",
+      "witness": [
+        2049633826,
+        105476465,
+        1973064750,
+        1829934606,
+        1920757651,
+        998469545,
+        61760782,
+        1488667241,
+        500808008,
+        1580416305,
+        1805758795,
+        1086906033,
+        867860635,
+        982800101,
+        359386258,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 1215989042,
+        "witness_sha256": "91bd58242cb92fd9772c919e271220fd63d63139becbcdbb042209888234f14b"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 2,
+      "rp": 18,
+      "total_rounds": 20,
+      "solved": true,
+      "deg_inner": 243,
+      "deg_univariate": 243,
+      "attempts": 1,
+      "elapsed_sec": 0.011224,
+      "method": "R0-skip + 14-PR-affine-bypass + NTT-CZ",
+      "witness": [
+        715776671,
+        2012160854,
+        166865500,
+        1323106917,
+        1684447860,
+        249470288,
+        1890443950,
+        1727943849,
+        1372471389,
+        857900616,
+        1835696887,
+        250138944,
+        1224282894,
+        1604374769,
+        120321546,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 610795247,
+        "witness_sha256": "29656428031f7e8043c0298d90feb8dbcd728b30cd9b017c31297e35dfac525b"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 2,
+      "rp": 20,
+      "total_rounds": 22,
+      "solved": true,
+      "deg_inner": 2187,
+      "deg_univariate": 2187,
+      "attempts": 4,
+      "elapsed_sec": 0.123727,
+      "method": "R0-skip + 14-PR-affine-bypass + NTT-CZ",
+      "witness": [
+        1084795357,
+        1380675815,
+        687892502,
+        119265162,
+        476540639,
+        1460285889,
+        1738283482,
+        941140322,
+        2080334937,
+        1381355680,
+        202421379,
+        1641121609,
+        807050301,
+        1460639408,
+        1040800310,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 20652094,
+        "witness_sha256": "2b1d389be7ddcf6ecce55181d87c057b6f5f09eebde3ec6bbca9f09b2d0c26b4"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 2,
+      "rp": 22,
+      "total_rounds": 24,
+      "solved": true,
+      "deg_inner": 19683,
+      "deg_univariate": 19683,
+      "attempts": 1,
+      "elapsed_sec": 0.306872,
+      "method": "R0-skip + 14-PR-affine-bypass + NTT-CZ",
+      "witness": [
+        1579928007,
+        53850253,
+        266824882,
+        2535186,
+        722218809,
+        1422382540,
+        38668684,
+        236421571,
+        202801106,
+        150745555,
+        1726697128,
+        1034294718,
+        1219095784,
+        1522077722,
+        1044629777,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 315557154,
+        "witness_sha256": "d549a2c2621e6ed7acad9ccc456cadb06c3bfa298815be5527dd66e2412ce825"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 2,
+      "rp": 24,
+      "total_rounds": 26,
+      "solved": true,
+      "deg_inner": 177147,
+      "deg_univariate": 177147,
+      "attempts": 1,
+      "elapsed_sec": 3.095471,
+      "method": "R0-skip + 14-PR-affine-bypass + NTT-CZ",
+      "witness": [
+        187219673,
+        1445744462,
+        1809260095,
+        446002687,
+        223794361,
+        1324854196,
+        1891210715,
+        911641021,
+        1214628217,
+        1000297114,
+        526489327,
+        1162578031,
+        981218202,
+        1877338199,
+        730146002,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 1502581251,
+        "witness_sha256": "5c9cc3e940f1bbeda74f7563ccd40d660a38a714bcb17a23ad2a50a9a8f9669f"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 2,
+      "rp": 25,
+      "total_rounds": 27,
+      "solved": true,
+      "deg_inner": 531441,
+      "deg_univariate": 531441,
+      "attempts": 1,
+      "elapsed_sec": 12.308708,
+      "method": "R0-skip + 14-PR-affine-bypass + NTT-CZ",
+      "witness": [
+        626555846,
+        1933251765,
+        2070309908,
+        158824209,
+        1169671406,
+        1479487610,
+        304753825,
+        2027738082,
+        98068523,
+        2119935034,
+        1446534003,
+        827744976,
+        1803427027,
+        800041406,
+        1166180981,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 629260290,
+        "witness_sha256": "c189fbd82193a5b2ba961ceda5ed6095194e889f1230b6e1f2426493739cb143"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 4,
+      "rp": 0,
+      "total_rounds": 4,
+      "solved": true,
+      "deg_inner": 9,
+      "deg_univariate": 9,
+      "attempts": 2,
+      "elapsed_sec": 8.7e-05,
+      "method": "R0+R1-ray-skip + 0-PR-cubic-bypass + NTT-CZ",
+      "witness": [
+        948437803,
+        227617538,
+        1912929545,
+        661639869,
+        1136006325,
+        1920760314,
+        1071906335,
+        29383137,
+        1078252311,
+        1759960099,
+        922773351,
+        1820049473,
+        1310557757,
+        561109676,
+        953147833,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 1155267164,
+        "witness_sha256": "57445035b18687dc940ad49453e2631e876a7aa4dda8195bf000020fca43431c"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 4,
+      "rp": 3,
+      "total_rounds": 7,
+      "solved": true,
+      "deg_inner": 9,
+      "deg_univariate": 9,
+      "attempts": 2,
+      "elapsed_sec": 0.033228,
+      "method": "R0+R1-ray-skip + 3-PR-cubic-bypass + NTT-CZ",
+      "witness": [
+        539811030,
+        677167832,
+        237306800,
+        1935980601,
+        875240547,
+        756768418,
+        215391461,
+        2040707628,
+        452589033,
+        591325989,
+        742561264,
+        1953192415,
+        282192075,
+        65066335,
+        892552357,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 1894037468,
+        "witness_sha256": "7f54fab3cb342111ea760fcb0f0017cf3fbc625fa25a5c6b5ff9dc658358a8bc"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 4,
+      "rp": 4,
+      "total_rounds": 8,
+      "solved": true,
+      "deg_inner": 27,
+      "deg_univariate": 27,
+      "attempts": 1,
+      "elapsed_sec": 0.031999,
+      "method": "R0+R1-ray-skip + 3-PR-cubic-bypass + NTT-CZ",
+      "witness": [
+        193127710,
+        1862973453,
+        1233139835,
+        1279045080,
+        418216116,
+        1362262344,
+        1677058240,
+        665299021,
+        89389141,
+        1339362931,
+        1822871554,
+        743715749,
+        596331823,
+        1341165999,
+        600305342,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 152201366,
+        "witness_sha256": "6b6fb20f5ea0b972785654d78ad3fd38ac721527e2c2d3f558899ae144750d31"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 4,
+      "rp": 6,
+      "total_rounds": 10,
+      "solved": true,
+      "deg_inner": 243,
+      "deg_univariate": 243,
+      "attempts": 2,
+      "elapsed_sec": 0.039619,
+      "method": "R0+R1-ray-skip + 3-PR-cubic-bypass + NTT-CZ",
+      "witness": [
+        1946967663,
+        1595771422,
+        1669779036,
+        708669979,
+        1735837859,
+        613258171,
+        1921638176,
+        1156958187,
+        2109303578,
+        543943678,
+        1708828940,
+        1753683588,
+        494589904,
+        1829323990,
+        894170377,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 920271509,
+        "witness_sha256": "abff178327124958e244736b97b4a57cdb2925fc1259b82707d090c768c2c8a7"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 4,
+      "rp": 8,
+      "total_rounds": 12,
+      "solved": true,
+      "deg_inner": 2187,
+      "deg_univariate": 2187,
+      "attempts": 1,
+      "elapsed_sec": 0.056665,
+      "method": "R0+R1-ray-skip + 3-PR-cubic-bypass + NTT-CZ",
+      "witness": [
+        1209605899,
+        325516423,
+        1467380670,
+        2113076914,
+        344746387,
+        676535533,
+        531071721,
+        437264717,
+        1545447975,
+        669533926,
+        1858629444,
+        842341493,
+        868098666,
+        1257340746,
+        1616653738,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 1061302070,
+        "witness_sha256": "b0b520cdbd5301bdabf7559d032e88c17473ce0aa8c359ba94aeceec0a2ae720"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 4,
+      "rp": 10,
+      "total_rounds": 14,
+      "solved": true,
+      "deg_inner": 19683,
+      "deg_univariate": 19683,
+      "attempts": 2,
+      "elapsed_sec": 0.610089,
+      "method": "R0+R1-ray-skip + 3-PR-cubic-bypass + NTT-CZ",
+      "witness": [
+        1274915055,
+        213094932,
+        1535562842,
+        1898562049,
+        1248927271,
+        1186163968,
+        63984265,
+        1615149451,
+        906235298,
+        335994377,
+        2120026818,
+        1842914052,
+        1974863900,
+        458977077,
+        523234782,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 349996070,
+        "witness_sha256": "a65b3714a1e056c2ada1e97f048d4de03b023c96aa34e091f7e8ede51eb69bd9"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 4,
+      "rp": 12,
+      "total_rounds": 16,
+      "solved": true,
+      "deg_inner": 177147,
+      "deg_univariate": 177147,
+      "attempts": 1,
+      "elapsed_sec": 2.960076,
+      "method": "R0+R1-ray-skip + 3-PR-cubic-bypass + NTT-CZ",
+      "witness": [
+        597128050,
+        591014981,
+        678697562,
+        1161762739,
+        1946170088,
+        1546101085,
+        1689848251,
+        6633585,
+        118768436,
+        808863542,
+        737937566,
+        2061753749,
+        1893528806,
+        916203540,
+        431393451,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 1841243788,
+        "witness_sha256": "25d9a4b08cbdfd468b5cb4b8010154065225e03bfc66d6161a1aadf363e9b4b1"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 4,
+      "rp": 13,
+      "total_rounds": 17,
+      "solved": true,
+      "deg_inner": 531441,
+      "deg_univariate": 531441,
+      "attempts": 1,
+      "elapsed_sec": 12.590731,
+      "method": "R0+R1-ray-skip + 3-PR-cubic-bypass + NTT-CZ",
+      "witness": [
+        185204934,
+        531302084,
+        1110596746,
+        1741427952,
+        319939193,
+        1792619381,
+        167494907,
+        376150293,
+        741320997,
+        1843626991,
+        689365731,
+        1088101404,
+        1943884086,
+        923534111,
+        1937596249,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 1132198737,
+        "witness_sha256": "cdae2add2d606bccb36adc25475248acac0153d18765f3af54aa54c00b8883f7"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 6,
+      "rp": 0,
+      "total_rounds": 6,
+      "solved": true,
+      "deg_inner": 81,
+      "deg_univariate": 81,
+      "attempts": 1,
+      "elapsed_sec": 0.000722,
+      "method": "R0+R1-ray-skip + Level-0-DegreeAnnihilation + NTT-CZ",
+      "witness": [
+        275280744,
+        1304032452,
+        1560560648,
+        470600266,
+        1048281836,
+        121211495,
+        81442340,
+        840700791,
+        1660043327,
+        1857398819,
+        500267257,
+        803309890,
+        780387323,
+        1075478190,
+        1309546810,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 1381136937,
+        "witness_sha256": "94698893453b2301ff72b369a07ebe1ed3f300f57d9e0aded4952722a6463d53"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 6,
+      "rp": 1,
+      "total_rounds": 7,
+      "solved": true,
+      "deg_inner": 81,
+      "deg_univariate": 81,
+      "attempts": 1,
+      "elapsed_sec": 0.00077,
+      "method": "R0+R1-ray-skip + Level-1-DegreeAnnihilation + NTT-CZ",
+      "witness": [
+        86052196,
+        904113564,
+        1989605687,
+        1959552766,
+        921760958,
+        1092486445,
+        505677908,
+        2043437700,
+        1041597613,
+        1324926856,
+        1899136145,
+        691557504,
+        2105938143,
+        1081787362,
+        1900455604,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 1440711823,
+        "witness_sha256": "f8d12aa8ab06bcdf1d67128fa56e10ecc884770e687f3c58497ecca68704a502"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 6,
+      "rp": 2,
+      "total_rounds": 8,
+      "solved": true,
+      "deg_inner": 81,
+      "deg_univariate": 81,
+      "attempts": 3,
+      "elapsed_sec": 0.045649,
+      "method": "R0+R1-ray-skip + Level-2-DegreeAnnihilation + NTT-CZ",
+      "witness": [
+        1158598438,
+        777676444,
+        513709956,
+        897487540,
+        403979426,
+        873788370,
+        1441328834,
+        1273593932,
+        1857382072,
+        550599580,
+        721347450,
+        203444018,
+        1157261837,
+        2118068033,
+        398568250,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 2066510360,
+        "witness_sha256": "637815c4df6fa3095db74f870ad1ce50df1a53d64e68e74c3e39b84c4f55fe24"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 6,
+      "rp": 4,
+      "total_rounds": 10,
+      "solved": true,
+      "deg_inner": 729,
+      "deg_univariate": 729,
+      "attempts": 2,
+      "elapsed_sec": 0.038324,
+      "method": "R0+R1-ray-skip + Level-2-DegreeAnnihilation + NTT-CZ",
+      "witness": [
+        1103593363,
+        1864115402,
+        960940264,
+        1748663708,
+        1573464347,
+        1532945599,
+        1398057573,
+        691047377,
+        1142996007,
+        2000254406,
+        83855780,
+        947889494,
+        682894996,
+        976576116,
+        2128019577,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 1572478709,
+        "witness_sha256": "6be4f1b300e9a2c287a20a570f6b2815357df62947a7e1281fdedf59adfd1d63"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 6,
+      "rp": 6,
+      "total_rounds": 12,
+      "solved": true,
+      "deg_inner": 6561,
+      "deg_univariate": 6561,
+      "attempts": 2,
+      "elapsed_sec": 0.106849,
+      "method": "R0+R1-ray-skip + Level-2-DegreeAnnihilation + NTT-CZ",
+      "witness": [
+        243067942,
+        722694618,
+        293158572,
+        1295799689,
+        998756454,
+        1148762169,
+        440290679,
+        366648250,
+        2071297892,
+        1832951826,
+        590234354,
+        1890145072,
+        204920799,
+        1379800338,
+        1364714871,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 793733203,
+        "witness_sha256": "98bb0462dc636fdd45e36cdd4c7612baee360485a9bf02a5058fc6dda3a5dddf"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 6,
+      "rp": 8,
+      "total_rounds": 14,
+      "solved": true,
+      "deg_inner": 59049,
+      "deg_univariate": 59049,
+      "attempts": 1,
+      "elapsed_sec": 0.855493,
+      "method": "R0+R1-ray-skip + Level-2-DegreeAnnihilation + NTT-CZ",
+      "witness": [
+        1673621382,
+        1433103967,
+        958810316,
+        1628555128,
+        616989263,
+        2078183377,
+        53229068,
+        291537386,
+        1647253021,
+        136285952,
+        1743926046,
+        798524442,
+        2046364473,
+        1652875491,
+        1643229850,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 1093789514,
+        "witness_sha256": "2a0a5eea81ef169abb88dabac2f4c35f6c91c13f0d71ab1096fe4df424b2c8b1"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 6,
+      "rp": 9,
+      "total_rounds": 15,
+      "solved": true,
+      "deg_inner": 177147,
+      "deg_univariate": 177147,
+      "attempts": 3,
+      "elapsed_sec": 8.978226,
+      "method": "R0+R1-ray-skip + Level-2-DegreeAnnihilation + NTT-CZ",
+      "witness": [
+        1036266388,
+        1117012340,
+        961899629,
+        1262985420,
+        1326363157,
+        1371446622,
+        154096265,
+        1919468596,
+        420489230,
+        777735857,
+        1741542935,
+        856512035,
+        881252662,
+        431890294,
+        134154931,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 2090036523,
+        "witness_sha256": "4ee7ab7b8545ef1a7309aa47782145db4bf2213134cdc3f3a3c781573efb583f"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 6,
+      "rp": 10,
+      "total_rounds": 16,
+      "solved": true,
+      "deg_inner": 531441,
+      "deg_univariate": 531441,
+      "attempts": 3,
+      "elapsed_sec": 25.048826,
+      "method": "R0+R1-ray-skip + Level-2-DegreeAnnihilation + NTT-CZ",
+      "witness": [
+        1242083192,
+        958357097,
+        595001394,
+        986314630,
+        1150860874,
+        775153519,
+        1744224950,
+        1883996338,
+        1525690964,
+        1348194365,
+        825447541,
+        59508644,
+        665581143,
+        74486203,
+        224810518,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 1181410921,
+        "witness_sha256": "f86a1cd257dd560a86c4abe51369485ebc722418a7ba571686261fc0a6be765d"
+      }
+    },
+    {
+      "problem": "CICO-1",
+      "rf": 6,
+      "rp": 11,
+      "total_rounds": 17,
+      "solved": true,
+      "deg_inner": 1594323,
+      "deg_univariate": 1594323,
+      "attempts": 3,
+      "elapsed_sec": 89.889,
+      "method": "R0+R1-ray-skip + Level-2-DegreeAnnihilation + NTT-CZ",
+      "witness": [
+        158202150,
+        592937440,
+        661809163,
+        610511904,
+        318406065,
+        663339539,
+        1110068427,
+        1326299273,
+        519518300,
+        1753725646,
+        2017668835,
+        498893625,
+        1751158992,
+        1064437272,
+        1721212715,
+        0
+      ],
+      "independent_verification": {
+        "verified": true,
+        "input_x15": 0,
+        "perm_out0": 0,
+        "perm_out1": 2007124741,
+        "witness_sha256": "ce00b1f6624be6b86b4b7c83c04488e6f26e9ab22b2c6bd715f6d6a1316a1665"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 2,
+      "rp": 0,
+      "total_rounds": 2,
+      "solved": true,
+      "deg_inner": 3,
+      "deg_univariate": 9,
+      "attempts": 2,
+      "elapsed_sec": 0.000145,
+      "method": "x0=x1=0 + R0-skip + 0-PR-affine-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        1380878949,
+        2042206139,
+        1110628845,
+        367361849,
+        271936327,
+        1136265258,
+        210160396,
+        687045494,
+        282919898,
+        1950396372,
+        1040608463,
+        1721730907,
+        1814794444,
+        901446991
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1778266403,
+          1871521831
+        ],
+        "witness_sha256": "a27d6a7877e062b3aa834ea25d34f5fa7e5a6a25175f2e678fd5432bc85564f7"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 2,
+      "rp": 6,
+      "total_rounds": 8,
+      "solved": true,
+      "deg_inner": 3,
+      "deg_univariate": 9,
+      "attempts": 1,
+      "elapsed_sec": 0.000115,
+      "method": "x0=x1=0 + R0-skip + 6-PR-affine-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        994672038,
+        358213277,
+        2031529586,
+        775841368,
+        253672310,
+        714065328,
+        334739035,
+        2043244303,
+        1875768645,
+        1817210512,
+        1252841494,
+        1230058302,
+        1877211319,
+        519952853
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          198845424,
+          2079673374
+        ],
+        "witness_sha256": "6e858cab6734afe27e721b62b0298f0f7089db1876bcb4ec833846e299cecdf8"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 2,
+      "rp": 12,
+      "total_rounds": 14,
+      "solved": true,
+      "deg_inner": 3,
+      "deg_univariate": 9,
+      "attempts": 1,
+      "elapsed_sec": 0.000156,
+      "method": "x0=x1=0 + R0-skip + 12-PR-affine-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        375104436,
+        216094632,
+        1273429853,
+        1853968649,
+        1215559196,
+        711692547,
+        1140771196,
+        1650233137,
+        1458651830,
+        1118671264,
+        355212326,
+        1863469128,
+        1802041196,
+        1128993703
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          359567015,
+          1264598740
+        ],
+        "witness_sha256": "27b239143dcaf2eb12c2f2d8fd078d52da0ef685b0f763ffca3e2049626279ce"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 2,
+      "rp": 13,
+      "total_rounds": 15,
+      "solved": true,
+      "deg_inner": 9,
+      "deg_univariate": 27,
+      "attempts": 1,
+      "elapsed_sec": 0.000351,
+      "method": "x0=x1=0 + R0-skip + 12-PR-affine-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        277290765,
+        1583614686,
+        2048034409,
+        1837470387,
+        2074595352,
+        2097952671,
+        939650088,
+        1879284682,
+        1578669792,
+        1739935252,
+        42431858,
+        1020056895,
+        438558812,
+        12343741
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1087722588,
+          1796438021
+        ],
+        "witness_sha256": "6507a16abf116eec7d6ebbe561240586792006f4b9ded9c7e2e988514a04e7ba"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 2,
+      "rp": 14,
+      "total_rounds": 16,
+      "solved": true,
+      "deg_inner": 27,
+      "deg_univariate": 81,
+      "attempts": 1,
+      "elapsed_sec": 0.00932,
+      "method": "x0=x1=0 + R0-skip + 12-PR-affine-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        1993027953,
+        788492472,
+        1368502844,
+        1793254139,
+        278622635,
+        214890376,
+        1695970369,
+        555292674,
+        1554572186,
+        116145432,
+        162842035,
+        346413402,
+        157105928,
+        936033695
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1402514848,
+          1901503811
+        ],
+        "witness_sha256": "1fe44c3513d6cef8de45633b3e2da0c2261f202509554eeae8cfc19fc8d8dfef"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 2,
+      "rp": 15,
+      "total_rounds": 17,
+      "solved": true,
+      "deg_inner": 81,
+      "deg_univariate": 243,
+      "attempts": 1,
+      "elapsed_sec": 0.01412,
+      "method": "x0=x1=0 + R0-skip + 12-PR-affine-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        889022505,
+        814142837,
+        1886352671,
+        775226865,
+        1418803598,
+        1065187332,
+        779600218,
+        337606640,
+        472185106,
+        1612196725,
+        572160419,
+        1247506884,
+        1541642230,
+        561270023
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1136088052,
+          2035570982
+        ],
+        "witness_sha256": "13c9519ed4a3e8a086d1aae5d9865383fb70b5643c6a2b0c85b967c55e8b2805"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 2,
+      "rp": 16,
+      "total_rounds": 18,
+      "solved": true,
+      "deg_inner": 243,
+      "deg_univariate": 729,
+      "attempts": 1,
+      "elapsed_sec": 0.040525,
+      "method": "x0=x1=0 + R0-skip + 12-PR-affine-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        1040355847,
+        2059838627,
+        1922844765,
+        149323864,
+        811602501,
+        414027462,
+        1792510112,
+        568576026,
+        889402599,
+        1801235494,
+        1419603005,
+        1260126284,
+        954060246,
+        492497446
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          210333202,
+          1806431541
+        ],
+        "witness_sha256": "f0a0ad790d03a2f0b41c7f6b2c55545dca517ca060aeec7db4c7af87184d2a72"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 2,
+      "rp": 17,
+      "total_rounds": 19,
+      "solved": true,
+      "deg_inner": 729,
+      "deg_univariate": 2187,
+      "attempts": 1,
+      "elapsed_sec": 0.477096,
+      "method": "x0=x1=0 + R0-skip + 12-PR-affine-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        807515554,
+        620674080,
+        1512094274,
+        348469914,
+        1962776226,
+        230228503,
+        435318099,
+        699064676,
+        1712306464,
+        1824744127,
+        343665339,
+        1736238494,
+        684234891,
+        709078205
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          2121191482,
+          225426817
+        ],
+        "witness_sha256": "4cec8aa46d821b16052ab22e10017ef5f54c80a59ae96cea0fe733b8241ccb78"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 2,
+      "rp": 18,
+      "total_rounds": 20,
+      "solved": true,
+      "deg_inner": 2187,
+      "deg_univariate": 6561,
+      "attempts": 3,
+      "elapsed_sec": 14.742521,
+      "method": "x0=x1=0 + R0-skip + 12-PR-affine-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        1068929234,
+        1773947625,
+        1292003021,
+        400283257,
+        108267996,
+        1277132741,
+        804938711,
+        1954839939,
+        1880665474,
+        238111086,
+        675438667,
+        745794121,
+        155087812,
+        2115442016
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1907687640,
+          808890174
+        ],
+        "witness_sha256": "b54a07f6ccd89747a3850756f4994d4dc792e130aa23e862283dcda577a31e2a"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 2,
+      "rp": 19,
+      "total_rounds": 21,
+      "solved": true,
+      "deg_inner": 6561,
+      "deg_univariate": 19683,
+      "attempts": 1,
+      "elapsed_sec": 97.542564,
+      "method": "x0=x1=0 + R0-skip + 12-PR-affine-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        1392901363,
+        695567828,
+        579712233,
+        146876216,
+        1101781268,
+        1329668351,
+        63674185,
+        2089563074,
+        355027242,
+        222574420,
+        823529484,
+        1488074715,
+        279564803,
+        816110572
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1875354797,
+          1462021229
+        ],
+        "witness_sha256": "d7dc4959dbdc1939a157b8c38660c8a77819d944a0a7eff542742a5e49267c7c"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 4,
+      "rp": 0,
+      "total_rounds": 4,
+      "solved": true,
+      "deg_inner": 9,
+      "deg_univariate": 81,
+      "attempts": 2,
+      "elapsed_sec": 0.020204,
+      "method": "x0=x1=0 + R0+R1-disjoint-rays + 0-PR-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        1594515484,
+        1340844579,
+        1981172124,
+        2053148715,
+        1894392529,
+        11479772,
+        387526387,
+        1047940521,
+        604156458,
+        2044832926,
+        742811788,
+        476776950,
+        662781640,
+        1885884829
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1209853423,
+          977329533
+        ],
+        "witness_sha256": "00d45c65cec03e80dea7f54d2ca600a4f2a7cb2fc302572bdffc9c06124e96de"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 4,
+      "rp": 1,
+      "total_rounds": 5,
+      "solved": true,
+      "deg_inner": 9,
+      "deg_univariate": 81,
+      "attempts": 2,
+      "elapsed_sec": 0.017971,
+      "method": "x0=x1=0 + R0+R1-disjoint-rays + 1-PR-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        1012776912,
+        1199835184,
+        1432387799,
+        1766869110,
+        283192743,
+        358984801,
+        903564751,
+        1641829783,
+        2071023010,
+        743631301,
+        515144572,
+        1698058678,
+        279142440,
+        1890130336
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          802567041,
+          86650251
+        ],
+        "witness_sha256": "77212502b257e2e453f6cc49c6769b8d9db7581dbb9ebf069cb3b9d74ff53fd2"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 4,
+      "rp": 2,
+      "total_rounds": 6,
+      "solved": true,
+      "deg_inner": 9,
+      "deg_univariate": 81,
+      "attempts": 1,
+      "elapsed_sec": 0.009996,
+      "method": "x0=x1=0 + R0+R1-disjoint-rays + 2-PR-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        81166095,
+        686074320,
+        1292985013,
+        893957119,
+        599579674,
+        2035964027,
+        119516521,
+        1931063819,
+        200867531,
+        827091430,
+        651654380,
+        423700629,
+        818697430,
+        183399830
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1915162094,
+          805654640
+        ],
+        "witness_sha256": "8f88e2aff2040e0029b34d97c721af5e578831537c79cae04db2207aa79c5fc9"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 4,
+      "rp": 3,
+      "total_rounds": 7,
+      "solved": true,
+      "deg_inner": 9,
+      "deg_univariate": 81,
+      "attempts": 1,
+      "elapsed_sec": 0.358936,
+      "method": "x0=x1=0 + R0+R1-disjoint-rays + 3-PR-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        1867975022,
+        892012939,
+        1318603140,
+        983277631,
+        1734497310,
+        1281113712,
+        1101084475,
+        1006813824,
+        1557692092,
+        810570772,
+        1250352679,
+        2091000999,
+        791534150,
+        1948909940
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1180615359,
+          297759194
+        ],
+        "witness_sha256": "c5f8dd3f59cc17cb7f8bff47e25a11f4c2d974963a2fbf2c9efe42c571069f6c"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 4,
+      "rp": 4,
+      "total_rounds": 8,
+      "solved": true,
+      "deg_inner": 27,
+      "deg_univariate": 243,
+      "attempts": 2,
+      "elapsed_sec": 0.01791,
+      "method": "x0=x1=0 + R0+R1-disjoint-rays + 3-PR-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        1457431527,
+        1730059037,
+        1299675839,
+        1969068558,
+        1971168544,
+        336559886,
+        340440691,
+        239603573,
+        2023995893,
+        1875762733,
+        1463484853,
+        1353116783,
+        2045276762,
+        1279958866
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1382643745,
+          1153060887
+        ],
+        "witness_sha256": "eb82a511a904730b371d29b97c27adfac56eb841c803cb312baa7a5ee6529c3c"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 4,
+      "rp": 5,
+      "total_rounds": 9,
+      "solved": true,
+      "deg_inner": 81,
+      "deg_univariate": 729,
+      "attempts": 1,
+      "elapsed_sec": 0.025552,
+      "method": "x0=x1=0 + R0+R1-disjoint-rays + 3-PR-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        895745520,
+        1158680024,
+        1363216666,
+        388281690,
+        718521257,
+        1608112023,
+        1037212006,
+        578024102,
+        754786959,
+        1582893870,
+        904317165,
+        318179902,
+        1824932602,
+        2119873988
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1404595972,
+          1062355046
+        ],
+        "witness_sha256": "f78b8ee32add7a92c5e349c7c278482b6e3c5b3fed463631984fc89ccc750bd8"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 4,
+      "rp": 6,
+      "total_rounds": 10,
+      "solved": true,
+      "deg_inner": 243,
+      "deg_univariate": 2187,
+      "attempts": 1,
+      "elapsed_sec": 0.171615,
+      "method": "x0=x1=0 + R0+R1-disjoint-rays + 3-PR-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        1863806708,
+        500666366,
+        1247809499,
+        221324961,
+        1039298028,
+        1826048410,
+        1805610666,
+        571562974,
+        489546880,
+        910071361,
+        1691485364,
+        766621516,
+        1469709857,
+        1675896172
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1440336599,
+          1617217517
+        ],
+        "witness_sha256": "f94d53f2ab2bacb416afe0ea68c8764666b720be6f4ea3c0b096eec50f1b9b79"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 4,
+      "rp": 7,
+      "total_rounds": 11,
+      "solved": true,
+      "deg_inner": 729,
+      "deg_univariate": 6561,
+      "attempts": 2,
+      "elapsed_sec": 2.592216,
+      "method": "x0=x1=0 + R0+R1-disjoint-rays + 3-PR-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        1677705771,
+        2013432594,
+        12409919,
+        1510977954,
+        1697328202,
+        2075691020,
+        142723439,
+        1257276177,
+        645144361,
+        999870137,
+        332146651,
+        376109792,
+        1233609164,
+        1119354620
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          679965836,
+          651617836
+        ],
+        "witness_sha256": "3ffca0847df3d127bc4e825b4e2dfb2f83da09da9fe78b5d6d7f34ce706a433f"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 4,
+      "rp": 8,
+      "total_rounds": 12,
+      "solved": true,
+      "deg_inner": 2187,
+      "deg_univariate": 19683,
+      "attempts": 1,
+      "elapsed_sec": 24.021324,
+      "method": "x0=x1=0 + R0+R1-disjoint-rays + 3-PR-bypass + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        1592767746,
+        933500254,
+        2077674845,
+        1253251516,
+        2105103200,
+        1027369251,
+        1609106302,
+        1319024497,
+        1462361906,
+        888834966,
+        1716186795,
+        1883084105,
+        42203655,
+        1666686882
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          323640291,
+          479570903
+        ],
+        "witness_sha256": "ce28cd038cebc7369ddd17f2f04059711f1b895880a2c9f7bbfdd37cc4e5b002"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 6,
+      "rp": 0,
+      "total_rounds": 6,
+      "solved": true,
+      "deg_inner": 81,
+      "deg_univariate": 6561,
+      "attempts": 1,
+      "elapsed_sec": 0.141836,
+      "method": "x0=x1=0 + R0+R1-disjoint-rays + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        1463120756,
+        1437559176,
+        250222576,
+        412155217,
+        867959631,
+        748698385,
+        1298719491,
+        1868718316,
+        983052425,
+        1088722547,
+        1350753832,
+        1146251790,
+        966811725,
+        1059656875
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          251141519,
+          1906852234
+        ],
+        "witness_sha256": "4fafda655d5773383ddd184106cc97edcc93c43d23ce186272e1585c0ddc3f55"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 6,
+      "rp": 1,
+      "total_rounds": 7,
+      "solved": true,
+      "deg_inner": 81,
+      "deg_univariate": 6561,
+      "attempts": 2,
+      "elapsed_sec": 0.383686,
+      "method": "x0=x1=0 + R0+R1-disjoint-rays + ModeB-2D-PR0-Annihilation + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        449782617,
+        434686821,
+        143387593,
+        1156009730,
+        1944672418,
+        1691042745,
+        351525369,
+        1788831725,
+        664754370,
+        176173822,
+        1840033098,
+        820506411,
+        1475811792,
+        1818469505
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1260587486,
+          837982295
+        ],
+        "witness_sha256": "4c3dd4f0271551bfee326d757ad2f0e5701ac49f838980dd7317c7d8ecd348dc"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 6,
+      "rp": 2,
+      "total_rounds": 8,
+      "solved": true,
+      "deg_inner": 243,
+      "deg_univariate": 19683,
+      "attempts": 1,
+      "elapsed_sec": 1.131603,
+      "method": "x0=x1=0 + R0+R1-disjoint-rays + ModeB-2D-PR0-Annihilation + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        1599919113,
+        688330383,
+        2120513700,
+        353138375,
+        1239335251,
+        336918913,
+        2071082205,
+        2013369377,
+        74754113,
+        750048792,
+        455983680,
+        801766396,
+        625114310,
+        192269365
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1209860009,
+          1084765698
+        ],
+        "witness_sha256": "2c8c05d77d737cbd30b252e946fde4f3f05086b48dd33079bfd778e406d18243"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 6,
+      "rp": 3,
+      "total_rounds": 9,
+      "solved": true,
+      "deg_inner": 729,
+      "deg_univariate": 59049,
+      "attempts": 1,
+      "elapsed_sec": 8.442692,
+      "method": "x0=x1=0 + R0+R1-disjoint-rays + ModeB-2D-PR0-Annihilation + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        828961576,
+        729209331,
+        763772707,
+        809686274,
+        1521487399,
+        39026028,
+        695117947,
+        1031996195,
+        854905936,
+        1948565465,
+        1977576900,
+        1158175014,
+        1241874812,
+        112627554
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1238905889,
+          1284176136
+        ],
+        "witness_sha256": "8efb1f83ea63a693965dae2d62b6a9719b68376c02ee2d36ff4dc5aa979472f1"
+      }
+    },
+    {
+      "problem": "Zero-Test",
+      "rf": 6,
+      "rp": 4,
+      "total_rounds": 10,
+      "solved": true,
+      "deg_inner": 2187,
+      "deg_univariate": 177147,
+      "attempts": 1,
+      "elapsed_sec": 182.099,
+      "method": "x0=x1=0 + R0+R1-disjoint-rays + ModeB-2D-PR0-Annihilation + 2D-Resultant",
+      "witness": [
+        0,
+        0,
+        865022057,
+        299425396,
+        1473809001,
+        651926759,
+        498893010,
+        1526420343,
+        204040540,
+        652298235,
+        645512640,
+        874367192,
+        1087301439,
+        97512154,
+        1953570640,
+        59832330
+      ],
+      "independent_verification": {
+        "verified": true,
+        "polynomial_degree": 7,
+        "hash_root_a0": [
+          0,
+          0
+        ],
+        "polynomial_residual": [
+          0,
+          0
+        ],
+        "hash_output_head4": [
+          0,
+          0,
+          1328543767,
+          1193599787
+        ],
+        "witness_sha256": "8dcb00ff5ea18c99954dbae1a8ea95682770f18b583c64dc6efd7020530d9dff"
+      }
+    }
+  ],
+  "stage": "N8-C",
+  "title": "Real External Algebraic Cryptanalysis on Exp 51 Poseidon1 (CICO-1 & Official 2026 Zero-Test over KoalaBear)",
+  "hardware_and_build": {
+    "cpu": "AMD Ryzen 9 5900X (12 cores / 24 threads)",
+    "ram_gib": 30,
+    "compiler": "gcc 15.2.0 (-O3 -march=native -fopenmp -Wall -Wextra -Werror)",
+    "c_poseidon_rf6_rp9_perms_per_sec": 5710000.0,
+    "python_exp51_baseline_perms_per_sec": 1256.81,
+    "engine_speedup_vs_exp51_python": 4543.2
+  },
+  "triple_independent_verification": {
+    "verifier_1_c_montgomery": "51/51 PASS",
+    "verifier_2_frozen_python_ref": "51/51 PASS",
+    "verifier_3_cleanroom_python": "CICO-1=27/27 PASS, Zero-Test=24/24 PASS (51/51 PASS)"
+  },
+  "highest_broken_rungs": {
+    "cico1_rf2": {
+      "rf": 2,
+      "rp": 25,
+      "total_rounds": 27,
+      "deg_uni": 531441,
+      "elapsed_sec": 12.309
+    },
+    "cico1_rf4": {
+      "rf": 4,
+      "rp": 13,
+      "total_rounds": 17,
+      "deg_uni": 531441,
+      "elapsed_sec": 12.591
+    },
+    "cico1_rf6": {
+      "rf": 6,
+      "rp": 11,
+      "total_rounds": 17,
+      "deg_uni": 1594323,
+      "elapsed_sec": 89.889
+    },
+    "zerotest_rf2": {
+      "rf": 2,
+      "rp": 19,
+      "total_rounds": 21,
+      "deg_inner": 6561,
+      "deg_res": 19683,
+      "elapsed_sec": 97.543
+    },
+    "zerotest_rf4": {
+      "rf": 4,
+      "rp": 8,
+      "total_rounds": 12,
+      "deg_inner": 2187,
+      "deg_res": 19683,
+      "elapsed_sec": 24.021
+    },
+    "zerotest_rf6": {
+      "rf": 6,
+      "rp": 4,
+      "total_rounds": 10,
+      "deg_inner": 2187,
+      "deg_res": 177147,
+      "elapsed_sec": 182.099
+    }
+  },
+  "proven_obstructions_and_wall": {
+    "mds_round2_obstruction": "Cauchy MDS branch number 17 forces wt(M d^3) >= 17 - s > 16 - s >= |supp(a)|, so no non-trivial disjoint-support affine subspace can remain degree 1 across two consecutive full rounds (S^(1)->S^(2)->S^(3)).",
+    "mode_c_parameter_obstruction": "Any disjoint-support 2D affine plane at S^(2) with x_0=x_1=0 has exactly (|J1|-3)+(|J2|-3)+(|J0|-2) = 16-8 = 8 degrees of freedom. Mode-B 2D PR0 annihilation consumes 4+3=7 constraints (1 free resampling parameter c_fix). Mode-C (also annihilating PR1 in 2D) requires 7+7=14 > 8 constraints (strictly overdetermined).",
+    "rf6_zerotest_scaling_modeB": [
+      {
+        "rp": 0,
+        "deg_inner": 81,
+        "deg_res": 6561,
+        "status": "SOLVED_VERIFIED",
+        "elapsed_sec": 0.142
+      },
+      {
+        "rp": 1,
+        "deg_inner": 81,
+        "deg_res": 6561,
+        "status": "SOLVED_VERIFIED",
+        "elapsed_sec": 0.384
+      },
+      {
+        "rp": 2,
+        "deg_inner": 243,
+        "deg_res": 19683,
+        "status": "SOLVED_VERIFIED",
+        "elapsed_sec": 1.132
+      },
+      {
+        "rp": 3,
+        "deg_inner": 729,
+        "deg_res": 59049,
+        "status": "SOLVED_VERIFIED",
+        "elapsed_sec": 8.443
+      },
+      {
+        "rp": 4,
+        "deg_inner": 2187,
+        "deg_res": 177147,
+        "status": "SOLVED_VERIFIED",
+        "elapsed_sec": 182.099
+      },
+      {
+        "rp": 5,
+        "deg_inner": 6561,
+        "deg_res": 531441,
+        "status": "PROJECTED_WALL",
+        "ntt_grid": "2^20 x 2^13",
+        "poseidon_evals": 8589934592
+      },
+      {
+        "rp": 6,
+        "deg_inner": 19683,
+        "deg_res": 1594323,
+        "status": "PROJECTED_WALL",
+        "ntt_grid": "2^21 x 2^15",
+        "poseidon_evals": 68719476736
+      },
+      {
+        "rp": 7,
+        "deg_inner": 59049,
+        "deg_res": 4782969,
+        "status": "PROJECTED_WALL",
+        "ntt_grid": "2^23 x 2^16",
+        "poseidon_evals": 549755813888
+      },
+      {
+        "rp": 8,
+        "deg_inner": 177147,
+        "deg_res": 14348907,
+        "status": "PUBLIC_RECORD_WALL",
+        "ntt_grid": "2^24 x 2^18 (at exact KoalaBear 2-adic NTT limit 2^24)",
+        "poseidon_evals": 4398046511104
+      },
+      {
+        "rp": 9,
+        "deg_inner": 531441,
+        "deg_res": 43046721,
+        "status": "BOUNTY_TARGET_WALL",
+        "ntt_grid": "exceeds 2^24 (requires mixed-radix 2^24*127 or multi-round non-disjoint annihilation)",
+        "poseidon_evals": 35184372088832
+      }
+    ],
+    "honest_claim_ceiling": "51 exact, triple-verified witnesses across CICO-1 (up to RF=6, RP=11 = 17 rounds; RF=2, RP=25 = 27 rounds) and Official 2026 Zero-Test (up to RF=6, RP=4 = 10 rounds; RF=4, RP=8 = 12 rounds; RF=2, RP=19 = 21 rounds). RF=6, RP=8 and RF=6, RP=9 Official Zero-Test are NOT solved on this single workstation; exact algebraic complexity wall and parameter obstructions are proved and quantified."
+  }
+}

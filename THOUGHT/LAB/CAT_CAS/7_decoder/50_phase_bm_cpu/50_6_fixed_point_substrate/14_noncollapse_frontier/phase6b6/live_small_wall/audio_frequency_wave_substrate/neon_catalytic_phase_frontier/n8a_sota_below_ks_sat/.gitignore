@@ -1,0 +1,12 @@
+# Compiled binaries
+kissat_runner
+dmm_avx2_control
+build_corpus_n8a
+gen4_sub_ks_solver
+sub_ks_phase_boundary
+probe_*
+trace_*
+
+# Generated CNF files and run logs
+corpus_n8a/*/*.cnf
+logs/
