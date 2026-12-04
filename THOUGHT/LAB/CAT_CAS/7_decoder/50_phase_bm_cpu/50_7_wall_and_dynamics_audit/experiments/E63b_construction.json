@@ -1,0 +1,88 @@
+{
+  "post_hoc": true,
+  "rows": [
+    {
+      "n": 8,
+      "M": 384,
+      "trials": 10,
+      "exact": 10,
+      "success": 1.0,
+      "wilson95": [
+        0.7224598312333834,
+        1.0
+      ],
+      "work": 48768,
+      "work_std": 0.0,
+      "work_ci95": 0.0,
+      "acz_work": 59288,
+      "ratio": 0.8225610578869248
+    },
+    {
+      "n": 10,
+      "M": 480,
+      "trials": 10,
+      "exact": 10,
+      "success": 1.0,
+      "wilson95": [
+        0.7224598312333834,
+        1.0
+      ],
+      "work": 245280,
+      "work_std": 0.0,
+      "work_ci95": 0.0,
+      "acz_work": 75510,
+      "ratio": 3.248311481922924
+    },
+    {
+      "n": 12,
+      "M": 576,
+      "trials": 10,
+      "exact": 10,
+      "success": 1.0,
+      "wilson95": [
+        0.7224598312333834,
+        1.0
+      ],
+      "work": 1179072,
+      "work_std": 0.0,
+      "work_ci95": 0.0,
+      "acz_work": 99964,
+      "ratio": 11.794966187827617
+    },
+    {
+      "n": 14,
+      "M": 672,
+      "trials": 10,
+      "exact": 10,
+      "success": 1.0,
+      "wilson95": [
+        0.7224598312333834,
+        1.0
+      ],
+      "work": 5504352,
+      "work_std": 0.0,
+      "work_ci95": 0.0,
+      "acz_work": 124419,
+      "ratio": 44.240445591107466
+    }
+  ],
+  "checks": [
+    {
+      "name": "n=8: the construction budget MAP recovers d",
+      "pass": true
+    },
+    {
+      "name": "n=10: the construction budget MAP recovers d",
+      "pass": true
+    },
+    {
+      "name": "n=12: the construction budget MAP recovers d",
+      "pass": true
+    },
+    {
+      "name": "n=14: the construction budget MAP recovers d",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

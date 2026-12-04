@@ -1,0 +1,23 @@
+====================================================================================================
+E175  CLOCKED SMALL-N MODULAR RECURRENCE CELL (SIMULATED)
+====================================================================================================
+prereg PREREG_E175_SMALL_N_MODULAR_CELL.md; steps=96; dac noise=0.002
+small  N=15 a=2 orbit=[np.int64(1), np.int64(2), np.int64(4), np.int64(8)] period=4
+random N=35 a=2 orbit=[np.int64(1), np.int64(2), np.int64(4), np.int64(8), np.int64(16), np.int64(32), np.int64(29), np.int64(23), np.int64(11), np.int64(22), np.int64(9), np.int64(18)] period=12
+small  readout period=4 exact=True
+random readout period=12 exact=True
+null false-positive rate at periods 4/12: 0/200 = 0.000
+label-free recurrence: True
+
+====================================================================================================
+  PASS  the N=15 ROM is the multiplication table
+  PASS  the N=35 ROM is the multiplication table
+  PASS  the small cell state period is 4
+  PASS  the random cell state period is 12
+  PASS  the DAC/ADC readout recovers the small period
+  PASS  the DAC/ADC readout recovers the random period
+  PASS  the random-phase null false-positive rate is < 0.05
+  PASS  the cell is label-free: next state = ROM(current state)
+  PASS  no jackpot, no general RSA, no poly(log N) claim
+  PASS  9/9
+wrote E175_small_n_modular_cell.json

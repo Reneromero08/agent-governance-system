@@ -1,0 +1,141 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E137_REDUCTION_PERIOD.md",
+  "seed": 13700,
+  "B": 20,
+  "rows": [
+    {
+      "N": 413,
+      "a": 2,
+      "r": 174,
+      "smooth_B": 6,
+      "L": 360,
+      "captured": 6,
+      "captured_divides_smooth": true,
+      "periods": {
+        "3": 2,
+        "5": 4,
+        "11": 10,
+        "13": 12,
+        "17": 8,
+        "19": 18
+      },
+      "missing": {
+        "29": 1
+      },
+      "missing_witness": {
+        "29": null
+      },
+      "largest_missing": 29,
+      "progression_prime": 59,
+      "progression_gt_B": true,
+      "cofactor": 29,
+      "cofactor_ok": true,
+      "pow_L": false,
+      "pow_r": true,
+      "null_rate": 0.0
+    },
+    {
+      "N": 901,
+      "a": 2,
+      "r": 104,
+      "smooth_B": 104,
+      "L": 180,
+      "captured": 4,
+      "captured_divides_smooth": true,
+      "periods": {
+        "3": 2,
+        "5": 4,
+        "7": 3,
+        "11": 10,
+        "13": 12,
+        "19": 18
+      },
+      "missing": {
+        "2": 1,
+        "13": 1
+      },
+      "missing_witness": {
+        "2": null,
+        "13": null
+      },
+      "largest_missing": 13,
+      "progression_prime": 53,
+      "progression_gt_B": true,
+      "cofactor": 26,
+      "cofactor_ok": true,
+      "pow_L": false,
+      "pow_r": true,
+      "null_rate": 0.0
+    },
+    {
+      "N": 10403,
+      "a": 2,
+      "r": 5100,
+      "smooth_B": 5100,
+      "L": 360,
+      "captured": 60,
+      "captured_divides_smooth": true,
+      "periods": {
+        "3": 2,
+        "5": 4,
+        "7": 3,
+        "11": 10,
+        "13": 12,
+        "17": 8,
+        "19": 18
+      },
+      "missing": {
+        "5": 1,
+        "17": 1
+      },
+      "missing_witness": {
+        "5": null,
+        "17": null
+      },
+      "largest_missing": 17,
+      "progression_prime": 103,
+      "progression_gt_B": true,
+      "cofactor": 85,
+      "cofactor_ok": true,
+      "pow_L": false,
+      "pow_r": true,
+      "null_rate": 0.0
+    }
+  ],
+  "positive_control": {
+    "N": 1147,
+    "a": 2,
+    "r": 180,
+    "L": 360,
+    "captured": 180
+  },
+  "checks": [
+    {
+      "name": "C1 every reduced period divides p-1",
+      "pass": true
+    },
+    {
+      "name": "C2 gcd(r,L) divides the B-smooth part and every missing prime power has no small-prime witness",
+      "pass": true
+    },
+    {
+      "name": "C3 r does not divide L; pow(a,L,N)!=1 and the cofactor is >1",
+      "pass": true
+    },
+    {
+      "name": "C4 the exact pow holds for r",
+      "pass": true
+    },
+    {
+      "name": "C5 the largest missing prime needs a companion p = 1 mod P with p > B",
+      "pass": true
+    },
+    {
+      "name": "C6 the random-base null does not recover r (<=0.2)",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "the reduced periods are ord_p(a), dividing p-1; the lcm over small p is only upper bounded by the B-smooth part of r, and it is strictly smaller on all three cases. The missing cofactor needs a companion p = 1 mod P, which is at least P+1. The equality claim in the original prereg is withdrawn.",
+  "next_route": "the large factor needs a companion p > P (exponential in log N); NFS/ECM (E48/E95) are the practical routes. No poly(log N) route."
+}

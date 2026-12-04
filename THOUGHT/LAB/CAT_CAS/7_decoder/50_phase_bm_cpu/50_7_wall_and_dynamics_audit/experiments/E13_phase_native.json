@@ -1,0 +1,221 @@
+{
+  "rows": [
+    {
+      "w": 1,
+      "wind_sigma": -1.0,
+      "cos_gap": 6.217248937900877e-15,
+      "sin_sum": 7.105427357601002e-15
+    },
+    {
+      "w": 2,
+      "wind_sigma": -2.0,
+      "cos_gap": 1.7763568394002505e-15,
+      "sin_sum": 1.5543122344752192e-15
+    },
+    {
+      "w": 3,
+      "wind_sigma": -3.0,
+      "cos_gap": 0.0,
+      "sin_sum": 7.105427357601002e-15
+    },
+    {
+      "kappa": 0.0,
+      "p_correct": 0.49995,
+      "eps": -9.999999999998899e-05,
+      "info_bits": 7.213475150535942e-09,
+      "differential_entropy_nats": 1.8378770664093453,
+      "mc_eps": 0.004029999999999978
+    },
+    {
+      "kappa": 0.5,
+      "p_correct": 0.6538062116326965,
+      "eps": 0.30761242326539295,
+      "info_bits": 0.06937722746034736,
+      "differential_entropy_nats": 1.7781769793044258,
+      "mc_eps": 0.3091900000000001
+    },
+    {
+      "kappa": 1.0,
+      "p_correct": 0.7804526972809716,
+      "eps": 0.5609053945619431,
+      "info_bits": 0.24065997086430502,
+      "differential_entropy_nats": 1.6274014590199894,
+      "mc_eps": 0.56534
+    },
+    {
+      "kappa": 2.0,
+      "p_correct": 0.9249311805823048,
+      "eps": 0.8498623611646097,
+      "info_bits": 0.6154390697540617,
+      "differential_entropy_nats": 1.2663212919642857,
+      "mc_eps": 0.8509899999999999
+    },
+    {
+      "kappa": 4.0,
+      "p_correct": 0.9924361639305349,
+      "eps": 0.9848723278610698,
+      "info_bits": 0.9358292372311525,
+      "differential_entropy_nats": 0.8087594178266015,
+      "mc_eps": 0.98448
+    },
+    {
+      "kappa": 8.0,
+      "p_correct": 0.9999050656409036,
+      "eps": 0.9998101312818073,
+      "info_bits": 0.9985944648488322,
+      "differential_entropy_nats": 0.41409737360165266,
+      "mc_eps": 0.9997499999999999
+    }
+  ],
+  "checks": [
+    {
+      "name": "sigma preserves cos",
+      "pass": true
+    },
+    {
+      "name": "sigma flips sin",
+      "pass": true
+    },
+    {
+      "name": "sigma fixes 0 and pi",
+      "pass": true
+    },
+    {
+      "name": "quotient has exactly 2 fixed points",
+      "pass": true
+    },
+    {
+      "name": "representative reproduces cos",
+      "pass": true
+    },
+    {
+      "name": "antipodal flips both",
+      "pass": true
+    },
+    {
+      "name": "antipodal is not the fold",
+      "pass": true
+    },
+    {
+      "name": "winding exact w=1",
+      "pass": true
+    },
+    {
+      "name": "2 pi closure w=1",
+      "pass": true
+    },
+    {
+      "name": "winding exact w=2",
+      "pass": true
+    },
+    {
+      "name": "2 pi closure w=2",
+      "pass": true
+    },
+    {
+      "name": "winding exact w=3",
+      "pass": true
+    },
+    {
+      "name": "2 pi closure w=3",
+      "pass": true
+    },
+    {
+      "name": "winding exact w=-1",
+      "pass": true
+    },
+    {
+      "name": "2 pi closure w=-1",
+      "pass": true
+    },
+    {
+      "name": "winding flips sign w=1",
+      "pass": true
+    },
+    {
+      "name": "cos content even w=1",
+      "pass": true
+    },
+    {
+      "name": "sin content odd w=1",
+      "pass": true
+    },
+    {
+      "name": "winding flips sign w=2",
+      "pass": true
+    },
+    {
+      "name": "cos content even w=2",
+      "pass": true
+    },
+    {
+      "name": "sin content odd w=2",
+      "pass": true
+    },
+    {
+      "name": "winding flips sign w=3",
+      "pass": true
+    },
+    {
+      "name": "cos content even w=3",
+      "pass": true
+    },
+    {
+      "name": "sin content odd w=3",
+      "pass": true
+    },
+    {
+      "name": "|w| blind at w=1",
+      "pass": true
+    },
+    {
+      "name": "|w| blind at w=2",
+      "pass": true
+    },
+    {
+      "name": "|w| blind at w=3",
+      "pass": true
+    },
+    {
+      "name": "|w| blind at w=4",
+      "pass": true
+    },
+    {
+      "name": "MC matches exact kappa=0.0",
+      "pass": true
+    },
+    {
+      "name": "MC matches exact kappa=0.5",
+      "pass": true
+    },
+    {
+      "name": "MC matches exact kappa=1.0",
+      "pass": true
+    },
+    {
+      "name": "MC matches exact kappa=2.0",
+      "pass": true
+    },
+    {
+      "name": "MC matches exact kappa=4.0",
+      "pass": true
+    },
+    {
+      "name": "MC matches exact kappa=8.0",
+      "pass": true
+    },
+    {
+      "name": "uniform phase is blind",
+      "pass": true
+    },
+    {
+      "name": "uniform phase is maximally entropic",
+      "pass": true
+    },
+    {
+      "name": "I monotone in kappa",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

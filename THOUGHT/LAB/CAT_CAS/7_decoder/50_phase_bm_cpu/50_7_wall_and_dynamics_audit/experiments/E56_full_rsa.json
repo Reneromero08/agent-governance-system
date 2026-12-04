@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "bits": 40,
+      "decrypt_ok": true,
+      "step_effect": 0.12275620474263045,
+      "bit0_mean": 29.253174603174603,
+      "bit1_mean": 29.340555555555554,
+      "d_ok": false,
+      "factor": false,
+      "null_factor": false
+    },
+    {
+      "bits": 48,
+      "decrypt_ok": true,
+      "step_effect": -0.022809778545212933,
+      "bit0_mean": 30.779583333333335,
+      "bit1_mean": 30.763958333333335,
+      "d_ok": false,
+      "factor": false,
+      "null_factor": false
+    },
+    {
+      "bits": 56,
+      "decrypt_ok": true,
+      "step_effect": -0.05352678949913235,
+      "bit0_mean": 28.6724,
+      "bit1_mean": 28.633214285714285,
+      "d_ok": false,
+      "factor": false,
+      "null_factor": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "40-bit: the decryption is correct",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the trace separates the bits (step effect > 1)",
+      "pass": false
+    },
+    {
+      "name": "40-bit: the recovered d is exact",
+      "pass": false
+    },
+    {
+      "name": "40-bit: the recovered d factors N",
+      "pass": false
+    },
+    {
+      "name": "40-bit: the constant-time null does not factor",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the decryption is correct",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the trace separates the bits (step effect > 1)",
+      "pass": false
+    },
+    {
+      "name": "48-bit: the recovered d is exact",
+      "pass": false
+    },
+    {
+      "name": "48-bit: the recovered d factors N",
+      "pass": false
+    },
+    {
+      "name": "48-bit: the constant-time null does not factor",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the decryption is correct",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the trace separates the bits (step effect > 1)",
+      "pass": false
+    },
+    {
+      "name": "56-bit: the recovered d is exact",
+      "pass": false
+    },
+    {
+      "name": "56-bit: the recovered d factors N",
+      "pass": false
+    },
+    {
+      "name": "56-bit: the constant-time null does not factor",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

@@ -1,0 +1,31 @@
+====================================================================================================
+E176  TAPE CAPACITY AND DIRECT PERIOD READOUT
+====================================================================================================
+prereg PREREG_E176_TAPE_CAPACITY.md; N bits 2048; tape cap 2^20 cells
+r=  64 cells=  4096 fit=True read=True restore=True period=64
+r= 256 cells= 16384 fit=True read=True restore=True period=256
+r=1024 cells= 65536 fit=True read=True restore=True period=1024
+random base: lambda_bits=2038 cells_bits=2044 fit=False gap_bits=2024.0
+null: cells=65536 restore=True period=None
+
+====================================================================================================
+  PASS  the E156 modulus is 2048 bits
+  PASS  r=64: orbit has 64 distinct values
+  PASS  r=64: the tape fits the two-cycle orbit
+  PASS  r=64: the tape read matches and restores
+  PASS  r=64: the direct period readout returns 64
+  PASS  r=256: orbit has 256 distinct values
+  PASS  r=256: the tape fits the two-cycle orbit
+  PASS  r=256: the tape read matches and restores
+  PASS  r=256: the direct period readout returns 256
+  PASS  r=1024: orbit has 1024 distinct values
+  PASS  r=1024: the tape fits the two-cycle orbit
+  PASS  r=1024: the tape read matches and restores
+  PASS  r=1024: the direct period readout returns 1024
+  PASS  the random-base orbit exceeds the tape
+  PASS  the capacity gap is at least 2000 bits
+  PASS  the random-phase null has no period
+  PASS  the null tape restores
+  PASS  no jackpot, no general RSA, no poly(log N) claim
+  PASS  18/18
+wrote E176_tape_capacity.json

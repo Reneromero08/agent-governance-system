@@ -1,0 +1,51 @@
+{
+  "rs": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "mi": 0.8510972555247686,
+  "map_accuracy": 0.625,
+  "log2_r": [
+    1.0,
+    1.584962500721156,
+    2.0,
+    2.584962500721156
+  ],
+  "mi_ci": [
+    0.5466441560768854,
+    1.5087094013562845
+  ],
+  "mi_boot_sd": 0.24985723886608147,
+  "null": "independent read, I = 0 by construction",
+  "effect_deficit": 1.8127085723562293,
+  "map_deficit": 0.375,
+  "checks": [
+    {
+      "name": "the commuting read carries less than log2(r) for every r",
+      "pass": true
+    },
+    {
+      "name": "the commuting read does not determine r in one shot",
+      "pass": true
+    },
+    {
+      "name": "the deficit is largest for the largest order",
+      "pass": true
+    },
+    {
+      "name": "the QPE reference is exact",
+      "pass": true
+    },
+    {
+      "name": "the bootstrap CI excludes the independent null",
+      "pass": true
+    },
+    {
+      "name": "the commuting read cannot determine r in one shot",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

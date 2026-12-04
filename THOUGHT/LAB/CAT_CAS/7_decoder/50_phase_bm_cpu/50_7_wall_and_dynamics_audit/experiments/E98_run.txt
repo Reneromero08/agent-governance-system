@@ -1,0 +1,55 @@
+====================================================================================================
+E98  THE JACOBI-SYMBOL LATTICE / CHARACTER AMBIGUITY
+====================================================================================================
+prereg PREREG_E98_JACOBI_LATTICE.md; cases [15, 21, 33, 35, 65, 77, 91]
+N=15 p=3 q=5 bases=31
+         (1,chi_N)  product=True  norm2=62
+         (chi_N,1)  product=True  norm2=62
+     (chi_p,chi_q)  product=True  norm2=62
+     (chi_q,chi_p)  product=True  norm2=62
+  LLL norms: [62, 62, 62, 62]
+N=21 p=3 q=7 bases=33
+         (1,chi_N)  product=True  norm2=66
+         (chi_N,1)  product=True  norm2=66
+     (chi_p,chi_q)  product=True  norm2=66
+     (chi_q,chi_p)  product=True  norm2=66
+  LLL norms: [66, 66, 66, 66]
+N=33 p=3 q=11 bases=35
+         (1,chi_N)  product=True  norm2=70
+         (chi_N,1)  product=True  norm2=70
+     (chi_p,chi_q)  product=True  norm2=70
+     (chi_q,chi_p)  product=True  norm2=70
+  LLL norms: [70, 70, 70, 70]
+N=35 p=5 q=7 bases=40
+         (1,chi_N)  product=True  norm2=80
+         (chi_N,1)  product=True  norm2=80
+     (chi_p,chi_q)  product=True  norm2=80
+     (chi_q,chi_p)  product=True  norm2=80
+  LLL norms: [80, 80, 80, 80]
+N=65 p=5 q=13 bases=43
+         (1,chi_N)  product=True  norm2=86
+         (chi_N,1)  product=True  norm2=86
+     (chi_p,chi_q)  product=True  norm2=86
+     (chi_q,chi_p)  product=True  norm2=86
+  LLL norms: [86, 86, 86, 86]
+N=77 p=7 q=11 bases=45
+         (1,chi_N)  product=True  norm2=90
+         (chi_N,1)  product=True  norm2=90
+     (chi_p,chi_q)  product=True  norm2=90
+     (chi_q,chi_p)  product=True  norm2=90
+  LLL norms: [90, 90, 90, 90]
+N=91 p=7 q=13 bases=46
+         (1,chi_N)  product=True  norm2=92
+         (chi_N,1)  product=True  norm2=92
+     (chi_p,chi_q)  product=True  norm2=92
+     (chi_q,chi_p)  product=True  norm2=92
+  LLL norms: [92, 92, 92, 92]
+
+  PASS  C1 chi_p chi_q = chi_N on every base
+  PASS  C2 all four character pairs satisfy the product
+  PASS  C3 all four solutions have the same norm
+  PASS  C4 the four solutions are distinct
+  PASS  C5 the LLL basis preserves the rank of the four-solution space
+  PASS  C6 the four conductors are {1,N,p,q}; selecting p or q is factoring
+  PASS  6/6
+wrote E98_jacobi_lattice.json

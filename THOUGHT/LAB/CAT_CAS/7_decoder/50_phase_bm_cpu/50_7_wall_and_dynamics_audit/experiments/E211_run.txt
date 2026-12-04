@@ -1,0 +1,13 @@
+====================================================================================================
+E211  DEVICE-NATIVE MODULAR EXPONENTIATION FOR ORDER FINDING
+====================================================================================================
+prereg PREREG_E211_QEMU_ARITH_ORDER.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64; M=512
+construction writes only (N,a,M): no_pow=True
+N= 15 a=2 status=1 error=0 r=4 j=128 peak=381280682888947.7 factors=3x5 orbit=True null=0
+N= 21 a=2 status=1 error=0 r=6 j=85 peak=140.0 factors=7x3 orbit=True null=18
+N= 35 a=2 status=1 error=0 r=12 j=213 peak=72.2 factors=7x5 orbit=True null=0
+N= 77 a=2 status=1 error=0 r=30 j=17 peak=34.1 factors=7x11 orbit=True null=0
+
+====================================================================================================
+  PASS  20/20
+wrote E211_qemu_arith_order.json

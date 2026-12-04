@@ -1,0 +1,112 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E81_LARGEST_CLASSICAL.md",
+  "rows": [
+    {
+      "bits": 19,
+      "n": 109783,
+      "a": 2,
+      "r": 13640,
+      "map": 13640,
+      "factor": [
+        311,
+        353
+      ],
+      "state": 1048576,
+      "tape_fit": true,
+      "work": 608,
+      "gamma": 22.43421052631579
+    },
+    {
+      "bits": 20,
+      "n": 634063,
+      "a": 2,
+      "r": 63244,
+      "map": 63244,
+      "factor": [
+        653,
+        971
+      ],
+      "state": 2097152,
+      "tape_fit": false,
+      "work": 640,
+      "gamma": 98.81875
+    },
+    {
+      "bits": 21,
+      "n": 830519,
+      "a": 2,
+      "r": 414348,
+      "map": 414348,
+      "factor": [
+        877,
+        947
+      ],
+      "state": 4194304,
+      "tape_fit": false,
+      "work": 672,
+      "gamma": 616.5892857142857
+    }
+  ],
+  "cutoff": 19,
+  "tape_cells": 1048576,
+  "state_2048_log2": 2048,
+  "checks": [
+    {
+      "name": "19-bit: the order is recovered",
+      "pass": true
+    },
+    {
+      "name": "19-bit: pow(a,r,N)==1",
+      "pass": true
+    },
+    {
+      "name": "19-bit: the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "19-bit: the state/tape fit is True",
+      "pass": true
+    },
+    {
+      "name": "20-bit: the order is recovered",
+      "pass": true
+    },
+    {
+      "name": "20-bit: pow(a,r,N)==1",
+      "pass": true
+    },
+    {
+      "name": "20-bit: the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "20-bit: the state/tape fit is False",
+      "pass": true
+    },
+    {
+      "name": "21-bit: the order is recovered",
+      "pass": true
+    },
+    {
+      "name": "21-bit: pow(a,r,N)==1",
+      "pass": true
+    },
+    {
+      "name": "21-bit: the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "21-bit: the state/tape fit is False",
+      "pass": true
+    },
+    {
+      "name": "the tape cutoff is w=19",
+      "pass": true
+    },
+    {
+      "name": "the 2048-bit state exceeds the tape",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

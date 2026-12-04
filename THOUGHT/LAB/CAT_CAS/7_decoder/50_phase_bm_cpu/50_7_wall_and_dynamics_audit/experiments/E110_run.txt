@@ -1,0 +1,15 @@
+====================================================================================================
+E110  THE SINE BIT READOUT ON THE EIGENSTATE AND THE |1> SOURCE
+====================================================================================================
+prereg PREREG_E110_SINE_BITS.md; seed 11000
+N= 82519 w=17 r= 40940 c= 32845 t=36 eigen_phase_err=3.27e-01 eigen_map=None full_map=None tape=True state=2r=81880 compression=6.40e+00
+N=195673 w=18 r= 97394 c= 11219 t=38 eigen_phase_err=2.03e-01 eigen_map=None full_map=None tape=True state=2r=194788 compression=5.38e+00
+N=325183 w=19 r=  9000 c=  1467 t=40 eigen_phase_err=3.56e-01 eigen_map=None full_map=None tape=True state=2r=18000 compression=1.17e+02
+
+  FAIL  C1 the sine bits match the eigenstate phase
+  FAIL  C2 the sine readout recovers the order on the eigenstate
+  PASS  C3 the |1> source still fails (the r-circularity is not broken)
+  PASS  C4 the tape restores
+  PASS  C5 the eigenstate 2r fits and compresses 2^(w+1)
+  FAIL  3/5
+wrote E110_sine_bits.json

@@ -1,0 +1,235 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E100_FACTOR_LOOP.md",
+  "seed": 10000,
+  "rows": [
+    {
+      "m": 4,
+      "N": 143,
+      "p": 13,
+      "q": 11,
+      "vars": 144,
+      "clauses": 444,
+      "pycosat_ok": true,
+      "successes": 0,
+      "restores": 2,
+      "best_flips": null,
+      "time_s": 3.545227289199829
+    },
+    {
+      "m": 4,
+      "N": 143,
+      "p": 11,
+      "q": 13,
+      "vars": 144,
+      "clauses": 444,
+      "pycosat_ok": true,
+      "successes": 0,
+      "restores": 2,
+      "best_flips": null,
+      "time_s": 3.534482479095459
+    },
+    {
+      "m": 4,
+      "N": 143,
+      "p": 13,
+      "q": 11,
+      "vars": 144,
+      "clauses": 444,
+      "pycosat_ok": true,
+      "successes": 0,
+      "restores": 2,
+      "best_flips": null,
+      "time_s": 3.541942834854126
+    },
+    {
+      "m": 5,
+      "N": 667,
+      "p": 29,
+      "q": 23,
+      "vars": 225,
+      "clauses": 702,
+      "pycosat_ok": true,
+      "successes": 0,
+      "restores": 2,
+      "best_flips": null,
+      "time_s": 5.6936891078948975
+    },
+    {
+      "m": 5,
+      "N": 667,
+      "p": 23,
+      "q": 29,
+      "vars": 225,
+      "clauses": 702,
+      "pycosat_ok": true,
+      "successes": 0,
+      "restores": 2,
+      "best_flips": null,
+      "time_s": 5.752634048461914
+    },
+    {
+      "m": 5,
+      "N": 527,
+      "p": 17,
+      "q": 31,
+      "vars": 225,
+      "clauses": 702,
+      "pycosat_ok": true,
+      "successes": 0,
+      "restores": 2,
+      "best_flips": null,
+      "time_s": 5.704089403152466
+    },
+    {
+      "m": 6,
+      "N": 2279,
+      "p": 43,
+      "q": 53,
+      "vars": 324,
+      "clauses": 1019,
+      "pycosat_ok": true,
+      "successes": 0,
+      "restores": 2,
+      "best_flips": null,
+      "time_s": 8.348536014556885
+    },
+    {
+      "m": 6,
+      "N": 2773,
+      "p": 59,
+      "q": 47,
+      "vars": 324,
+      "clauses": 1019,
+      "pycosat_ok": true,
+      "successes": 0,
+      "restores": 2,
+      "best_flips": null,
+      "time_s": 8.389229536056519
+    },
+    {
+      "m": 6,
+      "N": 2183,
+      "p": 59,
+      "q": 37,
+      "vars": 324,
+      "clauses": 1019,
+      "pycosat_ok": true,
+      "successes": 0,
+      "restores": 2,
+      "best_flips": null,
+      "time_s": 8.38707947731018
+    },
+    {
+      "m": 7,
+      "N": 8927,
+      "p": 79,
+      "q": 113,
+      "vars": 441,
+      "clauses": 1395,
+      "pycosat_ok": true,
+      "successes": 0,
+      "restores": 2,
+      "best_flips": null,
+      "time_s": 11.484222650527954
+    },
+    {
+      "m": 7,
+      "N": 8137,
+      "p": 79,
+      "q": 103,
+      "vars": 441,
+      "clauses": 1395,
+      "pycosat_ok": true,
+      "successes": 0,
+      "restores": 2,
+      "best_flips": null,
+      "time_s": 11.534368991851807
+    },
+    {
+      "m": 7,
+      "N": 9797,
+      "p": 97,
+      "q": 101,
+      "vars": 441,
+      "clauses": 1395,
+      "pycosat_ok": true,
+      "successes": 0,
+      "restores": 2,
+      "best_flips": null,
+      "time_s": 11.608519077301025
+    },
+    {
+      "m": 8,
+      "N": 34571,
+      "p": 191,
+      "q": 181,
+      "vars": 576,
+      "clauses": 1830,
+      "pycosat_ok": true,
+      "successes": 0,
+      "restores": 2,
+      "best_flips": null,
+      "time_s": 15.185899496078491
+    },
+    {
+      "m": 8,
+      "N": 39913,
+      "p": 167,
+      "q": 239,
+      "vars": 576,
+      "clauses": 1830,
+      "pycosat_ok": true,
+      "successes": 0,
+      "restores": 2,
+      "best_flips": null,
+      "time_s": 15.177049398422241
+    },
+    {
+      "m": 8,
+      "N": 45173,
+      "p": 199,
+      "q": 227,
+      "vars": 576,
+      "clauses": 1830,
+      "pycosat_ok": true,
+      "successes": 0,
+      "restores": 2,
+      "best_flips": null,
+      "time_s": 15.18722677230835
+    }
+  ],
+  "success_rates": {
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0
+  },
+  "checks": [
+    {
+      "name": "C1 pycosat validates the multiplier CNF for every instance",
+      "pass": true
+    },
+    {
+      "name": "C2 every tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "C3 the success rate is non-increasing in m",
+      "pass": true
+    },
+    {
+      "name": "C4 m=4 is solvable and m=8 is at or beyond the wall",
+      "pass": false
+    },
+    {
+      "name": "C5 the flips to success grow with m (where present)",
+      "pass": true
+    },
+    {
+      "name": "C6 the search is a search: successes < restarts at some m",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

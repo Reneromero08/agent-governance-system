@@ -1,0 +1,67 @@
+002c:fixme:winediag:loader_init wine-staging 11.22 is a testing version containing experimental patches.
+002c:fixme:winediag:loader_init Please mention your exact version when filing bug reports on winehq.org.
+libEGL warning: pci id for fd 36: 10de:2504, driver (null)
+
+pci id for fd 37: 10de:2504, driver (null)
+pci id for fd 38: 10de:2504, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 36: 10de:2504, driver (null)
+
+pci id for fd 37: 10de:2504, driver (null)
+pci id for fd 38: 10de:2504, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 36: 10de:2504, driver (null)
+
+00d8:fixme:wineusb:add_usb_device Interface 1 has 3 alternate settings; using the first one.
+00d8:fixme:wineusb:add_usb_device Interface 2 has 2 alternate settings; using the first one.
+00b8:fixme:wineusb:query_id Unhandled ID query type 0x5.
+00b8:fixme:wineusb:query_id Unhandled ID query type 0x5.
+00b8:fixme:wineusb:query_id Unhandled ID query type 0x5.
+00b8:fixme:wineusb:query_id Unhandled ID query type 0x5.
+00b8:fixme:wineusb:query_id Unhandled ID query type 0x5.
+0024:fixme:winediag:loader_init wine-staging 11.22 is a testing version containing experimental patches.
+0024:fixme:winediag:loader_init Please mention your exact version when filing bug reports on winehq.org.
+public_chiral_native     n=8 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.596/0.677 best_f=8 pins=true/true elapsed=10.3s
+public_shuffle_null      n=8 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.589/0.674 best_f=13 pins=true/true elapsed=10.3s
+hidden_chiral_control    n=8 verdict=PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE auc=0.911/0.679 best_f=2 pins=true/true elapsed=10.3s
+public_chiral_native     n=10 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.613/0.701 best_f=0 pins=true/true elapsed=10.3s
+public_shuffle_null      n=10 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.587/0.690 best_f=4 pins=true/true elapsed=10.3s
+hidden_chiral_control    n=10 verdict=PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE auc=0.928/0.691 best_f=2 pins=true/true elapsed=10.3s
+candidate_search_public          n=8 verdict=ONE_BIT_SEARCH_NO_CROSSING auc=0.536/0.567 delta=0.0146 fold=1.000 pins=true/true elapsed=20.8s
+0368:fixme:seh:WerRegisterCustomMetadata (L"EdgeUpdateDllVersion", L"1.3.241.13") stub
+0368:fixme:wkscli:NetGetJoinInformation Semi-stub (null) 0079FC9C 0079FCA0
+0368:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 78CC2E59, 42) stub
+0368:fixme:netapi32:NetGetAadJoinInformation (L"72f988bf-86f1-41af-91ab-2d7cd011db47", 0079FBF0): stub
+0368:fixme:process:SetProcessShutdownParameters (00000280, 00000001): partial stub.
+0368:fixme:heap:RtlSetHeapInformation HEAP_INFORMATION_CLASS 1 not implemented!
+0368:fixme:userenv:GetProfileType 0079FDF8
+0380:fixme:advapi:RegisterEventSourceW ((null),L"edgeupdate"): stub
+0380:fixme:advapi:ReportEventW (CAFE4242,0x0004,0x0000,0x00000000,00000000,0x0001,0x00000000,0131FCC8,00000000): stub
+0380:fixme:advapi:DeregisterEventSource (CAFE4242) stub
+0368:fixme:kernelbase:AppPolicyGetProcessTerminationMethod FFFFFFFA, 0079FEBC
+0388:fixme:seh:WerRegisterCustomMetadata (L"EdgeUpdateDllVersion", L"1.3.241.13") stub
+0388:fixme:wkscli:NetGetJoinInformation Semi-stub (null) 00EAFC9C 00EAFCA0
+0388:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 78CC2E59, 42) stub
+0388:fixme:netapi32:NetGetAadJoinInformation (L"72f988bf-86f1-41af-91ab-2d7cd011db47", 00EAFBF0): stub
+0388:fixme:process:SetProcessShutdownParameters (00000280, 00000001): partial stub.
+0388:fixme:heap:RtlSetHeapInformation HEAP_INFORMATION_CLASS 1 not implemented!
+0388:fixme:userenv:GetProfileType 00EAFDF8
+0388:fixme:process:WTSGetActiveConsoleSessionId stub
+0388:fixme:wtsapi:WTSQuerySessionInformationW returning partial WTSINFO
+candidate_search_hidden_control  n=8 verdict=ONE_BIT_SEARCH_GATE_LIVE auc=0.964/0.587 delta=0.3029 fold=1.000 pins=true/true elapsed=20.8s
+candidate_search_public          n=10 verdict=ONE_BIT_SEARCH_NO_CROSSING auc=0.492/0.583 delta=-0.0024 fold=1.000 pins=true/true elapsed=21.6s
+candidate_search_hidden_control  n=10 verdict=ONE_BIT_SEARCH_GATE_LIVE auc=0.931/0.584 delta=0.2462 fold=1.000 pins=true/true elapsed=21.6s
+fractional_microstep_direction_public        n=8 verdict=MICROSTEP_DIRECTION_NOT_RESOLVED auc=0.563/0.560 delta=-0.0204 fold=1.000 pins=true/true elapsed=24.0s
+fractional_microstep_direction_public        n=10 verdict=MICROSTEP_DIRECTION_NOT_RESOLVED auc=0.575/0.586 delta=-0.0209 fold=1.000 pins=true/true elapsed=25.6s
+fractional_microstep_search_public           n=8 verdict=MICROSTEP_SEARCH_NO_CROSSING auc=0.503/0.573 delta=0.0019 fold=1.000 pins=true/true elapsed=24.0s
+fractional_microstep_search_hidden_control   n=8 verdict=MICROSTEP_SEARCH_GATE_LIVE auc=0.948/0.582 delta=0.2433 fold=1.000 pins=true/true elapsed=23.7s
+fractional_microstep_search_public           n=10 verdict=MICROSTEP_SEARCH_NO_CROSSING auc=0.501/0.573 delta=0.0014 fold=1.000 pins=true/true elapsed=25.6s
+fractional_microstep_search_hidden_control   n=10 verdict=MICROSTEP_SEARCH_GATE_LIVE auc=0.938/0.571 delta=0.2439 fold=1.000 pins=true/true elapsed=25.6s
+wrote results_even_wine/chiral_pdn_native_result.json
+wrote results_even_wine/chiral_pdn_native_features.csv
+wrote results_even_wine/chiral_pdn_candidate_search_result.json
+wrote results_even_wine/chiral_pdn_candidate_search.csv
+wrote results_even_wine/chiral_pdn_microstep_result.json
+wrote results_even_wine/chiral_pdn_microstep.csv
+0554:fixme:winediag:loader_init wine-staging 11.22 is a testing version containing experimental patches.
+0554:fixme:winediag:loader_init Please mention your exact version when filing bug reports on winehq.org.

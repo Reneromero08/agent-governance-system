@@ -1,0 +1,15 @@
+====================================================================================================
+E205  POLY(log N) RETURN-STACK-BUFFER COMPRESSION
+====================================================================================================
+prereg PREREG_E205_RSB_LOG.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+rsb8        L= 8 mean=28021.3 std=21884.2 bin64=115297.02 bin/med=0.55 phase=+2.559
+rsb8_null   L= 8 mean=10720.5 std=6402.8 bin64=76955.85 bin/med=1.84 phase=+3.003
+rsb16       L=16 mean=9358.5 std=4733.2 bin32=133498.34 bin/med=6.22 phase=-1.111
+rsb16_null  L=16 mean=10801.0 std=8118.6 bin32=128384.64 bin/med=1.14 phase=+2.348
+rsb32       L=32 mean=9641.2 std=5947.6 bin16=69087.72 bin/med=0.55 phase=+2.122
+rsb32_null  L=32 mean=10859.5 std=5066.3 bin16=143119.77 bin/med=1.46 phase=+2.059
+QEMU controls: oracle=1.000 random=0.484
+
+====================================================================================================
+  PASS  8/8
+wrote E205_rsb_log.json

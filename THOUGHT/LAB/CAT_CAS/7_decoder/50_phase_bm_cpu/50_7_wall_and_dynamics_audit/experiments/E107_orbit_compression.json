@@ -1,0 +1,118 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E107_ORBIT_COMPRESSION.md",
+  "seed": 10700,
+  "rows": [
+    {
+      "w": 20,
+      "N": 1048575,
+      "a": 2,
+      "r": 20,
+      "orbit_closed": true,
+      "t": 12,
+      "map": null,
+      "factor": [],
+      "state_amps": 40,
+      "state_bytes": 640,
+      "full_amps": 2097152,
+      "fit_tape": true,
+      "compression": 52428.8,
+      "restored": true,
+      "reads_ok": true
+    },
+    {
+      "w": 24,
+      "N": 16777215,
+      "a": 2,
+      "r": 24,
+      "orbit_closed": true,
+      "t": 12,
+      "map": null,
+      "factor": [],
+      "state_amps": 48,
+      "state_bytes": 768,
+      "full_amps": 33554432,
+      "fit_tape": true,
+      "compression": 699050.6666666666,
+      "restored": true,
+      "reads_ok": true
+    },
+    {
+      "w": 28,
+      "N": 268435455,
+      "a": 2,
+      "r": 28,
+      "orbit_closed": true,
+      "t": 12,
+      "map": null,
+      "factor": [],
+      "state_amps": 56,
+      "state_bytes": 896,
+      "full_amps": 536870912,
+      "fit_tape": true,
+      "compression": 9586980.57142857,
+      "restored": true,
+      "reads_ok": true
+    },
+    {
+      "w": 32,
+      "N": 4294967295,
+      "a": 2,
+      "r": 32,
+      "orbit_closed": true,
+      "t": 14,
+      "map": 4096,
+      "factor": [],
+      "state_amps": 64,
+      "state_bytes": 1024,
+      "full_amps": 8589934592,
+      "fit_tape": true,
+      "compression": 134217728.0,
+      "restored": true,
+      "reads_ok": true
+    },
+    {
+      "w": 40,
+      "N": 1099511627775,
+      "a": 2,
+      "r": 40,
+      "orbit_closed": true,
+      "t": 14,
+      "map": null,
+      "factor": [],
+      "state_amps": 80,
+      "state_bytes": 1280,
+      "full_amps": 2199023255552,
+      "fit_tape": true,
+      "compression": 27487790694.4,
+      "restored": true,
+      "reads_ok": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the orbit closes at the true order",
+      "pass": true
+    },
+    {
+      "name": "C2 the orbit-basis Kitaev recovers the order for w=20..40",
+      "pass": false
+    },
+    {
+      "name": "C3 pow(a,r,N)=1 and the factor follows",
+      "pass": false
+    },
+    {
+      "name": "C4 the compressed state 2r fits the tape at every w",
+      "pass": true
+    },
+    {
+      "name": "C5 the compression ratio grows past the full cutoff",
+      "pass": true
+    },
+    {
+      "name": "C6 the tape bits read and the tape restores",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

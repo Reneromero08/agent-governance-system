@@ -1,0 +1,187 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E212_QPE_SCALING.md",
+  "cap_gib": 8.0,
+  "rows": [
+    {
+      "N": 15,
+      "nbits": 4,
+      "t": 8,
+      "w": 4,
+      "qubits": 12,
+      "compiled_qubits": 10,
+      "r": 4,
+      "dense_success": 1.0000000000000007,
+      "sparse_success": 1.0,
+      "maxdiff": 3.3306690738754696e-16,
+      "qft_gates": 36,
+      "modmul_gates": 128,
+      "gates": 164,
+      "dense_gib": 6.103515625e-05,
+      "dense_wall_s": 0.0017952919006347656,
+      "dense_log": "N=15 a=2 t=8 w=4 Q=256 W=16 cells=4096 bytes=0.000 GiB\nperm 0.001s  fft 0.000s  prob 0.000s  total 0.001s  threads 24"
+    },
+    {
+      "N": 21,
+      "nbits": 5,
+      "t": 10,
+      "w": 5,
+      "qubits": 15,
+      "compiled_qubits": 12,
+      "r": 6,
+      "dense_success": 0.9999999999999925,
+      "sparse_success": 1.0000000000000004,
+      "maxdiff": 1.429412144204889e-15,
+      "qft_gates": 55,
+      "modmul_gates": 250,
+      "gates": 305,
+      "dense_gib": 0.00048828125,
+      "dense_wall_s": 0.003145933151245117,
+      "dense_log": "N=21 a=2 t=10 w=5 Q=1024 W=32 cells=32768 bytes=0.000 GiB\nperm 0.001s  fft 0.001s  prob 0.000s  total 0.002s  threads 24"
+    },
+    {
+      "N": 35,
+      "nbits": 6,
+      "t": 12,
+      "w": 6,
+      "qubits": 18,
+      "compiled_qubits": 14,
+      "r": 12,
+      "dense_success": 0.9999999999999689,
+      "sparse_success": 0.9999999999999978,
+      "maxdiff": 3.1155633628543455e-15,
+      "qft_gates": 78,
+      "modmul_gates": 432,
+      "gates": 510,
+      "dense_gib": 0.00390625,
+      "dense_wall_s": 0.00723719596862793,
+      "dense_log": "N=35 a=2 t=12 w=6 Q=4096 W=64 cells=262144 bytes=0.004 GiB\nperm 0.005s  fft 0.000s  prob 0.000s  total 0.006s  threads 24"
+    },
+    {
+      "N": 77,
+      "nbits": 7,
+      "t": 14,
+      "w": 7,
+      "qubits": 21,
+      "compiled_qubits": 16,
+      "r": 30,
+      "dense_success": 1.0000000000001419,
+      "sparse_success": 1.0000000000000047,
+      "maxdiff": 8.708311849403572e-15,
+      "qft_gates": 105,
+      "modmul_gates": 686,
+      "gates": 791,
+      "dense_gib": 0.03125,
+      "dense_wall_s": 0.08928322792053223,
+      "dense_log": "N=77 a=2 t=14 w=7 Q=16384 W=128 cells=2097152 bytes=0.031 GiB\nperm 0.081s  fft 0.003s  prob 0.001s  total 0.085s  threads 24"
+    },
+    {
+      "N": 143,
+      "nbits": 8,
+      "t": 16,
+      "w": 8,
+      "qubits": 24,
+      "compiled_qubits": 18,
+      "r": 60,
+      "dense_success": 1.000000000000781,
+      "sparse_success": 1.0000000000000027,
+      "maxdiff": 2.052004399732965e-14,
+      "qft_gates": 136,
+      "modmul_gates": 1024,
+      "gates": 1160,
+      "dense_gib": 0.25,
+      "dense_wall_s": 0.5486018657684326,
+      "dense_log": "N=143 a=2 t=16 w=8 Q=65536 W=256 cells=16777216 bytes=0.250 GiB\nperm 0.438s  fft 0.062s  prob 0.026s  total 0.526s  threads 24"
+    },
+    {
+      "N": 323,
+      "nbits": 9,
+      "t": 18,
+      "w": 9,
+      "qubits": 27,
+      "compiled_qubits": 20,
+      "r": 72,
+      "dense_success": 0.9999999999986734,
+      "sparse_success": 0.9999999999999223,
+      "maxdiff": 4.9514212174806005e-14,
+      "qft_gates": 171,
+      "modmul_gates": 1458,
+      "gates": 1629,
+      "dense_gib": 2.0,
+      "dense_wall_s": 5.370229959487915,
+      "dense_log": "N=323 a=2 t=18 w=9 Q=262144 W=512 cells=134217728 bytes=2.000 GiB\nperm 3.446s  fft 1.639s  prob 0.133s  total 5.217s  threads 24"
+    }
+  ],
+  "gate_slope": 2.8320789943527678,
+  "wall_gib": {
+    "N323": 2.0,
+    "N1023": 16.0,
+    "N2047": 128.0
+  },
+  "checks": [
+    {
+      "name": "N=15: the dense QPE recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=15: the dense state matches the exact sparse marginal",
+      "pass": true
+    },
+    {
+      "name": "N=21: the dense QPE recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=21: the dense state matches the exact sparse marginal",
+      "pass": true
+    },
+    {
+      "name": "N=35: the dense QPE recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=35: the dense state matches the exact sparse marginal",
+      "pass": true
+    },
+    {
+      "name": "N=77: the dense QPE recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=77: the dense state matches the exact sparse marginal",
+      "pass": true
+    },
+    {
+      "name": "N=143: the dense QPE recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=143: the dense state matches the exact sparse marginal",
+      "pass": true
+    },
+    {
+      "name": "N=323: the dense QPE recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=323: the dense state matches the exact sparse marginal",
+      "pass": true
+    },
+    {
+      "name": "the gate count scales as n^3 (slope 2.5..3.5)",
+      "pass": true
+    },
+    {
+      "name": "the simulated state is 3n qubits; the compiled circuit is 2n+2",
+      "pass": true
+    },
+    {
+      "name": "the dense state fits at N=323 but not at N=1023 under the 8 GiB cap",
+      "pass": true
+    },
+    {
+      "name": "the QPE route is poly(log N) in gates and qubits; the classical dense state is 2^(3n); no general RSA break",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

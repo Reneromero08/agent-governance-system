@@ -1,0 +1,57 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E148_REENCODING_CLOSURE.md",
+  "even_public": [
+    0.46485260770975056,
+    0.4280045351473923,
+    0.4342403628117914,
+    0.5153061224489796
+  ],
+  "hidden": [
+    0.5493197278911565,
+    0.6575963718820862,
+    0.7919501133786848,
+    0.6496598639455783
+  ],
+  "half_public": 0.5124716553287982,
+  "phase": {
+    "n": 42,
+    "mean_dphi": -0.0030980936415390603,
+    "mean_abs_dphi": 0.04740119920417009,
+    "concentration": 0.9978265994746299,
+    "labels_unique": [
+      1
+    ]
+  },
+  "slot2_claim_cap": "cross-core .holo traversal readout (MODE + relational phase) above matched nulls on real silicon. NOT a wall crossing, NOT d-recovery (sender owns the drive phase), NOT a lattice/crypto/quadrature claim.",
+  "slot2_verdict": "PHASE4B_CROSS_CORE_PDN_LOCKIN_WITNESS",
+  "checks": [
+    {
+      "name": "C1 every even public AUC is at chance (<= 0.65)",
+      "pass": true
+    },
+    {
+      "name": "C2 the half-frequency AUC is at chance and does not beat the even public by > 0.05",
+      "pass": true
+    },
+    {
+      "name": "C3 the lock-in phase difference is flat (mean |dphi| < 0.1 rad)",
+      "pass": true
+    },
+    {
+      "name": "C4 the hidden controls are live (max >= 0.75)",
+      "pass": true
+    },
+    {
+      "name": "C5 the slot2 claim cap says not d-recovery and the sender owns the drive phase",
+      "pass": true
+    },
+    {
+      "name": "C6 no physical run produced an order candidate; the exact order route is the O(N) QPE",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "verdict": "PUBLIC_REENCODING_FAMILY_CLOSED__QUADRATURE_ONLY",
+  "note": "the harness forces d0 < N/2, so the orientation label is constant and the public AUC is the true-vs-false candidate AUC. The scalar public-tape readouts are all at chance (even, half, phase flat) while the hidden controls are live. The slot2 matrix is a sender-owned phase channel, not a hidden-d readout. The public even data is information-absent (E119); the exact order route is the O(N) QPE (E116).",
+  "next_route": "a 50.14 re-encoding with a native quadrature/phase substrate, or the quantum QPE; no poly(log N) claim from the scalar PDN."
+}

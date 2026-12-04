@@ -1,0 +1,16 @@
+====================================================================================================
+E191  50.14 FIXED-POINT CONSTRUCTION AND THE SIGNED-RAMP NO-GO
+====================================================================================================
+prereg PREREG_E191_QEMU_50_14_NO_GO.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+N=  64 fwd fixed=13 (phase 0x34000000) bwd fixed=12 (orig 51) W=+13/-13
+      fwd_acc=0.50 bwd_acc=0.50 rand_acc=0.50 secret=+13/-13 oracle_acc=1.00
+N= 128 fwd fixed=29 (phase 0x3a000000) bwd fixed=28 (orig 99) W=+29/-29
+      fwd_acc=0.50 bwd_acc=0.50 rand_acc=0.50 secret=+29/-29 oracle_acc=1.00
+N= 256 fwd fixed=57 (phase 0x39000000) bwd fixed=56 (orig 199) W=+57/-57
+      fwd_acc=0.50 bwd_acc=0.50 rand_acc=0.50 secret=+57/-57 oracle_acc=1.00
+N= 512 fwd fixed=113 (phase 0x38800000) bwd fixed=112 (orig 399) W=+113/-113
+      fwd_acc=0.50 bwd_acc=0.50 rand_acc=0.50 secret=+113/-113 oracle_acc=1.00
+
+====================================================================================================
+  PASS  55/55
+wrote E191_qemu_50_14_no_go.json

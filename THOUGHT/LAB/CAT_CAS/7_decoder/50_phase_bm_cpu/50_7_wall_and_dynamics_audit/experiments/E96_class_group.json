@@ -1,0 +1,84 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E96_CLASS_GROUP.md",
+  "seed": 9600,
+  "rows": [
+    {
+      "n": 32,
+      "N": 2703539651,
+      "p": 57173,
+      "q": 47287,
+      "small": 47287,
+      "factor": 47287,
+      "iterations": 47287,
+      "time_s": 0.0010807514190673828,
+      "disc_ok": true,
+      "involution": true
+    },
+    {
+      "n": 40,
+      "N": 558778960547,
+      "p": 1013921,
+      "q": 551107,
+      "small": 551107,
+      "factor": 551107,
+      "iterations": 551107,
+      "time_s": 0.013022661209106445,
+      "disc_ok": true,
+      "involution": true
+    },
+    {
+      "n": 48,
+      "N": 213828553477717,
+      "p": 12964823,
+      "q": 16492979,
+      "small": 12964823,
+      "factor": 12964823,
+      "iterations": 12964823,
+      "time_s": 0.3049302101135254,
+      "disc_ok": true,
+      "involution": true
+    },
+    {
+      "n": 56,
+      "N": 39020388123637733,
+      "p": 159307649,
+      "q": 244937317,
+      "small": 159307649,
+      "factor": 159307649,
+      "iterations": 159307649,
+      "time_s": 3.744536876678467,
+      "disc_ok": true,
+      "involution": true
+    }
+  ],
+  "slope": 0.496379739386179,
+  "log2_iters_2048": 1024.0,
+  "years_2048": 5.696545792019745e+291,
+  "checks": [
+    {
+      "name": "C1 the scan finds the smaller factor",
+      "pass": true
+    },
+    {
+      "name": "C2 [p,0,q] has discriminant -4N and is an involution",
+      "pass": true
+    },
+    {
+      "name": "C3 the iteration count is the smaller factor",
+      "pass": true
+    },
+    {
+      "name": "C4 the slope of log2(iterations) vs n is 0.5 +- 0.05",
+      "pass": true
+    },
+    {
+      "name": "C5 at n=2048 the scan is ~2^1024 iterations",
+      "pass": true
+    },
+    {
+      "name": "C6 no poly(log N): the iteration count is exponential",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

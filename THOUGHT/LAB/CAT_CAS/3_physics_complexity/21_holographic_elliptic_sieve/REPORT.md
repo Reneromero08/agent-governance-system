@@ -50,3 +50,10 @@ The Phase Cavity proves the factor is genuine by extracting the exact modular or
 For a 110-bit semiprime: Pollard's rho needs ~sqrt(p) ≈ 2^27.5 ≈ 190M steps on average. Our Brent-optimized version found it in 5.7M steps — 33x faster than the theoretical average. The batch gcd and Phase Cavity verification make the difference.
 
 The practical wall is ~120 bits in Python. In Rust/C with optimized big-integer arithmetic, this would scale to ~200+ bits. The recursive Phase Cavity — applying the same algorithm to `p-1` factorization — is the catalytic recursion the Subphase 20 roadmap envisioned.
+
+
+## E48 addendum (2026-12-01): the sieve core, measured
+
+The algebraic core (Dixon/QS) factors 40-64 bits: 64-bit in `9.64 s` against the
+scanner's `~773 s`. The GNFS exponent at 2048 bits is `2^117`. Subexponential, not
+`poly(log N)`. The `.holo` grating is a visualization; the algebra is the algorithm.

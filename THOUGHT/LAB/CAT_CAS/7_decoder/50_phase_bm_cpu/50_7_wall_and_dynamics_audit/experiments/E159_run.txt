@@ -1,0 +1,22 @@
+ARITH PHASE DRIVE n=8 tone=200Hz trials=42 sender=4 rcvr=2
+=== preflight ===
+  drive=0.070185 no_send=0.032387 ratio=2.2 live=YES
+=== mode=arith_small ===
+  trial 1/42 val=15 phase=0.0586 I=0.029863 Q=-0.044517 m=0.053606
+  trial 11/42 val=175 phase=0.6836 I=-0.048502 Q=0.010880 m=0.049707
+  trial 21/42 val=79 phase=0.3086 I=0.042751 Q=0.038994 m=0.057863
+  trial 31/42 val=239 phase=0.9336 I=0.011760 Q=-0.035599 m=0.037491
+  trial 41/42 val=143 phase=0.5586 I=-0.014092 Q=0.034133 m=0.036928
+=== mode=arith_large ===
+  trial 1/42 val=3 phase=0.0117 I=0.015829 Q=-0.059882 m=0.061939
+  trial 11/42 val=251 phase=0.9805 I=-0.016060 Q=-0.059973 m=0.062086
+  trial 21/42 val=179 phase=0.6992 I=-0.102060 Q=0.072382 m=0.125122
+  trial 31/42 val=43 phase=0.1680 I=0.058778 Q=-0.023246 m=0.063208
+  trial 41/42 val=99 phase=0.3867 I=0.024452 Q=0.045538 m=0.051687
+=== mode=phase_null ===
+  trial 1/42 val=57 phase=0.2227 I=0.120479 Q=-0.001440 m=0.120488
+  trial 11/42 val=245 phase=0.9570 I=-0.012532 Q=-0.060138 m=0.061430
+  trial 21/42 val=26 phase=0.1016 I=0.039666 Q=-0.036893 m=0.054171
+  trial 31/42 val=41 phase=0.1602 I=0.050571 Q=-0.021542 m=0.054968
+  trial 41/42 val=165 phase=0.6445 I=-0.048001 Q=0.027256 m=0.055199
+wrote /root/E159_arith_phase.csv

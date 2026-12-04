@@ -1,0 +1,6 @@
+# Python dependencies for the wall dynamics record.
+# Install into the lab venv:
+#   .../agent-governance-system/.venv-linux/bin/pip install -r requirements-lab.txt
+numpy==2.5.1
+sympy==1.14.0
+z3-solver==5.4.1.0

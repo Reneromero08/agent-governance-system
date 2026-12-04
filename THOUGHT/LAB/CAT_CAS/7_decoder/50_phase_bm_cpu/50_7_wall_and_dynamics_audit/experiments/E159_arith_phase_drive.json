@@ -1,0 +1,73 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E159_ARITH_PHASE_DRIVE.md",
+  "preflight_ratio": 2.2,
+  "stats": {
+    "arith_small": {
+      "mode": "arith_small",
+      "n": 42,
+      "R": 0.9920318386255914,
+      "cstd": 0.12649171374923504,
+      "mean_diff": -1.3726951193120913,
+      "mag": 0.05523963719047618
+    },
+    "arith_large": {
+      "mode": "arith_large",
+      "n": 42,
+      "R": 0.9903741674403383,
+      "cstd": 0.13908601905303955,
+      "mean_diff": -1.4327397256197782,
+      "mag": 0.05939850528571428
+    },
+    "phase_null": {
+      "mode": "phase_null",
+      "n": 42,
+      "R": 0.9920456390168343,
+      "cstd": 0.1263816891969366,
+      "mean_diff": -1.3948984141729388,
+      "mag": 0.057219100952380954
+    }
+  },
+  "checks": [
+    {
+      "name": "the preflight is live (drive/no_sender > 1.5)",
+      "pass": true
+    },
+    {
+      "name": "the small-order arithmetic phase tracks the drive (R > 0.8)",
+      "pass": true
+    },
+    {
+      "name": "the large-order arithmetic phase tracks the drive (R > 0.8)",
+      "pass": true
+    },
+    {
+      "name": "the phase-source null tracks the drive (R > 0.8)",
+      "pass": true
+    },
+    {
+      "name": "the three R values agree within 0.05",
+      "pass": true
+    },
+    {
+      "name": "the three circular std values agree within 0.05 rad",
+      "pass": true
+    },
+    {
+      "name": "the three mean offsets agree within 0.10 rad",
+      "pass": true
+    },
+    {
+      "name": "the large-order target is not distinguishable from the null",
+      "pass": true
+    },
+    {
+      "name": "the small-order control is not distinguishable from the large",
+      "pass": true
+    },
+    {
+      "name": "no arithmetic binding, no general RSA, no poly(log N) claim",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

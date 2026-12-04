@@ -1,0 +1,28 @@
+/tmp/opencode/timing_probe.c: In function ‘main’:
+/tmp/opencode/timing_probe.c:10:22: warning: format ‘%llu’ expects argument of type ‘long long unsigned int *’, but argument 2 has type ‘uint64_t *’ {aka ‘long unsigned int *’} [-Wformat=]
+   10 |     while (scanf("%llu", &v) == 1) {
+      |                   ~~~^   ~~
+      |                      |   |
+      |                      |   uint64_t * {aka long unsigned int *}
+      |                      long long unsigned int *
+      |                   %lu
+====================================================================================================
+E127  THE FULL-V INJECTIVE SIGNATURE AND THE PHYSICAL TIMING PROBE
+====================================================================================================
+prereg PREREG_E127_FULL_V_SIGNATURE.md
+N=47053 a=2 r=7770 w=16 L=353 unique=7770/7770 recovery=1.00 null=0.00
+N=67591 a=2 r=2096 w=17 L=183 unique=2096/2096 recovery=1.00 null=0.00
+N=136891 a=2 r=22692 w=18 L=603 unique=22692/22692 recovery=1.00 null=0.00
+N=272483 a=2 r=67860 w=19 L=1042 unique=67860/67860 recovery=1.00 null=0.00
+
+timing probe {'N': 10007, 'a': 2, 'r': 5003, 'k': 128, 'n': 8, 'mean_cycles': 2935017.701171875, 'between_var': 29094954108.715027, 'within_var': 9545159754.807756, 'F': 3.048136946483303, 'spread_cycles': 459683.375, 'se': 34541.93059675399, 'clusters_3se': 2, 'pair_fraction_3se': 0.8806594488188977}
+
+  PASS  C1 the full-v signature is injective on the orbit (unique=r)
+  PASS  C2 the full-v collision recovers r at L=4 sqrt(r) (>=0.80)
+  PASS  C3 the shuffled null is at chance (<=0.10)
+  PASS  C4 the exact pow verification holds for the recovered r
+  PASS  C5 the full-v signature is w bits (poly(log N)), not Omega(r) values
+  FAIL  C6 instruction timing has no significant per-value signal (F<3)
+  PASS  C7 instruction timing is not injective at the orbit scale (<=25% clusters)
+  FAIL  6/7
+wrote E127_full_v_signature.json

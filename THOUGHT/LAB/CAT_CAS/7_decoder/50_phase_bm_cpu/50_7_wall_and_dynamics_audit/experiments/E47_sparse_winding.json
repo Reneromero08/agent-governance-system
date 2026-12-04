@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "bits": 24,
+      "K": 49,
+      "lags": 23045,
+      "hits": 0,
+      "expected": 0.003595135446341878,
+      "K_needed": 1341.1131745884063
+    },
+    {
+      "bits": 32,
+      "K": 65,
+      "lags": 40711,
+      "hits": 0,
+      "expected": 1.63552333314435e-05,
+      "K_needed": 18068.135830882078
+    },
+    {
+      "bits": 40,
+      "K": 79,
+      "lags": 63369,
+      "hits": 0,
+      "expected": 2.953874606410637e-05,
+      "K_needed": 216754.03697217908
+    }
+  ],
+  "checks": [
+    {
+      "name": "24-bit: no lag hits r_N",
+      "pass": true
+    },
+    {
+      "name": "24-bit: K for one hit is sqrt(r_N), not log N",
+      "pass": true
+    },
+    {
+      "name": "32-bit: no lag hits r_N",
+      "pass": true
+    },
+    {
+      "name": "32-bit: K for one hit is sqrt(r_N), not log N",
+      "pass": true
+    },
+    {
+      "name": "40-bit: no lag hits r_N",
+      "pass": true
+    },
+    {
+      "name": "40-bit: K for one hit is sqrt(r_N), not log N",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

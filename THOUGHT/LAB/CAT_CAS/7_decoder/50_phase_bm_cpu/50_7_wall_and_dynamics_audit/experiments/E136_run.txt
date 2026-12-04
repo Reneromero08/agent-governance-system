@@ -1,0 +1,18 @@
+====================================================================================================
+E136  THE QS/NFS LEDGER AT 64-72 BITS AND THE 80-BIT CAP
+====================================================================================================
+prereg PREREG_E136_QS_LEDGER.md
+bits=64 attempt=1 N=7851123670306943563 p=2434296727 q=3225212269 QS=3225212269 3.47s ok=True
+bits=68 attempt=2 N=164338725324521681209 p=12745273483 q=12894091723 QS=12745273483 15.64s ok=True
+bits=72 attempt=1 N=1675545651777805177519 p=37654123501 q=44498331019 QS=37654123501 21.04s ok=True
+prime null N=3177387983374715821771: QS=None 21.96s
+QS slope 0.325; 80-bit cap extrapolation 128s
+
+  PASS  C1 the QS finds the exact factor at 64, 68, 72 bits (within 3 attempts)
+  PASS  C2 the 72-bit prime null gives no factor
+  PASS  C3 the exact factors hold
+  PASS  C4 the QS slope is below 1 (subexponential, not poly)
+  PASS  C5 the 80-bit run is capped with the measured slope
+  PASS  C6 the new candidate is pre-registered (E137 reduction period)
+  PASS  6/6
+wrote E136_qs_ledger.json

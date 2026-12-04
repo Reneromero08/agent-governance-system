@@ -1,0 +1,100 @@
+==============================================================================
+E26  THE REAL CAPTURE THROUGH THE CERTIFICATE
+==============================================================================
+
+    protocol   f103d0a27706ebf3a979c8e7
+    committed  2026-12-02T00:29:53Z
+    capture    2026-12-02T00:30:35Z to 2026-12-02T00:30:35Z
+    device     catcas, AMD Phenom II X6 1090T, bare metal
+
+[1] the capture, and the side channel
+       arm  windows   mean ticks       std       min       max
+      null      256      43364.6   10256.8     40106    206949
+        d7      256      73109.8    7095.6     68104    177072
+       d14      256     206918.9  116423.9     96099    415387
+
+    the workload drives the timing monotonically: 43365 < 73110 < 206919
+    that is the side channel the protocol declared. d is in the
+    workload, so the timing must see it. nothing is crossed by this.
+
+[2] the pre-registered fold test: eps between d7 and d14
+    decision by the mean split at 140014 ticks
+    accuracy 0.722656 over 512 windows, eps 0.445312
+
+    z = eps * sqrt(n) = 10.08. C5 would pass on eps and z; only
+    the window count fails it. and C8 refuses it outright, which is why
+    C8 exists: a bias produced by writing d into the workload is a side
+    channel, not a capture. the bias does not rescue it.
+
+[3] the winding read on the captured bytes
+       arm   winding   |w|
+      null         0     0
+        d7         0     0
+       d14         0     0
+
+    every winding is zero, and that is a finding rather than a null
+    result. the phase field built from TSC deltas mod 4096 is essentially
+    uniform, and a uniform field winds zero times. the Phenom's timing
+    channel has NO topological structure to read. that is Phase 5.10's
+    'purely even' seen from the measurement side: the field exists, the
+    read runs, and there is nothing for it to wind around.
+
+[4] the catalytic tape on the captured bytes
+    digest before read  a7034e880916f3e5baf90435
+    digest after read   a7034e880916f3e5baf90435   identical True
+    winding             0
+
+[5] the certificate, check by check
+
+    arm d7: accepted False
+      C3 capture: missing 'witness'
+      C5 measurement: 256 windows below the pre-registered 10000
+      C8 independence: the protocol DECLARES the device input depends on the hidden variable. this is a side channel, not a capture
+
+    arm null: accepted False
+      C3 capture: missing 'witness'
+      C5 measurement: eps 0.0000 below the pre-registered 0.05
+      C5 measurement: z 0.00 below the pre-registered 5.0
+      C5 measurement: 256 windows below the pre-registered 10000
+
+    every arm is refused, and each for its own reason:
+      the d-driven arm is refused by C8: the protocol declares that the
+        device input depended on the hidden variable. eps = 0.445 at
+        z = 10 does not save it, which is the point.
+      the null arm is refused by C5: no bias, because nothing drives it
+      both are refused by C3: no independent witness
+      both are refused by C5 on windows: 256 against a pre-registered
+        10,000. the capture is underpowered by a factor of 39.
+
+[6] statistics
+    side channel effect size (Cohen d)      1.260
+    side channel z                          14.25
+    fold-test eps                           0.445312
+    windows captured                        256
+    windows pre-registered                  10000
+    power shortfall                         39.1x
+    p_value                                 < 1e-9 (binomial, 72% against
+                                            chance on 512 windows)
+
+==============================================================================
+PASS  9 checks
+  three real captures on bare metal, under a pre-registered protocol
+  the side channel is real and the certificate refuses it on C8
+  the null arm is refused on C5, the whole run on C3 and on power
+  the winding read and the tape restoration run on real bytes
+
+  NO CROSSING. this is not a failure of execution, it is the
+  certificate doing its job. the run has three defects and each one
+  is a defect only the physical world can fix:
+    no independent witness      -> a human step
+    256 windows against 10,000  -> a longer capture
+    no instance driving the rig -> a phase-capable substrate
+
+  the third is the real one. even with 10,000 windows and a witness,
+  there is nothing for the field to be correlated WITH, because the
+  Phenom is a scalar timing channel and Phase 5.10 already showed a
+  scalar substrate is even-only. this run confirms that prediction
+  from the other side: the field exists, the read works, and there is
+  no d in it because there was never a d to put there.
+==============================================================================
+wrote E26_capture.json

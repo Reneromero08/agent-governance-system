@@ -1,0 +1,25 @@
+====================================================================================================
+E178  TAPE-NATIVE DIHEDRAL BUDGET TEST
+====================================================================================================
+prereg PREREG_E178_DIHEDRAL_BUDGET.md; trials=200
+N=  64 T= 128 B= 12 full=1.000 budget=0.305 2B/N=0.375 null=0.030
+N= 128 T= 256 B= 14 full=1.000 budget=0.225 2B/N=0.219 null=0.005
+N= 256 T= 512 B= 16 full=1.000 budget=0.125 2B/N=0.125 null=0.015
+tape full   est=112 py=112 read=True restore=True cells=768
+tape budget est=112 py=112 read=True restore=True cells=528
+tape null   est=109 py=109 read=True restore=True cells=768
+
+====================================================================================================
+  PASS  the N=64 full search is >= 0.9
+  PASS  the N=128 full search is >= 0.9
+  PASS  the N=256 full search is >= 0.9
+  PASS  the budget success is within 0.1 of 2B/N for every N
+  PASS  the budget success decreases with N
+  PASS  the random-coset null full search is at chance (<= 0.2)
+  PASS  the full-mode tape read matches and restores
+  PASS  the budget-mode tape read matches and restores
+  PASS  the null-mode tape read matches and restores
+  PASS  the tape argmax equals the Python argmax in all three modes
+  PASS  no jackpot, no general RSA, no poly(log N) claim
+  PASS  11/11
+wrote E178_dihedral_budget.json

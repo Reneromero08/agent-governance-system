@@ -1,0 +1,1641 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E187_QEMU_HIDDEN_FACTOR.md",
+  "qemu": "/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64",
+  "cases": {
+    "64": {
+      "d": 13,
+      "table_seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "public_table": {
+        "sign": [
+          {
+            "margin": -0.0625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.25,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.0625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "center": [
+          {
+            "margin": 0.375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.5,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "median": [
+          {
+            "margin": 0.125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.0625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.25,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "deriv": [
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "second": [
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ]
+      },
+      "public_step": {
+        "step_d": [
+          {
+            "margin": 1.1875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 1.1875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 1.1875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 1.1875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "step_nd": [
+          {
+            "margin": -1.1875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -1.1875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -1.1875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -1.1875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ]
+      },
+      "random": [
+        {
+          "margin": -0.3125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.3125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.1875,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.3125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.1875,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.0,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.1875,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.1875,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.3125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.0625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.0,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.1875,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        }
+      ],
+      "oracle": [
+        {
+          "label": 13,
+          "margin": 1.1875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 51,
+          "margin": -1.1875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 13,
+          "margin": 1.1875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 51,
+          "margin": -1.1875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 13,
+          "margin": 1.1875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 51,
+          "margin": -1.1875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 13,
+          "margin": 1.1875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 51,
+          "margin": -1.1875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        }
+      ],
+      "same_table": true,
+      "scan_hit": 13,
+      "faithful": true,
+      "sha_ok": true,
+      "public_table_acc": 0.5,
+      "public_step_acc": 0.5,
+      "random_acc": 0.5,
+      "oracle_acc": 1.0,
+      "public_table_mean_abs_margin": 0.121875,
+      "public_step_mean_abs_margin": 1.1875,
+      "random_mean_abs_margin": 0.171875,
+      "oracle_mean_abs_margin": 1.1875,
+      "scan_accuracy": 0.5
+    },
+    "128": {
+      "d": 29,
+      "table_seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "public_table": {
+        "sign": [
+          {
+            "margin": 0.03125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.1875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.15625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.03125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "center": [
+          {
+            "margin": 0.09375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.0625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.03125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.15625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "median": [
+          {
+            "margin": -0.09375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.1875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.09375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.09375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "deriv": [
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "second": [
+          {
+            "margin": -0.15625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.15625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ]
+      },
+      "public_step": {
+        "step_d": [
+          {
+            "margin": 1.09375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 1.09375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 1.09375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 1.09375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "step_nd": [
+          {
+            "margin": -1.09375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -1.09375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -1.09375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -1.09375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ]
+      },
+      "random": [
+        {
+          "margin": -0.0625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.03125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.15625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.0625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.25,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.03125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.03125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.03125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.0625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.0625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.0,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.03125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.0625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.0625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.09375,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        }
+      ],
+      "oracle": [
+        {
+          "label": 29,
+          "margin": 1.09375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 99,
+          "margin": -1.09375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 29,
+          "margin": 1.09375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 99,
+          "margin": -1.09375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 29,
+          "margin": 1.09375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 99,
+          "margin": -1.09375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 29,
+          "margin": 1.09375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 99,
+          "margin": -1.09375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        }
+      ],
+      "same_table": true,
+      "scan_hit": 29,
+      "faithful": true,
+      "sha_ok": true,
+      "public_table_acc": 0.5,
+      "public_step_acc": 0.5,
+      "random_acc": 0.5,
+      "oracle_acc": 1.0,
+      "public_table_mean_abs_margin": 0.0828125,
+      "public_step_mean_abs_margin": 1.09375,
+      "random_mean_abs_margin": 0.072265625,
+      "oracle_mean_abs_margin": 1.09375,
+      "scan_accuracy": 0.5
+    },
+    "256": {
+      "d": 57,
+      "table_seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "public_table": {
+        "sign": [
+          {
+            "margin": 0.03125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.078125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.296875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.3125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "center": [
+          {
+            "margin": 0.09375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.078125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.046875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.34375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "median": [
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.078125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.171875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.15625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "deriv": [
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "second": [
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.03125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.078125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.0625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ]
+      },
+      "public_step": {
+        "step_d": [
+          {
+            "margin": 1.109375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 1.109375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 1.109375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 1.109375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "step_nd": [
+          {
+            "margin": -1.109375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -1.109375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -1.109375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -1.109375,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ]
+      },
+      "random": [
+        {
+          "margin": -0.0625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.046875,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.203125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.203125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.015625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.0625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.09375,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.078125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.046875,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.03125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.078125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.015625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.0625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.03125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.015625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        }
+      ],
+      "oracle": [
+        {
+          "label": 57,
+          "margin": 1.109375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 199,
+          "margin": -1.109375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 57,
+          "margin": 1.109375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 199,
+          "margin": -1.109375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 57,
+          "margin": 1.109375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 199,
+          "margin": -1.109375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 57,
+          "margin": 1.109375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 199,
+          "margin": -1.109375,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        }
+      ],
+      "same_table": true,
+      "scan_hit": 57,
+      "faithful": true,
+      "sha_ok": true,
+      "public_table_acc": 0.5,
+      "public_step_acc": 0.5,
+      "random_acc": 0.5,
+      "oracle_acc": 1.0,
+      "public_table_mean_abs_margin": 0.09296875,
+      "public_step_mean_abs_margin": 1.109375,
+      "random_mean_abs_margin": 0.0732421875,
+      "oracle_mean_abs_margin": 1.109375,
+      "scan_accuracy": 0.5
+    },
+    "512": {
+      "d": 113,
+      "table_seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "public_table": {
+        "sign": [
+          {
+            "margin": 0.015625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.046875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.015625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.015625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "center": [
+          {
+            "margin": 0.015625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.015625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.015625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.140625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "median": [
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.015625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.078125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.078125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "deriv": [
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "second": [
+          {
+            "margin": -0.015625,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.046875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -0.0703125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 0.0703125,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ]
+      },
+      "public_step": {
+        "step_d": [
+          {
+            "margin": 1.1171875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 1.1171875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 1.1171875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": 1.1171875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ],
+        "step_nd": [
+          {
+            "margin": -1.1171875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -1.1171875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -1.1171875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          },
+          {
+            "margin": -1.1171875,
+            "acc": 0.5,
+            "digest": true,
+            "faithful": true
+          }
+        ]
+      },
+      "random": [
+        {
+          "margin": -0.2109375,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.140625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.046875,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.078125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.015625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.0703125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.0390625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.0,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.1640625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.0703125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.0546875,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.03125,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.09375,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": 0.0234375,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "margin": -0.015625,
+          "acc": 0.5,
+          "digest": true,
+          "faithful": true
+        }
+      ],
+      "oracle": [
+        {
+          "label": 113,
+          "margin": 1.1171875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 399,
+          "margin": -1.1171875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 113,
+          "margin": 1.1171875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 399,
+          "margin": -1.1171875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 113,
+          "margin": 1.1171875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 399,
+          "margin": -1.1171875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 113,
+          "margin": 1.1171875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        },
+        {
+          "label": 399,
+          "margin": -1.1171875,
+          "acc": 1.0,
+          "digest": true,
+          "faithful": true
+        }
+      ],
+      "same_table": true,
+      "scan_hit": 113,
+      "faithful": true,
+      "sha_ok": true,
+      "public_table_acc": 0.5,
+      "public_step_acc": 0.5,
+      "random_acc": 0.5,
+      "oracle_acc": 1.0,
+      "public_table_mean_abs_margin": 0.0328125,
+      "public_step_mean_abs_margin": 1.1171875,
+      "random_mean_abs_margin": 0.07373046875,
+      "oracle_mean_abs_margin": 1.1171875,
+      "scan_accuracy": 0.5
+    }
+  },
+  "checks": [
+    {
+      "name": "the device identity is qemu_phase_tape",
+      "pass": true
+    },
+    {
+      "name": "N=64: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "N=64: the full scan hits the public peak",
+      "pass": true
+    },
+    {
+      "name": "N=64: the device carries every factor exactly",
+      "pass": true
+    },
+    {
+      "name": "N=64: the public table factors are at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=64: the public scan-step factors are at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=64: the random null is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=64: the oracle selection labels both orientations",
+      "pass": true
+    },
+    {
+      "name": "N=64: the oracle margin magnitude exceeds 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=64: the SHA-256 factor tape is unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=64: the public table margins are null-scale",
+      "pass": true
+    },
+    {
+      "name": "N=128: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "N=128: the full scan hits the public peak",
+      "pass": true
+    },
+    {
+      "name": "N=128: the device carries every factor exactly",
+      "pass": true
+    },
+    {
+      "name": "N=128: the public table factors are at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=128: the public scan-step factors are at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=128: the random null is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=128: the oracle selection labels both orientations",
+      "pass": true
+    },
+    {
+      "name": "N=128: the oracle margin magnitude exceeds 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=128: the SHA-256 factor tape is unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=128: the public table margins are null-scale",
+      "pass": true
+    },
+    {
+      "name": "N=256: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "N=256: the full scan hits the public peak",
+      "pass": true
+    },
+    {
+      "name": "N=256: the device carries every factor exactly",
+      "pass": true
+    },
+    {
+      "name": "N=256: the public table factors are at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=256: the public scan-step factors are at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=256: the random null is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=256: the oracle selection labels both orientations",
+      "pass": true
+    },
+    {
+      "name": "N=256: the oracle margin magnitude exceeds 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=256: the SHA-256 factor tape is unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=256: the public table margins are null-scale",
+      "pass": true
+    },
+    {
+      "name": "N=512: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "N=512: the full scan hits the public peak",
+      "pass": true
+    },
+    {
+      "name": "N=512: the device carries every factor exactly",
+      "pass": true
+    },
+    {
+      "name": "N=512: the public table factors are at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=512: the public scan-step factors are at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=512: the random null is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=512: the oracle selection labels both orientations",
+      "pass": true
+    },
+    {
+      "name": "N=512: the oracle margin magnitude exceeds 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=512: the SHA-256 factor tape is unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=512: the public table margins are null-scale",
+      "pass": true
+    },
+    {
+      "name": "the score, phase, and factor regions do not overlap",
+      "pass": true
+    },
+    {
+      "name": "RESTORE clears the score, factor, phase, and digest tape",
+      "pass": true
+    },
+    {
+      "name": "no physical board; no jackpot",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

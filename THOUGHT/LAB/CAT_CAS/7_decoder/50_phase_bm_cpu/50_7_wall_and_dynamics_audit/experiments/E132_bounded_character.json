@@ -1,0 +1,104 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E132_BOUNDED_CHARACTER.md",
+  "seed": 13200,
+  "B": 12,
+  "rows": [
+    {
+      "N": 371,
+      "a": 2,
+      "p": 7,
+      "q": 53,
+      "r": 156,
+      "full_lcm": 156,
+      "full_ok": true,
+      "small_lcm": 12,
+      "bounded_part": 12,
+      "small_ok": true,
+      "cofactor": 13,
+      "cofactor_ok": true,
+      "pow_small": false,
+      "pow_full": true,
+      "null": 0.1
+    },
+    {
+      "N": 413,
+      "a": 2,
+      "p": 7,
+      "q": 59,
+      "r": 174,
+      "full_lcm": 174,
+      "full_ok": true,
+      "small_lcm": 6,
+      "bounded_part": 6,
+      "small_ok": true,
+      "cofactor": 29,
+      "cofactor_ok": true,
+      "pow_small": false,
+      "pow_full": true,
+      "null": 0.05
+    },
+    {
+      "N": 581,
+      "a": 2,
+      "p": 7,
+      "q": 83,
+      "r": 246,
+      "full_lcm": 246,
+      "full_ok": true,
+      "small_lcm": 6,
+      "bounded_part": 6,
+      "small_ok": true,
+      "cofactor": 41,
+      "cofactor_ok": true,
+      "pow_small": false,
+      "pow_full": true,
+      "null": 0.0
+    },
+    {
+      "N": 749,
+      "a": 2,
+      "p": 7,
+      "q": 107,
+      "r": 318,
+      "full_lcm": 318,
+      "full_ok": true,
+      "small_lcm": 6,
+      "bounded_part": 6,
+      "small_ok": true,
+      "cofactor": 53,
+      "cofactor_ok": true,
+      "pow_small": false,
+      "pow_full": true,
+      "null": 0.0
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the full character-table lcm equals r",
+      "pass": true
+    },
+    {
+      "name": "C2 the order<=B lcm equals the B-bounded part of r",
+      "pass": true
+    },
+    {
+      "name": "C3 the cofactor is >1 and pow(a,small,N)!=1",
+      "pass": true
+    },
+    {
+      "name": "C4 the exact pow holds for the full r",
+      "pass": true
+    },
+    {
+      "name": "C5 the barrier: the bounded-order characters miss the large cofactor",
+      "pass": true
+    },
+    {
+      "name": "C6 the random-element null is not a signal (<=0.60)",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "the order<=B characters give the B-bounded part of r; the large cofactor needs an order-Omega(r) character, which is not poly-computable. The fixed-order Jacobi/quartic/cubic symbols are poly via reciprocity but only cover bounded orders.",
+  "next_route": "ECM/class group baseline (E95/E96/E97): subexponential/sqrt, smoothness of p-1 or the class group order, not r."
+}

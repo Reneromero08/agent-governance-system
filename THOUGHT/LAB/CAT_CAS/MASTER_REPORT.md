@@ -5,6 +5,12 @@
 > packet first. This file is the historical coverage and evidence ledger. The dirty-tape
 > definition below is the foundation rung of CAT_CAS, not its terminal purpose.
 
+**Latest wall dynamics (2026-12-03, E235):** the public even tape is information-absent;
+the half and phase carriers are live when the orientation is bound; the open gap is the
+public binding; the exact order route is the O(N) QPE. See
+`7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/STATE_OF_KNOWLEDGE.md`. This report remains
+historical coverage.
+
 *Generated from ZIP + README + current master report on 2026-06-03.*  
 *Canonical audit ledger: `docs/REPORTS/VIOLATIONS/ROADMAP_3.md` / uploaded `ROADMAP_3_VERIFIED.md`.*
 

@@ -1,0 +1,188 @@
+{
+  "rows": [
+    {
+      "m": 16,
+      "d": 3,
+      "w_public_d": 0,
+      "w_public_md": 0
+    },
+    {
+      "m": 16,
+      "d": 5,
+      "w_public_d": 0,
+      "w_public_md": 0
+    },
+    {
+      "m": 32,
+      "d": 3,
+      "w_public_d": 0,
+      "w_public_md": 0
+    },
+    {
+      "m": 32,
+      "d": 5,
+      "w_public_d": 0,
+      "w_public_md": 0
+    },
+    {
+      "m": 64,
+      "d": 3,
+      "w_public_d": 0,
+      "w_public_md": 0
+    },
+    {
+      "m": 64,
+      "d": 5,
+      "w_public_d": 0,
+      "w_public_md": 0
+    },
+    {
+      "m": 16,
+      "d": 3,
+      "winding": 3,
+      "provenance": [
+        "d"
+      ],
+      "accepted": false
+    },
+    {
+      "m": 32,
+      "d": 3,
+      "winding": 3,
+      "provenance": [
+        "d"
+      ],
+      "accepted": false
+    },
+    {
+      "m": 64,
+      "d": 3,
+      "winding": 3,
+      "provenance": [
+        "d"
+      ],
+      "accepted": false
+    },
+    {
+      "source": "public projection",
+      "provenance": [
+        "d",
+        "public"
+      ],
+      "accepted": false,
+      "winding": 0
+    },
+    {
+      "source": "object phase field",
+      "provenance": [
+        "d"
+      ],
+      "accepted": false,
+      "winding": 7
+    },
+    {
+      "m": 16,
+      "shots_residue": 7,
+      "shots_winding": 1,
+      "ratio": 7.0
+    },
+    {
+      "m": 64,
+      "shots_residue": 104,
+      "shots_winding": 2,
+      "ratio": 52.0
+    },
+    {
+      "m": 256,
+      "shots_residue": 1661,
+      "shots_winding": 7,
+      "ratio": 237.28571428571428
+    },
+    {
+      "m": 1024,
+      "shots_residue": 26561,
+      "shots_winding": 26,
+      "ratio": 1021.5769230769231
+    }
+  ],
+  "checks": [
+    {
+      "name": "the object's provenance records d",
+      "pass": true
+    },
+    {
+      "name": "no d in cross_public",
+      "pass": true
+    },
+    {
+      "name": "no d in cross_object",
+      "pass": true
+    },
+    {
+      "name": "no d in write_field",
+      "pass": true
+    },
+    {
+      "name": "public blind at m=16 d=3",
+      "pass": true
+    },
+    {
+      "name": "public blind at m=16 d=5",
+      "pass": true
+    },
+    {
+      "name": "public blind at m=32 d=3",
+      "pass": true
+    },
+    {
+      "name": "public blind at m=32 d=5",
+      "pass": true
+    },
+    {
+      "name": "public blind at m=64 d=3",
+      "pass": true
+    },
+    {
+      "name": "public blind at m=64 d=5",
+      "pass": true
+    },
+    {
+      "name": "the writer REFUSES a d-provenance field at m=16",
+      "pass": true
+    },
+    {
+      "name": "the winding would have been correct at m=16",
+      "pass": true
+    },
+    {
+      "name": "the writer REFUSES a d-provenance field at m=32",
+      "pass": true
+    },
+    {
+      "name": "the winding would have been correct at m=32",
+      "pass": true
+    },
+    {
+      "name": "the writer REFUSES a d-provenance field at m=64",
+      "pass": true
+    },
+    {
+      "name": "the winding would have been correct at m=64",
+      "pass": true
+    },
+    {
+      "name": "the withdrawal is recorded",
+      "pass": true
+    },
+    {
+      "name": "blindness holds in every cell",
+      "pass": true
+    },
+    {
+      "name": "the effect size is a whole number of turns",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "withdrawn": true
+}

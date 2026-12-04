@@ -1,0 +1,52 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E145_PHENOM_PDN_5X.md",
+  "rows": 252,
+  "no_sender_mean": 0.00930833280952381,
+  "public_mean": 0.14908210847619047,
+  "contrast": 16.015983905049172,
+  "public": {
+    "n": 42,
+    "mean": -3.949404761904466e-05,
+    "median": -0.0010819675000000029,
+    "frac_true_gt_false": 0.38095238095238093,
+    "auc": 0.4280045351473923
+  },
+  "hidden": {
+    "n": 42,
+    "mean": 0.00378168092857143,
+    "median": 0.002345686999999999,
+    "frac_true_gt_false": 0.6904761904761905,
+    "auc": 0.6575963718820862
+  },
+  "e144_hidden_auc": 0.5493197278911565,
+  "checks": [
+    {
+      "name": "C1 the detector is live (public mean > 5x no_sender mean)",
+      "pass": true
+    },
+    {
+      "name": "C2 the public orientation AUC is at chance (<= 0.65)",
+      "pass": true
+    },
+    {
+      "name": "C3 the 5x hidden AUC is above 0.60",
+      "pass": true
+    },
+    {
+      "name": "C4 the 5x hidden AUC beats the 2x hidden AUC by at least 0.05",
+      "pass": true
+    },
+    {
+      "name": "C5 the 5x hidden |true-false| mean is small (<= 0.005)",
+      "pass": true
+    },
+    {
+      "name": "C6 the counts are 42 per mode with both candidate labels",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "verdict": "PHENOM_PDN_5X_BOUND_ORIENTATION_MARGINAL__PUBLIC_NULL",
+  "note": "the 5x true-candidate drive raises the bound-orientation AUC from 0.549 (2x) to 0.658, a marginal but above-chance liveness. The public AUC is 0.428; the public tape still does not bind the orientation. The detector can see a 5x bound load difference, but the wall is the tape.",
+  "next_route": "a phase-locked slot2 readout or a higher amplification; no poly(log N) claim."
+}

@@ -1,0 +1,13 @@
+====================================================================================================
+E196  DRAM ROW-BUFFER AND BRANCH-PREDICTOR TIMING OF THE ORBIT
+====================================================================================================
+prereg PREREG_E196_DRAM_BRANCH.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+dram         n=512 mean=17800.2 std=1464.4 peak=153 peak/med=2.15 bin8=42790.95 bin/med=1.44 phase=-1.738
+dram_null    n=512 mean=15517.7 std=12199.0 peak=136 peak/med=1.27 bin8=301498.43 bin/med=1.10 phase=+0.713
+branch       n=512 mean=1037.6 std=89.5 peak=1 peak/med=38.95 bin8=2986.94 bin/med=4.68 phase=-2.412
+branch_null  n=512 mean=1153.2 std=19.9 peak=27 peak/med=2.42 bin8=281.50 bin/med=0.73 phase=-0.168
+QEMU controls: oracle=1.000 random=0.531
+
+====================================================================================================
+  PASS  11/11
+wrote E196_dram_branch.json

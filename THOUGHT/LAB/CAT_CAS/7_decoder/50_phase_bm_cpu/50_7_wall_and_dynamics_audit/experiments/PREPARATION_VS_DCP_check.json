@@ -1,0 +1,87 @@
+{
+  "rows": [
+    {
+      "n": 5,
+      "trials": 20,
+      "max_norm_error": 1.1102230246251565e-16,
+      "max_overlap_error": 2.7755575615628914e-17,
+      "q_for_half": 3,
+      "union_bound_at_q_half": 0.6,
+      "pass": true
+    },
+    {
+      "n": 7,
+      "trials": 20,
+      "max_norm_error": 3.3306690738754696e-16,
+      "max_overlap_error": 2.7755575615628914e-17,
+      "q_for_half": 4,
+      "union_bound_at_q_half": 0.5714285714285714,
+      "pass": true
+    }
+  ],
+  "controls": [
+    {
+      "n": 5,
+      "control": "prep_uses_d",
+      "fidelity": 0.9999999999999998,
+      "verdict": "FAIL_SMUGGLE"
+    },
+    {
+      "n": 5,
+      "control": "prep_uses_sin",
+      "fidelity": 0.9999999999999998,
+      "verdict": "FAIL_SMUGGLE"
+    },
+    {
+      "n": 5,
+      "control": "prep_from_x",
+      "fidelity": 0.19999999999999998,
+      "verdict": "FAIL_CHANCE"
+    },
+    {
+      "n": 5,
+      "control": "prep_even",
+      "fidelity": 0.5,
+      "verdict": "FAIL_CHANCE"
+    },
+    {
+      "n": 5,
+      "control": "fold_swap",
+      "public_fidelity": 0.19999999999999998,
+      "d_using_fidelity": 1.0,
+      "verdict": "public unchanged, private follows"
+    },
+    {
+      "n": 7,
+      "control": "prep_uses_d",
+      "fidelity": 0.9999999999999996,
+      "verdict": "FAIL_SMUGGLE"
+    },
+    {
+      "n": 7,
+      "control": "prep_uses_sin",
+      "fidelity": 0.9999999999999996,
+      "verdict": "FAIL_SMUGGLE"
+    },
+    {
+      "n": 7,
+      "control": "prep_from_x",
+      "fidelity": 0.14285714285714282,
+      "verdict": "FAIL_CHANCE"
+    },
+    {
+      "n": 7,
+      "control": "prep_even",
+      "fidelity": 0.4999999999999998,
+      "verdict": "FAIL_CHANCE"
+    },
+    {
+      "n": 7,
+      "control": "fold_swap",
+      "public_fidelity": 0.14285714285714288,
+      "d_using_fidelity": 0.9999999999999996,
+      "verdict": "public unchanged, private follows"
+    }
+  ],
+  "pass": true
+}

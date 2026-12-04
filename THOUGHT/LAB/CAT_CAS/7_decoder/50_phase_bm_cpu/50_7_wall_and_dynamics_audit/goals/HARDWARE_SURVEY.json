@@ -1,0 +1,84 @@
+{
+  "usb": [
+    "Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub",
+    "Bus 001 Device 002: ID 048d:5702 Integrated Technology Express, Inc. RGB LED Controller",
+    "Bus 001 Device 003: ID 045b:0209 Hitachi, Ltd ",
+    "Bus 001 Device 004: ID 8087:0a2b Intel Corp. Bluetooth wireless interface",
+    "Bus 001 Device 006: ID 058f:6366 Alcor Micro Corp. Multi Flash Reader",
+    "Bus 001 Device 007: ID 046d:c52b Logitech, Inc. Unifying Receiver",
+    "Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub",
+    "Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub",
+    "Bus 003 Device 005: ID 2708:0006 Audient EVO4",
+    "Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub",
+    "Bus 004 Device 002: ID 0bc2:3322 Seagate RSS LLC SRD0NF2 [Expansion Desktop Drive]"
+  ],
+  "pci_audio": [
+    "01:00.0 USB controller: Advanced Micro Devices, Inc. [AMD] 500 Series Chipset USB 3.1 XHCI Controller",
+    "05:00.1 Audio device: NVIDIA Corporation GA106 High Definition Audio Controller (rev a1)",
+    "07:00.3 USB controller: Advanced Micro Devices, Inc. [AMD] Matisse USB 3.0 Host Controller",
+    "07:00.4 Audio device: Advanced Micro Devices, Inc. [AMD] Starship/Matisse HD Audio Controller"
+  ],
+  "capture_cards": [
+    {
+      "card": 1,
+      "id": "EVO4",
+      "name": "EVO4"
+    },
+    {
+      "card": 2,
+      "id": "Generic",
+      "name": "HD-Audio Generic"
+    },
+    {
+      "card": 2,
+      "id": "Generic",
+      "name": "HD-Audio Generic"
+    }
+  ],
+  "playback_cards": [
+    {
+      "card": 0,
+      "id": "NVidia",
+      "name": "HDA NVidia"
+    },
+    {
+      "card": 0,
+      "id": "NVidia",
+      "name": "HDA NVidia"
+    },
+    {
+      "card": 0,
+      "id": "NVidia",
+      "name": "HDA NVidia"
+    },
+    {
+      "card": 0,
+      "id": "NVidia",
+      "name": "HDA NVidia"
+    },
+    {
+      "card": 1,
+      "id": "EVO4",
+      "name": "EVO4"
+    },
+    {
+      "card": 2,
+      "id": "Generic",
+      "name": "HD-Audio Generic"
+    }
+  ],
+  "usb_serial_present": false,
+  "serial_by_id": "",
+  "tty_usb": "",
+  "kernel_serial_modules": [
+    "i2c_piix4              36864  0",
+    "i2c_smbus              20480  1 i2c_piix4"
+  ],
+  "known_substrate_hits": [],
+  "verdict": {
+    "programmable_oscillator_board": false,
+    "microcontroller": false,
+    "fpga": false,
+    "reason": "no oscillator board, no MCU, no FPGA in the inventory"
+  }
+}

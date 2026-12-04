@@ -1,0 +1,20 @@
+array touched: 268435456 bytes
+=== mode=tlb ===
+  trial 1/512 total=14352
+  trial 65/512 total=3856
+  trial 129/512 total=3828
+  trial 193/512 total=3773
+  trial 257/512 total=3775
+  trial 321/512 total=3709
+  trial 385/512 total=3775
+  trial 449/512 total=3774
+=== mode=tlb_null ===
+  trial 1/512 total=3680
+  trial 65/512 total=3597
+  trial 129/512 total=3712
+  trial 193/512 total=3650
+  trial 257/512 total=3422
+  trial 321/512 total=3542
+  trial 385/512 total=3597
+  trial 449/512 total=3499
+wrote E198_tlb.csv

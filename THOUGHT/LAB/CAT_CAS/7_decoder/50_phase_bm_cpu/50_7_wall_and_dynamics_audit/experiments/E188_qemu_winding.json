@@ -1,0 +1,374 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E188_QEMU_WINDING.md",
+  "qemu": "/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64",
+  "public_alg": 7,
+  "cases": {
+    "64": {
+      "d": 13,
+      "scan": 13,
+      "same_table": true,
+      "windings": {
+        "oracle_d": 13,
+        "oracle_nd": -13,
+        "public_scan": 13,
+        "public_even": 0,
+        "public_sign": -14,
+        "public_alg": 7,
+        "random": -1
+      },
+      "expected": {
+        "oracle_d": 13,
+        "oracle_nd": -13,
+        "public_scan": 13,
+        "public_even": 0,
+        "public_sign": -14,
+        "public_alg": 7,
+        "random": -1
+      },
+      "faithful": true,
+      "sha_ok": true,
+      "oracle_acc": 1.0,
+      "oracle_signs": true,
+      "public_scan_acc": 0.5,
+      "public_even_acc": 0.5,
+      "public_sign_acc": 0.5,
+      "public_alg_acc": 0.5,
+      "random_acc": 0.5,
+      "public_scan_equals_oracle_d": true,
+      "public_even_winding_zero": true,
+      "public_alg_winding": 7
+    },
+    "128": {
+      "d": 29,
+      "scan": 29,
+      "same_table": true,
+      "windings": {
+        "oracle_d": 29,
+        "oracle_nd": -29,
+        "public_scan": 29,
+        "public_even": 0,
+        "public_sign": -38,
+        "public_alg": 7,
+        "random": -5
+      },
+      "expected": {
+        "oracle_d": 29,
+        "oracle_nd": -29,
+        "public_scan": 29,
+        "public_even": 0,
+        "public_sign": -38,
+        "public_alg": 7,
+        "random": -5
+      },
+      "faithful": true,
+      "sha_ok": true,
+      "oracle_acc": 1.0,
+      "oracle_signs": true,
+      "public_scan_acc": 0.5,
+      "public_even_acc": 0.5,
+      "public_sign_acc": 0.5,
+      "public_alg_acc": 0.5,
+      "random_acc": 0.5,
+      "public_scan_equals_oracle_d": true,
+      "public_even_winding_zero": true,
+      "public_alg_winding": 7
+    },
+    "256": {
+      "d": 57,
+      "scan": 57,
+      "same_table": true,
+      "windings": {
+        "oracle_d": 57,
+        "oracle_nd": -57,
+        "public_scan": 57,
+        "public_even": 0,
+        "public_sign": -67,
+        "public_alg": 7,
+        "random": -1
+      },
+      "expected": {
+        "oracle_d": 57,
+        "oracle_nd": -57,
+        "public_scan": 57,
+        "public_even": 0,
+        "public_sign": -67,
+        "public_alg": 7,
+        "random": -1
+      },
+      "faithful": true,
+      "sha_ok": true,
+      "oracle_acc": 1.0,
+      "oracle_signs": true,
+      "public_scan_acc": 0.5,
+      "public_even_acc": 0.5,
+      "public_sign_acc": 0.5,
+      "public_alg_acc": 0.5,
+      "random_acc": 0.5,
+      "public_scan_equals_oracle_d": true,
+      "public_even_winding_zero": true,
+      "public_alg_winding": 7
+    },
+    "512": {
+      "d": 113,
+      "scan": 113,
+      "same_table": true,
+      "windings": {
+        "oracle_d": 113,
+        "oracle_nd": -113,
+        "public_scan": 113,
+        "public_even": 0,
+        "public_sign": -133,
+        "public_alg": 7,
+        "random": 12
+      },
+      "expected": {
+        "oracle_d": 113,
+        "oracle_nd": -113,
+        "public_scan": 113,
+        "public_even": 0,
+        "public_sign": -133,
+        "public_alg": 7,
+        "random": 12
+      },
+      "faithful": true,
+      "sha_ok": true,
+      "oracle_acc": 1.0,
+      "oracle_signs": true,
+      "public_scan_acc": 0.5,
+      "public_even_acc": 0.5,
+      "public_sign_acc": 0.5,
+      "public_alg_acc": 0.5,
+      "random_acc": 0.5,
+      "public_scan_equals_oracle_d": true,
+      "public_even_winding_zero": true,
+      "public_alg_winding": 7
+    }
+  },
+  "checks": [
+    {
+      "name": "the device identity is qemu_phase_tape",
+      "pass": true
+    },
+    {
+      "name": "N=64: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "N=64: the full scan hits the public peak",
+      "pass": true
+    },
+    {
+      "name": "N=64: the device returns the signed winding",
+      "pass": true
+    },
+    {
+      "name": "N=64: the oracle selection labels both orientations",
+      "pass": true
+    },
+    {
+      "name": "N=64: the oracle windings are +d and -(N-d)",
+      "pass": true
+    },
+    {
+      "name": "N=64: the public scan phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=64: the public even phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=64: the public sign phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=64: the public algebraic phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=64: the random phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=64: the public scan phase equals the oracle-d phase",
+      "pass": true
+    },
+    {
+      "name": "N=64: the public even phase has zero winding",
+      "pass": true
+    },
+    {
+      "name": "N=64: the SHA-256 phase tape is unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=128: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "N=128: the full scan hits the public peak",
+      "pass": true
+    },
+    {
+      "name": "N=128: the device returns the signed winding",
+      "pass": true
+    },
+    {
+      "name": "N=128: the oracle selection labels both orientations",
+      "pass": true
+    },
+    {
+      "name": "N=128: the oracle windings are +d and -(N-d)",
+      "pass": true
+    },
+    {
+      "name": "N=128: the public scan phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=128: the public even phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=128: the public sign phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=128: the public algebraic phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=128: the random phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=128: the public scan phase equals the oracle-d phase",
+      "pass": true
+    },
+    {
+      "name": "N=128: the public even phase has zero winding",
+      "pass": true
+    },
+    {
+      "name": "N=128: the SHA-256 phase tape is unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=256: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "N=256: the full scan hits the public peak",
+      "pass": true
+    },
+    {
+      "name": "N=256: the device returns the signed winding",
+      "pass": true
+    },
+    {
+      "name": "N=256: the oracle selection labels both orientations",
+      "pass": true
+    },
+    {
+      "name": "N=256: the oracle windings are +d and -(N-d)",
+      "pass": true
+    },
+    {
+      "name": "N=256: the public scan phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=256: the public even phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=256: the public sign phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=256: the public algebraic phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=256: the random phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=256: the public scan phase equals the oracle-d phase",
+      "pass": true
+    },
+    {
+      "name": "N=256: the public even phase has zero winding",
+      "pass": true
+    },
+    {
+      "name": "N=256: the SHA-256 phase tape is unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=512: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "N=512: the full scan hits the public peak",
+      "pass": true
+    },
+    {
+      "name": "N=512: the device returns the signed winding",
+      "pass": true
+    },
+    {
+      "name": "N=512: the oracle selection labels both orientations",
+      "pass": true
+    },
+    {
+      "name": "N=512: the oracle windings are +d and -(N-d)",
+      "pass": true
+    },
+    {
+      "name": "N=512: the public scan phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=512: the public even phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=512: the public sign phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=512: the public algebraic phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=512: the random phase is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=512: the public scan phase equals the oracle-d phase",
+      "pass": true
+    },
+    {
+      "name": "N=512: the public even phase has zero winding",
+      "pass": true
+    },
+    {
+      "name": "N=512: the SHA-256 phase tape is unchanged",
+      "pass": true
+    },
+    {
+      "name": "the score, phase, and factor regions do not overlap",
+      "pass": true
+    },
+    {
+      "name": "RESTORE clears the score, phase, and digest tape",
+      "pass": true
+    },
+    {
+      "name": "no physical board; no jackpot",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

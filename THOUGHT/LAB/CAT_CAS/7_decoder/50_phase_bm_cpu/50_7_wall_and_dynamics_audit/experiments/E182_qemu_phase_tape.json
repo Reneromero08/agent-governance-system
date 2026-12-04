@@ -1,0 +1,173 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E182_QEMU_PHASE_TAPE.md",
+  "qemu": "/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64",
+  "rows": [
+    {
+      "label": "true256",
+      "n": 256,
+      "m": 384,
+      "d": 97,
+      "target": 97,
+      "fixed": 97,
+      "steps": 97,
+      "phase": 1627389952,
+      "status": 1,
+      "want_fixed": 97,
+      "want_steps": 97,
+      "want_phase": 1627389952,
+      "read_back": true,
+      "digest_ok": true,
+      "target_hit": true
+    },
+    {
+      "label": "true512",
+      "n": 512,
+      "m": 432,
+      "d": 211,
+      "target": 211,
+      "fixed": 211,
+      "steps": 211,
+      "phase": 1769996288,
+      "status": 1,
+      "want_fixed": 211,
+      "want_steps": 211,
+      "want_phase": 1769996288,
+      "read_back": true,
+      "digest_ok": true,
+      "target_hit": true
+    },
+    {
+      "label": "true1024",
+      "n": 1024,
+      "m": 480,
+      "d": 377,
+      "target": 377,
+      "fixed": 377,
+      "steps": 377,
+      "phase": 1581252608,
+      "status": 1,
+      "want_fixed": 377,
+      "want_steps": 377,
+      "want_phase": 1581252608,
+      "read_back": true,
+      "digest_ok": true,
+      "target_hit": true
+    },
+    {
+      "label": "null512",
+      "n": 512,
+      "m": 432,
+      "d": 333,
+      "target": 211,
+      "fixed": 179,
+      "steps": 179,
+      "phase": 1501560832,
+      "status": 1,
+      "want_fixed": 179,
+      "want_steps": 179,
+      "want_phase": 1501560832,
+      "read_back": true,
+      "digest_ok": true,
+      "target_hit": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "the device identity is qemu_phase_tape",
+      "pass": true
+    },
+    {
+      "name": "true256: the score tape reads back",
+      "pass": true
+    },
+    {
+      "name": "true256: the device fixed point matches the scan",
+      "pass": true
+    },
+    {
+      "name": "true256: the phase register is the pi phase",
+      "pass": true
+    },
+    {
+      "name": "true256: SHA-256 before/after the scan is equal",
+      "pass": true
+    },
+    {
+      "name": "true256: the device status is DONE",
+      "pass": true
+    },
+    {
+      "name": "true512: the score tape reads back",
+      "pass": true
+    },
+    {
+      "name": "true512: the device fixed point matches the scan",
+      "pass": true
+    },
+    {
+      "name": "true512: the phase register is the pi phase",
+      "pass": true
+    },
+    {
+      "name": "true512: SHA-256 before/after the scan is equal",
+      "pass": true
+    },
+    {
+      "name": "true512: the device status is DONE",
+      "pass": true
+    },
+    {
+      "name": "true1024: the score tape reads back",
+      "pass": true
+    },
+    {
+      "name": "true1024: the device fixed point matches the scan",
+      "pass": true
+    },
+    {
+      "name": "true1024: the phase register is the pi phase",
+      "pass": true
+    },
+    {
+      "name": "true1024: SHA-256 before/after the scan is equal",
+      "pass": true
+    },
+    {
+      "name": "true1024: the device status is DONE",
+      "pass": true
+    },
+    {
+      "name": "null512: the score tape reads back",
+      "pass": true
+    },
+    {
+      "name": "null512: the device fixed point matches the scan",
+      "pass": true
+    },
+    {
+      "name": "null512: the phase register is the pi phase",
+      "pass": true
+    },
+    {
+      "name": "null512: SHA-256 before/after the scan is equal",
+      "pass": true
+    },
+    {
+      "name": "null512: the device status is DONE",
+      "pass": true
+    },
+    {
+      "name": "the null fixed point is not the target",
+      "pass": true
+    },
+    {
+      "name": "RESTORE clears the tape and the digest",
+      "pass": true
+    },
+    {
+      "name": "no external device; no jackpot",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

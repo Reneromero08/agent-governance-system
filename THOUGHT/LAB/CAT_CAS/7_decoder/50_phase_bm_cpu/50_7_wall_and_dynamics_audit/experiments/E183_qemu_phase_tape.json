@@ -1,0 +1,115 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E183_QEMU_PHASE_RELAX.md",
+  "qemu": "/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64",
+  "n": 64,
+  "target": 13,
+  "scan": 13,
+  "rows": {
+    "ring": {
+      "status": 1,
+      "fixed": 51,
+      "steps": 80,
+      "phase": 37088289,
+      "digest": [
+        2200403890,
+        3124664865,
+        2303370408,
+        333318401,
+        3010793920,
+        2146691593,
+        3118356162,
+        3500125371
+      ],
+      "hit": true,
+      "digest_ok": true,
+      "steps_ok": true,
+      "phase_ok": true
+    },
+    "random": {
+      "status": 1,
+      "fixed": 13,
+      "steps": 80,
+      "phase": 4136523327,
+      "digest": [
+        281172075,
+        3633596132,
+        2029190480,
+        558992300,
+        2996814139,
+        588463816,
+        2421604068,
+        1847611283
+      ],
+      "hit": true,
+      "digest_ok": true
+    },
+    "null": {
+      "status": 1,
+      "fixed": 35,
+      "steps": 80,
+      "phase": 426850604,
+      "digest": [
+        192784350,
+        2681469884,
+        2865103992,
+        3117848514,
+        3472392551,
+        991937375,
+        306929397,
+        1959664312
+      ],
+      "hit": false
+    }
+  },
+  "checks": [
+    {
+      "name": "the device identity is qemu_phase_tape",
+      "pass": true
+    },
+    {
+      "name": "the scores and coupling read back",
+      "pass": true
+    },
+    {
+      "name": "the ring relaxation hits the target",
+      "pass": true
+    },
+    {
+      "name": "the ring relaxation runs 80 steps",
+      "pass": true
+    },
+    {
+      "name": "the ring phase is a Q32 pi phase",
+      "pass": true
+    },
+    {
+      "name": "the ring SHA-256 tape digest is unchanged",
+      "pass": true
+    },
+    {
+      "name": "the random-coupling null also hits (the null does not kill)",
+      "pass": true
+    },
+    {
+      "name": "the random-coupling SHA-256 digests are unchanged",
+      "pass": true
+    },
+    {
+      "name": "the null-score relaxation does not hit the target",
+      "pass": true
+    },
+    {
+      "name": "the full-scan control hits the target",
+      "pass": true
+    },
+    {
+      "name": "RESTORE clears the score and coupling tape",
+      "pass": true
+    },
+    {
+      "name": "no external device; no jackpot",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

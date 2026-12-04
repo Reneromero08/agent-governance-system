@@ -1,0 +1,47 @@
+{
+  "experiment": "phase6_chiral_pdn_1bit_search_rust",
+  "master_seed": 5791734773238334995,
+  "sender_cpu": 4,
+  "receiver_cpu": 5,
+  "nslots": 64,
+  "repeats": 8,
+  "slot_cycles": 820000,
+  "pairs_per_mode": 42,
+  "elapsed_s": 144.280212,
+  "cells": [
+    {
+      "mode": "candidate_search_half",
+      "n": 8,
+      "instances": 84,
+      "candidate_trials": 168,
+      "fold_magnitude_exact": 1.000000000,
+      "true_candidate_mean": 0.130138955,
+      "false_candidate_mean": 0.124835793,
+      "mean_true_minus_false": 0.005303162,
+      "auc_true_beats_false": 0.520124717,
+      "null95": 0.590702948,
+      "null_mean": 0.501930981,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 20.779517,
+      "verdict": "ONE_BIT_SEARCH_NO_CROSSING"
+    },
+    {
+      "mode": "candidate_search_half_hidden_control",
+      "n": 8,
+      "instances": 84,
+      "candidate_trials": 168,
+      "fold_magnitude_exact": 1.000000000,
+      "true_candidate_mean": 0.131085492,
+      "false_candidate_mean": -0.102364419,
+      "mean_true_minus_false": 0.233449911,
+      "auc_true_beats_false": 0.937925170,
+      "null95": 0.570153061,
+      "null_mean": 0.499218750,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 20.776694,
+      "verdict": "ONE_BIT_SEARCH_GATE_LIVE"
+    }
+  ]
+}

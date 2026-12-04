@@ -1,0 +1,150 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E134_FACTOR_HEAD_TO_HEAD.md",
+  "seed": 13400,
+  "rows": [
+    {
+      "bits": 40,
+      "trial": 0,
+      "N": 736028710861,
+      "p": 775823,
+      "q": 948707,
+      "ecm": 948707,
+      "ecm_ok": true,
+      "ecm_time": 0.24126694499864243,
+      "qs": 775823,
+      "qs_ok": true,
+      "qs_time": 0.7836402159882709,
+      "cg": 775823,
+      "cg_ok": true,
+      "cg_time": 2.3857831520144828,
+      "h": 518160
+    },
+    {
+      "bits": 40,
+      "trial": 1,
+      "N": 631942163561,
+      "p": 735731,
+      "q": 858931,
+      "ecm": 858931,
+      "ecm_ok": true,
+      "ecm_time": 0.08852901199134067,
+      "qs": 858931,
+      "qs_ok": true,
+      "qs_time": 0.014371436991496012,
+      "cg": 735731,
+      "cg_ok": true,
+      "cg_time": 3.0658213089918718,
+      "h": 810540
+    },
+    {
+      "bits": 44,
+      "trial": 0,
+      "N": 6039948375431,
+      "p": 2722337,
+      "q": 2218663,
+      "ecm": 2722337,
+      "ecm_ok": true,
+      "ecm_time": 0.07511482600239106,
+      "qs": 2218663,
+      "qs_ok": true,
+      "qs_time": 0.3089109870197717,
+      "cg": 2218663,
+      "cg_ok": true,
+      "cg_time": 19.620306851982605,
+      "h": 3556112
+    },
+    {
+      "bits": 44,
+      "trial": 1,
+      "N": 10386181825339,
+      "p": 3847237,
+      "q": 2699647,
+      "ecm": 3847237,
+      "ecm_ok": true,
+      "ecm_time": 0.01981101799174212,
+      "qs": 3847237,
+      "qs_ok": true,
+      "qs_time": 0.0840910040133167,
+      "cg": 2699647,
+      "cg_ok": true,
+      "cg_time": 11.390253359015333,
+      "h": 2103906
+    },
+    {
+      "bits": 48,
+      "trial": 0,
+      "N": 149757007732259,
+      "p": 16200839,
+      "q": 9243781,
+      "ecm": 9243781,
+      "ecm_ok": true,
+      "ecm_time": 0.061359885992715135,
+      "qs": 16200839,
+      "qs_ok": true,
+      "qs_time": 2.680132469016826,
+      "cg": 9243781,
+      "cg_ok": true,
+      "cg_time": 55.94232942498638,
+      "h": 10841112
+    },
+    {
+      "bits": 48,
+      "trial": 1,
+      "N": 170103910874309,
+      "p": 15608471,
+      "q": 10898179,
+      "ecm": 10898179,
+      "ecm_ok": true,
+      "ecm_time": 0.02068343502469361,
+      "qs": 15608471,
+      "qs_ok": true,
+      "qs_time": 0.4173178360215388,
+      "cg": 10898179,
+      "cg_ok": true,
+      "cg_time": 62.26964756601956,
+      "h": 15726736
+    }
+  ],
+  "null": {
+    "prime": 842137900817,
+    "ecm": null,
+    "qs": null,
+    "cg": null,
+    "ecm_time": 0.0003558000025805086,
+    "cg_time": 3.2174534689984284
+  },
+  "slopes": {
+    "ecm": -0.25455856761605694,
+    "qs": 0.4146194575275806,
+    "cg": 0.5559743187563518
+  },
+  "checks": [
+    {
+      "name": "C1 all three methods find a proper factor at every size",
+      "pass": true
+    },
+    {
+      "name": "C2 the exact factors hold (N % f == 0 and f in {p,q})",
+      "pass": true
+    },
+    {
+      "name": "C3 ECM and QS are faster than the class group at the largest size",
+      "pass": true
+    },
+    {
+      "name": "C4 the class-group slope is 0.5 +- 0.15 (O(sqrt N))",
+      "pass": true
+    },
+    {
+      "name": "C5 the prime null gives no proper factor",
+      "pass": true
+    },
+    {
+      "name": "C6 the extrapolation is not poly: class group 2^1024, ECM/QS 2^117 at 2048 bits",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "ECM and QS are the practical routes at 40-48 bits; the class group is O(sqrt N) and slower. The 2048-bit extrapolations are ECM/QS 2^117 and class group 2^1024; none is poly(log N).",
+  "next_route": "NFS (E48) is the best classical; no poly(log N) route."
+}

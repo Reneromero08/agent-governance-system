@@ -1,0 +1,17 @@
+====================================================================================================
+E131  THE CHARACTER-ORDER ESTIMATOR AND THE CHARACTER-TABLE BARRIER
+====================================================================================================
+prereg PREREG_E131_CHARACTER_ORDER.md
+N=77 p=7 q=11 a=2 r=30 full=30 ok=True random(12)=1.00 jacobi=2 jac_ok=False null=0.25 pow=True
+N=91 p=7 q=13 a=2 r=12 full=12 ok=True random(12)=1.00 jacobi=2 jac_ok=False null=0.40 pow=True
+N=119 p=7 q=17 a=2 r=24 full=24 ok=True random(12)=0.98 jacobi=1 jac_ok=False null=0.10 pow=True
+N=133 p=7 q=19 a=2 r=18 full=18 ok=True random(12)=1.00 jacobi=2 jac_ok=False null=0.40 pow=True
+
+  PASS  C1 the full character-table lcm equals r
+  PASS  C2 K=12 random characters recover r (>=0.90)
+  PASS  C3 the Jacobi-only control is at most 2 (the 2-part; odd part absent)
+  PASS  C4 the random-element null is at the order-collision base rate
+  PASS  C5 the exact pow verification holds
+  PASS  C6 the barrier: the full table needs the CRT/factorization; the Jacobi is poly but quadratic
+  PASS  6/6
+wrote E131_character_order.json

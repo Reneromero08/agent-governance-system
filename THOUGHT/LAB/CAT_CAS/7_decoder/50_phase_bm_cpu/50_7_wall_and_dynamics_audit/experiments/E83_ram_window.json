@@ -1,0 +1,115 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E83_RAM_WINDOW.md",
+  "rows": [
+    {
+      "bits": 24,
+      "n": 9057877,
+      "a": 2,
+      "r": 266230,
+      "map": 266230,
+      "factor": [
+        2687,
+        3371
+      ],
+      "retry": false,
+      "state": 33554432,
+      "ram_mb": 1024.0,
+      "work": 768,
+      "gamma": 346.6536458333333
+    },
+    {
+      "bits": 25,
+      "n": 8423809,
+      "a": 2,
+      "r": 4209002,
+      "map": 4209002,
+      "factor": [],
+      "retry": false,
+      "state": 67108864,
+      "ram_mb": 2048.0,
+      "work": 800,
+      "gamma": 5261.2525
+    },
+    {
+      "bits": 26,
+      "n": 34538831,
+      "a": 2,
+      "r": 17263476,
+      "map": 17263476,
+      "factor": [
+        5077,
+        6803
+      ],
+      "retry": false,
+      "state": 134217728,
+      "ram_mb": 4096.0,
+      "work": 832,
+      "gamma": 20749.37019230769
+    }
+  ],
+  "tape_cells": 1048576,
+  "state_2048_log2": 2048,
+  "checks": [
+    {
+      "name": "24-bit: the order is recovered",
+      "pass": true
+    },
+    {
+      "name": "24-bit: pow(a,r,N)==1",
+      "pass": true
+    },
+    {
+      "name": "24-bit: the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "24-bit: the state exceeds the tape",
+      "pass": true
+    },
+    {
+      "name": "25-bit: the order is recovered",
+      "pass": true
+    },
+    {
+      "name": "25-bit: pow(a,r,N)==1",
+      "pass": true
+    },
+    {
+      "name": "25-bit: the factor is nontrivial",
+      "pass": false
+    },
+    {
+      "name": "25-bit: the state exceeds the tape",
+      "pass": true
+    },
+    {
+      "name": "26-bit: the order is recovered",
+      "pass": true
+    },
+    {
+      "name": "26-bit: pow(a,r,N)==1",
+      "pass": true
+    },
+    {
+      "name": "26-bit: the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "26-bit: the state exceeds the tape",
+      "pass": true
+    },
+    {
+      "name": "the RAM window extends beyond the tape cutoff w=19",
+      "pass": true
+    },
+    {
+      "name": "the 2048-bit state exceeds the tape",
+      "pass": true
+    },
+    {
+      "name": "the 2048-bit state exceeds the RAM window",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

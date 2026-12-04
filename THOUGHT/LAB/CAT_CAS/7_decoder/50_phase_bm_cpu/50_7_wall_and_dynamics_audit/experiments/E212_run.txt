@@ -1,0 +1,16 @@
+====================================================================================================
+E212  QPE ORDER-FINDING SCALING AND THE STATEVECTOR WALL
+====================================================================================================
+prereg PREREG_E212_QPE_SCALING.md; cap 8 GiB
+N=  15 n= 4 t= 8 qubits=12 r=  4 dense_s=1.0000 sparse_s=1.0000 maxdiff=3.3e-16 gates=  164 dense=0.000GiB wall=0.002s
+N=  21 n= 5 t=10 qubits=15 r=  6 dense_s=1.0000 sparse_s=1.0000 maxdiff=1.4e-15 gates=  305 dense=0.000GiB wall=0.003s
+N=  35 n= 6 t=12 qubits=18 r= 12 dense_s=1.0000 sparse_s=1.0000 maxdiff=3.1e-15 gates=  510 dense=0.004GiB wall=0.007s
+N=  77 n= 7 t=14 qubits=21 r= 30 dense_s=1.0000 sparse_s=1.0000 maxdiff=8.7e-15 gates=  791 dense=0.031GiB wall=0.089s
+N= 143 n= 8 t=16 qubits=24 r= 60 dense_s=1.0000 sparse_s=1.0000 maxdiff=2.1e-14 gates= 1160 dense=0.250GiB wall=0.549s
+N= 323 n= 9 t=18 qubits=27 r= 72 dense_s=1.0000 sparse_s=1.0000 maxdiff=5.0e-14 gates= 1629 dense=2.000GiB wall=5.370s
+gate scaling: slope 2.832 (model t*n^2 + t(t+1)/2)
+dense wall: N=323 2.00 GiB; N=1023 16.00 GiB; N=2047 128.00 GiB
+
+====================================================================================================
+  PASS  16/16
+wrote E212_qpe_scaling.json

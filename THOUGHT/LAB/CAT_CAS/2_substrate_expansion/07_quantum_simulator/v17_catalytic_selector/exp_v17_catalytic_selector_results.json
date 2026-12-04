@@ -1,0 +1,30 @@
+{
+ "n": 3,
+ "m": 4,
+ "carrier_coordinates": 50,
+ "forward_steps": 74,
+ "forward_witness": {
+  "x": false,
+  "y": true,
+  "z": true
+ },
+ "naive_reverse_error": 0.0005887073552453184,
+ "lift": {
+  "steps": 74,
+  "witness": {
+   "x": false,
+   "y": true,
+   "z": true
+  },
+  "q_error": 1.6653345369377348e-16,
+  "p_error": 4.927438665425221e-14,
+  "p_max_over_p0": 3.4311903826888104,
+  "p_slope": 0.017829063440871533,
+  "p_projected_1990": 2562696059145231.5,
+  "circle_residual": 0.0
+ },
+ "reuse": {
+  "steps": 128,
+  "q_error": 3.3306690738754696e-16
+ }
+}

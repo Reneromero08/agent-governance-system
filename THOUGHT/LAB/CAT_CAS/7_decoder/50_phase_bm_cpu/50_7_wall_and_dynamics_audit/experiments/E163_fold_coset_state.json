@@ -1,0 +1,101 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E163_FOLD_COSET_STATE.md",
+  "seed": 15600,
+  "T": 20,
+  "N_bits": 2048,
+  "lambda_bits": 2038,
+  "e156": {
+    "M": 2048,
+    "frac": "1/32",
+    "rhat": 1024,
+    "p_top": 0.0009765625
+  },
+  "rows": [
+    {
+      "label": "small",
+      "base": 10273926859307007073252799955254988072689957084985434299420436451777029888788627413949501596479155480714950960787294681311004881531258911418231707432098467503925665002612920247620132490924113300687326392379694698548949897826501625342067559952276294357352327032163825369152536079390172171427825586334636696495071806052939987850098366560349967680609470370790589847845171120481803506635027631078569310608333538247747767049382366551179233059998405996269560983415266717653730882944116846746074218669382172458310131651528093995563400339134463553959973367764112600697499879292717347756397762977327937241272691960256565479390,
+      "foldeven": {
+        "p_top": 0.004817876390254881,
+        "frac": "425/512",
+        "rhat": 1024
+      },
+      "foldbit": {
+        "p_top": 0.006533790816553692,
+        "frac": "357/1024",
+        "rhat": 1024
+      },
+      "null": 1.3450399890129214e-05,
+      "even_ratio": 358.19577333091445,
+      "bit_ratio": 485.7692611316795
+    },
+    {
+      "label": "random",
+      "base": 2,
+      "foldeven": {
+        "p_top": 1.454759712167533e-05,
+        "frac": "61/1048576",
+        "rhat": null
+      },
+      "foldbit": {
+        "p_top": 1.4372631573992853e-05,
+        "frac": "1048443/1048576",
+        "rhat": null
+      },
+      "null": 1.3450399890129214e-05,
+      "even_ratio": 1.081573577031811,
+      "bit_ratio": 1.0685653728808786
+    }
+  ],
+  "fold_even_value_overlap": 0.48465293501113754,
+  "checks": [
+    {
+      "name": "N is 2048 bits and p, q are prime",
+      "pass": true
+    },
+    {
+      "name": "the small-order base has exact order 1024",
+      "pass": true
+    },
+    {
+      "name": "the E156 full-orbit control recovers 1024",
+      "pass": true
+    },
+    {
+      "name": "the small fold-even p_top > 100x the small null",
+      "pass": true
+    },
+    {
+      "name": "the small fold-even p_top > 100x the random fold-even",
+      "pass": true
+    },
+    {
+      "name": "the random fold-even p_top < 1e-4 and < 10x its null",
+      "pass": true
+    },
+    {
+      "name": "the small fold-even peak is concentrated (>4e-3)",
+      "pass": true
+    },
+    {
+      "name": "the small fold-bit peak is concentrated (>5e-3)",
+      "pass": true
+    },
+    {
+      "name": "the random fold-bit p_top < 1e-4 and < 10x its null",
+      "pass": true
+    },
+    {
+      "name": "the random fold-even and fold-bit do not recover an order",
+      "pass": true
+    },
+    {
+      "name": "the fold-even phase is a different public invariant than the value phase",
+      "pass": true
+    },
+    {
+      "name": "no general RSA or poly(log N) claim",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

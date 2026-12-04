@@ -1,0 +1,192 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E174_ODD_HARMONIC_SELECTION.md",
+  "cells": 8,
+  "f0": 500.0,
+  "fm": 25.0,
+  "beta": 2.5,
+  "n_bits": 2048,
+  "small_g": 5,
+  "random_base_bits": 2047,
+  "live": true,
+  "spreads": {
+    "small": 2.180892073027823,
+    "random": 1.6656032470709208,
+    "null": 1.226279907680794
+  },
+  "rows": [
+    {
+      "mode": "small",
+      "read_err": 0.06540225734940996,
+      "restore_err": 0.025742688909646816,
+      "read_phase": [
+        0.06540225734940996,
+        0.04084602038324414,
+        0.0031502654906785388,
+        0.021841647006985987,
+        0.03069449839953098,
+        -0.0351069107704749,
+        0.04598454966106891,
+        0.013748059630934506
+      ],
+      "residual": [
+        0.00863126719588081,
+        -0.010382294574832862,
+        -0.002971750020929864,
+        -0.005968008097017474,
+        -0.001625014562942173,
+        -0.025742688909646816,
+        0.010929771605245886,
+        -0.0043464961577908134
+      ],
+      "spread": 2.180892073027823
+    },
+    {
+      "mode": "random",
+      "read_err": 0.05648034913450939,
+      "restore_err": 0.05420741545916563,
+      "read_phase": [
+        0.0281051651987263,
+        0.016215286144126928,
+        0.03845774558955828,
+        0.05648034913450939,
+        -0.034698181504493775,
+        0.04279082779470178,
+        0.016998182519679883,
+        -0.007044832837896475
+      ],
+      "residual": [
+        0.0028048078880043015,
+        0.007088458609103121,
+        0.016306413201514047,
+        -0.030576858203288815,
+        -0.05420741545916563,
+        0.007161967562907545,
+        -0.02876200878246138,
+        -0.004456020927365856
+      ],
+      "spread": 1.6656032470709208
+    },
+    {
+      "mode": "null",
+      "read_err": 0.04904556278860639,
+      "restore_err": 0.01967958707809636,
+      "read_phase": [
+        0.023481816671628408,
+        0.021013629303716197,
+        0.03838448763661306,
+        0.038234207450505764,
+        0.047756600772716595,
+        0.04904556278860639,
+        0.04784056879326837,
+        0.028423058742603757
+      ],
+      "residual": [
+        0.01967958707809636,
+        0.0015179939504399442,
+        0.010488395749970625,
+        0.004496557230359244,
+        -0.009982991440289801,
+        -0.012933411807247275,
+        -0.006477103593564237,
+        -0.017690435674217575
+      ],
+      "spread": 1.226279907680794
+    }
+  ],
+  "ladder2_max": 0.1406256552694991,
+  "ladder3_max": 0.2652173657788115,
+  "fold_pairs": [
+    0.3,
+    0.8,
+    1.3,
+    1.9
+  ],
+  "fold_delta1": [
+    3.12383859983116,
+    3.030280350657449,
+    3.0181582862057645,
+    3.0542156211278737
+  ],
+  "fold_delta2": [
+    0.015998419038361966,
+    0.03021752045636994,
+    0.07426379756827739,
+    -0.028115233908017956
+  ],
+  "fold_delta3": [
+    3.0239171014676973,
+    3.1147645455452597,
+    3.136737186504032,
+    -3.055608439421543
+  ],
+  "fold_err1": 0.12343436738402858,
+  "fold_err2": 0.07426379756827739,
+  "fold_err3": 0.1176755521220958,
+  "checks": [
+    {
+      "name": "the zero tone is detected at all three harmonics",
+      "pass": true
+    },
+    {
+      "name": "the small-order phase row is spread",
+      "pass": true
+    },
+    {
+      "name": "the random-base phase row is spread",
+      "pass": true
+    },
+    {
+      "name": "small: depth-1 read error < 0.2 rad",
+      "pass": true
+    },
+    {
+      "name": "small: restoration residual < 0.2 rad",
+      "pass": true
+    },
+    {
+      "name": "random: depth-1 read error < 0.2 rad",
+      "pass": true
+    },
+    {
+      "name": "random: restoration residual < 0.2 rad",
+      "pass": true
+    },
+    {
+      "name": "null: depth-1 read error < 0.2 rad",
+      "pass": true
+    },
+    {
+      "name": "null: restoration residual < 0.2 rad",
+      "pass": true
+    },
+    {
+      "name": "the three read errors agree within 0.1 rad",
+      "pass": true
+    },
+    {
+      "name": "the n=2 ladder holds within 0.2 rad",
+      "pass": true
+    },
+    {
+      "name": "the n=3 ladder holds within 0.2 rad",
+      "pass": false
+    },
+    {
+      "name": "the n=1 fold delta is pi",
+      "pass": true
+    },
+    {
+      "name": "the n=2 fold delta is zero",
+      "pass": true
+    },
+    {
+      "name": "the n=3 fold delta is pi",
+      "pass": true
+    },
+    {
+      "name": "no jackpot, no general RSA, no poly(log N) claim",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

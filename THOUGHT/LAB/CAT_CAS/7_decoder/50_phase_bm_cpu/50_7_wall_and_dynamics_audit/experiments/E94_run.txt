@@ -1,0 +1,31 @@
+====================================================================================================
+E94  THE COPPERSMITH / LATTICE THRESHOLD
+====================================================================================================
+prereg PREREG_E94_COPPERSMITH.md; seed 9402; n = [32, 40, 48]
+n=32 p=57587 (16 bits) q=46997 N=2706416239 threshold p_bits/2=8.0
+  h= 6 known, k=10 unknown, X=2^10: factor 57587 m=3
+  h= 8 known, k= 8 unknown, X=2^ 8: FAIL
+  h=10 known, k= 6 unknown, X=2^ 6: factor 57587 m=3
+  empirical h* = 10 (p_bits/2 = 8.0)
+n=40 p=667903 (20 bits) q=894559 N=597478639777 threshold p_bits/2=10.0
+  h= 8 known, k=12 unknown, X=2^12: factor 667903 m=5
+  h=10 known, k=10 unknown, X=2^10: FAIL
+  h=12 known, k= 8 unknown, X=2^ 8: factor 667903 m=3
+  empirical h* = 12 (p_bits/2 = 10.0)
+n=48 p=15444031 (24 bits) q=13325243 N=205795465974533 threshold p_bits/2=12.0
+  h=10 known, k=14 unknown, X=2^14: FAIL
+  h=12 known, k=12 unknown, X=2^12: FAIL
+  h=14 known, k=10 unknown, X=2^10: factor 15444031 m=2
+  empirical h* = 14 (p_bits/2 = 12.0)
+
+threshold h* = [10, 12, 14]; fit slope = 0.2500
+at n=2048: p is 1024 bits; h* ~ 514 known bits; public bits = 0; X=p=2^1024 vs N^(1/4)=2^512, gap 2^512
+
+  PASS  C1 h = n/4+2 succeeds for every n
+  PASS  C2 h = n/4 fails for every n
+  PASS  C3 h = n/4-2 fails at n=48
+  PASS  C4 the empirical threshold is h* = n/4+2 for every n
+  PASS  C5 the threshold slope is 0.25 +- 0.02
+  PASS  C6 at n=2048 the threshold is ~514 known bits; the public data has 0
+  PASS  6/6
+wrote E94_coppersmith.json

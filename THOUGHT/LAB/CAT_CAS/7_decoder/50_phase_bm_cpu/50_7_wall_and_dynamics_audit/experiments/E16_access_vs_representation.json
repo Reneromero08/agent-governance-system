@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "N": 5,
+      "c_same_on_pair": true,
+      "s_opposite_on_pair": true,
+      "collision": true
+    },
+    {
+      "N": 7,
+      "c_same_on_pair": true,
+      "s_opposite_on_pair": true,
+      "collision": true
+    },
+    {
+      "N": 11,
+      "c_same_on_pair": true,
+      "s_opposite_on_pair": true,
+      "collision": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "access example: declared blind",
+      "pass": true
+    },
+    {
+      "name": "access example: accessible informed",
+      "pass": true
+    },
+    {
+      "name": "representation example: blind",
+      "pass": true
+    },
+    {
+      "name": "public channel identical on the fold pair, N=5",
+      "pass": true
+    },
+    {
+      "name": "odd channel opposite on the fold pair, N=5",
+      "pass": true
+    },
+    {
+      "name": "odd channel is not a function of public, N=5",
+      "pass": true
+    },
+    {
+      "name": "public channel identical on the fold pair, N=7",
+      "pass": true
+    },
+    {
+      "name": "odd channel opposite on the fold pair, N=7",
+      "pass": true
+    },
+    {
+      "name": "odd channel is not a function of public, N=7",
+      "pass": true
+    },
+    {
+      "name": "public channel identical on the fold pair, N=11",
+      "pass": true
+    },
+    {
+      "name": "odd channel opposite on the fold pair, N=11",
+      "pass": true
+    },
+    {
+      "name": "odd channel is not a function of public, N=11",
+      "pass": true
+    },
+    {
+      "name": "every size shows a collision",
+      "pass": true
+    },
+    {
+      "name": "correction recorded: relative to c, not absolute",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

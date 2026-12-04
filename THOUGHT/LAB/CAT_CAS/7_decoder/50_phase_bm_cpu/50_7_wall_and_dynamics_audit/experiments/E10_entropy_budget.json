@@ -1,0 +1,451 @@
+{
+  "rows": [
+    {
+      "eps": 0.0,
+      "h_marginal": 1.0,
+      "h_conditional": 1.0,
+      "i_per_sample": 0.0,
+      "trace_distance": 2.220446049250313e-16,
+      "unitarity_error": 0.0,
+      "i_by_m": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "9": 0.0,
+        "15": 0.0,
+        "31": 0.0
+      }
+    },
+    {
+      "eps": 0.05,
+      "h_marginal": 1.0,
+      "h_conditional": 0.99819587904281,
+      "i_per_sample": 0.0018041209571899586,
+      "trace_distance": 2.220446049250313e-16,
+      "unitarity_error": 0.0,
+      "i_by_m": {
+        "1": 0.0018041209571899586,
+        "3": 0.004054619846190377,
+        "5": 0.006328126475472873,
+        "9": 0.010876420016616817,
+        "15": 0.017670248648985032,
+        "31": 0.03557254109162222
+      }
+    },
+    {
+      "eps": 0.1,
+      "h_marginal": 1.0,
+      "h_conditional": 0.9927744539878083,
+      "i_per_sample": 0.007225546012191719,
+      "trace_distance": 2.220446049250313e-16,
+      "unitarity_error": 0.0,
+      "i_by_m": {
+        "1": 0.007225546012191719,
+        "3": 0.016182897076541303,
+        "5": 0.0251706042579668,
+        "9": 0.0429677321301809,
+        "15": 0.06910023630713702,
+        "31": 0.13542195697707315
+      }
+    },
+    {
+      "eps": 0.2,
+      "h_marginal": 1.0,
+      "h_conditional": 0.9709505944546686,
+      "i_per_sample": 0.02904940554533142,
+      "trace_distance": 2.220446049250313e-16,
+      "unitarity_error": 0.0,
+      "i_by_m": {
+        "1": 0.02904940554533142,
+        "3": 0.06415844696747808,
+        "5": 0.09842420328485812,
+        "9": 0.16350375847613552,
+        "15": 0.2526273610645664,
+        "31": 0.44701669485162354
+      }
+    },
+    {
+      "eps": 0.4,
+      "h_marginal": 1.0,
+      "h_conditional": 0.8812908992306927,
+      "i_per_sample": 0.1187091007693073,
+      "trace_distance": 1.6653345369377348e-16,
+      "unitarity_error": 0.0,
+      "i_by_m": {
+        "1": 0.1187091007693073,
+        "3": 0.24720393359154502,
+        "5": 0.35837276096362114,
+        "9": 0.5347922808390324,
+        "15": 0.7135497760324845,
+        "31": 0.9222691058894921
+      }
+    },
+    {
+      "eps": 0.8,
+      "h_marginal": 1.0,
+      "h_conditional": 0.4689955935892811,
+      "i_per_sample": 0.5310044064107189,
+      "trace_distance": 2.498001805406602e-16,
+      "unitarity_error": 0.0,
+      "i_by_m": {
+        "1": 0.5310044064107189,
+        "3": 0.8157394066603448,
+        "5": 0.9289119725859171,
+        "9": 0.9896880743675849,
+        "15": 0.9994518207884437,
+        "31": 0.9999998043043556
+      }
+    },
+    {
+      "budget": {
+        "eps": 0.2,
+        "m": 31,
+        "h_public": 0.0,
+        "h_substrate": 0.9709505944546686,
+        "h_usable": 0.02904940554533142,
+        "h_loop": 0.44701669485162354,
+        "h_restore": 0.9709505944546686,
+        "bound": 0.900531571905274
+      }
+    },
+    {
+      "preregistration": [
+        {
+          "eps": 0.02,
+          "windows": {
+            "3": 22500,
+            "5": 62500,
+            "8": 160000
+          }
+        },
+        {
+          "eps": 0.05,
+          "windows": {
+            "3": 3600,
+            "5": 10000,
+            "8": 25600
+          }
+        },
+        {
+          "eps": 0.1,
+          "windows": {
+            "3": 900,
+            "5": 2500,
+            "8": 6400
+          }
+        },
+        {
+          "eps": 0.2,
+          "windows": {
+            "3": 225,
+            "5": 625,
+            "8": 1600
+          }
+        },
+        {
+          "eps": 0.4,
+          "windows": {
+            "3": 57,
+            "5": 157,
+            "8": 400
+          }
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "public channel identical",
+      "pass": true
+    },
+    {
+      "name": "odd channel is odd",
+      "pass": true
+    },
+    {
+      "name": "fold-even invariant is blind",
+      "pass": true
+    },
+    {
+      "name": "fold-even loop carries nothing",
+      "pass": true
+    },
+    {
+      "name": "written loop reads d (smuggle)",
+      "pass": true
+    },
+    {
+      "name": "restoration exact eps=0.0",
+      "pass": true
+    },
+    {
+      "name": "gate unitary eps=0.0",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.0 m=1",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.0 m=3",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.0 m=5",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.0 m=9",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.0 m=15",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.0 m=31",
+      "pass": true
+    },
+    {
+      "name": "restoration exact eps=0.05",
+      "pass": true
+    },
+    {
+      "name": "gate unitary eps=0.05",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.05 m=1",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.05 m=3",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.05 m=5",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.05 m=9",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.05 m=15",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.05 m=31",
+      "pass": true
+    },
+    {
+      "name": "restoration exact eps=0.1",
+      "pass": true
+    },
+    {
+      "name": "gate unitary eps=0.1",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.1 m=1",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.1 m=3",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.1 m=5",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.1 m=9",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.1 m=15",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.1 m=31",
+      "pass": true
+    },
+    {
+      "name": "restoration exact eps=0.2",
+      "pass": true
+    },
+    {
+      "name": "gate unitary eps=0.2",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.2 m=1",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.2 m=3",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.2 m=5",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.2 m=9",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.2 m=15",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.2 m=31",
+      "pass": true
+    },
+    {
+      "name": "restoration exact eps=0.4",
+      "pass": true
+    },
+    {
+      "name": "gate unitary eps=0.4",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.4 m=1",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.4 m=3",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.4 m=5",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.4 m=9",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.4 m=15",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.4 m=31",
+      "pass": true
+    },
+    {
+      "name": "restoration exact eps=0.8",
+      "pass": true
+    },
+    {
+      "name": "gate unitary eps=0.8",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.8 m=1",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.8 m=3",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.8 m=5",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.8 m=9",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.8 m=15",
+      "pass": true
+    },
+    {
+      "name": "data processing eps=0.8 m=31",
+      "pass": true
+    },
+    {
+      "name": "monotone in eps at m=1",
+      "pass": true
+    },
+    {
+      "name": "monotone in eps at m=3",
+      "pass": true
+    },
+    {
+      "name": "monotone in eps at m=5",
+      "pass": true
+    },
+    {
+      "name": "monotone in eps at m=9",
+      "pass": true
+    },
+    {
+      "name": "monotone in eps at m=15",
+      "pass": true
+    },
+    {
+      "name": "monotone in eps at m=31",
+      "pass": true
+    },
+    {
+      "name": "zero bias crosses nothing",
+      "pass": true
+    },
+    {
+      "name": "Monte Carlo matches the exact law",
+      "pass": true
+    },
+    {
+      "name": "shuffled null is blind",
+      "pass": true
+    },
+    {
+      "name": "same entropy, different readout",
+      "pass": true
+    },
+    {
+      "name": "budget bound holds",
+      "pass": true
+    },
+    {
+      "name": "I + H(x|o) = H(x) exactly",
+      "pass": true
+    },
+    {
+      "name": "one carrier read m times gives no gain",
+      "pass": true
+    },
+    {
+      "name": "independent carriers do gain",
+      "pass": true
+    },
+    {
+      "name": "pre-registration is finite",
+      "pass": true
+    },
+    {
+      "name": "z = eps*sqrt(m) approximation holds",
+      "pass": true
+    },
+    {
+      "name": "S0 nothing -> no information",
+      "pass": true
+    },
+    {
+      "name": "S1 public only -> no information",
+      "pass": true
+    },
+    {
+      "name": "S2 hidden scalar -> full information",
+      "pass": true
+    },
+    {
+      "name": "S3' the object -> full information",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

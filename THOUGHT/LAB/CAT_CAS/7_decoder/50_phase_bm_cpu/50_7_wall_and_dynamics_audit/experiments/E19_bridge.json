@@ -1,0 +1,275 @@
+{
+  "rows": [
+    {
+      "N": 15,
+      "a": 2,
+      "r": 4,
+      "family": 2,
+      "gcd_genuine": true,
+      "distinct_values": 1
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "r": 6,
+      "family": 2,
+      "gcd_genuine": true,
+      "distinct_values": 1
+    },
+    {
+      "N": 35,
+      "a": 2,
+      "r": 12,
+      "family": 2,
+      "gcd_genuine": true,
+      "distinct_values": 1
+    },
+    {
+      "N": 65,
+      "a": 2,
+      "r": 12,
+      "family": 2,
+      "gcd_genuine": true,
+      "distinct_values": 1
+    },
+    {
+      "N": 77,
+      "a": 3,
+      "r": 30,
+      "family": 2,
+      "gcd_genuine": true,
+      "distinct_values": 1
+    },
+    {
+      "N": 15,
+      "bases": [
+        2,
+        7
+      ],
+      "plain_family": 4,
+      "plain_ok": false,
+      "plain_prod_values": 3,
+      "linked_ok": true,
+      "linked_gcd_prod": 1
+    },
+    {
+      "N": 21,
+      "bases": [
+        2,
+        5
+      ],
+      "plain_family": 4,
+      "plain_ok": false,
+      "plain_prod_values": 3,
+      "linked_ok": true,
+      "linked_gcd_prod": 3
+    },
+    {
+      "N": 35,
+      "bases": [
+        2,
+        3
+      ],
+      "plain_family": 4,
+      "plain_ok": false,
+      "plain_prod_values": 3,
+      "linked_ok": true,
+      "linked_gcd_prod": 35
+    },
+    {
+      "N": 65,
+      "bases": [
+        2,
+        3
+      ],
+      "plain_family": 4,
+      "plain_ok": false,
+      "plain_prod_values": 3,
+      "linked_ok": true,
+      "linked_gcd_prod": 5
+    },
+    {
+      "N": 77,
+      "bases": [
+        3,
+        5
+      ],
+      "plain_family": 4,
+      "plain_ok": false,
+      "plain_prod_values": 3,
+      "linked_ok": true,
+      "linked_gcd_prod": 77
+    },
+    {
+      "stages": 1,
+      "bit_collapses": 1,
+      "bridge_collapses": 1,
+      "gamma": 1.0
+    },
+    {
+      "stages": 2,
+      "bit_collapses": 2,
+      "bridge_collapses": 1,
+      "gamma": 2.0
+    },
+    {
+      "stages": 4,
+      "bit_collapses": 4,
+      "bridge_collapses": 1,
+      "gamma": 4.0
+    },
+    {
+      "stages": 8,
+      "bit_collapses": 8,
+      "bridge_collapses": 1,
+      "gamma": 8.0
+    },
+    {
+      "stages": 16,
+      "bit_collapses": 16,
+      "bridge_collapses": 1,
+      "gamma": 16.0
+    },
+    {
+      "stages": 64,
+      "bit_collapses": 64,
+      "bridge_collapses": 1,
+      "gamma": 64.0
+    }
+  ],
+  "checks": [
+    {
+      "name": "gcd genuine on the fold orbit N=15",
+      "pass": true
+    },
+    {
+      "name": "gcd genuine on the fold orbit N=21",
+      "pass": true
+    },
+    {
+      "name": "gcd genuine on the fold orbit N=35",
+      "pass": true
+    },
+    {
+      "name": "gcd genuine on the fold orbit N=65",
+      "pass": true
+    },
+    {
+      "name": "gcd genuine on the fold orbit N=77",
+      "pass": true
+    },
+    {
+      "name": "plain product keeps inherited invariants N=15",
+      "pass": true
+    },
+    {
+      "name": "plain product breaks the relational invariant N=15",
+      "pass": true
+    },
+    {
+      "name": "orbit-respecting link keeps it N=15",
+      "pass": true
+    },
+    {
+      "name": "linked composite answers N=15",
+      "pass": true
+    },
+    {
+      "name": "plain product keeps inherited invariants N=21",
+      "pass": true
+    },
+    {
+      "name": "plain product breaks the relational invariant N=21",
+      "pass": true
+    },
+    {
+      "name": "orbit-respecting link keeps it N=21",
+      "pass": true
+    },
+    {
+      "name": "linked composite answers N=21",
+      "pass": true
+    },
+    {
+      "name": "plain product keeps inherited invariants N=35",
+      "pass": true
+    },
+    {
+      "name": "plain product breaks the relational invariant N=35",
+      "pass": true
+    },
+    {
+      "name": "orbit-respecting link keeps it N=35",
+      "pass": true
+    },
+    {
+      "name": "linked composite answers N=35",
+      "pass": true
+    },
+    {
+      "name": "plain product keeps inherited invariants N=65",
+      "pass": true
+    },
+    {
+      "name": "plain product breaks the relational invariant N=65",
+      "pass": true
+    },
+    {
+      "name": "orbit-respecting link keeps it N=65",
+      "pass": true
+    },
+    {
+      "name": "linked composite answers N=65",
+      "pass": true
+    },
+    {
+      "name": "plain product keeps inherited invariants N=77",
+      "pass": true
+    },
+    {
+      "name": "plain product breaks the relational invariant N=77",
+      "pass": true
+    },
+    {
+      "name": "orbit-respecting link keeps it N=77",
+      "pass": true
+    },
+    {
+      "name": "linked composite answers N=77",
+      "pass": true
+    },
+    {
+      "name": "Gamma equals depth k=1",
+      "pass": true
+    },
+    {
+      "name": "Gamma equals depth k=2",
+      "pass": true
+    },
+    {
+      "name": "Gamma equals depth k=4",
+      "pass": true
+    },
+    {
+      "name": "Gamma equals depth k=8",
+      "pass": true
+    },
+    {
+      "name": "Gamma equals depth k=16",
+      "pass": true
+    },
+    {
+      "name": "Gamma equals depth k=64",
+      "pass": true
+    },
+    {
+      "name": "off-invariant query forces a collapse",
+      "pass": true
+    },
+    {
+      "name": "collapse is counted",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

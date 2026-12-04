@@ -1,0 +1,127 @@
+{
+  "rows": [
+    {
+      "cell": "fm",
+      "digital_rate": 0.08210558285506792,
+      "analog_rate": 0.08054286712188972,
+      "delta_rate": -0.001562715733178191,
+      "analog_a": 0.7812658110823303,
+      "analog_c": 1,
+      "agreement": 0.21873418891766971,
+      "duration": 9.7,
+      "tone_ratio": 923.1991684066209,
+      "digital_a": 0.8210558285506792,
+      "digital_c": 1
+    },
+    {
+      "cell": "null",
+      "digital_rate": 0.18907648781932804,
+      "analog_rate": 0.18163541344040326,
+      "delta_rate": -0.007441074378924772,
+      "analog_a": 1.7981905930599924,
+      "analog_c": 2,
+      "agreement": 0.2018094069400076,
+      "duration": 9.9,
+      "tone_ratio": 1056.961098394159,
+      "digital_a": 1.8907648781932804,
+      "digital_c": 2
+    },
+    {
+      "cell": "defect",
+      "digital_rate": -0.021235356505015384,
+      "analog_rate": -0.028280812959290944,
+      "delta_rate": -0.00704545645427556,
+      "analog_a": -0.27998004829698037,
+      "analog_c": 0,
+      "agreement": 0.27998004829698037,
+      "duration": 9.9,
+      "tone_ratio": 1291.8150036843767,
+      "digital_a": -0.21235356505015385,
+      "digital_c": 0
+    },
+    {
+      "cell": "random",
+      "digital_rate": -0.020704950489455354,
+      "analog_rate": -0.02771617235341245,
+      "delta_rate": -0.007011221863957095,
+      "analog_a": -0.27439010629878324,
+      "analog_c": 0,
+      "agreement": 0.27439010629878324,
+      "duration": 9.9,
+      "tone_ratio": 1347.103027712332,
+      "digital_a": -0.20704950489455354,
+      "digital_c": 0
+    }
+  ],
+  "checks": [
+    {
+      "name": "fm: digital estimators agree",
+      "pass": true
+    },
+    {
+      "name": "fm: analog estimators agree",
+      "pass": true
+    },
+    {
+      "name": "fm: analog tone ratio > 100",
+      "pass": true
+    },
+    {
+      "name": "fm: analog rate within 0.01 of digital",
+      "pass": true
+    },
+    {
+      "name": "null: digital estimators agree",
+      "pass": true
+    },
+    {
+      "name": "null: analog estimators agree",
+      "pass": true
+    },
+    {
+      "name": "null: analog tone ratio > 100",
+      "pass": true
+    },
+    {
+      "name": "null: analog rate within 0.01 of digital",
+      "pass": true
+    },
+    {
+      "name": "defect: digital estimators agree",
+      "pass": true
+    },
+    {
+      "name": "defect: analog estimators agree",
+      "pass": true
+    },
+    {
+      "name": "defect: analog tone ratio > 100",
+      "pass": true
+    },
+    {
+      "name": "defect: analog rate within 0.01 of digital",
+      "pass": true
+    },
+    {
+      "name": "random: digital estimators agree",
+      "pass": true
+    },
+    {
+      "name": "random: analog estimators agree",
+      "pass": true
+    },
+    {
+      "name": "random: analog tone ratio > 100",
+      "pass": true
+    },
+    {
+      "name": "random: analog rate within 0.01 of digital",
+      "pass": true
+    },
+    {
+      "name": "the instance ordering survives the analog path",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,123 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E116_SEMICLASSICAL_NO_R.md",
+  "seed": 11600,
+  "validation": [
+    {
+      "N": 15,
+      "a": 2,
+      "w": 4,
+      "t": 8,
+      "tv": 0.0013500000000000179,
+      "time_s": 0.17947864532470703
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "w": 5,
+      "t": 10,
+      "tv": 0.01624717604316383,
+      "time_s": 0.46233367919921875
+    },
+    {
+      "N": 33,
+      "a": 2,
+      "w": 6,
+      "t": 12,
+      "tv": 0.02212380178288028,
+      "time_s": 1.2537753582000732
+    }
+  ],
+  "rows": [
+    {
+      "N": 1943233,
+      "a": 5,
+      "w": 21,
+      "r": 970154,
+      "t": 42,
+      "M": 4,
+      "x": [
+        525156729741,
+        2082226056023,
+        134051125219,
+        417213160498
+      ],
+      "maps": [
+        970154,
+        970154,
+        970154,
+        970154
+      ],
+      "hit": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "factor": [
+        1019,
+        1907
+      ],
+      "tape": true,
+      "state": 4194304,
+      "fit": false,
+      "time_s": 25.782212018966675
+    },
+    {
+      "N": 3573103,
+      "a": 2,
+      "w": 22,
+      "r": 356932,
+      "t": 44,
+      "M": 4,
+      "x": [
+        5565266457491,
+        17083098348012,
+        10464662571443,
+        5033802363163
+      ],
+      "maps": [
+        356932,
+        356932,
+        356932,
+        356932
+      ],
+      "hit": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "factor": [
+        1811,
+        1973
+      ],
+      "tape": true,
+      "state": 8388608,
+      "fit": false,
+      "time_s": 53.101665019989014
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the |1> source matches qpe_distribution (TV<0.05)",
+      "pass": true
+    },
+    {
+      "name": "C2 the source recovers r>1e5 at w=21,22 without r",
+      "pass": true
+    },
+    {
+      "name": "C3 pow(a,r,N)=1 and the factor follows",
+      "pass": true
+    },
+    {
+      "name": "C4 the tape bits read and restore",
+      "pass": true
+    },
+    {
+      "name": "C5 the state 2^(w+1) exceeds the 2^20 tape at w=21,22",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,156 @@
+{
+  "n": 128,
+  "constraints": 130,
+  "chains": 200,
+  "temps": [
+    0.1,
+    0.2,
+    0.4
+  ],
+  "rows": [
+    {
+      "arm": "G",
+      "energy": "clause",
+      "T": 0.1,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "arm": "G",
+      "energy": "clause",
+      "T": 0.2,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "arm": "G",
+      "energy": "clause",
+      "T": 0.4,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "arm": "G",
+      "energy": "quad",
+      "T": 0.1,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "arm": "G",
+      "energy": "quad",
+      "T": 0.2,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "arm": "G",
+      "energy": "quad",
+      "T": 0.4,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "arm": "S",
+      "energy": "clause",
+      "T": 0.1,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "arm": "S",
+      "energy": "clause",
+      "T": 0.2,
+      "reached": 2,
+      "chains": 200,
+      "p": 0.01,
+      "ci95": [
+        0.0,
+        0.023789822333880883
+      ]
+    },
+    {
+      "arm": "S",
+      "energy": "clause",
+      "T": 0.4,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "arm": "S",
+      "energy": "quad",
+      "T": 0.1,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "arm": "S",
+      "energy": "quad",
+      "T": 0.2,
+      "reached": 3,
+      "chains": 200,
+      "p": 0.015,
+      "ci95": [
+        0.0,
+        0.03184631116891766
+      ]
+    },
+    {
+      "arm": "S",
+      "energy": "quad",
+      "T": 0.4,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+public_half_chiral       n=8 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.646/0.675 best_f=11 pins=true/true elapsed=11.8s
+public_half_shuffle_null n=8 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.681/0.698 best_f=5 pins=true/true elapsed=11.8s
+hidden_half_control      n=8 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.611/0.679 best_f=13 pins=true/true elapsed=11.8s
+candidate_search_half            n=8 verdict=ONE_BIT_SEARCH_NO_CROSSING auc=0.439/0.571 delta=-0.0551 fold=1.000 pins=true/true elapsed=24.5s
+candidate_search_half_hidden_control n=8 verdict=ONE_BIT_SEARCH_GATE_NOT_LIVE auc=0.406/0.580 delta=-0.2125 fold=1.000 pins=true/true elapsed=24.5s
+fractional_microstep_direction_public        n=8 verdict=MICROSTEP_DIRECTION_NOT_RESOLVED auc=0.511/0.563 delta=0.0210 fold=1.000 pins=true/true elapsed=30.1s
+fractional_microstep_search_public           n=8 verdict=MICROSTEP_SEARCH_NO_CROSSING auc=0.557/0.576 delta=0.0666 fold=1.000 pins=true/true elapsed=29.4s
+fractional_microstep_search_hidden_control   n=8 verdict=MICROSTEP_SEARCH_GATE_NOT_LIVE auc=0.318/0.589 delta=-0.3046 fold=1.000 pins=true/true elapsed=29.2s
+wrote /root/e153_native_half/chiral_pdn_native_result.json
+wrote /root/e153_native_half/chiral_pdn_native_features.csv
+wrote /root/e153_native_half/chiral_pdn_candidate_search_result.json
+wrote /root/e153_native_half/chiral_pdn_candidate_search.csv
+wrote /root/e153_native_half/chiral_pdn_microstep_result.json
+wrote /root/e153_native_half/chiral_pdn_microstep.csv
+exit 0

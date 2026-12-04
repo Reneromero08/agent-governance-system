@@ -1,0 +1,50 @@
+{
+  "run": "E91_orbit_entanglement.json",
+  "rows": 7,
+  "slope_log2r": 1.0446267804853262,
+  "slope_smid": 0.5000242104463761,
+  "chi_exp_growth": 76.19047619047619,
+  "checks": [
+    {
+      "name": "V1 every orbit closes with r distinct elements",
+      "pass": true
+    },
+    {
+      "name": "V2 S_exp is log2 r and matches the stored value",
+      "pass": true
+    },
+    {
+      "name": "V3 the full suffix curve and ranks replay exactly",
+      "pass": true
+    },
+    {
+      "name": "V4 the middle cut is 2^(n//2)",
+      "pass": true
+    },
+    {
+      "name": "V5 log2 r >= n - 2.2 (exponential orbit)",
+      "pass": true
+    },
+    {
+      "name": "V6 slope log2 r matches the stored fit",
+      "pass": true
+    },
+    {
+      "name": "V7 slope S_mid matches the stored fit",
+      "pass": true
+    },
+    {
+      "name": "V8 slope log2 r is in [0.9, 1.1]",
+      "pass": true
+    },
+    {
+      "name": "V9 slope S_mid is in [0.45, 0.55]",
+      "pass": true
+    },
+    {
+      "name": "V10 the exponent/work rank grows: chi(16)/chi(10) > 50",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

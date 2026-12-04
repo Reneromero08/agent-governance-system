@@ -1,0 +1,187 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E152_WINE_HALF.md",
+  "even_hidden": [
+    {
+      "mode": "hidden_chiral_control",
+      "n": 8,
+      "trials": 84,
+      "auc": 0.910997732,
+      "null95": 0.679138322,
+      "null_mean": 0.626417234,
+      "best_feature": 2,
+      "raw_auc": 0.089002268,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 10.284862,
+      "verdict": "PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE"
+    },
+    {
+      "mode": "hidden_chiral_control",
+      "n": 10,
+      "trials": 84,
+      "auc": 0.928004535,
+      "null95": 0.691043084,
+      "null_mean": 0.631115363,
+      "best_feature": 2,
+      "raw_auc": 0.071995465,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 10.287863,
+      "verdict": "PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE"
+    }
+  ],
+  "even_public": [
+    {
+      "mode": "public_chiral_native",
+      "n": 8,
+      "trials": 84,
+      "auc": 0.596371882,
+      "null95": 0.677437642,
+      "null_mean": 0.621045918,
+      "best_feature": 8,
+      "raw_auc": 0.403628118,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 10.285853,
+      "verdict": "PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING"
+    },
+    {
+      "mode": "public_chiral_native",
+      "n": 10,
+      "trials": 84,
+      "auc": 0.612811791,
+      "null95": 0.701247166,
+      "null_mean": 0.630406746,
+      "best_feature": 0,
+      "raw_auc": 0.612811791,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 10.286668,
+      "verdict": "PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING"
+    }
+  ],
+  "half_hidden": [
+    {
+      "mode": "hidden_half_control",
+      "n": 8,
+      "trials": 84,
+      "auc": 0.965419501,
+      "null95": 0.682539683,
+      "null_mean": 0.623462302,
+      "best_feature": 2,
+      "raw_auc": 0.034580499,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 10.287937,
+      "verdict": "PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE"
+    }
+  ],
+  "half_public": [
+    {
+      "mode": "public_half_chiral",
+      "n": 8,
+      "trials": 84,
+      "auc": 0.599773243,
+      "null95": 0.678571429,
+      "null_mean": 0.630831916,
+      "best_feature": 8,
+      "raw_auc": 0.599773243,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 10.288718,
+      "verdict": "PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING"
+    }
+  ],
+  "half_shuffle": [
+    {
+      "mode": "public_half_shuffle_null",
+      "n": 8,
+      "trials": 84,
+      "auc": 0.609410431,
+      "null95": 0.683673469,
+      "null_mean": 0.628621032,
+      "best_feature": 6,
+      "raw_auc": 0.390589569,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 10.286565,
+      "verdict": "PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING"
+    }
+  ],
+  "half_candidate": [
+    {
+      "mode": "candidate_search_half",
+      "n": 8,
+      "instances": 84,
+      "candidate_trials": 168,
+      "fold_magnitude_exact": 1.0,
+      "true_candidate_mean": 0.130138955,
+      "false_candidate_mean": 0.124835793,
+      "mean_true_minus_false": 0.005303162,
+      "auc_true_beats_false": 0.520124717,
+      "null95": 0.590702948,
+      "null_mean": 0.501930981,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 20.779517,
+      "verdict": "ONE_BIT_SEARCH_NO_CROSSING"
+    }
+  ],
+  "half_candidate_hidden": [
+    {
+      "mode": "candidate_search_half_hidden_control",
+      "n": 8,
+      "instances": 84,
+      "candidate_trials": 168,
+      "fold_magnitude_exact": 1.0,
+      "true_candidate_mean": 0.131085492,
+      "false_candidate_mean": -0.102364419,
+      "mean_true_minus_false": 0.233449911,
+      "auc_true_beats_false": 0.93792517,
+      "null95": 0.570153061,
+      "null_mean": 0.49921875,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 20.776694,
+      "verdict": "ONE_BIT_SEARCH_GATE_LIVE"
+    }
+  ],
+  "toy_order": {
+    "base": 3,
+    "mod": 256,
+    "r": 64,
+    "pow": 1,
+    "min": 129,
+    "ok": true
+  },
+  "checks": [
+    {
+      "name": "C1 the Wine even hidden control is live (both n >= 0.8)",
+      "pass": true
+    },
+    {
+      "name": "C2 the Wine half hidden control is live (>= 0.8)",
+      "pass": true
+    },
+    {
+      "name": "C3 the Wine half public is at chance (<= 0.65)",
+      "pass": true
+    },
+    {
+      "name": "C4 the Wine half candidate search is at chance (<= 0.65)",
+      "pass": true
+    },
+    {
+      "name": "C5 the Wine half candidate hidden gate is live (>= 0.8)",
+      "pass": true
+    },
+    {
+      "name": "C6 the exact toy order check passes; the half carrier is not an order",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "verdict": "WINE_HALF_CARRIER_LIVE__PUBLIC_NULL",
+  "note": "the Wine port is live for the even hidden control (0.911/0.928); the half-frequency hidden control is live at 0.965 and the half candidate gate at 0.938. The half public is 0.600 and the half candidate search 0.520 (chance). The E139 Linux half null was a dead port, not a carrier result: the half carrier is a live encoding, but the public tape still carries no orientation.",
+  "next_route": "a public-tape re-encoding that binds the orientation to the live half carrier, or the O(N) QPE; no poly(log N) claim."
+}

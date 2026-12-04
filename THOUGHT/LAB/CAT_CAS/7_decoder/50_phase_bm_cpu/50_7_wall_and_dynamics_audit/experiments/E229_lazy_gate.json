@@ -1,0 +1,44 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E229_GATE_LAZY.md",
+  "seed": 22900,
+  "rows": [
+    {
+      "n": 8,
+      "N": 13,
+      "b": 3,
+      "exhaustive": 104,
+      "ok": 104,
+      "ccx": 258,
+      "cnot": 495,
+      "x": 66
+    },
+    {
+      "n": 2048,
+      "N_bits": 2048,
+      "b": 9,
+      "trials": 8,
+      "ok": 8,
+      "ccx": 148059,
+      "cnot": 277695
+    }
+  ],
+  "checks": [
+    {
+      "name": "T1 the gate-level reduction is exact at n=8",
+      "pass": true
+    },
+    {
+      "name": "T2 the gate-level reduction is exact at n=2048",
+      "pass": true
+    },
+    {
+      "name": "T3 the scratch is restored",
+      "pass": true
+    },
+    {
+      "name": "T4 no general RSA break; a circuit test only",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

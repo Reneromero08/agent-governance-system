@@ -1,0 +1,94 @@
+{
+  "rows": [
+    {
+      "tool": "20.5 phase lasing",
+      "kd_callable": [],
+      "deterministic_grating": true,
+      "deterministic_fft": true,
+      "c1": false,
+      "c2": false,
+      "c3": false,
+      "c4": false,
+      "phase": "exp(i 2 pi (a^x mod N)/N)"
+    },
+    {
+      "tool": "20.9 filter bank",
+      "kd_callable": [],
+      "forward_params": [
+        "z"
+      ],
+      "deterministic_forward": true,
+      "c1": false,
+      "c2": false,
+      "c3": false,
+      "c4": false,
+      "phase": "fixed heads f_h = 2^h / 2^H"
+    },
+    {
+      "tool": "20.11 contained cavity",
+      "kd_callable": [],
+      "grating_params": [
+        "a",
+        "N",
+        "M"
+      ],
+      "deterministic_grating": true,
+      "c1": false,
+      "c2": false,
+      "c3": false,
+      "c4": false,
+      "phase": "eigenbasis of the a^x mod N grating"
+    }
+  ],
+  "checks": [
+    {
+      "name": "20.5 does not expose oracle(k,d)",
+      "pass": true
+    },
+    {
+      "name": "20.5 has no per-query frequency",
+      "pass": true
+    },
+    {
+      "name": "20.5 is deterministic, not fresh bits",
+      "pass": true
+    },
+    {
+      "name": "20.5 is the mod-exp sequence, not the coset phase",
+      "pass": true
+    },
+    {
+      "name": "20.9 does not expose oracle(k,d)",
+      "pass": true
+    },
+    {
+      "name": "20.9 has no per-query frequency",
+      "pass": true
+    },
+    {
+      "name": "20.9 is deterministic, not fresh bits",
+      "pass": true
+    },
+    {
+      "name": "20.9 is the fixed grating, not the coset phase",
+      "pass": true
+    },
+    {
+      "name": "20.11 does not expose oracle(k,d)",
+      "pass": true
+    },
+    {
+      "name": "20.11 has no per-query frequency",
+      "pass": true
+    },
+    {
+      "name": "20.11 is deterministic, not fresh bits",
+      "pass": true
+    },
+    {
+      "name": "20.11 is the eigenbasis of the mod-exp grating",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

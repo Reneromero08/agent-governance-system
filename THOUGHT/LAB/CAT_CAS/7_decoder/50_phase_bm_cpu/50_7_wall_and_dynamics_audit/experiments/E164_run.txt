@@ -1,0 +1,22 @@
+PATTERN PHASE n=8 tone=200Hz trials=42 sender=4 rcvr=2
+=== preflight ===
+  drive=0.059372 no_send=0.014291 ratio=4.2 live=YES
+=== mode=pat_small ===
+  trial 1/42 val=15 rot=0.0586 I=0.002095 Q=-0.061132 m=0.061168
+  trial 11/42 val=175 rot=0.6836 I=0.018276 Q=-0.134097 m=0.135337
+  trial 21/42 val=79 rot=0.3086 I=0.009147 Q=-0.052214 m=0.053009
+  trial 31/42 val=239 rot=0.9336 I=0.007571 Q=-0.053486 m=0.054019
+  trial 41/42 val=143 rot=0.5586 I=0.009727 Q=-0.051051 m=0.051969
+=== mode=pat_large ===
+  trial 1/42 val=3 rot=0.0117 I=0.007151 Q=-0.060322 m=0.060744
+  trial 11/42 val=251 rot=0.9805 I=0.011681 Q=-0.052788 m=0.054065
+  trial 21/42 val=179 rot=0.6992 I=0.007784 Q=-0.052204 m=0.052781
+  trial 31/42 val=43 rot=0.1680 I=0.007590 Q=-0.052180 m=0.052729
+  trial 41/42 val=99 rot=0.3867 I=0.010086 Q=-0.056274 m=0.057170
+=== mode=pat_null ===
+  trial 1/42 val=57 rot=0.2227 I=0.008975 Q=-0.051382 m=0.052160
+  trial 11/42 val=245 rot=0.9570 I=0.007924 Q=-0.052505 m=0.053099
+  trial 21/42 val=26 rot=0.1016 I=0.007722 Q=-0.050632 m=0.051218
+  trial 31/42 val=41 rot=0.1602 I=0.012975 Q=-0.049479 m=0.051152
+  trial 41/42 val=165 rot=0.6445 I=0.016856 Q=-0.063150 m=0.065361
+wrote /root/E164_pattern_phase.csv

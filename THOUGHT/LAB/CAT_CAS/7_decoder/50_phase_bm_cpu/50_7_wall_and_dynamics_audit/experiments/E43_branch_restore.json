@@ -1,0 +1,72 @@
+{
+  "t": 6,
+  "rows": [
+    {
+      "N": 15,
+      "a": 2,
+      "order": 4,
+      "p_max": 0.25,
+      "mean_sq": 0.25,
+      "best_restore": 0.25
+    },
+    {
+      "N": 15,
+      "a": 4,
+      "order": 2,
+      "p_max": 0.5,
+      "mean_sq": 0.5,
+      "best_restore": 0.5
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "order": 6,
+      "p_max": 0.16699218750000003,
+      "mean_sq": 0.11160278320312496,
+      "best_restore": 0.16699218750000003
+    },
+    {
+      "N": 21,
+      "a": 4,
+      "order": 3,
+      "p_max": 0.3334960937500001,
+      "mean_sq": 0.22246551513671872,
+      "best_restore": 0.3334960937500001
+    }
+  ],
+  "checks": [
+    {
+      "name": "(15,2): best restore <= 1/order + O(1/M)",
+      "pass": true
+    },
+    {
+      "name": "(15,2): best restore <= 0.5",
+      "pass": true
+    },
+    {
+      "name": "(15,4): best restore <= 1/order + O(1/M)",
+      "pass": true
+    },
+    {
+      "name": "(15,4): best restore <= 0.5",
+      "pass": true
+    },
+    {
+      "name": "(21,2): best restore <= 1/order + O(1/M)",
+      "pass": true
+    },
+    {
+      "name": "(21,2): best restore <= 0.5",
+      "pass": true
+    },
+    {
+      "name": "(21,4): best restore <= 1/order + O(1/M)",
+      "pass": true
+    },
+    {
+      "name": "(21,4): best restore <= 0.5",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

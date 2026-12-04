@@ -1,0 +1,210 @@
+{
+  "rows": [
+    {
+      "config": "uniform 0.20 x 4",
+      "k": 4,
+      "predicted": 0.11619762218132568,
+      "measured": 0.11802321851438621,
+      "gap": 0.0018255963330605363
+    },
+    {
+      "config": "uniform 0.05 x 4",
+      "k": 4,
+      "predicted": 0.007216483828759834,
+      "measured": 0.008216094776520225,
+      "gap": 0.0009996109477603907
+    },
+    {
+      "config": "decaying 40/20/10/05",
+      "k": 4,
+      "predicted": 0.1567881732840204,
+      "measured": 0.15930024519512723,
+      "gap": 0.0025120719111068335
+    },
+    {
+      "config": "one hot 0.80 + 3 blind",
+      "k": 4,
+      "predicted": 0.5310044064107189,
+      "measured": 0.5322387966640942,
+      "gap": 0.0012343902533753504
+    },
+    {
+      "config": "one hot 0.80 + 3 blind, k=2",
+      "k": 2,
+      "predicted": 0.5310044064107189,
+      "measured": 0.5281226838673532,
+      "gap": 0.0028817225433657168
+    },
+    {
+      "nopool_eps1": 0.0,
+      "i1": 0.0,
+      "i2": 0.0,
+      "joint": 2.28994303941406e-05
+    },
+    {
+      "nopool_eps1": 0.2,
+      "i1": 0.02904940554533142,
+      "i2": 0.0,
+      "joint": 0.029553341947699197
+    },
+    {
+      "nopool_eps1": 0.4,
+      "i1": 0.1187091007693073,
+      "i2": 0.0,
+      "joint": 0.11816550135579731
+    },
+    {
+      "nopool_eps1": 0.8,
+      "i1": 0.5310044064107189,
+      "i2": 0.0,
+      "joint": 0.5324163973216879
+    },
+    {
+      "cap_k": 1,
+      "h_sum": 1.0,
+      "i_sum": 0.02904940554533142,
+      "noise_sum": 0.9709505944546686,
+      "identity": true
+    },
+    {
+      "cap_k": 2,
+      "h_sum": 2.0,
+      "i_sum": 0.05809881109066284,
+      "noise_sum": 1.9419011889093372,
+      "identity": true
+    },
+    {
+      "cap_k": 3,
+      "h_sum": 3.0,
+      "i_sum": 0.08714821663599426,
+      "noise_sum": 2.9128517833640055,
+      "identity": true
+    },
+    {
+      "cap_k": 4,
+      "h_sum": 4.0,
+      "i_sum": 0.11619762218132568,
+      "noise_sum": 3.8838023778186743,
+      "identity": true
+    },
+    {
+      "restore_k": 1,
+      "trace_distance": 0.0,
+      "unitarity": 0.0,
+      "entropy": 0.9709505944546686
+    },
+    {
+      "restore_k": 2,
+      "trace_distance": 0.0,
+      "unitarity": 0.0,
+      "entropy": 1.9419011889093372
+    },
+    {
+      "restore_k": 4,
+      "trace_distance": 0.0,
+      "unitarity": 0.0,
+      "entropy": 3.8838023778186743
+    },
+    {
+      "prereg_k": 1,
+      "eps": 0.05,
+      "per_channel": 10000,
+      "total": 10000
+    },
+    {
+      "prereg_k": 2,
+      "eps": 0.05,
+      "per_channel": 10000,
+      "total": 20000
+    },
+    {
+      "prereg_k": 4,
+      "eps": 0.05,
+      "per_channel": 10000,
+      "total": 40000
+    }
+  ],
+  "checks": [
+    {
+      "name": "additive: uniform 0.20 x 4",
+      "pass": true
+    },
+    {
+      "name": "additive: uniform 0.05 x 4",
+      "pass": true
+    },
+    {
+      "name": "additive: decaying 40/20/10/05",
+      "pass": true
+    },
+    {
+      "name": "additive: one hot 0.80 + 3 blind",
+      "pass": true
+    },
+    {
+      "name": "additive: one hot 0.80 + 3 blind, k=2",
+      "pass": true
+    },
+    {
+      "name": "no pooling at eps_1=0.0",
+      "pass": true
+    },
+    {
+      "name": "blind channel stays exactly blind, eps_1=0.0",
+      "pass": true
+    },
+    {
+      "name": "no pooling at eps_1=0.2",
+      "pass": true
+    },
+    {
+      "name": "blind channel stays exactly blind, eps_1=0.2",
+      "pass": true
+    },
+    {
+      "name": "no pooling at eps_1=0.4",
+      "pass": true
+    },
+    {
+      "name": "blind channel stays exactly blind, eps_1=0.4",
+      "pass": true
+    },
+    {
+      "name": "no pooling at eps_1=0.8",
+      "pass": true
+    },
+    {
+      "name": "blind channel stays exactly blind, eps_1=0.8",
+      "pass": true
+    },
+    {
+      "name": "identity holds for every k",
+      "pass": true
+    },
+    {
+      "name": "restoration exact at k=1",
+      "pass": true
+    },
+    {
+      "name": "gate unitary at k=1",
+      "pass": true
+    },
+    {
+      "name": "restoration exact at k=2",
+      "pass": true
+    },
+    {
+      "name": "gate unitary at k=2",
+      "pass": true
+    },
+    {
+      "name": "restoration exact at k=4",
+      "pass": true
+    },
+    {
+      "name": "gate unitary at k=4",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

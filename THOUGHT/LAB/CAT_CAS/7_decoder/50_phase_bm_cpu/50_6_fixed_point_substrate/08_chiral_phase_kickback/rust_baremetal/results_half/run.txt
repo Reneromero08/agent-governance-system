@@ -1,0 +1,14 @@
+public_half_chiral       n=8 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.685/0.682 best_f=7 pins=true/true elapsed=10.2s
+public_half_shuffle_null n=8 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.618/0.670 best_f=14 pins=true/true elapsed=10.2s
+hidden_half_control      n=8 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.615/0.685 best_f=1 pins=true/true elapsed=10.2s
+candidate_search_half            n=8 verdict=ONE_BIT_SEARCH_NO_CROSSING auc=0.506/0.588 delta=0.0008 fold=1.000 pins=true/true elapsed=20.6s
+candidate_search_half_hidden_control n=8 verdict=ONE_BIT_SEARCH_GATE_NOT_LIVE auc=0.424/0.561 delta=-0.0370 fold=1.000 pins=true/true elapsed=20.6s
+fractional_microstep_direction_public        n=8 verdict=MICROSTEP_DIRECTION_NOT_RESOLVED auc=0.545/0.586 delta=0.0157 fold=1.000 pins=true/true elapsed=21.3s
+fractional_microstep_search_public           n=8 verdict=MICROSTEP_SEARCH_NO_CROSSING auc=0.404/0.569 delta=-0.0396 fold=1.000 pins=true/true elapsed=21.3s
+fractional_microstep_search_hidden_control   n=8 verdict=MICROSTEP_SEARCH_GATE_NOT_LIVE auc=0.399/0.584 delta=-0.0454 fold=1.000 pins=true/true elapsed=21.3s
+wrote results_half/chiral_pdn_native_result.json
+wrote results_half/chiral_pdn_native_features.csv
+wrote results_half/chiral_pdn_candidate_search_result.json
+wrote results_half/chiral_pdn_candidate_search.csv
+wrote results_half/chiral_pdn_microstep_result.json
+wrote results_half/chiral_pdn_microstep.csv

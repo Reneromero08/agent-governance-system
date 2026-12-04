@@ -1,0 +1,21 @@
+====================================================================================================
+E106  THE CONTROLLED-U SOURCE AT w=19-20 AND THE TAPE CUTOFF
+====================================================================================================
+prereg PREREG_E106_W19_W20_CUTOFF.md; seed 10600; t=2w; tape 2^20 cells = 8388608 bytes
+w=17 N=   82519 p=   179 q=   461 a=2 r=   40940 map=40940 factor=[179, 461]
+      t=34 amps=262144 bytes=4194304 fit_amp=True fit_complex=True time=0.1s restore=True
+w=18 N=  195673 p=   419 q=   467 a=2 r=   97394 map=97394 factor=[]
+      t=36 amps=524288 bytes=8388608 fit_amp=True fit_complex=True time=0.2s restore=True
+w=19 N=  325183 p=   433 q=   751 a=2 r=    9000 map=9000 factor=[433, 751]
+      t=38 amps=1048576 bytes=16777216 fit_amp=True fit_complex=False time=0.7s restore=True
+w=20 N=  696649 p=   811 q=   859 a=2 r=   38610 map=38610 factor=[]
+      t=40 amps=2097152 bytes=33554432 fit_amp=False fit_complex=False time=2.0s restore=True
+
+  PASS  C1 the order is recovered for w=17..20
+  PASS  C2 pow(a,r,N)=1 for every case
+  PASS  C3 the tape bits read and the tape restores bit-exactly
+  PASS  C4 the complex-state cutoff is w=18 (w=19 exceeds the tape bytes)
+  PASS  C5 the amplitude-count cutoff is w=19 (w=20 exceeds the cells)
+  PASS  C6 the 2048-bit state is 2^2029 times the tape
+  PASS  6/6
+wrote E106_w19_w20.json

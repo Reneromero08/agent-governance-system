@@ -1,0 +1,175 @@
+{
+  "rows": [
+    {
+      "bits": 40,
+      "leak_mean": 0.6,
+      "leak_std": 0.4898979485566356,
+      "leak_ci95": 0.42941448508405017,
+      "leak_errs": [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "null_mean": 18.6,
+      "null_std": 2.4166091947189146,
+      "null_ci95": 2.118251354301467,
+      "null_errs": [
+        17,
+        18,
+        19,
+        23,
+        16
+      ],
+      "dec_ok": 5,
+      "factor_ok": 5,
+      "d_free": 5,
+      "null_factor": 0,
+      "effect": 10.323708024175279
+    },
+    {
+      "bits": 48,
+      "leak_mean": 1,
+      "leak_std": 0.0,
+      "leak_ci95": 0.0,
+      "leak_errs": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "null_mean": 21.6,
+      "null_std": 1.019803902718557,
+      "null_ci95": 0.8938975332777241,
+      "null_errs": [
+        22,
+        22,
+        21,
+        23,
+        20
+      ],
+      "dec_ok": 5,
+      "factor_ok": 5,
+      "d_free": 5,
+      "null_factor": 0,
+      "effect": 28.5670601055993
+    },
+    {
+      "bits": 56,
+      "leak_mean": 0.2,
+      "leak_std": 0.4,
+      "leak_ci95": 0.35061545887196705,
+      "leak_errs": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "null_mean": 26.6,
+      "null_std": 1.2,
+      "null_ci95": 1.051846376615901,
+      "null_errs": [
+        25,
+        26,
+        28,
+        28,
+        26
+      ],
+      "dec_ok": 5,
+      "factor_ok": 5,
+      "d_free": 5,
+      "null_factor": 0,
+      "effect": 29.516097302997228
+    }
+  ],
+  "checks": [
+    {
+      "name": "40-bit: the victim decryption is correct",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the cross-process attack leaks all but <=2 bits",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the one-bit-corrected d factors N",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the null keeps >=8 bit errors",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the null never factors",
+      "pass": true
+    },
+    {
+      "name": "40-bit: d is absent from the shared mapping",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the effect size is >1",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the victim decryption is correct",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the cross-process attack leaks all but <=2 bits",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the one-bit-corrected d factors N",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the null keeps >=8 bit errors",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the null never factors",
+      "pass": true
+    },
+    {
+      "name": "48-bit: d is absent from the shared mapping",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the effect size is >1",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the victim decryption is correct",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the cross-process attack leaks all but <=2 bits",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the one-bit-corrected d factors N",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the null keeps >=8 bit errors",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the null never factors",
+      "pass": true
+    },
+    {
+      "name": "56-bit: d is absent from the shared mapping",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the effect size is >1",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

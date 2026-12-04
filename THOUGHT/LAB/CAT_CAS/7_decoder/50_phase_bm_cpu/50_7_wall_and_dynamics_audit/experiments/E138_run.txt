@@ -1,0 +1,17 @@
+====================================================================================================
+E138  THE HALF-FREQUENCY FOLD-ODD READOUT
+====================================================================================================
+prereg PREREG_E138_FOLD_ODD_READOUT.md
+N=413 r=174 M=696 even_fold=True half_fold_odd=True even_peak=174 half_peak=174 even_C_r=0.750 half_C_r=0.750 dc=4.2 spread=1.14 null_C_r=-0.025
+N=901 r=104 M=416 even_fold=True half_fold_odd=True even_peak=104 half_peak=104 even_C_r=0.750 half_C_r=0.750 dc=3.7 spread=1.20 null_C_r=-0.025
+N=1717 r=200 M=800 even_fold=True half_fold_odd=True even_peak=200 half_peak=200 even_C_r=0.750 half_C_r=0.750 dc=4.6 spread=1.60 null_C_r=-0.024
+N=10403 r=5100 M=20400 even_fold=True half_fold_odd=True even_peak=5100 half_peak=5100 even_C_r=0.750 half_C_r=0.750 dc=19.8 spread=1.03 null_C_r=-0.001
+
+  PASS  C1 the even cosine is invariant under the fold
+  PASS  C2 the half cosine is odd under the fold
+  PASS  C3 both signals are r-periodic in x
+  PASS  C4 both autocorrelations peak at lag r
+  PASS  C5 the half cosine peaks at multiples of M/r but is not an equal-magnitude comb
+  PASS  C6 the sample cost is M = 4r (O(r), not poly)
+  PASS  6/6
+wrote E138_fold_odd.json

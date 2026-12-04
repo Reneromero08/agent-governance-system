@@ -1,0 +1,76 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E226_DOUBLING.md",
+  "seed": 22600,
+  "k": 5,
+  "trials": 20,
+  "steps": 3084,
+  "rows": [
+    {
+      "bits": 64,
+      "trials": 20,
+      "correct": 1.0,
+      "windows": 13,
+      "double_ccx": 192,
+      "double_cnot": 384,
+      "per_mul_with_reduction": 14144,
+      "per_mul_redundant": 1664,
+      "trajectory_with_reduction": 87240192,
+      "trajectory_redundant": 10263552,
+      "ratio_a_with_reduction": 0.0029080064,
+      "ratio_a_redundant": 0.0003421184,
+      "ratio_b_with_reduction": 0.029080064,
+      "ratio_b_redundant": 0.003421184
+    },
+    {
+      "bits": 256,
+      "trials": 20,
+      "correct": 1.0,
+      "windows": 52,
+      "double_ccx": 768,
+      "double_cnot": 1536,
+      "per_mul_with_reduction": 226304,
+      "per_mul_redundant": 26624,
+      "trajectory_with_reduction": 1395843072,
+      "trajectory_redundant": 164216832,
+      "ratio_a_with_reduction": 0.0465281024,
+      "ratio_a_redundant": 0.0054738944,
+      "ratio_b_with_reduction": 0.465281024,
+      "ratio_b_redundant": 0.054738944
+    },
+    {
+      "bits": 2048,
+      "trials": 20,
+      "correct": 1.0,
+      "windows": 410,
+      "double_ccx": 6144,
+      "double_cnot": 12288,
+      "per_mul_with_reduction": 14274560,
+      "per_mul_redundant": 1679360,
+      "trajectory_with_reduction": 88045486080,
+      "trajectory_redundant": 10358292480,
+      "ratio_a_with_reduction": 2.934849536,
+      "ratio_a_redundant": 0.345276416,
+      "ratio_b_with_reduction": 29.34849536,
+      "ratio_b_redundant": 3.45276416
+    }
+  ],
+  "checks": [
+    {
+      "name": "T1 the doubling matches big integers",
+      "pass": true
+    },
+    {
+      "name": "T2 per-window reduction fits Design A",
+      "pass": false
+    },
+    {
+      "name": "T3 the redundant accumulator fits Design A",
+      "pass": true
+    },
+    {
+      "name": "T4 no general RSA break; a gate-count model only",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

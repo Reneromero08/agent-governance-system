@@ -1,0 +1,11 @@
+====================================================================================================
+E203  STORE-BUFFER / MEMORY-DISAMBIGUATION TIMING OF THE ORBIT
+====================================================================================================
+prereg PREREG_E203_STOREBUF.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+storebuf        n=512 mean=1153.1 std=1353.7 bin8=32459.32 bin/med=1.06 phase=-2.618
+storebuf_null   n=512 mean=1080.7 std=6.3 bin8=219.21 bin/med=1.97 phase=-0.264
+QEMU controls: oracle=1.000 random=0.471
+
+====================================================================================================
+  PASS  8/8
+wrote E203_storebuf.json

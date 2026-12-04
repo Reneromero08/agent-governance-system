@@ -1,0 +1,132 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E160_CARRIER_STATE_PHASE_SOURCE.md",
+  "seed": 15600,
+  "N_bits": 2048,
+  "lambda_bits": 2038,
+  "small_order": 1024,
+  "e156": {
+    "M": 2048,
+    "frac": "1/32",
+    "rhat": 1024,
+    "p_top": 0.0009765625
+  },
+  "rows": [
+    {
+      "T": 20,
+      "small_arith": {
+        "T": 20,
+        "mode": "arith",
+        "p_top": 0.007160244035331141,
+        "frac": "39/256",
+        "rhat": 1024
+      },
+      "small_null": 1.5460049877813022e-05,
+      "random_arith": {
+        "T": 20,
+        "mode": "arith",
+        "p_top": 1.5127123982274804e-05,
+        "frac": "1048415/1048576",
+        "rhat": null
+      },
+      "random_null": 1.3945872274133717e-05,
+      "small_ratio": 463.14495049637117,
+      "random_ratio": 1.0847026048225057
+    },
+    {
+      "T": 22,
+      "small_arith": {
+        "T": 22,
+        "mode": "arith",
+        "p_top": 0.007160244035331141,
+        "frac": "39/256",
+        "rhat": 1024
+      },
+      "small_null": 3.7720066923879586e-06,
+      "random_arith": {
+        "T": 22,
+        "mode": "arith",
+        "p_top": 3.916239394117641e-06,
+        "frac": "2476983/4194304",
+        "rhat": null
+      },
+      "random_null": 3.872206793206498e-06,
+      "small_ratio": 1898.258571433811,
+      "random_ratio": 1.0113714487016539
+    }
+  ],
+  "checks": [
+    {
+      "name": "N is 2048 bits and p, q are prime",
+      "pass": true
+    },
+    {
+      "name": "the small-order base has exact order 1024",
+      "pass": true
+    },
+    {
+      "name": "the E156 full-orbit control recovers 1024",
+      "pass": true
+    },
+    {
+      "name": "T=20: small arithmetic p_top > 100x small null",
+      "pass": true
+    },
+    {
+      "name": "T=20: small arithmetic p_top > 100x random arithmetic",
+      "pass": true
+    },
+    {
+      "name": "T=20: random arithmetic p_top within 2x of its null",
+      "pass": true
+    },
+    {
+      "name": "T=20: random arithmetic p_top within 2x of small null",
+      "pass": true
+    },
+    {
+      "name": "T=20: random arithmetic does not recover an order",
+      "pass": true
+    },
+    {
+      "name": "T=20: small arithmetic peak is concentrated (>5e-3)",
+      "pass": true
+    },
+    {
+      "name": "T=20: random arithmetic peak is not concentrated (<1e-4)",
+      "pass": true
+    },
+    {
+      "name": "T=22: small arithmetic p_top > 100x small null",
+      "pass": true
+    },
+    {
+      "name": "T=22: small arithmetic p_top > 100x random arithmetic",
+      "pass": true
+    },
+    {
+      "name": "T=22: random arithmetic p_top within 2x of its null",
+      "pass": true
+    },
+    {
+      "name": "T=22: random arithmetic p_top within 2x of small null",
+      "pass": true
+    },
+    {
+      "name": "T=22: random arithmetic does not recover an order",
+      "pass": true
+    },
+    {
+      "name": "T=22: small arithmetic peak is concentrated (>5e-3)",
+      "pass": true
+    },
+    {
+      "name": "T=22: random arithmetic peak is not concentrated (<1e-4)",
+      "pass": true
+    },
+    {
+      "name": "no general RSA or poly(log N) claim",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

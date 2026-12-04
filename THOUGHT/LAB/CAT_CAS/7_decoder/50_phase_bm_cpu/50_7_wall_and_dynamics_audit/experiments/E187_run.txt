@@ -1,0 +1,16 @@
+====================================================================================================
+E187  HIDDEN-FACTOR LABEL TEST ON qemu_phase_tape
+====================================================================================================
+prereg PREREG_E187_QEMU_HIDDEN_FACTOR.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+N=  64 same=True scan=13 faithful=True pub_table_acc=0.50 pub_step_acc=0.50 rand_acc=0.50 oracle_acc=1.00
+      public_table |margin|=0.122 public_step |margin|=1.188 random |margin|=0.172 oracle |margin|=1.188
+N= 128 same=True scan=29 faithful=True pub_table_acc=0.50 pub_step_acc=0.50 rand_acc=0.50 oracle_acc=1.00
+      public_table |margin|=0.083 public_step |margin|=1.094 random |margin|=0.072 oracle |margin|=1.094
+N= 256 same=True scan=57 faithful=True pub_table_acc=0.50 pub_step_acc=0.50 rand_acc=0.50 oracle_acc=1.00
+      public_table |margin|=0.093 public_step |margin|=1.109 random |margin|=0.073 oracle |margin|=1.109
+N= 512 same=True scan=113 faithful=True pub_table_acc=0.50 pub_step_acc=0.50 rand_acc=0.50 oracle_acc=1.00
+      public_table |margin|=0.033 public_step |margin|=1.117 random |margin|=0.074 oracle |margin|=1.117
+
+====================================================================================================
+  PASS  44/44
+wrote E187_qemu_hidden_factor.json

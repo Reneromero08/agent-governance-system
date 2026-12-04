@@ -1,0 +1,121 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E199_LIFT.md",
+  "cases": {
+    "64": {
+      "same": true,
+      "even": {
+        "raw": true,
+        "square": true,
+        "adjacent": false,
+        "fourier": false,
+        "bispectrum_logN": true
+      },
+      "feature_dims": {
+        "raw": 64,
+        "square": 64,
+        "adjacent": 64,
+        "fourier": 64,
+        "bispectrum_logN": 36
+      }
+    },
+    "128": {
+      "same": true,
+      "even": {
+        "raw": true,
+        "square": true,
+        "adjacent": false,
+        "fourier": false,
+        "bispectrum_logN": true
+      },
+      "feature_dims": {
+        "raw": 128,
+        "square": 128,
+        "adjacent": 128,
+        "fourier": 128,
+        "bispectrum_logN": 36
+      }
+    },
+    "256": {
+      "same": true,
+      "even": {
+        "raw": true,
+        "square": true,
+        "adjacent": false,
+        "fourier": false,
+        "bispectrum_logN": true
+      },
+      "feature_dims": {
+        "raw": 256,
+        "square": 256,
+        "adjacent": 256,
+        "fourier": 256,
+        "bispectrum_logN": 36
+      }
+    },
+    "512": {
+      "same": true,
+      "even": {
+        "raw": true,
+        "square": true,
+        "adjacent": false,
+        "fourier": false,
+        "bispectrum_logN": true
+      },
+      "feature_dims": {
+        "raw": 512,
+        "square": 512,
+        "adjacent": 512,
+        "fourier": 512,
+        "bispectrum_logN": 36
+      }
+    }
+  },
+  "lift_acc": 0.5,
+  "controls": {
+    "oracle": 1.0,
+    "random": 0.50390625
+  },
+  "checks": [
+    {
+      "name": "N=64: the table and every lift feature are identical for d and N-d",
+      "pass": true
+    },
+    {
+      "name": "N=128: the table and every lift feature are identical for d and N-d",
+      "pass": true
+    },
+    {
+      "name": "N=256: the table and every lift feature are identical for d and N-d",
+      "pass": true
+    },
+    {
+      "name": "N=512: the table and every lift feature are identical for d and N-d",
+      "pass": true
+    },
+    {
+      "name": "the lift classifier is at paired chance (0.5)",
+      "pass": true
+    },
+    {
+      "name": "the host-written oracle is 1.00",
+      "pass": true
+    },
+    {
+      "name": "the random sign is at chance (|acc-0.5| <= 0.1)",
+      "pass": true
+    },
+    {
+      "name": "the device is faithful over every secret tape",
+      "pass": true
+    },
+    {
+      "name": "every secret tape restores",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; no poly(log N) route",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

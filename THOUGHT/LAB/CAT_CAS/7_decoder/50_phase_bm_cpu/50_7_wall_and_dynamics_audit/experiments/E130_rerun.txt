@@ -1,0 +1,17 @@
+====================================================================================================
+E130  THE INDUCED-CHARACTER / CYCLE-INDEX ESTIMATOR AND THE PHI BARRIER
+====================================================================================================
+prereg PREREG_E130_CHARACTER_INDEX.md
+N=77 p=7 q=11 a=2 phi=60 r=30 C=2 cycles=2 kernel=30 chi_a=2 pow=True null=0.35
+N=91 p=7 q=13 a=2 phi=72 r=12 C=6 cycles=6 kernel=12 chi_a=6 pow=True null=0.35
+N=119 p=7 q=17 a=2 phi=96 r=24 C=4 cycles=4 kernel=24 chi_a=4 pow=True null=0.00
+N=133 p=7 q=19 a=2 phi=108 r=18 C=6 cycles=6 kernel=18 chi_a=6 pow=True null=0.40
+
+  PASS  C1 the cycle count equals phi/r
+  PASS  C2 the induced character at a equals C=phi/r
+  PASS  C3 the kernel of the representation is the subgroup <a>, size r
+  PASS  C4 the random-element null is at the order-collision base rate (|null-base| < 0.20)
+  PASS  C5 the phi barrier: r = phi/C needs phi=(p-1)(q-1), which needs p,q
+  PASS  C6 the exact pow verification holds
+  PASS  6/6
+wrote E130_character_index.json

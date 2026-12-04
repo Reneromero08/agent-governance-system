@@ -1,0 +1,20 @@
+array touched: 65536 bytes
+=== mode=rsb_odd L=16 stride=4 ===
+  trial 1/512 total=94595
+  trial 65/512 total=94522
+  trial 129/512 total=47279
+  trial 193/512 total=47277
+  trial 257/512 total=47278
+  trial 321/512 total=47278
+  trial 385/512 total=47279
+  trial 449/512 total=47279
+=== mode=rsb_odd_null L=16 stride=4 ===
+  trial 1/512 total=49603
+  trial 65/512 total=47899
+  trial 129/512 total=48040
+  trial 193/512 total=47331
+  trial 257/512 total=47202
+  trial 321/512 total=47148
+  trial 385/512 total=47368
+  trial 449/512 total=47184
+wrote E209_rsb_odd.csv

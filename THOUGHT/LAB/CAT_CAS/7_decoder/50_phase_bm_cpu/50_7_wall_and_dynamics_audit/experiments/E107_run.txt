@@ -1,0 +1,23 @@
+====================================================================================================
+E107  THE ORBIT-BASIS COMPRESSION OF THE CONTROLLED-U SOURCE
+====================================================================================================
+prereg PREREG_E107_ORBIT_COMPRESSION.md; seed 10700; N=2^w-1; tape 2^20 cells
+w=20 N=1048575 a=2 r= 20 t=12 map=None factor=[]
+      orbit_closed=True state=2r=40 (640 B) full=2^21 (2097152) compression=5.24e+04 fit=True restore=True
+w=24 N=16777215 a=2 r= 24 t=12 map=None factor=[]
+      orbit_closed=True state=2r=48 (768 B) full=2^25 (33554432) compression=6.99e+05 fit=True restore=True
+w=28 N=268435455 a=2 r= 28 t=12 map=None factor=[]
+      orbit_closed=True state=2r=56 (896 B) full=2^29 (536870912) compression=9.59e+06 fit=True restore=True
+w=32 N=4294967295 a=2 r= 32 t=14 map=4096 factor=[]
+      orbit_closed=True state=2r=64 (1024 B) full=2^33 (8589934592) compression=1.34e+08 fit=True restore=True
+w=40 N=1099511627775 a=2 r= 40 t=14 map=None factor=[]
+      orbit_closed=True state=2r=80 (1280 B) full=2^41 (2199023255552) compression=2.75e+10 fit=True restore=True
+
+  PASS  C1 the orbit closes at the true order
+  FAIL  C2 the orbit-basis Kitaev recovers the order for w=20..40
+  FAIL  C3 pow(a,r,N)=1 and the factor follows
+  PASS  C4 the compressed state 2r fits the tape at every w
+  PASS  C5 the compression ratio grows past the full cutoff
+  PASS  C6 the tape bits read and the tape restores
+  FAIL  4/6
+wrote E107_orbit_compression.json

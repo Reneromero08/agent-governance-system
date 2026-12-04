@@ -1,0 +1,36 @@
+====================================================================================================
+E162  THE MODULAR INVERSE RELATION STATE
+====================================================================================================
+prereg PREREG_E162_INVERSE_RELATION_STATE.md; seed 15600; T=20
+N bits 2048; lambda bits 2038
+E156 control: M=2048; frac=1/32; rhat=1024; p=0.000977
+
+T=20; M=1048576
+  small invsum  p=0.0058305 frac=121/512 rhat=1024
+  small invbit  p=0.0119922 frac=481/1024 rhat=1024
+  small null    p=1.39338e-05
+  random invsum  p=1.181e-05 frac=26965/524288 rhat=None
+  random invbit  p=2.29158e-05 frac=32767/32768 rhat=None
+  random null    p=1.39338e-05
+
+inverse-sum/value circular overlap (small): 0.010958
+
+====================================================================================================
+  PASS  N is 2048 bits and p, q are prime
+  PASS  the small-order base has exact order 1024
+  PASS  the E156 full-orbit control recovers 1024
+  PASS  the small inverse-sum p_top > 100x the small null
+  PASS  the small inverse-sum p_top > 100x the random inverse-sum
+  PASS  the random inverse-sum p_top < 1e-4
+  PASS  the random inverse-sum p_top < 10x its null
+  PASS  the random inverse-sum does not recover an order
+  PASS  the small inverse-sum peak is concentrated (>5e-3)
+  PASS  the small inverse-bit peak is concentrated (>5e-3)
+  PASS  the random inverse-bit p_top < 1e-4 and < 10x its null
+  PASS  the random inverse-bit does not recover an order
+  PASS  the inverse-sum phase is a different public invariant than the value phase
+  PASS  no general RSA or poly(log N) claim
+  PASS  14/14
+  the inverse relation concentrates for the small-order orbit;
+  the random-base inverse states are not concentrated and match the null.
+wrote E162_inverse_relation_state.json

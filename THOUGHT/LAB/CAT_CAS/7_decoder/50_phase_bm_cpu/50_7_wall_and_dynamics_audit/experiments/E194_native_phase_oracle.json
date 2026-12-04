@@ -1,0 +1,186 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E194_NATIVE_PHASE_ORACLE.md",
+  "table": {
+    "E193_native.csv:hidden_positive": {
+      "stats": {
+        "n": 42,
+        "pos": 17,
+        "neg": 25,
+        "near_pi": 0.9761904761904762,
+        "phase_majority": 1.0,
+        "base_rate": 0.5952380952380952,
+        "predicted_frac": 0.5952380952380952
+      },
+      "native_acc": 0.5952380952380952
+    },
+    "E193_native.csv:public": {
+      "stats": {
+        "n": 42,
+        "pos": 28,
+        "neg": 14,
+        "near_pi": 0.9523809523809523,
+        "phase_majority": 1.0,
+        "base_rate": 0.6666666666666666,
+        "predicted_frac": 0.3333333333333333
+      },
+      "native_acc": 0.3333333333333333
+    },
+    "E193_native_amp.csv:hidden_positive": {
+      "stats": {
+        "n": 42,
+        "pos": 17,
+        "neg": 25,
+        "near_pi": 1.0,
+        "phase_majority": 1.0,
+        "base_rate": 0.5952380952380952,
+        "predicted_frac": 0.5952380952380952
+      },
+      "native_acc": 0.5952380952380952
+    },
+    "E193_native_amp.csv:public": {
+      "stats": {
+        "n": 42,
+        "pos": 28,
+        "neg": 14,
+        "near_pi": 1.0,
+        "phase_majority": 1.0,
+        "base_rate": 0.6666666666666666,
+        "predicted_frac": 0.3333333333333333
+      },
+      "native_acc": 0.3333333333333333
+    },
+    "E193_native_amp.csv:hidden_amp": {
+      "stats": {
+        "n": 42,
+        "pos": 25,
+        "neg": 17,
+        "near_pi": 0.0,
+        "phase_majority": 1.0,
+        "base_rate": 0.5952380952380952,
+        "predicted_frac": 0.5952380952380952
+      },
+      "native_acc": 0.5952380952380952
+    },
+    "E193_native_amp2.csv:hidden_positive": {
+      "stats": {
+        "n": 42,
+        "pos": 17,
+        "neg": 25,
+        "near_pi": 1.0,
+        "phase_majority": 1.0,
+        "base_rate": 0.5952380952380952,
+        "predicted_frac": 0.5952380952380952
+      },
+      "native_acc": 0.5952380952380952
+    },
+    "E193_native_amp2.csv:public": {
+      "stats": {
+        "n": 42,
+        "pos": 28,
+        "neg": 14,
+        "near_pi": 0.9523809523809523,
+        "phase_majority": 1.0,
+        "base_rate": 0.6666666666666666,
+        "predicted_frac": 0.3333333333333333
+      },
+      "native_acc": 0.3333333333333333
+    },
+    "E193_native_amp2.csv:hidden_amp": {
+      "stats": {
+        "n": 42,
+        "pos": 25,
+        "neg": 17,
+        "near_pi": 0.0,
+        "phase_majority": 0.9761904761904762,
+        "base_rate": 0.5952380952380952,
+        "predicted_frac": 0.5714285714285714
+      },
+      "native_acc": 0.5714285714285714
+    },
+    "E193_native_rates.csv:hidden_positive": {
+      "stats": {
+        "n": 42,
+        "pos": 17,
+        "neg": 25,
+        "near_pi": 0.9761904761904762,
+        "phase_majority": 1.0,
+        "base_rate": 0.5952380952380952,
+        "predicted_frac": 0.5952380952380952
+      },
+      "native_acc": 0.5952380952380952
+    },
+    "E193_native_rates.csv:public": {
+      "stats": {
+        "n": 42,
+        "pos": 28,
+        "neg": 14,
+        "near_pi": 0.9047619047619048,
+        "phase_majority": 1.0,
+        "base_rate": 0.6666666666666666,
+        "predicted_frac": 0.3333333333333333
+      },
+      "native_acc": 0.3333333333333333
+    },
+    "E193_native_rates.csv:hidden_amp": {
+      "stats": {
+        "n": 42,
+        "pos": 25,
+        "neg": 17,
+        "near_pi": 0.0,
+        "phase_majority": 1.0,
+        "base_rate": 0.5952380952380952,
+        "predicted_frac": 0.5952380952380952
+      },
+      "native_acc": 0.5952380952380952
+    }
+  },
+  "representative": {
+    "native": 0.5952380952380952,
+    "base": 0.5952380952380952,
+    "oracle": 1.0,
+    "random": 0.5023809523809524
+  },
+  "checks": [
+    {
+      "name": "the native phase is live (near-pi >= 0.9)",
+      "pass": true
+    },
+    {
+      "name": "the native phase sign is a constant sender label (majority >= 0.9)",
+      "pass": true
+    },
+    {
+      "name": "the end-to-end native phase accuracy is the predicted-class fraction (0.595 base)",
+      "pass": true
+    },
+    {
+      "name": "the host-written oracle is 1.00",
+      "pass": true
+    },
+    {
+      "name": "the random sign is at chance (|acc-0.5| <= 0.1)",
+      "pass": true
+    },
+    {
+      "name": "every native phase accuracy is its predicted-class fraction",
+      "pass": true
+    },
+    {
+      "name": "the device is faithful over every secret tape",
+      "pass": true
+    },
+    {
+      "name": "every secret tape restores",
+      "pass": true
+    },
+    {
+      "name": "the E153 native-half hidden control is below its null95",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; no poly(log N) route",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

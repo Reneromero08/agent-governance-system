@@ -1,0 +1,133 @@
+{
+  "rows": [
+    {
+      "scenario": "public projection only (integer)",
+      "points": 15,
+      "accuracy": 0.5,
+      "ties": 4000,
+      "info": 0.0
+    },
+    {
+      "scenario": "the object (half lattice)",
+      "points": 15,
+      "accuracy": 1.0,
+      "ties": 0,
+      "info": 1.0
+    },
+    {
+      "scenario": "the object (quarter lattice)",
+      "points": 15,
+      "accuracy": 1.0,
+      "ties": 0,
+      "info": 1.0
+    },
+    {
+      "scenario": "the object (3/4 lattice)",
+      "points": 15,
+      "accuracy": 1.0,
+      "ties": 0,
+      "info": 1.0
+    },
+    {
+      "sigma": 0.0,
+      "acc1": 1.0,
+      "eps1": 1.0,
+      "info1": 1.0,
+      "m_z5": 25,
+      "m_z8": 64,
+      "acc_at_m5": 1.0
+    },
+    {
+      "sigma": 0.2,
+      "acc1": 0.88025,
+      "eps1": 0.7605,
+      "info1": 0.4713581791823417,
+      "m_z5": 44,
+      "m_z8": 111,
+      "acc_at_m5": 0.99
+    },
+    {
+      "sigma": 0.4,
+      "acc1": 0.758,
+      "eps1": 0.516,
+      "info1": 0.20164957969205244,
+      "m_z5": 94,
+      "m_z8": 241,
+      "acc_at_m5": 0.9725
+    },
+    {
+      "sigma": 0.6,
+      "acc1": 0.681,
+      "eps1": 0.3620000000000001,
+      "info1": 0.09670932196512672,
+      "m_z5": 191,
+      "m_z8": 489,
+      "acc_at_m5": 0.9775
+    },
+    {
+      "sigma": 0.9,
+      "acc1": 0.62325,
+      "eps1": 0.24649999999999994,
+      "info1": 0.044285727053970936,
+      "m_z5": 412,
+      "m_z8": 1054,
+      "acc_at_m5": 0.985
+    }
+  ],
+  "checks": [
+    {
+      "name": "integer lattice: fold partners identical",
+      "pass": true
+    },
+    {
+      "name": "half lattice: fold partners sum to 1",
+      "pass": true
+    },
+    {
+      "name": "off lattice: fold partners differ",
+      "pass": true
+    },
+    {
+      "name": "blind on the integers: public projection only (integer)",
+      "pass": true
+    },
+    {
+      "name": "crosses off the lattice: the object (half lattice)",
+      "pass": true
+    },
+    {
+      "name": "crosses off the lattice: the object (quarter lattice)",
+      "pass": true
+    },
+    {
+      "name": "crosses off the lattice: the object (3/4 lattice)",
+      "pass": true
+    },
+    {
+      "name": "decide() cannot see d",
+      "pass": true
+    },
+    {
+      "name": "noiseless single window is certain",
+      "pass": true
+    },
+    {
+      "name": "noise degrades a single window sigma=0.6",
+      "pass": true
+    },
+    {
+      "name": "noise degrades a single window sigma=0.9",
+      "pass": true
+    },
+    {
+      "name": "shuffled null is blind",
+      "pass": true
+    },
+    {
+      "name": "restoration exact",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "withdraws E10 section 11; NOT a crossing - the projection is lossy"
+}

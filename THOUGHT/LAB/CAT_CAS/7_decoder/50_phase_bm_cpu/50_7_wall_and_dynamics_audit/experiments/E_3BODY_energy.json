@@ -1,0 +1,238 @@
+{
+  "n": 126,
+  "constraints": 127,
+  "chains": 200,
+  "sweeps": 5000,
+  "temps": [
+    0.05,
+    0.1,
+    0.2,
+    0.4
+  ],
+  "rows": [
+    {
+      "arm": "G",
+      "energy": "clause",
+      "T": 0.05,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_sweep": -1,
+      "accept_rate": 0.5732854603174603
+    },
+    {
+      "arm": "G",
+      "energy": "clause",
+      "T": 0.1,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_sweep": -1,
+      "accept_rate": 0.617591992063492
+    },
+    {
+      "arm": "G",
+      "energy": "clause",
+      "T": 0.2,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_sweep": -1,
+      "accept_rate": 0.6680678412698413
+    },
+    {
+      "arm": "G",
+      "energy": "clause",
+      "T": 0.4,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_sweep": -1,
+      "accept_rate": 0.7632649920634921
+    },
+    {
+      "arm": "G",
+      "energy": "triple",
+      "T": 0.05,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_sweep": -1,
+      "accept_rate": 0.5708790634920635
+    },
+    {
+      "arm": "G",
+      "energy": "triple",
+      "T": 0.1,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_sweep": -1,
+      "accept_rate": 0.6180620396825397
+    },
+    {
+      "arm": "G",
+      "energy": "triple",
+      "T": 0.2,
+      "reached": 1,
+      "chains": 200,
+      "p": 0.005,
+      "ci95": [
+        0.0,
+        0.014775469298197404
+      ],
+      "median_sweep": 3935,
+      "accept_rate": 0.7039257063492064
+    },
+    {
+      "arm": "G",
+      "energy": "triple",
+      "T": 0.4,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_sweep": -1,
+      "accept_rate": 0.9053988174603175
+    },
+    {
+      "arm": "S",
+      "energy": "clause",
+      "T": 0.05,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_sweep": -1,
+      "accept_rate": 0.27075570634920637
+    },
+    {
+      "arm": "S",
+      "energy": "clause",
+      "T": 0.1,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_sweep": -1,
+      "accept_rate": 0.28394625396825396
+    },
+    {
+      "arm": "S",
+      "energy": "clause",
+      "T": 0.2,
+      "reached": 19,
+      "chains": 200,
+      "p": 0.095,
+      "ci95": [
+        0.05436248285143395,
+        0.13563751714856606
+      ],
+      "median_sweep": 3572,
+      "accept_rate": 0.30740721428571427
+    },
+    {
+      "arm": "S",
+      "energy": "clause",
+      "T": 0.4,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_sweep": -1,
+      "accept_rate": 0.44232638095238097
+    },
+    {
+      "arm": "S",
+      "energy": "triple",
+      "T": 0.05,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_sweep": -1,
+      "accept_rate": 0.2717614285714286
+    },
+    {
+      "arm": "S",
+      "energy": "triple",
+      "T": 0.1,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_sweep": -1,
+      "accept_rate": 0.2871355158730159
+    },
+    {
+      "arm": "S",
+      "energy": "triple",
+      "T": 0.2,
+      "reached": 23,
+      "chains": 200,
+      "p": 0.115,
+      "ci95": [
+        0.07078581449353613,
+        0.15921418550646388
+      ],
+      "median_sweep": 2960,
+      "accept_rate": 0.32251580952380954
+    },
+    {
+      "arm": "S",
+      "energy": "triple",
+      "T": 0.4,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_sweep": -1,
+      "accept_rate": 0.6238825317460317
+    }
+  ]
+}

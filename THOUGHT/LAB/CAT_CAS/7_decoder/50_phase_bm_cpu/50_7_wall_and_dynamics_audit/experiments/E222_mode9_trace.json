@@ -1,0 +1,28 @@
+{
+  "mode": 9,
+  "n": 2048,
+  "qubits": 4098,
+  "ops": [
+    {
+      "op": "MUL",
+      "count": 3072
+    },
+    {
+      "op": "INV",
+      "count": 3072
+    }
+  ],
+  "hash": "sha256",
+  "toffoli": {
+    "n": 2048,
+    "t": 3072,
+    "k_m": 5,
+    "per_mul_schoolbook": 8388608,
+    "qpe_schoolbook": 25769803776,
+    "per_mul_windowed_estimate": 1677721.6,
+    "qpe_windowed_estimate": 5153960755.200001,
+    "design_a": 30000000000.0,
+    "design_b": 3000000000.0
+  },
+  "device": "qemu-phase-tape mode 9, C mode verified by qtest"
+}

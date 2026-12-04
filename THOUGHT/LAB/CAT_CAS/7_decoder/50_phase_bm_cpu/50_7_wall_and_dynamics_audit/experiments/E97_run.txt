@@ -1,0 +1,23 @@
+====================================================================================================
+E97  THE FULL REDUCED-FORM CLASS-GROUP ENUMERATION
+====================================================================================================
+prereg PREREG_E97_FULL_CLASS_GROUP.md; seed 9700; n = [24, 28, 32, 36, 40, 44, 48]
+n=24 N=8543669 p=3389 q=2521 h=4432 amb=4 first=2521 h/sqrtN=1.516 time=0.01s
+n=28 N=173543827 p=11863 q=14629 h=4716 amb=2 first=11863 h/sqrtN=0.358 time=0.02s
+n=32 N=3341715151 p=51767 q=64553 h=37150 amb=2 first=51767 h/sqrtN=0.643 time=0.23s
+n=36 N=42259671257 p=184057 q=229601 h=173408 amb=4 first=184057 h/sqrtN=0.844 time=0.63s
+n=40 N=559560203791 p=605191 q=924601 h=499674 amb=2 first=605191 h/sqrtN=0.668 time=3.22s
+n=44 N=12951653572901 p=3126533 q=4142497 h=5304340 amb=4 first=3126533 h/sqrtN=1.474 time=16.97s
+n=48 N=234404575025329 p=15675307 q=14953747 h=6921876 amb=4 first=14953747 h/sqrtN=0.452 time=36.42s
+
+class-number slope log2(h) vs n (n>=32) = 0.5005
+at n=2048: 2^1024 forms, 5.70e+291 years at 1e9 forms/s
+
+  PASS  C1 the enumeration matches brute force on N=15..91
+  PASS  C2 the 2-torsion count is 2 or 4
+  PASS  C3 the first b=0 form is [p,0,q] with p=min(p,q)
+  PASS  C4 h/sqrt(N) is O(1) (0.3..2)
+  PASS  C5 the class-number exponent is 0.5 +- 0.1 (slope 0.4..0.65)
+  PASS  C6 at n=2048 the enumeration is ~2^1024 forms
+  PASS  6/6
+wrote E97_full_class_group.json

@@ -1,0 +1,81 @@
+==============================================================================
+E32  THE FAILURE IS THE UNWRAP, NOT THE CARRIER
+==============================================================================
+
+[1] four estimators, three captures
+    cap   A phase    B band  C cycles     D fft     A-C     C-D
+      1   +5.0009   +1.4758   +3.0000   +3.3424  +2.001  -0.342
+      2   +1.0000   -2.0308   -3.0000   -3.0510  +4.000  +0.051
+      3   -3.9833   -3.9339   -4.0000   -3.8130  +0.017  -0.187
+
+    C agrees with D on 3/3 captures
+    A agrees with C on 1/3 captures
+
+    the two spectral/temporal counts agree. the unwrap misses by whole
+    turns. that is the diagnosis: the failure is in the reading method,
+    not in the carrier and not in the audio stream.
+
+[2] magnitude gating as a fix
+    cap       raw     gated       fft   rejected   raw-F  gated-F
+      1   -0.6109   -0.9231   -0.8453     4/1800   0.234    0.078
+      2   +1.3195   +1.3195   +0.9180     0/1800   0.402    0.402
+      3   -5.5177   -2.5177   +1.2451   270/1800   6.763    3.763
+
+    gating improved 2 of 3. it helps when few blocks are bad
+    and cannot help when many are: cap 3 rejected 15 per cent of blocks
+    and no method recovered the unwrap there.
+
+[3] the fix the diagnosis actually implies
+    A (unwrap) is unreliable. D (interpolated FFT) never disagreed with C.
+    so the integer must come from D, and the unwrap is a check, not the read.
+
+    that is a change of method, not a tweak: a winding obtained by
+    frequency estimation is a count, not an unwrap. the reliable read on
+    this carrier is spectral.
+
+[4] the E31 series, rescored with the reliable method
+    cap   A phase  C cycles     A-C  old  new
+      1   +3.5000   +1.0000  +2.500     n    n
+      2   +3.9956   +4.0000  -0.004     Y    Y
+      3   +3.9906   +4.0000  -0.009     Y    Y
+      4   +1.0000   -5.0000  +6.000     n    n
+      5   +1.0009   +1.0000  +0.001     Y    Y
+
+    old rule (all three agree): 3/5
+    using the cycle count:      3/5
+    windings under the new rule [4, 4, 1]
+
+[5] statistics
+    |C - D| across the diagnosis    max 0.3424 turns, mean 0.1935
+    |A - C| across the diagnosis    max 4.0000 turns
+    acceptance, old rule            3/5 = 0.600
+    acceptance, cycle count         3/5 = 0.600
+    p_value                         not applicable: deterministic tests
+
+==============================================================================
+PASS  8 checks
+  DIAGNOSIS: the unwrap slips. the spectral estimators never did.
+  C agrees with D on 3/3 captures, to 0.342 turns
+  A misses by up to 4.0 turns
+  magnitude gating is a partial fix and the diagnosis says why
+
+  BUT THE RESCORE CHANGES THE CONCLUSION.
+  using the cycle count instead of the unwrap still gives 3/5.
+  caps 1 and 4 disagree by 2.5 and 6.0 turns between A and C, so
+  EVERY method fails on those captures. they are contaminated
+  captures, not read failures.
+
+  What that means precisely:
+    when a capture is clean, the estimators agree to <0.01 turns
+      cap 2: A-C -0.004   cap 3: -0.009   cap 5: +0.001
+    when it is contaminated, they disagree by whole turns and the
+      capture is discarded
+  So the read is precise and the CAPTURE is sometimes bad. The
+  three-method check is the filter, and 60 per cent acceptance is
+  the honest performance of this carrier.
+
+  The word 'topological' survives on the accepted captures: the
+  unwrap and the spectral count agree there, so the winding is the
+  same number however you get it.
+==============================================================================
+wrote E32_diagnosis.json

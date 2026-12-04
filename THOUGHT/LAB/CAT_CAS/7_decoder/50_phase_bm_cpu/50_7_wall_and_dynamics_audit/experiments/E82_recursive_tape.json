@@ -1,0 +1,42 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E82_RECURSIVE_TAPE.md",
+  "cells": 1048576,
+  "depth": 20,
+  "steps": 1048576,
+  "winding": 7,
+  "entropy_before": 7.999976784366887,
+  "entropy_after": 7.999976784366887,
+  "gamma": 20.0,
+  "digest": "8ab857a3e3f32c8603ae960875042a5a194aed5631e4b114ff20fe5c7ad9b152",
+  "checks": [
+    {
+      "name": "the 2^20-cell tape is displaced mid-path",
+      "pass": false
+    },
+    {
+      "name": "the recursive closure restores every cell",
+      "pass": true
+    },
+    {
+      "name": "the uncompute restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "the recursive winding is 7",
+      "pass": true
+    },
+    {
+      "name": "the dirty entropy is unchanged",
+      "pass": true
+    },
+    {
+      "name": "Gamma = depth*2^depth/steps = 20",
+      "pass": true
+    },
+    {
+      "name": "the catalytic invariance holds on three dirty tapes",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

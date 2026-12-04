@@ -1,0 +1,16 @@
+====================================================================================================
+E190  SECRET PHASE ORACLE AND INFORMATION-BOUNDARY CLOSURE
+====================================================================================================
+prereg PREREG_E190_QEMU_SECRET_ORACLE.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+N=  64 scan=13 same_table=True secret W=+13/-13 oracle_acc=1.00
+      public W scan=+13 even=+0 alg=-4 random=+0 accs=0.50/0.50/0.50/0.50
+N= 128 scan=29 same_table=True secret W=+29/-29 oracle_acc=1.00
+      public W scan=+29 even=+0 alg=-4 random=-1 accs=0.50/0.50/0.50/0.50
+N= 256 scan=57 same_table=True secret W=+57/-57 oracle_acc=1.00
+      public W scan=+57 even=+0 alg=-4 random=-14 accs=0.50/0.50/0.50/0.50
+N= 512 scan=113 same_table=True secret W=+113/-113 oracle_acc=1.00
+      public W scan=+113 even=+0 alg=-4 random=-5 accs=0.50/0.50/0.50/0.50
+
+====================================================================================================
+  PASS  52/52
+wrote E190_qemu_secret_oracle.json

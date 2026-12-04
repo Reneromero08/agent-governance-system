@@ -1,0 +1,26 @@
+====================================================================================================
+E177  TAPE-NATIVE DIHEDRAL COSET PROBE
+====================================================================================================
+prereg PREREG_E177_DIHEDRAL_TAPE.md; N=64; trials=200; slope identified up to N-d
+coset probability: min=0.000 max=1.000 mean=0.507
+single-coset coherence: 0.0057
+recovery T=1  0.020  (null 0.010)
+recovery T=16 0.915
+recovery T=32 0.995
+random-coset null T=32 0.010
+tape true: est=27 py=27 read=True restore=True cells=96
+tape null: est=5 py=5 read=True restore=True cells=96
+
+====================================================================================================
+  PASS  the coset probability is normalized and mean 1/2
+  PASS  the single-coset coherence is < 0.1
+  PASS  the single-coset recovery is at chance (<= 0.2)
+  PASS  the T=16 recovery is >= 0.85
+  PASS  the T=32 recovery is >= 0.95
+  PASS  the random-coset null recovery is <= 0.2
+  PASS  the true-mode tape read matches and restores
+  PASS  the null-mode tape read matches and restores
+  PASS  the tape argmax equals the Python argmax
+  PASS  no jackpot, no general RSA, no poly(log N) claim
+  PASS  10/10
+wrote E177_dihedral_tape.json

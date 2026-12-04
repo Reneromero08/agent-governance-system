@@ -1,0 +1,242 @@
+{
+  "rows": [
+    {
+      "K": 2,
+      "delta": 0.1,
+      "log2K": 1.0,
+      "h_cond": 0.4689955935892812,
+      "info": 0.5310044064107188,
+      "identity": true
+    },
+    {
+      "K": 2,
+      "delta": 0.3,
+      "log2K": 1.0,
+      "h_cond": 0.8812908992306927,
+      "info": 0.1187091007693073,
+      "identity": true
+    },
+    {
+      "K": 3,
+      "delta": 0.1,
+      "log2K": 1.584962500721156,
+      "h_cond": 0.5689955935892812,
+      "info": 1.0159669071318749,
+      "identity": true
+    },
+    {
+      "K": 3,
+      "delta": 0.3,
+      "log2K": 1.584962500721156,
+      "h_cond": 1.1812908992306925,
+      "info": 0.40367160149046355,
+      "identity": true
+    },
+    {
+      "K": 4,
+      "delta": 0.1,
+      "log2K": 2.0,
+      "h_cond": 0.6274918436613968,
+      "info": 1.3725081563386032,
+      "identity": true
+    },
+    {
+      "K": 4,
+      "delta": 0.3,
+      "log2K": 2.0,
+      "h_cond": 1.3567796494470397,
+      "info": 0.6432203505529603,
+      "identity": true
+    },
+    {
+      "K": 8,
+      "delta": 0.1,
+      "log2K": 3.0,
+      "h_cond": 0.7497310857950417,
+      "info": 2.250268914204958,
+      "identity": true
+    },
+    {
+      "K": 8,
+      "delta": 0.3,
+      "log2K": 3.0,
+      "h_cond": 1.723497375847974,
+      "info": 1.276502624152026,
+      "identity": true
+    },
+    {
+      "K": 2,
+      "p0": 0.5,
+      "h_prior": 1.0,
+      "channel_info": 0.1187091007693073,
+      "capped": 0.1187091007693073
+    },
+    {
+      "K": 2,
+      "p0": 0.5,
+      "h_prior": 1.0,
+      "channel_info": 0.1187091007693073,
+      "capped": 0.1187091007693073
+    },
+    {
+      "K": 2,
+      "p0": 0.8,
+      "h_prior": 0.7219280948873623,
+      "channel_info": 0.1187091007693073,
+      "capped": 0.1187091007693073
+    },
+    {
+      "K": 2,
+      "p0": 0.95,
+      "h_prior": 0.2863969571159563,
+      "channel_info": 0.1187091007693073,
+      "capped": 0.1187091007693073
+    },
+    {
+      "K": 4,
+      "p0": 0.25,
+      "h_prior": 2.0,
+      "channel_info": 0.6432203505529603,
+      "capped": 0.6432203505529603
+    },
+    {
+      "K": 4,
+      "p0": 0.5,
+      "h_prior": 1.792481250360578,
+      "channel_info": 0.6432203505529603,
+      "capped": 0.6432203505529603
+    },
+    {
+      "K": 4,
+      "p0": 0.8,
+      "h_prior": 1.0389205950315934,
+      "channel_info": 0.6432203505529603,
+      "capped": 0.6432203505529603
+    },
+    {
+      "K": 4,
+      "p0": 0.95,
+      "h_prior": 0.3656450821520142,
+      "channel_info": 0.6432203505529603,
+      "capped": 0.3656450821520142
+    },
+    {
+      "adaptivity": {
+        "K": 4,
+        "delta": 0.3,
+        "m": 12,
+        "fixed_correct": 0.99179,
+        "early_correct": 0.988,
+        "mean_reads": 5.70879,
+        "stop_fraction": 0.944015
+      }
+    },
+    {
+      "rho": 0.0,
+      "var_mean": 0.015448426143428196,
+      "n_eff": 64.73151314675526,
+      "exact": 64.0,
+      "asym": 64.0
+    },
+    {
+      "rho": 0.3,
+      "var_mean": 0.029062823056154673,
+      "n_eff": 34.40821967184047,
+      "exact": 34.82026370575989,
+      "asym": 34.46153846153846
+    },
+    {
+      "rho": 0.5,
+      "var_mean": 0.045396333810170185,
+      "n_eff": 22.028210563910537,
+      "exact": 21.78723404255319,
+      "asym": 21.333333333333332
+    },
+    {
+      "rho": 0.8,
+      "var_mean": 0.12869751045255357,
+      "n_eff": 7.77015807441486,
+      "exact": 7.6417906868037475,
+      "asym": 7.111111111111109
+    }
+  ],
+  "checks": [
+    {
+      "name": "K-ary identity holds for every K",
+      "pass": true
+    },
+    {
+      "name": "prior caps the budget K=2 p0=0.5",
+      "pass": true
+    },
+    {
+      "name": "prior caps the budget K=2 p0=0.5",
+      "pass": true
+    },
+    {
+      "name": "prior caps the budget K=2 p0=0.8",
+      "pass": true
+    },
+    {
+      "name": "prior caps the budget K=2 p0=0.95",
+      "pass": true
+    },
+    {
+      "name": "prior caps the budget K=4 p0=0.25",
+      "pass": true
+    },
+    {
+      "name": "prior caps the budget K=4 p0=0.5",
+      "pass": true
+    },
+    {
+      "name": "prior caps the budget K=4 p0=0.8",
+      "pass": true
+    },
+    {
+      "name": "prior caps the budget K=4 p0=0.95",
+      "pass": true
+    },
+    {
+      "name": "early stopping saves reads",
+      "pass": true
+    },
+    {
+      "name": "early stopping does not improve accuracy",
+      "pass": true
+    },
+    {
+      "name": "n_eff deflates at rho=0.0",
+      "pass": true
+    },
+    {
+      "name": "n_eff matches the exact finite-m form at rho=0.0",
+      "pass": true
+    },
+    {
+      "name": "n_eff deflates at rho=0.3",
+      "pass": true
+    },
+    {
+      "name": "n_eff matches the exact finite-m form at rho=0.3",
+      "pass": true
+    },
+    {
+      "name": "n_eff deflates at rho=0.5",
+      "pass": true
+    },
+    {
+      "name": "n_eff matches the exact finite-m form at rho=0.5",
+      "pass": true
+    },
+    {
+      "name": "n_eff deflates at rho=0.8",
+      "pass": true
+    },
+    {
+      "name": "n_eff matches the exact finite-m form at rho=0.8",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

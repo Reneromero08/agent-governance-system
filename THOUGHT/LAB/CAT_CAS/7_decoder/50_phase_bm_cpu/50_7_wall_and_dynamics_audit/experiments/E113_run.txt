@@ -1,0 +1,17 @@
+====================================================================================================
+E113  THE PER-BIT p0 TARGET VS THE SEMICLASSICAL VARIANTS
+====================================================================================================
+prereg PREREG_E113_P0_TARGET.md
+N=21 w=5 t=10 marginals(0..9)=[0.5, 0.375, 0.344, 0.336, 0.334, 0.333, 0.333, 0.333, 0.333, 0.5]
+    best msb/k/none/angle1 mismatch=0.3998 TV=0.684
+    best p0=[0.5, 0.75, 0.25, 0.25, 0.75, 0.25, 0.25, 0.25, 0.25, 0.5]
+N=33 w=6 t=12 marginals(0..11)=[0.5, 0.5, 0.406, 0.406, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.5]
+    best lsb/rev/higher/angle2 mismatch=0.2244 TV=0.678
+    best p0=[0.5, 0.5, 0.375, 0.1667, 0.375, 0.1667, 0.375, 0.1667, 0.375, 0.1667, 0.375, 0.5]
+
+  PASS  C1 the exact marginals are non-dyadic for the middle bits
+  PASS  C2 the best circuit p0 mismatch is above 0.05
+  PASS  C3 the best distribution TV is above 0.05
+  PASS  C4 the semiclassical sampler is not validated
+  PASS  4/4
+wrote E113_p0_target.json

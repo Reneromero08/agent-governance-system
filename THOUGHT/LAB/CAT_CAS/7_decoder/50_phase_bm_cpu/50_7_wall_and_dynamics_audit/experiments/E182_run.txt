@@ -1,0 +1,36 @@
+====================================================================================================
+E182  QEMU_PHASE_TAPE DEVICE
+====================================================================================================
+prereg PREREG_E182_QEMU_PHASE_TAPE.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+  true256  n= 256 fixed=  97 steps=  97 phase=1627389952 status=1 digest_ok=True
+  true512  n= 512 fixed= 211 steps= 211 phase=1769996288 status=1 digest_ok=True
+ true1024  n=1024 fixed= 377 steps= 377 phase=1581252608 status=1 digest_ok=True
+  null512  n= 512 fixed= 179 steps= 179 phase=1501560832 status=1 digest_ok=True
+
+====================================================================================================
+  PASS  the device identity is qemu_phase_tape
+  PASS  true256: the score tape reads back
+  PASS  true256: the device fixed point matches the scan
+  PASS  true256: the phase register is the pi phase
+  PASS  true256: SHA-256 before/after the scan is equal
+  PASS  true256: the device status is DONE
+  PASS  true512: the score tape reads back
+  PASS  true512: the device fixed point matches the scan
+  PASS  true512: the phase register is the pi phase
+  PASS  true512: SHA-256 before/after the scan is equal
+  PASS  true512: the device status is DONE
+  PASS  true1024: the score tape reads back
+  PASS  true1024: the device fixed point matches the scan
+  PASS  true1024: the phase register is the pi phase
+  PASS  true1024: SHA-256 before/after the scan is equal
+  PASS  true1024: the device status is DONE
+  PASS  null512: the score tape reads back
+  PASS  null512: the device fixed point matches the scan
+  PASS  null512: the phase register is the pi phase
+  PASS  null512: SHA-256 before/after the scan is equal
+  PASS  null512: the device status is DONE
+  PASS  the null fixed point is not the target
+  PASS  RESTORE clears the tape and the digest
+  PASS  no external device; no jackpot
+  PASS  24/24
+wrote E182_qemu_phase_tape.json

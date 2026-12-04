@@ -1,0 +1,75 @@
+{
+  "p_5e-4_direct": {
+    "shots": 100000,
+    "rows": [
+      {
+        "d": 3,
+        "logical_errors": 16,
+        "p_L": 0.00016
+      },
+      {
+        "d": 5,
+        "logical_errors": 4,
+        "p_L": 4e-05
+      },
+      {
+        "d": 7,
+        "logical_errors": 0,
+        "p_L": 0.0
+      },
+      {
+        "d": 9,
+        "logical_errors": 0,
+        "p_L": 0.0
+      },
+      {
+        "d": 11,
+        "logical_errors": 0,
+        "p_L": 0.0
+      }
+    ],
+    "note": "shot-limited; no fit with the >=5 error floor"
+  },
+  "p_0.002_fit": {
+    "shots": 50000,
+    "rows": [
+      {
+        "d": 3,
+        "logical_errors": 150,
+        "p_L": 0.003
+      },
+      {
+        "d": 5,
+        "logical_errors": 49,
+        "p_L": 0.00098
+      },
+      {
+        "d": 7,
+        "logical_errors": 14,
+        "p_L": 0.00028
+      },
+      {
+        "d": 9,
+        "logical_errors": 6,
+        "p_L": 0.00012
+      },
+      {
+        "d": 11,
+        "logical_errors": 0,
+        "p_L": 0.0
+      }
+    ],
+    "slope": -0.5454695221549986,
+    "intercept": -4.213643053717743,
+    "lambda_per_d": 0.5796,
+    "p_threshold": 0.00595
+  },
+  "mapped": {
+    "p": 0.0005,
+    "d": 29,
+    "p_L": 1.859e-18,
+    "model": "p_L = A (p/p_th)^((d+1)/2), anchored at the p=0.002 fit",
+    "target": 1e-15,
+    "meets_target": true
+  }
+}

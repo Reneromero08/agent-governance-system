@@ -1,0 +1,95 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E109_QFT_EIGENSTATE.md",
+  "seed": 10900,
+  "rows": [
+    {
+      "N": 82519,
+      "a": 2,
+      "r": 40940,
+      "c": 26477,
+      "phase_err": 0.0,
+      "u": 0.6467269174400889,
+      "q": 40000,
+      "map": 40940,
+      "factor": [
+        179,
+        461
+      ],
+      "restored": true,
+      "compression": 6.4031265266243285,
+      "fit": true
+    },
+    {
+      "N": 195673,
+      "a": 2,
+      "r": 97394,
+      "c": 40936,
+      "phase_err": 0.0,
+      "u": 0.4203133663264701,
+      "q": 192,
+      "map": 97394,
+      "factor": [],
+      "restored": true,
+      "compression": 5.3831652873893665,
+      "fit": true
+    },
+    {
+      "N": 325183,
+      "a": 2,
+      "r": 9000,
+      "c": 3074,
+      "phase_err": 0.0,
+      "u": 0.3415555555555536,
+      "q": 192,
+      "map": 9000,
+      "factor": [
+        433,
+        751
+      ],
+      "restored": true,
+      "compression": 116.50844444444445,
+      "fit": true
+    },
+    {
+      "N": 696649,
+      "a": 2,
+      "r": 38610,
+      "c": 11126,
+      "phase_err": 0.0,
+      "u": 0.28816368816368715,
+      "q": 192,
+      "map": 38610,
+      "factor": [],
+      "restored": true,
+      "compression": 54.31629111629112,
+      "fit": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the QFT-prepared phase matches c/r",
+      "pass": true
+    },
+    {
+      "name": "C2 the ACZ readout recovers the order at larger r",
+      "pass": true
+    },
+    {
+      "name": "C3 pow(a,r,N)=1; the factor follows for the good bases",
+      "pass": true
+    },
+    {
+      "name": "C4 every tape restores",
+      "pass": true
+    },
+    {
+      "name": "C5 the orbit state r fits the tape and compresses 2^(w+1)",
+      "pass": true
+    },
+    {
+      "name": "C6 the preparation measures c but still needs the orbit length r",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

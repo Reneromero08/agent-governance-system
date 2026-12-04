@@ -1,0 +1,111 @@
+{
+  "rows": [
+    {
+      "capture": "solo.wav",
+      "winding": 2,
+      "projection_read": 0,
+      "cycle_turns": 2.0000000000003126,
+      "agree": true,
+      "margin": 2.445641077307204
+    },
+    {
+      "capture": "pred.wav",
+      "winding": -1,
+      "projection_read": 0,
+      "cycle_turns": 0.0,
+      "agree": false,
+      "margin": 0.3870026852137691
+    },
+    {
+      "capture": "solo.wav",
+      "fit_rate_hz": 0.0070937481005920976,
+      "max_residual": 5.7029753971642325,
+      "predictive": false
+    },
+    {
+      "capture": "pred.wav",
+      "fit_rate_hz": 0.01003648130609379,
+      "max_residual": 18.7935569936905,
+      "predictive": false
+    },
+    {
+      "capture": "solo.wav",
+      "blocks": 1800,
+      "digest_identical": true,
+      "winding_from_tape": 2
+    },
+    {
+      "capture": "pred.wav",
+      "blocks": 1800,
+      "digest_identical": true,
+      "winding_from_tape": -1
+    }
+  ],
+  "checks": [
+    {
+      "name": "solo.wav phase and cycle count agree",
+      "pass": true
+    },
+    {
+      "name": "solo.wav winds",
+      "pass": true
+    },
+    {
+      "name": "solo.wav every step inside a half turn",
+      "pass": true
+    },
+    {
+      "name": "pred.wav phase and cycle count agree",
+      "pass": false
+    },
+    {
+      "name": "pred.wav winds",
+      "pass": true
+    },
+    {
+      "name": "pred.wav every step inside a half turn",
+      "pass": true
+    },
+    {
+      "name": "the two runs have opposite orientation",
+      "pass": true
+    },
+    {
+      "name": "the projection misses the sign at solo.wav",
+      "pass": true
+    },
+    {
+      "name": "the projection misses the sign at pred.wav",
+      "pass": true
+    },
+    {
+      "name": "the rate does not extrapolate at solo.wav",
+      "pass": true
+    },
+    {
+      "name": "the rate does not extrapolate at pred.wav",
+      "pass": true
+    },
+    {
+      "name": "the tape restores at solo.wav",
+      "pass": true
+    },
+    {
+      "name": "the tape carries the winding at solo.wav",
+      "pass": true
+    },
+    {
+      "name": "the tape restores at pred.wav",
+      "pass": true
+    },
+    {
+      "name": "the tape carries the winding at pred.wav",
+      "pass": true
+    },
+    {
+      "name": "both margins are positive",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

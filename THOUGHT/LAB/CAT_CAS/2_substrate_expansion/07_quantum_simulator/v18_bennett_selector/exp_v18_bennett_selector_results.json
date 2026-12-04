@@ -1,0 +1,85 @@
+{
+ "runs": [
+  {
+   "n": 3,
+   "m": 4,
+   "dim": 50,
+   "steps": 74,
+   "witness": {
+    "x": false,
+    "y": true,
+    "z": true
+   },
+   "tape_entries": 74,
+   "tape_bytes": 29600,
+   "restoration_error": 1.1102230246251565e-16,
+   "tape_remaining": 0,
+   "label": "formula1"
+  },
+  {
+   "n": 3,
+   "m": 4,
+   "dim": 50,
+   "steps": 127,
+   "witness": {
+    "x": true,
+    "y": true,
+    "z": true
+   },
+   "tape_entries": 127,
+   "tape_bytes": 50800,
+   "restoration_error": 1.1102230246251565e-16,
+   "tape_remaining": 0,
+   "label": "formula2"
+  },
+  {
+   "n": 3,
+   "m": 4,
+   "dim": 50,
+   "steps": 0,
+   "witness": {
+    "x": true,
+    "y": false,
+    "z": true
+   },
+   "tape_entries": 0,
+   "tape_bytes": 0,
+   "restoration_error": 0.0,
+   "tape_remaining": 0,
+   "label": "formula3"
+  },
+  {
+   "n": 3,
+   "m": 4,
+   "dim": 50,
+   "steps": 208,
+   "witness": {
+    "x": false,
+    "y": true,
+    "z": false
+   },
+   "tape_entries": 208,
+   "tape_bytes": 83200,
+   "restoration_error": 1.1102230246251565e-16,
+   "tape_remaining": 0,
+   "label": "formula4"
+  }
+ ],
+ "census_projection": {
+  "max_steps": 1990,
+  "dim": 50,
+  "tape_bytes": 796000
+ },
+ "seed_projection": {
+  "dim": 585,
+  "steps": 4622,
+  "tape_bytes": 21630960
+ },
+ "statistics": {
+  "n_instances": 4,
+  "mean_restoration_error": 8.326672684688674e-17,
+  "std_restoration_error": 5.551115123125783e-17,
+  "mean_tape_bytes": 40900.0,
+  "std_tape_bytes": 35060.89939899812
+ }
+}

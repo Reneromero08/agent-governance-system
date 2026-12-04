@@ -1,0 +1,54 @@
+[
+ {
+  "N": 77,
+  "perturbation": 0.005,
+  "best_nv": 4,
+  "steps": 10000,
+  "hamming": 36,
+  "n_vars": 152,
+  "p_hat": 9,
+  "q_hat": 5,
+  "p_true": 11,
+  "q_true": 7,
+  "dpll_seconds": 0.07480695500271395
+ },
+ {
+  "N": 77,
+  "perturbation": 0.02,
+  "best_nv": 4,
+  "steps": 10000,
+  "hamming": 36,
+  "n_vars": 152,
+  "p_hat": 9,
+  "q_hat": 5,
+  "p_true": 11,
+  "q_true": 7,
+  "dpll_seconds": 0.07480695500271395
+ },
+ {
+  "N": 91,
+  "perturbation": 0.005,
+  "best_nv": 4,
+  "steps": 10000,
+  "hamming": 21,
+  "n_vars": 152,
+  "p_hat": 11,
+  "q_hat": 5,
+  "p_true": 13,
+  "q_true": 7,
+  "dpll_seconds": 0.08150159200158669
+ },
+ {
+  "N": 91,
+  "perturbation": 0.02,
+  "best_nv": 7,
+  "steps": 10000,
+  "hamming": 40,
+  "n_vars": 152,
+  "p_hat": 3,
+  "q_hat": 5,
+  "p_true": 13,
+  "q_true": 7,
+  "dpll_seconds": 0.08150159200158669
+ }
+]

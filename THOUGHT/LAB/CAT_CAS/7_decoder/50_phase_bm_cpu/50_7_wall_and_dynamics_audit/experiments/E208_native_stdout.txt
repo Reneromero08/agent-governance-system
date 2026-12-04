@@ -1,0 +1,20 @@
+array touched: 65536 bytes
+=== mode=rsb_mid L=16 stride=4 ===
+  trial 1/512 total=10941
+  trial 65/512 total=9243
+  trial 129/512 total=9243
+  trial 193/512 total=9989
+  trial 257/512 total=9989
+  trial 321/512 total=9989
+  trial 385/512 total=9991
+  trial 449/512 total=35357
+=== mode=rsb_mid_null L=16 stride=4 ===
+  trial 1/512 total=12053
+  trial 65/512 total=11949
+  trial 129/512 total=11976
+  trial 193/512 total=11529
+  trial 257/512 total=11429
+  trial 321/512 total=11576
+  trial 385/512 total=11505
+  trial 449/512 total=11477
+wrote E208_rsb_mid.csv

@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "source": "d written into a workload",
+      "provenance": [
+        "d",
+        "solver"
+      ],
+      "acceptable": false
+    },
+    {
+      "source": "a value chosen by the solver",
+      "provenance": [
+        "solver"
+      ],
+      "acceptable": false
+    },
+    {
+      "source": "60 Hz mains, this capture",
+      "provenance": [
+        "crystal",
+        "grid"
+      ],
+      "acceptable": true
+    },
+    {
+      "source": "a physical rotor spun by the operator",
+      "provenance": [
+        "rotor",
+        "solver"
+      ],
+      "acceptable": false
+    },
+    {
+      "win": 1,
+      "phase": -1.3690234263152838,
+      "cycles": -0.9999999999999432,
+      "proj": 0,
+      "margin": 2.875288828864068,
+      "rate_mhz": -22.81705710525473,
+      "agree": true
+    },
+    {
+      "win": 2,
+      "phase": -0.998977473229954,
+      "cycles": -1.9999999999998863,
+      "proj": 0,
+      "margin": 1.601185816300184,
+      "rate_mhz": -16.649624553832567,
+      "agree": false
+    },
+    {
+      "win": 3,
+      "phase": -0.9974047148312158,
+      "cycles": -0.9999999999999432,
+      "proj": 0,
+      "margin": 2.7063262815174207,
+      "rate_mhz": -16.623411913853598,
+      "agree": true
+    },
+    {
+      "win": 4,
+      "phase": -0.9892493393591895,
+      "cycles": -0.9999999999999432,
+      "proj": 0,
+      "margin": 2.389599520874632,
+      "rate_mhz": -16.487488989319825,
+      "agree": true
+    },
+    {
+      "win": 5,
+      "phase": -0.9938847505203399,
+      "cycles": -0.9999999999999432,
+      "proj": 0,
+      "margin": 2.586599743849932,
+      "rate_mhz": -16.564745842005664,
+      "agree": true
+    },
+    {
+      "win": 6,
+      "phase": -0.994686113887983,
+      "cycles": -0.9999999999999432,
+      "proj": 0,
+      "margin": 3.0205764799016688,
+      "rate_mhz": -16.57810189813305,
+      "agree": true
+    }
+  ],
+  "acceptable_sources": 1,
+  "checks": [
+    {
+      "name": "audit verdict for 'd written into a workload' is decided, not assumed",
+      "pass": true
+    },
+    {
+      "name": "audit verdict for 'a value chosen by the solver' is decided, not assumed",
+      "pass": true
+    },
+    {
+      "name": "audit verdict for '60 Hz mains, this capture' is decided, not assumed",
+      "pass": true
+    },
+    {
+      "name": "audit verdict for 'a physical rotor spun by the operator' is decided, not assumed",
+      "pass": true
+    },
+    {
+      "name": "the solver-set sources are refused",
+      "pass": true
+    },
+    {
+      "name": "the mains source is accepted",
+      "pass": true
+    },
+    {
+      "name": "an operator-spun rotor is refused too, on the same rule",
+      "pass": true
+    },
+    {
+      "name": "most windows agree",
+      "pass": true
+    },
+    {
+      "name": "the rate is stable across the steady windows",
+      "pass": true
+    },
+    {
+      "name": "the projection is blind on every window",
+      "pass": true
+    },
+    {
+      "name": "the quantum explains the turn-count disagreement",
+      "pass": true
+    },
+    {
+      "name": "the requirement is stated as a rule",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

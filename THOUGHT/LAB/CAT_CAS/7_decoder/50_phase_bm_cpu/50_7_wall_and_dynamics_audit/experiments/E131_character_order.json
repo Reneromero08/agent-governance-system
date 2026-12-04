@@ -1,0 +1,99 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E131_CHARACTER_ORDER.md",
+  "seed": 13100,
+  "rows": [
+    {
+      "N": 77,
+      "a": 2,
+      "p": 7,
+      "q": 11,
+      "r": 30,
+      "full_lcm": 30,
+      "full_ok": true,
+      "random_K": 12,
+      "random_success": 1.0,
+      "jacobi_lcm": 2,
+      "jacobi_is_2part": true,
+      "jacobi_ok": false,
+      "null": 0.25,
+      "pow": true
+    },
+    {
+      "N": 91,
+      "a": 2,
+      "p": 7,
+      "q": 13,
+      "r": 12,
+      "full_lcm": 12,
+      "full_ok": true,
+      "random_K": 12,
+      "random_success": 1.0,
+      "jacobi_lcm": 2,
+      "jacobi_is_2part": true,
+      "jacobi_ok": false,
+      "null": 0.4,
+      "pow": true
+    },
+    {
+      "N": 119,
+      "a": 2,
+      "p": 7,
+      "q": 17,
+      "r": 24,
+      "full_lcm": 24,
+      "full_ok": true,
+      "random_K": 12,
+      "random_success": 0.98,
+      "jacobi_lcm": 1,
+      "jacobi_is_2part": true,
+      "jacobi_ok": false,
+      "null": 0.1,
+      "pow": true
+    },
+    {
+      "N": 133,
+      "a": 2,
+      "p": 7,
+      "q": 19,
+      "r": 18,
+      "full_lcm": 18,
+      "full_ok": true,
+      "random_K": 12,
+      "random_success": 1.0,
+      "jacobi_lcm": 2,
+      "jacobi_is_2part": true,
+      "jacobi_ok": false,
+      "null": 0.4,
+      "pow": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the full character-table lcm equals r",
+      "pass": true
+    },
+    {
+      "name": "C2 K=12 random characters recover r (>=0.90)",
+      "pass": true
+    },
+    {
+      "name": "C3 the Jacobi-only control is at most 2 (the 2-part; odd part absent)",
+      "pass": true
+    },
+    {
+      "name": "C4 the random-element null is at the order-collision base rate",
+      "pass": true
+    },
+    {
+      "name": "C5 the exact pow verification holds",
+      "pass": true
+    },
+    {
+      "name": "C6 the barrier: the full table needs the CRT/factorization; the Jacobi is poly but quadratic",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "the character-order lcm equals r given the full table; K=12 random characters suffice. The full table is the CRT/factorization. The Jacobi-only characters are poly-computable but only quadratic, so they give only the 2-part of r.",
+  "next_route": "factorization (QS/ECM/GNFS, E48/E95) or the class group (E96/E97)."
+}

@@ -1,0 +1,103 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E178_DIHEDRAL_BUDGET.md",
+  "trials": 200,
+  "results": {
+    "64": {
+      "T": 128,
+      "B": 12,
+      "full": 1.0,
+      "budget": 0.305,
+      "two_b_over_n": 0.375,
+      "null": 0.03
+    },
+    "128": {
+      "T": 256,
+      "B": 14,
+      "full": 1.0,
+      "budget": 0.225,
+      "two_b_over_n": 0.21875,
+      "null": 0.005
+    },
+    "256": {
+      "T": 512,
+      "B": 16,
+      "full": 1.0,
+      "budget": 0.125,
+      "two_b_over_n": 0.125,
+      "null": 0.015
+    }
+  },
+  "tape": {
+    "full": {
+      "est": 112,
+      "read_ok": true,
+      "restored": true,
+      "cells": 768,
+      "m": 256
+    },
+    "budget": {
+      "est": 112,
+      "read_ok": true,
+      "restored": true,
+      "cells": 528,
+      "m": 16
+    },
+    "null": {
+      "est": 109,
+      "read_ok": true,
+      "restored": true,
+      "cells": 768,
+      "m": 256
+    },
+    "py_full": 112,
+    "py_budget": 112,
+    "py_null": 109
+  },
+  "checks": [
+    {
+      "name": "the N=64 full search is >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "the N=128 full search is >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "the N=256 full search is >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "the budget success is within 0.1 of 2B/N for every N",
+      "pass": true
+    },
+    {
+      "name": "the budget success decreases with N",
+      "pass": true
+    },
+    {
+      "name": "the random-coset null full search is at chance (<= 0.2)",
+      "pass": true
+    },
+    {
+      "name": "the full-mode tape read matches and restores",
+      "pass": true
+    },
+    {
+      "name": "the budget-mode tape read matches and restores",
+      "pass": true
+    },
+    {
+      "name": "the null-mode tape read matches and restores",
+      "pass": true
+    },
+    {
+      "name": "the tape argmax equals the Python argmax in all three modes",
+      "pass": true
+    },
+    {
+      "name": "no jackpot, no general RSA, no poly(log N) claim",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

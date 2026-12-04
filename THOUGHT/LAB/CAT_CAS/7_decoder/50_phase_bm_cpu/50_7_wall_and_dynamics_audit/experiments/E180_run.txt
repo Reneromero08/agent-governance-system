@@ -1,0 +1,24 @@
+====================================================================================================
+E180  TAPE-NATIVE 50.14 FIXED-POINT MAP
+====================================================================================================
+prereg PREREG_E180_FIXED_POINT_MAP.md; trials=100
+N=  256 M= 384 accept=1.000 found=0.990 med_steps=61 frac=0.238
+N=  512 M= 432 accept=1.000 found=1.000 med_steps=116 frac=0.228
+N= 1024 M= 480 accept=1.000 found=1.000 med_steps=274 frac=0.267
+tape true: fixed=43 scan=43 steps=42 read=True restore=True cells=433
+tape null: fixed=85 scan=85 read=True restore=True cells=433 target_hit=False
+
+====================================================================================================
+  PASS  the public verifier accepts the true slope at N=256
+  PASS  the public verifier accepts the true slope at N=512
+  PASS  the public verifier accepts the true slope at N=1024
+  PASS  the forward scan finds the true slope for every N
+  PASS  the forward steps are O(N) (median fraction in (0.1, 0.9))
+  PASS  the forward steps grow with N
+  PASS  the tape map reaches the same fixed point as the scan at N=512
+  PASS  the tape restores
+  PASS  the map state is O(1): one x cell plus the public samples
+  PASS  the random-coset null target hit is at chance (<= 0.2)
+  PASS  no jackpot, no general RSA, no poly(log N) claim
+  PASS  11/11
+wrote E180_fixed_point_map.json

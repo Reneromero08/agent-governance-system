@@ -1,0 +1,27 @@
+{
+  "logical": 4098,
+  "physical": 5974884,
+  "published": 20000000,
+  "e39": 11,
+  "ratio": 1818181.8181818181,
+  "gnfs_bits": 117,
+  "checks": [
+    {
+      "name": "logical qubits > 4000",
+      "pass": true
+    },
+    {
+      "name": "physical qubits > 1e6",
+      "pass": true
+    },
+    {
+      "name": "published / E39 > 1e5",
+      "pass": true
+    },
+    {
+      "name": "the classical sieve is > 2^100",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

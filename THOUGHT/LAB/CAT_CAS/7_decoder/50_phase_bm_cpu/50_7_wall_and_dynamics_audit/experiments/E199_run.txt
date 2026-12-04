@@ -1,0 +1,14 @@
+====================================================================================================
+E199  HIGHER-ORDER LIFT AT THE PUBLIC/HIDDEN BOUNDARY
+====================================================================================================
+prereg PREREG_E199_LIFT.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+N=  64 same_features=True even={'raw': True, 'square': True, 'adjacent': False, 'fourier': False, 'bispectrum_logN': True}
+N= 128 same_features=True even={'raw': True, 'square': True, 'adjacent': False, 'fourier': False, 'bispectrum_logN': True}
+N= 256 same_features=True even={'raw': True, 'square': True, 'adjacent': False, 'fourier': False, 'bispectrum_logN': True}
+N= 512 same_features=True even={'raw': True, 'square': True, 'adjacent': False, 'fourier': False, 'bispectrum_logN': True}
+lift paired accuracy: 0.500
+QEMU controls: oracle=1.000 random=0.504
+
+====================================================================================================
+  PASS  10/10
+wrote E199_lift.json

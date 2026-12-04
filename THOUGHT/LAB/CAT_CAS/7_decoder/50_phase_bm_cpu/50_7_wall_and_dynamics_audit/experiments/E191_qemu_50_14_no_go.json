@@ -1,0 +1,361 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E191_QEMU_50_14_NO_GO.md",
+  "qemu": "/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64",
+  "cases": {
+    "64": {
+      "d": 13,
+      "same_table": true,
+      "forward": {
+        "fixed": 13,
+        "steps": 13,
+        "phase": 872415232,
+        "winding": 13,
+        "expected_phase": 872415232,
+        "digest": true
+      },
+      "backward": {
+        "fixed": 12,
+        "steps": 12,
+        "phase": 3422552064,
+        "winding": -13,
+        "original_cell": 51,
+        "expected_phase": 3422552064,
+        "digest": true
+      },
+      "forward_acc": 0.5,
+      "backward_acc": 0.5,
+      "random_acc": 0.5,
+      "secret": {
+        "d_w": 13,
+        "nd_w": -13,
+        "d_faithful": true,
+        "nd_faithful": true,
+        "d_digest": true,
+        "nd_digest": true,
+        "oracle_acc": 1.0
+      }
+    },
+    "128": {
+      "d": 29,
+      "same_table": true,
+      "forward": {
+        "fixed": 29,
+        "steps": 29,
+        "phase": 973078528,
+        "winding": 29,
+        "expected_phase": 973078528,
+        "digest": true
+      },
+      "backward": {
+        "fixed": 28,
+        "steps": 28,
+        "phase": 3321888768,
+        "winding": -29,
+        "original_cell": 99,
+        "expected_phase": 3321888768,
+        "digest": true
+      },
+      "forward_acc": 0.5,
+      "backward_acc": 0.5,
+      "random_acc": 0.5,
+      "secret": {
+        "d_w": 29,
+        "nd_w": -29,
+        "d_faithful": true,
+        "nd_faithful": true,
+        "d_digest": true,
+        "nd_digest": true,
+        "oracle_acc": 1.0
+      }
+    },
+    "256": {
+      "d": 57,
+      "same_table": true,
+      "forward": {
+        "fixed": 57,
+        "steps": 57,
+        "phase": 956301312,
+        "winding": 57,
+        "expected_phase": 956301312,
+        "digest": true
+      },
+      "backward": {
+        "fixed": 56,
+        "steps": 56,
+        "phase": 3338665984,
+        "winding": -57,
+        "original_cell": 199,
+        "expected_phase": 3338665984,
+        "digest": true
+      },
+      "forward_acc": 0.5,
+      "backward_acc": 0.5,
+      "random_acc": 0.5,
+      "secret": {
+        "d_w": 57,
+        "nd_w": -57,
+        "d_faithful": true,
+        "nd_faithful": true,
+        "d_digest": true,
+        "nd_digest": true,
+        "oracle_acc": 1.0
+      }
+    },
+    "512": {
+      "d": 113,
+      "same_table": true,
+      "forward": {
+        "fixed": 113,
+        "steps": 113,
+        "phase": 947912704,
+        "winding": 113,
+        "expected_phase": 947912704,
+        "digest": true
+      },
+      "backward": {
+        "fixed": 112,
+        "steps": 112,
+        "phase": 3347054592,
+        "winding": -113,
+        "original_cell": 399,
+        "expected_phase": 3347054592,
+        "digest": true
+      },
+      "forward_acc": 0.5,
+      "backward_acc": 0.5,
+      "random_acc": 0.5,
+      "secret": {
+        "d_w": 113,
+        "nd_w": -113,
+        "d_faithful": true,
+        "nd_faithful": true,
+        "d_digest": true,
+        "nd_digest": true,
+        "oracle_acc": 1.0
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "the device identity is qemu_phase_tape",
+      "pass": true
+    },
+    {
+      "name": "N=64: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "N=64: the forward scan hits d",
+      "pass": true
+    },
+    {
+      "name": "N=64: the backward scan hits the N-d cell",
+      "pass": true
+    },
+    {
+      "name": "N=64: the forward fixed phase is +2 pi d / N",
+      "pass": true
+    },
+    {
+      "name": "N=64: the backward fixed phase is -2 pi d / N",
+      "pass": true
+    },
+    {
+      "name": "N=64: the forward ramp winds +d",
+      "pass": true
+    },
+    {
+      "name": "N=64: the backward ramp winds -d",
+      "pass": true
+    },
+    {
+      "name": "N=64: a fixed direction is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=64: the random direction is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=64: the secret oracle labels both orientations",
+      "pass": true
+    },
+    {
+      "name": "N=64: the secret windings are +d/-d",
+      "pass": true
+    },
+    {
+      "name": "N=64: the forward and backward scan tapes restore",
+      "pass": true
+    },
+    {
+      "name": "N=64: the secret tapes restore",
+      "pass": true
+    },
+    {
+      "name": "N=128: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "N=128: the forward scan hits d",
+      "pass": true
+    },
+    {
+      "name": "N=128: the backward scan hits the N-d cell",
+      "pass": true
+    },
+    {
+      "name": "N=128: the forward fixed phase is +2 pi d / N",
+      "pass": true
+    },
+    {
+      "name": "N=128: the backward fixed phase is -2 pi d / N",
+      "pass": true
+    },
+    {
+      "name": "N=128: the forward ramp winds +d",
+      "pass": true
+    },
+    {
+      "name": "N=128: the backward ramp winds -d",
+      "pass": true
+    },
+    {
+      "name": "N=128: a fixed direction is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=128: the random direction is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=128: the secret oracle labels both orientations",
+      "pass": true
+    },
+    {
+      "name": "N=128: the secret windings are +d/-d",
+      "pass": true
+    },
+    {
+      "name": "N=128: the forward and backward scan tapes restore",
+      "pass": true
+    },
+    {
+      "name": "N=128: the secret tapes restore",
+      "pass": true
+    },
+    {
+      "name": "N=256: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "N=256: the forward scan hits d",
+      "pass": true
+    },
+    {
+      "name": "N=256: the backward scan hits the N-d cell",
+      "pass": true
+    },
+    {
+      "name": "N=256: the forward fixed phase is +2 pi d / N",
+      "pass": true
+    },
+    {
+      "name": "N=256: the backward fixed phase is -2 pi d / N",
+      "pass": true
+    },
+    {
+      "name": "N=256: the forward ramp winds +d",
+      "pass": true
+    },
+    {
+      "name": "N=256: the backward ramp winds -d",
+      "pass": true
+    },
+    {
+      "name": "N=256: a fixed direction is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=256: the random direction is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=256: the secret oracle labels both orientations",
+      "pass": true
+    },
+    {
+      "name": "N=256: the secret windings are +d/-d",
+      "pass": true
+    },
+    {
+      "name": "N=256: the forward and backward scan tapes restore",
+      "pass": true
+    },
+    {
+      "name": "N=256: the secret tapes restore",
+      "pass": true
+    },
+    {
+      "name": "N=512: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "N=512: the forward scan hits d",
+      "pass": true
+    },
+    {
+      "name": "N=512: the backward scan hits the N-d cell",
+      "pass": true
+    },
+    {
+      "name": "N=512: the forward fixed phase is +2 pi d / N",
+      "pass": true
+    },
+    {
+      "name": "N=512: the backward fixed phase is -2 pi d / N",
+      "pass": true
+    },
+    {
+      "name": "N=512: the forward ramp winds +d",
+      "pass": true
+    },
+    {
+      "name": "N=512: the backward ramp winds -d",
+      "pass": true
+    },
+    {
+      "name": "N=512: a fixed direction is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=512: the random direction is at paired chance",
+      "pass": true
+    },
+    {
+      "name": "N=512: the secret oracle labels both orientations",
+      "pass": true
+    },
+    {
+      "name": "N=512: the secret windings are +d/-d",
+      "pass": true
+    },
+    {
+      "name": "N=512: the forward and backward scan tapes restore",
+      "pass": true
+    },
+    {
+      "name": "N=512: the secret tapes restore",
+      "pass": true
+    },
+    {
+      "name": "RESTORE clears the score, phase, and digest tape",
+      "pass": true
+    },
+    {
+      "name": "no physical board; no jackpot",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

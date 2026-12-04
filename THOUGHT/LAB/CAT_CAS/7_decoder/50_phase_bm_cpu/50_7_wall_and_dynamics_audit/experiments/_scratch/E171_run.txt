@@ -1,0 +1,21 @@
+====================================================================================================
+E171  DEPTH-2 FM PUBLIC ARITHMETIC PHASE
+====================================================================================================
+prereg PREREG_E171_DEPTH2_FM_PUBLIC_PHASE.md; N bits 2048; small g=5
+zero live=True
+small  read_err=3.1409 restore_err=3.1369
+large  read_err=0.0138 restore_err=0.0203
+null   read_err=1.6422 restore_err=3.1347
+
+====================================================================================================
+  PASS  the zero FM tone is detected
+  FAIL  small: depth-2 read error < 0.2 rad
+  FAIL  small: restoration residual < 0.2 rad
+  PASS  large: depth-2 read error < 0.2 rad
+  PASS  large: restoration residual < 0.2 rad
+  FAIL  null: depth-2 read error < 0.2 rad
+  FAIL  null: restoration residual < 0.2 rad
+  FAIL  the three read errors agree within 0.1 rad
+  PASS  no jackpot, no general RSA, no poly(log N) claim
+  FAIL  4/9
+wrote E171_depth2_fm_public_phase.json

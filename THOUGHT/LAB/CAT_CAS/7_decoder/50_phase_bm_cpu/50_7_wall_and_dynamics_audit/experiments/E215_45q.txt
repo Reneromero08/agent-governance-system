@@ -1,0 +1,3 @@
+N=32767 a=2 n=15 t=30 Q=1073741824 N1=32768 N2=32768 r=15 mode=nested_tape
+RESULT N=32767 n=15 t=30 Q=1073741824 r=15 sumP=0.999999957 success=0.999998398 gates=7215 qubits=45 compiled=32 dense_gib=524288 rss_gib=21.10 tape_gib=16.00 free0=168.56 free1=168.56 fft_s=4623.0 success_s=0.5 total_s=4623.6 mode=nested_tape
+peak_rss_kb 22120804 wall 4635.64

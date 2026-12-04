@@ -1,0 +1,19 @@
+====================================================================================================
+E192  CLOSURE AUDIT FOR THE PUBLIC-TABLE/QEMU-SECRET MODEL
+====================================================================================================
+prereg PREREG_E192_CLOSURE_PROOF.md
+public accuracies: 88 recorded, range [0.50, 0.50]
+secret accuracies: 8 recorded, range [1.00, 1.00]
+channels:
+  0  scan     public acc 0.50  E191 forward/backward
+  1  relax    public acc 0.50  E183 + E189 proof
+  2  gibbs    public acc 0.50  E184/E185 + E189 proof
+  3  factored public acc 0.50  E186 + E189 proof
+  4  sparse   public acc 0.50  E186 + E189 proof
+  5  factor   public acc 0.50  E187
+  6  winding  public acc 0.50  E188/E189
+  7  secret   secret acc 1.00  E190/E191
+
+====================================================================================================
+  PASS  13/13
+wrote E192_closure_audit.json

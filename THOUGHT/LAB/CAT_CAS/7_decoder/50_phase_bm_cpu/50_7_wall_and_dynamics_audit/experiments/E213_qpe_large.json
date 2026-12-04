@@ -1,0 +1,85 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E213_QPE_LARGE.md",
+  "cap_gib": 8.0,
+  "rows": [
+    {
+      "N": 1023,
+      "nbits": 10,
+      "t": 20,
+      "w": 10,
+      "qubits": 30,
+      "compiled_qubits": 22,
+      "r": 10,
+      "sumP": 1.0000000000000002,
+      "success": 1.0000000000000397,
+      "gates": 2210,
+      "dense_gib": 16.0,
+      "sparse_rss_gib": 0.1544647216796875,
+      "build_s": 0.0817103385925293,
+      "fft_s": 0.4664571285247803,
+      "success_s": 0.8700017929077148,
+      "total_s": 0.5643231868743896
+    },
+    {
+      "N": 2047,
+      "nbits": 11,
+      "t": 22,
+      "w": 11,
+      "qubits": 33,
+      "compiled_qubits": 24,
+      "r": 11,
+      "sumP": 1.0,
+      "success": 0.9999988621413505,
+      "gates": 2915,
+      "dense_gib": 128.0,
+      "sparse_rss_gib": 0.5553054809570312,
+      "build_s": 0.34891700744628906,
+      "fft_s": 2.384397029876709,
+      "success_s": 1.4033057689666748,
+      "total_s": 2.818821430206299
+    }
+  ],
+  "checks": [
+    {
+      "name": "N=1023: the order is 10",
+      "pass": true
+    },
+    {
+      "name": "N=1023: the sparse marginal sums to 1",
+      "pass": true
+    },
+    {
+      "name": "N=1023: the sparse QPE recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=1023: the dense state is over the 8 GiB cap; the sparse run is under 1 GiB",
+      "pass": true
+    },
+    {
+      "name": "N=2047: the order is 11",
+      "pass": true
+    },
+    {
+      "name": "N=2047: the sparse marginal sums to 1",
+      "pass": true
+    },
+    {
+      "name": "N=2047: the sparse QPE recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=2047: the dense state is over the 8 GiB cap; the sparse run is under 1 GiB",
+      "pass": true
+    },
+    {
+      "name": "the gate counts are 2210/2915; the simulated qubits are 30/33; the compiled circuit is 22/24",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; the QPE route is poly(log N) but quantum",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

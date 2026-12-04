@@ -1,0 +1,40 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E230_BIT_TRAJ.md",
+  "seed": 23000,
+  "rows": [
+    {
+      "n": 16,
+      "steps": 36,
+      "ok": true,
+      "ccx": 114840,
+      "cnot": 43200,
+      "ccx_per_step": 3190
+    },
+    {
+      "n": 32,
+      "steps": 60,
+      "ok": true,
+      "ccx": 656220,
+      "cnot": 166500,
+      "ccx_per_step": 10937
+    }
+  ],
+  "extrapolated_2048": {
+    "steps": 3084,
+    "schoolbook_ccx": 138156883968.0,
+    "schoolbook_ratio_a": 4.6052294656,
+    "windowed_ccx": 21264238596,
+    "windowed_ratio_a": 0.7088079532
+  },
+  "checks": [
+    {
+      "name": "T1 the bit-level trajectory matches big integers",
+      "pass": true
+    },
+    {
+      "name": "T2 no general RSA break; a small circuit only",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

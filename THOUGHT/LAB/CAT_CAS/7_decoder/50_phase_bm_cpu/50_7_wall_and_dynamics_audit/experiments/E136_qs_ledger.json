@@ -1,0 +1,76 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E136_QS_LEDGER.md",
+  "seed": 13600,
+  "rows": [
+    {
+      "bits": 64,
+      "N": 7851123670306943563,
+      "p": 2434296727,
+      "q": 3225212269,
+      "factor": 3225212269,
+      "ok": true,
+      "time": 3.5642885859997477,
+      "attempt": 1,
+      "exact": true
+    },
+    {
+      "bits": 68,
+      "N": 164338725324521681209,
+      "p": 12745273483,
+      "q": 12894091723,
+      "factor": 12745273483,
+      "ok": true,
+      "time": 15.722743176011136,
+      "attempt": 2,
+      "exact": true
+    },
+    {
+      "bits": 72,
+      "N": 1675545651777805177519,
+      "p": 37654123501,
+      "q": 44498331019,
+      "factor": 37654123501,
+      "ok": true,
+      "time": 21.209552740998333,
+      "attempt": 1,
+      "exact": true
+    }
+  ],
+  "prime_null": {
+    "prime": 3177387983374715821771,
+    "qs": null,
+    "time": 21.985162858007243
+  },
+  "slope": 0.32162851778902907,
+  "cap80_s": 126.20895211463778,
+  "next_candidate": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E137_REDUCTION_PERIOD.md",
+  "checks": [
+    {
+      "name": "C1 the QS finds the exact factor at 64, 68, 72 bits (within 3 attempts)",
+      "pass": true
+    },
+    {
+      "name": "C2 the 72-bit prime null gives no factor",
+      "pass": true
+    },
+    {
+      "name": "C3 the exact factors hold",
+      "pass": true
+    },
+    {
+      "name": "C4 the QS slope is below 1 (subexponential, not poly)",
+      "pass": true
+    },
+    {
+      "name": "C5 the 80-bit run is capped with the measured slope",
+      "pass": true
+    },
+    {
+      "name": "C6 the new candidate is pre-registered (E137 reduction period)",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "QS factors at 64-72 bits; the 72-bit prime null is clean; the slope is subexponential; 80 bits is capped. The next candidate is the small-modulus reduction period route (E137), with the predicted large-prime barrier.",
+  "next_route": "E137 reduction period test; NFS 2^117 at 2048 bits."
+}

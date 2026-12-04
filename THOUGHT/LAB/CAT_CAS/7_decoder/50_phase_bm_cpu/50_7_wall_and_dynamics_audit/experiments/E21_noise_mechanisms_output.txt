@@ -1,0 +1,76 @@
+==============================================================================
+E21  DOES CORRELATED NOISE MOVE THE PRECISION WALL?
+==============================================================================
+
+    fixed measurement noise sigma = 0.05
+    fixed reference offset eps    = 0.05
+    target z = 5 sigma on the residue clock pi/N
+
+[1] the iid averaging law, verified by Monte Carlo
+           m  sigma/sqrt(m)    MC std             95% CI
+          16       0.012500  0.012450  [0.012364, 0.012536]
+         256       0.003125  0.003123  [0.003102, 0.003145]
+        4096       0.000781  0.000777  [0.000772, 0.000782]
+
+    iid noise averages exactly as advertised. so it is NOT the wall.
+
+[2] cost to resolve one residue, by mechanism
+     bits        N          iid   AR rho=0.5   AR rho=0.9    fixed  coherent
+        4       16            2            5           31        1         4
+        8      256          416         1246         7886     None         8
+       12     4096       106243       318729      2018617     None        12
+       16    65536     27198199     81594595    516765765     None        16
+       20  1048576   6962738723  20888216167 132292035722     None        20
+
+    read the columns. iid is expensive but finite: (sigma N / pi)^2.
+    correlated noise is WORSE, by (1+rho)/(1-rho): at rho = 0.9 that
+    is a factor of 19. and a fixed offset is not expensive, it is
+    impossible once N > pi / eps, which is about N = 63, six bits.
+    the coherent column is n shots: one per bit, independent of sigma.
+
+[3] where a fixed reference offset becomes fatal
+       eps   N_max = pi/eps   bits  verdict beyond
+    0.5000              6.3   2.65  impossible for any number of shots
+    0.0500             62.8   5.97  impossible for any number of shots
+    0.0050            628.3   9.30  impossible for any number of shots
+    0.0005           6283.2  12.62  impossible for any number of shots
+
+    a reference good to 0.05 rad survives to six bits and no further.
+    to reach twenty bits the reference must be good to 3e-6 rad, and
+    shots cannot buy that. this is the only mechanism where the wall is
+    absolute rather than expensive.
+
+[4] growth of log2(cost) against bits, fitted
+         mechanism     slope            95% CI  interpretation
+               iid    1.9848  [ 1.9678,  2.0017]  exponential in bits
+        AR rho=0.9    1.9995  [ 1.9990,  2.0000]  exponential in bits
+          coherent    0.1411  [ 0.1034,  0.1787]  polynomial in bits
+
+    iid and AR(1) both slope at 2 bits of cost per bit of N: exponential.
+    the coherent column slopes near zero: it does not grow with N at all
+    in the leading term. that is the whole difference.
+
+[5] effect sizes at twenty bits
+    iid                            6962738723
+    AR rho=0.9                   132292035722   x19.00 worse than iid
+    fixed offset                         None   impossible
+    coherent                               20   x3.481e+08 cheaper than iid
+
+==============================================================================
+PASS  21 checks
+  iid noise averages as sigma/sqrt(m). cost (sigma N/pi)^2, exponential
+  correlated (AR1) noise is WORSE by (1+rho)/(1-rho): a factor 19 at 0.9
+  a fixed reference offset is IMPOSSIBLE beyond N = pi/eps, ~6 bits
+  coherent readout costs n shots, one per bit, and does not grow with N
+
+  SO: correlated noise does NOT move the wall. it moves it the wrong
+  way. the hypothesis was that correlation would let averaging work
+  better. it is the reverse: iid is the best case for averaging, and
+  temporal correlation deflates the effective shot count by
+  (1-rho)/(1+rho), which E15 measured independently.
+
+  the only lever that moves the wall is coherence, and it does not
+  reduce the cost, it removes the scaling: n shots instead of 2^(2n).
+  that is the QFT, and it is why Shor is polynomial and averaging is not.
+==============================================================================
+wrote E21_noise_mechanisms.json

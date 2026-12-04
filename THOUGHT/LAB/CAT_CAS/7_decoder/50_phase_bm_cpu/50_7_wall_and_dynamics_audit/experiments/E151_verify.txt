@@ -1,0 +1,18 @@
+====================================================================================================
+E151  THE PHASE-ENCODED PDN DRIVE
+====================================================================================================
+prereg PREREG_E151_PHENOM_PHASE_ENCODED.md
+public       n=42 mean_dphi=+0.1678 sd=3.0239 near_pi=+0.9820 frac=1.000 ci=[0.916,1.000] p=2.57e-18 mag_auc=0.497
+hidden       n=42 mean_dphi=-0.3167 sd=3.0425 near_pi=+0.9767 frac=0.929 ci=[0.810,0.975] p=3.98e-18 mag_auc=0.684
+sine_public  n=42 mean_dphi=-0.2856 sd=3.0400 near_pi=+0.9834 frac=1.000 ci=[0.916,1.000] p=2.29e-18 mag_auc=0.492
+toy order 3 mod 256: r=64 pow=1 min=129 ok=True
+
+  PASS  C1 the phase channel is live: fraction within 0.5 of pi >= 0.9 in all modes
+  PASS  C2 the near-pi concentration is >= 0.9 in all modes
+  PASS  C3 the public magnitude AUC is at chance (<= 0.65)
+  PASS  C4 the 16x hidden magnitude is above chance (> 0.60)
+  PASS  C5 the phase is the sender's label: the pi difference is mode-independent and the public magnitude stays at chance
+  PASS  C6 the exact toy order check passes; the phase is not an order
+  PASS  6/6
+  verdict PHENOM_PHASE_CHANNEL_LIVE__PUBLIC_LABEL_ONLY
+wrote E151_phenom_phase.json

@@ -1,0 +1,14 @@
+====================================================================================================
+E120  THE IN-LAB PHASE PROCESSORS ON THE 50.14 QUADRATURE
+====================================================================================================
+prereg PREREG_E120_INLAB_SOURCE.md; trials 200
+n=8 N=256 fft_c exact=1.000 orient=1.000  fft_e fold=1.000 orient=0.550  esprit_c exact=1.000 esprit_e fold=0.950  time=0.2s
+n=10 N=1024 fft_c exact=1.000 orient=1.000  fft_e fold=1.000 orient=0.510  esprit_c exact=1.000 esprit_e fold=0.855  time=0.2s
+n=12 N=4096 fft_c exact=1.000 orient=1.000  fft_e fold=1.000 orient=0.540  esprit_c exact=1.000 esprit_e fold=0.560  time=0.2s
+
+  PASS  C1 the Exp 20.5 FFT recovers d from the complex quadrature
+  PASS  C2 the Exp 20.5 FFT orients from the complex quadrature
+  PASS  C3 the Exp 20.5 FFT recovers the even fold but not the orientation
+  PASS  C4 the .holo phase-cavity eigenmode recovers d from the complex quadrature
+  PASS  4/4
+wrote E120_inlab_source.json

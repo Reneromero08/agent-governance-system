@@ -1,0 +1,53 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E146_PHENOM_PDN_16X.md",
+  "rows": 252,
+  "no_sender_mean": 0.009100008702380952,
+  "public_mean": 0.14887794888095238,
+  "contrast": 16.360198515594753,
+  "public": {
+    "n": 42,
+    "mean": -0.002198271904761907,
+    "median": -0.001736839000000004,
+    "frac_true_gt_false": 0.47619047619047616,
+    "auc": 0.4342403628117914
+  },
+  "hidden": {
+    "n": 42,
+    "mean": 0.005187826357142855,
+    "median": 0.005756326500000006,
+    "frac_true_gt_false": 0.8095238095238095,
+    "auc": 0.7919501133786848
+  },
+  "e144_2x_auc": 0.5493197278911565,
+  "e145_5x_auc": 0.6575963718820862,
+  "checks": [
+    {
+      "name": "C1 the detector is live (public mean > 5x no_sender mean)",
+      "pass": true
+    },
+    {
+      "name": "C2 the public orientation AUC is at chance (<= 0.65)",
+      "pass": true
+    },
+    {
+      "name": "C3 the 16x hidden AUC is live (>= 0.75)",
+      "pass": true
+    },
+    {
+      "name": "C4 the 16x hidden AUC beats the 5x hidden AUC by at least 0.05",
+      "pass": true
+    },
+    {
+      "name": "C5 the hidden true-false mean is positive and true>false > 0.6",
+      "pass": true
+    },
+    {
+      "name": "C6 the counts are 42 per mode with both candidate labels",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "verdict": "PHENOM_PDN_16X_HIDDEN_LIVE__PUBLIC_NULL",
+  "note": "the 16x true-candidate drive is live (AUC 0.792, 81% true>false), the dose-response is 0.549/0.658/0.792 at 2x/5x/16x. The public orientation AUC is 0.434; the public tape carries no orientation. The detector is sensitive; the wall is the tape. This is an orientation bit, not an order; the exact order/factor check is the O(N) QPE route (E116).",
+  "next_route": "the slot2 phase-locked readout or a public-tape re-encoding; no poly(log N) claim."
+}

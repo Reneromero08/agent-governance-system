@@ -1,0 +1,17 @@
+====================================================================================================
+E133  THE BOUNDED-CHARACTER SMOOTH PART VS P-1 VS ECM
+====================================================================================================
+prereg PREREG_E133_CHARACTER_VS_ECM.md; B=12
+N=1003 p=17 q=59 r=232 rp=8 rq=58 table=928 s=8 char=17 t=0.0002 | p1=17 t=0.0000 | ecm=17 t=0.0001 null=0.70 base=0.69 pow=True
+N=901 p=17 q=53 r=104 rp=8 rq=52 table=832 s=8 char=17 t=0.0001 | p1=17 t=0.0000 | ecm=17 t=0.0000 null=0.55 base=0.70 pow=True
+N=1717 p=17 q=101 r=200 rp=8 rq=100 table=1600 s=40 char=17 t=0.0003 | p1=17 t=0.0000 | ecm=17 t=0.0000 null=0.60 base=0.63 pow=True
+N=10403 p=101 q=103 r=5100 rp=100 rq=51 table=10200 s=60 char=None t=0.0018 | p1=None t=0.0000 | ecm=103 t=0.0000 null=0.00 base=0.00 pow=True
+
+  PASS  C1 the character smooth part s divides r and the gcd factors or is 1/N
+  PASS  C2 the p-1 baseline finds a factor where the character does (and more)
+  PASS  C3 the ECM finds a factor in every case
+  PASS  C4 the character table is O(N) (table size = phi(N))
+  PASS  C5 the shuffled/random-element null is at the base rate (|null-base| < 0.20)
+  PASS  C6 the exact pow holds
+  PASS  6/6
+wrote E133_character_vs_ecm.json

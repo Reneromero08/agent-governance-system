@@ -1,0 +1,19 @@
+====================================================================================================
+E149  THE PHENOM 50.14 SINE QUADRATURE
+====================================================================================================
+prereg PREREG_E149_PHENOM_SINE_QUADRATURE.md
+rows=336 no_sender=0.007583 sine_public=0.147702 contrast=19.5x
+public       n=42 mean=-0.001264 std=0.010999 auc=0.519 p=0.4643 ci=[-0.004591,+0.002062] effect=-0.115
+sine_public  n=42 mean=+0.001134 std=0.013350 auc=0.561 p=0.5832 ci=[-0.002903,+0.005172] effect=0.085
+hidden       n=42 mean=+0.005765 std=0.011140 auc=0.768 p=0.0030 ci=[+0.002396,+0.009135] effect=0.518
+toy order 3 mod 256: r=64 pow=1 min=129 ok=True
+
+  PASS  C1 the detector is live (sine_public mean > 5x no_sender mean)
+  PASS  C2 the even public AUC is at chance (<= 0.65)
+  PASS  C3 the sine-public AUC is below the crossing threshold (<= 0.65)
+  PASS  C4 the sine-public does not beat the even public by more than 0.05
+  PASS  C5 the 16x hidden control is live (> 0.60)
+  PASS  C6 the exact toy order check passes; the sine bit is not an order
+  PASS  6/6
+  verdict PHENOM_SINE_QUADRATURE_NO_CROSSING
+wrote E149_phenom_sine.json

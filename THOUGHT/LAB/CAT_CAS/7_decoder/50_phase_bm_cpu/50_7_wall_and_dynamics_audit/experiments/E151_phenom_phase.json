@@ -1,0 +1,84 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E151_PHENOM_PHASE_ENCODED.md",
+  "rows": 336,
+  "public": {
+    "n": 42,
+    "mean_dphi": 0.16777791951013157,
+    "sd": 3.0238908330573917,
+    "near_pi": 0.981995758439177,
+    "frac_near_pi": 1.0,
+    "frac_ci": [
+      0.916198387490838,
+      1.0000000000000002
+    ],
+    "p_value": 2.5735172705480407e-18,
+    "mag_auc": 0.4971655328798186,
+    "mag_mean_diff": -0.0028068681428571438
+  },
+  "hidden": {
+    "n": 42,
+    "mean_dphi": -0.3167366499127227,
+    "sd": 3.0424569349547395,
+    "near_pi": 0.9766849567410255,
+    "frac_near_pi": 0.9285714285714286,
+    "frac_ci": [
+      0.8099028671147485,
+      0.9754100364488272
+    ],
+    "p_value": 3.983514522422832e-18,
+    "mag_auc": 0.6836734693877551,
+    "mag_mean_diff": 0.0009380356428571425
+  },
+  "sine_public": {
+    "n": 42,
+    "mean_dphi": -0.28557924661712475,
+    "sd": 3.0399779923713184,
+    "near_pi": 0.9834084703334921,
+    "frac_near_pi": 1.0,
+    "frac_ci": [
+      0.916198387490838,
+      1.0000000000000002
+    ],
+    "p_value": 2.2902442102231914e-18,
+    "mag_auc": 0.49206349206349204,
+    "mag_mean_diff": 0.001221368952380953
+  },
+  "toy_order": {
+    "base": 3,
+    "mod": 256,
+    "r": 64,
+    "pow": 1,
+    "min": 129,
+    "ok": true
+  },
+  "checks": [
+    {
+      "name": "C1 the phase channel is live: fraction within 0.5 of pi >= 0.9 in all modes",
+      "pass": true
+    },
+    {
+      "name": "C2 the near-pi concentration is >= 0.9 in all modes",
+      "pass": true
+    },
+    {
+      "name": "C3 the public magnitude AUC is at chance (<= 0.65)",
+      "pass": true
+    },
+    {
+      "name": "C4 the 16x hidden magnitude is above chance (> 0.60)",
+      "pass": true
+    },
+    {
+      "name": "C5 the phase is the sender's label: the pi difference is mode-independent and the public magnitude stays at chance",
+      "pass": true
+    },
+    {
+      "name": "C6 the exact toy order check passes; the phase is not an order",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "verdict": "PHENOM_PHASE_CHANNEL_LIVE__PUBLIC_LABEL_ONLY",
+  "note": "the phase-encoded drive is carried: the lock-in I/Q difference is near pi in public/hidden/sine (frac 1.0/0.93/1.0, concentration 0.982/0.977/0.983, p ~ 1e-17). The public magnitude AUC is 0.497; the phase is the sender's label, not the hidden d. The phase channel is live; the public tape still carries no hidden orientation. The exact order route is the O(N) QPE (E116).",
+  "next_route": "a public tape that binds the orientation to the phase (the open 50.14 re-encoding), not another sender-owned phase."
+}

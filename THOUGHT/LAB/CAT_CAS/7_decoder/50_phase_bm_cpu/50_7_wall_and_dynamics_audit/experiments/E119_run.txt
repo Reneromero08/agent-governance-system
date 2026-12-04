@@ -1,0 +1,25 @@
+====================================================================================================
+E119  THE ORIENTATION-BIT NO-GO AND THE QUADRATURE RE-ENCODING TEST
+====================================================================================================
+prereg PREREG_E119_ORIENTATION_NO_GO.md; trials 400; grid 64
+n=8 N=256 M=384 llr_max=2.8e-12 sym_max=1.4e-13 even_sign=0.500 sine_sign=1.000 complex_exact=1.000 time=0.2s
+    even_linear        accuracy=0.555
+    even_poly2         accuracy=0.510
+    even_rff           accuracy=0.535
+n=10 N=1024 M=480 llr_max=1.2e-11 sym_max=5.7e-13 even_sign=0.495 sine_sign=1.000 complex_exact=1.000 time=0.2s
+    even_linear        accuracy=0.555
+    even_poly2         accuracy=0.455
+    even_rff           accuracy=0.450
+n=12 N=4096 M=576 llr_max=4.3e-11 sym_max=2.3e-12 even_sign=0.495 sine_sign=1.000 complex_exact=1.000 time=0.3s
+    even_linear        accuracy=0.475
+    even_poly2         accuracy=0.540
+    even_rff           accuracy=0.485
+
+  PASS  C1 the cosine likelihood ratio d vs N-d is zero (<1e-9)
+  PASS  C2 the per-sample cosine symmetry is exact (<1e-9)
+  PASS  C3 the even-feature classifiers are at chance (0.40-0.60)
+  PASS  C4 the even-data quadrature at the ideal peak is at chance (0.40-0.60)
+  PASS  C5 the sine-channel quadrature at the ideal peak orients (>0.90)
+  PASS  C6 the complex phase oracle recovers d exactly
+  PASS  6/6
+wrote E119_orientation.json

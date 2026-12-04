@@ -77,3 +77,15 @@ the barrier 50.4 showed Exp 25's holographic LWE attack fails to cross.
 python THOUGHT/LAB/CAT_CAS/7_decoder/49_the_decoder/49_2_decodability_gradient/49_2d_kuperberg_sieve.py
 ```
 Writes `kuperberg_result.json` + `output_kuperberg.txt`. Exits 0 iff all gates pass.
+
+**Post-hoc scope note (E122, 2026-12-02).** The label `M_needed` above is a
+combinatorial proxy, not the amplitude probability. Running the same first-label
+rule with per-copy coefficients and normalization gives a target probability of
+2.6e-18 at n=16, M=128 (b=2), and the standard b=7 amplitude is 7.7e10 times larger.
+The b=2 label advantage does not survive. The `2^{O(sqrt n)}` rate remains the cited
+Kuperberg/Regev result; this label simulation is not an amplitude verification.
+
+**Extension (E123).** The standard pairing rule is far better than the
+first-label rule (n=16, b=7, M=128: amplitude 5.1e-8 vs 2.6e-18), but at its 50% label M
+the amplitude is still 1e-7..1e-14 and decreases with M. The label count is a
+combinatorial proxy, not the amplitude probability, for both rules.

@@ -1,0 +1,238 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E222_MODE9.md",
+  "seed": 22200,
+  "arithmetic": [
+    {
+      "n": 16,
+      "N_bits": 16,
+      "samples": 2000,
+      "exact": 1.0,
+      "restored": 1.0,
+      "anc_ok": 1.0,
+      "factors": [
+        223,
+        179
+      ],
+      "time_s": 0.013969182968139648
+    },
+    {
+      "n": 64,
+      "N_bits": 64,
+      "samples": 1000,
+      "exact": 1.0,
+      "restored": 1.0,
+      "anc_ok": 1.0,
+      "factors": [
+        2375278271,
+        4212397069
+      ],
+      "time_s": 0.007027626037597656
+    },
+    {
+      "n": 256,
+      "N_bits": 255,
+      "samples": 400,
+      "exact": 1.0,
+      "restored": 1.0,
+      "anc_ok": 1.0,
+      "factors": [
+        184450025177362899877323222564246651503,
+        300747775962072209467885904740723857397
+      ],
+      "time_s": 0.004961252212524414
+    },
+    {
+      "n": 2048,
+      "N_bits": 2048,
+      "samples": 100,
+      "exact": 1.0,
+      "restored": 1.0,
+      "anc_ok": 1.0,
+      "factors": null,
+      "time_s": 0.0009503364562988281
+    }
+  ],
+  "toffoli": {
+    "n": 2048,
+    "t": 3072,
+    "k_m": 5,
+    "per_mul_schoolbook": 8388608,
+    "qpe_schoolbook": 25769803776,
+    "per_mul_windowed_estimate": 1677721.6,
+    "qpe_windowed_estimate": 5153960755.200001,
+    "design_a": 30000000000.0,
+    "design_b": 3000000000.0
+  },
+  "eh": [
+    {
+      "bits": 24,
+      "ratio": 1.0,
+      "t": 24,
+      "r": 863280,
+      "shots": 400,
+      "recover": 0.0,
+      "factor": 0.0,
+      "null": 0.0,
+      "N": 10365799,
+      "factors": [
+        3169,
+        3271
+      ]
+    },
+    {
+      "bits": 24,
+      "ratio": 1.5,
+      "t": 36,
+      "r": 411920,
+      "shots": 400,
+      "recover": 0.49,
+      "factor": 0.49,
+      "null": 0.0,
+      "N": 8244151,
+      "factors": [
+        3041,
+        2711
+      ]
+    },
+    {
+      "bits": 32,
+      "ratio": 1.0,
+      "t": 32,
+      "r": 652787226,
+      "shots": 400,
+      "recover": 0.0,
+      "factor": 0.0,
+      "null": 0.0,
+      "N": 3916848589,
+      "factors": [
+        64627,
+        60607
+      ]
+    },
+    {
+      "bits": 32,
+      "ratio": 1.5,
+      "t": 48,
+      "r": 305546643,
+      "shots": 400,
+      "recover": 0.01,
+      "factor": 0.0,
+      "null": 0.0,
+      "N": 3666680977,
+      "factors": [
+        57559,
+        63703
+      ]
+    },
+    {
+      "bits": 40,
+      "ratio": 1.0,
+      "t": 40,
+      "r": 101486066820,
+      "shots": 400,
+      "recover": 0.0,
+      "factor": 0.0,
+      "null": 0.0,
+      "N": 608917975987,
+      "factors": [
+        893797,
+        681271
+      ]
+    },
+    {
+      "bits": 40,
+      "ratio": 1.5,
+      "t": 60,
+      "r": 105610764852,
+      "shots": 400,
+      "recover": 0.0,
+      "factor": 0.0,
+      "null": 0.0,
+      "N": 422444361113,
+      "factors": [
+        616717,
+        684989
+      ]
+    }
+  ],
+  "stim": {
+    "p": 0.001,
+    "shots": 100000,
+    "rows": [
+      {
+        "d": 3,
+        "shots": 100000,
+        "logical_errors": 85,
+        "p_L": 0.00085
+      },
+      {
+        "d": 5,
+        "shots": 100000,
+        "logical_errors": 17,
+        "p_L": 0.00017
+      },
+      {
+        "d": 7,
+        "shots": 100000,
+        "logical_errors": 1,
+        "p_L": 1e-05
+      },
+      {
+        "d": 9,
+        "shots": 100000,
+        "logical_errors": 0,
+        "p_L": 0.0
+      },
+      {
+        "d": 11,
+        "shots": 100000,
+        "logical_errors": 0,
+        "p_L": 0.0
+      }
+    ],
+    "fit": {
+      "slope": -0.8047189562170498,
+      "intercept": -4.6561173398287625,
+      "p_L_d29": 6.963200000000069e-13,
+      "fit_distances": [
+        3,
+        5
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "T1 the multiplier and inverse are exact",
+      "pass": true
+    },
+    {
+      "name": "T2 the SHA-256 round trip restores the tape",
+      "pass": true
+    },
+    {
+      "name": "T3 the dirty ancilla is restored",
+      "pass": true
+    },
+    {
+      "name": "T4 the schoolbook Toffoli model is under the Design A budget",
+      "pass": true
+    },
+    {
+      "name": "T5 Ekera-Hastad at t=1.5n matches or beats t=n",
+      "pass": true
+    },
+    {
+      "name": "T6 the uniform null is at most 0.05",
+      "pass": true
+    },
+    {
+      "name": "T7 the Stim d=29 extrapolation is below 1e-15",
+      "pass": false
+    },
+    {
+      "name": "T8 no general RSA break is claimed",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

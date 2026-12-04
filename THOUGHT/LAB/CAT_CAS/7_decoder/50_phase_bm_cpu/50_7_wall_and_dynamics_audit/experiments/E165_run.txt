@@ -1,0 +1,8 @@
+E165 cache/address arithmetic pattern
+host: catcas-ts (Phenom II X6 1090T)
+date: 2026-12-02 18:00
+command:
+  ./cache_arith --reps 12 --iters 2000 --buf-mb 64 \
+    --victim-core 2 --aggr-core 3 --output E165_cache_arith.csv
+output: E165_cache_arith.csv
+note: the harness writes the CSV only; there is no stdout beyond errors.

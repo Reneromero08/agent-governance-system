@@ -1,0 +1,17 @@
+====================================================================================================
+E105  THE CONTROLLED-U PHASE SOURCE + THE E104 RECONSTRUCTION
+====================================================================================================
+prereg PREREG_E105_CONTROLLED_U_SOURCE.md; seed 10500; t=2w; state 2^(w+1); tape 2^20
+N=65536 a=3 w=17 t=34 r=16384 map=16384 factor=[2, 32768] state=2^18 fit=True Gamma=0.00 restore=True | control t=w map=16384 ok=True
+N= 8192 a=3 w=14 t=28 r= 2048 map=2048 factor=[2, 4096] state=2^15 fit=True Gamma=0.00 restore=True | control t=w map=2048 ok=True
+N=10403 a=2 w=14 t=28 r= 5100 map=5100 factor=[101, 103] state=2^15 fit=True Gamma=0.01 restore=True | control t=w map=5100 ok=True
+N=32768 a=3 w=16 t=32 r= 8192 map=8192 factor=[2, 16384] state=2^17 fit=True Gamma=0.00 restore=True | control t=w map=8192 ok=True
+
+  PASS  C1 t=2w recovers the order for every case
+  PASS  C2 pow(a,r,N)=1 for every case
+  PASS  C3 the factor is nontrivial where the modulus is composite
+  FAIL  C4 the t=w control fails for the large-r cases
+  PASS  C5 the tape restores bit-exactly and the bits read
+  PASS  C6 the state 2^(w+1) fits the tape for w<=19
+  FAIL  5/6
+wrote E105_controlled_u.json

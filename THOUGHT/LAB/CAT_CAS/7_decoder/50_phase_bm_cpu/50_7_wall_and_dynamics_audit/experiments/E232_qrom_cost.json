@@ -1,0 +1,57 @@
+{
+  "n": 2048,
+  "steps": 3084,
+  "design_a": 30000000000.0,
+  "rows": [
+    {
+      "k": 1,
+      "windows": 2048,
+      "load_cnot": 4096,
+      "decoder_ccx": 8,
+      "add_ccx": 4096,
+      "per_mul": 16793600,
+      "trajectory": 103582924800,
+      "ratio_a": 3.45276416
+    },
+    {
+      "k": 2,
+      "windows": 1024,
+      "load_cnot": 8192,
+      "decoder_ccx": 16,
+      "add_ccx": 4096,
+      "per_mul": 12599296,
+      "trajectory": 77712457728,
+      "ratio_a": 2.5904152576
+    },
+    {
+      "k": 3,
+      "windows": 683,
+      "load_cnot": 16384,
+      "decoder_ccx": 32,
+      "add_ccx": 4096,
+      "per_mul": 14009696,
+      "trajectory": 86411804928,
+      "ratio_a": 2.8803934976
+    },
+    {
+      "k": 4,
+      "windows": 512,
+      "load_cnot": 32768,
+      "decoder_ccx": 64,
+      "add_ccx": 4096,
+      "per_mul": 18907136,
+      "trajectory": 116619214848,
+      "ratio_a": 3.8873071616
+    },
+    {
+      "k": 5,
+      "windows": 410,
+      "load_cnot": 65536,
+      "decoder_ccx": 128,
+      "add_ccx": 4096,
+      "per_mul": 28601600,
+      "trajectory": 176414668800,
+      "ratio_a": 5.88048896
+    }
+  ]
+}

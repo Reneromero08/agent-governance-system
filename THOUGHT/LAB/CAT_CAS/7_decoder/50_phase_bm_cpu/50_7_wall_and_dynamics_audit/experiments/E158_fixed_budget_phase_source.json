@@ -1,0 +1,93 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E158_FIXED_BUDGET_PHASE_SOURCE.md",
+  "seed": 15600,
+  "N_bits": 2048,
+  "lambda_bits": 2038,
+  "small_order": 1024,
+  "kitaev": {
+    "T": 22,
+    "c": 3,
+    "x": 256,
+    "order": 1024
+  },
+  "e156_control": {
+    "M": 2048,
+    "frac": "1/32",
+    "rhat": 1024,
+    "p": 0.0009765625
+  },
+  "random_rows": [
+    {
+      "T": 18,
+      "M": 262144,
+      "frac": "1/262144",
+      "rhat": null,
+      "p": 32.9786816711749
+    },
+    {
+      "T": 20,
+      "M": 1048576,
+      "frac": "1048415/1048576",
+      "rhat": null,
+      "p": 15.861939156837785
+    },
+    {
+      "T": 22,
+      "M": 4194304,
+      "frac": "2476983/4194304",
+      "rhat": null,
+      "p": 16.4258985557052
+    }
+  ],
+  "checks": [
+    {
+      "name": "N is 2048 bits and p, q are prime",
+      "pass": true
+    },
+    {
+      "name": "the small-order base has exact order 1024",
+      "pass": true
+    },
+    {
+      "name": "the E156 full-orbit M=2r passes",
+      "pass": true
+    },
+    {
+      "name": "the Kitaev phase-oracle control recovers 1024",
+      "pass": true
+    },
+    {
+      "name": "the random-base E85 state has 2^18 amplitudes",
+      "pass": true
+    },
+    {
+      "name": "the random-base E85 state has 2^20 amplitudes",
+      "pass": true
+    },
+    {
+      "name": "the random-base E85 state has 2^22 amplitudes",
+      "pass": true
+    },
+    {
+      "name": "the random-base E85 blind recovery fails for T=18,20,22",
+      "pass": true
+    },
+    {
+      "name": "the fixed budget 2^22 is far below lambda 2^2038",
+      "pass": true
+    },
+    {
+      "name": "the Kitaev T=22 budget is 22 of 2038 phase bits",
+      "pass": true
+    },
+    {
+      "name": "the E156 control passes while the random-base probe fails",
+      "pass": true
+    },
+    {
+      "name": "no general RSA or poly(log N) claim",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

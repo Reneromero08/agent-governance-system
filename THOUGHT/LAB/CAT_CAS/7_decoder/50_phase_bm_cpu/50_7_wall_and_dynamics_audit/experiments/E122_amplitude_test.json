@@ -1,0 +1,121 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E122_AMPLITUDE_TEST.md",
+  "seed": 12200,
+  "rows": [
+    {
+      "n": 12,
+      "M": 128,
+      "b": 2,
+      "amp_p": 1.2669880886014876e-13,
+      "label_prod": 1.0,
+      "label_count": 106.0,
+      "ratio": 7892734028019.227
+    },
+    {
+      "n": 14,
+      "M": 128,
+      "b": 2,
+      "amp_p": 5.644483470651421e-16,
+      "label_prod": 1.0,
+      "label_count": 102.0,
+      "ratio": 1771641294016565.8
+    },
+    {
+      "n": 16,
+      "M": 128,
+      "b": 2,
+      "amp_p": 2.599154703146162e-18,
+      "label_prod": 1.0,
+      "label_count": 98.0,
+      "ratio": 3.847404691954442e+17
+    },
+    {
+      "n": 18,
+      "M": 128,
+      "b": 2,
+      "amp_p": 1.263355503649225e-20,
+      "label_prod": 1.0,
+      "label_count": 94.0,
+      "ratio": 7.915428373972979e+19
+    },
+    {
+      "n": 20,
+      "M": 128,
+      "b": 2,
+      "amp_p": 6.408172207104648e-23,
+      "label_prod": 1.0,
+      "label_count": 90.0,
+      "ratio": 1.5605073766452692e+22
+    }
+  ],
+  "standard_vs_b2_n16": {
+    "2": 2.644049355678419e-18,
+    "4": 5.995860278742155e-09,
+    "7": 2.025963477079206e-07
+  },
+  "m_scaling_n16": {
+    "2": {
+      "128": 2.678746292884639e-18,
+      "256": 1.69509117009411e-20,
+      "512": 1.1572983087450705e-22,
+      "1024": 8.640531038995076e-25
+    },
+    "7": {
+      "128": 2.2840989818402248e-07,
+      "256": 1.8147121230556584e-07,
+      "512": 7.999564131646245e-08,
+      "1024": 2.490220628668486e-08
+    }
+  },
+  "readout": [
+    {
+      "d": 0,
+      "bit": 0,
+      "expected": 0
+    },
+    {
+      "d": 1,
+      "bit": 1,
+      "expected": 1
+    },
+    {
+      "d": 2,
+      "bit": 0,
+      "expected": 0
+    },
+    {
+      "d": 3,
+      "bit": 1,
+      "expected": 1
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the b=2 amplitude is exponentially suppressed at n=16 (<1e-15)",
+      "pass": true
+    },
+    {
+      "name": "C2 more states make b=2 worse (p(1024) < p(128)/1e3)",
+      "pass": true
+    },
+    {
+      "name": "C3 the standard b=7 amplitude beats b=2 by >1e6 at n=16",
+      "pass": true
+    },
+    {
+      "name": "C4 the b=2 label production stays high while the amplitude is tiny",
+      "pass": true
+    },
+    {
+      "name": "C5 the label/amplitude ratio grows with n",
+      "pass": true
+    },
+    {
+      "name": "C6 the target readout arithmetic is exact",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "scope": "the amplitude simulation follows the 50.2d label sieve's first-label rule with per-copy coefficients; it is the amplitude of that rule, not a full 2^M statevector. The standard-b label M is a combinatorial proxy, not an amplitude-1 verification.",
+  "note": "the b=2 label advantage does not survive the amplitude test; the standard b is 10 orders of magnitude better at n=16 and more states make b=2 worse."
+}

@@ -1,0 +1,99 @@
+{
+  "rows": [
+    {
+      "arm": "null",
+      "windows": 256,
+      "mean": 43364.6328125,
+      "std": 10256.837248476542
+    },
+    {
+      "arm": "d7",
+      "windows": 256,
+      "mean": 73109.796875,
+      "std": 7095.55900431673
+    },
+    {
+      "arm": "d14",
+      "windows": 256,
+      "mean": 206918.89453125,
+      "std": 116423.94662554514
+    },
+    {
+      "fold_test": {
+        "accuracy": 0.72265625,
+        "eps": 0.4453125,
+        "windows": 512
+      }
+    },
+    {
+      "arm": "null",
+      "winding": 0
+    },
+    {
+      "arm": "d7",
+      "winding": 0
+    },
+    {
+      "arm": "d14",
+      "winding": 0
+    },
+    {
+      "arm": "d7",
+      "accepted": false,
+      "failures": [
+        "C3 capture: missing 'witness'",
+        "C5 measurement: 256 windows below the pre-registered 10000",
+        "C8 independence: the protocol DECLARES the device input depends on the hidden variable. this is a side channel, not a capture"
+      ]
+    },
+    {
+      "arm": "null",
+      "accepted": false,
+      "failures": [
+        "C3 capture: missing 'witness'",
+        "C5 measurement: eps 0.0000 below the pre-registered 0.05",
+        "C5 measurement: z 0.00 below the pre-registered 5.0",
+        "C5 measurement: 256 windows below the pre-registered 10000"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "the side channel is visible",
+      "pass": true
+    },
+    {
+      "name": "the side channel separates the arms above chance",
+      "pass": true
+    },
+    {
+      "name": "the winding read runs on null",
+      "pass": true
+    },
+    {
+      "name": "the winding read runs on d7",
+      "pass": true
+    },
+    {
+      "name": "the winding read runs on d14",
+      "pass": true
+    },
+    {
+      "name": "reading the tape leaves it unchanged",
+      "pass": true
+    },
+    {
+      "name": "arm d7 is refused",
+      "pass": true
+    },
+    {
+      "name": "arm null is refused",
+      "pass": true
+    },
+    {
+      "name": "the side channel effect is large",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

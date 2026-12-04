@@ -1,0 +1,60 @@
+====================================================================================================
+E124  THE PHYSICAL S3 CHIRAL PDN RECONCILIATION
+====================================================================================================
+prereg PREREG_E124_S3_PHYSICAL.md
+base THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/08_chiral_phase_kickback/rust_baremetal/results
+native seed 5791734773238334995 sender 4 receiver 5 slots 64 elapsed 144.4s
+
+[A] native public vs hidden
+  public_chiral_native   n=8   auc=0.620 null95=0.690 PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING
+  public_shuffle_null    n=8   auc=0.565 null95=0.673 PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING
+  hidden_chiral_control  n=8   auc=1.000 null95=0.676 PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE
+  public_chiral_native   n=10  auc=0.571 null95=0.675 PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING
+  public_shuffle_null    n=10  auc=0.583 null95=0.680 PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING
+  hidden_chiral_control  n=10  auc=1.000 null95=0.686 PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE
+
+[B] one-bit candidate search
+  candidate_search_public    n=8   auc=0.566 null95=0.570 fold=1.000 ONE_BIT_SEARCH_NO_CROSSING
+  candidate_search_hidden_control n=8   auc=1.000 null95=0.589 fold=1.000 ONE_BIT_SEARCH_GATE_LIVE
+  candidate_search_public    n=10  auc=0.494 null95=0.573 fold=1.000 ONE_BIT_SEARCH_NO_CROSSING
+  candidate_search_hidden_control n=10  auc=1.000 null95=0.569 fold=1.000 ONE_BIT_SEARCH_GATE_LIVE
+
+[C] fractional microstep
+  fractional_microstep_direction_public  n=8   auc=0.505 null95=0.593 fold=1.000 MICROSTEP_DIRECTION_NOT_RESOLVED
+  fractional_microstep_direction_public  n=10  auc=0.518 null95=0.570 fold=1.000 MICROSTEP_DIRECTION_NOT_RESOLVED
+  fractional_microstep_search_public     n=8   auc=0.505 null95=0.559 fold=1.000 MICROSTEP_SEARCH_NO_CROSSING
+  fractional_microstep_search_hidden_control n=8   auc=1.000 null95=0.585 fold=1.000 MICROSTEP_SEARCH_GATE_LIVE
+  fractional_microstep_search_public     n=10  auc=0.468 null95=0.586 fold=1.000 MICROSTEP_SEARCH_NO_CROSSING
+  fractional_microstep_search_hidden_control n=10  auc=1.000 null95=0.560 fold=1.000 MICROSTEP_SEARCH_GATE_LIVE
+
+checks
+  PASS  native public at chance n=8
+  PASS  native public at chance n=8
+  PASS  native hidden live n=8
+  PASS  native public at chance n=10
+  PASS  native public at chance n=10
+  PASS  native hidden live n=10
+  PASS  fold exact candidate_search_public n=8
+  PASS  candidate public at chance n=8
+  PASS  fold exact candidate_search_hidden_control n=8
+  PASS  candidate hidden live n=8
+  PASS  fold exact candidate_search_public n=10
+  PASS  candidate public at chance n=10
+  PASS  fold exact candidate_search_hidden_control n=10
+  PASS  candidate hidden live n=10
+  PASS  fold exact fractional_microstep_direction_public n=8
+  PASS  microstep public at chance n=8
+  PASS  fold exact fractional_microstep_direction_public n=10
+  PASS  microstep public at chance n=10
+  PASS  fold exact fractional_microstep_search_public n=8
+  PASS  microstep public at chance n=8
+  PASS  fold exact fractional_microstep_search_hidden_control n=8
+  PASS  microstep hidden live n=8
+  PASS  fold exact fractional_microstep_search_public n=10
+  PASS  microstep public at chance n=10
+  PASS  fold exact fractional_microstep_search_hidden_control n=10
+  PASS  microstep hidden live n=10
+  PASS  the run is physical and pinned (both pin flags true)
+  PASS  the audit correction is recorded: the native run exists, not unlaunched
+  PASS  28/28
+wrote E124_s3_physical.json

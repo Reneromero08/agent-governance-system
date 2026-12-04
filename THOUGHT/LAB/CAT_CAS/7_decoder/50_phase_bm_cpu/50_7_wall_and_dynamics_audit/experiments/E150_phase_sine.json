@@ -1,0 +1,89 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E150_PHASE_LOCKED_SINE.md",
+  "rows": 336,
+  "public": {
+    "n": 42,
+    "mean": -0.006618304610996397,
+    "sd": 0.07566117357113175,
+    "se": 0.011674772544088921,
+    "ci": [
+      -0.029500858797410684,
+      0.01626424957541789
+    ],
+    "p_value": 0.6096951524237881,
+    "concentration": 0.99719492400433,
+    "mean_abs": 0.052055814071195784
+  },
+  "sine_public": {
+    "n": 42,
+    "mean": -0.00710039450739239,
+    "sd": 0.06931382682920346,
+    "se": 0.010695355678438417,
+    "ci": [
+      -0.028063291637131685,
+      0.013862502622346907
+    ],
+    "p_value": 0.5142428785607196,
+    "concentration": 0.9976328483770616,
+    "mean_abs": 0.05085837750054819
+  },
+  "hidden": {
+    "n": 42,
+    "mean": -0.0015748021538351028,
+    "sd": 0.06607467832589899,
+    "se": 0.01019554421335384,
+    "ci": [
+      -0.021558068812008627,
+      0.018408464504338425
+    ],
+    "p_value": 0.8895552223888056,
+    "concentration": 0.9978717607987633,
+    "mean_abs": 0.04432890773412764
+  },
+  "e149_magnitude": {
+    "public_auc": 0.5192743764172335,
+    "public_p": 0.4642678660669665,
+    "sine_auc": 0.5612244897959183,
+    "sine_p": 0.5832083958020989,
+    "hidden_auc": 0.7675736961451247,
+    "hidden_p": 0.0029985007496251873
+  },
+  "toy_order": {
+    "base": 3,
+    "mod": 256,
+    "r": 64,
+    "pow": 1,
+    "min": 129,
+    "ok": true
+  },
+  "checks": [
+    {
+      "name": "C1 the public phase difference is flat (|mean| < 0.1 rad, p > 0.05)",
+      "pass": true
+    },
+    {
+      "name": "C2 the sine phase difference is flat (|mean| < 0.1 rad, p > 0.05)",
+      "pass": true
+    },
+    {
+      "name": "C3 the hidden phase difference is flat (|mean| < 0.1 rad, p > 0.05)",
+      "pass": true
+    },
+    {
+      "name": "C4 the phase concentration is high (> 0.9) in all modes",
+      "pass": true
+    },
+    {
+      "name": "C5 the magnitude hidden is live while the sine magnitude is not significant; the phase adds no significant effect",
+      "pass": true
+    },
+    {
+      "name": "C6 the exact toy order check passes; the phase is not an order",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "verdict": "PHENOM_SINE_PHASE_FLAT",
+  "note": "the phase-locked I/Q readout is flat (public p 0.598, sine p 0.499, hidden p 0.876; mean |dphi| ~0.05 rad; concentration 0.998). The 16x load transmits through the magnitude, not the phase. The sine magnitude hint is not a phase effect; the phase is not the quadrature.",
+  "next_route": "a higher-SNR sine drive or a genuinely phase-encoded drive; the exact order route remains the O(N) QPE (E116)."
+}

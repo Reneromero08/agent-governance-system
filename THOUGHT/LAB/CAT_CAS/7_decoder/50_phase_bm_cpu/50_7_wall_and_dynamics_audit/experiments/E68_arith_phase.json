@@ -1,0 +1,356 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E68_ARITH_PHASE.md",
+  "simulated": [
+    {
+      "N": 15,
+      "a": 2,
+      "r": 4,
+      "m": 1,
+      "M": 4,
+      "j": 1,
+      "r_hat": 4,
+      "ok": true,
+      "real_neg": 1.0,
+      "iq_img": 0.35639395869260065
+    },
+    {
+      "N": 15,
+      "a": 2,
+      "r": 4,
+      "m": 2,
+      "M": 8,
+      "j": 2,
+      "r_hat": 4,
+      "ok": true,
+      "real_neg": 1.0,
+      "iq_img": 0.35639395869260065
+    },
+    {
+      "N": 15,
+      "a": 2,
+      "r": 4,
+      "m": 4,
+      "M": 16,
+      "j": 4,
+      "r_hat": 4,
+      "ok": true,
+      "real_neg": 1.0,
+      "iq_img": 0.35639395869260065
+    },
+    {
+      "N": 15,
+      "a": 2,
+      "r": 4,
+      "m": 8,
+      "M": 32,
+      "j": 8,
+      "r_hat": 4,
+      "ok": true,
+      "real_neg": 1.0,
+      "iq_img": 0.35639395869260065
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "r": 6,
+      "m": 1,
+      "M": 6,
+      "j": 1,
+      "r_hat": 6,
+      "ok": true,
+      "real_neg": 1.0,
+      "iq_img": 0.4568502517478567
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "r": 6,
+      "m": 2,
+      "M": 12,
+      "j": 2,
+      "r_hat": 6,
+      "ok": true,
+      "real_neg": 1.0,
+      "iq_img": 0.4568502517478567
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "r": 6,
+      "m": 4,
+      "M": 24,
+      "j": 4,
+      "r_hat": 6,
+      "ok": true,
+      "real_neg": 1.0,
+      "iq_img": 0.4568502517478567
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "r": 6,
+      "m": 8,
+      "M": 48,
+      "j": 8,
+      "r_hat": 6,
+      "ok": true,
+      "real_neg": 1.0,
+      "iq_img": 0.4568502517478567
+    },
+    {
+      "N": 35,
+      "a": 2,
+      "r": 12,
+      "m": 1,
+      "M": 12,
+      "j": 2,
+      "r_hat": 6,
+      "ok": false,
+      "real_neg": 1.0,
+      "iq_img": 0.45685025174785643
+    },
+    {
+      "N": 35,
+      "a": 2,
+      "r": 12,
+      "m": 2,
+      "M": 24,
+      "j": 4,
+      "r_hat": 6,
+      "ok": false,
+      "real_neg": 1.0,
+      "iq_img": 0.45685025174785643
+    },
+    {
+      "N": 35,
+      "a": 2,
+      "r": 12,
+      "m": 4,
+      "M": 48,
+      "j": 8,
+      "r_hat": 6,
+      "ok": false,
+      "real_neg": 1.0,
+      "iq_img": 0.45685025174785643
+    },
+    {
+      "N": 35,
+      "a": 2,
+      "r": 12,
+      "m": 8,
+      "M": 96,
+      "j": 16,
+      "r_hat": 6,
+      "ok": false,
+      "real_neg": 1.0,
+      "iq_img": 0.45685025174785643
+    },
+    {
+      "N": 77,
+      "a": 2,
+      "r": 30,
+      "m": 1,
+      "M": 30,
+      "j": 4,
+      "r_hat": 15,
+      "ok": false,
+      "real_neg": 1.0,
+      "iq_img": 0.4568502517478567
+    },
+    {
+      "N": 77,
+      "a": 2,
+      "r": 30,
+      "m": 2,
+      "M": 60,
+      "j": 8,
+      "r_hat": 15,
+      "ok": false,
+      "real_neg": 1.0,
+      "iq_img": 0.4568502517478567
+    },
+    {
+      "N": 77,
+      "a": 2,
+      "r": 30,
+      "m": 4,
+      "M": 120,
+      "j": 16,
+      "r_hat": 15,
+      "ok": false,
+      "real_neg": 1.0,
+      "iq_img": 0.4568502517478567
+    },
+    {
+      "N": 77,
+      "a": 2,
+      "r": 30,
+      "m": 8,
+      "M": 240,
+      "j": 32,
+      "r_hat": 15,
+      "ok": false,
+      "real_neg": 1.0,
+      "iq_img": 0.4568502517478567
+    }
+  ],
+  "physical": {
+    "j": 6000,
+    "r_hat": 4,
+    "f": 12000.0,
+    "real_neg": 0.9999999999999999,
+    "peak": 18830524.668552093,
+    "image": 6671932.90773888,
+    "image_db": 9.012215007082782,
+    "peak_ratio": 2194.9684616745676
+  },
+  "physical_null": {
+    "j": 7500,
+    "r_hat": 13,
+    "f": 15000.0,
+    "real_neg": 1.0,
+    "peak": 12519874.450562123,
+    "image": 4345002.420633752,
+    "image_db": 9.192199021058741,
+    "peak_ratio": 1196.5546363630442
+  },
+  "checks": [
+    {
+      "name": "N=15 m=1: the CF recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=15 m=2: the CF recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=15 m=4: the CF recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=15 m=8: the CF recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=15: the truncated M=r/2 does not recover r",
+      "pass": true
+    },
+    {
+      "name": "N=15: the shuffled null does not recover r",
+      "pass": false
+    },
+    {
+      "name": "N=15: r gives the factors",
+      "pass": true
+    },
+    {
+      "name": "N=21 m=1: the CF recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=21 m=2: the CF recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=21 m=4: the CF recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=21 m=8: the CF recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=21: the truncated M=r/2 does not recover r",
+      "pass": true
+    },
+    {
+      "name": "N=21: the shuffled null does not recover r",
+      "pass": true
+    },
+    {
+      "name": "N=21: r gives the factors",
+      "pass": true
+    },
+    {
+      "name": "N=35 m=1: the CF recovers r",
+      "pass": false
+    },
+    {
+      "name": "N=35 m=2: the CF recovers r",
+      "pass": false
+    },
+    {
+      "name": "N=35 m=4: the CF recovers r",
+      "pass": false
+    },
+    {
+      "name": "N=35 m=8: the CF recovers r",
+      "pass": false
+    },
+    {
+      "name": "N=35: the truncated M=r/2 does not recover r",
+      "pass": true
+    },
+    {
+      "name": "N=35: the shuffled null does not recover r",
+      "pass": false
+    },
+    {
+      "name": "N=35: r gives the factors",
+      "pass": true
+    },
+    {
+      "name": "N=77 m=1: the CF recovers r",
+      "pass": false
+    },
+    {
+      "name": "N=77 m=2: the CF recovers r",
+      "pass": false
+    },
+    {
+      "name": "N=77 m=4: the CF recovers r",
+      "pass": false
+    },
+    {
+      "name": "N=77 m=8: the CF recovers r",
+      "pass": false
+    },
+    {
+      "name": "N=77: the truncated M=r/2 does not recover r",
+      "pass": true
+    },
+    {
+      "name": "N=77: the shuffled null does not recover r",
+      "pass": true
+    },
+    {
+      "name": "N=77: r gives the factors",
+      "pass": true
+    },
+    {
+      "name": "the physical I/Q recovers r=4",
+      "pass": true
+    },
+    {
+      "name": "the physical peak is at 12 kHz",
+      "pass": true
+    },
+    {
+      "name": "the real-only FFT has the negative peak",
+      "pass": true
+    },
+    {
+      "name": "the I/Q image rejection is > 10 dB",
+      "pass": false
+    },
+    {
+      "name": "the physical null does not recover r=4",
+      "pass": true
+    },
+    {
+      "name": "the physical null peak ratio < 10",
+      "pass": false
+    }
+  ],
+  "pass": false
+}

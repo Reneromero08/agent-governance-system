@@ -1,0 +1,45 @@
+{
+  "version": "OpenSSL 3.5.5 27 Jan 2026",
+  "plen": 16,
+  "ok": 1,
+  "avg_us": 70.6,
+  "std": 1.023718711365575,
+  "ci95": 0.8973290143531496,
+  "effect_size": 0.012710042696220251,
+  "times": [
+    72.1,
+    70.9,
+    70.5,
+    70.6,
+    68.9
+  ],
+  "consttime": true,
+  "e59_local": true,
+  "checks": [
+    {
+      "name": "the library is OpenSSL 3.5",
+      "pass": true
+    },
+    {
+      "name": "the RSA decryption is correct",
+      "pass": true
+    },
+    {
+      "name": "the constant-time path is present",
+      "pass": true
+    },
+    {
+      "name": "the local table break exists (E59)",
+      "pass": true
+    },
+    {
+      "name": "the library default is not the local table",
+      "pass": true
+    },
+    {
+      "name": "the timing is stable (CI < mean)",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

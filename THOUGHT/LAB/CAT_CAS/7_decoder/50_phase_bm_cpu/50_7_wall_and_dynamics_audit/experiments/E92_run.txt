@@ -1,0 +1,26 @@
+====================================================================================================
+E92  THE DIRECT GAUSS-SUM STRUCTURE PROBE
+====================================================================================================
+prereg PREREG_E92_GAUSS_SUM.md; seed 9200; n = 10..14
+  n      N      r   d  cond   |G|min   |G|max  unitvals     corr   supp nonunit
+ 10    899    420   2     q    2.828  420.000         2  -0.1713      0       3
+ 11   1739    828   2     q    3.464  828.000         2  -0.1555      0       3
+ 12   3953   1914   2     N   29.000 1914.000         2   0.9847   1914       2
+ 13   7571   3696   2     N   33.000 3696.000         2  -0.9882   3696       2
+ 14  14017   6890   2     p    5.196 6890.000         2  -0.0854     53       3
+
+  n=10: unit values [0.500-2.784i(420), 0.500+2.784i(420)]; conductor q=31; diff^2=31.000
+  n=11: unit values [0.500-3.428i(828), 0.500+3.428i(828)]; conductor q=47; diff^2=47.000
+  n=12: unit values [-30.936+0.000i(1914), 31.936+0.000i(1914)]; conductor N=3953; diff^2=3953.000
+  n=13: unit values [0.500-43.506i(3696), 0.500+43.506i(3696)]; conductor N=7571; diff^2=7571.000
+  n=14: unit values [0.500-5.172i(6890), 0.500+5.172i(6890)]; conductor p=107; diff^2=107.000
+
+  PASS  C1 Parseval: sum |G|^2 = N r
+  PASS  C2 no zero Gauss sums: min |G| > 0.1
+  PASS  C3 multiplicative invariance G(ky)=G(k), y in H
+  PASS  C4 the unit part has d = phi/r distinct values
+  PASS  C5 the period difference is sqrt(c), c in {p,q,N}
+  PASS  C6 the unit-only inverse works iff the conductor is N
+  PASS  C7 the non-unit sums are factor-carrying and non-unit
+  PASS  7/7
+wrote E92_gauss_sum.json

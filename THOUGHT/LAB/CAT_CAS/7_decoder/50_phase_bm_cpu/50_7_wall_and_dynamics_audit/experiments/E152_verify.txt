@@ -1,0 +1,24 @@
+====================================================================================================
+E152  THE WINE HALF-CARRIER ON A LIVE PORT
+====================================================================================================
+prereg PREREG_E152_WINE_HALF.md
+even hidden    n=8 auc=0.911 null95=0.679 verdict=PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE pins=True/True
+even hidden    n=10 auc=0.928 null95=0.691 verdict=PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE pins=True/True
+even public    n=8 auc=0.596 null95=0.677 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING pins=True/True
+even public    n=10 auc=0.613 null95=0.701 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING pins=True/True
+half hidden    n=8 auc=0.965 null95=0.683 verdict=PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE pins=True/True
+half public    n=8 auc=0.600 null95=0.679 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING pins=True/True
+half shuffle   n=8 auc=0.609 null95=0.684 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING pins=True/True
+half search        n=8 auc=0.520 null95=0.591 fold=1.000 verdict=ONE_BIT_SEARCH_NO_CROSSING
+half search hidden n=8 auc=0.938 null95=0.570 fold=1.000 verdict=ONE_BIT_SEARCH_GATE_LIVE
+toy order 3 mod 256: r=64 pow=1 min=129 ok=True
+
+  PASS  C1 the Wine even hidden control is live (both n >= 0.8)
+  PASS  C2 the Wine half hidden control is live (>= 0.8)
+  PASS  C3 the Wine half public is at chance (<= 0.65)
+  PASS  C4 the Wine half candidate search is at chance (<= 0.65)
+  PASS  C5 the Wine half candidate hidden gate is live (>= 0.8)
+  PASS  C6 the exact toy order check passes; the half carrier is not an order
+  PASS  6/6
+  verdict WINE_HALF_CARRIER_LIVE__PUBLIC_NULL
+wrote E152_wine_half.json

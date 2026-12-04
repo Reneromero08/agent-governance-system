@@ -1,0 +1,118 @@
+{
+  "n": 128,
+  "chains": 200,
+  "sweeps": 5000,
+  "temps": [
+    0.05,
+    0.1,
+    0.2,
+    0.4
+  ],
+  "proposal": "sign-flip 0.5 | gaussian sd 0.5 0.5",
+  "rows": [
+    {
+      "energy": "clause",
+      "T": 0.05,
+      "reached": 164,
+      "chains": 200,
+      "p": 0.82,
+      "ci95": [
+        0.766754335387752,
+        0.873245664612248
+      ],
+      "median_sweep": 1388,
+      "accept_rate": 0.2779313046875
+    },
+    {
+      "energy": "clause",
+      "T": 0.1,
+      "reached": 157,
+      "chains": 200,
+      "p": 0.785,
+      "ci95": [
+        0.7280629277184013,
+        0.8419370722815988
+      ],
+      "median_sweep": 1458,
+      "accept_rate": 0.2971047734375
+    },
+    {
+      "energy": "clause",
+      "T": 0.2,
+      "reached": 167,
+      "chains": 200,
+      "p": 0.835,
+      "ci95": [
+        0.7835570004762552,
+        0.8864429995237447
+      ],
+      "median_sweep": 1588,
+      "accept_rate": 0.345957328125
+    },
+    {
+      "energy": "clause",
+      "T": 0.4,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_sweep": -1,
+      "accept_rate": 0.54741046875
+    },
+    {
+      "energy": "pair",
+      "T": 0.05,
+      "reached": 158,
+      "chains": 200,
+      "p": 0.79,
+      "ci95": [
+        0.7335499583702545,
+        0.8464500416297456
+      ],
+      "median_sweep": 1841,
+      "accept_rate": 0.278709609375
+    },
+    {
+      "energy": "pair",
+      "T": 0.1,
+      "reached": 160,
+      "chains": 200,
+      "p": 0.8,
+      "ci95": [
+        0.7445628283549747,
+        0.8554371716450254
+      ],
+      "median_sweep": 1797,
+      "accept_rate": 0.298013015625
+    },
+    {
+      "energy": "pair",
+      "T": 0.2,
+      "reached": 147,
+      "chains": 200,
+      "p": 0.735,
+      "ci95": [
+        0.6738343380645644,
+        0.7961656619354356
+      ],
+      "median_sweep": 2086,
+      "accept_rate": 0.361615296875
+    },
+    {
+      "energy": "pair",
+      "T": 0.4,
+      "reached": 0,
+      "chains": 200,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_sweep": -1,
+      "accept_rate": 0.6076044453125
+    }
+  ]
+}

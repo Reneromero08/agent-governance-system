@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "name": "C and D agree at cap 1",
+      "pass": true
+    },
+    {
+      "name": "C and D agree at cap 2",
+      "pass": true
+    },
+    {
+      "name": "C and D agree at cap 3",
+      "pass": true
+    },
+    {
+      "name": "the spectral estimators agree on every capture",
+      "pass": true
+    },
+    {
+      "name": "the unwrap is the one that disagrees",
+      "pass": true
+    },
+    {
+      "name": "gating is a partial fix, not a complete one",
+      "pass": true
+    },
+    {
+      "name": "the reliable estimator is identified",
+      "pass": true
+    },
+    {
+      "name": "the cycle count does not rescue the rejected captures",
+      "pass": true
+    }
+  ],
+  "old_accept": 3,
+  "new_accept": 3,
+  "total": 5,
+  "pass": true
+}

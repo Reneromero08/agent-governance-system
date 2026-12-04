@@ -1,0 +1,14 @@
+# E147 Phenom half-frequency public-tape run (chiral_dual_lane_half.c)
+# host catcas, AMD Phenom II X6 1090T, Debian 13
+# ./dual_lane_half --n 8 --trials 42 --seed 42 --csv /root/dual_lane_half.csv
+
+TRACK A FULLCONTROL n=8 tone=200Hz trials=42 sender=4 rcvr=2
+=== preflight ===
+  drive=0.146696 no_send=0.081749 ratio=1.8 live=YES
+=== mode=no_sender ===
+=== mode=public ===
+=== mode=hidden_positive ===
+=== mode=half_public ===
+wrote /root/dual_lane_half.csv
+
+# CSV copied to E147_dual_lane_half.csv (336 rows, 4 modes x 42 trials x 2 candidates)

@@ -1,0 +1,23 @@
+====================================================================================================
+E172  PUBLIC ARITHMETIC PHASE AT DEPTH 2
+====================================================================================================
+prereg PREREG_E172_PUBLIC_PHASE_DEPTH2.md; N bits 2048; small g=5; random base bits 2047
+zero live=True; spreads small=2.181 random=1.666 null=1.226
+small  read_err=3.1193 restore_err=0.0595
+random read_err=0.0245 restore_err=1.4812
+null   read_err=0.0829 restore_err=0.0920
+
+====================================================================================================
+  PASS  the zero FM tone is detected
+  PASS  the small-order phase row is spread
+  PASS  the random-base phase row is spread
+  FAIL  small: depth-2 read error < 0.2 rad
+  PASS  small: restoration residual < 0.2 rad
+  PASS  random: depth-2 read error < 0.2 rad
+  FAIL  random: restoration residual < 0.2 rad
+  PASS  null: depth-2 read error < 0.2 rad
+  PASS  null: restoration residual < 0.2 rad
+  FAIL  the three read errors agree within 0.1 rad
+  PASS  no jackpot, no general RSA, no poly(log N) claim
+  FAIL  8/11
+wrote E172_public_phase_depth2.json

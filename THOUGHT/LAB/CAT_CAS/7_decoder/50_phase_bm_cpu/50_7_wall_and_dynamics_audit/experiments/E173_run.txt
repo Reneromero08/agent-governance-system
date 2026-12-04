@@ -1,0 +1,31 @@
+====================================================================================================
+E173  THE ODD SIDEBAND CARRIES THE FOLD BIT
+====================================================================================================
+prereg PREREG_E173_ODD_SIDEBAND_FOLD.md; N bits 2048; beta=2.5; pairs 1 and 3
+zero live=True; spreads small=2.181 random=1.666 null=1.226
+small  read_err=0.0586 restore_err=0.0861 amp=1698897
+random read_err=0.0493 restore_err=0.0167 amp=1690094
+null   read_err=0.0596 restore_err=0.0168 amp=1698772
+fold 0.3 blind=0.0203 flip_err=3.0601 amp3=713257
+fold 0.8 blind=0.0676 flip_err=3.0385 amp3=688793
+fold 1.3 blind=0.0788 flip_err=0.0653 amp3=714932
+fold 1.9 blind=0.1012 flip_err=3.1320 amp3=705935
+first-pair blind max=0.1012; third-pair flip max err=3.1320
+
+====================================================================================================
+  PASS  the zero FM tone is detected
+  PASS  the small-order phase row is spread
+  PASS  the random-base phase row is spread
+  PASS  small: depth-1 read error < 0.2 rad
+  PASS  small: restoration residual < 0.2 rad
+  PASS  random: depth-1 read error < 0.2 rad
+  PASS  random: restoration residual < 0.2 rad
+  PASS  null: depth-1 read error < 0.2 rad
+  PASS  null: restoration residual < 0.2 rad
+  PASS  the three read errors agree within 0.1 rad
+  PASS  the first pair is blind to the fold
+  FAIL  the third pair flips by pi
+  PASS  the fold statistics are consistent
+  PASS  no jackpot, no general RSA, no poly(log N) claim
+  FAIL  13/14
+wrote E173_odd_sideband_fold.json

@@ -1,0 +1,36 @@
+====================================================================================================
+E122  THE b=2 SIEVE AMPLITUDE TEST AND THE LABEL-COUNT ANOMALY
+====================================================================================================
+prereg PREREG_E122_AMPLITUDE_TEST.md
+n=12 b=2 M=128 amp_p=1.267e-13 label_prod=1.000 label_count=106 label/amp=7.9e+12
+n=14 b=2 M=128 amp_p=5.644e-16 label_prod=1.000 label_count=102 label/amp=1.8e+15
+n=16 b=2 M=128 amp_p=2.599e-18 label_prod=1.000 label_count=98 label/amp=3.8e+17
+n=18 b=2 M=128 amp_p=1.263e-20 label_prod=1.000 label_count=94 label/amp=7.9e+19
+n=20 b=2 M=128 amp_p=6.408e-23 label_prod=1.000 label_count=90 label/amp=1.6e+22
+
+standard-b vs b=2 at n=16, M=128
+  b=2 amp_p=2.644e-18
+  b=4 amp_p=5.996e-09
+  b=7 amp_p=2.026e-07
+  ratio b7/b2 = 7.7e+10
+
+M-scaling at n=16
+  b=2 M=128 amp_p=2.679e-18
+  b=2 M=256 amp_p=1.695e-20
+  b=2 M=512 amp_p=1.157e-22
+  b=2 M=1024 amp_p=8.641e-25
+  b=7 M=128 amp_p=2.284e-07
+  b=7 M=256 amp_p=1.815e-07
+  b=7 M=512 amp_p=8.000e-08
+  b=7 M=1024 amp_p=2.490e-08
+
+readout arithmetic (target label 2^(n-1), phase (-1)^d): [(0, 0, 0), (1, 1, 1), (2, 0, 0), (3, 1, 1)]
+
+  PASS  C1 the b=2 amplitude is exponentially suppressed at n=16 (<1e-15)
+  PASS  C2 more states make b=2 worse (p(1024) < p(128)/1e3)
+  PASS  C3 the standard b=7 amplitude beats b=2 by >1e6 at n=16
+  PASS  C4 the b=2 label production stays high while the amplitude is tiny
+  PASS  C5 the label/amplitude ratio grows with n
+  PASS  C6 the target readout arithmetic is exact
+  PASS  6/6
+wrote E122_amplitude_test.json

@@ -1,0 +1,105 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E85_RECURSIVE_POWER_STATE.md",
+  "rows": [
+    {
+      "bits": 16,
+      "n": 36503,
+      "a": 2,
+      "r": 18060,
+      "map": 18060,
+      "factor": [
+        173,
+        211
+      ],
+      "tape_cells": 16,
+      "state": 65536,
+      "restored": true,
+      "gamma": 0.01722125595020139,
+      "entropy_same": true
+    },
+    {
+      "bits": 20,
+      "n": 716141,
+      "a": 2,
+      "r": 488,
+      "map": 488,
+      "factor": [
+        733,
+        977
+      ],
+      "tape_cells": 20,
+      "state": 1048576,
+      "restored": true,
+      "gamma": 2.3269475788301177e-05,
+      "entropy_same": true
+    },
+    {
+      "bits": 24,
+      "n": 15750257,
+      "a": 2,
+      "r": 3935580,
+      "map": 3935580,
+      "factor": [],
+      "tape_cells": 24,
+      "state": 16777216,
+      "restored": true,
+      "gamma": 0.009774114001219749,
+      "entropy_same": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "16-bit: the order is recovered",
+      "pass": true
+    },
+    {
+      "name": "16-bit: the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "16-bit: the T-cell tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "16-bit: the T cells generate 2^T amplitudes",
+      "pass": true
+    },
+    {
+      "name": "20-bit: the order is recovered",
+      "pass": true
+    },
+    {
+      "name": "20-bit: the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "20-bit: the T-cell tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "20-bit: the T cells generate 2^T amplitudes",
+      "pass": true
+    },
+    {
+      "name": "24-bit: the order is recovered",
+      "pass": true
+    },
+    {
+      "name": "24-bit: the factor is nontrivial",
+      "pass": false
+    },
+    {
+      "name": "24-bit: the T-cell tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "24-bit: the T cells generate 2^T amplitudes",
+      "pass": true
+    },
+    {
+      "name": "the generation is T cells; the measurement is 2^T",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

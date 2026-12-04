@@ -1,0 +1,17 @@
+====================================================================================================
+E112  THE EXACT QPE CONDITIONAL BIT PROBABILITIES
+====================================================================================================
+prereg PREREG_E112_CONDITIONALS.md
+N=15 w=4 t=8 support=4 P(bit7=1)=0.5000 P(bit6=1|bit7=0)=0.5000 P(bit6=1|bit7=1)=0.5000
+    circuit first p0 by power p=0..7: [0.5, 0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+N=21 w=5 t=10 support=1024 P(bit9=1)=0.5000 P(bit8=1|bit9=0)=0.3333 P(bit8=1|bit9=1)=0.3333
+    circuit first p0 by power p=0..9: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+N=33 w=6 t=12 support=4096 P(bit11=1)=0.5000 P(bit10=1|bit11=0)=0.4000 P(bit10=1|bit11=1)=0.4000
+    circuit first p0 by power p=0..11: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+
+  PASS  C1 every exact distribution sums to 1
+  PASS  C2 the first-bit marginal is 0.5
+  PASS  C3 the first circuit p0 matches the marginal for some power
+  FAIL  C4 the second conditional is not constant (correlation exists)
+  FAIL  3/4
+wrote E112_conditionals.json

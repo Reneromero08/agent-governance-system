@@ -1,0 +1,22 @@
+====================================================================================================
+E184  WEAK-BIAS EBM ON qemu_phase_tape
+====================================================================================================
+prereg PREREG_E184_QEMU_GIBBS.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+scan: scores max at 13; target 13
+public overlaps [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] mean=1.000
+random overlaps [0.281, 0.031, 0.125, 0.125, 0.344, 0.062, 0.25, 0.219] mean=0.180
+
+====================================================================================================
+  PASS  the device identity is qemu_phase_tape
+  PASS  the scores and coupling read back
+  PASS  the public EBM sample overlap is >= 0.9
+  PASS  the public EBM runs 30 sweeps and DONE
+  PASS  the public SHA-256 tape digest is unchanged
+  PASS  the random-coupling null overlap is <= 0.4
+  PASS  the public overlap exceeds the null by >= 0.5
+  PASS  the random-coupling SHA-256 tape digest is unchanged
+  PASS  the full-scan control hits the target
+  PASS  RESTORE clears the score and coupling tape
+  PASS  no physical board; no jackpot
+  PASS  11/11
+wrote E184_qemu_gibbs.json

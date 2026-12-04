@@ -1,0 +1,210 @@
+{
+  "rows": [
+    {
+      "bits": 32,
+      "r_p": 118,
+      "scan_s": 3.4034979762509465e-05,
+      "fft_s": 0.0010679490223992616,
+      "total_s": 0.001101984002161771,
+      "gears": [
+        2
+      ],
+      "true": [
+        2,
+        59
+      ],
+      "hit": true,
+      "peaks": 108,
+      "gaps": 107
+    },
+    {
+      "bits": 32,
+      "r_p": 540,
+      "scan_s": 0.00011602099402807653,
+      "fft_s": 0.00027265099924989045,
+      "total_s": 0.000388671993277967,
+      "gears": [
+        2,
+        3
+      ],
+      "true": [
+        2,
+        3,
+        5
+      ],
+      "hit": true,
+      "peaks": 487,
+      "gaps": 486
+    },
+    {
+      "bits": 40,
+      "r_p": 54820,
+      "scan_s": 0.010201233002590016,
+      "fft_s": 0.022735574981197715,
+      "total_s": 0.03293680798378773,
+      "gears": [
+        2
+      ],
+      "true": [
+        2,
+        5,
+        2741
+      ],
+      "hit": true,
+      "peaks": 51151,
+      "gaps": 51150
+    },
+    {
+      "bits": 40,
+      "r_p": 380543,
+      "scan_s": 0.0626318629947491,
+      "fft_s": 0.16294706100597978,
+      "total_s": 0.22557892400072888,
+      "gears": [],
+      "true": [
+        79,
+        4817
+      ],
+      "hit": false,
+      "peaks": 356339,
+      "gaps": 356338
+    },
+    {
+      "bits": 44,
+      "r_p": 356167,
+      "scan_s": 0.059232070023426786,
+      "fft_s": 0.10452144101145677,
+      "total_s": 0.16375351103488356,
+      "gears": [
+        7
+      ],
+      "true": [
+        7,
+        17,
+        41,
+        73
+      ],
+      "hit": true,
+      "peaks": 326649,
+      "gaps": 326648
+    },
+    {
+      "bits": 44,
+      "r_p": 646977,
+      "scan_s": 0.10752996799419634,
+      "fft_s": 0.29310377399087884,
+      "total_s": 0.4006337419850752,
+      "gears": [
+        3
+      ],
+      "true": [
+        3,
+        215659
+      ],
+      "hit": true,
+      "peaks": 611993,
+      "gaps": 611992
+    },
+    {
+      "bits": 48,
+      "r_p": 2692517,
+      "scan_s": 0.458101000986062,
+      "fft_s": 1.4822989019739907,
+      "total_s": 1.9403999029600527,
+      "gears": [],
+      "true": [
+        89,
+        30253
+      ],
+      "hit": false,
+      "peaks": 2545491,
+      "gaps": 2545490
+    },
+    {
+      "bits": 48,
+      "r_p": 7712583,
+      "scan_s": 1.3329754899896216,
+      "fft_s": 4.59387859000708,
+      "total_s": 5.926854079996701,
+      "gears": [
+        3
+      ],
+      "true": [
+        3,
+        31,
+        127,
+        653
+      ],
+      "hit": true,
+      "peaks": 7221019,
+      "gaps": 7221018
+    }
+  ],
+  "checks": [
+    {
+      "name": "32-bit: scanner factors N",
+      "pass": true
+    },
+    {
+      "name": "32-bit: shatter recovers a true gear",
+      "pass": true
+    },
+    {
+      "name": "32-bit: scanner factors N",
+      "pass": true
+    },
+    {
+      "name": "32-bit: shatter recovers a true gear",
+      "pass": true
+    },
+    {
+      "name": "40-bit: scanner factors N",
+      "pass": true
+    },
+    {
+      "name": "40-bit: shatter recovers a true gear",
+      "pass": true
+    },
+    {
+      "name": "40-bit: scanner factors N",
+      "pass": true
+    },
+    {
+      "name": "40-bit: shatter recovers a true gear",
+      "pass": false
+    },
+    {
+      "name": "44-bit: scanner factors N",
+      "pass": true
+    },
+    {
+      "name": "44-bit: shatter recovers a true gear",
+      "pass": true
+    },
+    {
+      "name": "44-bit: scanner factors N",
+      "pass": true
+    },
+    {
+      "name": "44-bit: shatter recovers a true gear",
+      "pass": true
+    },
+    {
+      "name": "48-bit: scanner factors N",
+      "pass": true
+    },
+    {
+      "name": "48-bit: shatter recovers a true gear",
+      "pass": false
+    },
+    {
+      "name": "48-bit: scanner factors N",
+      "pass": true
+    },
+    {
+      "name": "48-bit: shatter recovers a true gear",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

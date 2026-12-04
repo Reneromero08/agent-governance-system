@@ -1,0 +1,191 @@
+{
+  "host": "AMD Ryzen 9 5900X",
+  "rows": [
+    {
+      "bits": 40,
+      "reps": 1,
+      "eps": 0.541,
+      "effect": -0.2700320109152018,
+      "ci": [
+        0.523126879488786,
+        0.5587682510667
+      ]
+    },
+    {
+      "bits": 40,
+      "reps": 2,
+      "eps": 0.5433333333333333,
+      "effect": -0.42905173403583313,
+      "ci": [
+        0.5254642819442453,
+        0.5610915470981382
+      ]
+    },
+    {
+      "bits": 40,
+      "reps": 4,
+      "eps": 0.5006666666666667,
+      "effect": -0.034157356354682186,
+      "ci": [
+        0.48278500456523005,
+        0.5185466235738836
+      ]
+    },
+    {
+      "bits": 40,
+      "reps": 8,
+      "eps": 0.044333333333333336,
+      "effect": 0.5548867130209553,
+      "ci": [
+        0.03753206645262365,
+        0.05230010046323505
+      ]
+    },
+    {
+      "bits": 40,
+      "chosen_reps": 8,
+      "chosen_eps": 0.044333333333333336,
+      "queries": 41,
+      "attack_success": 2,
+      "control_eps": 0.483,
+      "control_success": false
+    },
+    {
+      "bits": 48,
+      "reps": 1,
+      "eps": 0.4826666666666667,
+      "effect": 0.07121315303767671,
+      "ci": [
+        0.46481874268356466,
+        0.500558925699482
+      ]
+    },
+    {
+      "bits": 48,
+      "reps": 2,
+      "eps": 0.5873333333333334,
+      "effect": -0.8070424891932139,
+      "ci": [
+        0.5696153342548363,
+        0.6048279519690446
+      ]
+    },
+    {
+      "bits": 48,
+      "reps": 4,
+      "eps": 0.38133333333333336,
+      "effect": 0.6009627652304935,
+      "ci": [
+        0.36411449334263774,
+        0.3988556978951427
+      ]
+    },
+    {
+      "bits": 48,
+      "reps": 8,
+      "eps": 0.03666666666666667,
+      "effect": 0.09066187267108589,
+      "ci": [
+        0.030512032740480356,
+        0.044006410575572
+      ]
+    },
+    {
+      "bits": 48,
+      "chosen_reps": 8,
+      "chosen_eps": 0.03666666666666667,
+      "queries": 42,
+      "attack_success": 2,
+      "control_eps": 0.48533333333333334,
+      "control_success": false
+    },
+    {
+      "bits": 56,
+      "reps": 1,
+      "eps": 0.576,
+      "effect": -0.5690390702145075,
+      "ci": [
+        0.5578947438681775,
+        0.5932450499212153
+      ]
+    },
+    {
+      "bits": 56,
+      "reps": 2,
+      "eps": 0.5416666666666666,
+      "effect": -0.21927234985162333,
+      "ci": [
+        0.5237946686541559,
+        0.5594320900404437
+      ]
+    },
+    {
+      "bits": 56,
+      "reps": 4,
+      "eps": 0.3396666666666667,
+      "effect": 0.7856231842384919,
+      "ci": [
+        0.322933898381273,
+        0.3568095341619078
+      ]
+    },
+    {
+      "bits": 56,
+      "reps": 8,
+      "eps": 0.0023333333333333335,
+      "effect": 5.765374939499613,
+      "ci": [
+        0.0011307176584015297,
+        0.004808876493300746
+      ]
+    },
+    {
+      "bits": 56,
+      "chosen_reps": 8,
+      "chosen_eps": 0.0023333333333333335,
+      "queries": 35,
+      "attack_success": 1,
+      "control_eps": 0.20533333333333334,
+      "control_success": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "40-bit: the timing leak exists (eps < 0.5)",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the attack factors N",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the constant-time control fails",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the timing leak exists (eps < 0.5)",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the attack factors N",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the constant-time control fails",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the timing leak exists (eps < 0.5)",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the attack factors N",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the constant-time control fails",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

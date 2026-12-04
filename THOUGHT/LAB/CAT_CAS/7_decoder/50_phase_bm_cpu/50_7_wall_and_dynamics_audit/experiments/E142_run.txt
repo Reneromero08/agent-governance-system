@@ -1,0 +1,17 @@
+====================================================================================================
+E142  THE LEARNED ORDER-FINDER
+====================================================================================================
+prereg PREREG_E142_LEARNED_ORDER.md; w=14, hidden=256, epochs=2500
+examples 1035; N 276; train N 220 (820 ex); test N 56 (215 ex)
+label exact: 1035/1035
+true model: train_exact=1.000 train_bit=1.000 test_exact=0.000 bit_acc=0.696 pow=0.014 min=0.000
+null model: train_exact=1.000 train_bit=1.000 test_exact=0.000 bit_acc=0.674 pow=0.023 min=0.000
+
+  PASS  C1 the labels are exact (pow and minimality)
+  PASS  C2 the shuffled-label model fits its training bits (train bit acc > 0.9)
+  PASS  C3 the true-label held-out exact match is low (<= 0.05)
+  PASS  C4 the true-label held-out minimality/pow rate is low (<= 0.05)
+  PASS  C5 the shuffled-label null held-out exact match is low (<= 0.05)
+  PASS  C6 the true model does not beat the null by more than 0.05
+  PASS  6/6
+wrote E142_learned_order.json

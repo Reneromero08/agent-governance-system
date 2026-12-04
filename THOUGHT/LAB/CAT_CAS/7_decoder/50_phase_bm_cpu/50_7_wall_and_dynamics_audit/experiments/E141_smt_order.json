@@ -1,0 +1,310 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E141_SMT_ORDER.md",
+  "small": [
+    {
+      "N": 15,
+      "a": 2,
+      "w": 4,
+      "result": "sat",
+      "time": 0.009532667987514287,
+      "r": 4,
+      "pow": true,
+      "minimal": true,
+      "true_r": 4
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "w": 5,
+      "result": "sat",
+      "time": 0.021733598987339064,
+      "r": 6,
+      "pow": true,
+      "minimal": true,
+      "true_r": 6
+    },
+    {
+      "N": 35,
+      "a": 2,
+      "w": 6,
+      "result": "sat",
+      "time": 0.03813587999320589,
+      "r": 12,
+      "pow": true,
+      "minimal": true,
+      "true_r": 12
+    },
+    {
+      "N": 77,
+      "a": 2,
+      "w": 7,
+      "result": "sat",
+      "time": 0.058865838014753535,
+      "r": 30,
+      "pow": true,
+      "minimal": true,
+      "true_r": 30
+    },
+    {
+      "N": 143,
+      "a": 2,
+      "w": 8,
+      "result": "sat",
+      "time": 0.18908152999938466,
+      "r": 60,
+      "pow": true,
+      "minimal": true,
+      "true_r": 60
+    },
+    {
+      "N": 255,
+      "a": 2,
+      "w": 8,
+      "result": "sat",
+      "time": 0.0027636779996100813,
+      "r": 8,
+      "pow": true,
+      "minimal": true,
+      "true_r": 8
+    },
+    {
+      "N": 323,
+      "a": 2,
+      "w": 9,
+      "result": "sat",
+      "time": 0.5435445379989687,
+      "r": 72,
+      "pow": true,
+      "minimal": true,
+      "true_r": 72
+    },
+    {
+      "N": 667,
+      "a": 2,
+      "w": 10,
+      "result": "sat",
+      "time": 1.366977103985846,
+      "r": 308,
+      "pow": true,
+      "minimal": true,
+      "true_r": 308
+    },
+    {
+      "N": 899,
+      "a": 2,
+      "w": 10,
+      "result": "sat",
+      "time": 1.0470795540022664,
+      "r": 140,
+      "pow": true,
+      "minimal": true,
+      "true_r": 140
+    },
+    {
+      "N": 1147,
+      "a": 2,
+      "w": 11,
+      "result": "sat",
+      "time": 2.125562976987567,
+      "r": 180,
+      "pow": true,
+      "minimal": true,
+      "true_r": 180
+    },
+    {
+      "N": 1763,
+      "a": 2,
+      "w": 11,
+      "result": "sat",
+      "time": 2.781793500005733,
+      "r": 140,
+      "pow": true,
+      "minimal": true,
+      "true_r": 140
+    },
+    {
+      "N": 2491,
+      "a": 2,
+      "w": 12,
+      "result": "sat",
+      "time": 6.239805195014924,
+      "r": 1196,
+      "pow": true,
+      "minimal": true,
+      "true_r": 1196
+    },
+    {
+      "N": 3599,
+      "a": 2,
+      "w": 12,
+      "result": "sat",
+      "time": 9.41915089901886,
+      "r": 1740,
+      "pow": true,
+      "minimal": true,
+      "true_r": 1740
+    },
+    {
+      "N": 5183,
+      "a": 2,
+      "w": 13,
+      "result": "sat",
+      "time": 10.170644054014701,
+      "r": 315,
+      "pow": true,
+      "minimal": true,
+      "true_r": 315
+    }
+  ],
+  "large": [
+    {
+      "N": 100003,
+      "a": 2,
+      "w": 17,
+      "result": "unknown",
+      "time": 10.001438098988729,
+      "r": null,
+      "pow": false,
+      "minimal": false,
+      "true_r": 100002
+    },
+    {
+      "N": 1000003,
+      "a": 2,
+      "w": 20,
+      "result": "unknown",
+      "time": 10.003686912008561,
+      "r": null,
+      "pow": false,
+      "minimal": false,
+      "true_r": 1000002
+    },
+    {
+      "N": 10000019,
+      "a": 2,
+      "w": 24,
+      "result": "unknown",
+      "time": 10.001892747997772,
+      "r": null,
+      "pow": false,
+      "minimal": false,
+      "true_r": 1428574
+    },
+    {
+      "N": 100000007,
+      "a": 2,
+      "w": 27,
+      "result": "unknown",
+      "time": 10.00775035499828,
+      "r": null,
+      "pow": false,
+      "minimal": false,
+      "true_r": 50000003
+    },
+    {
+      "N": 1000000007,
+      "a": 2,
+      "w": 30,
+      "result": "unknown",
+      "time": 10.010200273012742,
+      "r": null,
+      "pow": false,
+      "minimal": false,
+      "true_r": 500000003
+    },
+    {
+      "N": 4294967291,
+      "a": 2,
+      "w": 32,
+      "result": "unknown",
+      "time": 10.002440345997456,
+      "r": null,
+      "pow": false,
+      "minimal": false,
+      "true_r": 4294967290
+    }
+  ],
+  "fast_large": [
+    {
+      "N": 2147483647,
+      "a": 2,
+      "w": 31,
+      "result": "sat",
+      "time": 0.7787320259958506,
+      "r": 31,
+      "pow": true,
+      "minimal": true,
+      "true_r": 31
+    }
+  ],
+  "nulls": [
+    {
+      "N": 15,
+      "kind": "wrong_exponent",
+      "result": "unsat",
+      "time": 0.001598156988620758
+    },
+    {
+      "N": 15,
+      "kind": "non_subgroup",
+      "target": 3,
+      "result": "unsat",
+      "time": 0.05455856799380854
+    },
+    {
+      "N": 143,
+      "kind": "wrong_exponent",
+      "result": "unsat",
+      "time": 0.0015175630105659366
+    },
+    {
+      "N": 143,
+      "kind": "non_subgroup",
+      "target": 11,
+      "result": "unsat",
+      "time": 0.03296203099307604
+    },
+    {
+      "N": 667,
+      "kind": "wrong_exponent",
+      "result": "unsat",
+      "time": 0.0017478539957664907
+    },
+    {
+      "N": 667,
+      "kind": "non_subgroup",
+      "target": 23,
+      "result": "unsat",
+      "time": 0.8061017179861665
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the solver recovers r for all small cases",
+      "pass": true
+    },
+    {
+      "name": "C2 pow(a,r,N)==1 and the minimality hold",
+      "pass": true
+    },
+    {
+      "name": "C3 the wrong exponent is unsat",
+      "pass": true
+    },
+    {
+      "name": "C4 the non-subgroup target is unsat",
+      "pass": true
+    },
+    {
+      "name": "C5 the large-order cases are not solved in the budget, and the small-order large-w case is solved",
+      "pass": true
+    },
+    {
+      "name": "C6 the cost tracks the order: the w=31 r=31 case is faster than the largest small-order case",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "the bit-vector circuit is poly(w), but the solver's cost tracks the order r. The small-order cases (r <= 1740) solve in 0.01-12.5 s; the large-order cases (r >= 1e5) time out at w=17-32; the w=31 r=31 case solves in under a second. The wrong-exponent and non-subgroup nulls are unsat. No poly(log N) route.",
+  "next_route": "the SMT family is a constraint-solving barrier; the phase channel (Windows/Phenom) remains the only open physical line."
+}

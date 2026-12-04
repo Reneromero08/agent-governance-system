@@ -1,0 +1,99 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E130_CHARACTER_INDEX.md",
+  "seed": 13000,
+  "rows": [
+    {
+      "N": 77,
+      "a": 2,
+      "p": 7,
+      "q": 11,
+      "phi": 60,
+      "r": 30,
+      "C": 2,
+      "cycles": 2,
+      "kernel": 30,
+      "chi_a": 2,
+      "chi_equals_C": true,
+      "null_match": 0.35,
+      "null_base": 0.4,
+      "pow": true
+    },
+    {
+      "N": 91,
+      "a": 2,
+      "p": 7,
+      "q": 13,
+      "phi": 72,
+      "r": 12,
+      "C": 6,
+      "cycles": 6,
+      "kernel": 12,
+      "chi_a": 6,
+      "chi_equals_C": true,
+      "null_match": 0.35,
+      "null_base": 0.4444444444444444,
+      "pow": true
+    },
+    {
+      "N": 119,
+      "a": 2,
+      "p": 7,
+      "q": 17,
+      "phi": 96,
+      "r": 24,
+      "C": 4,
+      "cycles": 4,
+      "kernel": 24,
+      "chi_a": 4,
+      "chi_equals_C": true,
+      "null_match": 0.0,
+      "null_base": 0.16666666666666666,
+      "pow": true
+    },
+    {
+      "N": 133,
+      "a": 2,
+      "p": 7,
+      "q": 19,
+      "phi": 108,
+      "r": 18,
+      "C": 6,
+      "cycles": 6,
+      "kernel": 18,
+      "chi_a": 6,
+      "chi_equals_C": true,
+      "null_match": 0.4,
+      "null_base": 0.5,
+      "pow": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the cycle count equals phi/r",
+      "pass": true
+    },
+    {
+      "name": "C2 the induced character at a equals C=phi/r",
+      "pass": true
+    },
+    {
+      "name": "C3 the kernel of the representation is the subgroup <a>, size r",
+      "pass": true
+    },
+    {
+      "name": "C4 the random-element null is at the order-collision base rate (|null-base| < 0.20)",
+      "pass": true
+    },
+    {
+      "name": "C5 the phi barrier: r = phi/C needs phi=(p-1)(q-1), which needs p,q",
+      "pass": true
+    },
+    {
+      "name": "C6 the exact pow verification holds",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "the induced character / cycle index gives the degree C=phi/r, not r. The order needs phi(N)=(p-1)(q-1), i.e., the factorization. The character route is blind to r without phi.",
+  "next_route": "factorization (QS/ECM/GNFS, E48/E95); subexponential, not poly."
+}

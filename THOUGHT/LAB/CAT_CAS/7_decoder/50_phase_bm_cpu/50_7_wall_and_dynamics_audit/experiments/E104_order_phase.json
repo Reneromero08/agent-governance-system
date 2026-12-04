@@ -1,0 +1,164 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E104_ORDER_PHASE_REENCODING.md",
+  "rows": [
+    {
+      "N": 65536,
+      "a": 3,
+      "r_true": 16384,
+      "c": 12345,
+      "new": {
+        "u": 0.7534790039061431,
+        "cf": [
+          12345,
+          16384
+        ],
+        "r_cf": 16384,
+        "ok": true,
+        "q": 40000,
+        "restored": true,
+        "factor": [
+          2,
+          32768
+        ]
+      },
+      "cos_only": {
+        "u": 0.24462992151189455,
+        "r_cf": 31750,
+        "ok": false,
+        "q": 40000
+      },
+      "k_le_n": {
+        "u": 0.7534789968933269,
+        "r_cf": 62015,
+        "ok": false,
+        "q": 40000
+      }
+    },
+    {
+      "N": 65535,
+      "a": 2,
+      "r_true": 16,
+      "c": 7,
+      "new": {
+        "u": 0.43749999999989303,
+        "cf": [
+          7,
+          16
+        ],
+        "r_cf": 16,
+        "ok": true,
+        "q": 40000,
+        "restored": true,
+        "factor": [
+          255,
+          257
+        ]
+      },
+      "cos_only": {
+        "u": 0.4370167210356502,
+        "r_cf": 56515,
+        "ok": false,
+        "q": 40000
+      },
+      "k_le_n": {
+        "u": 0.4374999929965187,
+        "r_cf": 16,
+        "ok": true,
+        "q": 40000
+      }
+    },
+    {
+      "N": 8192,
+      "a": 3,
+      "r_true": 2048,
+      "c": 1235,
+      "new": {
+        "u": 0.60302734374315,
+        "cf": [
+          1235,
+          2048
+        ],
+        "r_cf": 2048,
+        "ok": true,
+        "q": 40000,
+        "restored": true,
+        "factor": [
+          2,
+          4096
+        ]
+      },
+      "cos_only": {
+        "u": 0.39631529012621297,
+        "r_cf": 7219,
+        "ok": false,
+        "q": 40000
+      },
+      "k_le_n": {
+        "u": 0.6030272877743161,
+        "r_cf": 7003,
+        "ok": false,
+        "q": 40000
+      }
+    },
+    {
+      "N": 10403,
+      "a": 2,
+      "r_true": 5100,
+      "c": 3217,
+      "new": {
+        "u": 0.6307843137212531,
+        "cf": [
+          3217,
+          5100
+        ],
+        "r_cf": 5100,
+        "ok": true,
+        "q": 40000,
+        "restored": true,
+        "factor": [
+          101,
+          103
+        ]
+      },
+      "cos_only": {
+        "u": 0.36758389986511186,
+        "r_cf": 6287,
+        "ok": false,
+        "q": 40000
+      },
+      "k_le_n": {
+        "u": 0.6307842695077431,
+        "r_cf": 9206,
+        "ok": false,
+        "q": 40000
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the new encoding recovers r for every case",
+      "pass": true
+    },
+    {
+      "name": "C2 pow(a,r,N)=1 for every case and the factor follows where defined",
+      "pass": true
+    },
+    {
+      "name": "C3 every tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "C4 the cosine-only control fails (orientation alias)",
+      "pass": true
+    },
+    {
+      "name": "C5 the k<=n control fails for the large-r cases",
+      "pass": true
+    },
+    {
+      "name": "C6 the work is bounded: q <= 40000",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

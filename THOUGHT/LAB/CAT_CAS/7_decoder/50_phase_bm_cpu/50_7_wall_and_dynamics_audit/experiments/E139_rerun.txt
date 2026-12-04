@@ -1,0 +1,24 @@
+====================================================================================================
+E139  THE HALF-FREQUENCY PHYSICAL CARRIER (CORRECTED)
+====================================================================================================
+win even hidden      n=8 auc=1.000 null95=0.676 verdict=PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE pins=True/True
+win even hidden      n=10 auc=1.000 null95=0.686 verdict=PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE pins=True/True
+linux even hidden    n=8 auc=0.592 null95=0.681 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING pins=True/True
+linux even hidden    n=10 auc=0.627 null95=0.692 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING pins=True/True
+half hidden          n=8 auc=0.615 null95=0.685 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING pins=True/True
+half public          n=8 auc=0.685 null95=0.682 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING pins=True/True
+half shuffle         n=8 auc=0.618 null95=0.670 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING pins=True/True
+linux search hidden  n=8 auc=0.468 null95=0.580 delta=-0.0139 fold=1.000 verdict=ONE_BIT_SEARCH_GATE_NOT_LIVE
+linux search hidden  n=10 auc=0.467 null95=0.571 delta=-0.0195 fold=1.000 verdict=ONE_BIT_SEARCH_GATE_NOT_LIVE
+half search          n=8 auc=0.506 null95=0.588 delta=0.0008 fold=1.000 verdict=ONE_BIT_SEARCH_NO_CROSSING
+half search hidden   n=8 auc=0.424 null95=0.561 delta=-0.0370 fold=1.000 verdict=ONE_BIT_SEARCH_GATE_NOT_LIVE
+
+  PASS  C1 the Windows even hidden control is live (AUC >= 0.99)
+  PASS  C2 the Linux even hidden control is not live (the same-OS confound)
+  PASS  C3 the half hidden control is not live
+  PASS  C4 the half public cell is no crossing
+  PASS  C5 the half candidate search is no crossing
+  PASS  C6 the fold magnitude is exact and the pins are true
+  PASS  6/6
+  verdict INCONCLUSIVE_LINUX_PORT_NOT_LIVE
+wrote E139_half_carrier.json

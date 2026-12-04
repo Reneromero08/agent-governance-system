@@ -1,0 +1,7 @@
+The raw run log line "[1] calibration: d=0 reference and d=23 secret" is a stale
+E67 print label. The actual E154 secret is D=367. The JSON, the phase fit, the ACZ,
+the orientation, and the scan all use 367. The raw log is left unedited; the script
+is corrected for future reruns.
+
+The raw run log's "f=47 Hz" style lines are also the k*F0 print, not the actual
+tone. The actual tone is 500 + k*46.875 Hz; the JSON and the phase fit use the base.

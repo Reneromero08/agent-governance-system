@@ -1,0 +1,3 @@
+N=8191 a=2 n=13 t=26 Q=67108864 N1=8192 N2=8192 r=13 mode=nested_tape
+RESULT N=8191 n=13 t=26 Q=67108864 r=13 sumP=0.999999992 success=0.999998539 gates=4745 qubits=39 compiled=28 dense_gib=8192 rss_gib=1.38 tape_gib=1.00 free0=168.56 free1=168.56 fft_s=26.6 success_s=0.1 total_s=26.7 mode=nested_tape
+peak_rss_kb 1442364 wall 28.17

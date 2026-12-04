@@ -1,0 +1,45 @@
+====================================================================================================
+E185  CXL-CLASS COMPUTATIONAL MEMORY EBM TAPE
+====================================================================================================
+prereg PREREG_E185_QEMU_CXL_TAPE.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+N=  64 J=   4096B public=1.000 random=0.160 sha=True
+N= 128 J=  16384B public=1.000 random=0.066 sha=True
+N= 256 J=  65536B public=1.000 random=0.043 sha=True
+N= 512 J= 262144B public=1.000 random=0.038 sha=True
+N=1024 J=1048576B public=1.000 random=0.035 sha=True
+
+====================================================================================================
+  PASS  the device identity is qemu_phase_tape
+  PASS  N=64: public overlap >= 0.9
+  PASS  N=64: random null <= 0.4
+  PASS  N=64: public exceeds null by >= 0.5
+  PASS  N=64: SHA-256 tape digest unchanged
+  PASS  N=64: Gibbs runs 30 sweeps and DONE
+  PASS  N=128: public overlap >= 0.9
+  PASS  N=128: random null <= 0.4
+  PASS  N=128: public exceeds null by >= 0.5
+  PASS  N=128: SHA-256 tape digest unchanged
+  PASS  N=128: Gibbs runs 30 sweeps and DONE
+  PASS  N=256: public overlap >= 0.9
+  PASS  N=256: random null <= 0.4
+  PASS  N=256: public exceeds null by >= 0.5
+  PASS  N=256: SHA-256 tape digest unchanged
+  PASS  N=256: Gibbs runs 30 sweeps and DONE
+  PASS  N=512: public overlap >= 0.9
+  PASS  N=512: random null <= 0.4
+  PASS  N=512: public exceeds null by >= 0.5
+  PASS  N=512: SHA-256 tape digest unchanged
+  PASS  N=512: Gibbs runs 30 sweeps and DONE
+  PASS  N=1024: public overlap >= 0.9
+  PASS  N=1024: random null <= 0.4
+  PASS  N=1024: public exceeds null by >= 0.5
+  PASS  N=1024: SHA-256 tape digest unchanged
+  PASS  N=1024: Gibbs runs 30 sweeps and DONE
+  PASS  the coupling fits the BAR at N=2048
+  PASS  the coupling exceeds the BAR at N=4096
+  PASS  the device max N is the capacity limit
+  PASS  the score, phase, and J regions do not overlap
+  PASS  RESTORE clears the score and coupling tape
+  PASS  no physical board; no jackpot
+  PASS  32/32
+wrote E185_qemu_cxl_tape.json

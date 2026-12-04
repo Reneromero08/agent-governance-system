@@ -1,0 +1,71 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E110_SINE_BITS.md",
+  "seed": 11000,
+  "rows": [
+    {
+      "N": 82519,
+      "a": 2,
+      "w": 17,
+      "r": 40940,
+      "c": 32845,
+      "t": 36,
+      "eigen_phase_err": 0.32670425261921154,
+      "eigen_map": null,
+      "full_map": null,
+      "tape": true,
+      "state": 81880,
+      "compression": 6.4031265266243285
+    },
+    {
+      "N": 195673,
+      "a": 2,
+      "w": 18,
+      "r": 97394,
+      "c": 11219,
+      "t": 38,
+      "eigen_phase_err": 0.20280992361172478,
+      "eigen_map": null,
+      "full_map": null,
+      "tape": true,
+      "state": 194788,
+      "compression": 5.3831652873893665
+    },
+    {
+      "N": 325183,
+      "a": 2,
+      "w": 19,
+      "r": 9000,
+      "c": 1467,
+      "t": 40,
+      "eigen_phase_err": 0.35568178051152066,
+      "eigen_map": null,
+      "full_map": null,
+      "tape": true,
+      "state": 18000,
+      "compression": 116.50844444444445
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the sine bits match the eigenstate phase",
+      "pass": false
+    },
+    {
+      "name": "C2 the sine readout recovers the order on the eigenstate",
+      "pass": false
+    },
+    {
+      "name": "C3 the |1> source still fails (the r-circularity is not broken)",
+      "pass": true
+    },
+    {
+      "name": "C4 the tape restores",
+      "pass": true
+    },
+    {
+      "name": "C5 the eigenstate 2r fits and compresses 2^(w+1)",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

@@ -1,0 +1,13 @@
+# E145 Phenom 5x true-candidate PDN run (chiral_dual_lane_fixed5.c)
+# host catcas, AMD Phenom II X6 1090T, Debian 13
+# ./dual_lane_fixed5 --n 8 --trials 42 --seed 42 --csv /root/dual_lane_fixed5.csv
+
+TRACK A FULLCONTROL n=8 tone=200Hz trials=42 sender=4 rcvr=2
+=== preflight ===
+  drive=0.153563 no_send=0.014136 ratio=10.9 live=YES
+=== mode=no_sender ===
+=== mode=public ===
+=== mode=hidden_positive ===
+wrote /root/dual_lane_fixed5.csv
+
+# CSV copied to E145_dual_lane_fixed5.csv (252 rows, 3 modes x 42 trials x 2 candidates)

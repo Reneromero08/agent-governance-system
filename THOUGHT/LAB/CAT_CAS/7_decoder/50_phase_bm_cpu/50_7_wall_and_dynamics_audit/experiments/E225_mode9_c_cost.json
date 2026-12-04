@@ -1,0 +1,17 @@
+{
+  "n": 2048,
+  "m": 1024,
+  "l": 1030,
+  "steps": 3084,
+  "toffoli_per_mul": 8388608,
+  "toffoli_per_step": 16777216,
+  "toffoli_total": 51740934144,
+  "design_a": 30000000000.0,
+  "design_b": 3000000000.0,
+  "ratio_a": 1.7246978048,
+  "ratio_b": 17.246978048,
+  "windowed_k5_total": 10348186828.8,
+  "windowed_k5_ratio_a": 0.34493956095999995,
+  "needed_k_for_a": 1.7246978048,
+  "needed_k_for_b": 17.246978048
+}

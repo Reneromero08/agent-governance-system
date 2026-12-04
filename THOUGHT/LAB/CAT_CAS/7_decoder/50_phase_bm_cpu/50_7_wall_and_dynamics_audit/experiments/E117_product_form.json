@@ -1,0 +1,73 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E117_PRODUCT_FORM.md",
+  "rows": [
+    {
+      "N": 21,
+      "a": 2,
+      "r": 6,
+      "w": 5,
+      "t": 10,
+      "max_prod_err": 1.887379141862766e-15,
+      "max_p0_err": 4.3298697960381105e-15,
+      "peak_min_basis": 4,
+      "sqrt_r": 2.449489742783178,
+      "final_support": 6,
+      "final_sig": 4,
+      "final_M": 3,
+      "time_s": 0.013942480087280273
+    },
+    {
+      "N": 33,
+      "a": 2,
+      "r": 10,
+      "w": 6,
+      "t": 12,
+      "max_prod_err": 8.455206652451151e-16,
+      "max_p0_err": 6.995515278163111e-13,
+      "peak_min_basis": 8,
+      "sqrt_r": 3.1622776601683795,
+      "final_support": 10,
+      "final_sig": 8,
+      "final_M": 5,
+      "time_s": 0.001861572265625
+    },
+    {
+      "N": 100003,
+      "a": 2,
+      "r": 100002,
+      "w": 17,
+      "t": 34,
+      "max_prod_err": 1.2412670766236366e-15,
+      "max_p0_err": 5.4805701396236635e-15,
+      "peak_min_basis": 2048,
+      "sqrt_r": 316.23092827868686,
+      "final_support": 100002,
+      "final_sig": 1,
+      "final_M": 50001,
+      "time_s": 2.7755699157714844
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the eigenbasis product form is exact (max err < 1e-9)",
+      "pass": true
+    },
+    {
+      "name": "C2 the r-sum p0 matches the dense p0 (max err < 1e-9)",
+      "pass": true
+    },
+    {
+      "name": "C3 the orbit support reaches r",
+      "pass": true
+    },
+    {
+      "name": "C4 the r-sum has M > r/4 at the final step",
+      "pass": true
+    },
+    {
+      "name": "C5 the large case M exceeds w^2 (no poly(w) observable)",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

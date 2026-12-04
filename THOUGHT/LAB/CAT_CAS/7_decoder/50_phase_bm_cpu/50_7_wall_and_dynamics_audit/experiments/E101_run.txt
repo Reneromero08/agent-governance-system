@@ -1,0 +1,17 @@
+====================================================================================================
+E101  THE STRENGTHENED FACTORING SEARCH
+====================================================================================================
+prereg PREREG_E101_STRONG_FACTOR.md; C WalkSAT restarts 50, flips 20000, noise 50%
+m=4 N=143 p=13 q=11 vars=144 clauses=444 pycosat=True (0.000s) C=True flips=1213 (0.6s) replay_factor=True restore=True
+m=5 N=493 p=29 q=17 vars=225 clauses=702 pycosat=True (0.000s) C=True flips=4602 (2.2s) replay_factor=True restore=True
+m=6 N=2279 p=43 q=53 vars=324 clauses=1019 pycosat=True (0.001s) C=False flips=0 (5.9s) replay_factor=None restore=None
+m=7 N=5609 p=79 q=71 vars=441 clauses=1395 pycosat=True (0.001s) C=False flips=0 (8.1s) replay_factor=None restore=None
+m=8 N=29329 p=211 q=139 vars=576 clauses=1830 pycosat=True (0.002s) C=False flips=0 (10.6s) replay_factor=None restore=None
+
+  PASS  C1 pycosat solves every CNF and the factor verifies
+  PASS  C2 the strengthened C search solves m=4
+  PASS  C3 every replay verifies the factor and restores bit-exactly
+  PASS  C4 the C profile is recorded for m=4..8
+  PASS  C5 if m=4 fails, the constraint is CDCL-easy and the heuristic is the wall
+  PASS  5/5
+wrote E101_strong_factor.json

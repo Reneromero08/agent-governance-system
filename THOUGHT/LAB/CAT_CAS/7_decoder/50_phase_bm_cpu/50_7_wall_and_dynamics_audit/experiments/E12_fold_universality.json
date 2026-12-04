@@ -1,0 +1,631 @@
+{
+  "rows": [
+    {
+      "N": 15,
+      "p": 3,
+      "q": 5,
+      "a": 2,
+      "r": 4,
+      "pairs": 4,
+      "mismatch": 0
+    },
+    {
+      "N": 15,
+      "p": 3,
+      "q": 5,
+      "a": 7,
+      "r": 4,
+      "pairs": 4,
+      "mismatch": 0
+    },
+    {
+      "N": 15,
+      "p": 3,
+      "q": 5,
+      "a": 11,
+      "r": 2,
+      "pairs": 2,
+      "mismatch": 0
+    },
+    {
+      "N": 15,
+      "p": 3,
+      "q": 5,
+      "a": 13,
+      "r": 4,
+      "pairs": 4,
+      "mismatch": 0
+    },
+    {
+      "N": 21,
+      "p": 3,
+      "q": 7,
+      "a": 2,
+      "r": 6,
+      "pairs": 6,
+      "mismatch": 0
+    },
+    {
+      "N": 21,
+      "p": 3,
+      "q": 7,
+      "a": 5,
+      "r": 6,
+      "pairs": 6,
+      "mismatch": 0
+    },
+    {
+      "N": 21,
+      "p": 3,
+      "q": 7,
+      "a": 11,
+      "r": 6,
+      "pairs": 6,
+      "mismatch": 0
+    },
+    {
+      "N": 21,
+      "p": 3,
+      "q": 7,
+      "a": 13,
+      "r": 2,
+      "pairs": 2,
+      "mismatch": 0
+    },
+    {
+      "N": 35,
+      "p": 5,
+      "q": 7,
+      "a": 2,
+      "r": 12,
+      "pairs": 12,
+      "mismatch": 0
+    },
+    {
+      "N": 35,
+      "p": 5,
+      "q": 7,
+      "a": 3,
+      "r": 12,
+      "pairs": 12,
+      "mismatch": 0
+    },
+    {
+      "N": 35,
+      "p": 5,
+      "q": 7,
+      "a": 11,
+      "r": 3,
+      "pairs": 3,
+      "mismatch": 0
+    },
+    {
+      "N": 35,
+      "p": 5,
+      "q": 7,
+      "a": 13,
+      "r": 4,
+      "pairs": 4,
+      "mismatch": 0
+    },
+    {
+      "N": 33,
+      "p": 3,
+      "q": 11,
+      "a": 2,
+      "r": 10,
+      "pairs": 10,
+      "mismatch": 0
+    },
+    {
+      "N": 33,
+      "p": 3,
+      "q": 11,
+      "a": 5,
+      "r": 10,
+      "pairs": 10,
+      "mismatch": 0
+    },
+    {
+      "N": 33,
+      "p": 3,
+      "q": 11,
+      "a": 7,
+      "r": 10,
+      "pairs": 10,
+      "mismatch": 0
+    },
+    {
+      "N": 33,
+      "p": 3,
+      "q": 11,
+      "a": 13,
+      "r": 10,
+      "pairs": 10,
+      "mismatch": 0
+    },
+    {
+      "N": 65,
+      "p": 5,
+      "q": 13,
+      "a": 2,
+      "r": 12,
+      "pairs": 12,
+      "mismatch": 0
+    },
+    {
+      "N": 65,
+      "p": 5,
+      "q": 13,
+      "a": 3,
+      "r": 12,
+      "pairs": 12,
+      "mismatch": 0
+    },
+    {
+      "N": 65,
+      "p": 5,
+      "q": 13,
+      "a": 7,
+      "r": 12,
+      "pairs": 12,
+      "mismatch": 0
+    },
+    {
+      "N": 65,
+      "p": 5,
+      "q": 13,
+      "a": 11,
+      "r": 12,
+      "pairs": 12,
+      "mismatch": 0
+    },
+    {
+      "N": 77,
+      "p": 7,
+      "q": 11,
+      "a": 2,
+      "r": 30,
+      "pairs": 30,
+      "mismatch": 0
+    },
+    {
+      "N": 77,
+      "p": 7,
+      "q": 11,
+      "a": 3,
+      "r": 30,
+      "pairs": 30,
+      "mismatch": 0
+    },
+    {
+      "N": 77,
+      "p": 7,
+      "q": 11,
+      "a": 5,
+      "r": 30,
+      "pairs": 30,
+      "mismatch": 0
+    },
+    {
+      "N": 77,
+      "p": 7,
+      "q": 11,
+      "a": 13,
+      "r": 10,
+      "pairs": 10,
+      "mismatch": 0
+    },
+    {
+      "N": 91,
+      "p": 7,
+      "q": 13,
+      "a": 2,
+      "r": 12,
+      "pairs": 12,
+      "mismatch": 0
+    },
+    {
+      "N": 91,
+      "p": 7,
+      "q": 13,
+      "a": 3,
+      "r": 6,
+      "pairs": 6,
+      "mismatch": 0
+    },
+    {
+      "N": 91,
+      "p": 7,
+      "q": 13,
+      "a": 5,
+      "r": 12,
+      "pairs": 12,
+      "mismatch": 0
+    },
+    {
+      "N": 91,
+      "p": 7,
+      "q": 13,
+      "a": 11,
+      "r": 12,
+      "pairs": 12,
+      "mismatch": 0
+    },
+    {
+      "N": 143,
+      "p": 11,
+      "q": 13,
+      "a": 2,
+      "r": 60,
+      "pairs": 60,
+      "mismatch": 0
+    },
+    {
+      "N": 143,
+      "p": 11,
+      "q": 13,
+      "a": 3,
+      "r": 15,
+      "pairs": 15,
+      "mismatch": 0
+    },
+    {
+      "N": 143,
+      "p": 11,
+      "q": 13,
+      "a": 5,
+      "r": 20,
+      "pairs": 20,
+      "mismatch": 0
+    },
+    {
+      "N": 143,
+      "p": 11,
+      "q": 13,
+      "a": 7,
+      "r": 60,
+      "pairs": 60,
+      "mismatch": 0
+    },
+    {
+      "N": 221,
+      "p": 13,
+      "q": 17,
+      "a": 2,
+      "r": 24,
+      "pairs": 24,
+      "mismatch": 0
+    },
+    {
+      "N": 221,
+      "p": 13,
+      "q": 17,
+      "a": 3,
+      "r": 48,
+      "pairs": 48,
+      "mismatch": 0
+    },
+    {
+      "N": 221,
+      "p": 13,
+      "q": 17,
+      "a": 5,
+      "r": 16,
+      "pairs": 16,
+      "mismatch": 0
+    },
+    {
+      "N": 221,
+      "p": 13,
+      "q": 17,
+      "a": 7,
+      "r": 48,
+      "pairs": 48,
+      "mismatch": 0
+    },
+    {
+      "N": 221,
+      "p": 13,
+      "q": 17,
+      "a": 11,
+      "r": 48,
+      "pairs": 48,
+      "mismatch": 0
+    },
+    {
+      "N": 5,
+      "d": 1,
+      "readout_gap": 5.551115123125783e-17
+    },
+    {
+      "N": 5,
+      "d": 2,
+      "readout_gap": 1.1102230246251565e-16
+    },
+    {
+      "N": 5,
+      "d": 3,
+      "readout_gap": 1.6653345369377348e-16
+    },
+    {
+      "N": 7,
+      "d": 1,
+      "readout_gap": 2.7755575615628914e-17
+    },
+    {
+      "N": 7,
+      "d": 2,
+      "readout_gap": 5.551115123125783e-17
+    },
+    {
+      "N": 7,
+      "d": 3,
+      "readout_gap": 2.7755575615628914e-16
+    },
+    {
+      "N": 15,
+      "d": 1,
+      "readout_gap": 6.245004513516506e-17
+    },
+    {
+      "N": 15,
+      "d": 2,
+      "readout_gap": 8.326672684688674e-17
+    },
+    {
+      "N": 15,
+      "d": 3,
+      "readout_gap": 1.6653345369377348e-16
+    },
+    {
+      "N": 21,
+      "d": 1,
+      "readout_gap": 3.122502256758253e-17
+    },
+    {
+      "N": 21,
+      "d": 2,
+      "readout_gap": 6.938893903907228e-17
+    },
+    {
+      "N": 21,
+      "d": 3,
+      "readout_gap": 9.71445146547012e-17
+    },
+    {
+      "N": 35,
+      "d": 1,
+      "readout_gap": 1.3877787807814457e-17
+    },
+    {
+      "N": 35,
+      "d": 2,
+      "readout_gap": 4.163336342344337e-17
+    },
+    {
+      "N": 35,
+      "d": 3,
+      "readout_gap": 6.938893903907228e-17
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 factor symmetry N=15 a=2",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=15 a=7",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=15 a=11",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=15 a=13",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=21 a=2",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=21 a=5",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=21 a=11",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=21 a=13",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=35 a=2",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=35 a=3",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=35 a=11",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=35 a=13",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=33 a=2",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=33 a=5",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=33 a=7",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=33 a=13",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=65 a=2",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=65 a=3",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=65 a=7",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=65 a=11",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=77 a=2",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=77 a=3",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=77 a=5",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=77 a=13",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=91 a=2",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=91 a=3",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=91 a=5",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=91 a=11",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=143 a=2",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=143 a=3",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=143 a=5",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=143 a=7",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=221 a=2",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=221 a=3",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=221 a=5",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=221 a=7",
+      "pass": true
+    },
+    {
+      "name": "C1 factor symmetry N=221 a=11",
+      "pass": true
+    },
+    {
+      "name": "C1 overall",
+      "pass": true
+    },
+    {
+      "name": "C2 readout even N=5 d=1",
+      "pass": true
+    },
+    {
+      "name": "C2 readout even N=5 d=2",
+      "pass": true
+    },
+    {
+      "name": "C2 readout even N=5 d=3",
+      "pass": true
+    },
+    {
+      "name": "C2 readout even N=7 d=1",
+      "pass": true
+    },
+    {
+      "name": "C2 readout even N=7 d=2",
+      "pass": true
+    },
+    {
+      "name": "C2 readout even N=7 d=3",
+      "pass": true
+    },
+    {
+      "name": "C2 readout even N=15 d=1",
+      "pass": true
+    },
+    {
+      "name": "C2 readout even N=15 d=2",
+      "pass": true
+    },
+    {
+      "name": "C2 readout even N=15 d=3",
+      "pass": true
+    },
+    {
+      "name": "C2 readout even N=21 d=1",
+      "pass": true
+    },
+    {
+      "name": "C2 readout even N=21 d=2",
+      "pass": true
+    },
+    {
+      "name": "C2 readout even N=21 d=3",
+      "pass": true
+    },
+    {
+      "name": "C2 readout even N=35 d=1",
+      "pass": true
+    },
+    {
+      "name": "C2 readout even N=35 d=2",
+      "pass": true
+    },
+    {
+      "name": "C2 readout even N=35 d=3",
+      "pass": true
+    },
+    {
+      "name": "the fold is universal",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

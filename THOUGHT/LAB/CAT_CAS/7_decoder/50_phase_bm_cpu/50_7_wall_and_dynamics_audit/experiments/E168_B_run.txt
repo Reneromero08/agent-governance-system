@@ -1,0 +1,21 @@
+====================================================================================================
+E168b  TIME-REVERSED AUDIO TAPE
+====================================================================================================
+prereg PREREG_E168_B_TIME_REVERSED_TAPE.md; 8 cells, 500 Hz, forward+reverse
+zero live=True amp=1371263.3
+small  read_err=2.0161 restore_err=0.1185
+large  read_err=2.0974 restore_err=0.0396
+null   read_err=2.4627 restore_err=0.1145
+
+====================================================================================================
+  PASS  the zero tape is detected in both directions
+  FAIL  small: read error < 0.2 rad
+  PASS  small: restoration residual < 0.2 rad
+  FAIL  large: read error < 0.2 rad
+  PASS  large: restoration residual < 0.2 rad
+  FAIL  null: read error < 0.2 rad
+  PASS  null: restoration residual < 0.2 rad
+  FAIL  the three read errors agree within 0.1 rad
+  PASS  no jackpot, no general RSA, no poly(log N) claim
+  FAIL  5/9
+wrote E168_B_time_reversed_tape.json

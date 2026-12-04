@@ -143,6 +143,31 @@ Synthesizing the quadrature **for this specific construction** is itself the **d
 
 That question is the entire forward program. The encoding-wall result is **theory consistent with the Exp 50 bedrock**, not a crossing of it.
 
+**E44 addendum (2026-12-01).** The classical re-encoding is the 20.x Moire/CRT
+construction: find `r_p` mod `p`, not `r` mod `N`, so the scan is `O(sqrt N)`. Measured
+at 40-56 bits: 56-bit in `4.789 s`, slope `0.329 +- 0.090`, 2048-bit at the 56-bit rate
+~`1e302 s`. So the re-encoding question has a measured classical answer: `O(sqrt N)`,
+not `poly(log N)`. The `poly(log N)` quadrature synthesis is the quantum QPE (E39);
+E41-E43 show it is consumptive (the commuting read is ambiguous; the branch restores at
+most `1/order`). The fold is bedrock for the classical construction; the quantum route
+exists and is not catalytic.
+
+**E45 addendum (2026-12-01).** The even data plus the public range prior does contain
+`d`: `cos(2 pi d / N)` inverts by `arccos`, and `[1, N/2)` picks the preimage. The
+precision cost is `N^2.5` samples (measured, slope `2.55 +- 0.20`), worse than the
+20.x scanner's `sqrt(N)`. So "information-absent" is a statement about the sign at
+fixed precision; for `d` with the range prior the wall is a precision wall, not an
+absolute absence. It still does not give `poly(log N)`.
+
+**E63 addendum (2026-12-02).** The categorical "a scalar substrate can provably never
+read d" is withdrawn for the 50.14 fixed-point instance; it stands for the orientation
+bit. The even cosine oracle plus the public range prior contains `d`, and the adaptive
+cosine zoom (E63) recovers it in `O(log N)` queries and `O(log N)` work at 95-100% exact
+for n=8..16; E63b shows the construction's own `sqrt N` samples contain `d` under an
+O(N) MAP. The quadrature is necessary for the orientation bit, not for the fixed point.
+Conditional on a tunable-frequency cosine oracle; not a general RSA break. Details in
+`7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/reports/FINAL_WALL_REPORT.md` 6ab.
+
 ---
 
 ## 4. IMPLICATIONS

@@ -1,0 +1,51 @@
+{
+  "rows": [
+    {
+      "bits": 24,
+      "r_N": 1002084.0,
+      "sqrtN": 4096.0,
+      "M_required": 16384.0,
+      "ratio": 244.6494140625
+    },
+    {
+      "bits": 28,
+      "r_N": 7242732.0,
+      "sqrtN": 16384.0,
+      "M_required": null,
+      "ratio": 442.061279296875
+    },
+    {
+      "bits": 32,
+      "r_N": 66490620.0,
+      "sqrtN": 65536.0,
+      "M_required": null,
+      "ratio": 1014.5663452148438
+    },
+    {
+      "bits": 36,
+      "r_N": 5104956996.0,
+      "sqrtN": 262144.0,
+      "M_required": null,
+      "ratio": 19473.865493774414
+    }
+  ],
+  "checks": [
+    {
+      "name": "24-bit: required M is not poly(log N)",
+      "pass": true
+    },
+    {
+      "name": "28-bit: required M is not poly(log N)",
+      "pass": true
+    },
+    {
+      "name": "32-bit: required M is not poly(log N)",
+      "pass": true
+    },
+    {
+      "name": "36-bit: required M is not poly(log N)",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

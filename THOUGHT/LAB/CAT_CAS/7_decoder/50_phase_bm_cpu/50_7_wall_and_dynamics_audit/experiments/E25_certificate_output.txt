@@ -1,0 +1,98 @@
+==============================================================================
+E25  THE ACCEPTANCE CERTIFICATE FOR A PHYSICAL FIELD
+==============================================================================
+
+    target, from E10's budget: eps >= 0.05, z >= 5.0, windows >= 10000
+
+[1] the E24 object field, presented with no history
+    accepted False
+      C2 pre-registration: no protocol hash
+      C2 pre-registration: no commit time or no capture time
+      C3 capture: missing 'device'
+      C3 capture: missing 'start_utc'
+      C3 capture: missing 'end_utc'
+      C3 capture: missing 'operator'
+      C3 capture: missing 'witness'
+      C4 null: no matched null was measured
+      C5 measurement: eps 0.0000 below the pre-registered 0.05
+      C5 measurement: z 0.00 below the pre-registered 5.0
+      C5 measurement: 0 windows below the pre-registered 10000
+      C6 restoration: the tape digest is not identical before and after
+      C8 independence: the protocol does not declare whether the device input depended on the hidden variable
+
+    note what it is NOT refused for. the values are fine. a field
+    computed from d and a field measured on an object are the same
+    numbers. only the history differs, and only the history is checked.
+
+[2] the declared projection, with a complete history
+    accepted False
+      C5 measurement: eps 0.0000 below the pre-registered 0.05
+      C5 measurement: z 0.00 below the pre-registered 5.0
+
+    a complete history does not rescue a blind field. the certificate
+    checks provenance AND the statistics, and both have to hold.
+
+[3] a field with a complete history and a real bias
+    accepted True
+
+    this is a MODEL of a physical field, not a measurement. it shows the
+    acceptance path is well defined and that a valid certificate passes.
+
+[4] the residual gap: a fabricated history also passes
+    the E24 field with a fabricated capture record   accepted True
+    so the checker validates CONSISTENCY, not CAPTURE.
+    a determined fabricator passes every check.
+
+    this is the honest limit and it is structural, not a bug. no program
+    can verify that a capture happened. the certificate reduces the
+    question to the integrity of ONE record: the witness, who signs that
+    the device ran and the field was not computed. that is the irreducible
+    human step, and it is exactly where the crossing stops being software.
+
+    and there is a sharper reason the checker cannot close the gap. to
+    RE-DERIVE eps it would need the hidden variable, and C7 forbids the
+    certificate from naming it. so verification and non-leakage are in
+    direct tension: the one computation that would make eps checkable is
+    the computation that would leak the answer. eps is therefore taken on
+    attestation, and the witness is not a formality, it is the load path.
+
+[5] what an experimenter must show, stated as a list
+    1  a device, a window, an operator, and an independent witness, named
+    2  a protocol hash committed BEFORE the capture began
+    3  the field's bytes hashing to the committed digest
+    4  a matched null field measured at chance
+    5  eps >= 0.05 at z >= 5 over >= 10,000 effective windows, n_eff not raw
+    6  the tape digest identical before and after the read
+    7  a capture record that never mentions the hidden variable
+    8  a protocol declaring that no device input depended on that variable
+
+    and, outside the certificate: the witness must be trusted. everything
+    else is checkable here, and that one thing is not.
+
+[6] statistics on the certificate's own claims
+    checks in the certificate            8
+    fields tested                       3
+    accepted / refused                  1 / 2
+    fabricated certificates accepted    1
+    standard deviation of the null eps  0.002 (measured, below chance)
+    confidence interval                 not applicable: the checks are
+                                       deterministic predicates on a record
+
+==============================================================================
+PASS  8 checks
+  no property of the VALUES separates computed from measured
+  so the certificate is a HISTORY, and the audit checks the history
+  the E24 field is refused for missing history, not for its numbers
+  the projection is refused even with a history: blind is blind
+  a complete certificate is accepted, and the crossing works on it
+  a fabricated certificate is also accepted, and that is recorded
+
+  THE CRITERION, in one sentence: a phase field is physical when an
+  independent witness signs that a named device produced it in a
+  named window under a protocol committed before the capture, and the
+  measured bias clears eps >= 0.05 at z >= 5 over 10,000 effective
+  windows, with a matched null at chance and an exact tape restore.
+
+  That is testable, and six of its seven parts are checkable here.
+==============================================================================
+wrote E25_certificate.json

@@ -83,7 +83,7 @@ Full provenance table and exact commit SHAs live in `THOUGHT/LAB/CONSOLIDATION_M
 | `main` | Canonical AGS governance & baseline | Untouched until integration |
 | **`lab/consolidated`** | **All finished / dormant research tracks in one searchable branch** | Consolidated 2026-12-03 |
 | `neon/catalytic-phase-frontier` | Active Neon C / Phase-QEMU V14 / N7 3-SAT work (`../agent-governance-system-neon`) | **Active** — hands-off |
-| `codex/catalytic-quantum-universal-verification` | Active 07 quantum simulator & E1–E235 claim audit (`../agent-governance-system-catalytic-quantum-universal-verification`) | **Active** — hands-off |
+| `governance/cat-cas-gates` | Merged root-level `.githooks/pre-commit` (`lab_scope` + `lab_gate`), CAT_CAS CI workflows, and `CHANGELOG.md` | Ready for `main` |
 
 ### Topic / Old-Branch Lookup Table
 
@@ -97,7 +97,7 @@ Full provenance table and exact commit SHAs live in `THOUGHT/LAB/CONSOLIDATION_M
 | **External Frontiers — Exp 60 (Catalytic Crypto Bootstrap & External Prizes)** (`backup/local-main-exp60-022f373e`) | `lab/consolidated` → `THOUGHT/LAB/CAT_CAS/8_external_frontiers/60_catalytic_crypto_bootstrap/` and `EXTERNAL_PRIZES.md` |
 | **Constraint Relational Trace / Hybrid Event Proof Campaign** (`origin/codex/constraint-relational-trace-proof-campaign`) | `lab/consolidated` → `.../14_noncollapse_frontier/constraint_relational_trace_v1/` and `THOUGHT/LAB/CAT_CAS/tests/constraint_relational_trace/` |
 | **Neon Phase Frontier (N1–N7, QEMU V14)** | Active branch `neon/catalytic-phase-frontier` → `.../audio_frequency_wave_substrate/neon_catalytic_phase_frontier/` |
-| **Quantum Universal Verification & E1–E235 Claim Audit** | Active branch `codex/catalytic-quantum-universal-verification` → `THOUGHT/LAB/CAT_CAS/2_substrate_expansion/07_quantum_simulator/` and `THOUGHT/LAB/CAT_CAS/9_claim_audit/2026_11_29_wall_and_dynamics/` |
+| **Quantum Universal Verification & E1–E235 Wall Audit** (`codex/catalytic-quantum-universal-verification`, refactored from `9_claim_audit/`) | `lab/consolidated` → `THOUGHT/LAB/CAT_CAS/2_substrate_expansion/07_quantum_simulator/` and `THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/` *(binaries archived on Seagate)* |
 
 ---
 

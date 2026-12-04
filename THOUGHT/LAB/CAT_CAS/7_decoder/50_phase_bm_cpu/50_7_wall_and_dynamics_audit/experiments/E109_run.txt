@@ -1,0 +1,17 @@
+====================================================================================================
+E109  THE QFT-PREPARED EIGENSTATE AND THE ACZ READOUT AT LARGER r
+====================================================================================================
+prereg PREREG_E109_QFT_EIGENSTATE.md; seed 10900; orbit QFT; c measured; ACZ readout
+N= 82519 a=2 r= 40940 c= 26477 phase_err=0.00e+00 u=0.646726917440 q=40000 map=40940 factor=[179, 461] restore=True compression=6.40e+00 fit=True
+N=195673 a=2 r= 97394 c= 40936 phase_err=0.00e+00 u=0.420313366326 q=192 map=97394 factor=[] restore=True compression=5.38e+00 fit=True
+N=325183 a=2 r=  9000 c=  3074 phase_err=0.00e+00 u=0.341555555556 q=192 map=9000 factor=[433, 751] restore=True compression=1.17e+02 fit=True
+N=696649 a=2 r= 38610 c= 11126 phase_err=0.00e+00 u=0.288163688164 q=192 map=38610 factor=[] restore=True compression=5.43e+01 fit=True
+
+  PASS  C1 the QFT-prepared phase matches c/r
+  PASS  C2 the ACZ readout recovers the order at larger r
+  PASS  C3 pow(a,r,N)=1; the factor follows for the good bases
+  PASS  C4 every tape restores
+  PASS  C5 the orbit state r fits the tape and compresses 2^(w+1)
+  PASS  C6 the preparation measures c but still needs the orbit length r
+  PASS  6/6
+wrote E109_qft_eigenstate.json

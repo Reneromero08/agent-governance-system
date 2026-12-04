@@ -1,0 +1,26 @@
+{
+  "methods": [
+    "- Ioannidis, John P. A. Why Most Published Research Findings Are False. *PLoS Medicine* **2** e124. (2005). doi:10.1371/journal.pmed.0020124",
+    "- Open Science Collaboration. Estimating the reproducibility of psychological science. *Science* **349** (2015). doi:10.1126/science.aac4716",
+    "- Baker, Monya. 1,500 scientists lift the lid on reproducibility. *Nature* **533** 452-454. (2016). doi:10.1038/533452a",
+    "- Nosek, Brian A., Ebersole, Charles R., DeHaven, Alexander C., et al. The preregistration revolution. *Proceedings of the National Academy of Sciences* **115** 2600-2606. (2018). doi:10.1073/pnas.1708274114",
+    "- Munaf\u00f2, Marcus R., Nosek, Brian A., Bishop, Dorothy V. M., et al. A manifesto for reproducible science. *Nature Human Behaviour* **1** (2017). doi:10.1038/s41562-016-0021",
+    "- Simmons, Joseph P., Nelson, Leif D., Simonsohn, Uri. False-Positive Psychology. *Psychological Science* **22** 1359-1366. (2011). doi:10.1177/0956797611417632"
+  ],
+  "negative": [
+    "- Metropolis, Nicholas, Rosenbluth, Arianna W., Rosenbluth, Marshall N., et al. Equation of State Calculations by Fast Computing Machines. *The Journal of Chemical Physics* **21** 1087-1092. (1953). doi:10.1063/1.1699114",
+    "- Kirkpatrick, S., Gelatt, C. D., Vecchi, M. P. Optimization by Simulated Annealing. *Science* **220** 671-680. (1983). doi:10.1126/science.220.4598.671",
+    "- Geman, Stuart, Geman, Donald. Stochastic Relaxation, Gibbs Distributions, and the Bayesian Restoration of Images. *IEEE Transactions on Pattern Analysis and Machine Intelligence* **PAMI-6** 721-741. (1984). doi:10.1109/tpami.1984.4767596",
+    "- Hopfield, J J. Neural networks and physical systems with emergent collective computational abilities. *Proceedings of the National Academy of Sciences* **79** 2554-2558. (1982). doi:10.1073/pnas.79.8.2554",
+    "- Barahona, F. On the computational complexity of Ising spin glass models. *Journal of Physics A: Mathematical and General* **15** 3241-3253. (1982). doi:10.1088/0305-4470/15/10/028",
+    "- Mohseni, Naeimeh, McMahon, Peter L., Byrnes, Tim. Ising machines as hardware solvers of combinatorial optimization problems. *Nature Reviews Physics* **4** 363-379. (2022). doi:10.1038/s42254-022-00440-8"
+  ],
+  "trichotomy": [
+    "- Helstrom, Carl W. Quantum Detection and Estimation Theory. *Mathematics in Science and Engineering* (1976). doi:10.1016/s0076-5392(08)x6017-5",
+    "- Chernoff, Herman. A Measure of Asymptotic Efficiency for Tests of a Hypothesis Based on the sum of Observations. *The Annals of Mathematical Statistics* **23** 493-507. (1952). doi:10.1214/aoms/1177729330",
+    "- Regev, Oded. On lattices, learning with errors, random linear codes, and cryptography. *Proceedings of the thirty-seventh annual ACM symposium on Theory of computing* 84-93. (2005). doi:10.1145/1060590.1060603",
+    "- Kuperberg, Greg. A Subexponential-Time Quantum Algorithm for the Dihedral Hidden Subgroup Problem. *SIAM Journal on Computing* **35** 170-188. (2005). doi:10.1137/s0097539703436345",
+    "- Nielsen, Michael A., Chuang, Isaac L. Quantum Computation and Quantum Information. (2012). doi:10.1017/cbo9780511976667",
+    "- Cover, Thomas M., Thomas, Joy A. Elements of Information Theory. (2005). doi:10.1002/047174882x"
+  ]
+}

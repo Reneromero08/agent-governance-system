@@ -1,0 +1,116 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E129_TRACE_PREFIX.md",
+  "seed": 12900,
+  "K": 256,
+  "rows": [
+    {
+      "tag": "small",
+      "N": 77,
+      "a": 2,
+      "r": 30,
+      "rp": 3,
+      "rq": 10,
+      "first_jump": 3,
+      "prefix_all_one": false,
+      "period": 30,
+      "candidate": 30,
+      "recovered": true,
+      "null_rate": 0.0
+    },
+    {
+      "tag": "small",
+      "N": 91,
+      "a": 2,
+      "r": 12,
+      "rp": 3,
+      "rq": 12,
+      "first_jump": 3,
+      "prefix_all_one": false,
+      "period": 12,
+      "candidate": 12,
+      "recovered": true,
+      "null_rate": 0.0
+    },
+    {
+      "tag": "small",
+      "N": 119,
+      "a": 2,
+      "r": 24,
+      "rp": 3,
+      "rq": 8,
+      "first_jump": 3,
+      "prefix_all_one": false,
+      "period": 24,
+      "candidate": 24,
+      "recovered": true,
+      "null_rate": 0.0
+    },
+    {
+      "tag": "large",
+      "N": 1022117,
+      "a": 5,
+      "r": 127512,
+      "rp": 504,
+      "rq": 1012,
+      "first_jump": 504,
+      "prefix_all_one": true,
+      "period": 1,
+      "candidate": null,
+      "recovered": false,
+      "null_rate": 0.0
+    },
+    {
+      "tag": "large",
+      "N": 1028171,
+      "a": 2,
+      "r": 256536,
+      "rp": 504,
+      "rq": 1018,
+      "first_jump": 504,
+      "prefix_all_one": true,
+      "period": 1,
+      "candidate": null,
+      "recovered": false,
+      "null_rate": 0.0
+    },
+    {
+      "tag": "large",
+      "N": 1030189,
+      "a": 2,
+      "r": 42840,
+      "rp": 504,
+      "rq": 340,
+      "first_jump": 340,
+      "prefix_all_one": true,
+      "period": 1,
+      "candidate": null,
+      "recovered": false,
+      "null_rate": 0.0
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 small-order cases recover r from the trace prefix",
+      "pass": true
+    },
+    {
+      "name": "C2 large-order cases are blind: prefix all one and no valid r",
+      "pass": true
+    },
+    {
+      "name": "C3 the shuffled null is at chance (<=0.10)",
+      "pass": true
+    },
+    {
+      "name": "C4 the exact pow verification holds for the recovered cases",
+      "pass": true
+    },
+    {
+      "name": "C5 the barrier: the first jump exceeds K for the large cases",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "the trace sequence t_k=gcd(a^k-1,N) has period r; the first jump is min(r_p,r_q). A poly(log N) prefix recovers r only when r <= K/2; for large orders the prefix is all one and blind. The barrier is the first jump ~sqrt(N), not a parameter count.",
+  "next_route": "the full trace/ECM/QS (E48/E95): subexponential, not poly(log N)."
+}

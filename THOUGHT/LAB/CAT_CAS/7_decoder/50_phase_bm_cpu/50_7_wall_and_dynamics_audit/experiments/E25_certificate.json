@@ -1,0 +1,51 @@
+{
+  "rows": [
+    {
+      "checks": 8,
+      "tested": 3,
+      "accepted": 1,
+      "refused": 2,
+      "forgeries_accepted": 1
+    }
+  ],
+  "checks": [
+    {
+      "name": "the E24 field is refused",
+      "pass": true
+    },
+    {
+      "name": "it is refused for the missing history, not the values",
+      "pass": true
+    },
+    {
+      "name": "the projection is refused even with a good history",
+      "pass": true
+    },
+    {
+      "name": "it is refused on the measurement",
+      "pass": true
+    },
+    {
+      "name": "a complete certificate is accepted",
+      "pass": true
+    },
+    {
+      "name": "a fabricated history passes, and that is recorded",
+      "pass": true
+    },
+    {
+      "name": "the verification/leakage tension is recorded",
+      "pass": true
+    },
+    {
+      "name": "the criterion is stated in seven checks",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "criterion": {
+    "eps": 0.05,
+    "z": 5.0,
+    "windows": 10000
+  }
+}

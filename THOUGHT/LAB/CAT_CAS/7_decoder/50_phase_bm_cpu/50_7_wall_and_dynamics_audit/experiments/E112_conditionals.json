@@ -1,0 +1,99 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E112_CONDITIONALS.md",
+  "rows": [
+    {
+      "N": 15,
+      "a": 2,
+      "w": 4,
+      "t": 8,
+      "p_sum": 1.0,
+      "support": 4,
+      "first_marginal": 0.5,
+      "cond": {
+        "0": 0.5,
+        "1": 0.5
+      },
+      "circuit_first_p0": [
+        0.5,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "w": 5,
+      "t": 10,
+      "p_sum": 1.0,
+      "support": 1024,
+      "first_marginal": 0.5,
+      "cond": {
+        "0": 0.33333587646484203,
+        "1": 0.3333358764648445
+      },
+      "circuit_first_p0": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "N": 33,
+      "a": 2,
+      "w": 6,
+      "t": 12,
+      "p_sum": 1.0,
+      "support": 4096,
+      "first_marginal": 0.4999999999999995,
+      "cond": {
+        "0": 0.4000000953674314,
+        "1": 0.4000000953674311
+      },
+      "circuit_first_p0": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 every exact distribution sums to 1",
+      "pass": true
+    },
+    {
+      "name": "C2 the first-bit marginal is 0.5",
+      "pass": true
+    },
+    {
+      "name": "C3 the first circuit p0 matches the marginal for some power",
+      "pass": true
+    },
+    {
+      "name": "C4 the second conditional is not constant (correlation exists)",
+      "pass": false
+    }
+  ],
+  "pass": false
+}

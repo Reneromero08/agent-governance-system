@@ -1,0 +1,38 @@
+array touched: 268435456 bytes
+=== mode=dram ===
+  trial 1/512 total=34213
+  trial 65/512 total=17720
+  trial 129/512 total=17701
+  trial 193/512 total=17619
+  trial 257/512 total=17604
+  trial 321/512 total=17616
+  trial 385/512 total=17659
+  trial 449/512 total=17652
+=== mode=dram_null ===
+  trial 1/512 total=15408
+  trial 65/512 total=14417
+  trial 129/512 total=14814
+  trial 193/512 total=15197
+  trial 257/512 total=14766
+  trial 321/512 total=15440
+  trial 385/512 total=14784
+  trial 449/512 total=14648
+=== mode=branch ===
+  trial 1/512 total=1531
+  trial 65/512 total=1032
+  trial 129/512 total=1005
+  trial 193/512 total=952
+  trial 257/512 total=952
+  trial 321/512 total=980
+  trial 385/512 total=981
+  trial 449/512 total=980
+=== mode=branch_null ===
+  trial 1/512 total=1320
+  trial 65/512 total=1155
+  trial 129/512 total=1157
+  trial 193/512 total=1155
+  trial 257/512 total=1155
+  trial 321/512 total=1155
+  trial 385/512 total=1157
+  trial 449/512 total=1155
+wrote E196_timing.csv

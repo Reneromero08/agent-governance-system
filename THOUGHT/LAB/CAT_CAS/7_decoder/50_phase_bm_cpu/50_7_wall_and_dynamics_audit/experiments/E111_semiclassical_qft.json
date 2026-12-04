@@ -1,0 +1,75 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E111_SEMICLASSICAL_QFT.md",
+  "seed": 11100,
+  "validation": [
+    {
+      "N": 15,
+      "w": 4,
+      "t": 6,
+      "tv": 0.00605
+    },
+    {
+      "N": 21,
+      "w": 5,
+      "t": 7,
+      "tv": 0.5916458979408236
+    },
+    {
+      "N": 33,
+      "w": 6,
+      "t": 8,
+      "tv": 0.7276087231224067
+    }
+  ],
+  "rows": [
+    {
+      "N": 1546459,
+      "a": 5,
+      "w": 21,
+      "r": 128640,
+      "t": 42,
+      "map": null,
+      "factor": [],
+      "tape": true,
+      "state": 4194304,
+      "fit": false,
+      "time_s": 4.486549139022827
+    },
+    {
+      "N": 2415089,
+      "a": 3,
+      "w": 22,
+      "r": 1205970,
+      "t": 44,
+      "map": null,
+      "factor": [],
+      "tape": true,
+      "state": 8388608,
+      "fit": false,
+      "time_s": 9.390650510787964
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the sampled distribution matches qpe_distribution (TV<0.05)",
+      "pass": false
+    },
+    {
+      "name": "C2 the source recovers r>1e5 at w=21,22",
+      "pass": false
+    },
+    {
+      "name": "C3 pow(a,r,N)=1 and the factor follows",
+      "pass": false
+    },
+    {
+      "name": "C4 the tape bits read and restore",
+      "pass": true
+    },
+    {
+      "name": "C5 the state 2^(w+1) exceeds the tape at w=21,22",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

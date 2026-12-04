@@ -1,0 +1,16 @@
+{
+  "n": 2048,
+  "b": 9,
+  "logical_2n2": 4098,
+  "logical_with_scratch": 6155,
+  "d29_patch": 1681,
+  "bare_2n2": 6888738,
+  "design_a_physical": 13140000.0,
+  "overhead_factor": 1.9074611343906533,
+  "bare_with_scratch": 10346555,
+  "physical_with_scratch": 19735651.537335288,
+  "runtime_h_2n2": 57.5,
+  "runtime_h_scratch_estimate": 86.36224987798926,
+  "delta_logical": 2057,
+  "delta_physical": 6595651.537335288
+}

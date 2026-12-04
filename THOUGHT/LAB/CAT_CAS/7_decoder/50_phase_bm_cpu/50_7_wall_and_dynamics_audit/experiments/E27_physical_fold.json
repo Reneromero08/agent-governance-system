@@ -1,0 +1,90 @@
+{
+  "rows": [
+    {
+      "block": 4800,
+      "blocks": 1800,
+      "winding": 2,
+      "step_std": 0.023106051089425393,
+      "step_max": 0.6959515762825892,
+      "margin": 2.445641077307204
+    },
+    {
+      "block": 9600,
+      "blocks": 900,
+      "winding": 2,
+      "step_std": 0.030745729944818095,
+      "step_max": 0.5272705941314748,
+      "margin": 2.6143220594583183
+    },
+    {
+      "block": 24000,
+      "blocks": 360,
+      "winding": 2,
+      "step_std": 0.049756452769555114,
+      "step_max": 0.4783585453744008,
+      "margin": 2.6632341082153923
+    },
+    {
+      "block": 48000,
+      "blocks": 180,
+      "winding": 2,
+      "step_std": 0.0800522862680085,
+      "step_max": 0.4433429614593125,
+      "margin": 2.6982496921304806
+    },
+    {
+      "blocks": 1800,
+      "winding": 2,
+      "step_std": 0.023106051089425393,
+      "step_max": 0.6959515762825892
+    }
+  ],
+  "checks": [
+    {
+      "name": "the capture is coherent",
+      "pass": true
+    },
+    {
+      "name": "the capture winds",
+      "pass": true
+    },
+    {
+      "name": "the projection is identical under the fold",
+      "pass": true
+    },
+    {
+      "name": "the winding is odd under the fold",
+      "pass": true
+    },
+    {
+      "name": "the projection read gives the same answer for both",
+      "pass": true
+    },
+    {
+      "name": "the projection read is not the true winding",
+      "pass": true
+    },
+    {
+      "name": "the tape is unchanged by the read",
+      "pass": true
+    },
+    {
+      "name": "the tape carries the winding",
+      "pass": true
+    },
+    {
+      "name": "the winding is stable across block sizes",
+      "pass": true
+    },
+    {
+      "name": "the margin exceeds 1 rad at every block size",
+      "pass": true
+    },
+    {
+      "name": "every step is inside a half turn",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "winding": 2
+}

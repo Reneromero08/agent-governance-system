@@ -1,0 +1,64 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E75_ZOOM_TAPE_65536.md",
+  "rows": [
+    {
+      "method": "ACZ zoom",
+      "map": 32767,
+      "target": 32767,
+      "q": 192,
+      "work": 37952,
+      "gamma": 85.33333333333333,
+      "restored": true
+    },
+    {
+      "method": "order zoom",
+      "map": 16368,
+      "target": 16384,
+      "q": 8256,
+      "work": 2102336,
+      "gamma": 0.6666666666666666,
+      "restored": true
+    }
+  ],
+  "N": 65536,
+  "d": 32767,
+  "a": 3,
+  "order": 16384,
+  "exact_work": 262144,
+  "gate_state": 67108864,
+  "checks": [
+    {
+      "name": "the ACZ zoom restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "the ACZ zoom recovers d",
+      "pass": true
+    },
+    {
+      "name": "the order zoom restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "the order zoom recovers the order",
+      "pass": false
+    },
+    {
+      "name": "the order zoom's candidate is an order",
+      "pass": false
+    },
+    {
+      "name": "the zoom work is below the O(N) exact posterior",
+      "pass": false
+    },
+    {
+      "name": "the gate QPE state is above the zoom work",
+      "pass": true
+    },
+    {
+      "name": "the zoom work is O(B Q log N) with B, Q constant",
+      "pass": false
+    }
+  ],
+  "pass": false
+}

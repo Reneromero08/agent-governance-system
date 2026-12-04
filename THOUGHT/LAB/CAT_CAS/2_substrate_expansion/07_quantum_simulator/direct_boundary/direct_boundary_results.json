@@ -1,0 +1,759 @@
+{
+ "pipeline": [
+  {
+   "bits": 22,
+   "seed": 1,
+   "N": 1811363,
+   "p": 1153,
+   "q": 1571,
+   "a": 2,
+   "r_p": 288,
+   "r_q": 1570,
+   "min_r": 288,
+   "M": 8192,
+   "L": 2048,
+   "L_half": 1024,
+   "min_r_lt_L_half": true,
+   "evec_ok": true,
+   "evec_tau": 2304,
+   "evec_idx": 0,
+   "evec_method": "evec_x3",
+   "fallback_ok": true,
+   "fallback_tau": 1570,
+   "fallback_method": "grating_ac",
+   "evec_snr_at_min_r": 0.6407707955388801,
+   "top_evec_peaks": [
+    [
+     661,
+     0.09765257505089678
+    ],
+    [
+     107,
+     0.10535280235933739
+    ],
+    [
+     363,
+     -0.13017856133898933
+    ],
+    [
+     768,
+     0.2997194322620114
+    ],
+    [
+     256,
+     -0.5272254985240271
+    ]
+   ]
+  },
+  {
+   "bits": 22,
+   "seed": 2,
+   "N": 2454017,
+   "p": 1657,
+   "q": 1481,
+   "a": 2,
+   "r_p": 92,
+   "r_q": 370,
+   "min_r": 92,
+   "M": 8192,
+   "L": 2048,
+   "L_half": 1024,
+   "min_r_lt_L_half": true,
+   "evec_ok": true,
+   "evec_tau": 740,
+   "evec_idx": 0,
+   "evec_method": "evec",
+   "fallback_ok": true,
+   "fallback_tau": 966,
+   "fallback_method": "grating_ac",
+   "evec_snr_at_min_r": 3.445480130989188,
+   "top_evec_peaks": [
+    [
+     58,
+     -0.08440103544649222
+    ],
+    [
+     284,
+     -0.08720394108418365
+    ],
+    [
+     740,
+     0.15562038285594823
+    ],
+    [
+     512,
+     0.17298288248651128
+    ],
+    [
+     256,
+     0.2581507747513393
+    ]
+   ]
+  },
+  {
+   "bits": 22,
+   "seed": 3,
+   "N": 1705919,
+   "p": 1511,
+   "q": 1129,
+   "a": 2,
+   "r_p": 755,
+   "r_q": 564,
+   "min_r": 564,
+   "M": 8192,
+   "L": 2048,
+   "L_half": 1024,
+   "min_r_lt_L_half": true,
+   "evec_ok": false,
+   "evec_tau": null,
+   "evec_idx": null,
+   "evec_method": "evec_fail",
+   "fallback_ok": true,
+   "fallback_tau": 1510,
+   "fallback_method": "grating_ac",
+   "evec_snr_at_min_r": 0.1803634645556009,
+   "top_evec_peaks": [
+    [
+     163,
+     -0.05565958948033751
+    ],
+    [
+     50,
+     0.05742133107402732
+    ],
+    [
+     108,
+     -0.0575684531695849
+    ],
+    [
+     512,
+     0.1547598277438626
+    ],
+    [
+     768,
+     -0.2553883802125918
+    ]
+   ]
+  },
+  {
+   "bits": 26,
+   "seed": 1,
+   "N": 29628097,
+   "p": 5197,
+   "q": 5701,
+   "a": 2,
+   "r_p": 1732,
+   "r_q": 5700,
+   "min_r": 1732,
+   "M": 32768,
+   "L": 2048,
+   "L_half": 1024,
+   "min_r_lt_L_half": false,
+   "evec_ok": false,
+   "evec_tau": null,
+   "evec_idx": null,
+   "evec_method": "evec_fail",
+   "fallback_ok": false,
+   "fallback_tau": null,
+   "fallback_method": "grating_ac_fail",
+   "evec_snr_at_min_r": 0.0,
+   "top_evec_peaks": [
+    [
+     65,
+     -0.06744884820598167
+    ],
+    [
+     577,
+     0.07212577594897517
+    ],
+    [
+     71,
+     0.08057035261699558
+    ],
+    [
+     768,
+     -0.10184896598397374
+    ],
+    [
+     512,
+     -0.33978144035111246
+    ]
+   ]
+  },
+  {
+   "bits": 26,
+   "seed": 2,
+   "N": 35709767,
+   "p": 6029,
+   "q": 5923,
+   "a": 2,
+   "r_p": 6028,
+   "r_q": 5922,
+   "min_r": 5922,
+   "M": 32768,
+   "L": 2048,
+   "L_half": 1024,
+   "min_r_lt_L_half": false,
+   "evec_ok": false,
+   "evec_tau": null,
+   "evec_idx": null,
+   "evec_method": "evec_fail",
+   "fallback_ok": false,
+   "fallback_tau": null,
+   "fallback_method": "grating_ac_fail",
+   "evec_snr_at_min_r": 0.0,
+   "top_evec_peaks": [
+    [
+     400,
+     0.07979754720023444
+    ],
+    [
+     465,
+     -0.08065134932791813
+    ],
+    [
+     144,
+     0.10474207825498259
+    ],
+    [
+     768,
+     -0.26046693163629475
+    ],
+    [
+     256,
+     0.5326287846588926
+    ]
+   ]
+  },
+  {
+   "bits": 26,
+   "seed": 3,
+   "N": 56652523,
+   "p": 7127,
+   "q": 7949,
+   "a": 2,
+   "r_p": 3563,
+   "r_q": 7948,
+   "min_r": 3563,
+   "M": 32768,
+   "L": 2048,
+   "L_half": 1024,
+   "min_r_lt_L_half": false,
+   "evec_ok": false,
+   "evec_tau": null,
+   "evec_idx": null,
+   "evec_method": "evec_fail",
+   "fallback_ok": false,
+   "fallback_tau": null,
+   "fallback_method": "grating_ac_fail",
+   "evec_snr_at_min_r": 0.0,
+   "top_evec_peaks": [
+    [
+     88,
+     0.0645788642979686
+    ],
+    [
+     268,
+     -0.06766289523583727
+    ],
+    [
+     768,
+     -0.17769459543636637
+    ],
+    [
+     512,
+     -0.24281929450834
+    ],
+    [
+     256,
+     0.3301828574815009
+    ]
+   ]
+  },
+  {
+   "bits": 30,
+   "seed": 1,
+   "N": 460887529,
+   "p": 18451,
+   "q": 24979,
+   "a": 2,
+   "r_p": 738,
+   "r_q": 24978,
+   "min_r": 738,
+   "M": 131072,
+   "L": 2048,
+   "L_half": 1024,
+   "min_r_lt_L_half": true,
+   "evec_ok": false,
+   "evec_tau": null,
+   "evec_idx": null,
+   "evec_method": "evec_fail",
+   "fallback_ok": true,
+   "fallback_tau": 3321,
+   "fallback_method": "grating_ac",
+   "evec_snr_at_min_r": 0.36001601884599493,
+   "top_evec_peaks": [
+    [
+     179,
+     0.07072407096056407
+    ],
+    [
+     301,
+     -0.07151145667923367
+    ],
+    [
+     512,
+     -0.16261755147574686
+    ],
+    [
+     256,
+     0.1672395633291544
+    ],
+    [
+     768,
+     -0.2593529079478557
+    ]
+   ]
+  },
+  {
+   "bits": 30,
+   "seed": 2,
+   "N": 955379519,
+   "p": 31327,
+   "q": 30497,
+   "a": 2,
+   "r_p": 15663,
+   "r_q": 15248,
+   "min_r": 15248,
+   "M": 131072,
+   "L": 2048,
+   "L_half": 1024,
+   "min_r_lt_L_half": false,
+   "evec_ok": false,
+   "evec_tau": null,
+   "evec_idx": null,
+   "evec_method": "evec_fail",
+   "fallback_ok": false,
+   "fallback_tau": null,
+   "fallback_method": "grating_ac_fail",
+   "evec_snr_at_min_r": 0.0,
+   "top_evec_peaks": [
+    [
+     136,
+     0.06307803725916186
+    ],
+    [
+     512,
+     0.06780705655904117
+    ],
+    [
+     105,
+     -0.06973172298843436
+    ],
+    [
+     151,
+     -0.07315901416735066
+    ],
+    [
+     256,
+     0.42698856827499915
+    ]
+   ]
+  },
+  {
+   "bits": 30,
+   "seed": 3,
+   "N": 768786533,
+   "p": 24181,
+   "q": 31793,
+   "a": 2,
+   "r_p": 8060,
+   "r_q": 15896,
+   "min_r": 8060,
+   "M": 131072,
+   "L": 2048,
+   "L_half": 1024,
+   "min_r_lt_L_half": false,
+   "evec_ok": false,
+   "evec_tau": null,
+   "evec_idx": null,
+   "evec_method": "evec_fail",
+   "fallback_ok": true,
+   "fallback_tau": 15896,
+   "fallback_method": "grating_ac",
+   "evec_snr_at_min_r": 0.0,
+   "top_evec_peaks": [
+    [
+     23,
+     -0.06316754931311758
+    ],
+    [
+     233,
+     -0.06883407918058243
+    ],
+    [
+     512,
+     0.08958998161727194
+    ],
+    [
+     768,
+     -0.09779810192705876
+    ],
+    [
+     256,
+     0.45049647481166005
+    ]
+   ]
+  },
+  {
+   "bits": 34,
+   "seed": 1,
+   "N": 9467608457,
+   "p": 100109,
+   "q": 94573,
+   "a": 2,
+   "r_p": 100108,
+   "r_q": 94572,
+   "min_r": 94572,
+   "M": 524288,
+   "L": 2048,
+   "L_half": 1024,
+   "min_r_lt_L_half": false,
+   "evec_ok": false,
+   "evec_tau": null,
+   "evec_idx": null,
+   "evec_method": "evec_fail",
+   "fallback_ok": false,
+   "fallback_tau": null,
+   "fallback_method": "grating_ac_fail",
+   "evec_snr_at_min_r": 0.0,
+   "top_evec_peaks": [
+    [
+     377,
+     0.06584679086342198
+    ],
+    [
+     204,
+     0.0757443634888719
+    ],
+    [
+     768,
+     0.09835396994536424
+    ],
+    [
+     256,
+     -0.11353203104195068
+    ],
+    [
+     512,
+     -0.26532460497970334
+    ]
+   ]
+  },
+  {
+   "bits": 34,
+   "seed": 2,
+   "N": 5203233323,
+   "p": 72949,
+   "q": 71327,
+   "a": 2,
+   "r_p": 72948,
+   "r_q": 35663,
+   "min_r": 35663,
+   "M": 524288,
+   "L": 2048,
+   "L_half": 1024,
+   "min_r_lt_L_half": false,
+   "evec_ok": false,
+   "evec_tau": null,
+   "evec_idx": null,
+   "evec_method": "evec_fail",
+   "fallback_ok": false,
+   "fallback_tau": null,
+   "fallback_method": "grating_ac_fail",
+   "evec_snr_at_min_r": 0.0,
+   "top_evec_peaks": [
+    [
+     147,
+     -0.06350383817827383
+    ],
+    [
+     197,
+     0.06567210939960157
+    ],
+    [
+     156,
+     0.06793478263565908
+    ],
+    [
+     333,
+     -0.07054805308857565
+    ],
+    [
+     512,
+     -0.30018489961535266
+    ]
+   ]
+  },
+  {
+   "bits": 38,
+   "seed": 1,
+   "N": 95040941971,
+   "p": 298427,
+   "q": 318473,
+   "a": 2,
+   "r_p": 298426,
+   "r_q": 22748,
+   "min_r": 22748,
+   "M": 2097152,
+   "L": 2048,
+   "L_half": 1024,
+   "min_r_lt_L_half": false,
+   "evec_ok": false,
+   "evec_tau": null,
+   "evec_idx": null,
+   "evec_method": "evec_fail",
+   "fallback_ok": true,
+   "fallback_tau": 596852,
+   "fallback_method": "grating_ac",
+   "evec_snr_at_min_r": 0.0,
+   "top_evec_peaks": [
+    [
+     423,
+     -0.04953315438300434
+    ],
+    [
+     813,
+     0.05195223256383607
+    ],
+    [
+     120,
+     0.056082552557711156
+    ],
+    [
+     256,
+     -0.13403534894888586
+    ],
+    [
+     512,
+     -0.14451107937764
+    ]
+   ]
+  },
+  {
+   "bits": 42,
+   "seed": 1,
+   "N": 1520650216523,
+   "p": 1193707,
+   "q": 1273889,
+   "a": 2,
+   "r_p": 1193706,
+   "r_q": 57904,
+   "min_r": 57904,
+   "M": 8388608,
+   "L": 2048,
+   "L_half": 1024,
+   "min_r_lt_L_half": false,
+   "evec_ok": false,
+   "evec_tau": null,
+   "evec_idx": null,
+   "evec_method": "evec_fail",
+   "fallback_ok": true,
+   "fallback_tau": 1193706,
+   "fallback_method": "grating_ac",
+   "evec_snr_at_min_r": 0.0,
+   "top_evec_peaks": [
+    [
+     54,
+     0.0527754230404822
+    ],
+    [
+     179,
+     0.05319261833200368
+    ],
+    [
+     768,
+     0.08694134822407991
+    ],
+    [
+     512,
+     -0.14172078190861356
+    ],
+    [
+     256,
+     0.22476594251814885
+    ]
+   ]
+  }
+ ],
+ "evec_successes": 2,
+ "evec_false_positives": 0,
+ "l_sweep": {
+  "bits": 26,
+  "seed": 1,
+  "N": 29628097,
+  "p": 5197,
+  "q": 5701,
+  "min_r": 1732,
+  "M": 32768,
+  "rows": [
+   {
+    "L": 1024,
+    "n": 248,
+    "L_over_2minr": 0.2956120092378753,
+    "ok": false,
+    "tau": null,
+    "method": "evec_fail"
+   },
+   {
+    "L": 2048,
+    "n": 120,
+    "L_over_2minr": 0.5912240184757506,
+    "ok": false,
+    "tau": null,
+    "method": "evec_fail"
+   },
+   {
+    "L": 4096,
+    "n": 56,
+    "L_over_2minr": 1.1824480369515011,
+    "ok": false,
+    "tau": null,
+    "method": "evec_fail"
+   },
+   {
+    "L": 8192,
+    "n": 24,
+    "L_over_2minr": 2.3648960739030023,
+    "ok": false,
+    "tau": null,
+    "method": "evec_fail"
+   },
+   {
+    "L": 16384,
+    "n": 8,
+    "L_over_2minr": 4.7297921478060045,
+    "ok": false,
+    "tau": null,
+    "method": "evec_fail"
+   }
+  ]
+ },
+ "m_sweep": {
+  "bits": 26,
+  "seed": 1,
+  "N": 29628097,
+  "p": 5197,
+  "q": 5701,
+  "min_r": 1732,
+  "M_max": 32768,
+  "rows": [
+   {
+    "M": 1024,
+    "M_over_2minr": 0.2956120092378753,
+    "ok": false,
+    "tau": null,
+    "method": "grating_ac_fail"
+   },
+   {
+    "M": 2048,
+    "M_over_2minr": 0.5912240184757506,
+    "ok": false,
+    "tau": null,
+    "method": "grating_ac_fail"
+   },
+   {
+    "M": 4096,
+    "M_over_2minr": 1.1824480369515011,
+    "ok": false,
+    "tau": null,
+    "method": "grating_ac_fail"
+   },
+   {
+    "M": 8192,
+    "M_over_2minr": 2.3648960739030023,
+    "ok": false,
+    "tau": null,
+    "method": "grating_ac_fail"
+   },
+   {
+    "M": 16384,
+    "M_over_2minr": 4.7297921478060045,
+    "ok": false,
+    "tau": null,
+    "method": "grating_ac_fail"
+   },
+   {
+    "M": 32768,
+    "M_over_2minr": 9.459584295612009,
+    "ok": false,
+    "tau": null,
+    "method": "grating_ac_fail"
+   }
+  ]
+ },
+ "toeplitz": [
+  {
+   "bits": 22,
+   "seed": 1,
+   "N": 1811363,
+   "p": 1153,
+   "q": 1571,
+   "overlap": 0.07825503022171432,
+   "random_baseline": 0.0625,
+   "toep_ok": true,
+   "toep_tau": 432,
+   "toep_method": "evec_x16"
+  },
+  {
+   "bits": 26,
+   "seed": 1,
+   "N": 29628097,
+   "p": 5197,
+   "q": 5701,
+   "overlap": 0.08395172507539286,
+   "random_baseline": 0.0625,
+   "toep_ok": false,
+   "toep_tau": null,
+   "toep_method": "evec_fail"
+  },
+  {
+   "bits": 30,
+   "seed": 1,
+   "N": 460887529,
+   "p": 18451,
+   "q": 24979,
+   "overlap": 0.0541241845447533,
+   "random_baseline": 0.0625,
+   "toep_ok": false,
+   "toep_tau": null,
+   "toep_method": "evec_fail"
+  }
+ ],
+ "artifact": {
+  "bits": 22,
+  "peaks": [
+   [
+    661,
+    0.09765257505089678
+   ],
+   [
+    107,
+    0.10535280235933739
+   ],
+   [
+    363,
+    -0.13017856133898933
+   ],
+   [
+    768,
+    0.2997194322620114
+   ],
+   [
+    256,
+    -0.5272254985240271
+   ]
+  ]
+ },
+ "elapsed_s": 33.81322638100028
+}

@@ -1,0 +1,104 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E101_STRONG_FACTOR.md",
+  "seed": 10100,
+  "rows": [
+    {
+      "m": 4,
+      "N": 143,
+      "p": 13,
+      "q": 11,
+      "vars": 144,
+      "clauses": 444,
+      "pycosat_ok": true,
+      "pycosat_s": 0.00023889541625976562,
+      "c_success": true,
+      "c_flips": 1213,
+      "c_s": 0.6472547054290771,
+      "replay_factor_ok": true,
+      "replay_restored": true
+    },
+    {
+      "m": 5,
+      "N": 493,
+      "p": 29,
+      "q": 17,
+      "vars": 225,
+      "clauses": 702,
+      "pycosat_ok": true,
+      "pycosat_s": 0.0004897117614746094,
+      "c_success": true,
+      "c_flips": 4602,
+      "c_s": 2.1844329833984375,
+      "replay_factor_ok": true,
+      "replay_restored": true
+    },
+    {
+      "m": 6,
+      "N": 2279,
+      "p": 43,
+      "q": 53,
+      "vars": 324,
+      "clauses": 1019,
+      "pycosat_ok": true,
+      "pycosat_s": 0.0010824203491210938,
+      "c_success": false,
+      "c_flips": 0,
+      "c_s": 5.873424768447876,
+      "replay_factor_ok": null,
+      "replay_restored": null
+    },
+    {
+      "m": 7,
+      "N": 5609,
+      "p": 79,
+      "q": 71,
+      "vars": 441,
+      "clauses": 1395,
+      "pycosat_ok": true,
+      "pycosat_s": 0.0007100105285644531,
+      "c_success": false,
+      "c_flips": 0,
+      "c_s": 8.097203493118286,
+      "replay_factor_ok": null,
+      "replay_restored": null
+    },
+    {
+      "m": 8,
+      "N": 29329,
+      "p": 211,
+      "q": 139,
+      "vars": 576,
+      "clauses": 1830,
+      "pycosat_ok": true,
+      "pycosat_s": 0.0014545917510986328,
+      "c_success": false,
+      "c_flips": 0,
+      "c_s": 10.643648624420166,
+      "replay_factor_ok": null,
+      "replay_restored": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 pycosat solves every CNF and the factor verifies",
+      "pass": true
+    },
+    {
+      "name": "C2 the strengthened C search solves m=4",
+      "pass": true
+    },
+    {
+      "name": "C3 every replay verifies the factor and restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "C4 the C profile is recorded for m=4..8",
+      "pass": true
+    },
+    {
+      "name": "C5 if m=4 fails, the constraint is CDCL-easy and the heuristic is the wall",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

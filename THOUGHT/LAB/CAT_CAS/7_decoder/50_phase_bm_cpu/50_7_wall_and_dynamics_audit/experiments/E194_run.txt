@@ -1,0 +1,20 @@
+====================================================================================================
+E194  END-TO-END NATIVE PHASE ORACLE
+====================================================================================================
+prereg PREREG_E194_NATIVE_PHASE_ORACLE.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+E193_native.csv:hidden_positive               n=42 near_pi=0.976 maj=1.000 base=0.595 native=0.595
+E193_native.csv:public                        n=42 near_pi=0.952 maj=1.000 base=0.667 native=0.333
+E193_native_amp.csv:hidden_positive           n=42 near_pi=1.000 maj=1.000 base=0.595 native=0.595
+E193_native_amp.csv:public                    n=42 near_pi=1.000 maj=1.000 base=0.667 native=0.333
+E193_native_amp.csv:hidden_amp                n=42 near_pi=0.000 maj=1.000 base=0.595 native=0.595
+E193_native_amp2.csv:hidden_positive          n=42 near_pi=1.000 maj=1.000 base=0.595 native=0.595
+E193_native_amp2.csv:public                   n=42 near_pi=0.952 maj=1.000 base=0.667 native=0.333
+E193_native_amp2.csv:hidden_amp               n=42 near_pi=0.000 maj=0.976 base=0.595 native=0.571
+E193_native_rates.csv:hidden_positive         n=42 near_pi=0.976 maj=1.000 base=0.595 native=0.595
+E193_native_rates.csv:public                  n=42 near_pi=0.905 maj=1.000 base=0.667 native=0.333
+E193_native_rates.csv:hidden_amp              n=42 near_pi=0.000 maj=1.000 base=0.595 native=0.595
+representative: native=0.595 base=0.595 oracle=1.000 random=0.502
+
+====================================================================================================
+  PASS  10/10
+wrote E194_native_phase_oracle.json

@@ -1,0 +1,309 @@
+{
+  "rows": [
+    {
+      "kind": "winding",
+      "steps": 10,
+      "w": 1,
+      "sigma": 0.5,
+      "p_exact": 0.04693152301532073,
+      "p_mc": 0.047625
+    },
+    {
+      "kind": "winding",
+      "steps": 10,
+      "w": 1,
+      "sigma": 1.0,
+      "p_exact": 0.32048640592168454,
+      "p_mc": 0.318175
+    },
+    {
+      "kind": "winding",
+      "steps": 10,
+      "w": 1,
+      "sigma": 2.0,
+      "p_exact": 0.6193798777009953,
+      "p_mc": 0.620475
+    },
+    {
+      "kind": "winding",
+      "steps": 200,
+      "w": 4,
+      "sigma": 0.5,
+      "p_exact": 0.6568341635965754,
+      "p_mc": 0.65745
+    },
+    {
+      "kind": "winding",
+      "steps": 200,
+      "w": 4,
+      "sigma": 1.0,
+      "p_exact": 0.8242016720407817,
+      "p_mc": 0.8262
+    },
+    {
+      "kind": "winding",
+      "steps": 200,
+      "w": 4,
+      "sigma": 2.0,
+      "p_exact": 0.91155919384385,
+      "p_mc": 0.91115
+    },
+    {
+      "kind": "winding",
+      "steps": 4000,
+      "w": 80,
+      "sigma": 0.5,
+      "p_exact": 0.9208636494842092,
+      "p_mc": 0.9218
+    },
+    {
+      "kind": "winding",
+      "steps": 4000,
+      "w": 80,
+      "sigma": 1.0,
+      "p_exact": 0.9603830195236844,
+      "p_mc": 0.959275
+    },
+    {
+      "kind": "winding",
+      "steps": 4000,
+      "w": 80,
+      "sigma": 2.0,
+      "p_exact": 0.980185400639754,
+      "p_mc": 0.9802
+    },
+    {
+      "kind": "residue",
+      "N": 8,
+      "need": 0.39269908169872414,
+      "sigma": 0.5,
+      "p_exact": 0.43222015725317464
+    },
+    {
+      "kind": "residue",
+      "N": 64,
+      "need": 0.04908738521234052,
+      "sigma": 0.5,
+      "p_exact": 0.9217935159518764
+    },
+    {
+      "kind": "residue",
+      "N": 512,
+      "need": 0.006135923151542565,
+      "sigma": 0.5,
+      "p_exact": 0.9902087290608217
+    },
+    {
+      "N": 8,
+      "shots_residue": 2,
+      "shots_winding": 1,
+      "ratio": 2.0
+    },
+    {
+      "N": 64,
+      "shots_residue": 104,
+      "shots_winding": 2,
+      "ratio": 52.0
+    },
+    {
+      "N": 512,
+      "shots_residue": 6641,
+      "shots_winding": 13,
+      "ratio": 510.84615384615387
+    },
+    {
+      "N": 4096,
+      "shots_residue": 424972,
+      "shots_winding": 104,
+      "ratio": 4086.269230769231
+    },
+    {
+      "steps": 10,
+      "sigma": 0.5,
+      "wilson": [
+        0.04558096937020841,
+        0.049755914475467046
+      ],
+      "p_exact": 0.04693152301532073
+    },
+    {
+      "steps": 10,
+      "sigma": 1.0,
+      "wilson": [
+        0.31362812185861827,
+        0.32275679973351196
+      ],
+      "p_exact": 0.32048640592168454
+    },
+    {
+      "steps": 10,
+      "sigma": 2.0,
+      "wilson": [
+        0.6157080110699757,
+        0.6252188503142568
+      ],
+      "p_exact": 0.6193798777009953
+    },
+    {
+      "steps": 200,
+      "sigma": 0.5,
+      "wilson": [
+        0.6527843668970064,
+        0.662085393011252
+      ],
+      "p_exact": 0.6568341635965754
+    },
+    {
+      "steps": 200,
+      "sigma": 1.0,
+      "wilson": [
+        0.8224551343420959,
+        0.8298822151788562
+      ],
+      "p_exact": 0.8242016720407817
+    },
+    {
+      "steps": 200,
+      "sigma": 2.0,
+      "wilson": [
+        0.9083220055974063,
+        0.9138990282944986
+      ],
+      "p_exact": 0.91155919384385
+    },
+    {
+      "steps": 4000,
+      "sigma": 0.5,
+      "wilson": [
+        0.9191281454678693,
+        0.9243908429684811
+      ],
+      "p_exact": 0.9208636494842092
+    },
+    {
+      "steps": 4000,
+      "sigma": 1.0,
+      "wilson": [
+        0.9572934927945003,
+        0.9611682981350989
+      ],
+      "p_exact": 0.9603830195236844
+    },
+    {
+      "steps": 4000,
+      "sigma": 2.0,
+      "wilson": [
+        0.9787879109178559,
+        0.981519861123717
+      ],
+      "p_exact": 0.980185400639754
+    },
+    {
+      "effect_size_shots": 4086.269230769231,
+      "N": 4096
+    }
+  ],
+  "checks": [
+    {
+      "name": "the tape is displaced mid-path",
+      "pass": true
+    },
+    {
+      "name": "restoration is bit-identical",
+      "pass": true
+    },
+    {
+      "name": "closure alone restores every cell",
+      "pass": true
+    },
+    {
+      "name": "the answer is independent of the dirt",
+      "pass": true
+    },
+    {
+      "name": "5000 reuses give one answer",
+      "pass": true
+    },
+    {
+      "name": "5000 reuses leave the tape intact",
+      "pass": true
+    },
+    {
+      "name": "winding law holds at steps=10 sigma=0.5",
+      "pass": true
+    },
+    {
+      "name": "winding law holds at steps=10 sigma=1.0",
+      "pass": true
+    },
+    {
+      "name": "winding law holds at steps=10 sigma=2.0",
+      "pass": true
+    },
+    {
+      "name": "winding law holds at steps=200 sigma=0.5",
+      "pass": true
+    },
+    {
+      "name": "winding law holds at steps=200 sigma=1.0",
+      "pass": true
+    },
+    {
+      "name": "winding law holds at steps=200 sigma=2.0",
+      "pass": true
+    },
+    {
+      "name": "winding law holds at steps=4000 sigma=0.5",
+      "pass": true
+    },
+    {
+      "name": "winding law holds at steps=4000 sigma=1.0",
+      "pass": true
+    },
+    {
+      "name": "winding law holds at steps=4000 sigma=2.0",
+      "pass": true
+    },
+    {
+      "name": "residue precision tightens with N at N=8",
+      "pass": true
+    },
+    {
+      "name": "residue precision tightens with N at N=64",
+      "pass": true
+    },
+    {
+      "name": "residue precision tightens with N at N=512",
+      "pass": true
+    },
+    {
+      "name": "residue costs more than winding at N=8",
+      "pass": true
+    },
+    {
+      "name": "residue costs more than winding at N=64",
+      "pass": true
+    },
+    {
+      "name": "residue costs more than winding at N=512",
+      "pass": true
+    },
+    {
+      "name": "residue costs more than winding at N=4096",
+      "pass": true
+    },
+    {
+      "name": "the exact law is inside every Wilson interval",
+      "pass": true
+    },
+    {
+      "name": "the exact law and the data do not disagree",
+      "pass": true
+    },
+    {
+      "name": "the effect size is large",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

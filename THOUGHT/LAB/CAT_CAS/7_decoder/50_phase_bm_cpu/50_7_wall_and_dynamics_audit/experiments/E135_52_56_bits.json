@@ -1,0 +1,108 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E135_52_56_BITS.md",
+  "seed": 13500,
+  "rows": [
+    {
+      "bits": 52,
+      "trial": 0,
+      "N": 3558236153793521,
+      "p": 53652779,
+      "q": 66319699,
+      "ecm": 66319699,
+      "ecm_ok": true,
+      "ecm_time": 0.04494164700736292,
+      "qs": 53652779,
+      "qs_ok": true,
+      "qs_time": 0.5121416029869579,
+      "exact": true
+    },
+    {
+      "bits": 52,
+      "trial": 1,
+      "N": 3014747340117283,
+      "p": 48081367,
+      "q": 62700949,
+      "ecm": 62700949,
+      "ecm_ok": true,
+      "ecm_time": 0.01920317398617044,
+      "qs": 48081367,
+      "qs_ok": true,
+      "qs_time": 7.375176760018803,
+      "exact": true
+    },
+    {
+      "bits": 56,
+      "trial": 0,
+      "N": 32768581516954957,
+      "p": 234382097,
+      "q": 139808381,
+      "ecm": 234382097,
+      "ecm_ok": true,
+      "ecm_time": 0.020542064012261108,
+      "qs": 234382097,
+      "qs_ok": true,
+      "qs_time": 0.47190629900433123,
+      "exact": true
+    },
+    {
+      "bits": 56,
+      "trial": 1,
+      "N": 37960034079318983,
+      "p": 262621867,
+      "q": 144542549,
+      "ecm": 262621867,
+      "ecm_ok": true,
+      "ecm_time": 0.020330438012024388,
+      "qs": 144542549,
+      "qs_ok": true,
+      "qs_time": 8.57646234499407,
+      "exact": true
+    }
+  ],
+  "null": {
+    "prime": 69039105442921123,
+    "ecm": null,
+    "qs": null,
+    "ecm_time": 0.00037592899752780795
+  },
+  "slopes": {
+    "qs": 0.3020327624832436,
+    "ecm": -0.1517371926035606,
+    "class_group": 0.556
+  },
+  "class_group_cap": {
+    "52": 240.0,
+    "56": 960.0,
+    "slope": 0.556,
+    "source": "E134"
+  },
+  "checks": [
+    {
+      "name": "C1 ECM and QS find the exact factors at 52 and 56 bits",
+      "pass": true
+    },
+    {
+      "name": "C2 the prime null gives no proper factor",
+      "pass": true
+    },
+    {
+      "name": "C3 the combined QS slope is below 1 (subexponential, not linear in bits)",
+      "pass": true
+    },
+    {
+      "name": "C4 the class group is capped and its measured slope 0.556 is cited",
+      "pass": true
+    },
+    {
+      "name": "C5 the exact factors hold",
+      "pass": true
+    },
+    {
+      "name": "C6 the 2048-bit extrapolation is not poly: ECM/QS 2^117, class group 2^1024",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "the combined 40-56 bit fit is subexponential (QS slope <1); the ECM is small/noisy; the class group is O(sqrt N) and capped. The 2048-bit extrapolations are ECM/QS 2^117 and class group 2^1024; no poly.",
+  "next_route": "NFS (E48) is the best classical; no poly(log N) route."
+}

@@ -1,0 +1,124 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E176_TAPE_CAPACITY.md",
+  "N_bits": 2048,
+  "tape_cap": 1048576,
+  "repeats": 2,
+  "rows": [
+    {
+      "r": 64,
+      "cells": 4096,
+      "chunks": 32,
+      "fit": true,
+      "read_ok": true,
+      "restored": true,
+      "period": 64,
+      "distinct": true
+    },
+    {
+      "r": 256,
+      "cells": 16384,
+      "chunks": 32,
+      "fit": true,
+      "read_ok": true,
+      "restored": true,
+      "period": 256,
+      "distinct": true
+    },
+    {
+      "r": 1024,
+      "cells": 65536,
+      "chunks": 32,
+      "fit": true,
+      "read_ok": true,
+      "restored": true,
+      "period": 1024,
+      "distinct": true
+    }
+  ],
+  "random_base": {
+    "lambda_bits": 2038,
+    "cells_bits": 2044,
+    "fit": false,
+    "gap_bits": 2024.0
+  },
+  "null": {
+    "cells": 65536,
+    "period": null,
+    "restored": true
+  },
+  "checks": [
+    {
+      "name": "the E156 modulus is 2048 bits",
+      "pass": true
+    },
+    {
+      "name": "r=64: orbit has 64 distinct values",
+      "pass": true
+    },
+    {
+      "name": "r=64: the tape fits the two-cycle orbit",
+      "pass": true
+    },
+    {
+      "name": "r=64: the tape read matches and restores",
+      "pass": true
+    },
+    {
+      "name": "r=64: the direct period readout returns 64",
+      "pass": true
+    },
+    {
+      "name": "r=256: orbit has 256 distinct values",
+      "pass": true
+    },
+    {
+      "name": "r=256: the tape fits the two-cycle orbit",
+      "pass": true
+    },
+    {
+      "name": "r=256: the tape read matches and restores",
+      "pass": true
+    },
+    {
+      "name": "r=256: the direct period readout returns 256",
+      "pass": true
+    },
+    {
+      "name": "r=1024: orbit has 1024 distinct values",
+      "pass": true
+    },
+    {
+      "name": "r=1024: the tape fits the two-cycle orbit",
+      "pass": true
+    },
+    {
+      "name": "r=1024: the tape read matches and restores",
+      "pass": true
+    },
+    {
+      "name": "r=1024: the direct period readout returns 1024",
+      "pass": true
+    },
+    {
+      "name": "the random-base orbit exceeds the tape",
+      "pass": true
+    },
+    {
+      "name": "the capacity gap is at least 2000 bits",
+      "pass": true
+    },
+    {
+      "name": "the random-phase null has no period",
+      "pass": true
+    },
+    {
+      "name": "the null tape restores",
+      "pass": true
+    },
+    {
+      "name": "no jackpot, no general RSA, no poly(log N) claim",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

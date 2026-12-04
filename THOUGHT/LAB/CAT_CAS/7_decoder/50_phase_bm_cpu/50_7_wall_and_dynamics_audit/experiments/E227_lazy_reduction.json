@@ -1,0 +1,73 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E227_LAZY.md",
+  "seed": 22700,
+  "k": 5,
+  "trials": 20,
+  "steps": 3084,
+  "rows": [
+    {
+      "bits": 64,
+      "trials": 20,
+      "correct": 1.0,
+      "windows": 13,
+      "b": 4,
+      "per_mul_clean": 2432,
+      "per_mul_dirty": 4928,
+      "trajectory_clean": 15000576,
+      "trajectory_dirty": 30395904,
+      "ratio_a_clean": 0.0005000192,
+      "ratio_a_dirty": 0.0010131968,
+      "ratio_b_clean": 0.005000192,
+      "ratio_b_dirty": 0.010131968
+    },
+    {
+      "bits": 256,
+      "trials": 20,
+      "correct": 1.0,
+      "windows": 52,
+      "b": 6,
+      "per_mul_clean": 31232,
+      "per_mul_dirty": 71168,
+      "trajectory_clean": 192638976,
+      "trajectory_dirty": 438964224,
+      "ratio_a_clean": 0.0064212992,
+      "ratio_a_dirty": 0.0146321408,
+      "ratio_b_clean": 0.064212992,
+      "ratio_b_dirty": 0.146321408
+    },
+    {
+      "bits": 2048,
+      "trials": 20,
+      "correct": 1.0,
+      "windows": 410,
+      "b": 9,
+      "per_mul_clean": 1734656,
+      "per_mul_dirty": 4253696,
+      "trajectory_clean": 10699358208,
+      "trajectory_dirty": 26236796928,
+      "ratio_a_clean": 0.3566452736,
+      "ratio_a_dirty": 0.8745598976,
+      "ratio_b_clean": 3.566452736,
+      "ratio_b_dirty": 8.745598976
+    }
+  ],
+  "checks": [
+    {
+      "name": "T1 the lazy multiplier matches big integers",
+      "pass": true
+    },
+    {
+      "name": "T2 the clean lazy trajectory fits Design A",
+      "pass": true
+    },
+    {
+      "name": "T3 the dirty-corrected lazy trajectory fits Design A",
+      "pass": true
+    },
+    {
+      "name": "T4 no general RSA break; a multiplier model only",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,227 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E92_GAUSS_SUM.md",
+  "seed": 9200,
+  "rows": [
+    {
+      "n": 10,
+      "N": 899,
+      "p": 29,
+      "q": 31,
+      "a": 113,
+      "r": 420,
+      "phi": 840,
+      "d": 2,
+      "units": 840,
+      "nonunits": 58,
+      "parseval_err": 0.0,
+      "min_mag": 2.8284271247461823,
+      "max_mag": 420.0,
+      "mean_mag": 6.219975049581312,
+      "invariance_dev": 2.5618982671915017e-14,
+      "unit_values": [
+        [
+          0.5,
+          -2.783882181,
+          420
+        ],
+        [
+          0.5,
+          2.783882181,
+          420
+        ]
+      ],
+      "unit_value_count": 2,
+      "conductor": "q",
+      "conductor_value": 31,
+      "diff2": 30.999999990757267,
+      "unit_only_corr": -0.17134187339435084,
+      "unit_only_support": 0,
+      "nonunit_value_count": 3,
+      "nonunit_min_mag": 14.999999999999998,
+      "nonunit_max_mag": 79.19595949289335
+    },
+    {
+      "n": 11,
+      "N": 1739,
+      "p": 37,
+      "q": 47,
+      "a": 1019,
+      "r": 828,
+      "phi": 1656,
+      "d": 2,
+      "units": 1656,
+      "nonunits": 82,
+      "parseval_err": 0.0,
+      "min_mag": 3.464101615137745,
+      "max_mag": 828.0,
+      "mean_mag": 7.549801350969664,
+      "invariance_dev": 7.114303597610951e-14,
+      "unit_values": [
+        [
+          0.5,
+          -3.4278273,
+          828
+        ],
+        [
+          0.5,
+          3.4278273,
+          828
+        ]
+      ],
+      "unit_value_count": 2,
+      "conductor": "q",
+      "conductor_value": 47,
+      "diff2": 46.99999999450117,
+      "unit_only_corr": -0.15554749687278596,
+      "unit_only_support": 0,
+      "nonunit_value_count": 3,
+      "nonunit_min_mag": 22.999999999999996,
+      "nonunit_max_mag": 124.70765814495923
+    },
+    {
+      "n": 12,
+      "N": 3953,
+      "p": 59,
+      "q": 67,
+      "a": 637,
+      "r": 1914,
+      "phi": 3828,
+      "d": 2,
+      "units": 3828,
+      "nonunits": 124,
+      "parseval_err": 0.0,
+      "min_mag": 28.999999999999993,
+      "max_mag": 1914.0,
+      "mean_mag": 31.894942307117766,
+      "invariance_dev": 5.712897894115828e-14,
+      "unit_values": [
+        [
+          -30.936443819,
+          0.0,
+          1914
+        ],
+        [
+          31.936443819,
+          0.0,
+          1914
+        ]
+      ],
+      "unit_value_count": 2,
+      "conductor": "N",
+      "conductor_value": 3953,
+      "diff2": 3952.9999999405736,
+      "unit_only_corr": 0.9846791039290734,
+      "unit_only_support": 1914,
+      "nonunit_value_count": 2,
+      "nonunit_min_mag": 28.999999999999993,
+      "nonunit_max_mag": 33.000000000000014
+    },
+    {
+      "n": 13,
+      "N": 7571,
+      "p": 67,
+      "q": 113,
+      "a": 757,
+      "r": 3696,
+      "phi": 7392,
+      "d": 2,
+      "units": 7392,
+      "nonunits": 178,
+      "parseval_err": 0.0,
+      "min_mag": 32.99999999999986,
+      "max_mag": 3696.0,
+      "mean_mag": 43.94448789127724,
+      "invariance_dev": 2.1316282072803006e-13,
+      "unit_values": [
+        [
+          0.5,
+          -43.505746747,
+          3696
+        ],
+        [
+          0.5,
+          43.505746747,
+          3696
+        ]
+      ],
+      "unit_value_count": 2,
+      "conductor": "N",
+      "conductor_value": 7571,
+      "diff2": 7571.000000056406,
+      "unit_only_corr": -0.9881883409528254,
+      "unit_only_support": 3696,
+      "nonunit_value_count": 2,
+      "nonunit_min_mag": 32.99999999999986,
+      "nonunit_max_mag": 56.00000000000002
+    },
+    {
+      "n": 14,
+      "N": 14017,
+      "p": 107,
+      "q": 131,
+      "a": 3503,
+      "r": 6890,
+      "phi": 13780,
+      "d": 2,
+      "units": 13780,
+      "nonunits": 236,
+      "parseval_err": 1.5429285581221616e-16,
+      "min_mag": 5.196152422706114,
+      "max_mag": 6889.999999999999,
+      "mean_mag": 11.199683296696497,
+      "invariance_dev": 6.687273170532127e-13,
+      "unit_values": [
+        [
+          0.5,
+          -5.172040216,
+          6890
+        ],
+        [
+          0.5,
+          5.172040216,
+          6890
+        ]
+      ],
+      "unit_value_count": 2,
+      "conductor": "p",
+      "conductor_value": 107,
+      "diff2": 106.99999998368531,
+      "unit_only_corr": -0.08543299081466264,
+      "unit_only_support": 53,
+      "nonunit_value_count": 3,
+      "nonunit_min_mag": 52.99999999999991,
+      "nonunit_max_mag": 675.4998149518624
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 Parseval: sum |G|^2 = N r",
+      "pass": true
+    },
+    {
+      "name": "C2 no zero Gauss sums: min |G| > 0.1",
+      "pass": true
+    },
+    {
+      "name": "C3 multiplicative invariance G(ky)=G(k), y in H",
+      "pass": true
+    },
+    {
+      "name": "C4 the unit part has d = phi/r distinct values",
+      "pass": true
+    },
+    {
+      "name": "C5 the period difference is sqrt(c), c in {p,q,N}",
+      "pass": true
+    },
+    {
+      "name": "C6 the unit-only inverse works iff the conductor is N",
+      "pass": true
+    },
+    {
+      "name": "C7 the non-unit sums are factor-carrying and non-unit",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

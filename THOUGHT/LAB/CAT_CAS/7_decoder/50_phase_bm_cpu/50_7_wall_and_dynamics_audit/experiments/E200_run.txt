@@ -1,0 +1,14 @@
+====================================================================================================
+E200  ALGEBRAIC-ORBIT QUADRATURE SIGN AT THE BOUNDARY
+====================================================================================================
+prereg PREREG_E200_QUADRATURE.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+N=  64 r=16 r_hat=16 M=128 j= 8 peak= 8 q=+1 table_same=True cand=13
+N= 128 r=32 r_hat=32 M=256 j=120 peak=40 q=+1 table_same=True cand=29
+N= 256 r=64 r_hat=64 M=512 j=248 peak=40 q=+1 table_same=True cand=57
+N= 512 r=128 r_hat=128 M=1024 j=248 peak=232 q=+1 table_same=True cand=113
+quadrature candidate pair accuracy: 0.500
+QEMU controls: oracle=1.000 random=0.508
+
+====================================================================================================
+  PASS  15/15
+wrote E200_quadrature.json

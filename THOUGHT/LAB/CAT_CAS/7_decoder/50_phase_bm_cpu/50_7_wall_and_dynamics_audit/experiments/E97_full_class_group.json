@@ -1,0 +1,201 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E97_FULL_CLASS_GROUP.md",
+  "seed": 9700,
+  "refs": [
+    {
+      "N": 15,
+      "h_brute": 2,
+      "h": 2,
+      "amb": 2,
+      "first": 3,
+      "match": true
+    },
+    {
+      "N": 21,
+      "h_brute": 4,
+      "h": 4,
+      "amb": 4,
+      "first": 3,
+      "match": true
+    },
+    {
+      "N": 33,
+      "h_brute": 4,
+      "h": 4,
+      "amb": 4,
+      "first": 3,
+      "match": true
+    },
+    {
+      "N": 35,
+      "h_brute": 6,
+      "h": 6,
+      "amb": 2,
+      "first": 5,
+      "match": true
+    },
+    {
+      "N": 39,
+      "h_brute": 4,
+      "h": 4,
+      "amb": 2,
+      "first": 3,
+      "match": true
+    },
+    {
+      "N": 51,
+      "h_brute": 6,
+      "h": 6,
+      "amb": 2,
+      "first": 3,
+      "match": true
+    },
+    {
+      "N": 55,
+      "h_brute": 4,
+      "h": 4,
+      "amb": 2,
+      "first": 5,
+      "match": true
+    },
+    {
+      "N": 65,
+      "h_brute": 8,
+      "h": 8,
+      "amb": 4,
+      "first": 5,
+      "match": true
+    },
+    {
+      "N": 77,
+      "h_brute": 8,
+      "h": 8,
+      "amb": 4,
+      "first": 7,
+      "match": true
+    },
+    {
+      "N": 91,
+      "h_brute": 6,
+      "h": 6,
+      "amb": 2,
+      "first": 7,
+      "match": true
+    }
+  ],
+  "rows": [
+    {
+      "n": 24,
+      "N": 8543669,
+      "p": 3389,
+      "q": 2521,
+      "small": 2521,
+      "h": 4432,
+      "amb": 4,
+      "first": 2521,
+      "time_s": 0.011001825332641602,
+      "h_over_sqrtN": 1.5162734986508493
+    },
+    {
+      "n": 28,
+      "N": 173543827,
+      "p": 11863,
+      "q": 14629,
+      "small": 11863,
+      "h": 4716,
+      "amb": 2,
+      "first": 11863,
+      "time_s": 0.02534961700439453,
+      "h_over_sqrtN": 0.3579886118141753
+    },
+    {
+      "n": 32,
+      "N": 3341715151,
+      "p": 51767,
+      "q": 64553,
+      "small": 51767,
+      "h": 37150,
+      "amb": 2,
+      "first": 51767,
+      "time_s": 0.23096728324890137,
+      "h_over_sqrtN": 0.6426493967931491
+    },
+    {
+      "n": 36,
+      "N": 42259671257,
+      "p": 184057,
+      "q": 229601,
+      "small": 184057,
+      "h": 173408,
+      "amb": 4,
+      "first": 184057,
+      "time_s": 0.626065731048584,
+      "h_over_sqrtN": 0.8435407591907111
+    },
+    {
+      "n": 40,
+      "N": 559560203791,
+      "p": 605191,
+      "q": 924601,
+      "small": 605191,
+      "h": 499674,
+      "amb": 2,
+      "first": 605191,
+      "time_s": 3.215757369995117,
+      "h_over_sqrtN": 0.6679798195764521
+    },
+    {
+      "n": 44,
+      "N": 12951653572901,
+      "p": 3126533,
+      "q": 4142497,
+      "small": 3126533,
+      "h": 5304340,
+      "amb": 4,
+      "first": 3126533,
+      "time_s": 16.989123344421387,
+      "h_over_sqrtN": 1.4739024614475646
+    },
+    {
+      "n": 48,
+      "N": 234404575025329,
+      "p": 15675307,
+      "q": 14953747,
+      "small": 14953747,
+      "h": 6921876,
+      "amb": 4,
+      "first": 14953747,
+      "time_s": 36.64221477508545,
+      "h_over_sqrtN": 0.4521065229762793
+    }
+  ],
+  "slope": 0.500456126061466,
+  "years_2048": 5.696545792019745e+291,
+  "checks": [
+    {
+      "name": "C1 the enumeration matches brute force on N=15..91",
+      "pass": true
+    },
+    {
+      "name": "C2 the 2-torsion count is 2 or 4",
+      "pass": true
+    },
+    {
+      "name": "C3 the first b=0 form is [p,0,q] with p=min(p,q)",
+      "pass": true
+    },
+    {
+      "name": "C4 h/sqrt(N) is O(1) (0.3..2)",
+      "pass": true
+    },
+    {
+      "name": "C5 the class-number exponent is 0.5 +- 0.1 (slope 0.4..0.65)",
+      "pass": true
+    },
+    {
+      "name": "C6 at n=2048 the enumeration is ~2^1024 forms",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

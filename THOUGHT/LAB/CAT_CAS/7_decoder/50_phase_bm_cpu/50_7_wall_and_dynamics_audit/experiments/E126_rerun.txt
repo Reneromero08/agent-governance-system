@@ -1,0 +1,18 @@
+====================================================================================================
+E126  THE BIRTHDAY-COLLISION ORDER READOUT AND THE INJECTIVITY WALL
+====================================================================================================
+prereg PREREG_E126_BIRTHDAY_COLLISION.md
+cases [(47053, 2, 7770, 16), (67591, 2, 2096, 17), (136891, 2, 22692, 18), (272483, 2, 67860, 19)]
+N=47053 a=2 r=7770 w=16 L=353 rich: unique=7770/7770 rec=1.00 null=0.00 | coarse: unique=687/7770 rec=0.00
+N=67591 a=2 r=2096 w=17 L=183 rich: unique=2096/2096 rec=1.00 null=0.00 | coarse: unique=488/2096 rec=0.00
+N=136891 a=2 r=22692 w=18 L=603 rich: unique=22692/22692 rec=1.00 null=0.00 | coarse: unique=1180/22692 rec=0.00
+N=272483 a=2 r=67860 w=19 L=1042 rich: unique=67747/67860 rec=1.00 null=0.00 | coarse: unique=1506/67860 rec=0.00
+
+  PASS  C1 the rich signature recovers r at L=4 sqrt(r) (>=0.80)
+  PASS  C2 the coarse signature fails on the large cases (<=0.20)
+  PASS  C3 the coarse signature has many more collisions than the rich
+  PASS  C4 the shuffled null is at chance (<=0.10)
+  PASS  C5 the sample cost is O(sqrt r) (L=4 sqrt(r))
+  PASS  C6 the rich signature is injective or near-injective (unique >= 0.99 r)
+  PASS  6/6
+wrote E126_birthday_collision.json

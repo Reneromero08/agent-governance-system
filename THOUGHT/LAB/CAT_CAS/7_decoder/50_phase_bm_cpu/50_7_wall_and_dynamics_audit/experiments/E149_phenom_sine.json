@@ -1,0 +1,90 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E149_PHENOM_SINE_QUADRATURE.md",
+  "rows": 336,
+  "no_sender_mean": 0.007582563154761904,
+  "sine_public_mean": 0.14770226222619048,
+  "contrast": 19.479199736563118,
+  "public": {
+    "n": 42,
+    "mean": -0.0012642531190476163,
+    "median": 0.0011078174999999968,
+    "frac": 0.6190476190476191,
+    "auc": 0.5192743764172335,
+    "std": 0.01099935461146992,
+    "se": 0.0016972372639707924,
+    "ci": [
+      -0.004590838156430369,
+      0.002062331918335137
+    ],
+    "p_value": 0.4642678660669665,
+    "effect": -0.1149388453872809
+  },
+  "sine_public": {
+    "n": 42,
+    "mean": 0.0011343693571428588,
+    "median": 0.0009318295000000087,
+    "frac": 0.5476190476190477,
+    "auc": 0.5612244897959183,
+    "std": 0.01335021094332026,
+    "se": 0.002059982271254895,
+    "ci": [
+      -0.0029031958945167353,
+      0.0051719346088024525
+    ],
+    "p_value": 0.5832083958020989,
+    "effect": 0.08497014481336246
+  },
+  "hidden": {
+    "n": 42,
+    "mean": 0.005765475261904763,
+    "median": 0.005824503999999994,
+    "frac": 0.7857142857142857,
+    "auc": 0.7675736961451247,
+    "std": 0.011140289138089269,
+    "se": 0.0017189839335534796,
+    "ci": [
+      0.0023962667521399425,
+      0.009134683771669583
+    ],
+    "p_value": 0.0029985007496251873,
+    "effect": 0.5175337184195948
+  },
+  "toy_order": {
+    "base": 3,
+    "mod": 256,
+    "r": 64,
+    "pow": 1,
+    "min": 129,
+    "ok": true
+  },
+  "checks": [
+    {
+      "name": "C1 the detector is live (sine_public mean > 5x no_sender mean)",
+      "pass": true
+    },
+    {
+      "name": "C2 the even public AUC is at chance (<= 0.65)",
+      "pass": true
+    },
+    {
+      "name": "C3 the sine-public AUC is below the crossing threshold (<= 0.65)",
+      "pass": true
+    },
+    {
+      "name": "C4 the sine-public does not beat the even public by more than 0.05",
+      "pass": true
+    },
+    {
+      "name": "C5 the 16x hidden control is live (> 0.60)",
+      "pass": true
+    },
+    {
+      "name": "C6 the exact toy order check passes; the sine bit is not an order",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "verdict": "PHENOM_SINE_QUADRATURE_NO_CROSSING",
+  "note": "the sine quadrature is the closest value re-encoding yet (+0.042 over the even public), but below the pre-registered 0.65 AUC / +0.05 crossing margin. The hidden 16x control is live (0.768). The exact toy order (3 mod 256, r=64) passes; the sine bit is not an order.",
+  "next_route": "a phase-locked I/Q quadrature readout or a higher-SNR sine drive; the exact order route remains the O(N) QPE (E116)."
+}

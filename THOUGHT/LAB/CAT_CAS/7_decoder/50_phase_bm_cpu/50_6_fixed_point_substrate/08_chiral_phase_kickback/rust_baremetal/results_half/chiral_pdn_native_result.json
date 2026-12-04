@@ -1,0 +1,55 @@
+{
+  "experiment": "phase6_chiral_pdn_native_rust",
+  "master_seed": 5791734773238334995,
+  "sender_cpu": 4,
+  "receiver_cpu": 5,
+  "nslots": 64,
+  "repeats": 8,
+  "slot_cycles": 820000,
+  "pairs_per_mode": 42,
+  "elapsed_s": 135.715678,
+  "cells": [
+    {
+      "mode": "public_half_chiral",
+      "n": 8,
+      "trials": 84,
+      "auc": 0.685374150,
+      "null95": 0.681972789,
+      "null_mean": 0.622172619,
+      "best_feature": 7,
+      "raw_auc": 0.685374150,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 10.244700,
+      "verdict": "PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING"
+    },
+    {
+      "mode": "public_half_shuffle_null",
+      "n": 8,
+      "trials": 84,
+      "auc": 0.618480726,
+      "null95": 0.669501134,
+      "null_mean": 0.618721655,
+      "best_feature": 14,
+      "raw_auc": 0.618480726,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 10.244348,
+      "verdict": "PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING"
+    },
+    {
+      "mode": "hidden_half_control",
+      "n": 8,
+      "trials": 84,
+      "auc": 0.614512472,
+      "null95": 0.685374150,
+      "null_mean": 0.632057823,
+      "best_feature": 1,
+      "raw_auc": 0.385487528,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 10.244616,
+      "verdict": "PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING"
+    }
+  ]
+}

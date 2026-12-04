@@ -1,0 +1,15 @@
+====================================================================================================
+E103  THE DIVISION-CIRCUIT ENCODING AT m=6+
+====================================================================================================
+prereg PREREG_E103_DIVISION.md; C WalkSAT restarts 50, flips 20000, noise 50%
+m=6 N=1739 p=47 q=37 vars=673 clauses=2092 pycosat=True (0.002s) C=False flips=0 (11.9s) replay_factor=None restore=None
+m=7 N=12091 p=107 q=113 vars=897 clauses=2804 pycosat=True (0.003s) C=False flips=0 (16.0s) replay_factor=None restore=None
+m=8 N=51983 p=227 q=229 vars=1153 clauses=3620 pycosat=True (0.004s) C=False flips=0 (20.8s) replay_factor=None restore=None
+
+  PASS  C1 pycosat validates the division CNF and the divisor divides N
+  FAIL  C2 the strengthened C search solves m=6
+  PASS  C3 every replay verifies the divisor and restores bit-exactly
+  PASS  C4 the division profile is recorded for m=6..8
+  PASS  C5 if m=6 fails, the encoding did not move the E101 wall
+  FAIL  4/5
+wrote E103_division.json

@@ -1,0 +1,511 @@
+{
+  "rows": [
+    {
+      "n": 15,
+      "a": 2,
+      "r": 4,
+      "k_good": 2,
+      "k_total": 2,
+      "fold_ok": 2
+    },
+    {
+      "n": 15,
+      "a": 7,
+      "r": 4,
+      "k_good": 2,
+      "k_total": 2,
+      "fold_ok": 2
+    },
+    {
+      "n": 21,
+      "a": 2,
+      "r": 6,
+      "k_good": 2,
+      "k_total": 2,
+      "fold_ok": 2
+    },
+    {
+      "n": 21,
+      "a": 5,
+      "r": 6,
+      "k_good": 2,
+      "k_total": 2,
+      "fold_ok": 2
+    },
+    {
+      "n": 35,
+      "a": 2,
+      "r": 12,
+      "k_good": 4,
+      "k_total": 4,
+      "fold_ok": 4
+    },
+    {
+      "n": 35,
+      "a": 3,
+      "r": 12,
+      "k_good": 4,
+      "k_total": 4,
+      "fold_ok": 4
+    },
+    {
+      "n": 77,
+      "a": 3,
+      "r": 30,
+      "k_good": 8,
+      "k_total": 8,
+      "fold_ok": 8
+    },
+    {
+      "n": 77,
+      "a": 5,
+      "r": 30,
+      "k_good": 8,
+      "k_total": 8,
+      "fold_ok": 8
+    },
+    {
+      "n": 143,
+      "a": 2,
+      "r": 60,
+      "k_good": 16,
+      "k_total": 16,
+      "fold_ok": 16
+    },
+    {
+      "n": 143,
+      "a": 3,
+      "r": 15,
+      "k_good": 8,
+      "k_total": 8,
+      "fold_ok": 8
+    },
+    {
+      "n": 323,
+      "a": 2,
+      "r": 72,
+      "k_good": 24,
+      "k_total": 24,
+      "fold_ok": 24
+    },
+    {
+      "n": 323,
+      "a": 3,
+      "r": 144,
+      "k_good": 48,
+      "k_total": 48,
+      "fold_ok": 48
+    },
+    {
+      "n": 1147,
+      "a": 2,
+      "r": 180,
+      "k_good": 48,
+      "k_total": 48,
+      "fold_ok": 48
+    },
+    {
+      "n": 1147,
+      "a": 3,
+      "r": 90,
+      "k_good": 24,
+      "k_total": 24,
+      "fold_ok": 24
+    },
+    {
+      "n": 15,
+      "a": 2,
+      "r": 4,
+      "f": 3,
+      "other": 5,
+      "pair_matches": true,
+      "a_half_is_minus_one": false
+    },
+    {
+      "n": 15,
+      "a": 7,
+      "r": 4,
+      "f": 3,
+      "other": 5,
+      "pair_matches": true,
+      "a_half_is_minus_one": false
+    },
+    {
+      "n": 21,
+      "a": 2,
+      "r": 6,
+      "f": 7,
+      "other": 3,
+      "pair_matches": true,
+      "a_half_is_minus_one": false
+    },
+    {
+      "n": 21,
+      "a": 5,
+      "r": 6,
+      "f": null,
+      "other": null,
+      "pair_matches": false,
+      "a_half_is_minus_one": true
+    },
+    {
+      "n": 35,
+      "a": 2,
+      "r": 12,
+      "f": 7,
+      "other": 5,
+      "pair_matches": true,
+      "a_half_is_minus_one": false
+    },
+    {
+      "n": 35,
+      "a": 3,
+      "r": 12,
+      "f": 7,
+      "other": 5,
+      "pair_matches": true,
+      "a_half_is_minus_one": false
+    },
+    {
+      "n": 77,
+      "a": 3,
+      "r": 30,
+      "f": 11,
+      "other": 7,
+      "pair_matches": true,
+      "a_half_is_minus_one": false
+    },
+    {
+      "n": 77,
+      "a": 5,
+      "r": 30,
+      "f": 11,
+      "other": 7,
+      "pair_matches": true,
+      "a_half_is_minus_one": false
+    },
+    {
+      "n": 143,
+      "a": 2,
+      "r": 60,
+      "f": 11,
+      "other": 13,
+      "pair_matches": true,
+      "a_half_is_minus_one": false
+    },
+    {
+      "n": 143,
+      "a": 3,
+      "r": 15,
+      "f": null,
+      "other": null,
+      "pair_matches": false,
+      "a_half_is_minus_one": false
+    },
+    {
+      "n": 323,
+      "a": 2,
+      "r": 72,
+      "f": 19,
+      "other": 17,
+      "pair_matches": true,
+      "a_half_is_minus_one": false
+    },
+    {
+      "n": 323,
+      "a": 3,
+      "r": 144,
+      "f": 19,
+      "other": 17,
+      "pair_matches": true,
+      "a_half_is_minus_one": false
+    },
+    {
+      "n": 1147,
+      "a": 2,
+      "r": 180,
+      "f": 31,
+      "other": 37,
+      "pair_matches": true,
+      "a_half_is_minus_one": false
+    },
+    {
+      "n": 1147,
+      "a": 3,
+      "r": 90,
+      "f": null,
+      "other": null,
+      "pair_matches": false,
+      "a_half_is_minus_one": true
+    },
+    {
+      "n": 15,
+      "a1": 2,
+      "a2": 7,
+      "pair1": [
+        3,
+        5
+      ],
+      "pair2": [
+        3,
+        5
+      ],
+      "agree": true,
+      "matches_pq": true
+    },
+    {
+      "n": 35,
+      "a1": 2,
+      "a2": 3,
+      "pair1": [
+        5,
+        7
+      ],
+      "pair2": [
+        5,
+        7
+      ],
+      "agree": true,
+      "matches_pq": true
+    },
+    {
+      "n": 77,
+      "a1": 3,
+      "a2": 5,
+      "pair1": [
+        7,
+        11
+      ],
+      "pair2": [
+        7,
+        11
+      ],
+      "agree": true,
+      "matches_pq": true
+    },
+    {
+      "n": 323,
+      "a1": 2,
+      "a2": 3,
+      "pair1": [
+        17,
+        19
+      ],
+      "pair2": [
+        17,
+        19
+      ],
+      "agree": true,
+      "matches_pq": true
+    },
+    {
+      "control": {
+        "r": 60,
+        "factor": 11,
+        "divisor": 120,
+        "divisor_factor": null,
+        "random_recovery": 0.0056
+      }
+    },
+    {
+      "permutation_null": 0.0,
+      "p_value": 0.0,
+      "effect_size": 1.0
+    }
+  ],
+  "checks": [
+    {
+      "name": "every working j is fold-paired n=15 a=2",
+      "pass": true
+    },
+    {
+      "name": "every working j is fold-paired n=15 a=7",
+      "pass": true
+    },
+    {
+      "name": "every working j is fold-paired n=21 a=2",
+      "pass": true
+    },
+    {
+      "name": "every working j is fold-paired n=21 a=5",
+      "pass": true
+    },
+    {
+      "name": "every working j is fold-paired n=35 a=2",
+      "pass": true
+    },
+    {
+      "name": "every working j is fold-paired n=35 a=3",
+      "pass": true
+    },
+    {
+      "name": "every working j is fold-paired n=77 a=3",
+      "pass": true
+    },
+    {
+      "name": "every working j is fold-paired n=77 a=5",
+      "pass": true
+    },
+    {
+      "name": "every working j is fold-paired n=143 a=2",
+      "pass": true
+    },
+    {
+      "name": "every working j is fold-paired n=143 a=3",
+      "pass": true
+    },
+    {
+      "name": "every working j is fold-paired n=323 a=2",
+      "pass": true
+    },
+    {
+      "name": "every working j is fold-paired n=323 a=3",
+      "pass": true
+    },
+    {
+      "name": "every working j is fold-paired n=1147 a=2",
+      "pass": true
+    },
+    {
+      "name": "every working j is fold-paired n=1147 a=3",
+      "pass": true
+    },
+    {
+      "name": "f(r) matches a factor n=15 a=2",
+      "pass": true
+    },
+    {
+      "name": "the pair is {p,q} n=15 a=2",
+      "pass": true
+    },
+    {
+      "name": "f(r) matches a factor n=15 a=7",
+      "pass": true
+    },
+    {
+      "name": "the pair is {p,q} n=15 a=7",
+      "pass": true
+    },
+    {
+      "name": "f(r) matches a factor n=21 a=2",
+      "pass": true
+    },
+    {
+      "name": "the pair is {p,q} n=21 a=2",
+      "pass": true
+    },
+    {
+      "name": "f(r) matches a factor n=35 a=2",
+      "pass": true
+    },
+    {
+      "name": "the pair is {p,q} n=35 a=2",
+      "pass": true
+    },
+    {
+      "name": "f(r) matches a factor n=35 a=3",
+      "pass": true
+    },
+    {
+      "name": "the pair is {p,q} n=35 a=3",
+      "pass": true
+    },
+    {
+      "name": "f(r) matches a factor n=77 a=3",
+      "pass": true
+    },
+    {
+      "name": "the pair is {p,q} n=77 a=3",
+      "pass": true
+    },
+    {
+      "name": "f(r) matches a factor n=77 a=5",
+      "pass": true
+    },
+    {
+      "name": "the pair is {p,q} n=77 a=5",
+      "pass": true
+    },
+    {
+      "name": "f(r) matches a factor n=143 a=2",
+      "pass": true
+    },
+    {
+      "name": "the pair is {p,q} n=143 a=2",
+      "pass": true
+    },
+    {
+      "name": "f(r) matches a factor n=323 a=2",
+      "pass": true
+    },
+    {
+      "name": "the pair is {p,q} n=323 a=2",
+      "pass": true
+    },
+    {
+      "name": "f(r) matches a factor n=323 a=3",
+      "pass": true
+    },
+    {
+      "name": "the pair is {p,q} n=323 a=3",
+      "pass": true
+    },
+    {
+      "name": "f(r) matches a factor n=1147 a=2",
+      "pass": true
+    },
+    {
+      "name": "the pair is {p,q} n=1147 a=2",
+      "pass": true
+    },
+    {
+      "name": "independent routes agree on the pair at n=15",
+      "pass": true
+    },
+    {
+      "name": "the agreed pair is {p,q} at n=15",
+      "pass": true
+    },
+    {
+      "name": "independent routes agree on the pair at n=35",
+      "pass": true
+    },
+    {
+      "name": "the agreed pair is {p,q} at n=35",
+      "pass": true
+    },
+    {
+      "name": "independent routes agree on the pair at n=77",
+      "pass": true
+    },
+    {
+      "name": "the agreed pair is {p,q} at n=77",
+      "pass": true
+    },
+    {
+      "name": "independent routes agree on the pair at n=323",
+      "pass": true
+    },
+    {
+      "name": "the agreed pair is {p,q} at n=323",
+      "pass": true
+    },
+    {
+      "name": "the true period yields a factor",
+      "pass": true
+    },
+    {
+      "name": "a divisor of the period yields none",
+      "pass": true
+    },
+    {
+      "name": "every object's factor matches",
+      "pass": true
+    },
+    {
+      "name": "matched routes beat the permutation null",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

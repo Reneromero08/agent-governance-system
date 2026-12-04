@@ -1,0 +1,93 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E180_FIXED_POINT_MAP.md",
+  "trials": 100,
+  "results": {
+    "256": {
+      "M": 384,
+      "accept": 1.0,
+      "found": 0.99,
+      "med_steps": 61.0,
+      "frac": 0.23828125
+    },
+    "512": {
+      "M": 432,
+      "accept": 1.0,
+      "found": 1.0,
+      "med_steps": 116.5,
+      "frac": 0.2275390625
+    },
+    "1024": {
+      "M": 480,
+      "accept": 1.0,
+      "found": 1.0,
+      "med_steps": 273.5,
+      "frac": 0.26708984375
+    }
+  },
+  "tape": {
+    "true": {
+      "fixed": 43,
+      "steps": 42,
+      "read_ok": true,
+      "restored": true,
+      "cells": 433
+    },
+    "null": {
+      "fixed": 85,
+      "steps": 84,
+      "read_ok": true,
+      "restored": true,
+      "cells": 433
+    },
+    "scan": 43,
+    "null_scan": 85,
+    "target": 43
+  },
+  "checks": [
+    {
+      "name": "the public verifier accepts the true slope at N=256",
+      "pass": true
+    },
+    {
+      "name": "the public verifier accepts the true slope at N=512",
+      "pass": true
+    },
+    {
+      "name": "the public verifier accepts the true slope at N=1024",
+      "pass": true
+    },
+    {
+      "name": "the forward scan finds the true slope for every N",
+      "pass": true
+    },
+    {
+      "name": "the forward steps are O(N) (median fraction in (0.1, 0.9))",
+      "pass": true
+    },
+    {
+      "name": "the forward steps grow with N",
+      "pass": true
+    },
+    {
+      "name": "the tape map reaches the same fixed point as the scan at N=512",
+      "pass": true
+    },
+    {
+      "name": "the tape restores",
+      "pass": true
+    },
+    {
+      "name": "the map state is O(1): one x cell plus the public samples",
+      "pass": true
+    },
+    {
+      "name": "the random-coset null target hit is at chance (<= 0.2)",
+      "pass": true
+    },
+    {
+      "name": "no jackpot, no general RSA, no poly(log N) claim",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

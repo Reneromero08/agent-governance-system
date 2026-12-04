@@ -1,0 +1,22 @@
+public_chiral_native     n=8 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.595/0.677 best_f=6 pins=true/true elapsed=10.2s
+public_shuffle_null      n=8 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.605/0.700 best_f=1 pins=true/true elapsed=10.2s
+hidden_chiral_control    n=8 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.634/0.677 best_f=6 pins=true/true elapsed=10.2s
+public_chiral_native     n=10 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.617/0.668 best_f=3 pins=true/true elapsed=10.2s
+public_shuffle_null      n=10 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.652/0.687 best_f=6 pins=true/true elapsed=10.2s
+hidden_chiral_control    n=10 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.598/0.696 best_f=5 pins=true/true elapsed=10.2s
+candidate_search_public          n=8 verdict=ONE_BIT_SEARCH_NO_CROSSING auc=0.532/0.588 delta=0.0130 fold=1.000 pins=true/true elapsed=20.6s
+candidate_search_hidden_control  n=8 verdict=ONE_BIT_SEARCH_GATE_NOT_LIVE auc=0.541/0.563 delta=0.0219 fold=1.000 pins=true/true elapsed=20.6s
+candidate_search_public          n=10 verdict=ONE_BIT_SEARCH_NO_CROSSING auc=0.457/0.593 delta=-0.0157 fold=1.000 pins=true/true elapsed=20.9s
+candidate_search_hidden_control  n=10 verdict=ONE_BIT_SEARCH_GATE_NOT_LIVE auc=0.462/0.572 delta=-0.0150 fold=1.000 pins=true/true elapsed=20.9s
+fractional_microstep_direction_public        n=8 verdict=MICROSTEP_DIRECTION_NOT_RESOLVED auc=0.553/0.589 delta=-0.0247 fold=1.000 pins=true/true elapsed=21.3s
+fractional_microstep_direction_public        n=10 verdict=MICROSTEP_DIRECTION_NOT_RESOLVED auc=0.528/0.572 delta=-0.0114 fold=1.000 pins=true/true elapsed=21.8s
+fractional_microstep_search_public           n=8 verdict=MICROSTEP_SEARCH_NO_CROSSING auc=0.471/0.582 delta=-0.0090 fold=1.000 pins=true/true elapsed=21.3s
+fractional_microstep_search_hidden_control   n=8 verdict=MICROSTEP_SEARCH_GATE_NOT_LIVE auc=0.412/0.571 delta=-0.0389 fold=1.000 pins=true/true elapsed=21.3s
+fractional_microstep_search_public           n=10 verdict=MICROSTEP_SEARCH_NO_CROSSING auc=0.529/0.570 delta=0.0113 fold=1.000 pins=true/true elapsed=21.8s
+fractional_microstep_search_hidden_control   n=10 verdict=MICROSTEP_SEARCH_GATE_NOT_LIVE auc=0.461/0.579 delta=-0.0098 fold=1.000 pins=true/true elapsed=21.8s
+wrote results_even_rt/chiral_pdn_native_result.json
+wrote results_even_rt/chiral_pdn_native_features.csv
+wrote results_even_rt/chiral_pdn_candidate_search_result.json
+wrote results_even_rt/chiral_pdn_candidate_search.csv
+wrote results_even_rt/chiral_pdn_microstep_result.json
+wrote results_even_rt/chiral_pdn_microstep.csv

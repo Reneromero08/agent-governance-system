@@ -1,0 +1,42 @@
+====================================================================================================
+E160  THE CARRIER-STATE ARITHMETIC PHASE SOURCE
+====================================================================================================
+prereg PREREG_E160_CARRIER_STATE_PHASE_SOURCE.md; seed 15600
+N bits 2048; lambda bits 2038
+E156 full orbit: M=2048; frac=1/32; rhat=1024; p_top=0.000977
+
+T=20
+  small arith  p=0.00716024 frac=39/256 rhat=1024
+  small null   p=1.546e-05 (median of 5)
+  random arith p=1.51271e-05 frac=1048415/1048576 rhat=None
+  random null  p=1.39459e-05 (median of 5)
+
+T=22
+  small arith  p=0.00716024 frac=39/256 rhat=1024
+  small null   p=3.77201e-06 (median of 5)
+  random arith p=3.91624e-06 frac=2476983/4194304 rhat=None
+  random null  p=3.87221e-06 (median of 5)
+
+====================================================================================================
+  PASS  N is 2048 bits and p, q are prime
+  PASS  the small-order base has exact order 1024
+  PASS  the E156 full-orbit control recovers 1024
+  PASS  T=20: small arithmetic p_top > 100x small null
+  PASS  T=20: small arithmetic p_top > 100x random arithmetic
+  PASS  T=20: random arithmetic p_top within 2x of its null
+  PASS  T=20: random arithmetic p_top within 2x of small null
+  PASS  T=20: random arithmetic does not recover an order
+  PASS  T=20: small arithmetic peak is concentrated (>5e-3)
+  PASS  T=20: random arithmetic peak is not concentrated (<1e-4)
+  PASS  T=22: small arithmetic p_top > 100x small null
+  PASS  T=22: small arithmetic p_top > 100x random arithmetic
+  PASS  T=22: random arithmetic p_top within 2x of its null
+  PASS  T=22: random arithmetic p_top within 2x of small null
+  PASS  T=22: random arithmetic does not recover an order
+  PASS  T=22: small arithmetic peak is concentrated (>5e-3)
+  PASS  T=22: random arithmetic peak is not concentrated (<1e-4)
+  PASS  no general RSA or poly(log N) claim
+  PASS  18/18
+  the carrier-state arithmetic phase is visible for the small-order orbit;
+  the random-base arithmetic state matches the random-phase null.
+wrote E160_carrier_state_phase_source.json

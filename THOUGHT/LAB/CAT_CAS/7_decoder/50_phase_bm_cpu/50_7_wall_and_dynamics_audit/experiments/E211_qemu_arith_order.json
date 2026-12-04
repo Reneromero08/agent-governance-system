@@ -1,0 +1,158 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E211_QEMU_ARITH_ORDER.md",
+  "M": 512,
+  "rows": [
+    {
+      "N": 15,
+      "a": 2,
+      "r": 4,
+      "j": 128,
+      "peak": 381280682888947.7,
+      "factors": [
+        3,
+        5
+      ],
+      "orbit_ok": true,
+      "order_ok": true,
+      "factor_ok": true,
+      "r_null": 0,
+      "status": 1,
+      "error": 0
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "r": 6,
+      "j": 85,
+      "peak": 140.04658150630317,
+      "factors": [
+        7,
+        3
+      ],
+      "orbit_ok": true,
+      "order_ok": true,
+      "factor_ok": true,
+      "r_null": 18,
+      "status": 1,
+      "error": 0
+    },
+    {
+      "N": 35,
+      "a": 2,
+      "r": 12,
+      "j": 213,
+      "peak": 72.16111493006713,
+      "factors": [
+        7,
+        5
+      ],
+      "orbit_ok": true,
+      "order_ok": true,
+      "factor_ok": true,
+      "r_null": 0,
+      "status": 1,
+      "error": 0
+    },
+    {
+      "N": 77,
+      "a": 2,
+      "r": 30,
+      "j": 17,
+      "peak": 34.12939198831996,
+      "factors": [
+        7,
+        11
+      ],
+      "orbit_ok": true,
+      "order_ok": true,
+      "factor_ok": true,
+      "r_null": 0,
+      "status": 1,
+      "error": 0
+    }
+  ],
+  "no_pow_construction": true,
+  "checks": [
+    {
+      "name": "N=15: the device status is done and error-free",
+      "pass": true
+    },
+    {
+      "name": "N=15: the device orbit matches pow(a,x,N)",
+      "pass": true
+    },
+    {
+      "name": "N=15: the FFT/CF recovers a valid order",
+      "pass": true
+    },
+    {
+      "name": "N=15: r gives the factors",
+      "pass": true
+    },
+    {
+      "name": "N=21: the device status is done and error-free",
+      "pass": true
+    },
+    {
+      "name": "N=21: the device orbit matches pow(a,x,N)",
+      "pass": true
+    },
+    {
+      "name": "N=21: the FFT/CF recovers a valid order",
+      "pass": true
+    },
+    {
+      "name": "N=21: r gives the factors",
+      "pass": true
+    },
+    {
+      "name": "N=35: the device status is done and error-free",
+      "pass": true
+    },
+    {
+      "name": "N=35: the device orbit matches pow(a,x,N)",
+      "pass": true
+    },
+    {
+      "name": "N=35: the FFT/CF recovers a valid order",
+      "pass": true
+    },
+    {
+      "name": "N=35: r gives the factors",
+      "pass": true
+    },
+    {
+      "name": "N=77: the device status is done and error-free",
+      "pass": true
+    },
+    {
+      "name": "N=77: the device orbit matches pow(a,x,N)",
+      "pass": true
+    },
+    {
+      "name": "N=77: the FFT/CF recovers a valid order",
+      "pass": true
+    },
+    {
+      "name": "N=77: r gives the factors",
+      "pass": true
+    },
+    {
+      "name": "the construction path contains no pow or **",
+      "pass": true
+    },
+    {
+      "name": "the shuffled null does not recover the same order",
+      "pass": true
+    },
+    {
+      "name": "RESTORE clears the phases and the digest",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; no poly(log N) route",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

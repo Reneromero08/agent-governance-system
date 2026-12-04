@@ -1,0 +1,47 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E234_QROM.md",
+  "k": 4,
+  "rows": [
+    {
+      "n": 16,
+      "steps": 36,
+      "ok": true,
+      "ccx": 37656,
+      "cnot": 80064,
+      "ccx_per_step": 1046
+    },
+    {
+      "n": 32,
+      "steps": 60,
+      "ok": true,
+      "ccx": 154140,
+      "cnot": 412260,
+      "ccx_per_step": 2569
+    }
+  ],
+  "price": {
+    "ccx": 13194190848,
+    "cnot": 103481868288,
+    "ratio_a_ccx": 0.4398063616,
+    "w001": 14229009530.88,
+    "w01": 23542377676.800003,
+    "w1": 116676059136,
+    "serial_cnot_days": 34.73349745777778,
+    "parallel_cnot_days": 0.016959715555555557
+  },
+  "checks": [
+    {
+      "name": "T1 the QROM trajectory matches big integers",
+      "pass": true
+    },
+    {
+      "name": "T2 the k=4 CCX trajectory fits Design A",
+      "pass": true
+    },
+    {
+      "name": "T3 no general RSA break; a circuit and price only",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

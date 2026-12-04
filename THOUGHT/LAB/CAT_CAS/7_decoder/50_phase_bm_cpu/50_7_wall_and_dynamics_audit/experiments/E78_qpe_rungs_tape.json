@@ -1,0 +1,177 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E78_QPE_RUNGS_TAPE.md",
+  "rows": [
+    {
+      "N": 8192,
+      "a": 3,
+      "T": 13,
+      "cells": 8192,
+      "j": 1180,
+      "r": 2048,
+      "map": 2048,
+      "factor": [
+        2,
+        4096
+      ],
+      "restored": true,
+      "work": 106496,
+      "gamma": 0.019230769230769232
+    },
+    {
+      "N": 16384,
+      "a": 3,
+      "T": 14,
+      "cells": 16384,
+      "j": 508,
+      "r": 4096,
+      "map": 4096,
+      "factor": [
+        2,
+        8192
+      ],
+      "restored": true,
+      "work": 229376,
+      "gamma": 0.017857142857142856
+    },
+    {
+      "N": 32768,
+      "a": 3,
+      "T": 15,
+      "cells": 32768,
+      "j": 11068,
+      "r": 8192,
+      "map": 8192,
+      "factor": [
+        2,
+        16384
+      ],
+      "restored": true,
+      "work": 491520,
+      "gamma": 0.016666666666666666
+    },
+    {
+      "N": 65536,
+      "a": 3,
+      "T": 16,
+      "cells": 65536,
+      "j": 1276,
+      "r": 16384,
+      "map": 16384,
+      "factor": [
+        2,
+        32768
+      ],
+      "restored": true,
+      "work": 1048576,
+      "gamma": 0.015625
+    },
+    {
+      "N": 65535,
+      "a": 2,
+      "T": 16,
+      "cells": 65536,
+      "j": 4096,
+      "r": 16,
+      "map": 16,
+      "factor": [
+        255,
+        257
+      ],
+      "restored": true,
+      "work": 1048576,
+      "gamma": 1.52587890625e-05
+    }
+  ],
+  "acz_work": 37952,
+  "checks": [
+    {
+      "name": "N=8192: the tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "N=8192: the QPE rungs recover the order",
+      "pass": true
+    },
+    {
+      "name": "N=8192: the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "N=8192: Gamma < 1 (the QPE is O(N log N))",
+      "pass": true
+    },
+    {
+      "name": "N=16384: the tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "N=16384: the QPE rungs recover the order",
+      "pass": true
+    },
+    {
+      "name": "N=16384: the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "N=16384: Gamma < 1 (the QPE is O(N log N))",
+      "pass": true
+    },
+    {
+      "name": "N=32768: the tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "N=32768: the QPE rungs recover the order",
+      "pass": true
+    },
+    {
+      "name": "N=32768: the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "N=32768: Gamma < 1 (the QPE is O(N log N))",
+      "pass": true
+    },
+    {
+      "name": "N=65536: the tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "N=65536: the QPE rungs recover the order",
+      "pass": true
+    },
+    {
+      "name": "N=65536: the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "N=65536: Gamma < 1 (the QPE is O(N log N))",
+      "pass": true
+    },
+    {
+      "name": "N=65535: the tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "N=65535: the QPE rungs recover the order",
+      "pass": true
+    },
+    {
+      "name": "N=65535: the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "N=65535: Gamma < 1 (the QPE is O(N log N))",
+      "pass": true
+    },
+    {
+      "name": "N=65535: the factors are {255,257}",
+      "pass": true
+    },
+    {
+      "name": "the ACZ work (37952) is below the QPE work at N=8192",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

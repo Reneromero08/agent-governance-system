@@ -1,0 +1,82 @@
+{
+  "rows": [
+    {
+      "bits": 40,
+      "decrypt_ok": true,
+      "bit_errors": 1,
+      "d_ok": true,
+      "factor": true,
+      "null_bit_errors": 20,
+      "null_factor": false
+    },
+    {
+      "bits": 48,
+      "decrypt_ok": true,
+      "bit_errors": 0,
+      "d_ok": true,
+      "factor": true,
+      "null_bit_errors": 29,
+      "null_factor": false
+    },
+    {
+      "bits": 56,
+      "decrypt_ok": true,
+      "bit_errors": 1,
+      "d_ok": true,
+      "factor": true,
+      "null_bit_errors": 27,
+      "null_factor": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "40-bit: the decryption is correct",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the cache attack leaks all but <=2 bits",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the one-bit-corrected d factors N",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the constant-time null does not factor",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the decryption is correct",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the cache attack leaks all but <=2 bits",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the one-bit-corrected d factors N",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the constant-time null does not factor",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the decryption is correct",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the cache attack leaks all but <=2 bits",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the one-bit-corrected d factors N",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the constant-time null does not factor",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

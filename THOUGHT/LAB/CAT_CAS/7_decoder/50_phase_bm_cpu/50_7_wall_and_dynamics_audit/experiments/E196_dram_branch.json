@@ -1,0 +1,100 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E196_DRAM_BRANCH.md",
+  "captures": {
+    "dram": {
+      "n": 512,
+      "mean": 17800.169921875,
+      "std": 1464.4062738183115,
+      "peak_bin": 153,
+      "peak_ratio": 2.14640699905555,
+      "bin": 8,
+      "bin_amp": 42790.95037815048,
+      "bin_ratio": 1.4371944367545095,
+      "phase": -1.7379886557425417
+    },
+    "dram_null": {
+      "n": 512,
+      "mean": 15517.69921875,
+      "std": 12199.042870824667,
+      "peak_bin": 136,
+      "peak_ratio": 1.2687485433976589,
+      "bin": 8,
+      "bin_amp": 301498.4278896792,
+      "bin_ratio": 1.0998014414296873,
+      "phase": 0.7129606547862605
+    },
+    "branch": {
+      "n": 512,
+      "mean": 1037.640625,
+      "std": 89.49631053629739,
+      "peak_bin": 1,
+      "peak_ratio": 38.94798447856316,
+      "bin": 8,
+      "bin_amp": 2986.938327839085,
+      "bin_ratio": 4.682002490569987,
+      "phase": -2.411891751219516
+    },
+    "branch_null": {
+      "n": 512,
+      "mean": 1153.24609375,
+      "std": 19.946559079605958,
+      "peak_bin": 27,
+      "peak_ratio": 2.4193809944322577,
+      "bin": 8,
+      "bin_amp": 281.4995018064206,
+      "bin_ratio": 0.7321661848230339,
+      "phase": -0.16832729238592134
+    }
+  },
+  "controls": {
+    "oracle": 1.0,
+    "random": 0.53125
+  },
+  "checks": [
+    {
+      "name": "the native timing is live (DRAM mean >> branch mean)",
+      "pass": true
+    },
+    {
+      "name": "the branch orbit bin is above the shuffled null (>=2x)",
+      "pass": true
+    },
+    {
+      "name": "the branch null bin is at the noise floor (<=1.5x median)",
+      "pass": true
+    },
+    {
+      "name": "the DRAM orbit bin is above the null (marginal)",
+      "pass": true
+    },
+    {
+      "name": "the DRAM signal is marginal (<2x the null)",
+      "pass": true
+    },
+    {
+      "name": "the native branch phase sign is the same as the null (the orientation is not in the sign)",
+      "pass": true
+    },
+    {
+      "name": "the host-written orbit oracle is 1.00",
+      "pass": true
+    },
+    {
+      "name": "the random sign is at chance (|acc-0.5| <= 0.1)",
+      "pass": true
+    },
+    {
+      "name": "the device is faithful over every secret tape",
+      "pass": true
+    },
+    {
+      "name": "every secret tape restores",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; no poly(log N) route",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

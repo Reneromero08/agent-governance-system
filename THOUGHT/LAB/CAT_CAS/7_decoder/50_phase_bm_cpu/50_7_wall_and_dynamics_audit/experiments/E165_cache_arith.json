@@ -1,0 +1,45 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E165_CACHE_ARITH_PATTERN.md",
+  "median": {
+    "none": 266.45755699999995,
+    "compute": 266.458809,
+    "same_address": 411.410623,
+    "different_address": 298.683999,
+    "random_address": 322.03259049999997,
+    "arith_address": 266.840314,
+    "arith_null": 295.68832199999997
+  },
+  "arith_minus_null": -28.848007999999993,
+  "permutation_p": 4.999750012499375e-05,
+  "pairs": 72,
+  "positive": 0,
+  "sign_fraction": 0.0,
+  "checks": [
+    {
+      "name": "the 5.10D same-address control is above random",
+      "pass": true
+    },
+    {
+      "name": "the arithmetic-vs-null difference is reproducible (p < 0.01)",
+      "pass": true
+    },
+    {
+      "name": "the arithmetic median is above the null median (positive requirement)",
+      "pass": false
+    },
+    {
+      "name": "the arithmetic is not within 2 cycles/touch of none/compute",
+      "pass": false
+    },
+    {
+      "name": "the arithmetic sign agreement is > 0.8 positive",
+      "pass": false
+    },
+    {
+      "name": "no jackpot, no general RSA, no poly(log N) claim",
+      "pass": true
+    }
+  ],
+  "pass": false,
+  "verdict": "ARITH_ADDRESS_BELOW_NULL__LAYOUT_ARTIFACT"
+}

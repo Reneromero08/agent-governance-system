@@ -1,0 +1,62 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E207_UOP.md",
+  "captures": {
+    "uop": {
+      "n": 512,
+      "mean": 586.5859375,
+      "std": 10.213370023948695,
+      "bin": 32,
+      "bin_amp": 439.54265941812605,
+      "bin_ratio": 2.6016512416088737,
+      "phase": -1.4974390666341602
+    },
+    "uop_null": {
+      "n": 512,
+      "mean": 584.619140625,
+      "std": 5.048733679000568,
+      "bin": 32,
+      "bin_amp": 256.78703134720126,
+      "bin_ratio": 2.980375467487988,
+      "phase": -0.4729596963248033
+    }
+  },
+  "controls": {
+    "oracle": 1.0,
+    "random": 0.5078125
+  },
+  "checks": [
+    {
+      "name": "the uop/loop timing is live (mean > 100 cycles)",
+      "pass": true
+    },
+    {
+      "name": "the uop/loop orbit bin is not above the shuffled null",
+      "pass": true
+    },
+    {
+      "name": "the uop/loop timing is tight (std/mean <= 0.1)",
+      "pass": true
+    },
+    {
+      "name": "the host-written orbit oracle is 1.00",
+      "pass": true
+    },
+    {
+      "name": "the random sign is at chance (|acc-0.5| <= 0.1)",
+      "pass": true
+    },
+    {
+      "name": "the device is faithful over every secret tape",
+      "pass": true
+    },
+    {
+      "name": "every secret tape restores",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; no poly(log N) route",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

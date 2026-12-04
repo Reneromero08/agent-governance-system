@@ -1,0 +1,12 @@
+====================================================================================================
+E195  OPERAND-DEPENDENT PDN MAGNITUDE FFT
+====================================================================================================
+prereg PREREG_E195_OPERAND_PDN.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+preflight ratio=17.7
+orbit  n=512 peak=210 ratio=7.89 bin8=0.536 iq_phase=+1.178 iq_ratio=1.436
+null   n=512 peak=70 ratio=9.41 bin8=0.196 iq_phase=+2.296 iq_ratio=1.389
+QEMU controls: oracle=1.000 random=0.562
+
+====================================================================================================
+  PASS  8/8
+wrote E195_operand_pdn.json

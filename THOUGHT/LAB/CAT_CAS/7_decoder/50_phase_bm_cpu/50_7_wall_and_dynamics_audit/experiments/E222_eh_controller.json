@@ -1,0 +1,77 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E222_EH.md",
+  "seed": 22210,
+  "D_max": 1048576,
+  "y": 64,
+  "smooth_count": 45781,
+  "shots": 200,
+  "rows": [
+    {
+      "bits": 32,
+      "t": 48,
+      "r": 342325284,
+      "N": 2738707781,
+      "factors": [
+        59417,
+        46093
+      ],
+      "baseline": 0.01,
+      "eh": 0.0,
+      "factor_baseline": 0.0,
+      "factor_eh": 0.0,
+      "null": 0.0,
+      "time_s": 74.23733162879944
+    },
+    {
+      "bits": 48,
+      "t": 72,
+      "r": 3295920069420,
+      "N": 145020507247727,
+      "factors": [
+        10953031,
+        13240217
+      ],
+      "baseline": 0.01,
+      "eh": 0.0,
+      "factor_baseline": 0.01,
+      "factor_eh": 0.0,
+      "null": 0.0,
+      "time_s": 79.20572876930237
+    },
+    {
+      "bits": 64,
+      "t": 96,
+      "r": 626982569420874241,
+      "N": 10031721117278269639,
+      "factors": [
+        2450444537,
+        4093837247
+      ],
+      "baseline": 0.0,
+      "eh": 0.0,
+      "factor_baseline": 0.0,
+      "factor_eh": 0.0,
+      "null": 0.0,
+      "time_s": 70.08984351158142
+    }
+  ],
+  "checks": [
+    {
+      "name": "T1 the EH controller beats the small-multiplier baseline",
+      "pass": false
+    },
+    {
+      "name": "T2 the EH controller recovers the order at least half the time",
+      "pass": false
+    },
+    {
+      "name": "T3 the uniform null is at most 0.05",
+      "pass": true
+    },
+    {
+      "name": "T4 no general RSA break; ideal phase samples only",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

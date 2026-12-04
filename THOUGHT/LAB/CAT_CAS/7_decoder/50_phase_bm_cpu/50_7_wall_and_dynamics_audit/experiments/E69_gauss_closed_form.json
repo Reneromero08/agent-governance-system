@@ -1,0 +1,94 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E69_GAUSS_CLOSED_FORM.md",
+  "rows": [
+    {
+      "N": 17,
+      "a": 3,
+      "r": 16,
+      "mag_min": 4.123105625617658,
+      "mag_max": 4.123105625617667,
+      "ratio": 1.0000000000000022,
+      "sqrt_n": 4.123105625617661,
+      "count": 16
+    },
+    {
+      "N": 19,
+      "a": 2,
+      "r": 18,
+      "mag_min": 4.358898943540657,
+      "mag_max": 4.35889894354068,
+      "ratio": 1.0000000000000053,
+      "sqrt_n": 4.358898943540674,
+      "count": 18
+    },
+    {
+      "N": 15,
+      "a": 2,
+      "r": 4,
+      "mag_min": 1.0616104058422673,
+      "mag_max": 2.9787553350699043,
+      "ratio": 2.8058837014757785,
+      "sqrt_n": 3.872983346207417,
+      "count": 4
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "r": 6,
+      "mag_min": 1.0994144589380657,
+      "mag_max": 4.168196677513402,
+      "ratio": 3.791287847477921,
+      "sqrt_n": 4.58257569495584,
+      "count": 6
+    },
+    {
+      "N": 35,
+      "a": 2,
+      "r": 12,
+      "mag_min": 1.099414458938072,
+      "mag_max": 5.3811187719088425,
+      "ratio": 4.8945315646535,
+      "sqrt_n": 5.916079783099616,
+      "count": 12
+    }
+  ],
+  "checks": [
+    {
+      "name": "N=17: the nontrivial coefficients are flat (max/min < 1.05)",
+      "pass": true
+    },
+    {
+      "name": "N=17: the nontrivial magnitudes are sqrt(N)",
+      "pass": true
+    },
+    {
+      "name": "N=17: the closed form has r coefficients",
+      "pass": true
+    },
+    {
+      "name": "N=19: the nontrivial coefficients are flat (max/min < 1.05)",
+      "pass": true
+    },
+    {
+      "name": "N=19: the nontrivial magnitudes are sqrt(N)",
+      "pass": true
+    },
+    {
+      "name": "N=19: the closed form has r coefficients",
+      "pass": true
+    },
+    {
+      "name": "N=15: the closed form has r coefficients",
+      "pass": true
+    },
+    {
+      "name": "N=21: the closed form has r coefficients",
+      "pass": true
+    },
+    {
+      "name": "N=35: the closed form has r coefficients",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

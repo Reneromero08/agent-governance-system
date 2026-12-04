@@ -1,0 +1,236 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E123_AMPLITUDE_BOUND.md",
+  "seed": 12300,
+  "rows": [
+    {
+      "n": 12,
+      "b": 2,
+      "M": 8,
+      "label_prod": 0.0,
+      "amp_p": 0.0
+    },
+    {
+      "n": 12,
+      "b": 2,
+      "M": 16,
+      "label_prod": 0.0,
+      "amp_p": 0.0
+    },
+    {
+      "n": 12,
+      "b": 2,
+      "M": 32,
+      "label_prod": 0.0,
+      "amp_p": 0.0
+    },
+    {
+      "n": 12,
+      "b": 2,
+      "M": 64,
+      "label_prod": 0.0,
+      "amp_p": 0.0
+    },
+    {
+      "n": 12,
+      "b": 2,
+      "M": 128,
+      "label_prod": 0.305,
+      "amp_p": 7.185303757530315e-13
+    },
+    {
+      "n": 12,
+      "b": 2,
+      "M": 256,
+      "label_prod": 0.81,
+      "amp_p": 2.686149587155036e-14
+    },
+    {
+      "n": 12,
+      "b": 4,
+      "M": 8,
+      "label_prod": 0.0,
+      "amp_p": 0.0
+    },
+    {
+      "n": 12,
+      "b": 4,
+      "M": 16,
+      "label_prod": 0.0,
+      "amp_p": 0.0
+    },
+    {
+      "n": 12,
+      "b": 4,
+      "M": 32,
+      "label_prod": 0.13,
+      "amp_p": 6.612586530494239e-07
+    },
+    {
+      "n": 12,
+      "b": 4,
+      "M": 64,
+      "label_prod": 0.88,
+      "amp_p": 3.657252278093058e-07
+    },
+    {
+      "n": 12,
+      "b": 4,
+      "M": 128,
+      "label_prod": 1.0,
+      "amp_p": 1.3828169582790808e-07
+    },
+    {
+      "n": 12,
+      "b": 4,
+      "M": 256,
+      "label_prod": 1.0,
+      "amp_p": 4.849970982075299e-08
+    },
+    {
+      "n": 16,
+      "b": 4,
+      "M": 8,
+      "label_prod": 0.0,
+      "amp_p": 0.0
+    },
+    {
+      "n": 16,
+      "b": 4,
+      "M": 16,
+      "label_prod": 0.0,
+      "amp_p": 0.0
+    },
+    {
+      "n": 16,
+      "b": 4,
+      "M": 32,
+      "label_prod": 0.0,
+      "amp_p": 0.0
+    },
+    {
+      "n": 16,
+      "b": 4,
+      "M": 64,
+      "label_prod": 0.13,
+      "amp_p": 6.256752680408219e-10
+    },
+    {
+      "n": 16,
+      "b": 4,
+      "M": 128,
+      "label_prod": 0.855,
+      "amp_p": 8.291913373668617e-10
+    },
+    {
+      "n": 16,
+      "b": 4,
+      "M": 256,
+      "label_prod": 1.0,
+      "amp_p": 1.6049447768683293e-10
+    },
+    {
+      "n": 16,
+      "b": 7,
+      "M": 8,
+      "label_prod": 0.0,
+      "amp_p": 0.0
+    },
+    {
+      "n": 16,
+      "b": 7,
+      "M": 16,
+      "label_prod": 0.0,
+      "amp_p": 0.0
+    },
+    {
+      "n": 16,
+      "b": 7,
+      "M": 32,
+      "label_prod": 0.0,
+      "amp_p": 0.0
+    },
+    {
+      "n": 16,
+      "b": 7,
+      "M": 64,
+      "label_prod": 0.015,
+      "amp_p": 0.0
+    },
+    {
+      "n": 16,
+      "b": 7,
+      "M": 128,
+      "label_prod": 0.605,
+      "amp_p": 5.1008955572385604e-08
+    },
+    {
+      "n": 16,
+      "b": 7,
+      "M": 256,
+      "label_prod": 1.0,
+      "amp_p": 2.8875989142274787e-08
+    }
+  ],
+  "first_label_b2_n16": 2.64e-18,
+  "checks": [
+    {
+      "name": "pairing label reaches 0.5 at n=12 b=2",
+      "pass": true
+    },
+    {
+      "name": "amplitude at the 0.5-label M is <1e-5 at n=12 b=2",
+      "pass": true
+    },
+    {
+      "name": "pairing amplitude decreases from M=128 to 256 at n=12 b=2",
+      "pass": true
+    },
+    {
+      "name": "pairing label reaches 0.5 at n=12 b=4",
+      "pass": true
+    },
+    {
+      "name": "amplitude at the 0.5-label M is <1e-5 at n=12 b=4",
+      "pass": true
+    },
+    {
+      "name": "pairing amplitude decreases from M=128 to 256 at n=12 b=4",
+      "pass": true
+    },
+    {
+      "name": "pairing label reaches 0.5 at n=16 b=4",
+      "pass": true
+    },
+    {
+      "name": "amplitude at the 0.5-label M is <1e-5 at n=16 b=4",
+      "pass": true
+    },
+    {
+      "name": "pairing amplitude decreases from M=128 to 256 at n=16 b=4",
+      "pass": true
+    },
+    {
+      "name": "pairing label reaches 0.5 at n=16 b=7",
+      "pass": true
+    },
+    {
+      "name": "amplitude at the 0.5-label M is <1e-5 at n=16 b=7",
+      "pass": true
+    },
+    {
+      "name": "pairing amplitude decreases from M=128 to 256 at n=16 b=7",
+      "pass": true
+    },
+    {
+      "name": "the pairing amplitude at n=16 beats the first-label b=2 by >1e3",
+      "pass": true
+    },
+    {
+      "name": "the target readout is exact: the pairing label 2^(n-1) is (-1)^d",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "scope": "the pairing rule is the standard collimation pairing; the amplitude is the post-selected transition probability at the label M. The label count is the probability that the target label is present, not the amplitude. The cited Kuperberg 2^O(sqrt n) is not re-proven.",
+  "note": "the pairing rule is far better than the first-label rule but still amplitude-suppressed at its label M (1e-7..1e-8); the amplitude decreases with M. The label count is a combinatorial proxy."
+}

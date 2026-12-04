@@ -1,0 +1,82 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E77_ALIAS_AWARE_U.md",
+  "rows": [
+    {
+      "N": 65536,
+      "a": 3,
+      "r": 16384,
+      "map": 16385,
+      "q": 104,
+      "work": 25224,
+      "gamma": 56.888888888888886,
+      "factor": [],
+      "restored": true,
+      "pow": false,
+      "components": 2
+    },
+    {
+      "N": 65535,
+      "a": 2,
+      "r": 16,
+      "map": 3,
+      "q": 34,
+      "work": 8354,
+      "gamma": 0.16666666666666666,
+      "factor": [],
+      "restored": true,
+      "pow": false,
+      "components": 1
+    }
+  ],
+  "checks": [
+    {
+      "name": "N=65536: the u-grid restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "N=65536: the u-grid recovers r",
+      "pass": false
+    },
+    {
+      "name": "N=65536: pow(a,r,N)==1",
+      "pass": false
+    },
+    {
+      "name": "N=65536: the r gives a nontrivial factor",
+      "pass": false
+    },
+    {
+      "name": "N=65536: the work is below the O(N) exact posterior",
+      "pass": true
+    },
+    {
+      "name": "N=65535: the u-grid restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "N=65535: the u-grid recovers r",
+      "pass": false
+    },
+    {
+      "name": "N=65535: pow(a,r,N)==1",
+      "pass": false
+    },
+    {
+      "name": "N=65535: the r gives a nontrivial factor",
+      "pass": false
+    },
+    {
+      "name": "N=65535: the work is below the O(N) exact posterior",
+      "pass": true
+    },
+    {
+      "name": "N=65536: Gamma > 1",
+      "pass": true
+    },
+    {
+      "name": "N=65535: the factors are {255,257}",
+      "pass": false
+    }
+  ],
+  "pass": false
+}

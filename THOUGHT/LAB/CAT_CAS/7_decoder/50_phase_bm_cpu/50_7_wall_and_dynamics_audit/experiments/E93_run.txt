@@ -1,0 +1,25 @@
+====================================================================================================
+E93  THE CONDUCTOR-N MEMBERSHIP EXTENSION TEST
+====================================================================================================
+prereg PREREG_E93_PHI_EXTENSION.md; seed 9300; n = 10..14
+  n      N     p     q     phi      m_req  log2 m   slope      agree
+ 10    551    19    29     504      75900   16.21  -0.460        550
+ 11   1829    31    59    1740     836310   19.67  -0.523       1828
+ 12   3127    59    53    3016    2444532   21.22  -0.512       3126
+ 13   7493    59   127    7308   14036262   23.74  -0.520       7492
+ 14   8453   107    79    8268   17863302   24.09  -0.517       8452
+
+  n=10: estimator std [47.27, 15.54, 6.17, 1.88] for m=[100, 1000, 10000, 100000]
+  n=11: estimator std [197.43, 46.29, 19.32, 4.76] for m=[100, 1000, 10000, 100000]
+  n=12: estimator std [357.5, 99.46, 32.73, 10.2] for m=[100, 1000, 10000, 100000]
+  n=13: estimator std [800.95, 197.54, 71.83, 20.73] for m=[100, 1000, 10000, 100000]
+  n=14: estimator std [861.38, 263.84, 68.39, 25.45] for m=[100, 1000, 10000, 100000]
+
+  PASS  C1 H is exactly the conductor-N Jacobi kernel
+  PASS  C2 phi is exact: p+q=N+1-phi and the discriminant is square
+  PASS  C3 the estimator std scales as N/sqrt(m) (slope -0.5 +- 0.15)
+  PASS  C4 the exact-phi sample count grows as N^2 (slope 1.9..2.1)
+  PASS  C5 the sum identity holds for N=1 mod 4 (and is circular)
+  PASS  C6 no row reaches estimator std < 1 at m <= 1e5 for n >= 12
+  PASS  6/6
+wrote E93_phi_extension.json

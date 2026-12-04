@@ -1,0 +1,4 @@
+The raw run log's "f=12 Hz" style lines are the k*F0 print, not the actual tone.
+The actual tone is 500 + k*11.71875 Hz; the JSON, the phase fit, the ACZ, the
+orientation, and the scan use the base. The script is corrected for future reruns;
+the raw log is left unedited. The [1] d=1467 label is correct.

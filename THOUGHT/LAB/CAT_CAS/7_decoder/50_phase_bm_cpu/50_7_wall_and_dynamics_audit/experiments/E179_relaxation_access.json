@@ -1,0 +1,96 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E179_RELAXATION_ACCESS.md",
+  "trials": 200,
+  "steps": 30,
+  "eta": 1.0,
+  "results": {
+    "64": {
+      "T": 128,
+      "full": 1.0,
+      "relax": 1.0,
+      "null": 0.02
+    },
+    "128": {
+      "T": 256,
+      "full": 1.0,
+      "relax": 1.0,
+      "null": 0.02
+    },
+    "256": {
+      "T": 512,
+      "full": 1.0,
+      "relax": 1.0,
+      "null": 0.01
+    }
+  },
+  "tape_true": {
+    "est": 38,
+    "est_score": 38,
+    "read_ok": true,
+    "restored": true,
+    "cells": 1024
+  },
+  "tape_null": {
+    "est": 25,
+    "est_score": 25,
+    "read_ok": true,
+    "restored": true,
+    "cells": 1024
+  },
+  "py_relax": 218,
+  "py_score": 218,
+  "py_null": 231,
+  "proof": {
+    "n": 21,
+    "cells": 8388608,
+    "cap": 1048576,
+    "exceeds": true
+  },
+  "checks": [
+    {
+      "name": "the N=64 relaxation matches the full search >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "the N=128 relaxation matches the full search >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "the N=256 relaxation matches the full search >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "the random-coset null hit is at chance (<= 0.2)",
+      "pass": true
+    },
+    {
+      "name": "the full-search control is >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "the relaxation tape read matches and restores",
+      "pass": true
+    },
+    {
+      "name": "the null tape read matches and restores",
+      "pass": true
+    },
+    {
+      "name": "the tape true argmax is the same dihedral slope as Python",
+      "pass": true
+    },
+    {
+      "name": "the relaxation state is linear in N (cells/N < 5)",
+      "pass": true
+    },
+    {
+      "name": "for n=21 the relaxation state exceeds the 2^20 tape cap",
+      "pass": true
+    },
+    {
+      "name": "no jackpot, no general RSA, no poly(log N) claim",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,51 @@
+==============================================================================
+E14  THE CATALYTIC CONDITION: WHEN IS RESTORATION FREE?
+==============================================================================
+
+    carrier eps 0.20   p 0.600000
+    I(o; Z_C) = 0.029049 bits   <- the ceiling for any loop
+
+[1] the gate has a closed form: H^2 = I, so U = cos t I - i sin t H
+    alpha  0.000   max |H^2 - I| 0.000e+00
+    alpha  0.500   max |H^2 - I| 2.580e-17
+    alpha  1.571   max |H^2 - I| 0.000e+00
+
+[2] sweep alpha: extraction against carrier damage
+      alpha  commutes  disturb D    I(o; L)    H(L|o)  extract/cap
+      0.000      True  0.000e+00   0.029049  0.970951     1.000000
+      0.100     False  9.983e-03   0.028758  0.971242     0.989966
+      0.250     False  2.474e-02   0.027260  0.972740     0.938399
+      0.500     False  4.794e-02   0.022337  0.977663     0.768945
+      0.750     False  6.816e-02   0.015503  0.984497     0.533680
+      1.000     False  8.415e-02   0.008440  0.991560     0.290529
+      1.571     False  1.000e-01   0.000000  1.000000     0.000000
+
+[3] the catalytic condition
+    D = 0  <=>  [U, Z_C] = 0  <=>  the loop is diagonal in the readout basis
+    every off-diagonal loop in the sweep pays in disturbance. the diagonal
+    loop pays nothing and still extracts. that is the whole theorem-shaped
+    content of 'catalysis is free', and E10 had assumed it.
+
+[4] the catalytic corner: alpha = 0, theta = pi/4
+    disturbance            0.000e+00
+    I(o; L)                0.029049 bits
+    capacity I(o; Z_C)     0.029049 bits
+    fraction of capacity   1.000000
+    the loop is a perfect copy of the carrier's Z value, so it carries
+    everything the carrier carries and not one bit more. the carrier is
+    returned untouched. that is the catalytic read at its optimum.
+
+[5] no loop beats the carrier
+    max I(o; L) over 1681 gates    0.029049 bits
+    capacity I(o; Z_C)             0.029049 bits
+    equality. no loop configuration extracts more than the carrier holds,
+    which is the anti-amplification result now derived rather than observed.
+
+==============================================================================
+PASS  31 checks
+  restoration is free exactly when the loop commutes with the readout
+  observable; that is the catalytic condition, and E10 assumed it
+  the diagonal loop reaches capacity with zero disturbance
+  no loop over 1681 gate configurations exceeds the carrier's content
+==============================================================================
+wrote E14_catalytic_condition.json

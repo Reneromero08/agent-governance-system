@@ -1,0 +1,75 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E195_OPERAND_PDN.md",
+  "preflight": 17.7,
+  "orbit": {
+    "n": 512,
+    "mean": 0.25769905120117187,
+    "std": 0.03831439490043964,
+    "peak_bin": 210,
+    "peak_amp": 4.242544140395462,
+    "peak_ratio": 7.894713354185875,
+    "median": 0.5373905232592286,
+    "orbit_bin": 8,
+    "orbit_amp": 0.5358126609975746,
+    "orbit_ratio": 0.9970638442727247,
+    "iq_bin": 0.6761515150730149,
+    "iq_anti": 0.47089149462078056,
+    "iq_phase": 1.1782403850777003,
+    "iq_ratio": 1.435896640299479
+  },
+  "null": {
+    "n": 512,
+    "mean": 0.25488560185742193,
+    "std": 0.03737749445195317,
+    "peak_bin": 70,
+    "peak_amp": 3.795725633676497,
+    "peak_ratio": 9.406548957609235,
+    "median": 0.40351946827392166,
+    "orbit_bin": 8,
+    "orbit_amp": 0.19642828095328949,
+    "orbit_ratio": 0.48678761843396623,
+    "iq_bin": 0.4257163071071352,
+    "iq_anti": 0.3064044559416583,
+    "iq_phase": 2.2959315827579854,
+    "iq_ratio": 1.389393329145335
+  },
+  "controls": {
+    "oracle": 1.0,
+    "random": 0.5625
+  },
+  "checks": [
+    {
+      "name": "the native preflight is live (ratio > 1.5)",
+      "pass": true
+    },
+    {
+      "name": "the expected orbit bin is at the noise floor (<=1.5x its median)",
+      "pass": true
+    },
+    {
+      "name": "the native orbit phase sign is the same as the null (no hidden-order sign)",
+      "pass": true
+    },
+    {
+      "name": "the host-written orbit oracle is 1.00",
+      "pass": true
+    },
+    {
+      "name": "the random sign is at chance (|acc-0.5| <= 0.1)",
+      "pass": true
+    },
+    {
+      "name": "the device is faithful over every secret tape",
+      "pass": true
+    },
+    {
+      "name": "every secret tape restores",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; no poly(log N) route",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

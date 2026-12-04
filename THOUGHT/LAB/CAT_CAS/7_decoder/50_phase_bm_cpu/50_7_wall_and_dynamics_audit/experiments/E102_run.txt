@@ -1,0 +1,25 @@
+====================================================================================================
+E102  THE TAPE-NATIVE ORDER SEARCH ON a^r = 1 mod N
+====================================================================================================
+prereg PREREG_E102_ORDER_SEARCH.md; seed 10200; trials 5; max tries 60000
+N=   15 a=2 R= 4 r=    4 median_tries=     7 tries/r=  1.75 factor=True restore=True
+N=   21 a=2 R= 5 r=    6 median_tries=     6 tries/r=  1.00 factor=True restore=True
+N=   33 a=5 R= 6 r=   10 median_tries=    24 tries/r=  2.40 factor=True restore=True
+N=   35 a=2 R= 6 r=   12 median_tries=    14 tries/r=  1.17 factor=True restore=True
+N=  143 a=2 R= 8 r=   60 median_tries=    45 tries/r=  0.75 factor=True restore=True
+N=  323 a=2 R= 9 r=   72 median_tries=    47 tries/r=  0.65 factor=True restore=True
+N=  667 a=2 R=10 r=  308 median_tries=   164 tries/r=  0.53 factor=True restore=True
+N=  899 a=2 R=10 r=  140 median_tries=   600 tries/r=  4.29 factor=True restore=True
+N= 1763 a=2 R=11 r=  140 median_tries=    83 tries/r=  0.59 factor=True restore=True
+N= 3599 a=2 R=12 r= 1740 median_tries=  3736 tries/r=  2.15 factor=True restore=True
+N=10403 a=2 R=14 r= 5100 median_tries=  5431 tries/r=  1.06 factor=True restore=True
+
+log-log slope median tries vs N = 0.9751; tries/r = [1.75, 1.0, 2.4, 1.17, 0.75, 0.65, 0.53, 4.29, 0.59, 2.15, 1.06]
+  PASS  C1 the search finds a multiple of the order for every N
+  PASS  C2 a nontrivial factor follows for every N
+  PASS  C3 every tape restores bit-exactly
+  PASS  C4 the median tries scale as N (log-log slope 0.8..1.2)
+  PASS  C5 median tries/r is O(1) (0.1..10)
+  PASS  C6 the order search is O(N), not poly(log N)
+  PASS  6/6
+wrote E102_order_search.json

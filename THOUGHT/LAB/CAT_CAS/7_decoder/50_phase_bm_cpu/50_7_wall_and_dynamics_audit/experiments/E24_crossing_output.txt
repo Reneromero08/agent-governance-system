@@ -1,0 +1,110 @@
+==============================================================================
+E24  CROSS THE WALL WITH TOPOLOGY, A CATALYTIC TAPE, AND pi
+==============================================================================
+
+[1] the projection is exactly blind: no winding can be built from cos
+       M    d   w(M-d)  w from cos(d)  w from cos(M-d)   same
+      16    3       13              0                0   True
+      16    5       11              0                0   True
+      32    3       29              0                0   True
+      32    5       27              0                0   True
+      64    3       61              0                0   True
+      64    5       59              0                0   True
+
+    the projection gives the same winding for d and for M-d, at every
+    size. the wall holds against a topological read too: the blindness is
+    in the data, not in the reading.
+
+[2] the object's winding is exactly d, and it is fold-odd
+       M    d  winding(d)  winding(M-d)  differ
+      16    3           3            -3    True
+      16    5           5            -5    True
+      32    3           3            -3    True
+      32    5           5            -5    True
+      64    3           3            -3    True
+      64    5           5            -5    True
+
+    the object's phase path winds d times. d and M-d wind opposite
+    ways, so the winding IS the orientation, exactly and as an integer.
+    this is E13's result carrying the crossing rather than describing it.
+
+[3] the crossing: recover d from the winding, never from the projection
+       M    d  recovered  from cos   verdict
+      16    1          1         0      True
+      16    3          3         0      True
+      16   13         13         0      True
+      16   15         15         0      True
+      32    1          1         0      True
+      32    3          3         0      True
+      32   29         29         0      True
+      32   31         31         0      True
+      64    1          1         0      True
+      64    3          3         0      True
+      64   61         61         0      True
+      64   63         63         0      True
+
+    56/56 (M, d) pairs recovered exactly. the projection column
+    is the same number for d and M-d, so it never identifies d.
+
+[4] the tape is borrowed dirty and restored bit-identically
+    digest borrowed   e783d46fa39bc3267a9d8d3b
+    digest written    469324eedbf55ee289b872a1   changed True
+    digest restored   e783d46fa39bc3267a9d8d3b   identical True
+    winding read      7
+    distinct windings over 300 dirty tapes   1
+
+[5] the cost of the crossing: topology against a residue read
+         M   shots: residue   shots: winding    ratio
+        16                7                1      7.0
+        64              104                2     52.0
+       256             1661                7    237.3
+      1024            26561               26   1021.6
+
+    the crossing is the same fact either way. topology makes the READ
+    M times cheaper, and that factor grows without bound.
+
+[6] robustness: an integer answer against a noisy estimate
+     sigma  winding exact  residue exact
+      0.10         1.0000         0.3665
+      0.50         0.5670         0.0755
+      1.00         0.3030         0.0435
+
+    at every noise level the winding survives better than the residue,
+    and at low noise it is exact while the residue is already lost. the
+    reason is the threshold: a winding only has to survive pi of drift, a
+    residue has to resolve pi/M. the gap IS the advantage of topology.
+
+[7] statistics
+    crossing success                56/56
+    rule-of-three 95% upper bound  0.0536
+    independence from the dirt      1 winding over 300 tapes
+    effect size at M=1024           1022x cheaper with topology
+
+==============================================================================
+PASS  31 checks
+  the projection is exactly blind to d, against a topological read too
+  the object's phase path winds d times, and d vs M-d wind opposite
+  the crossing recovers d from the winding, never from the projection
+  the tape is borrowed dirty, restored bit-identically, dirt unused
+  topology makes the read M times cheaper than a residue read
+  the answer is an exact integer at low noise, and survives noise a
+  residue at the same level does not
+
+  WITHDRAWN. this file reported a crossing and that was wrong:
+  the write took d and wrote 2 pi d j / m, so the winding read back
+  was the input. E10 section 11 case S2. see E24_source_audit.py.
+
+  WHAT SURVIVES. the projection is blind under a topological read at
+  every m, and the cost law pi against pi/m holds IF a phase exists
+  that was not computed from the answer. that is a readout result.
+
+  OLD TEXT, kept so the error is legible: an ACCESS crossing, by E16's
+  the channel was in the object and absent from the declared
+  projection. no new physics, no new preparation. what is new is the
+  price: pi instead of pi/M, so O(L) shots instead of O(M^2).
+
+  WHAT IT DOES NOT DO. it does not make the projection carry d. it
+  reads the object. that distinction is the whole difference between
+  a crossing and a longer measurement.
+==============================================================================
+wrote E24_crossing.json

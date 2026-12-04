@@ -1,0 +1,57 @@
+002c:fixme:winediag:loader_init wine-staging 11.22 is a testing version containing experimental patches.
+002c:fixme:winediag:loader_init Please mention your exact version when filing bug reports on winehq.org.
+libEGL warning: pci id for fd 36: 10de:2504, driver (null)
+
+pci id for fd 37: 10de:2504, driver (null)
+pci id for fd 38: 10de:2504, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 36: 10de:2504, driver (null)
+
+pci id for fd 37: 10de:2504, driver (null)
+pci id for fd 38: 10de:2504, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 36: 10de:2504, driver (null)
+
+00d4:fixme:wineusb:add_usb_device Interface 1 has 3 alternate settings; using the first one.
+00d4:fixme:wineusb:add_usb_device Interface 2 has 2 alternate settings; using the first one.
+00b4:fixme:wineusb:query_id Unhandled ID query type 0x5.
+00b4:fixme:wineusb:query_id Unhandled ID query type 0x5.
+00b4:fixme:wineusb:query_id Unhandled ID query type 0x5.
+00b4:fixme:wineusb:query_id Unhandled ID query type 0x5.
+00b4:fixme:wineusb:query_id Unhandled ID query type 0x5.
+0104:fixme:winediag:loader_init wine-staging 11.22 is a testing version containing experimental patches.
+0104:fixme:winediag:loader_init Please mention your exact version when filing bug reports on winehq.org.
+public_half_chiral       n=8 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.600/0.679 best_f=8 pins=true/true elapsed=10.3s
+public_half_shuffle_null n=8 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING auc=0.609/0.684 best_f=6 pins=true/true elapsed=10.3s
+hidden_half_control      n=8 verdict=PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE auc=0.965/0.683 best_f=2 pins=true/true elapsed=10.3s
+candidate_search_half            n=8 verdict=ONE_BIT_SEARCH_NO_CROSSING auc=0.520/0.591 delta=0.0053 fold=1.000 pins=true/true elapsed=20.8s
+candidate_search_half_hidden_control n=8 verdict=ONE_BIT_SEARCH_GATE_LIVE auc=0.938/0.570 delta=0.2334 fold=1.000 pins=true/true elapsed=20.8s
+fractional_microstep_direction_public        n=8 verdict=MICROSTEP_DIRECTION_NOT_RESOLVED auc=0.526/0.587 delta=0.0058 fold=1.000 pins=true/true elapsed=24.0s
+0148:fixme:seh:WerRegisterCustomMetadata (L"EdgeUpdateDllVersion", L"1.3.241.13") stub
+0148:fixme:wkscli:NetGetJoinInformation Semi-stub (null) 0077FC9C 0077FCA0
+0148:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 78722E59, 42) stub
+0148:fixme:netapi32:NetGetAadJoinInformation (L"72f988bf-86f1-41af-91ab-2d7cd011db47", 0077FBF0): stub
+0148:fixme:process:SetProcessShutdownParameters (00000280, 00000001): partial stub.
+0148:fixme:heap:RtlSetHeapInformation HEAP_INFORMATION_CLASS 1 not implemented!
+0148:fixme:userenv:GetProfileType 0077FDF8
+0158:fixme:advapi:RegisterEventSourceW ((null),L"edgeupdate"): stub
+0158:fixme:advapi:ReportEventW (CAFE4242,0x0004,0x0000,0x00000000,00000000,0x0001,0x00000000,0137FCC8,00000000): stub
+0158:fixme:advapi:DeregisterEventSource (CAFE4242) stub
+0148:fixme:kernelbase:AppPolicyGetProcessTerminationMethod FFFFFFFA, 0077FEBC
+0160:fixme:seh:WerRegisterCustomMetadata (L"EdgeUpdateDllVersion", L"1.3.241.13") stub
+0160:fixme:wkscli:NetGetJoinInformation Semi-stub (null) 00AFFC9C 00AFFCA0
+0160:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 78722E59, 42) stub
+0160:fixme:netapi32:NetGetAadJoinInformation (L"72f988bf-86f1-41af-91ab-2d7cd011db47", 00AFFBF0): stub
+0160:fixme:process:SetProcessShutdownParameters (00000280, 00000001): partial stub.
+0160:fixme:heap:RtlSetHeapInformation HEAP_INFORMATION_CLASS 1 not implemented!
+0160:fixme:userenv:GetProfileType 00AFFDF8
+0160:fixme:process:WTSGetActiveConsoleSessionId stub
+0160:fixme:wtsapi:WTSQuerySessionInformationW returning partial WTSINFO
+fractional_microstep_search_public           n=8 verdict=MICROSTEP_SEARCH_NO_CROSSING auc=0.450/0.585 delta=-0.0228 fold=1.000 pins=true/true elapsed=23.9s
+fractional_microstep_search_hidden_control   n=8 verdict=MICROSTEP_SEARCH_GATE_LIVE auc=0.937/0.561 delta=0.2203 fold=1.000 pins=true/true elapsed=24.0s
+wrote results_half_wine/chiral_pdn_native_result.json
+wrote results_half_wine/chiral_pdn_native_features.csv
+wrote results_half_wine/chiral_pdn_candidate_search_result.json
+wrote results_half_wine/chiral_pdn_candidate_search.csv
+wrote results_half_wine/chiral_pdn_microstep_result.json
+wrote results_half_wine/chiral_pdn_microstep.csv

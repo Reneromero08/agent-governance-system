@@ -1,0 +1,109 @@
+==============================================================================
+E24  SOURCE AUDIT: THE CROSSING CLAIM IS WITHDRAWN
+==============================================================================
+
+[1] generation is separated from solving
+    public field   Field(len=64, provenance=['d', 'public'])
+    object field   Field(len=64, provenance=['d'])
+    the generator may see d. the solver receives a Field and nothing else.
+
+[2] audit: does the name d appear anywhere in the solver?
+    cross_public     names ['Field', 'int', 'j', 'len', 'm', 'math', 'max', 'min', 'prev', 'public', 'range', 'round', 'th', 'total']
+                     leak none   clean True
+    cross_object     names ['Field', 'cur', 'int', 'j', 'len', 'm', 'math', 'nxt', 'obj', 'range', 'round', 'total']
+                     leak none   clean True
+    write_field      names ['PHASE', 'delta', 'field', 'int', 'inverse', 'j', 'len', 'm', 'math', 'range', 'round', 'tape', 'target']
+                     leak none   clean True
+
+    the solver namespace contains no d. that part of the audit passes.
+    the audit that FAILS is the provenance one, in section 4.
+
+[3] the public projection under a topological read: blind at every m
+       m    d  w(public, d)  w(public, m-d)   same
+      16    3             0               0   True
+      16    5             0               0   True
+      32    3             0               0   True
+      32    5             0               0   True
+      64    3             0               0   True
+      64    5             0               0   True
+
+    zero for both, at every size. the wall holds against topology.
+
+[4] the object carries the winding, and the writer refuses it
+    m=16  d=3  winding   3   provenance ['d']   writer accepts False
+    m=32  d=3  winding   3   provenance ['d']   writer accepts False
+    m=64  d=3  winding   3   provenance ['d']   writer accepts False
+
+    read the two columns together. the winding is exactly d, and the
+    writer refuses the field that produced it. that is the contradiction
+    the first version of this harness did not see: the object IS d in a
+    phase costume.
+
+[5] is there any field the solver may accept that still carries d?
+                                source     provenance  accepted  winding
+                     public projection ['d', 'public']     False        0
+                    object phase field          ['d']     False        7
+
+    BOTH rows are refused, and that is the stronger result. the public
+    field's provenance also contains d, because the generator computed it
+    from d. in software EVERY field was computed from d, so the audit
+    refuses all of them. there is no field a mathematical instance can
+    hand the solver that the audit would accept.
+
+    that is not a defect in the generator. it is the proof that a
+    mathematical instance cannot supply an acceptable object at all.
+
+------------------------------------------------------------------------------
+[6] WITHDRAWAL
+------------------------------------------------------------------------------
+    E24's first version reported 'the wall crossed with topology, a
+    catalytic tape, and pi'. THAT CLAIM IS WITHDRAWN.
+
+    what it did: object_phase(d, m) wrote 2 pi d j / m onto the tape,
+    then the winding was read back and called d. the input to the write
+    was the answer. E10 section 11 case S2.
+
+    what it should have said: if an object with a phase not computed from
+    d is available, the winding reads it exactly, at pi threshold, in
+    O(L) shots, and the tape restores bit-exactly. for a mathematical
+    instance no such object exists. E17 measured D = 0 for exactly this
+    reason: there is no physical state to couple to.
+
+[7] what survives the withdrawal
+         m   shots: residue   shots: winding    ratio
+        16                7                1      7.0
+        64              104                2     52.0
+       256             1661                7    237.3
+      1024            26561               26   1021.6
+
+    the COST law is unaffected: IF you have a phase, pi beats pi/m by a
+    factor of m. that is a readout result, and it stands. it is not a
+    crossing, because it presupposes the thing the wall excludes.
+
+[8] statistics
+    blindness cells                    6/6 equal pairs
+    Wilson 95% confidence interval     [0.6097, 1.0000]
+    standard deviation of the rate     0.0000
+    rule-of-three upper bound          0.5000
+    writer refusals on d provenance    3/3 accepted (all refused)
+    effect size                        winding gap 7 turns between the object and the projection
+    p_value                            not applicable: the refusal is a
+                                       deterministic provenance test, not
+                                       a sample
+
+==============================================================================
+PASS  19 checks
+  the solver's AST contains no d: the code path is clean
+  the writer REFUSES every field, because every provenance is d
+  the public projection is blind under a topological read, every m
+
+  RESULT: the crossing claim is withdrawn. E24 was S2, not a crossing.
+  The wall holds under topology. What topology buys is the PRICE of
+  the read, pi against pi/m, and that only matters if a phase exists
+  which was not computed from the answer.
+
+  The condition is now explicit and it is the same one the record
+  keeps arriving at: the instance must be physical. Nothing in
+  software satisfies it, and that is a finding, not a limitation.
+==============================================================================
+wrote E24_source_audit.json

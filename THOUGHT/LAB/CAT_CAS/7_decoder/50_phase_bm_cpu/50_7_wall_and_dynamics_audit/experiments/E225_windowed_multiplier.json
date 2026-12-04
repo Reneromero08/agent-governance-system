@@ -1,0 +1,81 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E225_WINDOWED.md",
+  "seed": 22500,
+  "k": 5,
+  "trials": 20,
+  "rows": [
+    {
+      "bits": 64,
+      "trials": 20,
+      "correct": 1.0,
+      "windows": 13,
+      "table_adds": 31,
+      "adds_optimistic": 44,
+      "adds_conservative": 109,
+      "ccx_per_mul_optimistic": 5632,
+      "ccx_per_mul_conservative": 13952,
+      "trajectory_optimistic": 34738176,
+      "trajectory_conservative": 86055936,
+      "design_a": 30000000000.0,
+      "design_b": 3000000000.0,
+      "ratio_a_optimistic": 0.0011579392,
+      "ratio_a_conservative": 0.0028685312,
+      "time_s": 0.0001277923583984375
+    },
+    {
+      "bits": 256,
+      "trials": 20,
+      "correct": 1.0,
+      "windows": 52,
+      "table_adds": 31,
+      "adds_optimistic": 83,
+      "adds_conservative": 343,
+      "ccx_per_mul_optimistic": 42496,
+      "ccx_per_mul_conservative": 175616,
+      "trajectory_optimistic": 262115328,
+      "trajectory_conservative": 1083199488,
+      "design_a": 30000000000.0,
+      "design_b": 3000000000.0,
+      "ratio_a_optimistic": 0.0087371776,
+      "ratio_a_conservative": 0.0361066496,
+      "time_s": 0.0003688335418701172
+    },
+    {
+      "bits": 2048,
+      "trials": 20,
+      "correct": 1.0,
+      "windows": 410,
+      "table_adds": 31,
+      "adds_optimistic": 441,
+      "adds_conservative": 2491,
+      "ccx_per_mul_optimistic": 1806336,
+      "ccx_per_mul_conservative": 10203136,
+      "trajectory_optimistic": 11141480448,
+      "trajectory_conservative": 62932942848,
+      "design_a": 30000000000.0,
+      "design_b": 3000000000.0,
+      "ratio_a_optimistic": 0.3713826816,
+      "ratio_a_conservative": 2.0977647616,
+      "time_s": 0.004247188568115234
+    }
+  ],
+  "checks": [
+    {
+      "name": "T1 the windowed multiplier matches big integers",
+      "pass": true
+    },
+    {
+      "name": "T2 the optimistic trajectory fits Design A",
+      "pass": true
+    },
+    {
+      "name": "T3 the conservative trajectory fits Design A",
+      "pass": false
+    },
+    {
+      "name": "T4 no general RSA break; a multiplier model only",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

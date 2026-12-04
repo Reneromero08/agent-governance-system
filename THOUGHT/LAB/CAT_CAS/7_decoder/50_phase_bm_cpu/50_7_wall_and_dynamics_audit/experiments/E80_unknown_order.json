@@ -1,0 +1,133 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E80_UNKNOWN_ORDER_ORACLE.md",
+  "signature": [
+    "n_mod",
+    "a",
+    "t",
+    "w"
+  ],
+  "rows": [
+    {
+      "N": 15,
+      "a": 2,
+      "w": 4,
+      "x": 0,
+      "r": 4,
+      "order": 4,
+      "factor": [
+        3,
+        5
+      ],
+      "tape": true,
+      "gamma": 0.2222222222222222
+    },
+    {
+      "N": 15,
+      "a": 4,
+      "w": 4,
+      "x": 0,
+      "r": 2,
+      "order": 2,
+      "factor": [
+        3,
+        5
+      ],
+      "tape": true,
+      "gamma": 0.1111111111111111
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "w": 5,
+      "x": 0,
+      "r": 6,
+      "order": 6,
+      "factor": [
+        3,
+        7
+      ],
+      "tape": true,
+      "gamma": 0.3333333333333333
+    },
+    {
+      "N": 21,
+      "a": 4,
+      "w": 5,
+      "x": 0,
+      "r": 3,
+      "order": 3,
+      "factor": [],
+      "tape": true,
+      "gamma": 0.16666666666666666
+    }
+  ],
+  "state_bits": 2048,
+  "tape_cells": 1048576,
+  "checks": [
+    {
+      "name": "the circuit has no r",
+      "pass": true
+    },
+    {
+      "name": "the circuit has no c",
+      "pass": true
+    },
+    {
+      "name": "(15,2): the order is recovered",
+      "pass": true
+    },
+    {
+      "name": "(15,2): the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "(15,2): the tape is bit-exact",
+      "pass": true
+    },
+    {
+      "name": "(15,4): the order is recovered",
+      "pass": true
+    },
+    {
+      "name": "(15,4): the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "(15,4): the tape is bit-exact",
+      "pass": true
+    },
+    {
+      "name": "(21,2): the order is recovered",
+      "pass": true
+    },
+    {
+      "name": "(21,2): the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "(21,2): the tape is bit-exact",
+      "pass": true
+    },
+    {
+      "name": "(21,4): the order is recovered",
+      "pass": true
+    },
+    {
+      "name": "(21,4): the factor is nontrivial",
+      "pass": false
+    },
+    {
+      "name": "(21,4): the tape is bit-exact",
+      "pass": true
+    },
+    {
+      "name": "the 2048-bit state exceeds the tape's cells",
+      "pass": true
+    },
+    {
+      "name": "the 2048-bit state is not classically tape-resident at this scale",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

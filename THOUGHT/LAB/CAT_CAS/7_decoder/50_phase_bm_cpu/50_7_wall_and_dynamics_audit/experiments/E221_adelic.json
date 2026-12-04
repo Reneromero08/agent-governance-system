@@ -1,0 +1,77 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E221_ADELIC.md",
+  "N": 215541170296787,
+  "factors": [
+    14975711,
+    14392717
+  ],
+  "qs_factor": 14392717,
+  "qs_time": 5.651343584060669,
+  "d": 2262,
+  "S": 24,
+  "B": 19997,
+  "lll_time": 71.56443762779236,
+  "rows": [
+    {
+      "row": 0,
+      "fac": 0,
+      "z_bits": 48
+    },
+    {
+      "row": 1,
+      "fac": 0,
+      "z_bits": 48
+    },
+    {
+      "row": 2,
+      "fac": 0,
+      "z_bits": 48
+    },
+    {
+      "row": 3,
+      "fac": 0,
+      "z_bits": 48
+    },
+    {
+      "row": 4,
+      "fac": 0,
+      "z_bits": 48
+    },
+    {
+      "row": 5,
+      "fac": 0,
+      "z_bits": 48
+    },
+    {
+      "row": 6,
+      "fac": 0,
+      "z_bits": 48
+    },
+    {
+      "row": 7,
+      "fac": 0,
+      "z_bits": 48
+    }
+  ],
+  "adelic_yield": 0,
+  "plain_yield": 0,
+  "checks": [
+    {
+      "name": "the E48 QS factors N",
+      "pass": true
+    },
+    {
+      "name": "the adelic short rows are computed",
+      "pass": true
+    },
+    {
+      "name": "the adelic smooth yield is measured",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; the falsifier is a yield comparison",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

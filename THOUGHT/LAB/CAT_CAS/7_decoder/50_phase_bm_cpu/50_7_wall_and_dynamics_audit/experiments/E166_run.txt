@@ -1,0 +1,23 @@
+====================================================================================================
+E166  AUDIO AS THE CATALYTIC TAPE
+====================================================================================================
+prereg PREREG_E166_AUDIO_TAPE.md; 8 stereo cells, 1000 Hz
+zero tape live=True mean_amp=550413.531
+small  read_err=2.8143 restore_err=0.3176 mean_amp=549984.631/559590.003
+large  read_err=2.4394 restore_err=0.3082 mean_amp=547480.174/561388.883
+null   read_err=3.1052 restore_err=0.4018 mean_amp=488024.507/495912.759
+
+====================================================================================================
+  PASS  the zero tape is detected
+  FAIL  small: read error < 0.2 rad
+  FAIL  small: restoration residual < 0.2 rad
+  FAIL  large: read error < 0.2 rad
+  FAIL  large: restoration residual < 0.2 rad
+  FAIL  null: read error < 0.2 rad
+  FAIL  null: restoration residual < 0.2 rad
+  FAIL  the three read errors agree within 0.1 rad
+  PASS  no jackpot, no general RSA, no poly(log N) claim
+  FAIL  2/9
+  the stereo audio tape writes, reads, and restores phase cells.
+  the patterns are supplied; the tape does not compute the order.
+wrote E166_audio_tape.json

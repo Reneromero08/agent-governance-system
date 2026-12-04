@@ -1,0 +1,38 @@
+====================================================================================================
+E117  THE EIGENBASIS PRODUCT FORM AND THE r-SUM OBSERVABLE
+====================================================================================================
+prereg PREREG_E117_PRODUCT_FORM.md
+N=21 a=2 r=6 w=5 t=10 prod_err=1.89e-15 p0_err=4.33e-15 peak_min_basis=4 sqrt_r=2.4 final_support=6 final_sig=4 final_M=3 time=0.0s
+    q= 0 support=     2 sig=     6 min=     2 M=     3 prod_err=1.5e-16
+    q= 1 support=     2 sig=     4 min=     2 M=     3 prod_err=3.2e-16
+    q= 2 support=     3 sig=     4 min=     3 M=     3 prod_err=4.3e-16
+    q= 3 support=     3 sig=     4 min=     3 M=     3 prod_err=7.3e-16
+    q= 4 support=     3 sig=     4 min=     3 M=     3 prod_err=7.9e-16
+    q= 5 support=     3 sig=     4 min=     3 M=     3 prod_err=6.8e-16
+    q= 6 support=     3 sig=     4 min=     3 M=     3 prod_err=1.0e-15
+    q= 7 support=     3 sig=     4 min=     3 M=     3 prod_err=1.1e-15
+    q= 8 support=     3 sig=     4 min=     3 M=     3 prod_err=1.2e-15
+    q= 9 support=     6 sig=     4 min=     4 M=     3 prod_err=1.9e-15
+N=33 a=2 r=10 w=6 t=12 prod_err=8.46e-16 p0_err=7.00e-13 peak_min_basis=8 sqrt_r=3.2 final_support=10 final_sig=8 final_M=5 time=0.0s
+    q= 0 support=     2 sig=    10 min=     2 M=     5 prod_err=6.2e-17
+    q= 2 support=     5 sig=     8 min=     5 M=     5 prod_err=2.5e-16
+    q= 4 support=     5 sig=     8 min=     5 M=     5 prod_err=3.4e-16
+    q= 6 support=     5 sig=     8 min=     5 M=     5 prod_err=2.5e-16
+    q= 8 support=     5 sig=     8 min=     5 M=     5 prod_err=3.3e-16
+    q=10 support=     5 sig=     8 min=     5 M=     5 prod_err=5.2e-16
+N=100003 a=2 r=100002 w=17 t=34 prod_err=1.24e-15 p0_err=5.48e-15 peak_min_basis=2048 sqrt_r=316.2 final_support=100002 final_sig=1 final_M=50001 time=2.8s
+    q= 0 support=     2 sig= 85646 min=     2 M= 50001 prod_err=7.0e-18
+    q= 5 support=    64 sig= 16274 min=    64 M= 50001 prod_err=3.5e-17
+    q=10 support=  2048 sig=  2842 min=  2048 M= 50001 prod_err=2.0e-16
+    q=15 support= 50001 sig=   496 min=   496 M= 50001 prod_err=7.0e-16
+    q=20 support= 50001 sig=    18 min=    18 M= 50001 prod_err=9.8e-16
+    q=25 support= 50001 sig=     2 min=     2 M= 50001 prod_err=1.1e-15
+    q=30 support= 50001 sig=     2 min=     2 M= 50001 prod_err=7.9e-16
+
+  PASS  C1 the eigenbasis product form is exact (max err < 1e-9)
+  PASS  C2 the r-sum p0 matches the dense p0 (max err < 1e-9)
+  PASS  C3 the orbit support reaches r
+  PASS  C4 the r-sum has M > r/4 at the final step
+  PASS  C5 the large case M exceeds w^2 (no poly(w) observable)
+  PASS  5/5
+wrote E117_product_form.json

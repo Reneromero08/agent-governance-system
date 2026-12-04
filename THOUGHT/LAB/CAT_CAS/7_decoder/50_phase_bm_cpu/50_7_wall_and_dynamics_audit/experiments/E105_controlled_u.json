@@ -1,0 +1,109 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E105_CONTROLLED_U_SOURCE.md",
+  "seed": 10500,
+  "rows": [
+    {
+      "N": 65536,
+      "a": 3,
+      "w": 17,
+      "t": 34,
+      "r_true": 16384,
+      "map": 16384,
+      "factor": [
+        2,
+        32768
+      ],
+      "state": 262144,
+      "fit": true,
+      "gamma": 0.003676470588235294,
+      "reads_ok": true,
+      "restored": true,
+      "control_map": 16384,
+      "control_ok": true
+    },
+    {
+      "N": 8192,
+      "a": 3,
+      "w": 14,
+      "t": 28,
+      "r_true": 2048,
+      "map": 2048,
+      "factor": [
+        2,
+        4096
+      ],
+      "state": 32768,
+      "fit": true,
+      "gamma": 0.004464285714285714,
+      "reads_ok": true,
+      "restored": true,
+      "control_map": 2048,
+      "control_ok": true
+    },
+    {
+      "N": 10403,
+      "a": 2,
+      "w": 14,
+      "t": 28,
+      "r_true": 5100,
+      "map": 5100,
+      "factor": [
+        101,
+        103
+      ],
+      "state": 32768,
+      "fit": true,
+      "gamma": 0.011117117745535714,
+      "reads_ok": true,
+      "restored": true,
+      "control_map": 5100,
+      "control_ok": true
+    },
+    {
+      "N": 32768,
+      "a": 3,
+      "w": 16,
+      "t": 32,
+      "r_true": 8192,
+      "map": 8192,
+      "factor": [
+        2,
+        16384
+      ],
+      "state": 131072,
+      "fit": true,
+      "gamma": 0.00390625,
+      "reads_ok": true,
+      "restored": true,
+      "control_map": 8192,
+      "control_ok": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 t=2w recovers the order for every case",
+      "pass": true
+    },
+    {
+      "name": "C2 pow(a,r,N)=1 for every case",
+      "pass": true
+    },
+    {
+      "name": "C3 the factor is nontrivial where the modulus is composite",
+      "pass": true
+    },
+    {
+      "name": "C4 the t=w control fails for the large-r cases",
+      "pass": false
+    },
+    {
+      "name": "C5 the tape restores bit-exactly and the bits read",
+      "pass": true
+    },
+    {
+      "name": "C6 the state 2^(w+1) fits the tape for w<=19",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

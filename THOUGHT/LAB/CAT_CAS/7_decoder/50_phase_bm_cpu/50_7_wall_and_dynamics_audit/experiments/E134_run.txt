@@ -1,0 +1,21 @@
+====================================================================================================
+E134  THE ECM / QS / CLASS-GROUP HEAD-TO-HEAD AT 40-48 BITS
+====================================================================================================
+prereg PREREG_E134_FACTOR_HEAD_TO_HEAD.md
+bits=40 N=736028710861 p=775823 q=948707 | ECM=948707 0.236s | QS=775823 0.710s | CG=775823 2.290s h=518160
+bits=40 N=631942163561 p=735731 q=858931 | ECM=858931 0.085s | QS=858931 0.013s | CG=735731 2.924s h=810540
+bits=44 N=6039948375431 p=2722337 q=2218663 | ECM=2722337 0.074s | QS=2218663 0.281s | CG=2218663 18.225s h=3556112
+bits=44 N=10386181825339 p=3847237 q=2699647 | ECM=3847237 0.019s | QS=3847237 0.081s | CG=2699647 10.848s h=2103906
+bits=48 N=149757007732259 p=16200839 q=9243781 | ECM=9243781 0.060s | QS=16200839 2.521s | CG=9243781 52.514s h=10841112
+bits=48 N=170103910874309 p=15608471 q=10898179 | ECM=10898179 0.020s | QS=15608471 0.411s | CG=10898179 58.067s h=15726736
+prime null N=842137900817: ECM=None QS=None CG=None
+slopes log2(time) vs bits: ECM -0.254 QS 0.424 CG 0.552
+
+  PASS  C1 all three methods find a proper factor at every size
+  PASS  C2 the exact factors hold (N % f == 0 and f in {p,q})
+  PASS  C3 ECM and QS are faster than the class group at the largest size
+  PASS  C4 the class-group slope is 0.5 +- 0.15 (O(sqrt N))
+  PASS  C5 the prime null gives no proper factor
+  PASS  C6 the extrapolation is not poly: class group 2^1024, ECM/QS 2^117 at 2048 bits
+  PASS  6/6
+wrote E134_factor_head_to_head.json

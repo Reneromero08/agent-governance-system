@@ -39,6 +39,8 @@
 - [`docs/STORAGE.md`](docs/STORAGE.md) - large-data index and Seagate cold-archive pointers (`/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/AI/Archive/AGS/2026-12-03_worktree_consolidation/`).
 - [`../CONSOLIDATION_MAP.md`](../CONSOLIDATION_MAP.md) - branch consolidation map (`lab/consolidated` lookup for Audio/CATVM, Family 10h, HOLO_WEIGHTS, External Frontiers Exp 51/60, and Constraint Relational Trace, plus active branches).
 - [`../RESEARCH_INDEX.md`](../RESEARCH_INDEX.md) - one-read orientation across AGS and Neo3000.
+- [`DIRECTION_LOCK.md`](DIRECTION_LOCK.md) - active substrate direction lock and anti-median gate (`tools/lab_gate.py`).
+- [`7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/STATE_OF_KNOWLEDGE.md`](7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/STATE_OF_KNOWLEDGE.md) - E1-E235 wall & dynamics audit ledger.
 
 ## Theoretical Foundation
 

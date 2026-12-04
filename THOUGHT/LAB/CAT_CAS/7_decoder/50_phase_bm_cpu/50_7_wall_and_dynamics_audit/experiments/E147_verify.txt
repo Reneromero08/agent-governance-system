@@ -1,0 +1,18 @@
+====================================================================================================
+E147  THE PHENOM HALF-FREQUENCY PUBLIC TAPE
+====================================================================================================
+prereg PREREG_E147_PHENOM_HALF_TAPE.md
+rows=336 no_sender=0.008230 half_public=0.149829 contrast=18.2x
+public      n=42 mean=+0.000559 median=+0.000733 frac=0.571 auc=0.515
+half_public n=42 mean=+0.001004 median=+0.001395 frac=0.595 auc=0.512
+hidden 16x  n=42 mean=+0.003066 auc=0.650
+
+  PASS  C1 the detector is live (half_public mean > 5x no_sender mean)
+  PASS  C2 the even public AUC is at chance (<= 0.65)
+  PASS  C3 the half-public AUC is at chance (<= 0.65)
+  PASS  C4 the half-public does not beat the even public by > 0.05
+  PASS  C5 the 16x hidden control is above chance (> 0.60)
+  PASS  C6 the counts are 42 per mode with both candidate labels
+  PASS  6/6
+  verdict PHENOM_HALF_TAPE_NO_ORIENTATION
+wrote E147_phenom_half.json

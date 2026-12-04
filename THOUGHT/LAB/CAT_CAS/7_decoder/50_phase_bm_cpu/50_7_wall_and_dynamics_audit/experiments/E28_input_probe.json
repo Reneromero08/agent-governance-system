@@ -1,0 +1,196 @@
+{
+  "rows": [
+    {
+      "freq": 5.0,
+      "magnitude": 56289989.15102463,
+      "ratio": 349.1445466636676,
+      "class": "mains"
+    },
+    {
+      "freq": 13.0,
+      "magnitude": 22213514.32170465,
+      "ratio": 137.78164651711043,
+      "class": "mains"
+    },
+    {
+      "freq": 21.0,
+      "magnitude": 15680205.898528313,
+      "ratio": 97.25811751972918,
+      "class": "mains"
+    },
+    {
+      "freq": 60.0,
+      "magnitude": 137912511.21796656,
+      "ratio": 855.4167789809997,
+      "class": "mains"
+    },
+    {
+      "freq": 262.0,
+      "magnitude": 13299073.641375998,
+      "ratio": 82.48889558509416,
+      "class": "NON-MAINS"
+    },
+    {
+      "freq": 287.0,
+      "magnitude": 13674837.162040599,
+      "ratio": 84.8196081337001,
+      "class": "NON-MAINS"
+    },
+    {
+      "freq": 815.0,
+      "magnitude": 23063386.320843205,
+      "ratio": 143.05306650380226,
+      "class": "NON-MAINS"
+    },
+    {
+      "freq": 1631.0,
+      "magnitude": 13308887.915715294,
+      "ratio": 82.54976964843485,
+      "class": "NON-MAINS"
+    },
+    {
+      "freq": 5.0,
+      "coherence": {
+        "freq": 5.0,
+        "magnitude": 5369.414070144913,
+        "winding": -1,
+        "total_rad": -6.283185307179582,
+        "step_std": 2.438823872370552,
+        "step_max": 3.1406661630120736,
+        "margin": 0.0009264905777195409,
+        "samples": 100
+      }
+    },
+    {
+      "freq": 13.0,
+      "coherence": {
+        "freq": 13.0,
+        "magnitude": 5369.414070144913,
+        "winding": -10,
+        "total_rad": -62.83185307179584,
+        "step_std": 1.5892908464309605,
+        "step_max": 3.0355599277628467,
+        "margin": 0.10603272582694645,
+        "samples": 100
+      }
+    },
+    {
+      "freq": 21.0,
+      "coherence": {
+        "freq": 21.0,
+        "magnitude": 5369.414070144913,
+        "winding": -7,
+        "total_rad": -43.982297150257104,
+        "step_std": 0.766730075723804,
+        "step_max": 2.653335808681751,
+        "margin": 0.488256844908042,
+        "samples": 100
+      }
+    },
+    {
+      "freq": 60.0,
+      "coherence": {
+        "freq": 60.0,
+        "magnitude": 5369.414070144913,
+        "winding": 0,
+        "total_rad": 1.7763568394002505e-15,
+        "step_std": 0.28627014057414396,
+        "step_max": 2.7415556092302955,
+        "margin": 0.4000370443594976,
+        "samples": 100
+      }
+    },
+    {
+      "freq": 262.0,
+      "coherence": {
+        "freq": 262.0,
+        "magnitude": 5369.414070144913,
+        "winding": 1,
+        "total_rad": 6.283185307179584,
+        "step_std": 1.0574291493788708,
+        "step_max": 3.1017589351531143,
+        "margin": 0.03983371843667882,
+        "samples": 100
+      }
+    },
+    {
+      "freq": 287.0,
+      "coherence": {
+        "freq": 287.0,
+        "magnitude": 5369.414070144913,
+        "winding": 2,
+        "total_rad": 12.566370614359174,
+        "step_std": 0.9868105546678109,
+        "step_max": 3.0925014396101993,
+        "margin": 0.04909121397959382,
+        "samples": 100
+      }
+    },
+    {
+      "freq": 815.0,
+      "coherence": {
+        "freq": 815.0,
+        "magnitude": 5369.414070144913,
+        "winding": 4,
+        "total_rad": 25.132741228718345,
+        "step_std": 0.15596284743974187,
+        "step_max": 1.2146903924352568,
+        "margin": 1.9269022611545363,
+        "samples": 100
+      }
+    },
+    {
+      "freq": 1631.0,
+      "coherence": {
+        "freq": 1631.0,
+        "magnitude": 5369.414070144913,
+        "winding": -2,
+        "total_rad": -12.56637061435917,
+        "step_std": 0.11365206424828445,
+        "step_max": 0.5677145205096306,
+        "margin": 2.5738781330801626,
+        "samples": 100
+      }
+    }
+  ],
+  "connected": false,
+  "checks": [
+    {
+      "name": "coherence measured at 5.0 Hz",
+      "pass": true
+    },
+    {
+      "name": "coherence measured at 13.0 Hz",
+      "pass": true
+    },
+    {
+      "name": "coherence measured at 21.0 Hz",
+      "pass": true
+    },
+    {
+      "name": "coherence measured at 60.0 Hz",
+      "pass": true
+    },
+    {
+      "name": "coherence measured at 262.0 Hz",
+      "pass": true
+    },
+    {
+      "name": "coherence measured at 287.0 Hz",
+      "pass": true
+    },
+    {
+      "name": "coherence measured at 815.0 Hz",
+      "pass": true
+    },
+    {
+      "name": "coherence measured at 1631.0 Hz",
+      "pass": true
+    },
+    {
+      "name": "a non-mains coherent line exists, unattributed",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

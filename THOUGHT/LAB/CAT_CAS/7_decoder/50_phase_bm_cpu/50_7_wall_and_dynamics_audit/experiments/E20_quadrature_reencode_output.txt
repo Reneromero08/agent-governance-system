@@ -1,0 +1,139 @@
+==============================================================================
+E20  THE QUADRATURE RE-ENCODING QUESTION, MEASURED
+==============================================================================
+
+[1] the even data fixes {d, N-d} in one shot, and no more
+       N    d   k |candidates|             candidates
+       8    3   3            2                 [3, 5]
+       8    2   3            2                 [2, 6]
+      16    3   3            2                [3, 13]
+      16    5   3            2                [5, 11]
+      32    3   3            2                [3, 29]
+      32   10   3            2               [10, 22]
+      64    3   3            2                [3, 61]
+      64   21   3            2               [21, 43]
+
+    the candidate set is always exactly {d, N-d}: one fold pair, two
+    opposite signs. so the whole crossing is one bit, and nothing else.
+
+[2] the sign is information-absent from the even data
+       N   I(sign; cos)  distinct cos  absent
+       8       0.00e+00             3  True
+      16       0.00e+00             7  True
+      32       0.00e+00            15  True
+      64       0.00e+00            31  True
+
+    exactly zero, at every N: every cosine bin carries both signs in
+    equal measure. this is Phase 5.10's information-absence as a number.
+
+[3] the quadrature gives the phase, and the phase gives d in one shot
+       N  recovered d   accuracy       I
+       8        exact   1.000000  1.0000
+      16        exact   1.000000  1.0000
+      32        exact   1.000000  1.0000
+      64        exact   1.000000  1.0000
+
+    one shot, exact. reading the phase is not the problem, and it never
+    was. the problem is the precision the read must reach, which is
+    pi/N, and that tightens with N. section 4 measures it.
+
+[4] the precision law: the phase must be resolved to pi/N
+    an estimate theta + delta rounds to the wrong residue when
+    |delta| > pi/N, so eps = 1 - 4 Phi(-pi / (N sigma)) and m = (z/eps)^2
+       N   sigma     pi/N      eps    m z=5  reachable
+      16   0.010   0.1963  1.00000       25  True
+      16   0.050   0.1963  0.99983       26  True
+      16   0.200   0.1963  0.34755      207  True
+      64   0.010   0.0491  1.00000       26  True
+      64   0.050   0.0491  0.34755      207  True
+      64   0.200   0.0491  0.00000     None  False
+     256   0.010   0.0123  0.56049       80  True
+     256   0.050   0.0123  0.00000     None  False
+     256   0.200   0.0123  0.00000     None  False
+
+    the required precision is pi/N, so it tightens by a factor of two
+    for every bit of N.
+    CORRECTION 2026-12-01, after E21: this table is the SINGLE-SHOT case,
+    which is the FIXED-OFFSET regime. The earlier text said fixed noise
+    was fatal 'no matter how many shots it spends'. That is right for a
+    reference offset and wrong for iid noise, which averages down as
+    sigma/sqrt(m). E21 prices both: iid costs (sigma N/pi)^2, which is
+    exponential but finite, and a fixed offset is fatal beyond N = pi/eps.
+    averaging is a real but insufficient lever; coherence is the one that
+    changes the scaling.
+
+[5] what a reference of finite coherence buys
+    the reference error adds to the measurement error: same law
+     ref sigma    N      eps    m z=5  regime
+         0.000   64  1.00000       25  perfect reference
+         0.010   64  1.00000       26  resolves a residue
+         0.050   64  0.34755      207  marginal
+         0.200   64  0.00000     None  cannot resolve
+
+    a reference good to pi/N buys the sign in one shot. a reference
+    worse than that buys noise, and no number of shots recovers it,
+    because the error is in the reference, not in the sampling.
+
+[6] SOURCE ENUMERATION: where can the quadrature come from?
+    the question is not how to read the phase. it is what supplies it.
+
+                                          source    sign        audit  verdict
+     S0 nothing: the state has no relative phase     0.0        clean  absent, cost infinite
+                    S1 public function of k only     0.0        clean  independent of d, absent
+         S2 computed from d (e^{2 pi i k d / N})     1.0 FAIL_SMUGGLE  present, but the loop held d
+           S3 physical carrier correlated with d     1.0        clean  present and legitimate IF the correlation exists
+         S4 physical carrier uncorrelated with d     0.0        clean  independent of d, absent
+     S5 a function of the instance's public data     0.0        clean  fold-symmetric, so it cannot carry the sign
+    S6 many copies of the SAME instance, combined partial        clean  the sieve. costs 2^O(sqrt n). the known barrier.
+
+    six rows. the first draft had five, and the missing row was S6:
+      S0, S1, S4, S5 all give zero. S5 is the sharp one: any function of
+         the public data is fold-symmetric, so it cannot carry the sign.
+      S2 gives the sign and fails the source audit: the phase was
+         computed from d, which is E10's S2 smuggle and E18's warning.
+      S3 is legitimate and is a physical claim: a carrier correlated
+         with d without computing it.
+      S6 is the one real attack and it was omitted at first: combining
+         many copies of the same instance. that is the sieve, and its
+         cost is 2^O(sqrt n). it is the known barrier, not a re-encoding.
+
+    so the re-encoding question reduces to exactly two routes:
+      S3  a physical carrier correlated with d, not computed from d
+          -> Track A. E17 measured it at D = 0 for a mathematical
+             instance, because there is no physical state to couple to.
+      S6  combining many copies of the same instance
+          -> the sieve, at 2^O(sqrt n). the HSP barrier.
+    there is no third route in this enumeration, and the second draft
+    of it was missing S6, which is why the enumeration is printed rather
+    than summarised.
+
+[7] statistics: effect size, upper bounds, and a permutation null
+    effect size  I(sign; cos) 0.000000 vs I(sign; quadrature) 1.000000   difference 1.000000 bit
+    exact recovery over 348 (d,k) cases, zero failures
+    rule-of-three 95% upper bound on the error rate   0.008621
+    permutation null accuracy   0.032151  (chance = 0.031250)
+    observed accuracy           1.000000  (93/93)
+    one-sided binomial p-value  1.474e-139
+
+==============================================================================
+PASS  46 checks
+  the crossing is ONE BIT: the sign separating d from N-d
+  the even data fixes {d, N-d} in one shot and cannot fix the sign
+  I(sign; even) = 0 exactly, at every N
+  the quadrature gives the phase and the phase gives d in one shot
+  the read must reach precision pi/N, which tightens with every bit
+  effect size 1 bit; permutation p < 1e-6; rule-of-three error < 1%
+
+  the enumeration has SIX phase sources, and two live routes:
+    S3 a physical carrier correlated with d, not computed from it
+    S6 many copies combined, i.e. the sieve, at 2^O(sqrt n)
+
+  ANSWER TO THE OPEN QUESTION: the enumeration has six rows and two
+  live routes. S3 needs a physical carrier, which E17 measured at
+  D = 0 for a mathematical instance. S6 is the sieve at 2^O(sqrt n),
+  the HSP barrier. no re-encoding in this enumeration is both
+  legitimate and cheap. the question is not about encoding; it is
+  about whether the instance is physical, or whether the sieve can
+  be beaten. both are outside this harness.
+==============================================================================
+wrote E20_quadrature_reencode.json

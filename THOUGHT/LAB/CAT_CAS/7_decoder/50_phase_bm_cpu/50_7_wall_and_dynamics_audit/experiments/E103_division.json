@@ -1,0 +1,74 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E103_DIVISION.md",
+  "seed": 10300,
+  "rows": [
+    {
+      "m": 6,
+      "N": 1739,
+      "p": 47,
+      "q": 37,
+      "vars": 673,
+      "clauses": 2092,
+      "pycosat_ok": true,
+      "pycosat_s": 0.001687765121459961,
+      "c_success": false,
+      "c_flips": 0,
+      "c_s": 11.928446054458618,
+      "replay_factor_ok": null,
+      "replay_restored": null
+    },
+    {
+      "m": 7,
+      "N": 12091,
+      "p": 107,
+      "q": 113,
+      "vars": 897,
+      "clauses": 2804,
+      "pycosat_ok": true,
+      "pycosat_s": 0.0029473304748535156,
+      "c_success": false,
+      "c_flips": 0,
+      "c_s": 16.011777877807617,
+      "replay_factor_ok": null,
+      "replay_restored": null
+    },
+    {
+      "m": 8,
+      "N": 51983,
+      "p": 227,
+      "q": 229,
+      "vars": 1153,
+      "clauses": 3620,
+      "pycosat_ok": true,
+      "pycosat_s": 0.004003763198852539,
+      "c_success": false,
+      "c_flips": 0,
+      "c_s": 20.709206342697144,
+      "replay_factor_ok": null,
+      "replay_restored": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 pycosat validates the division CNF and the divisor divides N",
+      "pass": true
+    },
+    {
+      "name": "C2 the strengthened C search solves m=6",
+      "pass": false
+    },
+    {
+      "name": "C3 every replay verifies the divisor and restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "C4 the division profile is recorded for m=6..8",
+      "pass": true
+    },
+    {
+      "name": "C5 if m=6 fails, the encoding did not move the E101 wall",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "bits": 24,
+      "cap": 16384,
+      "median_K": 971.0,
+      "time": 0.0024732855905313044,
+      "success": 5,
+      "trials": 5,
+      "ci": [
+        0.5655085052479191,
+        1.0
+      ]
+    },
+    {
+      "bits": 28,
+      "cap": 65536,
+      "median_K": 5754.0,
+      "time": 0.015873106801882385,
+      "success": 4,
+      "trials": 5,
+      "ci": [
+        0.3755282641185388,
+        0.9637768390302125
+      ]
+    },
+    {
+      "bits": 32,
+      "cap": 262144,
+      "median_K": 36057.0,
+      "time": 0.2608873468008824,
+      "success": 3,
+      "trials": 5,
+      "ci": [
+        0.23071993220883708,
+        0.8823817688407467
+      ]
+    },
+    {
+      "bits": 36,
+      "cap": 1048576,
+      "median_K": 1048576.0,
+      "time": 2.109748237207532,
+      "success": 2,
+      "trials": 5,
+      "ci": [
+        0.1176182311592533,
+        0.769280067791163
+      ]
+    },
+    {
+      "bits": 40,
+      "cap": 4194304,
+      "median_K": 4194304.0,
+      "time": 8.428742590203182,
+      "success": 2,
+      "trials": 5,
+      "ci": [
+        0.1176182311592533,
+        0.769280067791163
+      ]
+    }
+  ],
+  "slope": 0.7915748880855582,
+  "slope_se": 0.0593703934039262,
+  "slope_ci": [
+    0.6752089170138629,
+    0.9079408591572535
+  ],
+  "checks": [
+    {
+      "name": "24-bit: the collision factors N",
+      "pass": true
+    },
+    {
+      "name": "28-bit: the collision factors N",
+      "pass": true
+    },
+    {
+      "name": "32-bit: the collision factors N",
+      "pass": true
+    },
+    {
+      "name": "36-bit: the collision factors N",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the collision factors N",
+      "pass": true
+    },
+    {
+      "name": "the collision scales no better than sqrt(N)",
+      "pass": true
+    },
+    {
+      "name": "the collision is not better than the scanner at 40 bits",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

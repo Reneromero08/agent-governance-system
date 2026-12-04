@@ -1,0 +1,98 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E73_TAPE_QPE_GATES.md",
+  "rows": [
+    {
+      "N": 15,
+      "a": 2,
+      "T": 6,
+      "w": 4,
+      "order": 4,
+      "x": 0,
+      "map": 4,
+      "inv_err": 8.767899682940723e-15,
+      "digest_ok": false,
+      "norm": 0.9999999999999999,
+      "native": 42,
+      "classical": 7,
+      "gamma": 0.16666666666666666
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "T": 6,
+      "w": 5,
+      "order": 6,
+      "x": 0,
+      "map": 6,
+      "inv_err": 8.221641139561687e-15,
+      "digest_ok": false,
+      "norm": 0.9999999999999997,
+      "native": 42,
+      "classical": 10,
+      "gamma": 0.23809523809523808
+    },
+    {
+      "N": 255,
+      "a": 2,
+      "T": 8,
+      "w": 8,
+      "order": 8,
+      "x": 0,
+      "map": 8,
+      "inv_err": 3.479237348877956e-14,
+      "digest_ok": false,
+      "norm": 0.9999999999999994,
+      "native": 72,
+      "classical": 127,
+      "gamma": 1.7638888888888888
+    }
+  ],
+  "gamma_growth": 10.583333333333334,
+  "checks": [
+    {
+      "name": "(15,2): the gates recover the order",
+      "pass": true
+    },
+    {
+      "name": "(15,2): the inverse restores to < 1e-12",
+      "pass": true
+    },
+    {
+      "name": "(15,2): the tape state norm is 1",
+      "pass": true
+    },
+    {
+      "name": "(21,2): the gates recover the order",
+      "pass": true
+    },
+    {
+      "name": "(21,2): the inverse restores to < 1e-12",
+      "pass": true
+    },
+    {
+      "name": "(21,2): the tape state norm is 1",
+      "pass": true
+    },
+    {
+      "name": "(255,2): the gates recover the order",
+      "pass": true
+    },
+    {
+      "name": "(255,2): the inverse restores to < 1e-12",
+      "pass": true
+    },
+    {
+      "name": "(255,2): the tape state norm is 1",
+      "pass": true
+    },
+    {
+      "name": "Gamma > 1 at the largest N",
+      "pass": true
+    },
+    {
+      "name": "Gamma grows with N",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

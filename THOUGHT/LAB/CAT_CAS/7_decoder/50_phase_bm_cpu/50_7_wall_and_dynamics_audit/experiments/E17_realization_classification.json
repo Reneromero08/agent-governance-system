@@ -1,0 +1,397 @@
+{
+  "rows": [
+    {
+      "realization": "grating_discrete",
+      "N": 5,
+      "d": 1,
+      "gap": 4.440892098500626e-16,
+      "overlap": 0.9999999999999999,
+      "D": 1.4901161193847656e-08
+    },
+    {
+      "realization": "grating_discrete",
+      "N": 5,
+      "d": 2,
+      "gap": 3.3306690738754696e-16,
+      "overlap": 1.0,
+      "D": 0.0
+    },
+    {
+      "realization": "grating_discrete",
+      "N": 7,
+      "d": 1,
+      "gap": 2.3314683517128287e-15,
+      "overlap": 0.9999999999999997,
+      "D": 2.5809568279517847e-08
+    },
+    {
+      "realization": "grating_discrete",
+      "N": 7,
+      "d": 2,
+      "gap": 2.4424906541753444e-15,
+      "overlap": 1.0,
+      "D": 0.0
+    },
+    {
+      "realization": "grating_discrete",
+      "N": 7,
+      "d": 3,
+      "gap": 1.2212453270876722e-15,
+      "overlap": 1.0000000000000002,
+      "D": 0.0
+    },
+    {
+      "realization": "grating_discrete",
+      "N": 11,
+      "d": 1,
+      "gap": 1.6653345369377348e-15,
+      "overlap": 0.9999999999999998,
+      "D": 2.1073424255447017e-08
+    },
+    {
+      "realization": "grating_discrete",
+      "N": 11,
+      "d": 2,
+      "gap": 1.4988010832439613e-15,
+      "overlap": 0.9999999999999998,
+      "D": 2.1073424255447017e-08
+    },
+    {
+      "realization": "grating_discrete",
+      "N": 11,
+      "d": 3,
+      "gap": 1.2212453270876722e-15,
+      "overlap": 1.0,
+      "D": 0.0
+    },
+    {
+      "realization": "grating_continuous",
+      "N": 5,
+      "d": 1,
+      "gap": 1.0,
+      "overlap": 0.6666666666666666,
+      "D": 0.7453559924999299
+    },
+    {
+      "realization": "grating_continuous",
+      "N": 5,
+      "d": 2,
+      "gap": 1.0,
+      "overlap": 0.6666666666666666,
+      "D": 0.7453559924999299
+    },
+    {
+      "realization": "grating_continuous",
+      "N": 7,
+      "d": 1,
+      "gap": 1.0,
+      "overlap": 0.6666666666666664,
+      "D": 0.7453559924999301
+    },
+    {
+      "realization": "grating_continuous",
+      "N": 7,
+      "d": 2,
+      "gap": 1.0,
+      "overlap": 0.6666666666666665,
+      "D": 0.74535599249993
+    },
+    {
+      "realization": "grating_continuous",
+      "N": 7,
+      "d": 3,
+      "gap": 1.0,
+      "overlap": 0.6666666666666665,
+      "D": 0.74535599249993
+    },
+    {
+      "realization": "grating_continuous",
+      "N": 11,
+      "d": 1,
+      "gap": 1.0,
+      "overlap": 0.6666666666666665,
+      "D": 0.74535599249993
+    },
+    {
+      "realization": "grating_continuous",
+      "N": 11,
+      "d": 2,
+      "gap": 1.0,
+      "overlap": 0.6666666666666665,
+      "D": 0.74535599249993
+    },
+    {
+      "realization": "grating_continuous",
+      "N": 11,
+      "d": 3,
+      "gap": 1.0,
+      "overlap": 0.6666666666666665,
+      "D": 0.74535599249993
+    },
+    {
+      "realization": "s1_winding",
+      "w": 1,
+      "overlap": 1.3642420526593925e-16,
+      "D": 1.0
+    },
+    {
+      "realization": "s1_winding",
+      "w": 2,
+      "overlap": 1.5942121665792097e-16,
+      "D": 1.0
+    },
+    {
+      "realization": "s1_winding",
+      "w": 3,
+      "overlap": 1.2732925824820997e-16,
+      "D": 1.0
+    }
+  ],
+  "table": [
+    {
+      "realization": "grating, discrete (sampled)",
+      "D": 0.0,
+      "mode": "representation",
+      "note": "no instrument can help"
+    },
+    {
+      "realization": "grating, continuous",
+      "D": 0.7453559924999299,
+      "mode": "access",
+      "note": "declare the direct measurement"
+    },
+    {
+      "realization": "S^1 winding loop, w != 0",
+      "D": 1.0,
+      "mode": "access",
+      "note": "the direction of a loop is physical"
+    },
+    {
+      "realization": "Phenom PDN, fold-derived workload",
+      "D": 0.0,
+      "mode": "representation",
+      "note": "continuous but uncoupled: the drive cannot differ"
+    },
+    {
+      "realization": "Phenom PDN, d-written workload",
+      "D": 1.0,
+      "mode": "smuggle",
+      "note": "exposed by construction, and caught"
+    }
+  ],
+  "checks": [
+    {
+      "name": "discrete: identical at N=5 d=1",
+      "pass": true
+    },
+    {
+      "name": "discrete: D = 0 at N=5 d=1",
+      "pass": true
+    },
+    {
+      "name": "discrete: identical at N=5 d=2",
+      "pass": true
+    },
+    {
+      "name": "discrete: D = 0 at N=5 d=2",
+      "pass": true
+    },
+    {
+      "name": "discrete: identical at N=7 d=1",
+      "pass": true
+    },
+    {
+      "name": "discrete: D = 0 at N=7 d=1",
+      "pass": true
+    },
+    {
+      "name": "discrete: identical at N=7 d=2",
+      "pass": true
+    },
+    {
+      "name": "discrete: D = 0 at N=7 d=2",
+      "pass": true
+    },
+    {
+      "name": "discrete: identical at N=7 d=3",
+      "pass": true
+    },
+    {
+      "name": "discrete: D = 0 at N=7 d=3",
+      "pass": true
+    },
+    {
+      "name": "discrete: identical at N=11 d=1",
+      "pass": true
+    },
+    {
+      "name": "discrete: D = 0 at N=11 d=1",
+      "pass": true
+    },
+    {
+      "name": "discrete: identical at N=11 d=2",
+      "pass": true
+    },
+    {
+      "name": "discrete: D = 0 at N=11 d=2",
+      "pass": true
+    },
+    {
+      "name": "discrete: identical at N=11 d=3",
+      "pass": true
+    },
+    {
+      "name": "discrete: D = 0 at N=11 d=3",
+      "pass": true
+    },
+    {
+      "name": "continuous: differs at N=5 d=1",
+      "pass": true
+    },
+    {
+      "name": "continuous: overlap = 2/3 at N=5 d=1",
+      "pass": true
+    },
+    {
+      "name": "continuous: D = sqrt5/3 at N=5 d=1",
+      "pass": true
+    },
+    {
+      "name": "continuous: differs at N=5 d=2",
+      "pass": true
+    },
+    {
+      "name": "continuous: overlap = 2/3 at N=5 d=2",
+      "pass": true
+    },
+    {
+      "name": "continuous: D = sqrt5/3 at N=5 d=2",
+      "pass": true
+    },
+    {
+      "name": "continuous: differs at N=7 d=1",
+      "pass": true
+    },
+    {
+      "name": "continuous: overlap = 2/3 at N=7 d=1",
+      "pass": true
+    },
+    {
+      "name": "continuous: D = sqrt5/3 at N=7 d=1",
+      "pass": true
+    },
+    {
+      "name": "continuous: differs at N=7 d=2",
+      "pass": true
+    },
+    {
+      "name": "continuous: overlap = 2/3 at N=7 d=2",
+      "pass": true
+    },
+    {
+      "name": "continuous: D = sqrt5/3 at N=7 d=2",
+      "pass": true
+    },
+    {
+      "name": "continuous: differs at N=7 d=3",
+      "pass": true
+    },
+    {
+      "name": "continuous: overlap = 2/3 at N=7 d=3",
+      "pass": true
+    },
+    {
+      "name": "continuous: D = sqrt5/3 at N=7 d=3",
+      "pass": true
+    },
+    {
+      "name": "continuous: differs at N=11 d=1",
+      "pass": true
+    },
+    {
+      "name": "continuous: overlap = 2/3 at N=11 d=1",
+      "pass": true
+    },
+    {
+      "name": "continuous: D = sqrt5/3 at N=11 d=1",
+      "pass": true
+    },
+    {
+      "name": "continuous: differs at N=11 d=2",
+      "pass": true
+    },
+    {
+      "name": "continuous: overlap = 2/3 at N=11 d=2",
+      "pass": true
+    },
+    {
+      "name": "continuous: D = sqrt5/3 at N=11 d=2",
+      "pass": true
+    },
+    {
+      "name": "continuous: differs at N=11 d=3",
+      "pass": true
+    },
+    {
+      "name": "continuous: overlap = 2/3 at N=11 d=3",
+      "pass": true
+    },
+    {
+      "name": "continuous: D = sqrt5/3 at N=11 d=3",
+      "pass": true
+    },
+    {
+      "name": "equal on the integer lattice",
+      "pass": true
+    },
+    {
+      "name": "different at the half-lattice",
+      "pass": true
+    },
+    {
+      "name": "winding orthogonal at w=1",
+      "pass": true
+    },
+    {
+      "name": "winding D = 1 at w=1",
+      "pass": true
+    },
+    {
+      "name": "winding orthogonal at w=2",
+      "pass": true
+    },
+    {
+      "name": "winding D = 1 at w=2",
+      "pass": true
+    },
+    {
+      "name": "winding orthogonal at w=3",
+      "pass": true
+    },
+    {
+      "name": "winding D = 1 at w=3",
+      "pass": true
+    },
+    {
+      "name": "fold-derived workload is o-blind",
+      "pass": true
+    },
+    {
+      "name": "d-written workload is o-dependent",
+      "pass": true
+    },
+    {
+      "name": "continuity without coupling is blind",
+      "pass": true
+    },
+    {
+      "name": "coupled and continuous is exposed",
+      "pass": true
+    },
+    {
+      "name": "coupled but discrete is blind",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

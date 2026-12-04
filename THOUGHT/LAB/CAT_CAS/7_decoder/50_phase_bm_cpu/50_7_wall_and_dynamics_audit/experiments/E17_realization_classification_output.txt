@@ -1,0 +1,116 @@
+==============================================================================
+E17  WHICH REALIZATION EXPOSES THE SHIFT DIRECTION?
+==============================================================================
+
+    criterion: D(rho_+, rho_-) > 0 means some measurement distinguishes.
+    D is the trace distance, i.e. the maximum advantage over ALL measurements.
+    D = 0 is therefore a proof, not a failure to find an instrument.
+
+[1] grating, discrete realization: N slits sampled at the integer lattice
+      N   d   max|t_d(k)-t_Nd(k)|   overlap        D  mode
+      5   1             4.441e-16  1.000000  1.5e-08  representation
+      5   2             3.331e-16  1.000000  0.0e+00  representation
+      7   1             2.331e-15  1.000000  2.6e-08  representation
+      7   2             2.442e-15  1.000000  0.0e+00  representation
+      7   3             1.221e-15  1.000000  0.0e+00  representation
+     11   1             1.665e-15  1.000000  2.1e-08  representation
+     11   2             1.499e-15  1.000000  2.1e-08  representation
+     11   3             1.221e-15  1.000000  0.0e+00  representation
+
+[2] grating, continuous realization: the same object, not sampled
+      N   d   max|t_d(x)-t_Nd(x)|   overlap        D  predicted
+      5   1              1.000000  0.666667 0.745356  2/3, sqrt5/3
+      5   2              1.000000  0.666667 0.745356  2/3, sqrt5/3
+      7   1              1.000000  0.666667 0.745356  2/3, sqrt5/3
+      7   2              1.000000  0.666667 0.745356  2/3, sqrt5/3
+      7   3              1.000000  0.666667 0.745356  2/3, sqrt5/3
+     11   1              1.000000  0.666667 0.745356  2/3, sqrt5/3
+     11   2              1.000000  0.666667 0.745356  2/3, sqrt5/3
+     11   3              1.000000  0.666667 0.745356  2/3, sqrt5/3
+
+    the overlap is exactly 2/3 for every N and d, so D = sqrt(5)/3 =
+    0.745356. a closed form, not a numerical accident: the cos terms
+    integrate to zero over a full period and only the constant survives.
+
+[3] why: the fold is the aliasing ambiguity of the integer lattice
+    N=5, d=2 vs 3:
+           x       t_d(x)      t_Nd(x)    equal
+         0.0     1.000000     1.000000     True
+         0.5     0.654508     0.345492    False
+         1.0     0.095492     0.095492     True
+         1.5     0.095492     0.904508    False
+         2.0     0.654508     0.654508     True
+         2.5     1.000000     0.000000    False
+         3.0     0.654508     0.654508     True
+
+    equal on every integer sample:            True
+    max difference at the half-lattice:       1.000000
+    the fold identifies two functions that agree on the sample grid and
+    differ between samples. that is aliasing, and the wall is the grid.
+
+[4] S^1 winding loop: gamma_w versus gamma_(-w)
+      w  |<g_w,g_-w>|        D  mode
+      1      0.000000 1.000000  access
+      2      0.000000 1.000000  access
+      3      0.000000 1.000000  access
+
+    orthogonal for every nonzero winding, so D = 1. the direction of a
+    closed loop is as physical as anything gets. this is not a wall at
+    all from the object's side; it is a wall only for a projection that
+    records |w| and discards the sign.
+
+[5] Phenom PDN with a workload derived from the fold-even instance
+    the instance is the same object for d and N-d, so any workload
+    computed from it is bit-identical, so the PDN sees the same drive.
+    workload gap between o=+1 and o=-1     3.331e-16
+    drive sequences identical              True
+    identical drive -> identical PDN state -> D = 0. representation.
+    this is the case the carrier tomography would measure, and it cannot
+    return a bias, because there is nothing to drive a difference.
+
+[6] Phenom PDN with a workload written from d
+    workload gap between o=+1 and o=-1     1.000
+    the drive differs, so D > 0, so the PDN carries the orientation.
+    and it is a smuggle: the experimenter wrote d into the workload.
+    E10 section 11 case S2. the audit fires.
+
+[6b] continuity is necessary but NOT sufficient: the carrier must couple
+     a continuous carrier with no coupling to o is still D = 0.
+                                    carrier  continuous  coupled         D  mode
+                PDN phase, uncoupled from o        True    False  0.000000  representation
+                 grating continuum, coupled        True     True  0.745356  access
+                   sampled grating, coupled       False     True  0.000000  representation
+
+     exposure needs BOTH: the carrier must be continuous so the
+     distinction survives between samples, and coupled so the distinction
+     is there in the first place. the PDN is continuous but has no
+     legitimate coupling to a fold orientation, so D = 0.
+
+[7] the classification
+                           realization         D             mode  crossing
+    ------------------------------------------------------------------------
+           grating, discrete (sampled)  0.000000   representation  no instrument can help
+                   grating, continuous  0.745356           access  declare the direct measurement
+              S^1 winding loop, w != 0  1.000000           access  the direction of a loop is physical
+     Phenom PDN, fold-derived workload  0.000000   representation  continuous but uncoupled: the drive cannot differ
+        Phenom PDN, d-written workload  1.000000          smuggle  exposed by construction, and caught
+
+    the rule
+    D > 0  ->  access. the object has the channel; the projection omitted
+               it. crossing is a declaration, not a measurement campaign.
+    D = 0  ->  representation. no instrument can help, at any budget.
+    the difference between the two grating rows is SAMPLING, nothing else.
+
+==============================================================================
+PASS  53 checks
+  discrete grating: D = 0 exactly. the orientation is not physical.
+  continuous grating: D = sqrt(5)/3 exactly, overlap 2/3.
+  the difference is aliasing on the integer lattice.
+  S^1 winding: D = 1. direction is physical.
+  PDN with a fold-derived workload: D = 0. no bias is possible.
+  PDN with a d-written workload: D > 0 and it is a smuggle.
+  exposure needs continuity AND coupling; neither alone suffices
+  the PDN is continuous but uncoupled, so it cannot answer this
+  the grating continuum is both, and a half-lattice sample reads it
+==============================================================================
+wrote E17_realization_classification.json

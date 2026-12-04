@@ -1,0 +1,234 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E74_TAPE_1024_2048.md",
+  "rows": [
+    {
+      "method": "ACZ",
+      "N": 1024,
+      "d": 511,
+      "q": 3,
+      "reads": true,
+      "restored": true,
+      "map": 511,
+      "ok": true,
+      "gamma": 56.888888888888886,
+      "state": 8
+    },
+    {
+      "method": "ACZ",
+      "N": 4096,
+      "d": 2047,
+      "q": 3,
+      "reads": true,
+      "restored": true,
+      "map": 2047,
+      "ok": true,
+      "gamma": 227.55555555555554,
+      "state": 8
+    },
+    {
+      "method": "ACZ",
+      "N": 16384,
+      "d": 8191,
+      "q": 4,
+      "reads": true,
+      "restored": true,
+      "map": 8191,
+      "ok": true,
+      "gamma": 682.6666666666666,
+      "state": 8
+    },
+    {
+      "method": "ACZ",
+      "N": 65536,
+      "d": 32767,
+      "q": 4,
+      "reads": true,
+      "restored": true,
+      "map": 32767,
+      "ok": true,
+      "gamma": 2730.6666666666665,
+      "state": 8
+    },
+    {
+      "method": "QPE",
+      "N": 1024,
+      "a": 3,
+      "T": 10,
+      "w": 10,
+      "order": 256,
+      "map": 256,
+      "ok": true,
+      "inv_err": 1.453356323453858e-13,
+      "state": 1048576,
+      "gamma": 4.654545454545454
+    },
+    {
+      "method": "QPE",
+      "N": 2048,
+      "a": 3,
+      "T": 11,
+      "w": 11,
+      "order": 512,
+      "map": 512,
+      "ok": true,
+      "inv_err": 2.908420898843249e-13,
+      "state": 4194304,
+      "gamma": 7.757575757575758
+    },
+    {
+      "method": "QPE",
+      "N": 4096,
+      "a": 3,
+      "T": 12,
+      "w": 12,
+      "order": 1024,
+      "map": 1024,
+      "ok": true,
+      "inv_err": 5.824349668594001e-13,
+      "state": 16777216,
+      "gamma": 13.128205128205128
+    },
+    {
+      "method": "QPE",
+      "N": 8192,
+      "a": 3,
+      "T": 13,
+      "w": 13,
+      "order": 2048,
+      "map": 2048,
+      "ok": true,
+      "inv_err": 1.164534739479506e-12,
+      "state": 67108864,
+      "gamma": 22.505494505494507
+    }
+  ],
+  "acz_growth": 48.0,
+  "qpe_growth": 4.835164835164836,
+  "checks": [
+    {
+      "name": "ACZ N=1024: the tape read is k*d mod N",
+      "pass": true
+    },
+    {
+      "name": "ACZ N=1024: the tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "ACZ N=1024: the ACZ recovers d",
+      "pass": true
+    },
+    {
+      "name": "ACZ N=1024: Gamma > 10",
+      "pass": true
+    },
+    {
+      "name": "ACZ N=4096: the tape read is k*d mod N",
+      "pass": true
+    },
+    {
+      "name": "ACZ N=4096: the tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "ACZ N=4096: the ACZ recovers d",
+      "pass": true
+    },
+    {
+      "name": "ACZ N=4096: Gamma > 10",
+      "pass": true
+    },
+    {
+      "name": "ACZ N=16384: the tape read is k*d mod N",
+      "pass": true
+    },
+    {
+      "name": "ACZ N=16384: the tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "ACZ N=16384: the ACZ recovers d",
+      "pass": true
+    },
+    {
+      "name": "ACZ N=16384: Gamma > 10",
+      "pass": true
+    },
+    {
+      "name": "ACZ N=65536: the tape read is k*d mod N",
+      "pass": true
+    },
+    {
+      "name": "ACZ N=65536: the tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "ACZ N=65536: the ACZ recovers d",
+      "pass": true
+    },
+    {
+      "name": "ACZ N=65536: Gamma > 10",
+      "pass": true
+    },
+    {
+      "name": "QPE N=1024: the gates recover the order",
+      "pass": true
+    },
+    {
+      "name": "QPE N=1024: the inverse restores to < 1e-12",
+      "pass": true
+    },
+    {
+      "name": "QPE N=1024: Gamma > 1",
+      "pass": true
+    },
+    {
+      "name": "QPE N=2048: the gates recover the order",
+      "pass": true
+    },
+    {
+      "name": "QPE N=2048: the inverse restores to < 1e-12",
+      "pass": true
+    },
+    {
+      "name": "QPE N=2048: Gamma > 1",
+      "pass": true
+    },
+    {
+      "name": "QPE N=4096: the gates recover the order",
+      "pass": true
+    },
+    {
+      "name": "QPE N=4096: the inverse restores to < 1e-12",
+      "pass": true
+    },
+    {
+      "name": "QPE N=4096: Gamma > 1",
+      "pass": true
+    },
+    {
+      "name": "QPE N=8192: the gates recover the order",
+      "pass": true
+    },
+    {
+      "name": "QPE N=8192: the inverse restores to < 1e-12",
+      "pass": false
+    },
+    {
+      "name": "QPE N=8192: Gamma > 1",
+      "pass": true
+    },
+    {
+      "name": "the ACZ Gamma grows with N",
+      "pass": true
+    },
+    {
+      "name": "the QPE Gamma grows with N",
+      "pass": true
+    },
+    {
+      "name": "the ACZ tape is bit-exact at every N",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

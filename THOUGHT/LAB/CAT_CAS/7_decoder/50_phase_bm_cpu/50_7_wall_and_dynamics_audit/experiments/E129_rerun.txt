@@ -1,0 +1,18 @@
+====================================================================================================
+E129  THE GROUP-ALGEBRA TRACE PREFIX AND THE FIRST-JUMP BARRIER
+====================================================================================================
+prereg PREREG_E129_TRACE_PREFIX.md; K=256
+small N=77 a=2 r=30 rp=3 rq=10 first_jump=3 all_one=False period=30 cand=30 rec=True null=0.00
+small N=91 a=2 r=12 rp=3 rq=12 first_jump=3 all_one=False period=12 cand=12 rec=True null=0.00
+small N=119 a=2 r=24 rp=3 rq=8 first_jump=3 all_one=False period=24 cand=24 rec=True null=0.00
+large N=1022117 a=5 r=127512 rp=504 rq=1012 first_jump=504 all_one=True period=1 cand=None rec=False null=0.00
+large N=1028171 a=2 r=256536 rp=504 rq=1018 first_jump=504 all_one=True period=1 cand=None rec=False null=0.00
+large N=1030189 a=2 r=42840 rp=504 rq=340 first_jump=340 all_one=True period=1 cand=None rec=False null=0.00
+
+  PASS  C1 small-order cases recover r from the trace prefix
+  PASS  C2 large-order cases are blind: prefix all one and no valid r
+  PASS  C3 the shuffled null is at chance (<=0.10)
+  PASS  C4 the exact pow verification holds for the recovered cases
+  PASS  C5 the barrier: the first jump exceeds K for the large cases
+  PASS  5/5
+wrote E129_trace_prefix.json

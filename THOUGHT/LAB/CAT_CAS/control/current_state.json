@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "mission_id": "CAT_CAS_UNBOUNDED_COMPUTE_V1",
-  "state_date": "2026-07-17",
+  "state_date": "2026-12-03",
   "source_freeze": {
     "main_commit_at_control_plane_start": "32b5af119a03bc48bb00f279e6cc0014406147ad",
     "audio_branch": "codex/audio-frequency-wave-substrate",
@@ -20,7 +20,10 @@
     "phase_native_projection_transduction": "GAIN_COVARIANT_RESULT_ESTABLISHED",
     "query_separated_relational_access": "NOT_RESOLVED",
     "physical_fixed_point_advantage": "NOT_ESTABLISHED",
-    "external_bounty_acceptance": "NOT_YET_RECORDED"
+    "external_bounty_acceptance": "NOT_YET_RECORDED",
+    "wall_and_dynamics_half_carrier": "LIVE_WHEN_ORIENTATION_BOUND",
+    "wall_and_dynamics_phase_channel": "LIVE_SENDER_OWNED",
+    "wall_and_dynamics_public_binding": "NOT_ESTABLISHED"
   },
   "active_frontiers": [
     {
@@ -66,6 +69,20 @@
         "TRACK8_DOMAIN_ADAPTERS_NOT_SUBMISSION_READY",
         "EXTERNAL_BOUNTY_ACCEPTANCE_NOT_ESTABLISHED"
       ]
+    },
+    {
+      "id": "WALL_AND_DYNAMICS_E152",
+      "state": "PUBLIC_TAPE_BINDING_OPEN__HALF_AND_PHASE_CARRIERS_LIVE__NO_POLY_ORDER_ROUTE",
+      "claim_tokens": [
+        "PUBLIC_TAPE_INFORMATION_ABSENT",
+        "HALF_CARRIER_LIVE",
+        "PHASE_CHANNEL_LIVE_SENDER_OWNED",
+        "PUBLIC_BINDING_OPEN",
+        "POLY_ORDER_ROUTE_NOT_ESTABLISHED"
+      ],
+      "state_source": "7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/SMALL_WALL_STATE.md",
+      "authorized_next_action": "PUBLIC_BINDING_REENCODING_OR_QPE",
+      "live_authority": "NONE_INHERITED"
     }
   ],
   "critical_blockers": [
@@ -73,7 +90,9 @@
     "ANSWER_CACHE_EXCLUSION",
     "PHYSICAL_R2_RESTORATION",
     "PHYSICAL_FIXED_POINT_SCALING",
-    "FIRST_EXTERNAL_ACCEPTANCE"
+    "FIRST_EXTERNAL_ACCEPTANCE",
+    "PUBLIC_TAPE_BINDING",
+    "POLY_ORDER_ROUTE"
   ],
   "state_rules": [
     "This file is the compact control surface, not a replacement for evidence packs.",

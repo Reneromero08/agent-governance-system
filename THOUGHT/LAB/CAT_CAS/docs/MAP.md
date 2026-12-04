@@ -110,7 +110,7 @@ cross-domain transfer (51+).
 | # | Experiment | What |
 |---|------------|------|
 | 49 | the_decoder | Extractive proof + decodability boundary (14 sub-experiments): locates the irreducible wall at lattice hardness. |
-| 50 | phase_bm_cpu | Physical test of crossing the decoder wall (bare-metal CPU substrate). Lives at `7_decoder/50_phase_bm_cpu`. |
+| 50 | phase_bm_cpu | Physical test of crossing the decoder wall (bare-metal CPU substrate). Lives at `7_decoder/50_phase_bm_cpu` (includes `50_7_wall_and_dynamics_audit` E1-E235 wall & dynamics audit). |
 
 ## 8_external_frontiers (51+) — independent adjudication & transfer
 

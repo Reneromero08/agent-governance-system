@@ -1,0 +1,15 @@
+====================================================================================================
+E114  THE POST-BIT WORK-STATE RANK GAP
+====================================================================================================
+prereg PREREG_E114_RANK_GAP.md
+N=21 t=10 bit=9 exact_rank=5 exact_marginal=0.5000 circuit_support=2
+N=21 t=10 bit=8 exact_rank=6 exact_marginal=0.3333 circuit_support=2
+N=33 t=12 bit=11 exact_rank=9 exact_marginal=0.5000 circuit_support=2
+N=33 t=12 bit=10 exact_rank=10 exact_marginal=0.4000 circuit_support=2
+
+  PASS  C1 the exact post-bit work state has rank > 2
+  PASS  C2 the circuit post-bit state is a 1-2 element pure state
+  PASS  C3 the exact marginal is a smooth orbit fraction
+  PASS  C4 the rank gap is structural: the circuit cannot match without the orbit
+  PASS  4/4
+wrote E114_rank_gap.json

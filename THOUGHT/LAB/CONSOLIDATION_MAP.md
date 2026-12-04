@@ -14,7 +14,7 @@
 | `main` | Canonical governance & baseline | Untouched until ready to integrate |
 | `lab/consolidated` | **All finished / dormant Lab research in one place** (this branch) | Ready for inspection & search |
 | `neon/catalytic-phase-frontier` | Active Neon C / Phase-QEMU V14 / N7 3-SAT frontier (`../agent-governance-system-neon`) | Active — hands-off |
-| `codex/catalytic-quantum-universal-verification` | Active 07 quantum simulator & E1–E235 claim audit (`../agent-governance-system-catalytic-quantum-universal-verification`) | Active — hands-off |
+| `governance/cat-cas-gates` | Merged root-level `.githooks/pre-commit` (`lab_scope.py` + `lab_gate.py`), CAT_CAS CI workflows, and `CHANGELOG.md` off `main` | Ready to merge into `main` |
 
 ---
 
@@ -33,7 +33,7 @@ If the user mentions any of these topics or old branch names, look at the exact 
 | **External Frontiers — Exp 60 (Catalytic Crypto Bootstrap & External Prizes)** (`backup/local-main-exp60-022f373e`) | `THOUGHT/LAB/CAT_CAS/8_external_frontiers/60_catalytic_crypto_bootstrap/` and `THOUGHT/LAB/CAT_CAS/8_external_frontiers/EXTERNAL_PRIZES.md` |
 | **Constraint Relational Trace / Hybrid Event Geometry Proof Campaign** (`origin/codex/constraint-relational-trace-proof-campaign`) | `THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/constraint_relational_trace_v1/` and `THOUGHT/LAB/CAT_CAS/tests/constraint_relational_trace/` |
 | **Neon Phase Frontier (N1–N7, Phase-QEMU V14)** *(Active)* | Branch `neon/catalytic-phase-frontier` → `.../audio_frequency_wave_substrate/neon_catalytic_phase_frontier/` |
-| **Quantum Universal Verification / V14–V29 / E1–E235 Claim Audit** *(Active)* | Branch `codex/catalytic-quantum-universal-verification` → `THOUGHT/LAB/CAT_CAS/2_substrate_expansion/07_quantum_simulator/` and `THOUGHT/LAB/CAT_CAS/9_claim_audit/2026_11_29_wall_and_dynamics/` |
+| **Quantum Universal Verification / V14–V29 / E1–E235 Wall & Dynamics Audit** (`codex/catalytic-quantum-universal-verification`, formerly `9_claim_audit/2026_11_29_wall_and_dynamics/`) | `THOUGHT/LAB/CAT_CAS/2_substrate_expansion/07_quantum_simulator/` and `THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/` *(anti-median tools in `THOUGHT/LAB/CAT_CAS/tools/` + `DIRECTION_LOCK.md`)* |
 
 ---
 
@@ -52,6 +52,7 @@ All files below were imported cleanly into `lab/consolidated` as linear `LAB_PAY
 | External Frontiers — Exp 60 | `backup/local-main-exp60-022f373e` | `022f373ea` | 13 | `8_external_frontiers/60_catalytic_crypto_bootstrap/` + `EXTERNAL_PRIZES.md` |
 | External Frontiers — Exp 51 | `codex/external-frontiers-infinite-compute` | `ef8e715ef` | 36 | `8_external_frontiers/51_poseidon_cryptanalysis/` + branch control record |
 | Constraint Relational Trace (Proof Campaign) | `origin/codex/constraint-relational-trace-proof-campaign` | `a1ad59afe` | 153 | All 75 hybrid-event geometry commits ahead of local ref |
+| Quantum Universal Verification & Wall/Dynamics Audit (E1–E235) | `codex/catalytic-quantum-universal-verification` | `0182e3067` + 9 untracked (`E215`–`E221`) | 1,400+ | Refactored `9_claim_audit/2026_11_29_wall_and_dynamics/` -> `50_7_wall_and_dynamics_audit/`, rewrote 162 absolute paths, archived 9 ELF binaries to Seagate, brought in `07_quantum_simulator/` V14–V29, `08_chiral_phase_kickback/rust_baremetal/`, `DIRECTION_LOCK.md`, and anti-median `tools/lab_gate.py` |
 
 ### Superseded Pre-Rebase Checkpoint Branches (Verified Contained in Track 1)
 Every `THOUGHT/LAB/CAT_CAS` research file in these 16 older branches was verified to already exist in `codex/audio-frequency-wave-substrate` (`50a44aa63`) and therefore in `lab/consolidated`:
@@ -70,5 +71,7 @@ Local gitignored artifacts and non-Lab diffs from the dormant worktrees were arc
 1. **`holo-weights_output/` (9.8 GB):** Trained `.holo` models and `.pt` adapters (`qwen_27b_k256.holo` 3.6 GB, `qwen4b_k512.holo` 2.1 GB, `qwen4b_k256.holo` 1.1 GB, `qwen4b_adapters_r256.pt` 903 MB, etc.) from `../agent-governance-system-holo-weights/THOUGHT/LAB/HOLO_WEIGHTS/output/`. *(The 5.0 GB `.venv-cuda` virtual environment was intentionally not archived.)*
 2. **`family10h_untracked_runs/` (529 MB, 252 files):** Gitignored run files from `../agent-governance-system-family10h/.../carrier_state_tomography/runs/` (the other 395 files in `runs/` are tracked in Git on `lab/consolidated`).
 3. **`catvm_uncommitted_paths_fix.patch`:** Uncommitted 22-line `.git` fallback fix in `CAPABILITY/PRIMITIVES/paths.py` + `CAPABILITY/TESTBENCH/01_core/test_portable_path_firewall.py` from `../agent-governance-system-catvm`.
+
+4. **`quantum_verification_binaries/` (168 KB, 9 ELF binaries + `SHA256SUMS`):** Compiled probe binaries (`e101_walksat`, `openssl_*`, `rsa_*`) archived from `codex/catalytic-quantum-universal-verification` (all `.c` sources remain tracked in `50_7_wall_and_dynamics_audit/experiments/`).
 
 Also indexed in `THOUGHT/LAB/CAT_CAS/docs/STORAGE.md`.

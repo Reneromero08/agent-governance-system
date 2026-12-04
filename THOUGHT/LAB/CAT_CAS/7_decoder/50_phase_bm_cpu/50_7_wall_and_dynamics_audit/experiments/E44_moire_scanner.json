@@ -1,0 +1,67 @@
+{
+  "rows": [
+    {
+      "bits": 40,
+      "order": 264663,
+      "time": 0.04451918599079363,
+      "ok": true
+    },
+    {
+      "bits": 44,
+      "order": 3323212,
+      "time": 0.5690096399921458,
+      "ok": true
+    },
+    {
+      "bits": 48,
+      "order": 3763468,
+      "time": 0.6602796060033143,
+      "ok": true
+    },
+    {
+      "bits": 52,
+      "order": 13272334,
+      "time": 2.336072265985422,
+      "ok": true
+    },
+    {
+      "bits": 56,
+      "order": 11616246,
+      "time": 2.1158739469829015,
+      "ok": true
+    }
+  ],
+  "slope": 0.3294731304878184,
+  "slope_se": 0.08999514842774015,
+  "checks": [
+    {
+      "name": "40-bit factor is correct",
+      "pass": true
+    },
+    {
+      "name": "44-bit factor is correct",
+      "pass": true
+    },
+    {
+      "name": "48-bit factor is correct",
+      "pass": true
+    },
+    {
+      "name": "52-bit factor is correct",
+      "pass": true
+    },
+    {
+      "name": "56-bit factor is correct",
+      "pass": true
+    },
+    {
+      "name": "the time scales as sqrt(N), slope in [0.2, 0.8]",
+      "pass": true
+    },
+    {
+      "name": "the construction is not poly(log N)",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

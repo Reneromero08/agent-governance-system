@@ -1,0 +1,20 @@
+array touched: 65536 bytes
+=== mode=rsb_high L=16 stride=4 ===
+  trial 1/512 total=56419
+  trial 65/512 total=28378
+  trial 129/512 total=27325
+  trial 193/512 total=28403
+  trial 257/512 total=28405
+  trial 321/512 total=28405
+  trial 385/512 total=28403
+  trial 449/512 total=28405
+=== mode=rsb_high_null L=16 stride=4 ===
+  trial 1/512 total=19462
+  trial 65/512 total=19622
+  trial 129/512 total=14726
+  trial 193/512 total=14461
+  trial 257/512 total=14578
+  trial 321/512 total=14619
+  trial 385/512 total=14562
+  trial 449/512 total=14510
+wrote E206_rsb_high.csv

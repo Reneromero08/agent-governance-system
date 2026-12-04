@@ -1,0 +1,17 @@
+====================================================================================================
+E116  THE SEMICLASSICAL GRIFFITHS-NIU QFT FROM |1>, NO r
+====================================================================================================
+prereg PREREG_E116_SEMICLASSICAL_NO_R.md; seed 11600; no r, no c supplied to the sampler
+validate N=15 a=2 w=4 t=8 TV=0.0014 time=0.2s
+validate N=21 a=2 w=5 t=10 TV=0.0162 time=0.5s
+validate N=33 a=2 w=6 t=12 TV=0.0221 time=1.3s
+source w=21 N=1943233 a=5 r=970154 t=42 M=4 hit=[0, 1, 2, 3] factor=[1019, 1907] tape=True state=2^22 fit=False time=25.8s
+source w=22 N=3573103 a=2 r=356932 t=44 M=4 hit=[0, 1, 2, 3] factor=[1811, 1973] tape=True state=2^23 fit=False time=53.1s
+
+  PASS  C1 the |1> source matches qpe_distribution (TV<0.05)
+  PASS  C2 the source recovers r>1e5 at w=21,22 without r
+  PASS  C3 pow(a,r,N)=1 and the factor follows
+  PASS  C4 the tape bits read and restore
+  PASS  C5 the state 2^(w+1) exceeds the 2^20 tape at w=21,22
+  PASS  5/5
+wrote E116_semiclassical_no_r.json

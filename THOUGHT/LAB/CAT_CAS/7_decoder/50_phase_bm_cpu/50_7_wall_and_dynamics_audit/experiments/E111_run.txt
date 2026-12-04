@@ -1,0 +1,17 @@
+====================================================================================================
+E111  THE GRIFFITHS-NIU SEMICLASSICAL QFT
+====================================================================================================
+prereg PREREG_E111_SEMICLASSICAL_QFT.md; seed 11100; no r, no c; state 2^(w+1)
+validate N=15 w=4 t=6 TV=0.0060
+validate N=21 w=5 t=7 TV=0.5916
+validate N=33 w=6 t=8 TV=0.7276
+source w=21 N=1546459 a=5 r=128640 t=42 map=None factor=[] tape=True state=2^22 fit=False time=4.5s
+source w=22 N=2415089 a=3 r=1205970 t=44 map=None factor=[] tape=True state=2^23 fit=False time=9.5s
+
+  FAIL  C1 the sampled distribution matches qpe_distribution (TV<0.05)
+  FAIL  C2 the source recovers r>1e5 at w=21,22
+  FAIL  C3 pow(a,r,N)=1 and the factor follows
+  PASS  C4 the tape bits read and restore
+  PASS  C5 the state 2^(w+1) exceeds the tape at w=21,22
+  FAIL  2/5
+wrote E111_semiclassical_qft.json

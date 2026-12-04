@@ -1,0 +1,14 @@
+# E151 Phenom phase-encoded PDN run (chiral_dual_lane_phase.c)
+# host catcas, AMD Phenom II X6 1090T, Debian 13
+# true candidate phase 0, false candidate phase pi; ./dual_lane_phase --n 8 --trials 42 --seed 42 --csv /root/dual_lane_phase.csv
+
+TRACK A FULLCONTROL n=8 tone=200Hz trials=42 sender=4 rcvr=2
+=== preflight ===
+  drive=0.058547 no_send=0.011460 ratio=5.1 live=YES
+=== mode=no_sender ===
+=== mode=public ===
+=== mode=hidden_positive ===
+=== mode=sine_public ===
+wrote /root/dual_lane_phase.csv
+
+# CSV copied to E151_dual_lane_phase.csv (336 rows, 4 modes x 42 trials x 2 candidates)

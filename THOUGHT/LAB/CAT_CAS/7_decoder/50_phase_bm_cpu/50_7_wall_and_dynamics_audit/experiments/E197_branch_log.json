@@ -1,0 +1,108 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E197_BRANCH_LOG.md",
+  "captures": {
+    "log8": {
+      "L": 8,
+      "n": 512,
+      "mean": 98.02734375,
+      "std": 8.58751105206485,
+      "bin": 64,
+      "bin_amp": 116.01407086172844,
+      "bin_ratio": 0.861130410242561,
+      "phase": -0.09705988362642125
+    },
+    "log8_null": {
+      "L": 8,
+      "n": 512,
+      "mean": 96.73828125,
+      "std": 2.995742319676116,
+      "bin": 64,
+      "bin_amp": 80.84497704916105,
+      "bin_ratio": 1.50579964223888,
+      "phase": -0.5667571442322679
+    },
+    "log16": {
+      "L": 16,
+      "n": 512,
+      "mean": 129.123046875,
+      "std": 6.554347323841843,
+      "bin": 32,
+      "bin_amp": 69.2584780748042,
+      "bin_ratio": 0.7214047825778745,
+      "phase": -1.644611504044605
+    },
+    "log16_null": {
+      "L": 16,
+      "n": 512,
+      "mean": 128.16015625,
+      "std": 2.5946411072797595,
+      "bin": 32,
+      "bin_amp": 80.47075738500811,
+      "bin_ratio": 1.3680439174782772,
+      "phase": -0.16240193962812488
+    },
+    "log32": {
+      "L": 32,
+      "n": 512,
+      "mean": 170.421875,
+      "std": 5.672176300537123,
+      "bin": 16,
+      "bin_amp": 156.40268786814923,
+      "bin_ratio": 1.5802434733190518,
+      "phase": 2.1445793505611688
+    },
+    "log32_null": {
+      "L": 32,
+      "n": 512,
+      "mean": 218.166015625,
+      "std": 37.97457230749618,
+      "bin": 16,
+      "bin_amp": 524.4662896245554,
+      "bin_ratio": 1.6924074073043838,
+      "phase": 0.2946083426408509
+    }
+  },
+  "controls": {
+    "oracle": 1.0,
+    "random": 0.56640625
+  },
+  "checks": [
+    {
+      "name": "the L=8 branch bin is not above its null (no compression)",
+      "pass": true
+    },
+    {
+      "name": "the L=16 branch bin is not above its null (no compression)",
+      "pass": true
+    },
+    {
+      "name": "the L=32 branch bin is not above its null (no compression)",
+      "pass": true
+    },
+    {
+      "name": "the reduced-length nulls are at or above the noise floor",
+      "pass": true
+    },
+    {
+      "name": "the host-written orbit oracle is 1.00",
+      "pass": true
+    },
+    {
+      "name": "the random sign is at chance (|acc-0.5| <= 0.1)",
+      "pass": true
+    },
+    {
+      "name": "the device is faithful over every secret tape",
+      "pass": true
+    },
+    {
+      "name": "every secret tape restores",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; no poly(log N) route",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

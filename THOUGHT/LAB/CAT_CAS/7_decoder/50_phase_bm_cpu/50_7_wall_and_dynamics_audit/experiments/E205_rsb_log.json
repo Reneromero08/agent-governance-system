@@ -1,0 +1,105 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E205_RSB_LOG.md",
+  "captures": {
+    "rsb8": {
+      "L": 8,
+      "n": 512,
+      "mean": 28021.298828125,
+      "std": 21884.15396322399,
+      "bin": 64,
+      "bin_amp": 115297.02242098488,
+      "bin_ratio": 0.5526162878564637,
+      "phase": 2.5589621819233828
+    },
+    "rsb8_null": {
+      "L": 8,
+      "n": 512,
+      "mean": 10720.537109375,
+      "std": 6402.806824588564,
+      "bin": 64,
+      "bin_amp": 76955.84808422285,
+      "bin_ratio": 1.8404944824184157,
+      "phase": 3.0027807414287686
+    },
+    "rsb16": {
+      "L": 16,
+      "n": 512,
+      "mean": 9358.51953125,
+      "std": 4733.194388233599,
+      "bin": 32,
+      "bin_amp": 133498.33560421516,
+      "bin_ratio": 6.2247171544814135,
+      "phase": -1.110985130654519
+    },
+    "rsb16_null": {
+      "L": 16,
+      "n": 512,
+      "mean": 10801.0078125,
+      "std": 8118.642147807583,
+      "bin": 32,
+      "bin_amp": 128384.64174195602,
+      "bin_ratio": 1.144895705834133,
+      "phase": 2.348355669668007
+    },
+    "rsb32": {
+      "L": 32,
+      "n": 512,
+      "mean": 9641.177734375,
+      "std": 5947.626340284405,
+      "bin": 16,
+      "bin_amp": 69087.72229067617,
+      "bin_ratio": 0.5506327468650355,
+      "phase": 2.1215644290110953
+    },
+    "rsb32_null": {
+      "L": 32,
+      "n": 512,
+      "mean": 10859.45703125,
+      "std": 5066.315888082896,
+      "bin": 16,
+      "bin_amp": 143119.76788622074,
+      "bin_ratio": 1.4563275579628385,
+      "phase": 2.058750326148645
+    }
+  },
+  "ratio16": 5.436929427506984,
+  "controls": {
+    "oracle": 1.0,
+    "random": 0.484375
+  },
+  "checks": [
+    {
+      "name": "the L=8 RSB bin is not above its null",
+      "pass": true
+    },
+    {
+      "name": "the L=16 (2 log N) RSB bin is above its null (ratio 5.44x)",
+      "pass": true
+    },
+    {
+      "name": "the L=32 RSB bin is not above its null",
+      "pass": true
+    },
+    {
+      "name": "the host-written orbit oracle is 1.00",
+      "pass": true
+    },
+    {
+      "name": "the random sign is at chance (|acc-0.5| <= 0.1)",
+      "pass": true
+    },
+    {
+      "name": "the device is faithful over every secret tape",
+      "pass": true
+    },
+    {
+      "name": "every secret tape restores",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; no poly(log N) route",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

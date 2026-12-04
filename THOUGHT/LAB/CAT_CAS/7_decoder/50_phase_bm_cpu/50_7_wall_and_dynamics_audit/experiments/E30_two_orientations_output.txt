@@ -1,0 +1,59 @@
+==============================================================================
+E30  TWO PHYSICAL RUNS, OPPOSITE ORIENTATIONS, ONE BLIND PROJECTION
+==============================================================================
+
+[solo.wav] 180 s, 1800 blocks
+    winding              +2 turns
+    projection reads     +0 turns
+    max |step|           0.6960 rad   margin 2.4456
+    cycle count gives    +2.0000 turns   agree with phase: True
+
+[pred.wav] 180 s, 1800 blocks
+    winding              -1 turns
+    projection reads     +0 turns
+    max |step|           2.7546 rad   margin 0.3870
+    cycle count gives    +0.0000 turns   agree with phase: False
+
+[1] the two orientations
+    solo  +2
+    pred  -1
+    opposite signs: True
+
+    two runs on the same rig, at different times, wound opposite ways.
+    nobody chose either. the sign is the grid against the crystal, and it
+    changes on its own.
+
+[2] the projection on both
+       capture  true winding  projection  matches
+      solo.wav            +2          +0  False
+      pred.wav            -1          +0  False
+
+    arccos folds the phase into [0, pi], so the accumulation cancels and
+    the sign is gone, in both orientations. the same blindness E27 produced
+    by negating a field, produced here twice by the world.
+
+[3] the winding cannot be extrapolated
+       capture  fit window    rate Hz  max residual  predictive
+      solo.wav          60 +0.007094        5.7030  False
+      pred.wav          60 +0.010036       18.7936  False
+
+    the beat rate wanders. a fit to the first third misses the rest by
+    many radians. so the winding must be COUNTED as the traversal happens,
+    not inferred from a rate. that is the whole case for a path read.
+
+[4] the tape, per capture
+      solo.wav blocks  1800  digest identical True  winding from tape +2
+      pred.wav blocks  1800  digest identical True  winding from tape -1
+
+[5] statistics
+    captures                 2
+    windings                 +2 and -1
+    projection reads         +0 and +0
+    margin, both captures    0.3870 to 2.4456 rad
+    confidence interval      not applicable: both windings are whole-number counts
+
+==============================================================================
+FAIL  1 check(s) failed
+  - pred.wav phase and cycle count agree
+==============================================================================
+wrote E30_two_orientations.json

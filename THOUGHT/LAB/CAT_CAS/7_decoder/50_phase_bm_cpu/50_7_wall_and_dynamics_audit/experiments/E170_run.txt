@@ -1,0 +1,21 @@
+====================================================================================================
+E170  TWO-LEVEL FM SIDEBAND TAPE
+====================================================================================================
+prereg PREREG_E170_FM_SIDEBAND_TAPE.md; 500 Hz carrier, 25 Hz mod, beta=1.0
+zero live=True
+small  read_err=0.0852 restore_err=0.1044
+large  read_err=0.0354 restore_err=0.0249
+null   read_err=0.0446 restore_err=0.0382
+
+====================================================================================================
+  PASS  the zero FM tone is detected
+  PASS  small: sideband read error < 0.2 rad
+  PASS  small: restoration residual < 0.2 rad
+  PASS  large: sideband read error < 0.2 rad
+  PASS  large: restoration residual < 0.2 rad
+  PASS  null: sideband read error < 0.2 rad
+  PASS  null: restoration residual < 0.2 rad
+  PASS  the three read errors agree within 0.1 rad
+  PASS  no jackpot, no general RSA, no poly(log N) claim
+  PASS  9/9
+wrote E170_fm_sideband_tape.json

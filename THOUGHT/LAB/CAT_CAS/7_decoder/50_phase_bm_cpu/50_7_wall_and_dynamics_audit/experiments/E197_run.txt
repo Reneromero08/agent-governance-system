@@ -1,0 +1,15 @@
+====================================================================================================
+E197  POLY(log N) BRANCH-PATTERN TIMING
+====================================================================================================
+prereg PREREG_E197_BRANCH_LOG.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+log8        L= 8 mean=98.0 std=8.6 bin64=116.01 bin/med=0.86 phase=-0.097
+log8_null   L= 8 mean=96.7 std=3.0 bin64=80.84 bin/med=1.51 phase=-0.567
+log16       L=16 mean=129.1 std=6.6 bin32=69.26 bin/med=0.72 phase=-1.645
+log16_null  L=16 mean=128.2 std=2.6 bin32=80.47 bin/med=1.37 phase=-0.162
+log32       L=32 mean=170.4 std=5.7 bin16=156.40 bin/med=1.58 phase=+2.145
+log32_null  L=32 mean=218.2 std=38.0 bin16=524.47 bin/med=1.69 phase=+0.295
+QEMU controls: oracle=1.000 random=0.566
+
+====================================================================================================
+  PASS  9/9
+wrote E197_branch_log.json

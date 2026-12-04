@@ -1,0 +1,248 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E93_PHI_EXTENSION.md",
+  "seed": 9300,
+  "rows": [
+    {
+      "n": 10,
+      "N": 551,
+      "p": 19,
+      "q": 29,
+      "a": 432,
+      "r": 252,
+      "phi": 504,
+      "membership_agree": 550,
+      "membership_total": 550,
+      "sum_S": 62263,
+      "sum_identity": false,
+      "N_mod4": 3,
+      "estimator": [
+        {
+          "m": 100,
+          "mean_err": 13.94,
+          "std_err": 47.27053373931799,
+          "pred_std": 27.55
+        },
+        {
+          "m": 1000,
+          "mean_err": -0.6431333333333384,
+          "std_err": 15.536984191992413,
+          "pred_std": 8.712074953763885
+        },
+        {
+          "m": 10000,
+          "mean_err": 1.105373333333328,
+          "std_err": 6.1664578287664975,
+          "pred_std": 2.755
+        },
+        {
+          "m": 100000,
+          "mean_err": 0.8250979999999951,
+          "std_err": 1.8841608081007009,
+          "pred_std": 0.8712074953763884
+        }
+      ],
+      "slope_log_std": -0.4599748578396535,
+      "m_required_1sigma": 75900.25,
+      "log2_m_required": 16.211817017142316
+    },
+    {
+      "n": 11,
+      "N": 1829,
+      "p": 31,
+      "q": 59,
+      "a": 455,
+      "r": 870,
+      "phi": 1740,
+      "membership_agree": 1828,
+      "membership_total": 1828,
+      "sum_S": 795615,
+      "sum_identity": true,
+      "N_mod4": 1,
+      "estimator": [
+        {
+          "m": 100,
+          "mean_err": 13.401333333333318,
+          "std_err": 197.42659739311267,
+          "pred_std": 91.45
+        },
+        {
+          "m": 1000,
+          "mean_err": -8.180866666666672,
+          "std_err": 46.28667066786675,
+          "pred_std": 28.91902920223983
+        },
+        {
+          "m": 10000,
+          "mean_err": 1.5616066666666635,
+          "std_err": 19.315829532655904,
+          "pred_std": 9.145
+        },
+        {
+          "m": 100000,
+          "mean_err": 2.234678666666673,
+          "std_err": 4.762194648713804,
+          "pred_std": 2.8919029202239828
+        }
+      ],
+      "slope_log_std": -0.5232338133569677,
+      "m_required_1sigma": 836310.25,
+      "log2_m_required": 19.67367871949743
+    },
+    {
+      "n": 12,
+      "N": 3127,
+      "p": 59,
+      "q": 53,
+      "a": 1979,
+      "r": 1508,
+      "phi": 3016,
+      "membership_agree": 3126,
+      "membership_total": 3126,
+      "sum_S": 2320234,
+      "sum_identity": false,
+      "N_mod4": 3,
+      "estimator": [
+        {
+          "m": 100,
+          "mean_err": 129.762,
+          "std_err": 357.50058011514705,
+          "pred_std": 156.35
+        },
+        {
+          "m": 1000,
+          "mean_err": -17.207000000000033,
+          "std_err": 99.45957556548626,
+          "pred_std": 49.44221121673261
+        },
+        {
+          "m": 10000,
+          "mean_err": -0.3420466666667077,
+          "std_err": 32.731583618626765,
+          "pred_std": 15.635
+        },
+        {
+          "m": 100000,
+          "mean_err": 0.9295999999999973,
+          "std_err": 10.200399897240592,
+          "pred_std": 4.9442211216732606
+        }
+      ],
+      "slope_log_std": -0.511665824171919,
+      "m_required_1sigma": 2444532.25,
+      "log2_m_required": 21.221127007850082
+    },
+    {
+      "n": 13,
+      "N": 7493,
+      "p": 59,
+      "q": 127,
+      "a": 3472,
+      "r": 3654,
+      "phi": 7308,
+      "membership_agree": 7492,
+      "membership_total": 7492,
+      "sum_S": 13689711,
+      "sum_identity": true,
+      "N_mod4": 1,
+      "estimator": [
+        {
+          "m": 100,
+          "mean_err": 30.144666666666673,
+          "std_err": 800.953061390963,
+          "pred_std": 374.65
+        },
+        {
+          "m": 1000,
+          "mean_err": -4.822666666666737,
+          "std_err": 197.54001296637483,
+          "pred_std": 118.47473253820833
+        },
+        {
+          "m": 10000,
+          "mean_err": -23.005679999999998,
+          "std_err": 71.8290720448594,
+          "pred_std": 37.465
+        },
+        {
+          "m": 100000,
+          "mean_err": 0.8820040000000517,
+          "std_err": 20.72517747066075,
+          "pred_std": 11.847473253820832
+        }
+      ],
+      "slope_log_std": -0.5200681244756755,
+      "m_required_1sigma": 14036262.25,
+      "log2_m_required": 23.742655472268016
+    },
+    {
+      "n": 14,
+      "N": 8453,
+      "p": 107,
+      "q": 79,
+      "a": 3589,
+      "r": 4134,
+      "phi": 8268,
+      "membership_agree": 8452,
+      "membership_total": 8452,
+      "sum_S": 17472351,
+      "sum_identity": true,
+      "N_mod4": 1,
+      "estimator": [
+        {
+          "m": 100,
+          "mean_err": -119.30800000000005,
+          "std_err": 861.3768758540015,
+          "pred_std": 422.65
+        },
+        {
+          "m": 1000,
+          "mean_err": 115.68539999999997,
+          "std_err": 263.8401440772549,
+          "pred_std": 133.65366530701655
+        },
+        {
+          "m": 10000,
+          "mean_err": -19.957073333333575,
+          "std_err": 68.38566974342875,
+          "pred_std": 42.265
+        },
+        {
+          "m": 100000,
+          "mean_err": 5.892200666666698,
+          "std_err": 25.45064088437135,
+          "pred_std": 13.365366530701655
+        }
+      ],
+      "slope_log_std": -0.5174859228033163,
+      "m_required_1sigma": 17863302.25,
+      "log2_m_required": 24.0904954691565
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 H is exactly the conductor-N Jacobi kernel",
+      "pass": true
+    },
+    {
+      "name": "C2 phi is exact: p+q=N+1-phi and the discriminant is square",
+      "pass": true
+    },
+    {
+      "name": "C3 the estimator std scales as N/sqrt(m) (slope -0.5 +- 0.15)",
+      "pass": true
+    },
+    {
+      "name": "C4 the exact-phi sample count grows as N^2 (slope 1.9..2.1)",
+      "pass": true
+    },
+    {
+      "name": "C5 the sum identity holds for N=1 mod 4 (and is circular)",
+      "pass": true
+    },
+    {
+      "name": "C6 no row reaches estimator std < 1 at m <= 1e5 for n >= 12",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

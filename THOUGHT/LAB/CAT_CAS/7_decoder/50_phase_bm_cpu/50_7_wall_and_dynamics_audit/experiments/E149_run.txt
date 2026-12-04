@@ -1,0 +1,14 @@
+# E149 Phenom 50.14 sine-quadrature run (chiral_dual_lane_sine.c)
+# host catcas, AMD Phenom II X6 1090T, Debian 13
+# ./dual_lane_sine --n 8 --trials 42 --seed 42 --csv /root/dual_lane_sine.csv
+
+TRACK A FULLCONTROL n=8 tone=200Hz trials=42 sender=4 rcvr=2
+=== preflight ===
+  drive=0.151816 no_send=0.015294 ratio=9.9 live=YES
+=== mode=no_sender ===
+=== mode=public ===
+=== mode=hidden_positive ===
+=== mode=sine_public ===
+wrote /root/dual_lane_sine.csv
+
+# CSV copied to E149_dual_lane_sine.csv (336 rows, 4 modes x 42 trials x 2 candidates)

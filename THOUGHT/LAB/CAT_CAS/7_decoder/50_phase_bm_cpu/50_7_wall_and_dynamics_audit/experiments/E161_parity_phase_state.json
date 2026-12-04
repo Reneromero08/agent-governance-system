@@ -1,0 +1,120 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E161_PARITY_PHASE_STATE.md",
+  "seed": 15600,
+  "N_bits": 2048,
+  "lambda_bits": 2038,
+  "small_order": 1024,
+  "e156": {
+    "p_top": 0.0009765625,
+    "frac": "1/32",
+    "rhat": 1024
+  },
+  "rows": [
+    {
+      "T": 20,
+      "small": {
+        "p_top": 0.006125116461344429,
+        "frac": "139/256",
+        "rhat": 1024
+      },
+      "small_null": 1.5460049877813022e-05,
+      "random": {
+        "p_top": 3.33108364733258e-05,
+        "frac": "508301/524288",
+        "rhat": null
+      },
+      "random_null": 1.3945872274133717e-05,
+      "small_ratio": 396.1899547384182,
+      "random_ratio": 2.3885803496931124
+    },
+    {
+      "T": 22,
+      "small": {
+        "p_top": 0.006125116461344429,
+        "frac": "117/256",
+        "rhat": 1024
+      },
+      "small_null": 3.7720066923879586e-06,
+      "random": {
+        "p_top": 8.2152690349897e-06,
+        "frac": "16489/2097152",
+        "rhat": null
+      },
+      "random_null": 3.872206793206498e-06,
+      "small_ratio": 1623.8349931099349,
+      "random_ratio": 2.121598735223229
+    }
+  ],
+  "parity_value_overlap": 0.03053029124748302,
+  "checks": [
+    {
+      "name": "N is 2048 bits and p, q are prime",
+      "pass": true
+    },
+    {
+      "name": "the small-order base has exact order 1024",
+      "pass": true
+    },
+    {
+      "name": "the E156 full-orbit control recovers 1024",
+      "pass": true
+    },
+    {
+      "name": "T=20: small parity p_top > 100x small null",
+      "pass": true
+    },
+    {
+      "name": "T=20: small parity p_top > 100x random parity",
+      "pass": true
+    },
+    {
+      "name": "T=20: random parity p_top < 1e-4",
+      "pass": true
+    },
+    {
+      "name": "T=20: random parity p_top < 10x random null",
+      "pass": true
+    },
+    {
+      "name": "T=20: random parity does not recover an order",
+      "pass": true
+    },
+    {
+      "name": "T=20: small parity peak is concentrated (>5e-3)",
+      "pass": true
+    },
+    {
+      "name": "T=22: small parity p_top > 100x small null",
+      "pass": true
+    },
+    {
+      "name": "T=22: small parity p_top > 100x random parity",
+      "pass": true
+    },
+    {
+      "name": "T=22: random parity p_top < 1e-4",
+      "pass": true
+    },
+    {
+      "name": "T=22: random parity p_top < 10x random null",
+      "pass": true
+    },
+    {
+      "name": "T=22: random parity does not recover an order",
+      "pass": true
+    },
+    {
+      "name": "T=22: small parity peak is concentrated (>5e-3)",
+      "pass": true
+    },
+    {
+      "name": "the parity phase is a different public invariant than the value phase",
+      "pass": true
+    },
+    {
+      "name": "no general RSA or poly(log N) claim",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

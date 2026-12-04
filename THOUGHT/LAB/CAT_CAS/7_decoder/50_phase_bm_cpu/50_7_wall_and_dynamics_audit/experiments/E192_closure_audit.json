@@ -1,0 +1,202 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E192_CLOSURE_PROOF.md",
+  "channels": {
+    "0": {
+      "name": "scan",
+      "input": "public",
+      "evidence": "E191 forward/backward"
+    },
+    "1": {
+      "name": "relax",
+      "input": "public",
+      "evidence": "E183 + E189 proof"
+    },
+    "2": {
+      "name": "gibbs",
+      "input": "public",
+      "evidence": "E184/E185 + E189 proof"
+    },
+    "3": {
+      "name": "factored",
+      "input": "public",
+      "evidence": "E186 + E189 proof"
+    },
+    "4": {
+      "name": "sparse",
+      "input": "public",
+      "evidence": "E186 + E189 proof"
+    },
+    "5": {
+      "name": "factor",
+      "input": "public",
+      "evidence": "E187"
+    },
+    "6": {
+      "name": "winding",
+      "input": "public",
+      "evidence": "E188/E189"
+    },
+    "7": {
+      "name": "secret",
+      "input": "secret",
+      "evidence": "E190/E191"
+    }
+  },
+  "public_accuracies": {
+    "E187 N=64 table": 0.5,
+    "E187 N=64 step": 0.5,
+    "E187 N=64 random": 0.5,
+    "E187 N=128 table": 0.5,
+    "E187 N=128 step": 0.5,
+    "E187 N=128 random": 0.5,
+    "E187 N=256 table": 0.5,
+    "E187 N=256 step": 0.5,
+    "E187 N=256 random": 0.5,
+    "E187 N=512 table": 0.5,
+    "E187 N=512 step": 0.5,
+    "E187 N=512 random": 0.5,
+    "E188 N=64 scan": 0.5,
+    "E188 N=64 even": 0.5,
+    "E188 N=64 sign": 0.5,
+    "E188 N=64 alg": 0.5,
+    "E188 N=64 random": 0.5,
+    "E188 N=128 scan": 0.5,
+    "E188 N=128 even": 0.5,
+    "E188 N=128 sign": 0.5,
+    "E188 N=128 alg": 0.5,
+    "E188 N=128 random": 0.5,
+    "E188 N=256 scan": 0.5,
+    "E188 N=256 even": 0.5,
+    "E188 N=256 sign": 0.5,
+    "E188 N=256 alg": 0.5,
+    "E188 N=256 random": 0.5,
+    "E188 N=512 scan": 0.5,
+    "E188 N=512 even": 0.5,
+    "E188 N=512 sign": 0.5,
+    "E188 N=512 alg": 0.5,
+    "E188 N=512 random": 0.5,
+    "E189 N=64 alg_map": 0.5,
+    "E189 N=64 alg_ramp": 0.5,
+    "E189 N=64 order_ramp": 0.5,
+    "E189 N=64 scan_ramp": 0.5,
+    "E189 N=64 even": 0.5,
+    "E189 N=64 sign": 0.5,
+    "E189 N=64 random": 0.5,
+    "E189 N=128 alg_map": 0.5,
+    "E189 N=128 alg_ramp": 0.5,
+    "E189 N=128 order_ramp": 0.5,
+    "E189 N=128 scan_ramp": 0.5,
+    "E189 N=128 even": 0.5,
+    "E189 N=128 sign": 0.5,
+    "E189 N=128 random": 0.5,
+    "E189 N=256 alg_map": 0.5,
+    "E189 N=256 alg_ramp": 0.5,
+    "E189 N=256 order_ramp": 0.5,
+    "E189 N=256 scan_ramp": 0.5,
+    "E189 N=256 even": 0.5,
+    "E189 N=256 sign": 0.5,
+    "E189 N=256 random": 0.5,
+    "E189 N=512 alg_map": 0.5,
+    "E189 N=512 alg_ramp": 0.5,
+    "E189 N=512 order_ramp": 0.5,
+    "E189 N=512 scan_ramp": 0.5,
+    "E189 N=512 even": 0.5,
+    "E189 N=512 sign": 0.5,
+    "E189 N=512 random": 0.5,
+    "E190 N=64 scan": 0.5,
+    "E190 N=64 even": 0.5,
+    "E190 N=64 alg": 0.5,
+    "E190 N=64 random": 0.5,
+    "E190 N=128 scan": 0.5,
+    "E190 N=128 even": 0.5,
+    "E190 N=128 alg": 0.5,
+    "E190 N=128 random": 0.5,
+    "E190 N=256 scan": 0.5,
+    "E190 N=256 even": 0.5,
+    "E190 N=256 alg": 0.5,
+    "E190 N=256 random": 0.5,
+    "E190 N=512 scan": 0.5,
+    "E190 N=512 even": 0.5,
+    "E190 N=512 alg": 0.5,
+    "E190 N=512 random": 0.5,
+    "E191 N=64 fwd": 0.5,
+    "E191 N=64 bwd": 0.5,
+    "E191 N=64 random": 0.5,
+    "E191 N=128 fwd": 0.5,
+    "E191 N=128 bwd": 0.5,
+    "E191 N=128 random": 0.5,
+    "E191 N=256 fwd": 0.5,
+    "E191 N=256 bwd": 0.5,
+    "E191 N=256 random": 0.5,
+    "E191 N=512 fwd": 0.5,
+    "E191 N=512 bwd": 0.5,
+    "E191 N=512 random": 0.5
+  },
+  "secret_accuracies": {
+    "E190 N=64 secret": 1.0,
+    "E190 N=128 secret": 1.0,
+    "E190 N=256 secret": 1.0,
+    "E190 N=512 secret": 1.0,
+    "E191 N=64 secret": 1.0,
+    "E191 N=128 secret": 1.0,
+    "E191 N=256 secret": 1.0,
+    "E191 N=512 secret": 1.0
+  },
+  "theorem": "Every public preparation is a function of the even public data P; sigma: d <-> N-d leaves P invariant; the deterministic device readout is therefore invariant; on the balanced pair the prediction is one fixed label and the accuracy is 1/2. The only 1.00 channel reads the secret S.",
+  "escape": "A phase-sensitive oracle that couples to the hidden orientation without reading P and without the host writing the label. The quantum phase oracle is such a channel; the QEMU stack has no such channel.",
+  "checks": [
+    {
+      "name": "every recorded public channel is at 0.50",
+      "pass": true
+    },
+    {
+      "name": "every recorded secret channel is at 1.00",
+      "pass": true
+    },
+    {
+      "name": "no public channel reaches 1.00",
+      "pass": true
+    },
+    {
+      "name": "the E189 public phases are identical for d and N-d",
+      "pass": true
+    },
+    {
+      "name": "the recorded tables are identical for d and N-d",
+      "pass": true
+    },
+    {
+      "name": "N=64: the public table is even under d <-> N-d",
+      "pass": true
+    },
+    {
+      "name": "N=128: the public table is even under d <-> N-d",
+      "pass": true
+    },
+    {
+      "name": "N=256: the public table is even under d <-> N-d",
+      "pass": true
+    },
+    {
+      "name": "N=512: the public table is even under d <-> N-d",
+      "pass": true
+    },
+    {
+      "name": "the device mode enumeration covers 0..7",
+      "pass": true
+    },
+    {
+      "name": "the secret cases do not read the public scores",
+      "pass": true
+    },
+    {
+      "name": "the audit loads every prior device record",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; no poly(log N) route",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

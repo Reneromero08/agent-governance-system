@@ -1,0 +1,20 @@
+array touched: 65536 bytes
+=== mode=rsb_even L=16 stride=4 ===
+  trial 1/512 total=48518
+  trial 65/512 total=48701
+  trial 129/512 total=48700
+  trial 193/512 total=50457
+  trial 257/512 total=50457
+  trial 321/512 total=50458
+  trial 385/512 total=50457
+  trial 449/512 total=50458
+=== mode=rsb_even_null L=16 stride=4 ===
+  trial 1/512 total=50517
+  trial 65/512 total=49949
+  trial 129/512 total=49879
+  trial 193/512 total=50272
+  trial 257/512 total=50286
+  trial 321/512 total=49839
+  trial 385/512 total=51059
+  trial 449/512 total=50392
+wrote E210_rsb_even.csv

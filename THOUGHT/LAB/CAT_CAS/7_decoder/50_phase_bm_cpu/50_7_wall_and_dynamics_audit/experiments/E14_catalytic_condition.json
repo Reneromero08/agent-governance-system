@@ -1,0 +1,196 @@
+{
+  "rows": [
+    {
+      "alpha": 0.0,
+      "commutes": true,
+      "disturb": 0.0,
+      "unitarity": 0.0,
+      "info_bits": 0.02904940554533142,
+      "loop_cond_entropy": 0.9709505944546686,
+      "extract_fraction": 1.0
+    },
+    {
+      "alpha": 0.1,
+      "commutes": false,
+      "disturb": 0.00998334166468281,
+      "unitarity": 2.9738386754585003e-18,
+      "info_bits": 0.028757917996433013,
+      "loop_cond_entropy": 0.971242082003567,
+      "extract_fraction": 0.9899657998700337
+    },
+    {
+      "alpha": 0.25,
+      "commutes": false,
+      "disturb": 0.024740395925452286,
+      "unitarity": 2.5356236710797845e-18,
+      "info_bits": 0.027259921322655423,
+      "loop_cond_entropy": 0.9727400786773446,
+      "extract_fraction": 0.9383985940819506
+    },
+    {
+      "alpha": 0.5,
+      "commutes": false,
+      "disturb": 0.047942553860420276,
+      "unitarity": 6.778933874917188e-19,
+      "info_bits": 0.02233738919273731,
+      "loop_cond_entropy": 0.9776626108072627,
+      "extract_fraction": 0.7689447950279035
+    },
+    {
+      "alpha": 0.75,
+      "commutes": false,
+      "disturb": 0.06816387600233333,
+      "unitarity": 7.407671703156056e-18,
+      "info_bits": 0.015503084217351581,
+      "loop_cond_entropy": 0.9844969157826484,
+      "extract_fraction": 0.5336799127665147
+    },
+    {
+      "alpha": 1.0,
+      "commutes": false,
+      "disturb": 0.08414709848078962,
+      "unitarity": 6.218046812627664e-19,
+      "info_bits": 0.008439690766960828,
+      "loop_cond_entropy": 0.9915603092330392,
+      "extract_fraction": 0.2905288631049865
+    },
+    {
+      "alpha": 1.5707963267948966,
+      "commutes": false,
+      "disturb": 0.09999999999999998,
+      "unitarity": 1.3977892587259712e-33,
+      "info_bits": 0.0,
+      "loop_cond_entropy": 1.0,
+      "extract_fraction": 0.0
+    }
+  ],
+  "checks": [
+    {
+      "name": "H^2 = I at alpha=0.0",
+      "pass": true
+    },
+    {
+      "name": "H^2 = I at alpha=0.5",
+      "pass": true
+    },
+    {
+      "name": "H^2 = I at alpha=1.5707963267948966",
+      "pass": true
+    },
+    {
+      "name": "unitary at alpha=0.0",
+      "pass": true
+    },
+    {
+      "name": "I <= capacity at alpha=0.0",
+      "pass": true
+    },
+    {
+      "name": "commutes => restored at alpha=0.0",
+      "pass": true
+    },
+    {
+      "name": "unitary at alpha=0.1",
+      "pass": true
+    },
+    {
+      "name": "I <= capacity at alpha=0.1",
+      "pass": true
+    },
+    {
+      "name": "no commute => disturbed at alpha=0.1",
+      "pass": true
+    },
+    {
+      "name": "unitary at alpha=0.25",
+      "pass": true
+    },
+    {
+      "name": "I <= capacity at alpha=0.25",
+      "pass": true
+    },
+    {
+      "name": "no commute => disturbed at alpha=0.25",
+      "pass": true
+    },
+    {
+      "name": "unitary at alpha=0.5",
+      "pass": true
+    },
+    {
+      "name": "I <= capacity at alpha=0.5",
+      "pass": true
+    },
+    {
+      "name": "no commute => disturbed at alpha=0.5",
+      "pass": true
+    },
+    {
+      "name": "off-diagonal pays a price at alpha=0.5",
+      "pass": true
+    },
+    {
+      "name": "unitary at alpha=0.75",
+      "pass": true
+    },
+    {
+      "name": "I <= capacity at alpha=0.75",
+      "pass": true
+    },
+    {
+      "name": "no commute => disturbed at alpha=0.75",
+      "pass": true
+    },
+    {
+      "name": "off-diagonal pays a price at alpha=0.75",
+      "pass": true
+    },
+    {
+      "name": "unitary at alpha=1.0",
+      "pass": true
+    },
+    {
+      "name": "I <= capacity at alpha=1.0",
+      "pass": true
+    },
+    {
+      "name": "no commute => disturbed at alpha=1.0",
+      "pass": true
+    },
+    {
+      "name": "off-diagonal pays a price at alpha=1.0",
+      "pass": true
+    },
+    {
+      "name": "unitary at alpha=1.5707963267948966",
+      "pass": true
+    },
+    {
+      "name": "I <= capacity at alpha=1.5707963267948966",
+      "pass": true
+    },
+    {
+      "name": "no commute => disturbed at alpha=1.5707963267948966",
+      "pass": true
+    },
+    {
+      "name": "off-diagonal pays a price at alpha=1.5707963267948966",
+      "pass": true
+    },
+    {
+      "name": "diagonal gate disturbs nothing",
+      "pass": true
+    },
+    {
+      "name": "diagonal gate reaches capacity",
+      "pass": true
+    },
+    {
+      "name": "no gate beats capacity",
+      "pass": true
+    }
+  ],
+  "capacity": 0.02904940554533142,
+  "best_over_grid": 0.02904940554533142,
+  "pass": true
+}

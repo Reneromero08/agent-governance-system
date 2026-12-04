@@ -1,0 +1,121 @@
+{
+  "rows": [
+    {
+      "bits": 40,
+      "eps": 0.0165,
+      "queries": 35,
+      "bits_match": true,
+      "bits_read": true,
+      "factor": true,
+      "restored": true,
+      "d": 101547,
+      "native": 1314,
+      "gamma": 77.28082191780823
+    },
+    {
+      "bits": 48,
+      "eps": 0.0765,
+      "queries": 53,
+      "bits_match": true,
+      "bits_read": true,
+      "factor": true,
+      "restored": true,
+      "d": 508394,
+      "native": 2180,
+      "gamma": 233.20825688073396
+    },
+    {
+      "bits": 56,
+      "eps": 0.0375,
+      "queries": 45,
+      "bits_match": true,
+      "bits_read": true,
+      "factor": true,
+      "restored": true,
+      "d": 14649900,
+      "native": 2046,
+      "gamma": 7160.263929618768
+    }
+  ],
+  "gamma_growth": 92.65253334435346,
+  "null": {
+    "eps": 0.494,
+    "factor": false,
+    "restored": true
+  },
+  "checks": [
+    {
+      "name": "40-bit: the bits read back",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the attack bits match the true p bits",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the Coppersmith factors",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the tape restores after every bit",
+      "pass": true
+    },
+    {
+      "name": "40-bit: Gamma > 1",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the bits read back",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the attack bits match the true p bits",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the Coppersmith factors",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the tape restores after every bit",
+      "pass": true
+    },
+    {
+      "name": "48-bit: Gamma > 1",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the bits read back",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the attack bits match the true p bits",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the Coppersmith factors",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the tape restores after every bit",
+      "pass": true
+    },
+    {
+      "name": "56-bit: Gamma > 1",
+      "pass": true
+    },
+    {
+      "name": "the constant-time null does not factor",
+      "pass": true
+    },
+    {
+      "name": "the null still restores the tape",
+      "pass": true
+    },
+    {
+      "name": "Gamma grows with the instance",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

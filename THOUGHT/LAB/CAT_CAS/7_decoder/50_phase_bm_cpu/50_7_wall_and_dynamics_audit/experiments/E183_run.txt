@@ -1,0 +1,24 @@
+====================================================================================================
+E183  COUPLED PHASE/EBM RELAXATION ON qemu_phase_tape
+====================================================================================================
+prereg PREREG_E183_QEMU_PHASE_RELAX.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+scan: scores max at 13; target 13; null scan 29
+ring:   fixed=51 steps=80 phase=37088289 hit=True digest_ok=True
+random: fixed=13 hit=True digest_ok=True
+null:   fixed=35 hit=False target=13
+
+====================================================================================================
+  PASS  the device identity is qemu_phase_tape
+  PASS  the scores and coupling read back
+  PASS  the ring relaxation hits the target
+  PASS  the ring relaxation runs 80 steps
+  PASS  the ring phase is a Q32 pi phase
+  PASS  the ring SHA-256 tape digest is unchanged
+  PASS  the random-coupling null also hits (the null does not kill)
+  PASS  the random-coupling SHA-256 digests are unchanged
+  PASS  the null-score relaxation does not hit the target
+  PASS  the full-scan control hits the target
+  PASS  RESTORE clears the score and coupling tape
+  PASS  no external device; no jackpot
+  PASS  12/12
+wrote E183_qemu_phase_tape.json

@@ -1,0 +1,58 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E147_PHENOM_HALF_TAPE.md",
+  "rows": 336,
+  "no_sender_mean": 0.008230342571428571,
+  "half_public_mean": 0.1498287876904762,
+  "contrast": 18.204441233393936,
+  "public": {
+    "n": 42,
+    "mean": 0.0005587966666666673,
+    "median": 0.0007330870000000073,
+    "frac": 0.5714285714285714,
+    "auc": 0.5153061224489796
+  },
+  "half_public": {
+    "n": 42,
+    "mean": 0.0010038120952380945,
+    "median": 0.0013947104999999932,
+    "frac": 0.5952380952380952,
+    "auc": 0.5124716553287982
+  },
+  "hidden": {
+    "n": 42,
+    "mean": 0.003066124357142857,
+    "median": 0.004371029000000012,
+    "frac": 0.6666666666666666,
+    "auc": 0.6496598639455783
+  },
+  "checks": [
+    {
+      "name": "C1 the detector is live (half_public mean > 5x no_sender mean)",
+      "pass": true
+    },
+    {
+      "name": "C2 the even public AUC is at chance (<= 0.65)",
+      "pass": true
+    },
+    {
+      "name": "C3 the half-public AUC is at chance (<= 0.65)",
+      "pass": true
+    },
+    {
+      "name": "C4 the half-public does not beat the even public by > 0.05",
+      "pass": true
+    },
+    {
+      "name": "C5 the 16x hidden control is above chance (> 0.60)",
+      "pass": true
+    },
+    {
+      "name": "C6 the counts are 42 per mode with both candidate labels",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "verdict": "PHENOM_HALF_TAPE_NO_ORIENTATION",
+  "note": "the half-frequency sign re-encoding is a null on the live PDN: half-public AUC 0.512, even public 0.515, hidden 16x 0.650. The detector is live; the fold-odd value pattern does not carry the orientation through the sideband.",
+  "next_route": "the slot2 phase-encoded matrix readout or a genuinely quadrature public tape; no poly(log N) claim."
+}

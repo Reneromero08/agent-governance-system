@@ -1,0 +1,64 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E120_INLAB_SOURCE.md",
+  "seed": 12000,
+  "rows": [
+    {
+      "n": 8,
+      "N": 256,
+      "fft_complex_exact": 1.0,
+      "fft_even_fold": 1.0,
+      "cavity_complex_exact": 1.0,
+      "cavity_even_fold": 0.95,
+      "fft_complex_orient": 1.0,
+      "fft_even_orient": 0.55,
+      "time_s": 0.20943069458007812
+    },
+    {
+      "n": 10,
+      "N": 1024,
+      "fft_complex_exact": 1.0,
+      "fft_even_fold": 1.0,
+      "cavity_complex_exact": 1.0,
+      "cavity_even_fold": 0.855,
+      "fft_complex_orient": 1.0,
+      "fft_even_orient": 0.51,
+      "time_s": 0.21228504180908203
+    },
+    {
+      "n": 12,
+      "N": 4096,
+      "fft_complex_exact": 1.0,
+      "fft_even_fold": 1.0,
+      "cavity_complex_exact": 1.0,
+      "cavity_even_fold": 0.56,
+      "fft_complex_orient": 1.0,
+      "fft_even_orient": 0.54,
+      "time_s": 0.24790692329406738
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the Exp 20.5 FFT recovers d from the complex quadrature",
+      "pass": true
+    },
+    {
+      "name": "C2 the Exp 20.5 FFT orients from the complex quadrature",
+      "pass": true
+    },
+    {
+      "name": "C3 the Exp 20.5 FFT recovers the even fold but not the orientation",
+      "pass": true
+    },
+    {
+      "name": "C4 the .holo phase-cavity eigenmode recovers d from the complex quadrature",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "source_audit": {
+    "complex quadrature": "S2 computed from d (smuggle); the processors recover it, but they did not supply it",
+    "even cosine": "S5 function of the public data; fold-symmetric, the orientation is at chance",
+    "in-lab processors": "Exp 20.5 FFT and .holo SVD eigenmode are phase processors, not S3 carriers",
+    "live routes": "S3 a physical carrier correlated with d (not in the repo), or S6 the sieve at 2^O(sqrt n)"
+  }
+}

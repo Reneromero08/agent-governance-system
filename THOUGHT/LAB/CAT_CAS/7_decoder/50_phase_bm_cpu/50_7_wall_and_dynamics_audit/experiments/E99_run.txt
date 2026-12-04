@@ -1,0 +1,18 @@
+====================================================================================================
+E99  THE SELF-SEEDED CATALYTIC BOOTSTRAP ON THE TAPE
+====================================================================================================
+prereg PREREG_E99_SELF_SEEDED.md; seed 9900; max flips 20000
+n=16 M= 69 success=10/10 verified=10 restore=10/10 median_flips=26 max=224 2^n/flips=2.52e+03 flips/M=0.38
+n=20 M= 86 success=10/10 verified=10 restore=10/10 median_flips=101 max=1351 2^n/flips=1.04e+04 flips/M=1.17
+n=24 M=103 success=10/10 verified=10 restore=10/10 median_flips=52 max=872 2^n/flips=3.23e+05 flips/M=0.50
+n=28 M=120 success=10/10 verified=10 restore=10/10 median_flips=71 max=526 2^n/flips=3.78e+06 flips/M=0.59
+n=32 M=138 success=10/10 verified=10 restore=10/10 median_flips=131 max=342 2^n/flips=3.28e+07 flips/M=0.95
+
+  PASS  C1 the self-seeded loop solves every instance
+  PASS  C2 every solution verifies all clauses
+  PASS  C3 every tape restores bit-exactly
+  PASS  C4 the flips are far below 2^n
+  PASS  C5 flips/M grows with n (self-seeding is a search)
+  PASS  C6 the pre-seeded E17 verify is O(M) only because the solution is on the tape
+  PASS  6/6
+wrote E99_self_seeded.json

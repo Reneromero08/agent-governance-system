@@ -1,0 +1,88 @@
+==============================================================================
+E23  THE CATALYTIC TAPE WITH A TOPOLOGICAL READ
+==============================================================================
+
+[1] borrow a dirty tape, compute, restore it bit-identically
+    cells 32, steps 200, declared winding 7
+    digest before        209f270fcab55169f32c9347
+    digest mid-path      6214c9715c3db4524b810fc5   changed True
+    digest after restore 209f270fcab55169f32c9347   identical True
+    restored by closure alone              True
+
+[2] catalytic invariance: the answer does not depend on the dirt
+    distinct windings over 500 dirty tapes   1   value [7]
+
+    a closed path restores the tape as it goes, so the displacement is
+    only visible mid-flight. that is why the winding has to be read on the
+    traversal: the endpoint cannot carry it.
+
+    the tape is borrowed in an arbitrary state, the program runs, and the
+    winding is the same every time. the dirt is genuinely unused, which is
+    what makes the borrow legal rather than a smuggle.
+
+[3] reuse: the same tape, many times
+    cycles 5000, distinct windings 1, tape intact True
+
+[4] winding readout: noise accumulates as sigma*sqrt(L), threshold pi
+     steps   |w|  sigma P(err) exact        MC
+        10     1   0.50     0.046932  0.047625
+        10     1   1.00     0.320486  0.318175
+        10     1   2.00     0.619380  0.620475
+       200     4   0.50     0.656834  0.657450
+       200     4   1.00     0.824202  0.826200
+       200     4   2.00     0.911559  0.911150
+      4000    80   0.50     0.920864  0.921800
+      4000    80   1.00     0.960383  0.959275
+      4000    80   2.00     0.980185  0.980200
+
+    the error grows with L, because the read must ACCUMULATE: the tape's
+    endpoint is mod PHASE and cannot carry the winding. so the honest law
+    is sigma*sqrt(L) against a half-turn threshold, not a constant.
+    the claim that it was constant was the bug, and fixing the bug fixed
+    the claim.
+
+[5] residue readout for contrast: the precision needed is pi/N
+           N       pi/N  sigma P(err) exact  verdict
+           8     0.3927   0.50     0.432220  loses the residue
+          64     0.0491   0.50     0.921794  loses the residue
+         512     0.0061   0.50     0.990209  loses the residue
+
+[6] the ratio: winding versus residue at matched error
+           N   shots: residue   shots: winding      ratio
+           8                2                1        2.0
+          64              104                2       52.0
+         512             6641               13      510.8
+        4096           424972              104     4086.3
+
+    winding costs O(L) shots, residue costs O(N^2). at one step per cell
+    that is a factor of N. reading topology is cheaper than reading a
+    value by a factor that grows without bound, which is the architectural
+    difference, but it is N and not infinity.
+
+[7] statistics: Wilson intervals, a binomial test, and an effect size
+    exact law inside the 95% Wilson interval   9/9 cells
+    busiest cell: steps 4000, sigma 2.0, 39208/40000 errors
+    Wilson 95% confidence interval             [0.978788, 0.981520]
+    exact rate                                 0.980185
+    observed rate                              0.980200
+    standard deviation of the rate             0.000697
+    z                                          +0.0210
+    two-sided p_value                          0.9833
+    effect size at N=4096: residue 424972 shots, winding 104, ratio 4086x  (confidence interval not applicable: exact counts)
+
+==============================================================================
+PASS  25 checks
+  the tape is borrowed dirty, computed through, and restored bit-exactly
+  the answer is independent of the dirt: catalytic invariance
+  5000 reuses, one answer, tape intact
+  the winding readout costs O(L) shots, not O(N^2): a factor of N
+  the residue readout needs pi/N, which tightens with every bit
+
+  E21 CORRECTED: its pi/N wall is a statement about reading a VALUE.
+  a winding read costs O(L), not O(N^2). the wall E21 measured does
+  not apply to a winding, which is the channel E13 showed is fold-odd.
+  the gain is a factor of N, not unbounded, and the first draft of this
+  harness claimed 'constant cost' until the accumulation law refuted
+  it. the corrected claim is the one printed here.
+==============================================================================
+wrote E23_catalytic_tape.json

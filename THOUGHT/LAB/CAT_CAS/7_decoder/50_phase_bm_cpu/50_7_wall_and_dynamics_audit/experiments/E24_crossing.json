@@ -1,0 +1,642 @@
+{
+  "rows": [
+    {
+      "M": 16,
+      "d": 3,
+      "w_cos_d": 0,
+      "w_cos_md": 0,
+      "same": true
+    },
+    {
+      "M": 16,
+      "d": 5,
+      "w_cos_d": 0,
+      "w_cos_md": 0,
+      "same": true
+    },
+    {
+      "M": 32,
+      "d": 3,
+      "w_cos_d": 0,
+      "w_cos_md": 0,
+      "same": true
+    },
+    {
+      "M": 32,
+      "d": 5,
+      "w_cos_d": 0,
+      "w_cos_md": 0,
+      "same": true
+    },
+    {
+      "M": 64,
+      "d": 3,
+      "w_cos_d": 0,
+      "w_cos_md": 0,
+      "same": true
+    },
+    {
+      "M": 64,
+      "d": 5,
+      "w_cos_d": 0,
+      "w_cos_md": 0,
+      "same": true
+    },
+    {
+      "M": 16,
+      "d": 3,
+      "w_d": 3,
+      "w_md": -3
+    },
+    {
+      "M": 16,
+      "d": 5,
+      "w_d": 5,
+      "w_md": -5
+    },
+    {
+      "M": 32,
+      "d": 3,
+      "w_d": 3,
+      "w_md": -3
+    },
+    {
+      "M": 32,
+      "d": 5,
+      "w_d": 5,
+      "w_md": -5
+    },
+    {
+      "M": 64,
+      "d": 3,
+      "w_d": 3,
+      "w_md": -3
+    },
+    {
+      "M": 64,
+      "d": 5,
+      "w_d": 5,
+      "w_md": -5
+    },
+    {
+      "M": 16,
+      "d": 1,
+      "recovered": 1,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 16,
+      "d": 3,
+      "recovered": 3,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 16,
+      "d": 5,
+      "recovered": 5,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 16,
+      "d": 7,
+      "recovered": 7,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 16,
+      "d": 9,
+      "recovered": 9,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 16,
+      "d": 11,
+      "recovered": 11,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 16,
+      "d": 13,
+      "recovered": 13,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 16,
+      "d": 15,
+      "recovered": 15,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 1,
+      "recovered": 1,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 3,
+      "recovered": 3,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 5,
+      "recovered": 5,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 7,
+      "recovered": 7,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 9,
+      "recovered": 9,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 11,
+      "recovered": 11,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 13,
+      "recovered": 13,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 15,
+      "recovered": 15,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 17,
+      "recovered": 17,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 19,
+      "recovered": 19,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 21,
+      "recovered": 21,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 23,
+      "recovered": 23,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 25,
+      "recovered": 25,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 27,
+      "recovered": 27,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 29,
+      "recovered": 29,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 32,
+      "d": 31,
+      "recovered": 31,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 1,
+      "recovered": 1,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 3,
+      "recovered": 3,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 5,
+      "recovered": 5,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 7,
+      "recovered": 7,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 9,
+      "recovered": 9,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 11,
+      "recovered": 11,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 13,
+      "recovered": 13,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 15,
+      "recovered": 15,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 17,
+      "recovered": 17,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 19,
+      "recovered": 19,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 21,
+      "recovered": 21,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 23,
+      "recovered": 23,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 25,
+      "recovered": 25,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 27,
+      "recovered": 27,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 29,
+      "recovered": 29,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 31,
+      "recovered": 31,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 33,
+      "recovered": 33,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 35,
+      "recovered": 35,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 37,
+      "recovered": 37,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 39,
+      "recovered": 39,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 41,
+      "recovered": 41,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 43,
+      "recovered": 43,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 45,
+      "recovered": 45,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 47,
+      "recovered": 47,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 49,
+      "recovered": 49,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 51,
+      "recovered": 51,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 53,
+      "recovered": 53,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 55,
+      "recovered": 55,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 57,
+      "recovered": 57,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 59,
+      "recovered": 59,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 61,
+      "recovered": 61,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 64,
+      "d": 63,
+      "recovered": 63,
+      "from_cos": 0,
+      "correct": true
+    },
+    {
+      "M": 16,
+      "shots_residue": 7,
+      "shots_winding": 1,
+      "ratio": 7.0
+    },
+    {
+      "M": 64,
+      "shots_residue": 104,
+      "shots_winding": 2,
+      "ratio": 52.0
+    },
+    {
+      "M": 256,
+      "shots_residue": 1661,
+      "shots_winding": 7,
+      "ratio": 237.28571428571428
+    },
+    {
+      "M": 1024,
+      "shots_residue": 26561,
+      "shots_winding": 26,
+      "ratio": 1021.5769230769231
+    },
+    {
+      "sigma": 0.1,
+      "winding_rate": 1.0,
+      "residue_rate": 0.3665
+    },
+    {
+      "sigma": 0.5,
+      "winding_rate": 0.567,
+      "residue_rate": 0.0755
+    },
+    {
+      "sigma": 1.0,
+      "winding_rate": 0.303,
+      "residue_rate": 0.0435
+    }
+  ],
+  "checks": [
+    {
+      "name": "projection blind at M=16 d=3",
+      "pass": true
+    },
+    {
+      "name": "projection blind at M=16 d=5",
+      "pass": true
+    },
+    {
+      "name": "projection blind at M=32 d=3",
+      "pass": true
+    },
+    {
+      "name": "projection blind at M=32 d=5",
+      "pass": true
+    },
+    {
+      "name": "projection blind at M=64 d=3",
+      "pass": true
+    },
+    {
+      "name": "projection blind at M=64 d=5",
+      "pass": true
+    },
+    {
+      "name": "object winding is d at M=16 d=3",
+      "pass": true
+    },
+    {
+      "name": "object winding is fold-odd at M=16 d=3",
+      "pass": true
+    },
+    {
+      "name": "object winding is d at M=16 d=5",
+      "pass": true
+    },
+    {
+      "name": "object winding is fold-odd at M=16 d=5",
+      "pass": true
+    },
+    {
+      "name": "object winding is d at M=32 d=3",
+      "pass": true
+    },
+    {
+      "name": "object winding is fold-odd at M=32 d=3",
+      "pass": true
+    },
+    {
+      "name": "object winding is d at M=32 d=5",
+      "pass": true
+    },
+    {
+      "name": "object winding is fold-odd at M=32 d=5",
+      "pass": true
+    },
+    {
+      "name": "object winding is d at M=64 d=3",
+      "pass": true
+    },
+    {
+      "name": "object winding is fold-odd at M=64 d=3",
+      "pass": true
+    },
+    {
+      "name": "object winding is d at M=64 d=5",
+      "pass": true
+    },
+    {
+      "name": "object winding is fold-odd at M=64 d=5",
+      "pass": true
+    },
+    {
+      "name": "every winding recovers d",
+      "pass": true
+    },
+    {
+      "name": "the write displaces the tape",
+      "pass": true
+    },
+    {
+      "name": "restoration is bit-identical",
+      "pass": true
+    },
+    {
+      "name": "the crossing does not depend on the dirt",
+      "pass": true
+    },
+    {
+      "name": "topology is cheaper at M=16",
+      "pass": true
+    },
+    {
+      "name": "topology is cheaper at M=64",
+      "pass": true
+    },
+    {
+      "name": "topology is cheaper at M=256",
+      "pass": true
+    },
+    {
+      "name": "topology is cheaper at M=1024",
+      "pass": true
+    },
+    {
+      "name": "winding at least as robust as residue sigma=0.1",
+      "pass": true
+    },
+    {
+      "name": "winding at least as robust as residue sigma=0.5",
+      "pass": true
+    },
+    {
+      "name": "winding at least as robust as residue sigma=1.0",
+      "pass": true
+    },
+    {
+      "name": "the effect size is large",
+      "pass": true
+    },
+    {
+      "name": "crossing upper bound is below 10 per cent",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "n_ok": 56,
+  "n_tot": 56
+}

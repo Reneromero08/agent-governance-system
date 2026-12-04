@@ -1,0 +1,21 @@
+====================================================================================================
+E104  THE ORDER-PHASE RE-ENCODING ON THE ACZ LINE
+====================================================================================================
+prereg PREREG_E104_ORDER_PHASE_REENCODING.md; sigma 0.01; B 512; Q 32; stop 1e-13; max q 40000
+N=65536 a=3 r=16384 c=12345 | new r_cf=16384 u=0.753479003906 ok=True q=40000 factor=[2, 32768] restore=True
+        control cos-only r_cf=  31750 ok=False q=40000; k<=n r_cf=  62015 ok=False q=40000
+N=65535 a=2 r=   16 c=    7 | new r_cf=   16 u=0.437500000000 ok=True q=40000 factor=[255, 257] restore=True
+        control cos-only r_cf=  56515 ok=False q=40000; k<=n r_cf=     16 ok=True q=40000
+N= 8192 a=3 r= 2048 c= 1235 | new r_cf= 2048 u=0.603027343743 ok=True q=40000 factor=[2, 4096] restore=True
+        control cos-only r_cf=   7219 ok=False q=40000; k<=n r_cf=   7003 ok=False q=40000
+N=10403 a=2 r= 5100 c= 3217 | new r_cf= 5100 u=0.630784313721 ok=True q=40000 factor=[101, 103] restore=True
+        control cos-only r_cf=   6287 ok=False q=40000; k<=n r_cf=   9206 ok=False q=40000
+
+  PASS  C1 the new encoding recovers r for every case
+  PASS  C2 pow(a,r,N)=1 for every case and the factor follows where defined
+  PASS  C3 every tape restores bit-exactly
+  PASS  C4 the cosine-only control fails (orientation alias)
+  PASS  C5 the k<=n control fails for the large-r cases
+  PASS  C6 the work is bounded: q <= 40000
+  PASS  6/6
+wrote E104_order_phase.json

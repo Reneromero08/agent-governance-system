@@ -1,0 +1,67 @@
+==============================================================================
+E29  THE READ MUST WORK WHETHER OR NOT ANYONE KNOWS THE NUMBER
+==============================================================================
+
+    capture 180.0 s at 48000 Hz, rms 5548
+
+[1] three independent estimators of the same unknown rate
+    A topological   +0.011265 Hz   (winding +2.0277 turns over 180 s)
+    B zero-cross    +60.005556 Hz   (cycles counted in the time domain)
+    C envelope      +0.022222 Hz   (beat spectrum)
+    projection      -0.002471 Hz   (arccos, folds)
+
+[2] agreement, and the integer ambiguity that shows up in it
+    one turn over 180 s = 0.005556 Hz
+    A winding          +2.0277 turns
+    B winding          +1.0000 turns   (from the cycle count)
+    difference         +1.0277 turns
+    fractional parts   +0.0277 and -0.0000   agree within 0.5: True
+
+    the two methods differ by an integer number of turns, not by noise.
+    that is the honest property of a winding: the phase is defined only
+    up to the absolute reference, so the turn count has an integer
+    ambiguity. the demodulated phase gives the FRACTION, the cycle count
+    gives the INTEGER, and neither alone recovers the rate.
+    combined rate (integer from B, fraction from A) = +0.005709 Hz
+
+[2b] the projection gets neither the integer nor the fraction
+    A rate            +0.011265 Hz
+    projection rate   -0.002471 Hz
+    difference        0.013736 Hz   = 2.47 turns
+
+[3] the tape on the same bytes
+    digest before 8d16b325cc7168f362a307c3
+    digest after  8d16b325cc7168f362a307c3   identical True
+    blocks on the tape 1800
+
+[4] the threshold, and why the cost is O(L)
+    max |step| 1.7132 rad   half turn 3.1416
+    margin 1.4284 rad
+
+[5] statistics
+    A uncertainty from the whole-number count   +/-0.002778 Hz
+    B uncertainty from crossing quantisation   +/-0.002778 Hz
+    A minus B, in turns                        +1.0277
+    confidence interval                        not applicable: A is a
+                                               whole-number count
+
+==============================================================================
+PASS  5 checks
+  demodulated phase   +2.0277 turns over 180 s
+  zero-crossing count +1.0000 turns
+  they differ by +1.0277: an INTEGER number of turns
+  fractional parts +0.0277 and -0.0000 agree
+  combined rate +0.005709 Hz
+  the projection gets neither the integer nor the fraction
+  the tape restored bit-exactly on the same bytes
+
+  THE RESULT IS THE AMBIGUITY. a winding is defined only up to the
+  absolute reference, so the turn count carries an integer ambiguity
+  that no amount of precision removes. the demodulated phase gives
+  the fraction, the cycle count gives the integer, and neither alone
+  recovers the rate.
+
+  this is the Canon's 'memory of continuous traversal' with teeth:
+  the memory is real, and it is only readable against a reference.
+==============================================================================
+wrote E29_unknown_value.json

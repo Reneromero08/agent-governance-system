@@ -1,0 +1,130 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E153_NATIVE_HALF.md",
+  "source": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/08_chiral_phase_kickback/rust_baremetal/chiral_pdn_half.rs",
+  "source_sha256": "3530e1926e72ec9799b46a10c79aabdef1b16f5082853d93007338638f61779a",
+  "binary_sha256": "95df318cfbbabd99a4c62f416d1aa9bfb6c99196b9f82f84bbd908afb8494b21",
+  "half_hidden": [
+    {
+      "mode": "hidden_half_control",
+      "n": 8,
+      "trials": 84,
+      "auc": 0.610544218,
+      "null95": 0.678571429,
+      "null_mean": 0.627990363,
+      "best_feature": 13,
+      "raw_auc": 0.610544218,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 11.816431,
+      "verdict": "PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING"
+    }
+  ],
+  "half_public": [
+    {
+      "mode": "public_half_chiral",
+      "n": 8,
+      "trials": 84,
+      "auc": 0.646258503,
+      "null95": 0.675170068,
+      "null_mean": 0.621577381,
+      "best_feature": 11,
+      "raw_auc": 0.646258503,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 11.816783,
+      "verdict": "PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING"
+    }
+  ],
+  "half_shuffle": [
+    {
+      "mode": "public_half_shuffle_null",
+      "n": 8,
+      "trials": 84,
+      "auc": 0.681405896,
+      "null95": 0.698412698,
+      "null_mean": 0.62305839,
+      "best_feature": 5,
+      "raw_auc": 0.681405896,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 11.8172,
+      "verdict": "PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING"
+    }
+  ],
+  "half_candidate": [
+    {
+      "mode": "candidate_search_half",
+      "n": 8,
+      "instances": 84,
+      "candidate_trials": 168,
+      "fold_magnitude_exact": 1.0,
+      "true_candidate_mean": -0.174734704,
+      "false_candidate_mean": -0.119683913,
+      "mean_true_minus_false": -0.055050791,
+      "auc_true_beats_false": 0.438988095,
+      "null95": 0.57050737,
+      "null_mean": 0.493259283,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 24.45816,
+      "verdict": "ONE_BIT_SEARCH_NO_CROSSING"
+    }
+  ],
+  "half_candidate_hidden": [
+    {
+      "mode": "candidate_search_half_hidden_control",
+      "n": 8,
+      "instances": 84,
+      "candidate_trials": 168,
+      "fold_magnitude_exact": 1.0,
+      "true_candidate_mean": -0.117831527,
+      "false_candidate_mean": 0.094688766,
+      "mean_true_minus_false": -0.212520293,
+      "auc_true_beats_false": 0.406320862,
+      "null95": 0.579790249,
+      "null_mean": 0.498088506,
+      "sender_pin_ok": true,
+      "receiver_pin_ok": true,
+      "elapsed_s": 24.460769,
+      "verdict": "ONE_BIT_SEARCH_GATE_NOT_LIVE"
+    }
+  ],
+  "toy_order": {
+    "base": 3,
+    "mod": 256,
+    "r": 64,
+    "pow": 1,
+    "min": 129,
+    "ok": true
+  },
+  "checks": [
+    {
+      "name": "C1 the native half hidden control is live (>= 0.8)",
+      "pass": false
+    },
+    {
+      "name": "C2 the native half public is at chance (<= 0.65)",
+      "pass": true
+    },
+    {
+      "name": "C3 the native half shuffle is at chance (<= 0.65)",
+      "pass": false
+    },
+    {
+      "name": "C4 the native half candidate search is at chance (<= 0.65)",
+      "pass": true
+    },
+    {
+      "name": "C5 the native half candidate hidden gate is live (>= 0.8)",
+      "pass": false
+    },
+    {
+      "name": "C6 the exact toy order check passes; the half carrier is not an order",
+      "pass": true
+    }
+  ],
+  "pass": false,
+  "verdict": "NATIVE_HALF_HIDDEN_NOT_LIVE__PUBLIC_NULL",
+  "note": "the native Phenom half hidden control is 0.611 / null 0.679 (not live) and the native half candidate hidden gate is 0.406 / null 0.580 (not live). The E152 Wine 0.965 does not reproduce natively; it is a compatibility artifact. The native half public is at chance; the shuffle is below its own null95 (0.698) though above the fixed 0.65 threshold. The phase channel E151 is live. The public tape remains the wall.",
+  "next_route": "a public-tape re-encoding that binds the orientation to a native carrier, or the O(N) QPE; no poly(log N) claim."
+}

@@ -28,6 +28,7 @@ Large gitignored local artifacts from consolidated dormant worktrees (2026-12-03
 | `holo-weights_output/` | 9.8 GB | `THOUGHT/LAB/HOLO_WEIGHTS/` | Trained `.holo` models (`qwen_27b_k256.holo`, `qwen4b_k512.holo`, `qwen4b_k256.holo`, etc.) and `.pt` adapters/corrections from `codex/holo-weights-continuation` |
 | `family10h_untracked_runs/` | 529 MB | `.../carrier_state_tomography/runs/` | 252 gitignored run files from `agent-governance-system-family10h` (the other 395 files in `runs/` are tracked in Git on `lab/consolidated`) |
 | `catvm_uncommitted_paths_fix.patch` | ~2 KB | `CAPABILITY/PRIMITIVES/paths.py` | Uncommitted `.git` fallback patch from `agent-governance-system-catvm` (kept outside `LAB_PAYLOAD` per `lab_scope.py`) |
+| `quantum_verification_binaries/` | 168 KB | `7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/experiments/` | 9 compiled Linux ELF binaries (`e101_walksat`, `openssl_*`, `rsa_*`) + `SHA256SUMS` archived from `codex/catalytic-quantum-universal-verification` (all `.c` sources remain tracked in Git) |
 
 See [`ARCHIVE_MANIFEST.md`](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/AI/Archive/AGS/2026-12-03_worktree_consolidation/ARCHIVE_MANIFEST.md) inside the archive directory and [`../../CONSOLIDATION_MAP.md`](../../CONSOLIDATION_MAP.md).
 

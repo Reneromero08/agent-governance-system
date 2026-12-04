@@ -1,0 +1,25 @@
+====================================================================================================
+E140  THE REAL-TIME LINUX PORT CONTROL
+====================================================================================================
+rtprio limit 95; chrt -f 50 true exit 0; rt_ok=True
+win hidden   n=8 auc=1.000 null95=0.676 verdict=PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE pins=True/True
+win hidden   n=10 auc=1.000 null95=0.686 verdict=PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE pins=True/True
+rt hidden    n=8 auc=0.634 null95=0.677 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING pins=True/True
+rt hidden    n=10 auc=0.598 null95=0.696 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING pins=True/True
+rt public    n=8 auc=0.595 null95=0.677 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING pins=True/True
+rt public    n=10 auc=0.617 null95=0.668 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING pins=True/True
+rt shuffle   n=8 auc=0.605 null95=0.700 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING pins=True/True
+rt shuffle   n=10 auc=0.652 null95=0.687 verdict=PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING pins=True/True
+rt search          n=8 auc=0.532 null95=0.588 fold=1.000 verdict=ONE_BIT_SEARCH_NO_CROSSING
+rt search          n=10 auc=0.457 null95=0.593 fold=1.000 verdict=ONE_BIT_SEARCH_NO_CROSSING
+rt search hidden   n=8 auc=0.541 null95=0.563 fold=1.000 verdict=ONE_BIT_SEARCH_GATE_NOT_LIVE
+rt search hidden   n=10 auc=0.462 null95=0.572 fold=1.000 verdict=ONE_BIT_SEARCH_GATE_NOT_LIVE
+
+  PASS  C1 the real-time priority is available (chrt -f 50, rtprio >= 50)
+  PASS  C2 the real-time even hidden control is not live
+  PASS  C3 the real-time even candidate hidden gate is not live
+  PASS  C4 the Windows even hidden control is live (reference)
+  PASS  C5 the real-time pins are true and the fold magnitude is exact
+  PASS  5/5
+  verdict LINUX_PORT_NOT_LIVE_UNDER_FIFO
+wrote E140_linux_rt.json

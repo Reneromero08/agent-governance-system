@@ -1,0 +1,62 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E203_STOREBUF.md",
+  "captures": {
+    "storebuf": {
+      "n": 512,
+      "mean": 1153.109375,
+      "std": 1353.7160241256693,
+      "bin": 8,
+      "bin_amp": 32459.31613678723,
+      "bin_ratio": 1.059766182853589,
+      "phase": -2.6177168639956703
+    },
+    "storebuf_null": {
+      "n": 512,
+      "mean": 1080.666015625,
+      "std": 6.29451160236089,
+      "bin": 8,
+      "bin_amp": 219.20581012016928,
+      "bin_ratio": 1.9658948110987133,
+      "phase": -0.26395313938825027
+    }
+  },
+  "controls": {
+    "oracle": 1.0,
+    "random": 0.470703125
+  },
+  "checks": [
+    {
+      "name": "the store-buffer timing is live (mean > 100 cycles)",
+      "pass": true
+    },
+    {
+      "name": "the store-buffer orbit bin is not above the shuffled null",
+      "pass": true
+    },
+    {
+      "name": "the store-buffer timing is unstable (std/mean >= 0.2)",
+      "pass": true
+    },
+    {
+      "name": "the host-written orbit oracle is 1.00",
+      "pass": true
+    },
+    {
+      "name": "the random sign is at chance (|acc-0.5| <= 0.1)",
+      "pass": true
+    },
+    {
+      "name": "the device is faithful over every secret tape",
+      "pass": true
+    },
+    {
+      "name": "every secret tape restores",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; no poly(log N) route",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

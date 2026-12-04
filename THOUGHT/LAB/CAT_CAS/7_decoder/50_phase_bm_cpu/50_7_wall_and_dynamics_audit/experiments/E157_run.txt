@@ -1,0 +1,88 @@
+====================================================================================================
+E157  BLIND CONTROL-SIZE AND PHASE-SOURCE SAMPLING NULL
+====================================================================================================
+prereg PREREG_E157_PHASE_SOURCE_NULL.md; seed 15600
+N bits 2048; lambda bits 2038
+
+r=64: g=5; order exact True
+  control-size prefix (bound M):
+    T= 4 M=   16 M/r= 0.25 frac=       1/8 rhat=None FAIL
+    T= 5 M=   32 M/r= 0.50 frac=      1/32 rhat=None FAIL
+    T= 6 M=   64 M/r= 1.00 frac=      1/64 rhat=64 PASS
+    T= 7 M=  128 M/r= 2.00 frac=       1/8 rhat=64 PASS
+    T= 8 M=  256 M/r= 4.00 frac=      1/64 rhat=64 PASS
+  control-sample (bound K):
+    K=   4 K/r= 0.06 ok= 0/20 first={'top': 3, 'frac': '0', 'rhat': None, 'p': 0.007812500000000002}
+    K=   8 K/r= 0.12 ok= 0/20 first={'top': 22, 'frac': '1/6', 'rhat': None, 'p': 0.0078125}
+    K=  16 K/r= 0.25 ok= 0/20 first={'top': 16, 'frac': '1/8', 'rhat': None, 'p': 0.0078125}
+    K=  32 K/r= 0.50 ok= 0/20 first={'top': 26, 'frac': '1/5', 'rhat': None, 'p': 0.009277343749999998}
+    K=  64 K/r= 1.00 ok=20/20 first={'top': 16, 'frac': '1/8', 'rhat': 64, 'p': 0.01123046875}
+    K= 128 K/r= 2.00 ok=20/20 first={'top': 16, 'frac': '1/8', 'rhat': 64, 'p': 0.015624999999999998}
+
+r=256: g=5; order exact True
+  control-size prefix (bound M):
+    T= 4 M=   16 M/r= 0.06 frac=       1/8 rhat=None FAIL
+    T= 5 M=   32 M/r= 0.12 frac=      1/32 rhat=None FAIL
+    T= 6 M=   64 M/r= 0.25 frac=      1/64 rhat=None FAIL
+    T= 7 M=  128 M/r= 0.50 frac=       1/8 rhat=None FAIL
+    T= 8 M=  256 M/r= 1.00 frac=     1/256 rhat=256 PASS
+    T= 9 M=  512 M/r= 2.00 frac=       1/8 rhat=256 PASS
+    T=10 M= 1024 M/r= 4.00 frac=     1/256 rhat=256 PASS
+  control-sample (bound K):
+    K=   4 K/r= 0.02 ok= 0/20 first={'top': 111, 'frac': '1/4', 'rhat': None, 'p': 0.001953125000000001}
+    K=   8 K/r= 0.03 ok= 0/20 first={'top': 63, 'frac': '1/8', 'rhat': None, 'p': 0.001953125}
+    K=  16 K/r= 0.06 ok= 0/20 first={'top': 1, 'frac': '0', 'rhat': None, 'p': 0.001953125}
+    K=  32 K/r= 0.12 ok= 0/20 first={'top': 110, 'frac': '3/14', 'rhat': None, 'p': 0.0020751953125}
+    K=  64 K/r= 0.25 ok= 0/20 first={'top': 2, 'frac': '0', 'rhat': None, 'p': 0.0023193359375}
+    K= 128 K/r= 0.50 ok= 0/20 first={'top': 40, 'frac': '5/64', 'rhat': None, 'p': 0.00244140625}
+    K= 256 K/r= 1.00 ok=20/20 first={'top': 4, 'frac': '1/128', 'rhat': 256, 'p': 0.00286865234375}
+    K= 512 K/r= 2.00 ok=20/20 first={'top': 64, 'frac': '1/8', 'rhat': 256, 'p': 0.00390625}
+
+r=1024: g=5; order exact True
+  control-size prefix (bound M):
+    T= 4 M=   16 M/r= 0.02 frac=       1/8 rhat=None FAIL
+    T= 5 M=   32 M/r= 0.03 frac=      1/32 rhat=None FAIL
+    T= 6 M=   64 M/r= 0.06 frac=      1/64 rhat=None FAIL
+    T= 7 M=  128 M/r= 0.12 frac=       1/8 rhat=None FAIL
+    T= 8 M=  256 M/r= 0.25 frac=     1/256 rhat=None FAIL
+    T= 9 M=  512 M/r= 0.50 frac=       1/8 rhat=None FAIL
+    T=10 M= 1024 M/r= 1.00 frac=    1/1024 rhat=1024 PASS
+    T=11 M= 2048 M/r= 2.00 frac=      1/32 rhat=1024 PASS
+    T=12 M= 4096 M/r= 4.00 frac=    1/1024 rhat=1024 PASS
+  control-sample (bound K):
+    K=   4 K/r= 0.00 ok= 0/20 first={'top': 181, 'frac': '0', 'rhat': None, 'p': 0.0004882812500000002}
+    K=   8 K/r= 0.01 ok= 0/20 first={'top': 21, 'frac': '0', 'rhat': None, 'p': 0.00048828125}
+    K=  16 K/r= 0.02 ok= 0/20 first={'top': 9, 'frac': '0', 'rhat': None, 'p': 0.00048828125}
+    K=  32 K/r= 0.03 ok= 0/20 first={'top': 467, 'frac': '5/22', 'rhat': None, 'p': 0.00048828125}
+    K=  64 K/r= 0.06 ok= 0/20 first={'top': 8, 'frac': '0', 'rhat': None, 'p': 0.0005035400390625}
+    K= 128 K/r= 0.12 ok= 0/20 first={'top': 64, 'frac': '1/32', 'rhat': None, 'p': 0.0005264282226562499}
+    K= 256 K/r= 0.25 ok= 0/20 first={'top': 8, 'frac': '1/256', 'rhat': None, 'p': 0.0005340576171875}
+    K= 512 K/r= 0.50 ok= 0/20 first={'top': 64, 'frac': '1/32', 'rhat': None, 'p': 0.0006198883056640624}
+    K=1024 K/r= 1.00 ok=20/20 first={'top': 8, 'frac': '1/256', 'rhat': 1024, 'p': 0.0007219314575195312}
+    K=2048 K/r= 2.00 ok=20/20 first={'top': 64, 'frac': '1/32', 'rhat': 1024, 'p': 0.0009765625}
+
+====================================================================================================
+  PASS  N is 2048 bits and p, q are prime
+  PASS  r=64: control-size prefix fails for M < r
+  PASS  r=64: control-size prefix passes for M >= r
+  PASS  r=64: the E156 full-orbit M=2r passes
+  PASS  r=64: control-sample fails for K < r
+  PASS  r=64: control-sample passes for K >= r
+  PASS  r=256: control-size prefix fails for M < r
+  PASS  r=256: control-size prefix passes for M >= r
+  PASS  r=256: the E156 full-orbit M=2r passes
+  PASS  r=256: control-sample fails for K < r
+  PASS  r=256: control-sample passes for K >= r
+  PASS  r=1024: control-size prefix fails for M < r
+  PASS  r=1024: control-size prefix passes for M >= r
+  PASS  r=1024: the E156 full-orbit M=2r passes
+  PASS  r=1024: control-sample fails for K < r
+  PASS  r=1024: control-sample passes for K >= r
+  PASS  the blind recovery uses limit_denominator(M) or (K), not r
+  PASS  the random-base null is 2038 bits and needs ~2^2038 control/sample
+  PASS  the small-order state cap is <= 2^22 amplitudes
+  PASS  19/19
+  the phase source needs the full orbit: M<r and K<r fail; M,K>=r pass.
+  the random-base null is the 2^2038 orbit. no general break.
+====================================================================================================
+wrote E157_phase_source_null.json

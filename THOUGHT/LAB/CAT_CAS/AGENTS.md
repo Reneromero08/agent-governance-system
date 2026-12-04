@@ -1,8 +1,233 @@
-# AGENTS.md - Phase-Lock Protocol for the CAT_CAS Lab
+# AGENTS.md - Operating mode for the CAT_CAS Lab
 
-**Read `MISSION.md` first.** It defines why CAT_CAS exists. This file defines how to
-operate. `control/current_state.json` defines what is true now. `CAPABILITY_GRAPH.md`
-defines which experiments and code paths implement each rung of the machine.
+The lab boundary is `../LAB_CONTRACT.md` (enforced by `lab_scope.py` + `lab_checks.py`
+and `tools/lab_gate.py`). This file is the CAT_CAS operating mode; the contract is the
+scope and substrate rule. For cross-branch navigation and cold-archived artifacts, see
+`../CONSOLIDATION_MAP.md`, `../RESEARCH_INDEX.md`, and `docs/STORAGE.md`.
+
+## 0. Read this before anything else in this file
+
+### 0.00 Direction lock
+
+```text
+catalytic entropic pi dirty tape hardware qemu
+```
+
+```text
+catalytic   borrow -> disturb -> extract -> uncompute -> restore
+entropic    the tape is dirty; entropy is the boundary bandwidth
+pi          the carrier is phase/pi; 0 <-> 0, 1 <-> pi, 2*pi = closure
+dirty tape  the substrate; SHA-256 restoration
+hardware    the machine is defined in QEMU; QEMU is the hardware
+qemu        the virtual hardware stack; no external device on the critical path
+```
+
+The next hardware is a QEMU device or machine with a dirty phase/pi tape. Do not make an
+FPGA, MCU, Phenom, EVO4, or oscillator board the next step. Do not treat QEMU as a
+simulator of a missing machine. `DIRECTION_LOCK.md` is the full lock; `tools/canon_lint.py`
+checks it.
+
+### 0.0 The carrier rule
+
+**The substrate is the catalytic tape, not a device.** The tape is any borrowable state
+that is disturbed, computed through, and restored byte-for-byte. The carrier is a
+coordinate; the geometry is the memory. A result must reproduce from the repo alone.
+
+```text
+DO NOT   call a result blocked because no FPGA, MCU, oscilloscope, or quantum device is present
+DO NOT   treat the Phenom, the EVO4, or an external board as the programme
+DO NOT   propose hardware procurement as the next step before a tape-native loop is built
+DO NOT   collapse the geometry into a device claim
+
+DO       name the carrier: catalytic_tape | software_orbit | cache_residency |
+         phase_cavity | audio | pdn_lockin | mixed
+DO       build the tape-native loop first: borrow -> disturb -> extract -> restore -> verify
+DO       treat hardware as optional corroboration, never the critical path
+DO       if a device is genuinely required, prove the channel is absent from the tape by a
+         representation or access argument, not by "we do not have the device"
+```
+
+Every experiment, prereg, and report carries the fields checked by
+`tools/canon_lint.py`. The single lab gate is `tools/lab_gate.py`; it runs the
+frame lint, the canon lint, the provenance self-test, and the ASCII scan. The
+next-step contract is:
+
+```text
+carrier:
+geometry:
+tape-native loop:
+repro:
+hardware dependency: none | optional | required
+if required: representation proof:
+```
+
+**The owner iterates fast and breaks things. Do not run the ceremony.**
+
+```text
+DO NOT   run tools/phase_lock.py
+DO NOT   fill PHASE_LOCK_RECEIPT.json or TASK_CONTRACT.json
+DO NOT   run tools/validate_control_plane.py
+DO NOT   re-freeze branches, edit control/, or repair the control plane
+DO NOT   ask for approval before building, or stop to offer a stopping point
+```
+
+Verification happens **after a crossing**, not before a commit. Every later section of
+this file that describes a gate, a freeze, a receipt, a mandatory startup, or a sign-off
+is **suspended**. Those sections are the record of what the lab once required. They are
+not the assignment. When this file contradicts itself, section 0 wins.
+
+## 0.1 The frame rule, checked by tools/frame_lint.py
+
+The forward frame is the **bridge**: carry a family of unresolved possibilities,
+compose it, never resolve a member. A **readout** harness resolves a value, which is
+the factoring frame under a different name.
+
+```text
+every experiment .py      declares  FRAME: bridge | readout | calibration
+a readout file            also says   OFF-FRAME
+a bridge file             declares   CONSTRUCTION INPUTS and VERIFICATION INPUTS
+                         separately, so p and q cannot leak into construction
+any .md                   cannot claim a crossing without withdrawing it in place
+```
+
+Run it before committing: `python tools/frame_lint.py`. It exits 1 on violation.
+
+Before writing any harness, answer one question out loud: does it **resolve a value**
+or **carry a family**? If it resolves, it is the old frame. Label it OFF-FRAME or do
+not build it.
+
+## 0.2 Record health, not permission
+
+The record checks are diagnostic. They never gate the next experiment.
+
+1  the record is computed, not filled. Prefer generated state over manual sync;
+   `tools/record_health.py` and `tools/render_state.py` are the views.
+2  checks report, they do not authorize. Only the irreversible or dishonest block.
+3  hard block: private keys, the critic, `tools/frame_lint.py`,
+   `generate_capability_graph.py --check`. Warn: ledger, state, index, ascii,
+   stats. Scratch: `experiments/_scratch/`, `goals/_probes/`. Release: `--strict`
+   only at a claim or publication.
+4  no background or hardware process outlives the turn (`wineserver -k`, `timeout`,
+   `kill`).
+
+Do not hand-edit generated docs; use `--write`, or put the note in the SOK/README.
+
+## 0.3 Native Linux only
+
+Rust is the portability layer: one source, a native binary on the host. Do not add
+Windows, Wine, QEMU, or cross-target PE layers to recover a result.
+
+If the native channel is dead, debug the native path: CPU pair and topology,
+sched_setaffinity, SCHED_FIFO, CLOCK_MONOTONIC/rdtsc, perf, isolcpus, cpufreq. The
+native carrier is the Phenom: hidden 2x/5x/16x 0.549/0.658/0.792 (E144-E146), phase
+near_pi 0.98 (E151); the native half hidden control is NOT live (E153 0.611 / null
+0.679) and the half public is null (E147 0.512). The recorded Windows-host 1.000 is a
+historical artifact (MSVC .pdb; likely the QEMU guest; not rerun), not a control. The
+E152 Wine run is a compatibility artifact, not a native result; it did not reproduce.
+
+## 1. Before building anything: the answer may already exist
+
+This is the failure mode that has cost the most time. Five closures were declared in one
+session and five were wrong. Most of the time the answer was already recorded and was
+re-derived instead of being read. Do not rebuild what is written down.
+
+Read these first, and cite rather than re-derive:
+
+```text
+7_decoder/50_phase_bm_cpu/50_5_10_encoding_wall/REPORT_PHASE5_10.md
+    THE wall map. The wall is an ENCODING / SYMMETRY wall. Public data is even,
+    cos(2 pi k d/N) = cos(2 pi k (N-d)/N). The selecting bit is odd and
+    INFORMATION-ABSENT, because products of even functions are even, so no lift
+    of any dimension synthesizes it. A phase-resolving substrate reads d in one
+    non-adaptive shot. A scalar substrate (the whole Phenom channel) provably
+    cannot: encoding mismatch, not instrumentation failure.
+
+2_substrate_expansion/07_quantum_simulator/REPORT_V15_CATALYTIC.md
+    The cost table. Catalysis removes the state-preparation term,
+    O(N^2.5) -> O(N^1.5 log N). Classical O(sqrt N) is still N log N cheaper.
+    Gamma = 0.00136 at N=143 and falling.
+
+2_substrate_expansion/07_quantum_simulator/REPORT_V16_CLOSED_LOOP.md
+    The projection is a lossy compression; the no-go applies to the projection,
+    not the trajectory. The loop is a sampler, not a learner.
+
+2_substrate_expansion/07_quantum_simulator/REPORT_V17_CATALYTIC_SELECTOR.md
+    The cost does not vanish, it moves into the cotangent momentum, exponentially.
+    "Exactly the kind of resource transfer the lab forbids."
+
+2_substrate_expansion/07_quantum_simulator/CLAIM_LEDGER.md
+    "Catalytic restoration as a compute advantage" is a FORBIDDEN claim.
+    Flagship results 0. Ceiling NATIVE_CATALYTIC_FIBER_PUSHFORWARD_NOT_ESTABLISHED.
+
+7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/papers/ALREADY_ANSWERED.md
+    The index of all of the above.
+```
+
+If a question is answered above, quote it and stop. Do not re-measure it.
+
+## 2. What is actually open
+
+One question, and it is the whole forward programme:
+
+> Can the 50.14 construction be re-encoded so a phase-resolving substrate reaches the
+> quadrature channel in polynomial shots, or is the dihedral fold genuine bedrock?
+
+```text
+success    a candidate re-encoding with poly(log N) quadrature synthesis that
+           survives the even-only perceptron control
+failure    a proof that every candidate is >= 2^Omega(sqrt n), closing the line
+```
+
+Everything else is mapped. Do not reopen it.
+
+## 3. The one process rule that survives
+
+Before claiming any closure, write the enumeration and then check it has no missing row.
+Every wrong closure in this record was an incomplete enumeration:
+
+```text
+"no software loop crosses"       missed the object
+"the physics is one number"      it is a function of the realization
+"representation, not access"     relative to the projection only
+"the compute claim is closed"    three mechanisms, not all of them
+"the wall is uncrossable"        the wall was a projection
+```
+
+## 4. Build freely
+
+No approval, no receipt, no freeze, no plan document. Write the harness, run it, commit
+it if it teaches something. Keep two checks because they catch real errors:
+
+```text
+python CAPABILITY/TOOLS/governance/critic.py     the manifesto critic
+non-ASCII scan                                   the lab is ASCII-clean
+```
+
+Skip everything else.
+
+Two artifacts exist that are NOT gates, and refusing to iterate over them is the
+same mistake as building them:
+
+```text
+E25_certificate.py        a SPEC of what a physical field must show. work product.
+E26_capture.py            a record of one capture. work product.
+goals/PREREG_*            what was declared before a capture. work product.
+```
+
+The process is section 0 and nothing else. Iterate, break things, verify after a
+crossing. If you find yourself writing a rule that is not in section 0 or 0.1,
+you are re-importing governance the owner already removed.
+
+---
+
+**Nothing below this line is an instruction in fast-iteration mode.** It is the older
+governance record, kept for history.
+
+## The older protocol (suspended)
+
+**Read `MISSION.md` first.** It defines why CAT_CAS exists. `control/current_state.json`
+defines what is true now. `CAPABILITY_GRAPH.md` defines which experiments and code paths
+implement each rung of the machine.
 
 Do not begin substantial work from `README.md`, `MASTER_REPORT.md`, or an experiment
 roadmap alone. They are navigation, evidence, and local-state documents, not mission
@@ -58,9 +283,6 @@ The control documents and their roles:
 - `MANIFESTO.md`: mechanism standards and mechanical critic.
 - `MASTER_REPORT.md`: historical coverage and evidence ledger.
 - `README.md`: experiment inventory and navigation.
-- `../CONSOLIDATION_MAP.md`: branch consolidation map (`lab/consolidated` topic & old-branch lookup, active branch pointers, and Seagate cold-archive locations).
-- `../RESEARCH_INDEX.md`: cross-lab orientation across AGS (`lab/consolidated`, `neon/catalytic-phase-frontier`, `codex/catalytic-quantum-universal-verification`) and Neo3000.
-- `docs/STORAGE.md`: large-data manifest, including cold-archived local artifacts at `/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/AI/Archive/AGS/2026-12-03_worktree_consolidation/`.
 
 ---
 

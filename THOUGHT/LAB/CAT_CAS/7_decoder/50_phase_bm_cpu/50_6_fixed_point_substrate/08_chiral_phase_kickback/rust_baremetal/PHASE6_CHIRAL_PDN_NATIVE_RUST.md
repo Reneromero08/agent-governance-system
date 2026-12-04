@@ -2,9 +2,16 @@
 
 Verdict: `NATIVE_PHYSICAL_CHANNEL_LIVE__MICROSTEP_RAMP_NO_CROSSING`
 
+> **Provenance (2026-12-02):** this is a recorded Windows-target host artifact. The
+> repo includes `chiral_pdn_native.pdb`, an MSVC symbol file; the host was likely the
+> QEMU Windows guest and is not rerun here. It is historical, not a native Linux
+> control. The native carrier is the Phenom (E144-E153); the native half hidden
+> control is not live (E153 0.611 / null 0.679). Do not use this 1.000 to justify a
+> Windows/Wine/QEMU layer, and do not cite E152 Wine as native.
+
 ## Machine
 
-- Host: local Windows machine
+- Host: recorded Windows-target host (MSVC .pdb; likely the QEMU guest; not rerun)
 - CPU: AMD Ryzen 9 5900X, 12 cores / 24 logical processors
 - Toolchain: `rustc 1.95.0`
 - Sender logical CPU: 4

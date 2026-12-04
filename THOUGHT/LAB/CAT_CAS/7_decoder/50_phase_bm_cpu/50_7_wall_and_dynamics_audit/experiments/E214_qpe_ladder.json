@@ -1,0 +1,114 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E214_QPE_LADDER.md",
+  "cap_gib": 8.0,
+  "rows": [
+    {
+      "N": 4095,
+      "n": 12,
+      "t": 24,
+      "Q": 16777216,
+      "r": 12,
+      "sumP": 0.999999999997,
+      "success": 0.999998738134,
+      "gates": 3756,
+      "qubits": 36,
+      "compiled": 26,
+      "dense_gib": 1024.0,
+      "rss_gib": 0.56,
+      "fft_s": 12.9,
+      "success_s": 0.11,
+      "total_s": 13.0,
+      "stdout": "N=4095 a=2 n=12 t=24 Q=16777216 r=12\nRESULT N=4095 n=12 t=24 Q=16777216 r=12 sumP=0.999999999997 success=0.999998738134 gates=3756 qubits=36 compiled=26 dense_gib=1024.00 rss_gib=0.56 fft_s=12.90 success_s=0.11 total_s=13.00"
+    },
+    {
+      "N": 8191,
+      "n": 13,
+      "t": 26,
+      "Q": 67108864,
+      "r": 13,
+      "sumP": 1.000000000009,
+      "success": 0.999998546791,
+      "gates": 4745,
+      "qubits": 39,
+      "compiled": 28,
+      "dense_gib": 8192.0,
+      "rss_gib": 2.25,
+      "fft_s": 66.49,
+      "success_s": 0.17,
+      "total_s": 66.65,
+      "stdout": "N=8191 a=2 n=13 t=26 Q=67108864 r=13\nRESULT N=8191 n=13 t=26 Q=67108864 r=13 sumP=1.000000000009 success=0.999998546791 gates=4745 qubits=39 compiled=28 dense_gib=8192.00 rss_gib=2.25 fft_s=66.49 success_s=0.17 total_s=66.65"
+    }
+  ],
+  "ledger": {
+    "N": 2048,
+    "logical_qubits": 4098,
+    "physical_qubits": [
+      6000000.0,
+      20000000.0
+    ],
+    "gates_model": 17188259840,
+    "dense_amplitudes_exp": 6144,
+    "sparse_amplitudes_exp": 4096,
+    "classical_sieve_exp": 117,
+    "source": "E52/E70 for 4098 logical and 6-20M physical; E212 gate model"
+  },
+  "checks": [
+    {
+      "name": "N=4095: the order is 12",
+      "pass": true
+    },
+    {
+      "name": "N=4095: the marginal sums to 1",
+      "pass": true
+    },
+    {
+      "name": "N=4095: the sparse QPE recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=4095: the dense state is over 8 GiB; the sparse run is under 3 GiB",
+      "pass": true
+    },
+    {
+      "name": "N=4095: the gate and qubit counts are 3756/4745 and 36/39",
+      "pass": true
+    },
+    {
+      "name": "N=8191: the order is 13",
+      "pass": true
+    },
+    {
+      "name": "N=8191: the marginal sums to 1",
+      "pass": true
+    },
+    {
+      "name": "N=8191: the sparse QPE recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=8191: the dense state is over 8 GiB; the sparse run is under 3 GiB",
+      "pass": true
+    },
+    {
+      "name": "N=8191: the gate and qubit counts are 3756/4745 and 36/39",
+      "pass": true
+    },
+    {
+      "name": "the RSA-2048 ledger has 4098 logical qubits and 6-20M physical",
+      "pass": true
+    },
+    {
+      "name": "the RSA-2048 gate model is 1.72e10",
+      "pass": true
+    },
+    {
+      "name": "the RSA-2048 dense/sparse exponents are 6144/4096; the sieve is 2^117",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; the QPE route is poly(log N) but needs the fault-tolerant machine",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

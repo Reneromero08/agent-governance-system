@@ -1,0 +1,20 @@
+====================================================================================================
+E188  50.14 PHASE-WINDING RE-ENCODING TEST ON qemu_phase_tape
+====================================================================================================
+prereg PREREG_E188_QEMU_WINDING.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+N=  64 scan=13 same_table=True faithful=True sha=True
+      oracle W=+13/-13 public_scan W=+13 even W=+0 sign W=-14 alg W=+7 random W=-1
+      oracle_acc=1.00 scan_acc=0.50 even_acc=0.50 sign_acc=0.50 alg_acc=0.50 random_acc=0.50
+N= 128 scan=29 same_table=True faithful=True sha=True
+      oracle W=+29/-29 public_scan W=+29 even W=+0 sign W=-38 alg W=+7 random W=-5
+      oracle_acc=1.00 scan_acc=0.50 even_acc=0.50 sign_acc=0.50 alg_acc=0.50 random_acc=0.50
+N= 256 scan=57 same_table=True faithful=True sha=True
+      oracle W=+57/-57 public_scan W=+57 even W=+0 sign W=-67 alg W=+7 random W=-1
+      oracle_acc=1.00 scan_acc=0.50 even_acc=0.50 sign_acc=0.50 alg_acc=0.50 random_acc=0.50
+N= 512 scan=113 same_table=True faithful=True sha=True
+      oracle W=+113/-113 public_scan W=+113 even W=+0 sign W=-133 alg W=+7 random W=+12
+      oracle_acc=1.00 scan_acc=0.50 even_acc=0.50 sign_acc=0.50 alg_acc=0.50 random_acc=0.50
+
+====================================================================================================
+  PASS  56/56
+wrote E188_qemu_winding.json

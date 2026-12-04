@@ -22,6 +22,10 @@ context; perform edits in a worktree based on the recorded target commit.
 
 ---
 
+**Current wall state (2026-12-03, E235):** the public even tape is information-absent;
+the half and phase carriers are live when the orientation is bound; the open gap is the
+public binding. See `7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/STATE_OF_KNOWLEDGE.md`.
+
 ## 1. Authority and purpose
 
 Read in this order:

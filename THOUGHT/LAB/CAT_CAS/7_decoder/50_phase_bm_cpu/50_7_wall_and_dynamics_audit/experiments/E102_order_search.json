@@ -1,0 +1,562 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E102_ORDER_SEARCH.md",
+  "seed": 10200,
+  "rows": [
+    {
+      "N": 15,
+      "a": 2,
+      "R": 4,
+      "r_true": 4,
+      "median_tries": 7,
+      "tries_over_r": 1.75,
+      "factor_ok": true,
+      "found_ok": true,
+      "restored_ok": true,
+      "trials": [
+        {
+          "tries": 7,
+          "found_mult": 12,
+          "factor": 3,
+          "restored": true,
+          "time_s": 1.3113021850585938e-05
+        },
+        {
+          "tries": 3,
+          "found_mult": 12,
+          "factor": 3,
+          "restored": true,
+          "time_s": 5.245208740234375e-06
+        },
+        {
+          "tries": 8,
+          "found_mult": 8,
+          "factor": 3,
+          "restored": true,
+          "time_s": 1.0251998901367188e-05
+        },
+        {
+          "tries": 2,
+          "found_mult": 4,
+          "factor": 3,
+          "restored": true,
+          "time_s": 3.5762786865234375e-06
+        },
+        {
+          "tries": 16,
+          "found_mult": 8,
+          "factor": 3,
+          "restored": true,
+          "time_s": 1.430511474609375e-05
+        }
+      ]
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "R": 5,
+      "r_true": 6,
+      "median_tries": 6,
+      "tries_over_r": 1.0,
+      "factor_ok": true,
+      "found_ok": true,
+      "restored_ok": true,
+      "trials": [
+        {
+          "tries": 7,
+          "found_mult": 30,
+          "factor": 7,
+          "restored": true,
+          "time_s": 9.298324584960938e-06
+        },
+        {
+          "tries": 3,
+          "found_mult": 12,
+          "factor": 7,
+          "restored": true,
+          "time_s": 5.4836273193359375e-06
+        },
+        {
+          "tries": 6,
+          "found_mult": 6,
+          "factor": 7,
+          "restored": true,
+          "time_s": 7.3909759521484375e-06
+        },
+        {
+          "tries": 8,
+          "found_mult": 12,
+          "factor": 7,
+          "restored": true,
+          "time_s": 1.1444091796875e-05
+        },
+        {
+          "tries": 6,
+          "found_mult": 6,
+          "factor": 7,
+          "restored": true,
+          "time_s": 1.3589859008789062e-05
+        }
+      ]
+    },
+    {
+      "N": 33,
+      "a": 5,
+      "R": 6,
+      "r_true": 10,
+      "median_tries": 24,
+      "tries_over_r": 2.4,
+      "factor_ok": true,
+      "found_ok": true,
+      "restored_ok": true,
+      "trials": [
+        {
+          "tries": 1,
+          "found_mult": 50,
+          "factor": 11,
+          "restored": true,
+          "time_s": 3.337860107421875e-06
+        },
+        {
+          "tries": 66,
+          "found_mult": 40,
+          "factor": 11,
+          "restored": true,
+          "time_s": 6.580352783203125e-05
+        },
+        {
+          "tries": 24,
+          "found_mult": 60,
+          "factor": 11,
+          "restored": true,
+          "time_s": 2.4080276489257812e-05
+        },
+        {
+          "tries": 27,
+          "found_mult": 50,
+          "factor": 11,
+          "restored": true,
+          "time_s": 2.7894973754882812e-05
+        },
+        {
+          "tries": 17,
+          "found_mult": 60,
+          "factor": 11,
+          "restored": true,
+          "time_s": 1.621246337890625e-05
+        }
+      ]
+    },
+    {
+      "N": 35,
+      "a": 2,
+      "R": 6,
+      "r_true": 12,
+      "median_tries": 14,
+      "tries_over_r": 1.1666666666666667,
+      "factor_ok": true,
+      "found_ok": true,
+      "restored_ok": true,
+      "trials": [
+        {
+          "tries": 15,
+          "found_mult": 24,
+          "factor": 7,
+          "restored": true,
+          "time_s": 1.7881393432617188e-05
+        },
+        {
+          "tries": 4,
+          "found_mult": 36,
+          "factor": 7,
+          "restored": true,
+          "time_s": 5.245208740234375e-06
+        },
+        {
+          "tries": 14,
+          "found_mult": 12,
+          "factor": 7,
+          "restored": true,
+          "time_s": 1.4781951904296875e-05
+        },
+        {
+          "tries": 13,
+          "found_mult": 36,
+          "factor": 7,
+          "restored": true,
+          "time_s": 1.430511474609375e-05
+        },
+        {
+          "tries": 23,
+          "found_mult": 36,
+          "factor": 7,
+          "restored": true,
+          "time_s": 2.47955322265625e-05
+        }
+      ]
+    },
+    {
+      "N": 143,
+      "a": 2,
+      "R": 8,
+      "r_true": 60,
+      "median_tries": 45,
+      "tries_over_r": 0.75,
+      "factor_ok": true,
+      "found_ok": true,
+      "restored_ok": true,
+      "trials": [
+        {
+          "tries": 36,
+          "found_mult": 180,
+          "factor": 11,
+          "restored": true,
+          "time_s": 4.38690185546875e-05
+        },
+        {
+          "tries": 72,
+          "found_mult": 60,
+          "factor": 11,
+          "restored": true,
+          "time_s": 9.298324584960938e-05
+        },
+        {
+          "tries": 19,
+          "found_mult": 180,
+          "factor": 11,
+          "restored": true,
+          "time_s": 2.4318695068359375e-05
+        },
+        {
+          "tries": 45,
+          "found_mult": 60,
+          "factor": 11,
+          "restored": true,
+          "time_s": 5.340576171875e-05
+        },
+        {
+          "tries": 118,
+          "found_mult": 180,
+          "factor": 11,
+          "restored": true,
+          "time_s": 0.0001513957977294922
+        }
+      ]
+    },
+    {
+      "N": 323,
+      "a": 2,
+      "R": 9,
+      "r_true": 72,
+      "median_tries": 47,
+      "tries_over_r": 0.6527777777777778,
+      "factor_ok": true,
+      "found_ok": true,
+      "restored_ok": true,
+      "trials": [
+        {
+          "tries": 23,
+          "found_mult": 432,
+          "factor": 19,
+          "restored": true,
+          "time_s": 3.933906555175781e-05
+        },
+        {
+          "tries": 8,
+          "found_mult": 360,
+          "factor": 19,
+          "restored": true,
+          "time_s": 1.430511474609375e-05
+        },
+        {
+          "tries": 71,
+          "found_mult": 72,
+          "factor": 19,
+          "restored": true,
+          "time_s": 9.560585021972656e-05
+        },
+        {
+          "tries": 236,
+          "found_mult": 288,
+          "factor": 19,
+          "restored": true,
+          "time_s": 0.00032210350036621094
+        },
+        {
+          "tries": 47,
+          "found_mult": 216,
+          "factor": 19,
+          "restored": true,
+          "time_s": 6.437301635742188e-05
+        }
+      ]
+    },
+    {
+      "N": 667,
+      "a": 2,
+      "R": 10,
+      "r_true": 308,
+      "median_tries": 164,
+      "tries_over_r": 0.5324675324675324,
+      "factor_ok": true,
+      "found_ok": true,
+      "restored_ok": true,
+      "trials": [
+        {
+          "tries": 53,
+          "found_mult": 924,
+          "factor": 23,
+          "restored": true,
+          "time_s": 7.915496826171875e-05
+        },
+        {
+          "tries": 585,
+          "found_mult": 616,
+          "factor": 23,
+          "restored": true,
+          "time_s": 0.0009112358093261719
+        },
+        {
+          "tries": 164,
+          "found_mult": 924,
+          "factor": 23,
+          "restored": true,
+          "time_s": 0.00023818016052246094
+        },
+        {
+          "tries": 1109,
+          "found_mult": 616,
+          "factor": 23,
+          "restored": true,
+          "time_s": 0.0016601085662841797
+        },
+        {
+          "tries": 25,
+          "found_mult": 308,
+          "factor": 23,
+          "restored": true,
+          "time_s": 3.886222839355469e-05
+        }
+      ]
+    },
+    {
+      "N": 899,
+      "a": 2,
+      "R": 10,
+      "r_true": 140,
+      "median_tries": 600,
+      "tries_over_r": 4.285714285714286,
+      "factor_ok": true,
+      "found_ok": true,
+      "restored_ok": true,
+      "trials": [
+        {
+          "tries": 303,
+          "found_mult": 840,
+          "factor": 31,
+          "restored": true,
+          "time_s": 0.0004382133483886719
+        },
+        {
+          "tries": 1561,
+          "found_mult": 280,
+          "factor": 31,
+          "restored": true,
+          "time_s": 0.0023314952850341797
+        },
+        {
+          "tries": 930,
+          "found_mult": 560,
+          "factor": 31,
+          "restored": true,
+          "time_s": 0.0013740062713623047
+        },
+        {
+          "tries": 600,
+          "found_mult": 280,
+          "factor": 31,
+          "restored": true,
+          "time_s": 0.0008635520935058594
+        },
+        {
+          "tries": 52,
+          "found_mult": 980,
+          "factor": 31,
+          "restored": true,
+          "time_s": 8.440017700195312e-05
+        }
+      ]
+    },
+    {
+      "N": 1763,
+      "a": 2,
+      "R": 11,
+      "r_true": 140,
+      "median_tries": 83,
+      "tries_over_r": 0.5928571428571429,
+      "factor_ok": true,
+      "found_ok": true,
+      "restored_ok": true,
+      "trials": [
+        {
+          "tries": 877,
+          "found_mult": 280,
+          "factor": 43,
+          "restored": true,
+          "time_s": 0.0014090538024902344
+        },
+        {
+          "tries": 211,
+          "found_mult": 140,
+          "factor": 43,
+          "restored": true,
+          "time_s": 0.0003292560577392578
+        },
+        {
+          "tries": 4,
+          "found_mult": 1540,
+          "factor": 43,
+          "restored": true,
+          "time_s": 7.62939453125e-06
+        },
+        {
+          "tries": 78,
+          "found_mult": 700,
+          "factor": 43,
+          "restored": true,
+          "time_s": 0.00012373924255371094
+        },
+        {
+          "tries": 83,
+          "found_mult": 1540,
+          "factor": 43,
+          "restored": true,
+          "time_s": 0.00013184547424316406
+        }
+      ]
+    },
+    {
+      "N": 3599,
+      "a": 2,
+      "R": 12,
+      "r_true": 1740,
+      "median_tries": 3736,
+      "tries_over_r": 2.147126436781609,
+      "factor_ok": true,
+      "found_ok": true,
+      "restored_ok": true,
+      "trials": [
+        {
+          "tries": 20359,
+          "found_mult": 3480,
+          "factor": 59,
+          "restored": true,
+          "time_s": 0.039237022399902344
+        },
+        {
+          "tries": 4686,
+          "found_mult": 3480,
+          "factor": 59,
+          "restored": true,
+          "time_s": 0.00855398178100586
+        },
+        {
+          "tries": 3736,
+          "found_mult": 1740,
+          "factor": 59,
+          "restored": true,
+          "time_s": 0.006538867950439453
+        },
+        {
+          "tries": 621,
+          "found_mult": 1740,
+          "factor": 59,
+          "restored": true,
+          "time_s": 0.0010654926300048828
+        },
+        {
+          "tries": 117,
+          "found_mult": 1740,
+          "factor": 59,
+          "restored": true,
+          "time_s": 0.0002048015594482422
+        }
+      ]
+    },
+    {
+      "N": 10403,
+      "a": 2,
+      "R": 14,
+      "r_true": 5100,
+      "median_tries": 5431,
+      "tries_over_r": 1.0649019607843138,
+      "factor_ok": true,
+      "found_ok": true,
+      "restored_ok": true,
+      "trials": [
+        {
+          "tries": 425,
+          "found_mult": 5100,
+          "factor": 103,
+          "restored": true,
+          "time_s": 0.0008597373962402344
+        },
+        {
+          "tries": 30435,
+          "found_mult": 10200,
+          "factor": 103,
+          "restored": true,
+          "time_s": 0.06768941879272461
+        },
+        {
+          "tries": 5431,
+          "found_mult": 15300,
+          "factor": 103,
+          "restored": true,
+          "time_s": 0.010989904403686523
+        },
+        {
+          "tries": 45811,
+          "found_mult": 10200,
+          "factor": 103,
+          "restored": true,
+          "time_s": 0.10036993026733398
+        },
+        {
+          "tries": 4787,
+          "found_mult": 5100,
+          "factor": 103,
+          "restored": true,
+          "time_s": 0.009858131408691406
+        }
+      ]
+    }
+  ],
+  "slope": 0.9750640168659442,
+  "checks": [
+    {
+      "name": "C1 the search finds a multiple of the order for every N",
+      "pass": true
+    },
+    {
+      "name": "C2 a nontrivial factor follows for every N",
+      "pass": true
+    },
+    {
+      "name": "C3 every tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "C4 the median tries scale as N (log-log slope 0.8..1.2)",
+      "pass": true
+    },
+    {
+      "name": "C5 median tries/r is O(1) (0.1..10)",
+      "pass": true
+    },
+    {
+      "name": "C6 the order search is O(N), not poly(log N)",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

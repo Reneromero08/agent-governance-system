@@ -1,0 +1,93 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E99_SELF_SEEDED.md",
+  "seed": 9900,
+  "rows": [
+    {
+      "n": 16,
+      "m": 69,
+      "trials": 10,
+      "success": 10,
+      "verified": 10,
+      "restores": 10,
+      "median_flips": 26,
+      "max_flips": 224,
+      "ratio_2n_over_flips": 2520.6153846153848,
+      "flips_over_m": 0.37681159420289856
+    },
+    {
+      "n": 20,
+      "m": 86,
+      "trials": 10,
+      "success": 10,
+      "verified": 10,
+      "restores": 10,
+      "median_flips": 101,
+      "max_flips": 1351,
+      "ratio_2n_over_flips": 10381.940594059406,
+      "flips_over_m": 1.1744186046511629
+    },
+    {
+      "n": 24,
+      "m": 103,
+      "trials": 10,
+      "success": 10,
+      "verified": 10,
+      "restores": 10,
+      "median_flips": 52,
+      "max_flips": 872,
+      "ratio_2n_over_flips": 322638.76923076925,
+      "flips_over_m": 0.5048543689320388
+    },
+    {
+      "n": 28,
+      "m": 120,
+      "trials": 10,
+      "success": 10,
+      "verified": 10,
+      "restores": 10,
+      "median_flips": 71,
+      "max_flips": 526,
+      "ratio_2n_over_flips": 3780781.0704225353,
+      "flips_over_m": 0.5916666666666667
+    },
+    {
+      "n": 32,
+      "m": 138,
+      "trials": 10,
+      "success": 10,
+      "verified": 10,
+      "restores": 10,
+      "median_flips": 131,
+      "max_flips": 342,
+      "ratio_2n_over_flips": 32786009.89312977,
+      "flips_over_m": 0.9492753623188406
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the self-seeded loop solves every instance",
+      "pass": true
+    },
+    {
+      "name": "C2 every solution verifies all clauses",
+      "pass": true
+    },
+    {
+      "name": "C3 every tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "C4 the flips are far below 2^n",
+      "pass": true
+    },
+    {
+      "name": "C5 flips/M grows with n (self-seeding is a search)",
+      "pass": true
+    },
+    {
+      "name": "C6 the pre-seeded E17 verify is O(M) only because the solution is on the tape",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

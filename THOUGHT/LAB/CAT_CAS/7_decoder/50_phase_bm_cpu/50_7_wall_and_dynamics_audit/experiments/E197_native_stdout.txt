@@ -1,0 +1,55 @@
+=== mode=log8 L=8 stride=8 ===
+  trial 1/512 total=203
+  trial 65/512 total=96
+  trial 129/512 total=96
+  trial 193/512 total=98
+  trial 257/512 total=98
+  trial 321/512 total=96
+  trial 385/512 total=98
+  trial 449/512 total=96
+=== mode=log8_null L=8 stride=8 ===
+  trial 1/512 total=120
+  trial 65/512 total=96
+  trial 129/512 total=96
+  trial 193/512 total=96
+  trial 257/512 total=96
+  trial 321/512 total=96
+  trial 385/512 total=98
+  trial 449/512 total=96
+=== mode=log16 L=16 stride=4 ===
+  trial 1/512 total=158
+  trial 65/512 total=128
+  trial 129/512 total=128
+  trial 193/512 total=128
+  trial 257/512 total=128
+  trial 321/512 total=128
+  trial 385/512 total=128
+  trial 449/512 total=128
+=== mode=log16_null L=16 stride=4 ===
+  trial 1/512 total=176
+  trial 65/512 total=128
+  trial 129/512 total=128
+  trial 193/512 total=128
+  trial 257/512 total=128
+  trial 321/512 total=128
+  trial 385/512 total=128
+  trial 449/512 total=128
+=== mode=log32 L=32 stride=2 ===
+  trial 1/512 total=170
+  trial 65/512 total=169
+  trial 129/512 total=170
+  trial 193/512 total=170
+  trial 257/512 total=169
+  trial 321/512 total=169
+  trial 385/512 total=169
+  trial 449/512 total=169
+=== mode=log32_null L=32 stride=2 ===
+  trial 1/512 total=170
+  trial 65/512 total=170
+  trial 129/512 total=169
+  trial 193/512 total=169
+  trial 257/512 total=241
+  trial 321/512 total=241
+  trial 385/512 total=240
+  trial 449/512 total=242
+wrote E197_branch_log.csv

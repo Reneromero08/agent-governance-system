@@ -1,0 +1,30 @@
+====================================================================================================
+E100  THE SELF-SEEDED LOOP ON THE FACTORING CONSTRAINT
+====================================================================================================
+prereg PREREG_E100_FACTOR_LOOP.md; seed 10000; trials 3; restarts 2; max flips 2000
+m=4 N=143 p=13 q=11 vars=144 clauses=444 pycosat=True success=0/2 restore=2/2 best_flips=None time=3.59s
+m=4 N=143 p=11 q=13 vars=144 clauses=444 pycosat=True success=0/2 restore=2/2 best_flips=None time=3.55s
+m=4 N=143 p=13 q=11 vars=144 clauses=444 pycosat=True success=0/2 restore=2/2 best_flips=None time=3.59s
+m=5 N=667 p=29 q=23 vars=225 clauses=702 pycosat=True success=0/2 restore=2/2 best_flips=None time=5.73s
+m=5 N=667 p=23 q=29 vars=225 clauses=702 pycosat=True success=0/2 restore=2/2 best_flips=None time=5.75s
+m=5 N=527 p=17 q=31 vars=225 clauses=702 pycosat=True success=0/2 restore=2/2 best_flips=None time=5.75s
+m=6 N=2279 p=43 q=53 vars=324 clauses=1019 pycosat=True success=0/2 restore=2/2 best_flips=None time=8.43s
+m=6 N=2773 p=59 q=47 vars=324 clauses=1019 pycosat=True success=0/2 restore=2/2 best_flips=None time=8.43s
+m=6 N=2183 p=59 q=37 vars=324 clauses=1019 pycosat=True success=0/2 restore=2/2 best_flips=None time=8.45s
+m=7 N=8927 p=79 q=113 vars=441 clauses=1395 pycosat=True success=0/2 restore=2/2 best_flips=None time=11.59s
+m=7 N=8137 p=79 q=103 vars=441 clauses=1395 pycosat=True success=0/2 restore=2/2 best_flips=None time=11.54s
+m=7 N=9797 p=97 q=101 vars=441 clauses=1395 pycosat=True success=0/2 restore=2/2 best_flips=None time=11.60s
+m=8 N=34571 p=191 q=181 vars=576 clauses=1830 pycosat=True success=0/2 restore=2/2 best_flips=None time=15.28s
+m=8 N=39913 p=167 q=239 vars=576 clauses=1830 pycosat=True success=0/2 restore=2/2 best_flips=None time=15.36s
+m=8 N=45173 p=199 q=227 vars=576 clauses=1830 pycosat=True success=0/2 restore=2/2 best_flips=None time=15.26s
+
+success rates: {4: 0.0, 5: 0.0, 6: 0.0, 7: 0.0, 8: 0.0}
+best flips:    {4: [], 5: [], 6: [], 7: [], 8: []}
+  PASS  C1 pycosat validates the multiplier CNF for every instance
+  PASS  C2 every tape restores bit-exactly
+  PASS  C3 the success rate is non-increasing in m
+  FAIL  C4 m=4 is solvable and m=8 is at or beyond the wall
+  PASS  C5 the flips to success grow with m (where present)
+  PASS  C6 the search is a search: successes < restarts at some m
+  FAIL  5/6
+wrote E100_factor_loop.json

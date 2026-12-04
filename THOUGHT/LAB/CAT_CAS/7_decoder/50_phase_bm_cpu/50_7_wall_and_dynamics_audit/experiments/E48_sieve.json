@@ -1,0 +1,70 @@
+{
+  "rows": [
+    {
+      "bits": 40,
+      "base": 112,
+      "relations": 39.333333333333336,
+      "time": 1.2128862189905096,
+      "success": 3,
+      "trials": 3
+    },
+    {
+      "bits": 48,
+      "base": 213,
+      "relations": 40.666666666666664,
+      "time": 2.34061512099773,
+      "success": 2,
+      "trials": 3
+    },
+    {
+      "bits": 56,
+      "base": 386,
+      "relations": 66.0,
+      "time": 3.287958217668347,
+      "success": 2,
+      "trials": 3
+    },
+    {
+      "bits": 64,
+      "base": 581,
+      "relations": 82.33333333333333,
+      "time": 9.577463776009003,
+      "success": 2,
+      "trials": 3
+    }
+  ],
+  "slope": 0.11792378226804638,
+  "slope_se": 0.017777256010932864,
+  "slope_ci": [
+    0.08308036048661796,
+    0.1527672040494748
+  ],
+  "gnfs_2048": 116.88384811926788,
+  "checks": [
+    {
+      "name": "40-bit: the sieve factors N",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the sieve factors N",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the sieve factors N",
+      "pass": true
+    },
+    {
+      "name": "64-bit: the sieve factors N",
+      "pass": true
+    },
+    {
+      "name": "the sieve beats the scanner at 64 bits",
+      "pass": true
+    },
+    {
+      "name": "the GNFS exponent at 2048 bits is > 100",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

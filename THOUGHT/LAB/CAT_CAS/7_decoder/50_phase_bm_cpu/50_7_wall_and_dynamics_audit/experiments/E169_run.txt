@@ -1,0 +1,21 @@
+====================================================================================================
+E169  SINGLE-TONE-PER-CAPTURE AUDIO TAPE
+====================================================================================================
+prereg PREREG_E169_SINGLE_TONE_TAPE.md; 8 cells, 500 Hz, 0.4 s window
+zero live=True
+small  read_err=0.0691 restore_err=0.0316
+large  read_err=0.0693 restore_err=0.0188
+null   read_err=0.0609 restore_err=0.0447
+
+====================================================================================================
+  PASS  the zero tone is detected
+  PASS  small: read error < 0.2 rad
+  PASS  small: restoration residual < 0.2 rad
+  PASS  large: read error < 0.2 rad
+  PASS  large: restoration residual < 0.2 rad
+  PASS  null: read error < 0.2 rad
+  PASS  null: restoration residual < 0.2 rad
+  PASS  the three read errors agree within 0.1 rad
+  PASS  no jackpot, no general RSA, no poly(log N) claim
+  PASS  9/9
+wrote E169_single_tone_tape.json

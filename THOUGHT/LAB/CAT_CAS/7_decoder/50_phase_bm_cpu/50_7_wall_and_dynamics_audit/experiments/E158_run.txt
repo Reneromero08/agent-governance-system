@@ -1,0 +1,32 @@
+====================================================================================================
+E158  FIXED-BUDGET RANDOM-BASE PHASE-SOURCE PROBE
+====================================================================================================
+prereg PREREG_E158_FIXED_BUDGET_PHASE_SOURCE.md; seed 15600
+N bits 2048; lambda bits 2038
+small-order base g=5; order exact True
+E156 full orbit: M=2048; frac=1/32; rhat=1024; p=0.0010
+Kitaev phase-oracle control: c=3, T=22, x=256, order=1024
+
+random base a=2; order divides lambda ~ 2^2038
+T=18 M=  262144 frac=            1/262144 rhat=None p=32.9787
+T=20 M= 1048576 frac=     1048415/1048576 rhat=None p=15.8619
+T=22 M= 4194304 frac=     2476983/4194304 rhat=None p=16.4259
+
+====================================================================================================
+  PASS  N is 2048 bits and p, q are prime
+  PASS  the small-order base has exact order 1024
+  PASS  the E156 full-orbit M=2r passes
+  PASS  the Kitaev phase-oracle control recovers 1024
+  PASS  the random-base E85 state has 2^18 amplitudes
+  PASS  the random-base E85 state has 2^20 amplitudes
+  PASS  the random-base E85 state has 2^22 amplitudes
+  PASS  the random-base E85 blind recovery fails for T=18,20,22
+  PASS  the fixed budget 2^22 is far below lambda 2^2038
+  PASS  the Kitaev T=22 budget is 22 of 2038 phase bits
+  PASS  the E156 control passes while the random-base probe fails
+  PASS  no general RSA or poly(log N) claim
+  PASS  12/12
+  the fixed-budget E85 state does not prepare the random-base phase source.
+  the E156 full orbit and the Kitaev c/r control pass; the random base does not.
+====================================================================================================
+wrote E158_fixed_budget_phase_source.json

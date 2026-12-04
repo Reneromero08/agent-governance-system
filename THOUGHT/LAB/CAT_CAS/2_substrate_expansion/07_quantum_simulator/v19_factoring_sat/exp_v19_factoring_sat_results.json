@@ -1,0 +1,17 @@
+[
+ {
+  "N": 15,
+  "p": 3,
+  "q": 5,
+  "variables": 80,
+  "clauses": 246,
+  "encoding_verified_on_known_factor": true,
+  "steps": 2773,
+  "converged": true,
+  "p_hat": 5,
+  "q_hat": 3,
+  "factor_ok": true,
+  "tape_bytes": 63579344,
+  "status": "POLYNOMIAL_PHASE_SELECTOR_FLOW_REACHED_VERIFIED_PUBLIC_SOLUTION"
+ }
+]

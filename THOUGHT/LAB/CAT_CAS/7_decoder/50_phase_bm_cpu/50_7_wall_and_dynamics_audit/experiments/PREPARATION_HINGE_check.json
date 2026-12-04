@@ -1,0 +1,26 @@
+{
+  "rows": [
+    {
+      "n": 5,
+      "trials": 20,
+      "max_invariance_error": 3.816864870097256e-16,
+      "max_orientation_fold_even": 8.326672684688674e-17,
+      "orientation_generic": 0.4467745160334572
+    },
+    {
+      "n": 7,
+      "trials": 20,
+      "max_invariance_error": 4.548362976296389e-16,
+      "max_orientation_fold_even": 1.0408340855860843e-16,
+      "orientation_generic": 0.3824080730514775
+    },
+    {
+      "n": 9,
+      "trials": 20,
+      "max_invariance_error": 3.6470498796657753e-16,
+      "max_orientation_fold_even": 6.960577947356938e-17,
+      "orientation_generic": 0.3027424532144272
+    }
+  ],
+  "pass": true
+}

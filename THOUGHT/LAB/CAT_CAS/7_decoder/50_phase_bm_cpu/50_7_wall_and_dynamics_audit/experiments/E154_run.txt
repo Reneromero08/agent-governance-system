@@ -1,0 +1,46 @@
+====================================================================================================
+E154  ANALOG ACZ AT N=1024 ON THE E40 CHAIN (EVO4 -> HDA LINE-IN)
+====================================================================================================
+prereg PREREG_E154_AUDIO_1024.md; N=1024 d=367 f_k=500.0+k*46.875 Hz k=1..256
+
+[1] calibration: d=0 reference and d=23 secret, k=1..256
+  k= 1 f=   47 Hz  ref -0.001  sec -2.265  ratio 61.0  std 0.000
+  k= 2 f=   94 Hz  ref -0.001  sec +1.788  ratio 93.1  std 0.000
+  k= 3 f=  141 Hz  ref -0.002  sec -0.479  ratio 110.4  std 0.000
+  k= 4 f=  188 Hz  ref -0.001  sec -2.729  ratio 123.2  std 0.000
+  k= 5 f=  234 Hz  ref -0.001  sec +1.316  ratio 115.1  std 0.000
+  k= 6 f=  281 Hz  ref -0.001  sec -0.958  ratio 87.9  std 0.000
+  k= 7 f=  328 Hz  ref -0.001  sec +3.080  ratio 108.2  std 0.000
+  k= 8 f=  375 Hz  ref -0.001  sec +0.833  ratio 124.2  std 0.000
+  k=16 f=  750 Hz  ref -0.001  sec +1.678  ratio 121.8  std 0.000
+  k=32 f= 1500 Hz  ref -0.003  sec -2.868  ratio 170.3  std 0.000
+  k=48 f= 2250 Hz  ref -0.003  sec -1.286  ratio 171.5  std 0.000
+  k=64 f= 3000 Hz  ref -0.004  sec +0.395  ratio 152.1  std 0.000
+  k=80 f= 3750 Hz  ref -0.005  sec +2.066  ratio 162.4  std 0.000
+  k=96 f= 4500 Hz  ref -0.006  sec -2.506  ratio 169.3  std 0.000
+  k=112 f= 5250 Hz  ref -0.006  sec -0.898  ratio 169.9  std 0.000
+  k=128 f= 6000 Hz  ref -0.007  sec +0.787  ratio 157.7  std 0.000
+  k=144 f= 6750 Hz  ref -0.009  sec +2.454  ratio 168.8  std 0.000
+  k=160 f= 7500 Hz  ref -0.009  sec -2.118  ratio 154.5  std 0.000
+  k=176 f= 8250 Hz  ref -0.010  sec -0.505  ratio 156.5  std 0.000
+  k=192 f= 9000 Hz  ref -0.011  sec +1.172  ratio 160.5  std 0.000
+  k=208 f= 9750 Hz  ref -0.012  sec +2.837  ratio 160.9  std 0.000
+  k=224 f=10500 Hz  ref -0.011  sec -1.784  ratio 152.4  std 0.000
+  k=240 f=11250 Hz  ref -0.013  sec -0.113  ratio 165.3  std 0.000
+  k=256 f=12000 Hz  ref -0.013  sec +1.574  ratio 159.1  std 0.000
+
+[2] phase fit over 256 usable k (amp > 0.1 max): inferred d +367.000, R2 1.00000, residual 0.0102 rad
+    usable k (ratio > 10): 256/256
+[3] null (d=0 vs d=0): inferred d +0.009, R2 0.0316, residual 0.0007 rad
+[4] reference drift at k=1..4: max 0.0013 rad
+[5] ACZ: map 367, queries 3, pmax 0.9916
+[6] orientation: map 367, queries 3
+[7] scan: map 367, queries 256
+
+====================================================================================================
+PASS  11 checks
+  the E40 chain supplies the analog cosine at a chosen k; the delay
+  fits; the ACZ and the scan recover the secret. N=1024 is a feasibility
+  test, not the asymptotic query advantage.
+====================================================================================================
+wrote E154_audio_1024.json

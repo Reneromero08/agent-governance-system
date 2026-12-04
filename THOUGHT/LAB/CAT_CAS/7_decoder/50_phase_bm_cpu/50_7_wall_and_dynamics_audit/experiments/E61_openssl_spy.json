@@ -1,0 +1,36 @@
+{
+  "version": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+  "rows": [
+    {
+      "consttime": 0,
+      "found": 0
+    },
+    {
+      "consttime": 1,
+      "found": 0
+    }
+  ],
+  "checks": [
+    {
+      "name": "the library is OpenSSL 3.5",
+      "pass": true
+    },
+    {
+      "name": "the non-consttime BN_mod_exp runs",
+      "pass": true
+    },
+    {
+      "name": "the stack spy does not find the table on the window path",
+      "pass": true
+    },
+    {
+      "name": "the stack spy does not find the table on the consttime path",
+      "pass": true
+    },
+    {
+      "name": "the table is not on the victim's stack",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

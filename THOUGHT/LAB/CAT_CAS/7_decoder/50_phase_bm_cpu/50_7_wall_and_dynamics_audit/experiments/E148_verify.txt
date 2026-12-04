@@ -1,0 +1,20 @@
+====================================================================================================
+E148  THE PUBLIC-TAPE RE-ENCODING FAMILY CLOSURE
+====================================================================================================
+prereg PREREG_E148_REENCODING_CLOSURE.md
+even public AUCs 2x/5x/16x/16x-half-run: [0.46485260770975056, 0.4280045351473923, 0.4342403628117914, 0.5153061224489796]
+hidden AUCs: [0.5493197278911565, 0.6575963718820862, 0.7919501133786848, 0.6496598639455783]
+half-frequency AUC: 0.512
+lock-in phase: n=42 mean_dphi=-0.0031 mean_abs=0.0474 conc=0.9978 labels=[1]
+slot2 claim cap: cross-core .holo traversal readout (MODE + relational phase) above matched nulls on real silicon. NOT a wall crossing, NOT d-recovery (sender owns the drive pha
+slot2 verdict: PHASE4B_CROSS_CORE_PDN_LOCKIN_WITNESS
+
+  PASS  C1 every even public AUC is at chance (<= 0.65)
+  PASS  C2 the half-frequency AUC is at chance and does not beat the even public by > 0.05
+  PASS  C3 the lock-in phase difference is flat (mean |dphi| < 0.1 rad)
+  PASS  C4 the hidden controls are live (max >= 0.75)
+  PASS  C5 the slot2 claim cap says not d-recovery and the sender owns the drive phase
+  PASS  C6 no physical run produced an order candidate; the exact order route is the O(N) QPE
+  PASS  6/6
+  verdict PUBLIC_REENCODING_FAMILY_CLOSED__QUADRATURE_ONLY
+wrote E148_reenconding_closure.json

@@ -1,0 +1,81 @@
+==============================================================================
+E18  IS THE WALL A BOUNDARY, OR A LOSSY PROJECTION?
+==============================================================================
+
+    N = 15, sub-lattice oversampling M = 4
+
+[1] the identity that makes the crossing work
+    integer lattice   max |t_d(k) - t_(N-d)(k)|             5.995e-15
+    half lattice      max |t_d(k+h) + t_(N-d)(k+h) - 1|      6.439e-15
+    off lattice       min over offsets of max |t_d - t_(N-d)|1.000e+00
+
+    on the integers the two orientations are the same function, exactly.
+    one half-step away they are reflections about 1/2 and sum to exactly 1.
+    at other offsets they are still different functions, just not by that
+    identity. the odd channel is the deviation from 1/2.
+
+[2] reading the object at points the projection never sampled
+                                source  points  accuracy    ties       I
+      public projection only (integer)      15  0.500000    4000  0.0000
+             the object (half lattice)      15  1.000000       0  1.0000
+          the object (quarter lattice)      15  1.000000       0  1.0000
+              the object (3/4 lattice)      15  1.000000       0  1.0000
+
+    the projection is exactly blind: 0.5, and every trial is a tie because
+    the two orientations give bit-identical data on the integers. the object
+    is fully readable one half-step away: 1.0, no ties.
+    that is what a lossy projection does. it is not a crossing.
+
+[3] source audit: does the loop ever see d?
+    decide(points, samples, sigma) - the true d is not a parameter.
+    candidates are enumerated from the public modulus N alone.
+    the body references the truth:              False
+    so the reading comes from the object, which is what a measurement is.
+    E10 case S2 is 'the simulator writes the answer from d'. this is not
+    that: the loop never holds d, it holds samples of the instance.
+
+[4] noise: reading cost, in E15 windows
+    eps1 is the bias of a SINGLE off-lattice window; m = (z/eps1)^2 is
+    how many the crossing then costs.
+      sigma  acc(1 pt)     eps1   I(1pt)   m z=5   m z=8   acc(m)
+      0.000   1.000000 1.000000   1.0000      25      64   1.0000
+      0.200   0.880250 0.760500   0.4714      44     111   0.9900
+      0.400   0.758000 0.516000   0.2016      94     241   0.9725
+      0.600   0.681000 0.362000   0.0967     191     489   0.9775
+      0.900   0.623250 0.246500   0.0443     412    1054   0.9850
+
+    a single off-lattice window degrades with noise, and the number of
+    windows the crossing costs follows E15's m = (z/eps)^2 directly. the
+    machinery built for a physical carrier applies unchanged.
+
+[5] null: shuffle the true labels
+    accuracy against a shuffled label   0.497750   (expect 0.5)
+
+[6] restoration: the read commutes with the readout, so it is free
+    diagonal gate on 4 object modes     trace distance 0.0e+00
+    E14's condition holds: the loop commutes with the object's readout
+    observable, so the object is returned exactly and the read is free.
+
+==============================================================================
+PASS  13 checks
+  the integer lattice is exactly blind: fold partners are identical
+  the half lattice is exactly crossed: fold partners sum to 1
+  the loop reads the object, and the source audit confirms it never
+  holds d
+  with noise the reading costs E15 windows, m = (z/eps)^2
+  the null is blind and the object is restored exactly
+
+  E10 section 11 said no software loop can read the orientation. THAT
+  CLAIM IS WITHDRAWN: it enumerated the projection and the scalar and
+  forgot the object.
+
+  BUT THIS IS NOT A CROSSING. the projection is lossy by definition,
+  and recovering what it dropped is not an achievement. the wall claim
+  was about the public data, and it stands: c never yields the
+  orientation, at any budget.
+
+  the conclusion is the dichotomy: D = 0 means the wall is real and
+  uncrossable; D > 0 means it was never a wall. there is no case with
+  both a wall and a crossing.
+==============================================================================
+wrote E18_projection_test.json

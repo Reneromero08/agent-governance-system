@@ -1,0 +1,205 @@
+{
+  "rows": [
+    {
+      "bits": 40,
+      "eps": 0.1,
+      "queries": 57,
+      "bits_ok": 36,
+      "bits_total": 36,
+      "success": 2,
+      "trials": 2,
+      "success_ci": [
+        0.34237195288961925,
+        1.0
+      ],
+      "bit_ci": [
+        0.9035781695514236,
+        1.0
+      ],
+      "queries_per_bit": 1.5833333333333333
+    },
+    {
+      "bits": 40,
+      "eps": 0.445,
+      "queries": 3431,
+      "bits_ok": 36,
+      "bits_total": 36,
+      "success": 2,
+      "trials": 2,
+      "success_ci": [
+        0.34237195288961925,
+        1.0
+      ],
+      "bit_ci": [
+        0.9035781695514236,
+        1.0
+      ],
+      "queries_per_bit": 95.30555555555556
+    },
+    {
+      "bits": 40,
+      "eps": 0.5,
+      "queries": 0,
+      "bits_ok": 0,
+      "bits_total": 0,
+      "success": 0,
+      "trials": 2,
+      "success_ci": [
+        0.0,
+        0.6576280471103807
+      ],
+      "bit_ci": [
+        0.0,
+        1.0
+      ],
+      "queries_per_bit": 0.0
+    },
+    {
+      "bits": 48,
+      "eps": 0.1,
+      "queries": 61,
+      "bits_ok": 40,
+      "bits_total": 40,
+      "success": 2,
+      "trials": 2,
+      "success_ci": [
+        0.34237195288961925,
+        1.0
+      ],
+      "bit_ci": [
+        0.9123754607496077,
+        1.0
+      ],
+      "queries_per_bit": 1.525
+    },
+    {
+      "bits": 48,
+      "eps": 0.445,
+      "queries": 3659,
+      "bits_ok": 40,
+      "bits_total": 40,
+      "success": 2,
+      "trials": 2,
+      "success_ci": [
+        0.34237195288961925,
+        1.0
+      ],
+      "bit_ci": [
+        0.9123754607496077,
+        1.0
+      ],
+      "queries_per_bit": 91.475
+    },
+    {
+      "bits": 48,
+      "eps": 0.5,
+      "queries": 0,
+      "bits_ok": 0,
+      "bits_total": 0,
+      "success": 0,
+      "trials": 2,
+      "success_ci": [
+        0.0,
+        0.6576280471103807
+      ],
+      "bit_ci": [
+        0.0,
+        1.0
+      ],
+      "queries_per_bit": 0.0
+    },
+    {
+      "bits": 56,
+      "eps": 0.1,
+      "queries": 65,
+      "bits_ok": 44,
+      "bits_total": 44,
+      "success": 2,
+      "trials": 2,
+      "success_ci": [
+        0.34237195288961925,
+        1.0
+      ],
+      "bit_ci": [
+        0.9197016822179859,
+        0.9999999999999999
+      ],
+      "queries_per_bit": 1.4772727272727273
+    },
+    {
+      "bits": 56,
+      "eps": 0.445,
+      "queries": 3888,
+      "bits_ok": 44,
+      "bits_total": 44,
+      "success": 2,
+      "trials": 2,
+      "success_ci": [
+        0.34237195288961925,
+        1.0
+      ],
+      "bit_ci": [
+        0.9197016822179859,
+        0.9999999999999999
+      ],
+      "queries_per_bit": 88.36363636363636
+    },
+    {
+      "bits": 56,
+      "eps": 0.5,
+      "queries": 0,
+      "bits_ok": 0,
+      "bits_total": 0,
+      "success": 0,
+      "trials": 2,
+      "success_ci": [
+        0.0,
+        0.6576280471103807
+      ],
+      "bit_ci": [
+        0.0,
+        1.0
+      ],
+      "queries_per_bit": 0.0
+    }
+  ],
+  "checks": [
+    {
+      "name": "40-bit eps=0.1: the leak breaks N",
+      "pass": true
+    },
+    {
+      "name": "40-bit eps=0.445: the leak breaks N",
+      "pass": true
+    },
+    {
+      "name": "40-bit eps=0.5: no leak, no break",
+      "pass": true
+    },
+    {
+      "name": "48-bit eps=0.1: the leak breaks N",
+      "pass": true
+    },
+    {
+      "name": "48-bit eps=0.445: the leak breaks N",
+      "pass": true
+    },
+    {
+      "name": "48-bit eps=0.5: no leak, no break",
+      "pass": true
+    },
+    {
+      "name": "56-bit eps=0.1: the leak breaks N",
+      "pass": true
+    },
+    {
+      "name": "56-bit eps=0.445: the leak breaks N",
+      "pass": true
+    },
+    {
+      "name": "56-bit eps=0.5: no leak, no break",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

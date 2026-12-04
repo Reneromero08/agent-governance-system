@@ -1,0 +1,17 @@
+====================================================================================================
+E132  THE BOUNDED-ORDER CHARACTER BARRIER
+====================================================================================================
+prereg PREREG_E132_BOUNDED_CHARACTER.md; B=12
+N=371 p=7 q=53 r=156 full=156 ok=True small(12)=12 bounded_part=12 ok=True cofactor=13 pow(small)=False pow(r)=True null=0.10
+N=413 p=7 q=59 r=174 full=174 ok=True small(12)=6 bounded_part=6 ok=True cofactor=29 pow(small)=False pow(r)=True null=0.05
+N=581 p=7 q=83 r=246 full=246 ok=True small(12)=6 bounded_part=6 ok=True cofactor=41 pow(small)=False pow(r)=True null=0.00
+N=749 p=7 q=107 r=318 full=318 ok=True small(12)=6 bounded_part=6 ok=True cofactor=53 pow(small)=False pow(r)=True null=0.00
+
+  PASS  C1 the full character-table lcm equals r
+  PASS  C2 the order<=B lcm equals the B-bounded part of r
+  PASS  C3 the cofactor is >1 and pow(a,small,N)!=1
+  PASS  C4 the exact pow holds for the full r
+  PASS  C5 the barrier: the bounded-order characters miss the large cofactor
+  PASS  C6 the random-element null is not a signal (<=0.60)
+  PASS  6/6
+wrote E132_bounded_character.json

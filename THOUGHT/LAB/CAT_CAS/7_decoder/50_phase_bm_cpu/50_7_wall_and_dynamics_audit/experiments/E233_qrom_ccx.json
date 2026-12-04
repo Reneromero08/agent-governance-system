@@ -1,0 +1,72 @@
+{
+  "n": 2048,
+  "steps": 3084,
+  "design_a": 30000000000.0,
+  "rows": [
+    {
+      "k": 1,
+      "windows": 2048,
+      "dec_ccx": 8,
+      "add_ccx": 4096,
+      "per_mul_ccx": 8404992,
+      "traj_ccx": 51841990656,
+      "ratio_a_ccx": 1.7280663552,
+      "traj_cnot": 51740934144,
+      "ratio_a_w01": 1.9005361356800001,
+      "ratio_a_w05": 2.5904152576,
+      "ratio_a_w1": 3.45276416
+    },
+    {
+      "k": 2,
+      "windows": 1024,
+      "dec_ccx": 16,
+      "add_ccx": 4096,
+      "per_mul_ccx": 4210688,
+      "traj_ccx": 25971523584,
+      "ratio_a_ccx": 0.8657174528,
+      "traj_cnot": 51740934144,
+      "ratio_a_w01": 1.03818723328,
+      "ratio_a_w05": 1.7280663552,
+      "ratio_a_w1": 2.5904152576
+    },
+    {
+      "k": 3,
+      "windows": 683,
+      "dec_ccx": 32,
+      "add_ccx": 4096,
+      "per_mul_ccx": 2819424,
+      "traj_ccx": 17390207232,
+      "ratio_a_ccx": 0.5796735744,
+      "traj_cnot": 69021597696,
+      "ratio_a_w01": 0.80974556672,
+      "ratio_a_w05": 1.730033536,
+      "ratio_a_w1": 2.8803934976
+    },
+    {
+      "k": 4,
+      "windows": 512,
+      "dec_ccx": 64,
+      "add_ccx": 4096,
+      "per_mul_ccx": 2129920,
+      "traj_ccx": 13137346560,
+      "ratio_a_ccx": 0.437911552,
+      "traj_cnot": 103481868288,
+      "ratio_a_w01": 0.7828511129600001,
+      "ratio_a_w05": 2.1626093568,
+      "ratio_a_w1": 3.8873071616
+    },
+    {
+      "k": 5,
+      "windows": 410,
+      "dec_ccx": 128,
+      "add_ccx": 4096,
+      "per_mul_ccx": 1731840,
+      "traj_ccx": 10681989120,
+      "ratio_a_ccx": 0.356066304,
+      "traj_cnot": 165732679680,
+      "ratio_a_w01": 0.9085085696,
+      "ratio_a_w05": 3.118277632,
+      "ratio_a_w1": 5.88048896
+    }
+  ]
+}

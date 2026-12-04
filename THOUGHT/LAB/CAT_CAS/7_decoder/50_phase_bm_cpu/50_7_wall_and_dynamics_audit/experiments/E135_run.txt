@@ -1,0 +1,19 @@
+====================================================================================================
+E135  THE ECM/QS HEAD-TO-HEAD AT 52-56 BITS AND THE SCALING VERDICT
+====================================================================================================
+prereg PREREG_E135_52_56_BITS.md
+bits=52 N=3558236153793521 p=53652779 q=66319699 | ECM=66319699 0.044s | QS=53652779 0.498s
+bits=52 N=3014747340117283 p=48081367 q=62700949 | ECM=62700949 0.019s | QS=48081367 7.159s
+bits=56 N=32768581516954957 p=234382097 q=139808381 | ECM=234382097 0.020s | QS=234382097 0.448s
+bits=56 N=37960034079318983 p=262621867 q=144542549 | ECM=262621867 0.020s | QS=144542549 8.238s
+prime null N=69039105442921123: ECM=None QS=None
+combined QS slope 0.298, ECM slope -0.153; class-group slope 0.556; capped 52/56 extrapolation 240/960s
+
+  PASS  C1 ECM and QS find the exact factors at 52 and 56 bits
+  PASS  C2 the prime null gives no proper factor
+  PASS  C3 the combined QS slope is below 1 (subexponential, not linear in bits)
+  PASS  C4 the class group is capped and its measured slope 0.556 is cited
+  PASS  C5 the exact factors hold
+  PASS  C6 the 2048-bit extrapolation is not poly: ECM/QS 2^117, class group 2^1024
+  PASS  6/6
+wrote E135_52_56_bits.json

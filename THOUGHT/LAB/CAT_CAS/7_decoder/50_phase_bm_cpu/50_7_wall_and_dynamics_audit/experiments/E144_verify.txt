@@ -1,0 +1,18 @@
+====================================================================================================
+E144  THE PHENOM DUAL-LANE PDN SIDEBAND
+====================================================================================================
+prereg PREREG_E144_PHENOM_PDN.md
+rows=252 modes=['hidden_positive', 'no_sender', 'public']
+no_sender mean=0.009040; public mean=0.148057; contrast=16.4x
+public  n=42 mean=+0.000135 median=-0.000606 frac=0.429 auc=0.465
+hidden  n=42 mean=+0.001232 median=+0.000926 frac=0.548 auc=0.549
+
+  PASS  C1 the detector is live (public mean > 5x no_sender mean)
+  PASS  C2 the public orientation AUC is at chance (<= 0.65)
+  PASS  C3 the 2x true-candidate hidden AUC is at chance (<= 0.65)
+  PASS  C4 the public |true-false| mean is small (<= 0.005)
+  PASS  C5 the hidden |true-false| mean is small (<= 0.005)
+  PASS  C6 the counts are 42 per mode with both candidate labels
+  PASS  6/6
+  verdict PHENOM_PDN_DUAL_LANE_NO_ORIENTATION
+wrote E144_phenom_pdn.json

@@ -1,0 +1,62 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E206_RSB_HIGH.md",
+  "captures": {
+    "rsb_high": {
+      "n": 512,
+      "mean": 29860.583984375,
+      "std": 9387.537862605555,
+      "bin": 32,
+      "bin_amp": 56953.723491631754,
+      "bin_ratio": 1.262404628669974,
+      "phase": -1.496429156257802
+    },
+    "rsb_high_null": {
+      "n": 512,
+      "mean": 15510.0078125,
+      "std": 2008.1951376488453,
+      "bin": 32,
+      "bin_amp": 22202.27862351983,
+      "bin_ratio": 1.2922593170556802,
+      "phase": 2.318190898679982
+    }
+  },
+  "controls": {
+    "oracle": 1.0,
+    "random": 0.53125
+  },
+  "checks": [
+    {
+      "name": "the high-bit RSB timing is live (mean > 100 cycles)",
+      "pass": true
+    },
+    {
+      "name": "the high-bit RSB bin is not above the shuffled null",
+      "pass": true
+    },
+    {
+      "name": "the high-bit timing is variable (std/mean >= 0.2)",
+      "pass": true
+    },
+    {
+      "name": "the host-written orbit oracle is 1.00",
+      "pass": true
+    },
+    {
+      "name": "the random sign is at chance (|acc-0.5| <= 0.1)",
+      "pass": true
+    },
+    {
+      "name": "the device is faithful over every secret tape",
+      "pass": true
+    },
+    {
+      "name": "every secret tape restores",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; no poly(log N) route",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

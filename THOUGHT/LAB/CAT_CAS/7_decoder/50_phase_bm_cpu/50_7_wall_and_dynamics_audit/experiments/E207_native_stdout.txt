@@ -1,0 +1,20 @@
+array touched: 65536 bytes
+=== mode=uop L=16 stride=4 ===
+  trial 1/512 total=615
+  trial 65/512 total=584
+  trial 129/512 total=584
+  trial 193/512 total=584
+  trial 257/512 total=584
+  trial 321/512 total=586
+  trial 385/512 total=586
+  trial 449/512 total=584
+=== mode=uop_null L=16 stride=4 ===
+  trial 1/512 total=656
+  trial 65/512 total=584
+  trial 129/512 total=584
+  trial 193/512 total=584
+  trial 257/512 total=584
+  trial 321/512 total=584
+  trial 385/512 total=584
+  trial 449/512 total=584
+wrote E207_uop.csv

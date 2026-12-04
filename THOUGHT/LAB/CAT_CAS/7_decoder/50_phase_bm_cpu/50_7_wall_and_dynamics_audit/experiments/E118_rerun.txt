@@ -1,0 +1,19 @@
+====================================================================================================
+E118  THE EXACT r-POINT OBSERVABLE AND THE CRT FAILURE
+====================================================================================================
+prereg PREREG_E118_R_OBSERVABLE.md
+N=21 a=2 r=6 w=5 t=10 M=2 fac={2: 1, 3: 1} sum_p=5 maxpow=3 full_err=2.22e-15 crt_err=0.00e+00 crt_nan=9 hit=[0, 1] factor=[3, 7] time=0.0s
+N=33 a=2 r=10 w=6 t=12 M=2 fac={2: 1, 5: 1} sum_p=7 maxpow=5 full_err=1.67e-15 crt_err=0.00e+00 crt_nan=9 hit=[0, 1] factor=[] time=0.0s
+N=100003 a=2 r=100002 w=17 t=34 M=2 fac={2: 1, 3: 1, 7: 1, 2381: 1} sum_p=2393 maxpow=2381 full_err=5.33e-15 crt_err=0.00e+00 crt_nan=65 hit=[0, 1] factor=[] time=0.3s
+N=99961 a=3 r=4165 w=17 t=34 M=2 fac={5: 1, 7: 2, 17: 1} sum_p=71 maxpow=49 full_err=2.00e-15 crt_err=1.89e+00 crt_nan=0 hit=[0, 1] factor=[] time=0.4s
+N=99989 a=2 r=99988 w=17 t=34 M=2 fac={2: 2, 7: 1, 3571: 1} sum_p=3582 maxpow=3571 full_err=6.44e-15 crt_err=0.00e+00 crt_nan=65 hit=[0, 1] factor=[] time=0.4s
+N=1943233 a=5 r=970154 w=21 t=42 M=4 fac={2: 1, 509: 1, 953: 1} sum_p=1464 maxpow=953 full_err=5.31e-14 crt_err=0.00e+00 crt_nan=162 hit=[0, 1, 2, 3] factor=[1019, 1907] time=26.1s
+N=3573103 a=2 r=356932 w=22 t=44 M=4 fac={2: 2, 17: 1, 29: 1, 181: 1} sum_p=231 maxpow=181 full_err=2.41e-14 crt_err=0.00e+00 crt_nan=169 hit=[0, 1, 2, 3] factor=[1811, 1973] time=53.5s
+
+  PASS  C1 the exact r-point DP p0 matches the dense p0 (max err < 1e-9)
+  PASS  C2 the CRT per-component product fails somewhere (nan or err > 1e-6)
+  PASS  C3 the dense run recovers r>1e5 at w=21,22
+  PASS  C4 the exact cost is r, not sum_p (r/sum_p > 10 at r>1e5)
+  PASS  C5 the exact DP cost t*r is below 5e7 in-run, and grows with r
+  PASS  5/5
+wrote E118_r_observable.json

@@ -1,0 +1,45 @@
+====================================================================================================
+E91  THE SHOR ORBIT STATE ENTANGLEMENT SCALING
+====================================================================================================
+prereg PREREG_E91_ORBIT_ENTANGLEMENT.md; seed 9103; n = 10..16
+  n       N       r    r/N  log2 r   S_mid rank_mid   S_exp rank_exp
+ 10     899     420  0.467   8.714   4.998       32   8.714      420
+ 11    1739     828  0.476   9.693   4.998       32   9.693      828
+ 12    3953    1914  0.484  10.902   5.988       64  10.902     1914
+ 13    7169    3498  0.488  11.772   5.994       64  11.772     3498
+ 14   14803    7280  0.492  12.830   6.993      128  12.830     7280
+ 15   32639   16128  0.494  13.977   6.996      128  13.977    16128
+ 16   64507   32000  0.496  14.966   7.997      256  14.966    32000
+
+slope log2 r vs n          1.0446
+slope S_mid vs n           0.5000
+
+the n=16 curve (m = low work bits on the right; cut after n-m work bits):
+  m= 0  S=  0.000  rank=     1  2^S=      1.00
+  m= 1  S=  1.000  rank=     2  2^S=      2.00
+  m= 2  S=  2.000  rank=     4  2^S=      4.00
+  m= 3  S=  3.000  rank=     8  2^S=      8.00
+  m= 4  S=  4.000  rank=    16  2^S=     16.00
+  m= 5  S=  5.000  rank=    32  2^S=     31.99
+  m= 6  S=  5.999  rank=    64  2^S=     63.96
+  m= 7  S=  6.999  rank=   128  2^S=    127.87
+  m= 8  S=  7.997  rank=   256  2^S=    255.52
+  m= 9  S=  8.995  rank=   512  2^S=    510.07
+  m=10  S=  9.989  rank=  1024  2^S=   1016.02
+  m=11  S= 10.977  rank=  2048  2^S=   2016.29
+  m=12  S= 11.953  rank=  4095  2^S=   3963.88
+  m=13  S= 12.899  rank=  8160  2^S=   7638.16
+  m=14  S= 13.767  rank= 15233  2^S=  13936.56
+  m=15  S= 14.474  rank= 24128  2^S=  22753.24
+  m=16  S= 14.966  rank= 32000  2^S=  32000.00
+
+  PASS  C1 every orbit is large: r/N >= 0.45
+  PASS  C2 the exponent/work entropy is log2 r
+  PASS  C3 the exponent/work Schmidt rank is r
+  PASS  C4 volume law before saturation: S(m) >= m - 0.1 for 2 <= m <= n-4
+  PASS  C5 the middle cut entropy is the cut size
+  PASS  C6 the middle cut rank is 2^(n//2)
+  PASS  C7 log2 r grows with slope in [0.9, 1.1]
+  PASS  C8 the middle cut entropy grows with slope in [0.45, 0.55]
+  PASS  8/8
+wrote E91_orbit_entanglement.json

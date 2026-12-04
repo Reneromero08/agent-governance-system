@@ -1,0 +1,156 @@
+[
+ {
+  "N": 15,
+  "p": 3,
+  "q": 5,
+  "a": 2,
+  "r_p": 2,
+  "r_q": 4,
+  "hits": 4,
+  "frac": 0.2857142857142857,
+  "expected_trials": 3.5,
+  "struct_hit_rate": 0.5707,
+  "rand_hit_rate": 0.5706,
+  "trials": 10000,
+  "cost_state": 225,
+  "cost_readout": 58.60335893412778,
+  "cost_total": 992.6117562694471,
+  "cost_classical": 3.872983346207417
+ },
+ {
+  "N": 21,
+  "p": 3,
+  "q": 7,
+  "a": 2,
+  "r_p": 2,
+  "r_q": 3,
+  "hits": 10,
+  "frac": 0.5,
+  "expected_trials": 2.0,
+  "struct_hit_rate": 1.0,
+  "rand_hit_rate": 1.0,
+  "trials": 10000,
+  "cost_state": 441,
+  "cost_readout": 92.23866587835397,
+  "cost_total": 1066.4773317567078,
+  "cost_classical": 4.58257569495584
+ },
+ {
+  "N": 35,
+  "p": 5,
+  "q": 7,
+  "a": 2,
+  "r_p": 4,
+  "r_q": 3,
+  "hits": 15,
+  "frac": 0.4411764705882353,
+  "expected_trials": 2.2666666666666666,
+  "struct_hit_rate": 0.7065,
+  "rand_hit_rate": 0.7092,
+  "trials": 10000,
+  "cost_state": 1225,
+  "cost_readout": 179.5249055930738,
+  "cost_total": 3183.589786010967,
+  "cost_classical": 5.916079783099616
+ },
+ {
+  "N": 55,
+  "p": 5,
+  "q": 11,
+  "a": 2,
+  "r_p": 4,
+  "r_q": 10,
+  "hits": 14,
+  "frac": 0.25925925925925924,
+  "expected_trials": 3.857142857142857,
+  "struct_hit_rate": 0.524,
+  "rand_hit_rate": 0.5158,
+  "trials": 10000,
+  "cost_state": 3025,
+  "cost_readout": 317.9747842438563,
+  "cost_total": 12894.331310654876,
+  "cost_classical": 7.416198487095663
+ },
+ {
+  "N": 77,
+  "p": 7,
+  "q": 11,
+  "a": 2,
+  "r_p": 3,
+  "r_q": 10,
+  "hits": 28,
+  "frac": 0.3684210526315789,
+  "expected_trials": 2.7142857142857144,
+  "struct_hit_rate": 0.6827,
+  "rand_hit_rate": 0.6806,
+  "trials": 10000,
+  "cost_state": 5929,
+  "cost_readout": 482.54256363350737,
+  "cost_total": 17402.758387005237,
+  "cost_classical": 8.774964387392123
+ },
+ {
+  "N": 91,
+  "p": 7,
+  "q": 13,
+  "a": 2,
+  "r_p": 3,
+  "r_q": 12,
+  "hits": 23,
+  "frac": 0.25555555555555554,
+  "expected_trials": 3.91304347826087,
+  "struct_hit_rate": 0.5083,
+  "rand_hit_rate": 0.5135,
+  "trials": 10000,
+  "cost_state": 8281,
+  "cost_readout": 592.2093122580814,
+  "cost_total": 34721.2538305751,
+  "cost_classical": 9.539392014169456
+ },
+ {
+  "N": 143,
+  "p": 11,
+  "q": 13,
+  "a": 2,
+  "r_p": 10,
+  "r_q": 12,
+  "hits": 21,
+  "frac": 0.14788732394366197,
+  "expected_trials": 6.761904761904762,
+  "struct_hit_rate": 0.2906,
+  "rand_hit_rate": 0.2886,
+  "trials": 10000,
+  "cost_state": 20449,
+  "cost_readout": 1023.8616011593097,
+  "cost_total": 145197.44511260107,
+  "cost_classical": 11.958260743101398
+ },
+ {
+  "phase_noise_N35": [
+   {
+    "sigma": 0.0,
+    "hit_rate": 1.0
+   },
+   {
+    "sigma": 0.01,
+    "hit_rate": 1.0
+   },
+   {
+    "sigma": 0.05,
+    "hit_rate": 1.0
+   },
+   {
+    "sigma": 0.1,
+    "hit_rate": 1.0
+   },
+   {
+    "sigma": 0.2,
+    "hit_rate": 1.0
+   },
+   {
+    "sigma": 0.5,
+    "hit_rate": 1.0
+   }
+  ]
+ }
+]

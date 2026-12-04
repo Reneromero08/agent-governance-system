@@ -1,0 +1,21 @@
+====================================================================================================
+E168a  LONG-CELL AUDIO TAPE
+====================================================================================================
+prereg PREREG_E168A_LONG_CELL_TAPE.md; 8 cells, 500 Hz, cell 0.40s
+zero tape live=True mean_amp=1366117.825
+small  read_err=1.0188 restore_err=0.0905 mean_amp=810489.7/793674.2
+large  read_err=1.3629 restore_err=0.2872 mean_amp=1102764.7/1105864.5
+null   read_err=1.8653 restore_err=0.0483 mean_amp=834998.2/831054.4
+
+====================================================================================================
+  PASS  the zero tape is detected
+  FAIL  small: read error < 0.2 rad
+  PASS  small: restoration residual < 0.2 rad
+  FAIL  large: read error < 0.2 rad
+  FAIL  large: restoration residual < 0.2 rad
+  FAIL  null: read error < 0.2 rad
+  PASS  null: restoration residual < 0.2 rad
+  FAIL  the three read errors agree within 0.1 rad
+  PASS  no jackpot, no general RSA, no poly(log N) claim
+  FAIL  4/9
+wrote E168a_long_cell_tape.json

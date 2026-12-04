@@ -1,0 +1,93 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E79_KITAEV_RUNGS.md",
+  "rows": [
+    {
+      "N": 65536,
+      "a": 3,
+      "r": 16384,
+      "t": 16,
+      "c": 1146,
+      "x": 5196,
+      "map": 16384,
+      "factor": [
+        2,
+        32768
+      ],
+      "restored": true,
+      "work": 512,
+      "gamma": 32.0
+    },
+    {
+      "N": 65535,
+      "a": 2,
+      "r": 16,
+      "t": 16,
+      "c": 8,
+      "x": 1,
+      "map": 16,
+      "factor": [
+        255,
+        257
+      ],
+      "restored": true,
+      "work": 512,
+      "gamma": 0.03125
+    }
+  ],
+  "acz_work": 37952,
+  "checks": [
+    {
+      "name": "N=65536: the tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "N=65536: the Kitaev rungs recover the order",
+      "pass": true
+    },
+    {
+      "name": "N=65536: pow(a,r,N)==1",
+      "pass": true
+    },
+    {
+      "name": "N=65536: the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "N=65536: the work t*R is below the E78 FFT",
+      "pass": true
+    },
+    {
+      "name": "N=65535: the tape restores bit-exactly",
+      "pass": true
+    },
+    {
+      "name": "N=65535: the Kitaev rungs recover the order",
+      "pass": true
+    },
+    {
+      "name": "N=65535: pow(a,r,N)==1",
+      "pass": true
+    },
+    {
+      "name": "N=65535: the factor is nontrivial",
+      "pass": true
+    },
+    {
+      "name": "N=65535: the work t*R is below the E78 FFT",
+      "pass": true
+    },
+    {
+      "name": "N=65536: Gamma > 1",
+      "pass": true
+    },
+    {
+      "name": "N=65535: the factors are {255,257}",
+      "pass": true
+    },
+    {
+      "name": "the Kitaev work is below the ACZ work (37952)",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

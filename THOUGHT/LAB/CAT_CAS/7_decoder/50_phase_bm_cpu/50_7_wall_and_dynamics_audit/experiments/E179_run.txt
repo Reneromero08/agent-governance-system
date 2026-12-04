@@ -1,0 +1,25 @@
+====================================================================================================
+E179  TAPE-NATIVE RELAXATION ACCESS MODEL
+====================================================================================================
+prereg PREREG_E179_RELAXATION_ACCESS.md; trials=200; steps=30; eta=1.0
+N=  64 full=1.000 relax=1.000 null=0.020
+N= 128 full=1.000 relax=1.000 null=0.020
+N= 256 full=1.000 relax=1.000 null=0.010
+tape relax true: est=38 py=218 score=218 read=True restore=True cells=1024
+tape relax null: est=25 py=231 read=True restore=True cells=1024
+state cells for n=21: 8388608 vs cap 1048576; exceeds=True
+
+====================================================================================================
+  PASS  the N=64 relaxation matches the full search >= 0.9
+  PASS  the N=128 relaxation matches the full search >= 0.9
+  PASS  the N=256 relaxation matches the full search >= 0.9
+  PASS  the random-coset null hit is at chance (<= 0.2)
+  PASS  the full-search control is >= 0.9
+  PASS  the relaxation tape read matches and restores
+  PASS  the null tape read matches and restores
+  PASS  the tape true argmax is the same dihedral slope as Python
+  PASS  the relaxation state is linear in N (cells/N < 5)
+  PASS  for n=21 the relaxation state exceeds the 2^20 tape cap
+  PASS  no jackpot, no general RSA, no poly(log N) claim
+  PASS  11/11
+wrote E179_relaxation_access.json

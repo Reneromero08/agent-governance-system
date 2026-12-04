@@ -1,0 +1,82 @@
+{
+  "rows": [
+    {
+      "bits": 40,
+      "decrypt_ok": true,
+      "bit_errors": 22,
+      "d_ok": false,
+      "factor": false,
+      "null_factor": false,
+      "mean_gap": 0.001887643190375257
+    },
+    {
+      "bits": 48,
+      "decrypt_ok": true,
+      "bit_errors": 23,
+      "d_ok": false,
+      "factor": false,
+      "null_factor": false,
+      "mean_gap": 0.0018585967624424266
+    },
+    {
+      "bits": 56,
+      "decrypt_ok": true,
+      "bit_errors": 29,
+      "d_ok": false,
+      "factor": false,
+      "null_factor": false,
+      "mean_gap": 0.0012890802984843637
+    }
+  ],
+  "checks": [
+    {
+      "name": "40-bit: the decryption is correct",
+      "pass": true
+    },
+    {
+      "name": "40-bit: the Kocher attack recovers d exactly",
+      "pass": false
+    },
+    {
+      "name": "40-bit: the recovered d factors N",
+      "pass": false
+    },
+    {
+      "name": "40-bit: the constant-time null does not factor",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the decryption is correct",
+      "pass": true
+    },
+    {
+      "name": "48-bit: the Kocher attack recovers d exactly",
+      "pass": false
+    },
+    {
+      "name": "48-bit: the recovered d factors N",
+      "pass": false
+    },
+    {
+      "name": "48-bit: the constant-time null does not factor",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the decryption is correct",
+      "pass": true
+    },
+    {
+      "name": "56-bit: the Kocher attack recovers d exactly",
+      "pass": false
+    },
+    {
+      "name": "56-bit: the recovered d factors N",
+      "pass": false
+    },
+    {
+      "name": "56-bit: the constant-time null does not factor",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "label": "15q",
+      "N": 15,
+      "nbits": 4,
+      "t": 8,
+      "r": 4,
+      "shots": 200,
+      "success": 1.0,
+      "gcd": 3,
+      "factor": 3,
+      "space_mib": 0.0002288818359375
+    },
+    {
+      "label": "42q",
+      "N": 10403,
+      "nbits": 14,
+      "t": 28,
+      "r": 5100,
+      "shots": 500,
+      "success": 1.0,
+      "gcd": 103,
+      "factor": 103,
+      "space_mib": 0.1587371826171875
+    },
+    {
+      "label": "84q",
+      "N": 201306109,
+      "nbits": 28,
+      "t": 56,
+      "r": 8386560,
+      "shots": 6,
+      "success": 1.0,
+      "gcd": 16381,
+      "factor": 16381,
+      "space_mib": 3071.687454223633
+    },
+    {
+      "label": "90q",
+      "N": 1073217479,
+      "nbits": 30,
+      "t": 60,
+      "r": 536575980,
+      "shots": 3,
+      "success": 1.0,
+      "gcd": 32771,
+      "factor": 32771,
+      "space_mib": 16375.999130249023,
+      "note": "partial: 3 flushed shots before the 2400 s cap, about 13 min/shot, 17.2 GB working set"
+    }
+  ],
+  "note": "legacy labels 15q/42q/84q/90q are 3n, not qubit counts; t is the phase register",
+  "all_factor": true
+}

@@ -1,0 +1,56 @@
+array touched: 65536 bytes
+=== mode=rsb8 L=8 stride=8 ===
+  trial 1/512 total=13237
+  trial 65/512 total=12600
+  trial 129/512 total=12600
+  trial 193/512 total=15629
+  trial 257/512 total=7820
+  trial 321/512 total=6307
+  trial 385/512 total=7823
+  trial 449/512 total=5224
+=== mode=rsb8_null L=8 stride=8 ===
+  trial 1/512 total=3246
+  trial 65/512 total=3947
+  trial 129/512 total=3947
+  trial 193/512 total=3947
+  trial 257/512 total=3947
+  trial 321/512 total=3947
+  trial 385/512 total=3947
+  trial 449/512 total=3187
+=== mode=rsb16 L=16 stride=4 ===
+  trial 1/512 total=3368
+  trial 65/512 total=3157
+  trial 129/512 total=3909
+  trial 193/512 total=3909
+  trial 257/512 total=3909
+  trial 321/512 total=3909
+  trial 385/512 total=3909
+  trial 449/512 total=3909
+=== mode=rsb16_null L=16 stride=4 ===
+  trial 1/512 total=3948
+  trial 65/512 total=3947
+  trial 129/512 total=3947
+  trial 193/512 total=3947
+  trial 257/512 total=3947
+  trial 321/512 total=3947
+  trial 385/512 total=3947
+  trial 449/512 total=3949
+=== mode=rsb32 L=32 stride=2 ===
+  trial 1/512 total=8192
+  trial 65/512 total=8100
+  trial 129/512 total=8093
+  trial 193/512 total=8093
+  trial 257/512 total=8095
+  trial 321/512 total=8093
+  trial 385/512 total=8094
+  trial 449/512 total=8093
+=== mode=rsb32_null L=32 stride=2 ===
+  trial 1/512 total=9920
+  trial 65/512 total=9867
+  trial 129/512 total=9068
+  trial 193/512 total=9152
+  trial 257/512 total=9037
+  trial 321/512 total=9741
+  trial 385/512 total=9962
+  trial 449/512 total=9936
+wrote E205_rsb_log.csv

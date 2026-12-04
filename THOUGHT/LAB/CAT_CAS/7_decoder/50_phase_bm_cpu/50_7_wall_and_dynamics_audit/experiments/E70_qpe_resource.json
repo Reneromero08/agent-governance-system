@@ -1,0 +1,219 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E70_QPE_RESOURCE_AUDIT.md",
+  "qpe": [
+    {
+      "N": 15,
+      "a": 2,
+      "w": 4,
+      "true": 4,
+      "x": 0,
+      "p_max": 0.25,
+      "order": 4,
+      "ok": true,
+      "success": 1.0,
+      "ci95": [
+        0.9834300660450928,
+        1.0
+      ],
+      "shots": 228
+    },
+    {
+      "N": 15,
+      "a": 4,
+      "w": 4,
+      "true": 2,
+      "x": 0,
+      "p_max": 0.5,
+      "order": 2,
+      "ok": true,
+      "success": 1.0,
+      "ci95": [
+        0.9762632104477463,
+        0.9999999999999999
+      ],
+      "shots": 158
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "w": 5,
+      "true": 6,
+      "x": 0,
+      "p_max": 0.16699218750000003,
+      "order": 6,
+      "ok": true,
+      "success": 1.0,
+      "ci95": [
+        0.9843736780105564,
+        1.0
+      ],
+      "shots": 242
+    },
+    {
+      "N": 21,
+      "a": 4,
+      "w": 5,
+      "true": 3,
+      "x": 0,
+      "p_max": 0.3334960937500001,
+      "order": 3,
+      "ok": true,
+      "success": 1.0,
+      "ci95": [
+        0.9807767752059631,
+        1.0
+      ],
+      "shots": 196
+    }
+  ],
+  "logical_2048": 4098,
+  "physical": [
+    6000000.0,
+    20000000.0
+  ],
+  "overhead": 1800000.0,
+  "v15_gamma": 0.00136,
+  "v17": {
+    "steps": 74,
+    "witness": {
+      "x": false,
+      "y": true,
+      "z": true
+    },
+    "q_error": 1.6653345369377348e-16,
+    "p_error": 4.927438665425221e-14,
+    "p_max_over_p0": 3.4311903826888104,
+    "p_slope": 0.017829063440871533,
+    "p_projected_1990": 2562696059145231.5,
+    "circle_residual": 0.0
+  },
+  "routes": {
+    "QPE E39/E52": {
+      "poly_logical": true,
+      "poly_physical": true,
+      "exact_restore": false,
+      "no_momentum": true
+    },
+    "catalytic V15/V17": {
+      "poly_logical": false,
+      "poly_physical": false,
+      "exact_restore": true,
+      "no_momentum": false
+    },
+    "classical E44/E68b/E69": {
+      "poly_logical": false,
+      "poly_physical": false,
+      "exact_restore": false,
+      "no_momentum": true
+    }
+  },
+  "p_ratio_mean": 1.0006103515625002,
+  "p_ratio_std": 0.0008004685698611602,
+  "checks": [
+    {
+      "name": "(15,2): the QPE recovers the order > 0.9",
+      "pass": true
+    },
+    {
+      "name": "(15,2): the recovery CI lower bound > 0.8",
+      "pass": true
+    },
+    {
+      "name": "(15,4): the QPE recovers the order > 0.9",
+      "pass": true
+    },
+    {
+      "name": "(15,4): the recovery CI lower bound > 0.8",
+      "pass": true
+    },
+    {
+      "name": "(21,2): the QPE recovers the order > 0.9",
+      "pass": true
+    },
+    {
+      "name": "(21,2): the recovery CI lower bound > 0.8",
+      "pass": true
+    },
+    {
+      "name": "(21,4): the QPE recovers the order > 0.9",
+      "pass": true
+    },
+    {
+      "name": "(21,4): the recovery CI lower bound > 0.8",
+      "pass": true
+    },
+    {
+      "name": "the branch restoration is 1/order (mean ratio 1 +- 0.01)",
+      "pass": true
+    },
+    {
+      "name": "the logical count is poly(log N) (<= 4/bit)",
+      "pass": true
+    },
+    {
+      "name": "the physical count is a linear factor (<= 1e4/bit)",
+      "pass": true
+    },
+    {
+      "name": "the physical overhead is a hardware constant (>= 1e6)",
+      "pass": true
+    },
+    {
+      "name": "(15,2): best restore <= 1/order",
+      "pass": true
+    },
+    {
+      "name": "(15,2): best restore <= 0.5",
+      "pass": true
+    },
+    {
+      "name": "(15,4): best restore <= 1/order",
+      "pass": true
+    },
+    {
+      "name": "(15,4): best restore <= 0.5",
+      "pass": true
+    },
+    {
+      "name": "(21,2): best restore <= 1/order",
+      "pass": true
+    },
+    {
+      "name": "(21,2): best restore <= 0.5",
+      "pass": true
+    },
+    {
+      "name": "(21,4): best restore <= 1/order",
+      "pass": true
+    },
+    {
+      "name": "(21,4): best restore <= 0.5",
+      "pass": true
+    },
+    {
+      "name": "the catalytic prep is worse than the classical by sqrt N",
+      "pass": true
+    },
+    {
+      "name": "the V15 Gamma is positive and below 1",
+      "pass": true
+    },
+    {
+      "name": "the cotangent lift restores q exactly",
+      "pass": true
+    },
+    {
+      "name": "the cotangent momentum grows (slope > 0)",
+      "pass": true
+    },
+    {
+      "name": "the projected momentum is > 1e12",
+      "pass": true
+    },
+    {
+      "name": "no route has all four properties",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

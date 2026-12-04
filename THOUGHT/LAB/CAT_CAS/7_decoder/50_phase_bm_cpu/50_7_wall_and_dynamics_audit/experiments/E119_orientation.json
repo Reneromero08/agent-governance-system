@@ -1,0 +1,85 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E119_ORIENTATION_NO_GO.md",
+  "seed": 11900,
+  "rows": [
+    {
+      "n": 8,
+      "N": 256,
+      "M": 384,
+      "llr_max": 2.7853275241795927e-12,
+      "sym_max": 1.4307836090115252e-13,
+      "acc": {
+        "even_linear": 0.555,
+        "even_poly2": 0.51,
+        "even_rff": 0.535
+      },
+      "even_sign": 0.5,
+      "sine_sign": 1.0,
+      "complex_exact": 1.0,
+      "adaptive_llr_max": 1.8118839761882555e-13,
+      "time_s": 0.1941359043121338
+    },
+    {
+      "n": 10,
+      "N": 1024,
+      "M": 480,
+      "llr_max": 1.2448708730516955e-11,
+      "sym_max": 5.7231344360461e-13,
+      "acc": {
+        "even_linear": 0.555,
+        "even_poly2": 0.455,
+        "even_rff": 0.45
+      },
+      "even_sign": 0.495,
+      "sine_sign": 1.0,
+      "complex_exact": 1.0,
+      "adaptive_llr_max": 4.085620730620576e-14,
+      "time_s": 0.2136857509613037
+    },
+    {
+      "n": 12,
+      "N": 4096,
+      "M": 576,
+      "llr_max": 4.3428372009657323e-11,
+      "sym_max": 2.2785835718241998e-12,
+      "acc": {
+        "even_linear": 0.475,
+        "even_poly2": 0.54,
+        "even_rff": 0.485
+      },
+      "even_sign": 0.495,
+      "sine_sign": 1.0,
+      "complex_exact": 1.0,
+      "adaptive_llr_max": 1.1191048088221578e-13,
+      "time_s": 0.25037050247192383
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the cosine likelihood ratio d vs N-d is zero (<1e-9)",
+      "pass": true
+    },
+    {
+      "name": "C2 the per-sample cosine symmetry is exact (<1e-9)",
+      "pass": true
+    },
+    {
+      "name": "C3 the even-feature classifiers are at chance (0.40-0.60)",
+      "pass": true
+    },
+    {
+      "name": "C4 the even-data quadrature at the ideal peak is at chance (0.40-0.60)",
+      "pass": true
+    },
+    {
+      "name": "C5 the sine-channel quadrature at the ideal peak orients (>0.90)",
+      "pass": true
+    },
+    {
+      "name": "C6 the complex phase oracle recovers d exactly",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "the even 50.14 data is invariant under d -> N-d; the orientation bit is information-absent. The sine/complex channel orients, but it is a new physical observable, not a re-encoding of the public data."
+}

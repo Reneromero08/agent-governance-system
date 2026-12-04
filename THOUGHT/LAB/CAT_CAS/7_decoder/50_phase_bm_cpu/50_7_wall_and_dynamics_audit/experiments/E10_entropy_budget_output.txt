@@ -1,0 +1,127 @@
+==============================================================================
+E10  ENTROPY-BUDGET CATALYTIC CLOSURE TEST
+==============================================================================
+
+[1] representation wall  N=5  d=2  N-d=3
+    public channel gap          7.216e-16   (0 = excluded)
+    odd channel  s(d) + s(N-d)  7.772e-16   (0 = odd)
+    fold-even invariant         -2.500000 vs -2.500000   diff 0.000e+00
+
+[2] loop comparison
+    fold-even loop   invariant -2.500000   H_loop 0.000000 bit   I(o; out) 0.000000 bit   FAIL_CHANCE
+    written loop     invariant -0.812299   H_loop 1.000000 bit   I(o; out) 1.000000 bit   FAIL_SMUGGLE
+
+[3] catalytic loop: orientation readout vs borrowed entropy
+    m independent carriers, each borrowed once and restored once
+      eps     H(x)   H(x|o)  I/sample    restore    I(m=1)   I(m=15)   I(m=31)
+     0.00 1.000000 1.000000  0.000000    2.2e-16  0.000000  0.000000  0.000000
+     0.05 1.000000 0.998196  0.001804    2.2e-16  0.001804  0.017670  0.035573
+     0.10 1.000000 0.992774  0.007226    2.2e-16  0.007226  0.069100  0.135422
+     0.20 1.000000 0.970951  0.029049    2.2e-16  0.029049  0.252627  0.447017
+     0.40 1.000000 0.881291  0.118709    1.7e-16  0.118709  0.713550  0.922269
+     0.80 1.000000 0.468996  0.531004    2.5e-16  0.531004  0.999452  1.000000
+
+[4] Monte Carlo verification  (200k trials per cell)
+      eps   m  p_err exact   p_err MC   I exact      I MC
+     0.10   1     0.450000   0.448260  0.007226  0.007738
+     0.10  15     0.346496   0.345970  0.069100  0.069583
+     0.10  31     0.286820   0.286575  0.135422  0.135744
+     0.40   1     0.300000   0.300445  0.118709  0.118166
+     0.40  15     0.050013   0.049170  0.713550  0.717139
+     0.40  31     0.009540   0.009495  0.922269  0.922574
+
+[5] null: orientation labels shuffled
+    p_err 0.499435   I 0.000001 bit   (expect 0)
+
+[6] killer control: entropy alone is not the currency
+    aligned     eps=0.05   H(x|o) 0.998196 bit   I(m=31) 0.035573
+    orthogonal  eps=0.00   H(x|o) 1.000000 bit   I(m=31) 0.000000
+    entropy ratio 0.998196   readout ratio unbounded (orthogonal is exactly 0)
+
+[7] entropy budget, eps=0.20, m=31
+    H_public      0.000000 bit   (the fold-even projection)
+    H_carrier     1.000000 bit   marginal, per carrier
+    H(x|o)        0.970951 bit   the noise floor, the wall's opacity
+    H_usable      0.029049 bit   orientation-aligned part
+    H_loop        0.447017 bit   extracted over 31 borrows
+    H_restore     0.970951 bit   identical, catalytic
+    net change    0.000000 bit
+    bound         I <= m * H_usable = 0.900532 bit   (holds: True)
+
+[8] accounting identity  I(o; x) + H(x|o) = H(x)
+      eps     I(o;x)     H(x|o)        sum   H(x)  exact
+     0.00   0.000000   1.000000   1.000000  1.000  True
+     0.05   0.001804   0.998196   1.000000  1.000  True
+     0.10   0.007226   0.992774   1.000000  1.000  True
+     0.20   0.029049   0.970951   1.000000  1.000  True
+     0.40   0.118709   0.881291   1.000000  1.000  True
+     0.80   0.531004   0.468996   1.000000  1.000  True
+    the binary carrier has exactly 1 bit of capacity; the wall trades only
+    in the component aligned with the excluded channel. H(x|o) is the noise
+    floor and is orthogonal to the wall: it buys nothing.
+
+[9] anti-cheat: m independent carriers vs one carrier read m times
+    one carrier, 31 reads      I(o; reads) 0.029049 bit   gain +0.000000
+    one carrier, 31 reads MC   p_err 0.401730   I 0.028046 bit
+    31 independent carriers    I(o; votes) 0.447017 bit   gain +0.417967
+    repetition of a single catalytic resource amplifies nothing; the gain
+    comes from independent carriers, and it saturates at 1 bit.
+
+[10] pre-registration: independent windows m for a z-sigma detection
+     window test: hits ~ Binom(m, (1+eps)/2); statistic z = eps * sqrt(m)
+       eps        z=3        z=5          z=8
+      0.02      22500      62500       160000
+      0.05       3600      10000        25600
+      0.10        900       2500         6400
+      0.20        225        625         1600
+      0.40         57        157          400
+
+     approximation check, exact binomial vs normal:
+       eps      m    z  p_err exact  p_err normal
+      0.05   3601    3     0.001339      0.001348
+      0.10    901    3     0.001306      0.001343
+      0.10   2501    5     0.000000      0.000000
+      0.40     57    3     0.000771      0.001264
+      0.40    157    5     0.000000      0.000000
+     m = (z/eps)^2. This is the number of independent carrier windows the
+     physical run needs; it is the concrete target Track A must meet.
+
+[11] can a software loop cross?  the preparation space, exhaustively
+     every carrier a closed simulation can build is a function of some
+     source; the table enumerates the sources and tests each one
+                                 source   I(o; x)   source audit  verdict
+         S0  nothing (independent coin)  0.000000          clean  I=0: nothing to read
+        S1  public projection c(d) only  0.000000          clean  I=0: c is identical inside each pair
+                    S2  hidden scalar d  1.000000   FAIL_SMUGGLE  I=1: the gate catches it
+                   S3  physical carrier   n/a              n/a  not available in a closed simulation
+           S3' the object (sub-lattice)  1.000000          clean  I=1: a measurement, not a smuggle
+     S1 is exactly blind because c is bit-identical inside each fold pair;
+     this is the representation wall, not an approximation.
+
+     CORRECTION 2026-12-01, after E18. This harness originally concluded
+     'there is no third option, so no software loop crosses.' THAT WAS
+     WRONG. It enumerated the projection and the scalar and forgot the
+     OBJECT. d is a number, and reading the number is cheating, but the
+     instance is not a number: the projection c is only part of it, and
+     the rest is measurable. S3' above is that row, and it is clean.
+     The corrected statement:
+       S0, S1 -> I = 0.  S2 -> I = 1 and a smuggle.  S3' -> I = 1,
+       legitimate. a crossing is available in software whenever the
+       object carries more than its projection, which is exactly the
+       condition D > 0 measured in E17.
+
+==============================================================================
+PASS  73 checks
+  the fold is a representation wall: public channel identical
+  the fold-even loop carries 0 bits of orientation
+  the written loop carries 1 bit and is a smuggle
+  the catalytic loop carries I(eps, m) and restores the substrate exactly
+  entropy alone is not the currency: alignment with the excluded
+  channel is
+  the bound I <= m * I(o; substrate) holds in every cell
+  the identity I(o;x) + H(x|o) = H(x) is exact
+  one carrier read m times amplifies nothing; independent carriers do
+  public-only is blind, the hidden scalar is caught,
+  and the OBJECT crosses: E10 section 11 originally missed that row
+==============================================================================
+wrote E10_entropy_budget.json

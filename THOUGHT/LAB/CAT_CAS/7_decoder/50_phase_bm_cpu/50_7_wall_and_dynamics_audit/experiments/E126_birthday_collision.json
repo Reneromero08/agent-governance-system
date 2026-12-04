@@ -1,0 +1,119 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E126_BIRTHDAY_COLLISION.md",
+  "seed": 12600,
+  "rows": [
+    {
+      "N": 47053,
+      "a": 2,
+      "r": 7770,
+      "w": 16,
+      "L": 353,
+      "rich": {
+        "unique": 7770,
+        "injective": true,
+        "recovery": 1.0,
+        "null": 0.0,
+        "space": 321978368
+      },
+      "coarse": {
+        "unique": 687,
+        "injective": false,
+        "recovery": 0.0,
+        "null": 0.0,
+        "space": 4913
+      }
+    },
+    {
+      "N": 67591,
+      "a": 2,
+      "r": 2096,
+      "w": 17,
+      "L": 183,
+      "rich": {
+        "unique": 2096,
+        "injective": true,
+        "recovery": 1.0,
+        "null": 0.0,
+        "space": 382205952
+      },
+      "coarse": {
+        "unique": 488,
+        "injective": false,
+        "recovery": 0.0,
+        "null": 0.0,
+        "space": 5832
+      }
+    },
+    {
+      "N": 136891,
+      "a": 2,
+      "r": 22692,
+      "w": 18,
+      "L": 603,
+      "rich": {
+        "unique": 22692,
+        "injective": true,
+        "recovery": 1.0,
+        "null": 0.0,
+        "space": 449511424
+      },
+      "coarse": {
+        "unique": 1180,
+        "injective": false,
+        "recovery": 0.0,
+        "null": 0.0,
+        "space": 6859
+      }
+    },
+    {
+      "N": 272483,
+      "a": 2,
+      "r": 67860,
+      "w": 19,
+      "L": 1042,
+      "rich": {
+        "unique": 67747,
+        "injective": false,
+        "recovery": 1.0,
+        "null": 0.0,
+        "space": 524288000
+      },
+      "coarse": {
+        "unique": 1506,
+        "injective": false,
+        "recovery": 0.0,
+        "null": 0.0,
+        "space": 8000
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the rich signature recovers r at L=4 sqrt(r) (>=0.80)",
+      "pass": true
+    },
+    {
+      "name": "C2 the coarse signature fails on the large cases (<=0.20)",
+      "pass": true
+    },
+    {
+      "name": "C3 the coarse signature has many more collisions than the rich",
+      "pass": true
+    },
+    {
+      "name": "C4 the shuffled null is at chance (<=0.10)",
+      "pass": true
+    },
+    {
+      "name": "C5 the sample cost is O(sqrt r) (L=4 sqrt(r))",
+      "pass": true
+    },
+    {
+      "name": "C6 the rich signature is injective or near-injective (unique >= 0.99 r)",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "a signature collision is a multiple of r only when the signature is injective on the orbit. The birthday bound r^2/M_s makes a compact signature non-injective for large r; the exact pow check catches it.",
+  "scope": "the injective cases recover r at O(sqrt r); the non-injective cases do not. An injective signature needs Omega(r) values, so the O(sqrt r) samples do not remove the Omega(r) signature."
+}

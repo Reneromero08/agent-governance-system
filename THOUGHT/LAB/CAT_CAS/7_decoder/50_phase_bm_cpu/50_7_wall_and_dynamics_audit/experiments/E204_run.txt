@@ -1,0 +1,11 @@
+====================================================================================================
+E204  RETURN-STACK-BUFFER / RECURSION-DEPTH TIMING OF THE ORBIT
+====================================================================================================
+prereg PREREG_E204_RETSTACK.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+rsb       n=512 mean=25222.6 std=12161.8 bin8=347046.37 bin/med=2.27 phase=-0.755
+rsb_null  n=512 mean=13357.5 std=2338.9 bin8=56066.09 bin/med=1.05 phase=+1.126
+QEMU controls: oracle=1.000 random=0.508
+
+====================================================================================================
+  PASS  8/8
+wrote E204_retstack.json

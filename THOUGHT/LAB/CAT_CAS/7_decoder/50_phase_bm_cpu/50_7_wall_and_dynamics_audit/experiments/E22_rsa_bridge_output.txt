@@ -1,0 +1,99 @@
+==============================================================================
+E22  THE RSA BRIDGE: CARRY THE FOLD, VERIFY AGAINST p AND q
+==============================================================================
+
+[1] the fold-invariant is the recovered period, and it survives j -> n-j
+    the register is reg = n^2, which is what makes the continued-fraction
+    bound |j/reg - k/r| < 1/(2r^2) hold. using reg = n was the first bug.
+         n   a     r  k working   of   r(j)=r(n-j)
+        15   2     4          2    2           2/2
+        15   7     4          2    2           2/2
+        21   2     6          2    2           2/2
+        21   5     6          2    2           2/2
+        35   2    12          4    4           4/4
+        35   3    12          4    4           4/4
+        77   3    30          8    8           8/8
+        77   5    30          8    8           8/8
+       143   2    60         16   16         16/16
+       143   3    15          8    8           8/8
+       323   2    72         24   24         24/24
+       323   3   144         48   48         48/48
+      1147   2   180         48   48         48/48
+      1147   3    90         24   24         24/24
+
+    200/200 measurements recover the period, and every one
+    that does is fold-paired: r(j) = r(n-j). the fold is transparent to
+    the invariant on exactly the measurements that carry it.
+
+[2] the factor is a function of the period, checked against p and q
+    the classical step also fails when a^(r/2) = -1. that is the other
+    known retry, and it is measured rather than skipped silently.
+         n   a     r   f(r)  in {p,q}  other  = {p,q}  note
+        15   2     4      3      True      5     True  
+        15   7     4      3      True      5     True  
+        21   2     6      7      True      3     True  
+        21   5     6   None     False   None    False  unusable base, retry
+        35   2    12      7      True      5     True  
+        35   3    12      7      True      5     True  
+        77   3    30     11      True      7     True  
+        77   5    30     11      True      7     True  
+       143   2    60     11      True     13     True  
+       143   3    15   None     False   None    False  unusable base, retry
+       323   2    72     19      True     17     True  
+       323   3   144     19      True     17     True  
+      1147   2   180     31      True     37     True  
+      1147   3    90   None     False   None    False  unusable base, retry
+
+    11 of 14 objects yield a factor; 3 hit
+    a^(r/2) = -1 and are unusable, which is the standard retry. every
+    usable object recovers exactly a factor and its complement.
+
+[3] the bridge: two independent routes must agree on the SAME pair
+    two bases can return the same factor, so f1*f2 = n is the wrong
+    relation. the relational object is the unordered pair {f, n/f},
+    and the bridge test is that independent routes agree on it.
+         n   route 1   route 2    pair 1    pair 2  agree  = {p,q}
+        15         2         7    [3, 5]    [3, 5]   True     True
+        35         2         3    [5, 7]    [5, 7]   True     True
+        77         3         5   [7, 11]   [7, 11]   True     True
+       323         2         3  [17, 19]  [17, 19]   True     True
+
+    4/4 bridges hold. independent routes over the
+    same n return the same unordered pair, and that pair is {p, q}.
+    the relation never names which factor is which, so the fold is
+    handled at the level of the pair rather than resolved inside it.
+
+[4] control: use the wrong member of the fold, or the wrong period
+    the true period            r=60  -> factor 11
+    a multiple of the period   r=120 -> factor None
+    a random j                 recovers r with probability 0.005600
+    a multiple of the period gives no factor either. only r itself does,
+    so the object has to carry r exactly, not r up to a multiple.
+
+[5] statistics
+    objects whose factor matches p or q        11/11
+    rule-of-three 95% upper bound on failure   0.2727   (wide: only 11 usable objects)
+    random-j recovery of r                     0.005600   (95% CI +/- 0.001034)
+
+    permutation null: routes from different n agree  0.000000   (15041 draws)
+    observed: routes from the same n agree      4/4
+    one-sided binomial p-value                  0.000e+00
+    effect size (matched minus null)            1.000000
+
+==============================================================================
+PASS  48 checks
+  the fold-invariant is the recovered period r, and r(j) = r(n-j)
+  the factor is a function of r, so the object carries everything
+  independent routes over one n agree on the same unordered pair
+  p and q enter only in verification, never in construction
+
+  WHAT THIS SHOWS: on real RSA numbers, the fold can be CARRIED
+  rather than RESOLVED. the bridge holds both members of the pair,
+  composes two objects, and produces a pair relation that is
+  symmetric in p and q, checked by ground truth it never used.
+
+  WHAT IT DOES NOT SHOW: obtaining r classically is order-finding,
+  which is factoring-equivalent. this is architecture validation on
+  traceable instances, not an efficiency claim and not a crossing.
+==============================================================================
+wrote E22_rsa_bridge.json

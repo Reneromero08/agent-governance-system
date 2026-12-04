@@ -1,0 +1,163 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E221_ADELIC.md",
+  "cap": 120,
+  "t0_budget": 90,
+  "rows": [
+    {
+      "bits": 32,
+      "d": 1024,
+      "N": 1922562647,
+      "factors": [
+        47869,
+        40163
+      ],
+      "qs_factor": null,
+      "qs_time": 8.31919264793396,
+      "matched": 120,
+      "plain": {
+        "t": 107.04134631156921,
+        "n": 120,
+        "smooth": 15,
+        "cov": 0.0
+      },
+      "adelic": {
+        "t": 122.76856207847595,
+        "n": 120,
+        "smooth": 62,
+        "cov": 1.0
+      },
+      "plain_matched_smooth": 15,
+      "adelic_matched_smooth": 62
+    },
+    {
+      "bits": 32,
+      "d": 1024,
+      "N": 3463629241,
+      "factors": [
+        54469,
+        63589
+      ],
+      "qs_factor": 54469,
+      "qs_time": 0.000978708267211914,
+      "matched": 120,
+      "plain": {
+        "t": 116.7256224155426,
+        "n": 120,
+        "smooth": 14,
+        "cov": 0.0
+      },
+      "adelic": {
+        "t": 125.05611991882324,
+        "n": 120,
+        "smooth": 66,
+        "cov": 1.0
+      },
+      "plain_matched_smooth": 14,
+      "adelic_matched_smooth": 66
+    },
+    {
+      "bits": 32,
+      "d": 1024,
+      "N": 1499175817,
+      "factors": [
+        44617,
+        33601
+      ],
+      "qs_factor": 33601,
+      "qs_time": 0.00518345832824707,
+      "matched": 120,
+      "plain": {
+        "t": 120.05887126922607,
+        "n": 120,
+        "smooth": 13,
+        "cov": 0.0
+      },
+      "adelic": {
+        "t": 109.06327199935913,
+        "n": 120,
+        "smooth": 63,
+        "cov": 1.0
+      },
+      "plain_matched_smooth": 13,
+      "adelic_matched_smooth": 63
+    },
+    {
+      "bits": 40,
+      "d": 1024,
+      "N": 585068056523,
+      "factors": [
+        709231,
+        824933
+      ],
+      "qs_factor": 709231,
+      "qs_time": 12.523027420043945,
+      "matched": 120,
+      "plain": {
+        "t": 105.05174517631531,
+        "n": 120,
+        "smooth": 4,
+        "cov": 0.0
+      },
+      "adelic": {
+        "t": 127.17292952537537,
+        "n": 120,
+        "smooth": 9,
+        "cov": 1.0
+      },
+      "plain_matched_smooth": 4,
+      "adelic_matched_smooth": 9
+    },
+    {
+      "bits": 40,
+      "d": 1024,
+      "N": 958542555343,
+      "factors": [
+        985351,
+        972793
+      ],
+      "qs_factor": 972793,
+      "qs_time": 12.573068857192993,
+      "matched": 120,
+      "plain": {
+        "t": 116.6499891281128,
+        "n": 120,
+        "smooth": 3,
+        "cov": 0.0
+      },
+      "adelic": {
+        "t": 120.34874558448792,
+        "n": 120,
+        "smooth": 4,
+        "cov": 1.0
+      },
+      "plain_matched_smooth": 3,
+      "adelic_matched_smooth": 4
+    }
+  ],
+  "matched_total": 600,
+  "plain_matched_smooth": 49,
+  "adelic_matched_smooth": 204,
+  "checks": [
+    {
+      "name": "the QS baseline returns a true factor when it succeeds",
+      "pass": true
+    },
+    {
+      "name": "both arms produce candidates",
+      "pass": true
+    },
+    {
+      "name": "the adelic congruence is enforced",
+      "pass": true
+    },
+    {
+      "name": "the adelic yield per matched candidate beats plain",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; a small-N yield only",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

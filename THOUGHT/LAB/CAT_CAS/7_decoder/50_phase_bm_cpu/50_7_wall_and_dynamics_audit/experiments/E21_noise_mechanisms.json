@@ -1,0 +1,215 @@
+{
+  "rows": [
+    {
+      "m": 16,
+      "theory": 0.0125,
+      "mc_std": 0.012450071646346554,
+      "ci": [
+        0.012363797051490133,
+        0.012536346241202976
+      ]
+    },
+    {
+      "m": 256,
+      "theory": 0.003125,
+      "mc_std": 0.003123325176752568,
+      "ci": [
+        0.0031016816375117103,
+        0.0031449687159934257
+      ]
+    },
+    {
+      "m": 4096,
+      "theory": 0.00078125,
+      "mc_std": 0.000776896786243479,
+      "ci": [
+        0.0007715131661822979,
+        0.00078228040630466
+      ]
+    },
+    {
+      "bits": 4,
+      "N": 16,
+      "iid": 2,
+      "ar05": 5,
+      "ar09": 31,
+      "fixed": 1,
+      "coherent": 4
+    },
+    {
+      "bits": 8,
+      "N": 256,
+      "iid": 416,
+      "ar05": 1246,
+      "ar09": 7886,
+      "fixed": null,
+      "coherent": 8
+    },
+    {
+      "bits": 12,
+      "N": 4096,
+      "iid": 106243,
+      "ar05": 318729,
+      "ar09": 2018617,
+      "fixed": null,
+      "coherent": 12
+    },
+    {
+      "bits": 16,
+      "N": 65536,
+      "iid": 27198199,
+      "ar05": 81594595,
+      "ar09": 516765765,
+      "fixed": null,
+      "coherent": 16
+    },
+    {
+      "bits": 20,
+      "N": 1048576,
+      "iid": 6962738723,
+      "ar05": 20888216167,
+      "ar09": 132292035722,
+      "fixed": null,
+      "coherent": 20
+    },
+    {
+      "eps": 0.5,
+      "N_max": 6.283185307179586,
+      "bits_max": 2.651496129472319
+    },
+    {
+      "eps": 0.05,
+      "N_max": 62.83185307179586,
+      "bits_max": 5.973424224359681
+    },
+    {
+      "eps": 0.005,
+      "N_max": 628.3185307179587,
+      "bits_max": 9.295352319247044
+    },
+    {
+      "eps": 0.0005,
+      "N_max": 6283.185307179586,
+      "bits_max": 12.617280414134406
+    },
+    {
+      "mechanism": "iid",
+      "slope": 1.9847645887832586,
+      "ci": [
+        1.9678145511727536,
+        2.0017146263937633
+      ]
+    },
+    {
+      "mechanism": "AR rho=0.9",
+      "slope": 1.9995333787231255,
+      "ci": [
+        1.9990174293265734,
+        2.0000493281196774
+      ]
+    },
+    {
+      "mechanism": "coherent",
+      "slope": 0.141096404744368,
+      "ci": [
+        0.1034463108365741,
+        0.17874649865216188
+      ]
+    },
+    {
+      "bits": 20,
+      "iid": 6962738723,
+      "ar09": 132292035722,
+      "coherent": 20,
+      "fixed": null,
+      "speedup_coherent_vs_iid": 348136936.15
+    }
+  ],
+  "checks": [
+    {
+      "name": "MC std matches sigma/sqrt(m) at m=16",
+      "pass": true
+    },
+    {
+      "name": "MC std matches sigma/sqrt(m) at m=256",
+      "pass": true
+    },
+    {
+      "name": "MC std matches sigma/sqrt(m) at m=4096",
+      "pass": true
+    },
+    {
+      "name": "iid cost is finite at 4 bits",
+      "pass": true
+    },
+    {
+      "name": "coherent cost is one shot per bit at 4",
+      "pass": true
+    },
+    {
+      "name": "iid cost is finite at 8 bits",
+      "pass": true
+    },
+    {
+      "name": "coherent cost is one shot per bit at 8",
+      "pass": true
+    },
+    {
+      "name": "iid cost is finite at 12 bits",
+      "pass": true
+    },
+    {
+      "name": "coherent cost is one shot per bit at 12",
+      "pass": true
+    },
+    {
+      "name": "iid cost is finite at 16 bits",
+      "pass": true
+    },
+    {
+      "name": "coherent cost is one shot per bit at 16",
+      "pass": true
+    },
+    {
+      "name": "iid cost is finite at 20 bits",
+      "pass": true
+    },
+    {
+      "name": "coherent cost is one shot per bit at 20",
+      "pass": true
+    },
+    {
+      "name": "crossover at eps=0.5 is finite",
+      "pass": true
+    },
+    {
+      "name": "crossover at eps=0.05 is finite",
+      "pass": true
+    },
+    {
+      "name": "crossover at eps=0.005 is finite",
+      "pass": true
+    },
+    {
+      "name": "crossover at eps=0.0005 is finite",
+      "pass": true
+    },
+    {
+      "name": "slope measured for iid",
+      "pass": true
+    },
+    {
+      "name": "slope measured for AR rho=0.9",
+      "pass": true
+    },
+    {
+      "name": "slope measured for coherent",
+      "pass": true
+    },
+    {
+      "name": "coherent beats iid by a large factor at 20 bits",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

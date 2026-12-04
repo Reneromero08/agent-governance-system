@@ -1,0 +1,130 @@
+{
+  "rows": [
+    {
+      "series": 1,
+      "cap": 1,
+      "A": 3.4999999999999996,
+      "C": 0.9999999999995168,
+      "accept": false
+    },
+    {
+      "series": 1,
+      "cap": 2,
+      "A": 3.9955990321103028,
+      "C": 4.000000000000625,
+      "accept": true
+    },
+    {
+      "series": 1,
+      "cap": 3,
+      "A": 3.990644526978565,
+      "C": 4.000000000000625,
+      "accept": true
+    },
+    {
+      "series": 1,
+      "cap": 4,
+      "A": 1.0000000000000002,
+      "C": -5.000000000000142,
+      "accept": false
+    },
+    {
+      "series": 1,
+      "cap": 5,
+      "A": 1.0008907524211867,
+      "C": 0.9999999999995168,
+      "accept": true
+    },
+    {
+      "series": 2,
+      "cap": 1,
+      "A": -1.1393367198069753,
+      "C": -0.9999999999995168,
+      "D": -2.120002863400856,
+      "accept": true,
+      "winding": -1
+    },
+    {
+      "series": 2,
+      "cap": 2,
+      "A": -1.9999999999999993,
+      "C": -2.0000000000003126,
+      "D": -2.4723560429112013,
+      "accept": true,
+      "winding": -2
+    },
+    {
+      "series": 2,
+      "cap": 3,
+      "A": -3.9940870771861294,
+      "C": -4.000000000000625,
+      "D": -3.7929371763658537,
+      "accept": true,
+      "winding": -4
+    },
+    {
+      "series": 2,
+      "cap": 4,
+      "A": -2.996811426826773,
+      "C": -2.9999999999998295,
+      "D": -3.011190204968557,
+      "accept": true,
+      "winding": -3
+    },
+    {
+      "series": 2,
+      "cap": 5,
+      "A": -1.9980846593506336,
+      "C": -2.0000000000003126,
+      "D": -1.2938522896942573,
+      "accept": true,
+      "winding": -2
+    }
+  ],
+  "before": 3,
+  "after": 5,
+  "n": 5,
+  "windings_before": [
+    4,
+    4,
+    1
+  ],
+  "windings_after": [
+    -1,
+    -2,
+    -4,
+    -3,
+    -2
+  ],
+  "checks": [
+    {
+      "name": "series 2 accepts every capture",
+      "pass": true
+    },
+    {
+      "name": "the phase and cycle count agree to 0.15 turns",
+      "pass": true
+    },
+    {
+      "name": "series 2 improves on series 1",
+      "pass": true
+    },
+    {
+      "name": "series 1 is uniformly positive",
+      "pass": true
+    },
+    {
+      "name": "series 2 is uniformly negative",
+      "pass": true
+    },
+    {
+      "name": "the two series have opposite orientation",
+      "pass": true
+    },
+    {
+      "name": "the dropped method was in fact unreliable",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

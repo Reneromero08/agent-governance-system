@@ -1,0 +1,283 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E121_SIEVE_EXTENSION.md",
+  "seed": 12100,
+  "sieve_rows": [
+    {
+      "n": 18,
+      "b": 4,
+      "M": 64,
+      "log2M": 6.0,
+      "sqrt_n": 4.242640687119285,
+      "ratio": 0.3333333333333333,
+      "production": 0.925
+    },
+    {
+      "n": 24,
+      "b": 5,
+      "M": 128,
+      "log2M": 7.0,
+      "sqrt_n": 4.898979485566356,
+      "ratio": 0.2916666666666667,
+      "production": 1.0
+    },
+    {
+      "n": 30,
+      "b": 5,
+      "M": 256,
+      "log2M": 8.0,
+      "sqrt_n": 5.477225575051661,
+      "ratio": 0.26666666666666666,
+      "production": 1.0
+    },
+    {
+      "n": 36,
+      "b": 6,
+      "M": 512,
+      "log2M": 9.0,
+      "sqrt_n": 6.0,
+      "ratio": 0.25,
+      "production": 1.0
+    },
+    {
+      "n": 42,
+      "b": 6,
+      "M": 512,
+      "log2M": 9.0,
+      "sqrt_n": 6.48074069840786,
+      "ratio": 0.21428571428571427,
+      "production": 1.0
+    },
+    {
+      "n": 48,
+      "b": 7,
+      "M": 1024,
+      "log2M": 10.0,
+      "sqrt_n": 6.928203230275509,
+      "ratio": 0.20833333333333334,
+      "production": 1.0
+    },
+    {
+      "n": 54,
+      "b": 7,
+      "M": 1024,
+      "log2M": 10.0,
+      "sqrt_n": 7.3484692283495345,
+      "ratio": 0.18518518518518517,
+      "production": 1.0
+    },
+    {
+      "n": 60,
+      "b": 8,
+      "M": 2048,
+      "log2M": 11.0,
+      "sqrt_n": 7.745966692414834,
+      "ratio": 0.18333333333333332,
+      "production": 1.0
+    },
+    {
+      "n": 62,
+      "b": 8,
+      "M": 2048,
+      "log2M": 11.0,
+      "sqrt_n": 7.874007874011811,
+      "ratio": 0.1774193548387097,
+      "production": 1.0
+    }
+  ],
+  "fits": {
+    "sqrt": {
+      "r2": 0.9794926308884537,
+      "a": 1.3422675666697932
+    },
+    "linear": {
+      "r2": 0.962640134529148,
+      "a": 0.10795964125560534
+    },
+    "log": {
+      "r2": 0.9831507710401074,
+      "a": 2.7840014676046447
+    }
+  },
+  "b_scan_labels_only": {
+    "36": {
+      "2": 128,
+      "3": 128,
+      "4": 128,
+      "5": 256,
+      "6": 512,
+      "7": 512,
+      "8": 1024
+    },
+    "48": {
+      "2": 128,
+      "3": 128,
+      "4": 256,
+      "5": 256,
+      "6": 512,
+      "7": 1024,
+      "8": 1024
+    },
+    "60": {
+      "2": 128,
+      "3": 256,
+      "4": 256,
+      "5": 512,
+      "6": 1024,
+      "7": 1024,
+      "8": 2048
+    }
+  },
+  "real_cosine": [
+    {
+      "n": 8,
+      "N": 256,
+      "snr_slope": 0.4976911173665599,
+      "orient_acc": 0.46,
+      "P": [
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "snr": [
+        1.484856290166157,
+        2.214551943058182,
+        3.012177581501789,
+        4.739239921181302,
+        5.696036789368518
+      ]
+    },
+    {
+      "n": 10,
+      "N": 1024,
+      "snr_slope": 0.4185866134418726,
+      "orient_acc": 0.49333333333333335,
+      "P": [
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "snr": [
+        1.7490607505522309,
+        2.155446405796197,
+        3.182524697299988,
+        4.648242943801485,
+        5.0811817712939
+      ]
+    },
+    {
+      "n": 12,
+      "N": 4096,
+      "snr_slope": 0.41914629838273115,
+      "orient_acc": 0.48,
+      "P": [
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "snr": [
+        1.8167252693225708,
+        2.054583842843923,
+        2.7171161752666677,
+        4.0204082786307165,
+        5.551293046293855
+      ]
+    },
+    {
+      "n": 14,
+      "N": 16384,
+      "snr_slope": 0.39636630931632527,
+      "orient_acc": 0.5466666666666666,
+      "P": [
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "snr": [
+        1.7672072030686592,
+        2.1944924176001637,
+        3.3566454534144556,
+        4.057273405418782,
+        5.133672032524737
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "source": "HOLO phase-cavity homodyne (Phase 6)",
+      "path": "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/04_holo_phase_substrate/REPORT_HOLO_PHASE_SUBSTRATE.md",
+      "kind": "numerical phase cavity",
+      "public_orientation": "FAIL_CHANCE",
+      "hidden_control": "1.000",
+      "supplies_quadrature": false
+    },
+    {
+      "source": "chiral phase-kickback probe",
+      "path": "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/08_chiral_phase_kickback/PHASE6_CHIRAL_PHASE_KICKBACK_PROBE.md",
+      "kind": "numerical + unlaunched PDN",
+      "public_orientation": "FAIL_CHANCE",
+      "hidden_control": "1.000",
+      "supplies_quadrature": false
+    },
+    {
+      "source": "Exp 20.5 grating / .holo SVD (E120)",
+      "path": "7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/reports/REPORT_E120_INLAB_SOURCE.md",
+      "kind": "numerical processor",
+      "public_orientation": "chance on even data",
+      "hidden_control": "1.000 with quadrature",
+      "supplies_quadrature": false
+    },
+    {
+      "source": "Phenom PDN (Phase 5.10)",
+      "path": "7_decoder/50_phase_bm_cpu/50_5_10_encoding_wall/REPORT_PHASE5_10.md",
+      "kind": "physical scalar",
+      "public_orientation": "even-only",
+      "hidden_control": "n/a",
+      "supplies_quadrature": false
+    },
+    {
+      "source": "chiral PDN native run",
+      "path": "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/08_chiral_phase_kickback/rust_baremetal/PHASE6_CHIRAL_PDN_NATIVE_RUST.md",
+      "kind": "physical, unlaunched",
+      "public_orientation": "not run",
+      "hidden_control": "n/a",
+      "supplies_quadrature": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the standard sieve is subexponential at n=62 (log2M/n < 0.25)",
+      "pass": true
+    },
+    {
+      "name": "C2 the sqrt fit is at least as good as the linear fit",
+      "pass": true
+    },
+    {
+      "name": "C3 the real-cosine SNR scales as sqrt(P) (slope 0.5 +- 0.12)",
+      "pass": true
+    },
+    {
+      "name": "C4 the real-cosine orientation is at chance (0.40-0.60)",
+      "pass": true
+    },
+    {
+      "name": "C5 the S3 audit finds no available physical quadrature source",
+      "pass": true
+    },
+    {
+      "name": "C6 the b=2 label anomaly is recorded as unverified (labels, not amplitudes)",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "caveat": "the b=2 label count (M=128 at n=36..60) is not a verified quantum cost; the label sieve discards the combination amplitudes. The amplitude test is the next experiment.",
+  "note": "the standard-b label sieve stays 2^O(sqrt n) at n=36..62; the real-cosine pair products are 2^(n/2) and orientation-blind; no available physical S3 source; the chiral PDN run is unlaunched."
+}

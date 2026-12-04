@@ -1,0 +1,124 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E133_CHARACTER_VS_ECM.md",
+  "seed": 13300,
+  "B": 12,
+  "rows": [
+    {
+      "p": 17,
+      "q": 59,
+      "N": 1003,
+      "r": 232,
+      "rp": 8,
+      "rq": 58,
+      "table_size": 928,
+      "s": 8,
+      "char_factor": 17,
+      "char_ok": true,
+      "char_time": 0.00016332199447788298,
+      "p1_factor": 17,
+      "p1_ok": true,
+      "p1_time": 9.119976311922073e-07,
+      "ecm_factor": 17,
+      "ecm_ok": true,
+      "ecm_time": 6.371201016008854e-05,
+      "null": 0.7,
+      "base": 0.69,
+      "exact": true
+    },
+    {
+      "p": 17,
+      "q": 53,
+      "N": 901,
+      "r": 104,
+      "rp": 8,
+      "rq": 52,
+      "table_size": 832,
+      "s": 8,
+      "char_factor": 17,
+      "char_ok": true,
+      "char_time": 0.0001461589999962598,
+      "p1_factor": 17,
+      "p1_ok": true,
+      "p1_time": 7.610069587826729e-07,
+      "ecm_factor": 17,
+      "ecm_ok": true,
+      "ecm_time": 2.359502832405269e-05,
+      "null": 0.55,
+      "base": 0.7,
+      "exact": true
+    },
+    {
+      "p": 17,
+      "q": 101,
+      "N": 1717,
+      "r": 200,
+      "rp": 8,
+      "rq": 100,
+      "table_size": 1600,
+      "s": 40,
+      "char_factor": 17,
+      "char_ok": true,
+      "char_time": 0.0002613389806356281,
+      "p1_factor": 17,
+      "p1_ok": true,
+      "p1_time": 7.420021574944258e-07,
+      "ecm_factor": 17,
+      "ecm_ok": true,
+      "ecm_time": 3.335400833748281e-05,
+      "null": 0.6,
+      "base": 0.63,
+      "exact": true
+    },
+    {
+      "p": 101,
+      "q": 103,
+      "N": 10403,
+      "r": 5100,
+      "rp": 100,
+      "rq": 51,
+      "table_size": 10200,
+      "s": 60,
+      "char_factor": null,
+      "char_ok": false,
+      "char_time": 0.001808486005757004,
+      "p1_factor": null,
+      "p1_ok": false,
+      "p1_time": 6.020127329975367e-07,
+      "ecm_factor": 103,
+      "ecm_ok": true,
+      "ecm_time": 3.4155003959313035e-05,
+      "null": 0.0,
+      "base": 0.0,
+      "exact": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the character smooth part s divides r and the gcd factors or is 1/N",
+      "pass": true
+    },
+    {
+      "name": "C2 the p-1 baseline finds a factor where the character does (and more)",
+      "pass": true
+    },
+    {
+      "name": "C3 the ECM finds a factor in every case",
+      "pass": true
+    },
+    {
+      "name": "C4 the character table is O(N) (table size = phi(N))",
+      "pass": true
+    },
+    {
+      "name": "C5 the shuffled/random-element null is at the base rate (|null-base| < 0.20)",
+      "pass": true
+    },
+    {
+      "name": "C6 the exact pow holds",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "the bounded-character smooth part is a divisor of r and a sub-exponent of the p-1 method; the p-1/ECM are the direct baselines. The character table is O(N); the route is not poly.",
+  "next_route": "ECM/class group/NFS (E48/E95/E96/E97); subexponential/sqrt."
+}

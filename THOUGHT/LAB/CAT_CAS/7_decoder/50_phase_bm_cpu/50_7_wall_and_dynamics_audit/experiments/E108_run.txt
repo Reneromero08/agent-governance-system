@@ -1,0 +1,24 @@
+====================================================================================================
+E108  THE CORRECTED LSB-FIRST KITAEV READOUT
+====================================================================================================
+prereg PREREG_E108_LSB_KITAEV.md; seed 10800
+eigen c=1 r=4 t=8 x=192 u=0.7500 ok=True
+eigen c=3 r=4 t=8 x=64 u=0.2500 ok=True
+full w=17 N= 82519 r= 40940 t=34 map=None factor=[] tape=True state=2^18
+full w=18 N=195673 r= 97394 t=36 map=None factor=[] tape=True state=2^19
+full w=19 N=325183 r=  9000 t=38 map=None factor=[] tape=True state=2^20
+full w=20 N=696649 r= 38610 t=40 map=None factor=[] tape=True state=2^21
+orbit w=20 N=1048575 r=20 t=12 map=20 factor=[1023, 1025] state=2r=40 fit=True compression=5.24e+04 tape=True
+orbit w=24 N=16777215 r=24 t=12 map=24 factor=[4095, 4097] state=2r=48 fit=True compression=6.99e+05 tape=True
+orbit w=28 N=268435455 r=28 t=12 map=28 factor=[16383, 16385] state=2r=56 fit=True compression=9.59e+06 tape=True
+orbit w=32 N=4294967295 r=32 t=14 map=32 factor=[65535, 65537] state=2r=64 fit=True compression=1.34e+08 tape=True
+orbit w=40 N=1099511627775 r=40 t=14 map=40 factor=[1048575, 1048577] state=2r=80 fit=True compression=2.75e+10 tape=True
+
+  PASS  C1 the eigenstate bits match 1-c/r or c/r
+  FAIL  C2 the full-state source recovers the order at w=17..20
+  FAIL  C3 the full-state pow and factor follow
+  PASS  C4 the orbit compression recovers the order at w=20..40
+  PASS  C5 the orbit pow/factor and the state fit
+  PASS  C6 every tape restores
+  FAIL  4/6
+wrote E108_lsb_kitaev.json

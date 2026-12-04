@@ -1,0 +1,276 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E63_ADAPTIVE_COSINE.md",
+  "seed": 20261202,
+  "B": 256,
+  "Q": 32,
+  "half": 40,
+  "rows": [
+    {
+      "n": 8,
+      "trials": 50,
+      "exact": 49,
+      "success": 0.98,
+      "wilson95": [
+        0.8950431352816304,
+        0.9964608319110235
+      ],
+      "q_median": 248,
+      "q_mean": 255.84,
+      "q_std": 51.89618868471942,
+      "q_ci95": 14.384889599187057,
+      "work_median": 59288,
+      "error_median": 0,
+      "error_max": 3,
+      "fixed_ok": 10,
+      "fixed_trials": 10,
+      "fixed_work_median": 30480,
+      "single_ok": 1,
+      "single_work_median": 30480,
+      "work_ratio": 0.5141006611793281,
+      "edge_ok": 1,
+      "edge_q": 170,
+      "orientation_ok": 5,
+      "orientation_trials": 5
+    },
+    {
+      "n": 10,
+      "trials": 50,
+      "exact": 50,
+      "success": 1.0,
+      "wilson95": [
+        0.9286499658256813,
+        1.0
+      ],
+      "q_median": 310,
+      "q_mean": 320.12,
+      "q_std": 54.53022648036591,
+      "q_ci95": 15.115007626170751,
+      "work_median": 75510,
+      "error_median": 0,
+      "error_max": 0,
+      "fixed_ok": 10,
+      "fixed_trials": 10,
+      "fixed_work_median": 153300,
+      "single_ok": 0,
+      "single_work_median": 153300,
+      "work_ratio": 2.0301946762018277,
+      "edge_ok": 1,
+      "edge_q": 202,
+      "orientation_ok": 5,
+      "orientation_trials": 5
+    },
+    {
+      "n": 12,
+      "trials": 50,
+      "exact": 50,
+      "success": 1.0,
+      "wilson95": [
+        0.9286499658256813,
+        1.0
+      ],
+      "q_median": 404,
+      "q_mean": 440.14,
+      "q_std": 183.25588776353135,
+      "q_ci95": 50.79594052454191,
+      "work_median": 99964,
+      "error_median": 0,
+      "error_max": 0,
+      "fixed_ok": 10,
+      "fixed_trials": 10,
+      "fixed_work_median": 736920,
+      "single_ok": 1,
+      "single_work_median": 736920,
+      "work_ratio": 7.371816995033237,
+      "edge_ok": 1,
+      "edge_q": 267,
+      "orientation_ok": 5,
+      "orientation_trials": 5
+    },
+    {
+      "n": 14,
+      "trials": 20,
+      "exact": 19,
+      "success": 0.95,
+      "wilson95": [
+        0.7638641064874331,
+        0.9911187805671268
+      ],
+      "q_median": 499,
+      "q_mean": 558.1,
+      "q_std": 300.53500628046646,
+      "q_ci95": 131.71527391764405,
+      "work_median": 124419,
+      "error_median": 0,
+      "error_max": 386,
+      "fixed_ok": 10,
+      "fixed_trials": 10,
+      "fixed_work_median": 3440220,
+      "single_ok": 0,
+      "single_work_median": 3440220,
+      "work_ratio": 27.650278494442166,
+      "edge_ok": 1,
+      "edge_q": 335,
+      "orientation_ok": 5,
+      "orientation_trials": 5
+    },
+    {
+      "n": 16,
+      "trials": 10,
+      "exact": 10,
+      "success": 1.0,
+      "wilson95": [
+        0.7224598312333834,
+        1.0
+      ],
+      "q_median": 573,
+      "q_mean": 558.6,
+      "q_std": 78.82157065169407,
+      "q_ci95": 48.854115634202195,
+      "work_median": 141613,
+      "error_median": 0,
+      "error_max": 0,
+      "fixed_ok": 10,
+      "fixed_trials": 10,
+      "fixed_work_median": 15728160,
+      "single_ok": 0,
+      "single_work_median": 15728160,
+      "work_ratio": 111.06437968265625,
+      "edge_ok": 1,
+      "edge_q": 304,
+      "orientation_ok": 5,
+      "orientation_trials": 5
+    }
+  ],
+  "slope": 1.2458241206730498,
+  "checks": [
+    {
+      "name": "n=8: exact recovery >= 95%",
+      "pass": true
+    },
+    {
+      "name": "n=8: median queries <= 64n",
+      "pass": true
+    },
+    {
+      "name": "n=8: the edge d=N/2-1 recovers",
+      "pass": true
+    },
+    {
+      "name": "n=8: the reflection returns the lower d",
+      "pass": true
+    },
+    {
+      "name": "n=8: the fixed-random control succeeds at 30n",
+      "pass": true
+    },
+    {
+      "name": "n=8: the single-k control fails at 30n",
+      "pass": true
+    },
+    {
+      "name": "n=10: exact recovery >= 95%",
+      "pass": true
+    },
+    {
+      "name": "n=10: median queries <= 64n",
+      "pass": true
+    },
+    {
+      "name": "n=10: the edge d=N/2-1 recovers",
+      "pass": true
+    },
+    {
+      "name": "n=10: the reflection returns the lower d",
+      "pass": true
+    },
+    {
+      "name": "n=10: the fixed-random control succeeds at 30n",
+      "pass": true
+    },
+    {
+      "name": "n=10: the single-k control fails at 30n",
+      "pass": true
+    },
+    {
+      "name": "n=12: exact recovery >= 95%",
+      "pass": true
+    },
+    {
+      "name": "n=12: median queries <= 64n",
+      "pass": true
+    },
+    {
+      "name": "n=12: the edge d=N/2-1 recovers",
+      "pass": true
+    },
+    {
+      "name": "n=12: the reflection returns the lower d",
+      "pass": true
+    },
+    {
+      "name": "n=12: the fixed-random control succeeds at 30n",
+      "pass": true
+    },
+    {
+      "name": "n=12: the single-k control fails at 30n",
+      "pass": true
+    },
+    {
+      "name": "n=14: exact recovery >= 95%",
+      "pass": true
+    },
+    {
+      "name": "n=14: median queries <= 64n",
+      "pass": true
+    },
+    {
+      "name": "n=14: the edge d=N/2-1 recovers",
+      "pass": true
+    },
+    {
+      "name": "n=14: the reflection returns the lower d",
+      "pass": true
+    },
+    {
+      "name": "n=14: the fixed-random control succeeds at 30n",
+      "pass": true
+    },
+    {
+      "name": "n=14: the single-k control fails at 30n",
+      "pass": true
+    },
+    {
+      "name": "n=16: exact recovery >= 95%",
+      "pass": true
+    },
+    {
+      "name": "n=16: median queries <= 64n",
+      "pass": true
+    },
+    {
+      "name": "n=16: the edge d=N/2-1 recovers",
+      "pass": true
+    },
+    {
+      "name": "n=16: the reflection returns the lower d",
+      "pass": true
+    },
+    {
+      "name": "n=16: the fixed-random control succeeds at 30n",
+      "pass": true
+    },
+    {
+      "name": "n=16: the single-k control fails at 30n",
+      "pass": true
+    },
+    {
+      "name": "the median query log-log slope is <= 2",
+      "pass": true
+    },
+    {
+      "name": "the fixed/adaptive work ratio grows (>= 10 at n=16)",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

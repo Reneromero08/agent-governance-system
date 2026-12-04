@@ -1,0 +1,173 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E108_LSB_KITAEV.md",
+  "seed": 10800,
+  "valid": [
+    {
+      "c": 1,
+      "x": 192,
+      "u": 0.75,
+      "ok": true
+    },
+    {
+      "c": 3,
+      "x": 64,
+      "u": 0.25,
+      "ok": true
+    }
+  ],
+  "full": [
+    {
+      "N": 82519,
+      "a": 2,
+      "w": 17,
+      "t": 34,
+      "r": 40940,
+      "map": null,
+      "factor": [],
+      "tape": true,
+      "state": 262144
+    },
+    {
+      "N": 195673,
+      "a": 2,
+      "w": 18,
+      "t": 36,
+      "r": 97394,
+      "map": null,
+      "factor": [],
+      "tape": true,
+      "state": 524288
+    },
+    {
+      "N": 325183,
+      "a": 2,
+      "w": 19,
+      "t": 38,
+      "r": 9000,
+      "map": null,
+      "factor": [],
+      "tape": true,
+      "state": 1048576
+    },
+    {
+      "N": 696649,
+      "a": 2,
+      "w": 20,
+      "t": 40,
+      "r": 38610,
+      "map": null,
+      "factor": [],
+      "tape": true,
+      "state": 2097152
+    }
+  ],
+  "orbit": [
+    {
+      "w": 20,
+      "N": 1048575,
+      "a": 2,
+      "r": 20,
+      "t": 12,
+      "map": 20,
+      "factor": [
+        1023,
+        1025
+      ],
+      "state": 40,
+      "fit": true,
+      "compression": 52428.8,
+      "tape": true
+    },
+    {
+      "w": 24,
+      "N": 16777215,
+      "a": 2,
+      "r": 24,
+      "t": 12,
+      "map": 24,
+      "factor": [
+        4095,
+        4097
+      ],
+      "state": 48,
+      "fit": true,
+      "compression": 699050.6666666666,
+      "tape": true
+    },
+    {
+      "w": 28,
+      "N": 268435455,
+      "a": 2,
+      "r": 28,
+      "t": 12,
+      "map": 28,
+      "factor": [
+        16383,
+        16385
+      ],
+      "state": 56,
+      "fit": true,
+      "compression": 9586980.57142857,
+      "tape": true
+    },
+    {
+      "w": 32,
+      "N": 4294967295,
+      "a": 2,
+      "r": 32,
+      "t": 14,
+      "map": 32,
+      "factor": [
+        65535,
+        65537
+      ],
+      "state": 64,
+      "fit": true,
+      "compression": 134217728.0,
+      "tape": true
+    },
+    {
+      "w": 40,
+      "N": 1099511627775,
+      "a": 2,
+      "r": 40,
+      "t": 14,
+      "map": 40,
+      "factor": [
+        1048575,
+        1048577
+      ],
+      "state": 80,
+      "fit": true,
+      "compression": 27487790694.4,
+      "tape": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the eigenstate bits match 1-c/r or c/r",
+      "pass": true
+    },
+    {
+      "name": "C2 the full-state source recovers the order at w=17..20",
+      "pass": false
+    },
+    {
+      "name": "C3 the full-state pow and factor follow",
+      "pass": false
+    },
+    {
+      "name": "C4 the orbit compression recovers the order at w=20..40",
+      "pass": true
+    },
+    {
+      "name": "C5 the orbit pow/factor and the state fit",
+      "pass": true
+    },
+    {
+      "name": "C6 every tape restores",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

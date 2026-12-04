@@ -1,0 +1,37 @@
+====================================================================================================
+E141  THE BIT-VECTOR SMT ORDER-FINDER
+====================================================================================================
+prereg PREREG_E141_SMT_ORDER.md; small timeout 30000 ms, large timeout 10000 ms
+N=    15 w= 4 true=     4 found=4 pow=True min=True time=0.01
+N=    21 w= 5 true=     6 found=6 pow=True min=True time=0.02
+N=    35 w= 6 true=    12 found=12 pow=True min=True time=0.04
+N=    77 w= 7 true=    30 found=30 pow=True min=True time=0.05
+N=   143 w= 8 true=    60 found=60 pow=True min=True time=0.19
+N=   255 w= 8 true=     8 found=8 pow=True min=True time=0.00
+N=   323 w= 9 true=    72 found=72 pow=True min=True time=0.54
+N=   667 w=10 true=   308 found=308 pow=True min=True time=1.35
+N=   899 w=10 true=   140 found=140 pow=True min=True time=1.06
+N=  1147 w=11 true=   180 found=180 pow=True min=True time=2.15
+N=  1763 w=11 true=   140 found=140 pow=True min=True time=2.77
+N=  2491 w=12 true=  1196 found=1196 pow=True min=True time=6.26
+N=  3599 w=12 true=  1740 found=1740 pow=True min=True time=9.51
+N=  5183 w=13 true=   315 found=315 pow=True min=True time=10.29
+N=    100003 w=17 true=    100002 res=unknown found=None time=10.00
+N=   1000003 w=20 true=   1000002 res=unknown found=None time=10.00
+N=  10000019 w=24 true=   1428574 res=unknown found=None time=10.00
+N= 100000007 w=27 true=  50000003 res=unknown found=None time=10.00
+N=1000000007 w=30 true= 500000003 res=unknown found=None time=10.00
+N=4294967291 w=32 true=4294967290 res=unknown found=None time=10.00
+N=2147483647 w=31 true=        31 res=sat found=31 time=0.78
+null N=15 wrong=unsat non_subgroup=unsat
+null N=143 wrong=unsat non_subgroup=unsat
+null N=667 wrong=unsat non_subgroup=unsat
+
+  PASS  C1 the solver recovers r for all small cases
+  PASS  C2 pow(a,r,N)==1 and the minimality hold
+  PASS  C3 the wrong exponent is unsat
+  PASS  C4 the non-subgroup target is unsat
+  PASS  C5 the large-order cases are not solved in the budget, and the small-order large-w case is solved
+  PASS  C6 the cost tracks the order: the w=31 r=31 case is faster than the largest small-order case
+  PASS  6/6
+wrote E141_smt_order.json

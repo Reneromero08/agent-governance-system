@@ -1,0 +1,64 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E114_RANK_GAP.md",
+  "rows": [
+    {
+      "N": 21,
+      "a": 2,
+      "w": 5,
+      "t": 10,
+      "bit": 9,
+      "exact_rank": 5,
+      "exact_marginal": 0.5,
+      "circuit_support": 2
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "w": 5,
+      "t": 10,
+      "bit": 8,
+      "exact_rank": 6,
+      "exact_marginal": 0.33333587646484325,
+      "circuit_support": 2
+    },
+    {
+      "N": 33,
+      "a": 2,
+      "w": 6,
+      "t": 12,
+      "bit": 11,
+      "exact_rank": 9,
+      "exact_marginal": 0.4999999999999995,
+      "circuit_support": 2
+    },
+    {
+      "N": 33,
+      "a": 2,
+      "w": 6,
+      "t": 12,
+      "bit": 10,
+      "exact_rank": 10,
+      "exact_marginal": 0.40000009536743003,
+      "circuit_support": 2
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the exact post-bit work state has rank > 2",
+      "pass": true
+    },
+    {
+      "name": "C2 the circuit post-bit state is a 1-2 element pure state",
+      "pass": true
+    },
+    {
+      "name": "C3 the exact marginal is a smooth orbit fraction",
+      "pass": true
+    },
+    {
+      "name": "C4 the rank gap is structural: the circuit cannot match without the orbit",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

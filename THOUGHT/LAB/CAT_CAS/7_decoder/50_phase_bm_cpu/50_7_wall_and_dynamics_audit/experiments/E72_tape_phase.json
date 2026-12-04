@@ -1,0 +1,113 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E72_QUBIT_REDUCED.md",
+  "rows": [
+    {
+      "N": 64,
+      "d": 23,
+      "q": 1,
+      "reads_ok": true,
+      "restored": true,
+      "map": 23,
+      "ok": true,
+      "native": 3,
+      "classical": 32,
+      "gamma": 10.666666666666666
+    },
+    {
+      "N": 128,
+      "d": 45,
+      "q": 2,
+      "reads_ok": true,
+      "restored": true,
+      "map": 45,
+      "ok": true,
+      "native": 6,
+      "classical": 64,
+      "gamma": 10.666666666666666
+    },
+    {
+      "N": 256,
+      "d": 91,
+      "q": 2,
+      "reads_ok": true,
+      "restored": true,
+      "map": 91,
+      "ok": true,
+      "native": 6,
+      "classical": 128,
+      "gamma": 21.333333333333332
+    }
+  ],
+  "gamma_growth": 2.0,
+  "checks": [
+    {
+      "name": "N=64: the tape read is k*d mod N",
+      "pass": true
+    },
+    {
+      "name": "N=64: the tape restores after every query",
+      "pass": true
+    },
+    {
+      "name": "N=64: the ACZ recovers d",
+      "pass": true
+    },
+    {
+      "name": "N=64: Gamma > 1",
+      "pass": true
+    },
+    {
+      "name": "N=64: the no-query null does not recover d",
+      "pass": true
+    },
+    {
+      "name": "N=128: the tape read is k*d mod N",
+      "pass": true
+    },
+    {
+      "name": "N=128: the tape restores after every query",
+      "pass": true
+    },
+    {
+      "name": "N=128: the ACZ recovers d",
+      "pass": true
+    },
+    {
+      "name": "N=128: Gamma > 1",
+      "pass": true
+    },
+    {
+      "name": "N=128: the no-query null does not recover d",
+      "pass": true
+    },
+    {
+      "name": "N=256: the tape read is k*d mod N",
+      "pass": true
+    },
+    {
+      "name": "N=256: the tape restores after every query",
+      "pass": true
+    },
+    {
+      "name": "N=256: the ACZ recovers d",
+      "pass": true
+    },
+    {
+      "name": "N=256: Gamma > 1",
+      "pass": true
+    },
+    {
+      "name": "N=256: the no-query null does not recover d",
+      "pass": true
+    },
+    {
+      "name": "Gamma grows with N",
+      "pass": true
+    },
+    {
+      "name": "the dirty tape does not change the answer",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

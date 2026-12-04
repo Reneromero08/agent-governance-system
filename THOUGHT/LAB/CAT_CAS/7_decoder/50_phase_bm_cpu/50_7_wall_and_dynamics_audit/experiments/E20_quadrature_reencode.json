@@ -1,0 +1,428 @@
+{
+  "rows": [
+    {
+      "N": 8,
+      "d": 3,
+      "k": 3,
+      "candidates": [
+        3,
+        5
+      ]
+    },
+    {
+      "N": 8,
+      "d": 2,
+      "k": 3,
+      "candidates": [
+        2,
+        6
+      ]
+    },
+    {
+      "N": 16,
+      "d": 3,
+      "k": 3,
+      "candidates": [
+        3,
+        13
+      ]
+    },
+    {
+      "N": 16,
+      "d": 5,
+      "k": 3,
+      "candidates": [
+        5,
+        11
+      ]
+    },
+    {
+      "N": 32,
+      "d": 3,
+      "k": 3,
+      "candidates": [
+        3,
+        29
+      ]
+    },
+    {
+      "N": 32,
+      "d": 10,
+      "k": 3,
+      "candidates": [
+        10,
+        22
+      ]
+    },
+    {
+      "N": 64,
+      "d": 3,
+      "k": 3,
+      "candidates": [
+        3,
+        61
+      ]
+    },
+    {
+      "N": 64,
+      "d": 21,
+      "k": 3,
+      "candidates": [
+        21,
+        43
+      ]
+    },
+    {
+      "N": 8,
+      "I_sign_even": 0.0,
+      "mixed_bins": 3
+    },
+    {
+      "N": 16,
+      "I_sign_even": 0.0,
+      "mixed_bins": 7
+    },
+    {
+      "N": 32,
+      "I_sign_even": 0.0,
+      "mixed_bins": 15
+    },
+    {
+      "N": 64,
+      "I_sign_even": 0.0,
+      "mixed_bins": 31
+    },
+    {
+      "N": 8,
+      "quadrature_accuracy": 1.0
+    },
+    {
+      "N": 16,
+      "quadrature_accuracy": 1.0
+    },
+    {
+      "N": 32,
+      "quadrature_accuracy": 1.0
+    },
+    {
+      "N": 64,
+      "quadrature_accuracy": 1.0
+    },
+    {
+      "N": 16,
+      "sigma": 0.01,
+      "precision_needed": 0.19634954084936207,
+      "eps": 1.0,
+      "shots_z5": 25
+    },
+    {
+      "N": 16,
+      "sigma": 0.05,
+      "precision_needed": 0.19634954084936207,
+      "eps": 0.999827969472228,
+      "shots_z5": 26
+    },
+    {
+      "N": 16,
+      "sigma": 0.2,
+      "precision_needed": 0.19634954084936207,
+      "eps": 0.34755168504493583,
+      "shots_z5": 207
+    },
+    {
+      "N": 64,
+      "sigma": 0.01,
+      "precision_needed": 0.04908738521234052,
+      "eps": 0.9999981667180736,
+      "shots_z5": 26
+    },
+    {
+      "N": 64,
+      "sigma": 0.05,
+      "precision_needed": 0.04908738521234052,
+      "eps": 0.34755168504493583,
+      "shots_z5": 207
+    },
+    {
+      "N": 64,
+      "sigma": 0.2,
+      "precision_needed": 0.04908738521234052,
+      "eps": 0.0,
+      "shots_z5": null
+    },
+    {
+      "N": 256,
+      "sigma": 0.01,
+      "precision_needed": 0.01227184630308513,
+      "eps": 0.5604935903363093,
+      "shots_z5": 80
+    },
+    {
+      "N": 256,
+      "sigma": 0.05,
+      "precision_needed": 0.01227184630308513,
+      "eps": 0.0,
+      "shots_z5": null
+    },
+    {
+      "N": 256,
+      "sigma": 0.2,
+      "precision_needed": 0.01227184630308513,
+      "eps": 0.0,
+      "shots_z5": null
+    },
+    {
+      "ref_sigma": 0.0,
+      "N": 64,
+      "eps": 1.0,
+      "shots": 25
+    },
+    {
+      "ref_sigma": 0.01,
+      "N": 64,
+      "eps": 0.9999981667180736,
+      "shots": 26
+    },
+    {
+      "ref_sigma": 0.05,
+      "N": 64,
+      "eps": 0.34755168504493583,
+      "shots": 207
+    },
+    {
+      "ref_sigma": 0.2,
+      "N": 64,
+      "eps": 0.0,
+      "shots": null
+    },
+    {
+      "source": "S0 nothing: the state has no relative phase",
+      "sign_present": 0.0,
+      "audit": "clean"
+    },
+    {
+      "source": "S1 public function of k only",
+      "sign_present": 0.0,
+      "audit": "clean"
+    },
+    {
+      "source": "S2 computed from d (e^{2 pi i k d / N})",
+      "sign_present": 1.0,
+      "audit": "FAIL_SMUGGLE"
+    },
+    {
+      "source": "S3 physical carrier correlated with d",
+      "sign_present": 1.0,
+      "audit": "clean"
+    },
+    {
+      "source": "S4 physical carrier uncorrelated with d",
+      "sign_present": 0.0,
+      "audit": "clean"
+    },
+    {
+      "source": "S5 a function of the instance's public data",
+      "sign_present": 0.0,
+      "audit": "clean"
+    },
+    {
+      "source": "S6 many copies of the SAME instance, combined",
+      "sign_present": "partial",
+      "audit": "clean"
+    },
+    {
+      "effect_size_bits": 0.9999999999999999,
+      "rule_of_three_ub": 0.008620689655172414,
+      "null_accuracy": 0.0321505376344086,
+      "observed_accuracy": 1.0,
+      "p_value": 1.4740299189568172e-139
+    }
+  ],
+  "checks": [
+    {
+      "name": "candidate set is a fold pair N=8 d=3",
+      "pass": true
+    },
+    {
+      "name": "both signs are candidates N=8 d=3",
+      "pass": true
+    },
+    {
+      "name": "candidate set is a fold pair N=8 d=2",
+      "pass": true
+    },
+    {
+      "name": "both signs are candidates N=8 d=2",
+      "pass": true
+    },
+    {
+      "name": "candidate set is a fold pair N=16 d=3",
+      "pass": true
+    },
+    {
+      "name": "both signs are candidates N=16 d=3",
+      "pass": true
+    },
+    {
+      "name": "candidate set is a fold pair N=16 d=5",
+      "pass": true
+    },
+    {
+      "name": "both signs are candidates N=16 d=5",
+      "pass": true
+    },
+    {
+      "name": "candidate set is a fold pair N=32 d=3",
+      "pass": true
+    },
+    {
+      "name": "both signs are candidates N=32 d=3",
+      "pass": true
+    },
+    {
+      "name": "candidate set is a fold pair N=32 d=10",
+      "pass": true
+    },
+    {
+      "name": "both signs are candidates N=32 d=10",
+      "pass": true
+    },
+    {
+      "name": "candidate set is a fold pair N=64 d=3",
+      "pass": true
+    },
+    {
+      "name": "both signs are candidates N=64 d=3",
+      "pass": true
+    },
+    {
+      "name": "candidate set is a fold pair N=64 d=21",
+      "pass": true
+    },
+    {
+      "name": "both signs are candidates N=64 d=21",
+      "pass": true
+    },
+    {
+      "name": "sign absent from even data N=8",
+      "pass": true
+    },
+    {
+      "name": "every cos bin carries both signs N=8",
+      "pass": true
+    },
+    {
+      "name": "sign absent from even data N=16",
+      "pass": true
+    },
+    {
+      "name": "every cos bin carries both signs N=16",
+      "pass": true
+    },
+    {
+      "name": "sign absent from even data N=32",
+      "pass": true
+    },
+    {
+      "name": "every cos bin carries both signs N=32",
+      "pass": true
+    },
+    {
+      "name": "sign absent from even data N=64",
+      "pass": true
+    },
+    {
+      "name": "every cos bin carries both signs N=64",
+      "pass": true
+    },
+    {
+      "name": "quadrature recovers d exactly N=8",
+      "pass": true
+    },
+    {
+      "name": "quadrature recovers d exactly N=16",
+      "pass": true
+    },
+    {
+      "name": "quadrature recovers d exactly N=32",
+      "pass": true
+    },
+    {
+      "name": "quadrature recovers d exactly N=64",
+      "pass": true
+    },
+    {
+      "name": "required precision tightens with N N=16",
+      "pass": true
+    },
+    {
+      "name": "required precision tightens with N N=16",
+      "pass": true
+    },
+    {
+      "name": "required precision tightens with N N=16",
+      "pass": true
+    },
+    {
+      "name": "required precision tightens with N N=64",
+      "pass": true
+    },
+    {
+      "name": "required precision tightens with N N=64",
+      "pass": true
+    },
+    {
+      "name": "required precision tightens with N N=64",
+      "pass": true
+    },
+    {
+      "name": "required precision tightens with N N=256",
+      "pass": true
+    },
+    {
+      "name": "required precision tightens with N N=256",
+      "pass": true
+    },
+    {
+      "name": "required precision tightens with N N=256",
+      "pass": true
+    },
+    {
+      "name": "coherence monotone at ref=0.0",
+      "pass": true
+    },
+    {
+      "name": "coherence monotone at ref=0.01",
+      "pass": true
+    },
+    {
+      "name": "coherence monotone at ref=0.05",
+      "pass": true
+    },
+    {
+      "name": "coherence monotone at ref=0.2",
+      "pass": true
+    },
+    {
+      "name": "the smuggle is caught",
+      "pass": true
+    },
+    {
+      "name": "the sieve is in the enumeration",
+      "pass": true
+    },
+    {
+      "name": "quadrature carries a full bit the even data lacks",
+      "pass": true
+    },
+    {
+      "name": "error upper bound is small",
+      "pass": true
+    },
+    {
+      "name": "observed beats the permutation null",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

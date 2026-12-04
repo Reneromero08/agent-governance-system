@@ -1,0 +1,149 @@
+{
+  "t": 6,
+  "shots": 300,
+  "rows": [
+    {
+      "N": 15,
+      "a": 2,
+      "w": 4,
+      "true": 4,
+      "p_zero": 0.25,
+      "nonzero": 228,
+      "success": 1.0,
+      "top": [
+        [
+          48,
+          0.25
+        ],
+        [
+          32,
+          0.25
+        ],
+        [
+          0,
+          0.25
+        ],
+        [
+          16,
+          0.25
+        ]
+      ]
+    },
+    {
+      "N": 15,
+      "a": 4,
+      "w": 4,
+      "true": 2,
+      "p_zero": 0.5,
+      "nonzero": 130,
+      "success": 1.0,
+      "top": [
+        [
+          32,
+          0.5
+        ],
+        [
+          0,
+          0.5
+        ],
+        [
+          63,
+          3.3969234961228855e-30
+        ],
+        [
+          61,
+          3.163178060548298e-30
+        ]
+      ]
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "w": 5,
+      "true": 6,
+      "p_zero": 0.16699218750000003,
+      "nonzero": 248,
+      "success": 1.0,
+      "top": [
+        [
+          32,
+          0.16699218750000003
+        ],
+        [
+          0,
+          0.16699218750000003
+        ],
+        [
+          43,
+          0.11419630348192183
+        ],
+        [
+          11,
+          0.11419630348192171
+        ]
+      ]
+    },
+    {
+      "N": 21,
+      "a": 4,
+      "w": 5,
+      "true": 3,
+      "p_zero": 0.3334960937500001,
+      "nonzero": 201,
+      "success": 1.0,
+      "top": [
+        [
+          0,
+          0.3334960937500001
+        ],
+        [
+          43,
+          0.22807289473745684
+        ],
+        [
+          21,
+          0.22807289473745565
+        ],
+        [
+          22,
+          0.057098151740961105
+        ]
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "provenance T1/T2",
+      "pass": true
+    },
+    {
+      "name": "the circuit has no order parameter",
+      "pass": true
+    },
+    {
+      "name": "(15,2) recovers the order > 0.9",
+      "pass": true
+    },
+    {
+      "name": "(15,4) recovers the order > 0.9",
+      "pass": true
+    },
+    {
+      "name": "(21,2) recovers the order > 0.9",
+      "pass": true
+    },
+    {
+      "name": "(21,4) recovers the order > 0.9",
+      "pass": true
+    },
+    {
+      "name": "the null returns order 1",
+      "pass": true
+    },
+    {
+      "name": "every pair is present",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

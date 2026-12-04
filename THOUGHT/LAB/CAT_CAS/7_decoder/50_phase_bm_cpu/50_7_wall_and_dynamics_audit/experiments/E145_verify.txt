@@ -1,0 +1,18 @@
+====================================================================================================
+E145  THE PHENOM 5X TRUE-CANDIDATE PDN
+====================================================================================================
+prereg PREREG_E145_PHENOM_PDN_5X.md
+rows=252 no_sender=0.009308 public=0.149082 contrast=16.0x
+public     n=42 mean=-0.000039 median=-0.001082 frac=0.381 auc=0.428
+hidden 5x  n=42 mean=+0.003782 median=+0.002346 frac=0.690 auc=0.658
+E144 2x hidden auc=0.549
+
+  PASS  C1 the detector is live (public mean > 5x no_sender mean)
+  PASS  C2 the public orientation AUC is at chance (<= 0.65)
+  PASS  C3 the 5x hidden AUC is above 0.60
+  PASS  C4 the 5x hidden AUC beats the 2x hidden AUC by at least 0.05
+  PASS  C5 the 5x hidden |true-false| mean is small (<= 0.005)
+  PASS  C6 the counts are 42 per mode with both candidate labels
+  PASS  6/6
+  verdict PHENOM_PDN_5X_BOUND_ORIENTATION_MARGINAL__PUBLIC_NULL
+wrote E145_phenom_pdn_5x.json

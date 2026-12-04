@@ -1,0 +1,233 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E64_RESTART.md",
+  "seed": 20261204,
+  "R": 4,
+  "B": 256,
+  "Q": 32,
+  "half": 40,
+  "rows": [
+    {
+      "n": 8,
+      "trials": 50,
+      "exact": 50,
+      "success": 1.0,
+      "wilson95": [
+        0.9286499658256813,
+        1.0
+      ],
+      "q_median": 1056,
+      "q_mean": 1107.46,
+      "q_std": 271.90742615824234,
+      "q_ci95": 75.36889327745764,
+      "work_median": 260602,
+      "first_ok": 50,
+      "first_success": 1.0,
+      "fixed30_work": 30480,
+      "ratio_fixed30": 0.1169599619342906,
+      "construction_work": 48768,
+      "ratio_construction": 0.18713593909486498,
+      "edge_ok": 1,
+      "orientation_ok": 5,
+      "orientation_trials": 5
+    },
+    {
+      "n": 10,
+      "trials": 50,
+      "exact": 50,
+      "success": 1.0,
+      "wilson95": [
+        0.9286499658256813,
+        1.0
+      ],
+      "q_median": 1308,
+      "q_mean": 1355.28,
+      "q_std": 211.24100359541941,
+      "q_ci95": 58.55301887393338,
+      "work_median": 324022,
+      "first_ok": 50,
+      "first_success": 1.0,
+      "fixed30_work": 153300,
+      "ratio_fixed30": 0.4731160229860935,
+      "construction_work": 245280,
+      "ratio_construction": 0.7569856367777497,
+      "edge_ok": 1,
+      "orientation_ok": 5,
+      "orientation_trials": 5
+    },
+    {
+      "n": 12,
+      "trials": 50,
+      "exact": 50,
+      "success": 1.0,
+      "wilson95": [
+        0.9286499658256813,
+        1.0
+      ],
+      "q_median": 1659,
+      "q_mean": 1683.92,
+      "q_std": 232.2859306974919,
+      "q_ci95": 64.38637505400658,
+      "work_median": 415457,
+      "first_ok": 49,
+      "first_success": 0.98,
+      "fixed30_work": 736920,
+      "ratio_fixed30": 1.7737575729858925,
+      "construction_work": 1179072,
+      "ratio_construction": 2.838012116777428,
+      "edge_ok": 1,
+      "orientation_ok": 5,
+      "orientation_trials": 5
+    },
+    {
+      "n": 14,
+      "trials": 30,
+      "exact": 30,
+      "success": 1.0,
+      "wilson95": [
+        0.8864829086095221,
+        1.0
+      ],
+      "q_median": 1880,
+      "q_mean": 2086.4666666666667,
+      "q_std": 507.3120494878429,
+      "q_ci95": 181.53928542313022,
+      "work_median": 473400,
+      "first_ok": 30,
+      "first_success": 1.0,
+      "fixed30_work": 3440220,
+      "ratio_fixed30": 7.267046894803549,
+      "construction_work": 5504352,
+      "ratio_construction": 11.627275031685677,
+      "edge_ok": 1,
+      "orientation_ok": 5,
+      "orientation_trials": 5
+    },
+    {
+      "n": 16,
+      "trials": 20,
+      "exact": 20,
+      "success": 1.0,
+      "wilson95": [
+        0.8388698745050667,
+        1.0
+      ],
+      "q_median": 2087,
+      "q_mean": 2101.05,
+      "q_std": 215.02010952466748,
+      "q_ci95": 94.23671795961486,
+      "work_median": 524637,
+      "first_ok": 20,
+      "first_success": 1.0,
+      "fixed30_work": 15728160,
+      "ratio_fixed30": 29.97912842594022,
+      "construction_work": null,
+      "ratio_construction": 0.0,
+      "edge_ok": 1,
+      "orientation_ok": 5,
+      "orientation_trials": 5
+    }
+  ],
+  "slope": 1.0070795895178488,
+  "first_miss_total": 1,
+  "selected_miss_total": 0,
+  "selection_err_present": 0,
+  "checks": [
+    {
+      "name": "n=8: exact recovery is 100%",
+      "pass": true
+    },
+    {
+      "name": "n=8: median queries <= 256n",
+      "pass": true
+    },
+    {
+      "name": "n=8: the edge d=N/2-1 recovers",
+      "pass": true
+    },
+    {
+      "name": "n=8: the reflection returns the lower d",
+      "pass": true
+    },
+    {
+      "name": "n=10: exact recovery is 100%",
+      "pass": true
+    },
+    {
+      "name": "n=10: median queries <= 256n",
+      "pass": true
+    },
+    {
+      "name": "n=10: the edge d=N/2-1 recovers",
+      "pass": true
+    },
+    {
+      "name": "n=10: the reflection returns the lower d",
+      "pass": true
+    },
+    {
+      "name": "n=12: exact recovery is 100%",
+      "pass": true
+    },
+    {
+      "name": "n=12: median queries <= 256n",
+      "pass": true
+    },
+    {
+      "name": "n=12: the edge d=N/2-1 recovers",
+      "pass": true
+    },
+    {
+      "name": "n=12: the reflection returns the lower d",
+      "pass": true
+    },
+    {
+      "name": "n=14: exact recovery is 100%",
+      "pass": true
+    },
+    {
+      "name": "n=14: median queries <= 256n",
+      "pass": true
+    },
+    {
+      "name": "n=14: the edge d=N/2-1 recovers",
+      "pass": true
+    },
+    {
+      "name": "n=14: the reflection returns the lower d",
+      "pass": true
+    },
+    {
+      "name": "n=16: exact recovery is 100%",
+      "pass": true
+    },
+    {
+      "name": "n=16: median queries <= 256n",
+      "pass": true
+    },
+    {
+      "name": "n=16: the edge d=N/2-1 recovers",
+      "pass": true
+    },
+    {
+      "name": "n=16: the reflection returns the lower d",
+      "pass": true
+    },
+    {
+      "name": "the median query log-log slope is <= 2",
+      "pass": true
+    },
+    {
+      "name": "the first-run control has at least one miss",
+      "pass": true
+    },
+    {
+      "name": "the selection has zero misses",
+      "pass": true
+    },
+    {
+      "name": "the selection errors when d is present are zero",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

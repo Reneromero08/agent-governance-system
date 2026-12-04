@@ -1,0 +1,278 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E125_SIGNATURE_PERIOD.md",
+  "seed": 12500,
+  "rows": [
+    {
+      "N": 11009,
+      "a": 2,
+      "r": 900,
+      "sigma": 0.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 900,
+      "L": 3600
+    },
+    {
+      "N": 11009,
+      "a": 2,
+      "r": 900,
+      "sigma": 0.5,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 900,
+      "L": 3600
+    },
+    {
+      "N": 11009,
+      "a": 2,
+      "r": 900,
+      "sigma": 1.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 900,
+      "L": 3600
+    },
+    {
+      "N": 11009,
+      "a": 2,
+      "r": 900,
+      "sigma": 2.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 900,
+      "L": 3600
+    },
+    {
+      "N": 11413,
+      "a": 2,
+      "r": 700,
+      "sigma": 0.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 700,
+      "L": 2800
+    },
+    {
+      "N": 11413,
+      "a": 2,
+      "r": 700,
+      "sigma": 0.5,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 700,
+      "L": 2800
+    },
+    {
+      "N": 11413,
+      "a": 2,
+      "r": 700,
+      "sigma": 1.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 700,
+      "L": 2800
+    },
+    {
+      "N": 11413,
+      "a": 2,
+      "r": 700,
+      "sigma": 2.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 700,
+      "L": 2800
+    },
+    {
+      "N": 12827,
+      "a": 2,
+      "r": 700,
+      "sigma": 0.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 700,
+      "L": 2800
+    },
+    {
+      "N": 12827,
+      "a": 2,
+      "r": 700,
+      "sigma": 0.5,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 700,
+      "L": 2800
+    },
+    {
+      "N": 12827,
+      "a": 2,
+      "r": 700,
+      "sigma": 1.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 700,
+      "L": 2800
+    },
+    {
+      "N": 12827,
+      "a": 2,
+      "r": 700,
+      "sigma": 2.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 700,
+      "L": 2800
+    },
+    {
+      "N": 15251,
+      "a": 2,
+      "r": 300,
+      "sigma": 0.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 300,
+      "L": 1200
+    },
+    {
+      "N": 15251,
+      "a": 2,
+      "r": 300,
+      "sigma": 0.5,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 300,
+      "L": 1200
+    },
+    {
+      "N": 15251,
+      "a": 2,
+      "r": 300,
+      "sigma": 1.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 300,
+      "L": 1200
+    },
+    {
+      "N": 15251,
+      "a": 2,
+      "r": 300,
+      "sigma": 2.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 300,
+      "L": 1200
+    },
+    {
+      "N": 18281,
+      "a": 2,
+      "r": 900,
+      "sigma": 0.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 900,
+      "L": 3600
+    },
+    {
+      "N": 18281,
+      "a": 2,
+      "r": 900,
+      "sigma": 0.5,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 900,
+      "L": 3600
+    },
+    {
+      "N": 18281,
+      "a": 2,
+      "r": 900,
+      "sigma": 1.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 900,
+      "L": 3600
+    },
+    {
+      "N": 18281,
+      "a": 2,
+      "r": 900,
+      "sigma": 2.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 900,
+      "L": 3600
+    },
+    {
+      "N": 19291,
+      "a": 7,
+      "r": 100,
+      "sigma": 0.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 100,
+      "L": 400
+    },
+    {
+      "N": 19291,
+      "a": 7,
+      "r": 100,
+      "sigma": 0.5,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 100,
+      "L": 400
+    },
+    {
+      "N": 19291,
+      "a": 7,
+      "r": 100,
+      "sigma": 1.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 100,
+      "L": 400
+    },
+    {
+      "N": 19291,
+      "a": 7,
+      "r": 100,
+      "sigma": 2.0,
+      "recovery": 1.0,
+      "null": 0.0,
+      "scalar_period": 100,
+      "L": 400
+    }
+  ],
+  "exact": {
+    "N": 11009,
+    "a": 2,
+    "r": 900,
+    "recovered": 900,
+    "factor": []
+  },
+  "checks": [
+    {
+      "name": "C1 at zero noise the trace period is recovered (>=0.95)",
+      "pass": true
+    },
+    {
+      "name": "C2 at sigma=1 the period is still recovered (>=0.80)",
+      "pass": true
+    },
+    {
+      "name": "C3 the shuffled null is at chance (<=0.10)",
+      "pass": true
+    },
+    {
+      "name": "C4 the exact pow verification holds",
+      "pass": true
+    },
+    {
+      "name": "C5 the sample cost is O(r) (L=4r), not poly(log N)",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "the trace is the Hamming-weight power proxy plus Gaussian noise; the next step is the physical timing/power trace on the local Ryzen.",
+  "scope": "a new physical observable line, not a poly(log N) algorithm. The autocorrelation needs O(r) samples."
+}

@@ -1,0 +1,61 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E224_QUANTUM_LOOP.md",
+  "seed": 22400,
+  "delta": 6,
+  "shots": 20,
+  "rows": [
+    {
+      "bits": 16,
+      "m": 8,
+      "l": 14,
+      "t1": 22,
+      "t2": 14,
+      "d": 209,
+      "hit": 0.0,
+      "factor": 0.0,
+      "null": 0.0,
+      "time_s": 9.330056428909302,
+      "N": 43931,
+      "factors": [
+        223,
+        197
+      ]
+    },
+    {
+      "bits": 20,
+      "m": 10,
+      "l": 16,
+      "t1": 26,
+      "t2": 16,
+      "d": 713,
+      "hit": 0.0,
+      "factor": 0.0,
+      "null": 0.0,
+      "time_s": 21.31226420402527,
+      "N": 472547,
+      "factors": [
+        521,
+        907
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "T1 the loop recovers the short log",
+      "pass": false
+    },
+    {
+      "name": "T2 the recovered d factors N",
+      "pass": false
+    },
+    {
+      "name": "T3 the uniform null is at most 0.05",
+      "pass": true
+    },
+    {
+      "name": "T4 no general RSA break; small-n statevector only",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

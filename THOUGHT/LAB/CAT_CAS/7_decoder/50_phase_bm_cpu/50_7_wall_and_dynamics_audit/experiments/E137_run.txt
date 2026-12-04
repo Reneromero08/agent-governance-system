@@ -1,0 +1,17 @@
+====================================================================================================
+E137  THE SMALL-MODULUS REDUCTION PERIOD ROUTE
+====================================================================================================
+prereg PREREG_E137_REDUCTION_PERIOD.md; B=20
+N=413 a=2 r=174 smooth_B=6 L=360 captured=6 cofactor=29 missing={29: 1} largest=29 pprog=59 pow(L)=False pow(r)=True null=0.0
+N=901 a=2 r=104 smooth_B=104 L=180 captured=4 cofactor=26 missing={2: 1, 13: 1} largest=13 pprog=53 pow(L)=False pow(r)=True null=0.0
+N=10403 a=2 r=5100 smooth_B=5100 L=360 captured=60 cofactor=85 missing={5: 1, 17: 1} largest=17 pprog=103 pow(L)=False pow(r)=True null=0.0
+positive control N=1147 r=180 L=360 captured=180
+
+  PASS  C1 every reduced period divides p-1
+  PASS  C2 gcd(r,L) divides the B-smooth part and every missing prime power has no small-prime witness
+  PASS  C3 r does not divide L; pow(a,L,N)!=1 and the cofactor is >1
+  PASS  C4 the exact pow holds for r
+  PASS  C5 the largest missing prime needs a companion p = 1 mod P with p > B
+  PASS  C6 the random-base null does not recover r (<=0.2)
+  PASS  6/6
+wrote E137_reduction_period.json

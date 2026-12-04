@@ -1,0 +1,62 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E201_BTB.md",
+  "captures": {
+    "btb": {
+      "n": 512,
+      "mean": 22231.630859375,
+      "std": 16316.406082938254,
+      "bin": 8,
+      "bin_amp": 572984.726574873,
+      "bin_ratio": 1.8929480113093744,
+      "phase": -1.5760289537819014
+    },
+    "btb_null": {
+      "n": 512,
+      "mean": 6073.0546875,
+      "std": 555.1204339852995,
+      "bin": 8,
+      "bin_amp": 41438.28844693871,
+      "bin_ratio": 6.919845070783637,
+      "phase": -1.3869927889738163
+    }
+  },
+  "controls": {
+    "oracle": 1.0,
+    "random": 0.47265625
+  },
+  "checks": [
+    {
+      "name": "the BTB timing is live (orbit mean > 2x null mean)",
+      "pass": true
+    },
+    {
+      "name": "the BTB orbit bin is not above the shuffled null",
+      "pass": true
+    },
+    {
+      "name": "the BTB orbit timing is unstable (std/mean >= 0.2)",
+      "pass": true
+    },
+    {
+      "name": "the host-written orbit oracle is 1.00",
+      "pass": true
+    },
+    {
+      "name": "the random sign is at chance (|acc-0.5| <= 0.1)",
+      "pass": true
+    },
+    {
+      "name": "the device is faithful over every secret tape",
+      "pass": true
+    },
+    {
+      "name": "every secret tape restores",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; no poly(log N) route",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

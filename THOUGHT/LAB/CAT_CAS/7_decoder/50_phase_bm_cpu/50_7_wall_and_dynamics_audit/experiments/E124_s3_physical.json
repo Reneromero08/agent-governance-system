@@ -1,0 +1,409 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E124_S3_PHYSICAL.md",
+  "native": {
+    "experiment": "phase6_chiral_pdn_native_rust",
+    "master_seed": 5791734773238334995,
+    "sender_cpu": 4,
+    "receiver_cpu": 5,
+    "nslots": 64,
+    "repeats": 8,
+    "slot_cycles": 820000,
+    "pairs_per_mode": 42,
+    "elapsed_s": 144.406838,
+    "cells": [
+      {
+        "mode": "public_chiral_native",
+        "n": 8,
+        "trials": 84,
+        "auc": 0.619614512,
+        "null95": 0.69047619,
+        "null_mean": 0.627933673,
+        "best_feature": 1,
+        "raw_auc": 0.380385488,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 10.261923,
+        "verdict": "PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING"
+      },
+      {
+        "mode": "public_shuffle_null",
+        "n": 8,
+        "trials": 84,
+        "auc": 0.565192744,
+        "null95": 0.673469388,
+        "null_mean": 0.625007086,
+        "best_feature": 1,
+        "raw_auc": 0.565192744,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 10.261377,
+        "verdict": "PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING"
+      },
+      {
+        "mode": "hidden_chiral_control",
+        "n": 8,
+        "trials": 84,
+        "auc": 1.0,
+        "null95": 0.676303855,
+        "null_mean": 0.625255102,
+        "best_feature": 2,
+        "raw_auc": 0.0,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 10.261607,
+        "verdict": "PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE"
+      },
+      {
+        "mode": "public_chiral_native",
+        "n": 10,
+        "trials": 84,
+        "auc": 0.571428571,
+        "null95": 0.675170068,
+        "null_mean": 0.629202098,
+        "best_feature": 2,
+        "raw_auc": 0.428571429,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 10.261639,
+        "verdict": "PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING"
+      },
+      {
+        "mode": "public_shuffle_null",
+        "n": 10,
+        "trials": 84,
+        "auc": 0.58276644,
+        "null95": 0.679705215,
+        "null_mean": 0.626991213,
+        "best_feature": 1,
+        "raw_auc": 0.58276644,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 10.26228,
+        "verdict": "PHYSICAL_PUBLIC_CHIRAL_NO_CROSSING"
+      },
+      {
+        "mode": "hidden_chiral_control",
+        "n": 10,
+        "trials": 84,
+        "auc": 1.0,
+        "null95": 0.685941043,
+        "null_mean": 0.630208333,
+        "best_feature": 2,
+        "raw_auc": 0.0,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 10.260072,
+        "verdict": "PHYSICAL_HIDDEN_PREP_CHANNEL_LIVE"
+      }
+    ]
+  },
+  "search": {
+    "experiment": "phase6_chiral_pdn_1bit_search_rust",
+    "master_seed": 5791734773238334995,
+    "sender_cpu": 4,
+    "receiver_cpu": 5,
+    "nslots": 64,
+    "repeats": 8,
+    "slot_cycles": 820000,
+    "pairs_per_mode": 42,
+    "elapsed_s": 144.406838,
+    "cells": [
+      {
+        "mode": "candidate_search_public",
+        "n": 8,
+        "instances": 84,
+        "candidate_trials": 168,
+        "fold_magnitude_exact": 1.0,
+        "true_candidate_mean": 0.981683241,
+        "false_candidate_mean": 0.980342306,
+        "mean_true_minus_false": 0.001340935,
+        "auc_true_beats_false": 0.565901361,
+        "null95": 0.570436508,
+        "null_mean": 0.496593325,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 20.585024,
+        "verdict": "ONE_BIT_SEARCH_NO_CROSSING"
+      },
+      {
+        "mode": "candidate_search_hidden_control",
+        "n": 8,
+        "instances": 84,
+        "candidate_trials": 168,
+        "fold_magnitude_exact": 1.0,
+        "true_candidate_mean": 0.981779798,
+        "false_candidate_mean": -0.982531874,
+        "mean_true_minus_false": 1.964311673,
+        "auc_true_beats_false": 1.0,
+        "null95": 0.588860544,
+        "null_mean": 0.502391582,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 20.575908,
+        "verdict": "ONE_BIT_SEARCH_GATE_LIVE"
+      },
+      {
+        "mode": "candidate_search_public",
+        "n": 10,
+        "instances": 84,
+        "candidate_trials": 168,
+        "fold_magnitude_exact": 1.0,
+        "true_candidate_mean": 0.982434212,
+        "false_candidate_mean": 0.982599002,
+        "mean_true_minus_false": -0.00016479,
+        "auc_true_beats_false": 0.493905896,
+        "null95": 0.572845805,
+        "null_mean": 0.49517432,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 20.841311,
+        "verdict": "ONE_BIT_SEARCH_NO_CROSSING"
+      },
+      {
+        "mode": "candidate_search_hidden_control",
+        "n": 10,
+        "instances": 84,
+        "candidate_trials": 168,
+        "fold_magnitude_exact": 1.0,
+        "true_candidate_mean": 0.986185321,
+        "false_candidate_mean": -0.979615356,
+        "mean_true_minus_false": 1.965800677,
+        "auc_true_beats_false": 1.0,
+        "null95": 0.568735828,
+        "null_mean": 0.494580853,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 20.835311,
+        "verdict": "ONE_BIT_SEARCH_GATE_LIVE"
+      }
+    ]
+  },
+  "microstep": {
+    "experiment": "phase6_fractional_microstep_ramp_rust",
+    "master_seed": 5791734773238334995,
+    "sender_cpu": 4,
+    "receiver_cpu": 5,
+    "microsteps_per_int": 8,
+    "microstep_integers": 128,
+    "nslots": 64,
+    "repeats": 8,
+    "slot_cycles": 820000,
+    "pairs_per_mode": 42,
+    "elapsed_s": 127.92057,
+    "cells": [
+      {
+        "mode": "fractional_microstep_direction_public",
+        "n": 8,
+        "trials": 168,
+        "fold_magnitude_exact": 1.0,
+        "auc": 0.505102041,
+        "null95": 0.592687075,
+        "null_mean": 0.506237599,
+        "true_candidate_mean": 0.990556009,
+        "false_candidate_mean": 0.983901123,
+        "mean_true_minus_false": 0.006654886,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 21.129244,
+        "verdict": "MICROSTEP_DIRECTION_NOT_RESOLVED"
+      },
+      {
+        "mode": "fractional_microstep_direction_public",
+        "n": 10,
+        "trials": 168,
+        "fold_magnitude_exact": 1.0,
+        "auc": 0.51771542,
+        "null95": 0.570011338,
+        "null_mean": 0.504864654,
+        "true_candidate_mean": 0.991264247,
+        "false_candidate_mean": 0.99112839,
+        "mean_true_minus_false": 0.000135857,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 21.499876,
+        "verdict": "MICROSTEP_DIRECTION_NOT_RESOLVED"
+      },
+      {
+        "mode": "fractional_microstep_search_public",
+        "n": 8,
+        "trials": 168,
+        "fold_magnitude_exact": 1.0,
+        "auc": 0.504960317,
+        "null95": 0.558531746,
+        "null_mean": 0.492387684,
+        "true_candidate_mean": 0.988359887,
+        "false_candidate_mean": 0.991757257,
+        "mean_true_minus_false": -0.00339737,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 21.129592,
+        "verdict": "MICROSTEP_SEARCH_NO_CROSSING"
+      },
+      {
+        "mode": "fractional_microstep_search_hidden_control",
+        "n": 8,
+        "trials": 168,
+        "fold_magnitude_exact": 1.0,
+        "auc": 1.0,
+        "null95": 0.585034014,
+        "null_mean": 0.500575751,
+        "true_candidate_mean": 0.989308091,
+        "false_candidate_mean": -0.989497539,
+        "mean_true_minus_false": 1.97880563,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 21.132592,
+        "verdict": "MICROSTEP_SEARCH_GATE_LIVE"
+      },
+      {
+        "mode": "fractional_microstep_search_public",
+        "n": 10,
+        "trials": 168,
+        "fold_magnitude_exact": 1.0,
+        "auc": 0.468395692,
+        "null95": 0.585600907,
+        "null_mean": 0.503307469,
+        "true_candidate_mean": 0.99089228,
+        "false_candidate_mean": 0.991232647,
+        "mean_true_minus_false": -0.000340367,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 21.515026,
+        "verdict": "MICROSTEP_SEARCH_NO_CROSSING"
+      },
+      {
+        "mode": "fractional_microstep_search_hidden_control",
+        "n": 10,
+        "trials": 168,
+        "fold_magnitude_exact": 1.0,
+        "auc": 1.0,
+        "null95": 0.560090703,
+        "null_mean": 0.499707696,
+        "true_candidate_mean": 0.988976336,
+        "false_candidate_mean": -0.991062063,
+        "mean_true_minus_false": 1.980038399,
+        "sender_pin_ok": true,
+        "receiver_pin_ok": true,
+        "elapsed_s": 21.513992,
+        "verdict": "MICROSTEP_SEARCH_GATE_LIVE"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "native public at chance n=8",
+      "pass": true
+    },
+    {
+      "name": "native public at chance n=8",
+      "pass": true
+    },
+    {
+      "name": "native hidden live n=8",
+      "pass": true
+    },
+    {
+      "name": "native public at chance n=10",
+      "pass": true
+    },
+    {
+      "name": "native public at chance n=10",
+      "pass": true
+    },
+    {
+      "name": "native hidden live n=10",
+      "pass": true
+    },
+    {
+      "name": "fold exact candidate_search_public n=8",
+      "pass": true
+    },
+    {
+      "name": "candidate public at chance n=8",
+      "pass": true
+    },
+    {
+      "name": "fold exact candidate_search_hidden_control n=8",
+      "pass": true
+    },
+    {
+      "name": "candidate hidden live n=8",
+      "pass": true
+    },
+    {
+      "name": "fold exact candidate_search_public n=10",
+      "pass": true
+    },
+    {
+      "name": "candidate public at chance n=10",
+      "pass": true
+    },
+    {
+      "name": "fold exact candidate_search_hidden_control n=10",
+      "pass": true
+    },
+    {
+      "name": "candidate hidden live n=10",
+      "pass": true
+    },
+    {
+      "name": "fold exact fractional_microstep_direction_public n=8",
+      "pass": true
+    },
+    {
+      "name": "microstep public at chance n=8",
+      "pass": true
+    },
+    {
+      "name": "fold exact fractional_microstep_direction_public n=10",
+      "pass": true
+    },
+    {
+      "name": "microstep public at chance n=10",
+      "pass": true
+    },
+    {
+      "name": "fold exact fractional_microstep_search_public n=8",
+      "pass": true
+    },
+    {
+      "name": "microstep public at chance n=8",
+      "pass": true
+    },
+    {
+      "name": "fold exact fractional_microstep_search_hidden_control n=8",
+      "pass": true
+    },
+    {
+      "name": "microstep hidden live n=8",
+      "pass": true
+    },
+    {
+      "name": "fold exact fractional_microstep_search_public n=10",
+      "pass": true
+    },
+    {
+      "name": "microstep public at chance n=10",
+      "pass": true
+    },
+    {
+      "name": "fold exact fractional_microstep_search_hidden_control n=10",
+      "pass": true
+    },
+    {
+      "name": "microstep hidden live n=10",
+      "pass": true
+    },
+    {
+      "name": "the run is physical and pinned (both pin flags true)",
+      "pass": true
+    },
+    {
+      "name": "the audit correction is recorded: the native run exists, not unlaunched",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "audit_correction": "E121 listed the chiral PDN native run as 'physical, unlaunched'. The run exists and was executed on this host (Ryzen 9 5900X, sender CPU 4, receiver CPU 5, 144 s). The public modes are at chance; the hidden control is 1.000.",
+  "note": "the physical carrier is live; the public even data cannot orient it (E119). The Phenom replication is not the missing piece."
+}

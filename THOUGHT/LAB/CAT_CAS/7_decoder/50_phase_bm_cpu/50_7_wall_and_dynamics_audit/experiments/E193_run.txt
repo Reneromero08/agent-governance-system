@@ -1,0 +1,22 @@
+====================================================================================================
+E193  PHENOM SECRET SOURCE
+====================================================================================================
+prereg PREREG_E193_PHENOM_SECRET.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+E193_native.csv        hidden_positive n=42 acc=0.452 pos=0.765 neg=0.240 near_pi=0.976
+E193_native.csv        public          n=42 acc=0.500 pos=0.500 neg=0.500 near_pi=0.952
+E193_native_amp.csv    hidden_positive n=42 acc=0.524 pos=0.647 neg=0.440 near_pi=1.000
+E193_native_amp.csv    hidden_amp      n=42 acc=0.500 pos=0.760 neg=0.118 near_pi=0.000
+E193_native_amp.csv    public          n=42 acc=0.524 pos=0.429 neg=0.714 near_pi=1.000
+E193_native_amp2.csv   hidden_positive n=42 acc=0.405 pos=0.647 neg=0.240 near_pi=1.000
+E193_native_amp2.csv   hidden_amp      n=42 acc=0.524 pos=0.520 neg=0.529 near_pi=0.000
+E193_native_amp2.csv   public          n=42 acc=0.524 pos=0.536 neg=0.500 near_pi=0.952
+E193_native_rates.csv  hidden_positive n=42 acc=0.405 pos=0.706 neg=0.200 near_pi=0.976
+E193_native_rates.csv  hidden_amp      n=42 acc=0.571 pos=0.600 neg=0.529 near_pi=0.000
+E193_native_rates.csv  hidden_amp5     n=42 acc=0.548 pos=0.625 neg=0.444 near_pi=0.024
+E193_native_rates.csv  hidden_amp2x    n=42 acc=0.476 pos=0.591 neg=0.350 near_pi=0.000
+E193_native_rates.csv  public          n=42 acc=0.452 pos=0.500 neg=0.357 near_pi=0.905
+QEMU hybrid: native=0.571 oracle=1.000 random=0.548
+
+====================================================================================================
+  PASS  11/11
+wrote E193_phenom_secret.json

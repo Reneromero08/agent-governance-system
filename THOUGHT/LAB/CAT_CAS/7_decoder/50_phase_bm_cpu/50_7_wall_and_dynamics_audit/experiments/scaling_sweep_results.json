@@ -1,0 +1,294 @@
+{
+  "t_max": 200.0,
+  "seeds": 20,
+  "family_rows": [
+    {
+      "family": "cycle",
+      "n": 20,
+      "h": 0.002,
+      "sat_instances": 20,
+      "solved": 5,
+      "p": 0.25,
+      "ci95": [
+        0.11186170138661136,
+        0.46870087767151736
+      ],
+      "median": 36549.0,
+      "p90": 51379.6,
+      "max": 51642,
+      "censored": 15
+    },
+    {
+      "family": "cycle",
+      "n": 20,
+      "h": 0.008,
+      "sat_instances": 20,
+      "solved": 1,
+      "p": 0.05,
+      "ci95": [
+        0.008881448797866148,
+        0.23613119350676545
+      ],
+      "median": 7361.0,
+      "p90": 7361.0,
+      "max": 7361,
+      "censored": 19
+    },
+    {
+      "family": "cycle",
+      "n": 20,
+      "h": 0.002,
+      "sat_instances": 20,
+      "solved": 1,
+      "p": 0.05,
+      "ci95": [
+        0.008881448797866148,
+        0.23613119350676545
+      ],
+      "median": 36730.0,
+      "p90": 36730.0,
+      "max": 36730,
+      "censored": 19
+    },
+    {
+      "family": "cycle",
+      "n": 20,
+      "h": 0.008,
+      "sat_instances": 20,
+      "solved": 0,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.16112515811625733
+      ],
+      "median": null,
+      "p90": null,
+      "max": null,
+      "censored": 20
+    },
+    {
+      "family": "cycle",
+      "n": 20,
+      "h": 0.002,
+      "sat_instances": 20,
+      "solved": 0,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.16112515811625733
+      ],
+      "median": null,
+      "p90": null,
+      "max": null,
+      "censored": 20
+    },
+    {
+      "family": "cycle",
+      "n": 20,
+      "h": 0.008,
+      "sat_instances": 20,
+      "solved": 0,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.16112515811625733
+      ],
+      "median": null,
+      "p90": null,
+      "max": null,
+      "censored": 20
+    },
+    {
+      "family": "xorsat0.6",
+      "n": 20,
+      "h": 0.002,
+      "sat_instances": 20,
+      "solved": 20,
+      "p": 1.0,
+      "ci95": [
+        0.8388748418837426,
+        1.0
+      ],
+      "median": 2043.0,
+      "p90": 16160.100000000004,
+      "max": 29195,
+      "censored": 0
+    },
+    {
+      "family": "xorsat0.6",
+      "n": 20,
+      "h": 0.008,
+      "sat_instances": 20,
+      "solved": 20,
+      "p": 1.0,
+      "ci95": [
+        0.8388748418837426,
+        1.0
+      ],
+      "median": 1068.0,
+      "p90": 4480.6,
+      "max": 8549,
+      "censored": 0
+    },
+    {
+      "family": "xorsat0.6",
+      "n": 20,
+      "h": 0.002,
+      "sat_instances": 20,
+      "solved": 20,
+      "p": 1.0,
+      "ci95": [
+        0.8388748418837426,
+        1.0
+      ],
+      "median": 5078.0,
+      "p90": 15659.300000000001,
+      "max": 16670,
+      "censored": 0
+    },
+    {
+      "family": "xorsat0.6",
+      "n": 20,
+      "h": 0.008,
+      "sat_instances": 20,
+      "solved": 20,
+      "p": 1.0,
+      "ci95": [
+        0.8388748418837426,
+        1.0
+      ],
+      "median": 1078.5,
+      "p90": 4952.800000000002,
+      "max": 10007,
+      "censored": 0
+    },
+    {
+      "family": "xorsat0.6",
+      "n": 19,
+      "h": 0.002,
+      "sat_instances": 19,
+      "solved": 19,
+      "p": 1.0,
+      "ci95": [
+        0.8318207758817254,
+        1.0
+      ],
+      "median": 6803.0,
+      "p90": 26336.6,
+      "max": 42553,
+      "censored": 0
+    },
+    {
+      "family": "xorsat0.6",
+      "n": 19,
+      "h": 0.008,
+      "sat_instances": 19,
+      "solved": 19,
+      "p": 1.0,
+      "ci95": [
+        0.8318207758817254,
+        1.0
+      ],
+      "median": 1717.0,
+      "p90": 6845.999999999998,
+      "max": 17548,
+      "censored": 0
+    },
+    {
+      "family": "xorsat0.9",
+      "n": 16,
+      "h": 0.002,
+      "sat_instances": 16,
+      "solved": 8,
+      "p": 0.5,
+      "ci95": [
+        0.27999563606162736,
+        0.7200043639383726
+      ],
+      "median": 35668.0,
+      "p90": 69805.0,
+      "max": 75384,
+      "censored": 8
+    },
+    {
+      "family": "xorsat0.9",
+      "n": 16,
+      "h": 0.008,
+      "sat_instances": 16,
+      "solved": 7,
+      "p": 0.4375,
+      "ci95": [
+        0.23098652401800676,
+        0.6682144360579572
+      ],
+      "median": 14299.0,
+      "p90": 22318.0,
+      "max": 24745,
+      "censored": 9
+    },
+    {
+      "family": "xorsat0.9",
+      "n": 15,
+      "h": 0.002,
+      "sat_instances": 15,
+      "solved": 0,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.20388330111202968
+      ],
+      "median": null,
+      "p90": null,
+      "max": null,
+      "censored": 15
+    },
+    {
+      "family": "xorsat0.9",
+      "n": 15,
+      "h": 0.008,
+      "sat_instances": 15,
+      "solved": 2,
+      "p": 0.13333333333333333,
+      "ci95": [
+        0.03736125909298635,
+        0.3788198283891687
+      ],
+      "median": 15216.5,
+      "p90": 21432.9,
+      "max": 22987,
+      "censored": 13
+    },
+    {
+      "family": "xorsat0.9",
+      "n": 13,
+      "h": 0.002,
+      "sat_instances": 13,
+      "solved": 0,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.22809537243683428
+      ],
+      "median": null,
+      "p90": null,
+      "max": null,
+      "censored": 13
+    },
+    {
+      "family": "xorsat0.9",
+      "n": 13,
+      "h": 0.008,
+      "sat_instances": 13,
+      "solved": 0,
+      "p": 0.0,
+      "ci95": [
+        0.0,
+        0.22809537243683428
+      ],
+      "median": null,
+      "p90": null,
+      "max": null,
+      "censored": 13
+    }
+  ]
+}

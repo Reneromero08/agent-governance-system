@@ -1,0 +1,11 @@
+====================================================================================================
+E202  HARDWARE-PREFETCHER TIMING OF THE ORBIT
+====================================================================================================
+prereg PREREG_E202_PREFETCH.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+prefetch       n=512 mean=1165.5 std=139.4 bin8=2569.48 bin/med=0.82 phase=-0.891
+prefetch_null  n=512 mean=1206.1 std=183.4 bin8=11434.82 bin/med=15.43 phase=-0.190
+QEMU controls: oracle=1.000 random=0.498
+
+====================================================================================================
+  PASS  8/8
+wrote E202_prefetch.json

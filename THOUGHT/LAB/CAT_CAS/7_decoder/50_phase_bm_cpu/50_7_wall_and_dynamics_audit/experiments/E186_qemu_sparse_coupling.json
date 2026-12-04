@@ -1,0 +1,1026 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E186_QEMU_SPARSE_COUPLING.md",
+  "qemu": "/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64",
+  "bar_bytes": 8388608,
+  "max_n": 2048,
+  "max_c": 64,
+  "factored": {
+    "64": {
+      "d": 13,
+      "scan": 13,
+      "m": 288,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.15625,
+      "random_max": 0.15625,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "factor_bytes": 64,
+      "dense_bytes": 4096
+    },
+    "128": {
+      "d": 29,
+      "scan": 29,
+      "m": 336,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.015625,
+      "random_max": 0.015625,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "factor_bytes": 128,
+      "dense_bytes": 16384
+    },
+    "256": {
+      "d": 57,
+      "scan": 57,
+      "m": 384,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.0625,
+      "random_max": 0.0625,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "factor_bytes": 256,
+      "dense_bytes": 65536
+    },
+    "512": {
+      "d": 113,
+      "scan": 113,
+      "m": 432,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.015625,
+      "random_max": 0.015625,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "factor_bytes": 512,
+      "dense_bytes": 262144
+    },
+    "1024": {
+      "d": 227,
+      "scan": 227,
+      "m": 480,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.017578125,
+      "random_max": 0.017578125,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "factor_bytes": 1024,
+      "dense_bytes": 1048576
+    },
+    "2048": {
+      "d": 449,
+      "scan": 449,
+      "m": 528,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.0078125,
+      "random_max": 0.0078125,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "factor_bytes": 2048,
+      "dense_bytes": 4194304
+    }
+  },
+  "sparse": {
+    "64_4": {
+      "d": 13,
+      "c": 4,
+      "edges": 256,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.09375,
+      "random_max": 0.15625,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 1024,
+      "dense_bytes": 4096
+    },
+    "64_8": {
+      "d": 13,
+      "c": 8,
+      "edges": 512,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.0390625,
+      "random_max": 0.09375,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 2048,
+      "dense_bytes": 4096
+    },
+    "64_16": {
+      "d": 13,
+      "c": 16,
+      "edges": 1024,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.1171875,
+      "random_max": 0.125,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 4096,
+      "dense_bytes": 4096
+    },
+    "64_32": {
+      "d": 13,
+      "c": 32,
+      "edges": 2048,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.078125,
+      "random_max": 0.15625,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 8192,
+      "dense_bytes": 4096
+    },
+    "128_4": {
+      "d": 29,
+      "c": 4,
+      "edges": 512,
+      "public_mean": 0.99609375,
+      "public_min": 0.984375,
+      "random_mean": 0.05859375,
+      "random_max": 0.09375,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 2048,
+      "dense_bytes": 16384
+    },
+    "128_8": {
+      "d": 29,
+      "c": 8,
+      "edges": 1024,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.05078125,
+      "random_max": 0.15625,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 4096,
+      "dense_bytes": 16384
+    },
+    "128_16": {
+      "d": 29,
+      "c": 16,
+      "edges": 2048,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.02734375,
+      "random_max": 0.046875,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 8192,
+      "dense_bytes": 16384
+    },
+    "128_32": {
+      "d": 29,
+      "c": 32,
+      "edges": 4096,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.08203125,
+      "random_max": 0.15625,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 16384,
+      "dense_bytes": 16384
+    },
+    "256_4": {
+      "d": 57,
+      "c": 4,
+      "edges": 1024,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.056640625,
+      "random_max": 0.0859375,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 4096,
+      "dense_bytes": 65536
+    },
+    "256_8": {
+      "d": 57,
+      "c": 8,
+      "edges": 2048,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.048828125,
+      "random_max": 0.1171875,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 8192,
+      "dense_bytes": 65536
+    },
+    "256_16": {
+      "d": 57,
+      "c": 16,
+      "edges": 4096,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.060546875,
+      "random_max": 0.1015625,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 16384,
+      "dense_bytes": 65536
+    },
+    "256_32": {
+      "d": 57,
+      "c": 32,
+      "edges": 8192,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.03125,
+      "random_max": 0.0625,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 32768,
+      "dense_bytes": 65536
+    },
+    "512_4": {
+      "d": 113,
+      "c": 4,
+      "edges": 2048,
+      "public_mean": 0.998046875,
+      "public_min": 0.99609375,
+      "random_mean": 0.01171875,
+      "random_max": 0.0234375,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 8192,
+      "dense_bytes": 262144
+    },
+    "512_8": {
+      "d": 113,
+      "c": 8,
+      "edges": 4096,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.052734375,
+      "random_max": 0.0625,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 16384,
+      "dense_bytes": 262144
+    },
+    "512_16": {
+      "d": 113,
+      "c": 16,
+      "edges": 8192,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.046875,
+      "random_max": 0.08984375,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 32768,
+      "dense_bytes": 262144
+    },
+    "512_32": {
+      "d": 113,
+      "c": 32,
+      "edges": 16384,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.0341796875,
+      "random_max": 0.0625,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 65536,
+      "dense_bytes": 262144
+    },
+    "1024_4": {
+      "d": 227,
+      "c": 4,
+      "edges": 4096,
+      "public_mean": 0.99951171875,
+      "public_min": 0.998046875,
+      "random_mean": 0.04736328125,
+      "random_max": 0.08203125,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 16384,
+      "dense_bytes": 1048576
+    },
+    "1024_8": {
+      "d": 227,
+      "c": 8,
+      "edges": 8192,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.03515625,
+      "random_max": 0.0625,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 32768,
+      "dense_bytes": 1048576
+    },
+    "1024_16": {
+      "d": 227,
+      "c": 16,
+      "edges": 16384,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.02099609375,
+      "random_max": 0.02734375,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 65536,
+      "dense_bytes": 1048576
+    },
+    "2048_4": {
+      "d": 449,
+      "c": 4,
+      "edges": 8192,
+      "public_mean": 0.99853515625,
+      "public_min": 0.998046875,
+      "random_mean": 0.0263671875,
+      "random_max": 0.0498046875,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 32768,
+      "dense_bytes": 4194304
+    },
+    "2048_8": {
+      "d": 449,
+      "c": 8,
+      "edges": 16384,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.021484375,
+      "random_max": 0.037109375,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 65536,
+      "dense_bytes": 4194304
+    },
+    "2048_16": {
+      "d": 449,
+      "c": 16,
+      "edges": 32768,
+      "public_mean": 1.0,
+      "public_min": 1.0,
+      "random_mean": 0.01220703125,
+      "random_max": 0.0234375,
+      "digest_ok": true,
+      "steps": 30,
+      "status": 1,
+      "edge_bytes": 131072,
+      "dense_bytes": 4194304
+    }
+  },
+  "checks": [
+    {
+      "name": "the device identity is qemu_phase_tape",
+      "pass": true
+    },
+    {
+      "name": "N=64 factored: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=64 factored: random factor null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=64 factored: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=64 factored: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=64 factored: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=64: the full scan hits the target",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=4 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=4 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=4 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=4 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=4 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=8 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=8 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=8 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=8 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=8 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=16 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=16 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=16 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=16 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=16 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=32 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=32 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=32 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=32 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=64 c=32 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=128 factored: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=128 factored: random factor null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=128 factored: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=128 factored: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=128 factored: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=128: the full scan hits the target",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=4 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=4 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=4 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=4 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=4 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=8 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=8 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=8 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=8 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=8 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=16 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=16 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=16 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=16 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=16 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=32 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=32 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=32 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=32 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=128 c=32 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=256 factored: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=256 factored: random factor null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=256 factored: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=256 factored: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=256 factored: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=256: the full scan hits the target",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=4 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=4 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=4 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=4 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=4 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=8 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=8 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=8 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=8 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=8 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=16 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=16 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=16 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=16 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=16 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=32 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=32 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=32 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=32 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=256 c=32 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=512 factored: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=512 factored: random factor null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=512 factored: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=512 factored: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=512 factored: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=512: the full scan hits the target",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=4 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=4 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=4 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=4 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=4 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=8 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=8 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=8 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=8 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=8 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=16 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=16 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=16 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=16 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=16 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=32 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=32 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=32 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=32 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=512 c=32 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=1024 factored: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=1024 factored: random factor null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=1024 factored: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=1024 factored: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=1024 factored: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=1024: the full scan hits the target",
+      "pass": true
+    },
+    {
+      "name": "N=1024 c=4 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=1024 c=4 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=1024 c=4 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=1024 c=4 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=1024 c=4 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=1024 c=8 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=1024 c=8 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=1024 c=8 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=1024 c=8 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=1024 c=8 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=1024 c=16 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=1024 c=16 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=1024 c=16 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=1024 c=16 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=1024 c=16 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=2048 factored: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=2048 factored: random factor null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=2048 factored: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=2048 factored: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=2048 factored: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=2048: the full scan hits the target",
+      "pass": true
+    },
+    {
+      "name": "N=2048 c=4 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=2048 c=4 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=2048 c=4 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=2048 c=4 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=2048 c=4 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=2048 c=8 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=2048 c=8 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=2048 c=8 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=2048 c=8 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=2048 c=8 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=2048 c=16 sparse: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=2048 c=16 sparse: random sparse null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=2048 c=16 sparse: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=2048 c=16 sparse: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=2048 c=16 sparse: 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "the factored coupling is O(N): N bytes at N=2048",
+      "pass": true
+    },
+    {
+      "name": "the sparse c=4 coupling is < 1/100 of dense at N=2048",
+      "pass": true
+    },
+    {
+      "name": "the sparse bytes per node are constant in N",
+      "pass": true
+    },
+    {
+      "name": "the edge list fits the BAR at N=2048, c=32",
+      "pass": true
+    },
+    {
+      "name": "the dense J exceeds the BAR at N=4096",
+      "pass": true
+    },
+    {
+      "name": "the score, phase, and edge regions do not overlap",
+      "pass": true
+    },
+    {
+      "name": "RESTORE clears the score, edge, phase, and digest tape",
+      "pass": true
+    },
+    {
+      "name": "no physical board; no jackpot",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

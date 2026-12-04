@@ -1,0 +1,36 @@
+====================================================================================================
+E186  FACTORED AND SPARSE EBM COUPLING ON qemu_phase_tape
+====================================================================================================
+prereg PREREG_E186_QEMU_SPARSE_COUPLING.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+N=  64 factored  public=1.000 random=0.156 sha=True
+N=  64 sparse c= 4 public=1.000 random=0.094 sha=True bytes=1024
+N=  64 sparse c= 8 public=1.000 random=0.039 sha=True bytes=2048
+N=  64 sparse c=16 public=1.000 random=0.117 sha=True bytes=4096
+N=  64 sparse c=32 public=1.000 random=0.078 sha=True bytes=8192
+N= 128 factored  public=1.000 random=0.016 sha=True
+N= 128 sparse c= 4 public=0.996 random=0.059 sha=True bytes=2048
+N= 128 sparse c= 8 public=1.000 random=0.051 sha=True bytes=4096
+N= 128 sparse c=16 public=1.000 random=0.027 sha=True bytes=8192
+N= 128 sparse c=32 public=1.000 random=0.082 sha=True bytes=16384
+N= 256 factored  public=1.000 random=0.062 sha=True
+N= 256 sparse c= 4 public=1.000 random=0.057 sha=True bytes=4096
+N= 256 sparse c= 8 public=1.000 random=0.049 sha=True bytes=8192
+N= 256 sparse c=16 public=1.000 random=0.061 sha=True bytes=16384
+N= 256 sparse c=32 public=1.000 random=0.031 sha=True bytes=32768
+N= 512 factored  public=1.000 random=0.016 sha=True
+N= 512 sparse c= 4 public=0.998 random=0.012 sha=True bytes=8192
+N= 512 sparse c= 8 public=1.000 random=0.053 sha=True bytes=16384
+N= 512 sparse c=16 public=1.000 random=0.047 sha=True bytes=32768
+N= 512 sparse c=32 public=1.000 random=0.034 sha=True bytes=65536
+N=1024 factored  public=1.000 random=0.018 sha=True
+N=1024 sparse c= 4 public=1.000 random=0.047 sha=True bytes=16384
+N=1024 sparse c= 8 public=1.000 random=0.035 sha=True bytes=32768
+N=1024 sparse c=16 public=1.000 random=0.021 sha=True bytes=65536
+N=2048 factored  public=1.000 random=0.008 sha=True
+N=2048 sparse c= 4 public=0.999 random=0.026 sha=True bytes=32768
+N=2048 sparse c= 8 public=1.000 random=0.021 sha=True bytes=65536
+N=2048 sparse c=16 public=1.000 random=0.012 sha=True bytes=131072
+
+====================================================================================================
+  PASS  155/155
+wrote E186_qemu_sparse_coupling.json

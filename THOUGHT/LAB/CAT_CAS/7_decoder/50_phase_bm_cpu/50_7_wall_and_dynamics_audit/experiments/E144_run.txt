@@ -1,0 +1,14 @@
+# E144 Phenom dual-lane PDN run (chiral_dual_lane_fixed.c)
+# host catcas, AMD Phenom II X6 1090T, Debian 13
+# gcc -O2 -pthread -march=amdfam10 -Wall -Wextra chiral_dual_lane_fixed.c -o dual_lane_fixed -lm
+# ./dual_lane_fixed --n 8 --trials 42 --seed 42 --csv /root/dual_lane_fixed.csv
+
+TRACK A FULLCONTROL n=8 tone=200Hz trials=42 sender=4 rcvr=2
+=== preflight ===
+  drive=0.146730 no_send=0.012358 ratio=11.9 live=YES
+=== mode=no_sender ===
+=== mode=public ===
+=== mode=hidden_positive ===
+wrote /root/dual_lane_fixed.csv
+
+# CSV copied to E144_dual_lane_fixed.csv (252 rows, 3 modes x 42 trials x 2 candidates)

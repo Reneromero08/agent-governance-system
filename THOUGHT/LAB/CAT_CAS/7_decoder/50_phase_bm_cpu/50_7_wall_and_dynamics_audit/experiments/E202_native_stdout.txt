@@ -1,0 +1,20 @@
+array touched: 67108864 bytes
+=== mode=prefetch ===
+  trial 1/512 total=4271
+  trial 65/512 total=1219
+  trial 129/512 total=1183
+  trial 193/512 total=1176
+  trial 257/512 total=1149
+  trial 321/512 total=1149
+  trial 385/512 total=1149
+  trial 449/512 total=1149
+=== mode=prefetch_null ===
+  trial 1/512 total=1195
+  trial 65/512 total=1803
+  trial 129/512 total=1148
+  trial 193/512 total=1148
+  trial 257/512 total=1149
+  trial 321/512 total=1149
+  trial 385/512 total=1148
+  trial 449/512 total=1149
+wrote E202_prefetch.csv

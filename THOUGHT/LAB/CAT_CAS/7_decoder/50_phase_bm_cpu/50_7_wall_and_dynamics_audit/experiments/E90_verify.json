@@ -1,0 +1,64 @@
+{
+  "run": "E90_run.txt",
+  "N_bits": 2048,
+  "factor_bits": [
+    1024,
+    1024
+  ],
+  "r_bits": 2047,
+  "T": 4096,
+  "cf_tests": 1218,
+  "control_T2048_recovers_r": false,
+  "control_orbit_msb_recovers_r": false,
+  "checks": [
+    {
+      "name": "V1 product",
+      "pass": true
+    },
+    {
+      "name": "V1 factors prime",
+      "pass": true
+    },
+    {
+      "name": "V1 bit sizes",
+      "pass": true
+    },
+    {
+      "name": "V2 r=(p-1)(q-1)/2",
+      "pass": true
+    },
+    {
+      "name": "V2 r bits and bound",
+      "pass": true
+    },
+    {
+      "name": "V3 pow(a,r,N)=1",
+      "pass": true
+    },
+    {
+      "name": "V4 x=floor(2^T c/r)",
+      "pass": true
+    },
+    {
+      "name": "V5 CF returns r",
+      "pass": true
+    },
+    {
+      "name": "V5 CF returns order",
+      "pass": true
+    },
+    {
+      "name": "V6 gcd factor",
+      "pass": true
+    },
+    {
+      "name": "V7 T=2048 control fails",
+      "pass": true
+    },
+    {
+      "name": "V8 orbit-MSB control fails",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,1320 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E221_ADELIC.md",
+  "C": 1048576,
+  "W": 4096,
+  "K": 1048576,
+  "S": [
+    3,
+    5,
+    7,
+    11
+  ],
+  "rows": [
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 7686529,
+      "factors": [
+        2521,
+        3049
+      ],
+      "qs_factor": 2521,
+      "qs_time": 0.0005669593811035156,
+      "plain_n": 6,
+      "plain_smooth": 4,
+      "plain_filter_smooth": 0,
+      "adelic_n": 3,
+      "adelic_smooth": 1,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0013661384582519531,
+      "lll_adelic_s": 0.0016481876373291016,
+      "sample_z_bits": {
+        "plain": [
+          11,
+          15,
+          14,
+          15,
+          14
+        ],
+        "adelic": [
+          26,
+          29,
+          33
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 6084821,
+      "factors": [
+        2273,
+        2677
+      ],
+      "qs_factor": null,
+      "qs_time": 8.579434633255005,
+      "plain_n": 6,
+      "plain_smooth": 3,
+      "plain_filter_smooth": 0,
+      "adelic_n": 10,
+      "adelic_smooth": 6,
+      "adelic_cov": 0.9,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0013346672058105469,
+      "lll_adelic_s": 0.0017037391662597656,
+      "sample_z_bits": {
+        "plain": [
+          14,
+          15,
+          14,
+          8,
+          13
+        ],
+        "adelic": [
+          20,
+          28,
+          25,
+          21,
+          26
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 11077219,
+      "factors": [
+        3593,
+        3083
+      ],
+      "qs_factor": 3083,
+      "qs_time": 2.62211537361145,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 3,
+      "adelic_smooth": 2,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0024406909942626953,
+      "lll_adelic_s": 0.0019991397857666016,
+      "sample_z_bits": {
+        "plain": [
+          14
+        ],
+        "adelic": [
+          24,
+          23,
+          38
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 7778789,
+      "factors": [
+        3613,
+        2153
+      ],
+      "qs_factor": null,
+      "qs_time": 7.605226755142212,
+      "plain_n": 2,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 6,
+      "adelic_smooth": 3,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.001247406005859375,
+      "lll_adelic_s": 0.0016069412231445312,
+      "sample_z_bits": {
+        "plain": [
+          12,
+          14
+        ],
+        "adelic": [
+          15,
+          22,
+          21,
+          37,
+          30
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 9207281,
+      "factors": [
+        3923,
+        2347
+      ],
+      "qs_factor": 2347,
+      "qs_time": 0.005706310272216797,
+      "plain_n": 4,
+      "plain_smooth": 2,
+      "plain_filter_smooth": 0,
+      "adelic_n": 5,
+      "adelic_smooth": 1,
+      "adelic_cov": 0.8,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0026633739471435547,
+      "lll_adelic_s": 0.003076314926147461,
+      "sample_z_bits": {
+        "plain": [
+          15,
+          14,
+          19,
+          15
+        ],
+        "adelic": [
+          31,
+          27,
+          26,
+          24,
+          28
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 5648003,
+      "factors": [
+        2221,
+        2543
+      ],
+      "qs_factor": 2221,
+      "qs_time": 0.015343189239501953,
+      "plain_n": 4,
+      "plain_smooth": 3,
+      "plain_filter_smooth": 0,
+      "adelic_n": 5,
+      "adelic_smooth": 3,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0012211799621582031,
+      "lll_adelic_s": 0.0015439987182617188,
+      "sample_z_bits": {
+        "plain": [
+          9,
+          15,
+          15,
+          14
+        ],
+        "adelic": [
+          21,
+          27,
+          20,
+          29,
+          24
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 13197089,
+      "factors": [
+        3673,
+        3593
+      ],
+      "qs_factor": 3593,
+      "qs_time": 0.008055686950683594,
+      "plain_n": 1,
+      "plain_smooth": 1,
+      "plain_filter_smooth": 0,
+      "adelic_n": 3,
+      "adelic_smooth": 1,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0014805793762207031,
+      "lll_adelic_s": 0.0017430782318115234,
+      "sample_z_bits": {
+        "plain": [
+          13
+        ],
+        "adelic": [
+          21,
+          23,
+          33
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 7466761,
+      "factors": [
+        2053,
+        3637
+      ],
+      "qs_factor": 3637,
+      "qs_time": 0.00034880638122558594,
+      "plain_n": 6,
+      "plain_smooth": 2,
+      "plain_filter_smooth": 0,
+      "adelic_n": 5,
+      "adelic_smooth": 1,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0013358592987060547,
+      "lll_adelic_s": 0.0017447471618652344,
+      "sample_z_bits": {
+        "plain": [
+          14,
+          18,
+          13,
+          15,
+          12
+        ],
+        "adelic": [
+          26,
+          32,
+          29,
+          25,
+          15
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 13047527,
+      "factors": [
+        3917,
+        3331
+      ],
+      "qs_factor": null,
+      "qs_time": 4.189794063568115,
+      "plain_n": 1,
+      "plain_smooth": 1,
+      "plain_filter_smooth": 0,
+      "adelic_n": 3,
+      "adelic_smooth": 2,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0013263225555419922,
+      "lll_adelic_s": 0.0017404556274414062,
+      "sample_z_bits": {
+        "plain": [
+          15
+        ],
+        "adelic": [
+          16,
+          23,
+          23
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 8373107,
+      "factors": [
+        3499,
+        2393
+      ],
+      "qs_factor": 2393,
+      "qs_time": 7.352255582809448,
+      "plain_n": 7,
+      "plain_smooth": 3,
+      "plain_filter_smooth": 0,
+      "adelic_n": 10,
+      "adelic_smooth": 3,
+      "adelic_cov": 0.7,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.001379251480102539,
+      "lll_adelic_s": 0.0018696784973144531,
+      "sample_z_bits": {
+        "plain": [
+          13,
+          15,
+          18,
+          15,
+          11
+        ],
+        "adelic": [
+          17,
+          26,
+          21,
+          38,
+          22
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 6394537,
+      "factors": [
+        2767,
+        2311
+      ],
+      "qs_factor": 2311,
+      "qs_time": 0.007925748825073242,
+      "plain_n": 7,
+      "plain_smooth": 3,
+      "plain_filter_smooth": 0,
+      "adelic_n": 5,
+      "adelic_smooth": 2,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0012133121490478516,
+      "lll_adelic_s": 0.00170135498046875,
+      "sample_z_bits": {
+        "plain": [
+          17,
+          11,
+          12,
+          15,
+          13
+        ],
+        "adelic": [
+          24,
+          23,
+          27,
+          22,
+          25
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 5069087,
+      "factors": [
+        2399,
+        2113
+      ],
+      "qs_factor": 2113,
+      "qs_time": 9.720705509185791,
+      "plain_n": 4,
+      "plain_smooth": 1,
+      "plain_filter_smooth": 0,
+      "adelic_n": 13,
+      "adelic_smooth": 4,
+      "adelic_cov": 0.8461538461538461,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0014531612396240234,
+      "lll_adelic_s": 0.0019176006317138672,
+      "sample_z_bits": {
+        "plain": [
+          12,
+          19,
+          19,
+          11
+        ],
+        "adelic": [
+          23,
+          19,
+          20,
+          21,
+          27
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 12981209,
+      "factors": [
+        3623,
+        3583
+      ],
+      "qs_factor": 3583,
+      "qs_time": 6.668433427810669,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 3,
+      "adelic_smooth": 1,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.001322031021118164,
+      "lll_adelic_s": 0.0017383098602294922,
+      "sample_z_bits": {
+        "plain": [
+          18
+        ],
+        "adelic": [
+          31,
+          15,
+          30
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 5767763,
+      "factors": [
+        2137,
+        2699
+      ],
+      "qs_factor": 2137,
+      "qs_time": 4.4448206424713135,
+      "plain_n": 1,
+      "plain_smooth": 1,
+      "plain_filter_smooth": 0,
+      "adelic_n": 2,
+      "adelic_smooth": 1,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0006082057952880859,
+      "lll_adelic_s": 0.0010762214660644531,
+      "sample_z_bits": {
+        "plain": [
+          13
+        ],
+        "adelic": [
+          15,
+          28
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 9313691,
+      "factors": [
+        2939,
+        3169
+      ],
+      "qs_factor": 2939,
+      "qs_time": 0.005412578582763672,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 6,
+      "adelic_smooth": 2,
+      "adelic_cov": 0.8333333333333334,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0014595985412597656,
+      "lll_adelic_s": 0.0019576549530029297,
+      "sample_z_bits": {
+        "plain": [
+          20
+        ],
+        "adelic": [
+          28,
+          24,
+          26,
+          22,
+          22
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 7071577,
+      "factors": [
+        2897,
+        2441
+      ],
+      "qs_factor": 2441,
+      "qs_time": 0.0034868717193603516,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 5,
+      "adelic_smooth": 0,
+      "adelic_cov": 0.8,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0013501644134521484,
+      "lll_adelic_s": 0.001768350601196289,
+      "sample_z_bits": {
+        "plain": [
+          19
+        ],
+        "adelic": [
+          33,
+          34,
+          28,
+          24,
+          27
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 8595481,
+      "factors": [
+        2383,
+        3607
+      ],
+      "qs_factor": 2383,
+      "qs_time": 0.0007908344268798828,
+      "plain_n": 4,
+      "plain_smooth": 1,
+      "plain_filter_smooth": 0,
+      "adelic_n": 8,
+      "adelic_smooth": 3,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0014221668243408203,
+      "lll_adelic_s": 0.0019550323486328125,
+      "sample_z_bits": {
+        "plain": [
+          19,
+          15,
+          13,
+          18
+        ],
+        "adelic": [
+          14,
+          23,
+          35,
+          31,
+          23
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 13001777,
+      "factors": [
+        3457,
+        3761
+      ],
+      "qs_factor": 3457,
+      "qs_time": 5.663299560546875,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 6,
+      "adelic_smooth": 2,
+      "adelic_cov": 0.8333333333333334,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0015871524810791016,
+      "lll_adelic_s": 0.005212545394897461,
+      "sample_z_bits": {
+        "plain": [
+          18
+        ],
+        "adelic": [
+          22,
+          21,
+          29,
+          25,
+          28
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 11212969,
+      "factors": [
+        4073,
+        2753
+      ],
+      "qs_factor": 2753,
+      "qs_time": 0.000820159912109375,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 5,
+      "adelic_smooth": 3,
+      "adelic_cov": 0.8,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.001184701919555664,
+      "lll_adelic_s": 0.0013210773468017578,
+      "sample_z_bits": {
+        "plain": [
+          19
+        ],
+        "adelic": [
+          22,
+          28,
+          28,
+          23,
+          26
+        ]
+      }
+    },
+    {
+      "bits": 24,
+      "d": 32,
+      "B": 151,
+      "N": 13260683,
+      "factors": [
+        3701,
+        3583
+      ],
+      "qs_factor": null,
+      "qs_time": 3.931344509124756,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 3,
+      "adelic_smooth": 2,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0009942054748535156,
+      "lll_adelic_s": 0.0014603137969970703,
+      "sample_z_bits": {
+        "plain": [
+          14
+        ],
+        "adelic": [
+          20,
+          24,
+          27
+        ]
+      }
+    },
+    {
+      "bits": 32,
+      "d": 48,
+      "B": 239,
+      "N": 2200653827,
+      "factors": [
+        65521,
+        33587
+      ],
+      "qs_factor": null,
+      "qs_time": 6.055354833602905,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 2,
+      "adelic_smooth": 1,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0064084529876708984,
+      "lll_adelic_s": 0.007329463958740234,
+      "sample_z_bits": {
+        "plain": [
+          22
+        ],
+        "adelic": [
+          32,
+          34
+        ]
+      }
+    },
+    {
+      "bits": 32,
+      "d": 48,
+      "B": 239,
+      "N": 2269027793,
+      "factors": [
+        43579,
+        52067
+      ],
+      "qs_factor": null,
+      "qs_time": 5.4454638957977295,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 1,
+      "adelic_smooth": 1,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.002925395965576172,
+      "lll_adelic_s": 0.003976583480834961,
+      "sample_z_bits": {
+        "plain": [
+          27
+        ],
+        "adelic": [
+          27
+        ]
+      }
+    },
+    {
+      "bits": 32,
+      "d": 48,
+      "B": 239,
+      "N": 3339771623,
+      "factors": [
+        57413,
+        58171
+      ],
+      "qs_factor": null,
+      "qs_time": 5.824025630950928,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 2,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.002429485321044922,
+      "lll_adelic_s": 0.003671407699584961,
+      "sample_z_bits": {
+        "plain": [
+          27
+        ],
+        "adelic": [
+          34,
+          34
+        ]
+      }
+    },
+    {
+      "bits": 32,
+      "d": 48,
+      "B": 239,
+      "N": 2531059879,
+      "factors": [
+        48383,
+        52313
+      ],
+      "qs_factor": 48383,
+      "qs_time": 0.7477681636810303,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 1,
+      "adelic_smooth": 1,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.005615711212158203,
+      "lll_adelic_s": 0.007097005844116211,
+      "sample_z_bits": {
+        "plain": [
+          26
+        ],
+        "adelic": [
+          27
+        ]
+      }
+    },
+    {
+      "bits": 32,
+      "d": 48,
+      "B": 239,
+      "N": 3968298053,
+      "factors": [
+        65053,
+        61001
+      ],
+      "qs_factor": 61001,
+      "qs_time": 6.279887914657593,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 1,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0025587081909179688,
+      "lll_adelic_s": 0.0033719539642333984,
+      "sample_z_bits": {
+        "plain": [
+          27
+        ],
+        "adelic": [
+          27
+        ]
+      }
+    },
+    {
+      "bits": 32,
+      "d": 48,
+      "B": 239,
+      "N": 2379034367,
+      "factors": [
+        57773,
+        41179
+      ],
+      "qs_factor": null,
+      "qs_time": 4.343628883361816,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 4,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0024759769439697266,
+      "lll_adelic_s": 0.004096269607543945,
+      "sample_z_bits": {
+        "plain": [
+          26
+        ],
+        "adelic": [
+          27,
+          27,
+          31,
+          29
+        ]
+      }
+    },
+    {
+      "bits": 32,
+      "d": 48,
+      "B": 239,
+      "N": 3596129657,
+      "factors": [
+        57493,
+        62549
+      ],
+      "qs_factor": 62549,
+      "qs_time": 6.98032021522522,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 3,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.002689361572265625,
+      "lll_adelic_s": 0.003939151763916016,
+      "sample_z_bits": {
+        "plain": [
+          26
+        ],
+        "adelic": [
+          35,
+          35,
+          33
+        ]
+      }
+    },
+    {
+      "bits": 32,
+      "d": 48,
+      "B": 239,
+      "N": 1733299273,
+      "factors": [
+        51551,
+        33623
+      ],
+      "qs_factor": 33623,
+      "qs_time": 5.148262023925781,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 5,
+      "adelic_smooth": 1,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.006165742874145508,
+      "lll_adelic_s": 0.005915164947509766,
+      "sample_z_bits": {
+        "plain": [
+          20
+        ],
+        "adelic": [
+          29,
+          32,
+          27,
+          34,
+          33
+        ]
+      }
+    },
+    {
+      "bits": 32,
+      "d": 48,
+      "B": 239,
+      "N": 3260870629,
+      "factors": [
+        50593,
+        64453
+      ],
+      "qs_factor": 50593,
+      "qs_time": 0.03473091125488281,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 2,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.005987882614135742,
+      "lll_adelic_s": 0.009874820709228516,
+      "sample_z_bits": {
+        "plain": [
+          28
+        ],
+        "adelic": [
+          34,
+          40
+        ]
+      }
+    },
+    {
+      "bits": 32,
+      "d": 48,
+      "B": 239,
+      "N": 1780322611,
+      "factors": [
+        42089,
+        42299
+      ],
+      "qs_factor": 42089,
+      "qs_time": 0.07246875762939453,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 1,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0029790401458740234,
+      "lll_adelic_s": 0.004279613494873047,
+      "sample_z_bits": {
+        "plain": [
+          26
+        ],
+        "adelic": [
+          39
+        ]
+      }
+    },
+    {
+      "bits": 40,
+      "d": 64,
+      "B": 337,
+      "N": 459980573401,
+      "factors": [
+        560783,
+        820247
+      ],
+      "qs_factor": 820247,
+      "qs_time": 0.7401463985443115,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 1,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.00697016716003418,
+      "lll_adelic_s": 0.008548974990844727,
+      "sample_z_bits": {
+        "plain": [
+          34
+        ],
+        "adelic": [
+          39
+        ]
+      }
+    },
+    {
+      "bits": 40,
+      "d": 64,
+      "B": 337,
+      "N": 634778199463,
+      "factors": [
+        788561,
+        804983
+      ],
+      "qs_factor": 788561,
+      "qs_time": 0.16230273246765137,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 1,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.013041257858276367,
+      "lll_adelic_s": 0.011973381042480469,
+      "sample_z_bits": {
+        "plain": [
+          32
+        ],
+        "adelic": [
+          35
+        ]
+      }
+    },
+    {
+      "bits": 40,
+      "d": 64,
+      "B": 337,
+      "N": 667974093119,
+      "factors": [
+        648041,
+        1030759
+      ],
+      "qs_factor": 1030759,
+      "qs_time": 7.735869884490967,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 1,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.006010293960571289,
+      "lll_adelic_s": 0.008139371871948242,
+      "sample_z_bits": {
+        "plain": [
+          34
+        ],
+        "adelic": [
+          48
+        ]
+      }
+    },
+    {
+      "bits": 40,
+      "d": 64,
+      "B": 337,
+      "N": 645749669377,
+      "factors": [
+        919409,
+        702353
+      ],
+      "qs_factor": 702353,
+      "qs_time": 0.03790640830993652,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 1,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.005110263824462891,
+      "lll_adelic_s": 0.00763249397277832,
+      "sample_z_bits": {
+        "plain": [
+          38
+        ],
+        "adelic": [
+          30
+        ]
+      }
+    },
+    {
+      "bits": 40,
+      "d": 64,
+      "B": 337,
+      "N": 472745694433,
+      "factors": [
+        561997,
+        841189
+      ],
+      "qs_factor": 561997,
+      "qs_time": 0.0357820987701416,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 1,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.00409388542175293,
+      "lll_adelic_s": 0.005738496780395508,
+      "sample_z_bits": {
+        "plain": [
+          31
+        ],
+        "adelic": [
+          31
+        ]
+      }
+    },
+    {
+      "bits": 40,
+      "d": 64,
+      "B": 337,
+      "N": 514546315249,
+      "factors": [
+        826603,
+        622483
+      ],
+      "qs_factor": 622483,
+      "qs_time": 0.11832594871520996,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 1,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.003551959991455078,
+      "lll_adelic_s": 0.005690813064575195,
+      "sample_z_bits": {
+        "plain": [
+          29
+        ],
+        "adelic": [
+          37
+        ]
+      }
+    },
+    {
+      "bits": 40,
+      "d": 64,
+      "B": 337,
+      "N": 462931439731,
+      "factors": [
+        536423,
+        862997
+      ],
+      "qs_factor": 536423,
+      "qs_time": 7.790300607681274,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 1,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.005249738693237305,
+      "lll_adelic_s": 0.007493495941162109,
+      "sample_z_bits": {
+        "plain": [
+          34
+        ],
+        "adelic": [
+          34
+        ]
+      }
+    },
+    {
+      "bits": 40,
+      "d": 64,
+      "B": 337,
+      "N": 441862223533,
+      "factors": [
+        644867,
+        685199
+      ],
+      "qs_factor": 685199,
+      "qs_time": 0.13952279090881348,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 1,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0051953792572021484,
+      "lll_adelic_s": 0.007491588592529297,
+      "sample_z_bits": {
+        "plain": [
+          33
+        ],
+        "adelic": [
+          34
+        ]
+      }
+    },
+    {
+      "bits": 40,
+      "d": 64,
+      "B": 337,
+      "N": 991003534519,
+      "factors": [
+        980909,
+        1010291
+      ],
+      "qs_factor": 980909,
+      "qs_time": 0.6814980506896973,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 1,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.005452871322631836,
+      "lll_adelic_s": 0.007802009582519531,
+      "sample_z_bits": {
+        "plain": [
+          35
+        ],
+        "adelic": [
+          47
+        ]
+      }
+    },
+    {
+      "bits": 40,
+      "d": 64,
+      "B": 337,
+      "N": 508927216507,
+      "factors": [
+        613441,
+        829627
+      ],
+      "qs_factor": 613441,
+      "qs_time": 5.322049140930176,
+      "plain_n": 1,
+      "plain_smooth": 0,
+      "plain_filter_smooth": 0,
+      "adelic_n": 1,
+      "adelic_smooth": 0,
+      "adelic_cov": 1.0,
+      "plain_cov": 0.0,
+      "lll_plain_s": 0.0058023929595947266,
+      "lll_adelic_s": 0.008230209350585938,
+      "sample_z_bits": {
+        "plain": [
+          30
+        ],
+        "adelic": [
+          34
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "plain_smooth": 25,
+    "plain_n": 80,
+    "plain_filter_smooth": 0,
+    "adelic_smooth": 47,
+    "adelic_n": 141
+  },
+  "ratio": 1.88,
+  "filter_ratio": 47.0,
+  "checks": [
+    {
+      "name": "the QS baseline returns a true factor when it succeeds",
+      "pass": true
+    },
+    {
+      "name": "the plain candidates are computed",
+      "pass": true
+    },
+    {
+      "name": "the adelic candidates are computed",
+      "pass": true
+    },
+    {
+      "name": "the adelic congruence is enforced",
+      "pass": false
+    },
+    {
+      "name": "the adelic yield per candidate beats plain",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; a small-N yield only",
+      "pass": true
+    }
+  ],
+  "pass": false
+}

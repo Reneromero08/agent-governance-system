@@ -1,0 +1,24 @@
+====================================================================================================
+E189  PUBLIC ALGEBRAIC-PREPARATION INFORMATION-ABSENCE TEST
+====================================================================================================
+prereg PREREG_E189_QEMU_PHASE_PREP.md; qemu=/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64
+N= 15 a=2 r= 4 M= 32 j=  8 r_hat= 4 W=+0 digest=True
+N= 21 a=2 r= 6 M= 48 j=  8 r_hat= 6 W=+0 digest=True
+N= 35 a=2 r=12 M= 96 j= 40 r_hat=12 W=+0 digest=True
+N= 77 a=2 r=30 M=240 j=104 r_hat=30 W=+0 digest=True
+N=  64 scan=13 same_table=True same_public=True faithful=True oracle_acc=1.00
+      winds alg_map=-4 alg_ramp=+3 order_ramp=+4 scan_ramp=+13 even=+0 sign=-14 random=+2 oracle_d=+13 oracle_nd=-13
+      accs  alg_map=0.50 alg_ramp=0.50 order_ramp=0.50 scan_ramp=0.50 even=0.50 sign=0.50 random=0.50 oracle=1.00
+N= 128 scan=29 same_table=True same_public=True faithful=True oracle_acc=1.00
+      winds alg_map=-4 alg_ramp=+3 order_ramp=+4 scan_ramp=+29 even=+0 sign=-38 random=-2 oracle_d=+29 oracle_nd=-29
+      accs  alg_map=0.50 alg_ramp=0.50 order_ramp=0.50 scan_ramp=0.50 even=0.50 sign=0.50 random=0.50 oracle=1.00
+N= 256 scan=57 same_table=True same_public=True faithful=True oracle_acc=1.00
+      winds alg_map=-4 alg_ramp=+3 order_ramp=+4 scan_ramp=+57 even=+0 sign=-67 random=-3 oracle_d=+57 oracle_nd=-57
+      accs  alg_map=0.50 alg_ramp=0.50 order_ramp=0.50 scan_ramp=0.50 even=0.50 sign=0.50 random=0.50 oracle=1.00
+N= 512 scan=113 same_table=True same_public=True faithful=True oracle_acc=1.00
+      winds alg_map=-4 alg_ramp=+3 order_ramp=+4 scan_ramp=+113 even=+0 sign=-133 random=+2 oracle_d=+113 oracle_nd=-113
+      accs  alg_map=0.50 alg_ramp=0.50 order_ramp=0.50 scan_ramp=0.50 even=0.50 sign=0.50 random=0.50 oracle=1.00
+
+====================================================================================================
+  PASS  76/76
+wrote E189_qemu_phase_prep.json

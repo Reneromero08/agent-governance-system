@@ -1,0 +1,564 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E157_PHASE_SOURCE_NULL.md",
+  "seed": 15600,
+  "N_bits": 2048,
+  "lambda_bits": 2038,
+  "rows": [
+    {
+      "r": 64,
+      "control_size": [
+        {
+          "T": 4,
+          "M": 16,
+          "frac": "1/8",
+          "rhat": null,
+          "ok": false,
+          "p": 0.06250000000000001
+        },
+        {
+          "T": 5,
+          "M": 32,
+          "frac": "1/32",
+          "rhat": null,
+          "ok": false,
+          "p": 0.03124999999999999
+        },
+        {
+          "T": 6,
+          "M": 64,
+          "frac": "1/64",
+          "rhat": 64,
+          "ok": true,
+          "p": 0.015625
+        },
+        {
+          "T": 7,
+          "M": 128,
+          "frac": "1/8",
+          "rhat": 64,
+          "ok": true,
+          "p": 0.015624999999999998
+        },
+        {
+          "T": 8,
+          "M": 256,
+          "frac": "1/64",
+          "rhat": 64,
+          "ok": true,
+          "p": 0.015625
+        }
+      ],
+      "control_sample": [
+        {
+          "K": 4,
+          "K_over_r": 0.0625,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 3,
+            "frac": "0",
+            "rhat": null,
+            "p": 0.007812500000000002
+          }
+        },
+        {
+          "K": 8,
+          "K_over_r": 0.125,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 22,
+            "frac": "1/6",
+            "rhat": null,
+            "p": 0.0078125
+          }
+        },
+        {
+          "K": 16,
+          "K_over_r": 0.25,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 16,
+            "frac": "1/8",
+            "rhat": null,
+            "p": 0.0078125
+          }
+        },
+        {
+          "K": 32,
+          "K_over_r": 0.5,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 26,
+            "frac": "1/5",
+            "rhat": null,
+            "p": 0.009277343749999998
+          }
+        },
+        {
+          "K": 64,
+          "K_over_r": 1.0,
+          "ok": 20,
+          "trials": 20,
+          "first": {
+            "top": 16,
+            "frac": "1/8",
+            "rhat": 64,
+            "p": 0.01123046875
+          }
+        },
+        {
+          "K": 128,
+          "K_over_r": 2.0,
+          "ok": 20,
+          "trials": 20,
+          "first": {
+            "top": 16,
+            "frac": "1/8",
+            "rhat": 64,
+            "p": 0.015624999999999998
+          }
+        }
+      ]
+    },
+    {
+      "r": 256,
+      "control_size": [
+        {
+          "T": 4,
+          "M": 16,
+          "frac": "1/8",
+          "rhat": null,
+          "ok": false,
+          "p": 0.06250000000000001
+        },
+        {
+          "T": 5,
+          "M": 32,
+          "frac": "1/32",
+          "rhat": null,
+          "ok": false,
+          "p": 0.03124999999999999
+        },
+        {
+          "T": 6,
+          "M": 64,
+          "frac": "1/64",
+          "rhat": null,
+          "ok": false,
+          "p": 0.015625
+        },
+        {
+          "T": 7,
+          "M": 128,
+          "frac": "1/8",
+          "rhat": null,
+          "ok": false,
+          "p": 0.0078125
+        },
+        {
+          "T": 8,
+          "M": 256,
+          "frac": "1/256",
+          "rhat": 256,
+          "ok": true,
+          "p": 0.00390625
+        },
+        {
+          "T": 9,
+          "M": 512,
+          "frac": "1/8",
+          "rhat": 256,
+          "ok": true,
+          "p": 0.00390625
+        },
+        {
+          "T": 10,
+          "M": 1024,
+          "frac": "1/256",
+          "rhat": 256,
+          "ok": true,
+          "p": 0.00390625
+        }
+      ],
+      "control_sample": [
+        {
+          "K": 4,
+          "K_over_r": 0.015625,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 111,
+            "frac": "1/4",
+            "rhat": null,
+            "p": 0.001953125000000001
+          }
+        },
+        {
+          "K": 8,
+          "K_over_r": 0.03125,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 63,
+            "frac": "1/8",
+            "rhat": null,
+            "p": 0.001953125
+          }
+        },
+        {
+          "K": 16,
+          "K_over_r": 0.0625,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 1,
+            "frac": "0",
+            "rhat": null,
+            "p": 0.001953125
+          }
+        },
+        {
+          "K": 32,
+          "K_over_r": 0.125,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 110,
+            "frac": "3/14",
+            "rhat": null,
+            "p": 0.0020751953125
+          }
+        },
+        {
+          "K": 64,
+          "K_over_r": 0.25,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 2,
+            "frac": "0",
+            "rhat": null,
+            "p": 0.0023193359375
+          }
+        },
+        {
+          "K": 128,
+          "K_over_r": 0.5,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 40,
+            "frac": "5/64",
+            "rhat": null,
+            "p": 0.00244140625
+          }
+        },
+        {
+          "K": 256,
+          "K_over_r": 1.0,
+          "ok": 20,
+          "trials": 20,
+          "first": {
+            "top": 4,
+            "frac": "1/128",
+            "rhat": 256,
+            "p": 0.00286865234375
+          }
+        },
+        {
+          "K": 512,
+          "K_over_r": 2.0,
+          "ok": 20,
+          "trials": 20,
+          "first": {
+            "top": 64,
+            "frac": "1/8",
+            "rhat": 256,
+            "p": 0.00390625
+          }
+        }
+      ]
+    },
+    {
+      "r": 1024,
+      "control_size": [
+        {
+          "T": 4,
+          "M": 16,
+          "frac": "1/8",
+          "rhat": null,
+          "ok": false,
+          "p": 0.06250000000000001
+        },
+        {
+          "T": 5,
+          "M": 32,
+          "frac": "1/32",
+          "rhat": null,
+          "ok": false,
+          "p": 0.03124999999999999
+        },
+        {
+          "T": 6,
+          "M": 64,
+          "frac": "1/64",
+          "rhat": null,
+          "ok": false,
+          "p": 0.015625
+        },
+        {
+          "T": 7,
+          "M": 128,
+          "frac": "1/8",
+          "rhat": null,
+          "ok": false,
+          "p": 0.0078125
+        },
+        {
+          "T": 8,
+          "M": 256,
+          "frac": "1/256",
+          "rhat": null,
+          "ok": false,
+          "p": 0.00390625
+        },
+        {
+          "T": 9,
+          "M": 512,
+          "frac": "1/8",
+          "rhat": null,
+          "ok": false,
+          "p": 0.001953125
+        },
+        {
+          "T": 10,
+          "M": 1024,
+          "frac": "1/1024",
+          "rhat": 1024,
+          "ok": true,
+          "p": 0.0009765625
+        },
+        {
+          "T": 11,
+          "M": 2048,
+          "frac": "1/32",
+          "rhat": 1024,
+          "ok": true,
+          "p": 0.0009765625
+        },
+        {
+          "T": 12,
+          "M": 4096,
+          "frac": "1/1024",
+          "rhat": 1024,
+          "ok": true,
+          "p": 0.0009765625
+        }
+      ],
+      "control_sample": [
+        {
+          "K": 4,
+          "K_over_r": 0.00390625,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 181,
+            "frac": "0",
+            "rhat": null,
+            "p": 0.0004882812500000002
+          }
+        },
+        {
+          "K": 8,
+          "K_over_r": 0.0078125,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 21,
+            "frac": "0",
+            "rhat": null,
+            "p": 0.00048828125
+          }
+        },
+        {
+          "K": 16,
+          "K_over_r": 0.015625,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 9,
+            "frac": "0",
+            "rhat": null,
+            "p": 0.00048828125
+          }
+        },
+        {
+          "K": 32,
+          "K_over_r": 0.03125,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 467,
+            "frac": "5/22",
+            "rhat": null,
+            "p": 0.00048828125
+          }
+        },
+        {
+          "K": 64,
+          "K_over_r": 0.0625,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 8,
+            "frac": "0",
+            "rhat": null,
+            "p": 0.0005035400390625
+          }
+        },
+        {
+          "K": 128,
+          "K_over_r": 0.125,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 64,
+            "frac": "1/32",
+            "rhat": null,
+            "p": 0.0005264282226562499
+          }
+        },
+        {
+          "K": 256,
+          "K_over_r": 0.25,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 8,
+            "frac": "1/256",
+            "rhat": null,
+            "p": 0.0005340576171875
+          }
+        },
+        {
+          "K": 512,
+          "K_over_r": 0.5,
+          "ok": 0,
+          "trials": 20,
+          "first": {
+            "top": 64,
+            "frac": "1/32",
+            "rhat": null,
+            "p": 0.0006198883056640624
+          }
+        },
+        {
+          "K": 1024,
+          "K_over_r": 1.0,
+          "ok": 20,
+          "trials": 20,
+          "first": {
+            "top": 8,
+            "frac": "1/256",
+            "rhat": 1024,
+            "p": 0.0007219314575195312
+          }
+        },
+        {
+          "K": 2048,
+          "K_over_r": 2.0,
+          "ok": 20,
+          "trials": 20,
+          "first": {
+            "top": 64,
+            "frac": "1/32",
+            "rhat": 1024,
+            "p": 0.0009765625
+          }
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "N is 2048 bits and p, q are prime",
+      "pass": true
+    },
+    {
+      "name": "r=64: control-size prefix fails for M < r",
+      "pass": true
+    },
+    {
+      "name": "r=64: control-size prefix passes for M >= r",
+      "pass": true
+    },
+    {
+      "name": "r=64: the E156 full-orbit M=2r passes",
+      "pass": true
+    },
+    {
+      "name": "r=64: control-sample fails for K < r",
+      "pass": true
+    },
+    {
+      "name": "r=64: control-sample passes for K >= r",
+      "pass": true
+    },
+    {
+      "name": "r=256: control-size prefix fails for M < r",
+      "pass": true
+    },
+    {
+      "name": "r=256: control-size prefix passes for M >= r",
+      "pass": true
+    },
+    {
+      "name": "r=256: the E156 full-orbit M=2r passes",
+      "pass": true
+    },
+    {
+      "name": "r=256: control-sample fails for K < r",
+      "pass": true
+    },
+    {
+      "name": "r=256: control-sample passes for K >= r",
+      "pass": true
+    },
+    {
+      "name": "r=1024: control-size prefix fails for M < r",
+      "pass": true
+    },
+    {
+      "name": "r=1024: control-size prefix passes for M >= r",
+      "pass": true
+    },
+    {
+      "name": "r=1024: the E156 full-orbit M=2r passes",
+      "pass": true
+    },
+    {
+      "name": "r=1024: control-sample fails for K < r",
+      "pass": true
+    },
+    {
+      "name": "r=1024: control-sample passes for K >= r",
+      "pass": true
+    },
+    {
+      "name": "the blind recovery uses limit_denominator(M) or (K), not r",
+      "pass": true
+    },
+    {
+      "name": "the random-base null is 2038 bits and needs ~2^2038 control/sample",
+      "pass": true
+    },
+    {
+      "name": "the small-order state cap is <= 2^22 amplitudes",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

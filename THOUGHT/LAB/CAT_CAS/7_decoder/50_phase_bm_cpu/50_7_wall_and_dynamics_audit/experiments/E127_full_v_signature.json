@@ -1,0 +1,98 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E127_FULL_V_SIGNATURE.md",
+  "seed": 12700,
+  "rows": [
+    {
+      "N": 47053,
+      "a": 2,
+      "r": 7770,
+      "w": 16,
+      "L": 353,
+      "recovery": 1.0,
+      "null": 0.0,
+      "unique": 7770,
+      "signature_bits": 16
+    },
+    {
+      "N": 67591,
+      "a": 2,
+      "r": 2096,
+      "w": 17,
+      "L": 183,
+      "recovery": 1.0,
+      "null": 0.0,
+      "unique": 2096,
+      "signature_bits": 17
+    },
+    {
+      "N": 136891,
+      "a": 2,
+      "r": 22692,
+      "w": 18,
+      "L": 603,
+      "recovery": 1.0,
+      "null": 0.0,
+      "unique": 22692,
+      "signature_bits": 18
+    },
+    {
+      "N": 272483,
+      "a": 2,
+      "r": 67860,
+      "w": 19,
+      "L": 1042,
+      "recovery": 1.0,
+      "null": 0.0,
+      "unique": 67860,
+      "signature_bits": 19
+    }
+  ],
+  "timing": {
+    "N": 10007,
+    "a": 2,
+    "r": 5003,
+    "k": 128,
+    "n": 8,
+    "mean_cycles": 2910592.787109375,
+    "between_var": 18183926012.65622,
+    "within_var": 8995432622.92885,
+    "F": 2.021462088027475,
+    "spread_cycles": 249134.875,
+    "se": 33532.50777776852,
+    "clusters_3se": 1,
+    "pair_fraction_3se": 0.844119094488189
+  },
+  "checks": [
+    {
+      "name": "C1 the full-v signature is injective on the orbit (unique=r)",
+      "pass": true
+    },
+    {
+      "name": "C2 the full-v collision recovers r at L=4 sqrt(r) (>=0.80)",
+      "pass": true
+    },
+    {
+      "name": "C3 the shuffled null is at chance (<=0.10)",
+      "pass": true
+    },
+    {
+      "name": "C4 the exact pow verification holds for the recovered r",
+      "pass": true
+    },
+    {
+      "name": "C5 the full-v signature is w bits (poly(log N)), not Omega(r) values",
+      "pass": true
+    },
+    {
+      "name": "C6 the timing means overlap heavily (pair fraction > 0.5)",
+      "pass": true
+    },
+    {
+      "name": "C7 instruction timing is not injective at the orbit scale (<=25% clusters)",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "correction": "E126's 'injective signature needs Omega(r) values' is the image size, not the description. The full value v=a^x mod N is injective and only w bits, which is poly(log N). The wall is the O(sqrt r) birthday sample count, not the signature size.",
+  "physical": "instruction timing is flat across v (F~1); the power/rail channel (E124 harness) is the only physical proxy, and it is a compressed hash subject to the collision wall."
+}

@@ -1,0 +1,156 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E71_EXACT_INVERSE.md",
+  "rows": [
+    {
+      "N": 15,
+      "a": 2,
+      "w": 4,
+      "dim": 1024,
+      "inv_err": 8.767899682940723e-15,
+      "norm": 0.9999999999999999,
+      "p_branch": 0.24999999999999994,
+      "p_x": 0.25,
+      "order": 4
+    },
+    {
+      "N": 15,
+      "a": 4,
+      "w": 4,
+      "dim": 1024,
+      "inv_err": 7.628566010560797e-15,
+      "norm": 0.9999999999999999,
+      "p_branch": 0.49999999999999883,
+      "p_x": 0.5,
+      "order": 2
+    },
+    {
+      "N": 21,
+      "a": 2,
+      "w": 5,
+      "dim": 2048,
+      "inv_err": 8.221641139561687e-15,
+      "norm": 0.9999999999999997,
+      "p_branch": 0.16699218749999964,
+      "p_x": 0.16699218750000003,
+      "order": 6
+    },
+    {
+      "N": 21,
+      "a": 4,
+      "w": 5,
+      "dim": 2048,
+      "inv_err": 7.424465089032068e-15,
+      "norm": 0.9999999999999996,
+      "p_branch": 0.33349609374999917,
+      "p_x": 0.3334960937500001,
+      "order": 3
+    }
+  ],
+  "routes": {
+    "exact-inverse classical": {
+      "poly_logical": true,
+      "poly_physical": false,
+      "exact_restore": true,
+      "no_momentum": true
+    },
+    "QPE hardware": {
+      "poly_logical": true,
+      "poly_physical": true,
+      "exact_restore": false,
+      "no_momentum": true
+    },
+    "catalytic V17": {
+      "poly_logical": false,
+      "poly_physical": false,
+      "exact_restore": true,
+      "no_momentum": false
+    }
+  },
+  "checks": [
+    {
+      "name": "(15,2): the norm is 1",
+      "pass": true
+    },
+    {
+      "name": "(15,2): the exact inverse restores to < 1e-12",
+      "pass": true
+    },
+    {
+      "name": "(15,2): the branch fidelity is p_x",
+      "pass": true
+    },
+    {
+      "name": "(15,2): the branch fidelity is <= 1/order",
+      "pass": true
+    },
+    {
+      "name": "(15,2): the state is 2^(t+w), > 1e3",
+      "pass": true
+    },
+    {
+      "name": "(15,4): the norm is 1",
+      "pass": true
+    },
+    {
+      "name": "(15,4): the exact inverse restores to < 1e-12",
+      "pass": true
+    },
+    {
+      "name": "(15,4): the branch fidelity is p_x",
+      "pass": true
+    },
+    {
+      "name": "(15,4): the branch fidelity is <= 1/order",
+      "pass": true
+    },
+    {
+      "name": "(15,4): the state is 2^(t+w), > 1e3",
+      "pass": true
+    },
+    {
+      "name": "(21,2): the norm is 1",
+      "pass": true
+    },
+    {
+      "name": "(21,2): the exact inverse restores to < 1e-12",
+      "pass": true
+    },
+    {
+      "name": "(21,2): the branch fidelity is p_x",
+      "pass": true
+    },
+    {
+      "name": "(21,2): the branch fidelity is <= 1/order",
+      "pass": true
+    },
+    {
+      "name": "(21,2): the state is 2^(t+w), > 1e3",
+      "pass": true
+    },
+    {
+      "name": "(21,4): the norm is 1",
+      "pass": true
+    },
+    {
+      "name": "(21,4): the exact inverse restores to < 1e-12",
+      "pass": true
+    },
+    {
+      "name": "(21,4): the branch fidelity is p_x",
+      "pass": true
+    },
+    {
+      "name": "(21,4): the branch fidelity is <= 1/order",
+      "pass": true
+    },
+    {
+      "name": "(21,4): the state is 2^(t+w), > 1e3",
+      "pass": true
+    },
+    {
+      "name": "no variant has all four properties",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

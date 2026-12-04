@@ -1,0 +1,10 @@
+====================================================================================================
+E213  EXACT SPARSE QPE BEYOND THE DENSE STATEVECTOR WALL
+====================================================================================================
+prereg PREREG_E213_QPE_LARGE.md; cap 8 GiB
+N=1023 n=10 t=20 qubits=30 r= 10 sumP=1.000000 success=1.000000 gates= 2210 dense= 16.00GiB sparse_rss=0.15GiB build=0.08s fft=0.47s suc=0.87s
+N=2047 n=11 t=22 qubits=33 r= 11 sumP=1.000000 success=0.999999 gates= 2915 dense=128.00GiB sparse_rss=0.56GiB build=0.35s fft=2.38s suc=1.40s
+
+====================================================================================================
+  PASS  10/10
+wrote E213_qpe_large.json

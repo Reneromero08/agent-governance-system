@@ -77,3 +77,41 @@ The Gabor Limit is real for linear wave measurement (`M >= N^2` for FFT). But it
 - The true classical memory requirement is `M >= r_max` where `r_max ~ N`, which is `O(N)` rather than Shor's `O(N^2)`.
 
 For a 2048-bit RSA modulus, this would still require `M ~ 2^2048` elements classically (still physically impossible), but the constant factor improvement from `O(N^2)` to `O(N)` is a fundamental advance in understanding the classical-quantum cryptographic boundary.
+
+
+---
+
+## E44 addendum (2026-12-01): the scanner, measured at 56 bits
+
+The scanner in section 15 was run at 40-56 bits. The time tracks the order `r_p`, not
+`N`:
+
+```text
+bits  order r_p     time s
+  40     276131      0.044
+  44     182167      0.031
+  48    4830164      0.830
+  52   21845526      3.886
+  56   26143792      4.789
+
+log2(time) vs bits   slope 0.329 +- 0.090
+2048-bit at 56-bit rate   ~1e302 s
+```
+
+This confirms the section 15 boundary: the scanner is `O(sqrt N)`, not `poly(log N)`.
+The "shattered" language in section 15 refers to the `O(N)` wall, not to RSA. The
+`poly(log N)` route is the quantum phase estimation of the 50.14 report, and it is
+consumptive (E39, E43). Evidence: `E44_moire_scanner.py`, `E44_moire_scanner.json`.
+
+
+## E49/E50 addendum (2026-12-01): the last two corpus constructions
+
+E49, the 20.9 phase oracle: the autocorrelation needs `M > r_N`. At 24 bits,
+`M = 16,384` against `sqrt N = 4,096`; at 28+ bits, `M > 2^20` while `sqrt N` is
+`2^14-2^18`. The attention does not replace the window. The cost is the period.
+
+E50, the 20.12 resonant shatter: Level 2 runs on the `p` the scanner found. It is an
+FFT of length `r_p` on top of the scan (`3.19x` the scan time) and recovered a true
+gear in `6/8` trials, failing at 40 and 48 bits. It does not find `p`.
+
+Both are negatives for `poly(log N)`.

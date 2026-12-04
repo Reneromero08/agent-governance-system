@@ -1,0 +1,263 @@
+{
+ "a1": [
+  {
+   "n": 8,
+   "N": 256,
+   "M": 384,
+   "clock_steps": 93.5,
+   "clock_frac": 0.365234375,
+   "local_max": 87.0,
+   "ascent_ok": 1,
+   "trials": 12
+  },
+  {
+   "n": 10,
+   "N": 1024,
+   "M": 480,
+   "clock_steps": 269.0,
+   "clock_frac": 0.2626953125,
+   "local_max": 345.0,
+   "ascent_ok": 1,
+   "trials": 12
+  },
+  {
+   "n": 12,
+   "N": 4096,
+   "M": 576,
+   "clock_steps": 1330.0,
+   "clock_frac": 0.32470703125,
+   "local_max": 1367.5,
+   "ascent_ok": 0,
+   "trials": 12
+  },
+  {
+   "n": 14,
+   "N": 16384,
+   "M": 672,
+   "clock_steps": 4153.0,
+   "clock_frac": 0.25347900390625,
+   "local_max": 5451.0,
+   "ascent_ok": 0,
+   "trials": 12
+  },
+  {
+   "n": 16,
+   "N": 65536,
+   "M": 1024,
+   "clock_steps": 16683.5,
+   "clock_frac": 0.25457000732421875,
+   "local_max": 21931.0,
+   "ascent_ok": 0,
+   "trials": 12
+  }
+ ],
+ "a2": [
+  {
+   "bits": 20,
+   "median_min_r": 222.0,
+   "max_min_r": 826.0,
+   "median_over_sqrtN": 0.216796875,
+   "max_over_sqrtN": 0.806640625,
+   "median_steps": 222.0
+  },
+  {
+   "bits": 24,
+   "median_min_r": 624.5,
+   "max_min_r": 3202.0,
+   "median_over_sqrtN": 0.1524658203125,
+   "max_over_sqrtN": 0.78173828125,
+   "median_steps": 624.5
+  },
+  {
+   "bits": 28,
+   "median_min_r": 4144.0,
+   "max_min_r": 15090.0,
+   "median_over_sqrtN": 0.2529296875,
+   "max_over_sqrtN": 0.9210205078125,
+   "median_steps": 4144.0
+  },
+  {
+   "bits": 32,
+   "median_min_r": 19117.0,
+   "max_min_r": 43972.0,
+   "median_over_sqrtN": 0.2917022705078125,
+   "max_over_sqrtN": 0.67095947265625,
+   "median_steps": 19117.0
+  },
+  {
+   "bits": 36,
+   "median_min_r": 34628.0,
+   "max_min_r": 143092.0,
+   "median_over_sqrtN": 0.1320953369140625,
+   "max_over_sqrtN": 0.5458526611328125,
+   "median_steps": 34628.0
+  },
+  {
+   "bits": 40,
+   "median_min_r": 406061.0,
+   "max_min_r": 822610.0,
+   "median_over_sqrtN": 0.3872499465942383,
+   "max_over_sqrtN": 0.7845020294189453,
+   "median_steps": 406061.0
+  }
+ ],
+ "a3": {
+  "random": [
+   {
+    "bits": 20,
+    "N": 801953,
+    "newton_iters": 15,
+    "newton_limit": 895.518285687121,
+    "fermat_iters": 8,
+    "fermat_factor": true
+   },
+   {
+    "bits": 24,
+    "N": 10965863,
+    "newton_iters": 17,
+    "newton_limit": 3311.474445016902,
+    "fermat_iters": 1,
+    "fermat_factor": true
+   },
+   {
+    "bits": 28,
+    "N": 115949059,
+    "newton_iters": 19,
+    "newton_limit": 10767.96447802462,
+    "fermat_iters": 11,
+    "fermat_factor": true
+   },
+   {
+    "bits": 32,
+    "N": 2954657513,
+    "newton_iters": 22,
+    "newton_limit": 54356.76142854723,
+    "fermat_iters": 97,
+    "fermat_factor": true
+   },
+   {
+    "bits": 36,
+    "N": 38084100317,
+    "newton_iters": 23,
+    "newton_limit": 195151.48043763335,
+    "fermat_iters": 4208,
+    "fermat_factor": true
+   },
+   {
+    "bits": 40,
+    "N": 658206583369,
+    "newton_iters": 25,
+    "newton_limit": 811299.3179887433,
+    "fermat_iters": 8066,
+    "fermat_factor": true
+   },
+   {
+    "bits": 44,
+    "N": 6543242062813,
+    "newton_iters": 27,
+    "newton_limit": 2557976.165411437,
+    "fermat_iters": 37481,
+    "fermat_factor": true
+   },
+   {
+    "bits": 48,
+    "N": 175940166419327,
+    "newton_iters": 29,
+    "newton_limit": 13264243.906809276,
+    "fermat_iters": 521,
+    "fermat_factor": true
+   }
+  ],
+  "worst": [
+   {
+    "bits": 20,
+    "fermat_iters": 42,
+    "iters_over_sqrtN": 0.05758608549816972,
+    "fermat_factor": true
+   },
+   {
+    "bits": 24,
+    "fermat_iters": 175,
+    "iters_over_sqrtN": 0.06037021210080788,
+    "fermat_factor": true
+   },
+   {
+    "bits": 28,
+    "fermat_iters": 699,
+    "iters_over_sqrtN": 0.06027841757921753,
+    "fermat_factor": true
+   },
+   {
+    "bits": 32,
+    "fermat_iters": 2809,
+    "iters_over_sqrtN": 0.060620097933048386,
+    "fermat_factor": true
+   },
+   {
+    "bits": 36,
+    "fermat_iters": 11238,
+    "iters_over_sqrtN": 0.06062059662954363,
+    "fermat_factor": true
+   },
+   {
+    "bits": 40,
+    "fermat_iters": 44973,
+    "iters_over_sqrtN": 0.060653919032884196,
+    "fermat_factor": true
+   }
+  ]
+ },
+ "a4": [
+  {
+   "n": 8,
+   "N": 256,
+   "M": 384,
+   "scan_median": 72.0,
+   "scan_frac": 0.28125,
+   "S_d": 0.49315184352737795,
+   "S_Nd": 0.4931518435273785,
+   "S_rand": 0.007390964033127002
+  },
+  {
+   "n": 10,
+   "N": 1024,
+   "M": 480,
+   "scan_median": 264.0,
+   "scan_frac": 0.2578125,
+   "S_d": 0.5084463712572678,
+   "S_Nd": 0.5084463712572727,
+   "S_rand": 0.0008338937387852598
+  },
+  {
+   "n": 12,
+   "N": 4096,
+   "M": 576,
+   "scan_median": 1020.5,
+   "scan_frac": 0.2491455078125,
+   "S_d": 0.49752580162201665,
+   "S_Nd": 0.4975258016220169,
+   "S_rand": 0.005306266783723117
+  },
+  {
+   "n": 14,
+   "N": 16384,
+   "M": 672,
+   "scan_median": 5381.0,
+   "scan_frac": 0.32843017578125,
+   "S_d": 0.5074726002024101,
+   "S_Nd": 0.5074726002023866,
+   "S_rand": 0.009503113650121017
+  },
+  {
+   "n": 16,
+   "N": 65536,
+   "M": 1024,
+   "scan_median": 20654.0,
+   "scan_frac": 0.315155029296875,
+   "S_d": 0.5127043177495825,
+   "S_Nd": 0.5127043177496349,
+   "S_rand": 0.001520573623463993
+  }
+ ],
+ "elapsed_s": 16.94740421199822
+}

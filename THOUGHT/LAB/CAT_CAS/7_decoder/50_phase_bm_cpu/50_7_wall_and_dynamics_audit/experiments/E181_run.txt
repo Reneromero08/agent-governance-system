@@ -1,0 +1,7 @@
+E181_BEGIN
+{"sha_selftest":"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}
+{"label":"true256","n":256,"m":384,"d":97,"target":97,"fixed":97,"steps":96,"cells":385,"accept":true,"restore":true,"target_hit":true,"digest":"d04006816dee7988005fc21d5fe496dd9abfcbe7f0fd87c68fbd95026a0c1365"}
+{"label":"true512","n":512,"m":432,"d":211,"target":211,"fixed":211,"steps":210,"cells":433,"accept":true,"restore":true,"target_hit":true,"digest":"7a134b4d376e2a1980772c83122b85e48b65e5706fed5010939b29dcfb7c39ee"}
+{"label":"true1024","n":1024,"m":480,"d":377,"target":377,"fixed":377,"steps":376,"cells":481,"accept":true,"restore":true,"target_hit":true,"digest":"1c70e889f89023c064375fa72f96dc27f0989c2b89244bff3f460d1be62ee67d"}
+{"label":"null512","n":512,"m":432,"d":333,"target":211,"fixed":179,"steps":178,"cells":433,"accept":true,"restore":true,"target_hit":false,"digest":"40e9a0cb4fcf6a3e615792a536aeb6a6ecb2c0134665e1a9c28c127bf2d088ab"}
+E181_END

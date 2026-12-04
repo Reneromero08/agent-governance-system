@@ -1,0 +1,65 @@
+{
+  "checks": [
+    {
+      "name": "fermat close at 40 bits is fast",
+      "pass": true
+    },
+    {
+      "name": "fermat random at 40 bits is slow",
+      "pass": true
+    },
+    {
+      "name": "wiener small d at 40 bits",
+      "pass": true
+    },
+    {
+      "name": "wiener random e at 40 bits fails",
+      "pass": true
+    },
+    {
+      "name": "coppersmith partial key at 40 bits",
+      "pass": true
+    },
+    {
+      "name": "fermat close at 48 bits is fast",
+      "pass": true
+    },
+    {
+      "name": "fermat random at 48 bits is slow",
+      "pass": true
+    },
+    {
+      "name": "wiener small d at 48 bits",
+      "pass": true
+    },
+    {
+      "name": "wiener random e at 48 bits fails",
+      "pass": true
+    },
+    {
+      "name": "coppersmith partial key at 48 bits",
+      "pass": true
+    },
+    {
+      "name": "fermat close at 56 bits is fast",
+      "pass": true
+    },
+    {
+      "name": "fermat random at 56 bits is slow",
+      "pass": true
+    },
+    {
+      "name": "wiener small d at 56 bits",
+      "pass": true
+    },
+    {
+      "name": "wiener random e at 56 bits fails",
+      "pass": true
+    },
+    {
+      "name": "coppersmith partial key at 56 bits",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

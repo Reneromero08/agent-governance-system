@@ -1,0 +1,148 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E94_COPPERSMITH.md",
+  "seed": 9402,
+  "rows": [
+    {
+      "n": 32,
+      "p": 57587,
+      "q": 46997,
+      "N": 2706416239,
+      "rows": [
+        {
+          "h": 6,
+          "k": 10,
+          "X": 1024,
+          "found": {
+            "m": 3,
+            "x0": 243,
+            "factor": 57587,
+            "row": 3
+          }
+        },
+        {
+          "h": 8,
+          "k": 8,
+          "X": 256,
+          "found": null
+        },
+        {
+          "h": 10,
+          "k": 6,
+          "X": 64,
+          "found": {
+            "m": 3,
+            "x0": 51,
+            "factor": 57587,
+            "row": 0
+          }
+        }
+      ],
+      "h_star": 10,
+      "n_over_4": 8.0
+    },
+    {
+      "n": 40,
+      "p": 667903,
+      "q": 894559,
+      "N": 597478639777,
+      "rows": [
+        {
+          "h": 8,
+          "k": 12,
+          "X": 4096,
+          "found": {
+            "m": 5,
+            "x0": 255,
+            "factor": 667903,
+            "row": 3
+          }
+        },
+        {
+          "h": 10,
+          "k": 10,
+          "X": 1024,
+          "found": null
+        },
+        {
+          "h": 12,
+          "k": 8,
+          "X": 256,
+          "found": {
+            "m": 3,
+            "x0": 255,
+            "factor": 667903,
+            "row": 3
+          }
+        }
+      ],
+      "h_star": 12,
+      "n_over_4": 10.0
+    },
+    {
+      "n": 48,
+      "p": 15444031,
+      "q": 13325243,
+      "N": 205795465974533,
+      "rows": [
+        {
+          "h": 10,
+          "k": 14,
+          "X": 16384,
+          "found": null
+        },
+        {
+          "h": 12,
+          "k": 12,
+          "X": 4096,
+          "found": null
+        },
+        {
+          "h": 14,
+          "k": 10,
+          "X": 1024,
+          "found": {
+            "m": 2,
+            "x0": 63,
+            "factor": 15444031,
+            "row": 1
+          }
+        }
+      ],
+      "h_star": 14,
+      "n_over_4": 12.0
+    }
+  ],
+  "thresholds": [
+    10,
+    12,
+    14
+  ],
+  "slope": 0.2499999999999998,
+  "checks": [
+    {
+      "name": "C1 h = n/4+2 succeeds for every n",
+      "pass": true
+    },
+    {
+      "name": "C2 h = n/4 fails for every n",
+      "pass": true
+    },
+    {
+      "name": "C3 h = n/4-2 fails at n=48",
+      "pass": true
+    },
+    {
+      "name": "C4 the empirical threshold is h* = n/4+2 for every n",
+      "pass": true
+    },
+    {
+      "name": "C5 the threshold slope is 0.25 +- 0.02",
+      "pass": true
+    },
+    {
+      "name": "C6 at n=2048 the threshold is ~514 known bits; the public data has 0",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

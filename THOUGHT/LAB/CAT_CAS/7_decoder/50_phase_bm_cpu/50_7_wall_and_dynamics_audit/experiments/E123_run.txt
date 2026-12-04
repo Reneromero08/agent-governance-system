@@ -1,0 +1,53 @@
+====================================================================================================
+E123  THE AMPLITUDE-CORRECTED SIEVE BOUND (PAIRING VS FIRST-LABEL)
+====================================================================================================
+prereg PREREG_E123_AMPLITUDE_BOUND.md
+
+n=12 b=2: pairing rule
+  M=  8 label_prod=0.00 amp_p=0.00e+00
+  M= 16 label_prod=0.00 amp_p=0.00e+00
+  M= 32 label_prod=0.00 amp_p=0.00e+00
+  M= 64 label_prod=0.00 amp_p=0.00e+00
+  M=128 label_prod=0.30 amp_p=7.19e-13
+  M=256 label_prod=0.81 amp_p=2.69e-14
+
+n=12 b=4: pairing rule
+  M=  8 label_prod=0.00 amp_p=0.00e+00
+  M= 16 label_prod=0.00 amp_p=0.00e+00
+  M= 32 label_prod=0.13 amp_p=6.61e-07
+  M= 64 label_prod=0.88 amp_p=3.66e-07
+  M=128 label_prod=1.00 amp_p=1.38e-07
+  M=256 label_prod=1.00 amp_p=4.85e-08
+
+n=16 b=4: pairing rule
+  M=  8 label_prod=0.00 amp_p=0.00e+00
+  M= 16 label_prod=0.00 amp_p=0.00e+00
+  M= 32 label_prod=0.00 amp_p=0.00e+00
+  M= 64 label_prod=0.13 amp_p=6.26e-10
+  M=128 label_prod=0.85 amp_p=8.29e-10
+  M=256 label_prod=1.00 amp_p=1.60e-10
+
+n=16 b=7: pairing rule
+  M=  8 label_prod=0.00 amp_p=0.00e+00
+  M= 16 label_prod=0.00 amp_p=0.00e+00
+  M= 32 label_prod=0.00 amp_p=0.00e+00
+  M= 64 label_prod=0.01 amp_p=0.00e+00
+  M=128 label_prod=0.60 amp_p=5.10e-08
+  M=256 label_prod=1.00 amp_p=2.89e-08
+
+  PASS  pairing label reaches 0.5 at n=12 b=2
+  PASS  amplitude at the 0.5-label M is <1e-5 at n=12 b=2
+  PASS  pairing amplitude decreases from M=128 to 256 at n=12 b=2
+  PASS  pairing label reaches 0.5 at n=12 b=4
+  PASS  amplitude at the 0.5-label M is <1e-5 at n=12 b=4
+  PASS  pairing amplitude decreases from M=128 to 256 at n=12 b=4
+  PASS  pairing label reaches 0.5 at n=16 b=4
+  PASS  amplitude at the 0.5-label M is <1e-5 at n=16 b=4
+  PASS  pairing amplitude decreases from M=128 to 256 at n=16 b=4
+  PASS  pairing label reaches 0.5 at n=16 b=7
+  PASS  amplitude at the 0.5-label M is <1e-5 at n=16 b=7
+  PASS  pairing amplitude decreases from M=128 to 256 at n=16 b=7
+  PASS  the pairing amplitude at n=16 beats the first-label b=2 by >1e3
+  PASS  the target readout is exact: the pairing label 2^(n-1) is (-1)^d
+  PASS  14/14
+wrote E123_amplitude_bound.json

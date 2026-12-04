@@ -1,0 +1,107 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E138_FOLD_ODD_READOUT.md",
+  "seed": 13800,
+  "rows": [
+    {
+      "N": 413,
+      "a": 2,
+      "r": 174,
+      "M": 696,
+      "even_fold_invariant": true,
+      "half_fold_odd": true,
+      "even_periodic": true,
+      "half_periodic": true,
+      "even_peak_lag": 174,
+      "half_peak_lag": 174,
+      "even_C_r": 0.75,
+      "half_C_r": 0.7500000000000001,
+      "half_dc_ratio": 4.212003351228531,
+      "half_support_ok": true,
+      "half_mag_spread": 1.1412049315712287,
+      "null_C_r": -0.024682401210630575
+    },
+    {
+      "N": 901,
+      "a": 2,
+      "r": 104,
+      "M": 416,
+      "even_fold_invariant": true,
+      "half_fold_odd": true,
+      "even_periodic": true,
+      "half_periodic": true,
+      "even_peak_lag": 104,
+      "half_peak_lag": 104,
+      "even_C_r": 0.75,
+      "half_C_r": 0.7500000000000001,
+      "half_dc_ratio": 3.7468621683583336,
+      "half_support_ok": true,
+      "half_mag_spread": 1.1954446589941676,
+      "null_C_r": -0.02463780135082131
+    },
+    {
+      "N": 1717,
+      "a": 2,
+      "r": 200,
+      "M": 800,
+      "even_fold_invariant": true,
+      "half_fold_odd": true,
+      "even_periodic": true,
+      "half_periodic": true,
+      "even_peak_lag": 200,
+      "half_peak_lag": 200,
+      "even_C_r": 0.75,
+      "half_C_r": 0.7499999999999999,
+      "half_dc_ratio": 4.571629029959497,
+      "half_support_ok": true,
+      "half_mag_spread": 1.6001379573624548,
+      "null_C_r": -0.0236527512469333
+    },
+    {
+      "N": 10403,
+      "a": 2,
+      "r": 5100,
+      "M": 20400,
+      "even_fold_invariant": true,
+      "half_fold_odd": true,
+      "even_periodic": true,
+      "half_periodic": true,
+      "even_peak_lag": 5100,
+      "half_peak_lag": 5100,
+      "even_C_r": 0.7500000000000001,
+      "half_C_r": 0.7500000000000001,
+      "half_dc_ratio": 19.788254383765807,
+      "half_support_ok": true,
+      "half_mag_spread": 1.0260009323119421,
+      "null_C_r": -0.00119916649853097
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 the even cosine is invariant under the fold",
+      "pass": true
+    },
+    {
+      "name": "C2 the half cosine is odd under the fold",
+      "pass": true
+    },
+    {
+      "name": "C3 both signals are r-periodic in x",
+      "pass": true
+    },
+    {
+      "name": "C4 both autocorrelations peak at lag r",
+      "pass": true
+    },
+    {
+      "name": "C5 the half cosine peaks at multiples of M/r but is not an equal-magnitude comb",
+      "pass": true
+    },
+    {
+      "name": "C6 the sample cost is M = 4r (O(r), not poly)",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "the half-frequency cosine is odd under the fold but still r-periodic; both autocorrelations peak at lag r. The fold is a value symmetry, not a time shift, so the orientation bit is real but not order-bearing. The signal is DC-dominated and costs O(r).",
+  "next_route": "the orientation bit lives in the amplitude phase; a probability-only substrate cannot read it, and a phase-resolving substrate is the open hardware question (E119/E121-E124). No poly(log N) classical route."
+}

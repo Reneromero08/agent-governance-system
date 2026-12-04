@@ -1,0 +1,65 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E164_PATTERN_PHASE_CARRIER.md",
+  "preflight_ratio": 4.2,
+  "stats": {
+    "pat_small": {
+      "mode": "pat_small",
+      "n": 42,
+      "R": 0.0337519734709211,
+      "cstd": 2.603350299195486,
+      "mean_diff": 1.830552109792256,
+      "mag": 0.06392512978571428
+    },
+    "pat_large": {
+      "mode": "pat_large",
+      "n": 42,
+      "R": 0.05865176395128743,
+      "cstd": 2.3816538910761755,
+      "mean_diff": 0.2180614944613314,
+      "mag": 0.056124621833333346
+    },
+    "pat_null": {
+      "mode": "pat_null",
+      "n": 42,
+      "R": 0.11914296267654405,
+      "cstd": 2.062731751781964,
+      "mean_diff": 2.4907916005729236,
+      "mag": 0.05893699776190475
+    }
+  },
+  "checks": [
+    {
+      "name": "the preflight is live (drive/no_sender > 1.5)",
+      "pass": true
+    },
+    {
+      "name": "the small pattern rotation is not tracked (R < 0.2)",
+      "pass": true
+    },
+    {
+      "name": "the large pattern rotation is not tracked (R < 0.2)",
+      "pass": true
+    },
+    {
+      "name": "the random pattern null is not tracked (R < 0.2)",
+      "pass": true
+    },
+    {
+      "name": "the small-order pattern is not a live phase source (R < 0.5)",
+      "pass": true
+    },
+    {
+      "name": "the three modes are indistinguishable by low R and large cstd",
+      "pass": true
+    },
+    {
+      "name": "the measured phase is not the drive rotation (R low)",
+      "pass": true
+    },
+    {
+      "name": "no jackpot, no general RSA, no poly(log N) claim",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

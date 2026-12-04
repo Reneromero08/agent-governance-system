@@ -147,3 +147,29 @@ The classical wall remains at $r_p \approx 2^{bits/2}$. For 2048-bit RSA, $r_p \
 For 22-bit semiprimes: **10/10 factored.** For up to 40-bit: factored in <0.4s via gcd scan. The solver is complete. The CRT insight (find $r_p$, not $r$) is the permanent contribution of the 20.x series — dropping the classical boundary from $O(N)$ to $O(\sqrt{N})$. The `.holo` engine, torus geometry, cepstrum recursion, and Phase Cavity were the measurement tools that revealed the truth. The scanner is the application of that truth.
 
 For larger bit sizes: the $O(\sqrt{N})$ scan hits its time wall. No further classical compression is possible — $r_p$ divides $\phi(N)$, and finding it without factoring N is the discrete-log hardness assumption. The cryptographic Torus has been completely mapped and mathematically shattered.
+
+
+---
+
+## E44 addendum (2026-12-01): the construction, measured
+
+The Moire/CRT scanner was run at 40-56 bits: 56-bit in `4.789 s`, slope
+`0.329 +- 0.090`, 2048-bit at the 56-bit rate ~`1e302 s`. The square-root reduction is
+real. The `poly(log N)` target is not met. The 20.x conclusion stands: no further
+classical compression; quantum phase estimation is the `poly(log N)` route.
+
+
+## E46 addendum (2026-12-01): the latent-lattice core is O(sqrt N)
+
+`8_latent_lattice` samples `a^x mod N` and looks for collisions. The collision is mod
+`N`, so the birthday bound is `sqrt(ord_N(a)) ~ sqrt(N)`, not `N^(1/4)`. Measured slope
+`0.670 +- 0.102` over 24-40 bits. The `N^(1/4)` bound would apply mod `p`, but `p` is
+the unknown factor. The `.holo` wrapper is not the handle. No improvement on the
+scanner.
+
+
+## E47 addendum (2026-12-01): sparse winding is zero hits
+
+Sampling at `n = 2^i`, a lag `2^j - 2^i` reveals `r` only if `r | 2^(j-i) - 1`. At
+24/32/40 bits, `23,045 / 40,711 / 63,369` lags gave zero hits, and one hit needs
+`K ~ sqrt(r_N)` = `1,341 / 18,068 / 216,754` samples. The scanner, not `poly(log N)`.

@@ -1,0 +1,122 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E200_QUADRATURE.md",
+  "a": 3,
+  "cases": {
+    "64": {
+      "d": 13,
+      "r": 16,
+      "r_hat": 16,
+      "M": 128,
+      "j": 8,
+      "peak": 8,
+      "qsign": 1,
+      "same_table": true,
+      "cand": 13,
+      "pair_acc": 0.5
+    },
+    "128": {
+      "d": 29,
+      "r": 32,
+      "r_hat": 32,
+      "M": 256,
+      "j": 120,
+      "peak": 40,
+      "qsign": 1,
+      "same_table": true,
+      "cand": 29,
+      "pair_acc": 0.5
+    },
+    "256": {
+      "d": 57,
+      "r": 64,
+      "r_hat": 64,
+      "M": 512,
+      "j": 248,
+      "peak": 40,
+      "qsign": 1,
+      "same_table": true,
+      "cand": 57,
+      "pair_acc": 0.5
+    },
+    "512": {
+      "d": 113,
+      "r": 128,
+      "r_hat": 128,
+      "M": 1024,
+      "j": 248,
+      "peak": 232,
+      "qsign": 1,
+      "same_table": true,
+      "cand": 113,
+      "pair_acc": 0.5
+    }
+  },
+  "candidate_acc": 0.5,
+  "controls": {
+    "oracle": 1.0,
+    "random": 0.5078125
+  },
+  "checks": [
+    {
+      "name": "N=64: the E68b map recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=64: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "N=128: the E68b map recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=128: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "N=256: the E68b map recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=256: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "N=512: the E68b map recovers r",
+      "pass": true
+    },
+    {
+      "name": "N=512: the d and N-d tables are bit-identical",
+      "pass": true
+    },
+    {
+      "name": "the quadrature sign is a public bit (same for every N)",
+      "pass": true
+    },
+    {
+      "name": "the quadrature candidate is at paired chance (0.5)",
+      "pass": true
+    },
+    {
+      "name": "the host-written oracle is 1.00",
+      "pass": true
+    },
+    {
+      "name": "the random sign is at chance (|acc-0.5| <= 0.1)",
+      "pass": true
+    },
+    {
+      "name": "the device is faithful over every secret tape",
+      "pass": true
+    },
+    {
+      "name": "every secret tape restores",
+      "pass": true
+    },
+    {
+      "name": "no general RSA break; no poly(log N) route",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,234 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E185_QEMU_CXL_TAPE.md",
+  "qemu": "/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64",
+  "bar_bytes": 8388608,
+  "max_n": 2048,
+  "rows": {
+    "64": {
+      "d": 13,
+      "m": 288,
+      "seeds": 8,
+      "j_bytes": 4096,
+      "bar_bytes": 8388608,
+      "fits": true,
+      "max_n": 2048,
+      "scan": 13,
+      "target": 13,
+      "public_mean": 1.0,
+      "random_mean": 0.16015625,
+      "public_min": 1.0,
+      "random_max": 0.34375,
+      "public_digest_ok": true,
+      "random_digest_ok": true,
+      "status": 1,
+      "steps": 30
+    },
+    "128": {
+      "d": 29,
+      "m": 336,
+      "seeds": 8,
+      "j_bytes": 16384,
+      "bar_bytes": 8388608,
+      "fits": true,
+      "max_n": 2048,
+      "scan": 29,
+      "target": 29,
+      "public_mean": 1.0,
+      "random_mean": 0.06640625,
+      "public_min": 1.0,
+      "random_max": 0.15625,
+      "public_digest_ok": true,
+      "random_digest_ok": true,
+      "status": 1,
+      "steps": 30
+    },
+    "256": {
+      "d": 57,
+      "m": 384,
+      "seeds": 8,
+      "j_bytes": 65536,
+      "bar_bytes": 8388608,
+      "fits": true,
+      "max_n": 2048,
+      "scan": 57,
+      "target": 57,
+      "public_mean": 1.0,
+      "random_mean": 0.04296875,
+      "public_min": 1.0,
+      "random_max": 0.0859375,
+      "public_digest_ok": true,
+      "random_digest_ok": true,
+      "status": 1,
+      "steps": 30
+    },
+    "512": {
+      "d": 113,
+      "m": 432,
+      "seeds": 4,
+      "j_bytes": 262144,
+      "bar_bytes": 8388608,
+      "fits": true,
+      "max_n": 2048,
+      "scan": 113,
+      "target": 113,
+      "public_mean": 1.0,
+      "random_mean": 0.0380859375,
+      "public_min": 1.0,
+      "random_max": 0.06640625,
+      "public_digest_ok": true,
+      "random_digest_ok": true,
+      "status": 1,
+      "steps": 30
+    },
+    "1024": {
+      "d": 227,
+      "m": 480,
+      "seeds": 4,
+      "j_bytes": 1048576,
+      "bar_bytes": 8388608,
+      "fits": true,
+      "max_n": 2048,
+      "scan": 227,
+      "target": 227,
+      "public_mean": 1.0,
+      "random_mean": 0.03466796875,
+      "public_min": 1.0,
+      "random_max": 0.04296875,
+      "public_digest_ok": true,
+      "random_digest_ok": true,
+      "status": 1,
+      "steps": 30
+    }
+  },
+  "checks": [
+    {
+      "name": "the device identity is qemu_phase_tape",
+      "pass": true
+    },
+    {
+      "name": "N=64: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=64: random null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=64: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=64: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=64: Gibbs runs 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=128: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=128: random null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=128: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=128: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=128: Gibbs runs 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=256: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=256: random null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=256: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=256: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=256: Gibbs runs 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=512: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=512: random null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=512: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=512: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=512: Gibbs runs 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "N=1024: public overlap >= 0.9",
+      "pass": true
+    },
+    {
+      "name": "N=1024: random null <= 0.4",
+      "pass": true
+    },
+    {
+      "name": "N=1024: public exceeds null by >= 0.5",
+      "pass": true
+    },
+    {
+      "name": "N=1024: SHA-256 tape digest unchanged",
+      "pass": true
+    },
+    {
+      "name": "N=1024: Gibbs runs 30 sweeps and DONE",
+      "pass": true
+    },
+    {
+      "name": "the coupling fits the BAR at N=2048",
+      "pass": true
+    },
+    {
+      "name": "the coupling exceeds the BAR at N=4096",
+      "pass": true
+    },
+    {
+      "name": "the device max N is the capacity limit",
+      "pass": true
+    },
+    {
+      "name": "the score, phase, and J regions do not overlap",
+      "pass": true
+    },
+    {
+      "name": "RESTORE clears the score and coupling tape",
+      "pass": true
+    },
+    {
+      "name": "no physical board; no jackpot",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

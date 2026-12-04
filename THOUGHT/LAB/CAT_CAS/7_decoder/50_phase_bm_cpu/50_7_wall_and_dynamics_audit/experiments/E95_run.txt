@@ -1,0 +1,26 @@
+====================================================================================================
+E95  THE ECM CURVE-COUNT SCALING
+====================================================================================================
+prereg PREREG_E95_ECM.md; seed 9504; B1=10000, B2=100000; K grid [10, 50, 200, 800]
+b=40 trial=0 N=80 bits success=[True, True, True, True] times=[0.08, 0.02, 0.05, 0.08] Kmin=10
+b=40 trial=1 N=79 bits success=[True, True, True, True] times=[0.08, 0.07, 0.02, 0.08] Kmin=10
+b=48 trial=0 N=96 bits success=[True, True, True, True] times=[0.14, 0.06, 0.11, 0.14] Kmin=10
+b=48 trial=1 N=96 bits success=[True, True, True, True] times=[0.05, 0.06, 0.09, 0.08] Kmin=10
+b=56 trial=0 N=112 bits success=[False, True, True, True] times=[0.32, 0.38, 0.89, 1.3] Kmin=50
+b=56 trial=1 N=112 bits success=[False, True, True, True] times=[0.29, 0.89, 0.4, 1.57] Kmin=50
+b=64 trial=0 N=128 bits success=[False, True, True, True] times=[0.36, 0.95, 0.64, 0.47] Kmin=50
+b=64 trial=1 N=127 bits success=[False, True, True, True] times=[0.35, 0.04, 2.15, 1.21] Kmin=50
+
+  b=40: Kmin [10, 10]
+  b=48: Kmin [10, 10]
+  b=56: Kmin [50, 50]
+  b=64: Kmin [50, 50]
+
+ECM at p=2^1024: exp(sqrt(2 ln p ln ln p)) = 10^41.9 curve operations
+  PASS  C1 b=40,48 factor at K<=200
+  PASS  C2 b=64 needs K>10 in at least one trial
+  PASS  C3 the max Kmin is nondecreasing in b
+  PASS  C4 the 1024-bit ECM cost exceeds 1e40 curve operations
+  PASS  C5 the measured b=64 Kmin exceeds the b=40 Kmin
+  PASS  5/5
+wrote E95_ecm.json

@@ -1,0 +1,86 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E175_SMALL_N_MODULAR_CELL.md",
+  "steps": 96,
+  "noise": 0.002,
+  "seed": 175,
+  "rows": {
+    "small": {
+      "n": 15,
+      "a": 2,
+      "width": 4,
+      "orbit": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "period": 4,
+      "readout_period": 4,
+      "readout_exact": true
+    },
+    "random": {
+      "n": 35,
+      "a": 2,
+      "width": 6,
+      "orbit": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        29,
+        23,
+        11,
+        22,
+        9,
+        18
+      ],
+      "period": 12,
+      "readout_period": 12,
+      "readout_exact": true
+    }
+  },
+  "null_fp": 0,
+  "null_trials": 200,
+  "null_rate": 0.0,
+  "checks": [
+    {
+      "name": "the N=15 ROM is the multiplication table",
+      "pass": true
+    },
+    {
+      "name": "the N=35 ROM is the multiplication table",
+      "pass": true
+    },
+    {
+      "name": "the small cell state period is 4",
+      "pass": true
+    },
+    {
+      "name": "the random cell state period is 12",
+      "pass": true
+    },
+    {
+      "name": "the DAC/ADC readout recovers the small period",
+      "pass": true
+    },
+    {
+      "name": "the DAC/ADC readout recovers the random period",
+      "pass": true
+    },
+    {
+      "name": "the random-phase null false-positive rate is < 0.05",
+      "pass": true
+    },
+    {
+      "name": "the cell is label-free: next state = ROM(current state)",
+      "pass": true
+    },
+    {
+      "name": "no jackpot, no general RSA, no poly(log N) claim",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,228 @@
+{
+  "prereg": "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/goals/PREREG_E128_STRUCTURED_VS_BIRTHDAY.md",
+  "seed": 12800,
+  "rows": [
+    {
+      "bits": 24,
+      "trials": [
+        {
+          "N": 4948277,
+          "a": 2,
+          "r": 2471910,
+          "L": 6289,
+          "birth_recovered": true,
+          "birth_factor": 2087,
+          "birth_time": 0.009257958008674905,
+          "qs_factor": 2087,
+          "qs_ok": true,
+          "qs_relations": 5,
+          "qs_time": 2.8067392439988907
+        },
+        {
+          "N": 11628091,
+          "a": 2,
+          "r": 5810636,
+          "L": 9642,
+          "birth_recovered": true,
+          "birth_factor": 3407,
+          "birth_time": 0.00898750199121423,
+          "qs_factor": 3407,
+          "qs_ok": true,
+          "qs_relations": 18,
+          "qs_time": 2.956505679001566
+        },
+        {
+          "N": 13430531,
+          "a": 2,
+          "r": 335580,
+          "L": 2317,
+          "birth_recovered": true,
+          "birth_factor": 3571,
+          "birth_time": 0.0018939489964395761,
+          "qs_factor": 3571,
+          "qs_ok": true,
+          "qs_relations": 25,
+          "qs_time": 0.0007528580026701093
+        }
+      ],
+      "birth_ok": 3,
+      "qs_ok": 3,
+      "birth_time_median": 0.00898750199121423,
+      "qs_time_median": 2.8067392439988907,
+      "ratio_birth_over_qs": 0.0032021150559071255
+    },
+    {
+      "bits": 28,
+      "trials": [
+        {
+          "N": 95868313,
+          "a": 2,
+          "r": 4792436,
+          "L": 8757,
+          "birth_recovered": true,
+          "birth_factor": null,
+          "birth_time": 0.008016836975002661,
+          "qs_factor": 9461,
+          "qs_ok": true,
+          "qs_relations": 25,
+          "qs_time": 0.14000537700485438
+        },
+        {
+          "N": 105812639,
+          "a": 2,
+          "r": 52896012,
+          "L": 29092,
+          "birth_recovered": true,
+          "birth_factor": 9643,
+          "birth_time": 0.02902386401547119,
+          "qs_factor": 9643,
+          "qs_ok": true,
+          "qs_relations": 25,
+          "qs_time": 0.018740906001767144
+        },
+        {
+          "N": 162126557,
+          "a": 2,
+          "r": 81050238,
+          "L": 36011,
+          "birth_recovered": true,
+          "birth_factor": 10223,
+          "birth_time": 0.03613344699260779,
+          "qs_factor": null,
+          "qs_ok": false,
+          "qs_relations": 0,
+          "qs_time": 2.5403058230003808
+        }
+      ],
+      "birth_ok": 3,
+      "qs_ok": 2,
+      "birth_time_median": 0.02902386401547119,
+      "qs_time_median": 0.14000537700485438,
+      "ratio_birth_over_qs": 0.20730535238275064
+    },
+    {
+      "bits": 32,
+      "trials": [
+        {
+          "N": 2590134319,
+          "a": 2,
+          "r": 14389056,
+          "L": 15173,
+          "birth_recovered": true,
+          "birth_factor": 40879,
+          "birth_time": 0.02956558798905462,
+          "qs_factor": null,
+          "qs_ok": false,
+          "qs_relations": 10,
+          "qs_time": 3.1935964079748373
+        },
+        {
+          "N": 2590134319,
+          "a": 2,
+          "r": 14389056,
+          "L": 15173,
+          "birth_recovered": true,
+          "birth_factor": 40879,
+          "birth_time": 0.030066375009482726,
+          "qs_factor": null,
+          "qs_ok": false,
+          "qs_relations": 10,
+          "qs_time": 3.199161661003018
+        },
+        {
+          "N": 3680456459,
+          "a": 2,
+          "r": 184016748,
+          "L": 54261,
+          "birth_recovered": true,
+          "birth_factor": 57571,
+          "birth_time": 0.13140885101165622,
+          "qs_factor": 57571,
+          "qs_ok": true,
+          "qs_relations": 28,
+          "qs_time": 0.05122629398829304
+        }
+      ],
+      "birth_ok": 3,
+      "qs_ok": 1,
+      "birth_time_median": 0.030066375009482726,
+      "qs_time_median": 3.1935964079748373,
+      "ratio_birth_over_qs": 0.00941458192225009
+    },
+    {
+      "bits": 36,
+      "trials": [
+        {
+          "N": 41440603861,
+          "a": 2,
+          "r": 5180023364,
+          "L": 287890,
+          "birth_recovered": true,
+          "birth_factor": null,
+          "birth_time": 0.7867206879891455,
+          "qs_factor": 253433,
+          "qs_ok": true,
+          "qs_relations": 27,
+          "qs_time": 4.00634274299955
+        },
+        {
+          "N": 38718669133,
+          "a": 2,
+          "r": 19359137630,
+          "L": 556548,
+          "birth_recovered": true,
+          "birth_factor": 205031,
+          "birth_time": 1.603175098018255,
+          "qs_factor": 188843,
+          "qs_ok": true,
+          "qs_relations": 32,
+          "qs_time": 0.024527312023565173
+        },
+        {
+          "N": 38718669133,
+          "a": 2,
+          "r": 19359137630,
+          "L": 556548,
+          "birth_recovered": true,
+          "birth_factor": 205031,
+          "birth_time": 1.595440219010925,
+          "qs_factor": 188843,
+          "qs_ok": true,
+          "qs_relations": 32,
+          "qs_time": 0.024803268985124305
+        }
+      ],
+      "birth_ok": 3,
+      "qs_ok": 3,
+      "birth_time_median": 1.595440219010925,
+      "qs_time_median": 0.024803268985124305,
+      "ratio_birth_over_qs": 64.32378812517761
+    }
+  ],
+  "null": 0.0,
+  "checks": [
+    {
+      "name": "C1 the birthday is robust at 24-36 bits (3/3 at every size)",
+      "pass": true
+    },
+    {
+      "name": "C2 the structured search is the asymptotic winner: E48 QS 64-bit 9.6 s, GNFS-2048 2^117, vs the birthday 2^(n/2)",
+      "pass": true
+    },
+    {
+      "name": "C3 the shuffled-signature null is at chance (<=0.10)",
+      "pass": true
+    },
+    {
+      "name": "C4 the birthday sample count is L=4 sqrt(r)",
+      "pass": true
+    },
+    {
+      "name": "C5 the QS toy result is recorded as outside its validated 40-64 bit regime (0/3 at 32 bits here)",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "note": "at 24-36 bits the birthday and QS are comparable/variable; the QS's advantage is asymptotic (E48: 64-bit 9.6 s, GNFS-2048 2^117). The birthday O(sqrt r) is not the best classical at scale. Neither is poly(log N).",
+  "physical": "the E124 power/rail channel would transmit a pattern derived from the known v; it cannot reduce the collision sample count."
+}

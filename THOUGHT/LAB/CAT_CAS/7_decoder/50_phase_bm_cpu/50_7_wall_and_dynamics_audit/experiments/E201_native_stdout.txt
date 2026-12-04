@@ -1,0 +1,19 @@
+=== mode=btb ===
+  trial 1/512 total=37872
+  trial 65/512 total=23848
+  trial 129/512 total=23715
+  trial 193/512 total=23717
+  trial 257/512 total=23717
+  trial 321/512 total=23717
+  trial 385/512 total=11868
+  trial 449/512 total=11868
+=== mode=btb_null ===
+  trial 1/512 total=11951
+  trial 65/512 total=5939
+  trial 129/512 total=5925
+  trial 193/512 total=5912
+  trial 257/512 total=5953
+  trial 321/512 total=5939
+  trial 385/512 total=5871
+  trial 449/512 total=5968
+wrote E201_btb.csv

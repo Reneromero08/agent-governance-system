@@ -1,0 +1,91 @@
+{
+  "campaign": "bruteforce",
+  "started": "2026-11-27T20:40:10-0700",
+  "parts": {
+    "dirty": {
+      "rows": [
+        {
+          "kind": "random",
+          "size_mb": 8,
+          "entropy_bits_per_byte": 7.999977894287814,
+          "time_s": 0.03941423400101485,
+          "restored": true,
+          "bytes_written": 262144
+        },
+        {
+          "kind": "zeros",
+          "size_mb": 8,
+          "entropy_bits_per_byte": -0.0,
+          "time_s": 0.04069216566858813,
+          "restored": true,
+          "bytes_written": 262144
+        },
+        {
+          "kind": "ones",
+          "size_mb": 8,
+          "entropy_bits_per_byte": -0.0,
+          "time_s": 0.03953869432977323,
+          "restored": true,
+          "bytes_written": 262144
+        },
+        {
+          "kind": "alternating",
+          "size_mb": 8,
+          "entropy_bits_per_byte": 1.0,
+          "time_s": 0.03968761466724876,
+          "restored": true,
+          "bytes_written": 262144
+        },
+        {
+          "kind": "counter",
+          "size_mb": 8,
+          "entropy_bits_per_byte": 8.0,
+          "time_s": 0.039285269333049655,
+          "restored": true,
+          "bytes_written": 262144
+        },
+        {
+          "kind": "random",
+          "size_mb": 32,
+          "entropy_bits_per_byte": 7.9999944208183,
+          "time_s": 0.05007921633174798,
+          "restored": true,
+          "bytes_written": 262144
+        },
+        {
+          "kind": "zeros",
+          "size_mb": 32,
+          "entropy_bits_per_byte": -0.0,
+          "time_s": 0.04987837433145614,
+          "restored": true,
+          "bytes_written": 262144
+        },
+        {
+          "kind": "ones",
+          "size_mb": 32,
+          "entropy_bits_per_byte": -0.0,
+          "time_s": 0.04978932533413172,
+          "restored": true,
+          "bytes_written": 262144
+        },
+        {
+          "kind": "alternating",
+          "size_mb": 32,
+          "entropy_bits_per_byte": 1.0,
+          "time_s": 0.04938594433284985,
+          "restored": true,
+          "bytes_written": 262144
+        },
+        {
+          "kind": "counter",
+          "size_mb": 32,
+          "entropy_bits_per_byte": 8.0,
+          "time_s": 0.05081439566371652,
+          "restored": true,
+          "bytes_written": 262144
+        }
+      ],
+      "random_over_zero": 0.9881077261184384
+    }
+  }
+}

@@ -1,0 +1,72 @@
+==============================================================================
+E16  ACCESS WALL OR REPRESENTATION WALL? A DECISION PROCEDURE
+==============================================================================
+
+[1] the decision procedure on a constructed example of each type
+    access example     I(o; declared) 0.000000   I(o; accessible) 1.000000
+    declared is blind, the accessible set is not: expanding the
+    declaration crosses it. no new physics.
+    representation ex  I(o; public)     0.000000   I(o; any function of public) 0.000000
+    the projection is a single value, so every function of it is a
+    single value, and none of them carries o.
+
+[2] the orientation fold: is the odd channel a function of the public one?
+    the public datum is the whole channel vector c, not its sum: a full
+    period of cosines sums to zero and would test nothing.
+      N   d  fold   c equal  s opposite  collision
+      5   1     4      True        True        YES
+      7   1     6      True        True        YES
+     11   1    10      True        True        YES
+
+    3 of 3 sizes show a collision: one public vector
+    carries two different odd vectors, because c is identical on the pair
+    and s is negated. so no function of the public channel produces the
+    odd channel. the wall is REPRESENTATION, not access.
+    this is a proof by explicit counterexample on the fold, not a
+    measurement of a particular instrument.
+
+[3] the diagnostic applied to the record's own readouts
+                         readout  I(o; data)             mode   crosses
+      fold-even phase projection    0.000000   representation        no
+            written phase from d    1.000000          smuggle no (caught)
+                    chiral sieve    1.000000           access no (already had it)
+              carrier tomography   n/a         unmeasured         ?
+
+    every readout that returned information about the orientation was
+    reading data it already had. that is access mode. the fold-even
+    projection returned nothing, and no readout of it ever will.
+    the one unmeasured row is the only one that could decide the rest.
+
+[3b] correction: what the collision proves, and what it does not
+    it proves   s is not a function of the public projection c. any
+                readout restricted to c is blind, permanently.
+    it does NOT prove the object lacks s. a grating with shift +d and
+    one with shift -d are different physical configurations. the
+    collision says the projection is blind, not that the object is.
+    so: REPRESENTATION relative to c, and ACCESS the moment a
+    realization exposes the shift direction.
+    for the DCP problem the state is defined by its interface, not by
+    a realization, so the wall is representation by definition of the
+    problem. that is narrower than 'no physics can carry it', and the
+    narrower claim is the one that survives.
+
+[4] the rule
+    a readout that works proves the wall was access.
+    a wall that no readout can beat is representation, and the only
+    crossing is a new preparation, not a better instrument.
+    the orientation fold is representation. so the instrument is not the
+    question, and the carrier tomography is not an attempt to read harder:
+    it is an attempt to see whether a carrier with bias exists at all.
+
+==============================================================================
+PASS  14 checks
+  the two wall types are distinguished by whether an accessible set
+  carries the hidden variable
+  the odd channel is not a function of the public channel: the wall
+  is representation RELATIVE TO THE PROJECTION, by explicit collision
+  it becomes access when a realization exposes the shift direction
+  every successful readout in the record was access mode
+  so a working readout is evidence the wall was access, not evidence
+  of a crossing
+==============================================================================
+wrote E16_access_vs_representation.json

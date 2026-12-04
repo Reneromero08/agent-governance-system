@@ -1,0 +1,34 @@
+====================================================================================================
+E163  THE FOLD/COSET RELATION STATE
+====================================================================================================
+prereg PREREG_E163_FOLD_COSET_STATE.md; seed 15600; T=20
+N bits 2048; lambda bits 2038
+E156 control: M=2048; frac=1/32; rhat=1024; p=0.000977
+
+T=20; M=1048576
+  small foldeven p=0.00481788 frac=425/512 rhat=1024
+  small foldbit  p=0.00653379 frac=357/1024 rhat=1024
+  small null     p=1.34504e-05
+  random foldeven p=1.45476e-05 frac=61/1048576 rhat=None
+  random foldbit  p=1.43726e-05 frac=1048443/1048576 rhat=None
+  random null     p=1.34504e-05
+
+fold-even/value circular overlap (small): 0.484653
+
+====================================================================================================
+  PASS  N is 2048 bits and p, q are prime
+  PASS  the small-order base has exact order 1024
+  PASS  the E156 full-orbit control recovers 1024
+  PASS  the small fold-even p_top > 100x the small null
+  PASS  the small fold-even p_top > 100x the random fold-even
+  PASS  the random fold-even p_top < 1e-4 and < 10x its null
+  PASS  the small fold-even peak is concentrated (>4e-3)
+  PASS  the small fold-bit peak is concentrated (>5e-3)
+  PASS  the random fold-bit p_top < 1e-4 and < 10x its null
+  PASS  the random fold-even and fold-bit do not recover an order
+  PASS  the fold-even phase is a different public invariant than the value phase
+  PASS  no general RSA or poly(log N) claim
+  PASS  12/12
+  the fold-even/bit concentrate for the small-order orbit;
+  the random-base fold states match the null. the invariant family is closed.
+wrote E163_fold_coset_state.json

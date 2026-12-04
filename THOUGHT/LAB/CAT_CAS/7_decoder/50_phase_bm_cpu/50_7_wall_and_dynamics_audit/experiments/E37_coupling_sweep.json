@@ -1,0 +1,452 @@
+{
+  "cells": [
+    {
+      "n": 128,
+      "L": 96,
+      "seeds": 12,
+      "rows": [
+        {
+          "n": 128,
+          "L": 96,
+          "h": 1,
+          "edges": 128,
+          "rank": 127,
+          "core": 96,
+          "solved": 12,
+          "trials": 12,
+          "p": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "steps_mean": 27482.333333333332
+        },
+        {
+          "n": 128,
+          "L": 96,
+          "h": 2,
+          "edges": 128,
+          "rank": 127,
+          "core": 96,
+          "solved": 11,
+          "trials": 12,
+          "p": 0.9166666666666666,
+          "ci95": [
+            0.7602869057331314,
+            1.0
+          ],
+          "steps_mean": 50851.25
+        },
+        {
+          "n": 128,
+          "L": 96,
+          "h": 4,
+          "edges": 128,
+          "rank": 127,
+          "core": 96,
+          "solved": 0,
+          "trials": 12,
+          "p": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "steps_mean": 300000.0
+        },
+        {
+          "n": 128,
+          "L": 96,
+          "h": 8,
+          "edges": 128,
+          "rank": 127,
+          "core": 96,
+          "solved": 6,
+          "trials": 12,
+          "p": 0.5,
+          "ci95": [
+            0.21709836809708338,
+            0.7829016319029166
+          ],
+          "steps_mean": 194995.16666666666
+        },
+        {
+          "n": 128,
+          "L": 96,
+          "h": 16,
+          "edges": 128,
+          "rank": 127,
+          "core": 96,
+          "solved": 0,
+          "trials": 12,
+          "p": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "steps_mean": 300000.0
+        },
+        {
+          "n": 128,
+          "L": 96,
+          "h": 32,
+          "edges": 128,
+          "rank": 127,
+          "core": 96,
+          "solved": 2,
+          "trials": 12,
+          "p": 0.16666666666666666,
+          "ci95": [
+            0.0,
+            0.3775290932935149
+          ],
+          "steps_mean": 252165.25
+        },
+        {
+          "n": 128,
+          "L": 96,
+          "h": 48,
+          "edges": 128,
+          "rank": 127,
+          "core": 96,
+          "solved": 4,
+          "trials": 12,
+          "p": 0.3333333333333333,
+          "ci95": [
+            0.06661111689694282,
+            0.6000555497697238
+          ],
+          "steps_mean": 219480.66666666666
+        }
+      ],
+      "diff": 0.6666666666666667,
+      "fisher": 0.0013460761879122358,
+      "shape": false
+    },
+    {
+      "n": 256,
+      "L": 160,
+      "seeds": 10,
+      "rows": [
+        {
+          "n": 256,
+          "L": 160,
+          "h": 1,
+          "edges": 256,
+          "rank": 255,
+          "core": 160,
+          "solved": 10,
+          "trials": 10,
+          "p": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "steps_mean": 48835.9
+        },
+        {
+          "n": 256,
+          "L": 160,
+          "h": 2,
+          "edges": 256,
+          "rank": 255,
+          "core": 160,
+          "solved": 4,
+          "trials": 10,
+          "p": 0.4,
+          "ci95": [
+            0.09635810565733854,
+            0.7036418943426614
+          ],
+          "steps_mean": 189954.8
+        },
+        {
+          "n": 256,
+          "L": 160,
+          "h": 4,
+          "edges": 256,
+          "rank": 255,
+          "core": 160,
+          "solved": 6,
+          "trials": 10,
+          "p": 0.6,
+          "ci95": [
+            0.2963581056573385,
+            0.9036418943426614
+          ],
+          "steps_mean": 215421.0
+        },
+        {
+          "n": 256,
+          "L": 160,
+          "h": 8,
+          "edges": 256,
+          "rank": 255,
+          "core": 160,
+          "solved": 3,
+          "trials": 10,
+          "p": 0.3,
+          "ci95": [
+            0.015969015774687012,
+            0.584030984225313
+          ],
+          "steps_mean": 272773.7
+        },
+        {
+          "n": 256,
+          "L": 160,
+          "h": 16,
+          "edges": 256,
+          "rank": 255,
+          "core": 160,
+          "solved": 1,
+          "trials": 10,
+          "p": 0.1,
+          "ci95": [
+            0.0,
+            0.2859419264179007
+          ],
+          "steps_mean": 284108.6
+        },
+        {
+          "n": 256,
+          "L": 160,
+          "h": 32,
+          "edges": 256,
+          "rank": 255,
+          "core": 160,
+          "solved": 1,
+          "trials": 10,
+          "p": 0.1,
+          "ci95": [
+            0.0,
+            0.2859419264179007
+          ],
+          "steps_mean": 285426.2
+        },
+        {
+          "n": 256,
+          "L": 160,
+          "h": 48,
+          "edges": 256,
+          "rank": 255,
+          "core": 160,
+          "solved": 0,
+          "trials": 10,
+          "p": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "steps_mean": 300000.0
+        }
+      ],
+      "diff": 1.0,
+      "fisher": 1.082508822446903e-05,
+      "shape": true
+    }
+  ],
+  "hs": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    48
+  ],
+  "checks": [
+    {
+      "name": "n=128 L=96 h=1: edges = n",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=1: rank = n-1",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=1: 2-core = L",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=2: edges = n",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=2: rank = n-1",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=2: 2-core = L",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=4: edges = n",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=4: rank = n-1",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=4: 2-core = L",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=8: edges = n",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=8: rank = n-1",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=8: 2-core = L",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=16: edges = n",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=16: rank = n-1",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=16: 2-core = L",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=32: edges = n",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=32: rank = n-1",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=32: 2-core = L",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=48: edges = n",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=48: rank = n-1",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96 h=48: 2-core = L",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96: endpoint difference > 0.5",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96: Fisher p < 0.05",
+      "pass": true
+    },
+    {
+      "name": "n=128 L=96: inverted-U shape",
+      "pass": false
+    },
+    {
+      "name": "n=256 L=160 h=1: edges = n",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=1: rank = n-1",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=1: 2-core = L",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=2: edges = n",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=2: rank = n-1",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=2: 2-core = L",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=4: edges = n",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=4: rank = n-1",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=4: 2-core = L",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=8: edges = n",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=8: rank = n-1",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=8: 2-core = L",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=16: edges = n",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=16: rank = n-1",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=16: 2-core = L",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=32: edges = n",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=32: rank = n-1",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=32: 2-core = L",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=48: edges = n",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=48: rank = n-1",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160 h=48: 2-core = L",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160: endpoint difference > 0.5",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160: Fisher p < 0.05",
+      "pass": true
+    },
+    {
+      "name": "n=256 L=160: inverted-U shape",
+      "pass": true
+    }
+  ],
+  "pass": false
+}
