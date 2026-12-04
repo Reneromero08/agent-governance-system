@@ -2,6 +2,12 @@
 
 # Changelog
 
+## 2026-12-04: Quarantine unused MemoryCassette tests and single-checkout Contracts CI
+
+- Quarantined `test_resident_identity.py` and `test_cassette_restore.py` into `CAPABILITY/TESTBENCH/_quarantined/` (excluded via `pytest.ini` `norecursedirs`) so default CI has zero `sentence-transformers` dependency and `core` runs in ~10s locally / ~4s on GitHub.
+
+- Consolidated `.github/workflows/contracts.yml` into a single-checkout job to eliminate redundant `fetch-depth: 0` cloning on every push/PR.
+
 ## 2026-12-04: CI & test suite deslopification (7.7x faster full push gate)
 
 - Fixed 6 live CI bugs across `.github/workflows/`: installed `pytest` in `contracts.yml` `lab` job, handled force-push ranges in `scope`/`governance`, installed `jsonschema` in `cat-cas-wall-record.yml`, retargeted deleted branch push triggers in `cat-cas-jacobian-holonomy-bridge.yml` and `cat-cas-constraint-relational-trace.yml` to `main`, made historical frozen-SHA fetch non-fatal in `cat-cas-control-plane.yml`, upgraded `release-seal.yml` to `setup-python@v5`, and fixed `commit-manager/run.py` to use `GuardedWriter` `mkdir_auto`/`write_auto`.
