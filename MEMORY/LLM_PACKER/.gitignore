@@ -1,9 +1,0 @@
-_packs/**
-!_packs/
-!_packs/.gitkeep
-!_packs/_archive/
-!_packs/_archive/.gitkeep
-!_packs/_archive/**
-!_packs/_state/
-!_packs/_state/.gitkeep
-!_packs/_system/
