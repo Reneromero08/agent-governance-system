@@ -39,8 +39,8 @@ def temp_output_path(tmp_path: Path) -> Path:
 def mock_writer():
     """Create a mock GuardedWriter for testing."""
     writer = MagicMock()
-    writer.mkdir_durable = MagicMock()
-    writer.write_durable = MagicMock()
+    writer.mkdir_auto = MagicMock()
+    writer.write_auto = MagicMock()
     return writer
 
 
@@ -48,8 +48,7 @@ def mock_writer():
 def basic_input_fixture() -> Dict[str, Any]:
     """Load the basic input fixture."""
     fixture_path = FIXTURES_DIR / "basic" / "input.json"
-    if not fixture_path.exists():
-        pytest.skip(f"Fixture not found: {fixture_path}")
+    assert fixture_path.exists(), f"Basic fixture missing: {fixture_path}"
     return json.loads(fixture_path.read_text(encoding="utf-8"))
 
 
@@ -80,9 +79,9 @@ class TestMcpToolkitOperations:
         result = mcp_toolkit.op_build(input_data, output_path, mock_writer)
 
         assert result == 0
-        mock_writer.write_durable.assert_called_once()
+        mock_writer.write_auto.assert_called_once()
         # Verify output was written
-        call_args = mock_writer.write_durable.call_args
+        call_args = mock_writer.write_auto.call_args
         written_data = json.loads(call_args[0][1])
         assert written_data["status"] == "success"
         assert written_data["task_id"] == "test-build-123"
@@ -104,8 +103,8 @@ class TestMcpToolkitOperations:
         result = mcp_toolkit.op_validate_access(input_data, output_path, mock_writer)
 
         assert result == 0
-        mock_writer.write_durable.assert_called_once()
-        call_args = mock_writer.write_durable.call_args
+        mock_writer.write_auto.assert_called_once()
+        call_args = mock_writer.write_auto.call_args
         written_data = json.loads(call_args[0][1])
         assert "validation_passed" in written_data
         assert "token_waste_detected" in written_data
@@ -129,8 +128,8 @@ class TestMcpToolkitOperations:
 
         # Should return 1 when cortex unavailable, but operation was invoked
         assert result == 1
-        mock_writer.write_durable.assert_called_once()
-        call_args = mock_writer.write_durable.call_args
+        mock_writer.write_auto.assert_called_once()
+        call_args = mock_writer.write_auto.call_args
         written_data = json.loads(call_args[0][1])
         assert "ok" in written_data
         assert "instructions" in written_data
@@ -146,8 +145,8 @@ class TestMcpToolkitOperations:
         result = mcp_toolkit.op_message_board(input_data, output_path, mock_writer)
 
         assert result == 0
-        mock_writer.write_durable.assert_called_once()
-        call_args = mock_writer.write_durable.call_args
+        mock_writer.write_auto.assert_called_once()
+        call_args = mock_writer.write_auto.call_args
         written_data = json.loads(call_args[0][1])
         assert written_data["ok"] is False
         assert written_data["code"] == "NOT_IMPLEMENTED"
@@ -168,8 +167,8 @@ class TestMcpToolkitOperations:
         result = mcp_toolkit.op_precommit(input_data, output_path, mock_writer)
 
         assert result == 0
-        mock_writer.write_durable.assert_called_once()
-        call_args = mock_writer.write_durable.call_args
+        mock_writer.write_auto.assert_called_once()
+        call_args = mock_writer.write_auto.call_args
         written_data = json.loads(call_args[0][1])
         assert written_data["ok"] is True
         assert "checks" in written_data
@@ -196,8 +195,8 @@ class TestMcpToolkitOperations:
 
         # Should return 1 when cortex unavailable, but operation was invoked
         assert result == 1
-        mock_writer.write_durable.assert_called_once()
-        call_args = mock_writer.write_durable.call_args
+        mock_writer.write_auto.assert_called_once()
+        call_args = mock_writer.write_auto.call_args
         written_data = json.loads(call_args[0][1])
         assert "ok" in written_data
         assert "bridge_smoke" in written_data
@@ -213,8 +212,8 @@ class TestMcpToolkitOperations:
         result = mcp_toolkit.op_adapt(input_data, output_path, mock_writer)
 
         assert result == 0
-        mock_writer.write_durable.assert_called_once()
-        call_args = mock_writer.write_durable.call_args
+        mock_writer.write_auto.assert_called_once()
+        call_args = mock_writer.write_auto.call_args
         written_data = json.loads(call_args[0][1])
         assert written_data["status"] == "success"
         assert written_data["task_id"] == "adapt-task-456"
@@ -313,8 +312,7 @@ class TestMcpToolkitFixtures:
     def test_basic_fixture_is_valid_json(self):
         """Test that basic fixture is valid JSON."""
         fixture_path = FIXTURES_DIR / "basic" / "input.json"
-        if not fixture_path.exists():
-            pytest.skip(f"Fixture not found: {fixture_path}")
+        assert fixture_path.exists(), f"Basic fixture missing: {fixture_path}"
 
         data = _load_json(fixture_path)
         assert isinstance(data, dict)
@@ -336,7 +334,7 @@ class TestMcpToolkitFixtures:
 
         # Should complete without exception
         assert result in (0, 1)  # Either success or expected failure
-        mock_writer.write_durable.assert_called_once()
+        mock_writer.write_auto.assert_called_once()
 
 
 class TestMcpToolkitValidateAccess:
@@ -358,7 +356,7 @@ class TestMcpToolkitValidateAccess:
 
         mcp_toolkit.op_validate_access(input_data, output_path, mock_writer)
 
-        call_args = mock_writer.write_durable.call_args
+        call_args = mock_writer.write_auto.call_args
         written_data = json.loads(call_args[0][1])
         assert written_data["recommended_mcp_tool"] == "cortex_query"
 
@@ -378,7 +376,7 @@ class TestMcpToolkitValidateAccess:
 
         mcp_toolkit.op_validate_access(input_data, output_path, mock_writer)
 
-        call_args = mock_writer.write_durable.call_args
+        call_args = mock_writer.write_auto.call_args
         written_data = json.loads(call_args[0][1])
         assert written_data["recommended_mcp_tool"] == "canon_read"
 
@@ -400,7 +398,7 @@ class TestMcpToolkitValidateAccess:
 
         mcp_toolkit.op_validate_access(input_data, output_path, mock_writer)
 
-        call_args = mock_writer.write_durable.call_args
+        call_args = mock_writer.write_auto.call_args
         written_data = json.loads(call_args[0][1])
         assert "token_waste_metrics" in written_data
         metrics = written_data["token_waste_metrics"]

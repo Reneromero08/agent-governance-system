@@ -42,21 +42,22 @@ except ImportError:
     FirewallViolation = None
 
 DURABLE_ROOTS = ["LAW/CONTRACTS/_runs", "CAPABILITY/SKILLS"]
+TMP_ROOTS = ["LAW/CONTRACTS/_runs/_tmp"]
 
 
 def get_writer() -> GuardedWriter:
     """Get a configured GuardedWriter instance."""
     if not GuardedWriter:
         raise RuntimeError("GuardedWriter not available")
-    writer = GuardedWriter(project_root=PROJECT_ROOT, durable_roots=DURABLE_ROOTS)
+    writer = GuardedWriter(project_root=PROJECT_ROOT, tmp_roots=TMP_ROOTS, durable_roots=DURABLE_ROOTS)
     writer.open_commit_gate()
     return writer
 
 
 def write_output(output_path: Path, data: Dict[str, Any], writer: GuardedWriter) -> None:
     """Write JSON output using GuardedWriter."""
-    writer.mkdir_durable(str(output_path.parent))
-    writer.write_durable(str(output_path), json.dumps(data, indent=2, sort_keys=True) + "\n")
+    writer.mkdir_auto(str(output_path.parent))
+    writer.write_auto(str(output_path), json.dumps(data, indent=2, sort_keys=True) + "\n")
 
 
 # ============================================================================

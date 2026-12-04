@@ -20,11 +20,8 @@ if str(REPO_ROOT) not in sys.path:
 
 import pytest
 
-try:
-    from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter
-    from CAPABILITY.PRIMITIVES.write_firewall import FirewallViolation
-except ImportError:
-    pytest.skip("GuardedWriter not available", allow_module_level=True)
+from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter
+from CAPABILITY.PRIMITIVES.write_firewall import FirewallViolation
 
 
 def test_guarded_writer_commit_gate():

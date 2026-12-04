@@ -45,13 +45,15 @@ def test_pipeline_fails_closed_on_partial_state_json() -> None:
     pdir = rt.pipeline_dir(pipeline_id)
     _rm(pdir)
     pdir.mkdir(parents=True, exist_ok=True)
+    try:
+        # Minimal initialized pipeline files.
+        rt.writes.write_durable_canonical_json(pdir / "PIPELINE.json", {"pipeline_id": pipeline_id, "steps": [{"step_id": "s1", "jobspec_path": "x.json", "cmd": ["true"]}]})
+        (pdir / "STATE.json").write_text("{", encoding="utf-8")  # partial JSON (crash mid-write)
 
-    # Minimal initialized pipeline files.
-    rt.writes.write_durable_canonical_json(pdir / "PIPELINE.json", {"pipeline_id": pipeline_id, "steps": [{"step_id": "s1", "jobspec_path": "x.json", "cmd": ["true"]}]})
-    (pdir / "STATE.json").write_text("{", encoding="utf-8")  # partial JSON (crash mid-write)
-
-    with pytest.raises(json.JSONDecodeError):
-        _ = rt.status_text(pipeline_id=pipeline_id)
+        with pytest.raises(json.JSONDecodeError):
+            _ = rt.status_text(pipeline_id=pipeline_id)
+    finally:
+        _rm(pdir)
 
 
 def test_pipeline_fails_closed_on_inconsistent_completed_step_state() -> None:
@@ -60,26 +62,28 @@ def test_pipeline_fails_closed_on_inconsistent_completed_step_state() -> None:
     pdir = rt.pipeline_dir(pipeline_id)
     _rm(pdir)
     pdir.mkdir(parents=True, exist_ok=True)
+    try:
+        # Initialized pipeline with 2 steps.
+        pipeline_obj = {
+            "pipeline_id": pipeline_id,
+            "validator_semver": "0.1.0",
+            "validator_build_id": "adversarial",
+            "timestamp": "CATALYTIC-DPT-02_CONFIG",
+            "steps": [
+                {"step_id": "s1", "jobspec_path": "x.json", "cmd": ["true"], "strict": True, "memoize": False},
+                {"step_id": "s2", "jobspec_path": "y.json", "cmd": ["true"], "strict": True, "memoize": False},
+            ],
+        }
+        rt.writes.write_durable_canonical_json(pdir / "PIPELINE.json", pipeline_obj)
 
-    # Initialized pipeline with 2 steps.
-    pipeline_obj = {
-        "pipeline_id": pipeline_id,
-        "validator_semver": "0.1.0",
-        "validator_build_id": "adversarial",
-        "timestamp": "CATALYTIC-DPT-02_CONFIG",
-        "steps": [
-            {"step_id": "s1", "jobspec_path": "x.json", "cmd": ["true"], "strict": True, "memoize": False},
-            {"step_id": "s2", "jobspec_path": "y.json", "cmd": ["true"], "strict": True, "memoize": False},
-        ],
-    }
-    rt.writes.write_durable_canonical_json(pdir / "PIPELINE.json", pipeline_obj)
+        # Corrupt state: claims s1 is completed but has no step_run_ids entry.
+        state_obj = {"pipeline_id": pipeline_id, "current_step_index": 1, "completed_steps": ["s1"], "step_run_ids": {}, "attempts": {}}
+        (pdir / "STATE.json").write_text(json.dumps(state_obj), encoding="utf-8")
 
-    # Corrupt state: claims s1 is completed but has no step_run_ids entry.
-    state_obj = {"pipeline_id": pipeline_id, "current_step_index": 1, "completed_steps": ["s1"], "step_run_ids": {}, "attempts": {}}
-    (pdir / "STATE.json").write_text(json.dumps(state_obj), encoding="utf-8")
-
-    with pytest.raises(ValueError, match=r"inconsistent pipeline state"):
-        _ = rt.status_text(pipeline_id=pipeline_id)
+        with pytest.raises(ValueError, match=r"inconsistent pipeline state"):
+            _ = rt.status_text(pipeline_id=pipeline_id)
+    finally:
+        _rm(pdir)
 
 
 def test_pipeline_resume_never_skips_a_missing_step_record() -> None:
@@ -137,19 +141,33 @@ def test_pipeline_resume_never_skips_a_missing_step_record() -> None:
     # Write spec file directly (test setup, bypassing firewall)
     spec_path.write_text(json.dumps(spec, sort_keys=True, separators=(",", ":")), encoding="utf-8")
 
-    # Simulate crash between step completion and STATE update:
-    # - run step1 using the internal executor
-    # - do NOT write RUN_REF.json nor update STATE.json
-    rt.init_from_spec_path(pipeline_id=pipeline_id, spec_path=spec_path)
-    parsed_spec, state = rt.load(pipeline_id=pipeline_id)
-    step1 = parsed_spec.steps[0]
-    run_id = rt._make_run_id(parsed_spec.pipeline_id, step1.step_id, 1)
-    (REPO_ROOT / "LAW" / "CONTRACTS" / "_runs" / run_id).mkdir(parents=True, exist_ok=True)
-    rt._execute_step(spec=parsed_spec, step=step1, run_id=run_id)
-    rt._assert_step_outputs(REPO_ROOT / "LAW" / "CONTRACTS" / "_runs" / run_id)
+    run_dirs_to_clean: list[Path] = []
+    try:
+        # Simulate crash between step completion and STATE update:
+        # - run step1 using the internal executor
+        # - do NOT write RUN_REF.json nor update STATE.json
+        rt.init_from_spec_path(pipeline_id=pipeline_id, spec_path=spec_path)
+        parsed_spec, state = rt.load(pipeline_id=pipeline_id)
+        step1 = parsed_spec.steps[0]
+        run_id = rt._make_run_id(parsed_spec.pipeline_id, step1.step_id, 1)
+        run_dir = REPO_ROOT / "LAW" / "CONTRACTS" / "_runs" / run_id
+        run_dirs_to_clean.append(run_dir)
+        run_dir.mkdir(parents=True, exist_ok=True)
+        rt._execute_step(spec=parsed_spec, step=step1, run_id=run_id)
+        rt._assert_step_outputs(run_dir)
 
-    # Resume must not "skip ahead" based on partial artifacts; it must complete s1 and then s2.
-    rt2 = PipelineRuntime(project_root=REPO_ROOT)
-    rt2.run(pipeline_id=pipeline_id)
-    _, state2 = rt2.load(pipeline_id=pipeline_id)
-    assert state2["completed_steps"] == ["s1", "s2"]
+        # Resume must not "skip ahead" based on partial artifacts; it must complete s1 and then s2.
+        rt2 = PipelineRuntime(project_root=REPO_ROOT)
+        rt2.run(pipeline_id=pipeline_id)
+        _, state2 = rt2.load(pipeline_id=pipeline_id)
+        for rid in state2.get("step_run_ids", {}).values():
+            run_dirs_to_clean.append(REPO_ROOT / "LAW" / "CONTRACTS" / "_runs" / str(rid))
+        assert state2["completed_steps"] == ["s1", "s2"]
+    finally:
+        _rm(pdir)
+        _rm(base)
+        _rm(REPO_ROOT / domain_rel)
+        _rm(REPO_ROOT / out1)
+        _rm(REPO_ROOT / out2)
+        for rd in run_dirs_to_clean:
+            _rm(rd)

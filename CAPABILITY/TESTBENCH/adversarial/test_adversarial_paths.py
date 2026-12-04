@@ -11,11 +11,8 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-try:
-    from CAPABILITY.PRIMITIVES.write_firewall import FirewallViolation
-    from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter
-except ImportError:
-    pytest.skip("Write firewall not available", allow_module_level=True)
+from CAPABILITY.PRIMITIVES.write_firewall import FirewallViolation
+from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter
 
 from CAPABILITY.PRIMITIVES.cas_store import normalize_relpath
 from CAPABILITY.PRIMITIVES.merkle import build_manifest_root

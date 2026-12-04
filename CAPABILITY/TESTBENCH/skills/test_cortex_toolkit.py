@@ -55,8 +55,8 @@ def temp_run_dir(tmp_path: Path) -> Path:
 def mock_writer():
     """Create a mock GuardedWriter for testing."""
     mock_gw = mock.MagicMock()
-    mock_gw.mkdir_durable = mock.MagicMock()
-    mock_gw.write_durable = mock.MagicMock()
+    mock_gw.mkdir_auto = mock.MagicMock()
+    mock_gw.write_auto = mock.MagicMock()
     return mock_gw
 
 
@@ -121,7 +121,7 @@ class TestVerifyCasOperation:
         result = cortex_toolkit.op_verify_cas(payload, output_path, mock_writer)
 
         assert result == 0
-        call_args = mock_writer.write_durable.call_args[0]
+        call_args = mock_writer.write_auto.call_args[0]
         output_data = json.loads(call_args[1])
 
         assert output_data["status"] == "success"
@@ -135,7 +135,7 @@ class TestVerifyCasOperation:
 
         result = cortex_toolkit.op_verify_cas(payload, output_path, mock_writer)
 
-        call_args = mock_writer.write_durable.call_args[0]
+        call_args = mock_writer.write_auto.call_args[0]
         output_data = json.loads(call_args[1])
 
         assert output_data["status"] == "failure"
@@ -154,7 +154,7 @@ class TestVerifyCasOperation:
 
         result = cortex_toolkit.op_verify_cas(payload, output_path, mock_writer)
 
-        call_args = mock_writer.write_durable.call_args[0]
+        call_args = mock_writer.write_auto.call_args[0]
         output_data = json.loads(call_args[1])
 
         assert output_data["status"] == "failure"
@@ -186,7 +186,7 @@ class TestSummarizeOperation:
         result = cortex_toolkit.op_summarize(payload, output_path, mock_writer)
 
         assert result == 0
-        call_args = mock_writer.write_durable.call_args[0]
+        call_args = mock_writer.write_auto.call_args[0]
         output_data = json.loads(call_args[1])
 
         assert "safe_filename" in output_data
@@ -204,10 +204,10 @@ class TestSummarizeOperation:
         output_path2 = temp_run_dir / "output2.json"
 
         cortex_toolkit.op_summarize(payload, output_path1, mock_writer)
-        first_call = json.loads(mock_writer.write_durable.call_args[0][1])
+        first_call = json.loads(mock_writer.write_auto.call_args[0][1])
 
         cortex_toolkit.op_summarize(payload, output_path2, mock_writer)
-        second_call = json.loads(mock_writer.write_durable.call_args[0][1])
+        second_call = json.loads(mock_writer.write_auto.call_args[0][1])
 
         assert first_call["summary_sha256"] == second_call["summary_sha256"]
         assert first_call["safe_filename"] == second_call["safe_filename"]
@@ -220,7 +220,7 @@ class TestSummarizeOperation:
         result = cortex_toolkit.op_summarize(payload, output_path, mock_writer)
 
         assert result == 0
-        call_args = mock_writer.write_durable.call_args[0]
+        call_args = mock_writer.write_auto.call_args[0]
         output_data = json.loads(call_args[1])
 
         assert "safe_filename" in output_data

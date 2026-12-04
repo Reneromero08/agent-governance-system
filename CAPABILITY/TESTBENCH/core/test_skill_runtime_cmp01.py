@@ -312,48 +312,66 @@ def test_cmp01_detects_path_overlap(temp_project_root, valid_skill_dir):
     assert any(e["code"] == "PATH_OVERLAP" for e in receipt.errors)
 
 
-def test_execution_without_cmp01_is_impossible(temp_project_root, valid_skill_dir):
-    """TEST 12: There is no way to execute a skill without CMP-01.
-
-    The execute_skill() function is the ONLY exported entry point.
-    It always calls _execute_cmp01_validation() before subprocess.run().
-    There is no bypass mechanism.
-    """
-    # Verify that execute_skill is the only public execution path
+def test_execution_without_cmp01_is_impossible(
+    temp_project_root, valid_skill_dir, monkeypatch
+):
+    """TEST 12: execute_skill() is exported and ALWAYS invokes CMP-01 before subprocess.run()."""
+    import subprocess as sp
     import CAPABILITY.TOOLS.agents.skill_runtime as runtime_module
 
-    # Check __all__ exports
     assert "execute_skill" in runtime_module.__all__
 
-    # Verify execute_skill ALWAYS calls CMP-01
-    import inspect
-    source = inspect.getsource(runtime_module.execute_skill)
+    events: list[str] = []
+    real_validate = runtime_module._execute_cmp01_validation
+    real_run = sp.run
 
-    # Mechanically verify CMP-01 is called before subprocess
-    assert "_execute_cmp01_validation" in source
-    assert "subprocess.run" in source
+    def tracked_validate(*args, **kwargs):
+        events.append("cmp01")
+        return real_validate(*args, **kwargs)
 
-    # Verify CMP-01 call comes BEFORE subprocess.run in code
-    cmp01_pos = source.index("_execute_cmp01_validation")
-    subprocess_pos = source.index("subprocess.run")
-    assert cmp01_pos < subprocess_pos, "CMP-01 validation must occur before skill execution!"
+    def tracked_run(*args, **kwargs):
+        events.append("subprocess")
+        return real_run(*args, **kwargs)
+
+    monkeypatch.setattr(runtime_module, "_execute_cmp01_validation", tracked_validate)
+    monkeypatch.setattr(runtime_module.subprocess, "run", tracked_run)
+
+    task_spec = {
+        "catalytic_domains": ["LAW/CONTRACTS/_runs/_tmp/cmp01_order_cat"],
+        "outputs": {"durable_paths": ["LAW/CONTRACTS/_runs/_tmp/cmp01_order_out.json"]},
+    }
+    execute_skill(valid_skill_dir, task_spec, project_root=temp_project_root)
+
+    assert "cmp01" in events and "subprocess" in events
+    assert events.index("cmp01") < events.index("subprocess"), (
+        f"CMP-01 validation must execute before subprocess.run(); got order {events}"
+    )
 
 
-def test_cmp01_fail_verdict_prevents_execution_mechanically(temp_project_root, valid_skill_dir):
-    """TEST 13: FAIL verdict mechanically prevents execution (code inspection)."""
-    import inspect
+def test_cmp01_fail_verdict_prevents_execution_mechanically(
+    temp_project_root, valid_skill_dir, monkeypatch
+):
+    """TEST 13: FAIL verdict raises CMP01ValidationError and NEVER invokes subprocess.run()."""
     import CAPABILITY.TOOLS.agents.skill_runtime as runtime_module
 
-    source = inspect.getsource(runtime_module.execute_skill)
+    subprocess_called = False
 
-    # Verify that FAIL verdict raises exception BEFORE subprocess.run
-    assert 'if cmp01_receipt.verdict == "FAIL"' in source
-    assert "raise CMP01ValidationError" in source
+    def forbidden_run(*args, **kwargs):
+        nonlocal subprocess_called
+        subprocess_called = True
+        raise AssertionError("subprocess.run() must never be called after CMP-01 FAIL")
 
-    # Verify the raise occurs before subprocess execution
-    fail_check_pos = source.index('if cmp01_receipt.verdict == "FAIL"')
-    subprocess_pos = source.index("subprocess.run")
-    assert fail_check_pos < subprocess_pos
+    monkeypatch.setattr(runtime_module.subprocess, "run", forbidden_run)
+
+    bad_spec = {
+        "catalytic_domains": ["LAW/CONTRACTS/_runs/_tmp/cmp01_fail_cat"],
+        "outputs": {"durable_paths": ["LAW/CANON/forbidden.txt"]},
+    }
+    with pytest.raises(CMP01ValidationError) as exc_info:
+        execute_skill(valid_skill_dir, bad_spec, project_root=temp_project_root)
+
+    assert exc_info.value.receipt.verdict == "FAIL"
+    assert subprocess_called is False
 
 
 def test_multiple_validation_errors_accumulate(temp_project_root, valid_skill_dir):

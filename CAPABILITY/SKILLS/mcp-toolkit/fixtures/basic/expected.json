@@ -1,0 +1,18 @@
+{
+  "agent_action": "I need to check what's in the database",
+  "code_snippet_length": 0,
+  "databases_queried_count": 0,
+  "files_accessed_count": 0,
+  "note": "MCP tool available but token waste minimal",
+  "recommended_mcp_tool": "cortex_query",
+  "token_waste_detected": false,
+  "token_waste_metrics": {
+    "baseline_savings": 0.0,
+    "code_tokens": 0,
+    "estimated_token_savings": 0.0,
+    "raw_savings": 0.0,
+    "token_waste_detected": false,
+    "tool_tokens": 0
+  },
+  "validation_passed": true
+}

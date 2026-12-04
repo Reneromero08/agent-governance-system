@@ -312,9 +312,37 @@ class TestDryRunMode:
 
     def test_dry_run_chain_validates_all_bundles(self, work_area: Path):
         """Dry run for chain validates all bundles without creating directories."""
-        # This test requires chain setup which is complex
-        # Skip if chain verification isn't available
-        pytest.skip("Chain dry-run requires full chain verification setup")
+        run1 = work_area / "chain-dry-1"
+        run2 = work_area / "chain-dry-2"
+        _write_signed_bundle(
+            run_dir=run1,
+            output_rel="LAW/CONTRACTS/_runs/_test_atomic_restore/chain-dry-1/out/a.txt",
+            output_bytes=b"alpha",
+        )
+        _write_signed_bundle(
+            run_dir=run2,
+            output_rel="LAW/CONTRACTS/_runs/_test_atomic_restore/chain-dry-2/out/b.txt",
+            output_bytes=b"beta",
+        )
+
+        restore_root = work_area / "chain-dest"
+        restore_root.mkdir()
+
+        ok_res = restore_chain([run1, run2], restore_root, strict=True, dry_run=True)
+        assert ok_res["ok"] is True
+        assert list(restore_root.iterdir()) == []
+
+        # Second bundle with invalid proof must fail chain dry-run cleanly
+        bad_run2 = work_area / "chain-dry-2-bad"
+        _write_signed_bundle(
+            run_dir=bad_run2,
+            output_rel="LAW/CONTRACTS/_runs/_test_atomic_restore/chain-dry-2-bad/out/b.txt",
+            output_bytes=b"beta",
+            proof_verified=False,
+        )
+        bad_res = restore_chain([run1, bad_run2], restore_root, strict=True, dry_run=True)
+        assert bad_res["ok"] is False
+        assert list(restore_root.iterdir()) == []
 
 
 # =============================================================================

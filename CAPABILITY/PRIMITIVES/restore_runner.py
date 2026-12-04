@@ -402,6 +402,7 @@ def _restore_bundle_impl(
     strict: bool,
     chain_root: Optional[str],
     dry_run: bool = False,
+    allow_nonexistent_root: bool = False,
 ) -> Dict[str, Any]:
     project_root = Path(__file__).resolve().parents[2]
     verifier = BundleVerifier(project_root=project_root)
@@ -410,9 +411,13 @@ def _restore_bundle_impl(
     restore_root = Path(restore_root)
     phase = PHASE_PREFLIGHT
 
-    restore_root_err = _validate_restore_root(restore_root)
-    if restore_root_err is not None:
-        return _result(restore_root_err, phase, ok=False)
+    if allow_nonexistent_root and dry_run:
+        if not restore_root.is_absolute():
+            return _result(RESTORE_CODES["RESTORE_TARGET_NOT_ABSOLUTE"], phase, ok=False)
+    else:
+        restore_root_err = _validate_restore_root(restore_root)
+        if restore_root_err is not None:
+            return _result(restore_root_err, phase, ok=False)
 
     # Eligibility checks (SPECTRUM-06 8.4.3 order).
     verify_result = verifier.verify_bundle_spectrum05(run_dir=run_dir, strict=strict, check_proof=False)
@@ -704,6 +709,7 @@ def restore_chain(
                 strict=strict,
                 chain_root=chain_root,
                 dry_run=True,
+                allow_nonexistent_root=True,
             )
             if not bundle_result["ok"]:
                 return bundle_result

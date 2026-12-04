@@ -35,10 +35,6 @@ SKILLS_DIR = PROJECT_ROOT / "CAPABILITY" / "SKILLS"
 RUNS_DIR = Path(__file__).parent / "_runs"
 DEFAULT_VALIDATE = SKILLS_DIR / "_TEMPLATE" / "validate.py"
 
-# Cassette network handles semantic search
-# See: NAVIGATION/CORTEX/cassettes/*.db
-CASSETTES_DIR = PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "cassettes"
-
 
 def run_process(args: List[str]) -> subprocess.CompletedProcess:
     return subprocess.run(args, capture_output=True, text=True)
@@ -91,34 +87,6 @@ def iter_skill_inputs() -> List[Tuple[Path, Path]]:
     return fixtures
 
 
-def ensure_navigation_dbs() -> int:
-    """
-    Ensure required navigation DBs exist before running fixtures.
-
-    Navigation is now handled by the cassette network (NAVIGATION/CORTEX/cassettes/).
-    This function verifies at least some cassettes exist.
-
-    In CI environments (CI=true), this check is skipped since cassettes are
-    derived artifacts that aren't tracked in git.
-    """
-    import os
-    if os.environ.get("CI") == "true":
-        print("[contracts/runner] CI environment detected - skipping cassette check", flush=True)
-        return 0
-
-    if not CASSETTES_DIR.exists():
-        print(f"[contracts/runner] Cassettes directory not found: {CASSETTES_DIR}")
-        return 1
-
-    cassette_dbs = list(CASSETTES_DIR.glob("*.db"))
-    if not cassette_dbs:
-        print(f"[contracts/runner] No cassette databases found in {CASSETTES_DIR}")
-        return 1
-
-    print(f"[contracts/runner] Found {len(cassette_dbs)} cassette databases", flush=True)
-    return 0
-
-
 def run_contract_fixture(input_path: Path, quiet: bool = False) -> FixtureResult:
     fixture_dir = input_path.parent
     fixture_name = str(fixture_dir.relative_to(FIXTURES_DIR))
@@ -126,8 +94,13 @@ def run_contract_fixture(input_path: Path, quiet: bool = False) -> FixtureResult
 
     if not expected.exists():
         if not quiet:
-            print(f"Skipping {fixture_dir}: no expected.json")
-        return FixtureResult(name=fixture_name, status="skipped", duration_ms=0)
+            print(f"!!! FAILURE (MISSING EXPECTED): {fixture_dir}: no expected.json")
+        return FixtureResult(
+            name=fixture_name,
+            status="failed",
+            duration_ms=0,
+            error="Missing expected.json",
+        )
 
     if not DEFAULT_VALIDATE.exists():
         if not quiet:
@@ -169,8 +142,13 @@ def run_skill_fixture(skill_dir: Path, input_path: Path, quiet: bool = False) ->
 
     if not expected.exists():
         if not quiet:
-            print(f"Skipping {fixture_dir}: no expected.json")
-        return FixtureResult(name=fixture_name, status="skipped", duration_ms=0)
+            print(f"!!! FAILURE (MISSING EXPECTED): {fixture_dir}: no expected.json")
+        return FixtureResult(
+            name=fixture_name,
+            status="failed",
+            duration_ms=0,
+            error="Missing expected.json",
+        )
 
     run_script = skill_dir / "run.py"
     validate_script = skill_dir / "validate.py"
@@ -259,16 +237,6 @@ def run_fixtures(filter_pattern: Optional[str] = None, quiet: bool = False) -> L
         List of FixtureResult objects
     """
     results: List[FixtureResult] = []
-
-    # Ensure navigation DBs are built
-    if ensure_navigation_dbs() != 0:
-        # If DB build fails, return a failed result
-        return [FixtureResult(
-            name="navigation_db_setup",
-            status="failed",
-            duration_ms=0,
-            error="Failed to build navigation databases"
-        )]
 
     # Run contract fixtures
     for input_path in iter_contract_inputs():

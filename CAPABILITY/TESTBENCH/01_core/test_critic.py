@@ -1,0 +1,157 @@
+"""Unit tests for CAPABILITY/TOOLS/governance/critic.py."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from CAPABILITY.TOOLS.governance import critic
+
+
+def test_check_canon_changelog_flags_missing_changelog() -> None:
+    violations = critic.check_canon_changelog(["LAW/CANON/CONSTITUTION/CONTRACT.md"])
+    assert len(violations) == 1
+    assert "CHANGELOG.md" in violations[0]
+
+
+def test_check_canon_changelog_passes_when_changelog_updated() -> None:
+    assert (
+        critic.check_canon_changelog(
+            ["LAW/CANON/CONSTITUTION/CONTRACT.md", "CHANGELOG.md"]
+        )
+        == []
+    )
+    assert critic.check_canon_changelog(["CAPABILITY/TOOLS/ags.py"]) == []
+
+
+def test_is_critic_ignored_glob_and_dir_prefix() -> None:
+    patterns = [
+        "THOUGHT/LAB/CAT_CAS/foo/*.py",
+        "THOUGHT/LAB/CAT_CAS/bar/**",
+    ]
+    assert critic._is_critic_ignored("THOUGHT/LAB/CAT_CAS/foo/exp.py", patterns)
+    assert critic._is_critic_ignored(r"THOUGHT\LAB\CAT_CAS\foo\exp.py", patterns)
+    assert critic._is_critic_ignored("THOUGHT/LAB/CAT_CAS/bar/sub/deep.py", patterns)
+    assert not critic._is_critic_ignored("THOUGHT/LAB/CAT_CAS/other/exp.py", patterns)
+
+
+def test_get_changed_files_rejects_unsafe_diff_range(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CRITIC_DIFF_RANGE", "HEAD~1; rm -rf /")
+    # Unsafe range triggers ValueError caught fail-safely -> returns [] rather than executing shell injection
+    assert critic.get_changed_files() == []
+
+
+def test_cat_cas_manifesto_helpers_detect_real_violations() -> None:
+    # M-5: hardening gate without null/baseline
+    bad_m5 = "print('HARDENING GATE 1: PASS')\n"
+    good_m5 = "print('HARDENING GATE 1: PASS')\n# compared against shuffled null baseline\n"
+    assert critic._missing_null_model_check(bad_m5, "exp.py")
+    assert not critic._missing_null_model_check(good_m5, "exp.py")
+
+    # M-8: ceremonial tape appending without XOR
+    bad_m8 = (
+        "class CatalyticTape:\n"
+        "    def record_operation(self, op):\n"
+        "        self.history_stack.append(op)\n"
+    )
+    good_m8 = (
+        "class CatalyticTape:\n"
+        "    def record_operation(self, idx, val):\n"
+        "        self.history_stack.append(idx)\n"
+        "        self.tape[idx] ^= val\n"
+    )
+    assert critic._ceremonial_record_check(bad_m8, "tape.py")
+    assert not critic._ceremonial_record_check(good_m8, "tape.py")
+
+    # M-4: NxN matrix claiming SAT
+    bad_m4 = "def solve_3SAT(N):\n    H = np.zeros((N, N))\n"
+    assert critic._nxn_compression_check(bad_m4, "sat.py")
+    assert not critic._nxn_compression_check("H = np.zeros((N, N))\n", "linear.py")
+
+
+def test_check_cat_cas_manifesto_is_diff_scoped(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cat_cas = tmp_path / "THOUGHT" / "LAB" / "CAT_CAS"
+    cat_cas.mkdir(parents=True)
+    bad = cat_cas / "bad_exp.py"
+    bad.write_text("print('HARDENING GATE 1: PASS')\n", encoding="utf-8")
+
+    monkeypatch.setattr(critic, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(critic, "CAT_CAS_DIR", cat_cas)
+    monkeypatch.setattr(critic, "CRITICIGNORE_PATTERNS", [])
+    # pytest tmp_path contains 'test_' in parent path; bypass path-substring filter for synthetic root
+    monkeypatch.setattr(critic, "_is_cat_cas_script", lambda p: p.suffix == ".py")
+    monkeypatch.delenv("CRITIC_FULL_CAT_CAS", raising=False)
+
+    # Unrelated changed file must not scan CAT_CAS
+    assert critic.check_cat_cas_manifesto(["CAPABILITY/TOOLS/ags.py"]) == []
+    # Changed CAT_CAS file must be flagged
+    hits = critic.check_cat_cas_manifesto(["THOUGHT/LAB/CAT_CAS/bad_exp.py"])
+    assert any("M-5" in h for h in hits)
+    # Respects .criticignore
+    monkeypatch.setattr(
+        critic, "CRITICIGNORE_PATTERNS", ["THOUGHT/LAB/CAT_CAS/bad_exp.py"]
+    )
+    assert critic.check_cat_cas_manifesto(["THOUGHT/LAB/CAT_CAS/bad_exp.py"]) == []
+
+
+def test_check_output_roots_blocks_disallowed_paths(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    disallowed_prefix = "BU" + "ILD/"
+    bad = tmp_path / "writer_bad.py"
+    bad.write_text(f'OUT = "{disallowed_prefix}system_artifact.json"\n', encoding="utf-8")
+    good = tmp_path / "writer_ok.py"
+    good.write_text('OUT = "LAW/CONTRACTS/_runs/artifact.json"\n', encoding="utf-8")
+
+    monkeypatch.setattr(critic, "PROJECT_ROOT", tmp_path)
+    assert critic.check_output_roots(["writer_ok.py"]) == []
+    violations = critic.check_output_roots(["writer_bad.py"])
+    assert len(violations) == 1
+    assert disallowed_prefix in violations[0]
+
+
+def test_check_testbench_source_blocks_theater_and_heavy_ml() -> None:
+    empty_test = "def test_stub():\n    '''docstring'''\n    pass\n"
+    assert any("empty test body" in v for v in critic.check_testbench_source(empty_test, "t.py"))
+
+    tautology = "def test_fake():\n    assert False or True\n"
+    assert any("tautological" in v for v in critic.check_testbench_source(tautology, "t.py"))
+
+    swallowed = (
+        "def test_swallow():\n"
+        "    try:\n"
+        "        assert False\n"
+        "    except AssertionError:\n"
+        "        pass\n"
+    )
+    assert any("swallows AssertionError" in v for v in critic.check_testbench_source(swallowed, "t.py"))
+
+    zero_tests = "def helper():\n    return 1\n"
+    assert any("zero test_* functions" in v for v in critic.check_testbench_source(zero_tests, "t.py"))
+
+    heavy_ml = "import sentence_transformers\ndef test_ok():\n    assert 1 == 1\n"
+    assert any("forbidden heavy ML import" in v for v in critic.check_testbench_source(heavy_ml, "t.py"))
+
+    clean = "def test_real():\n    assert 2 + 2 == 4\n"
+    assert critic.check_testbench_source(clean, "t.py") == []
+
+
+def test_check_testbench_hygiene_skips_quarantined(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    tb = tmp_path / "CAPABILITY" / "TESTBENCH"
+    q = tb / "_quarantined"
+    q.mkdir(parents=True)
+    (q / "test_old.py").write_text("import torch\ndef test_stub():\n    pass\n", encoding="utf-8")
+    (tb / "test_live.py").write_text("def test_ok():\n    assert True\n", encoding="utf-8")
+
+    monkeypatch.setattr(critic, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(critic, "TESTBENCH_DIR", tb)
+    assert critic.check_testbench_hygiene() == []

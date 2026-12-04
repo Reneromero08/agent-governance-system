@@ -2,6 +2,15 @@
 
 # Changelog
 
+## 2026-12-04: Harden test invariants, remove dead cassette checks, and add governance gate unit tests
+
+- Replaced regex-based `test_no_raw_writes.py` with AST scanning (closes inline `#` comment bypass and catches bare `open(..., "w")`), enforced repo-relative exemptions only, and added regression self-tests.
+- Removed dead local cassette DB enforcement from `LAW/CONTRACTS/runner.py` and made missing `expected.json` fail closed (`INV-018`); fixed `GuardedWriter` `tmp_roots`/`write_auto` bugs in `mcp-toolkit/run.py` and `cortex-toolkit/run.py`, added deterministic `expected.json` fixtures for both, and renamed 4 non-runner sample JSON payloads so `runner.py` validates 29/29 real fixtures with 0 skips.
+- Quarantined remaining cassette test `test_cassette_receipt.py` into `CAPABILITY/TESTBENCH/_quarantined/`, removed dead `NAVIGATION/CORTEX/cassettes/` trigger from `push_test_plan.py`, fixed stale `CANON/` path in `critic.py::check_canon_changelog`, and updated `test_schemas.py` to Draft-7 meta-validate all 11 `LAW/SCHEMAS/*.schema.json` files without silent skips.
+- Added isolated unit tests for previously untested critical governance gates: `01_core/test_critic.py`, `01_core/test_lab_isolation_acceptance.py`, and `01_core/test_mcp_server_governance.py`.
+- Added INV-018 anti-theater AST hygiene gate (`check_testbench_hygiene()`) to `critic.py` (blocks empty `pass`/`...` tests, `assert ... or True`, swallowed `AssertionError`, 0-test `test_*.py` files, and `sentence_transformers`/`torch` imports outside `_quarantined/`), enabled `--strict-markers --strict-config` in `pytest.ini`, replaced deprecated `datetime.utcnow()` in `skill_runtime.py`, and added `finally` temp-dir cleanup in `test_adversarial_pipeline_resume.py`.
+- Fixed `restore_runner.py::restore_chain(dry_run=True)` failing with `RESTORE_TARGET_NOT_EXIST` on uncreated per-bundle subdirs, replaced the permanently skipped chain dry-run test in `test_atomic_restore.py` with a real 2-bundle valid/invalid test, replaced `inspect.getsource()` checks in `test_skill_runtime_cmp01.py` with runtime behavioral assertions, and removed 4 fail-open `pytest.skip` fallbacks across `test_adversarial_paths.py`, `test_guarded_writer_commit_gate.py`, and `test_mcp_toolkit.py`.
+
 ## 2026-12-04: Drop stale pip cache, unused scipy, and redundant setup-node in Contracts CI
 
 - Removed stale `cache: pip` restore (`32s` downloading old PyTorch cache), dropped unused `scipy` and redundant `actions/setup-node@v4` (using preinstalled runner `node`), and combined dependency installation into a single `--no-cache-dir` pip call in `.github/workflows/contracts.yml`.

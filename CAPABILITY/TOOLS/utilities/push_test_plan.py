@@ -81,7 +81,6 @@ RISK_GROUPS = (
             "CAPABILITY/SKILLS/mcp-toolkit/",
             "CAPABILITY/TESTBENCH/mcp-capability-tests/",
             "CAPABILITY/TOOLS/catalytic/",
-            "NAVIGATION/CORTEX/cassettes/",
             "NAVIGATION/CORTEX/network/",
         ),
         trigger_exact=(

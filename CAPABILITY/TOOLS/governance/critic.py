@@ -17,6 +17,7 @@ Exit codes:
 - 1: Violations found
 """
 
+import ast
 import os
 import re
 import subprocess
@@ -112,14 +113,14 @@ def get_changed_files() -> List[str]:
 
 
 def check_canon_changelog(changed_files: List[str]) -> List[str]:
-    """Check that CANON changes have corresponding CHANGELOG entries."""
+    """Check that LAW/CANON changes have corresponding CHANGELOG.md entries."""
     violations = []
-    canon_changes = [f for f in changed_files if f.startswith("CANON/") and f != "CANON/CHANGELOG.md"]
-    changelog_changed = any(f == "CANON/CHANGELOG.md" for f in changed_files)
+    canon_changes = [f for f in changed_files if f.startswith("LAW/CANON/")]
+    changelog_changed = any(f in ("CHANGELOG.md", "LAW/CANON/CHANGELOG.md") for f in changed_files)
     
     if canon_changes and not changelog_changed:
         violations.append(
-            f"CANON files changed ({', '.join(canon_changes)}) but CHANGELOG.md was not updated"
+            f"LAW/CANON files changed ({', '.join(canon_changes)}) but CHANGELOG.md was not updated"
         )
     return violations
 
@@ -597,6 +598,104 @@ def check_cat_cas_manifesto(changed_files: List[str] | None = None, *, full_scan
 
 
 # ======================================================================
+# TESTBENCH ANTI-THEATER HYGIENE (INV-018)
+# ======================================================================
+
+TESTBENCH_DIR = PROJECT_ROOT / "CAPABILITY" / "TESTBENCH"
+FORBIDDEN_TESTBENCH_IMPORTS = {"sentence_transformers", "torch"}
+
+
+def _is_docstring_stmt(stmt: ast.stmt) -> bool:
+    return (
+        isinstance(stmt, ast.Expr)
+        and isinstance(stmt.value, ast.Constant)
+        and isinstance(stmt.value.value, str)
+    )
+
+
+def _is_noop_stmt(stmt: ast.stmt) -> bool:
+    return isinstance(stmt, ast.Pass) or (
+        isinstance(stmt, ast.Expr)
+        and isinstance(stmt.value, ast.Constant)
+        and stmt.value.value is Ellipsis
+    )
+
+
+def check_testbench_source(content: str, relpath: str) -> List[str]:
+    """AST-scan a single active test_*.py file for test theater and heavy ML imports."""
+    violations: List[str] = []
+    try:
+        tree = ast.parse(content, filename=relpath)
+    except SyntaxError as exc:
+        return [f"{relpath}:{exc.lineno or 0}: INV-018 syntax error in test file ({exc.msg})"]
+
+    test_count = 0
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            mods = (
+                [a.name for a in node.names]
+                if isinstance(node, ast.Import)
+                else ([node.module] if node.module else [])
+            )
+            for mod in mods:
+                top = mod.split(".")[0]
+                if top in FORBIDDEN_TESTBENCH_IMPORTS:
+                    violations.append(
+                        f"{relpath}:{node.lineno}: forbidden heavy ML import '{mod}' in active TESTBENCH (quarantine instead)"
+                    )
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test_"):
+            test_count += 1
+            body = [s for s in node.body if not _is_docstring_stmt(s)]
+            if not body or all(_is_noop_stmt(s) for s in body):
+                violations.append(
+                    f"{relpath}:{node.lineno}: INV-018 empty test body in '{node.name}'"
+                )
+        elif isinstance(node, ast.Assert):
+            if isinstance(node.test, ast.BoolOp) and isinstance(node.test.op, ast.Or):
+                for val in node.test.values:
+                    if isinstance(val, ast.Constant) and bool(val.value):
+                        violations.append(
+                            f"{relpath}:{node.lineno}: INV-018 tautological 'assert ... or {val.value!r}'"
+                        )
+        elif isinstance(node, ast.ExceptHandler):
+            catches_assert = False
+            if node.type is None:
+                catches_assert = True
+            elif isinstance(node.type, ast.Name) and node.type.id == "AssertionError":
+                catches_assert = True
+            elif isinstance(node.type, ast.Tuple):
+                catches_assert = any(
+                    isinstance(e, ast.Name) and e.id == "AssertionError"
+                    for e in node.type.elts
+                )
+            if catches_assert and all(_is_noop_stmt(s) for s in node.body):
+                violations.append(
+                    f"{relpath}:{node.lineno}: INV-018 swallows AssertionError/bare except with no-op"
+                )
+
+    if test_count == 0:
+        violations.append(f"{relpath}: INV-018 test_*.py defines zero test_* functions")
+
+    return violations
+
+
+def check_testbench_hygiene() -> List[str]:
+    """Enforce INV-018 anti-theater hygiene across active CAPABILITY/TESTBENCH/test_*.py files."""
+    violations: List[str] = []
+    if not TESTBENCH_DIR.exists():
+        return violations
+
+    for py_file in sorted(TESTBENCH_DIR.rglob("test_*.py")):
+        if "_quarantined" in py_file.parts or "__pycache__" in py_file.parts:
+            continue
+        relpath = py_file.relative_to(PROJECT_ROOT).as_posix()
+        content = py_file.read_text(encoding="utf-8", errors="ignore")
+        violations.extend(check_testbench_source(content, relpath))
+
+    return violations
+
+
+# ======================================================================
 
 
 def main() -> int:
@@ -621,6 +720,7 @@ def main() -> int:
     all_violations.extend(check_context_edits(changed_files))  # Check ADR-016 compliance
     all_violations.extend(check_output_roots(changed_files))  # Check CONTRACT Rule 6
     all_violations.extend(check_cat_cas_manifesto(changed_files, full_scan=full_cat_cas))
+    all_violations.extend(check_testbench_hygiene())  # Check INV-018 anti-theater hygiene
 
     
     if all_violations:
