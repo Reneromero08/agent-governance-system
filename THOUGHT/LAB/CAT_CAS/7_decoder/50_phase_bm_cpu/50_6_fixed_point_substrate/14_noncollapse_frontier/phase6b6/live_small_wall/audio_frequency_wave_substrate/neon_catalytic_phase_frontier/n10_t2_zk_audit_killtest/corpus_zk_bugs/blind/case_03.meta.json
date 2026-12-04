@@ -1,0 +1,23 @@
+{
+  "case_id": "case_03",
+  "declared_public_inputs": [
+    "recipient"
+  ],
+  "field": "BN254",
+  "fixed_inputs": {
+    "commitment": "90",
+    "secret": "9"
+  },
+  "format": "circom",
+  "honest_witness": {
+    "commitment": "90",
+    "recipient": "12345",
+    "secret": "9",
+    "sq": "81"
+  },
+  "prime": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+  "source_file": "case_03.circom",
+  "target_signals": [
+    "recipient"
+  ]
+}

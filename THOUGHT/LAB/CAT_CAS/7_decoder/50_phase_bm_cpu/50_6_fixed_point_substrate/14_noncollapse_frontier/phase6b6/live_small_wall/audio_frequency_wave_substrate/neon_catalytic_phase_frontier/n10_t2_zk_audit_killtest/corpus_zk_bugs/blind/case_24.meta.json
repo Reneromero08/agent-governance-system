@@ -1,0 +1,42 @@
+{
+  "case_id": "case_24",
+  "declared_public_inputs": [
+    "a",
+    "b"
+  ],
+  "field": "BN254",
+  "fixed_inputs": {
+    "a": "17",
+    "b": "5"
+  },
+  "format": "circom",
+  "honest_witness": {
+    "a": "17",
+    "b": "5",
+    "lt_a": "2",
+    "lt_b": "5",
+    "lt_bits_0": "1",
+    "lt_bits_1": "0",
+    "lt_bits_2": "1",
+    "lt_bits_3": "1",
+    "lt_bits_4": "0",
+    "lt_d": "13",
+    "lt_out": "1",
+    "q": "3",
+    "qb_0": "1",
+    "qb_1": "1",
+    "qb_2": "0",
+    "qb_3": "0",
+    "r": "2",
+    "rb_0": "0",
+    "rb_1": "1",
+    "rb_2": "0",
+    "rb_3": "0"
+  },
+  "prime": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+  "source_file": "case_24.circom",
+  "target_signals": [
+    "q",
+    "r"
+  ]
+}

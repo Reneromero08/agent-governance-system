@@ -1,0 +1,29 @@
+Subject: Lean 4.35.0 passive catalytic register programs: r=4 t=6 (x^13) & graded-triangular Theta(m^4) Pareto frontier (down to log_23 8 = 0.6632)
+
+Dear A. S. Donahue and Vinciguerra,
+
+We have been studying your passive catalytic register program framework (Donahue v1.1.0; Vinciguerra arXiv:2609.18692, Def. 2.2 & Thm. 5.2) and wanted to ask whether any of the following constructions--in particular the r=4 iterated Strang chain or the graded-triangular multi-register low-weight (w_max=2) matrix-powering programs--are already known or superseded:
+
+All programs below lie strictly inside Vinciguerra Def. 2.2 (passive O, det=+1 STame_{r-1} shears, exact polynomial restoration, weighted-homogeneous with input accesses on weight-1 registers only) and are formalized over arbitrary commutative rings CRing R with invertible D (plus concrete ModP non-vacuity witnesses; under Thm. 5.2, valid over fields with char p > max(delta, ell+1) and p does not divide D):
+
+  Program                   (r,t)  Weights     N   log_N t   Matrix Scalars S(m) (m=2/3)      Minimal Factored D & Bad Primes (p | D)                    Lean 4.35.0 Theorem
+  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  prog4reg_t6_x13 [op:r4]   (4,6)  (1,2,3)    13  0.698555   1/6 m^6+m^4+23/6 m^2 (42/252)    2^3*3^22*5^10                    {2,3,5}                     CatalyticN9B.four_reg_6call_x13
+  prog8_d2_x13              (3,8)  (1,2)      13  0.810714   1/2 m^4+7/2 m^2      (22/72)     (char 0 / p nmid D; ModP wit.)   (d=2 lift)                  CatalyticN9B.three_reg_8call_d2_x13
+  prog4reg_m4_sl2_t6_x11    (4,6)  (1,1,2)    11  0.747222   1/2 m^4+9/2 m^2      (26/81)     2^19*3^7*29                      {2,3,29}                    CatalyticT1.four_reg_m4_sl2_6call_x11
+  prog5reg_m4_sl3_t6_x13    (5,6)  (1,1,1,2)  13  0.698555   1/2 m^4+11/2 m^2     (30/90)     2^17*3^8*5^3*17*31*37            {2,3,5,17,31,37}            CatalyticT1.five_reg_m4_sl3_6call_x13
+  prog5reg_m4_par_t6_x13    (5,6)  (1,2,2,2)  13  0.698555   3/2 m^4+9/2 m^2      (42/162)    2^16*3^3*5^2*7                   {2,3,5,7}                   CatalyticT1.five_reg_m4_par_6call_x13
+  prog5reg_m4_par_t8_x23    (5,8)  (1,2,2,2)  23  0.663194   3/2 m^4+9/2 m^2      (42/162)    2^39*3^8*5^5*7^3*13              {2,3,5,7,13}                CatalyticT1.five_reg_m4_par_8call_x23
+
+Highlights:
+- prog4reg_t6_x13 resolves Donahue Open Problem 6.2 (op:r4: D^{pass}_{4,Q}(6) >= 13) via exp(x A_2)exp(x B)exp(x A_{-4})exp(x B)exp(x A_2)exp(x B) = Id (bad primes {2,3,5}, zero scalar overhead vs Vinciguerra r=4).
+- Trading register count for maximum weight w_max=2 yields Pareto-dominating matrix-powering programs: prog5reg_m4_sl3_t6_x13 breaks 0.70 with strictly fewer scalars than Vinciguerra's Theta(m^6) r=4 program for all m >= 2 (30 < 42, 90 < 252), and prog5reg_m4_par_t8_x23 reaches log_23 8 = 0.663194 < 2/3, dominating both Vinciguerra (0.7124) and prog4reg_t6_x13 (0.6986) Theta(m^6) records for all m >= 3 (tying 42=42 at m=2).
+
+Both packages are self-contained zero-Mathlib Lean 4.35.0 / Lake 5.0.0 projects (zero sorry, zero native_decide / Lean.ofReduceBool, standard axioms only [propext, Classical.choice, Quot.sound]):
+1. Inside n9b_lean_kernel_and_r5_ladder/lean_proofs/:
+   lake build --no-ansi && lake env lean AxiomAudit.lean && lake env leanchecker CatalyticN9B
+2. Inside n10_t1_tame_catalysis/tame_discovery/lean_proofs/ (run leanchecker per leaf module sequentially to keep RSS <= 5.6 GiB):
+   lake build CatalyticT1 AxiomAudit && lake env lean AxiomAudit.lean
+   for mod in CatalyticT1.CommRing CatalyticT1.Poly3 CatalyticT1.Poly4 CatalyticT1.Poly5 CatalyticT1.Separations CatalyticT1.FourRegM4SL2 CatalyticT1.FiveRegM4ParT6 CatalyticT1.FiveRegM4ParT8States CatalyticT1.FiveRegM4ParT8S0 CatalyticT1.FiveRegM4ParT8 CatalyticT1.NonVacuity AxiomAudit CatalyticT1.FiveRegM4SL3T6 CatalyticT1.FiveRegM4ParT8S1 CatalyticT1.FiveRegM4ParT8S2 CatalyticT1.FiveRegM4ParT8S3 CatalyticT1.FiveRegM4ParT8S4 CatalyticT1.FiveRegM4ParT8S5 CatalyticT1.FiveRegM4ParT8S6 CatalyticT1.FiveRegM4ParT8S7; do lake env leanchecker --verbose "$mod" || exit 1; done
+
+Happy to send both standalone Lean packages if helpful--mainly checking whether this ground has already been covered before we explore non-commutative M_m(K) registers and higher-weight Pareto floors.

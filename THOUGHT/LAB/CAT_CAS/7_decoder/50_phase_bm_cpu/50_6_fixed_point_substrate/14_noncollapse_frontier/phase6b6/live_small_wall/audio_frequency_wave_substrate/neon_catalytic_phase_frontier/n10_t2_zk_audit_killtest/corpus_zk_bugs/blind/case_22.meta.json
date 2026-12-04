@@ -1,0 +1,22 @@
+{
+  "case_id": "case_22",
+  "declared_public_inputs": [
+    "val"
+  ],
+  "field": "BN254",
+  "fixed_inputs": {
+    "val": "300"
+  },
+  "format": "circom",
+  "honest_witness": {
+    "hi": "1",
+    "lo": "44",
+    "val": "300"
+  },
+  "prime": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+  "source_file": "case_22.circom",
+  "target_signals": [
+    "lo",
+    "hi"
+  ]
+}

@@ -1,0 +1,11 @@
+.lake/
+*.olean
+*.ilean
+*.trace
+*.hash
+__pycache__/
+*.pyc
+probe_tame_c
+*_bin
+*.o
+*.so

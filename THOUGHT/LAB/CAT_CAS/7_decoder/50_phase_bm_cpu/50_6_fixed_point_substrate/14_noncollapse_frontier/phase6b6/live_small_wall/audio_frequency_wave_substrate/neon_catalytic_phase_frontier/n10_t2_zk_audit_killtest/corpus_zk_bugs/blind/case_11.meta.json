@@ -1,0 +1,31 @@
+{
+  "case_id": "case_11",
+  "declared_public_inputs": [
+    "inL",
+    "inR",
+    "h_pub"
+  ],
+  "field": "BN254",
+  "fixed_inputs": {
+    "h_pub": "16",
+    "inL": "3",
+    "inR": "7"
+  },
+  "format": "circom",
+  "honest_witness": {
+    "h_pub": "16",
+    "inL": "3",
+    "inR": "7",
+    "outL": "3",
+    "outR": "7",
+    "s": "0",
+    "sq": "9"
+  },
+  "prime": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+  "source_file": "case_11.circom",
+  "target_signals": [
+    "s",
+    "outL",
+    "outR"
+  ]
+}

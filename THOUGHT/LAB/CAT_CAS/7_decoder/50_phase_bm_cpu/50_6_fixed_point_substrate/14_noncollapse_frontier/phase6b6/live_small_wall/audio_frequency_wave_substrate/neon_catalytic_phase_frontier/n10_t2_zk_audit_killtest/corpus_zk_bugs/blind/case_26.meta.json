@@ -1,0 +1,25 @@
+{
+  "case_id": "case_26",
+  "declared_public_inputs": [
+    "x",
+    "k"
+  ],
+  "field": "BN254",
+  "fixed_inputs": {
+    "k": "11",
+    "x": "5"
+  },
+  "format": "circom",
+  "honest_witness": {
+    "k": "11",
+    "out": "4107",
+    "t1": "16",
+    "t2": "256",
+    "x": "5"
+  },
+  "prime": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+  "source_file": "case_26.circom",
+  "target_signals": [
+    "out"
+  ]
+}

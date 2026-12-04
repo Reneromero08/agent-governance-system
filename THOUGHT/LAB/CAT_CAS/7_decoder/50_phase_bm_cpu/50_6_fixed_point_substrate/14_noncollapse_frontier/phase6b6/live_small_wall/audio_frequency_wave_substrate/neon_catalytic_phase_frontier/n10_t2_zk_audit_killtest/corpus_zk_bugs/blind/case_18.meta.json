@@ -1,0 +1,62 @@
+{
+  "case_id": "case_18",
+  "declared_public_inputs": [
+    "s_add_r0",
+    "s_mul_r1",
+    "a_r0",
+    "a_r1",
+    "b_r0",
+    "b_r1"
+  ],
+  "field": "BabyBear",
+  "fixed_inputs": {
+    "a_r0": "3",
+    "a_r1": "4",
+    "a_r2": "5",
+    "a_r3": "6",
+    "b_r0": "7",
+    "b_r1": "8",
+    "b_r2": "9",
+    "b_r3": "10",
+    "s_add_r0": "1",
+    "s_add_r1": "0",
+    "s_add_r2": "1",
+    "s_add_r3": "0",
+    "s_mul_r0": "0",
+    "s_mul_r1": "1",
+    "s_mul_r2": "0",
+    "s_mul_r3": "1"
+  },
+  "format": "plonky3_air",
+  "honest_witness": {
+    "a_r0": "3",
+    "a_r1": "4",
+    "a_r2": "5",
+    "a_r3": "6",
+    "b_r0": "7",
+    "b_r1": "8",
+    "b_r2": "9",
+    "b_r3": "10",
+    "c_r0": "10",
+    "c_r1": "32",
+    "c_r2": "14",
+    "c_r3": "60",
+    "s_add_r0": "1",
+    "s_add_r1": "0",
+    "s_add_r2": "1",
+    "s_add_r3": "0",
+    "s_mul_r0": "0",
+    "s_mul_r1": "1",
+    "s_mul_r2": "0",
+    "s_mul_r3": "1"
+  },
+  "prime": "2013265921",
+  "source_file": "case_18.rs",
+  "target_signals": [
+    "c_r0",
+    "c_r1",
+    "c_r2",
+    "c_r3"
+  ],
+  "trace_rows": 4
+}

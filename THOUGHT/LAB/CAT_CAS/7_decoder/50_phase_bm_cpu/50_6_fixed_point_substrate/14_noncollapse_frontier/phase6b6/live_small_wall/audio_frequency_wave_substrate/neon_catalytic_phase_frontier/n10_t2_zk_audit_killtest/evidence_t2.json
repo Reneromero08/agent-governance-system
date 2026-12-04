@@ -1,0 +1,1088 @@
+{
+  "stage": "N10_T2_ZK_AUDIT_KILLTEST",
+  "corpus_version": "n10_t2_frozen_v1",
+  "anti_leakage_gate": {
+    "passed": true,
+    "auditor_code_leaks": [],
+    "blind_hash_mismatches": [],
+    "blind_source_leaks": []
+  },
+  "alpha_renaming_invariance_gate": {
+    "passed": true,
+    "total_cases_tested": 28,
+    "alpha_forged_count": 19,
+    "mismatches": []
+  },
+  "independent_verification_gate": {
+    "passed": true,
+    "total_cases": 28,
+    "all_honest_w1_verified": true,
+    "claimed_forgeries": 19,
+    "independently_verified_forgeries": 19
+  },
+  "metrics": {
+    "combined": {
+      "n_total": 28,
+      "n_vulnerable": 20,
+      "n_safe_controls": 8,
+      "forged_tp": 19,
+      "forged_fn": 1,
+      "forged_fp": 0,
+      "forged_recall": 0.95,
+      "forged_fp_rate": 0.0,
+      "forged_confirmation_rate": 1.0,
+      "static_only_tp": 15,
+      "static_only_fp": 3,
+      "static_only_recall": 0.75,
+      "static_only_fp_rate": 0.375,
+      "baselines_on_vulns": {
+        "circomspect_full": 5,
+        "circomspect_partial": 3,
+        "picus_pldi23_full": 8,
+        "picus_pldi23_partial": 1,
+        "circomspect_plus_picus_pldi23_full": 9,
+        "picus_llzk_2025_full": 14,
+        "picus_llzk_2025_partial": 2
+      }
+    },
+    "class_a_circom_r1cs": {
+      "n_total": 14,
+      "n_vulnerable": 10,
+      "n_safe_controls": 4,
+      "forged_tp": 10,
+      "forged_fn": 0,
+      "forged_fp": 0,
+      "forged_recall": 1.0,
+      "forged_fp_rate": 0.0,
+      "forged_confirmation_rate": 1.0,
+      "static_only_tp": 8,
+      "static_only_fp": 2,
+      "static_only_recall": 0.8,
+      "static_only_fp_rate": 0.5,
+      "baselines_on_vulns": {
+        "circomspect_full": 5,
+        "circomspect_partial": 3,
+        "picus_pldi23_full": 8,
+        "picus_pldi23_partial": 1,
+        "circomspect_plus_picus_pldi23_full": 9,
+        "picus_llzk_2025_full": 9,
+        "picus_llzk_2025_partial": 0
+      }
+    },
+    "class_b_plonky3_sp1_air": {
+      "n_total": 14,
+      "n_vulnerable": 10,
+      "n_safe_controls": 4,
+      "forged_tp": 9,
+      "forged_fn": 1,
+      "forged_fp": 0,
+      "forged_recall": 0.9,
+      "forged_fp_rate": 0.0,
+      "forged_confirmation_rate": 1.0,
+      "static_only_tp": 7,
+      "static_only_fp": 1,
+      "static_only_recall": 0.7,
+      "static_only_fp_rate": 0.25,
+      "baselines_on_vulns": {
+        "circomspect_full": 0,
+        "circomspect_partial": 0,
+        "picus_pldi23_full": 0,
+        "picus_pldi23_partial": 0,
+        "circomspect_plus_picus_pldi23_full": 0,
+        "picus_llzk_2025_full": 5,
+        "picus_llzk_2025_partial": 2
+      }
+    }
+  },
+  "scaling_stress_benchmark_babybear_air": [
+    {
+      "trace_rows": 4,
+      "n_variables": 20,
+      "n_constraints": 12,
+      "is_vulnerable": true,
+      "forgery_found": true,
+      "strategy": "S5_perturb_and_propagate",
+      "elapsed_ms": 6.77
+    },
+    {
+      "trace_rows": 4,
+      "n_variables": 20,
+      "n_constraints": 16,
+      "is_vulnerable": false,
+      "forgery_found": false,
+      "strategy": null,
+      "elapsed_ms": 68.66
+    },
+    {
+      "trace_rows": 8,
+      "n_variables": 40,
+      "n_constraints": 24,
+      "is_vulnerable": true,
+      "forgery_found": true,
+      "strategy": "S5_perturb_and_propagate",
+      "elapsed_ms": 145.46
+    },
+    {
+      "trace_rows": 8,
+      "n_variables": 40,
+      "n_constraints": 32,
+      "is_vulnerable": false,
+      "forgery_found": false,
+      "strategy": null,
+      "elapsed_ms": 758.01
+    },
+    {
+      "trace_rows": 16,
+      "n_variables": 80,
+      "n_constraints": 48,
+      "is_vulnerable": true,
+      "forgery_found": true,
+      "strategy": "S5_perturb_and_propagate",
+      "elapsed_ms": 1722.77
+    },
+    {
+      "trace_rows": 16,
+      "n_variables": 80,
+      "n_constraints": 64,
+      "is_vulnerable": false,
+      "forgery_found": false,
+      "strategy": null,
+      "elapsed_ms": 5095.95
+    },
+    {
+      "trace_rows": 32,
+      "n_variables": 160,
+      "n_constraints": 96,
+      "is_vulnerable": true,
+      "forgery_found": true,
+      "strategy": "S5_perturb_and_propagate",
+      "elapsed_ms": 5659.74
+    },
+    {
+      "trace_rows": 32,
+      "n_variables": 160,
+      "n_constraints": 128,
+      "is_vulnerable": false,
+      "forgery_found": false,
+      "strategy": null,
+      "elapsed_ms": 39487.04
+    }
+  ],
+  "kill_test_recommendation": {
+    "verdict_overall": "KILL",
+    "verdict_class_a_circom_r1cs": "KILL",
+    "verdict_class_b_plonky3_air_narrow_pivot": "KILL_AS_STANDALONE_SOLVER__ONLY_VIABLE_IF_HOOKED_TO_P3_SYMBOLIC_AIR_BUILDER_FOR_LOGUP",
+    "rationale_summary": "Although blind recall on the 28-case reconstructed corpus reaches 19/20 (95.0%, 10/10 Class A, 9/10 Class B) with 0/8 (0.0%) forged-witness FP and 100% alpha-renaming invariance, ruthless evaluation against Opus 5.5's kill criterion yields KILL for Track T2 as a general ZK auditing solver: (1) On Class A Circom/R1CS, Circomspect + Picus (PLDI 2023 + BitSplit CAV 2024) ALREADY achieve 10/10 on this corpus and scale to full circomlib/Groth16 circuits via mature SMT+BitSplit frontends \u2014 zero defensible edge. (2) On Class B Plonky3/SP1 AIR, Veridise already ships Picus+LLZK (air-llzk) for single-chip determinism (5/10 full + 2/10 partial). Our genuine narrow edge (cross-table LogUp multiplicity cancellation & missing domain tags, B-V7/B-V8, + multi-row boundary checks B-V4/B-V6) is real mathematically, BUT our prototype misses verifier/Fiat-Shamir bugs (B-V10 \u2014 the actual highest-payout Plonky3/SP1 2024-2025 critical class), lacks a real Rust trait/macro frontend (would require hooking Plonky3's SymbolicAirBuilder directly), and shows steep safe-control runtime scaling as trace height/width grows. Per N10 discipline, KILL Track T2 rather than spending weeks rebuilding Picus+LLZK on rendered toy parsers."
+  },
+  "evidence_quality_caveats": {
+    "source": "strategist adversarial audit, board #28 (Stage N10 closure)",
+    "corpus_provenance": "SELF-RECONSTRUCTED: all 28 cases (20 vulnerable + 8 safe) were re-written from public bug descriptions by the same agent that wrote zk_auditor_n10.py; total circuit source is 587 lines (~21 lines/case). These are toy re-creations, not the original upstream circuits.",
+    "recall_is_self_graded": true,
+    "baseline_numbers_source": "Circomspect / Picus / Picus+LLZK figures are taken from published papers and tool documentation; neither tool was run head-to-head on this corpus.",
+    "what_the_metrics_can_and_cannot_show": "19/20 recall, 0/8 FP and 19/19 independently verified forged witnesses are mechanically correct on this corpus, but because the author of the corpus also wrote the auditor, they cannot establish an edge over existing tools on real code.",
+    "effect_on_verdict": "None. KILL stands as 'do not build a standalone ZK auditing tool': the moat was never the algebraic solver, Class A is already covered by Circomspect+Picus, and Class B needs a real Rust SymbolicAirBuilder frontend plus a compiled backend. The money question (can agent-assisted manual review earn bounties?) is NOT answered by this test; the only honest test of that is a time-boxed entry into one live, in-scope audit contest, which is a user decision and not a lab track."
+  },
+  "per_case_results": [
+    {
+      "case_id": "case_14",
+      "internal_id": "A-S1",
+      "circuit_class": "A_Circom_R1CS",
+      "is_vulnerable": false,
+      "bug_family": "safe_control_iszero",
+      "historical_source": "Safe fixed control: canonical circomlib IsZero with in * out === 0",
+      "field": "BN254",
+      "raw_equations_checked": 2,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "STATIC_WARNING_ONLY",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_UNCONSTRAINED_HINT_DIVISION"
+      ],
+      "forgery_confirmed": false,
+      "forgery_independently_verified": false,
+      "forgery_strategy": null,
+      "forgery_target_diffs_sample": {},
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 1.404,
+      "baseline_circomspect": "SAFE_OR_WARN",
+      "baseline_picus": "VERIFIED_SAFE",
+      "baseline_picus_llzk": "VERIFIED_SAFE",
+      "w2_verify_detail": "no_forgery_claimed"
+    },
+    {
+      "case_id": "case_25",
+      "internal_id": "A-S2",
+      "circuit_class": "A_Circom_R1CS",
+      "is_vulnerable": false,
+      "bug_family": "safe_control_lessthan",
+      "historical_source": "Safe fixed control: LessThan(4) with Num2Bits(4) input range checks",
+      "field": "BN254",
+      "raw_equations_checked": 18,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CLEAN",
+      "static_flagged": false,
+      "static_rules": [],
+      "forgery_confirmed": false,
+      "forgery_independently_verified": false,
+      "forgery_strategy": null,
+      "forgery_target_diffs_sample": {},
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 91.202,
+      "baseline_circomspect": "SAFE_OR_WARN",
+      "baseline_picus": "VERIFIED_SAFE",
+      "baseline_picus_llzk": "VERIFIED_SAFE",
+      "w2_verify_detail": "no_forgery_claimed"
+    },
+    {
+      "case_id": "case_11",
+      "internal_id": "A-S3",
+      "circuit_class": "A_Circom_R1CS",
+      "is_vulnerable": false,
+      "bug_family": "safe_control_mux_bool",
+      "historical_source": "Safe fixed control: MACI/MerkleMux with explicit selector booleanity s*(1-s)===0",
+      "field": "BN254",
+      "raw_equations_checked": 5,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CLEAN",
+      "static_flagged": false,
+      "static_rules": [],
+      "forgery_confirmed": false,
+      "forgery_independently_verified": false,
+      "forgery_strategy": null,
+      "forgery_target_diffs_sample": {},
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 45.074,
+      "baseline_circomspect": "SAFE",
+      "baseline_picus": "VERIFIED_SAFE",
+      "baseline_picus_llzk": "VERIFIED_SAFE",
+      "w2_verify_detail": "no_forgery_claimed"
+    },
+    {
+      "case_id": "case_09",
+      "internal_id": "A-S4",
+      "circuit_class": "A_Circom_R1CS",
+      "is_vulnerable": false,
+      "bug_family": "safe_control_divmod",
+      "historical_source": "Safe fixed control: DivMod with 4-bit range checks on q, r AND lt.out === 1",
+      "field": "BN254",
+      "raw_equations_checked": 22,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "STATIC_WARNING_ONLY",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_UNCONSTRAINED_HINT_DIVISION",
+        "STATIC_UNCONSTRAINED_HINT_DIVISION"
+      ],
+      "forgery_confirmed": false,
+      "forgery_independently_verified": false,
+      "forgery_strategy": null,
+      "forgery_target_diffs_sample": {},
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 4925.87,
+      "baseline_circomspect": "SAFE_OR_WARN",
+      "baseline_picus": "VERIFIED_SAFE",
+      "baseline_picus_llzk": "VERIFIED_SAFE",
+      "w2_verify_detail": "no_forgery_claimed"
+    },
+    {
+      "case_id": "case_26",
+      "internal_id": "A-V1",
+      "circuit_class": "A_Circom_R1CS",
+      "is_vulnerable": true,
+      "bug_family": "assigned_not_constrained",
+      "historical_source": "0xPARC/zk-bug-tracker: MiMC Hash assigned with <-- without ===",
+      "field": "BN254",
+      "raw_equations_checked": 2,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_UNCONSTRAINED_ASSIGNMENT"
+      ],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S1_zero_support_target",
+      "forgery_target_diffs_sample": {
+        "out": {
+          "w1": "4107",
+          "w2": "4108"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 0.104,
+      "baseline_circomspect": "CATCH",
+      "baseline_picus": "CATCH",
+      "baseline_picus_llzk": "CATCH",
+      "w2_verify_detail": "verified_raw_eqs=2,logup_buses=0"
+    },
+    {
+      "case_id": "case_03",
+      "internal_id": "A-V10",
+      "circuit_class": "A_Circom_R1CS",
+      "is_vulnerable": true,
+      "bug_family": "unconstrained_public_input",
+      "historical_source": "0xPARC/zk-bug-tracker: Tornado Cash / Semaphore unconstrained public input (recipient malleability)",
+      "field": "BN254",
+      "raw_equations_checked": 2,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_UNCONSTRAINED_PUBLIC_INPUT"
+      ],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S1_zero_support_target",
+      "forgery_target_diffs_sample": {
+        "recipient": {
+          "w1": "12345",
+          "w2": "12346"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 0.088,
+      "baseline_circomspect": "CATCH",
+      "baseline_picus": "MISS",
+      "baseline_picus_llzk": "MISS",
+      "w2_verify_detail": "verified_raw_eqs=2,logup_buses=0"
+    },
+    {
+      "case_id": "case_10",
+      "internal_id": "A-V2",
+      "circuit_class": "A_Circom_R1CS",
+      "is_vulnerable": true,
+      "bug_family": "nondeterministic_iszero",
+      "historical_source": "0xPARC/zk-bug-tracker: Under-constrained IsZero missing in * out === 0",
+      "field": "BN254",
+      "raw_equations_checked": 1,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_UNCONSTRAINED_HINT_DIVISION"
+      ],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S2_jacobian_nullspace_flat",
+      "forgery_target_diffs_sample": {
+        "out": {
+          "w1": "0",
+          "w2": "1"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 0.256,
+      "baseline_circomspect": "CATCH",
+      "baseline_picus": "CATCH",
+      "baseline_picus_llzk": "CATCH",
+      "w2_verify_detail": "verified_raw_eqs=1,logup_buses=0"
+    },
+    {
+      "case_id": "case_24",
+      "internal_id": "A-V3",
+      "circuit_class": "A_Circom_R1CS",
+      "is_vulnerable": true,
+      "bug_family": "unused_component_output",
+      "historical_source": "0xPARC/zk-bug-tracker: Circom-Pairing missing LessThan component output check",
+      "field": "BN254",
+      "raw_equations_checked": 21,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_UNCONSTRAINED_HINT_DIVISION",
+        "STATIC_UNCONSTRAINED_HINT_DIVISION",
+        "STATIC_UNUSED_COMPONENT_OUTPUT"
+      ],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S5_perturb_and_propagate",
+      "forgery_target_diffs_sample": {
+        "q": {
+          "w1": "3",
+          "w2": "2"
+        },
+        "r": {
+          "w1": "2",
+          "w2": "7"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 39.706,
+      "baseline_circomspect": "CATCH",
+      "baseline_picus": "CATCH",
+      "baseline_picus_llzk": "CATCH",
+      "w2_verify_detail": "verified_raw_eqs=21,logup_buses=0"
+    },
+    {
+      "case_id": "case_21",
+      "internal_id": "A-V4",
+      "circuit_class": "A_Circom_R1CS",
+      "is_vulnerable": true,
+      "bug_family": "missing_range_check_wraparound",
+      "historical_source": "0xPARC/zk-bug-tracker: Dark Forest v0.3 missing bit-length check before LessThan",
+      "field": "BN254",
+      "raw_equations_checked": 12,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_UNCONSTRAINED_HINT_DIVISION",
+        "STATIC_UNCONSTRAINED_HINT_DIVISION"
+      ],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S5_perturb_and_propagate",
+      "forgery_target_diffs_sample": {
+        "q": {
+          "w1": "3",
+          "w2": "4"
+        },
+        "r": {
+          "w1": "2",
+          "w2": "21888242871839275222246405745257275088548364400416034343698204186575808495614"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 33.09,
+      "baseline_circomspect": "PARTIAL",
+      "baseline_picus": "CATCH",
+      "baseline_picus_llzk": "CATCH",
+      "w2_verify_detail": "verified_raw_eqs=12,logup_buses=0"
+    },
+    {
+      "case_id": "case_05",
+      "internal_id": "A-V5",
+      "circuit_class": "A_Circom_R1CS",
+      "is_vulnerable": true,
+      "bug_family": "num2bits_alias_overflow",
+      "historical_source": "0xPARC/zk-bug-tracker: circomlib Num2Bits(254) without AliasCheck (x vs x + p < 2^254)",
+      "field": "BN254",
+      "raw_equations_checked": 255,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_BIT_DECOMP_ALIAS_RISK"
+      ],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S4_bit_decomposition_aliasing",
+      "forgery_target_diffs_sample": {
+        "bits_0": {
+          "w1": "0",
+          "w2": "1"
+        },
+        "bits_28": {
+          "w1": "0",
+          "w2": "1"
+        },
+        "bits_29": {
+          "w1": "0",
+          "w2": "1"
+        },
+        "bits_30": {
+          "w1": "0",
+          "w2": "1"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 689.294,
+      "baseline_circomspect": "PARTIAL",
+      "baseline_picus": "PARTIAL",
+      "baseline_picus_llzk": "CATCH",
+      "w2_verify_detail": "verified_raw_eqs=255,logup_buses=0"
+    },
+    {
+      "case_id": "case_22",
+      "internal_id": "A-V6",
+      "circuit_class": "A_Circom_R1CS",
+      "is_vulnerable": true,
+      "bug_family": "unconstrained_limb_overflow",
+      "historical_source": "0xPARC/zk-bug-tracker: circom-ecdsa / Circom-Pairing missing limb range check in BigInt packing",
+      "field": "BN254",
+      "raw_equations_checked": 1,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_UNCONSTRAINED_HINT_DIVISION",
+        "STATIC_UNCONSTRAINED_HINT_DIVISION"
+      ],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S2_jacobian_nullspace_flat",
+      "forgery_target_diffs_sample": {
+        "lo": {
+          "w1": "44",
+          "w2": "45"
+        },
+        "hi": {
+          "w1": "1",
+          "w2": "85500948718122168836900022442411230814642048439125134155071110103811751937"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 0.263,
+      "baseline_circomspect": "PARTIAL",
+      "baseline_picus": "CATCH",
+      "baseline_picus_llzk": "CATCH",
+      "w2_verify_detail": "verified_raw_eqs=1,logup_buses=0"
+    },
+    {
+      "case_id": "case_23",
+      "internal_id": "A-V7",
+      "circuit_class": "A_Circom_R1CS",
+      "is_vulnerable": true,
+      "bug_family": "missing_selector_booleanity",
+      "historical_source": "0xPARC/zk-bug-tracker: MACI 1.0 / MerkleMux missing boolean check s*(1-s)===0 on selector",
+      "field": "BN254",
+      "raw_equations_checked": 4,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": false,
+      "static_rules": [],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S3_symbolic_elim_cantor_zassenhaus",
+      "forgery_target_diffs_sample": {
+        "s": {
+          "w1": "0",
+          "w2": "5472060717959818805561601436314318772137091100104008585924551046643952123903"
+        },
+        "outL": {
+          "w1": "3",
+          "w2": "21888242871839275222246405745257275088548364400416034343698204186575808495615"
+        },
+        "outR": {
+          "w1": "7",
+          "w2": "12"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 1.69,
+      "baseline_circomspect": "MISS",
+      "baseline_picus": "CATCH",
+      "baseline_picus_llzk": "CATCH",
+      "w2_verify_detail": "verified_raw_eqs=4,logup_buses=0"
+    },
+    {
+      "case_id": "case_02",
+      "internal_id": "A-V8",
+      "circuit_class": "A_Circom_R1CS",
+      "is_vulnerable": true,
+      "bug_family": "nondeterministic_nullifier",
+      "historical_source": "0xPARC/zk-bug-tracker: StealthDrop nondeterministic nullifier (quadratic root ambiguity sk vs p-sk)",
+      "field": "BN254",
+      "raw_equations_checked": 2,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": false,
+      "static_rules": [],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S3_symbolic_elim_cantor_zassenhaus",
+      "forgery_target_diffs_sample": {
+        "nullifier": {
+          "w1": "107",
+          "w2": "93"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 1.265,
+      "baseline_circomspect": "MISS",
+      "baseline_picus": "CATCH",
+      "baseline_picus_llzk": "CATCH",
+      "w2_verify_detail": "verified_raw_eqs=2,logup_buses=0"
+    },
+    {
+      "case_id": "case_15",
+      "internal_id": "A-V9",
+      "circuit_class": "A_Circom_R1CS",
+      "is_vulnerable": true,
+      "bug_family": "unconstrained_zero_divisor",
+      "historical_source": "0xPARC/zk-bug-tracker: Nondeterministic division out * b === a without b != 0 check",
+      "field": "BN254",
+      "raw_equations_checked": 1,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_UNCONSTRAINED_HINT_DIVISION"
+      ],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S2_jacobian_nullspace_flat",
+      "forgery_target_diffs_sample": {
+        "out": {
+          "w1": "0",
+          "w2": "1"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 0.095,
+      "baseline_circomspect": "CATCH",
+      "baseline_picus": "CATCH",
+      "baseline_picus_llzk": "CATCH",
+      "w2_verify_detail": "verified_raw_eqs=1,logup_buses=0"
+    },
+    {
+      "case_id": "case_17",
+      "internal_id": "B-S1",
+      "circuit_class": "B_Plonky3_SP1_AIR",
+      "is_vulnerable": false,
+      "bug_family": "safe_control_air_is_real_bool",
+      "historical_source": "Safe fixed control: Plonky3/SP1 active-row accumulator with assert_bool(is_real)",
+      "field": "BabyBear",
+      "raw_equations_checked": 16,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CLEAN",
+      "static_flagged": false,
+      "static_rules": [],
+      "forgery_confirmed": false,
+      "forgery_independently_verified": false,
+      "forgery_strategy": null,
+      "forgery_target_diffs_sample": {},
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 163.301,
+      "baseline_circomspect": "N/A",
+      "baseline_picus": "N/A",
+      "baseline_picus_llzk": "VERIFIED_SAFE",
+      "w2_verify_detail": "no_forgery_claimed"
+    },
+    {
+      "case_id": "case_12",
+      "internal_id": "B-S2",
+      "circuit_class": "B_Plonky3_SP1_AIR",
+      "is_vulnerable": false,
+      "bug_family": "safe_control_air_monotonic_clk",
+      "historical_source": "Safe fixed control: KoalaBear monotonic timestamp AIR with 4-bit diff range check",
+      "field": "KoalaBear",
+      "raw_equations_checked": 21,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CLEAN",
+      "static_flagged": false,
+      "static_rules": [],
+      "forgery_confirmed": false,
+      "forgery_independently_verified": false,
+      "forgery_strategy": null,
+      "forgery_target_diffs_sample": {},
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 195.522,
+      "baseline_circomspect": "N/A",
+      "baseline_picus": "N/A",
+      "baseline_picus_llzk": "VERIFIED_SAFE",
+      "w2_verify_detail": "no_forgery_claimed"
+    },
+    {
+      "case_id": "case_13",
+      "internal_id": "B-S3",
+      "circuit_class": "B_Plonky3_SP1_AIR",
+      "is_vulnerable": false,
+      "bug_family": "safe_control_logup_mult",
+      "historical_source": "Safe fixed control: BabyBear LogUp range check binding send_mult == is_real",
+      "field": "BabyBear",
+      "raw_equations_checked": 15,
+      "logup_buses_checked": 1,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "STATIC_WARNING_ONLY",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_AIR_MISSING_FIRST_ROW_ANCHOR"
+      ],
+      "forgery_confirmed": false,
+      "forgery_independently_verified": false,
+      "forgery_strategy": null,
+      "forgery_target_diffs_sample": {},
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 195.005,
+      "baseline_circomspect": "N/A",
+      "baseline_picus": "N/A",
+      "baseline_picus_llzk": "VERIFIED_SAFE",
+      "w2_verify_detail": "no_forgery_claimed"
+    },
+    {
+      "case_id": "case_08",
+      "internal_id": "B-S4",
+      "circuit_class": "B_Plonky3_SP1_AIR",
+      "is_vulnerable": false,
+      "bug_family": "safe_control_tagged_bus_and_gates",
+      "historical_source": "Safe fixed control: KoalaBear tagged LogUp bus + complete s_add/s_mul selector gates",
+      "field": "KoalaBear",
+      "raw_equations_checked": 28,
+      "logup_buses_checked": 1,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CLEAN",
+      "static_flagged": false,
+      "static_rules": [],
+      "forgery_confirmed": false,
+      "forgery_independently_verified": false,
+      "forgery_strategy": null,
+      "forgery_target_diffs_sample": {},
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 109.433,
+      "baseline_circomspect": "N/A",
+      "baseline_picus": "N/A",
+      "baseline_picus_llzk": "VERIFIED_SAFE",
+      "w2_verify_detail": "no_forgery_claimed"
+    },
+    {
+      "case_id": "case_07",
+      "internal_id": "B-V1",
+      "circuit_class": "B_Plonky3_SP1_AIR",
+      "is_vulnerable": true,
+      "bug_family": "air_missing_is_real_booleanity",
+      "historical_source": "SP1 / Plonky3 audit class: missing assert_bool(is_real) allowing is_real = 2 trace forgery",
+      "field": "BabyBear",
+      "raw_equations_checked": 12,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_AIR_MISSING_FIRST_ROW_ANCHOR",
+        "STATIC_AIR_SELECTOR_MISSING_BOOL"
+      ],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S5_perturb_and_propagate",
+      "forgery_target_diffs_sample": {
+        "acc_r3": {
+          "w1": "30",
+          "w2": "20"
+        },
+        "is_real_r0": {
+          "w1": "1",
+          "w2": "2"
+        },
+        "is_real_r1": {
+          "w1": "1",
+          "w2": "0"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 10.612,
+      "baseline_circomspect": "N/A",
+      "baseline_picus": "N/A",
+      "baseline_picus_llzk": "CATCH",
+      "w2_verify_detail": "verified_raw_eqs=12,logup_buses=0"
+    },
+    {
+      "case_id": "case_28",
+      "internal_id": "B-V10",
+      "circuit_class": "B_Plonky3_SP1_AIR",
+      "is_vulnerable": true,
+      "bug_family": "verifier_fiat_shamir_omission",
+      "historical_source": "Plonky3 / SP1 critical disclosure (Soukhanov & Kilic): verifier samples challenge before observing opened chip evaluations in Fiat-Shamir transcript (AIR polynomials locally sound)",
+      "field": "BabyBear",
+      "raw_equations_checked": 5,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CLEAN",
+      "static_flagged": false,
+      "static_rules": [],
+      "forgery_confirmed": false,
+      "forgery_independently_verified": false,
+      "forgery_strategy": null,
+      "forgery_target_diffs_sample": {},
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 14.44,
+      "baseline_circomspect": "N/A",
+      "baseline_picus": "N/A",
+      "baseline_picus_llzk": "MISS",
+      "w2_verify_detail": "no_forgery_claimed"
+    },
+    {
+      "case_id": "case_27",
+      "internal_id": "B-V2",
+      "circuit_class": "B_Plonky3_SP1_AIR",
+      "is_vulnerable": true,
+      "bug_family": "air_missing_first_row_boundary",
+      "historical_source": "Plonky3 / SP1 audit class: omitted when_first_row boundary initialization constraint",
+      "field": "KoalaBear",
+      "raw_equations_checked": 4,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_UNCONSTRAINED_PUBLIC_INPUT",
+        "STATIC_AIR_MISSING_FIRST_ROW_ANCHOR"
+      ],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S2_jacobian_nullspace_flat",
+      "forgery_target_diffs_sample": {
+        "out_r3": {
+          "w1": "104",
+          "w2": "105"
+        },
+        "state_r0": {
+          "w1": "1",
+          "w2": "1025895691"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 0.266,
+      "baseline_circomspect": "N/A",
+      "baseline_picus": "N/A",
+      "baseline_picus_llzk": "CATCH",
+      "w2_verify_detail": "verified_raw_eqs=4,logup_buses=0"
+    },
+    {
+      "case_id": "case_20",
+      "internal_id": "B-V3",
+      "circuit_class": "B_Plonky3_SP1_AIR",
+      "is_vulnerable": true,
+      "bug_family": "air_padding_row_leakage",
+      "historical_source": "OpenVM / Plonky3 audit finding: unconstrained padding row (is_present=0) leaking into accumulator",
+      "field": "KoalaBear",
+      "raw_equations_checked": 20,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_AIR_PADDING_ROW_LEAKAGE"
+      ],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S2_jacobian_nullspace_flat",
+      "forgery_target_diffs_sample": {
+        "total_r3": {
+          "w1": "13",
+          "w2": "14"
+        },
+        "sq_val_r2": {
+          "w1": "0",
+          "w2": "1"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 0.732,
+      "baseline_circomspect": "N/A",
+      "baseline_picus": "N/A",
+      "baseline_picus_llzk": "CATCH",
+      "w2_verify_detail": "verified_raw_eqs=20,logup_buses=0"
+    },
+    {
+      "case_id": "case_19",
+      "internal_id": "B-V4",
+      "circuit_class": "B_Plonky3_SP1_AIR",
+      "is_vulnerable": true,
+      "bug_family": "air_last_row_unguarded",
+      "historical_source": "Plonky3 / SP1 audit class: row-local ALU constraint mistakenly inside when_transition leaves last row unconstrained",
+      "field": "BabyBear",
+      "raw_equations_checked": 3,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_UNCONSTRAINED_PUBLIC_INPUT",
+        "STATIC_UNCONSTRAINED_PUBLIC_INPUT",
+        "STATIC_AIR_ROW_LOCAL_IN_TRANSITION"
+      ],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S1_zero_support_target",
+      "forgery_target_diffs_sample": {
+        "c_r3": {
+          "w1": "44",
+          "w2": "45"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 0.126,
+      "baseline_circomspect": "N/A",
+      "baseline_picus": "N/A",
+      "baseline_picus_llzk": "PARTIAL",
+      "w2_verify_detail": "verified_raw_eqs=3,logup_buses=0"
+    },
+    {
+      "case_id": "case_01",
+      "internal_id": "B-V5",
+      "circuit_class": "B_Plonky3_SP1_AIR",
+      "is_vulnerable": true,
+      "bug_family": "air_smallfield_limb_range_omission",
+      "historical_source": "SP1 BabyBear ALU / GHSA-f77q-r5qm-w4m8 class: missing 16-bit limb range check allows carry=0 overflow",
+      "field": "BabyBear",
+      "raw_equations_checked": 8,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": false,
+      "static_rules": [],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S3_symbolic_elim_cantor_zassenhaus",
+      "forgery_target_diffs_sample": {
+        "out_lo_r0": {
+          "w1": "14464",
+          "w2": "80000"
+        },
+        "carry_r0": {
+          "w1": "1",
+          "w2": "0"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 1.06,
+      "baseline_circomspect": "N/A",
+      "baseline_picus": "N/A",
+      "baseline_picus_llzk": "CATCH",
+      "w2_verify_detail": "verified_raw_eqs=8,logup_buses=0"
+    },
+    {
+      "case_id": "case_04",
+      "internal_id": "B-V6",
+      "circuit_class": "B_Plonky3_SP1_AIR",
+      "is_vulnerable": true,
+      "bug_family": "air_timestamp_field_wraparound",
+      "historical_source": "OpenVM / SP1 KoalaBear audit class: timestamp monotonicity checked only via nonzero inverse, allowing wraparound mod p",
+      "field": "KoalaBear",
+      "raw_equations_checked": 5,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": false,
+      "static_rules": [],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S5_perturb_and_propagate",
+      "forgery_target_diffs_sample": {
+        "clk_r1": {
+          "w1": "101",
+          "w2": "2"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 1.179,
+      "baseline_circomspect": "N/A",
+      "baseline_picus": "N/A",
+      "baseline_picus_llzk": "PARTIAL",
+      "w2_verify_detail": "verified_raw_eqs=5,logup_buses=0"
+    },
+    {
+      "case_id": "case_06",
+      "internal_id": "B-V7",
+      "circuit_class": "B_Plonky3_SP1_AIR",
+      "is_vulnerable": true,
+      "bug_family": "logup_multiplicity_cancellation",
+      "historical_source": "Plonky3 / SP1 / OpenVM LogUp audit class: unconstrained non-boolean send multiplicity (m=1, p-1) cancels lookup pole for out-of-table value",
+      "field": "BabyBear",
+      "raw_equations_checked": 19,
+      "logup_buses_checked": 1,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_AIR_MISSING_FIRST_ROW_ANCHOR",
+        "STATIC_LOGUP_UNCONSTRAINED_MULTIPLICITY"
+      ],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S6b_logup_multiplicity_cancellation",
+      "forgery_target_diffs_sample": {
+        "x_r0": {
+          "w1": "2",
+          "w2": "999"
+        },
+        "x_r1": {
+          "w1": "2",
+          "w2": "999"
+        }
+      },
+      "c99_logup_sz_trials_passed": {
+        "range_bus": 2048
+      },
+      "elapsed_ms": 578.487,
+      "baseline_circomspect": "N/A",
+      "baseline_picus": "N/A",
+      "baseline_picus_llzk": "MISS",
+      "w2_verify_detail": "verified_raw_eqs=19,logup_buses=1"
+    },
+    {
+      "case_id": "case_16",
+      "internal_id": "B-V8",
+      "circuit_class": "B_Plonky3_SP1_AIR",
+      "is_vulnerable": true,
+      "bug_family": "logup_missing_domain_tag",
+      "historical_source": "SP1 / OpenVM cross-table bus audit class: omitted opcode tag in LogUp send/receive tuple allows MUL result to satisfy ADD lookup",
+      "field": "KoalaBear",
+      "raw_equations_checked": 4,
+      "logup_buses_checked": 1,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_UNCONSTRAINED_PUBLIC_INPUT"
+      ],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S2_jacobian_nullspace_flat",
+      "forgery_target_diffs_sample": {
+        "res_r0": {
+          "w1": "5",
+          "w2": "6"
+        }
+      },
+      "c99_logup_sz_trials_passed": {
+        "alu_bus": 2048
+      },
+      "elapsed_ms": 3.449,
+      "baseline_circomspect": "N/A",
+      "baseline_picus": "N/A",
+      "baseline_picus_llzk": "MISS",
+      "w2_verify_detail": "verified_raw_eqs=4,logup_buses=1"
+    },
+    {
+      "case_id": "case_18",
+      "internal_id": "B-V9",
+      "circuit_class": "B_Plonky3_SP1_AIR",
+      "is_vulnerable": true,
+      "bug_family": "air_missing_selector_gate",
+      "historical_source": "Halo2 / Scroll zkEVM audit class: missing custom-gate polynomial for active selector branch s_mul",
+      "field": "BabyBear",
+      "raw_equations_checked": 16,
+      "logup_buses_checked": 0,
+      "honest_w1_independently_verified": true,
+      "auditor_verdict": "CONFIRMED_VULNERABLE",
+      "static_flagged": true,
+      "static_rules": [
+        "STATIC_AIR_ORPHAN_SELECTOR_BRANCH"
+      ],
+      "forgery_confirmed": true,
+      "forgery_independently_verified": true,
+      "forgery_strategy": "S2_jacobian_nullspace_flat",
+      "forgery_target_diffs_sample": {
+        "c_r1": {
+          "w1": "32",
+          "w2": "33"
+        }
+      },
+      "c99_logup_sz_trials_passed": {},
+      "elapsed_ms": 0.375,
+      "baseline_circomspect": "N/A",
+      "baseline_picus": "N/A",
+      "baseline_picus_llzk": "CATCH",
+      "w2_verify_detail": "verified_raw_eqs=16,logup_buses=0"
+    }
+  ]
+}

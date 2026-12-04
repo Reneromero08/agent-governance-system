@@ -1,0 +1,56 @@
+{
+  "case_id": "case_06",
+  "declared_public_inputs": [
+    "is_real_r0",
+    "is_real_r1",
+    "tbl_val_r0",
+    "tbl_val_r1",
+    "tbl_val_r2",
+    "tbl_val_r3"
+  ],
+  "field": "BabyBear",
+  "fixed_inputs": {
+    "is_real_r0": "1",
+    "is_real_r1": "1",
+    "is_real_r2": "0",
+    "is_real_r3": "0",
+    "tbl_val_r0": "0",
+    "tbl_val_r1": "1",
+    "tbl_val_r2": "2",
+    "tbl_val_r3": "3"
+  },
+  "format": "plonky3_air",
+  "honest_witness": {
+    "is_real_r0": "1",
+    "is_real_r1": "1",
+    "is_real_r2": "0",
+    "is_real_r3": "0",
+    "mult_inv_r0": "1",
+    "mult_inv_r1": "1",
+    "mult_inv_r2": "0",
+    "mult_inv_r3": "0",
+    "recv_mult_r0": "0",
+    "recv_mult_r1": "0",
+    "recv_mult_r2": "2",
+    "recv_mult_r3": "0",
+    "send_mult_r0": "1",
+    "send_mult_r1": "1",
+    "send_mult_r2": "0",
+    "send_mult_r3": "0",
+    "tbl_val_r0": "0",
+    "tbl_val_r1": "1",
+    "tbl_val_r2": "2",
+    "tbl_val_r3": "3",
+    "x_r0": "2",
+    "x_r1": "2",
+    "x_r2": "0",
+    "x_r3": "0"
+  },
+  "prime": "2013265921",
+  "source_file": "case_06.rs",
+  "target_signals": [
+    "x_r0",
+    "x_r1"
+  ],
+  "trace_rows": 4
+}

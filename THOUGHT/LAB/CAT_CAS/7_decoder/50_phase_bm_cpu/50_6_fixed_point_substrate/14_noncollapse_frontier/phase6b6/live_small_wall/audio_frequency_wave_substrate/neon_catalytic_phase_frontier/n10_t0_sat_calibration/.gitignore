@@ -1,0 +1,22 @@
+# Binaries
+gen5_cli
+*.o
+*.out
+
+# Raw benchmark CNFs and archives
+corpus_satcomp50/*.cnf
+corpus_satcomp50/*.cnf.xz
+corpus_satcomp50/*.xz
+corpus_satcomp50/*.bz2
+corpus_satcomp50/*.gz
+
+# Raw logs, GBD databases, and temporary outputs
+logs/
+*.db
+*.log
+*.uri
+*.jsonl
+
+# Python cache
+__pycache__/
+*.pyc

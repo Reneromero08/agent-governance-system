@@ -1,0 +1,7 @@
+# Compiled binaries and transient build/cache files
+ff_witness_forge
+*.so
+*.o
+__pycache__/
+*.pyc
+.pytest_cache/

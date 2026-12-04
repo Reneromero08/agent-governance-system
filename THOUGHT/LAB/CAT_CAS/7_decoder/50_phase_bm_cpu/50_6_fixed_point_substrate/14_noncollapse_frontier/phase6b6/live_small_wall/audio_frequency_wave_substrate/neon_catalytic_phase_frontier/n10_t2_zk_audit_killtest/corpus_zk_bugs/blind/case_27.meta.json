@@ -1,0 +1,46 @@
+{
+  "case_id": "case_27",
+  "declared_public_inputs": [
+    "init_state_r0",
+    "inp_r0",
+    "inp_r1",
+    "inp_r2"
+  ],
+  "field": "KoalaBear",
+  "fixed_inputs": {
+    "init_state_r0": "1",
+    "init_state_r1": "1",
+    "init_state_r2": "1",
+    "init_state_r3": "1",
+    "inp_r0": "5",
+    "inp_r1": "7",
+    "inp_r2": "11",
+    "inp_r3": "0"
+  },
+  "format": "plonky3_air",
+  "honest_witness": {
+    "init_state_r0": "1",
+    "init_state_r1": "1",
+    "init_state_r2": "1",
+    "init_state_r3": "1",
+    "inp_r0": "5",
+    "inp_r1": "7",
+    "inp_r2": "11",
+    "inp_r3": "0",
+    "out_r0": "0",
+    "out_r1": "0",
+    "out_r2": "0",
+    "out_r3": "104",
+    "state_r0": "1",
+    "state_r1": "8",
+    "state_r2": "31",
+    "state_r3": "104"
+  },
+  "prime": "2130706433",
+  "source_file": "case_27.rs",
+  "target_signals": [
+    "out_r3",
+    "state_r0"
+  ],
+  "trace_rows": 4
+}

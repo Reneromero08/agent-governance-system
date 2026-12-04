@@ -1,0 +1,51 @@
+{
+  "case_id": "case_07",
+  "declared_public_inputs": [
+    "val_r0",
+    "val_r1",
+    "val_r2",
+    "target_cnt_r3"
+  ],
+  "field": "BabyBear",
+  "fixed_inputs": {
+    "target_cnt_r0": "2",
+    "target_cnt_r1": "2",
+    "target_cnt_r2": "2",
+    "target_cnt_r3": "2",
+    "val_r0": "10",
+    "val_r1": "20",
+    "val_r2": "30",
+    "val_r3": "0"
+  },
+  "format": "plonky3_air",
+  "honest_witness": {
+    "acc_r0": "0",
+    "acc_r1": "10",
+    "acc_r2": "30",
+    "acc_r3": "30",
+    "cnt_r0": "0",
+    "cnt_r1": "1",
+    "cnt_r2": "2",
+    "cnt_r3": "2",
+    "is_real_r0": "1",
+    "is_real_r1": "1",
+    "is_real_r2": "0",
+    "is_real_r3": "0",
+    "target_cnt_r0": "2",
+    "target_cnt_r1": "2",
+    "target_cnt_r2": "2",
+    "target_cnt_r3": "2",
+    "val_r0": "10",
+    "val_r1": "20",
+    "val_r2": "30",
+    "val_r3": "0"
+  },
+  "prime": "2013265921",
+  "source_file": "case_07.rs",
+  "target_signals": [
+    "acc_r3",
+    "is_real_r0",
+    "is_real_r1"
+  ],
+  "trace_rows": 4
+}

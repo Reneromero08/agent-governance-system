@@ -1,0 +1,53 @@
+{
+  "case_id": "case_20",
+  "declared_public_inputs": [
+    "inp_r0",
+    "inp_r1",
+    "target_cnt_r3"
+  ],
+  "field": "KoalaBear",
+  "fixed_inputs": {
+    "inp_r0": "2",
+    "inp_r1": "3",
+    "inp_r2": "0",
+    "inp_r3": "0",
+    "target_cnt_r0": "2",
+    "target_cnt_r1": "2",
+    "target_cnt_r2": "2",
+    "target_cnt_r3": "2"
+  },
+  "format": "plonky3_air",
+  "honest_witness": {
+    "cnt_r0": "0",
+    "cnt_r1": "1",
+    "cnt_r2": "2",
+    "cnt_r3": "2",
+    "inp_r0": "2",
+    "inp_r1": "3",
+    "inp_r2": "0",
+    "inp_r3": "0",
+    "is_real_r0": "1",
+    "is_real_r1": "1",
+    "is_real_r2": "0",
+    "is_real_r3": "0",
+    "sq_val_r0": "4",
+    "sq_val_r1": "9",
+    "sq_val_r2": "0",
+    "sq_val_r3": "0",
+    "target_cnt_r0": "2",
+    "target_cnt_r1": "2",
+    "target_cnt_r2": "2",
+    "target_cnt_r3": "2",
+    "total_r0": "0",
+    "total_r1": "4",
+    "total_r2": "13",
+    "total_r3": "13"
+  },
+  "prime": "2130706433",
+  "source_file": "case_20.rs",
+  "target_signals": [
+    "total_r3",
+    "sq_val_r2"
+  ],
+  "trace_rows": 4
+}

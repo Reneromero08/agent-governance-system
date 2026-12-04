@@ -1,0 +1,56 @@
+{
+  "case_id": "case_12",
+  "declared_public_inputs": [
+    "start_clk_r0",
+    "end_clk_r3"
+  ],
+  "field": "KoalaBear",
+  "fixed_inputs": {
+    "end_clk_r0": "103",
+    "end_clk_r1": "103",
+    "end_clk_r2": "103",
+    "end_clk_r3": "103",
+    "start_clk_r0": "100",
+    "start_clk_r1": "100",
+    "start_clk_r2": "100",
+    "start_clk_r3": "100"
+  },
+  "format": "plonky3_air",
+  "honest_witness": {
+    "b0_r0": "0",
+    "b0_r1": "0",
+    "b0_r2": "0",
+    "b0_r3": "0",
+    "b1_r0": "0",
+    "b1_r1": "0",
+    "b1_r2": "0",
+    "b1_r3": "0",
+    "b2_r0": "0",
+    "b2_r1": "0",
+    "b2_r2": "0",
+    "b2_r3": "0",
+    "b3_r0": "0",
+    "b3_r1": "0",
+    "b3_r2": "0",
+    "b3_r3": "0",
+    "clk_r0": "100",
+    "clk_r1": "101",
+    "clk_r2": "102",
+    "clk_r3": "103",
+    "end_clk_r0": "103",
+    "end_clk_r1": "103",
+    "end_clk_r2": "103",
+    "end_clk_r3": "103",
+    "start_clk_r0": "100",
+    "start_clk_r1": "100",
+    "start_clk_r2": "100",
+    "start_clk_r3": "100"
+  },
+  "prime": "2130706433",
+  "source_file": "case_12.rs",
+  "target_signals": [
+    "clk_r1",
+    "clk_r2"
+  ],
+  "trace_rows": 4
+}
