@@ -129,8 +129,6 @@ CAPABILITY/MCP/
   primitives.py                  # Atomic file ops, locking, task validation
   verify_governance.py           # Governance smoke test
   server_wrapper.py              # Optional background-instance launcher
-  start_simple.cmd               # Foreground stdio launcher
-  powershell_bridge.ps1          # Standalone command bridge (not an MCP tool)
   schemas/
     tools.json                   # Tool schemas (authoritative)
     resources.json               # Resource list (authoritative)

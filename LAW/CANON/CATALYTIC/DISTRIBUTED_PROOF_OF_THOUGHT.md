@@ -384,7 +384,7 @@ These prefixes ensure cryptographic domain separation per SPECTRUM-04 section 7.
 - `LAW/CONTEXT/decisions/ADR-029-headless-swarm-execution.md` - Headless constraint
 
 ### Skills
-- `CAPABILITY/SKILLS/agents/ant-worker/SKILL.md` - Ant worker specification
+- *(Retired per ADR-043: legacy `ant-worker` skill preserved in Git history; modern CLI agents handle orchestration directly.)*
 
 ### Historical
 - `INBOX/2025-12/Week-52/12-28-2025-23-52_SWARM_ARCHITECTURE.md` - Original swarm design

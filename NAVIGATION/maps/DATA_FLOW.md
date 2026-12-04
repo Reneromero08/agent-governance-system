@@ -22,7 +22,7 @@ For distributed pipeline execution, CATALYTIC-DPT follows its own data flow:
 2. **Validate against schemas** - Pipeline structures are validated against `LAW/SCHEMAS/`.
 3. **Schedule nodes** - The DAG scheduler determines execution order based on dependencies.
 4. **Execute primitives** - Core operations from `CAPABILITY/PRIMITIVES/` are invoked.
-5. **Orchestrate swarm** - For distributed work, the swarm-orchestrator dispatches tasks to ant-workers.
+5. **Orchestrate swarm** - For distributed work, the swarm orchestrator dispatches tasks to worker agents.
 6. **Generate receipts** - Execution receipts record success/failure and outputs.
 7. **Restore on failure** - The restore runner can replay failed nodes from checkpoints.
 

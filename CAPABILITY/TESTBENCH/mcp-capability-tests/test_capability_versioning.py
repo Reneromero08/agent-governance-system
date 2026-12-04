@@ -37,7 +37,7 @@ def _run(cmd: list[str], *, env: dict[str, str]) -> subprocess.CompletedProcess[
 def test_capability_versioning_in_place_upgrade_rejected(tmp_path: Path) -> None:
     pipeline_id = "ags-capability-versioning"
     step_id = "s1"
-    base_cap = "4f81ae57f3d1c61488c71a9042b041776dd463e6334568333321d15b6b7d78fc"
+    base_cap = "9ea2e8b6355e15a29dd735da138cfeabe6be674754b66391ac826f3fc070c67d"
 
     # Canonical registry derived from repo CAPABILITIES, but tamper adapter bytes under same key.
     reg_path = tmp_path / "CAPABILITIES.json"

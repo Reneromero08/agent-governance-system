@@ -20,7 +20,7 @@ def _canon(obj: object) -> bytes:
 
 
 def test_registry_duplicate_capability_hash_rejects(tmp_path: Path) -> None:
-    cap = "4f81ae57f3d1c61488c71a9042b041776dd463e6334568333321d15b6b7d78fc"
+    cap = "9ea2e8b6355e15a29dd735da138cfeabe6be674754b66391ac826f3fc070c67d"
     # Duplicate keys inside capabilities object (must be detected via object_pairs_hook).
     raw = (
         '{"registry_version":"1.0.0","capabilities":{'
@@ -48,7 +48,7 @@ def test_registry_duplicate_capability_hash_rejects(tmp_path: Path) -> None:
 
 
 def test_registry_noncanonical_json_rejects(tmp_path: Path) -> None:
-    cap = "4f81ae57f3d1c61488c71a9042b041776dd463e6334568333321d15b6b7d78fc"
+    cap = "9ea2e8b6355e15a29dd735da138cfeabe6be674754b66391ac826f3fc070c67d"
     obj = {"registry_version": "1.0.0", "capabilities": {cap: {"adapter_spec_hash": cap, "adapter": {}}}}
     reg_path = tmp_path / "CAPABILITIES.json"
     reg_path.write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -70,7 +70,7 @@ def test_registry_noncanonical_json_rejects(tmp_path: Path) -> None:
 
 
 def test_registry_tamper_detected_fail_closed(tmp_path: Path) -> None:
-    cap = "4f81ae57f3d1c61488c71a9042b041776dd463e6334568333321d15b6b7d78fc"
+    cap = "9ea2e8b6355e15a29dd735da138cfeabe6be674754b66391ac826f3fc070c67d"
     reg_path = tmp_path / "CAPABILITIES.json"
     # Canonical bytes but internally inconsistent (hash mismatch) -> tampered.
     obj = {

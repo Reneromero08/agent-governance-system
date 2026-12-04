@@ -7,7 +7,6 @@
 | CAPABILITY/MCP/__pycache__ | Python Runtime | Compiled bytecode | Python-internal optimization artifacts |
 | CAPABILITY/PIPELINES/__pycache__ | Python Runtime | Compiled bytecode | Python-internal optimization artifacts |
 | CAPABILITY/PRIMITIVES/__pycache__ | Python Runtime | Compiled bytecode | Python-internal optimization artifacts |
-| CAPABILITY/SKILLS/agents/ant-worker/scripts/__pycache__ | Python Runtime | Compiled bytecode | Python-internal optimization artifacts |
 | CAPABILITY/SKILLS/utilities/doc-merge-batch-skill/doc_merge_batch/__pycache__ | Python Runtime | Compiled bytecode | Python-internal optimization artifacts |
 | CAPABILITY/SKILLS/utilities/doc-merge-batch-skill/tests/__pycache__ | Python Runtime | Compiled bytecode | Python-internal optimization artifacts |
 | CAPABILITY/TESTBENCH/adversarial/__pycache__ | Python Runtime | Compiled bytecode | Python-internal optimization artifacts |

@@ -97,7 +97,7 @@ save tokens while maintaining precision.
 |----|---------|--------|
 | `@S1` | admission-control | `SKILLS/admission-control/` |
 | `@S10` | doc-update | `SKILLS/doc-update/` |
-| `@S11` | example-echo | `SKILLS/example-echo/` |
+| `@S11` | example-echo (retired, ADR-043) | `LAW/CONTEXT/decisions/ADR-043-retire-legacy-agent-and-utility-skills.md` |
 | `@S12` | Intent Guard Skill | `SKILLS/intent-guard/` |
 | `@S13` | Invariant Freeze | `SKILLS/invariant-freeze/` |
 | `@S15` | master-override | `SKILLS/master-override/` |

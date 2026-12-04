@@ -36,7 +36,6 @@ RAW_WRITE_PATTERNS = [
 ALLOWED_FILES = {
     'guarded_writer.py',
     'write_firewall.py',
-    'test_ant_worker.py',
     'test_inbox_hash.py',
     'test_doc_merge_batch.py',
     'init_skill.py',  # Skill creation utility - needs raw writes to bootstrap new skills
@@ -47,21 +46,16 @@ ALLOWED_FILES = {
     'cleanup_report_formatting.py',  # Report cleanup - needs legitimate file operations
     'inbox_report_writer.py',  # Inbox report writer - needs legitimate file operations
     'test_inbox_report_writer.py',  # Test for inbox report writer
-    'run.py',  # ant-worker adapter script - capability adapter with legitimate file ops
     'memory_cassette.py',  # Memory cassette - needs mkdir for database directory initialization
     'pdf_converter.py',  # arxiv-to-md utility - needs raw writes to download and save papers
-    'worker_control.py',  # Hermes worker controller - lock files and governed state writes
-    'test_worker_api.py',  # Hermes worker API tests - writes to pytest tmp_path
 }
 
 # Exact-path adapter and fixture exemptions. Keep these path-scoped so a
 # same-named file in another skill does not inherit raw-write authority.
 ALLOWED_RELATIVE_FILES = {
-    'CAPABILITY/SKILLS/agents/pi-harness/scripts/state_io.py',  # Atomic state and lock adapter
-    'CAPABILITY/SKILLS/agents/pi-harness/scripts/task_runner.py',  # Bounded subprocess log adapter
-    'CAPABILITY/SKILLS/agents/pi-harness/tests/test_context_pack.py',  # pytest tmp_path fixtures
-    'CAPABILITY/SKILLS/agents/pi-harness/tests/test_contracts.py',  # pytest tmp_path fixtures
-    'CAPABILITY/SKILLS/agents/pi-harness/tests/test_worker_control.py',  # pytest tmp_path fixtures
+    'CAPABILITY/SKILLS/agents/catalytic-wormhole/run.py',
+    'CAPABILITY/SKILLS/utilities/pdf-to-markdown/run.py',
+    'CAPABILITY/SKILLS/utilities/test-primitives/run.py',
 }
 
 # Lines that should be ignored (comments, imports, defensive code)

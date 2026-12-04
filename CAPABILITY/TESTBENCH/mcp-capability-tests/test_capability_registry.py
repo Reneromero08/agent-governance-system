@@ -48,18 +48,18 @@ def test_capability_registry_happy_unknown_and_tamper(tmp_path: Path) -> None:
 
     adapter = {
         "adapter_version": "1.0.0",
-        "name": "ant-worker-copy-v1",
+        "name": "test-copy-adapter-v1",
         "command": [
             sys.executable,
-            "CAPABILITY/SKILLS/agents/ant-worker/scripts/run.py",
+            "CAPABILITY/TESTBENCH/mcp-capability-tests/copy_adapter.py",
             str(task_path.relative_to(REPO_ROOT)).replace("\\", "/"),
             str(result_path.relative_to(REPO_ROOT)).replace("\\", "/"),
         ],
         "jobspec": {
-            "job_id": "cap-ant-worker-copy-v1",
+            "job_id": "cap-test-copy-adapter-v1",
             "phase": 6,
             "task_type": "adapter_execution",
-            "intent": "capability: ant-worker copy (Phase 6.5)",
+            "intent": "capability: test copy adapter (Phase 6.5)",
             "inputs": {},
             "outputs": {"durable_paths": [str(out_path.relative_to(REPO_ROOT)).replace("\\", "/")], "validation_criteria": {}},
             "catalytic_domains": [str(domain_dir.relative_to(REPO_ROOT)).replace("\\", "/")],
@@ -103,7 +103,7 @@ def test_capability_registry_happy_unknown_and_tamper(tmp_path: Path) -> None:
         domain_dir.mkdir(parents=True, exist_ok=True)
         in_path.write_bytes(b"PHASE65\n")
         task = {
-            "task_id": "ant-worker-copy",
+            "task_id": "test-copy-adapter",
             "task_type": "file_operation",
             "operation": "copy",
             "verify_integrity": True,

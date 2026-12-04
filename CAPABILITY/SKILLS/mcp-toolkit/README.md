@@ -73,7 +73,6 @@ All operations require an `operation` field:
 
 - Uses CORTEX query for file discovery (no direct filesystem scan)
 - Writes only to allowed roots via GuardedWriter
-- PowerShell bridge for cross-platform Windows checks
 
 ## Migration from Legacy Skills
 

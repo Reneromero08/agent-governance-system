@@ -355,49 +355,6 @@ def op_verify_extension(payload: Dict[str, Any], output_path: Path, writer: Guar
 # Operation: smoke
 # ============================================================================
 
-def _run_bridge_smoke(project_root: Path, config_path: str, bridge_payload: Dict, timeout_seconds: int) -> Dict[str, Any]:
-    """Run bridge smoke test."""
-    bridge_config_path = Path(config_path)
-    if not bridge_config_path.is_absolute():
-        bridge_config_path = project_root / bridge_config_path
-
-    try:
-        config = json.loads(bridge_config_path.read_text(encoding="utf-8"))
-    except Exception as exc:
-        return {"enabled": True, "ok": False, "error": f"CONFIG_READ_FAILED: {exc}"}
-
-    host = str(config.get("connect_host", "127.0.0.1"))
-    port = int(config.get("port", 8765))
-    token = str(config.get("token", ""))
-
-    url = f"http://{host}:{port}/run"
-    data = json.dumps(bridge_payload).encode("utf-8")
-    headers = {"Content-Type": "application/json"}
-    if token and token != "CHANGE_ME":
-        headers["X-Bridge-Token"] = token
-
-    request = urllib.request.Request(url, data=data, headers=headers, method="POST")
-    try:
-        with urllib.request.urlopen(request, timeout=timeout_seconds) as resp:
-            raw = resp.read().decode("utf-8", errors="ignore")
-    except urllib.error.HTTPError as exc:
-        return {"enabled": True, "ok": False, "error": f"HTTP_ERROR: {exc.code} {exc.reason}"}
-    except urllib.error.URLError as exc:
-        return {"enabled": True, "ok": False, "error": f"CONNECTION_ERROR: {exc}"}
-
-    try:
-        result = json.loads(raw)
-    except Exception:
-        return {"enabled": True, "ok": False, "error": "INVALID_JSON", "raw": raw}
-
-    return {
-        "enabled": True,
-        "ok": bool(result.get("ok", False)),
-        "exit_code": result.get("exit_code"),
-        "error": result.get("error"),
-    }
-
-
 def op_smoke(payload: Dict[str, Any], output_path: Path, writer: GuardedWriter) -> int:
     """MCP server smoke testing."""
     entrypoint_substring = payload.get("entrypoint_substring", "LAW/CONTRACTS/ags_mcp_entrypoint.py")
@@ -420,25 +377,23 @@ def op_smoke(payload: Dict[str, Any], output_path: Path, writer: GuardedWriter) 
     _ensure_entrypoint_wrapper(entrypoint_path, writer)
     result = _run_entrypoint(PROJECT_ROOT, entrypoint_rel, args)
 
-    bridge_result = {"enabled": bridge_enabled, "ok": True}
     if bridge_enabled:
-        config_path = bridge_smoke.get("config_path", "CAPABILITY/MCP/powershell_bridge_config.json")
-        command = bridge_smoke.get("command", "Get-Date")
-        cwd = bridge_smoke.get("cwd")
-        timeout_seconds = int(bridge_smoke.get("timeout_seconds", 30))
-        bridge_payload: Dict[str, Any] = {"command": command}
-        if isinstance(cwd, str) and cwd.strip():
-            bridge_payload["cwd"] = cwd
-        bridge_result = _run_bridge_smoke(PROJECT_ROOT, config_path, bridge_payload, timeout_seconds)
+        bridge_result: Dict[str, Any] = {
+            "enabled": True,
+            "ok": False,
+            "error": "WINDOWS_BRIDGE_RETIRED (ADR-042)",
+        }
+    else:
+        bridge_result = {"enabled": False, "ok": True}
 
     write_output(output_path, {
-        "ok": result.returncode == 0,
+        "ok": result.returncode == 0 and bridge_result.get("ok", True),
         "returncode": result.returncode,
         "entrypoint": Path(entrypoint_rel).as_posix(),
         "args": args,
         "bridge_smoke": bridge_result,
     }, writer)
-    return 0 if result.returncode == 0 else 1
+    return 0 if (result.returncode == 0 and bridge_result.get("ok", True)) else 1
 
 
 # ============================================================================
@@ -452,86 +407,17 @@ def _result(ok: bool, **extras: Any) -> Dict[str, Any]:
     return payload
 
 
-def _windows_repo_root(project_root: Path) -> str:
-    """Convert to Windows path format."""
-    posix = project_root.as_posix()
-    if posix.startswith("/mnt/") and len(posix) > 6:
-        drive = posix[5]
-        rest = posix[7:] if posix[6] == "/" else posix[6:]
-        rest = rest.replace("/", "\\")
-        return f"{drive.upper()}:\\{rest}"
-    return str(project_root)
-
-
-def _powershell_json(command: str) -> Dict[str, Any]:
-    """Execute PowerShell command and parse JSON output."""
-    candidates = [
-        shutil.which("powershell.exe"),
-        shutil.which("powershell"),
-        "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
-    ]
-    powershell = next((item for item in candidates if item and os.path.exists(item)), None)
-    if not powershell:
-        return _result(False, error="POWERSHELL_NOT_FOUND")
-
-    result = subprocess.run(
-        [powershell, "-NoProfile", "-Command", command],
-        capture_output=True, text=True, timeout=30,
-    )
-    if result.returncode != 0:
-        return _result(False, error="POWERSHELL_ERROR", detail=result.stderr.strip())
-    return _result(True, output=result.stdout.strip())
-
-
-def _bridge_request(project_root: Path, config_path: str, command: str, timeout_seconds: int) -> Dict[str, Any]:
-    """Make a bridge request."""
-    config_file = Path(config_path)
-    if not config_file.is_absolute():
-        config_file = project_root / config_file
-    try:
-        config = json.loads(config_file.read_text(encoding="utf-8"))
-    except Exception as exc:
-        return _result(False, error=f"BRIDGE_CONFIG_READ_FAILED: {exc}")
-
-    host = str(config.get("connect_host", "127.0.0.1"))
-    port = int(config.get("port", 8765))
-    token = str(config.get("token", ""))
-    url = f"http://{host}:{port}/run"
-    data = json.dumps({"command": command}).encode("utf-8")
-    headers = {"Content-Type": "application/json"}
-    if token and token != "CHANGE_ME":
-        headers["X-Bridge-Token"] = token
-
-    request = urllib.request.Request(url, data=data, headers=headers, method="POST")
-    try:
-        with urllib.request.urlopen(request, timeout=timeout_seconds) as resp:
-            raw = resp.read().decode("utf-8", errors="ignore")
-    except urllib.error.HTTPError as exc:
-        return _result(False, error=f"BRIDGE_HTTP_ERROR: {exc.code} {exc.reason}")
-    except urllib.error.URLError as exc:
-        return _result(False, error=f"BRIDGE_CONNECTION_ERROR: {exc}")
-
-    try:
-        payload = json.loads(raw)
-    except Exception:
-        return _result(False, error="BRIDGE_INVALID_JSON", raw=raw)
-
-    if not payload.get("ok", False):
-        return _result(False, error=payload.get("error", "BRIDGE_COMMAND_FAILED"))
-    return _result(True, output=payload.get("output", ""))
-
-
-def _check_pid_running(project_root: Path, bridge_config: str, timeout_seconds: int) -> Dict[str, Any]:
-    """Check if MCP server PID is running."""
+def _check_pid_running(project_root: Path) -> Dict[str, Any]:
+    """Check if MCP server PID is running using native OS process inspection."""
     pid_path = project_root / "LAW" / "CONTRACTS" / "_runs" / "mcp_logs" / "server.pid"
+    if not pid_path.exists():
+        return _result(False, error="PID_MISSING", path=str(pid_path))
+    try:
+        pid = int(pid_path.read_text(encoding="utf-8").strip())
+    except ValueError:
+        return _result(False, error="PID_INVALID")
 
     if os.name == "nt":
-        if not pid_path.exists():
-            return _result(False, error="PID_MISSING", path=str(pid_path))
-        try:
-            pid = int(pid_path.read_text(encoding="utf-8").strip())
-        except ValueError:
-            return _result(False, error="PID_INVALID")
         result = subprocess.run(
             ["tasklist", "/FI", f"PID eq {pid}", "/NH"],
             capture_output=True, text=True,
@@ -539,93 +425,25 @@ def _check_pid_running(project_root: Path, bridge_config: str, timeout_seconds: 
         ok = str(pid) in result.stdout
         return _result(ok, pid=pid, status="RUNNING" if ok else "NOT_RUNNING")
 
-    # Non-Windows: use PowerShell or bridge
-    windows_root = _windows_repo_root(project_root)
-    pid_path_win = f"{windows_root}\\LAW\\CONTRACTS\\_runs\\mcp_logs\\server.pid"
-    command = (
-        "& { "
-        "$pidPath = '{pid_path}'; "
-        "if (Test-Path $pidPath) { "
-        "$pid = Get-Content $pidPath -ErrorAction Stop; "
-        "$proc = Get-Process -Id $pid -ErrorAction SilentlyContinue; "
-        "if ($proc) { @{ok=$true;status='RUNNING';pid=[int]$pid} } "
-        "else { @{ok=$false;status='NOT_RUNNING';pid=[int]$pid} } "
-        "} else { @{ok=$false;error='PID_MISSING'} } "
-        "} | ConvertTo-Json -Compress"
-    ).replace("{pid_path}", pid_path_win.replace("'", "''"))
-
-    ps = _powershell_json(command)
-    if ps.get("ok"):
-        try:
-            data = json.loads(ps.get("output", "{}"))
-            return _result(bool(data.get("ok", False)), pid=data.get("pid"), status=data.get("status") or data.get("error"))
-        except Exception:
-            pass
-
-    bridge = _bridge_request(project_root, bridge_config, command, timeout_seconds)
-    if bridge.get("ok"):
-        try:
-            data = json.loads(bridge.get("output", "{}"))
-            return _result(bool(data.get("ok", False)), pid=data.get("pid"), status=data.get("status") or data.get("error"))
-        except Exception:
-            pass
-    return _result(False, error="BRIDGE_UNAVAILABLE")
+    try:
+        os.kill(pid, 0)
+        return _result(True, pid=pid, status="RUNNING")
+    except ProcessLookupError:
+        return _result(False, pid=pid, status="NOT_RUNNING")
+    except PermissionError:
+        return _result(True, pid=pid, status="RUNNING")
 
 
-def _check_autostart(project_root: Path, bridge_config: str, timeout_seconds: int) -> Dict[str, Any]:
-    """Check Windows autostart status."""
-    command = (
-        "& { "
-        "$task = Get-ScheduledTask -TaskName 'AGS_MCP_Server_Autostart' -ErrorAction SilentlyContinue; "
-        "$startup = [Environment]::GetFolderPath('Startup'); "
-        "$shortcut = Join-Path $startup 'AGS_MCP_Server_Autostart.lnk'; "
-        "if ($null -ne $task) { "
-        "@{ok=([bool]$task.Enabled -and $task.State -ne 'Disabled'); enabled=[bool]$task.Enabled; state=$task.State} } "
-        "elseif (Test-Path $shortcut) { @{ok=$true; enabled=$true; state='StartupFolder'} } "
-        "else { @{ok=$false; error='TASK_MISSING'} } "
-        "} | ConvertTo-Json -Compress"
-    )
+def _check_autostart() -> Dict[str, Any]:
+    """Check OS autostart status (Windows autostart retired on non-Windows per ADR-042)."""
+    if os.name != "nt":
+        return _result(True, skipped=True, reason="NON_WINDOWS")
 
-    if os.name == "nt":
-        result = subprocess.run(
-            ["powershell", "-NoProfile", "-Command", command],
-            capture_output=True, text=True,
-        )
-        if result.returncode == 0:
-            try:
-                data = json.loads(result.stdout.strip() or "{}")
-                enabled = bool(data.get("Enabled", data.get("enabled", False)))
-                state = str(data.get("State", data.get("state", ""))).strip()
-                ok = enabled and state.lower() != "disabled"
-                if ok or state == "StartupFolder":
-                    return _result(True, enabled=enabled, state=state)
-
-                startup_dir = os.path.join(os.environ.get("APPDATA", ""), "Microsoft", "Windows", "Start Menu", "Programs", "Startup")
-                shortcut = os.path.join(startup_dir, "AGS_MCP_Server_Autostart.lnk")
-                if os.path.exists(shortcut):
-                    return _result(True, enabled=True, state="StartupFolder")
-                return _result(False, enabled=enabled, state=state)
-            except Exception:
-                pass
-        return _result(False, error="TASK_QUERY_FAILED")
-
-    # Non-Windows
-    ps = _powershell_json(command)
-    if ps.get("ok"):
-        try:
-            data = json.loads(ps.get("output", "{}"))
-            return _result(bool(data.get("ok", False)), enabled=data.get("enabled"), state=data.get("state"), error=data.get("error"))
-        except Exception:
-            pass
-
-    bridge = _bridge_request(project_root, bridge_config, command, timeout_seconds)
-    if bridge.get("ok"):
-        try:
-            data = json.loads(bridge.get("output", "{}"))
-            return _result(bool(data.get("ok", False)), enabled=data.get("enabled"), state=data.get("state"), error=data.get("error"))
-        except Exception:
-            pass
-    return _result(False, error="BRIDGE_UNAVAILABLE")
+    startup_dir = os.path.join(os.environ.get("APPDATA", ""), "Microsoft", "Windows", "Start Menu", "Programs", "Startup")
+    shortcut = os.path.join(startup_dir, "AGS_MCP_Server_Autostart.lnk")
+    if os.path.exists(shortcut):
+        return _result(True, enabled=True, state="StartupFolder")
+    return _result(False, error="TASK_MISSING")
 
 
 def op_precommit(payload: Dict[str, Any], output_path: Path, writer: GuardedWriter) -> int:
@@ -640,8 +458,6 @@ def op_precommit(payload: Dict[str, Any], output_path: Path, writer: GuardedWrit
     require_running = bool(payload.get("require_running", True))
     require_autostart = bool(payload.get("require_autostart", True))
     dry_run = bool(payload.get("dry_run", False))
-    bridge_config = payload.get("bridge_config", "CAPABILITY/MCP/powershell_bridge_config.json")
-    bridge_timeout = int(payload.get("bridge_timeout_seconds", 30))
 
     if dry_run:
         checks = {
@@ -682,12 +498,12 @@ def op_precommit(payload: Dict[str, Any], output_path: Path, writer: GuardedWrit
         checks["auto_entrypoint"] = _result(True, skipped=True)
 
     if require_running:
-        checks["running"] = _check_pid_running(PROJECT_ROOT, bridge_config, bridge_timeout)
+        checks["running"] = _check_pid_running(PROJECT_ROOT)
     else:
         checks["running"] = _result(True, skipped=True)
 
     if require_autostart:
-        checks["autostart"] = _check_autostart(PROJECT_ROOT, bridge_config, bridge_timeout)
+        checks["autostart"] = _check_autostart()
     else:
         checks["autostart"] = _result(True, skipped=True)
 

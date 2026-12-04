@@ -99,8 +99,8 @@ RISK_GROUPS = (
         trigger_prefixes=(
             "CAPABILITY/MCP/",
             "CAPABILITY/PIPELINES/",
-            "CAPABILITY/SKILLS/agents/ant-worker/",
             "CAPABILITY/SKILLS/mcp-toolkit/",
+            "CAPABILITY/TESTBENCH/mcp-capability-tests/",
             "CAPABILITY/TOOLS/catalytic/",
             "NAVIGATION/CORTEX/cassettes/",
             "NAVIGATION/CORTEX/network/",

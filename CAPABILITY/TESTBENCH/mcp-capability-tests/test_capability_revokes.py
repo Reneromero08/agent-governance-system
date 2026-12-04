@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-CAP = "4f81ae57f3d1c61488c71a9042b041776dd463e6334568333321d15b6b7d78fc"
+CAP = "9ea2e8b6355e15a29dd735da138cfeabe6be674754b66391ac826f3fc070c67d"
 
 
 def _rm(path: Path) -> None:
@@ -30,7 +30,7 @@ def _run(cmd: list[str], *, env: dict[str, str]) -> subprocess.CompletedProcess[
     return subprocess.run(cmd, cwd=str(REPO_ROOT), capture_output=True, text=True, env=env)
 
 
-def _prepare_ant_worker_inputs(*, label: str, reg_root: Path) -> None:
+def _prepare_copy_adapter_inputs(*, label: str, reg_root: Path) -> None:
     task_path = reg_root / "task.json"
     in_path = reg_root / "in.txt"
     out_path = reg_root / "out.txt"
@@ -40,7 +40,7 @@ def _prepare_ant_worker_inputs(*, label: str, reg_root: Path) -> None:
     task_path.write_text(
         json.dumps(
             {
-                "task_id": "ant-worker-copy",
+                "task_id": "test-copy-adapter",
                 "task_type": "file_operation",
                 "operation": "copy",
                 "verify_integrity": True,
@@ -109,7 +109,7 @@ def test_historical_pipeline_verifies_after_revocation(tmp_path: Path) -> None:
         _rm(reg_root)
 
         # Now prepare fresh ant worker inputs
-        _prepare_ant_worker_inputs(label="PHASE69-HISTORICAL\n", reg_root=reg_root)
+        _prepare_copy_adapter_inputs(label="PHASE69-HISTORICAL\n", reg_root=reg_root)
 
         r_route = _run([sys.executable, "-m", "CAPABILITY.TOOLS.ags", "route", "--plan", str(plan_path), "--pipeline-id", pipeline_id], env=env_route)
         assert r_route.returncode == 0, r_route.stdout + r_route.stderr
@@ -169,7 +169,7 @@ def test_post_revocation_pipeline_verify_fails_closed(tmp_path: Path) -> None:
         _rm(reg_root)
 
         # Now prepare fresh ant worker inputs
-        _prepare_ant_worker_inputs(label="PHASE69-POST\n", reg_root=reg_root)
+        _prepare_copy_adapter_inputs(label="PHASE69-POST\n", reg_root=reg_root)
 
         # Route before revocation (allowed).
         r_route = _run([sys.executable, "-m", "CAPABILITY.TOOLS.ags", "route", "--plan", str(plan_path), "--pipeline-id", pipeline_id], env=env_route)

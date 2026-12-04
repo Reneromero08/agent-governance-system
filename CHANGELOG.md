@@ -2,6 +2,18 @@
 
 # Changelog
 
+## 2026-12-03: Retire legacy agent harness and unused utility skills (ADR-043)
+
+- Retire and remove `example-echo`, `coderabbit-comments`, `ant-worker`, `hermes-harness`, `pi-harness`, `.github/workflows/pi-harness-qualification.yml`, and 3 `NAVIGATION/CORTEX/_debug_*.py` scratch scripts (preserved in Git history).
+
+- Add `LAW/CONTEXT/decisions/ADR-043-retire-legacy-agent-and-utility-skills.md`, decouple `CAPABILITY/CONFIG/CAPABILITIES.json` and MCP capability tests onto a self-contained `copy_adapter.py` fixture, and remove obsolete raw-write exemptions from `test_no_raw_writes.py`.
+
+## 2026-12-03: Retire Windows-only bridge skills and scripts (ADR-042)
+
+- Retire and remove `CAPABILITY/SKILLS/utilities/powershell-bridge/`, `CAPABILITY/SKILLS/utilities/terminal-bridge/`, `CAPABILITY/MCP/powershell_bridge.ps1`, `CAPABILITY/MCP/powershell_bridge_config.json`, and `CAPABILITY/MCP/start_simple.cmd` (preserved in Git history).
+
+- Add `LAW/CONTEXT/decisions/ADR-042-retire-windows-bridges.md`, update `CAPABILITY/MCP/{MCP_SPEC,QUICKSTART,README}.md` to use cross-platform Python entrypoints, and replace PowerShell bridge PID fallbacks in `CAPABILITY/SKILLS/mcp-toolkit/` with native OS process inspection.
+
 ## 2026-12-03: Retire LLM_PACKER subsystem across AGS (ADR-041)
 
 - Retire and remove `MEMORY/LLM_PACKER/`, `CAPABILITY/SKILLS/utilities/pack-validate/`, `cortex-toolkit` `smoke_test` operation and smoke fixtures, packer roadmap/draft docs, and 10 packer-only tests/benchmarks (archived to Seagate cold storage).

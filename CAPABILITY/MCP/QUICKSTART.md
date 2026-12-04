@@ -35,34 +35,34 @@ A reference config lives at `CAPABILITY/MCP/claude_desktop_config.json`.
 
 ## Manual / Foreground Run
 
-```cmd
-CAPABILITY\MCP\start_simple.cmd
+```bash
+python LAW/CONTRACTS/ags_mcp_entrypoint.py
 ```
 
 Runs the server over stdio in the current window. Ctrl+C to stop.
 
 For a persistent shared instance (PID file managed), use:
 
-```powershell
-python CAPABILITY\MCP\server_wrapper.py
+```bash
+python CAPABILITY/MCP/server_wrapper.py
 ```
 
 ---
 
 ## Verify It Works
 
-```powershell
+```bash
 # Built-in self test (initialize, tools, resources, prompts)
-python LAW\CONTRACTS\ags_mcp_entrypoint.py --test
+python LAW/CONTRACTS/ags_mcp_entrypoint.py --test
 
 # Governance smoke test (exits non-zero on failure)
-python CAPABILITY\MCP\verify_governance.py
+python CAPABILITY/MCP/verify_governance.py
 ```
 
 **Check logs:**
 
-```powershell
-Get-Content LAW\CONTRACTS\_runs\mcp_logs\audit.jsonl -Tail 20
+```bash
+tail -n 20 LAW/CONTRACTS/_runs/mcp_logs/audit.jsonl
 ```
 
 ---
@@ -73,7 +73,7 @@ Any MCP-capable client can spawn its own server instance over stdio:
 
 - Claude Desktop
 - VS Code extensions
-- Custom scripts and harnesses (e.g. hermes-harness)
+- Custom scripts and CLI agents
 
 All instances share:
 

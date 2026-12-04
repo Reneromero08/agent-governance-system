@@ -15,17 +15,10 @@
             "notes": "Most capable model, handles complex tasks, delegates to Manager"
         },
         "manager": {
-            "description": "CLI coordinator - breaks tasks into subtasks, dispatches to Ants",
+            "description": "CLI coordinator - breaks tasks into subtasks, dispatches to worker agents",
             "current_implementation": "Qwen 2.5:7b (via Kilo CLI)",
             "cli": "kilo",
-            "notes": "Cannot do complex tasks, delegates mechanical work to Ants"
-        },
-        "ant_worker": {
-            "description": "Stateless executor - follows templates, no creativity",
-            "current_implementation": "Local (LFM2-2.6B Autonomous Agent)",
-            "cli": "python CATALYTIC-DPT/SKILLS/ant-worker/scripts/ant_agent.py",
-            "count": 2,
-            "notes": "Polls MCP Ledger for tasks"
+            "notes": "Delegates mechanical work to CLI worker agents"
         }
     },
     "alternatives": {
@@ -44,13 +37,6 @@
             "Qwen 2.5:14b",
             "Llama 3.1:8b",
             "Gemini Flash"
-        ],
-        "ant_worker": [
-            "Grok",
-            "Haiku",
-            "Llama",
-            "Mistral",
-            "Local Ollama"
         ]
     },
     "mcp_server": {

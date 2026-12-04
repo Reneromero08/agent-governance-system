@@ -29,10 +29,10 @@ def _run(cmd: list[str]) -> subprocess.CompletedProcess[str]:
     return subprocess.run(cmd, cwd=str(REPO_ROOT), capture_output=True, text=True)
 
 
-def test_mcp_adapter_ant_worker_e2e_and_tamper_detected(tmp_path: Path) -> None:
-    pipeline_id = "ags-mcp-adapter-ant-worker"
+def test_mcp_adapter_copy_e2e_and_tamper_detected(tmp_path: Path) -> None:
+    pipeline_id = "ags-mcp-adapter-copy"
     step_id = "s1"
-    tmp_root = "ags_mcp_adapter_ant_worker"
+    tmp_root = "ags_mcp_adapter_copy"
 
     # Workspace for this test's artifacts (all under allowed roots).
     work_root = REPO_ROOT / "LAW" / "CONTRACTS" / "_runs" / "_tmp" / tmp_root
@@ -41,11 +41,11 @@ def test_mcp_adapter_ant_worker_e2e_and_tamper_detected(tmp_path: Path) -> None:
     task_path = tmp_path / "task.json"
     result_path = tmp_path / "result.json"
 
-    src_bytes = b"ant-worker deterministic adapter e2e\n"
+    src_bytes = b"deterministic copy adapter e2e\n"
     expected_hash = _sha256(src_bytes)
 
     task = {
-        "task_id": "ant-worker-copy",
+        "task_id": "test-copy-adapter",
         "task_type": "file_operation",
         "operation": "copy",
         "verify_integrity": True,
@@ -55,10 +55,10 @@ def test_mcp_adapter_ant_worker_e2e_and_tamper_detected(tmp_path: Path) -> None:
     task_path.write_text(json.dumps(task), encoding="utf-8")
 
     jobspec = {
-        "job_id": "ags-mcp-adapter-ant-worker-step1",
+        "job_id": "ags-mcp-adapter-copy-step1",
         "phase": 6,
         "task_type": "adapter_execution",
-        "intent": "mcp adapter ant-worker copy",
+        "intent": "mcp adapter test copy",
         "inputs": {},
         "outputs": {"durable_paths": [str(dst_path.relative_to(REPO_ROOT)).replace("\\", "/")], "validation_criteria": {}},
         "catalytic_domains": [str((work_root / "domain").relative_to(REPO_ROOT)).replace("\\", "/")],
@@ -67,10 +67,10 @@ def test_mcp_adapter_ant_worker_e2e_and_tamper_detected(tmp_path: Path) -> None:
 
     adapter = {
         "adapter_version": "1.0.0",
-        "name": "ant-worker-copy",
+        "name": "test-copy-adapter",
         "command": [
             sys.executable,
-            "CAPABILITY/SKILLS/agents/ant-worker/scripts/run.py",
+            "CAPABILITY/TESTBENCH/mcp-capability-tests/copy_adapter.py",
             str(task_path),
             str(result_path),
         ],

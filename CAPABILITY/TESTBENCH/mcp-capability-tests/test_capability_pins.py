@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-CAP = "4f81ae57f3d1c61488c71a9042b041776dd463e6334568333321d15b6b7d78fc"
+CAP = "9ea2e8b6355e15a29dd735da138cfeabe6be674754b66391ac826f3fc070c67d"
 
 
 def _rm(path: Path) -> None:
@@ -43,7 +43,7 @@ def test_capability_pinned_routes_and_verifies(tmp_path: Path) -> None:
     env = dict(os.environ)
     env["CATALYTIC_PINS_PATH"] = str(pins_path)
 
-    # The v1 capability is pinned to a concrete ant-worker command that expects these files.
+    # The v1 capability is pinned to the deterministic test copy adapter that expects these files.
     # The canonical capability adapter owns this fixed registry root.
     reg_root = REPO_ROOT / "LAW" / "CONTRACTS" / "_runs" / "_tmp" / "phase65_registry"
     task_path = reg_root / "task.json"
@@ -54,7 +54,7 @@ def test_capability_pinned_routes_and_verifies(tmp_path: Path) -> None:
     task_path.write_text(
         json.dumps(
             {
-                "task_id": "ant-worker-copy",
+                "task_id": "test-copy-adapter",
                 "task_type": "file_operation",
                 "operation": "copy",
                 "verify_integrity": True,
@@ -77,7 +77,7 @@ def test_capability_pinned_routes_and_verifies(tmp_path: Path) -> None:
         task_path.write_text(
             json.dumps(
                 {
-                    "task_id": "ant-worker-copy",
+                    "task_id": "test-copy-adapter",
                     "task_type": "file_operation",
                     "operation": "copy",
                     "verify_integrity": True,
@@ -150,7 +150,7 @@ def test_verify_rejects_unpinned_even_if_pipeline_artifact_exists(tmp_path: Path
         task_path.write_text(
             json.dumps(
                 {
-                    "task_id": "ant-worker-copy",
+                    "task_id": "test-copy-adapter",
                     "task_type": "file_operation",
                     "operation": "copy",
                     "verify_integrity": True,

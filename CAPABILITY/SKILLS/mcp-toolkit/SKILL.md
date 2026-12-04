@@ -66,7 +66,6 @@ Use when performing any MCP-related operation:
 **For `smoke`:**
 - `entrypoint_substring` (string): Path to MCP entrypoint
 - `args` (array): Arguments for entrypoint
-- `bridge_smoke` (object): Bridge smoke test config
 
 **For `adapt`:**
 - `task` (object): Task information with `id` field
@@ -86,7 +85,7 @@ Output varies by operation. See individual skill documentation for details.
 - Uses CORTEX query for file discovery (no direct filesystem scan)
 - Must not modify canon or context
 - Writes only under allowed roots via GuardedWriter
-- On non-Windows, running/autostart checks use PowerShell bridge
+- PID checks use native OS process inspection (Windows PowerShell bridge retired per ADR-042)
 
 ## Fixtures
 
