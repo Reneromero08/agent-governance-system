@@ -2,6 +2,12 @@
 
 # Changelog
 
+## 2026-12-04: Full pre-purge Seagate backup and post-`v3.9.0` Git blob purge
+
+- Created and SHA256-verified a full pre-purge backup of the repository (including `.git`, all 12 tags, and working tree, excluding `.venv-linux/` and `__pycache__/`) on Seagate cold storage (`agent-governance-system_full_2026-12-04.zip`, `4.9 GB`, SHA256 `20f055ca...`).
+
+- Ran `git-filter-repo --refs v3.9.0..main` to purge large binary/archive blobs from post-`v3.9.0` history (`63` tomography `runs/*.tar*` archives, retired `MEMORY/LLM_PACKER/`, `FERAL_RESIDENT` `.db`/`.pdf`/`god_tier.zip` blobs, `slot1_cp23.tgz`/`slot1_w48.tgz`, `qwen_0_5b_wormhole.holo`, old `TINY_COMPRESS/outputs/` renders, compiled `libquantum_geometric.{a,so}`, `FORMULA/v1` cache/data archives, `INBOX/unified_builder.exe`, and old derived Cortex `.db` files), reducing `v3.9.0..main` on-disk pack size from `1,682.9 MiB` to `117.0 MiB` (`393.5 MiB` total for `main`) while preserving all 12 release/archive tags (`v2.5.1`–`v3.9.0`) untouched.
+
 ## 2026-12-04: Harden git hooks, primitive tests, OpenCode v2.4 gate, and skill fixtures
 
 - Mark all 5 `.githooks/*` scripts executable (`100755`) in Git and probe `.venv-linux/bin/python` first in `.githooks/pre-commit` and `.githooks/pre-push`.
