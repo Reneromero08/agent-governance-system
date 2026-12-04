@@ -1,0 +1,14 @@
+# Compiled binaries
+build_corpus_n9a
+kissat_runner_n9a
+gen5_solver
+sub_ks_spinodal_n9a
+ablate_*
+probe_*
+test_*
+
+# Generated CNF files and raw logs
+corpus_n9a/*/*.cnf
+logs/
+
+__pycache__/

@@ -1,0 +1,529 @@
+{
+  "stage": "N9-B",
+  "branch": "neon/catalytic-phase-frontier",
+  "toolchain": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lake_version": "5.0.0-src+eb6cafb",
+    "mathlib_dependencies": 0,
+    "forbidden_tokens_count": 0,
+    "forbidden_tokens_checked": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "axiom",
+      "unsafe",
+      "implemented_by",
+      "@[extern]"
+    ],
+    "axioms_all_within_standard_3": true,
+    "sorryAx_present": false,
+    "ofReduceBool_present": false
+  },
+  "vinciguerra_baselines": {
+    "citation": "G. Vinciguerra, arXiv:2609.18692 (local ref_donahue/vinciguerra/)",
+    "exact_theorems": {
+      "base_powering": "Theorem 2.3 (preliminaries.tex:110-117), Eq. (4.1) (register_program.tex:5-9): x^{2r-1} in RP^{pass}_K(r, 4) for char 0 or p > 2r-1",
+      "powering_exponent": "Corollary 4.3.1 (register_program.tex:296-303): x^N in RP^{pass}_K(r+1, 4(2r-1) N^{log_{2r-1}(4)})",
+      "matrix_powering": "Corollary 4.3.2 (register_program.tex:526-536) & Theorem 5.2 (catalytic_applications.tex:166-191): A^N in <= 4(2r-1) N^{log_{2r-1}(4)} calls and 2m^2 + C(m^2+r-1, r-1) - 1 scalar registers",
+      "streaming": "Theorem 5.1 & Corollary 5.1.1 (catalytic_applications.tex:27-51, 106-124): F_D(sigma) in <= 4(2r-1) D^{log_{2r-1}(4)} passes and O_r(n D log(m+1)) catalytic bits"
+    },
+    "exponents_by_r": {
+      "2": {
+        "r": 2,
+        "t": 4,
+        "N": 3,
+        "exponent": 1.2618595071,
+        "formula": "log_3(4)"
+      },
+      "3": {
+        "r": 3,
+        "t": 4,
+        "N": 5,
+        "exponent": 0.8613531161,
+        "formula": "log_5(4)"
+      },
+      "4": {
+        "r": 4,
+        "t": 4,
+        "N": 7,
+        "exponent": 0.7124143742,
+        "formula": "log_7(4)"
+      },
+      "5": {
+        "r": 5,
+        "t": 4,
+        "N": 9,
+        "exponent": 0.6309297536,
+        "formula": "log_9(4)"
+      },
+      "6": {
+        "r": 6,
+        "t": 4,
+        "N": 11,
+        "exponent": 0.5781296526,
+        "formula": "log_11(4)"
+      },
+      "7": {
+        "r": 7,
+        "t": 4,
+        "N": 13,
+        "exponent": 0.5404763089,
+        "formula": "log_13(4)"
+      },
+      "8": {
+        "r": 8,
+        "t": 4,
+        "N": 15,
+        "exponent": 0.5119160496,
+        "formula": "log_15(4)"
+      }
+    }
+  },
+  "lean_kernel_proofs": {
+    "lake_build_exit_code": 0,
+    "lake_build_jobs": 16,
+    "lake_build_warnings": 0,
+    "per_module_compile_seconds": {
+      "CommRing_Poly3_Separations": 5.0,
+      "Poly4_Poly5": 13.68,
+      "ThreeRegRecords": 9.95,
+      "FourRegT6X13": 14.37,
+      "FourRegT7X15": 43.19,
+      "FourRegT8X19": 73.34,
+      "FiveRegT6X17": 164.77,
+      "NonVacuity": 6.61
+    },
+    "independent_leanchecker": {
+      "Separations_ThreeRegRecords_FourRegT6X13": {
+        "exit_code": 0,
+        "wall_seconds": 118.28
+      },
+      "full_CatalyticN9B": {
+        "command": "lake env leanchecker CatalyticN9B",
+        "exit_code": 0,
+        "wall_seconds": 93.81,
+        "modules_replayed": 12
+      }
+    },
+    "certified_programs": [
+      {
+        "name": "prog6_d2_x9",
+        "source": "Stage N8-B",
+        "r": 3,
+        "t": 6,
+        "N": 9,
+        "exponent": 0.8154648768,
+        "D": "715671450000",
+        "D_digits": 12,
+        "nz_terms": 30,
+        "lean_module": "CatalyticN9B.ThreeRegRecords",
+        "lean_theorem": "CatalyticN9B.three_reg_6call_d2_x9",
+        "nonvac_theorem": "CatalyticN9B.NonVacuity.nonvac_prog6_d2_x9",
+        "nonvac_prime": 7
+      },
+      {
+        "name": "prog7_d2_x11",
+        "source": "Stage N8-B",
+        "r": 3,
+        "t": 7,
+        "N": 11,
+        "exponent": 0.811507563,
+        "D": "48908137018215024000",
+        "D_digits": 20,
+        "nz_terms": 39,
+        "lean_module": "CatalyticN9B.ThreeRegRecords",
+        "lean_theorem": "CatalyticN9B.three_reg_7call_d2_x11",
+        "nonvac_theorem": "CatalyticN9B.NonVacuity.nonvac_prog7_d2_x11",
+        "nonvac_prime": 7
+      },
+      {
+        "name": "prog8_d2_x13",
+        "source": "Stage N8-B (World Record #2: Theta(m^4) matrix powering)",
+        "r": 3,
+        "t": 8,
+        "N": 13,
+        "exponent": 0.8107144633,
+        "D": "899016088645559943087737664978000000",
+        "D_digits": 36,
+        "nz_terms": 56,
+        "lean_module": "CatalyticN9B.ThreeRegRecords",
+        "lean_theorem": "CatalyticN9B.three_reg_8call_d2_x13",
+        "nonvac_theorem": "CatalyticN9B.NonVacuity.nonvac_prog8_d2_x13",
+        "nonvac_prime": 11
+      },
+      {
+        "name": "prog4reg_t6_x13",
+        "source": "Stage N9-B (NEW ALL-TIME r=4 WORLD RECORD < 0.70, resolves Donahue Open Problem 6.2 op:r4)",
+        "r": 4,
+        "t": 6,
+        "N": 13,
+        "exponent": 0.6985554955,
+        "D": "2451645281953125000",
+        "D_factorization": "2^3 * 3^22 * 5^10",
+        "D_digits": 19,
+        "bad_primes": [
+          2,
+          3,
+          5
+        ],
+        "register_scales": [
+          1,
+          9,
+          243
+        ],
+        "strang_lams": [
+          2,
+          -4,
+          2
+        ],
+        "nz_terms": 90,
+        "matrix_lift_scalar_registers": "2m^2 + C(m^2+3, 3) - 1 (exact match to Vinciguerra Thm. 5.2 at r=4, zero overhead)",
+        "lean_module": "CatalyticN9B.FourRegT6X13",
+        "lean_theorem": "CatalyticN9B.four_reg_6call_x13",
+        "nonvac_theorem": "CatalyticN9B.NonVacuity.nonvac_prog4reg_t6_x13",
+        "nonvac_prime": 7
+      },
+      {
+        "name": "prog4reg_t7_x15",
+        "source": "Stage N8-B (Donahue Remark 5.5 refutation)",
+        "r": 4,
+        "t": 7,
+        "N": 15,
+        "exponent": 0.7185650208,
+        "D": "76141784106405198676454682464112871797782008642475047041284213470643741739242787976088880000000",
+        "D_digits": 95,
+        "nz_terms": 138,
+        "lean_module": "CatalyticN9B.FourRegT7X15",
+        "lean_theorem": "CatalyticN9B.four_reg_7call_x15",
+        "nonvac_theorem": "CatalyticN9B.NonVacuity.nonvac_prog4reg_t7_x15",
+        "nonvac_prime": 7
+      },
+      {
+        "name": "prog4reg_t8_x19",
+        "source": "Stage N8-B (Prior r=4 World Record #1)",
+        "r": 4,
+        "t": 8,
+        "N": 19,
+        "exponent": 0.7062267401,
+        "D": "262806297047641115932726316444881489095881475235912514295008744392678783776144064943157633641029981688139364646878591852944870334619712460800",
+        "D_digits": 141,
+        "nz_terms": 128,
+        "lean_module": "CatalyticN9B.FourRegT8X19",
+        "lean_theorem": "CatalyticN9B.four_reg_8call_x19",
+        "nonvac_theorem": "CatalyticN9B.NonVacuity.nonvac_prog4reg_t8_x19",
+        "nonvac_prime": 11
+      },
+      {
+        "name": "prog5reg_t6_x17",
+        "source": "Stage N9-B (First machine-checked 5-register slope-4 Iterated Strang Chain)",
+        "r": 5,
+        "t": 6,
+        "N": 17,
+        "exponent": 0.6324124772,
+        "D": "1872381094133760000000000000",
+        "D_factorization": "2^37 * 3^13 * 5^13 * 7",
+        "D_digits": 28,
+        "bad_primes": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "register_scales": [
+          1,
+          8,
+          144,
+          6912
+        ],
+        "strang_lams": [
+          2,
+          -4,
+          2
+        ],
+        "nz_terms": 210,
+        "lean_module": "CatalyticN9B.FiveRegT6X17",
+        "lean_theorem": "CatalyticN9B.five_reg_6call_x17",
+        "nonvac_theorem": "CatalyticN9B.NonVacuity.nonvac_prog5reg_t6_x17",
+        "nonvac_prime": 11
+      }
+    ],
+    "axiom_audit": {
+      "CatalyticN9B.three_reg_6call_d2_x9": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.three_reg_7call_d2_x11": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.three_reg_8call_d2_x13": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.prog6_d2_x9_accesses": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.prog7_d2_x11_accesses": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.prog8_d2_x13_accesses": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.four_reg_6call_x13": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.four_reg_7call_x15": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.four_reg_8call_x19": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.prog4reg_t6_x13_accesses": [],
+      "CatalyticN9B.prog4reg_t7_x15_accesses": [],
+      "CatalyticN9B.prog4reg_t8_x19_accesses": [],
+      "CatalyticN9B.five_reg_6call_x17": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.prog5reg_t6_x17_accesses": [],
+      "CatalyticN9B.r4_t6_world_record_beat": [],
+      "CatalyticN9B.r4_slope3_global_optimality": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.r4_world_record_beat": [],
+      "CatalyticN9B.r4_slope3_ge8_optimality": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.matrix_pow_m4_world_record_beat": [],
+      "CatalyticN9B.r5_slope4_ge6_obstruction": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.r6_slope5_ge5_obstruction": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.NonVacuity.nonvac_prog8_d2_x13": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.NonVacuity.nonvac_prog4reg_t6_x13": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.NonVacuity.nonvac_prog4reg_t7_x15": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.NonVacuity.nonvac_prog4reg_t8_x19": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CatalyticN9B.NonVacuity.nonvac_prog5reg_t6_x17": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "new_exact_q_witnesses_n9b": {
+    "witness_file": "witnesses_n9b.json",
+    "witness_file_sha256": "0b8f875000e3f5b3714479206e01ecb8cf27f13f43a2880b025f72a2857dacf3",
+    "verifier_script": "verify_n9b.py",
+    "verifier_exit_code": 0,
+    "verifier_failures": 0,
+    "programs": {
+      "prog4reg_t6_x13": {
+        "r": 4,
+        "t": 6,
+        "N": 13,
+        "exponent": 0.6985554955,
+        "beats_vinciguerra": true,
+        "beats_n8b": true,
+        "vinciguerra_exponent": 0.7124143742,
+        "n8b_exponent": 0.7062267401,
+        "D": "2451645281953125000",
+        "D_factorization": "2^3 * 3^22 * 5^10",
+        "bad_primes": [
+          2,
+          3,
+          5
+        ],
+        "sympy_exact": true,
+        "five_prime_trials": "5000/5000 on [7, 11, 13, 17, 19]",
+        "lean_kernel_verified": true
+      },
+      "prog5reg_t6_x17": {
+        "r": 5,
+        "t": 6,
+        "N": 17,
+        "exponent": 0.6324124772,
+        "beats_vinciguerra": false,
+        "vinciguerra_exponent": 0.6309297536,
+        "gap_above_vinciguerra": 0.0014827236,
+        "D": "1872381094133760000000000000",
+        "D_factorization": "2^37 * 3^13 * 5^13 * 7",
+        "bad_primes": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sympy_exact": true,
+        "five_prime_trials": "5000/5000 on [11, 13, 17, 19, 23]",
+        "lean_kernel_verified": true
+      },
+      "prog6reg_t6_x21": {
+        "r": 6,
+        "t": 6,
+        "N": 21,
+        "exponent": 0.5885190554,
+        "beats_vinciguerra": false,
+        "vinciguerra_exponent": 0.5781296526,
+        "gap_above_vinciguerra": 0.0103894028,
+        "D": "1353050427278503775596618652343750000",
+        "D_factorization": "2^4 * 3^19 * 5^37",
+        "bad_primes": [
+          2,
+          3,
+          5
+        ],
+        "sympy_exact": true,
+        "five_prime_trials": "5000/5000 on [7, 11, 13, 17, 19]",
+        "lean_kernel_verified": false
+      }
+    }
+  },
+  "ladder_summary_and_obstructions": {
+    "universal_strang_chain_law": "For any r >= 2 and even t = 2m >= 4, the Iterated Strang Chain exp(x A_{lam_1}) exp(x B) ... exp(x A_{lam_m}) exp(-x D_tot) = Id (with lam_j != -1, sum lam_j != -1) realizes x^{(r-1)(t-2)+1} in RP^{pass}_Q(r, t) with c-degree <= t-2 and full column rank t * C(r+t-4, t-2).",
+    "r_by_r_comparison": [
+      {
+        "r": 3,
+        "vinciguerra": {
+          "t": 4,
+          "N": 5,
+          "eps": 0.8613531161
+        },
+        "donahue_v1_1_0": {
+          "t": 8,
+          "N": 13,
+          "eps": 0.8107144633,
+          "d": 3,
+          "matrix_lift": "Theta(m^6)"
+        },
+        "stage_n8b": {
+          "t": 8,
+          "N": 13,
+          "eps": 0.8107144633,
+          "d": 2,
+          "matrix_lift": "Theta(m^4)"
+        },
+        "stage_n9b": {
+          "t": 8,
+          "N": 13,
+          "eps": 0.8107144633,
+          "status": "FULL Lean 4.35.0 kernel proof of prog6/7/8_d2"
+        }
+      },
+      {
+        "r": 4,
+        "vinciguerra": {
+          "t": 4,
+          "N": 7,
+          "eps": 0.7124143742,
+          "matrix_lift": "Theta(m^6)"
+        },
+        "donahue_v1_1_0": {
+          "t": 4,
+          "N": 7,
+          "eps": 0.7124143742,
+          "note": "Open Problem 6.2 (op:r4)"
+        },
+        "stage_n8b": {
+          "t": 8,
+          "N": 19,
+          "eps": 0.7062267401,
+          "d": "(3,4)",
+          "matrix_lift": "Theta(m^8)"
+        },
+        "stage_n9b": {
+          "t": 6,
+          "N": 13,
+          "eps": 0.6985554955,
+          "status": "NEW ALL-TIME WORLD RECORD (< 0.70), exact Theta(m^6) lift, bad primes {2,3,5}, Lean 4.35.0 kernel proved"
+        }
+      },
+      {
+        "r": 5,
+        "vinciguerra": {
+          "t": 4,
+          "N": 9,
+          "eps": 0.6309297536
+        },
+        "stage_n9b_best_new_t_ge_5": {
+          "t": 6,
+          "N": 17,
+          "eps": 0.6324124772,
+          "lean_kernel_verified": true
+        },
+        "beats_vinciguerra": false,
+        "obstructions": "O5a (parallel Pascal DP ceiling C_eff < M_sec for all t=4..12), O5b (slope-4 theorem r5_slope4_ge6_obstruction proves ALL t >= 6 exceed log_9 4; only t=5,N=13 lies below, and odd-t=7 N=22 fails by middle-step AP syzygy rank 385/460 & 229/280), O5c (5x5 unipotent palindromic loop yields only even N=10; 2-pure-B 5-step symbolic obstruction (3,0) = gamma^2*lam*(c1-4)*(lam+1) = 0 forces collapse to t <= 4; 24 asymmetric 5-step nested & 2-base-variable loops fail)."
+      },
+      {
+        "r": 6,
+        "vinciguerra": {
+          "t": 4,
+          "N": 11,
+          "eps": 0.5781296526
+        },
+        "stage_n9b_best_new_t_ge_5": {
+          "t": 6,
+          "N": 21,
+          "eps": 0.5885190554,
+          "sympy_exact": true
+        },
+        "beats_vinciguerra": false,
+        "obstructions": "r6_slope5_ge5_obstruction proves ALL t >= 5 on the slope-(r-1) family strictly exceed log_11 4 = 0.5781296526 (Vinciguerra t=4 is ALREADY the unique global integer minimizer of log_{(r-1)(t-2)+1}(t) for EVERY r >= 6!); parallel Pascal DP proves C_eff < M_sec for all t=4..12."
+      }
+    ]
+  },
+  "file_sha256_receipts": {
+    "witnesses_n9b.json": "0b8f875000e3f5b3714479206e01ecb8cf27f13f43a2880b025f72a2857dacf3",
+    "verify_n9b.py": "bebc59b30a1cd90561bfb959f335e8fbab69b315d5f22b74917455b3e2e34173",
+    "generate_witnesses_n9b.py": "ce55df0e7dda4042aa20b99af6ba59d67afce43f2b133b51abf8de7b89c234e5",
+    "emit_lean_records.py": "95f7b11612f464fc8a895d6fb51cab3f5250c1763e3a2303d1c14c43d10ec6f4",
+    "lean_proofs/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lean_proofs/lakefile.toml": "9f6a5e173f9ba19cd687c1bd0e3cde93f6348a2010b072f16bcc5bbf90fc967e",
+    "lean_proofs/CatalyticN9B.lean": "b74b2b740c031767fe98d5a35a2db50ad173d703c67efb962f198c9ce31aa9fe",
+    "lean_proofs/AxiomAudit.lean": "c6af92499e096757fb5f9633612972c4dcf07f0249b15dc6a6a4351ab41e54b8",
+    "lean_proofs/CatalyticN9B/CommRing.lean": "23bc871c026f5785e0309564650a3c59fd89427b9921175e9a8fa90ad683bc0e",
+    "lean_proofs/CatalyticN9B/FiveRegT6X17.lean": "24d6c0723702f017bc635a080d40d2f63961f8ab38187adc72219d7f11f1f98c",
+    "lean_proofs/CatalyticN9B/FourRegT6X13.lean": "7958b54f48b48e19504c158df67e3186fd8b6780deffc86b5f734f88f981fbd8",
+    "lean_proofs/CatalyticN9B/FourRegT7X15.lean": "a43b5889bc1edceca291389d0b53f2333f72bf2b2daa8f44267c36da3e051434",
+    "lean_proofs/CatalyticN9B/FourRegT8X19.lean": "f01b53431e636d58b5a2f13e42519d379feda890e246e974db22af5de099a593",
+    "lean_proofs/CatalyticN9B/NonVacuity.lean": "4e0ad85d8814f1f2ac70f2bbf91b8adbb2063fb3544da0e6fa6cb0744297db9c",
+    "lean_proofs/CatalyticN9B/Poly3.lean": "ebe35c2a095749e0c1ee6e8b510d4276de7e78ebacc45614176a257a53eb70e5",
+    "lean_proofs/CatalyticN9B/Poly4.lean": "9621f650bb40d58155d978be8cec35983af9dd1c061e913027b5082f7364a1e7",
+    "lean_proofs/CatalyticN9B/Poly5.lean": "25e75e2943828df5b4d4bb509522fd601b07d5db75650857febc3608ee0e6384",
+    "lean_proofs/CatalyticN9B/Separations.lean": "e43111b268ed108f54820d9e160ef50df8219c838f39f4bf728f5047b4ec0e60",
+    "lean_proofs/CatalyticN9B/ThreeRegRecords.lean": "bcd734d7238299ca6366b884fa231e03dee83bc84ea703ddb952104d910dcff3"
+  }
+}

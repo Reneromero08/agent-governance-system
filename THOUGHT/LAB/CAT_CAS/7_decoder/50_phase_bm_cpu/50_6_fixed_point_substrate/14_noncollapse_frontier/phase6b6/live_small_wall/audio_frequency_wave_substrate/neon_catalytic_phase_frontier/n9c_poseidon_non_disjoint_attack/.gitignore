@@ -1,0 +1,18 @@
+# Compiled binaries and build artifacts
+*.o
+*.so
+*.a
+*.out
+poseidon_n9c
+bench_*
+test_*
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Temporary scratch outputs
+tmp_*
+*.tmp
+*.log

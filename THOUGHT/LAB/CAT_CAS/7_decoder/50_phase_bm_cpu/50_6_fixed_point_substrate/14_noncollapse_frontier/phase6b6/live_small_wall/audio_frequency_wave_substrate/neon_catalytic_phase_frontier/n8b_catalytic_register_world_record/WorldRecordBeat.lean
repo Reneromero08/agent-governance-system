@@ -2,13 +2,19 @@
 /-!
 # Stage N8-B: Catalytic Register Powering World Records (Lean 4 Formalization)
 
-NOTE ON LOCAL COMPILATION:
-  `lean` / `lake` is not installed on this host, so this file has NOT been run through
-  the Lean 4 kernel locally. Every polynomial identity, register-restoration check,
-  scaling integer `D`, access count, and `Nat` inequality below has been independently
-  and exactly verified over `ℚ[o, u, v(, w), x]` and `𝔽_p` (5 primes × 1000 trials each)
-  by `verify_n8b.py` (see `evidence_n8b.json`). The `Pass3InstrR` / `Pass3Prog.exec` /
-  `loopStep` definitions mirror `Catalytic/ThreeRegisterBreakthrough.lean`
+VERIFICATION STATUS:
+  Compiles cleanly (exit 0, zero `sorry`, zero Mathlib) under Lean 4.35.0
+  (`commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc`).
+  * Kernel-verified in Lean 4.35.0 here: all instruction-model definitions,
+    input-access counts (`*_accesses`), and all exact `Nat` separation &
+    global optimality theorems (`r4_world_record_beat`,
+    `r4_slope3_ge8_optimality`, `matrix_pow_m4_world_record_beat`).
+  * Verified externally over `ℚ[o, u, v(, w), x]` and `𝔽_p` (5 primes × 1000 trials)
+    by `verify_n8b.py` (`evidence_n8b.json`): the polynomial execution identities
+    and register-restoration checks (full Lean kernel proofs of `exec` are
+    queued for Stage N9-B).
+  The `Pass3InstrR` / `Pass3Prog.exec` / `loopStep` definitions mirror
+  `Catalytic/ThreeRegisterBreakthrough.lean`
   (A. S. Donahue, `0thernes/catalytic-register-frontiers` v1.1.0) verbatim.
 
 ## Two Exact-ℚ World Records Formalized Here
@@ -104,9 +110,9 @@ def Pass3Prog.scaleOut {R : Type u} [CRing R] (s : R) (p : List Pass3Instr) :
   p.map (Pass3Instr.scaleOut s)
 
 def loopStep (d : Nat) (F : List (Nat × Nat × Int)) (q_next α : Int) : List Pass3Instr :=
-  let pre := if q_next == 0 then [] else [Pass3Instr.addWorkV (-q_next) d]
-  let post := if q_next == 0 then [] else [Pass3Instr.addWorkV q_next d]
-  [Pass3Instr.addOut F] ++ pre ++ [Pass3Instr.addInputU α] ++ post
+  let pre := if q_next == 0 then [] else [.addWorkV (-q_next) d]
+  let post := if q_next == 0 then [] else [.addWorkV q_next d]
+  [.addOut F] ++ pre ++ [.addInputU α] ++ post
 
 /-! ### 2A. Exact Integer `d = 2` Programs in `Pass3InstrR` (`Θ(m^4)` Matrix-Powering World Record) -/
 
@@ -189,10 +195,7 @@ def Pass4PassiveProg.exec {R : Type u} [CRing R] (x : R) :
 
 def step4Parallel (d1 d2 : Nat) (F : List (Nat × Nat × Nat × Int)) (av aw α : Int) :
     List Pass4PassiveInstr :=
-  [Pass4PassiveInstr.addOut F,
-   Pass4PassiveInstr.addWorkV av d1,
-   Pass4PassiveInstr.addWorkW aw d2,
-   Pass4PassiveInstr.addInputU α]
+  [.addOut F, .addWorkV av d1, .addWorkW aw d2, .addInputU α]
 
 /-! ### 3A. Companion Program `prog4reg_t7_x15` (`x^15 ∈ RP^{pass}_R(4, 7)`, refutes Donahue Remark 5.5) -/
 

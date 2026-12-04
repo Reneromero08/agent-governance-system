@@ -1,0 +1,20 @@
+# Lean 4 / Lake build artifacts
+.lake/
+*.olean
+*.ilean
+*.trace
+*.hash
+build/
+
+# Compiled C/C++ binaries & object files
+*.o
+*.so
+*.out
+*.bin
+bin/
+a.out
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
