@@ -29,6 +29,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          fetch-tags: false
+          filter: blob:none
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Set up Python
@@ -54,7 +56,12 @@ jobs:
       # --- Pure LAB_PAYLOAD fast path ---
       - name: Install Lab test dependency
         if: steps.scope.outputs.route == 'LAB_PAYLOAD'
-        run: python -m pip install --disable-pip-version-check pytest
+        run: |
+          if command -v uv >/dev/null 2>&1; then
+            uv pip install --system --no-cache pytest
+          else
+            python -m pip install --disable-pip-version-check --no-cache-dir pytest
+          fi
 
       - name: Verify Lab scope engine
         if: steps.scope.outputs.route == 'LAB_PAYLOAD'
@@ -70,7 +77,12 @@ jobs:
       # --- MAIN / LAB_BOUNDARY_CONTROL governance path ---
       - name: Install base dependencies
         if: steps.scope.outputs.route != 'LAB_PAYLOAD'
-        run: python -m pip install --disable-pip-version-check --no-cache-dir -r requirements.txt pytest pytest-xdist referencing
+        run: |
+          if command -v uv >/dev/null 2>&1; then
+            uv pip install --system --no-cache -r requirements.txt pytest pytest-xdist referencing
+          else
+            python -m pip install --disable-pip-version-check --no-cache-dir -r requirements.txt pytest pytest-xdist referencing
+          fi
 
       - name: Run canon governance checks
         if: steps.scope.outputs.route != 'LAB_PAYLOAD'

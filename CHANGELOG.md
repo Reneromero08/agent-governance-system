@@ -2,6 +2,11 @@
 
 # Changelog
 
+## 2026-12-04: Parallelize Contracts CI & local runner + add canon/runner/skill negative tests
+
+- Enabled `--dist=loadgroup` with `pytest-xdist` across all suites (including `mcp-capability` via `@pytest.mark.xdist_group("phase65_registry")` on the 3 shared-registry files), parallelized `LAW/CONTRACTS/runner.py` across distinct skills (`ThreadPoolExecutor`, deterministic order, clean `--json` output), and updated `.github/workflows/contracts.yml` to use treeless checkout (`filter: blob:none`, `fetch-tags: false`) and `uv pip install` with pip fallback.
+- Added 3 high-ROI test suites: `01_core/test_contract_runner.py`, `01_core/test_canon_governance_check.py`, and `01_core/test_workflow_skills_negative.py`.
+
 ## 2026-12-04: Harden test invariants, remove dead cassette checks, and add governance gate unit tests
 
 - Replaced regex-based `test_no_raw_writes.py` with AST scanning (closes inline `#` comment bypass and catches bare `open(..., "w")`), enforced repo-relative exemptions only, and added regression self-tests.

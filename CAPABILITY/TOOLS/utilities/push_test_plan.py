@@ -89,7 +89,7 @@ RISK_GROUPS = (
             "CAPABILITY/TOOLS/ags.py",
             "LAW/CONTRACTS/ags_mcp_entrypoint.py",
         ),
-        xdist=False,
+        xdist=True,
     ),
 )
 
@@ -348,7 +348,7 @@ def pytest_command(
         *suite.extra_args,
     ]
     if workers > 0 and xdist_available and suite.xdist:
-        command.extend(["-n", str(workers), "--dist=loadfile"])
+        command.extend(["-n", str(workers), "--dist=loadgroup"])
     return command
 
 
