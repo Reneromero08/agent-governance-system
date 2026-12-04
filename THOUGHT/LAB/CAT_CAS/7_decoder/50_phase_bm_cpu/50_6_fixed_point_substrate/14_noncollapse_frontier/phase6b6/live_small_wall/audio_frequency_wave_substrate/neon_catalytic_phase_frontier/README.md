@@ -1,0 +1,22 @@
+# Neon Catalytic Phase Frontier (`neon/catalytic-phase-frontier`)
+
+**Base:** `codex/audio-frequency-wave-substrate` (`50a44aa63`)
+**Mission:** Break the `M257` equal-access forward-shadow barrier and cross `C5` (`Gamma(n) -> infinity`) using genuinely phase-native (`pi` / `S^1` roots of unity / non-abelian holonomy), dirty-tape catalytic computation, verified both in native C (`-O3`) and inside a compiled **Phase-QEMU V14** PCI hardware device enforcing the clean-space wall.
+
+## Why Previous Runs Stalled
+1. **Audio M1-M256 + M257:** In unconstrained clean RAM, stripping the post-hoc inverse from a deterministic software run always yields a faster forward shadow (`M257`).
+2. **Audio M267 (V9):** Finite-mode public fixed-axis commuting Gaussian loops reduce to a direct client shadow.
+3. **DeepSeek E192 & E225-E235:** Public-table QEMU modes hit `0.50` on `{d, N-d}`, and `E225-E235` retreated into textbook FTQC QROM/CNOT costing.
+
+## The Structural Escape Strategy
+In our mechanisms, **the inverse and dirty-tape phase cancellation occur INSIDE the computation itself**:
+- Dropping the inverse destroys the output (pure random noise) or breaks bit-exact SHA-256 dirty-tape restoration.
+- Refusing the dirty tape under a strict clean-space cap (`S_clean = O(1)` or `O(log n)`) forces every non-catalytic classical algorithm into proven mathematical lower bounds (Bailey/Tompa/Grigoriev for DFT & convolution; Cook-McKenzie pebbling for nonlinear TreeEval).
+
+## Campaign Tracks
+- `n1_catalytic_phase_dft/`: Exact Catalytic Phase-DFT & 4-Corner Catalytic Phase-Convolution (`S_clean = O(1)` words, `O(N log N)` time) vs optimal non-catalytic clean-space Bailey 4-step (`Theta(N^(3/2) / sqrt(S))`) and write-once (`Theta(N^2 / S)`).
+- `n2_catalytic_holo_treeeval/`: Cook-Mertz roots-of-unity catalytic TreeEval for arbitrary nonlinear functions (SINGLE scalar root output, breaking the `Omega(h * b)` pebbling barrier down to `O(b + h log D)`) + bilinear `pi`/`Q(omega)` holographic matrix TreeEval.
+- `n3_nonabelian_commutator_catalysis/`: Non-abelian `S_5` and `SL(2, F_p)` / `SU(2)` commutator catalysis (escaping `M267`'s commuting Gaussian class to compute universal non-affine Boolean/3-SAT/majority formulas on a dirty non-abelian tape).
+- `n4_williams_sqrt_space/`: Ryan Williams (STOC 2025) `O(sqrt(t log t))` catalytic space simulation of `t`-time computation + catalytic space compression tests on hard Ising / `#SAT` instances.
+- `phase_qemu_v14/`: Compiled QEMU 10.2.4 PCI device (`phase-qemu-v14`, PCI ID `1234:11fe`) hardware-enforcing the clean-register cap, dirty phase tape, SHA-256 atomic restoration gate, QMP migration-sham burn, and live hardware `Gamma(N) -> infinity` scaling sweep.
+- `n6_physical_wave_catalysis/`: Continuous-phase `S^1` coupled-oscillator / FM-sideband / silicon-phononic noise-threshold physics analysis connecting catalytic roots-of-unity cancellation to `V13`/`M272`.

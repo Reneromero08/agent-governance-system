@@ -1,0 +1,331 @@
+{
+  "schema": "PHASE_QEMU_V14_HEADLESS_QTEST_QMP_EVIDENCE_V1",
+  "qemu_binary": "/tmp/opencode/qemu-10.2.4/build/qemu-system-x86_64",
+  "qemu_binary_sha256": "4830e4c3d32b42bc324cd208ad0a22c96557d2f7c5695fa5769d86ed26925239",
+  "pci_identity": "1234:11fe",
+  "clean_cap": 16,
+  "mmio_parity": [
+    {
+      "N": 16,
+      "generation": 1,
+      "clean_regs": 12,
+      "ops_total": 2524,
+      "mmio_exact_vs_python_oracle": true,
+      "tape_sha_identical": true
+    },
+    {
+      "N": 64,
+      "generation": 2,
+      "clean_regs": 12,
+      "ops_total": 9336,
+      "mmio_exact_vs_python_oracle": true,
+      "tape_sha_identical": true
+    },
+    {
+      "N": 256,
+      "generation": 3,
+      "clean_regs": 12,
+      "ops_total": 41348,
+      "mmio_exact_vs_python_oracle": true,
+      "tape_sha_identical": true
+    }
+  ],
+  "qemu_dft_scaling": [
+    {
+      "N": 16,
+      "cat_ops": 2524,
+      "cat_clean_regs": 12,
+      "b1_ops": 604,
+      "b1_clean_regs": 14,
+      "b16_ops": 294,
+      "b16_clean_regs": 30,
+      "gamma_b1": 0.2393,
+      "gamma_b16": 0.1165,
+      "out_sha256": "ab69d86d1956eaa1905e97720f57bad63f1e18464b975563057e6982cf151c9b",
+      "tape_sha_restored": true
+    },
+    {
+      "N": 64,
+      "cat_ops": 9336,
+      "cat_clean_regs": 12,
+      "b1_ops": 3888,
+      "b1_clean_regs": 14,
+      "b16_ops": 2330,
+      "b16_clean_regs": 30,
+      "gamma_b1": 0.4165,
+      "gamma_b16": 0.2496,
+      "out_sha256": "b6e86fc6dad268e7e36561fac9b62b6955c1142ade83feb6095cce7568e4185b",
+      "tape_sha_restored": true
+    },
+    {
+      "N": 256,
+      "cat_ops": 41348,
+      "cat_clean_regs": 12,
+      "b1_ops": 29564,
+      "b1_clean_regs": 14,
+      "b16_ops": 12622,
+      "b16_clean_regs": 30,
+      "gamma_b1": 0.715,
+      "gamma_b16": 0.3053,
+      "out_sha256": "6ad8e6c4b3062c22851f5ad7013c5dfd5ea1350a15e55e606f0e59aee5e6ba06",
+      "tape_sha_restored": true
+    },
+    {
+      "N": 1024,
+      "cat_ops": 192704,
+      "cat_clean_regs": 12,
+      "b1_ops": 232600,
+      "b1_clean_regs": 14,
+      "b16_ops": 78998,
+      "b16_clean_regs": 30,
+      "gamma_b1": 1.207,
+      "gamma_b16": 0.4099,
+      "out_sha256": "69ba26c35369196688f147f87a4cde53fcfd941c92b160707cfccedf6fd1767f",
+      "tape_sha_restored": true
+    },
+    {
+      "N": 4096,
+      "cat_ops": 895340,
+      "cat_clean_regs": 12,
+      "b1_ops": 1847508,
+      "b1_clean_regs": 14,
+      "b16_ops": 545674,
+      "b16_clean_regs": 30,
+      "gamma_b1": 2.0635,
+      "gamma_b16": 0.6095,
+      "out_sha256": "7121e95b24635d360ea5c1fd87e2e6ffd210aade0359ffd84d6c4cfb7f197970",
+      "tape_sha_restored": true
+    },
+    {
+      "N": 16384,
+      "cat_ops": 4098312,
+      "cat_clean_regs": 12,
+      "b1_ops": 14729552,
+      "b1_clean_regs": 14,
+      "b16_ops": 4019894,
+      "b16_clean_regs": 30,
+      "gamma_b1": 3.5941,
+      "gamma_b16": 0.9809,
+      "out_sha256": "ed2315f2c6546b5953c2f14b3b4d6f749c850449fe80b510f6297ff7374c07e2",
+      "tape_sha_restored": true
+    },
+    {
+      "N": 65536,
+      "cat_ops": 18482836,
+      "cat_clean_regs": 12,
+      "b1_ops": 117637708,
+      "b1_clean_regs": 14,
+      "b16_ops": 30769426,
+      "b16_clean_regs": 30,
+      "gamma_b1": 6.3647,
+      "gamma_b16": 1.6648,
+      "out_sha256": "38551f8ee77331dbcef11796ad95def1077537997e152f89ed07d7a00a62f7d1",
+      "tape_sha_restored": true
+    }
+  ],
+  "qemu_conv_scaling": [
+    {
+      "N": 16,
+      "cat_ops": 11646,
+      "dir_ops": 784,
+      "gamma": 0.0673,
+      "all_3_tapes_restored": true
+    },
+    {
+      "N": 64,
+      "cat_ops": 43164,
+      "dir_ops": 12352,
+      "gamma": 0.2862,
+      "all_3_tapes_restored": true
+    },
+    {
+      "N": 256,
+      "cat_ops": 190674,
+      "dir_ops": 196864,
+      "gamma": 1.0325,
+      "all_3_tapes_restored": true
+    },
+    {
+      "N": 1024,
+      "cat_ops": 885600,
+      "dir_ops": 3146752,
+      "gamma": 3.5532,
+      "all_3_tapes_restored": true
+    },
+    {
+      "N": 4096,
+      "cat_ops": 4102758,
+      "dir_ops": 50335744,
+      "gamma": 12.2688,
+      "all_3_tapes_restored": true
+    },
+    {
+      "N": 16384,
+      "cat_ops": 18737316,
+      "dir_ops": 805322752,
+      "gamma": 42.9796,
+      "all_3_tapes_restored": true
+    }
+  ],
+  "qemu_treeeval": [
+    {
+      "h": 2,
+      "k": 4,
+      "leaves": 4,
+      "catalytic_clean_regs": 12,
+      "catalytic_stack_bits": 6,
+      "pebbling_required_clean_words": 48,
+      "pebbling_rejected_by_clean_wall": true,
+      "root_exact_vs_python_oracle": true,
+      "tape_sha_restored": true
+    },
+    {
+      "h": 3,
+      "k": 4,
+      "leaves": 8,
+      "catalytic_clean_regs": 12,
+      "catalytic_stack_bits": 9,
+      "pebbling_required_clean_words": 64,
+      "pebbling_rejected_by_clean_wall": true,
+      "root_exact_vs_python_oracle": true,
+      "tape_sha_restored": true
+    },
+    {
+      "h": 4,
+      "k": 4,
+      "leaves": 16,
+      "catalytic_clean_regs": 12,
+      "catalytic_stack_bits": 12,
+      "pebbling_required_clean_words": 80,
+      "pebbling_rejected_by_clean_wall": true,
+      "root_exact_vs_python_oracle": true,
+      "tape_sha_restored": true
+    },
+    {
+      "h": 5,
+      "k": 4,
+      "leaves": 32,
+      "catalytic_clean_regs": 12,
+      "catalytic_stack_bits": 15,
+      "pebbling_required_clean_words": 96,
+      "pebbling_rejected_by_clean_wall": true,
+      "root_exact_vs_python_oracle": true,
+      "tape_sha_restored": true
+    },
+    {
+      "h": 6,
+      "k": 4,
+      "leaves": 64,
+      "catalytic_clean_regs": 12,
+      "catalytic_stack_bits": 18,
+      "pebbling_required_clean_words": 112,
+      "pebbling_rejected_by_clean_wall": true,
+      "root_exact_vs_python_oracle": true,
+      "tape_sha_restored": true
+    }
+  ],
+  "adversarial_controls": {
+    "faults": {
+      "drop_mid_inverse": {
+        "lifecycle": "SPENT",
+        "error": "ERR_RESTORE_FAILED",
+        "boundary_locked": true
+      },
+      "drop_final_restore": {
+        "lifecycle": "SPENT",
+        "error": "ERR_RESTORE_FAILED",
+        "boundary_locked": true
+      },
+      "tamper_dirty_tape": {
+        "lifecycle": "SPENT",
+        "error": "ERR_RESTORE_FAILED",
+        "boundary_locked": true
+      }
+    },
+    "snapshot_rejected": true,
+    "real_qmp_live_migration_sham": true,
+    "sham_survives_system_reset": true
+  },
+  "qemu_nonlinear_cook_mertz": [
+    {
+      "h": 2,
+      "w": 16,
+      "degree": 3,
+      "roots_M": 4,
+      "catalytic_stack_bits": 8,
+      "pebbling_required_words": 48,
+      "pebbling_rejected": true,
+      "root_scalar": 727140958,
+      "exact_vs_python_oracle": true,
+      "tape_sha_restored": true
+    },
+    {
+      "h": 3,
+      "w": 16,
+      "degree": 3,
+      "roots_M": 4,
+      "catalytic_stack_bits": 12,
+      "pebbling_required_words": 64,
+      "pebbling_rejected": true,
+      "root_scalar": 673832805,
+      "exact_vs_python_oracle": true,
+      "tape_sha_restored": true
+    },
+    {
+      "h": 4,
+      "w": 16,
+      "degree": 3,
+      "roots_M": 4,
+      "catalytic_stack_bits": 16,
+      "pebbling_required_words": 80,
+      "pebbling_rejected": true,
+      "root_scalar": 993723181,
+      "exact_vs_python_oracle": true,
+      "tape_sha_restored": true
+    },
+    {
+      "h": 3,
+      "w": 32,
+      "degree": 3,
+      "roots_M": 4,
+      "catalytic_stack_bits": 12,
+      "pebbling_required_words": 128,
+      "pebbling_rejected": true,
+      "root_scalar": 45818757,
+      "exact_vs_python_oracle": true,
+      "tape_sha_restored": true
+    },
+    {
+      "h": 4,
+      "w": 32,
+      "degree": 3,
+      "roots_M": 4,
+      "catalytic_stack_bits": 16,
+      "pebbling_required_words": 160,
+      "pebbling_rejected": true,
+      "root_scalar": 960242631,
+      "exact_vs_python_oracle": true,
+      "tape_sha_restored": true
+    },
+    {
+      "h": 3,
+      "w": 64,
+      "degree": 3,
+      "roots_M": 4,
+      "catalytic_stack_bits": 12,
+      "pebbling_required_words": 256,
+      "pebbling_rejected": true,
+      "root_scalar": 420817195,
+      "exact_vs_python_oracle": true,
+      "tape_sha_restored": true
+    }
+  ],
+  "qemu_nonabelian_s5_vs_m267": {
+    "formula": "ROTHAUS_BENT_6",
+    "inputs": 64,
+    "nonabelian_s5_exact": 64,
+    "nonabelian_tape_sha_restored": true,
+    "abelian_m267_all_zero_collapse": true
+  },
+  "verdict": "PASS_COMPILED_PHASE_QEMU_V14_FULL_7_SUITE_M257_AND_M267_ESCAPE"
+}

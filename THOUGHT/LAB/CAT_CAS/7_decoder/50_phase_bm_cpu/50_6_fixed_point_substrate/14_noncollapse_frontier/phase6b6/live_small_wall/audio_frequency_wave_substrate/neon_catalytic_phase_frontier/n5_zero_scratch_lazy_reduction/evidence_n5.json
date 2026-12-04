@@ -1,0 +1,9 @@
+{
+  "stage": "N5_ZERO_SCRATCH_DIRTY_ANCILLA_LAZY_REDUCTION",
+  "strict_n_dirty_bits_only": true,
+  "exhaustive_n8_b3": {"passed": 104, "total": 104, "ccx": 528, "cnot": 768},
+  "rsa2048_n2048_b9": {"passed": 32, "total": 32, "dirty_x_bits": 2048, "worst_case_512N_minus_1": true, "dirty_x_restored": true, "clean_t_zero": true, "ccx": 2028960, "cnot": 2029464, "x": 1344690, "wall_sec": 0.1907},
+  "trajectory_budget": {"k4_qrom_ccx": 1.314e10, "zero_scratch_red_ccx": 1.251463e+10, "total_ccx": 2.565463e+10, "design_a_fraction": 0.8552, "fits_design_a": true},
+  "workspace_comparison": {"e228_logical": 6155, "e228_physical_m": 19.74, "n5_logical": 4115, "n5_physical_m": 13.20, "logical_saved": 2040, "physical_saved_m": 6.54},
+  "verdict": "PASS_ZERO_SCRATCH_2048_LAZY_REDUCTION_FITS_DESIGN_A"
+}

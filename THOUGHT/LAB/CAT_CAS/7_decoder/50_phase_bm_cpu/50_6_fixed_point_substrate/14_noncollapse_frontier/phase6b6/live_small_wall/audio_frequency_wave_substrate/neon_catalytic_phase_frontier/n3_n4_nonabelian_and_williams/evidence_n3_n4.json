@@ -1,0 +1,1300 @@
+{
+  "campaign": "neon_catalytic_phase_frontier",
+  "stages": [
+    "N3_nonabelian_commutator_catalysis",
+    "N4_williams_sqrt_space_and_hardwall"
+  ],
+  "verification_summary": {
+    "total_checks": 43,
+    "passed_checks": 43,
+    "failed_checks": 0,
+    "all_passed": true,
+    "williams_scaling_fit": {
+      "asymptotic_t_256_to_16384_exponent": 0.446192,
+      "asymptotic_r2": 0.999501,
+      "full_t_16_to_16384_exponent": 0.421774,
+      "full_r2": 0.998274
+    }
+  },
+  "independent_checks": [
+    {
+      "check": "N3_SHA256_FIPS_CROSSCHECK_S5",
+      "passed": true,
+      "detail": "C vs hashlib.sha256 exact=True"
+    },
+    {
+      "check": "N3_SHA256_FIPS_CROSSCHECK_SL2",
+      "passed": true,
+      "detail": "C vs hashlib.sha256 exact=True"
+    },
+    {
+      "check": "N3_FORMULA_REF_ROTHAUS_BENT_6",
+      "passed": true,
+      "detail": "N=64 (exp 64), ones=28 (exp 28)"
+    },
+    {
+      "check": "N3_FORMULA_REF_MAJ5",
+      "passed": true,
+      "detail": "N=32 (exp 32), ones=16 (exp 16)"
+    },
+    {
+      "check": "N3_FORMULA_REF_TH3_OF_6",
+      "passed": true,
+      "detail": "N=64 (exp 64), ones=42 (exp 42)"
+    },
+    {
+      "check": "N3_FORMULA_REF_MAJ7",
+      "passed": true,
+      "detail": "N=128 (exp 128), ones=64 (exp 64)"
+    },
+    {
+      "check": "N3_FORMULA_REF_SAT3_8CL",
+      "passed": true,
+      "detail": "N=256 (exp 256), ones=74 (exp 74)"
+    },
+    {
+      "check": "N3_FORMULA_REF_SAT3_16CL",
+      "passed": true,
+      "detail": "N=1024 (exp 1024), ones=63 (exp 63)"
+    },
+    {
+      "check": "N3_NONABELIAN_100PCT_EXACT",
+      "passed": true,
+      "detail": "7840/7840 exact across 5 non-abelian carriers x 6 formulas"
+    },
+    {
+      "check": "N3_EXACT_CARRIERS_SHA256_RESTORE",
+      "passed": true,
+      "detail": "100% bit-exact SHA-256 on S_5, SL(2,F_p), BCKLS UT(3,F_p)"
+    },
+    {
+      "check": "N3_SU2_CONTINUOUS_PRECISION",
+      "passed": true,
+      "detail": "max err SU(2)[pi]=3.951e-09, SU(2)[cos=1/pi]=1.196e-10"
+    },
+    {
+      "check": "N3_M267_ABELIAN_COLLAPSE",
+      "passed": true,
+      "detail": "0/4106368 non-identity commutators across Z_p & U(1), MCC=0.000 on all 6 formulas"
+    },
+    {
+      "check": "N3_MULTIGEN_64_REUSE",
+      "passed": true,
+      "detail": "64 gens, 100% outputs & SHA-256 bit-exact on exact carriers"
+    },
+    {
+      "check": "N3_CTRL_M257_DROP_COMM_INV",
+      "passed": true,
+      "detail": "Output collapses (<=1/32) & SHA-256 fails on all carriers"
+    },
+    {
+      "check": "N3_CTRL_M257_DROP_UNCOMPUTE",
+      "passed": true,
+      "detail": "0/16 true positives (MCC=0) & 16/32 SHA-256 failures on all carriers"
+    },
+    {
+      "check": "N3_CTRL_TAMPER_DIRTY_TAPE",
+      "passed": true,
+      "detail": "0/32 exact, 32/32 invalid codewords & 32/32 SHA-256/tape failures"
+    },
+    {
+      "check": "N4A_WILLIAMS_PY_VERIFY_t16",
+      "passed": true,
+      "detail": "Python full-trace SHA-256 == C Cook-Mertz (d0d1d389c08d24c8...), ratio_t=0.73x, ratio_peb=0.91x"
+    },
+    {
+      "check": "N4A_WILLIAMS_PY_VERIFY_t64",
+      "passed": true,
+      "detail": "Python full-trace SHA-256 == C Cook-Mertz (192546d45cf1ac96...), ratio_t=1.73x, ratio_peb=1.51x"
+    },
+    {
+      "check": "N4A_WILLIAMS_PY_VERIFY_t256",
+      "passed": true,
+      "detail": "Python full-trace SHA-256 == C Cook-Mertz (a30466b96fe830db...), ratio_t=4.00x, ratio_peb=2.25x"
+    },
+    {
+      "check": "N4A_WILLIAMS_PY_VERIFY_t1024",
+      "passed": true,
+      "detail": "Python full-trace SHA-256 == C Cook-Mertz (878d7fe28c34e703...), ratio_t=8.90x, ratio_peb=3.06x"
+    },
+    {
+      "check": "N4A_WILLIAMS_PY_VERIFY_t4096",
+      "passed": true,
+      "detail": "Python full-trace SHA-256 == C Cook-Mertz (6d07a2aaee0e05ed...), ratio_t=19.14x, ratio_peb=3.89x"
+    },
+    {
+      "check": "N4A_WILLIAMS_PY_VERIFY_t16384",
+      "passed": true,
+      "detail": "Python full-trace SHA-256 == C Cook-Mertz (efec24533fd19393...), ratio_t=40.06x, ratio_peb=4.69x"
+    },
+    {
+      "check": "N4A_SUBLINEAR_SQRT_SCALING_EXPONENT",
+      "passed": true,
+      "detail": "CM_Total(t) ~ t^0.4462 (t=256..16384, R^2=0.999501); full sweep alpha=0.4218 (R^2=0.998274)"
+    },
+    {
+      "check": "N4A_WILLIAMS_DEGREE3_CUBIC",
+      "passed": true,
+      "detail": "4/4 (t=16..1024) bit-exact & SHA-256 exact with m=4 roots of unity"
+    },
+    {
+      "check": "N4A_SEQ_BLOCK_RAM_DAG_b16",
+      "passed": true,
+      "detail": "Python DAG SHA-256 == C Cook-Mertz (654beeb5e0500cdd...), vs_LiveRAM=0.98x"
+    },
+    {
+      "check": "N4A_SEQ_BLOCK_RAM_DAG_b64",
+      "passed": true,
+      "detail": "Python DAG SHA-256 == C Cook-Mertz (662dde287cc51953...), vs_LiveRAM=1.42x"
+    },
+    {
+      "check": "N4A_SEQ_BLOCK_RAM_DAG_b256",
+      "passed": true,
+      "detail": "Python DAG SHA-256 == C Cook-Mertz (8f43d8482f62a61f...), vs_LiveRAM=1.60x"
+    },
+    {
+      "check": "N4A_RULE30_MULTILINEAR_CA",
+      "passed": true,
+      "detail": "128/128 bit-exact, SHA-256 exact all 128=True"
+    },
+    {
+      "check": "N4A_MULTIGEN_64",
+      "passed": true,
+      "detail": "64/64 exact outputs and SHA-256 bit-exact at t=256 (ZERO resets)"
+    },
+    {
+      "check": "N4A_CTRL_M257_DROP_INVERSE",
+      "passed": true,
+      "detail": "words_matching=0/16, dirty_sha256_exact=False"
+    },
+    {
+      "check": "N4A_CTRL_TAMPER_DIRTY_TAPE",
+      "passed": true,
+      "detail": "words_matching=0/16, dirty_sha256_exact=False"
+    },
+    {
+      "check": "N4A_CTRL_INSUFFICIENT_ROOTS_M_LE_D",
+      "passed": true,
+      "detail": "words_matching=0/16, dirty_sha256_exact=False"
+    },
+    {
+      "check": "N4B_ISING_4x4_PY_VERIFY",
+      "passed": true,
+      "detail": "Z=640310572 exact match (DP==CatBisect==Python, brute-force 65536 states exact=True), clean_comp=2.67x"
+    },
+    {
+      "check": "N4B_ISING_4x4_CONTROLS",
+      "passed": true,
+      "detail": "drop_inv_corrupt=True, drop_inv_sha_fail=True, tamper_corrupt=True, tamper_sha_fail=True"
+    },
+    {
+      "check": "N4B_ISING_5x5_PY_VERIFY",
+      "passed": true,
+      "detail": "Z=692634197 exact match (DP==CatBisect==Python), clean_comp=4.00x"
+    },
+    {
+      "check": "N4B_ISING_6x6_PY_VERIFY",
+      "passed": true,
+      "detail": "Z=71649458 exact match (DP==CatBisect==Python), clean_comp=8.00x"
+    },
+    {
+      "check": "N4B_ISING_7x7_PY_VERIFY",
+      "passed": true,
+      "detail": "Z=755721658 exact match (DP==CatBisect==Python), clean_comp=16.00x"
+    },
+    {
+      "check": "N4B_SAT3_n12_PY_VERIFY",
+      "passed": true,
+      "detail": "#SAT=3 exact (BitPackedDPLL==CatDPLL==CatGray==Python, brute-force exact=True), CatGray_clean_comp=6.0x"
+    },
+    {
+      "check": "N4B_SAT3_n12_CONTROLS",
+      "passed": true,
+      "detail": "gray_drop_corrupt=True, gray_drop_sha_fail=True, gray_tamper_corrupt=True, gray_tamper_sha_fail=True"
+    },
+    {
+      "check": "N4B_SAT3_n14_PY_VERIFY",
+      "passed": true,
+      "detail": "#SAT=7 exact (BitPackedDPLL==CatDPLL==CatGray==Python, brute-force exact=True), CatGray_clean_comp=7.0x"
+    },
+    {
+      "check": "N4B_SAT3_n16_PY_VERIFY",
+      "passed": true,
+      "detail": "#SAT=17 exact (BitPackedDPLL==CatDPLL==CatGray==Python), CatGray_clean_comp=8.0x"
+    },
+    {
+      "check": "N4B_SAT3_n18_PY_VERIFY",
+      "passed": true,
+      "detail": "#SAT=6 exact (BitPackedDPLL==CatDPLL==CatGray==Python), CatGray_clean_comp=9.0x"
+    },
+    {
+      "check": "N4B_SAT3_n20_PY_VERIFY",
+      "passed": true,
+      "detail": "#SAT=50 exact (BitPackedDPLL==CatDPLL==CatGray==Python), CatGray_clean_comp=10.0x"
+    }
+  ],
+  "module_n3": {
+    "module": "N3_nonabelian_commutator_catalysis",
+    "parameters": {
+      "mod_p": 998244353,
+      "dirty_tape_cells": 256,
+      "multigen_generations": 64,
+      "clean_space_bytes_s5": 5,
+      "clean_space_bytes_sl2": 32,
+      "clean_space_bytes_su2": 32,
+      "clean_space_bytes_bckls": 8,
+      "dirty_tape_bytes_s5": 1280,
+      "dirty_tape_bytes_sl2": 8192,
+      "dirty_tape_bytes_su2": 8192,
+      "dirty_tape_bytes_bckls": 2048,
+      "sha256_init_s5": "a7d4274389ce3381f8f6aae84d780a6a3895c436c1e481f8dfd18eae656c6b68",
+      "sha256_init_sl2": "602b705576d07d822c7846c44f8a295f6be5d539fdb1ee98b0a1a50d6f9b2ffa",
+      "sha256_init_bckls": "2bfed8a771df568ddd160901054d231fd48b1fe5855934ea846143c3678ec79b"
+    },
+    "exhaustive_benchmarks": [
+      {
+        "formula": "ROTHAUS_BENT_6",
+        "nvars": 6,
+        "depth": 5,
+        "total_inputs": 64,
+        "ref_ones": 28,
+        "s5": {
+          "exact": 64,
+          "total": 64,
+          "mcc": 1.0,
+          "sha256_exact": true,
+          "ops": 49920,
+          "ms": 1.602
+        },
+        "sl2_fp": {
+          "exact": 64,
+          "total": 64,
+          "mcc": 1.0,
+          "sha256_exact": true,
+          "ops": 49920,
+          "ms": 2.966
+        },
+        "su2_theta_pi": {
+          "exact": 64,
+          "total": 64,
+          "max_out_err": 3.123e-11,
+          "max_tape_drift": 2.082e-11,
+          "ms": 1.778
+        },
+        "su2_cos_inv_pi": {
+          "exact": 64,
+          "total": 64,
+          "max_out_err": 1.282e-12,
+          "max_tape_drift": 8.545e-13,
+          "ms": 1.762
+        },
+        "bckls_ut3": {
+          "exact": 64,
+          "total": 64,
+          "sha256_exact": true,
+          "ops": 296960,
+          "ms": 0.979
+        },
+        "m267_abelian_zp": {
+          "exact": 28,
+          "total": 64,
+          "pred_ones": 64,
+          "mcc": 0.0,
+          "comms_tested": 23168,
+          "nonid_comms": 0
+        },
+        "m267_abelian_u1": {
+          "exact": 28,
+          "total": 64,
+          "pred_ones": 64,
+          "mcc": 0.0,
+          "comms_tested": 23168,
+          "nonid_comms": 0
+        }
+      },
+      {
+        "formula": "MAJ5",
+        "nvars": 5,
+        "depth": 5,
+        "total_inputs": 32,
+        "ref_ones": 16,
+        "s5": {
+          "exact": 32,
+          "total": 32,
+          "mcc": 1.0,
+          "sha256_exact": true,
+          "ops": 32640,
+          "ms": 0.646
+        },
+        "sl2_fp": {
+          "exact": 32,
+          "total": 32,
+          "mcc": 1.0,
+          "sha256_exact": true,
+          "ops": 32640,
+          "ms": 1.114
+        },
+        "su2_theta_pi": {
+          "exact": 32,
+          "total": 32,
+          "max_out_err": 5.441e-11,
+          "max_tape_drift": 2.933e-11,
+          "ms": 0.686
+        },
+        "su2_cos_inv_pi": {
+          "exact": 32,
+          "total": 32,
+          "max_out_err": 2.12e-12,
+          "max_tape_drift": 1.121e-12,
+          "ms": 0.688
+        },
+        "bckls_ut3": {
+          "exact": 32,
+          "total": 32,
+          "sha256_exact": true,
+          "ops": 121024,
+          "ms": 0.401
+        },
+        "m267_abelian_zp": {
+          "exact": 16,
+          "total": 32,
+          "pred_ones": 32,
+          "mcc": 0.0,
+          "comms_tested": 8256,
+          "nonid_comms": 0
+        },
+        "m267_abelian_u1": {
+          "exact": 16,
+          "total": 32,
+          "pred_ones": 32,
+          "mcc": 0.0,
+          "comms_tested": 8256,
+          "nonid_comms": 0
+        }
+      },
+      {
+        "formula": "TH3_OF_6",
+        "nvars": 6,
+        "depth": 6,
+        "total_inputs": 64,
+        "ref_ones": 42,
+        "s5": {
+          "exact": 64,
+          "total": 64,
+          "mcc": 1.0,
+          "sha256_exact": true,
+          "ops": 129280,
+          "ms": 2.317
+        },
+        "sl2_fp": {
+          "exact": 64,
+          "total": 64,
+          "mcc": 1.0,
+          "sha256_exact": true,
+          "ops": 129280,
+          "ms": 4.013
+        },
+        "su2_theta_pi": {
+          "exact": 64,
+          "total": 64,
+          "max_out_err": 7.4e-11,
+          "max_tape_drift": 4.933e-11,
+          "ms": 2.529
+        },
+        "su2_cos_inv_pi": {
+          "exact": 64,
+          "total": 64,
+          "max_out_err": 3.365e-12,
+          "max_tape_drift": 2.244e-12,
+          "ms": 2.554
+        },
+        "bckls_ut3": {
+          "exact": 64,
+          "total": 64,
+          "sha256_exact": true,
+          "ops": 538112,
+          "ms": 1.704
+        },
+        "m267_abelian_zp": {
+          "exact": 42,
+          "total": 64,
+          "pred_ones": 64,
+          "mcc": 0.0,
+          "comms_tested": 29312,
+          "nonid_comms": 0
+        },
+        "m267_abelian_u1": {
+          "exact": 42,
+          "total": 64,
+          "pred_ones": 64,
+          "mcc": 0.0,
+          "comms_tested": 29312,
+          "nonid_comms": 0
+        }
+      },
+      {
+        "formula": "MAJ7",
+        "nvars": 7,
+        "depth": 6,
+        "total_inputs": 128,
+        "ref_ones": 64,
+        "s5": {
+          "exact": 128,
+          "total": 128,
+          "mcc": 1.0,
+          "sha256_exact": true,
+          "ops": 549376,
+          "ms": 10.859
+        },
+        "sl2_fp": {
+          "exact": 128,
+          "total": 128,
+          "mcc": 1.0,
+          "sha256_exact": true,
+          "ops": 549376,
+          "ms": 18.443
+        },
+        "su2_theta_pi": {
+          "exact": 128,
+          "total": 128,
+          "max_out_err": 3.985e-10,
+          "max_tape_drift": 2.554e-10,
+          "ms": 11.398
+        },
+        "su2_cos_inv_pi": {
+          "exact": 128,
+          "total": 128,
+          "max_out_err": 1.565e-11,
+          "max_tape_drift": 9.805e-12,
+          "ms": 11.228
+        },
+        "bckls_ut3": {
+          "exact": 128,
+          "total": 128,
+          "sha256_exact": true,
+          "ops": 2737408,
+          "ms": 8.632
+        },
+        "m267_abelian_zp": {
+          "exact": 64,
+          "total": 128,
+          "pred_ones": 128,
+          "mcc": 0.0,
+          "comms_tested": 136448,
+          "nonid_comms": 0
+        },
+        "m267_abelian_u1": {
+          "exact": 64,
+          "total": 128,
+          "pred_ones": 128,
+          "mcc": 0.0,
+          "comms_tested": 136448,
+          "nonid_comms": 0
+        }
+      },
+      {
+        "formula": "SAT3_8CL",
+        "nvars": 8,
+        "depth": 5,
+        "total_inputs": 256,
+        "ref_ones": 74,
+        "s5": {
+          "exact": 256,
+          "total": 256,
+          "mcc": 1.0,
+          "sha256_exact": true,
+          "ops": 819712,
+          "ms": 12.623
+        },
+        "sl2_fp": {
+          "exact": 256,
+          "total": 256,
+          "mcc": 1.0,
+          "sha256_exact": true,
+          "ops": 819712,
+          "ms": 16.781
+        },
+        "su2_theta_pi": {
+          "exact": 256,
+          "total": 256,
+          "max_out_err": 5.631e-10,
+          "max_tape_drift": 2.903e-10,
+          "ms": 11.551
+        },
+        "su2_cos_inv_pi": {
+          "exact": 256,
+          "total": 256,
+          "max_out_err": 2.162e-11,
+          "max_tape_drift": 1.116e-11,
+          "ms": 11.569
+        },
+        "bckls_ut3": {
+          "exact": 256,
+          "total": 256,
+          "sha256_exact": true,
+          "ops": 1255424,
+          "ms": 3.403
+        },
+        "m267_abelian_zp": {
+          "exact": 182,
+          "total": 256,
+          "pred_ones": 0,
+          "mcc": 0.0,
+          "comms_tested": 109056,
+          "nonid_comms": 0
+        },
+        "m267_abelian_u1": {
+          "exact": 182,
+          "total": 256,
+          "pred_ones": 0,
+          "mcc": 0.0,
+          "comms_tested": 109056,
+          "nonid_comms": 0
+        }
+      },
+      {
+        "formula": "SAT3_16CL",
+        "nvars": 10,
+        "depth": 6,
+        "total_inputs": 1024,
+        "ref_ones": 63,
+        "s5": {
+          "exact": 1024,
+          "total": 1024,
+          "mcc": 1.0,
+          "sha256_exact": true,
+          "ops": 12781568,
+          "ms": 192.821
+        },
+        "sl2_fp": {
+          "exact": 1024,
+          "total": 1024,
+          "mcc": 1.0,
+          "sha256_exact": true,
+          "ops": 12781568,
+          "ms": 266.188
+        },
+        "su2_theta_pi": {
+          "exact": 1024,
+          "total": 1024,
+          "max_out_err": 3.951e-09,
+          "max_tape_drift": 2.095e-09,
+          "ms": 180.953
+        },
+        "su2_cos_inv_pi": {
+          "exact": 1024,
+          "total": 1024,
+          "max_out_err": 1.196e-10,
+          "max_tape_drift": 6.356e-11,
+          "ms": 182.776
+        },
+        "bckls_ut3": {
+          "exact": 1024,
+          "total": 1024,
+          "sha256_exact": true,
+          "ops": 19406848,
+          "ms": 52.988
+        },
+        "m267_abelian_zp": {
+          "exact": 961,
+          "total": 1024,
+          "pred_ones": 0,
+          "mcc": 0.0,
+          "comms_tested": 1746944,
+          "nonid_comms": 0
+        },
+        "m267_abelian_u1": {
+          "exact": 961,
+          "total": 1024,
+          "pred_ones": 0,
+          "mcc": 0.0,
+          "comms_tested": 1746944,
+          "nonid_comms": 0
+        }
+      }
+    ],
+    "multigen_reuse": {
+      "generations": 64,
+      "s5": {
+        "outputs_exact": 64,
+        "sha256_exact_gens": 64
+      },
+      "sl2_fp": {
+        "outputs_exact": 64,
+        "sha256_exact_gens": 64
+      },
+      "bckls_ut3": {
+        "outputs_exact": 64,
+        "sha256_exact_gens": 64
+      },
+      "su2_theta_pi": {
+        "outputs_exact": 64,
+        "max_cumulative_fp64_drift": 2.371e-09
+      },
+      "su2_cos_inv_pi": {
+        "outputs_exact": 64,
+        "max_cumulative_fp64_drift": 7.273e-11
+      }
+    },
+    "adversarial_controls": {
+      "M257_DROP_COMM_INV": {
+        "s5": {
+          "exact": 1,
+          "total": 32,
+          "true_positives": 1,
+          "invalid_codeword": 30,
+          "sha256_failures": 28
+        },
+        "sl2_fp": {
+          "exact": 0,
+          "total": 32,
+          "true_positives": 0,
+          "invalid_codeword": 32,
+          "sha256_failures": 32
+        },
+        "su2_theta_pi": {
+          "exact": 0,
+          "total": 32,
+          "true_positives": 0,
+          "invalid_codeword": 32,
+          "tape_corrupted": 32
+        },
+        "bckls_ut3": {
+          "exact": 1,
+          "total": 32,
+          "true_positives": 0,
+          "invalid_codeword": 31,
+          "sha256_failures": 31
+        }
+      },
+      "M257_DROP_UNCOMPUTE": {
+        "s5": {
+          "exact": 16,
+          "total": 32,
+          "true_positives": 0,
+          "invalid_codeword": 0,
+          "sha256_failures": 16
+        },
+        "sl2_fp": {
+          "exact": 16,
+          "total": 32,
+          "true_positives": 0,
+          "invalid_codeword": 0,
+          "sha256_failures": 16
+        },
+        "su2_theta_pi": {
+          "exact": 16,
+          "total": 32,
+          "true_positives": 0,
+          "invalid_codeword": 0,
+          "tape_corrupted": 16
+        },
+        "bckls_ut3": {
+          "exact": 16,
+          "total": 32,
+          "true_positives": 0,
+          "invalid_codeword": 0,
+          "sha256_failures": 16
+        }
+      },
+      "TAMPER_DIRTY_TAPE": {
+        "s5": {
+          "exact": 0,
+          "total": 32,
+          "true_positives": 0,
+          "invalid_codeword": 32,
+          "sha256_failures": 32
+        },
+        "sl2_fp": {
+          "exact": 0,
+          "total": 32,
+          "true_positives": 0,
+          "invalid_codeword": 32,
+          "sha256_failures": 32
+        },
+        "su2_theta_pi": {
+          "exact": 0,
+          "total": 32,
+          "true_positives": 0,
+          "invalid_codeword": 32,
+          "tape_corrupted": 32
+        },
+        "bckls_ut3": {
+          "exact": 0,
+          "total": 32,
+          "true_positives": 0,
+          "invalid_codeword": 32,
+          "sha256_failures": 32
+        }
+      }
+    }
+  },
+  "module_n4": {
+    "module": "N4_williams_sqrt_space_and_hardwall",
+    "mod_q": 1000000009,
+    "williams_scaling_sweep": [
+      {
+        "t": 16,
+        "B": 4,
+        "b": 4,
+        "h": 2,
+        "degree": 2,
+        "m_roots": 3,
+        "seed": 565494034472997,
+        "output_sha256": "d0d1d389c08d24c8f180000a6a5dd64b815274a29b71cd04879e79c72416eb0b",
+        "bit_exact_vs_full_trace": true,
+        "pebbling_exact": true,
+        "dirty_sha256_exact": true,
+        "full_t_bytes": 128,
+        "full_tree_trace_bytes": 224,
+        "pebbling_clean_bytes": 160,
+        "cm_clean_work_bytes": 80,
+        "cm_dirty_bytes": 64,
+        "cm_total_bytes": 176,
+        "compression_vs_t_total": 0.7273,
+        "compression_vs_t_clean_work": 1.6,
+        "compression_vs_pebbling_total": 0.9091,
+        "trace_ms": 0.0007,
+        "pebbling_ms": 0.0004,
+        "cm_ms": 0.0039,
+        "cm_calls": 73
+      },
+      {
+        "t": 64,
+        "B": 8,
+        "b": 8,
+        "h": 3,
+        "degree": 2,
+        "m_roots": 3,
+        "seed": 565494034472998,
+        "output_sha256": "192546d45cf1ac969df3a8c0ad2a4343126509cfaf7db904e39f23054533de75",
+        "bit_exact_vs_full_trace": true,
+        "pebbling_exact": true,
+        "dirty_sha256_exact": true,
+        "full_t_bytes": 512,
+        "full_tree_trace_bytes": 960,
+        "pebbling_clean_bytes": 448,
+        "cm_clean_work_bytes": 104,
+        "cm_dirty_bytes": 128,
+        "cm_total_bytes": 296,
+        "compression_vs_t_total": 1.7297,
+        "compression_vs_t_clean_work": 4.9231,
+        "compression_vs_pebbling_total": 1.5135,
+        "trace_ms": 0.0011,
+        "pebbling_ms": 0.0011,
+        "cm_ms": 0.0427,
+        "cm_calls": 585
+      },
+      {
+        "t": 256,
+        "B": 16,
+        "b": 16,
+        "h": 4,
+        "degree": 2,
+        "m_roots": 3,
+        "seed": 565494034472999,
+        "output_sha256": "a30466b96fe830dbf6a743a1b036d06464a51855a3c373910565b5c18c0cc67f",
+        "bit_exact_vs_full_trace": true,
+        "pebbling_exact": true,
+        "dirty_sha256_exact": true,
+        "full_t_bytes": 2048,
+        "full_tree_trace_bytes": 3968,
+        "pebbling_clean_bytes": 1152,
+        "cm_clean_work_bytes": 128,
+        "cm_dirty_bytes": 256,
+        "cm_total_bytes": 512,
+        "compression_vs_t_total": 4.0,
+        "compression_vs_t_clean_work": 16.0,
+        "compression_vs_pebbling_total": 2.25,
+        "trace_ms": 0.0058,
+        "pebbling_ms": 0.0042,
+        "cm_ms": 0.6352,
+        "cm_calls": 4681
+      },
+      {
+        "t": 1024,
+        "B": 32,
+        "b": 32,
+        "h": 5,
+        "degree": 2,
+        "m_roots": 3,
+        "seed": 565494034473000,
+        "output_sha256": "878d7fe28c34e703c55b5532df0af96d2fe15063320f3691c12760024fb91a52",
+        "bit_exact_vs_full_trace": true,
+        "pebbling_exact": true,
+        "dirty_sha256_exact": true,
+        "full_t_bytes": 8192,
+        "full_tree_trace_bytes": 16128,
+        "pebbling_clean_bytes": 2816,
+        "cm_clean_work_bytes": 152,
+        "cm_dirty_bytes": 512,
+        "cm_total_bytes": 920,
+        "compression_vs_t_total": 8.9043,
+        "compression_vs_t_clean_work": 53.8947,
+        "compression_vs_pebbling_total": 3.0609,
+        "trace_ms": 0.0217,
+        "pebbling_ms": 0.0175,
+        "cm_ms": 9.841,
+        "cm_calls": 37449
+      },
+      {
+        "t": 4096,
+        "B": 64,
+        "b": 64,
+        "h": 6,
+        "degree": 2,
+        "m_roots": 3,
+        "seed": 565494034473001,
+        "output_sha256": "6d07a2aaee0e05edabcab20b595157ef03161b248ba8f4c619eb7b4f7a4f6d2f",
+        "bit_exact_vs_full_trace": true,
+        "pebbling_exact": true,
+        "dirty_sha256_exact": true,
+        "full_t_bytes": 32768,
+        "full_tree_trace_bytes": 65024,
+        "pebbling_clean_bytes": 6656,
+        "cm_clean_work_bytes": 176,
+        "cm_dirty_bytes": 1024,
+        "cm_total_bytes": 1712,
+        "compression_vs_t_total": 19.1402,
+        "compression_vs_t_clean_work": 186.1818,
+        "compression_vs_pebbling_total": 3.8879,
+        "trace_ms": 0.0893,
+        "pebbling_ms": 0.0756,
+        "cm_ms": 152.8329,
+        "cm_calls": 299593
+      },
+      {
+        "t": 16384,
+        "B": 128,
+        "b": 128,
+        "h": 7,
+        "degree": 2,
+        "m_roots": 3,
+        "seed": 565494034473002,
+        "output_sha256": "efec24533fd19393e51fc4f689df38b4005ecddeaff3618f04c225e7eb922d5f",
+        "bit_exact_vs_full_trace": true,
+        "pebbling_exact": true,
+        "dirty_sha256_exact": true,
+        "full_t_bytes": 131072,
+        "full_tree_trace_bytes": 261120,
+        "pebbling_clean_bytes": 15360,
+        "cm_clean_work_bytes": 200,
+        "cm_dirty_bytes": 2048,
+        "cm_total_bytes": 3272,
+        "compression_vs_t_total": 40.0587,
+        "compression_vs_t_clean_work": 655.36,
+        "compression_vs_pebbling_total": 4.6944,
+        "trace_ms": 0.435,
+        "pebbling_ms": 0.2757,
+        "cm_ms": 2448.3844,
+        "cm_calls": 2396745
+      }
+    ],
+    "williams_degree3_cubic": [
+      {
+        "t": 16,
+        "B": 4,
+        "b": 4,
+        "h": 2,
+        "degree": 3,
+        "m_roots": 4,
+        "bit_exact": true,
+        "dirty_sha256_exact": true,
+        "ms": 0.005,
+        "calls": 111
+      },
+      {
+        "t": 64,
+        "B": 8,
+        "b": 8,
+        "h": 3,
+        "degree": 3,
+        "m_roots": 4,
+        "bit_exact": true,
+        "dirty_sha256_exact": true,
+        "ms": 0.095,
+        "calls": 1111
+      },
+      {
+        "t": 256,
+        "B": 16,
+        "b": 16,
+        "h": 4,
+        "degree": 3,
+        "m_roots": 4,
+        "bit_exact": true,
+        "dirty_sha256_exact": true,
+        "ms": 1.799,
+        "calls": 11111
+      },
+      {
+        "t": 1024,
+        "B": 32,
+        "b": 32,
+        "h": 5,
+        "degree": 3,
+        "m_roots": 4,
+        "bit_exact": true,
+        "dirty_sha256_exact": true,
+        "ms": 34.693,
+        "calls": 111111
+      }
+    ],
+    "sequential_block_ram_dag": [
+      {
+        "K": 5,
+        "B": 10,
+        "b": 16,
+        "t": 160,
+        "seed": 15735817203884228609,
+        "output_sha256": "654beeb5e0500cdd00f5165f3a6a506aa58695745f0cb034e69982da3cef9f39",
+        "bit_exact": true,
+        "dirty_sha256_exact": true,
+        "full_trace_bytes": 1280,
+        "live_ram_bytes": 640,
+        "cm_total_bytes": 656,
+        "compression_vs_live_ram": 0.9756,
+        "compression_vs_trace": 1.9512,
+        "ms": 400.124,
+        "calls": 2847177
+      },
+      {
+        "K": 5,
+        "B": 10,
+        "b": 64,
+        "t": 640,
+        "seed": 15735817203884228610,
+        "output_sha256": "662dde287cc519534be8d7267cfd347d569352a461a543784b08b73dbc28b59c",
+        "bit_exact": true,
+        "dirty_sha256_exact": true,
+        "full_trace_bytes": 5120,
+        "live_ram_bytes": 2560,
+        "cm_total_bytes": 1808,
+        "compression_vs_live_ram": 1.4159,
+        "compression_vs_trace": 2.8319,
+        "ms": 1478.917,
+        "calls": 2847177
+      },
+      {
+        "K": 5,
+        "B": 10,
+        "b": 256,
+        "t": 2560,
+        "seed": 15735817203884228611,
+        "output_sha256": "8f43d8482f62a61f58079c6f844b2296781ba297fcba08f474432219e74471aa",
+        "bit_exact": true,
+        "dirty_sha256_exact": true,
+        "full_trace_bytes": 20480,
+        "live_ram_bytes": 10240,
+        "cm_total_bytes": 6416,
+        "compression_vs_live_ram": 1.596,
+        "compression_vs_trace": 3.192,
+        "ms": 5916.408,
+        "calls": 2847177
+      }
+    ],
+    "rule30_multilinear_ca": {
+      "gen": 3,
+      "width_bits": 7,
+      "exact": 128,
+      "total": 128,
+      "dirty_sha256_exact_all": true
+    },
+    "n4a_multigen_and_controls": {
+      "multigen_64": {
+        "t": 256,
+        "outputs_exact": 64,
+        "sha256_exact_gens": 64
+      },
+      "M257_DROP_INVERSE": {
+        "words_matching": 0,
+        "total_words": 16,
+        "output_corrupted": true,
+        "dirty_sha256_exact": false
+      },
+      "TAMPER_DIRTY_TAPE": {
+        "words_matching": 0,
+        "total_words": 16,
+        "output_corrupted": true,
+        "dirty_sha256_exact": false
+      },
+      "INSUFFICIENT_ROOTS_M_LE_D": {
+        "words_matching": 0,
+        "total_words": 16,
+        "output_corrupted": true,
+        "dirty_sha256_exact": false
+      }
+    },
+    "hardwall_ising_2d": [
+      {
+        "L": 4,
+        "spins": 16,
+        "seed": 353632260,
+        "Z_mod_q": 640310572,
+        "transfer_dp": {
+          "clean_bytes": 256,
+          "ms": 0.0027,
+          "ops": 400
+        },
+        "catalytic_bisection": {
+          "Z_mod_q": 640310572,
+          "exact_match": true,
+          "clean_bytes": 96,
+          "dirty_bytes": 512,
+          "dirty_sha256_exact": true,
+          "clean_space_compression_vs_dp": 2.6667,
+          "ms": 0.0817,
+          "ops": 9216
+        },
+        "catalytic_gray": {
+          "Z_mod_q": 640310572,
+          "exact_match": true,
+          "clean_bytes": 32,
+          "dirty_sha256_exact": true,
+          "ms": 0.5294,
+          "ops": 65536
+        },
+        "controls_4x4": {
+          "drop_inverse_corrupt": true,
+          "drop_inverse_sha_fail": true,
+          "tamper_corrupt": true,
+          "tamper_sha_fail": true
+        }
+      },
+      {
+        "L": 5,
+        "spins": 25,
+        "seed": 353632261,
+        "Z_mod_q": 692634197,
+        "transfer_dp": {
+          "clean_bytes": 512,
+          "ms": 0.0053,
+          "ops": 1312
+        },
+        "catalytic_bisection": {
+          "Z_mod_q": 692634197,
+          "exact_match": true,
+          "clean_bytes": 128,
+          "dirty_bytes": 512,
+          "dirty_sha256_exact": true,
+          "clean_space_compression_vs_dp": 4.0,
+          "ms": 1.5692,
+          "ops": 135168
+        },
+        "catalytic_gray": {
+          "Z_mod_q": 692634197,
+          "exact_match": true,
+          "clean_bytes": 32,
+          "dirty_sha256_exact": true,
+          "ms": 271.4822,
+          "ops": 33554432
+        }
+      },
+      {
+        "L": 6,
+        "spins": 36,
+        "seed": 353632262,
+        "Z_mod_q": 71649458,
+        "transfer_dp": {
+          "clean_bytes": 1024,
+          "ms": 0.0252,
+          "ops": 3904
+        },
+        "catalytic_bisection": {
+          "Z_mod_q": 71649458,
+          "exact_match": true,
+          "clean_bytes": 128,
+          "dirty_bytes": 512,
+          "dirty_sha256_exact": true,
+          "clean_space_compression_vs_dp": 8.0,
+          "ms": 375.5184,
+          "ops": 34619392
+        }
+      },
+      {
+        "L": 7,
+        "spins": 49,
+        "seed": 353632263,
+        "Z_mod_q": 755721658,
+        "transfer_dp": {
+          "clean_bytes": 2048,
+          "ms": 0.037,
+          "ops": 10880
+        },
+        "catalytic_bisection": {
+          "Z_mod_q": 755721658,
+          "exact_match": true,
+          "clean_bytes": 128,
+          "dirty_bytes": 512,
+          "dirty_sha256_exact": true,
+          "clean_space_compression_vs_dp": 16.0,
+          "ms": 7085.0212,
+          "ops": 553680896
+        }
+      }
+    ],
+    "hardwall_sat3_counting": [
+      {
+        "n": 12,
+        "m": 51,
+        "alpha": 4.25,
+        "seed": 1517289473,
+        "sharp_sat": 3,
+        "bitpacked_clean_dpll": {
+          "clean_bytes": 144,
+          "ms": 0.0151,
+          "nodes": 29
+        },
+        "catalytic_dpll": {
+          "count": 3,
+          "exact_match": true,
+          "clean_bytes": 144,
+          "dirty_sha256_exact": true,
+          "drop_inverse_sha_fail": true,
+          "clean_space_compression_vs_dpll": 1.0,
+          "ms": 0.0168,
+          "nodes": 29
+        },
+        "catalytic_gray": {
+          "count": 3,
+          "exact_match": true,
+          "clean_bytes": 24,
+          "dirty_sha256_exact": true,
+          "clean_space_compression_vs_dpll": 6.0,
+          "ms": 0.0738,
+          "evals": 4096
+        },
+        "controls_n12": {
+          "gray_drop_inverse_corrupt": true,
+          "gray_drop_inverse_sha_fail": true,
+          "gray_tamper_corrupt": true,
+          "gray_tamper_sha_fail": true
+        }
+      },
+      {
+        "n": 14,
+        "m": 60,
+        "alpha": 4.2857,
+        "seed": 1517290473,
+        "sharp_sat": 7,
+        "bitpacked_clean_dpll": {
+          "clean_bytes": 168,
+          "ms": 0.0185,
+          "nodes": 41
+        },
+        "catalytic_dpll": {
+          "count": 7,
+          "exact_match": true,
+          "clean_bytes": 168,
+          "dirty_sha256_exact": true,
+          "drop_inverse_sha_fail": true,
+          "clean_space_compression_vs_dpll": 1.0,
+          "ms": 0.02,
+          "nodes": 41
+        },
+        "catalytic_gray": {
+          "count": 7,
+          "exact_match": true,
+          "clean_bytes": 24,
+          "dirty_sha256_exact": true,
+          "clean_space_compression_vs_dpll": 7.0,
+          "ms": 0.2825,
+          "evals": 16384
+        }
+      },
+      {
+        "n": 16,
+        "m": 68,
+        "alpha": 4.25,
+        "seed": 1517291473,
+        "sharp_sat": 17,
+        "bitpacked_clean_dpll": {
+          "clean_bytes": 192,
+          "ms": 0.0274,
+          "nodes": 53
+        },
+        "catalytic_dpll": {
+          "count": 17,
+          "exact_match": true,
+          "clean_bytes": 192,
+          "dirty_sha256_exact": true,
+          "drop_inverse_sha_fail": true,
+          "clean_space_compression_vs_dpll": 1.0,
+          "ms": 0.0357,
+          "nodes": 53
+        },
+        "catalytic_gray": {
+          "count": 17,
+          "exact_match": true,
+          "clean_bytes": 24,
+          "dirty_sha256_exact": true,
+          "clean_space_compression_vs_dpll": 8.0,
+          "ms": 0.7784,
+          "evals": 65536
+        }
+      },
+      {
+        "n": 18,
+        "m": 77,
+        "alpha": 4.2778,
+        "seed": 1517292473,
+        "sharp_sat": 6,
+        "bitpacked_clean_dpll": {
+          "clean_bytes": 216,
+          "ms": 0.026,
+          "nodes": 49
+        },
+        "catalytic_dpll": {
+          "count": 6,
+          "exact_match": true,
+          "clean_bytes": 216,
+          "dirty_sha256_exact": true,
+          "drop_inverse_sha_fail": true,
+          "clean_space_compression_vs_dpll": 1.0,
+          "ms": 0.0279,
+          "nodes": 49
+        },
+        "catalytic_gray": {
+          "count": 6,
+          "exact_match": true,
+          "clean_bytes": 24,
+          "dirty_sha256_exact": true,
+          "clean_space_compression_vs_dpll": 9.0,
+          "ms": 2.4714,
+          "evals": 262144
+        }
+      },
+      {
+        "n": 20,
+        "m": 85,
+        "alpha": 4.25,
+        "seed": 1517293474,
+        "sharp_sat": 50,
+        "bitpacked_clean_dpll": {
+          "clean_bytes": 240,
+          "ms": 0.0799,
+          "nodes": 153
+        },
+        "catalytic_dpll": {
+          "count": 50,
+          "exact_match": true,
+          "clean_bytes": 240,
+          "dirty_sha256_exact": true,
+          "drop_inverse_sha_fail": true,
+          "clean_space_compression_vs_dpll": 1.0,
+          "ms": 0.0855,
+          "nodes": 153
+        },
+        "catalytic_gray": {
+          "count": 50,
+          "exact_match": true,
+          "clean_bytes": 24,
+          "dirty_sha256_exact": true,
+          "clean_space_compression_vs_dpll": 10.0,
+          "ms": 10.8821,
+          "evals": 1048576
+        }
+      }
+    ]
+  }
+}

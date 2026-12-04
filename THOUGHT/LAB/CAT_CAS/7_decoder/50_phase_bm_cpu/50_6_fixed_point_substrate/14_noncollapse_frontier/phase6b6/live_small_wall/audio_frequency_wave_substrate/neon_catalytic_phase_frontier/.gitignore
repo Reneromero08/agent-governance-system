@@ -1,0 +1,14 @@
+# Compiled binaries and transient raw scratch files
+n1_catalytic_phase_dft/catalytic_phase_dft
+n2_catalytic_holo_treeeval/n2_holo_treeeval
+n2_catalytic_holo_treeeval/n2_raw_results.json
+n3_n4_nonabelian_and_williams/n3_nonabelian_catalysis
+n3_n4_nonabelian_and_williams/n4_williams_and_hardwall
+n3_n4_nonabelian_and_williams/n3_results.json
+n3_n4_nonabelian_and_williams/n4_results.json
+n5_zero_scratch_lazy_reduction/zero_scratch_lazy
+n6_physical_wave_catalysis/n6_wave_catalysis
+n6_physical_wave_catalysis/sim_raw_n6.json
+__pycache__/
+*.pyc
+*.o
