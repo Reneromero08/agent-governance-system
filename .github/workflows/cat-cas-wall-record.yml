@@ -1,0 +1,72 @@
+name: CAT_CAS Wall Record
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/**'
+      - 'THOUGHT/LAB/CAT_CAS/tools/record_health.py'
+      - 'THOUGHT/LAB/CAT_CAS/tools/render_state.py'
+      - 'THOUGHT/LAB/CAT_CAS/tools/canon_lint.py'
+      - 'THOUGHT/LAB/CAT_CAS/tools/canon_baseline.json'
+      - 'THOUGHT/LAB/CAT_CAS/AGENTS.md'
+      - '.github/workflows/cat-cas-wall-record.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/**'
+      - 'THOUGHT/LAB/CAT_CAS/tools/record_health.py'
+      - 'THOUGHT/LAB/CAT_CAS/tools/render_state.py'
+      - 'THOUGHT/LAB/CAT_CAS/tools/canon_lint.py'
+      - 'THOUGHT/LAB/CAT_CAS/tools/canon_baseline.json'
+      - 'THOUGHT/LAB/CAT_CAS/AGENTS.md'
+      - '.github/workflows/cat-cas-wall-record.yml'
+
+concurrency:
+  group: cat-cas-wall-record-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  hard:
+    name: Frame and critic
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Frame lint
+        run: python THOUGHT/LAB/CAT_CAS/tools/frame_lint.py
+      - name: Canon carrier lint
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            BASE_SHA="HEAD^"
+          fi
+          python THOUGHT/LAB/CAT_CAS/tools/canon_lint.py --diff "$BASE_SHA"
+      - name: Manifesto critic
+        run: python CAPABILITY/TOOLS/governance/critic.py
+
+  health:
+    name: Record health (advisory)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Record health
+        run: python THOUGHT/LAB/CAT_CAS/tools/record_health.py --check
+      - name: Generated state check
+        run: python THOUGHT/LAB/CAT_CAS/tools/render_state.py --check

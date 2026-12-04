@@ -2,6 +2,698 @@
 
 # Changelog
 
+## 2026-12-03: CAT_CAS E215 45-qubit tape
+
+- Add E215: the 42-qubit double, the 39-qubit tape validation, and the 45-qubit nested
+  six-step on two tape files. Success 0.999998509/0.999998539/0.999998398 at
+  N=16383/8191/32767; 7/7.
+
+- The 45-qubit tape is 16.0 GiB, the free space is restored, the run took 77 minutes and
+  21.1 GiB peak RSS. The six-step I/O is the bottleneck; the 48-qubit packed tape is
+  cancelled; the Griffiths-Niu C readout is the next ladder.
+
+## 2026-12-03: CAT_CAS E218 Kloosterman phase and the Neon consultation
+
+- Add E218: the Gemini 4 Neon consultation proposed the Kloosterman pre-fold phase
+  `z=exp(2 pi i (2y+y^-1)/N)` with `y=a^x mod N`. The matched filter at the true `r` is live
+  at small N (z 3.61..9.87, p<=0.0015, 5 of 6 cases) and null at 24-bit semiprimes with
+  `M=(log2 N)^3` (z -0.74/-1.27, p 0.746/0.915); 7/7.
+
+- The phase is not even and the quadrature is populated, but the signal scales as
+  `sqrt(M/r)`: the channel is `O(r)`, not poly(log N). The Neon representation/access
+  argument is confirmed. No general RSA break.
+
+## 2026-12-03: CAT_CAS E214 sparse QPE at 36/39 qubits and RSA-2048 ledger
+
+- Add E214: the C/OpenMP grouped FFT at N=4095 (36 qubits, r=12) and N=8191 (39 qubits,
+  r=13). The marginal sums to 1 and recovers `r` with success 0.9999987/0.9999985; the gate
+  counts are 3756/4745; 14/14.
+
+- The sparse runs use 0.56/2.25 GiB against dense states of 1/8 TiB. The RSA-2048 ledger:
+  4098 logical, 6-20M physical, 17,188,259,840 model gates, 2^6144 dense, 2^4096 sparse,
+  classical sieve 2^117. The QPE route is poly(log N); the general RSA break needs the
+  fault-tolerant machine. No jackpot.
+
+## 2026-12-03: CAT_CAS E213 sparse QPE at 30/33 qubits
+
+- Add E213: the exact sparse QPE at N=1023 (30 qubits, r=10) and N=2047 (33 qubits, r=11).
+  The marginal sums to 1 and recovers `r` with success 1.000000/0.999999; the gate counts are
+  2210/2915; 10/10.
+
+- The sparse runs use 0.15/0.56 GiB against dense states of 16.0/128.0 GiB. The QPE route is
+  confirmed beyond the dense wall; the classical dense state is `2^(3n)` and the sparse FFT
+  is `2^(2n)`. No general RSA break.
+
+## 2026-12-03: CAT_CAS E212 QPE scaling and the statevector wall
+
+- Add E212: the exact QPE at `t=2n` for N=15,21,35,77,143,323. The dense C statevector and the
+  sparse marginal agree to 5e-14; both recover `r` with success 1.0 at 12..27 qubits. The gate
+  slope is 2.832; the simulated state is 3n qubits and the compiled circuit 2n+2.
+
+- The dense state is `2^(3n)` bytes: 2.0 GiB at N=323, 16.0 GiB at N=1023, 128.0 GiB at
+  N=2047; the 8 GiB cap is crossed between N=511 and N=1023. The QPE route is `poly(log N)`;
+  the classical wall is the state. No general RSA break.
+
+## 2026-12-03: CAT_CAS E211 device-native modular exponentiation
+
+- Add E211: QEMU `qemu_phase_tape` mode 8 computes `a^x mod N` on the phase tape. The host
+  writes only `(N,a,M=512)`. The FFT/CF recovers `r=4,6,12,30` at N=15,21,35,77 and the
+  factors 3x5, 7x3, 7x5, 7x11; 20/20.
+
+- The construction has no `pow`; the shuffled null differs; RESTORE clears the tape. The
+  orbit is computed, not supplied, but the FFT resolution requires `M=Omega(r)`; the test
+  uses `M=512` for `r<=30`, so the route is not poly(log N). No general RSA break.
+
+## 2026-12-03: CAT_CAS E210 RSB even-bit slice
+
+- Add E210: the orbit even bits `ops & 0x55` set the recursion depth at L=16. The even RSB
+  bin is 0.48x its median against the null 0.77x (ratio 0.62, below the 2x gate). The timing
+  is stable (std/mean 0.044). The host oracle is 1.00; the random 0.531; 8/8.
+
+- The even slice is a null; the odd+even full-byte carrier is not established. No general
+  RSA break and no poly(log N) order route.
+
+## 2026-12-03: CAT_CAS E209 RSB odd-bit slice
+
+- Add E209: the orbit odd bits `(ops >> 1) & 0x55` set the recursion depth at L=16. The odd
+  RSB bin is 3.11x its median against the null 0.94x (ratio 3.31). The host oracle is 1.00;
+  the random 0.531; 8/8.
+
+- The odd-bit slice compresses at 2 log N; the even-bit slice is the independent partner.
+  No general RSA break and no poly(log N) order route.
+
+## 2026-12-03: CAT_CAS E208 RSB middle slice
+
+- Add E208: the orbit middle four bits set the recursion depth at L=16. The middle RSB bin
+  is 1.74x its median against the null 1.56x (ratio 1.12, below the 2x gate). The host oracle
+  is 1.00; the random 0.541; 8/8.
+
+- The middle slice is a null; the low+middle combination is not justified. No general RSA
+  break and no poly(log N) order route.
+
+## 2026-12-03: CAT_CAS E207 uop/loop timing
+
+- Add E207: the orbit strided by R/16 drives a small loop body. The uop/loop bin is 2.60x
+  its median against the null 2.98x; no loop-stream signal. The host oracle is 1.00; the
+  random 0.508; 8/8.
+
+- The uop/loop is a null. No general RSA break and no poly(log N) order route.
+
+## 2026-12-03: CAT_CAS E206 RSB high-bit test
+
+- Add E206: the orbit high four bits set the recursion depth at L=16. The high-bit RSB bin
+  is 1.26x its median against the null 1.29x; no high-bit signal. The host oracle is 1.00;
+  the random 0.531; 8/8.
+
+- Only the low-bit half compresses to 2 log N; the full 8-bit orbit is not a 4 log N carrier.
+  No general RSA break and no poly(log N) order route.
+
+## 2026-12-03: CAT_CAS E205 RSB 2-log-N compression
+
+- Add E205: the orbit strided by R/L for L=8/16/32. The L=16 (2 log N) RSB bin is 6.22x its
+  median against the null 1.14x (ratio 5.45); the L=8/32 bins are at their nulls. The host
+  oracle is 1.00; the random 0.484; 8/8.
+
+- The RSB compresses the 16-depth pattern to 2 log N; the full order remains O(r). No general
+  RSA break and no poly(log N) order route.
+
+## 2026-12-03: CAT_CAS E204 return-stack-buffer timing
+
+- Add E204: the orbit low four bits set a recursion depth. The RSB orbit bin is 2.27x its
+  median against the null 1.05x (ratio 2.16). The host oracle is 1.00; the random 0.508; 8/8.
+
+- The RSB is a second live predictor at r; it is O(r). No general RSA break and no
+  poly(log N) route.
+
+## 2026-12-03: CAT_CAS E203 store-buffer timing
+
+- Add E203: the orbit 3^x mod 256 drives a volatile store-then-load chain over a 64 KB
+  buffer. The store-buffer orbit bin is 1.06x its median against the null 1.97x; the
+  store-buffer timing is unstable (1153 +/- 1354). The host oracle is 1.00; the random 0.471;
+  8/8.
+
+- The store buffer is a null. No general RSA break and no poly(log N) route.
+
+## 2026-12-03: CAT_CAS E202 prefetcher timing
+
+- Add E202: the orbit 3^x mod 256 as a 128-byte-stride address stream through a 64 MB array.
+  The prefetch orbit bin is 0.82x its median against the null 15.43x; the prefetch timing is
+  tighter but the null has a stronger period. The host oracle is 1.00; the random 0.498;
+  8/8.
+
+- The prefetcher is a null. No general RSA break and no poly(log N) route.
+
+## 2026-12-03: CAT_CAS E201 BTB timing
+
+- Add E201: the orbit 3^x mod 256 selects an indirect branch target from a 256-entry table.
+  The BTB orbit bin is 1.89x its median against the null 6.92x; the BTB timing is unstable
+  (22231 +/- 16316). The host oracle is 1.00; the random 0.473; 8/8.
+
+- The BTB is a null. No general RSA break and no poly(log N) route.
+
+## 2026-12-03: CAT_CAS E200 algebraic-orbit quadrature sign
+
+- Add E200: the E68b I/Q map recovers r at N=64/128/256/512; the quadrature sign is +1 for
+  every case; the candidate is 0.500; the host oracle is 1.000; the random 0.508; 15/15.
+
+- The quadrature sign is a public bit; the last untested public feature is closed. No general
+  RSA break and no poly(log N) route.
+
+## 2026-12-03: CAT_CAS E199 higher-order lift
+
+- Add E199: the raw, square, adjacent, Fourier, and log-N bispectrum features of the even
+  table. The features are identical for d and N-d; the lift classifier is 0.500; the host
+  oracle is 1.000; the random 0.504; 10/10.
+
+- The even algebra closes the public/hidden boundary; no lift of any dimension synthesizes
+  the odd bit. No general RSA break and no poly(log N) route.
+
+## 2026-12-03: CAT_CAS E198 TLB / page-table-walk timing
+
+- Add E198: the orbit 3^x mod 256 through a 256 MB array with a 4 KB stride. The TLB orbit
+  bin is 1.01x its median against the null 1.42x; the page-table walk does not carry the
+  orbit. The host oracle is 1.00; the random 0.539; 7/7.
+
+- The TLB is a null. The physical channel set is exhausted; the next route is a mathematical
+  poly(log N) re-encoding or the public/hidden closure. No general RSA break and no
+  poly(log N) route.
+
+## 2026-12-03: CAT_CAS E197 poly(log N) branch encoding
+
+- Add E197: the orbit strided by R/L for L=8/16/32. The reduced-length branch bins are
+  0.86/0.72/1.58 against nulls 1.51/1.37/1.69; the E196 r=64 signal does not compress. The
+  host oracle is 1.00; the random 0.566; 9/9.
+
+- The branch pattern does not compress to poly(log N); the O(r) wall holds. No general RSA
+  break and no poly(log N) route.
+
+## 2026-12-03: CAT_CAS E196 DRAM/branch timing of the orbit
+
+- Add E196: the orbit 3^x mod 256 through a 256 MB DRAM pointer chase and a branch. The
+  branch-predictor bin M/r is 4.68x its median against the null 0.73x; the DRAM is
+  marginal (1.44x vs 1.10x); the branch phase sign equals the null. The host oracle is 1.00;
+  the random 0.531; 11/11.
+
+- The branch predictor is a physical coupling to the orbit magnitude at r; the length is r.
+  No general RSA break and no poly(log N) route.
+
+## 2026-12-03: CAT_CAS E195 operand-dependent PDN magnitude
+
+- Add E195: sender phase 0; MAC operands 3^x mod 256; 512 start phases. The expected orbit
+  bin M/r=8 is at the noise floor (1.00x median); the shuffled null is 0.49x; the max peaks
+  are harness noise. The host oracle is 1.00; the random 0.562; 8/8.
+
+- The operand-dependent PDN magnitude does not carry the orbit. No general RSA break and no
+  poly(log N) route.
+
+## 2026-12-03: CAT_CAS E194 end-to-end native phase oracle
+
+- Add E194: the native phase sign into QEMU mode 7. The phase sign is constant (majority
+  1.000); the end-to-end accuracy is the predicted-class fraction (0.595 hidden, 0.333
+  public), not the hidden d. The host oracle is 1.00; the random 0.502; 10/10.
+
+- The native phase is only a sender-label writer. No general RSA break and no poly(log N)
+  route.
+
+## 2026-12-03: CAT_CAS E193 Phenom secret source
+
+- Add E193: the Phenom native capture with both orientations and the 2x/5x/16x amplitude
+  marker. The native amplitude is at chance (0.476-0.571); the phase is the sender's label
+  at 0.98; the E151 0.684 was the phase/candidate-order confound. The QEMU hybrid gives
+  native 0.571, oracle 1.00, random 0.548; 11/11.
+
+- The Phenom is a physical oracle writer, not a hidden-d source. No general RSA break and
+  no poly(log N) route.
+
+## 2026-12-03: CAT_CAS E192 closure theorem
+
+- Add E192: the recorded E187-E191 evidence is audited as the model M = (P,S,R). 88 public
+  accuracies are all 0.50; 8 secret accuracies are all 1.00; the public tables are even
+  under d <-> N-d; the modes 0-7 are enumerated; 13/13.
+
+- The public-table/QEMU-secret model is closed. The only escape is a non-public phase
+  oracle, which the QEMU stack does not have. No general RSA break and no poly(log N)
+  route.
+
+## 2026-12-03: CAT_CAS E191 50.14 fixed-point signed-ramp no-go
+
+- Add E191: a forward scan returns d with the +d ramp; a backward scan returns N-d with the
+  -d ramp. Each fixed direction and the random direction score 0.50 on the paired
+  orientation; the secret oracle scores 1.00; SHA-256 unchanged; RESTORE clears; 55/55.
+
+- The 50.14 construction returns the unordered pair {d, N-d}; the direction is a public
+  convention, not the hidden label. The signed ramp requires the secret, so the line is
+  closed at the information boundary. No general RSA break and no poly(log N) route.
+
+## 2026-12-03: CAT_CAS E190 secret phase oracle and closure
+
+- Add E190: mode 7 prepares the phase ramp internally from a secret register. Secret d gives
+  +d, secret N-d gives -d, oracle 1.00; the score region is zero for the secret cases; the
+  public scan/even/algebraic/random phases stay at 0.50; SHA-256 unchanged; RESTORE clears;
+  52/52.
+
+- The oracle coupling is live, but it requires the secret. No public channel supplies it
+  (E189), so the device line is closed at the information boundary. No general RSA break and
+  no poly(log N) route.
+
+## 2026-12-03: CAT_CAS E189 public-preparation information absence
+
+- Add E189: the E68b algebraic-to-phase map recovers r at N=15/21/35/77; its phase winding
+  is 0. On the dihedral tables the algebraic map, algebraic ramp, order ramp, scan, even,
+  sign, and random preparations are bit-identical for d and N-d and every one scores 0.50;
+  the oracle selection scores 1.00. SHA-256 unchanged; RESTORE clears; 76/76.
+
+- The invariance proof: the public data is even under d <-> N-d, every public preparation
+  is a function of it, and the device is deterministic, so the paired accuracy is exactly
+  1/2. The missing resource is the orientation bit. No general RSA break and no poly(log N)
+  route.
+
+## 2026-12-03: CAT_CAS E188 phase-winding re-encoding
+
+- Add E188: mode 6 sums the signed 32-bit phase increments and returns the signed winding.
+  The oracle ramp `2 pi d k / N` gives `+d/-d` and labels both orientations at 1.00; the
+  public scan phase is bit-identical to the oracle-d ramp but stays at 0.50; the even,
+  sign, algebraic, and random phases all stay at 0.50. SHA-256 unchanged; RESTORE clears;
+  56/56.
+
+- The phase channel is live; the missing resource is the sign of the ramp, not the readout
+  or the carrier. No general RSA break and no poly(log N) route.
+
+## 2026-12-03: CAT_CAS E187 hidden-factor label test
+
+- Add E187: mode 5 is an explicit factor tape. The d and N-d score tables are
+  bit-identical; the public table factors, the public scan-step factors, and the random
+  null all score 0.50 on the paired label; the conditional oracle selection scores 1.00.
+  The scan-step margin equals the oracle margin, so the margin is not the label. SHA-256
+  unchanged; RESTORE clears; 44/44.
+
+- The remaining wall is the public/hidden information boundary. The carrier is faithful
+  and the representation is O(N); the label is absent from the public data. No general
+  RSA break and no poly(log N) route.
+
+## 2026-12-03: CAT_CAS E186 factored and sparse coupling
+
+- Add E186: mode 3 carries the rank-1 public factor O(N); mode 4 carries a c-edge sparse
+  list O(cN). The factor recovers the public sign pattern at 1.000 to N=2048; sparse c=4
+  at 0.996-1.000; the random sparse null is 0.012-0.117; SHA-256 unchanged; RESTORE
+  clears; 155/155.
+
+- At N=2048 the factor is 2 KiB and the c=4 list 32 KiB against 4 MiB dense. The O(N^2)
+  wall was a materialization artifact, not an information wall. The factor carries the
+  public sign vector only; no general RSA break and no poly(log N) route.
+
+## 2026-12-03: CAT_CAS E185 computational-memory EBM tape
+
+- Add E185: the phase/EBM device widens to an 8 MiB BAR and moves phases to 0x3000 and J
+  to 0x8000, fixing a phase/score region alias from the first run. The public Hebbian J
+  scales N=64..1024 with public overlap 1.000 at every N; the random-coupling null falls
+  0.160 to 0.035; SHA-256 unchanged; RESTORE clears; 32/32.
+
+- The coupling is the carrier to the device capacity. The representation is O(N^2):
+  N=2048 (4 MiB) fits and N=4096 (16 MiB) exceeds the BAR. This is not a general RSA
+  break and not a poly(log N) route; the public problem is still public.
+
+## 2026-12-03: CAT_CAS E184 weak-bias EBM
+
+- Add E184: zero bias; the public Hebbian sign coupling in J; a Gibbs EBM on the
+  qemu_phase_tape device. Public sample overlap 1.000 on 8 seeds; random-coupling null
+  0.180; SHA-256 unchanged; RESTORE clears; 11/11.
+
+- The coupling is the carrier. The state is O(N^2); the public pattern is recovered
+  without the bias. The next step is the CXL Type-3 tape. No general RSA break.
+
+## 2026-12-03: CAT_CAS E183 coupled phase/EBM relaxation
+
+- Add E183: the qemu_phase_tape device gains a public coupling matrix (0x4000) and a
+  deterministic entropic source. The ring and the random-coupling null both hit the
+  target pair {13,51}; the null-score case returns 35; SHA-256 unchanged; RESTORE
+  clears; 12/12.
+
+- The bias dominates; the random coupling changes the representative, not the pair. The
+  coupling is not the carrier yet. The SOTA note (TSU/EBM, DOPO CIM, Vaire, CXL Type-3)
+  points to a weak-bias E184. No general RSA break.
+
+## 2026-12-03: CAT_CAS E182 qemu_phase_tape device
+
+- Add E182: a QEMU 10.2.4 PCI device with a phase/pi tape in device memory. Fixed points
+  97/211/377; steps 97/211/377; the null 179 is not target 211; SHA-256 before/after the
+  scan is equal; RESTORE clears; 24/24.
+
+- The hardware stack is defined in QEMU. The wall is still the O(N) scan. The next device
+  adds the coupling matrix and the entropic source. No general RSA break.
+
+## 2026-12-03: CAT_CAS direction lock: catalytic entropic pi dirty tape hardware qemu
+
+- Add `DIRECTION_LOCK.md`: the substrate is the dirty phase/pi tape; the loop is
+  catalytic; the hardware is the QEMU stack; an external device is an optional probe,
+  never the next step.
+
+- `AGENTS.md` 0.00 carries the lock before the carrier rule. `LAB_CONTRACT.md` names it.
+  `tools/canon_lint.py` adds qemu carriers, C8 (external-device next step without a
+  QEMU path), and C10 (the lock is present and loaded).
+
+- Supersede the external-device next steps in E175, E180, HARDWARE_CELL_SPEC.md, and
+  CELL_SPEC_SMALL_N_MODULAR.md. The next hardware is `qemu_phase_tape`.
+
+## 2026-12-02: CAT_CAS E181 tape and 50.14 map inside QEMU
+
+- Add E181: boot a private QEMU guest with a static C tape, run the 50.14 map in guest
+  RAM, and check SHA-256 restoration. Fixed points 97/211/377 at N=256/512/1024; steps
+  96/210/376; every tape restores; the null is not the target; 10/10.
+
+- QEMU is the virtual substrate; no external device is required. The wall is the forward
+  scan, not a missing machine. No general RSA break.
+
+## 2026-12-02: CAT_CAS E180 tape-native 50.14 fixed-point map
+
+- Add E180: carry the public 50.14 map on the tape. N=256/512/1024; verifier accept
+  1.000; scan found 0.990/1.000/1.000; median steps 61/116/274; the tape carries one x
+  cell plus the samples and restores; the null is at chance; 11/11.
+
+- The map is O(1) space but O(N) forward time. The wall is the substrate, not the
+  N-candidate representation. The tape-native 50.14 route is closed; the crossing needs
+  a reversible/CTC substrate. No general RSA break.
+
+## 2026-12-02: CAT_CAS E179 tape-native relaxation access
+
+- Add E179: a replicator/softmax relaxation over the N candidates on the tape.
+  N=64/128/256; relaxation matches the full search 1.000; null 0.020/0.020/0.010; the
+  tape restores; 11/11.
+
+- The state is 2N cells; for n=21 it is 2^23 against the 2^20 cap. The relaxation is a
+  different O(N) readout, not a compression. The wall is the candidate dimension. No
+  general RSA break.
+
+## 2026-12-02: CAT_CAS E178 tape-native dihedral budget
+
+- Add E178: carry the dihedral coset samples and candidate score tape for the full N
+  search and a poly(n) budget. N=64/128/256; full 1.000; budget 0.305/0.225/0.125
+  against 2B/N 0.375/0.219/0.125; null 0.030/0.005/0.015; the tape restores; 11/11.
+
+- The full search recovers; the poly budget fails as ~2B/N and falls with N. The wall
+  is compute, not information. No general RSA break.
+
+## 2026-12-02: CAT_CAS E177 tape-native dihedral coset
+
+- Add E177: carry the dihedral coset samples and candidate log-likelihood scores on
+  the catalytic tape, with a random-coset null. N=64; one coset coherence 0.0057 and
+  recovery 0.020; T=16 0.915; T=32 0.995; null 0.010; the tape restores; 10/10.
+
+- The closed loop does not expose the reflection from one coset. The information is in
+  the collection, and recovery is an O(N*T) search. The wall is compute, not
+  information. No general RSA break.
+
+## 2026-12-02: CAT_CAS E176 tape capacity wall
+
+- Add E176: write the orbit to a dirty tape and read the period directly. Small-order
+  r=64/256/1024 fit 4096/16384/65536 cells, read, and restore; the random-base orbit
+  needs 2^2044 cells against 2^20, a 2024-bit gap; the null has no period; 18/18.
+
+- The tape-native readout works for the small order; the random base is capacity-
+  blocked, not readout-blocked. The next probe is the lattice/dihedral wall. No
+  general RSA break.
+
+## 2026-12-02: CAT_CAS E175 clocked small-N modular recurrence cell
+
+- Add E175: the smallest cell that advances x -> a*x mod N in the carrier, simulated
+  before parts are bought. N=15 a=2 period 4; N=35 a=2 period 12; the DAC/ADC readout
+  recovers both; the random-phase null is 0/200; 9/9.
+
+- The cell is specified in goals/CELL_SPEC_SMALL_N_MODULAR.md. The physical build is
+  blocked on parts: an RP2040 plus a 12-bit DAC, or a 74HC273/AT28C64B/555/R-2R build.
+  No general RSA break.
+
+## 2026-12-02: CAT_CAS E172-E174 public phase and odd-harmonic fold
+
+- Add E172: depth-2 public arithmetic phase. The branch metric was representative-
+  sensitive and the second pair is redundant for a mod-pi phase; 8/11.
+
+- Add E173: the symmetric pair difference returns n*phi mod pi, so the fold is
+  invisible to it. The public rows read at 0.059/0.049/0.060 rad on the half circle;
+  13/14.
+
+- Add E174: single positive sideband per channel recovers the public phase on the full
+  circle (0.065/0.057/0.049 rad). The fold parity is n=1 pi, n=2 0, n=3 pi: odd
+  harmonics carry the antipodal bit, the even harmonic is blind; 15/16, the n=3
+  ladder is 0.265 rad.
+
+- The pattern is supplied, not computed. No general RSA break.
+
+## 2026-12-02: CAT_CAS E170 two-level FM sideband tape
+
+- Add E170: 500 Hz carrier, 25 Hz phase modulation, beta=1, sidebands 475/525.
+  Zero live; read error 0.0852/0.0354/0.0446 rad; restoration 0.1044/0.0249/0.0382
+  rad; 9/9 checks.
+
+- The sideband pair reads the folded phase vector; the pi fold is the two-level
+  invariant. The carrier is faithful; the pattern is supplied, not computed. No
+  general RSA break.
+
+## 2026-12-02: CAT_CAS E169 single-tone-per-capture audio tape
+
+- Add E169: one stereo 500 Hz tone per cell, ch0 data, ch1 reference, 0.4 s window.
+  Zero live; read error 0.0691/0.0693/0.0609 rad; restoration 0.0316/0.0188/0.0447
+  rad; 9/9 checks.
+
+- The flat-read gate passes. The sequential tape was the wrong readout, not the audio
+  carrier. The two-level FM sideband test can now run. No general RSA break.
+
+## 2026-12-02: CAT_CAS E168b time-reversed audio tape
+
+- Add E168b: forward/reverse average of the 500 Hz long-cell tape. Zero live; read
+  error 2.02/2.10/2.46 rad; restoration 0.12/0.04/0.11 rad; 5/9 checks.
+
+- The residual passes, the absolute read does not. Time reversal cancels a
+  time-antisymmetric residual, not the distorted mapping. The FM sideband test remains
+  blocked. No general RSA break.
+
+## 2026-12-02: CAT_CAS E168a long-cell audio tape
+
+- Add E168a: 500 Hz, 0.40 s cells, 0.20 s window. Zero tape live; read error
+  1.02/1.36/1.87 rad; restoration 0.09/0.29/0.05 rad; 4/9 checks.
+
+- The longer cell improves the residual but not the absolute read. The two-level FM
+  sideband test (E168b) is blocked by the read gate. No general RSA break.
+
+## 2026-12-02: CAT_CAS E167 dual-reference audio tape
+
+- Add E167: ref0/data/ref1 cells on a continuous 1 kHz carrier; dual references
+  interpolate the drift. Zero tape live; read error 1.64/2.93/2.61 rad; restoration
+  0.25/0.16/0.50 rad; 3/9 checks.
+
+- The dual-reference interpolation does not recover the data phase; the drift is not a
+  linear ramp. The audio tape is not established. No general RSA break.
+
+## 2026-12-02: CAT_CAS E166 audio as the catalytic tape
+
+- Add E166: stereo 1 kHz phase tape on the EVO4/HDA chain, ch0 data, ch1 reference,
+  zero-tape calibration. Zero tape live; read error 2.81/2.44/3.11 rad; restoration
+  0.32/0.31/0.40 rad; 2/9 checks.
+
+- The audio carrier is live, but the naive phase tape is not stable across cells and
+  captures. The inverse tape cancels the distorted mapping, not the data. No general
+  RSA break.
+
+## 2026-12-02: CAT_CAS E165 cache/address arithmetic pattern
+
+- Add E165: 5.10D cache/address topology carrier with a public 64-bit exponent orbit
+  and a random-address null. Same-address 411.41 vs random 322.03 (live); arith 266.84
+  vs null 295.69, difference -28.85, p=5e-5, 0/72 positive; arith at the
+  none/compute floor (266.46). 3/6 checks.
+
+- The arithmetic pattern is reproducible but below the null; it is a layout artifact,
+  not a phase source. No general RSA break.
+
+## 2026-12-02: CAT_CAS E164 pattern-rotation hardware carrier
+
+- Add E164: E151 harness at n=8 with the drive gate fixed at 0 and the operand pattern
+  rotated by the public arithmetic value. Preflight 4.2; R=0.0338/0.0587/0.1191,
+  cstd 2.6034/2.3817/2.0627. The pattern rotation is not tracked; the small-order
+  control fails too. 8/8 checks.
+
+- The E151 channel follows the drive gate, not the operand pattern. The pattern
+  carrier is dead. Next move is a different hardware carrier or a self-clocked workload.
+
+## 2026-12-02: CAT_CAS E163 fold/coset relation state
+
+- Add E163: public fold/coset relation with fold-even and fold-bit phases. Small
+  p_top=0.00481788/0.00653379; random 1.45476e-5/1.43726e-5 at the null, rhat=None;
+  fold-even/value overlap 0.484653; E156 control 0.000977. 12/12 checks.
+
+- With E160-E162, four independent orbit-state invariants concentrate only for the
+  small-order orbit. The orbit-state invariant family is closed for the random base.
+  Next move is a different carrier, not another phase function on the same orbit.
+
+## 2026-12-02: CAT_CAS E162 modular inverse relation state
+
+- Add E162: public inverse relation `(x, a^x, a^{-x})` with inverse-sum and inverse-bit
+  phases. Small p_top=0.0058305/0.0119922; random inverse-sum 1.181e-5 at the null,
+  inverse-bit 2.292e-5 (1.64x) but not concentrated, rhat=None; inverse/value overlap
+  0.010958; E156 control 0.000977. 14/14 checks.
+
+- The inverse relation concentrates only for the small-order orbit; the random-base
+  phase source is not prepared. No general RSA break.
+
+## 2026-12-02: CAT_CAS E161 parity-phase carrier state
+
+- Add E161: public popcount parity state, independent of the E85 continuous value
+  phase. Small-order p_top=0.006125; random-base parity 3.3e-5 (T=20)/8.2e-6 (T=22),
+  only 2.1-2.4x the random null and not concentrated; rhat=None. Parity/value overlap
+  0.0305; E156 control 0.000977. 17/17 checks.
+
+- The independent public invariant concentrates only for the small-order orbit; the
+  random-base phase source is not prepared. No general RSA break.
+
+## 2026-12-02: CAT_CAS E160 carrier-state arithmetic phase source
+
+- Add E160: move the public arithmetic phase from the drive into the E85 carrier state.
+  The small-order orbit concentrates (p_top=0.00716); the random-phase null and the
+  random-base arithmetic state are 1.5e-5 (T=20) / 3.9e-6 (T=22); the E156 full-orbit
+  control is 0.000977. The random-base arithmetic matches the null. 18/18 checks.
+
+- The order check alone is confounded by multiples of r; the peak concentration is the
+  discriminator. The random-base carrier-state phase source is not prepared.
+
+## 2026-12-02: CAT_CAS E159 native arithmetic phase drive on the Phenom E151 channel
+
+- Add E159: the E151-derived harness at n=8 drives a small-order arithmetic phase
+  (a=15, order 16), a large-order arithmetic phase (a=3, order 64), and a random phase
+  null. Preflight live 2.2; all three track with R=0.9920/0.9904/0.9920. The
+  arithmetic target and the null are indistinguishable. 10/10 checks.
+
+- The E151 channel is a phase transmitter, not an arithmetic phase source. The E156
+  full-orbit control is software; the hardware probe does not bind it.
+
+## 2026-12-02: CAT_CAS E158 fixed-budget random-base phase-source probe
+
+- Add E158: the E85 recursive power state at T=18/20/22 on the random base a=2 fails
+  the blind recovery; the E156 full orbit passes; the Kitaev c/r control passes only
+  with the phase supplied. Lambda is 2038 bits; the fixed budget is 2^22. 12/12 checks.
+
+- The random-base 2^2038 phase source is not prepared by the fixed-budget public
+  state. This is a negative, not a general RSA break.
+
+## 2026-12-02: CAT_CAS E157 blind control-size and phase-source sampling null
+
+- Add E157: remove the known-r shortcut from E156. With `limit_denominator(M)` and
+  `(K)`, the control prefix fails for M<r, the control sample fails for K<r (0/20),
+  and both pass at M,K>=r; the E156 full-orbit M=2r still passes. 19/19 checks.
+
+- The random-base phase source is `lambda ~ 2^2038`; the small-order state cap is
+  2^22. The phase source is not compressible below the order; no general RSA break.
+
+## 2026-12-02: CAT_CAS E156 compressed orbit QPE at 2048 bits
+
+- Add E156: a 2048-bit semiprime with p=q=1 mod 1024 and a public base of order
+  r=64/256/1024 is factored by a compressed orbit QPE. The orbit state has r
+  amplitudes; the control is M=2r; the state is M*r <= 2^21, not 2^2048. The QPE
+  recovers r, the factor is nontrivial, and the orbit tape restores bit-exactly.
+  The random-base null is lambda 2038 bits. 24/24 checks. Conditional break, not
+  general RSA.
+
+- The reflected peak has the same denominator; the order route is fold-invariant,
+  unlike the 50.14 orientation bit.
+
+## 2026-12-02: CAT_CAS E155 analog cosine oracle at N=4096
+
+- Add E155, the E40 audio-chain analog cosine oracle at N=4096: phase fit `d=1466.999`,
+  `R2=1.00000`, residual `0.0098`; null `-0.094`; drift `0.0022`; ACZ recovers 1467 in
+  4 queries against 256 for the scan; the orientation secret 2629 returns 1467, so the
+  quadrature bit is still absent. 11/11 checks. Calibration only, not a `poly(log N)`
+  or RSA result.
+
+- Note the raw-log print convention: the calibration table prints `k*F0`, not the
+  500 Hz base-shifted tone; the JSON and phase fit use the base.
+
+## 2026-12-02: CAT_CAS E154 analog cosine oracle at N=1024
+
+- Add E154, the E40 audio-chain analog cosine oracle at N=1024: phase fit `d=367.000`,
+  `R2=1.00000`, residual `0.0102`; null `0.009`; drift `0.0013`; ACZ recovers 367 in
+  3 queries against 256 for the scan; the orientation secret 657 returns 367, so the
+  quadrature bit is still absent. 11/11 checks. Calibration only, not a `poly(log N)`
+  or RSA result.
+
+- Add the fixed-window/base-tone note to HARDWARE_ENV: 500 Hz base, 0.8 s tone,
+  1.0 s capture, 0.35-0.75 s phase window; the RMS-chosen window was contaminated by
+  the low-frequency start transient.
+
+## 2026-12-02: CAT_CAS native half hidden control (E153) and the Windows/Wine retirement
+
+- Add E153, the native half hidden control on the Phenom: half hidden `0.611` /
+  null `0.679` NOT LIVE; candidate hidden `0.406` / null `0.580` NOT LIVE. The
+  E152 Wine half (`0.965`, candidate `0.938`) does not reproduce natively and is
+  reclassified as a compatibility artifact.
+
+- Add AGENTS.md 0.3: native Linux only. Rust is the portability layer; do not add
+  Windows, Wine, QEMU, or cross-target PE layers to recover a result.
+
+- Correct E139/E147/E148/E152, the final wall report, state of knowledge, and
+  small-wall state to the native result. The native half public remains null
+  (E147 `0.512`); the phase channel remains live and sender-owned (E151).
+
+- Import the Phenom chiral and slot2 sources, record HARDWARE_ENV.md, pin the lab
+  requirements, and make record_health deterministic (previous entry).
+
+## 2026-12-02: CAT_CAS wall record E152 and record-health CI
+
+- Record E144-E152 physical carrier results: the Phenom PDN detector is live,
+  the phase-encoded drive is the first live phase channel, and the Wine half
+  carrier is live (hidden 0.965, candidate hidden 0.938) while the public tape
+  remains at chance. (Superseded by E153: the Wine half is a compatibility
+  artifact and the native half hidden control is not live.)
+
+- Update the final wall report, state of knowledge, small-wall state, and
+  control state to E152; annotate E139/E148 with their E151/E152 resolutions
+  and mark the orphan E143 prereg superseded.
+
+- Add tools/record_health.py and tools/render_state.py: computed record health
+  and generated state, advisory by default, --strict only for releases.
+
+- Add a wall-record CI workflow with hard frame_lint and critic steps and an
+  advisory record-health job; scope the control-plane CI to control-plane
+  files.
+
+- Add AGENTS.md 0.2: record health, not permission; hard block only the
+  irreversible or dishonest, scratch probes exempt, no orphan background or
+  hardware processes.
+
+## 2026-07-30: CAT_CAS polynomial phase-selector checkpoint
+
+- Reconstruct the lost Windows-only proof-campaign checkpoint on Linux from PR
+  head `7ebf749f`. Add a public rational `S^1` phase-pair carrier with
+  `2n + 11m` coordinates, exact circle-preserving evolution, selector-only
+  direction transport, and an independent product clause-truth channel that
+  keeps every satisfying Boolean phase section invariant.
+
+- Add a fixed-deadline angle/log-ratio observation chart, fail-closed numerical
+  carrier states, complete 256-formula phase census, sealed near-threshold
+  SAT/UNSAT semantic-digest controls, and a 16-seed campaign with fourteen
+  terminal SAT witnesses, two UNSAT no-witness controls, zero false positives,
+  and zero invalid carriers.
+
+- Replace selector-min direction with the exact negative gradient of the public
+  clause-product violation after the old direction failed on unique-witness seed
+  38. The exact gradient repairs that case, passes 128 near-threshold formulae,
+  presentation gauges, exact-reference controls through 20 variables, and
+  planted-but-answer-blind SAT controls at 32, 64, and 128 variables. Preserve
+  the claim ceiling: formula-uniform polynomial phase trajectory, total UNSAT,
+  restoration, and `P = NP` remain unproved.
+
+## 2026-07-23: CAT_CAS constraint relational trace proof campaign
+
+- Extend the public 3-CNF proof campaign with terminal-agnostic clause dynamics,
+  a constant-population thermal zero-mode boundary, conditional flow-to-`P = NP`
+  and polynomial-length transfer theorems, basin and instanton deadline audits,
+  reversible cotangent compensation, and structured parity, pigeonhole, and
+  graph-coloring controls.
+
+- Add a public rational polynomial selector dilation with `n + 11m` carrier
+  coordinates, independent clause and pair selector simplexes, a complete
+  three-variable formula census, smooth adaptive integration, and an explicit
+  parity-32 memory/work scaling transition. Keep the claim ceiling at
+  `CET_NATIVE_OPERATOR_NOT_ESTABLISHED` and add NumPy and SciPy to the dedicated
+  hosted qualification workflow.
+
 ## 2026-08-05: Portable, non-restrictive Lab sessions
 
 - Remove the hard-coded `ags-lab` filesystem sandbox. Lab agents retain their

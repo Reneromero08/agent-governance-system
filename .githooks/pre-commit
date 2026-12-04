@@ -37,6 +37,15 @@ if [ "$SCOPE" = "LAB_PAYLOAD" ]; then
     echo "[PRE-COMMIT] Route: focused Lab payload checks."
     $PYTHON_CMD "$SCOPE_TOOL" audit --lab-session >/dev/null
     $PYTHON_CMD "$LAB_CHECKS"
+    if [ -f THOUGHT/LAB/CAT_CAS/tools/lab_gate.py ]; then
+        echo "[PRE-COMMIT] Running CAT_CAS anti-median lab gate..."
+        $PYTHON_CMD THOUGHT/LAB/CAT_CAS/tools/lab_gate.py --changed || {
+            echo ""
+            echo "[PRE-COMMIT] CAT_CAS lab gate failed. Commit blocked."
+            echo "             See THOUGHT/LAB/CAT_CAS/AGENTS.md section 0.0."
+            exit 1
+        }
+    fi
     echo "[PRE-COMMIT] OK (Lab payload; no main ceremony or changelog gate)"
     exit 0
 fi

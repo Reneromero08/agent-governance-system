@@ -4,12 +4,22 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'THOUGHT/LAB/CAT_CAS/**'
+      - 'THOUGHT/LAB/CAT_CAS/tools/phase_lock.py'
+      - 'THOUGHT/LAB/CAT_CAS/tools/validate_control_plane.py'
+      - 'THOUGHT/LAB/CAT_CAS/tools/generate_capability_graph.py'
+      - 'THOUGHT/LAB/CAT_CAS/control/**'
+      - 'THOUGHT/LAB/CAT_CAS/tests/control_plane/**'
+      - 'THOUGHT/LAB/CAT_CAS/CAPABILITY_GRAPH.md'
       - '.github/workflows/cat-cas-control-plane.yml'
   push:
     branches: [main]
     paths:
-      - 'THOUGHT/LAB/CAT_CAS/**'
+      - 'THOUGHT/LAB/CAT_CAS/tools/phase_lock.py'
+      - 'THOUGHT/LAB/CAT_CAS/tools/validate_control_plane.py'
+      - 'THOUGHT/LAB/CAT_CAS/tools/generate_capability_graph.py'
+      - 'THOUGHT/LAB/CAT_CAS/control/**'
+      - 'THOUGHT/LAB/CAT_CAS/tests/control_plane/**'
+      - 'THOUGHT/LAB/CAT_CAS/CAPABILITY_GRAPH.md'
       - '.github/workflows/cat-cas-control-plane.yml'
 
 concurrency:
