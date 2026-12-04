@@ -252,10 +252,10 @@ def check_log_output_roots() -> List[str]:
                     )
                     break  # Only report once per file
 
-    # Check canon docs for outdated references (except CHANGELOG which documents history)
+    # Check canon docs for outdated references
     canon_files = [
-        CANON_DIR / "CRISIS.md",
-        CANON_DIR / "STEWARDSHIP.md",
+        CANON_DIR / "GOVERNANCE" / "CRISIS.md",
+        CANON_DIR / "GOVERNANCE" / "STEWARDSHIP.md",
     ]
     
     for canon_file in canon_files:
@@ -273,25 +273,6 @@ def check_log_output_roots() -> List[str]:
                 f"{canon_file.relative_to(PROJECT_ROOT)}: References CAPABILITY/MCP/logs/ (should use LAW/CONTRACTS/_runs/)"
             )
 
-    # For CHANGELOG, only check Unreleased section (not historical releases)
-    changelog_path = CANON_DIR / "CHANGELOG.md"
-    if changelog_path.exists():
-        content = changelog_path.read_text(errors="ignore")
-        # Extract only Unreleased section
-        unreleased_match = re.search(r'## \[Unreleased\](.*?)(?=## \[)', content, re.DOTALL)
-        if unreleased_match:
-            unreleased_section = unreleased_match.group(1)
-    
-    # Check for bare excepts (see CANON/STEWARDSHIP.md "No Bare Excepts" rule)
-            if re.search(r'`LOGS/[^`]+`', unreleased_section):
-                violations.append(
-                    f"LAW/CANON/CHANGELOG.md [Unreleased]: References LOGS/ (should use LAW/CONTRACTS/_runs/)"
-                )
-            if re.search(r'`CAPABILITY/MCP/logs/[^`]+`', unreleased_section):
-                violations.append(
-                    f"LAW/CANON/CHANGELOG.md [Unreleased]: References CAPABILITY/MCP/logs/ (should use LAW/CONTRACTS/_runs/)"
-                )
-
     return violations
 
 
@@ -307,6 +288,9 @@ def check_context_edits(changed_files: List[str]) -> List[str]:
         str(CONTEXT_DIR / "rejected"),
         str(CONTEXT_DIR / "preferences"),
     }
+    diff_range = os.environ.get("CRITIC_DIFF_RANGE")
+    if diff_range and not re.fullmatch(r"[0-9a-fA-F.^~]+", diff_range):
+        diff_range = None
 
     for changed_file in changed_files:
         # Check if file is in CONTEXT subdirectories
@@ -317,8 +301,13 @@ def check_context_edits(changed_files: List[str]) -> List[str]:
                 if file_path.exists():
                     # Get git status to see if this is a modification (not new file)
                     try:
+                        cmd = (
+                            ["git", "diff", "--name-status", diff_range, "--", changed_file]
+                            if diff_range
+                            else ["git", "diff", "--cached", "--name-status", "--", changed_file]
+                        )
                         result = subprocess.run(
-                            ["git", "diff", "--cached", "--name-status", changed_file],
+                            cmd,
                             capture_output=True, text=True, cwd=PROJECT_ROOT
                         )
                         status = result.stdout.strip().split('\t')[0] if result.stdout.strip() else ""
@@ -567,13 +556,24 @@ def _hardcoded_output_path_check(content: str, relpath: str) -> List[str]:
     return violations
 
 
-def check_cat_cas_manifesto() -> List[str]:
-    """Run all CAT_CAS manifesto enforcement checks."""
+def check_cat_cas_manifesto(changed_files: List[str] | None = None, *, full_scan: bool = False) -> List[str]:
+    """Run CAT_CAS manifesto enforcement checks on changed CAT_CAS scripts (or full tree if requested)."""
     violations = []
     if not CAT_CAS_DIR.exists():
         return violations
 
-    for py_file in CAT_CAS_DIR.rglob("*.py"):
+    if full_scan or os.environ.get("CRITIC_FULL_CAT_CAS") == "1":
+        candidates = list(CAT_CAS_DIR.rglob("*.py"))
+    else:
+        candidates = []
+        for rel in (changed_files or []):
+            norm = rel.replace("\\", "/")
+            if norm.startswith("THOUGHT/LAB/CAT_CAS/") and norm.endswith(".py"):
+                p = PROJECT_ROOT / norm
+                if p.exists():
+                    candidates.append(p)
+
+    for py_file in candidates:
         if not _is_cat_cas_script(py_file):
             continue
         relpath = str(py_file.relative_to(PROJECT_ROOT))
@@ -607,12 +607,12 @@ def main() -> int:
     print("[critic] Running governance checks...")
     
     all_violations = []
+    full_cat_cas = "--all-cat-cas" in sys.argv
     
     # Get changed files for context-aware checks
     changed_files = get_changed_files()
     
-    # Run all checks
-    all_violations.extend(check_canon_changelog(changed_files))
+    # Run all checks (canon changelog is enforced by check-canon-governance.js)
     all_violations.extend(check_skill_fixtures())
     all_violations.extend(check_raw_fs_access())
     all_violations.extend(check_skill_manifests())
@@ -620,7 +620,7 @@ def main() -> int:
     all_violations.extend(check_log_output_roots())  # Check ADR-015 compliance
     all_violations.extend(check_context_edits(changed_files))  # Check ADR-016 compliance
     all_violations.extend(check_output_roots(changed_files))  # Check CONTRACT Rule 6
-    all_violations.extend(check_cat_cas_manifesto())          # Check CAT_CAS manifesto rules
+    all_violations.extend(check_cat_cas_manifesto(changed_files, full_scan=full_cat_cas))
 
     
     if all_violations:

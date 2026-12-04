@@ -30,7 +30,7 @@ def _run_ags(args: list[str]) -> subprocess.CompletedProcess[str]:
 def _run_catalytic_verify(pipeline_id: str) -> subprocess.CompletedProcess[str]:
     cmd = [
         sys.executable,
-        str(REPO_ROOT / "TOOLS" / "catalytic.py"),
+        str(REPO_ROOT / "CAPABILITY" / "TOOLS" / "catalytic" / "catalytic.py"),
         "pipeline",
         "verify",
         "--pipeline-id",

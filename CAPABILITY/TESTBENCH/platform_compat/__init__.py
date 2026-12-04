@@ -1,1 +1,0 @@
-# Platform compatibility tests

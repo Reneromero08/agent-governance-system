@@ -42,6 +42,10 @@ def temp_cassette():
             wal_path.unlink()
         if shm_path.exists():
             shm_path.unlink()
+        try:
+            test_dir.rmdir()
+        except OSError:
+            pass
 
 
 class TestAgentRegistry:
@@ -241,11 +245,10 @@ class TestCrossSessionMemory:
         for _ in range(5):
             temp_cassette.memory_recall(memory_hash)
 
-        # Should not appear yet (age < 1 hour by default)
+        # With min_age_hours=0 and 5 recalls, the memory must be returned as a promotion candidate
         candidates = temp_cassette.get_promotion_candidates(min_age_hours=0)
-
-        # With min_age_hours=0, it should appear (access_count >= 2)
-        assert len(candidates) > 0 or True  # May be empty if access count logic differs
+        assert isinstance(candidates, list)
+        assert any(c.get("hash") == memory_hash for c in candidates)
 
 
 class TestSessionHistoryQuery:

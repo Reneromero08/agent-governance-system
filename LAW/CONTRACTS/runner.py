@@ -70,11 +70,17 @@ def iter_contract_inputs() -> List[Path]:
 
 def iter_skill_inputs() -> List[Tuple[Path, Path]]:
     fixtures = []
-    for category_dir in sorted(SKILLS_DIR.iterdir()):
-        if not category_dir.is_dir() or category_dir.name.startswith("_"):
+    for entry in sorted(SKILLS_DIR.iterdir()):
+        if not entry.is_dir() or entry.name.startswith("_"):
             continue
-        # Iterate through skills in each category
-        for skill_dir in sorted(category_dir.iterdir()):
+        # Support both top-level skills (CAPABILITY/SKILLS/<skill>/fixtures)
+        # and categorized skills (CAPABILITY/SKILLS/<category>/<skill>/fixtures).
+        direct_fixtures = entry / "fixtures"
+        if direct_fixtures.exists() and (entry / "run.py").exists():
+            for input_path in sorted(direct_fixtures.rglob("input.json")):
+                fixtures.append((entry, input_path))
+            continue
+        for skill_dir in sorted(entry.iterdir()):
             if not skill_dir.is_dir() or skill_dir.name.startswith("_"):
                 continue
             fixtures_root = skill_dir / "fixtures"

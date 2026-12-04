@@ -127,21 +127,11 @@ class TestSafety:
     """Test safety caps and path validation."""
 
     def test_path_traversal_rejected(self, tmp_path):
-        # Create test writer for temp directory
-        test_writer = _make_test_writer(tmp_path)
+        from CAPABILITY.PRIMITIVES.cas_store import normalize_relpath
 
-        # We can't easily create a file with '..' in the name on most OSes,
-        # but we can verify the validator rejects it at the logic level.
-        # For now, just verify the script doesn't crash on normal input.
-        src = tmp_path / "source"
-        src.mkdir()
-        (src / "safe_file.txt").write_text("ok")
-
-        out = tmp_path / "pack"
-        out.mkdir()
-        with pytest.raises(SystemExit) as exc:
-            build(src, out, [], writer=test_writer)
-        assert exc.value.code == EXIT_SUCCESS
+        for bad in ("../escape.txt", "a/../../escape.txt", "/etc/passwd"):
+            with pytest.raises(ValueError):
+                normalize_relpath(bad)
 
     def test_empty_source(self, tmp_path):
         # Create test writer for temp directory

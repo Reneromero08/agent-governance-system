@@ -1,9 +1,0 @@
-Verify that critic enforces CONTRACT Rule 6: output-root compliance.
-
-This fixture ensures that artifacts are only written to approved roots:
-- LAW/CONTRACTS/_runs/
-- NAVIGATION/CORTEX/_generated/
-
-The test checks that critic detects violations:
-- Hardcoded BUILD/ paths in code
-- Hardcoded LOGS/ or MCP/logs/ paths (legacy locations)

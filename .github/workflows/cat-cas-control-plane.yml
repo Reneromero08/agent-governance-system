@@ -36,25 +36,22 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Fetch frozen audio snapshot
+      - name: Fetch frozen snapshot if registered
         run: |
           FROZEN_SHA="$(python - <<'PY'
           import json
           from pathlib import Path
 
           registry = json.loads(Path("THOUGHT/LAB/CAT_CAS/control/branch_registry.json").read_text())
-          for record in registry["branches"]:
-              if record.get("pattern") == "codex/audio-frequency-wave-substrate":
+          for record in registry.get("branches", []):
+              if record.get("pattern") == "codex/audio-frequency-wave-substrate" and record.get("frozen_head"):
                   print(record["frozen_head"])
                   break
-          else:
-              raise SystemExit("registered audio branch missing")
           PY
           )"
-          if ! git cat-file -e "${FROZEN_SHA}^{commit}" 2>/dev/null; then
-            git fetch --no-tags --depth=1 origin "${FROZEN_SHA}"
+          if [ -n "$FROZEN_SHA" ] && ! git cat-file -e "${FROZEN_SHA}^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "${FROZEN_SHA}" || echo "Notice: historical frozen SHA $FROZEN_SHA not available on origin"
           fi
-          git cat-file -e "${FROZEN_SHA}^{commit}"
 
       - name: Set up Python
         uses: actions/setup-python@v5

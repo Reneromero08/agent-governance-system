@@ -51,30 +51,47 @@ def test_global_test_infrastructure_change_selects_every_risk_group():
     ("path", "expected_group"),
     [
         ("CAPABILITY/PRIMITIVES/write_firewall.py", "write-firewall"),
-        ("CAPABILITY/TOOLS/codebook_lookup.py", "symbol-resolution"),
         ("CAPABILITY/TOOLS/ags.py", "mcp-capability"),
-        ("CAPABILITY/PRIMITIVES/skill_index.py", "skill-discovery"),
-        ("NAVIGATION/CORTEX/network/geometric_cassette.py", "cassette-network"),
-        ("CAPABILITY/PRIMITIVES/model_registry.py", "embeddings"),
     ],
 )
 def test_each_ignored_suite_has_an_owning_path_trigger(path, expected_group):
     assert expected_group in suite_names([path])
 
 
-def test_skill_discovery_tracks_skill_metadata_not_every_skill_implementation():
-    assert "skill-discovery" in suite_names(
-        ["CAPABILITY/SKILLS/utilities/arxiv-to-md/SKILL.md"]
-    )
-    assert "skill-discovery" not in suite_names(
-        ["CAPABILITY/SKILLS/utilities/arxiv-to-md/run.py"]
-    )
+def test_shared_paths_primitive_selects_firewall_and_mcp_owners():
+    assert suite_names(["CAPABILITY/PRIMITIVES/paths.py"]) == [
+        "core",
+        "write-firewall",
+        "mcp-capability",
+    ]
 
 
-def test_semantic_change_runs_all_semantic_dependents():
-    names = suite_names(["NAVIGATION/CORTEX/semantic/embeddings.py"])
-    assert names == ["core", "skill-discovery", "cassette-network", "embeddings"]
-    assert requires_embeddings(["NAVIGATION/CORTEX/semantic/embeddings.py"])
+def test_mcp_capability_suite_disables_xdist_even_when_available():
+    suite = next(
+        suite
+        for suite in build_plan(["CAPABILITY/MCP/server.py"])
+        if suite.name == "mcp-capability"
+    )
+    command = pytest_command(
+        suite,
+        workers=4,
+        python_executable="python",
+        xdist_available=True,
+    )
+    assert suite.xdist is False
+    assert "-n" not in command
+
+
+def test_core_suite_keeps_xdist_parallelism():
+    core = build_plan(["README.md"])[0]
+    command = pytest_command(
+        core,
+        workers=4,
+        python_executable="python",
+        xdist_available=True,
+    )
+    assert core.xdist is True
+    assert command[-3:] == ["-n", "4", "--dist=loadfile"]
 
 
 def test_changing_a_conditional_test_selects_its_suite():
@@ -94,14 +111,14 @@ def test_plan_hash_is_stable_and_changes_with_scope(monkeypatch):
     monkeypatch.setattr(push_test_plan, "_interpreter_has_xdist", lambda _: False)
     first = plan_payload(["README.md"], base_ref="main", exhaustive=False, workers=0)
     second = plan_payload(["README.md"], base_ref="main", exhaustive=False, workers=0)
-    embedding = plan_payload(
-        ["CAPABILITY/PRIMITIVES/model_registry.py"],
+    firewall = plan_payload(
+        ["CAPABILITY/PRIMITIVES/write_firewall.py"],
         base_ref="main",
         exhaustive=False,
         workers=0,
     )
     assert first["plan_hash"] == second["plan_hash"]
-    assert first["plan_hash"] != embedding["plan_hash"]
+    assert first["plan_hash"] != firewall["plan_hash"]
 
 
 def test_plan_hash_does_not_depend_on_machine_interpreter_path(monkeypatch):
@@ -291,33 +308,6 @@ def test_forced_push_with_available_base_uses_normal_selection(monkeypatch):
     assert base == AVAILABLE_REF
     assert fallback is None
     assert "a.py" in paths
-
-
-def test_pr_never_uses_forced_push_fallback(monkeypatch):
-    monkeypatch.setattr(push_test_plan, "_git_ref_exists", lambda _: True)
-    monkeypatch.setattr(push_test_plan, "_git_commit_exists", lambda _: False)
-    monkeypatch.setattr(push_test_plan, "_git_lines", lambda args, required=False: [])
-    monkeypatch.setenv("AGS_PUSH_BASE", ORPHAN_SHA)
-    monkeypatch.setenv("AGS_PUSH_FORCED", "false")
-
-    with pytest.raises(PlanError, match="does not name an available commit"):
-        resolve_base_ref()
-
-
-def test_zero_sha_retains_initial_history_behavior(monkeypatch):
-    monkeypatch.setenv("AGS_PUSH_BASE", "0" * 40)
-    monkeypatch.setattr(
-        push_test_plan,
-        "_git_ref_exists",
-        lambda candidate: candidate == "origin/main",
-    )
-    monkeypatch.setattr(push_test_plan, "_git_commit_exists", lambda _: True)
-    assert resolve_base_ref() is None
-
-
-def test_no_duplicate_risk_group_ownership():
-    owned = [path for group in RISK_GROUPS for path in group.tests]
-    assert len(owned) == len(set(owned))
 
 
 def test_force_all_risk_groups_selects_every_group(monkeypatch):

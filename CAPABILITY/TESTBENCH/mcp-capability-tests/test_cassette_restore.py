@@ -40,6 +40,10 @@ class TestCartridgeExportImport:
         temp_path = get_test_dir()
         yield temp_path
         shutil.rmtree(temp_path, ignore_errors=True)
+        try:
+            TEST_BASE_DIR.rmdir()
+        except OSError:
+            pass
 
     @pytest.fixture
     def memory_cassette(self, temp_dir):
@@ -153,6 +157,10 @@ class TestCorruptAndRestore:
         temp_path = get_test_dir()
         yield temp_path
         shutil.rmtree(temp_path, ignore_errors=True)
+        try:
+            TEST_BASE_DIR.rmdir()
+        except OSError:
+            pass
 
     def test_corrupt_and_restore(self, temp_dir):
         """Full corrupt-and-restore cycle."""
@@ -224,6 +232,10 @@ class TestReceiptChainIntegrity:
         temp_path = get_test_dir()
         yield temp_path
         shutil.rmtree(temp_path, ignore_errors=True)
+        try:
+            TEST_BASE_DIR.rmdir()
+        except OSError:
+            pass
 
     def test_receipts_form_chain(self, temp_dir):
         """Test that receipts form a valid chain."""
@@ -278,6 +290,10 @@ class TestDeterminism:
         temp_path = get_test_dir()
         yield temp_path
         shutil.rmtree(temp_path, ignore_errors=True)
+        try:
+            TEST_BASE_DIR.rmdir()
+        except OSError:
+            pass
 
     def test_content_hash_determinism(self, temp_dir):
         """Test that same content produces same hash."""

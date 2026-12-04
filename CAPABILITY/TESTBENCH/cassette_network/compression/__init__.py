@@ -1,1 +1,0 @@
-# Compression validation tests

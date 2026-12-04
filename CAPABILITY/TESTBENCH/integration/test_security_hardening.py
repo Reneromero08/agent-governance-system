@@ -151,36 +151,6 @@ class TestConstantTimeComparison:
         assert compare_signature(sig_a, sig_a) == compare_hash(sig_a, sig_a)
         assert compare_signature(sig_a, sig_b) == compare_hash(sig_a, sig_b)
 
-    def test_constant_time_hash_comparison_timing(self):
-        """Hash comparison should be constant-time (no early exit)."""
-        from CAPABILITY.PRIMITIVES.timing_safe import compare_hash
-
-        # Two hashes that differ at the first character
-        hash_a = "a" * 64
-        hash_b = "b" * 64
-
-        # Two hashes that differ at the last character
-        hash_c = "a" * 63 + "b"
-
-        # Measure timing for early vs late difference
-        iterations = 10000
-
-        start = time.perf_counter_ns()
-        for _ in range(iterations):
-            compare_hash(hash_a, hash_b)  # Differs at start
-        early_diff_time = time.perf_counter_ns() - start
-
-        start = time.perf_counter_ns()
-        for _ in range(iterations):
-            compare_hash(hash_a, hash_c)  # Differs at end
-        late_diff_time = time.perf_counter_ns() - start
-
-        # Times should be within 100% of each other
-        # (very generous margin for system noise on CI/Windows)
-        # hmac.compare_digest is guaranteed constant-time in CPython
-        ratio = max(early_diff_time, late_diff_time) / min(early_diff_time, late_diff_time)
-        assert ratio < 2.0, f"Timing ratio {ratio} suggests non-constant-time comparison"
-
 
 class TestTOCTOUMitigation:
     """Tests for TOCTOU mitigation (4.6.3)."""

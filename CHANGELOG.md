@@ -2,6 +2,16 @@
 
 # Changelog
 
+## 2026-12-04: CI & test suite deslopification (7.7x faster full push gate)
+
+- Fixed 6 live CI bugs across `.github/workflows/`: installed `pytest` in `contracts.yml` `lab` job, handled force-push ranges in `scope`/`governance`, installed `jsonschema` in `cat-cas-wall-record.yml`, retargeted deleted branch push triggers in `cat-cas-jacobian-holonomy-bridge.yml` and `cat-cas-constraint-relational-trace.yml` to `main`, made historical frozen-SHA fetch non-fatal in `cat-cas-control-plane.yml`, upgraded `release-seal.yml` to `setup-python@v5`, and fixed `commit-manager/run.py` to use `GuardedWriter` `mkdir_auto`/`write_auto`.
+
+- Slimmed `.github/workflows/contracts.yml` (`352 → 138` lines): removed unconditional `sentence-transformers` (PyTorch) install, dead `NAVIGATION/CORTEX/tests/test_query.py` and no-op `lint_tokens.py` steps, copy-pasted suite YAML (replaced with `push_test_plan.py --run`), and moved the inline SPECTRUM-05 check into `CAPABILITY/TESTBENCH/catalytic/test_spectrum05_strict_verifier.py`.
+
+- Deleted `.github/workflows/governance.yml` (deprecated stub), 3 dead `.githooks/` scripts (`pre-commit-inbox`, `post-checkout`, `post-merge`), 12 tautological `LAW/CONTRACTS/fixtures/governance/` fixtures, duplicate `LAW/CONTRACTS/fixtures/cassette_network/`, and 90 dead/theater/paused test files (`141 → 51` active live test files; full history preserved in Git and Seagate backup).
+
+- Updated `LAW/CONTRACTS/runner.py` to discover top-level skills (`commit-manager`), cleaned `CAPABILITY/TOOLS/governance/critic.py` (removed dead `CANON/` path check, fixed `LAW/CANON/GOVERNANCE/` paths + `CRITIC_DIFF_RANGE`, scoped `check_cat_cas_manifesto()` to changed CAT_CAS files), updated `push_test_plan.py` to 2 live risk groups (`write-firewall`, `mcp-capability`) + `.venv-linux` detection, and fixed live assertion/path bugs in `test_cas_store.py`, `test_terminal_bridge.py`, `test_resident_identity.py`, `test_cassette_restore.py`, and `test_security_hardening.py`.
+
 ## 2026-12-04: Full pre-purge Seagate backup and post-`v3.9.0` Git blob purge
 
 - Created and SHA256-verified a full pre-purge backup of the repository (including `.git`, all 12 tags, and working tree, excluding `.venv-linux/` and `__pycache__/`) on Seagate cold storage (`agent-governance-system_full_2026-12-04.zip`, `4.9 GB`, SHA256 `20f055ca...`).

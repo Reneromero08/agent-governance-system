@@ -25,19 +25,8 @@ from typing import Iterable, Sequence
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 TESTBENCH = "CAPABILITY/TESTBENCH"
 
-EMBEDDING_TESTS = (
-    f"{TESTBENCH}/integration/test_canon_embedding.py",
-    f"{TESTBENCH}/integration/test_adr_embedding.py",
-    f"{TESTBENCH}/integration/test_model_registry.py",
-)
-SKILL_DISCOVERY_TESTS = (f"{TESTBENCH}/integration/test_skill_discovery.py",)
 MCP_CAPABILITY_TESTS = (f"{TESTBENCH}/mcp-capability-tests",)
-CASSETTE_NETWORK_TESTS = (f"{TESTBENCH}/cassette_network",)
-WRITE_FIREWALL_TESTS = (
-    f"{TESTBENCH}/integration/test_write_firewall_enforcement.py",
-    f"{TESTBENCH}/pipeline/test_write_firewall.py",
-)
-SYMBOL_RESOLUTION_TESTS = (f"{TESTBENCH}/integration/test_stacked_symbol_resolution.py",)
+WRITE_FIREWALL_TESTS = (f"{TESTBENCH}/01_core/test_write_firewall.py",)
 
 GLOBAL_TRIGGER_EXACT = {
     ".github/workflows/contracts.yml",
@@ -79,18 +68,8 @@ RISK_GROUPS = (
         WRITE_FIREWALL_TESTS,
         trigger_exact=(
             "CAPABILITY/PRIMITIVES/paths.py",
-            "CAPABILITY/PRIMITIVES/repo_digest.py",
             "CAPABILITY/PRIMITIVES/write_firewall.py",
             "CAPABILITY/TOOLS/utilities/guarded_writer.py",
-        ),
-    ),
-    RiskGroup(
-        "symbol-resolution",
-        SYMBOL_RESOLUTION_TESTS,
-        trigger_prefixes=("CAPABILITY/TOOLS/scl/",),
-        trigger_exact=(
-            "CAPABILITY/PRIMITIVES/scl_validator.py",
-            "CAPABILITY/TOOLS/codebook_lookup.py",
         ),
     ),
     RiskGroup(
@@ -110,42 +89,8 @@ RISK_GROUPS = (
             "CAPABILITY/PRIMITIVES/registry_validators.py",
             "CAPABILITY/TOOLS/ags.py",
             "LAW/CONTRACTS/ags_mcp_entrypoint.py",
-            "TOOLS/catalytic.py",
         ),
         xdist=False,
-    ),
-    RiskGroup(
-        "skill-discovery",
-        SKILL_DISCOVERY_TESTS,
-        trigger_prefixes=("NAVIGATION/CORTEX/semantic/",),
-        trigger_exact=("CAPABILITY/PRIMITIVES/skill_index.py",),
-        trigger_globs=("CAPABILITY/SKILLS/**/SKILL.md",),
-    ),
-    RiskGroup(
-        "cassette-network",
-        CASSETTE_NETWORK_TESTS,
-        trigger_prefixes=(
-            "NAVIGATION/CORTEX/cassettes/",
-            "NAVIGATION/CORTEX/network/",
-            "NAVIGATION/CORTEX/semantic/",
-        ),
-        trigger_exact=(
-            "CAPABILITY/MCP/cortex_geometric.py",
-            "CAPABILITY/PRIMITIVES/elo_db.py",
-        ),
-    ),
-    RiskGroup(
-        "embeddings",
-        EMBEDDING_TESTS,
-        trigger_prefixes=(
-            "NAVIGATION/CORTEX/indexes/",
-            "NAVIGATION/CORTEX/semantic/",
-        ),
-        trigger_exact=(
-            "CAPABILITY/PRIMITIVES/adr_index.py",
-            "CAPABILITY/PRIMITIVES/canon_index.py",
-            "CAPABILITY/PRIMITIVES/model_registry.py",
-        ),
     ),
 )
 
@@ -223,10 +168,16 @@ def requires_embeddings(paths: Iterable[str]) -> bool:
 def repo_python() -> str:
     """Return the repository virtualenv interpreter when it exists."""
     if os.name == "nt":
-        candidate = PROJECT_ROOT / ".venv" / "Scripts" / "python.exe"
+        candidates = (PROJECT_ROOT / ".venv" / "Scripts" / "python.exe",)
     else:
-        candidate = PROJECT_ROOT / ".venv" / "bin" / "python"
-    return str(candidate) if candidate.exists() else sys.executable
+        candidates = (
+            PROJECT_ROOT / ".venv-linux" / "bin" / "python",
+            PROJECT_ROOT / ".venv" / "bin" / "python",
+        )
+    for candidate in candidates:
+        if candidate.exists():
+            return str(candidate)
+    return sys.executable
 
 
 @lru_cache(maxsize=None)
