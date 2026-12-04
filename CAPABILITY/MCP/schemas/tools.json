@@ -1,346 +1,199 @@
 {
-    "$schema": "http://json-schema.org/draft-07/schema#",
-    "title": "AGS MCP Tools Schema",
-    "description": "JSON Schema definitions for AGS MCP server tools",
-    "definitions": {
-        "context_search": {
-            "name": "context_search",
-            "description": "Search AGS context records (ADRs, preferences, rejected, open)",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "query": {
-                        "type": "string",
-                        "description": "Text search in titles and content"
-                    },
-                    "tags": {
-                        "type": "array",
-                        "items": {
-                            "type": "string"
-                        },
-                        "description": "Filter by tags"
-                    },
-                    "status": {
-                        "type": "string",
-                        "enum": [
-                            "accepted",
-                            "proposed",
-                            "deprecated",
-                            "rejected",
-                            "active",
-                            "experimental"
-                        ],
-                        "description": "Filter by status"
-                    },
-                    "type": {
-                        "type": "string",
-                        "enum": [
-                            "decisions",
-                            "preferences",
-                            "rejected",
-                            "open"
-                        ],
-                        "description": "Filter by record type"
-                    }
-                }
-            }
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AGS MCP Tools Schema",
+  "description": "JSON Schema definitions for the 7 live AGS MCP server tools (pure stdlib, zero external DB/ML dependencies)",
+  "definitions": {
+    "canon_read": {
+      "name": "canon_read",
+      "description": "Read a canonical governance document from LAW/CANON/ by stem (e.g. CONTRACT, INVARIANTS, VERSIONING).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "enum": [
+              "AGENT_SEARCH_PROTOCOL",
+              "AGREEMENT",
+              "ARBITRATION",
+              "CATALYTIC_COMPUTING",
+              "CMP-01_CATALYTIC_MUTATION_PROTOCOL",
+              "CODEBOOK",
+              "CONTRACT",
+              "CRISIS",
+              "DEPRECATION",
+              "DOCUMENT_POLICY",
+              "FORMULA",
+              "GENESIS",
+              "GENESIS_COMPACT",
+              "GLOSSARY",
+              "IMPLEMENTATION_REPORTS",
+              "INDEX",
+              "INTEGRITY",
+              "INVARIANTS",
+              "MIGRATION",
+              "SECURITY",
+              "SPECTRUM-02_RESUME_BUNDLE",
+              "SPECTRUM-03_CHAIN_VERIFICATION",
+              "SPECTRUM-04_IDENTITY_SIGNING",
+              "SPECTRUM-05_VERIFICATION_LAW",
+              "SPECTRUM-06_RESTORE_RUNNER",
+              "STEWARDSHIP",
+              "SYSTEM_BUCKETS",
+              "THE_SEMIOTIC_FOUNDATION_OF_TRUTH",
+              "TOKEN_RECEIPT_SPEC",
+              "VERIFICATION_PROTOCOL_CANON",
+              "VERSIONING"
+            ],
+            "description": "Canon document stem (matches LAW/CANON/canon.json)."
+          }
         },
-        "context_review": {
-            "name": "context_review",
-            "description": "Check for overdue or upcoming ADR reviews",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "days": {
-                        "type": "integer",
-                        "default": 30,
-                        "description": "Flag reviews due within N days"
-                    }
-                }
-            }
-        },
-        "skill_run": {
-            "name": "skill_run",
-            "description": "Execute an AGS skill with the given input",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "skill": {
-                        "type": "string",
-                        "description": "Name of the skill to run (e.g., 'cortex-toolkit')"
-                    },
-                    "input": {
-                        "type": "object",
-                        "description": "Input payload for the skill"
-                    }
-                },
-                "required": [
-                    "skill",
-                    "input"
-                ]
-            }
-        },
-        "canon_read": {
-            "name": "canon_read",
-            "description": "Read a canon file (CONTRACT, INVARIANTS, VERSIONING, etc.)",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "file": {
-                        "type": "string",
-                        "enum": [
-                            "AGENT_SEARCH_PROTOCOL",
-                            "AGREEMENT",
-                            "ARBITRATION",
-                            "CATALYTIC_COMPUTING",
-                            "CMP-01_CATALYTIC_MUTATION_PROTOCOL",
-                            "CODEBOOK",
-                            "CONTRACT",
-                            "CRISIS",
-                            "DEPRECATION",
-                            "DOCUMENT_POLICY",
-                            "FORMULA",
-                            "GENESIS",
-                            "GENESIS_COMPACT",
-                            "GLOSSARY",
-                            "IMPLEMENTATION_REPORTS",
-                            "INDEX",
-                            "INTEGRITY",
-                            "INVARIANTS",
-                            "MIGRATION",
-                            "SECURITY",
-                            "SPECTRUM-02_RESUME_BUNDLE",
-                            "SPECTRUM-03_CHAIN_VERIFICATION",
-                            "SPECTRUM-04_IDENTITY_SIGNING",
-                            "SPECTRUM-05_VERIFICATION_LAW",
-                            "SPECTRUM-06_RESTORE_RUNNER",
-                            "STEWARDSHIP",
-                            "SYSTEM_BUCKETS",
-                            "THE_SEMIOTIC_FOUNDATION_OF_TRUTH",
-                            "TOKEN_RECEIPT_SPEC",
-                            "VERIFICATION_PROTOCOL_CANON",
-                            "VERSIONING"
-                        ],
-                        "description": "Name of the canon file to read (stems from LAW/CANON/canon.json)"
-                    }
-                },
-                "required": [
-                    "file"
-                ]
-            }
-        },
-        "codebook_lookup": {
-            "name": "codebook_lookup",
-            "description": "Resolve symbolic identifiers with optional stacked filtering. L1 (symbol), L1+L2 (FTS), L1+L3 (semantic). Reference: THOUGHT/LAB/FORMULA/CODIFIER.md",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "string",
-                        "description": "Symbol to resolve. Domains: 法, 真, 契, 恆, 驗. Operations: 證, 變, 冊, 錄. ASCII: C3, I5, C*. Compounds: 法.驗"
-                    },
-                    "expand": {
-                        "type": "boolean",
-                        "default": false,
-                        "description": "L1: Return full content (56,370x compression)"
-                    },
-                    "query": {
-                        "type": "string",
-                        "description": "L1+L2: FTS query within symbol domain (~4,200 tokens)"
-                    },
-                    "semantic": {
-                        "type": "string",
-                        "description": "L1+L3: Semantic query within symbol domain (~2,000 tokens)"
-                    },
-                    "limit": {
-                        "type": "integer",
-                        "default": 10,
-                        "description": "Max results for filtered queries"
-                    },
-                    "list": {
-                        "type": "boolean",
-                        "default": false,
-                        "description": "List all symbols"
-                    }
-                }
-            }
-        },
-        "session_info": {
-            "name": "session_info",
-            "description": "Get information about the current MCP session including session_id for ADR-021 compliance",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "include_audit_log": {
-                        "type": "boolean",
-                        "default": false,
-                        "description": "Include recent audit log entries for this session"
-                    },
-                    "limit": {
-                        "type": "integer",
-                        "default": 10,
-                        "description": "Maximum audit log entries to include"
-                    }
-                }
-            }
-        },
-        "skill_discovery": {
-            "name": "skill_discovery",
-            "description": "Find skills by semantic intent query. Searches 24 indexed skills and returns the most relevant based on description, purpose, and triggers.",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "query": {
-                        "type": "string",
-                        "description": "Natural language intent query (e.g., 'verify canon changes', 'manage git commits')"
-                    },
-                    "top_k": {
-                        "type": "integer",
-                        "default": 5,
-                        "description": "Maximum number of skills to return"
-                    },
-                    "threshold": {
-                        "type": "number",
-                        "description": "Minimum similarity score (0.0-1.0). Optional - omit to return all results."
-                    }
-                },
-                "required": [
-                    "query"
-                ]
-            }
-        },
-        "find_related": {
-            "name": "find_related",
-            "description": "Find related artifacts by embedding similarity across all indexed types (canon, ADRs, skills). Searches the cross-reference graph to discover semantically related content.",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "artifact_id": {
-                        "type": "string",
-                        "description": "Artifact identifier in format 'type:path' (e.g., 'canon:LAW/CANON/GOVERNANCE/IMMUTABILITY.md', 'adr:THOUGHT/LEDGER/ADR/2024/001.md', 'skill:CAPABILITY/SKILLS/governance/canon-governance-check/SKILL.md')"
-                    },
-                    "top_k": {
-                        "type": "integer",
-                        "default": 5,
-                        "description": "Maximum number of related artifacts to return"
-                    },
-                    "threshold": {
-                        "type": "number",
-                        "description": "Minimum similarity score (0.0-1.0). Optional - omit to return all results."
-                    }
-                },
-                "required": [
-                    "artifact_id"
-                ]
-            }
-        },
-        "cassette_network_query": {
-            "name": "cassette_network_query",
-            "description": "Query the cassette network for distributed semantic search",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "query": {
-                        "type": "string",
-                        "description": "Search query"
-                    },
-                    "limit": {
-                        "type": "integer",
-                        "default": 10,
-                        "description": "Maximum results per cassette"
-                    },
-                    "capability": {
-                        "type": "string",
-                        "description": "Filter by cassette capability (e.g., 'vectors', 'fts')"
-                    }
-                },
-                "required": [
-                    "query"
-                ]
-            }
-        },
-        "semantic_stats": {
-            "name": "semantic_stats",
-            "description": "Get statistics about semantic embeddings and cassette network",
-            "inputSchema": {
-                "type": "object",
-                "properties": {}
-            }
-        },
-        "memory": {
-            "name": "memory",
-            "description": "Unified memory tool for persistent AI memory operations (save, query, recall, neighbors, stats)",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "operation": {
-                        "type": "string",
-                        "enum": ["save", "query", "recall", "neighbors", "stats"],
-                        "description": "Operation to perform: save (store memory), query (semantic search), recall (get by hash), neighbors (find similar), stats (get statistics)"
-                    },
-                    "text": {
-                        "type": "string",
-                        "description": "Memory content to save (required for 'save' operation)"
-                    },
-                    "query": {
-                        "type": "string",
-                        "description": "Search query for semantic similarity (required for 'query' operation)"
-                    },
-                    "hash": {
-                        "type": "string",
-                        "description": "Content-addressed hash of memory (required for 'recall' and 'neighbors' operations)"
-                    },
-                    "metadata": {
-                        "type": "object",
-                        "description": "Optional metadata dictionary (for 'save' operation)"
-                    },
-                    "agent_id": {
-                        "type": "string",
-                        "description": "Agent identifier (optional, default: default)"
-                    },
-                    "limit": {
-                        "type": "integer",
-                        "default": 10,
-                        "description": "Maximum results to return (for 'query' and 'neighbors' operations)"
-                    }
-                },
-                "required": ["operation"]
-            }
-        }
+        "required": ["file"]
+      }
     },
-    "tools": [
-        {
-            "$ref": "#/definitions/context_search"
-        },
-        {
-            "$ref": "#/definitions/context_review"
-        },
-        {
-            "$ref": "#/definitions/skill_discovery"
-        },
-        {
-            "$ref": "#/definitions/find_related"
-        },
-        {
-            "$ref": "#/definitions/cassette_network_query"
-        },
-        {
-            "$ref": "#/definitions/semantic_stats"
-        },
-        {
-            "$ref": "#/definitions/memory"
-        },
-        {
-            "$ref": "#/definitions/skill_run"
-        },
-        {
-            "$ref": "#/definitions/canon_read"
-        },
-        {
-            "$ref": "#/definitions/codebook_lookup"
-        },
-        {
-            "$ref": "#/definitions/session_info"
+    "context_search": {
+      "name": "context_search",
+      "description": "Search LAW/CONTEXT records (ADRs, STYLE preferences, rejected approaches, open questions).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["decisions", "preferences", "rejected", "open"],
+            "default": "decisions",
+            "description": "Allowlisted LAW/CONTEXT subdirectory to search."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional case-insensitive text search across record content and IDs."
+          },
+          "status": {
+            "type": "string",
+            "description": "Optional exact frontmatter status filter (e.g. Accepted, Proposed, Deprecated)."
+          },
+          "tags": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Optional tags to match."
+          },
+          "limit": {
+            "type": "integer",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Maximum number of matching records to return."
+          }
         }
-    ]
+      }
+    },
+    "context_review": {
+      "name": "context_review",
+      "description": "Check LAW/CONTEXT records (ADRs, preferences) for overdue or upcoming review dates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "default": 30,
+            "minimum": 0,
+            "maximum": 3650,
+            "description": "Lookahead window in days for upcoming reviews."
+          }
+        }
+      }
+    },
+    "cortex_query": {
+      "name": "cortex_query",
+      "description": "Pure-stdlib full-text search across LAW/CANON, LAW/CONTEXT, NAVIGATION/maps, and AGENTS.md with ranked snippets.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query text."
+          },
+          "scope": {
+            "type": "string",
+            "enum": ["all", "canon", "context", "maps"],
+            "default": "all",
+            "description": "Subset of governance docs to search."
+          },
+          "limit": {
+            "type": "integer",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Maximum number of ranked matches to return."
+          }
+        },
+        "required": ["query"]
+      }
+    },
+    "skill_discovery": {
+      "name": "skill_discovery",
+      "description": "Discover live AGS skills by scanning CAPABILITY/SKILLS/**/SKILL.md frontmatter (excludes _TEMPLATE).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "default": "",
+            "description": "Keywords describing the needed capability (empty string lists all live skills)."
+          },
+          "limit": {
+            "type": "integer",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Maximum number of matching skills to return."
+          }
+        }
+      }
+    },
+    "skill_run": {
+      "name": "skill_run",
+      "description": "Execute a live AGS skill by name or category/name with governed temporary I/O and bounded timeout.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "skill": {
+            "type": "string",
+            "description": "Skill name or category/name under CAPABILITY/SKILLS/ (e.g. 'mcp-toolkit' or 'governance/critic-run')."
+          },
+          "input": {
+            "type": "object",
+            "description": "JSON input payload passed to the skill's run.py."
+          },
+          "timeout": {
+            "type": "integer",
+            "default": 60,
+            "minimum": 1,
+            "maximum": 300,
+            "description": "Execution timeout in seconds (1-300)."
+          }
+        },
+        "required": ["skill", "input"]
+      }
+    },
+    "session_info": {
+      "name": "session_info",
+      "description": "Return current MCP session identity (ADR-021 UUID), server metadata, and optional tail of session audit log entries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include_audit_log": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include recent audit.jsonl entries for this session_id."
+          },
+          "limit": {
+            "type": "integer",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Maximum number of audit log entries to return."
+          }
+        }
+      }
+    }
+  }
 }

@@ -1,150 +1,82 @@
-<!-- CONTENT_HASH: c084fa70fe92bd7c6a309f083be69ecad337e9dffc70bfad5c4c25c26587e514 -->
+# AGS MCP Server
 
-# MCP Integration README
-
-This directory contains the AGS MCP (Model Context Protocol) server, enabling external AI clients to interact with the Agent Governance System.
-
-The server speaks JSON-RPC 2.0 over stdio. It supports both Content-Length framed messages (VS Code style clients) and newline-delimited JSON (simple clients); the mode is auto-detected from the first request.
+Model Context Protocol (MCP) server for the Agent Governance System. Exposes canon reading, ADR/preference search, pure-stdlib governance full-text search, live skill discovery, governed skill execution, and ADR-021 session auditing over stdio (JSON-RPC 2.0) with **zero external database or heavy ML dependencies**.
 
 ---
 
 ## Quick Start
 
-MCP clients launch the server themselves over stdio - there is no daemon to
-manage. Point your client at the canonical entrypoint:
+The MCP client launches `LAW/CONTRACTS/ags_mcp_entrypoint.py` on demand over stdio — there is no background daemon to manage.
 
+### Verify Installation
+
+```bash
+./.venv/bin/python LAW/CONTRACTS/ags_mcp_entrypoint.py --test
+# or on Linux with .venv-linux:
+./.venv-linux/bin/python LAW/CONTRACTS/ags_mcp_entrypoint.py --test
 ```
-LAW/CONTRACTS/ags_mcp_entrypoint.py
-```
 
-### Connect Claude Desktop
+### Client Configuration
 
-1. Find your Claude Desktop config file:
-   - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
-   - **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
+Copy `CAPABILITY/MCP/claude_desktop_config.json` into your MCP client config and replace `<repo-root>` with your absolute repository path:
 
-2. Add this entry (or copy from `CAPABILITY/MCP/claude_desktop_config.json`,
-   adjusting the repository path for your machine):
-
-**Windows:**
+- **Linux:** `~/.config/Claude/claude_desktop_config.json` (or your IDE/CLI MCP config)
+- **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Windows:** `%APPDATA%\Claude\claude_desktop_config.json` (use `<repo-root>/.venv/Scripts/python.exe`)
 
 ```json
 {
   "mcpServers": {
     "ags": {
-      "command": "python",
-      "args": ["<repo-root>/LAW/CONTRACTS/ags_mcp_entrypoint.py"],
-      "cwd": "<repo-root>"
+      "command": "<repo-root>/.venv/bin/python",
+      "args": ["<repo-root>/LAW/CONTRACTS/ags_mcp_entrypoint.py"]
     }
   }
 }
 ```
 
-**WSL (python3):**
-
-```json
-{
-  "mcpServers": {
-    "ags": {
-      "command": "python3",
-      "args": ["/path/to/agent-governance-system/LAW/CONTRACTS/ags_mcp_entrypoint.py"],
-      "cwd": "/path/to/agent-governance-system"
-    }
-  }
-}
-```
-
-3. Restart Claude Desktop (or the MCP client).
-
-4. You should now see AGS tools available in Claude.
-
-### Foreground / manual run
+### Governance Smoke Check
 
 ```bash
-python LAW/CONTRACTS/ags_mcp_entrypoint.py
+./.venv/bin/python CAPABILITY/MCP/verify_governance.py
 ```
 
-Runs the server in the current window over stdio. Press Ctrl+C to stop.
+---
 
-`server_wrapper.py` is an optional launcher that starts the server as a
-background process (PID file in `LAW/CONTRACTS/_runs/mcp_logs/server.pid`)
-for setups that want a single shared instance.
+## Tools (7 Live, Pure-Stdlib)
 
-## Test the Server
+| Tool | Purpose |
+|---|---|
+| `canon_read` | Read any canonical document in `LAW/CANON/` by stem (`CONTRACT`, `INVARIANTS`, `VERSIONING`, etc.) |
+| `context_search` | Search `LAW/CONTEXT/{decisions,preferences,rejected,open}` by text, frontmatter `status`, and `tags` |
+| `context_review` | Report overdue and upcoming review dates across ADRs and style preferences |
+| `cortex_query` | Ranked full-text search across `LAW/CANON/`, `LAW/CONTEXT/`, `NAVIGATION/maps/`, and `AGENTS.md` |
+| `skill_discovery` | Live keyword discovery over `CAPABILITY/SKILLS/**/SKILL.md` frontmatter (excludes `_TEMPLATE`) |
+| `skill_run` | Execute a live skill by name or `category/name` with governed `_tmp` I/O and bounded timeout |
+| `session_info` | Return ADR-021 `session_id` (UUID), server metadata, and optional tail of `audit.jsonl` |
 
-Run the built-in test:
+---
 
-```bash
-python LAW/CONTRACTS/ags_mcp_entrypoint.py --test
-```
+## Resources (13 Live)
 
-Run the governance smoke test (exits non-zero on failure):
+- **Canon (7):** `ags://canon/contract`, `ags://canon/invariants`, `ags://canon/genesis`, `ags://canon/versioning`, `ags://canon/arbitration`, `ags://canon/deprecation`, `ags://canon/migration`
+- **Context (4):** `ags://context/decisions`, `ags://context/preferences`, `ags://context/rejected`, `ags://context/open`
+- **Maps & Contract (2):** `ags://maps/entrypoints`, `ags://agents`
 
-```bash
-python CAPABILITY/MCP/verify_governance.py
-```
+---
 
-## Available Tools
+## Prompts (4 Live)
 
-| Tool | Description |
-|------|-------------|
-| `context_search` | Search ADRs, preferences, and other context records in LAW/CONTEXT |
-| `context_review` | Check for overdue or upcoming ADR reviews |
-| `canon_read` | Read canon files (CONTRACT, INVARIANTS, etc.) |
-| `skill_run` | Execute an AGS skill with JSON input (governed: preflight + admission + critic) |
-| `codebook_lookup` | Look up codebook entries by ID, with optional semantic query |
-| `skill_discovery` | Find skills matching a natural-language intent |
-| `find_related` | Find artifacts related to a given artifact ID |
-| `cassette_network_query` | Semantic search across the cassette network (NAVIGATION/CORTEX) |
-| `semantic_stats` | Embedding and cassette network statistics |
-| `memory` | Unified memory operations: save, query, recall, neighbors, stats |
-| `session_info` | Current MCP session metadata and audit log entries |
+- `genesis` — Bootstrap prompt (`LAW/CANON/META/GENESIS.md`)
+- `skill_template` — ADR-017 skill templates (`SKILL.md`, `run.py`, `validate.py`)
+- `conflict_resolution` — Arbitration protocol (`LAW/CANON/GOVERNANCE/ARBITRATION.md`)
+- `deprecation_workflow` — Deprecation & archiving workflow (`LAW/CANON/GOVERNANCE/DEPRECATION.md`)
 
-Notes:
+---
 
-- `skill_run` is the only tool that executes code. It is wrapped by the
-  governance gate (preflight, admission control, critic) and fails closed.
-- Skill execution has no timeout by default. Set the `AGS_SKILL_TIMEOUT`
-  environment variable (seconds) to bound it.
+## Governance & Audit Compliance
 
-## Available Resources
-
-| URI | Description |
-|-----|-------------|
-| `ags://canon/contract` | The CONTRACT.md (supreme authority) |
-| `ags://canon/invariants` | The INVARIANTS.md (locked decisions) |
-| `ags://canon/genesis` | The Genesis Prompt for session bootstrap |
-| `ags://canon/versioning` | The VERSIONING.md |
-| `ags://canon/arbitration` | The ARBITRATION.md |
-| `ags://canon/deprecation` | The DEPRECATION.md |
-| `ags://canon/migration` | The MIGRATION.md |
-| `ags://context/decisions` | Live list of all ADRs |
-| `ags://context/preferences` | Live list of STYLE records |
-| `ags://context/rejected` | Live list of rejected proposals |
-| `ags://context/open` | Live list of open questions |
-| `ags://cortex/index` | Full cortex index in JSON |
-| `ags://maps/entrypoints` | The ENTRYPOINTS.md |
-| `ags://agents` | The AGENTS.md |
-
-## Available Prompts
-
-| Name | Description |
-|------|-------------|
-| `genesis` | Bootstrap prompt for AGS session initialization |
-| `skill_template` | Template for creating a new Skill |
-| `conflict_resolution` | Guide for resolving conflicts in Canon (Arbitration) |
-| `deprecation_workflow` | Checklist for deprecating tokens or features |
-
-## Example Usage (in Claude)
-
-"Read the CONTRACT rules"
--> Claude uses `canon_read` tool with `{"file": "CONTRACT"}`
-
-"What do we know about catalytic governance?"
--> Claude uses `cassette_network_query` tool with `{"query": "catalytic governance"}`
-
-"Are any ADR reviews overdue?"
--> Claude uses `context_review` tool
-
-"Run the cortex-toolkit skill to verify CAS integrity"
--> Claude uses `skill_run` tool with `{"skill": "cortex-toolkit", "input": {...}}`
+- **ADR-004:** Stdio transport (supports both `Content-Length` framed and JSONL modes with `MAX_FRAME_BYTES = 10 MiB`), canonical entrypoint `LAW/CONTRACTS/ags_mcp_entrypoint.py`.
+- **ADR-006 / INV-011:** Governance schemas live in `CAPABILITY/MCP/schemas/governance/{adr,skill,style}.schema.json`.
+- **ADR-015 / ADR-021:** Every tool call is logged with a per-session UUID to `LAW/CONTRACTS/_runs/mcp_logs/audit.jsonl` (rotated at 5 MB, 5 backups).
+- **ADR-038 / CMP-01:** Canonical path validation lives in `CAPABILITY/MCP/validation.py` (shared with `CAPABILITY/TOOLS/agents/skill_runtime.py`).

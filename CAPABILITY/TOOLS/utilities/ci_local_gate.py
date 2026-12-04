@@ -215,6 +215,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         print("[ci-local-gate] Run with --full before push.")
         return 0
 
+    rc = _run_stage("mcp-governance", [repo_python(), "CAPABILITY/MCP/verify_governance.py"])
+    if rc != 0:
+        return rc
+
     try:
         base_ref, base_sha, frozen_base = _freeze_base(args.base_ref)
         paths, _, forced_fallback = changed_paths(frozen_base)

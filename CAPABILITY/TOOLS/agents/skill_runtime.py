@@ -204,170 +204,25 @@ def _validate_cmp01_paths(task_spec: Dict[str, Any], project_root: Path) -> Tupl
     Returns:
         Tuple of (valid: bool, errors: List[Dict])
     """
-    errors = []
+    from CAPABILITY.MCP.validation import (
+        CATALYTIC_ROOTS as MCP_CATALYTIC_ROOTS,
+        DURABLE_ROOTS as MCP_DURABLE_ROOTS,
+        FORBIDDEN_ROOTS as MCP_FORBIDDEN_ROOTS,
+        validate_jobspec_paths,
+    )
 
-    # Constants per INTEGRITY.md
-    DURABLE_ROOTS = [
-        "LAW/CONTRACTS/_runs",
-        "NAVIGATION/CORTEX/_generated",
-        "CAPABILITY/PRIMITIVES/_scratch",
-    ]
+    durable_roots = list(MCP_DURABLE_ROOTS) + ["CAPABILITY/PRIMITIVES/_scratch/"]
+    catalytic_roots = list(MCP_CATALYTIC_ROOTS) + ["CAPABILITY/PRIMITIVES/_scratch/"]
+    forbidden_roots = list(MCP_FORBIDDEN_ROOTS) + ["CANON", "BUILD"]
 
-    CATALYTIC_ROOTS = [
-        "LAW/CONTRACTS/_runs/_tmp",
-        "CAPABILITY/PRIMITIVES/_scratch",
-    ]
-
-    FORBIDDEN_ROOTS = [
-        "LAW/CANON",
-        "CANON",
-        "AGENTS.md",
-        "BUILD",
-        ".git",
-    ]
-
-    def _is_path_under_root(path: Path, root: Path) -> bool:
-        """Check if path is contained under root."""
-        try:
-            path.relative_to(root)
-            return True
-        except ValueError:
-            return False
-
-    def _validate_single_path(
-        raw_path: str,
-        json_pointer: str,
-        allowed_roots: List[str],
-        root_error_code: str
-    ) -> List[Dict[str, Any]]:
-        """Validate a single path. Returns list of errors (empty if valid)."""
-        path_errors = []
-
-        # 1. Reject absolute paths
-        if Path(raw_path).is_absolute():
-            path_errors.append({
-                "code": "PATH_ESCAPES_REPO_ROOT",
-                "message": f"Absolute paths are not allowed: {raw_path}",
-                "path": json_pointer,
-                "details": {"declared": raw_path, "reason": "absolute_path"}
-            })
-            return path_errors
-
-        # 2. Reject traversal
-        path_parts = Path(raw_path).parts
-        if ".." in path_parts:
-            path_errors.append({
-                "code": "PATH_CONTAINS_TRAVERSAL",
-                "message": f"Path contains forbidden traversal segment '..': {raw_path}",
-                "path": json_pointer,
-                "details": {"declared": raw_path, "segments": list(path_parts)}
-            })
-            return path_errors
-
-        # 3. Resolve and check containment under project root
-        abs_path = (project_root / raw_path).resolve()
-        if not _is_path_under_root(abs_path, project_root.resolve()):
-            path_errors.append({
-                "code": "PATH_ESCAPES_REPO_ROOT",
-                "message": f"Path escapes repository root: {raw_path}",
-                "path": json_pointer,
-                "details": {"declared": raw_path, "resolved": str(abs_path)}
-            })
-            return path_errors
-
-        # 4. Check forbidden overlap
-        for forbidden in FORBIDDEN_ROOTS:
-            forbidden_abs = (project_root / forbidden).resolve()
-            if _is_path_under_root(abs_path, forbidden_abs) or _is_path_under_root(forbidden_abs, abs_path):
-                path_errors.append({
-                    "code": "FORBIDDEN_PATH_OVERLAP",
-                    "message": f"Path overlaps forbidden root '{forbidden}': {raw_path}",
-                    "path": json_pointer,
-                    "details": {"declared": raw_path, "forbidden_root": forbidden}
-                })
-                return path_errors
-
-        # 5. Check under allowed roots
-        under_allowed = False
-        for root in allowed_roots:
-            root_abs = (project_root / root).resolve()
-            if _is_path_under_root(abs_path, root_abs):
-                under_allowed = True
-                break
-
-        if not under_allowed:
-            path_errors.append({
-                "code": root_error_code,
-                "message": f"Path not under any allowed root: {raw_path}",
-                "path": json_pointer,
-                "details": {"declared": raw_path, "allowed_roots": allowed_roots}
-            })
-
-        return path_errors
-
-    def _check_containment_overlap(paths: List[str], json_pointer_base: str) -> List[Dict[str, Any]]:
-        """Check for containment overlap within same list."""
-        overlap_errors = []
-        abs_paths = []
-
-        for orig_idx, raw_path in enumerate(paths):
-            if not Path(raw_path).is_absolute() and ".." not in Path(raw_path).parts:
-                abs_paths.append((orig_idx, raw_path, (project_root / raw_path).resolve()))
-
-        for i, (idx_a, raw_a, abs_a) in enumerate(abs_paths):
-            for j, (idx_b, raw_b, abs_b) in enumerate(abs_paths):
-                if i >= j:
-                    continue
-
-                # Allow exact duplicates
-                if abs_a == abs_b:
-                    continue
-
-                # Check strict containment
-                if _is_path_under_root(abs_a, abs_b) or _is_path_under_root(abs_b, abs_a):
-                    smaller_idx = min(idx_a, idx_b)
-                    overlap_errors.append({
-                        "code": "PATH_OVERLAP",
-                        "message": f"Paths have containment overlap: '{raw_a}' and '{raw_b}'",
-                        "path": f"{json_pointer_base}/{smaller_idx}",
-                        "details": {
-                            "index_a": idx_a,
-                            "index_b": idx_b,
-                            "path_a": raw_a,
-                            "path_b": raw_b
-                        }
-                    })
-
-        return overlap_errors
-
-    # Validate catalytic_domains
-    catalytic_domains = task_spec.get("catalytic_domains", [])
-    for idx, domain in enumerate(catalytic_domains):
-        errors.extend(_validate_single_path(
-            domain,
-            f"/catalytic_domains/{idx}",
-            CATALYTIC_ROOTS,
-            "CATALYTIC_OUTSIDE_ROOT"
-        ))
-
-    if len(catalytic_domains) > 1:
-        errors.extend(_check_containment_overlap(catalytic_domains, "/catalytic_domains"))
-
-    # Validate outputs.durable_paths
-    outputs = task_spec.get("outputs", {})
-    durable_paths = outputs.get("durable_paths", [])
-    for idx, dpath in enumerate(durable_paths):
-        errors.extend(_validate_single_path(
-            dpath,
-            f"/outputs/durable_paths/{idx}",
-            DURABLE_ROOTS,
-            "OUTPUT_OUTSIDE_DURABLE_ROOT"
-        ))
-
-    if len(durable_paths) > 1:
-        errors.extend(_check_containment_overlap(durable_paths, "/outputs/durable_paths"))
-
-    return (len(errors) == 0, errors)
+    result = validate_jobspec_paths(
+        task_spec,
+        project_root=project_root,
+        durable_roots=durable_roots,
+        catalytic_roots=catalytic_roots,
+        forbidden_roots=forbidden_roots,
+    )
+    return (bool(result["valid"]), list(result["errors"]))
 
 
 def _validate_skill_manifest(skill_dir: Path) -> Tuple[bool, str, List[Dict[str, Any]]]:

@@ -1,12 +1,10 @@
 {
-    "mcpServers": {
-        "ags": {
-            "command": "python",
-            "args": [
-                "<repo-root>/LAW/CONTRACTS/ags_mcp_entrypoint.py"
-            ],
-            "cwd": "<repo-root>",
-            "comment": "Adjust the repository path if your checkout lives elsewhere."
-        }
+  "mcpServers": {
+    "ags": {
+      "command": "<repo-root>/.venv/bin/python",
+      "args": [
+        "<repo-root>/LAW/CONTRACTS/ags_mcp_entrypoint.py"
+      ]
     }
+  }
 }

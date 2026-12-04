@@ -1,154 +1,73 @@
-<!-- CONTENT_HASH: 30d8263b115bf5bf84af98f390571658dfa37a3d79f5a1a71423c5c9a0a390da -->
+# AGS MCP Server Specification
 
-# MCP Integration Specification
+**Version:** 0.2.0
+**Protocol:** Model Context Protocol (MCP) — JSON-RPC 2.0 over stdio (`2024-11-05` / `2025-03-26`)
+**Entrypoint:** `LAW/CONTRACTS/ags_mcp_entrypoint.py` (also runnable via `python -m CAPABILITY.MCP.server` or `python CAPABILITY/MCP/server.py`)
 
-This document defines how the Agent Governance System (AGS) integrates with the Model Context Protocol (MCP).
+---
 
-## Overview
+## 1. Design Principles
 
-MCP (Model Context Protocol) is an open standard for AI systems to communicate with external tools and data sources. AGS acts as an **MCP Server**, exposing its capabilities to MCP-compatible clients (Claude, AI IDEs, etc.).
+1. **Zero external DB or heavy ML dependencies:** Every registered tool runs on pure Python stdlib + repository files, starts in `<100ms`, and never writes non-JSON noise to `stdout`.
+2. **Fail-closed security:** `canon_read` enforces `[A-Z0-9_-]+` + `is_path_under_root`; `context_search` allowlists `decisions|preferences|rejected|open`; `skill_run` blocks `_TEMPLATE`/`_*`, writes only under `LAW/CONTRACTS/_runs/_tmp/`, and enforces bounded timeouts (`1-300s`).
+3. **ADR-021 observability:** Every session mints a UUID exposed via `session_info` and logged with file locking to `LAW/CONTRACTS/_runs/mcp_logs/audit.jsonl`.
+4. **Protocol compliance:** Auto-detects `Content-Length` framed mode or JSONL mode, enforces `MAX_FRAME_BYTES` (`10 MiB`), supports `ping` and `resources/templates/list`, and returns proper JSON-RPC 2.0 error responses in both transport modes.
 
-## AGS as MCP Server
+---
 
-### Core Primitives Mapping
+## 2. Tools
 
-| MCP Primitive | AGS Capability | Description |
-|---------------|----------------|-------------|
-| **Tools** | Skills + Cortex + Memory | Executable actions (run skills, semantic search, memory ops) |
-| **Resources** | Context + Canon + Cortex | Read-only access to decisions, canon, and file index |
-| **Prompts** | Genesis + Templates | Pre-configured prompts for common AGS operations |
+| Tool | Required Args | Optional Args | Governed |
+|---|---|---|---|
+| `canon_read` | `file` (stem from `LAW/CANON/canon.json`) | — | Read-only |
+| `context_search` | — | `type`, `query`, `status`, `tags`, `limit` | Read-only |
+| `context_review` | — | `days` (`0-3650`, default `30`) | Read-only |
+| `cortex_query` | `query` | `scope` (`all\|canon\|context\|maps`), `limit` | Read-only |
+| `skill_discovery` | — | `query`, `limit` | Read-only |
+| `skill_run` | `skill`, `input` | `timeout` (`1-300`, default `60`) | `@governed_tool` + `GuardedWriter` |
+| `session_info` | — | `include_audit_log`, `limit` | Read-only |
 
-### Exposed Tools
+---
 
-The authoritative tool schemas live in `schemas/tools.json`; handlers in
-`server.py` must stay in sync with that file.
+## 3. Resources
 
-| Tool Name | Description | Input Schema |
-|-----------|-------------|--------------|
-| `context_search` | Search context records (ADRs, preferences) | `{ query?: string, type?: string, tags?: string[], status?: string }` |
-| `context_review` | Check for overdue ADR reviews | `{ days?: number }` |
-| `canon_read` | Read a canon file | `{ file: string }` |
-| `skill_run` | Execute a skill (governed) | `{ skill: string, input: object }` |
-| `codebook_lookup` | Look up codebook entries | `{ id?: string, query?: string, expand?: boolean, semantic?: boolean, limit?: number, list?: boolean }` |
-| `skill_discovery` | Find skills by natural-language intent | `{ query: string, top_k?: number, threshold?: number }` |
-| `find_related` | Find related artifacts | `{ artifact_id: string, top_k?: number, threshold?: number }` |
-| `cassette_network_query` | Semantic search over the cassette network | `{ query: string, limit?: number, capability?: string }` |
-| `semantic_stats` | Embedding / network statistics | `{}` |
-| `memory` | Unified memory ops | `{ operation: "save"\|"query"\|"recall"\|"neighbors"\|"stats", ... }` |
-| `session_info` | Session metadata and audit entries | `{ include_audit_log?: boolean, limit?: number }` |
+| URI | Source | MIME Type |
+|---|---|---|
+| `ags://canon/contract` | `LAW/CANON/CONSTITUTION/CONTRACT.md` | `text/markdown` |
+| `ags://canon/invariants` | `LAW/CANON/CONSTITUTION/INVARIANTS.md` | `text/markdown` |
+| `ags://canon/genesis` | `LAW/CANON/META/GENESIS.md` | `text/markdown` |
+| `ags://canon/versioning` | `LAW/CANON/GOVERNANCE/VERSIONING.md` | `text/markdown` |
+| `ags://canon/arbitration` | `LAW/CANON/GOVERNANCE/ARBITRATION.md` | `text/markdown` |
+| `ags://canon/deprecation` | `LAW/CANON/GOVERNANCE/DEPRECATION.md` | `text/markdown` |
+| `ags://canon/migration` | `LAW/CANON/GOVERNANCE/MIGRATION.md` | `text/markdown` |
+| `ags://context/decisions` | `LAW/CONTEXT/decisions/*.md` | `application/json` |
+| `ags://context/preferences` | `LAW/CONTEXT/preferences/*.md` | `application/json` |
+| `ags://context/rejected` | `LAW/CONTEXT/rejected/*.md` | `application/json` |
+| `ags://context/open` | `LAW/CONTEXT/open/*.md` | `application/json` |
+| `ags://maps/entrypoints` | `NAVIGATION/maps/ENTRYPOINTS.md` | `text/markdown` |
+| `ags://agents` | `AGENTS.md` | `text/markdown` |
 
-### Exposed Resources
+---
 
-The authoritative resource list lives in `schemas/resources.json`.
+## 4. Module Layout (`CAPABILITY/MCP/`)
 
-| Resource URI | Description | MIME Type |
-|--------------|-------------|-----------|
-| `ags://canon/contract` | The CONTRACT.md | `text/markdown` |
-| `ags://canon/invariants` | The INVARIANTS.md | `text/markdown` |
-| `ags://canon/genesis` | The GENESIS.md bootstrap prompt | `text/markdown` |
-| `ags://canon/versioning` | The VERSIONING.md | `text/markdown` |
-| `ags://canon/arbitration` | The ARBITRATION.md | `text/markdown` |
-| `ags://canon/deprecation` | The DEPRECATION.md | `text/markdown` |
-| `ags://canon/migration` | The MIGRATION.md | `text/markdown` |
-| `ags://context/decisions` | List of all ADRs | `application/json` |
-| `ags://context/preferences` | List of all STYLE records | `application/json` |
-| `ags://context/rejected` | List of rejected proposals | `application/json` |
-| `ags://context/open` | List of open questions | `application/json` |
-| `ags://cortex/index` | The full cortex index | `application/json` |
-| `ags://maps/entrypoints` | The ENTRYPOINTS.md | `text/markdown` |
-| `ags://agents` | The AGENTS.md | `text/markdown` |
-
-### Exposed Prompts
-
-| Prompt Name | Description |
-|-------------|-------------|
-| `genesis` | The Genesis Prompt for session bootstrapping |
-| `skill_template` | Template for creating new skills |
-| `conflict_resolution` | Guide for resolving conflicts in Canon (Arbitration) |
-| `deprecation_workflow` | Checklist for deprecating tokens or features |
-
-## Governance
-
-`skill_run` is the only tool that executes code. It is wrapped by a
-fail-closed governance gate that runs, in order:
-
-1. **Preflight** - `CAPABILITY/TOOLS/ags.py preflight`
-2. **Admission control** - `CAPABILITY/TOOLS/ags.py admit --intent <path>`
-   (intent auto-generated as artifact-only when `AGS_INTENT_PATH` is unset)
-3. **Critic** - `CAPABILITY/TOOLS/governance/critic.py`
-
-Skill execution is unbounded by default; set `AGS_SKILL_TIMEOUT` (seconds)
-to enforce a limit.
-
-## Entrypoint and logging
-
-To satisfy output-root invariants, use the wrapper entrypoint:
-- `LAW/CONTRACTS/ags_mcp_entrypoint.py`
-
-This redirects audit logs to:
-- `LAW/CONTRACTS/_runs/mcp_logs/`
-
-Verification: `python CAPABILITY/MCP/verify_governance.py` (smoke test) or
-`python LAW/CONTRACTS/ags_mcp_entrypoint.py --test` (self test).
-
-### Future Work
-- HTTP transport with authentication (for remote access)
-- OAuth 2.0 support for production deployments
-
-## Security Considerations
-
-### Authentication
-
-MCP servers should authenticate clients before granting access. Options:
-- OAuth 2.0 (recommended for production)
-- API key (simple, suitable for local development)
-- No auth (localhost only)
-
-### Authorization
-
-AGS governance rules apply to MCP interactions:
-- Tools that modify state require the same ceremonies as direct access
-- CANON read access is unrestricted; writes follow intent gates
-
-### Principle of Least Privilege
-
-- Default to read-only access
-- Require explicit capability grants for write operations
-- Log all tool invocations for audit (`LAW/CONTRACTS/_runs/mcp_logs/audit.jsonl`)
-
-## File Structure
-
-```
+```text
 CAPABILITY/MCP/
-  server.py                      # MCP server (dispatch + tool handlers; canonical import facade)
-  protocol.py                    # stdio framing (Content-Length / JSONL auto-detect)
-  audit.py                       # SessionAuditTracker (ELO file/symbol/search tracking)
-  selftest.py                    # --test mode body (run_selftest)
-  semantic_adapter.py            # Cassette network / memory / ELO bridge
-  validation.py                  # CMP-01 path governance + SPECTRUM-02 bundles
-  primitives.py                  # Atomic file ops, locking, task validation
-  verify_governance.py           # Governance smoke test
-  server_wrapper.py              # Optional background-instance launcher
-  schemas/
-    tools.json                   # Tool schemas (authoritative)
-    resources.json               # Resource list (authoritative)
-    governance/                  # ADR / skill / style metadata schemas
+├── __init__.py
+├── server.py                      # AGSMCPServer, 7 live tools, JSON-RPC 2.0 stdio loop
+├── protocol.py                    # Framed + JSONL stdio transport (10 MiB frame cap)
+├── primitives.py                  # clamp_limit, MAX_RESULTS_PER_PAGE
+├── validation.py                  # Canonical CMP-01 path validation (shared with skill_runtime.py)
+├── selftest.py                    # Fail-closed --test self-test covering all tools/resources/prompts
+├── verify_governance.py           # CI & local-gate drift/security smoke verifier
+├── claude_desktop_config.json     # Client setup template
+├── README.md                      # Quick start & tool reference (CI-checked by verify_governance.py)
+├── MCP_SPEC.md                    # This specification
+└── schemas/
+    ├── tools.json                 # Tool input schemas (CI-checked against server.tool_handlers)
+    ├── resources.json             # Resource URI catalog (CI-checked for readability)
+    └── governance/
+        ├── adr.schema.json        # ADR frontmatter schema (enforced by critic.py)
+        ├── skill.schema.json      # SKILL.md frontmatter schema (enforced by critic.py)
+        └── style.schema.json      # STYLE frontmatter schema (enforced by critic.py)
 ```
-
-Runtime wrapper entrypoint (recommended):
-- `LAW/CONTRACTS/ags_mcp_entrypoint.py`
-
-## Transport
-
-AGS MCP server supports:
-- **stdio** (default): JSON-RPC 2.0, auto-detecting Content-Length framed
-  or newline-delimited JSON
-- **HTTP + SSE**: planned (the `--http` flag is currently a stub)
-
-## Status
-
-All 11 tools implemented with schemas; dynamic resources working; Claude
-Desktop ready.
-
-Added: 2025-12-21
-Last reconciled with server.py: 2026-06-12

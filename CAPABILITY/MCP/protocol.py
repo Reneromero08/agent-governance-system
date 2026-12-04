@@ -2,14 +2,19 @@
 """
 MCP stdio transport framing.
 
-Extracted from server.py. Pure functions for reading and writing JSON-RPC
-messages in either Content-Length framed mode (VS Code, Antigravity, most
-MCP clients) or newline-delimited JSON mode (simpler clients). The mode is
-auto-detected from the first message and then pinned for the session.
+Pure functions for reading and writing JSON-RPC 2.0 messages in either
+Content-Length framed mode or newline-delimited JSON (JSONL) mode.
+Mode is auto-detected from the first non-blank message and pinned per session.
 """
 
+from __future__ import annotations
+
 import json
-from typing import Dict, Optional, Tuple
+from typing import Any, Dict, Optional, Tuple
+
+# Hard cap on framed message size (10 MiB) to prevent OOM DoS via bogus Content-Length.
+MAX_FRAME_BYTES = 10 * 1024 * 1024
+MAX_HEADER_LINES = 32
 
 
 def _read_exact(stream, n: int) -> bytes:
@@ -23,40 +28,42 @@ def _read_exact(stream, n: int) -> bytes:
     return bytes(buf)
 
 
-def _read_message(stdin, mode: Optional[str]) -> Tuple[Optional[Dict], Optional[str]]:
+def _looks_like_header(line: bytes) -> bool:
+    stripped = line.lstrip()
+    if not stripped or stripped[:1] in (b"{", b"["):
+        return False
+    return b":" in stripped
+
+
+def _read_message(stdin, mode: Optional[str]) -> Tuple[Optional[Any], Optional[str]]:
     """Read one MCP message in either framed (Content-Length) or JSONL mode.
 
-    Returns: (request_dict_or_none, detected_mode)
+    Returns: (parsed_json_or_none, detected_mode)
     """
     if mode == "jsonl":
         line = stdin.readline()
         if not line:
             return None, None
-        # Skip blank lines
         while line in (b"\r\n", b"\n"):
             line = stdin.readline()
             if not line:
                 return None, None
         return json.loads(line.decode("utf-8", errors="replace")), "jsonl"
 
-    # framed or auto-detect
     first = stdin.readline()
     if not first:
         return None, None
-
-    # Skip blank lines
     while first in (b"\r\n", b"\n"):
         first = stdin.readline()
         if not first:
             return None, None
 
-    if not first.lower().startswith(b"content-length:"):
-        # Auto-detect fallback: treat as JSONL.
+    if not _looks_like_header(first):
         if mode == "framed":
             raise ValueError("Expected Content-Length header, got JSON line")
         return json.loads(first.decode("utf-8", errors="replace")), "jsonl"
 
-    # Framed: read headers until blank line
+    # Framed mode: read headers in any order until blank line
     headers = [first]
     while True:
         line = stdin.readline()
@@ -65,22 +72,38 @@ def _read_message(stdin, mode: Optional[str]) -> Tuple[Optional[Dict], Optional[
         if line in (b"\r\n", b"\n"):
             break
         headers.append(line)
+        if len(headers) > MAX_HEADER_LINES:
+            raise ValueError("Too many framing headers")
 
     content_length: Optional[int] = None
-    for h in headers:
-        if h.lower().startswith(b"content-length:"):
-            content_length = int(h.split(b":", 1)[1].strip())
+    for header in headers:
+        if header.lower().startswith(b"content-length:"):
+            raw_len = header.split(b":", 1)[1].strip()
+            content_length = int(raw_len)
             break
+
     if content_length is None:
         raise ValueError("Missing Content-Length header")
+    if content_length < 0:
+        raise ValueError(f"Negative Content-Length: {content_length}")
+    if content_length > MAX_FRAME_BYTES:
+        raise ValueError(
+            f"Content-Length {content_length} exceeds MAX_FRAME_BYTES ({MAX_FRAME_BYTES})"
+        )
 
     body = _read_exact(stdin, content_length)
     return json.loads(body.decode("utf-8", errors="replace")), "framed"
 
 
-def _write_framed_json(stdout, message: Dict) -> None:
+def _write_framed_json(stdout, message: Dict[str, Any]) -> None:
     body = json.dumps(message, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     header = f"Content-Length: {len(body)}\r\n\r\n".encode("ascii")
     stdout.write(header)
+    stdout.write(body)
+    stdout.flush()
+
+
+def _write_jsonl(stdout, message: Dict[str, Any]) -> None:
+    body = (json.dumps(message, separators=(",", ":"), ensure_ascii=False) + "\n").encode("utf-8")
     stdout.write(body)
     stdout.flush()

@@ -2,6 +2,13 @@
 
 # Changelog
 
+## 2026-12-04: Clean up and harden CAPABILITY/MCP (~60% smaller, zero ML/cassette deps, stdio-safe)
+
+- Removed 6 dead/broken MCP files (`cortex_geometric.py`, `server_wrapper.py`, `board_roles.json`, `QUICKSTART.md`, legacy ELO `audit.py`, and stdout-corrupting `semantic_adapter.py`), slimmed `primitives.py` (`460L -> 25L`) and `validation.py` (`598L -> 285L`, removing 0-caller SPECTRUM-02 traversal holes + adding `run_id` validation), and wired `CAPABILITY/TOOLS/agents/skill_runtime.py` to delegate CMP-01 validation to `CAPABILITY/MCP/validation.py`.
+- Hardened `CAPABILITY/MCP/server.py`, `protocol.py`, and `selftest.py`: fixed `context_search` path traversal, added `MAX_FRAME_BYTES` (10 MiB) and header-order support, fixed JSONL parse-error responses (`-32700` with `"id": null`), added `ping` + `protocolVersion` negotiation + proper `-32002`/`-32602` codes, fixed direct `python CAPABILITY/MCP/server.py` launch, eliminated leaked `intent/<uuid>` dirs on startup, locked `_audit_log` writes, fixed `skill_run` `category/name` resolution + `_TEMPLATE` block + bounded timeouts, and made `selftest.py` fail closed across all tools/resources/prompts.
+- Replaced the 5 broken/stale MCP tools (`cassette_network_query`, `semantic_stats`, `memory`, `find_related`, `codebook_lookup`) and dead `ags://cortex/index` resource with a 7-tool pure-stdlib surface (`canon_read`, `context_search`, `context_review`, `cortex_query`, `skill_discovery`, `skill_run`, `session_info`) synced across `schemas/{tools,resources}.json`, `README.md`, `MCP_SPEC.md`, `claude_desktop_config.json`, and `verify_governance.py`.
+- Cleaned `CAPABILITY/SKILLS/mcp-toolkit/` (removed dead `build`/`adapt`/`message_board` stubs and stale `cortex.build.py`/`system1.db`/Windows `.lnk` code), wired `CAPABILITY/MCP/verify_governance.py` into `ci_local_gate.py --full`, expanded `01_core/test_mcp_server_governance.py` with real stdio JSONL round-trip/framing/traversal tests, and added `INBOX/12-04-2026-06-01_MCP_CLEANUP_AND_HARDENING_REPORT.md`.
+
 ## 2026-12-04: Parallelize Contracts CI & local runner + add canon/runner/skill negative tests
 
 - Enabled `--dist=loadgroup` with `pytest-xdist` across all suites (including `mcp-capability` via `@pytest.mark.xdist_group("phase65_registry")` on the 3 shared-registry files), parallelized `LAW/CONTRACTS/runner.py` across distinct skills (`ThreadPoolExecutor`, deterministic order, clean `--json` output), and updated `.github/workflows/contracts.yml` to use treeless checkout (`filter: blob:none`, `fetch-tags: false`) and `uv pip install` with pip fallback.

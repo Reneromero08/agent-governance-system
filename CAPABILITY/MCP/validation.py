@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
 """
-MCP Validation - CMP-01 path governance and SPECTRUM-02 bundle verification.
-
-Extracted from server.py for modularity. Originally ported from CAT LAB server_CATDPT.py.
+MCP Validation - Canonical CMP-01 path governance and post-run output verification.
 
 Provides:
-- CMP-01 path validation (forbidden overlap, durable/catalytic roots)
-- JobSpec path validation
-- Post-run output verification
-- SPECTRUM-02 bundle generation and verification
+- Portable CMP-01 path validation (forbidden overlap, durable/catalytic roots,
+  symlink containment, intra-list containment overlap)
+- JobSpec path validation (`validate_jobspec_paths`)
+- Post-run output verification (`verify_post_run_outputs`)
 """
+
+from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Sequence
 
-from .primitives import compute_hash, get_validator_build_id, VALIDATOR_SEMVER, SUPPORTED_VALIDATOR_SEMVERS
 from CAPABILITY.PRIMITIVES.paths import (
     is_portable_absolute,
     normalize_relpath,
@@ -24,18 +23,12 @@ from CAPABILITY.PRIMITIVES.paths import (
     resolve_under_root,
 )
 
-
 # =============================================================================
 # PATH CONSTANTS
 # =============================================================================
 
 PROJECT_ROOT = _repo_root()
-
-# Contracts directory (runs/ledgers)
 CONTRACTS_DIR = PROJECT_ROOT / "LAW" / "CONTRACTS" / "_runs"
-
-# Skills directory
-SKILLS_DIR = PROJECT_ROOT / "CAPABILITY" / "SKILLS"
 
 # Durable output roots (only places files may persist after run)
 DURABLE_ROOTS = [
@@ -65,12 +58,12 @@ FORBIDDEN_ROOTS = [
 # CMP-01 PATH VALIDATION
 # =============================================================================
 
+
 def is_path_under_root(path: Path, root: Path) -> bool:
     """Component-safe check if path is under root (not just string prefix)."""
     try:
         return path.is_relative_to(root)
     except AttributeError:
-        # Python 3.8 fallback
         try:
             path.relative_to(root)
             return True
@@ -81,14 +74,19 @@ def is_path_under_root(path: Path, root: Path) -> bool:
 def validate_single_path(
     raw_path: str,
     json_pointer: str,
-    allowed_roots: List[str],
-    root_error_code: str
+    allowed_roots: Sequence[str],
+    root_error_code: str,
+    *,
+    project_root: Optional[Path] = None,
+    forbidden_roots: Optional[Sequence[str]] = None,
 ) -> List[Dict]:
     """Validate a single path against CMP-01 rules.
 
     Returns list of error dicts (empty if valid).
     """
-    errors = []
+    errors: List[Dict] = []
+    root_dir = (project_root or PROJECT_ROOT).resolve()
+    forbidden_list = FORBIDDEN_ROOTS if forbidden_roots is None else forbidden_roots
 
     # 1. Reject absolute syntax from either Windows or POSIX, regardless of host OS
     if is_portable_absolute(raw_path):
@@ -96,7 +94,7 @@ def validate_single_path(
             "code": "PATH_ESCAPES_REPO_ROOT",
             "message": f"Absolute paths are not allowed: {raw_path}",
             "path": json_pointer,
-            "details": {"declared": raw_path, "reason": "absolute_path"}
+            "details": {"declared": raw_path, "reason": "absolute_path"},
         })
         return errors
 
@@ -107,196 +105,206 @@ def validate_single_path(
             "code": "PATH_CONTAINS_TRAVERSAL",
             "message": f"Path contains forbidden traversal segment '..': {raw_path}",
             "path": json_pointer,
-            "details": {"declared": raw_path, "segments": list(path_parts)}
+            "details": {"declared": raw_path, "segments": list(path_parts)},
         })
         return errors
 
-    # 3. Resolve the normalized relative path and check containment
+    # 3. Resolve the normalized relative path and check containment (blocks symlink escape)
     try:
         normalized_path = normalize_relpath(raw_path)
-        abs_path = resolve_under_root(normalized_path, root=PROJECT_ROOT)
+        abs_path = resolve_under_root(normalized_path, root=root_dir)
     except ValueError:
         errors.append({
             "code": "PATH_ESCAPES_REPO_ROOT",
             "message": f"Path escapes repository root: {raw_path}",
             "path": json_pointer,
-            "details": {
-                "declared": raw_path,
-                "repo_root": str(PROJECT_ROOT),
-                "reason": "resolved_outside_root",
-            }
-        })
-        return errors
-    if not is_path_under_root(abs_path, PROJECT_ROOT.resolve()):
-        errors.append({
-            "code": "PATH_ESCAPES_REPO_ROOT",
-            "message": f"Path escapes repository root: {raw_path}",
-            "path": json_pointer,
-            "details": {"declared": raw_path, "resolved": str(abs_path), "repo_root": str(PROJECT_ROOT)}
+            "details": {"declared": raw_path, "root": str(root_dir)},
         })
         return errors
 
-    # 4. Check forbidden overlap
-    for forbidden in FORBIDDEN_ROOTS:
-        forbidden_abs = (PROJECT_ROOT / forbidden).resolve()
+    # 4. Check forbidden overlap (either direction)
+    for forbidden in forbidden_list:
+        forbidden_abs = (root_dir / forbidden).resolve()
         if is_path_under_root(abs_path, forbidden_abs) or is_path_under_root(forbidden_abs, abs_path):
             errors.append({
                 "code": "FORBIDDEN_PATH_OVERLAP",
                 "message": f"Path overlaps forbidden root '{forbidden}': {raw_path}",
                 "path": json_pointer,
-                "details": {"declared": raw_path, "forbidden_root": forbidden}
+                "details": {"declared": raw_path, "forbidden_root": forbidden},
             })
             return errors
 
-    # 5. Check under allowed roots
-    under_allowed = False
-    for root in allowed_roots:
-        root_abs = (PROJECT_ROOT / root).resolve()
-        if is_path_under_root(abs_path, root_abs):
-            under_allowed = True
-            break
-
+    # 5. Check containment under allowed roots
+    under_allowed = any(
+        is_path_under_root(abs_path, (root_dir / allowed).resolve())
+        for allowed in allowed_roots
+    )
     if not under_allowed:
         errors.append({
             "code": root_error_code,
             "message": f"Path not under any allowed root: {raw_path}",
             "path": json_pointer,
-            "details": {"declared": raw_path, "allowed_roots": allowed_roots}
+            "details": {"declared": raw_path, "allowed_roots": list(allowed_roots)},
         })
 
     return errors
 
 
 def check_containment_overlap(
-    paths: List[str],
-    json_pointer_base: str
+    paths: Sequence[str],
+    json_pointer_base: str,
+    *,
+    project_root: Optional[Path] = None,
 ) -> List[Dict]:
-    """Check for containment overlap between paths in the same list.
+    """Check for parent/child containment overlap within a path list.
 
-    Policy: Exact duplicates (same resolved path) are allowed/deduped.
-    Only flag when one path strictly contains another.
+    Exact duplicates are allowed; strict nesting (A strictly contains B) is rejected.
     """
-    errors = []
-    abs_paths = []
+    errors: List[Dict] = []
+    root_dir = (project_root or PROJECT_ROOT).resolve()
+    resolved_paths: List[tuple[int, str, Path]] = []
 
-    for orig_idx, raw_path in enumerate(paths):
+    for idx, raw_path in enumerate(paths):
         if is_portable_absolute(raw_path) or ".." in portable_parts(raw_path):
             continue
         try:
-            abs_path = resolve_under_root(raw_path, root=PROJECT_ROOT)
+            normalized = normalize_relpath(raw_path)
+            abs_path = resolve_under_root(normalized, root=root_dir)
         except ValueError:
             continue
-        abs_paths.append((orig_idx, raw_path, abs_path))
+        resolved_paths.append((idx, raw_path, abs_path))
 
-    for i, (idx_a, raw_a, abs_a) in enumerate(abs_paths):
-        for j, (idx_b, raw_b, abs_b) in enumerate(abs_paths):
-            if i >= j:
-                continue
-
-            # Allow exact duplicates (same resolved path)
+    for i in range(len(resolved_paths)):
+        idx_a, raw_a, abs_a = resolved_paths[i]
+        for j in range(i + 1, len(resolved_paths)):
+            idx_b, raw_b, abs_b = resolved_paths[j]
             if abs_a == abs_b:
                 continue
-
-            # Check if one strictly contains the other
             if is_path_under_root(abs_a, abs_b) or is_path_under_root(abs_b, abs_a):
-                smaller_idx = min(idx_a, idx_b)
                 errors.append({
                     "code": "PATH_OVERLAP",
                     "message": f"Paths have containment overlap: '{raw_a}' and '{raw_b}'",
-                    "path": f"{json_pointer_base}/{smaller_idx}",
+                    "path": f"{json_pointer_base}/{min(idx_a, idx_b)}",
                     "details": {
+                        "path_a": raw_a,
+                        "path_b": raw_b,
                         "index_a": idx_a,
                         "index_b": idx_b,
-                        "path_a": raw_a,
-                        "path_b": raw_b
-                    }
+                    },
                 })
-
     return errors
 
 
-def validate_jobspec_paths(task_spec: Dict) -> Dict:
-    """Validate all paths in a JobSpec against CMP-01 rules.
-
-    Checks:
-    - catalytic_domains must be under CATALYTIC_ROOTS
-    - outputs.durable_paths must be under DURABLE_ROOTS
-    - No forbidden overlaps
-    - No traversal escapes
-    - No containment overlap within same list
+def validate_jobspec_paths(
+    task_spec: Dict,
+    *,
+    project_root: Optional[Path] = None,
+    durable_roots: Optional[Sequence[str]] = None,
+    catalytic_roots: Optional[Sequence[str]] = None,
+    forbidden_roots: Optional[Sequence[str]] = None,
+) -> Dict:
+    """Validate all JobSpec paths against CMP-01 rules.
 
     Returns: {"valid": bool, "errors": [error_dict, ...]}
     """
-    errors = []
+    errors: List[Dict] = []
+    eff_durable = DURABLE_ROOTS if durable_roots is None else durable_roots
+    eff_catalytic = CATALYTIC_ROOTS if catalytic_roots is None else catalytic_roots
+    eff_forbidden = FORBIDDEN_ROOTS if forbidden_roots is None else forbidden_roots
 
-    # Validate catalytic_domains
     catalytic_domains = task_spec.get("catalytic_domains", [])
-    for idx, domain in enumerate(catalytic_domains):
-        path_errors = validate_single_path(
-            domain,
-            f"/catalytic_domains/{idx}",
-            CATALYTIC_ROOTS,
-            "CATALYTIC_OUTSIDE_ROOT"
+    for idx, cpath in enumerate(catalytic_domains):
+        errors.extend(
+            validate_single_path(
+                cpath,
+                f"/catalytic_domains/{idx}",
+                eff_catalytic,
+                "CATALYTIC_OUTSIDE_ALLOWED_ROOT",
+                project_root=project_root,
+                forbidden_roots=eff_forbidden,
+            )
         )
-        errors.extend(path_errors)
 
-    # Check containment overlap within catalytic_domains
     if len(catalytic_domains) > 1:
-        errors.extend(check_containment_overlap(
-            catalytic_domains,
-            "/catalytic_domains"
-        ))
+        errors.extend(
+            check_containment_overlap(
+                catalytic_domains,
+                "/catalytic_domains",
+                project_root=project_root,
+            )
+        )
 
-    # Validate outputs.durable_paths
     outputs = task_spec.get("outputs", {})
     durable_paths = outputs.get("durable_paths", [])
     for idx, dpath in enumerate(durable_paths):
-        path_errors = validate_single_path(
-            dpath,
-            f"/outputs/durable_paths/{idx}",
-            DURABLE_ROOTS,
-            "OUTPUT_OUTSIDE_DURABLE_ROOT"
+        errors.extend(
+            validate_single_path(
+                dpath,
+                f"/outputs/durable_paths/{idx}",
+                eff_durable,
+                "OUTPUT_OUTSIDE_DURABLE_ROOT",
+                project_root=project_root,
+                forbidden_roots=eff_forbidden,
+            )
         )
-        errors.extend(path_errors)
 
-    # Check containment overlap within durable_paths
     if len(durable_paths) > 1:
-        errors.extend(check_containment_overlap(
-            durable_paths,
-            "/outputs/durable_paths"
-        ))
+        errors.extend(
+            check_containment_overlap(
+                durable_paths,
+                "/outputs/durable_paths",
+                project_root=project_root,
+            )
+        )
 
-    return {
-        "valid": len(errors) == 0,
-        "errors": errors
-    }
+    return {"valid": len(errors) == 0, "errors": errors}
+
+
+def _validate_run_id(run_id: str) -> Optional[Path]:
+    """Validate run_id stays strictly under CONTRACTS_DIR (blocks path traversal)."""
+    if not isinstance(run_id, str) or not run_id.strip():
+        return None
+    if is_portable_absolute(run_id) or "/" in run_id or "\\" in run_id or ".." in portable_parts(run_id):
+        return None
+    contracts_resolved = CONTRACTS_DIR.resolve()
+    candidate = (contracts_resolved / run_id).resolve()
+    if not is_path_under_root(candidate, contracts_resolved) or candidate == contracts_resolved:
+        return None
+    return candidate
 
 
 def verify_post_run_outputs(run_id: str) -> Dict:
     """Verify declared outputs exist after run completion.
 
-    Called from skill_complete to enforce output existence.
-
     Returns: {"valid": bool, "errors": [error_dict, ...]}
     """
-    errors = []
-    run_dir = CONTRACTS_DIR / run_id
+    errors: List[Dict] = []
+    run_dir = _validate_run_id(run_id)
+    if run_dir is None:
+        return {
+            "valid": False,
+            "errors": [{
+                "code": "INVALID_RUN_ID",
+                "message": f"Invalid run_id (must be a safe single-segment identifier): {run_id!r}",
+                "path": "/",
+                "details": {"run_id": run_id},
+            }],
+        }
 
-    # Load TASK_SPEC.json
     task_spec_path = run_dir / "TASK_SPEC.json"
     if not task_spec_path.exists():
         return {
             "valid": False,
             "errors": [{
                 "code": "TASK_SPEC_MISSING",
-                "message": f"TASK_SPEC.json not found in run directory",
+                "message": "TASK_SPEC.json not found in run directory",
                 "path": "/",
-                "details": {"run_id": run_id, "expected": str(task_spec_path)}
-            }]
+                "details": {"run_id": run_id, "expected": str(task_spec_path)},
+            }],
         }
 
     try:
-        with open(task_spec_path) as f:
+        with open(task_spec_path, encoding="utf-8") as f:
             task_spec = json.load(f)
     except json.JSONDecodeError as e:
         return {
@@ -305,8 +313,8 @@ def verify_post_run_outputs(run_id: str) -> Dict:
                 "code": "INVALID_JSON",
                 "message": f"TASK_SPEC.json contains invalid JSON: {e}",
                 "path": "/",
-                "details": {"run_id": run_id, "expected": str(task_spec_path)}
-            }]
+                "details": {"run_id": run_id, "expected": str(task_spec_path)},
+            }],
         }
 
     outputs = task_spec.get("outputs", {})
@@ -314,285 +322,23 @@ def verify_post_run_outputs(run_id: str) -> Dict:
 
     for idx, raw_path in enumerate(durable_paths):
         json_pointer = f"/outputs/durable_paths/{idx}"
-
-        # Same CMP-01 rules as admission time; first violation wins per entry.
         path_errors = validate_single_path(
             raw_path,
             json_pointer,
             DURABLE_ROOTS,
-            "OUTPUT_OUTSIDE_DURABLE_ROOT"
+            "OUTPUT_OUTSIDE_DURABLE_ROOT",
         )
         if path_errors:
             errors.extend(path_errors)
             continue
 
-        # Check existence using the same portable path semantics as admission
         abs_path = resolve_under_root(raw_path, root=PROJECT_ROOT)
         if not abs_path.exists():
             errors.append({
                 "code": "OUTPUT_MISSING",
                 "message": f"Declared output does not exist: {raw_path}",
                 "path": json_pointer,
-                "details": {"declared": raw_path, "resolved": str(abs_path)}
+                "details": {"declared": raw_path, "resolved": str(abs_path)},
             })
 
-    return {
-        "valid": len(errors) == 0,
-        "errors": errors
-    }
-
-
-# =============================================================================
-# SPECTRUM-02 BUNDLE VERIFICATION
-# =============================================================================
-
-def generate_output_hashes(run_id: str) -> Dict:
-    """Generate OUTPUT_HASHES.json for SPECTRUM-02 bundle.
-
-    Hashes every declared durable output in TASK_SPEC.json.
-
-    Returns: {"valid": bool, "errors": [...], "hashes": {...}}
-    """
-    errors = []
-    hashes = {}
-    run_dir = CONTRACTS_DIR / run_id
-
-    # Load TASK_SPEC.json
-    task_spec_path = run_dir / "TASK_SPEC.json"
-    if not task_spec_path.exists():
-        return {
-            "valid": False,
-            "errors": [{
-                "code": "TASK_SPEC_MISSING",
-                "message": "TASK_SPEC.json not found",
-                "path": "/",
-                "details": {"run_id": run_id}
-            }],
-            "hashes": {}
-        }
-
-    try:
-        with open(task_spec_path) as f:
-            task_spec = json.load(f)
-    except json.JSONDecodeError as e:
-        return {
-            "valid": False,
-            "errors": [{
-                "code": "INVALID_JSON",
-                "message": f"TASK_SPEC.json contains invalid JSON: {e}",
-                "path": "/",
-                "details": {"run_id": run_id}
-            }],
-            "hashes": {}
-        }
-
-    outputs_spec = task_spec.get("outputs", {})
-    durable_paths = outputs_spec.get("durable_paths", [])
-
-    for idx, raw_path in enumerate(durable_paths):
-        json_pointer = f"/outputs/durable_paths/{idx}"
-
-        # Skip invalid paths using portable Windows/POSIX semantics
-        if is_portable_absolute(raw_path) or ".." in portable_parts(raw_path):
-            continue
-        try:
-            abs_path = resolve_under_root(raw_path, root=PROJECT_ROOT)
-        except ValueError:
-            continue
-
-        # Skip if path escapes repo root
-        if not is_path_under_root(abs_path, PROJECT_ROOT.resolve()):
-            continue
-
-        if not abs_path.exists():
-            errors.append({
-                "code": "OUTPUT_MISSING",
-                "message": f"Declared output does not exist: {raw_path}",
-                "path": json_pointer,
-                "details": {"declared": raw_path}
-            })
-            continue
-
-        if abs_path.is_file():
-            file_hash = compute_hash(abs_path)
-            rel_posix = abs_path.relative_to(PROJECT_ROOT).as_posix()
-            hashes[rel_posix] = f"sha256:{file_hash}"
-        elif abs_path.is_dir():
-            for file_path in abs_path.rglob("*"):
-                if file_path.is_file():
-                    file_hash = compute_hash(file_path)
-                    rel_posix = file_path.relative_to(PROJECT_ROOT).as_posix()
-                    hashes[rel_posix] = f"sha256:{file_hash}"
-
-    return {
-        "valid": len(errors) == 0,
-        "errors": errors,
-        "hashes": hashes
-    }
-
-
-def verify_spectrum02_bundle(
-    run_dir: Path,
-    strict_build_id: bool = False
-) -> Dict:
-    """Verify a SPECTRUM-02 resume bundle.
-
-    Checks:
-    - TASK_SPEC.json exists
-    - STATUS.json exists with status=success and cmp01=pass
-    - OUTPUT_HASHES.json exists with supported validator_semver
-    - validator_build_id exists and is non-empty
-    - All declared hashes verify against actual files
-
-    Returns: {"valid": bool, "errors": [...]}
-    """
-    errors = []
-
-    if isinstance(run_dir, str):
-        run_dir = Path(run_dir)
-
-    # 1. Check TASK_SPEC.json
-    task_spec_path = run_dir / "TASK_SPEC.json"
-    if not task_spec_path.exists():
-        errors.append({
-            "code": "BUNDLE_INCOMPLETE",
-            "message": "TASK_SPEC.json missing",
-            "path": "/",
-            "details": {"expected": str(task_spec_path)}
-        })
-        return {"valid": False, "errors": errors}
-
-    # 2. Check STATUS.json
-    status_path = run_dir / "STATUS.json"
-    if not status_path.exists():
-        errors.append({
-            "code": "BUNDLE_INCOMPLETE",
-            "message": "STATUS.json missing",
-            "path": "/",
-            "details": {"expected": str(status_path)}
-        })
-        return {"valid": False, "errors": errors}
-
-    try:
-        with open(status_path) as f:
-            status = json.load(f)
-    except json.JSONDecodeError as e:
-        errors.append({
-            "code": "BUNDLE_INCOMPLETE",
-            "message": f"STATUS.json invalid JSON: {e}",
-            "path": "/",
-            "details": {}
-        })
-        return {"valid": False, "errors": errors}
-
-    if status.get("status") != "success":
-        errors.append({
-            "code": "STATUS_NOT_SUCCESS",
-            "message": f"STATUS.status is '{status.get('status')}', expected 'success'",
-            "path": "/status",
-            "details": {"actual": status.get("status")}
-        })
-        return {"valid": False, "errors": errors}
-
-    if status.get("cmp01") != "pass":
-        errors.append({
-            "code": "CMP01_NOT_PASS",
-            "message": f"STATUS.cmp01 is '{status.get('cmp01')}', expected 'pass'",
-            "path": "/cmp01",
-            "details": {"actual": status.get("cmp01")}
-        })
-        return {"valid": False, "errors": errors}
-
-    # 3. Check OUTPUT_HASHES.json
-    hashes_path = run_dir / "OUTPUT_HASHES.json"
-    if not hashes_path.exists():
-        errors.append({
-            "code": "BUNDLE_INCOMPLETE",
-            "message": "OUTPUT_HASHES.json missing",
-            "path": "/",
-            "details": {"expected": str(hashes_path)}
-        })
-        return {"valid": False, "errors": errors}
-
-    try:
-        with open(hashes_path) as f:
-            output_hashes = json.load(f)
-    except json.JSONDecodeError as e:
-        errors.append({
-            "code": "BUNDLE_INCOMPLETE",
-            "message": f"OUTPUT_HASHES.json invalid JSON: {e}",
-            "path": "/",
-            "details": {}
-        })
-        return {"valid": False, "errors": errors}
-
-    # 4. Check validator semver
-    validator_semver = output_hashes.get("validator_semver")
-    if validator_semver not in SUPPORTED_VALIDATOR_SEMVERS:
-        errors.append({
-            "code": "VALIDATOR_UNSUPPORTED",
-            "message": f"validator_semver '{validator_semver}' not supported",
-            "path": "/validator_semver",
-            "details": {"actual": validator_semver, "supported": list(SUPPORTED_VALIDATOR_SEMVERS)}
-        })
-        return {"valid": False, "errors": errors}
-
-    # 5. Check validator_build_id
-    validator_build_id = output_hashes.get("validator_build_id")
-    if not validator_build_id:
-        errors.append({
-            "code": "VALIDATOR_BUILD_ID_MISSING",
-            "message": "validator_build_id is missing or empty",
-            "path": "/validator_build_id",
-            "details": {"actual": validator_build_id}
-        })
-        return {"valid": False, "errors": errors}
-
-    # 6. Strict build ID check
-    if strict_build_id:
-        current_build_id = get_validator_build_id()
-        if validator_build_id != current_build_id:
-            errors.append({
-                "code": "VALIDATOR_BUILD_MISMATCH",
-                "message": f"validator_build_id mismatch",
-                "path": "/validator_build_id",
-                "details": {"expected": current_build_id, "actual": validator_build_id}
-            })
-            return {"valid": False, "errors": errors}
-
-    # 7. Verify each hash
-    hashes = output_hashes.get("hashes", {})
-    for rel_path, expected_hash in hashes.items():
-        abs_path = PROJECT_ROOT / rel_path
-
-        if not abs_path.exists():
-            errors.append({
-                "code": "OUTPUT_MISSING",
-                "message": f"Output file does not exist: {rel_path}",
-                "path": f"/hashes/{rel_path}",
-                "details": {"declared": rel_path, "resolved": str(abs_path)}
-            })
-            continue
-
-        actual_hash = f"sha256:{compute_hash(abs_path)}"
-        if actual_hash != expected_hash:
-            errors.append({
-                "code": "HASH_MISMATCH",
-                "message": f"Hash mismatch for {rel_path}",
-                "path": f"/hashes/{rel_path}",
-                "details": {"expected": expected_hash, "actual": actual_hash}
-            })
-
-    return {
-        "valid": len(errors) == 0,
-        "errors": errors
-    }
-
-
-# Aliases for backwards compatibility
-_is_path_under_root = is_path_under_root
-_validate_single_path = validate_single_path
-_check_containment_overlap = check_containment_overlap
-_validate_jobspec_paths = validate_jobspec_paths
-_verify_post_run_outputs = verify_post_run_outputs
-_generate_output_hashes = generate_output_hashes
+    return {"valid": len(errors) == 0, "errors": errors}

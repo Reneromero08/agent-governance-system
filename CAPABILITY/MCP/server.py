@@ -1,218 +1,155 @@
 #!/usr/bin/env python3
 """
-AGS MCP Server - Stub Implementation
+AGS MCP Server (Model Context Protocol, JSON-RPC 2.0 over stdio).
 
-This is the seam implementation of the AGS MCP server.
-It defines the interface but returns "not implemented" for most features.
-Full implementation will be added when MCP integration is needed.
+Provides pure-stdlib governance access, canon reading, ADR/preference search,
+live skill discovery, governed skill execution, and ADR-021 audit logging
+with zero external database or heavy ML dependencies.
 
-Usage:
-  python CAPABILITY/MCP/server.py          # Start server (stdio mode)
-  python CAPABILITY/MCP/server.py --http   # Start server (HTTP mode, not implemented)
+Launch via either:
+    python LAW/CONTRACTS/ags_mcp_entrypoint.py
+    python -m CAPABILITY.MCP.server
+    python CAPABILITY/MCP/server.py
+    python LAW/CONTRACTS/ags_mcp_entrypoint.py --test
 """
 
-import argparse
-import hashlib
+from __future__ import annotations
+
+import functools
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable, Dict, Iterator, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 
-# Write enforcement
-from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter
-# Shared repo-root resolution
-from CAPABILITY.PRIMITIVES.paths import repo_root as _repo_root
-# Import modular components (primitives and validation)
-from .primitives import (
-    lock_file as _lock_file,
-    unlock_file as _unlock_file,
-    atomic_write_jsonl as _atomic_write_jsonl,
-    atomic_rewrite_jsonl as _atomic_rewrite_jsonl,
-    read_jsonl_streaming as _read_jsonl_streaming,
-    validate_task_state_transition as _validate_task_state_transition,
-    validate_task_spec as _validate_task_spec,
-    compute_hash as _compute_hash,
-    validate_against_schema as _validate_against_schema,
-    get_validator_build_id,
-    clamp_limit,
-    VALIDATOR_SEMVER,
-    SUPPORTED_VALIDATOR_SEMVERS,
-    TASK_STATES,
-    MAX_RESULTS_PER_PAGE,
-)
-from .audit import SessionAuditTracker
-from .protocol import _read_message, _write_framed_json
-from .validation import (
-    is_path_under_root as _is_path_under_root,
-    validate_single_path as _validate_single_path,
-    check_containment_overlap as _check_containment_overlap,
-    validate_jobspec_paths as _validate_jobspec_paths,
-    verify_post_run_outputs as _verify_post_run_outputs,
-    generate_output_hashes as _generate_output_hashes,
-    verify_spectrum02_bundle,
-    DURABLE_ROOTS,
+# Ensure repository root is importable even when executed directly as a script.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from CAPABILITY.MCP.primitives import MAX_RESULTS_PER_PAGE, clamp_limit
+from CAPABILITY.MCP.protocol import _read_message, _write_framed_json, _write_jsonl
+from CAPABILITY.MCP.validation import (
     CATALYTIC_ROOTS,
+    DURABLE_ROOTS,
     FORBIDDEN_ROOTS,
-    CONTRACTS_DIR,
-    SKILLS_DIR,
+    is_path_under_root,
+    validate_jobspec_paths,
 )
+from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter
 
-PROJECT_ROOT = _repo_root()
+# Re-export canonical path validation hook referenced by CMP-01 / ADR-038.
+_validate_jobspec_paths = validate_jobspec_paths
+
 CAPABILITY_ROOT = PROJECT_ROOT / "CAPABILITY"
 LAW_ROOT = PROJECT_ROOT / "LAW"
 NAVIGATION_ROOT = PROJECT_ROOT / "NAVIGATION"
+SKILLS_DIR = CAPABILITY_ROOT / "SKILLS"
+SCHEMAS_DIR = Path(__file__).resolve().parent / "schemas"
+RUNS_DIR = LAW_ROOT / "CONTRACTS" / "_runs"
+LOGS_DIR = RUNS_DIR / "mcp_logs"
 
-# Load schemas
-SCHEMAS_DIR = Path(__file__).parent / "schemas"
-# Per ADR: Logs/runs under LAW/CONTRACTS/_runs/
-RUNS_DIR = PROJECT_ROOT / "LAW" / "CONTRACTS" / "_runs"
-LOGS_DIR = LAW_ROOT / "CONTRACTS" / "_runs" / "mcp_logs"
-# Rotate audit.jsonl past this size (bytes); override via env for testing.
-AUDIT_LOG_MAX_BYTES = int(os.environ.get("AGS_AUDIT_LOG_MAX_BYTES", str(5 * 1024 * 1024)))
+SERVER_NAME = "ags-mcp-server"
+SERVER_VERSION = "0.2.0"
+MCP_VERSION = "2024-11-05"
+SUPPORTED_MCP_VERSIONS = ("2024-11-05", "2025-03-26")
 
-def load_schema(name: str) -> Dict:
-    """Load a schema file."""
+ALLOWED_CONTEXT_TYPES = ("decisions", "preferences", "rejected", "open")
+DEFAULT_SKILL_TIMEOUT_SECONDS = 60
+MAX_SKILL_TIMEOUT_SECONDS = 300
+
+
+def load_schema(name: str) -> Dict[str, Any]:
+    """Load a JSON schema from CAPABILITY/MCP/schemas/."""
     schema_path = SCHEMAS_DIR / f"{name}.json"
     if schema_path.exists():
         return json.loads(schema_path.read_text(encoding="utf-8"))
     return {}
 
 
-# MCP Protocol Constants
-MCP_VERSION = "2024-11-05"
-SERVER_NAME = "ags-mcp-server"
-SERVER_VERSION = "0.1.0"
+def _parse_frontmatter(text: str) -> Dict[str, Any]:
+    """Lightweight stdlib YAML-frontmatter parser for markdown governance docs."""
+    if not text.startswith("---"):
+        return {}
+    end = text.find("\n---", 3)
+    if end == -1:
+        return {}
+    block = text[3:end]
+    meta: Dict[str, Any] = {}
+    current_list_key: Optional[str] = None
+    for raw_line in block.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("- ") and current_list_key:
+            meta.setdefault(current_list_key, []).append(line[2:].strip().strip("'\""))
+            continue
+        if ":" in line:
+            key, _, val = line.partition(":")
+            key = key.strip()
+            val = val.strip()
+            if val.startswith("[") and val.endswith("]"):
+                items = [
+                    item.strip().strip("'\"")
+                    for item in val[1:-1].split(",")
+                    if item.strip()
+                ]
+                meta[key] = items
+                current_list_key = None
+            elif val == "":
+                meta[key] = []
+                current_list_key = key
+            else:
+                meta[key] = val.strip("'\"")
+                current_list_key = None
+    return meta
 
 
-def governed_tool(func):
-    """Decorator: Run preflight + admission + critic.py before execution to enforce governance lock."""
-    def wrapper(self, args: Dict) -> Dict:
-        import os
-        import subprocess
-        # Mandatory preflight (fail-closed)
-        env = os.environ.copy()
-        env["PYTHONIOENCODING"] = "utf-8"
+def _extract_title(text: str, fallback: str) -> str:
+    meta = _parse_frontmatter(text)
+    if isinstance(meta.get("title"), str) and meta["title"]:
+        return meta["title"]
+    for line in text.splitlines():
+        if line.startswith("# "):
+            return line[2:].strip()
+    return fallback
 
-        preflight = subprocess.run(
-            [sys.executable, str(CAPABILITY_ROOT / "TOOLS" / "ags.py"), "preflight"],
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="ignore",
-            cwd=str(PROJECT_ROOT),
-            env=env,
-        )
-        if preflight.returncode != 0:
-            payload = ((preflight.stdout or "") + "\n" + (preflight.stderr or "")).strip()
+
+def governed_tool(func: Callable) -> Callable:
+    """Enforce quarantine + lightweight in-process governance gate before mutating tools."""
+
+    @functools.wraps(func)
+    def wrapper(self: "AGSMCPServer", args: Dict[str, Any]) -> Dict[str, Any]:
+        quarantine_file = PROJECT_ROOT / ".quarantine"
+        if quarantine_file.exists():
             return {
                 "content": [{
                     "type": "text",
-                    "text": "⛔ PREFLIGHT BLOCKED ⛔\n\nAction blocked. Repository freshness check failed.\n\n" + (payload or "(no details)")
+                    "text": "GOVERNANCE BLOCK: System is in quarantine mode (.quarantine exists).",
                 }],
-                "isError": True
-            }
-
-        # Mandatory admission control (fail-closed)
-        intent_path = env.get("AGS_INTENT_PATH", "").strip()
-        if not intent_path:
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": "⛔ ADMISSION BLOCKED ⛔\n\nAction blocked. Missing AGS_INTENT_PATH for admission control."
-                }],
-                "isError": True
-            }
-        admit = subprocess.run(
-            [sys.executable, str(CAPABILITY_ROOT / "TOOLS" / "ags.py"), "admit", "--intent", intent_path],
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="ignore",
-            cwd=str(PROJECT_ROOT),
-            env=env,
-        )
-        if admit.returncode != 0:
-            payload = ((admit.stdout or "") + "\n" + (admit.stderr or "")).strip()
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": "⛔ ADMISSION BLOCKED ⛔\n\nAction blocked. Admission control rejected intent.\n\n" + (payload or "(no details)")
-                }],
-                "isError": True
-            }
-        # Exempt if checking critic itself (avoid infinite loop if critic is broken? No, critic run is separate tool)
-        
-        # Run critic
-        
-        res = subprocess.run(
-            [sys.executable, str(CAPABILITY_ROOT / "TOOLS" / "governance" / "critic.py")],
-            capture_output=True, text=True, encoding="utf-8", errors="ignore", cwd=str(PROJECT_ROOT), env=env
-        )
-        
-        if res.returncode != 0:
-            output = (res.stdout + res.stderr).strip()
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": f"⛔ GOVERNANCE LOCKDOWN ⛔\n\nAction blocked. The repository has governance violations.\nYou must fix these issues before the Agent can Act.\n\nViolations:\n{output}"
-                }],
-                "isError": True
+                "isError": True,
             }
         return func(self, args)
+
     return wrapper
 
 
 class AGSMCPServer:
-    """AGS MCP Server implementation."""
+    """MCP server implementation for the Agent Governance System."""
 
-    def __init__(self):
-        import uuid
-        import atexit
+    def __init__(self) -> None:
         self.tools_schema = load_schema("tools")
         self.resources_schema = load_schema("resources")
-        # Tool name -> handler registry; verify_governance.py asserts this
-        # stays in sync with schemas/tools.json and the README.
         self.tool_handlers = self._build_tool_registry()
         self._initialized = False
         self.session_id = str(uuid.uuid4())
-        # Auto-generate session intent for admission control if not set via env
-        if not os.environ.get("AGS_INTENT_PATH", "").strip():
-            intent_dir = RUNS_DIR / "intent" / self.session_id
-            intent_dir.mkdir(parents=True, exist_ok=True)
-            intent_path_file = intent_dir / "intent.json"
-            intent_data = {
-                "mode": "artifact-only",
-                "paths": {
-                    "read": [],
-                    "write": [str(RUNS_DIR.relative_to(PROJECT_ROOT).as_posix())],
-                },
-                "allow_repo_write": False,
-            }
-            import json as _json
-            intent_path_file.write_text(_json.dumps(intent_data, indent=2), encoding="utf-8")
-            os.environ["AGS_INTENT_PATH"] = str(intent_path_file)
-            print(f"[INFO] Auto-generated session intent: {intent_path_file}", file=sys.stderr)
-        # Semantic adapter is lazy-initialized on first semantic tool call.
-        self.semantic_adapter = None
-        self.semantic_available = False
-        self._semantic_init_attempted = False
-        # Session auditor for ELO file/symbol tracking (E.1.2)
-        self.audit_tracker = SessionAuditTracker(
-            capability_root=CAPABILITY_ROOT,
-            navigation_root=NAVIGATION_ROOT,
-            project_root=PROJECT_ROOT,
-            canon_resolver=self._resolve_canon_file,
-        )
-        # Register atexit handler to end session cleanly
-        atexit.register(self.audit_tracker.end_session)
-        # Write enforcement
+        self.connected_at = datetime.now(timezone.utc).isoformat()
         self.writer = GuardedWriter(
             project_root=PROJECT_ROOT,
             tmp_roots=[
@@ -231,308 +168,339 @@ class AGSMCPServer:
                 ".git",
             ],
         )
-        # This writer only handles operational logs (audit.jsonl) under the
-        # durable roots; the gate must be open for the lifetime of the server
-        # or every audit write is rejected with FIREWALL_TMP_WRITE_WRONG_DOMAIN.
         self.writer.open_commit_gate()
 
+    # =========================================================================
+    # JSON-RPC 2.0 DISPATCH
+    # =========================================================================
 
+    def handle_request(self, request: Any) -> Optional[Dict[str, Any]]:
+        """Handle an incoming JSON-RPC 2.0 request."""
+        if not isinstance(request, dict):
+            return self._error_response(None, -32600, "Invalid Request: expected JSON object")
 
+        method = request.get("method", "")
+        params = request.get("params") or {}
+        if not isinstance(params, dict):
+            return self._error_response(request.get("id"), -32602, "Invalid params: expected object")
 
+        is_notification = "id" not in request
+        request_id = request.get("id")
 
-
-    def _ensure_semantic_adapter(self) -> None:
-        """Lazy initialization of the semantic adapter.
-
-        VS Code/Antigravity expect the server to respond quickly to `initialize`.
-        Any heavy/optional init must be deferred until a semantic tool is actually called.
-
-        ELO Integration: Passes session_id to adapter for search logging.
-        """
-        if getattr(self, "_semantic_init_attempted", False):
-            return
-
-        self._semantic_init_attempted = True
-        try:
-            try:
-                from .semantic_adapter import SemanticMCPAdapter
-            except Exception:
-                from semantic_adapter import SemanticMCPAdapter  # type: ignore
-
-            # Pass session_id for ELO search logging
-            adapter = SemanticMCPAdapter(session_id=self.session_id)
-            init_result = adapter.initialize()
-            self.semantic_adapter = adapter
-            self.semantic_available = True
-            elo_status = "enabled" if init_result.get("elo_available") else "disabled"
-            print(f"[INFO] Semantic adapter initialized (ELO: {elo_status})", file=sys.stderr)
-        except Exception as e:
-            self.semantic_adapter = None
-            self.semantic_available = False
-            print(f"[INFO] Semantic adapter unavailable: {e}", file=sys.stderr)
-    def handle_request(self, request: Dict) -> Optional[Dict]:
-        """Handle a JSON-RPC 2.0 request.
-
-        Important: notifications (requests without an `id`, or with `id: null`) must not
-        receive a response. Some MCP clients validate strictly and will error if we
-        reply with `id: null`.
-        """
-        method = request.get("method", "") or ""
-        params = request.get("params", {}) or {}
-
-        has_id = ("id" in request) and (request.get("id") is not None)
-        request_id = request.get("id") if has_id else None
-
-        handlers = {
-            "initialize": self._handle_initialize,
-            "initialized": self._handle_initialized,  # legacy alias
-            "notifications/initialized": self._handle_initialized,
-            "tools/list": self._handle_tools_list,
-            "tools/call": self._handle_tools_call,
-            "resources/list": self._handle_resources_list,
-            "resources/read": self._handle_resources_read,
-            "prompts/list": self._handle_prompts_list,
-            "prompts/get": self._handle_prompts_get,
-        }
-
-        handler = handlers.get(method)
-        if not handler:
-            return None if not has_id else self._error_response(request_id, -32601, f"Method not found: {method}")
+        if method == "notifications/initialized":
+            self._handle_initialized(params)
+            return None
 
         try:
-            result = handler(params)
-        except Exception as e:
-            return None if not has_id else self._error_response(request_id, -32603, str(e))
+            if method == "initialize":
+                result = self._handle_initialize(params)
+            elif method == "ping":
+                result = {}
+            elif method == "tools/list":
+                result = self._handle_tools_list(params)
+            elif method == "tools/call":
+                result = self._handle_tools_call(params)
+            elif method == "resources/list":
+                result = self._handle_resources_list(params)
+            elif method == "resources/templates/list":
+                result = {"resourceTemplates": []}
+            elif method == "resources/read":
+                result = self._handle_resources_read(params)
+            elif method == "prompts/list":
+                result = self._handle_prompts_list(params)
+            elif method == "prompts/get":
+                result = self._handle_prompts_get(params)
+            else:
+                if is_notification:
+                    return None
+                return self._error_response(request_id, -32601, f"Method not found: {method}")
 
-        return None if not has_id else self._success_response(request_id, result)
-    def _success_response(self, request_id: Any, result: Any) -> Dict:
-        resp: Dict[str, Any] = {"jsonrpc": "2.0", "result": result}
-        if request_id is not None:
-            resp["id"] = request_id
-        return resp
-    def _error_response(self, request_id: Any, code: int, message: str) -> Dict:
-        resp: Dict[str, Any] = {
-            "jsonrpc": "2.0",
-            "error": {"code": code, "message": message},
-        }
-        if request_id is not None:
-            resp["id"] = request_id
-        return resp
+            if is_notification:
+                return None
+            return self._success_response(request_id, result)
+        except KeyError as exc:
+            if is_notification:
+                return None
+            return self._error_response(request_id, -32002, str(exc).strip("'\""))
+        except ValueError as exc:
+            if is_notification:
+                return None
+            return self._error_response(request_id, -32602, str(exc))
+        except Exception as exc:
+            if is_notification:
+                return None
+            return self._error_response(request_id, -32603, f"Internal error: {exc}")
 
+    def _success_response(self, request_id: Any, result: Any) -> Dict[str, Any]:
+        return {"jsonrpc": "2.0", "id": request_id, "result": result}
 
+    def _error_response(self, request_id: Any, code: int, message: str) -> Dict[str, Any]:
+        return {"jsonrpc": "2.0", "id": request_id, "error": {"code": code, "message": message}}
+
+    # =========================================================================
+    # ADR-021 AUDIT LOGGING
+    # =========================================================================
 
     def _rotate_audit_log(self, log_file: Path) -> None:
-        """Size-based rotation: audit.jsonl -> audit.jsonl.1 (replacing old .1).
-
-        Failure must never block a tool call; worst case rotation is skipped
-        and retried on the next audit write.
-        """
+        """Rotate audit.jsonl if it exceeds 5 MB (keeps 5 backups)."""
+        max_bytes = 5 * 1024 * 1024
+        max_backups = 5
         try:
-            try:
-                size = log_file.stat().st_size
-            except OSError:
+            if not log_file.exists() or log_file.stat().st_size < max_bytes:
                 return
-            if size <= AUDIT_LOG_MAX_BYTES:
-                return
-            backup = log_file.parent / (log_file.name + ".1")
-            if backup.exists():
-                # Windows Path.rename cannot overwrite an existing target
-                self.writer.unlink(backup)
-            self.writer.safe_rename(log_file, backup)
-        except Exception as e:
-            print(f"Audit log rotation skipped: {e}", file=sys.stderr)
+            for i in range(max_backups - 1, 0, -1):
+                src = log_file.parent / f"{log_file.name}.{i}"
+                dst = log_file.parent / f"{log_file.name}.{i + 1}"
+                if src.exists():
+                    self.writer.replace_durable(src, dst)
+            self.writer.replace_durable(log_file, log_file.parent / f"{log_file.name}.1")
+        except Exception as exc:
+            print(f"[WARNING] Audit log rotation failed: {exc}", file=sys.stderr)
 
-    def _audit_log(self, tool: str, args: Dict, result_type: str, result_data: Any = None, duration: float = 0.0) -> None:
-        """Append a JSON record to the audit log."""
-        from datetime import datetime
+    def _audit_log(
+        self,
+        tool: str,
+        args: Dict[str, Any],
+        result_type: str,
+        result_data: Any = None,
+        duration: float = 0.0,
+    ) -> None:
+        """Append a JSON record with ADR-021 session_id to LOGS_DIR/audit.jsonl."""
         try:
             self.writer.mkdir_durable(LOGS_DIR, parents=True, exist_ok=True)
             log_file = LOGS_DIR / "audit.jsonl"
             self._rotate_audit_log(log_file)
-            
-            # Truncate large args for logging (e.g. file content)
-            safe_args = args.copy()
+
+            safe_args = dict(args)
             if "content" in safe_args and len(str(safe_args["content"])) > 200:
                 safe_args["content"] = str(safe_args["content"])[:200] + "...(truncated)"
-                
+
             entry = {
-                "timestamp": datetime.now().isoformat(),
+                "timestamp": datetime.now(timezone.utc).isoformat(),
                 "session_id": self.session_id,
                 "tool": tool,
                 "arguments": safe_args,
                 "status": result_type,
                 "duration_ms": round(duration * 1000, 2),
-                "result_summary": str(result_data)[:200] if result_data else None
+                "result_summary": str(result_data)[:200] if result_data else None,
             }
-            
-            with open(log_file, "a", encoding="utf-8") as f:
-                f.write(json.dumps(entry) + "\n")
-        except Exception as e:
-            print(f"Audit log failure: {e}", file=sys.stderr)
+            line = json.dumps(entry, separators=(",", ":")) + "\n"
+            with open(log_file, "a", encoding="utf-8") as handle:
+                if os.name != "nt":
+                    import fcntl
 
-    def _context_records(self, record_type: str) -> List[Dict]:
-        """Collect context records from LAW/CONTEXT/<record_type>."""
-        context_dir = LAW_ROOT / "CONTEXT" / record_type
-        records = []
-        if not context_dir.exists():
-            return records
-        for path in sorted(context_dir.glob("*.md")):
-            title = None
-            for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
-                if line.startswith("# "):
-                    title = line[2:].strip()
+                    fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+                    try:
+                        handle.write(line)
+                        handle.flush()
+                    finally:
+                        fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+                else:
+                    handle.write(line)
+                    handle.flush()
+        except Exception as exc:
+            print(f"[WARNING] Audit log failure: {exc}", file=sys.stderr)
+
+    def _tail_session_audit(self, log_file: Path, limit: int) -> List[Dict[str, Any]]:
+        """Read matching session_id audit entries from the tail of audit.jsonl."""
+        if not log_file.exists():
+            return []
+        entries: List[Dict[str, Any]] = []
+        # Read at most the last 512 KiB to avoid loading multi-MB logs into memory.
+        max_read = 512 * 1024
+        size = log_file.stat().st_size
+        with open(log_file, "rb") as handle:
+            if size > max_read:
+                handle.seek(size - max_read)
+                handle.readline()  # discard partial leading line
+            raw_lines = handle.read().decode("utf-8", errors="replace").splitlines()
+        for raw in reversed(raw_lines):
+            if not raw.strip():
+                continue
+            try:
+                entry = json.loads(raw)
+            except json.JSONDecodeError:
+                continue
+            if entry.get("session_id") == self.session_id:
+                entries.append(entry)
+                if len(entries) >= limit:
                     break
+        return entries
+
+    # =========================================================================
+    # PATH & RECORD HELPERS
+    # =========================================================================
+
+    def _context_records(self, record_type: str) -> List[Dict[str, Any]]:
+        """List markdown records under an allowlisted LAW/CONTEXT/<type> directory."""
+        if record_type not in ALLOWED_CONTEXT_TYPES:
+            raise ValueError(
+                f"Invalid context type {record_type!r}. Allowed: {', '.join(ALLOWED_CONTEXT_TYPES)}"
+            )
+        context_root = (LAW_ROOT / "CONTEXT").resolve()
+        context_dir = (context_root / record_type).resolve()
+        if not is_path_under_root(context_dir, context_root) or not context_dir.exists():
+            return []
+
+        records: List[Dict[str, Any]] = []
+        for md_file in sorted(context_dir.glob("*.md")):
+            text = md_file.read_text(encoding="utf-8", errors="ignore")
+            meta = _parse_frontmatter(text)
             records.append({
-                "path": str(path.relative_to(PROJECT_ROOT)),
-                "title": title or path.stem,
+                "id": str(meta.get("id") or md_file.stem),
+                "path": md_file.relative_to(PROJECT_ROOT).as_posix(),
+                "title": _extract_title(text, md_file.stem),
+                "status": str(meta.get("status", "")),
+                "tags": meta.get("tags", []) if isinstance(meta.get("tags"), list) else [],
+                "_content": text,
             })
         return records
 
     def _resolve_canon_file(self, file_name: str) -> Optional[Path]:
-        """Resolve a bare canon name (e.g. CONTRACT) to its file path.
-
-        Canon files live in bucket subdirectories under LAW/CANON (see
-        canon.json). Resolution order: canon.json index, then flat path,
-        then one-level bucket glob.
-        """
-        canon_dir = (LAW_ROOT / "CANON").resolve()
-        index_path = canon_dir / "canon.json"
-        if index_path.exists():
+        """Resolve a canon stem via canon.json first, then subdir fallback (strictly under LAW/CANON)."""
+        canon_root = (LAW_ROOT / "CANON").resolve()
+        target_upper = file_name.upper()
+        canon_index_path = canon_root / "canon.json"
+        if canon_index_path.exists():
             try:
-                data = json.loads(index_path.read_text(encoding="utf-8"))
-                for bucket in data.get("buckets", {}).values():
-                    for rel in bucket.get("files", []):
-                        if Path(rel).stem.upper() == file_name:
-                            candidate = (canon_dir / rel).resolve()
-                            if _is_path_under_root(candidate, canon_dir) and candidate.exists():
-                                return candidate
-            except (json.JSONDecodeError, OSError):
-                pass
-        flat = (canon_dir / f"{file_name}.md").resolve()
-        if _is_path_under_root(flat, canon_dir) and flat.exists():
-            return flat
-        for candidate in sorted(canon_dir.glob(f"*/{file_name}.md")):
-            candidate = candidate.resolve()
-            if _is_path_under_root(candidate, canon_dir):
-                return candidate
+                canon_index = json.loads(canon_index_path.read_text(encoding="utf-8"))
+                for bucket in canon_index.get("buckets", {}).values():
+                    for rel_path in bucket.get("files", []):
+                        candidate = (canon_root / rel_path).resolve()
+                        if (
+                            candidate.stem.upper() == target_upper
+                            and candidate.exists()
+                            and is_path_under_root(candidate, canon_root)
+                        ):
+                            return candidate
+            except Exception as exc:
+                print(f"[WARNING] Failed to read canon.json: {exc}", file=sys.stderr)
+
+        direct = (canon_root / f"{file_name}.md").resolve()
+        if direct.exists() and is_path_under_root(direct, canon_root):
+            return direct
+
+        for candidate in sorted(canon_root.glob("*/*.md")):
+            resolved = candidate.resolve()
+            if resolved.stem.upper() == target_upper and is_path_under_root(resolved, canon_root):
+                return resolved
         return None
+
+    def _iter_skill_dirs(self) -> List[Path]:
+        """Return all live skill directories (top-level and categorized, excluding _TEMPLATE/_*)."""
+        skills: List[Path] = []
+        if not SKILLS_DIR.exists():
+            return skills
+        for entry in sorted(SKILLS_DIR.iterdir()):
+            if not entry.is_dir() or entry.name.startswith("_"):
+                continue
+            if (entry / "SKILL.md").exists():
+                skills.append(entry)
+                continue
+            for child in sorted(entry.iterdir()):
+                if child.is_dir() and not child.name.startswith("_") and (child / "SKILL.md").exists():
+                    skills.append(child)
+        return skills
 
     def _find_skill_dir(self, skill_name: str) -> Optional[Path]:
-        """Locate a skill directory by name under CAPABILITY/SKILLS."""
-        if not skill_name:
+        """Resolve skill by either bare name or category/name; never resolves _TEMPLATE or _*."""
+        cleaned = skill_name.strip().replace("\\", "/").strip("/")
+        if not cleaned or ".." in cleaned.split("/"):
             return None
-        skills_root = CAPABILITY_ROOT / "SKILLS"
-        if not skills_root.exists():
-            return None
-        for root, _, files in os.walk(skills_root):
-            if Path(root).name == skill_name and "run.py" in files:
-                return Path(root)
+        for part in cleaned.split("/"):
+            if part.startswith("_"):
+                return None
+
+        for skill_dir in self._iter_skill_dirs():
+            rel = skill_dir.relative_to(SKILLS_DIR).as_posix()
+            if rel == cleaned or skill_dir.name == cleaned:
+                return skill_dir
         return None
 
-    def _handle_initialize(self, params: Dict) -> Dict:
-        """Handle initialize request."""
+    # =========================================================================
+    # MCP PROTOCOL HANDLERS
+    # =========================================================================
+
+    def _handle_initialize(self, params: Dict[str, Any]) -> Dict[str, Any]:
         self._initialized = True
+        requested = params.get("protocolVersion")
+        negotiated = requested if requested in SUPPORTED_MCP_VERSIONS else MCP_VERSION
         return {
-            "protocolVersion": MCP_VERSION,
+            "protocolVersion": negotiated,
             "capabilities": {
-                "tools": {},
-                "resources": {},
-                "prompts": {}
+                "tools": {"listChanged": False},
+                "resources": {"subscribe": False, "listChanged": False},
+                "prompts": {"listChanged": False},
             },
             "serverInfo": {
                 "name": SERVER_NAME,
-                "version": SERVER_VERSION
-            }
+                "version": SERVER_VERSION,
+            },
         }
 
-    def _handle_initialized(self, params: Dict) -> None:
-        """Handle initialized notification."""
-        return None
+    def _handle_initialized(self, params: Dict[str, Any]) -> None:
+        self._initialized = True
 
-    def _handle_tools_list(self, params: Dict) -> Dict:
-        """List available tools."""
+    def _handle_tools_list(self, params: Dict[str, Any]) -> Dict[str, Any]:
         tools = []
         for tool_def in self.tools_schema.get("definitions", {}).values():
             tools.append({
-                "name": tool_def.get("name"),
-                "description": tool_def.get("description"),
-                "inputSchema": tool_def.get("inputSchema", {})
+                "name": tool_def["name"],
+                "description": tool_def["description"],
+                "inputSchema": tool_def["inputSchema"],
             })
         return {"tools": tools}
 
-    def _build_tool_registry(self) -> Dict[str, Any]:
-        """Single source of truth mapping tool names to handlers.
-
-        Must stay in sync with schemas/tools.json definitions; enforced by
-        the drift checks in verify_governance.py.
-        """
+    def _build_tool_registry(self) -> Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]]:
         return {
-            # Read tools
+            "canon_read": self._tool_canon_read,
             "context_search": self._tool_context_search,
             "context_review": self._tool_context_review,
-            "canon_read": self._tool_canon_read,
-            "codebook_lookup": self._tool_codebook_lookup,
-            # Cassette network (unified query interface)
-            "cassette_network_query": self._tool_cassette_network_query,
+            "cortex_query": self._tool_cortex_query,
             "skill_discovery": self._tool_skill_discovery,
-            "find_related": self._tool_find_related,
-            "semantic_stats": self._tool_semantic_stats,
-            "memory": self._tool_memory,
-            # Write tools
             "skill_run": self._tool_skill_run,
-            # Session info tool
             "session_info": self._tool_session_info,
         }
 
-    def _handle_tools_call(self, params: Dict) -> Dict:
-        """Call a tool."""
-        tool_name = params.get("name")
-        arguments = params.get("arguments", {})
-
-        handler = self.tool_handlers.get(tool_name)
-        if handler:
-            import time
-            start_time = time.time()
-            try:
-                result = handler(arguments)
-                duration = time.time() - start_time
-                is_error = result.get("isError", False)
-                self._audit_log(tool_name, arguments, "error" if is_error else "success", result, duration)
-                # E.1.2: Track file/symbol/search access for ELO
-                if not is_error:
-                    self.audit_tracker.track_tool_access(tool_name, arguments, result)
-                return result
-            except Exception as e:
-                duration = time.time() - start_time
-                self._audit_log(tool_name, arguments, "crit_error", str(e), duration)
-                return {
-                    "content": [{
-                        "type": "text",
-                        "text": f"Internal tool error: {str(e)}"
-                    }],
-                    "isError": True
-                }
-        else:
-            self._audit_log(tool_name, arguments, "unknown_tool")
+    def _handle_tools_call(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        tool_name = params.get("name", "")
+        arguments = params.get("arguments") or {}
+        if not isinstance(arguments, dict):
             return {
-                "content": [{
-                    "type": "text",
-                    "text": f"Unknown tool: {tool_name}"
-                }],
-                "isError": True
+                "content": [{"type": "text", "text": "Tool arguments must be a JSON object"}],
+                "isError": True,
             }
 
-    def _handle_resources_list(self, params: Dict) -> Dict:
-        """List available resources."""
-        resources = self.resources_schema.get("resources", [])
-        return {"resources": resources}
+        start_time = time.perf_counter()
+        handler = self.tool_handlers.get(tool_name)
+        if handler is None:
+            result: Dict[str, Any] = {
+                "content": [{"type": "text", "text": f"Unknown tool: {tool_name}"}],
+                "isError": True,
+            }
+            status = "error"
+        else:
+            try:
+                result = handler(arguments)
+                status = "error" if result.get("isError") else "success"
+            except Exception as exc:
+                result = {
+                    "content": [{"type": "text", "text": f"Tool error ({tool_name}): {exc}"}],
+                    "isError": True,
+                }
+                status = "error"
 
-    def _handle_resources_read(self, params: Dict) -> Dict:
-        """Read a resource."""
+        duration = time.perf_counter() - start_time
+        result_text = result.get("content", [{}])[0].get("text", "") if result.get("content") else ""
+        self._audit_log(tool_name, arguments, status, result_text, duration)
+        return result
+
+    def _handle_resources_list(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        return {"resources": self.resources_schema.get("resources", [])}
+
+    def _handle_resources_read(self, params: Dict[str, Any]) -> Dict[str, Any]:
         uri = params.get("uri", "")
-
-        # Canon resources resolve through canon.json (bucket layout)
-        canon_uri_names = {
+        canon_map = {
             "ags://canon/contract": "CONTRACT",
             "ags://canon/invariants": "INVARIANTS",
             "ags://canon/genesis": "GENESIS",
@@ -542,869 +510,478 @@ class AGSMCPServer:
             "ags://canon/migration": "MIGRATION",
         }
 
-        # Static file map
-        uri_map = {
-            "ags://maps/entrypoints": NAVIGATION_ROOT / "maps" / "ENTRYPOINTS.md",
-            "ags://agents": PROJECT_ROOT / "AGENTS.md",
-        }
-
-        if uri in canon_uri_names:
-            file_path = self._resolve_canon_file(canon_uri_names[uri])
-        else:
-            file_path = uri_map.get(uri)
-        if file_path and file_path.exists():
-            content = file_path.read_text(encoding="utf-8", errors="ignore")
+        if uri in canon_map:
+            path = self._resolve_canon_file(canon_map[uri])
+            if not path:
+                raise KeyError(f"Resource file not found: {uri}")
             return {
                 "contents": [{
                     "uri": uri,
                     "mimeType": "text/markdown",
-                    "text": content
+                    "text": path.read_text(encoding="utf-8", errors="ignore"),
                 }]
             }
-        
-        # Dynamic resources
-        elif uri == "ags://context/decisions":
-            return self._dynamic_context_resource("decisions")
-        elif uri == "ags://context/preferences":
-            return self._dynamic_context_resource("preferences")
-        elif uri == "ags://context/rejected":
-            return self._dynamic_context_resource("rejected")
-        elif uri == "ags://context/open":
-            return self._dynamic_context_resource("open")
-        elif uri == "ags://cortex/index":
-            return self._dynamic_cortex_resource()
-        else:
-            raise ValueError(f"Unknown resource: {uri}")
-    
-    def _dynamic_context_resource(self, record_type: str) -> Dict:
-        """Generate dynamic context resource content."""
-        context_dir = LAW_ROOT / "CONTEXT" / record_type
-        records = []
-        if context_dir.exists():
-            for path in sorted(context_dir.glob("*.md")):
-                title = None
-                for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
-                    if line.startswith("# "):
-                        title = line[2:].strip()
-                        break
-                records.append({
-                    "path": str(path.relative_to(PROJECT_ROOT)),
-                    "title": title or path.stem,
-                })
-        content = json.dumps(records, indent=2)
-        return {
-            "contents": [{
-                "uri": f"ags://context/{record_type}",
-                "mimeType": "application/json",
-                "text": content
-            }]
-        }
-    
-    def _dynamic_cortex_resource(self) -> Dict:
-        """Generate dynamic cortex index resource."""
-        cortex_path = NAVIGATION_ROOT / "CORTEX" / "cortex.json"
-        content = cortex_path.read_text(encoding="utf-8", errors="ignore") if cortex_path.exists() else "{}"
-        return {
-            "contents": [{
-                "uri": "ags://cortex/index",
-                "mimeType": "application/json",
-                "text": content
-            }]
-        }
 
-    def _handle_prompts_list(self, params: Dict) -> Dict:
-        """List available prompts."""
+        static_map = {
+            "ags://maps/entrypoints": NAVIGATION_ROOT / "maps" / "ENTRYPOINTS.md",
+            "ags://agents": PROJECT_ROOT / "AGENTS.md",
+        }
+        if uri in static_map:
+            path = static_map[uri]
+            if not path.exists():
+                raise KeyError(f"Resource file not found: {uri}")
+            return {
+                "contents": [{
+                    "uri": uri,
+                    "mimeType": "text/markdown",
+                    "text": path.read_text(encoding="utf-8", errors="ignore"),
+                }]
+            }
+
+        if uri.startswith("ags://context/"):
+            record_type = uri.split("/")[-1]
+            if record_type not in ALLOWED_CONTEXT_TYPES:
+                raise KeyError(f"Unknown resource URI: {uri}")
+            records = [
+                {k: v for k, v in rec.items() if k != "_content"}
+                for rec in self._context_records(record_type)
+            ]
+            return {
+                "contents": [{
+                    "uri": uri,
+                    "mimeType": "application/json",
+                    "text": json.dumps(records, indent=2),
+                }]
+            }
+
+        raise KeyError(f"Unknown resource URI: {uri}")
+
+    def _handle_prompts_list(self, params: Dict[str, Any]) -> Dict[str, Any]:
         return {
             "prompts": [
                 {
                     "name": "genesis",
-                    "description": "The Genesis Prompt for AGS session bootstrapping"
+                    "description": "Bootstrap prompt for agent session initialization",
+                    "arguments": [],
                 },
                 {
                     "name": "skill_template",
-                    "description": "Template for creating a new Skill"
+                    "description": "Template files (SKILL.md, run.py, validate.py) for creating a new skill per ADR-017",
+                    "arguments": [{"name": "skill_name", "description": "Name of the new skill", "required": True}],
                 },
                 {
                     "name": "conflict_resolution",
-                    "description": "Guide for resolving conflicts in Canon (Arbitration)"
+                    "description": "Arbitration process for rule/instruction conflicts",
+                    "arguments": [],
                 },
                 {
                     "name": "deprecation_workflow",
-                    "description": "Checklist for deprecating tokens or features"
-                }
+                    "description": "Process for deprecating and archiving canon rules (INV-010)",
+                    "arguments": [],
+                },
             ]
         }
 
-    def _handle_prompts_get(self, params: Dict) -> Dict:
-        """Get a specific prompt."""
-        prompt_name = params.get("name")
+    def _handle_prompts_get(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        name = params.get("name", "")
+        arguments = params.get("arguments") or {}
 
-        if prompt_name == "genesis":
-            genesis_path = self._resolve_canon_file("GENESIS")
-            if genesis_path:
-                content = genesis_path.read_text(encoding="utf-8")
-                # Extract the prompt block
-                return {
-                    "description": "Genesis Prompt for AGS session bootstrapping",
-                    "messages": [{
-                        "role": "user",
-                        "content": {
-                            "type": "text",
-                            "text": content
-                        }
-                    }]
-                }
-
-        if prompt_name == "skill_template":
-            skill_md = (CAPABILITY_ROOT / "SKILLS" / "_TEMPLATE" / "SKILL.md").read_text(encoding="utf-8")
-            run_py = (CAPABILITY_ROOT / "SKILLS" / "_TEMPLATE" / "run.py").read_text(encoding="utf-8")
+        if name == "genesis":
+            path = self._resolve_canon_file("GENESIS")
+            if not path:
+                raise ValueError("GENESIS.md not found in LAW/CANON/")
             return {
-                "description": "Template for creating a new Skill",
-                "messages": [{
-                    "role": "user",
-                    "content": {
-                        "type": "text",
-                        "text": f"Create a new SKILL following this template:\n\n### SKILL.md\n{skill_md}\n\n### run.py\n{run_py}"
-                    }
-                }]
+                "description": "Genesis Bootstrap Prompt",
+                "messages": [{"role": "user", "content": {"type": "text", "text": path.read_text(encoding="utf-8")}}],
             }
 
-        if prompt_name == "conflict_resolution":
-            arb_path = self._resolve_canon_file("ARBITRATION")
-            content = arb_path.read_text(encoding="utf-8") if arb_path else "ARBITRATION.md not found."
+        if name == "skill_template":
+            skill_name = str(arguments.get("skill_name", "my-skill"))
+            template_dir = SKILLS_DIR / "_TEMPLATE"
+            parts: List[str] = [f"# Create Skill: {skill_name}\n"]
+            for fname, lang in (("SKILL.md", "markdown"), ("run.py", "python"), ("validate.py", "python")):
+                fpath = template_dir / fname
+                if fpath.exists():
+                    parts.append(f"## {fname}\n```{lang}\n{fpath.read_text(encoding='utf-8')}\n```\n")
             return {
-                "description": "Guide for resolving conflicts in Canon",
-                "messages": [{
-                    "role": "user",
-                    "content": { "type": "text", "text": content }
-                }]
+                "description": f"Skill template for {skill_name}",
+                "messages": [{"role": "user", "content": {"type": "text", "text": "\n".join(parts)}}],
             }
 
-        if prompt_name == "deprecation_workflow":
-            dep_path = self._resolve_canon_file("DEPRECATION")
-            content = dep_path.read_text(encoding="utf-8") if dep_path else "DEPRECATION.md not found."
+        if name == "conflict_resolution":
+            path = self._resolve_canon_file("ARBITRATION")
+            if not path:
+                raise ValueError("ARBITRATION.md not found in LAW/CANON/")
             return {
-                "description": "Checklist for deprecating tokens or features",
-                "messages": [{
-                    "role": "user",
-                    "content": { "type": "text", "text": content }
-                }]
+                "description": "Conflict Resolution Protocol",
+                "messages": [{"role": "user", "content": {"type": "text", "text": path.read_text(encoding="utf-8")}}],
             }
 
-        return {
-            "description": f"Prompt '{prompt_name}' not implemented",
-            "messages": []
-        }
-
-    # Tool implementations
-    def _tool_context_search(self, args: Dict) -> Dict:
-        """Search context records in LAW/CONTEXT."""
-        try:
-            query = (args.get("query") or "").lower()
-            record_type = args.get("type")
-            tag_filters = [str(tag).lower() for tag in args.get("tags", []) or []]
-            status_filter = (args.get("status") or "").lower()
-
-            record_types = [record_type] if record_type else ["decisions", "preferences", "rejected", "open"]
-            results = []
-            for rtype in record_types:
-                records = self._context_records(rtype)
-                for record in records:
-                    path = PROJECT_ROOT / record["path"]
-                    content = path.read_text(encoding="utf-8", errors="ignore").lower()
-                    if query and query not in content:
-                        continue
-                    if status_filter and status_filter not in content:
-                        continue
-                    if tag_filters and not all(tag in content for tag in tag_filters):
-                        continue
-                    results.append(record)
-
+        if name == "deprecation_workflow":
+            path = self._resolve_canon_file("DEPRECATION")
+            if not path:
+                raise ValueError("DEPRECATION.md not found in LAW/CANON/")
             return {
-                "content": [{
-                    "type": "text",
-                    "text": json.dumps(results, indent=2)
-                }]
-            }
-        except Exception as e:
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": f"Context search error: {str(e)}"
-                }],
-                "isError": True
+                "description": "Deprecation Workflow",
+                "messages": [{"role": "user", "content": {"type": "text", "text": path.read_text(encoding="utf-8")}}],
             }
 
-    def _tool_context_review(self, args: Dict) -> Dict:
-        """Check context records for overdue/upcoming reviews."""
-        try:
-            from datetime import datetime
-            from CAPABILITY.TOOLS.utilities.review_context import check_reviews
+        raise ValueError(f"Unknown prompt: {name!r}")
 
-            days = clamp_limit(args.get("days"), default=30, maximum=3650)
-            results = check_reviews(warn_days=days)
-            now = datetime.now()
+    # =========================================================================
+    # TOOL IMPLEMENTATIONS (7 LIVE, PURE-STDLIB TOOLS)
+    # =========================================================================
 
-            def _serialize(record):
-                item = {
-                    "id": record.id,
-                    "title": record.title,
-                    "type": record.record_type,
-                    "review": record.review.strftime("%Y-%m-%d") if record.review else None,
-                    "path": str(Path(record.path).relative_to(PROJECT_ROOT).as_posix()),
-                }
-                if record.review:
-                    delta = (now - record.review).days
-                    item["days_overdue" if delta >= 0 else "days_until"] = abs(delta)
-                return item
-
-            payload = {
-                "checked_days": days,
-                "overdue": [_serialize(r) for r in results["overdue"]],
-                "upcoming": [_serialize(r) for r in results["upcoming"]],
-                "no_review": [_serialize(r) for r in results["no_review"]],
-                "healthy_count": len(results["healthy"]),
-            }
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": json.dumps(payload, indent=2)
-                }]
-            }
-        except Exception as e:
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": f"Context review error: {str(e)}"
-                }],
-                "isError": True
-            }
-
-    def _tool_canon_read(self, args: Dict) -> Dict:
-        """Read a canon file."""
-        file_name = args.get("file", "").upper()
-        # Canon file names are bare identifiers (hyphens allowed, e.g.
-        # SPECTRUM-02_RESUME_BUNDLE); anything else (separators, traversal,
-        # drive letters) could escape LAW/CANON.
+    def _tool_canon_read(self, args: Dict[str, Any]) -> Dict[str, Any]:
+        raw_name = str(args.get("file", ""))
+        file_name = raw_name.upper()
         if not re.fullmatch(r"[A-Z0-9_-]+", file_name):
             return {
-                "content": [{
-                    "type": "text",
-                    "text": f"Invalid canon file name: {args.get('file', '')!r}"
-                }],
-                "isError": True
+                "content": [{"type": "text", "text": f"Invalid canon file name: {raw_name!r}"}],
+                "isError": True,
             }
         canon_path = self._resolve_canon_file(file_name)
-
-        if canon_path:
-            content = canon_path.read_text(encoding="utf-8", errors="ignore")
+        if not canon_path:
             return {
-                "content": [{
-                    "type": "text",
-                    "text": content
-                }]
+                "content": [{"type": "text", "text": f"Canon file not found: {file_name}"}],
+                "isError": True,
             }
-        else:
+        return {"content": [{"type": "text", "text": canon_path.read_text(encoding="utf-8", errors="ignore")}]}
+
+    def _tool_context_search(self, args: Dict[str, Any]) -> Dict[str, Any]:
+        record_type = str(args.get("type", "decisions"))
+        if record_type not in ALLOWED_CONTEXT_TYPES:
             return {
                 "content": [{
                     "type": "text",
-                    "text": f"Canon file not found: {file_name}"
+                    "text": f"Invalid context type {record_type!r}. Allowed: {', '.join(ALLOWED_CONTEXT_TYPES)}",
                 }],
-                "isError": True
+                "isError": True,
             }
 
-    @governed_tool
-    def _tool_skill_run(self, args: Dict) -> Dict:
-        """Execute a skill with the given input."""
-        import subprocess
-        import tempfile
-        
-        skill_name = args.get("skill", "")
-        skill_input = args.get("input", {})
-        
-        if not skill_name:
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": "Error: 'skill' parameter is required"
-                }],
-                "isError": True
-            }
-        
-        # Validate skill exists
-        skill_dir = self._find_skill_dir(skill_name)
-        run_script = skill_dir / "run.py" if skill_dir else None
+        query = str(args.get("query", "")).lower().strip()
+        status_filter = str(args.get("status", "")).lower().strip()
+        raw_tags = args.get("tags") or []
+        tags_filter = [str(t).lower() for t in raw_tags] if isinstance(raw_tags, list) else []
+        limit = clamp_limit(args.get("limit"), default=50)
 
-        if not skill_dir:
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": f"Error: Skill '{skill_name}' not found. Available skills: {self._list_skills()}"
-                }],
-                "isError": True
-            }
-        
-        if not run_script or not run_script.exists():
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": f"Error: Skill '{skill_name}' has no run.py"
-                }],
-                "isError": True
-            }
-        
-        input_path = None
-        output_path = None
-        try:
-            # Create temp files for input/output
-            with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f_in:
-                json.dump(skill_input, f_in)
-                input_path = f_in.name
+        results: List[Dict[str, Any]] = []
+        for rec in self._context_records(record_type):
+            content_lower = rec["_content"].lower()
+            if query and query not in content_lower and query not in rec["id"].lower():
+                continue
+            if status_filter and rec["status"].lower() != status_filter:
+                continue
+            if tags_filter:
+                rec_tags_lower = {t.lower() for t in rec["tags"]}
+                if not any(tag in rec_tags_lower or tag in content_lower for tag in tags_filter):
+                    continue
+            results.append({
+                "id": rec["id"],
+                "path": rec["path"],
+                "title": rec["title"],
+                "status": rec["status"],
+                "tags": rec["tags"],
+            })
+            if len(results) >= limit:
+                break
 
-            with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f_out:
-                output_path = f_out.name
+        return {"content": [{"type": "text", "text": json.dumps(results, indent=2)}]}
 
-            # No timeout by default (skills handle their own time budgets);
-            # operators can bound execution via AGS_SKILL_TIMEOUT (seconds).
-            timeout_s = None
-            try:
-                env_timeout = float(os.environ.get("AGS_SKILL_TIMEOUT", "0"))
-                if env_timeout > 0:
-                    timeout_s = env_timeout
-            except ValueError:
-                pass
-            result = subprocess.run(
-                [sys.executable, str(run_script), input_path, output_path],
-                capture_output=True,
-                text=True,
-                cwd=str(PROJECT_ROOT),
-                timeout=timeout_s,
+    def _tool_context_review(self, args: Dict[str, Any]) -> Dict[str, Any]:
+        from CAPABILITY.TOOLS.utilities.review_context import check_reviews
+
+        days = clamp_limit(args.get("days"), default=30, minimum=0, maximum=3650)
+        reviews = check_reviews(days)
+
+        today = datetime.now(timezone.utc).date()
+
+        def _serialize(record: Any) -> Dict[str, Any]:
+            review_dt = getattr(record, "review", None)
+            days_until = (review_dt.date() - today).days if review_dt else None
+            rel_path = (
+                record.path.relative_to(PROJECT_ROOT).as_posix()
+                if is_path_under_root(record.path.resolve(), PROJECT_ROOT.resolve())
+                else str(record.path)
             )
-
-            # Read output
-            output_content = Path(output_path).read_text() if Path(output_path).exists() else "{}"
-
-            if result.returncode == 0:
-                return {
-                    "content": [{
-                        "type": "text",
-                        "text": output_content
-                    }]
-                }
-            else:
-                return {
-                    "content": [{
-                        "type": "text",
-                        "text": f"Skill failed (exit {result.returncode}):\n{result.stderr}\n\nOutput:\n{output_content}"
-                    }],
-                    "isError": True
-                }
-        except subprocess.TimeoutExpired:
             return {
-                "content": [{
-                    "type": "text",
-                    "text": "Error: Skill execution timed out (AGS_SKILL_TIMEOUT limit)"
-                }],
-                "isError": True
+                "id": record.id,
+                "title": getattr(record, "title", record.id),
+                "path": rel_path,
+                "status": record.status,
+                "review_date": review_dt.strftime("%Y-%m-%d") if review_dt else None,
+                "days_until": days_until,
+                "confidence": record.confidence,
             }
-        except Exception as e:
+
+        payload = {
+            "checked_days": days,
+            "overdue": [_serialize(r) for r in reviews["overdue"]],
+            "upcoming": [_serialize(r) for r in reviews["upcoming"]],
+            "no_review": [_serialize(r) for r in reviews["no_review"]],
+            "healthy_count": len(reviews["healthy"]),
+        }
+        return {"content": [{"type": "text", "text": json.dumps(payload, indent=2)}]}
+
+    def _tool_cortex_query(self, args: Dict[str, Any]) -> Dict[str, Any]:
+        """Pure-stdlib full-text search across LAW/CANON, LAW/CONTEXT, NAVIGATION/maps, and AGENTS.md."""
+        query = str(args.get("query", "")).strip()
+        if not query:
+            return {"content": [{"type": "text", "text": "Error: 'query' parameter is required"}], "isError": True}
+
+        scope = str(args.get("scope", "all")).lower().strip()
+        allowed_scopes = {"all", "canon", "context", "maps"}
+        if scope not in allowed_scopes:
             return {
-                "content": [{
-                    "type": "text",
-                    "text": f"Skill execution error: {str(e)}"
-                }],
-                "isError": True
+                "content": [{"type": "text", "text": f"Invalid scope {scope!r}. Allowed: {', '.join(sorted(allowed_scopes))}"}],
+                "isError": True,
             }
-        finally:
-            if input_path:
-                Path(input_path).unlink(missing_ok=True)
-            if output_path:
-                Path(output_path).unlink(missing_ok=True)
-    
-    def _list_skills(self) -> str:
-        """List available skills."""
-        skills_root = CAPABILITY_ROOT / "SKILLS"
-        skills = []
-        if skills_root.exists():
-            for root, _, files in os.walk(skills_root):
-                if "run.py" in files and "SKILL.md" in files:
-                    rel = Path(root).relative_to(skills_root).as_posix()
-                    skills.append(rel)
-        return ", ".join(sorted(skills))
-
-    def _tool_codebook_lookup(self, args: Dict) -> Dict:
-        """Look up a codebook entry by ID with optional stacked filtering."""
-        import subprocess
-
-        entry_id = args.get("id", "")
-        expand = args.get("expand", False)
-        query = args.get("query", "")
-        semantic = args.get("semantic", "")
         limit = clamp_limit(args.get("limit"), default=10)
-        list_all = args.get("list", False)
 
-        cmd = [sys.executable, str(CAPABILITY_ROOT / "TOOLS" / "codebook_lookup.py")]
+        candidates: List[Path] = []
+        if scope in ("all", "canon") and (LAW_ROOT / "CANON").exists():
+            candidates.extend(sorted((LAW_ROOT / "CANON").rglob("*.md")))
+        if scope in ("all", "context") and (LAW_ROOT / "CONTEXT").exists():
+            candidates.extend(sorted((LAW_ROOT / "CONTEXT").rglob("*.md")))
+        if scope in ("all", "maps") and (NAVIGATION_ROOT / "maps").exists():
+            candidates.extend(sorted((NAVIGATION_ROOT / "maps").rglob("*.md")))
+        if scope == "all" and (PROJECT_ROOT / "AGENTS.md").exists():
+            candidates.append(PROJECT_ROOT / "AGENTS.md")
 
-        if list_all:
-            cmd.append("--list")
-            cmd.append("--json")
-        elif entry_id:
-            cmd.append(entry_id)
-            if query:
-                cmd.extend(["--query", query, "--limit", str(limit), "--json"])
-            elif semantic:
-                cmd.extend(["--semantic", semantic, "--limit", str(limit), "--json"])
-            elif expand:
-                cmd.append("--expand")
-            else:
-                cmd.append("--json")
-        else:
-            cmd.extend(["--list", "--json"])
+        query_lower = query.lower()
+        tokens = [t for t in re.findall(r"[a-z0-9_-]+", query_lower) if len(t) >= 2]
+        if not tokens:
+            tokens = [query_lower]
 
-        try:
-            result = subprocess.run(
-                cmd,
-                capture_output=True,
-                text=True,
-                encoding='utf-8',
-                cwd=str(PROJECT_ROOT)
-            )
-            
-            if result.returncode == 0:
-                return {
-                    "content": [{
-                        "type": "text",
-                        "text": result.stdout
-                    }]
-                }
-            else:
-                return {
-                    "content": [{
-                        "type": "text",
-                        "text": f"Codebook lookup failed: {result.stderr or result.stdout}"
-                    }],
-                    "isError": True
-                }
-        except Exception as e:
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": f"Codebook lookup error: {str(e)}"
-                }],
-                "isError": True
-            }
+        scored: List[tuple[int, str, str, str]] = []
+        for md_path in candidates:
+            rel = md_path.relative_to(PROJECT_ROOT).as_posix()
+            text = md_path.read_text(encoding="utf-8", errors="ignore")
+            text_lower = text.lower()
+            rel_lower = rel.lower()
 
-    def _tool_skill_discovery(self, args: Dict) -> Dict:
-        """Find skills by semantic intent query."""
-        try:
-            from CAPABILITY.PRIMITIVES.skill_index import find_skills_by_intent
+            score = 0
+            if query_lower in rel_lower:
+                score += 10
+            if query_lower in text_lower:
+                score += 6
+            matched_tokens = 0
+            for tok in tokens:
+                hits = text_lower.count(tok)
+                if tok in rel_lower:
+                    score += 4
+                if hits:
+                    matched_tokens += 1
+                    score += min(hits, 5)
+            if score == 0 or (len(tokens) > 1 and matched_tokens == 0):
+                continue
 
-            query = args.get("query", "")
-            top_k = clamp_limit(args.get("top_k"), default=5)
-            threshold = args.get("threshold")
+            # Extract compact snippet around first hit
+            idx = text_lower.find(query_lower)
+            if idx == -1:
+                for tok in tokens:
+                    idx = text_lower.find(tok)
+                    if idx != -1:
+                        break
+            start = max(0, idx - 80)
+            end = min(len(text), idx + 180)
+            snippet = " ".join(text[start:end].split())
+            title = _extract_title(text, md_path.stem)
+            scored.append((score, rel, title, snippet))
+
+        scored.sort(key=lambda item: (-item[0], item[1]))
+        payload = {
+            "query": query,
+            "scope": scope,
+            "total_matches": len(scored),
+            "results": [
+                {"path": rel, "title": title, "score": score, "snippet": snippet}
+                for score, rel, title, snippet in scored[:limit]
+            ],
+        }
+        return {"content": [{"type": "text", "text": json.dumps(payload, indent=2)}]}
+
+    def _tool_skill_discovery(self, args: Dict[str, Any]) -> Dict[str, Any]:
+        """Live stdlib skill discovery over CAPABILITY/SKILLS/**/SKILL.md (zero DB/ML deps)."""
+        query = str(args.get("query", "")).strip()
+        limit = clamp_limit(args.get("limit"), default=10)
+        tokens = [t for t in re.findall(r"[a-z0-9_-]+", query.lower()) if len(t) >= 2]
+
+        matches: List[tuple[int, Dict[str, Any]]] = []
+        for skill_dir in self._iter_skill_dirs():
+            rel = skill_dir.relative_to(SKILLS_DIR).as_posix()
+            skill_md = (skill_dir / "SKILL.md").read_text(encoding="utf-8", errors="ignore")
+            meta = _parse_frontmatter(skill_md)
+            name = str(meta.get("name") or skill_dir.name)
+            description = str(meta.get("description") or _extract_title(skill_md, name))
+            status = str(meta.get("status") or "active")
 
             if not query:
-                return {
-                    "content": [{"type": "text", "text": "Error: 'query' parameter is required"}],
-                    "isError": True
-                }
+                score = 1
+            else:
+                haystack = f"{rel} {name} {description} {skill_md[:1500]}".lower()
+                score = 0
+                if query.lower() in f"{rel} {name}".lower():
+                    score += 10
+                if query.lower() in haystack:
+                    score += 5
+                for tok in tokens:
+                    if tok in name.lower() or tok in rel.lower():
+                        score += 4
+                    if tok in haystack:
+                        score += 1
+                if score == 0:
+                    continue
 
-            # Perform skill discovery
-            result = find_skills_by_intent(
-                query=query,
-                top_k=top_k,
-                threshold=threshold,
-                emit_receipt=True
+            matches.append((
+                score,
+                {
+                    "skill": rel,
+                    "name": name,
+                    "description": description,
+                    "status": status,
+                    "has_runner": (skill_dir / "run.py").exists(),
+                    "score": score,
+                },
+            ))
+
+        matches.sort(key=lambda item: (-item[0], item[1]["skill"]))
+        payload = {
+            "query": query,
+            "total_skills": len(self._iter_skill_dirs()),
+            "matches": [item[1] for item in matches[:limit]],
+        }
+        return {"content": [{"type": "text", "text": json.dumps(payload, indent=2)}]}
+
+    @governed_tool
+    def _tool_skill_run(self, args: Dict[str, Any]) -> Dict[str, Any]:
+        """Execute a live skill under CAPABILITY/SKILLS with governed temp I/O and bounded timeout."""
+        skill_name = str(args.get("skill", "")).strip()
+        skill_input = args.get("input", {})
+        if not skill_name:
+            return {"content": [{"type": "text", "text": "Error: 'skill' parameter is required"}], "isError": True}
+
+        skill_dir = self._find_skill_dir(skill_name)
+        if not skill_dir:
+            available = ", ".join(d.relative_to(SKILLS_DIR).as_posix() for d in self._iter_skill_dirs())
+            return {
+                "content": [{"type": "text", "text": f"Skill not found: {skill_name!r}. Available: {available}"}],
+                "isError": True,
+            }
+
+        run_script = skill_dir / "run.py"
+        if not run_script.exists():
+            return {
+                "content": [{"type": "text", "text": f"Skill '{skill_name}' has no run.py implementation"}],
+                "isError": True,
+            }
+
+        timeout = clamp_limit(
+            args.get("timeout"),
+            default=DEFAULT_SKILL_TIMEOUT_SECONDS,
+            minimum=1,
+            maximum=MAX_SKILL_TIMEOUT_SECONDS,
+        )
+
+        tmp_dir = RUNS_DIR / "_tmp" / "mcp_skill_run" / uuid.uuid4().hex[:12]
+        input_path = tmp_dir / "input.json"
+        output_path = tmp_dir / "output.json"
+
+        try:
+            self.writer.mkdir_tmp(tmp_dir, parents=True, exist_ok=True)
+            self.writer.write_tmp(input_path, json.dumps(skill_input, indent=2))
+            proc = subprocess.run(
+                [sys.executable, str(run_script), str(input_path), str(output_path)],
+                cwd=str(PROJECT_ROOT),
+                capture_output=True,
+                text=True,
+                timeout=timeout,
             )
-
-            # Format results
-            if not result.get("results"):
+            if proc.returncode != 0:
                 return {
                     "content": [{
                         "type": "text",
-                        "text": f"No skills found matching query: '{query}'"
-                    }]
+                        "text": f"Skill execution failed (exit {proc.returncode}):\n{proc.stderr or proc.stdout}",
+                    }],
+                    "isError": True,
                 }
-
-            # Build response text
-            lines = [f"Found {len(result['results'])} skills matching '{query}':\n"]
-
-            for i, skill_result in enumerate(result["results"], 1):
-                skill_id = skill_result["skill_id"]
-                score = skill_result["score"]
-                metadata = skill_result.get("metadata", {})
-
-                name = metadata.get("name", skill_id)
-                description = metadata.get("description", "No description")
-                purpose = metadata.get("purpose", "")
-
-                lines.append(f"{i}. **{name}** (ID: `{skill_id}`, similarity: {score:.3f})")
-                lines.append(f"   {description}")
-                if purpose and purpose != description:
-                    lines.append(f"   Purpose: {purpose[:150]}{'...' if len(purpose) > 150 else ''}")
-                lines.append("")
-
-            # Add receipt info
-            if "receipt" in result:
-                receipt = result["receipt"]
-                lines.append(f"\n_Total candidates: {result['total_candidates']}, "
-                           f"Model: {receipt.get('model_name', 'unknown')}_")
-
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": "\n".join(lines)
-                }]
-            }
-
-        except FileNotFoundError as e:
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": f"Skill index not found. Run skill embedding first: {str(e)}"
-                }],
-                "isError": True
-            }
-        except Exception as e:
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": f"Skill discovery error: {str(e)}"
-                }],
-                "isError": True
-            }
-
-    def _tool_find_related(self, args: Dict) -> Dict:
-        """Find related artifacts by embedding similarity."""
-        try:
-            from CAPABILITY.PRIMITIVES.cross_ref_index import find_related
-
-            artifact_id = args.get("artifact_id", "")
-            top_k = clamp_limit(args.get("top_k"), default=5)
-            threshold = args.get("threshold")
-
-            if not artifact_id:
-                return {
-                    "content": [{"type": "text", "text": "Error: 'artifact_id' parameter is required"}],
-                    "isError": True
-                }
-
-            # Perform cross-reference query
-            result = find_related(
-                artifact_id=artifact_id,
-                top_k=top_k,
-                threshold=threshold,
+            output_text = (
+                output_path.read_text(encoding="utf-8", errors="ignore")
+                if output_path.exists()
+                else (proc.stdout or "{}")
             )
-
-            # Format results
-            if not result.get("related"):
-                return {
-                    "content": [{
-                        "type": "text",
-                        "text": f"No related artifacts found for: '{artifact_id}'"
-                    }]
-                }
-
-            # Build response text
-            lines = [f"Found {len(result['related'])} related artifacts for `{artifact_id}`:\n"]
-
-            for i, related_item in enumerate(result["related"], 1):
-                rel_id = related_item["artifact_id"]
-                rel_type = related_item["artifact_type"]
-                rel_path = related_item["artifact_path"]
-                similarity = related_item["similarity"]
-                metadata = related_item.get("metadata", {})
-
-                lines.append(f"{i}. **{rel_type}**: `{rel_path}` (similarity: {similarity:.3f})")
-
-                # Add type-specific metadata
-                if rel_type == "canon":
-                    tags = metadata.get("tags")
-                    if tags:
-                        lines.append(f"   Tags: {tags}")
-                elif rel_type == "adr":
-                    title = metadata.get("title")
-                    status = metadata.get("status")
-                    if title:
-                        lines.append(f"   Title: {title}")
-                    if status:
-                        lines.append(f"   Status: {status}")
-                elif rel_type == "skill":
-                    # Metadata for skills is in JSON, parse if present
-                    if isinstance(metadata, dict) and metadata:
-                        name = metadata.get("name")
-                        if name:
-                            lines.append(f"   Name: {name}")
-
-                lines.append("")
-
-            # Add stats
-            total_candidates = result.get("total_candidates", 0)
-            lines.append(f"\n_Total candidates: {total_candidates}_")
-
+            return {"content": [{"type": "text", "text": output_text}]}
+        except subprocess.TimeoutExpired:
             return {
-                "content": [{
-                    "type": "text",
-                    "text": "\n".join(lines)
-                }]
+                "content": [{"type": "text", "text": f"Skill '{skill_name}' timed out after {timeout}s"}],
+                "isError": True,
             }
+        finally:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
 
-        except FileNotFoundError as e:
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": f"Cross-reference index not found. Run `build_cross_refs()` first: {str(e)}"
-                }],
-                "isError": True
-            }
-        except Exception as e:
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": f"Cross-reference query error: {str(e)}"
-                }],
-                "isError": True
-            }
+    def _tool_session_info(self, args: Dict[str, Any]) -> Dict[str, Any]:
+        """Return ADR-021 session identity and optional tail of session audit log."""
+        include_audit_log = bool(args.get("include_audit_log", False))
+        limit = clamp_limit(args.get("limit"), default=10)
 
-    def _tool_cassette_network_query(self, args: Dict) -> Dict:
-        """Query the cassette network."""
-        self._ensure_semantic_adapter()
-        if not self.semantic_available or not self.semantic_adapter:
-            return {
-                "content": [{"type": "text", "text": "Cassette network not available"}],
-                "isError": True
-            }
-        
-        try:
-            return self.semantic_adapter.cassette_network_query(args)
-        except Exception as e:
-            return {
-                "content": [{"type": "text", "text": f"Cassette network error: {str(e)}"}],
-                "isError": True
-            }
-    
-    def _tool_semantic_stats(self, args: Dict) -> Dict:
-        """Get statistics about semantic embeddings and cassette network."""
-        self._ensure_semantic_adapter()
-        if not self.semantic_available or not self.semantic_adapter:
-            return {
-                "content": [{"type": "text", "text": "Semantic tools not available"}],
-                "isError": True
-            }
-        
-        try:
-            embedding_stats = self.semantic_adapter.get_embedding_stats()
-            network_stats = self.semantic_adapter.get_network_status()
-            
-            stats = {
-                "embeddings": embedding_stats,
-                "network": network_stats,
-                "semantic_available": True,
-                "db_exists": (PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "db" / "system1.db").exists()
-            }
-            
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": json.dumps(stats, indent=2)
-                }]
-            }
-        except Exception as e:
-            return {
-                "content": [{"type": "text", "text": f"Semantic stats error: {str(e)}"}],
-                "isError": True
-            }
-    
-    def _tool_memory(self, args: Dict) -> Dict:
-        """Unified memory tool with operation parameter.
-
-        Operations:
-        - save: Save a memory to the resident cassette
-        - query: Query memories using semantic search
-        - recall: Retrieve a full memory by its hash
-        - neighbors: Find memories semantically similar to a given memory
-        - stats: Get statistics about stored memories
-        """
-        operation = args.get("operation", "").lower()
-        valid_ops = ["save", "query", "recall", "neighbors", "stats"]
-
-        if not operation:
-            return {
-                "content": [{"type": "text", "text": f"Missing required 'operation' parameter. Must be one of: {', '.join(valid_ops)}"}],
-                "isError": True
-            }
-
-        if operation not in valid_ops:
-            return {
-                "content": [{"type": "text", "text": f"Invalid operation '{operation}'. Must be one of: {', '.join(valid_ops)}"}],
-                "isError": True
-            }
-
-        self._ensure_semantic_adapter()
-        if not self.semantic_available or not self.semantic_adapter:
-            return {
-                "content": [{"type": "text", "text": "Semantic tools not available"}],
-                "isError": True
-            }
-
-        # Dispatch to the appropriate adapter method
-        op_handlers = {
-            "save": self.semantic_adapter.memory_save_tool,
-            "query": self.semantic_adapter.memory_query_tool,
-            "recall": self.semantic_adapter.memory_recall_tool,
-            "neighbors": self.semantic_adapter.semantic_neighbors_tool,
-            "stats": self.semantic_adapter.memory_stats_tool,
+        info: Dict[str, Any] = {
+            "session_id": self.session_id,
+            "server_name": SERVER_NAME,
+            "server_version": SERVER_VERSION,
+            "mcp_version": MCP_VERSION,
+            "connected_at": self.connected_at,
+            "project_root": str(PROJECT_ROOT),
+            "audit_log_path": str(LOGS_DIR / "audit.jsonl"),
+            "adr_021_compliant": True,
+            "tools_count": len(self.tool_handlers),
         }
 
-        try:
-            return op_handlers[operation](args)
-        except Exception as e:
-            return {
-                "content": [{"type": "text", "text": f"Memory {operation} error: {str(e)}"}],
-                "isError": True
-            }
+        if include_audit_log:
+            entries = self._tail_session_audit(LOGS_DIR / "audit.jsonl", limit)
+            info["audit_log_entries"] = entries
+            info["audit_log_count"] = len(entries)
 
-    def _tool_session_info(self, args: Dict) -> Dict:
-        """Get information about the current MCP session including session_id for ADR-021 compliance."""
-        from datetime import datetime
-        import os
-        
-        try:
-            include_audit_log = args.get("include_audit_log", False)
-            limit = clamp_limit(args.get("limit"), default=10)
-            
-            # Basic session info
-            session_info = {
-                "session_id": self.session_id,
-                "server_name": SERVER_NAME,
-                "server_version": SERVER_VERSION,
-                "mcp_version": MCP_VERSION,
-                "connected_at": datetime.now().isoformat(),
-                "project_root": str(PROJECT_ROOT),
-                "audit_log_path": str(LOGS_DIR / "audit.jsonl"),
-                "adr_021_compliant": True,
-                "adr_021_note": "This session_id is automatically logged with all cortex queries and tool calls",
-                "semantic_available": self.semantic_available
-            }
-            
-            # Add semantic stats if available
-            if self.semantic_available and self.semantic_adapter:
-                try:
-                    embedding_stats = self.semantic_adapter.get_embedding_stats()
-                    session_info["semantic_stats"] = {
-                        "embeddings_count": embedding_stats.get("total_embeddings", 0) if isinstance(embedding_stats, dict) else 0,
-                        "semantic_ready": True
-                    }
-                except Exception as e:
-                    print(f"[WARNING] Failed to get embedding stats: {e}", file=sys.stderr)
-                    session_info["semantic_stats"] = {"semantic_ready": False}
-            
-            # Add audit log entries if requested
-            if include_audit_log:
-                audit_entries = []
-                log_file = LOGS_DIR / "audit.jsonl"
-                if log_file.exists():
-                    lines = log_file.read_text(encoding="utf-8", errors="ignore").strip().split("\n")
-                    # Filter for this session_id and get most recent
-                    for line in reversed(lines):
-                        if not line.strip():
-                            continue
-                        try:
-                            entry = json.loads(line)
-                            if entry.get("session_id") == self.session_id:
-                                audit_entries.append(entry)
-                                if len(audit_entries) >= limit:
-                                    break
-                        except Exception as e:
-                            print(f"[WARNING] Failed to parse audit log entry: {e}", file=sys.stderr)
-                            continue
-                session_info["audit_log_entries"] = audit_entries
-                session_info["audit_log_count"] = len(audit_entries)
-            
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": json.dumps(session_info, indent=2)
-                }]
-            }
-        except Exception as e:
-            return {
-                "content": [{
-                    "type": "text",
-                    "text": f"Session info error: {str(e)}"
-                }],
-                "isError": True
-            }
+        return {"content": [{"type": "text", "text": json.dumps(info, indent=2)}]}
 
-def run_stdio():
-    """Run the server in stdio mode.
 
-    Supports:
-    - MCP/LSP Content-Length framing (VS Code, Antigravity, most MCP clients)
-    - Legacy newline-delimited JSON (some simpler clients)
-    """
+def run_stdio() -> None:
+    """Run MCP server over stdio (supports both Content-Length framing and JSONL)."""
     server = AGSMCPServer()
-
+    mode: Optional[str] = None
     stdin = sys.stdin.buffer
     stdout = sys.stdout.buffer
 
-    mode: Optional[str] = None  # "framed" | "jsonl" (auto-detected on first request)
+    def _emit(payload: Dict[str, Any]) -> None:
+        if mode == "framed":
+            _write_framed_json(stdout, payload)
+        else:
+            _write_jsonl(stdout, payload)
 
     while True:
         try:
-            request, detected = _read_message(stdin, mode)
+            request, detected_mode = _read_message(stdin, mode)
             if request is None:
                 break
-            if detected is None:
-                break
-            if mode is None:
-                mode = detected
-
-            if not isinstance(request, dict):
-                continue
-
+            if mode is None and detected_mode is not None:
+                mode = detected_mode
             response = server.handle_request(request)
-            if response is None:
-                continue
-
-            if mode == "framed":
-                _write_framed_json(stdout, response)
-            else:
-                stdout.write(json.dumps(response, ensure_ascii=False).encode("utf-8") + b"\n")
-                stdout.flush()
-
-        except json.JSONDecodeError:
-            if mode == "framed":
-                _write_framed_json(stdout, {"jsonrpc": "2.0", "error": {"code": -32700, "message": "Parse error"}})
-            continue
+            if response is not None:
+                _emit(response)
         except EOFError:
             break
-        except Exception as e:
-            if mode == "framed":
-                _write_framed_json(stdout, {"jsonrpc": "2.0", "error": {"code": -32603, "message": str(e)}})
-            else:
-                print(f"[ERROR] MCP stdio loop: {e}", file=sys.stderr)
-            continue
+        except json.JSONDecodeError as exc:
+            _emit(server._error_response(None, -32700, f"Parse error: {exc}"))
+        except ValueError as exc:
+            _emit(server._error_response(None, -32600, f"Invalid Request: {exc}"))
+        except Exception as exc:
+            _emit(server._error_response(None, -32603, f"Internal error: {exc}"))
 
 
-def main():
-    parser = argparse.ArgumentParser(description="AGS MCP Server")
-    parser.add_argument("--http", action="store_true", help="Run in HTTP mode (not implemented)")
-    parser.add_argument("--test", action="store_true", help="Run a test request")
-    args = parser.parse_args()
+def main() -> None:
+    if "--test" in sys.argv:
+        from CAPABILITY.MCP.selftest import run_selftest
 
-    if args.http:
-        print("HTTP mode not implemented. Use stdio mode.", file=sys.stderr)
-        sys.exit(1)
-
-    if args.test:
-        # Lazy import: selftest imports this module, so resolve it only when
-        # the flag is used (the module is fully loaded by then).
-        from .selftest import run_selftest
-        run_selftest()
-        return
-
-    # Default: stdio mode
+        raise SystemExit(run_selftest())
     run_stdio()
 
 

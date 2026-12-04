@@ -1,94 +1,43 @@
 ---
 name: mcp-toolkit
-description: "Unified toolkit for MCP (Model Context Protocol) operations including server building, access validation, extension verification, message board management, pre-commit checks, and smoke testing."
+description: "Toolkit for AGS MCP (Model Context Protocol) operations: access validation, client extension verification, smoke testing, and pre-commit MCP health checks."
 ---
 **required_canon_version:** >=3.0.0
 
 # Skill: mcp-toolkit
 
-**Version:** 1.0.0
+**Version:** 2.0.0
 
 **Status:** Active
 
 ## Purpose
 
-Unified toolkit for MCP (Model Context Protocol) operations including server building, access validation, extension verification, message board management, pre-commit checks, and smoke testing.
-
-## Trigger
-
-Use when performing any MCP-related operation:
-- Building MCP servers
-- Validating agent access patterns
-- Verifying MCP extensions in IDEs
-- Managing message board operations
-- Running pre-commit MCP checks
-- Performing MCP smoke tests
-- Wrapping MCP server execution
+Toolkit for AGS MCP operations: detecting raw filesystem/DB token waste, verifying MCP client entrypoints, running MCP governance smoke checks, and performing pre-commit MCP checks.
 
 ## Operations
 
 | Operation | Description |
 |-----------|-------------|
-| `build` | Build MCP servers (placeholder) |
-| `validate_access` | Validate agent uses MCP tools vs manual operations |
-| `verify_extension` | Verify AGS MCP server in IDE extensions |
-| `message_board` | Message board operations (placeholder) |
-| `precommit` | Pre-commit MCP health checks |
-| `smoke` | MCP server smoke testing |
-| `adapt` | MCP adapter task wrapper |
+| `validate_access` | Validate agent uses live MCP tools (`cortex_query`, `canon_read`, `context_search`, `skill_discovery`, `session_info`) vs manual raw operations |
+| `verify_extension` | Verify `LAW/CONTRACTS/ags_mcp_entrypoint.py` self-test and `CAPABILITY/MCP/verify_governance.py` |
+| `smoke` | Run live MCP entrypoint self-test and governance smoke checks |
+| `precommit` | Pre-commit MCP health checks (supports `dry_run: true`) |
 
 ## Inputs
 
 `input.json` fields:
 
-**Common:**
-- `operation` (string, required): One of the operations listed above
-
-**For `validate_access`:**
-- `agent_action` (string): Description of agent action
-- `agent_code_snippet` (string): Code the agent wrote
-- `files_accessed` (array): Files accessed manually
-- `databases_queried` (array): Databases queried directly
-
-**For `verify_extension`:**
-- `client` (string): `vscode`, `claude`, or `generic`
-- `entrypoint_substring` (string): Path to MCP entrypoint
-- `args` (array): Arguments for entrypoint
-
-**For `precommit`:**
-- `entrypoint` (string): Path to MCP entrypoint
-- `auto_entrypoint` (string): Path to auto entrypoint
-- `args` (array): Args for entrypoint
-- `require_running` (bool): Require running server PID
-- `require_autostart` (bool): Require Windows autostart
-- `dry_run` (bool): Skip execution
-
-**For `smoke`:**
-- `entrypoint_substring` (string): Path to MCP entrypoint
-- `args` (array): Arguments for entrypoint
-
-**For `adapt`:**
-- `task` (object): Task information with `id` field
-
-**For `build`:**
-- `task` (object): Task information
-
-**For `message_board`:**
-- (placeholder - not yet implemented)
-
-## Outputs
-
-Output varies by operation. See individual skill documentation for details.
+- `operation` (string, required): `validate_access`, `verify_extension`, `smoke`, or `precommit`
+- `validate_access`: `agent_action`, `agent_code_snippet`, `files_accessed`, `databases_queried`
+- `verify_extension` / `smoke`: `client`, `entrypoint_substring`, `args`
+- `precommit`: `entrypoint`, `args`, `dry_run`
 
 ## Constraints
 
-- Uses CORTEX query for file discovery (no direct filesystem scan)
-- Must not modify canon or context
-- Writes only under allowed roots via GuardedWriter
-- PID checks use native OS process inspection (Windows PowerShell bridge retired per ADR-042)
+- Must not modify `LAW/CANON/` or `LAW/CONTEXT/`
+- Writes only under allowed roots via `GuardedWriter`
+- Stdio-only MCP server (no background daemon PID or Windows bridges per ADR-042)
 
 ## Fixtures
 
-- `fixtures/basic/` - Basic operation tests
-
-**required_canon_version:** >=3.0.0
+- `fixtures/basic/` — `validate_access` fixture verified by `LAW/CONTRACTS/runner.py`

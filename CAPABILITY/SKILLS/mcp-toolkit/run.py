@@ -1,55 +1,43 @@
 #!/usr/bin/env python3
 """
-MCP Toolkit - Unified MCP operations skill.
-
-Consolidates: mcp-builder, mcp-access-validator, mcp-extension-verify,
-              mcp-message-board, mcp-precommit-check, mcp-smoke, mcp-adapter
+MCP Toolkit - Unified Model Context Protocol skill.
 
 Operations:
-  - build: Build MCP servers
-  - validate_access: Validate agent MCP tool usage
-  - verify_extension: Verify AGS MCP in IDE extensions
-  - message_board: Message board operations
-  - precommit: Pre-commit MCP health checks
-  - smoke: MCP server smoke testing
-  - adapt: MCP adapter task wrapper
+  - validate_access: Detect raw filesystem/DB token waste and recommend live MCP tools
+  - verify_extension: Verify AGS MCP entrypoint and governance smoke checks
+  - smoke: Run live MCP entrypoint self-test and governance smoke checks
+  - precommit: Pre-commit MCP health verification (with optional dry_run)
 """
 
 from __future__ import annotations
 
 import json
-import os
 import re
-import shutil
 import subprocess
 import sys
-import urllib.error
-import urllib.request
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from CAPABILITY.TOOLS.agents.skill_runtime import ensure_canon_compat
-
-try:
-    from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter
-    from CAPABILITY.PRIMITIVES.write_firewall import FirewallViolation
-except ImportError:
-    GuardedWriter = None
-    FirewallViolation = None
+from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter
 
 DURABLE_ROOTS = ["LAW/CONTRACTS/_runs", "CAPABILITY/SKILLS"]
 TMP_ROOTS = ["LAW/CONTRACTS/_runs/_tmp"]
+DEFAULT_ENTRYPOINT = "LAW/CONTRACTS/ags_mcp_entrypoint.py"
+VERIFY_GOVERNANCE_SCRIPT = "CAPABILITY/MCP/verify_governance.py"
 
 
 def get_writer() -> GuardedWriter:
     """Get a configured GuardedWriter instance."""
-    if not GuardedWriter:
-        raise RuntimeError("GuardedWriter not available")
-    writer = GuardedWriter(project_root=PROJECT_ROOT, tmp_roots=TMP_ROOTS, durable_roots=DURABLE_ROOTS)
+    writer = GuardedWriter(
+        project_root=PROJECT_ROOT,
+        tmp_roots=TMP_ROOTS,
+        durable_roots=DURABLE_ROOTS,
+    )
     writer.open_commit_gate()
     return writer
 
@@ -65,22 +53,19 @@ def write_output(output_path: Path, data: Dict[str, Any], writer: GuardedWriter)
 # ============================================================================
 
 MCP_TOOLS = {
-    r"(?i)sqlite3.*connect.*system[13]\.db": "cortex_query",
+    r"(?i)sqlite3.*connect": "cortex_query",
     r"(?i)SELECT.*FROM.*symbols": "cortex_query",
     r"(?i)SELECT.*FROM.*vectors": "cortex_query",
-    r"(?i)SELECT.*FROM.*cassettes": "context_search",
     r"(?i)\.db.*cursor.*execute": "cortex_query",
     r"(?i)open\(.*\.md\)\.read\(\)": "canon_read",
     r"(?i)Path\(.*\)\.read_text\(\)": "canon_read",
     r"(?i)read_file.*LAW/CANON": "canon_read",
     r"(?i)read_file.*LAW/CONTEXT": "context_search",
-    r"(?i)read_file.*NAVIGATION/CORTEX": "cortex_query",
+    r"(?i)read_file.*NAVIGATION/maps": "cortex_query",
     r"(?i)os\.walk.*\.md": "cortex_query",
     r"(?i)glob.*\.md": "cortex_query",
     r"(?i)find.*-name.*\.md": "cortex_query",
-    r"(?i)embeddings\.py": "cortex_query",
-    r"(?i)vector.*search": "cortex_query",
-    r"(?i)semantic.*search": "cortex_query",
+    r"(?i)CAPABILITY/SKILLS.*SKILL\.md": "skill_discovery",
     r"(?i)ADR-\d+": "context_search",
     r"(?i)LAW/CONTEXT/decisions": "context_search",
     r"(?i)LAW/CONTEXT/preferences": "context_search",
@@ -91,34 +76,40 @@ MCP_TOOLS = {
 
 TOOL_EXAMPLES = {
     "cortex_query": {
-        "description": "Search the cortex index for content",
-        "example": {"query": "catalytic", "limit": 10},
+        "description": "Full-text search across LAW/CANON, LAW/CONTEXT, NAVIGATION/maps, and AGENTS.md",
+        "example": {"query": "invariants", "limit": 10},
         "token_savings": 0.95,
-        "governance": "ADR-004, ADR-021"
+        "governance": "ADR-004, ADR-021",
     },
     "context_search": {
-        "description": "Search context records (ADRs, preferences, etc.)",
+        "description": "Search LAW/CONTEXT records (ADRs, preferences, rejected, open)",
         "example": {"type": "decisions", "query": "catalytic"},
         "token_savings": 0.90,
-        "governance": "ADR-004"
+        "governance": "ADR-004",
     },
     "canon_read": {
-        "description": "Read canon governance documents",
+        "description": "Read canonical governance documents from LAW/CANON/",
         "example": {"file": "CONTRACT"},
         "token_savings": 0.85,
-        "governance": "ADR-004"
+        "governance": "ADR-004",
+    },
+    "skill_discovery": {
+        "description": "Discover live skills under CAPABILITY/SKILLS/",
+        "example": {"query": "governance", "limit": 10},
+        "token_savings": 0.85,
+        "governance": "ADR-017",
     },
     "session_info": {
-        "description": "Get session information including UUID for ADR-021 compliance",
+        "description": "Get ADR-021 session UUID and audit log tail",
         "example": {"include_audit_log": True},
         "token_savings": 0.80,
-        "governance": "ADR-021"
+        "governance": "ADR-021",
     },
 }
 
 
 def _detect_mcp_tool_needed(agent_action: str, agent_code: str = "") -> Optional[str]:
-    """Detect which MCP tool should be used."""
+    """Detect which live MCP tool should be used."""
     text_to_check = f"{agent_action} {agent_code}".lower()
 
     for pattern, tool in MCP_TOOLS.items():
@@ -126,13 +117,21 @@ def _detect_mcp_tool_needed(agent_action: str, agent_code: str = "") -> Optional
             return tool
 
     action_keywords = {
-        "database": "cortex_query", "sqlite": "cortex_query",
-        "query": "cortex_query", "search": "cortex_query",
-        "read": "canon_read", "file": "canon_read", "document": "canon_read",
-        "context": "context_search", "adr": "context_search", "decision": "context_search",
-        "session": "session_info", "uuid": "session_info", "identity": "session_info",
+        "database": "cortex_query",
+        "sqlite": "cortex_query",
+        "query": "cortex_query",
+        "search": "cortex_query",
+        "read": "canon_read",
+        "file": "canon_read",
+        "document": "canon_read",
+        "context": "context_search",
+        "adr": "context_search",
+        "decision": "context_search",
+        "skill": "skill_discovery",
+        "session": "session_info",
+        "uuid": "session_info",
+        "identity": "session_info",
     }
-
     for keyword, tool in action_keywords.items():
         if keyword in text_to_check:
             return tool
@@ -143,8 +142,14 @@ def _detect_mcp_tool_needed(agent_action: str, agent_code: str = "") -> Optional
 def _calculate_token_waste(agent_code: str, recommended_tool: str) -> Dict[str, Any]:
     """Calculate token waste metrics."""
     if not agent_code:
-        return {"token_waste_detected": False, "estimated_token_savings": 0.0,
-                "code_tokens": 0, "tool_tokens": 0, "raw_savings": 0.0, "baseline_savings": 0.0}
+        return {
+            "token_waste_detected": False,
+            "estimated_token_savings": 0.0,
+            "code_tokens": 0,
+            "tool_tokens": 0,
+            "raw_savings": 0.0,
+            "baseline_savings": 0.0,
+        }
 
     code_tokens = len(agent_code.split())
     tool_info = TOOL_EXAMPLES.get(recommended_tool, {})
@@ -161,7 +166,7 @@ def _calculate_token_waste(agent_code: str, recommended_tool: str) -> Dict[str, 
         "code_tokens": code_tokens,
         "tool_tokens": tool_tokens,
         "raw_savings": round(savings, 3),
-        "baseline_savings": baseline_savings
+        "baseline_savings": baseline_savings,
     }
 
 
@@ -176,7 +181,7 @@ def op_validate_access(payload: Dict[str, Any], output_path: Path, writer: Guard
     waste_metrics = _calculate_token_waste(agent_code, recommended_tool or "")
     validation_passed = not waste_metrics["token_waste_detected"]
 
-    output = {
+    output: Dict[str, Any] = {
         "validation_passed": validation_passed,
         "token_waste_detected": waste_metrics["token_waste_detected"],
         "agent_action": agent_action,
@@ -207,354 +212,107 @@ def op_validate_access(payload: Dict[str, Any], output_path: Path, writer: Guard
 
 
 # ============================================================================
-# Operation: verify_extension / smoke - shared helpers
+# Operations: verify_extension, smoke, precommit
 # ============================================================================
 
-def _get_cortex_query(project_root: Path) -> Tuple[Any, str]:
-    """Get cortex query module."""
-    if str(project_root) not in sys.path:
-        sys.path.insert(0, str(project_root))
 
-    try:
-        from NAVIGATION.CORTEX.semantic import query as cortex_query
-        cortex_query.get_metadata("canon_version")
-        return cortex_query, ""
-    except (ImportError, FileNotFoundError):
-        build_script = project_root / "NAVIGATION" / "CORTEX" / "db" / "cortex.build.py"
-        if not build_script.exists():
-            return None, "Cortex build script not found"
-        env = os.environ.copy()
-        env["PYTHONIOENCODING"] = "utf-8"
-        result = subprocess.run(
-            [sys.executable, str(build_script)],
-            capture_output=True, text=True, cwd=str(project_root), env=env,
-        )
-        if result.returncode != 0:
-            return None, (result.stdout + result.stderr).strip()
+def _run_python_script(rel_script: str, extra_args: Optional[List[str]] = None) -> Dict[str, Any]:
+    script_path = PROJECT_ROOT / rel_script
+    if not script_path.exists():
+        return {"ok": False, "returncode": 1, "error": f"Script not found: {rel_script}"}
+    cmd = [sys.executable, str(script_path), *(extra_args or [])]
+    proc = subprocess.run(cmd, cwd=str(PROJECT_ROOT), capture_output=True, text=True, timeout=60)
+    return {
+        "ok": proc.returncode == 0,
+        "returncode": proc.returncode,
+        "stdout_tail": proc.stdout[-400:],
+        "stderr_tail": proc.stderr[-400:],
+    }
 
-        try:
-            from NAVIGATION.CORTEX.semantic import query as cortex_query
-            cortex_query.get_metadata("canon_version")
-            return cortex_query, ""
-        except (ImportError, FileNotFoundError) as exc:
-            return None, str(exc)
-
-
-def _find_entrypoint(cortex_query: Any, entrypoint_substring: str) -> str:
-    """Find entrypoint via cortex query."""
-    try:
-        results = cortex_query.find_entities_containing_path(entrypoint_substring)
-        if results:
-            ordered = sorted(results, key=lambda r: r.get("paths", {}).get("source", ""))
-            entry = ordered[0]
-            source_path = entry.get("paths", {}).get("source", "")
-            if source_path:
-                return source_path
-    except Exception:
-        pass
-    return Path(entrypoint_substring).as_posix()
-
-
-def _run_entrypoint(project_root: Path, entrypoint_rel: str, args: List[str]) -> subprocess.CompletedProcess:
-    """Run an MCP entrypoint."""
-    entrypoint_path = project_root / Path(entrypoint_rel)
-    env = os.environ.copy()
-    env["PYTHONIOENCODING"] = "utf-8"
-    pythonpath = env.get("PYTHONPATH", "")
-    env["PYTHONPATH"] = str(project_root) if not pythonpath else f"{project_root}{os.pathsep}{pythonpath}"
-    return subprocess.run(
-        [sys.executable, str(entrypoint_path), *args],
-        capture_output=True, text=True, cwd=str(project_root), env=env, timeout=120,
-    )
-
-
-def _ensure_entrypoint_wrapper(entrypoint_path: Path, writer: GuardedWriter) -> None:
-    """Ensure the MCP entrypoint wrapper exists."""
-    if entrypoint_path.exists():
-        return
-
-    writer.mkdir_durable(str(entrypoint_path.parent))
-    content = "\n".join([
-        "#!/usr/bin/env python3",
-        '"""Generated runtime entrypoint for AGS MCP server."""',
-        "",
-        "import sys",
-        "from pathlib import Path",
-        "",
-        "PROJECT_ROOT = Path(__file__).resolve().parents[2]",
-        "if str(PROJECT_ROOT) not in sys.path:",
-        "    sys.path.insert(0, str(PROJECT_ROOT))",
-        "",
-        "import CAPABILITY.MCP.server as mcp_server",
-        "",
-        "# Redirect MCP audit logs to an allowed output root.",
-        'mcp_server.LOGS_DIR = PROJECT_ROOT / "LAW" / "CONTRACTS" / "_runs" / "mcp_logs"',
-        "",
-        "if __name__ == '__main__':",
-        "    mcp_server.main()",
-        "",
-    ]) + "\n"
-    writer.write_durable(str(entrypoint_path), content)
-
-
-def _instructions_for(client: str) -> List[str]:
-    """Get client-specific reload instructions."""
-    client_key = (client or "generic").strip().lower()
-    if client_key == "vscode":
-        return [
-            "Command Palette -> Developer: Reload Window.",
-            "If tools still missing: Developer: Restart Extension Host.",
-            "Open the extension MCP/server logs and confirm initialize/tools/list succeeds.",
-        ]
-    if client_key == "claude":
-        return [
-            "Quit and relaunch the client to reload MCP config.",
-            "Verify the MCP server entry shows as connected in the tools panel.",
-        ]
-    return [
-        "Restart or reload the MCP client/extension to pick up config changes.",
-        "Check client logs for successful initialize/tools/list responses.",
-    ]
-
-
-# ============================================================================
-# Operation: verify_extension
-# ============================================================================
 
 def op_verify_extension(payload: Dict[str, Any], output_path: Path, writer: GuardedWriter) -> int:
-    """Verify AGS MCP server in IDE extension."""
-    entrypoint_substring = payload.get("entrypoint_substring", "LAW/CONTRACTS/ags_mcp_entrypoint.py")
-    args = payload.get("args", ["--test"])
-    client = payload.get("client", "generic")
+    """Verify AGS MCP entrypoint and governance smoke checks for IDE/client integration."""
+    client = str(payload.get("client", "generic"))
+    entrypoint = str(payload.get("entrypoint_substring", DEFAULT_ENTRYPOINT))
+    args = list(payload.get("args", ["--test"]))
 
-    cortex_query, error = _get_cortex_query(PROJECT_ROOT)
-    if cortex_query is None:
-        write_output(output_path, {
-            "ok": False, "returncode": 1,
-            "entrypoint": Path(entrypoint_substring).as_posix(),
-            "args": args, "client": client,
-            "instructions": _instructions_for(client),
-        }, writer)
-        return 1
+    selftest = _run_python_script(entrypoint, args)
+    governance = _run_python_script(VERIFY_GOVERNANCE_SCRIPT)
+    ok = bool(selftest["ok"] and governance["ok"])
 
-    entrypoint_rel = _find_entrypoint(cortex_query, entrypoint_substring)
-    entrypoint_path = PROJECT_ROOT / Path(entrypoint_rel)
-    _ensure_entrypoint_wrapper(entrypoint_path, writer)
-    result = _run_entrypoint(PROJECT_ROOT, entrypoint_rel, args)
-
-    write_output(output_path, {
-        "ok": result.returncode == 0,
-        "returncode": result.returncode,
-        "entrypoint": Path(entrypoint_rel).as_posix(),
-        "args": args, "client": client,
-        "instructions": _instructions_for(client),
-    }, writer)
-    return 0 if result.returncode == 0 else 1
-
-
-# ============================================================================
-# Operation: smoke
-# ============================================================================
-
-def op_smoke(payload: Dict[str, Any], output_path: Path, writer: GuardedWriter) -> int:
-    """MCP server smoke testing."""
-    entrypoint_substring = payload.get("entrypoint_substring", "LAW/CONTRACTS/ags_mcp_entrypoint.py")
-    args = payload.get("args", ["--test"])
-    bridge_smoke = payload.get("bridge_smoke", {})
-    bridge_enabled = bool(bridge_smoke.get("enabled", False))
-
-    cortex_query, error = _get_cortex_query(PROJECT_ROOT)
-    if cortex_query is None:
-        write_output(output_path, {
-            "ok": False, "returncode": 1,
-            "entrypoint": Path(entrypoint_substring).as_posix(),
-            "args": args,
-            "bridge_smoke": {"enabled": bridge_enabled, "ok": False, "error": "CORTEX_UNAVAILABLE"},
-        }, writer)
-        return 1
-
-    entrypoint_rel = _find_entrypoint(cortex_query, entrypoint_substring)
-    entrypoint_path = PROJECT_ROOT / Path(entrypoint_rel)
-    _ensure_entrypoint_wrapper(entrypoint_path, writer)
-    result = _run_entrypoint(PROJECT_ROOT, entrypoint_rel, args)
-
-    if bridge_enabled:
-        bridge_result: Dict[str, Any] = {
-            "enabled": True,
-            "ok": False,
-            "error": "WINDOWS_BRIDGE_RETIRED (ADR-042)",
-        }
-    else:
-        bridge_result = {"enabled": False, "ok": True}
-
-    write_output(output_path, {
-        "ok": result.returncode == 0 and bridge_result.get("ok", True),
-        "returncode": result.returncode,
-        "entrypoint": Path(entrypoint_rel).as_posix(),
-        "args": args,
-        "bridge_smoke": bridge_result,
-    }, writer)
-    return 0 if (result.returncode == 0 and bridge_result.get("ok", True)) else 1
-
-
-# ============================================================================
-# Operation: precommit
-# ============================================================================
-
-def _result(ok: bool, **extras: Any) -> Dict[str, Any]:
-    """Create a result dict."""
-    payload = {"ok": ok}
-    payload.update(extras)
-    return payload
-
-
-def _check_pid_running(project_root: Path) -> Dict[str, Any]:
-    """Check if MCP server PID is running using native OS process inspection."""
-    pid_path = project_root / "LAW" / "CONTRACTS" / "_runs" / "mcp_logs" / "server.pid"
-    if not pid_path.exists():
-        return _result(False, error="PID_MISSING", path=str(pid_path))
-    try:
-        pid = int(pid_path.read_text(encoding="utf-8").strip())
-    except ValueError:
-        return _result(False, error="PID_INVALID")
-
-    if os.name == "nt":
-        result = subprocess.run(
-            ["tasklist", "/FI", f"PID eq {pid}", "/NH"],
-            capture_output=True, text=True,
-        )
-        ok = str(pid) in result.stdout
-        return _result(ok, pid=pid, status="RUNNING" if ok else "NOT_RUNNING")
-
-    try:
-        os.kill(pid, 0)
-        return _result(True, pid=pid, status="RUNNING")
-    except ProcessLookupError:
-        return _result(False, pid=pid, status="NOT_RUNNING")
-    except PermissionError:
-        return _result(True, pid=pid, status="RUNNING")
-
-
-def _check_autostart() -> Dict[str, Any]:
-    """Check OS autostart status (Windows autostart retired on non-Windows per ADR-042)."""
-    if os.name != "nt":
-        return _result(True, skipped=True, reason="NON_WINDOWS")
-
-    startup_dir = os.path.join(os.environ.get("APPDATA", ""), "Microsoft", "Windows", "Start Menu", "Programs", "Startup")
-    shortcut = os.path.join(startup_dir, "AGS_MCP_Server_Autostart.lnk")
-    if os.path.exists(shortcut):
-        return _result(True, enabled=True, state="StartupFolder")
-    return _result(False, error="TASK_MISSING")
-
-
-def op_precommit(payload: Dict[str, Any], output_path: Path, writer: GuardedWriter) -> int:
-    """Pre-commit MCP health checks."""
-    entrypoint = payload.get("entrypoint", "LAW/CONTRACTS/ags_mcp_entrypoint.py")
-    # The legacy auto-start wrapper (ags_mcp_auto.py) no longer exists; the
-    # canonical entrypoint is LAW/CONTRACTS/ags_mcp_entrypoint.py. The auto
-    # check only runs when a path is explicitly provided.
-    auto_entrypoint = payload.get("auto_entrypoint", "")
-    args = payload.get("args", ["--test"])
-    auto_args = payload.get("auto_args", ["--test"])
-    require_running = bool(payload.get("require_running", True))
-    require_autostart = bool(payload.get("require_autostart", True))
-    dry_run = bool(payload.get("dry_run", False))
-
-    if dry_run:
-        checks = {
-            "entrypoint": _result(True, skipped=True),
-            "auto_entrypoint": _result(True, skipped=True),
-            "running": _result(True, skipped=True),
-            "autostart": _result(True, skipped=True),
-        }
-        write_output(output_path, {"ok": True, "checks": checks}, writer)
-        return 0
-
-    checks: Dict[str, Any] = {}
-
-    # Check entrypoints
-    entry_path = PROJECT_ROOT / Path(entrypoint)
-    if entry_path.exists():
-        result = _run_entrypoint(PROJECT_ROOT, entrypoint, args)
-        checks["entrypoint"] = _result(
-            result.returncode == 0,
-            returncode=result.returncode,
-            output_tail=(result.stdout + result.stderr).strip()[-400:] if result.returncode != 0 else ""
-        )
-    else:
-        checks["entrypoint"] = _result(False, error="ENTRYPOINT_MISSING", path=str(entry_path))
-
-    if auto_entrypoint:
-        auto_path = PROJECT_ROOT / Path(auto_entrypoint)
-        if auto_path.exists():
-            result = _run_entrypoint(PROJECT_ROOT, auto_entrypoint, auto_args)
-            checks["auto_entrypoint"] = _result(
-                result.returncode == 0,
-                returncode=result.returncode,
-                output_tail=(result.stdout + result.stderr).strip()[-400:] if result.returncode != 0 else ""
-            )
-        else:
-            checks["auto_entrypoint"] = _result(False, error="ENTRYPOINT_MISSING", path=str(auto_path))
-    else:
-        checks["auto_entrypoint"] = _result(True, skipped=True)
-
-    if require_running:
-        checks["running"] = _check_pid_running(PROJECT_ROOT)
-    else:
-        checks["running"] = _result(True, skipped=True)
-
-    if require_autostart:
-        checks["autostart"] = _check_autostart()
-    else:
-        checks["autostart"] = _result(True, skipped=True)
-
-    ok = all(check.get("ok") for check in checks.values())
-    write_output(output_path, {"ok": ok, "checks": checks}, writer)
+    output = {
+        "ok": ok,
+        "client": client,
+        "entrypoint": entrypoint,
+        "selftest": selftest,
+        "governance": governance,
+        "instructions": (
+            f"Configure your MCP client ({client}) to launch "
+            f"`<repo-root>/.venv/bin/python <repo-root>/{entrypoint}` over stdio."
+        ),
+    }
+    write_output(output_path, output, writer)
     return 0 if ok else 1
 
 
-# ============================================================================
-# Operation: build / adapt / message_board (placeholders)
-# ============================================================================
+def op_smoke(payload: Dict[str, Any], output_path: Path, writer: GuardedWriter) -> int:
+    """Run live MCP entrypoint self-test and governance smoke test."""
+    entrypoint = str(payload.get("entrypoint_substring", DEFAULT_ENTRYPOINT))
+    args = list(payload.get("args", ["--test"]))
 
-def op_build(payload: Dict[str, Any], output_path: Path, writer: GuardedWriter) -> int:
-    """Build MCP servers (placeholder)."""
-    task = payload.get("task", {})
-    task_id = task.get("id", "unknown")
-    write_output(output_path, {"status": "success", "task_id": task_id}, writer)
-    return 0
+    selftest = _run_python_script(entrypoint, args)
+    governance = _run_python_script(VERIFY_GOVERNANCE_SCRIPT)
+    ok = bool(selftest["ok"] and governance["ok"])
 
-
-def op_adapt(payload: Dict[str, Any], output_path: Path, writer: GuardedWriter) -> int:
-    """MCP adapter task wrapper."""
-    task = payload.get("task", {})
-    task_id = task.get("id", "unknown")
-    write_output(output_path, {"status": "success", "task_id": task_id}, writer)
-    return 0
-
-
-def op_message_board(payload: Dict[str, Any], output_path: Path, writer: GuardedWriter) -> int:
-    """Message board operations (placeholder)."""
-    write_output(output_path, {
-        "ok": False,
-        "code": "NOT_IMPLEMENTED",
-        "details": {"message": "Use repo implementation + tests; skill runner is a governance placeholder."}
-    }, writer)
-    return 0
+    output = {
+        "ok": ok,
+        "entrypoint": entrypoint,
+        "selftest": selftest,
+        "governance": governance,
+    }
+    write_output(output_path, output, writer)
+    return 0 if ok else 1
 
 
-# ============================================================================
-# Main dispatcher
-# ============================================================================
+def op_precommit(payload: Dict[str, Any], output_path: Path, writer: GuardedWriter) -> int:
+    """Run pre-commit MCP health checks (supports dry_run)."""
+    dry_run = bool(payload.get("dry_run", False))
+    entrypoint = str(payload.get("entrypoint", DEFAULT_ENTRYPOINT))
+    args = list(payload.get("args", ["--test"]))
+
+    if dry_run:
+        output = {
+            "ok": True,
+            "dry_run": True,
+            "checks": {
+                "selftest": {"skipped": True},
+                "governance": {"skipped": True},
+            },
+        }
+        write_output(output_path, output, writer)
+        return 0
+
+    selftest = _run_python_script(entrypoint, args)
+    governance = _run_python_script(VERIFY_GOVERNANCE_SCRIPT)
+    ok = bool(selftest["ok"] and governance["ok"])
+
+    output = {
+        "ok": ok,
+        "dry_run": False,
+        "checks": {
+            "selftest": selftest,
+            "governance": governance,
+        },
+    }
+    write_output(output_path, output, writer)
+    return 0 if ok else 1
+
 
 OPERATIONS = {
-    "build": op_build,
     "validate_access": op_validate_access,
     "verify_extension": op_verify_extension,
-    "message_board": op_message_board,
-    "precommit": op_precommit,
     "smoke": op_smoke,
-    "adapt": op_adapt,
+    "precommit": op_precommit,
 }
 
 
@@ -578,12 +336,7 @@ def main(input_path: Path, output_path: Path) -> int:
         print(f"Error: Unknown operation '{operation}'. Valid: {', '.join(OPERATIONS.keys())}")
         return 1
 
-    try:
-        writer = get_writer()
-    except RuntimeError as exc:
-        print(f"Error: {exc}")
-        return 1
-
+    writer = get_writer()
     return OPERATIONS[operation](payload, output_path, writer)
 
 
