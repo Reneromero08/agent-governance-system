@@ -75,6 +75,7 @@ def run_selftest() -> int:
         ("context_search", {"type": "decisions"}),
         ("context_review", {"days": 30}),
         ("cortex_query", {"query": "invariants", "limit": 5}),
+        ("governance_check", {"include_canon_js": False}),
         ("skill_discovery", {"query": "governance", "limit": 5}),
     ]
     for idx, (tname, targs) in enumerate(tool_checks, start=10):

@@ -43,14 +43,15 @@ Copy `CAPABILITY/MCP/claude_desktop_config.json` into your MCP client config and
 
 ---
 
-## Tools (7 Live, Pure-Stdlib)
+## Tools (8 Live, Pure-Stdlib)
 
 | Tool | Purpose |
 |---|---|
 | `canon_read` | Read any canonical document in `LAW/CANON/` by stem (`CONTRACT`, `INVARIANTS`, `VERSIONING`, etc.) |
 | `context_search` | Search `LAW/CONTEXT/{decisions,preferences,rejected,open}` by text, frontmatter `status`, and `tags` |
 | `context_review` | Report overdue and upcoming review dates across ADRs and style preferences |
-| `cortex_query` | Ranked full-text search across `LAW/CANON/`, `LAW/CONTEXT/`, `NAVIGATION/maps/`, and `AGENTS.md` |
+| `cortex_query` | Heading-aware, mtime-cached search across `LAW/CANON/`, `LAW/CONTEXT/`, `NAVIGATION/maps/`, `INBOX/`, and `AGENTS.md` |
+| `governance_check` | Single-call preflight: branch, dirty files, Lab boundary route (`MAIN`/`LAB_PAYLOAD`/`MIXED_REJECT`), `critic`, and canon governance check |
 | `skill_discovery` | Live keyword discovery over `CAPABILITY/SKILLS/**/SKILL.md` frontmatter (excludes `_TEMPLATE`) |
 | `skill_run` | Execute a live skill by name or `category/name` with governed `_tmp` I/O and bounded timeout |
 | `session_info` | Return ADR-021 `session_id` (UUID), server metadata, and optional tail of `audit.jsonl` |

@@ -1,6 +1,6 @@
 # AGS MCP Server Specification
 
-**Version:** 0.2.0
+**Version:** 0.3.0
 **Protocol:** Model Context Protocol (MCP) — JSON-RPC 2.0 over stdio (`2024-11-05` / `2025-03-26`)
 **Entrypoint:** `LAW/CONTRACTS/ags_mcp_entrypoint.py` (also runnable via `python -m CAPABILITY.MCP.server` or `python CAPABILITY/MCP/server.py`)
 
@@ -22,7 +22,8 @@
 | `canon_read` | `file` (stem from `LAW/CANON/canon.json`) | — | Read-only |
 | `context_search` | — | `type`, `query`, `status`, `tags`, `limit` | Read-only |
 | `context_review` | — | `days` (`0-3650`, default `30`) | Read-only |
-| `cortex_query` | `query` | `scope` (`all\|canon\|context\|maps`), `limit` | Read-only |
+| `cortex_query` | `query` | `scope` (`all\|canon\|context\|maps\|inbox`), `limit` | Read-only (cached, heading-aware) |
+| `governance_check` | — | `include_canon_js` (default `true`) | Read-only (preflight) |
 | `skill_discovery` | — | `query`, `limit` | Read-only |
 | `skill_run` | `skill`, `input` | `timeout` (`1-300`, default `60`) | `@governed_tool` + `GuardedWriter` |
 | `session_info` | — | `include_audit_log`, `limit` | Read-only |

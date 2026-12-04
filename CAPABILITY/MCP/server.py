@@ -33,6 +33,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from jsonschema import Draft7Validator
+
 from CAPABILITY.MCP.primitives import MAX_RESULTS_PER_PAGE, clamp_limit
 from CAPABILITY.MCP.protocol import _read_message, _write_framed_json, _write_jsonl
 from CAPABILITY.MCP.validation import (
@@ -56,7 +58,7 @@ RUNS_DIR = LAW_ROOT / "CONTRACTS" / "_runs"
 LOGS_DIR = RUNS_DIR / "mcp_logs"
 
 SERVER_NAME = "ags-mcp-server"
-SERVER_VERSION = "0.2.0"
+SERVER_VERSION = "0.3.0"
 MCP_VERSION = "2024-11-05"
 SUPPORTED_MCP_VERSIONS = ("2024-11-05", "2025-03-26")
 
@@ -121,6 +123,43 @@ def _extract_title(text: str, fallback: str) -> str:
     return fallback
 
 
+def _split_markdown_sections(text: str, fallback_title: str) -> List[Dict[str, Any]]:
+    """Split markdown text into heading-aware sections with 1-based line ranges."""
+    lines = text.splitlines()
+    sections: List[Dict[str, Any]] = []
+    current_heading = fallback_title
+    start_line = 1
+    buf: List[str] = []
+
+    for lineno, line in enumerate(lines, start=1):
+        if line.startswith("#"):
+            if buf:
+                body = "\n".join(buf)
+                sections.append({
+                    "heading": current_heading,
+                    "start_line": start_line,
+                    "end_line": lineno - 1,
+                    "text": body,
+                    "text_lower": body.lower(),
+                })
+            current_heading = line.lstrip("#").strip() or fallback_title
+            start_line = lineno
+            buf = [line]
+        else:
+            buf.append(line)
+
+    if buf:
+        body = "\n".join(buf)
+        sections.append({
+            "heading": current_heading,
+            "start_line": start_line,
+            "end_line": max(start_line, len(lines)),
+            "text": body,
+            "text_lower": body.lower(),
+        })
+    return sections
+
+
 def governed_tool(func: Callable) -> Callable:
     """Enforce quarantine + lightweight in-process governance gate before mutating tools."""
 
@@ -147,6 +186,12 @@ class AGSMCPServer:
         self.tools_schema = load_schema("tools")
         self.resources_schema = load_schema("resources")
         self.tool_handlers = self._build_tool_registry()
+        self._tool_validators: Dict[str, Draft7Validator] = {
+            name: Draft7Validator(tool_def["inputSchema"])
+            for name, tool_def in self.tools_schema.get("definitions", {}).items()
+            if isinstance(tool_def, dict) and "inputSchema" in tool_def
+        }
+        self._doc_cache: Dict[Path, tuple[int, str, List[Dict[str, Any]]]] = {}
         self._initialized = False
         self.session_id = str(uuid.uuid4())
         self.connected_at = datetime.now(timezone.utc).isoformat()
@@ -444,11 +489,14 @@ class AGSMCPServer:
     def _handle_tools_list(self, params: Dict[str, Any]) -> Dict[str, Any]:
         tools = []
         for tool_def in self.tools_schema.get("definitions", {}).values():
-            tools.append({
+            entry: Dict[str, Any] = {
                 "name": tool_def["name"],
                 "description": tool_def["description"],
                 "inputSchema": tool_def["inputSchema"],
-            })
+            }
+            if "annotations" in tool_def:
+                entry["annotations"] = tool_def["annotations"]
+            tools.append(entry)
         return {"tools": tools}
 
     def _build_tool_registry(self) -> Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]]:
@@ -457,6 +505,7 @@ class AGSMCPServer:
             "context_search": self._tool_context_search,
             "context_review": self._tool_context_review,
             "cortex_query": self._tool_cortex_query,
+            "governance_check": self._tool_governance_check,
             "skill_discovery": self._tool_skill_discovery,
             "skill_run": self._tool_skill_run,
             "session_info": self._tool_session_info,
@@ -480,15 +529,29 @@ class AGSMCPServer:
             }
             status = "error"
         else:
-            try:
-                result = handler(arguments)
-                status = "error" if result.get("isError") else "success"
-            except Exception as exc:
+            validator = self._tool_validators.get(tool_name)
+            schema_errors = list(validator.iter_errors(arguments)) if validator else []
+            if schema_errors:
+                first = schema_errors[0]
+                loc = ".".join(str(p) for p in first.path) or "(root)"
                 result = {
-                    "content": [{"type": "text", "text": f"Tool error ({tool_name}): {exc}"}],
+                    "content": [{
+                        "type": "text",
+                        "text": f"Invalid arguments for '{tool_name}' at {loc}: {first.message}",
+                    }],
                     "isError": True,
                 }
                 status = "error"
+            else:
+                try:
+                    result = handler(arguments)
+                    status = "error" if result.get("isError") else "success"
+                except Exception as exc:
+                    result = {
+                        "content": [{"type": "text", "text": f"Tool error ({tool_name}): {exc}"}],
+                        "isError": True,
+                    }
+                    status = "error"
 
         duration = time.perf_counter() - start_time
         result_text = result.get("content", [{}])[0].get("text", "") if result.get("content") else ""
@@ -723,14 +786,26 @@ class AGSMCPServer:
         }
         return {"content": [{"type": "text", "text": json.dumps(payload, indent=2)}]}
 
+    def _load_cached_doc(self, md_path: Path) -> tuple[str, List[Dict[str, Any]]]:
+        """Return (title, sections) for a markdown file, cached by mtime_ns."""
+        mtime_ns = md_path.stat().st_mtime_ns
+        cached = self._doc_cache.get(md_path)
+        if cached is not None and cached[0] == mtime_ns:
+            return cached[1], cached[2]
+        text = md_path.read_text(encoding="utf-8", errors="ignore")
+        title = _extract_title(text, md_path.stem)
+        sections = _split_markdown_sections(text, title)
+        self._doc_cache[md_path] = (mtime_ns, title, sections)
+        return title, sections
+
     def _tool_cortex_query(self, args: Dict[str, Any]) -> Dict[str, Any]:
-        """Pure-stdlib full-text search across LAW/CANON, LAW/CONTEXT, NAVIGATION/maps, and AGENTS.md."""
+        """Heading-aware, mtime-cached stdlib search across canon, context, maps, inbox, and AGENTS.md."""
         query = str(args.get("query", "")).strip()
         if not query:
             return {"content": [{"type": "text", "text": "Error: 'query' parameter is required"}], "isError": True}
 
         scope = str(args.get("scope", "all")).lower().strip()
-        allowed_scopes = {"all", "canon", "context", "maps"}
+        allowed_scopes = {"all", "canon", "context", "maps", "inbox"}
         if scope not in allowed_scopes:
             return {
                 "content": [{"type": "text", "text": f"Invalid scope {scope!r}. Allowed: {', '.join(sorted(allowed_scopes))}"}],
@@ -745,6 +820,8 @@ class AGSMCPServer:
             candidates.extend(sorted((LAW_ROOT / "CONTEXT").rglob("*.md")))
         if scope in ("all", "maps") and (NAVIGATION_ROOT / "maps").exists():
             candidates.extend(sorted((NAVIGATION_ROOT / "maps").rglob("*.md")))
+        if scope in ("all", "inbox") and (PROJECT_ROOT / "INBOX").exists():
+            candidates.extend(sorted((PROJECT_ROOT / "INBOX").glob("*.md")))
         if scope == "all" and (PROJECT_ROOT / "AGENTS.md").exists():
             candidates.append(PROJECT_ROOT / "AGENTS.md")
 
@@ -753,41 +830,70 @@ class AGSMCPServer:
         if not tokens:
             tokens = [query_lower]
 
-        scored: List[tuple[int, str, str, str]] = []
+        scored: List[tuple[int, str, str, str, int, int, str]] = []
         for md_path in candidates:
             rel = md_path.relative_to(PROJECT_ROOT).as_posix()
-            text = md_path.read_text(encoding="utf-8", errors="ignore")
-            text_lower = text.lower()
             rel_lower = rel.lower()
+            title, sections = self._load_cached_doc(md_path)
 
-            score = 0
+            file_boost = 0
             if query_lower in rel_lower:
-                score += 10
-            if query_lower in text_lower:
-                score += 6
-            matched_tokens = 0
+                file_boost += 10
             for tok in tokens:
-                hits = text_lower.count(tok)
                 if tok in rel_lower:
-                    score += 4
-                if hits:
-                    matched_tokens += 1
-                    score += min(hits, 5)
-            if score == 0 or (len(tokens) > 1 and matched_tokens == 0):
+                    file_boost += 4
+
+            best_sec: Optional[Dict[str, Any]] = None
+            best_score = 0
+            for sec in sections:
+                sec_lower = sec["text_lower"]
+                heading_lower = sec["heading"].lower()
+                sec_score = file_boost
+                if query_lower in heading_lower:
+                    sec_score += 8
+                if query_lower in sec_lower:
+                    sec_score += 6
+                matched_tokens = 0
+                for tok in tokens:
+                    hits = sec_lower.count(tok)
+                    if tok in heading_lower:
+                        sec_score += 3
+                    if hits:
+                        matched_tokens += 1
+                        sec_score += min(hits, 5)
+                if sec_score == file_boost and file_boost == 0:
+                    continue
+                if len(tokens) > 1 and matched_tokens == 0 and file_boost == 0:
+                    continue
+                if sec_score > best_score:
+                    best_score = sec_score
+                    best_sec = sec
+
+            if best_sec is None or best_score == 0:
                 continue
 
-            # Extract compact snippet around first hit
-            idx = text_lower.find(query_lower)
+            sec_text = best_sec["text"]
+            sec_lower = best_sec["text_lower"]
+            idx = sec_lower.find(query_lower)
             if idx == -1:
                 for tok in tokens:
-                    idx = text_lower.find(tok)
+                    idx = sec_lower.find(tok)
                     if idx != -1:
                         break
+            if idx == -1:
+                idx = 0
             start = max(0, idx - 80)
-            end = min(len(text), idx + 180)
-            snippet = " ".join(text[start:end].split())
-            title = _extract_title(text, md_path.stem)
-            scored.append((score, rel, title, snippet))
+            end = min(len(sec_text), idx + 180)
+            snippet = " ".join(sec_text[start:end].split())
+            scored.append((
+                best_score,
+                rel,
+                title,
+                best_sec["heading"],
+                int(best_sec["start_line"]),
+                int(best_sec["end_line"]),
+                snippet,
+            ))
 
         scored.sort(key=lambda item: (-item[0], item[1]))
         payload = {
@@ -795,9 +901,117 @@ class AGSMCPServer:
             "scope": scope,
             "total_matches": len(scored),
             "results": [
-                {"path": rel, "title": title, "score": score, "snippet": snippet}
-                for score, rel, title, snippet in scored[:limit]
+                {
+                    "path": rel,
+                    "title": title,
+                    "section": heading,
+                    "start_line": start_line,
+                    "end_line": end_line,
+                    "score": score,
+                    "snippet": snippet,
+                }
+                for score, rel, title, heading, start_line, end_line, snippet in scored[:limit]
             ],
+        }
+        return {"content": [{"type": "text", "text": json.dumps(payload, indent=2)}]}
+
+    def _tool_governance_check(self, args: Dict[str, Any]) -> Dict[str, Any]:
+        """Single-call preflight: branch, dirty files, Lab boundary route, critic, and canon check."""
+        from CAPABILITY.TOOLS.governance import critic
+        from CAPABILITY.TOOLS.utilities import lab_scope
+
+        include_canon_js = bool(args.get("include_canon_js", True))
+
+        branch_proc = subprocess.run(
+            ["git", "branch", "--show-current"],
+            cwd=str(PROJECT_ROOT),
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        branch = branch_proc.stdout.strip() or "(detached)"
+
+        status_proc = subprocess.run(
+            ["git", "status", "--porcelain=v1"],
+            cwd=str(PROJECT_ROOT),
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        dirty_files: List[str] = []
+        for raw_line in status_proc.stdout.splitlines():
+            if not raw_line.strip():
+                continue
+            body = raw_line[3:].strip().strip('"').replace("\\", "/")
+            if " -> " in body:
+                src, dst = body.rsplit(" -> ", 1)
+                dirty_files.extend([src.strip().strip('"'), dst.strip().strip('"')])
+            else:
+                dirty_files.append(body)
+
+        scope_error: Optional[str] = None
+        if not dirty_files:
+            route = "CLEAN"
+        else:
+            try:
+                scope_res = lab_scope.classify_paths(dirty_files)
+                route = scope_res.route.value if scope_res.route else "CLEAN"
+            except lab_scope.ScopeViolation as exc:
+                route = "MIXED_REJECT"
+                scope_error = str(exc)
+
+        quarantined = (PROJECT_ROOT / ".quarantine").exists()
+        critic_violations: List[str] = []
+        critic_violations.extend(critic.check_skill_fixtures())
+        critic_violations.extend(critic.check_raw_fs_access())
+        critic_violations.extend(critic.check_skill_manifests())
+        critic_violations.extend(critic.check_schema_validation())
+        critic_violations.extend(critic.check_log_output_roots())
+        critic_violations.extend(critic.check_context_edits(dirty_files))
+        critic_violations.extend(critic.check_output_roots(dirty_files))
+        critic_violations.extend(critic.check_cat_cas_manifesto(dirty_files))
+        critic_violations.extend(critic.check_testbench_hygiene())
+
+        canon_js: Dict[str, Any] = {"checked": False, "ok": True, "summary": "skipped"}
+        if include_canon_js:
+            node_bin = shutil.which("node")
+            script = PROJECT_ROOT / "CAPABILITY" / "TOOLS" / "check-canon-governance.js"
+            if node_bin and script.exists():
+                proc = subprocess.run(
+                    [node_bin, str(script)],
+                    cwd=str(PROJECT_ROOT),
+                    capture_output=True,
+                    text=True,
+                    timeout=15,
+                    check=False,
+                )
+                combined = (proc.stdout + "\n" + proc.stderr).strip()
+                canon_js = {
+                    "checked": True,
+                    "ok": proc.returncode == 0,
+                    "summary": combined[-400:],
+                }
+            else:
+                canon_js = {"checked": False, "ok": True, "summary": "node not found"}
+
+        overall_ok = (
+            not quarantined
+            and route != "MIXED_REJECT"
+            and len(critic_violations) == 0
+            and bool(canon_js["ok"])
+        )
+        payload = {
+            "ok": overall_ok,
+            "branch": branch,
+            "quarantined": quarantined,
+            "route": route,
+            "scope_error": scope_error,
+            "dirty_files": dirty_files[:100],
+            "dirty_count": len(dirty_files),
+            "critic_violations": critic_violations,
+            "canon_governance": canon_js,
         }
         return {"content": [{"type": "text", "text": json.dumps(payload, indent=2)}]}
 

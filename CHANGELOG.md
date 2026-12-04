@@ -2,6 +2,12 @@
 
 # Changelog
 
+## 2026-12-04: MCP tool annotations, Draft-7 input validation, governance_check, and cached heading search
+
+- Added MCP `annotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) across all tools in `CAPABILITY/MCP/schemas/tools.json` + `tools/list`, automatic Draft-7 `inputSchema` validation in `_handle_tools_call`, and Draft-7 meta-validation of `tools.json`/`resources.json` in `verify_governance.py`.
+- Added read-only `governance_check` MCP tool (single-call branch, dirty-file, Lab boundary route, `critic`, and `check-canon-governance.js` preflight) and upgraded `cortex_query` with mtime-keyed doc caching, heading-aware section/line-range snippets, and `scope="inbox"`.
+- Swept remaining loose ends: updated root `README.md` MCP Quick Start (removed deleted `semantic_adapter.py` reference), removed stale `CAPABILITY/SKILLS/governance/canon-governance-check/scripts/pre-commit`, and cleaned 6 broken `.claude/skills/` symlinks.
+
 ## 2026-12-04: Clean up and harden CAPABILITY/MCP (~60% smaller, zero ML/cassette deps, stdio-safe)
 
 - Removed 6 dead/broken MCP files (`cortex_geometric.py`, `server_wrapper.py`, `board_roles.json`, `QUICKSTART.md`, legacy ELO `audit.py`, and stdout-corrupting `semantic_adapter.py`), slimmed `primitives.py` (`460L -> 25L`) and `validation.py` (`598L -> 285L`, removing 0-caller SPECTRUM-02 traversal holes + adding `run_id` validation), and wired `CAPABILITY/TOOLS/agents/skill_runtime.py` to delegate CMP-01 validation to `CAPABILITY/MCP/validation.py`.

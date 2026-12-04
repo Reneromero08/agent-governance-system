@@ -15,6 +15,8 @@ PROJECT_ROOT = TESTS_DIR.parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from jsonschema import Draft7Validator
+
 from CAPABILITY.MCP.primitives import MAX_RESULTS_PER_PAGE, clamp_limit
 from CAPABILITY.MCP.server import AGSMCPServer
 
@@ -71,14 +73,28 @@ for evil_type in ["../CANON/CONSTITUTION", "../..", "/etc"]:
     _, error = _run_tool_test("context_search", {"type": evil_type})
     _check(f"context_search(type={evil_type!r}) rejected", error)
 
-# --- cortex_query ---
+# --- cortex_query (heading-aware + inbox scope) ---
 content, error = _run_tool_test("cortex_query", {"query": "invariants", "limit": 5})
 try:
     cq = json.loads(content)
-    cq_ok = cq.get("total_matches", 0) > 0 and len(cq.get("results", [])) > 0
-except (json.JSONDecodeError, TypeError):
+    first_res = cq.get("results", [{}])[0]
+    cq_ok = (
+        cq.get("total_matches", 0) > 0
+        and isinstance(first_res.get("section"), str)
+        and isinstance(first_res.get("start_line"), int)
+    )
+except (json.JSONDecodeError, TypeError, IndexError):
     cq_ok = False
-_check("cortex_query('invariants') returns ranked matches", not error and cq_ok)
+_check("cortex_query('invariants') returns heading-aware ranked matches", not error and cq_ok)
+
+# --- governance_check ---
+content, error = _run_tool_test("governance_check", {"include_canon_js": False})
+try:
+    gc = json.loads(content)
+    gc_ok = "route" in gc and "critic_violations" in gc and "ok" in gc
+except (json.JSONDecodeError, TypeError):
+    gc_ok = False
+_check("governance_check() returns structured preflight verdict", not error and gc_ok)
 
 # --- skill_discovery ---
 content, error = _run_tool_test("skill_discovery", {"query": "governance", "limit": 5})
@@ -107,9 +123,13 @@ response = server.handle_request({
 })
 _check("unknown tool returns error response", response["result"].get("isError", False))
 
-# --- Tool registry drift (schema <-> handlers <-> docs) ---
+# --- Tool registry & schema meta-validation (schema <-> handlers <-> docs) ---
 tools_schema = json.loads((MCP_DIR / "schemas" / "tools.json").read_text(encoding="utf-8"))
+Draft7Validator.check_schema(tools_schema)
 definitions = tools_schema.get("definitions", {})
+for name, tool_def in definitions.items():
+    Draft7Validator.check_schema(tool_def["inputSchema"])
+    _check(f"tool has MCP annotations: {name}", isinstance(tool_def.get("annotations"), dict))
 schema_names = {d.get("name") for d in definitions.values()}
 _check(
     "tools.json definitions keys match their name fields",
@@ -122,6 +142,7 @@ for name in sorted(server.tool_handlers):
 
 # --- Resources drift ---
 resources_schema = json.loads((MCP_DIR / "schemas" / "resources.json").read_text(encoding="utf-8"))
+Draft7Validator.check_schema(resources_schema)
 for res in resources_schema.get("resources", []):
     uri = res["uri"]
     r_resp = server.handle_request({"jsonrpc": "2.0", "id": 2, "method": "resources/read", "params": {"uri": uri}})

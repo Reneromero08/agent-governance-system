@@ -99,11 +99,9 @@ pip install -r requirements.txt
 # Verify everything works
 pytest CAPABILITY/TESTBENCH/ -v
 
-# Start the MCP server (integrates with Claude Desktop)
-python LAW/CONTRACTS/ags_mcp_entrypoint.py
-
-# Search the codebase semantically
-python CAPABILITY/MCP/semantic_adapter.py search --query "how do I add a skill"
+# Start or self-test the MCP server (integrates with Claude Desktop / MCP clients)
+python LAW/CONTRACTS/ags_mcp_entrypoint.py --test
+python CAPABILITY/MCP/verify_governance.py
 ```
 
 ## Key Documents

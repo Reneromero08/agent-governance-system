@@ -57,16 +57,24 @@ def test_initialize_version_negotiation_ping_and_tools_list(isolated_mcp_server)
     assert tpl_resp == {"jsonrpc": "2.0", "id": 3, "result": {"resourceTemplates": []}}
 
     list_resp = srv.handle_request({"jsonrpc": "2.0", "id": 4, "method": "tools/list", "params": {}})
-    tool_names = {t["name"] for t in list_resp["result"]["tools"]}
-    assert tool_names == {
+    tools_by_name = {t["name"]: t for t in list_resp["result"]["tools"]}
+    assert set(tools_by_name.keys()) == {
         "canon_read",
         "context_search",
         "context_review",
         "cortex_query",
+        "governance_check",
         "skill_discovery",
         "skill_run",
         "session_info",
     }
+    for name, tool in tools_by_name.items():
+        ann = tool["annotations"]
+        if name == "skill_run":
+            assert ann["readOnlyHint"] is False
+        else:
+            assert ann["readOnlyHint"] is True
+            assert ann["destructiveHint"] is False
 
 
 def test_session_info_emits_adr021_uuid_and_stable_connected_at(isolated_mcp_server) -> None:
@@ -138,7 +146,36 @@ def test_cortex_query_and_skill_discovery_live_stdlib(isolated_mcp_server) -> No
     assert not cq_resp["result"].get("isError", False)
     cq_data = json.loads(cq_resp["result"]["content"][0]["text"])
     assert cq_data["total_matches"] > 0
+    first = cq_data["results"][0]
     assert any("INVARIANTS" in r["path"] for r in cq_data["results"])
+    assert isinstance(first["section"], str) and first["start_line"] >= 1
+    assert len(srv._doc_cache) > 0
+
+    inbox_resp = srv.handle_request({
+        "jsonrpc": "2.0", "id": 81, "method": "tools/call",
+        "params": {"name": "cortex_query", "arguments": {"query": "MCP", "scope": "inbox", "limit": 5}},
+    })
+    assert not inbox_resp["result"].get("isError", False)
+    inbox_data = json.loads(inbox_resp["result"]["content"][0]["text"])
+    assert inbox_data["total_matches"] > 0
+    assert all(r["path"].startswith("INBOX/") for r in inbox_data["results"])
+
+    # Schema validation rejects unknown keys and bad types before handler runs
+    bad_schema = srv.handle_request({
+        "jsonrpc": "2.0", "id": 82, "method": "tools/call",
+        "params": {"name": "cortex_query", "arguments": {"query": "test", "unknown_flag": True}},
+    })
+    assert bad_schema["result"].get("isError") is True
+    assert "Invalid arguments" in bad_schema["result"]["content"][0]["text"]
+
+    # governance_check returns structured single-call preflight verdict
+    gc_resp = srv.handle_request({
+        "jsonrpc": "2.0", "id": 83, "method": "tools/call",
+        "params": {"name": "governance_check", "arguments": {"include_canon_js": False}},
+    })
+    assert not gc_resp["result"].get("isError", False)
+    gc_data = json.loads(gc_resp["result"]["content"][0]["text"])
+    assert "route" in gc_data and "branch" in gc_data and isinstance(gc_data["critic_violations"], list)
 
     sd_resp = srv.handle_request({
         "jsonrpc": "2.0", "id": 9, "method": "tools/call",

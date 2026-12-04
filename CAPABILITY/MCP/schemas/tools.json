@@ -1,11 +1,17 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "AGS MCP Tools Schema",
-  "description": "JSON Schema definitions for the 7 live AGS MCP server tools (pure stdlib, zero external DB/ML dependencies)",
+  "description": "JSON Schema definitions and MCP annotations for the 8 live AGS MCP server tools (pure stdlib, zero external DB/ML dependencies)",
   "definitions": {
     "canon_read": {
       "name": "canon_read",
       "description": "Read a canonical governance document from LAW/CANON/ by stem (e.g. CONTRACT, INVARIANTS, VERSIONING).",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -47,12 +53,19 @@
             "description": "Canon document stem (matches LAW/CANON/canon.json)."
           }
         },
-        "required": ["file"]
+        "required": ["file"],
+        "additionalProperties": false
       }
     },
     "context_search": {
       "name": "context_search",
       "description": "Search LAW/CONTEXT records (ADRs, STYLE preferences, rejected approaches, open questions).",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -82,12 +95,19 @@
             "maximum": 500,
             "description": "Maximum number of matching records to return."
           }
-        }
+        },
+        "additionalProperties": false
       }
     },
     "context_review": {
       "name": "context_review",
       "description": "Check LAW/CONTEXT records (ADRs, preferences) for overdue or upcoming review dates.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -98,39 +118,75 @@
             "maximum": 3650,
             "description": "Lookahead window in days for upcoming reviews."
           }
-        }
+        },
+        "additionalProperties": false
       }
     },
     "cortex_query": {
       "name": "cortex_query",
-      "description": "Pure-stdlib full-text search across LAW/CANON, LAW/CONTEXT, NAVIGATION/maps, and AGENTS.md with ranked snippets.",
+      "description": "Heading-aware, mtime-cached pure-stdlib full-text search across LAW/CANON, LAW/CONTEXT, NAVIGATION/maps, INBOX, and AGENTS.md.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
+            "minLength": 1,
             "description": "Search query text."
           },
           "scope": {
             "type": "string",
-            "enum": ["all", "canon", "context", "maps"],
+            "enum": ["all", "canon", "context", "maps", "inbox"],
             "default": "all",
-            "description": "Subset of governance docs to search."
+            "description": "Subset of governance/inbox docs to search."
           },
           "limit": {
             "type": "integer",
             "default": 10,
             "minimum": 1,
             "maximum": 500,
-            "description": "Maximum number of ranked matches to return."
+            "description": "Maximum number of ranked section matches to return."
           }
         },
-        "required": ["query"]
+        "required": ["query"],
+        "additionalProperties": false
+      }
+    },
+    "governance_check": {
+      "name": "governance_check",
+      "description": "Run a single-call read-only governance preflight: branch, dirty files, Lab boundary route, critic violations, and canon governance check.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include_canon_js": {
+            "type": "boolean",
+            "default": true,
+            "description": "Also execute check-canon-governance.js via node when available."
+          }
+        },
+        "additionalProperties": false
       }
     },
     "skill_discovery": {
       "name": "skill_discovery",
       "description": "Discover live AGS skills by scanning CAPABILITY/SKILLS/**/SKILL.md frontmatter (excludes _TEMPLATE).",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -146,17 +202,25 @@
             "maximum": 500,
             "description": "Maximum number of matching skills to return."
           }
-        }
+        },
+        "additionalProperties": false
       }
     },
     "skill_run": {
       "name": "skill_run",
       "description": "Execute a live AGS skill by name or category/name with governed temporary I/O and bounded timeout.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
           "skill": {
             "type": "string",
+            "minLength": 1,
             "description": "Skill name or category/name under CAPABILITY/SKILLS/ (e.g. 'mcp-toolkit' or 'governance/critic-run')."
           },
           "input": {
@@ -171,12 +235,19 @@
             "description": "Execution timeout in seconds (1-300)."
           }
         },
-        "required": ["skill", "input"]
+        "required": ["skill", "input"],
+        "additionalProperties": false
       }
     },
     "session_info": {
       "name": "session_info",
       "description": "Return current MCP session identity (ADR-021 UUID), server metadata, and optional tail of session audit log entries.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -192,7 +263,8 @@
             "maximum": 500,
             "description": "Maximum number of audit log entries to return."
           }
-        }
+        },
+        "additionalProperties": false
       }
     }
   }
