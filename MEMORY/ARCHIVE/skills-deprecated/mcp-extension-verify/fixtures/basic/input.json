@@ -1,5 +1,0 @@
-{
-  "client": "generic",
-  "entrypoint_substring": "LAW/CONTRACTS/ags_mcp_entrypoint.py",
-  "args": ["--test"]
-}

@@ -41,7 +41,6 @@ import torch
 from collections import defaultdict
 from typing import Optional
 
-OUTPUT_DIR = PROJECT_ROOT / "THOUGHT" / "LAB" / "HOLO" / "_models"
 K = 128
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 THRESHOLD_STEPS = [0.5, 0.3, 0.2, 0.15, 0.1, 0.05, 0.01]
@@ -127,8 +126,6 @@ def main(input_path: Path, output_path: Path, writer=None) -> int:
     t0 = time.perf_counter()
     
     # Determine input source
-    rank_k = payload.get("rank_k", K)
-    
     if model_dir:
         # Load from safetensors
         loader = SafetensorsLoader(model_dir)
@@ -144,7 +141,7 @@ def main(input_path: Path, output_path: Path, writer=None) -> int:
                 for i, p in enumerate(parts):
                     if p == "layers":
                         try: layer = int(parts[i+1])
-                        except: pass
+                        except (ValueError, IndexError): pass
                     if p == "experts":
                         for j in range(i+2, len(parts)):
                             if parts[j] in ("w1", "w2", "w3"):
@@ -188,7 +185,7 @@ def main(input_path: Path, output_path: Path, writer=None) -> int:
             for i, p in enumerate(parts):
                 if p == "layers":
                     try: layer = int(parts[i+1])
-                    except: pass
+                    except (ValueError, IndexError): pass
                 if p == "experts" and i+1 < len(parts) and int(parts[i+1]) == 0:
                     for j in range(i+2, len(parts)):
                         if parts[j] in ("w1","w2","w3"): wt = parts[j]; break
@@ -206,7 +203,6 @@ def main(input_path: Path, output_path: Path, writer=None) -> int:
             Rs[wt].append(R)
     
     # Stage 3+4: Cavity Sieve + Optimal Threshold
-    optimal = {}
     stats_out = {}
     
     for wt in sorted(Rs.keys()):
@@ -228,8 +224,6 @@ def main(input_path: Path, output_path: Path, writer=None) -> int:
             
             if fid >= max_fid * (1 - FID_TOLERANCE) and avg_r < best['r']:
                 best = {'thresh': thresh, 'r': avg_r, 'fid': fid, 'mb': total_mb}
-        
-        optimal[wt] = best
         
         # Stage 5: Build compressed
         layers = sorted(Us[wt].keys())

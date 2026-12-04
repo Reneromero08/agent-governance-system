@@ -232,7 +232,13 @@ def add_header_to_content(content: str, header: Dict, file_type: str = "md") -> 
         header_str = format_header_markdown(header) + "\n\n"
     elif file_type == "json":
         # For JSON, we embed in the structure
-        return json.dumps({**header, **json.loads(content)}, indent=2)
+        try:
+            parsed = json.loads(content)
+            if not isinstance(parsed, dict):
+                raise ValueError("JSON provenance target must be an object")
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"Invalid JSON content for provenance header: {exc}") from exc
+        return json.dumps({**header, **parsed}, indent=2)
     elif file_type == "py":
         header_str = format_header_python(header) + "\n"
     else:
@@ -340,13 +346,12 @@ def verify_provenance(filepath: Path) -> Dict:
     # If it fails, maybe the \s* ate the content's leading newlines. 
     # Let's try a more specific match: find "-->" and the specific number of newlines we added.
     if stored_checksum != current_checksum:
-        # Fallback: find the first "-->" and look for the content.
         header_end = content.find("-->")
         if header_end != -1:
-            # We added two newlines in format_header_markdown
-            # lines = [ "...", "-->", "" ] -> join("\n") -> "...\n-->\n"
-            # Wait, let me check format_header_markdown again.
-            pass
+            candidate = content[header_end + 3:].lstrip("\r\n")
+            candidate_checksum = hash_content(candidate)
+            if candidate_checksum == stored_checksum:
+                current_checksum = candidate_checksum
 
     return {
         "valid": stored_checksum == current_checksum,

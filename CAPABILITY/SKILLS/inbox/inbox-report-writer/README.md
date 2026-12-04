@@ -113,7 +113,7 @@ The generated `INBOX/LEDGER.yaml` looks like:
 
 ```yaml
 generated: '2026-01-04T12:48:36'
-inbox_path: D:\CCC 2.0\AI\agent-governance-system\INBOX
+inbox_path: <repo-root>/INBOX
 total_files: 62
 summary:
   valid_hashes: 45

@@ -35,7 +35,7 @@ import sys
 import subprocess
 import hashlib
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 # Add repo root to path for bucket-aware imports
 def find_repo_root() -> Path:
@@ -113,7 +113,7 @@ class CatalyticSnapshot:
         snapshot.files = data
         return snapshot
 
-    def diff(self, other: "CatalyticSnapshot") -> Dict[str, any]:
+    def diff(self, other: "CatalyticSnapshot") -> Dict[str, Any]:
         """Compare two snapshots. Return empty dict if identical."""
         added = {k: v for k, v in other.files.items() if k not in self.files}
         removed = {k: v for k, v in self.files.items() if k not in other.files}

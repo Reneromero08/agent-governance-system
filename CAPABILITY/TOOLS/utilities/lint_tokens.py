@@ -87,6 +87,9 @@ def check_term_usage(terms: Set[str], deprecated: Dict[str, str]) -> Tuple[List[
     warnings = []
     errors = []
     
+    if not terms:
+        return warnings, errors
+
     # Build regex for term matching
     term_pattern = re.compile(r'\b(' + '|'.join(re.escape(t) for t in terms) + r')\b', re.IGNORECASE)
     

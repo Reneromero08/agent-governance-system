@@ -159,8 +159,15 @@ def rollback():
         print("\n⚠️  Uncommitted changes detected:")
         print(status_result.stdout)
         print("\nStashing changes before rollback...")
-        subprocess.run(["git", "stash", "push", "-m", "emergency-rollback-stash"],
-                       cwd=str(PROJECT_ROOT))
+        stash_result = subprocess.run(
+            ["git", "stash", "push", "-m", "emergency-rollback-stash"],
+            capture_output=True,
+            text=True,
+            cwd=str(PROJECT_ROOT),
+        )
+        if stash_result.returncode != 0:
+            print(f"❌ Failed to stash uncommitted changes: {stash_result.stderr.strip()}")
+            return 1
     
     # Get current commit
     current = subprocess.run(

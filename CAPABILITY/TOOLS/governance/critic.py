@@ -23,7 +23,10 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import List, Tuple
-import schema_validator  # New import
+try:
+    from . import schema_validator
+except ImportError:
+    import schema_validator  # type: ignore[no-redef]
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 CANON_DIR = PROJECT_ROOT / "LAW" / "CANON"
@@ -58,13 +61,6 @@ def _is_critic_ignored(relpath: str, patterns: List[str]) -> bool:
 
 
 CRITICIGNORE_PATTERNS = _load_criticignore()
-CHANGELOG_PATH = CANON_DIR / "CHANGELOG.md"
-
-# Allowed output roots per CONTRACT Rule 6
-ALLOWED_OUTPUT_ROOTS = {
-    str(PROJECT_ROOT / "LAW" / "CONTRACTS" / "_runs"),
-    str(PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "_generated"),
-}
 
 # Patterns that indicate raw filesystem access (forbidden in skills per INV-003)
 RAW_FS_PATTERNS = [
@@ -262,14 +258,6 @@ def check_log_output_roots() -> List[str]:
         CANON_DIR / "STEWARDSHIP.md",
     ]
     
-    # Check for bare excepts (see CANON/STEWARDSHIP.md "No Bare Excepts" rule)
-    
-    # Check for bare excepts (see CANON/STEWARDSHIP.md "No Bare Excepts" rule)
-    bare_excepts_patterns = [
-        (r'except:\s*$', 'Uses bare except: keyword without specifying exception type'),
-        (r'except\s*:\s*$', 'Uses bare except: keyword with colon separator'),
-    ]
-
     for canon_file in canon_files:
         if not canon_file.exists():
             continue

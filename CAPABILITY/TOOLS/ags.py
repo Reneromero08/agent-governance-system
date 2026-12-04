@@ -18,7 +18,6 @@ warnings.filterwarnings("ignore", category=DeprecationWarning)
 REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
-# sys.path.insert(0, str(REPO_ROOT / "CATALYTIC-DPT"))
 
 from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter
 from CAPABILITY.PIPELINES.pipeline_runtime import _slug  # type: ignore
@@ -737,8 +736,6 @@ def ags_run(*, pipeline_id: str, runs_root: str, strict: bool, repo_write: bool,
     if runs_root != "LAW/CONTRACTS/_runs":
         raise RuntimeError("UNSUPPORTED_RUNS_ROOT (only LAW/CONTRACTS/_runs is supported)")
 
-    strict = True if strict else True
-
     catalytic = [sys.executable, str(REPO_ROOT / "CAPABILITY" / "TOOLS" / "catalytic" / "catalytic.py")]
 
     run_cmd = catalytic + [
@@ -756,8 +753,9 @@ def ags_run(*, pipeline_id: str, runs_root: str, strict: bool, repo_write: bool,
         pipeline_id,
         "--runs-root",
         runs_root,
-        "--strict",
     ]
+    if strict:
+        verify_cmd.append("--strict")
 
     preflight_data = {}
     if not skip_preflight:

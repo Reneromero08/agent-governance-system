@@ -54,8 +54,8 @@ ALLOWED_FILES = {
 # same-named file in another skill does not inherit raw-write authority.
 ALLOWED_RELATIVE_FILES = {
     'CAPABILITY/SKILLS/agents/catalytic-wormhole/run.py',
+    'CAPABILITY/SKILLS/utilities/arxiv-to-md/run.py',
     'CAPABILITY/SKILLS/utilities/pdf-to-markdown/run.py',
-    'CAPABILITY/SKILLS/utilities/test-primitives/run.py',
 }
 
 # Lines that should be ignored (comments, imports, defensive code)

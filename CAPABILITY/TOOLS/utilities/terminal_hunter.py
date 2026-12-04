@@ -17,7 +17,7 @@ import os
 import re
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 DANGEROUS_PATTERNS = [
     (r'subprocess\.Popen.*shell=True', "High", "Shell execution (risk of window)"),
@@ -35,8 +35,8 @@ EXCLUDES = [
     "__pycache__",
     "node_modules",
     ".pytest_cache",
-    "TOOLS/terminal_hunter.py", # Self
-    "CATALYTIC-DPT/LAB/ARCHIVE" # Deprecated stuff
+    "CAPABILITY/TOOLS/utilities/terminal_hunter.py", # Self
+    "THOUGHT/DEPRECATED", # Deprecated stuff
 ]
 
 def scan_file(path):

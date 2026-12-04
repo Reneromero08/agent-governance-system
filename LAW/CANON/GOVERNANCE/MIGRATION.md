@@ -86,7 +86,7 @@ A **migration ceremony** is required when:
 
 1. **Run Full Test Suite**
    ```bash
-   python CAPABILITY/TOOLS/critic.py
+   python CAPABILITY/TOOLS/governance/critic.py
    python LAW/CONTRACTS/runner.py
    ```
 

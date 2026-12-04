@@ -31,4 +31,3 @@ Writes a JSON report to the provided `output.json` path:
 
 ## Constraints
 - Writes outputs only under the provided `out_dir`.
-*** End Patch"}]}commentary to=functions.apply_patch  玩彩神争霸Exit code: 0

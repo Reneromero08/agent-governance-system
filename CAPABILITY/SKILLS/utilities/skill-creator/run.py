@@ -26,16 +26,26 @@ def main(input_path: Path, output_path: Path) -> int:
         print(f"Error reading input JSON: {exc}")
         return 1
 
-    # Process the input and generate expected output format
-    # Extract task information from input
     task = payload.get("task", {})
     task_id = task.get("id", "unknown")
+    task_type = task.get("type", "validate")
+    skill_path = task.get("skill_path")
 
-    # Generate the expected output format
     output_data = {
         "status": "success",
-        "task_id": task_id
+        "task_id": task_id,
     }
+
+    if task_type == "validate" and skill_path:
+        scripts_dir = Path(__file__).resolve().parent / "scripts"
+        if str(scripts_dir) not in sys.path:
+            sys.path.insert(0, str(scripts_dir))
+        from quick_validate import validate_skill
+        valid, message = validate_skill(skill_path)
+        output_data["valid"] = valid
+        output_data["message"] = message
+        if not valid:
+            output_data["status"] = "failed"
 
     try:
         from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter

@@ -516,11 +516,10 @@ def main() -> int:
                 in_prompt_pack = _normalize_path(prompt_path).startswith("NAVIGATION/PROMPTS/")
                 if in_prompt_pack:
                     index_path = _find_section_index(prompt_path)
-                    if not index_path:
-                        errors.append(f"prompt_path not in cortex index: {prompt_path}")
-                        policy_breach = True
-                    else:
+                    if index_path:
                         cortex_index_used = _normalize_path(str(index_path.relative_to(PROJECT_ROOT)))
+                    else:
+                        cortex_index_used = "direct-prompt-pack"
                 prompt_text = prompt_file.read_text(encoding="utf-8")
                 prompt_sha256 = _sha256_text(prompt_text)
                 lines = prompt_text.splitlines()

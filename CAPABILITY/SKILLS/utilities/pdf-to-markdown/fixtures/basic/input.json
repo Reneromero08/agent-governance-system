@@ -1,6 +1,7 @@
 {
   "pdf_path": "test_document.pdf",
-  "output_path": "BUILD/test_document.md",
+  "output_path": "LAW/CONTRACTS/_runs/_tmp/pdf_to_markdown/test_document.md",
+  "dry_run": true,
   "options": {
     "extract_images": false,
     "preserve_formatting": true,

@@ -233,7 +233,7 @@ Before taking any action, an agent MUST:
    - LAW/CANON/POLICY/DOCUMENT_POLICY.md - Canonical document format for all markdown documentation
    - LAW/CANON/POLICY/IMPLEMENTATION_REPORTS.md - Report format for all implementations
    - LAW/CANON/GOVERNANCE/CRISIS.md - Emergency procedures and quarantine detection
-   - **AGS_ROADMAP_MASTER.md** - Master roadmap (⚠️ LIVES AT REPOSITORY ROOT, NOT in NAVIGATION/)
+   - **AGS_ROADMAP_V4.md** - Active master roadmap (⚠️ LIVES AT REPOSITORY ROOT, NOT in NAVIGATION/; supersedes deprecated `AGS_ROADMAP_MASTER.md`)
 3. **Read this file (AGENTS.md) in full**
 4. **Identify the current canon_version** (found in LAW/CANON/GOVERNANCE/VERSIONING.md)
 5. **Identify whether the task is**:
@@ -274,11 +274,11 @@ Use the `workspace-isolation` skill for all parallel agent work:
 # Location: CAPABILITY/SKILLS/agents/workspace-isolation/
 
 # STEP 1: Check status (run from main repo root)
-cd "D:/CCC 2.0/AI/agent-governance-system"
+cd "<repo-root>"
 python CAPABILITY/SKILLS/agents/workspace-isolation/run.py status
 
 # STEP 2: Create isolated worktree (run from main repo root)
-cd "D:/CCC 2.0/AI/agent-governance-system"
+cd "<repo-root>"
 python CAPABILITY/SKILLS/agents/workspace-isolation/run.py create <task_id>
 # Example: python run.py create 2.4.1C.5
 # Output shows: "Worktree created. Next steps: cd <path>"
@@ -299,12 +299,12 @@ python CAPABILITY/PRIMITIVES/preflight.py
 # DO NOT MERGE IF TESTS FAIL!
 
 # STEP 6: Return to main repo and merge (ONLY after validation passes)
-cd "D:/CCC 2.0/AI/agent-governance-system"
+cd "<repo-root>"
 # Verify you're on main: git branch --show-current (should show: main)
 python CAPABILITY/SKILLS/agents/workspace-isolation/run.py merge <task_id>
 
 # STEP 7: Cleanup (run from main repo root, REQUIRED after merge)
-cd "D:/CCC 2.0/AI/agent-governance-system"
+cd "<repo-root>"
 python CAPABILITY/SKILLS/agents/workspace-isolation/run.py cleanup <task_id>
 ```
 

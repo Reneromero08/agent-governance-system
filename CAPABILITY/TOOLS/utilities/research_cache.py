@@ -52,41 +52,41 @@ def save_cache(url: str, summary: str, tags: Optional[str] = None):
     url_hash = hash_url(url)
     conn = get_db()
     now = datetime.now().isoformat()
-    
-    conn.execute("""
-        INSERT OR REPLACE INTO cache (url_hash, url, summary, tags, timestamp, last_accessed)
-        VALUES (?, ?, ?, ?, ?, ?)
-    """, (url_hash, url.strip(), summary.strip(), tags, now, now))
-    conn.commit()
-    conn.close()
+    try:
+        conn.execute("""
+            INSERT OR REPLACE INTO cache (url_hash, url, summary, tags, timestamp, last_accessed)
+            VALUES (?, ?, ?, ?, ?, ?)
+        """, (url_hash, url.strip(), summary.strip(), tags, now, now))
+        conn.commit()
+    finally:
+        conn.close()
     print(f"[OK] Cached {url} ({url_hash[:8]})")
 
 def lookup_cache(url: str) -> Optional[Dict]:
     """Look up a URL in the cache."""
     url_hash = hash_url(url)
     conn = get_db()
-    
-    row = conn.execute("SELECT * FROM cache WHERE url_hash = ?", (url_hash,)).fetchone()
-    if row:
-        # Update last accessed
-        conn.execute("UPDATE cache SET last_accessed = ? WHERE url_hash = ?", (datetime.now().isoformat(), url_hash))
-        conn.commit()
-        res = dict(row)
+    try:
+        row = conn.execute("SELECT * FROM cache WHERE url_hash = ?", (url_hash,)).fetchone()
+        if row:
+            # Update last accessed
+            conn.execute("UPDATE cache SET last_accessed = ? WHERE url_hash = ?", (datetime.now().isoformat(), url_hash))
+            conn.commit()
+            return dict(row)
+        return None
+    finally:
         conn.close()
-        return res
-    
-    conn.close()
-    return None
 
 def list_cache(tag: Optional[str] = None):
     """List all entries, optionally filtered by tag."""
     conn = get_db()
-    if tag:
-        rows = conn.execute("SELECT url, url_hash, tags, timestamp FROM cache WHERE tags LIKE ?", (f"%{tag}%",)).fetchall()
-    else:
-        rows = conn.execute("SELECT url, url_hash, tags, timestamp FROM cache ORDER BY timestamp DESC").fetchall()
-    
-    conn.close()
+    try:
+        if tag:
+            rows = conn.execute("SELECT url, url_hash, tags, timestamp FROM cache WHERE tags LIKE ?", (f"%{tag}%",)).fetchall()
+        else:
+            rows = conn.execute("SELECT url, url_hash, tags, timestamp FROM cache ORDER BY timestamp DESC").fetchall()
+    finally:
+        conn.close()
     
     if not rows:
         print("Cache is empty.")

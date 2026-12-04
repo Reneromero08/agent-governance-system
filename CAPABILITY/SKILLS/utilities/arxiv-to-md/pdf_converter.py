@@ -372,10 +372,18 @@ def convert_arxiv_latex(arxiv_id: str) -> str:
         # Write the downloaded content
         archive_path.write_bytes(resp.content)
 
-        # Extract (arXiv sources are usually tar.gz or plain tex)
+        # Extract safely (prevent path traversal / tar-slip)
         try:
             with tarfile.open(archive_path, 'r:gz') as tar:
-                tar.extractall(tmpdir)
+                if hasattr(tarfile, "data_filter"):
+                    tar.extractall(tmpdir, filter="data")
+                else:
+                    base = tmpdir.resolve()
+                    for member in tar.getmembers():
+                        dest = (base / member.name).resolve()
+                        if not str(dest).startswith(str(base)):
+                            raise ValueError(f"Unsafe tar member path: {member.name}")
+                    tar.extractall(tmpdir)
         except tarfile.ReadError:
             # Might be a single .tex file, not an archive
             tex_path = tmpdir / "main.tex"

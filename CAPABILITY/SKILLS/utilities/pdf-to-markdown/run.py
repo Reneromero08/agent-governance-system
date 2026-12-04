@@ -66,8 +66,8 @@ def extract_high_fidelity(pdf_path: Path) -> Tuple[str, List[Dict[str, Any]]]:
                 font_size = first_span["size"]
                 body_size = _detect_body_size(blocks)
 
-                is_bold = bool(first_span["flags"] & 2)
-                is_italic = bool(first_span["flags"] & 1)
+                is_bold = bool(first_span["flags"] & 16)
+                is_italic = bool(first_span["flags"] & 2)
 
                 text_parts = []
                 for line in lines:
@@ -75,11 +75,11 @@ def extract_high_fidelity(pdf_path: Path) -> Tuple[str, List[Dict[str, Any]]]:
                         t = span["text"]
                         if not t.strip():
                             continue
-                        if span["flags"] & 2 and span["flags"] & 1:
+                        if span["flags"] & 16 and span["flags"] & 2:
                             t = f"***{t}***"
-                        elif span["flags"] & 2:
+                        elif span["flags"] & 16:
                             t = f"**{t}**"
-                        elif span["flags"] & 1:
+                        elif span["flags"] & 2:
                             t = f"*{t}*"
                         text_parts.append(t)
 
@@ -212,6 +212,7 @@ def main(input_path: Path, output_path: Path, writer: Optional[GuardedWriter] = 
     output_path_str = payload.get("output_path")
     options = payload.get("options", {})
     mode = options.get("mode", "standard")
+    dry_run = bool(payload.get("dry_run", False))
 
     if not pdf_path_str:
         print("Error: 'pdf_path' is required in input JSON")
@@ -220,6 +221,29 @@ def main(input_path: Path, output_path: Path, writer: Optional[GuardedWriter] = 
     if not output_path_str:
         print("Error: 'output_path' is required in input JSON")
         return 1
+
+    if GuardedWriter is None:
+        print("Error: GuardedWriter not available")
+        return 1
+
+    writer = writer or GuardedWriter(project_root=PROJECT_ROOT)
+
+    if dry_run:
+        result = {
+            "status": "success",
+            "dry_run": True,
+            "mode": mode,
+            "pages_extracted": 0,
+            "output_path": str(output_path_str),
+        }
+        try:
+            rel_out = output_path.resolve().relative_to(PROJECT_ROOT).as_posix()
+            writer.mkdir_auto(str(Path(rel_out).parent))
+            writer.write_auto(rel_out, json.dumps(result, indent=2))
+        except ValueError:
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            output_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
+        return 0
 
     pdf_path = Path(pdf_path_str)
     if not pdf_path.exists():
@@ -236,12 +260,6 @@ def main(input_path: Path, output_path: Path, writer: Optional[GuardedWriter] = 
         if not text:
             print(f"Warning: No text extracted from PDF: {pdf_path}")
         markdown = convert_standard_markdown(text, options)
-
-    if GuardedWriter is None:
-        print("Error: GuardedWriter not available")
-        return 1
-
-    writer = writer or GuardedWriter(project_root=PROJECT_ROOT)
 
     try:
         markdown_output_path = Path(output_path_str)

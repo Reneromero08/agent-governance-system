@@ -30,7 +30,7 @@ This roadmap contains ONLY the unfinished work. All completed phases (1-8) have 
 | 7 | Vector ELO (Systemic Intuition) | CORE COMPLETE | - |
 | 8.0-8.5 | Resident AI (Vector Memory) | COMPLETE | - |
 
-**Archive:** `MEMORY/ARCHIVE/roadmaps/`
+**Archive:** Preserved in Git history (`MEMORY/ARCHIVE/` retains `changelogs/CHANGELOG-V0-2.md` and `planning/` references).
 
 ---
 
@@ -351,6 +351,46 @@ Research and scaling of catalytic computing, zero-entropy file systems, and ther
 - [x] 3.10.6 Systems Scale: Borrowing Operating System Memory (Shared Memory Quantum Simulation)
 - [x] 3.10.7 Infinite KV Cache (Spatial SVD Manifold Projection + Temporal H2O Pruning)
 
+## 3.11 Core Infrastructure & Governance Backlog (Triaged from INBOX 2026-12-03)
+
+Confirmed unbuilt engineering items consolidated from triaged `INBOX/` specs and audits:
+
+- [ ] 3.11.1 Unified deep CAS reference-graph traversal across `CAPABILITY/GC/gc.py` and `CAPABILITY/AUDIT/root_audit.py` + equivalence test (`2_5_GC_AUDIT_UNIFICATION_LOCKING`)
+- [ ] 3.11.2 Cross-process GC locking + explicit operator acknowledgement & ledger logging for `allow_empty_roots=True` (`LANE_Z_RISKS`)
+- [ ] 3.11.3 Content-hash addressed receipts (`sha256:<digest>.json`) with run-directory pointers and receipt compression
+- [ ] 3.11.4 Wire `canonical-doc-enforcer --mode validate` into pre-commit / CI and add `validate.py` + `README.md`
+- [ ] 3.11.5 Complete skill `README.md` coverage across remaining skills and wire `CAPABILITY/MCP/server.py` to `mcp-toolkit`
+- [ ] 3.11.6 Automated end-to-end agent onboarding / bootstrap CI test (`AGENT_BOOTSTRAP_TEST_DESIGN`)
+- [ ] 3.11.7 Add Pre-ELO vs Post-ELO retrieval regimes to `proof_compression_run.py` and remove its `_tmp` script dependency
+- [ ] 3.11.8 Archive historical `CHANGELOG.md` entries into `LAW/CONTEXT/archive/CHANGELOG_HISTORY.md` if root changelog growth becomes excessive
+- [ ] 3.11.9 Simplify Cortex cassette architecture: drop stale whole-repo file-mirror DBs (`canon.db`, `thought.db`, etc. — superseded by native `rg`/Git), keep live cross-session memory (`resident.db`) + a lightweight auto-refreshed index over high-signal summaries (`RESEARCH_INDEX.md`, `DIRECTION_LOCK.md`, `FINDINGS_*.md`, `ADR-*.md`), and wire `LAW/CONTRACTS/ags_mcp_entrypoint.py` into daily Linux agent MCP configs
+
+## 3.12 Persistent Self-Model & Operational Autonomy (L0–L5)
+
+Integrated from `FUNCTIONAL_SENTIENCE` concept notes — continuity + self-model + earned autonomy under invariant governance:
+
+- [ ] 3.12.1 Persistent self-model state object: identity laws, current mission vector, open loops, active constraints, known uncertainties, recent actions & rationale (drives when to compress, escalate, start a new session, or choose next action)
+- [ ] 3.12.2 Perception–action & self-evaluation loop: observe consequences, detect drift/contradictions, and self-repair within invariant boundaries
+- [ ] 3.12.3 Earned Autonomy Ladder:
+  - **L0:** suggest only
+  - **L1:** generate diffs only
+  - **L2:** apply small diffs with approval
+  - **L3:** queue tasks & run batches with approval gates
+  - **L4:** propose self-improvements with mechanical eval proof
+  - **L5:** budgeted self-tasking, eval-gated and invariant-bound
+- [ ] 3.12.4 Non-retraining latent memory weights ("weights-on-top-of-weights" adapter layer leveraging RAM, SSDs, and CPUs in addition to GPUs)
+
+## 3.13 Long-Horizon Constitutional Architecture (50-Year Horizon)
+
+Integrated from `AGS_CLAUDE_SONNET_45_SUGGESTIONS` (already built: cryptographic provenance/Ed25519/Merkle, capability attestation, `MASTER_OVERRIDE` human veto, Lab fast-path ceremony, Cassette Network):
+
+- [ ] 3.13.1 Formal canon semantics / machine-verifiable DSL compiling to proofs & contract/refinement-type invariant verification for skills
+- [ ] 3.13.2 Time-aware temporal versioning & automatic sunset clauses ("invariant holds from version/block X to Y")
+- [ ] 3.13.3 Canon federation: cross-canon dependency resolution, version-conflict arbitration, and governance forking/merging
+- [ ] 3.13.4 Adversarial agent modeling & Byzantine fault-tolerant multi-agent governance consensus
+- [ ] 3.13.5 Multi-agent economic incentives: skill reputation, fixture-coverage bounties, and canon-violation penalties
+- [ ] 3.13.6 Emergent-pattern promotion path (one-off experiment → canonical skill) & automated canon-vs-behavior drift diffing
+
 ---
 
 # Priority Summary
@@ -380,6 +420,7 @@ Research and scaling of catalytic computing, zero-entropy file systems, and ther
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 4.5.2 | 2026-12-03 | Added Sections 3.11–3.13 consolidating confirmed unbuilt core backlog, Persistent Self-Model / Autonomy Ladder (L0–L5), and 50-Year Constitutional Architecture triaged from `INBOX/`. |
 | 4.5.1 | 2026-05-22 | Added Holographic Torus Visualizer to Phase 3.3 Intelligence & UX as LOW priority per user request. |
 | 4.5.0 | 2026-05-20 | Completed all Catalytic Space Complexity Lab tasks (3.10.4-3.10.7), including Out-of-Core NN inference, concurrent GPT shared tape inference, OS shared memory quantum simulation, and the Compressed Catalytic KV Cache experiment achieving 12.5x compression with 100% attention fidelity. |
 | 4.4.0 | 2026-05-17 | Added Section 3.9: Formula V4 EEG Validation Phase 1 complete. Three-test battery (Eureka, Symbols, Flow) designed, implemented, executed against real public EEG (THINGS-EEG 738MB + EEGBCI 7.4MB). Synthetic ground truth passes (d=64.6, d=1.51, d=45.4). Real data null across all three. Full report at THOUGHT/LAB/FORMULA/v4/eeg/REPORT.md. |

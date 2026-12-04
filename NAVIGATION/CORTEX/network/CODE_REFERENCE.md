@@ -42,7 +42,7 @@ Wraps `system1.db` for governance documents:
 Wraps AGI research database:
 - **Capabilities:** research, fts
 - **Content:** Papers, Experiments, Theory
-- **Database:** `D:/CCC 2.0/AI/AGI/CONTEXT/research/_generated/system1.db`
+- **Database:** `NAVIGATION/CORTEX/cassettes/*.db`
 
 ### cat_chat_cassette.py
 **Path:** [NAVIGATION/CORTEX/network/cassettes/cat_chat_cassette.py](../../NAVIGATION/CORTEX/network/cassettes/cat_chat_cassette.py)

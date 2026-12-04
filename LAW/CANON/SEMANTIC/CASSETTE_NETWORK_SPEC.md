@@ -352,7 +352,7 @@ cassettes:
       - semantic_search
 
   - id: agi-research
-    path: D:/CCC 2.0/AI/AGI/CONTEXT/research/_generated/system1.db
+    path: <repo-root>/NAVIGATION/CORTEX/cassettes/canon.db
     type: external
     auto_index: false
     capabilities:

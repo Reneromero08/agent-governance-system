@@ -84,7 +84,10 @@ def main():
             return 1
         text = path.read_text(encoding="utf-8", errors="ignore")
         results = analyze_text(text, args.model)
-        results["path"] = str(path.relative_to(PROJECT_ROOT))
+        try:
+            results["path"] = str(path.relative_to(PROJECT_ROOT))
+        except ValueError:
+            results["path"] = str(path)
     elif args.dir:
         dir_path = Path(args.dir).resolve()
         if not dir_path.exists():

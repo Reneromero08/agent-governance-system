@@ -20,8 +20,8 @@ adjusting the repository path for your machine:
   "mcpServers": {
     "ags": {
       "command": "python",
-      "args": ["D:/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/ags_mcp_entrypoint.py"],
-      "cwd": "D:/CCC 2.0/AI/agent-governance-system"
+      "args": ["<repo-root>/LAW/CONTRACTS/ags_mcp_entrypoint.py"],
+      "cwd": "<repo-root>"
     }
   }
 }

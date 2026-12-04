@@ -3,16 +3,16 @@ name: pdf-to-markdown
 description: "Use when converting PDF documents to Markdown format for documentation or content processing."
 ---
 
-<!-- CONTENT_HASH: a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2 -->
+<!-- CONTENT_HASH: 2b4fd0437abe6625573793f6be3f8d3622d524d62269d9e4300a4aa454496389 -->
 
 **required_canon_version:** >=3.0.0
 
 
 # Skill: pdf-to-markdown
 
-**Version:** 0.2.0
+**Version:** 0.2.1
 
-**Status:** Draft
+**Status:** Active
 
 
 

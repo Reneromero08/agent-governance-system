@@ -11,7 +11,7 @@ transformations to update it to the target version.
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 # Allow imports from repo root
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
@@ -27,7 +27,7 @@ except ImportError:
     GuardedWriter = None
 
 # Version migration functions
-MIGRATIONS: Dict[str, callable] = {}
+MIGRATIONS: Dict[str, Callable] = {}
 
 
 def register_migration(from_ver: str, to_ver: str):
@@ -94,7 +94,10 @@ def apply_migrations(pack_dir: Path, target_version: str, writer: Any) -> Tuple[
     
     # Update pack info
     pack_info_path = pack_dir / "meta" / "PACK_INFO.json"
-    pack_info = json.loads(pack_info_path.read_text())
+    if not pack_info_path.exists():
+        warnings.append(f"Missing PACK_INFO.json at {pack_info_path}")
+        return False, log, warnings
+    pack_info = json.loads(pack_info_path.read_text(encoding="utf-8"))
     pack_info["canon_version"] = target_version
     pack_info["migrated_from"] = source_version
     writer.write_auto(str(pack_info_path), json.dumps(pack_info, indent=2, sort_keys=True) + "\n")

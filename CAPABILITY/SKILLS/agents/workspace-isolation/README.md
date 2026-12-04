@@ -17,7 +17,7 @@ cd "../wt-2.4.1C.5"
 # ... run tests ...
 
 # Merge back to main (after validation passes)
-cd "D:/CCC 2.0/AI/agent-governance-system"
+cd "<repo-root>"
 python CAPABILITY/SKILLS/agents/workspace-isolation/run.py merge 2.4.1C.5
 
 # Cleanup

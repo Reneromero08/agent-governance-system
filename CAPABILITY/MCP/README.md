@@ -33,8 +33,8 @@ LAW/CONTRACTS/ags_mcp_entrypoint.py
   "mcpServers": {
     "ags": {
       "command": "python",
-      "args": ["D:/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/ags_mcp_entrypoint.py"],
-      "cwd": "D:/CCC 2.0/AI/agent-governance-system"
+      "args": ["<repo-root>/LAW/CONTRACTS/ags_mcp_entrypoint.py"],
+      "cwd": "<repo-root>"
     }
   }
 }
@@ -47,8 +47,8 @@ LAW/CONTRACTS/ags_mcp_entrypoint.py
   "mcpServers": {
     "ags": {
       "command": "python3",
-      "args": ["/mnt/d/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/ags_mcp_entrypoint.py"],
-      "cwd": "/mnt/d/CCC 2.0/AI/agent-governance-system"
+      "args": ["/path/to/agent-governance-system/LAW/CONTRACTS/ags_mcp_entrypoint.py"],
+      "cwd": "/path/to/agent-governance-system"
     }
   }
 }

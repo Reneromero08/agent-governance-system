@@ -1,8 +1,6 @@
 import hashlib
-import os
 import sys
 from pathlib import Path
-from typing import Union
 
 # Add repo root to path for GuardedWriter import
 REPO_ROOT = Path(__file__).resolve().parents[2]

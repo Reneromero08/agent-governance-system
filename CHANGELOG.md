@@ -2,6 +2,20 @@
 
 # Changelog
 
+## 2026-12-03: INBOX triage, core bug fixes, and LAW Phase 5 hygiene (ADR-036)
+
+- Triage all 87 `INBOX/` files to zero backlog: remove 84 completed, superseded, integrated, or obsolete files (including `3_5_BITNET_BACKEND.md` and stale `INBOX/LEDGER.yaml`), archive `01-01-2026-11-37_SYSTEM_POTENTIAL_REPORT.md` and `12-26-2025-06-39_GPT_52_THINKING_DEEP_RESEARCH_MERGE_1_2.md` to `MEMORY/ARCHIVE/planning/`, integrate confirmed core backlog plus `FUNCTIONAL_SENTIENCE` and `AGS_CLAUDE_SONNET_45_SUGGESTIONS` into `AGS_ROADMAP_V4.md` §§3.11–3.13 (updating `AGENTS.md` to reference `AGS_ROADMAP_V4.md`), and reset `INBOX/INBOX.md` to a clean empty queue.
+
+- Complete Phase 5 of the `LAW/` Refactoring Roadmap by adding `LAW/CONTRACTS/_runs/.gitignore` and `LAW/CONTEXT/decisions/ADR-036-runs-directory-hygiene.md`.
+
+- Harden 5 utility skills (`doc-merge-batch-skill`, `arxiv-to-md`, `pdf-to-markdown`, `prompt-runner`, `skill-creator`), retire redundant stubs `file-analyzer` and `test-primitives` (`ADR-044`), and log Cortex simplification direction (`resident.db` + lightweight high-signal index) in `AGS_ROADMAP_V4.md` §3.11.9.
+
+- Consolidate 14 legacy `phase6*` GitHub Actions workflows into a single narrowed `.github/workflows/phase6-legacy-regression.yml` (removing 3 broken/redundant workflows, missing-SHA worktree steps, dead push triggers, and July PR allowlists, while keeping active `phase6b6/live_small_wall/**` excluded).
+
+- Clean `MEMORY/ARCHIVE/`: remove 172 superseded/duplicate archived files (`skills-deprecated/`, `test_issues/`, `implemented/`, `roadmaps/`, `catalytic-department-merged/`, `cassette-network-research/`, and 3 obsolete `planning/` snapshots — preserved in Git history), keeping `changelogs/CHANGELOG-V0-2.md` and the 2 curated `planning/` docs.
+
+- Fix live bugs surfaced by `INBOX/` audits across `CAPABILITY/TOOLS/` and `CAPABILITY/SKILLS/` (`ags.py`, `terminal_hunter.py`, `catalytic-wormhole/run.py`, `provenance.py`, `canon-migration/run.py`, `catalytic_runtime.py`, `compress.py`, `emergency.py`, `research_cache.py`, `tokenizer_harness.py`, `lint_tokens.py`, `governance/critic.py`, `cas.py`), remove dead/one-off tools (`TOOLS/critic.py`, `verify_f3.py`, `check_canon_governance.py`, `lite_pack.py`, `fix_depths.py`, `fix_skill_frontmatter.py`, `force_fix.py`, `refactor_imports.py`, `audit_lost_files.py`), remove `CAPABILITY/TESTBENCH/v3_test_results/` and 14 leftover `.prof_bak`/`.swarm_bak` files, update `MIGRATION.md`, and replace remaining hardcoded Windows `D:/CCC 2.0` paths across active docs/configs.
+
 ## 2026-12-03: Retire legacy agent harness and unused utility skills (ADR-043)
 
 - Retire and remove `example-echo`, `coderabbit-comments`, `ant-worker`, `hermes-harness`, `pi-harness`, `.github/workflows/pi-harness-qualification.yml`, and 3 `NAVIGATION/CORTEX/_debug_*.py` scratch scripts (preserved in Git history).

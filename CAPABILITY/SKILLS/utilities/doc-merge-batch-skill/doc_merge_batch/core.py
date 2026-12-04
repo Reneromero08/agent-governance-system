@@ -74,6 +74,7 @@ def _post_action(on_success: str, ttl_days: int, require_committed: bool, a_path
     if on_success == "none":
         return res
 
+    quarantine_root = out_dir / "_quarantine"
     writer.mkdir_durable(str(quarantine_root))
     stamp = __import__("datetime").datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
     q_dir = quarantine_root / stamp

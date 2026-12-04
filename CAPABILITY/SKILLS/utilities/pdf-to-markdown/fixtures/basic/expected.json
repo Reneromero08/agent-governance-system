@@ -1,0 +1,7 @@
+{
+  "status": "success",
+  "dry_run": true,
+  "mode": "standard",
+  "pages_extracted": 0,
+  "output_path": "LAW/CONTRACTS/_runs/_tmp/pdf_to_markdown/test_document.md"
+}
