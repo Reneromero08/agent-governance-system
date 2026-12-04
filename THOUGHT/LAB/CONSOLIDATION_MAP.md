@@ -61,9 +61,14 @@ Every `THOUGHT/LAB/CAT_CAS` research file in these 16 older branches was verifie
 
 ---
 
-## 4. Large Gitignored Artifacts on Disk (Not in Git)
+## 4. Large Gitignored Artifacts — Cold-Archived on Seagate
 
-Before ever deleting dormant worktrees, note these large **gitignored** files that live only on disk:
-1. **`../agent-governance-system-holo-weights/THOUGHT/LAB/HOLO_WEIGHTS/output/` (9.8 GB):** Trained `.holo` models and `.pt` adapters (`qwen_27b_k256.holo` 3.6 GB, `qwen4b_k512.holo` 2.1 GB, `qwen4b_k256.holo` 1.1 GB, `qwen4b_adapters_r256.pt` 903 MB, etc.). *(The other 5.0 GB in that worktree is `.venv-cuda`.)*
-2. **`../agent-governance-system-family10h/.../carrier_state_tomography/runs/`:** 395 files are tracked in Git (and now on `lab/consolidated`), while 252 additional files in `runs/` are gitignored on disk.
-3. **`../agent-governance-system-catvm` (root-scope fix not imported into `LAB_PAYLOAD`):** Contains an uncommitted 22-line `.git` fallback fix in `CAPABILITY/PRIMITIVES/paths.py` + `CAPABILITY/TESTBENCH/01_core/test_portable_path_firewall.py`.
+Local gitignored artifacts and non-Lab diffs from the dormant worktrees were archived (2026-12-03) to:
+
+**`/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/AI/Archive/AGS/2026-12-03_worktree_consolidation/`**
+
+1. **`holo-weights_output/` (9.8 GB):** Trained `.holo` models and `.pt` adapters (`qwen_27b_k256.holo` 3.6 GB, `qwen4b_k512.holo` 2.1 GB, `qwen4b_k256.holo` 1.1 GB, `qwen4b_adapters_r256.pt` 903 MB, etc.) from `../agent-governance-system-holo-weights/THOUGHT/LAB/HOLO_WEIGHTS/output/`. *(The 5.0 GB `.venv-cuda` virtual environment was intentionally not archived.)*
+2. **`family10h_untracked_runs/` (529 MB, 252 files):** Gitignored run files from `../agent-governance-system-family10h/.../carrier_state_tomography/runs/` (the other 395 files in `runs/` are tracked in Git on `lab/consolidated`).
+3. **`catvm_uncommitted_paths_fix.patch`:** Uncommitted 22-line `.git` fallback fix in `CAPABILITY/PRIMITIVES/paths.py` + `CAPABILITY/TESTBENCH/01_core/test_portable_path_firewall.py` from `../agent-governance-system-catvm`.
+
+Also indexed in `THOUGHT/LAB/CAT_CAS/docs/STORAGE.md`.

@@ -17,6 +17,20 @@ directory so they stay correct across the track reorganization.
 | 42_computational_event_horizon | `02_ultra/14_boltzmann_brain/rust/mri_*.bin` | 39 MB x4 | Rust simulation state dumps (recursive/emergence/collision/discard) | re-run exp_14 rust build | regenerable |
 | 50_phase_bm_cpu | `50_5_10_encoding_wall/_generated/*frozen*.json` | <10 KB | Frozen basin-threshold baseline for the phase 5.10 classifier | `python 50_5_10_encoding_wall/src/analyze_phase5_10.py` (seeded) | **TRACKED** (small JSON, deliberate reproducible baseline; do not gitignore) |
 
+## External Cold Archive (Seagate)
+
+Large gitignored local artifacts from consolidated dormant worktrees (2026-12-03) are archived off the primary SSD at:
+
+`/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/AI/Archive/AGS/2026-12-03_worktree_consolidation/`
+
+| Archive Path | Size | Pairs With (`lab/consolidated`) | Contents |
+|--------------|------|---------------------------------|----------|
+| `holo-weights_output/` | 9.8 GB | `THOUGHT/LAB/HOLO_WEIGHTS/` | Trained `.holo` models (`qwen_27b_k256.holo`, `qwen4b_k512.holo`, `qwen4b_k256.holo`, etc.) and `.pt` adapters/corrections from `codex/holo-weights-continuation` |
+| `family10h_untracked_runs/` | 529 MB | `.../carrier_state_tomography/runs/` | 252 gitignored run files from `agent-governance-system-family10h` (the other 395 files in `runs/` are tracked in Git on `lab/consolidated`) |
+| `catvm_uncommitted_paths_fix.patch` | ~2 KB | `CAPABILITY/PRIMITIVES/paths.py` | Uncommitted `.git` fallback patch from `agent-governance-system-catvm` (kept outside `LAB_PAYLOAD` per `lab_scope.py`) |
+
+See [`ARCHIVE_MANIFEST.md`](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/AI/Archive/AGS/2026-12-03_worktree_consolidation/ARCHIVE_MANIFEST.md) inside the archive directory and [`../../CONSOLIDATION_MAP.md`](../../CONSOLIDATION_MAP.md).
+
 ## Rules
 
 - A new >100 MB artifact: place it inside its experiment, add a `.gitignore`

@@ -58,6 +58,9 @@ The control documents and their roles:
 - `MANIFESTO.md`: mechanism standards and mechanical critic.
 - `MASTER_REPORT.md`: historical coverage and evidence ledger.
 - `README.md`: experiment inventory and navigation.
+- `../CONSOLIDATION_MAP.md`: branch consolidation map (`lab/consolidated` topic & old-branch lookup, active branch pointers, and Seagate cold-archive locations).
+- `../RESEARCH_INDEX.md`: cross-lab orientation across AGS (`lab/consolidated`, `neon/catalytic-phase-frontier`, `codex/catalytic-quantum-universal-verification`) and Neo3000.
+- `docs/STORAGE.md`: large-data manifest, including cold-archived local artifacts at `/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/AI/Archive/AGS/2026-12-03_worktree_consolidation/`.
 
 ---
 

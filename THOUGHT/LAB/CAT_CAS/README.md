@@ -36,7 +36,9 @@
 - [`PRIMER.md`](PRIMER.md) - task-specific context routing.
 - [`docs/MAP.md`](docs/MAP.md) - track taxonomy and one-line purpose per experiment.
 - [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md) - naming and layout rules.
-- [`docs/STORAGE.md`](docs/STORAGE.md) - large-data index.
+- [`docs/STORAGE.md`](docs/STORAGE.md) - large-data index and Seagate cold-archive pointers (`/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/AI/Archive/AGS/2026-12-03_worktree_consolidation/`).
+- [`../CONSOLIDATION_MAP.md`](../CONSOLIDATION_MAP.md) - branch consolidation map (`lab/consolidated` lookup for Audio/CATVM, Family 10h, HOLO_WEIGHTS, External Frontiers Exp 51/60, and Constraint Relational Trace, plus active branches).
+- [`../RESEARCH_INDEX.md`](../RESEARCH_INDEX.md) - one-read orientation across AGS and Neo3000.
 
 ## Theoretical Foundation
 
