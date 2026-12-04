@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 2026-12-04: Drop stale pip cache, unused scipy, and redundant setup-node in Contracts CI
+
+- Removed stale `cache: pip` restore (`32s` downloading old PyTorch cache), dropped unused `scipy` and redundant `actions/setup-node@v4` (using preinstalled runner `node`), and combined dependency installation into a single `--no-cache-dir` pip call in `.github/workflows/contracts.yml`.
+
 ## 2026-12-04: Quarantine unused MemoryCassette tests and single-checkout Contracts CI
 
 - Quarantined `test_resident_identity.py` and `test_cassette_restore.py` into `CAPABILITY/TESTBENCH/_quarantined/` (excluded via `pytest.ini` `norecursedirs`) so default CI has zero `sentence-transformers` dependency and `core` runs in ~10s locally / ~4s on GitHub.

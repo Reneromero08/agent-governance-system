@@ -35,8 +35,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: pip
-          cache-dependency-path: requirements.txt
 
       - name: Classify immutable Lab boundary
         id: scope
@@ -72,15 +70,7 @@ jobs:
       # --- MAIN / LAB_BOUNDARY_CONTROL governance path ---
       - name: Install base dependencies
         if: steps.scope.outputs.route != 'LAB_PAYLOAD'
-        run: |
-          python -m pip install --disable-pip-version-check -r requirements.txt
-          python -m pip install --disable-pip-version-check pytest pytest-xdist cryptography referencing scipy
-
-      - name: Set up Node.js
-        if: steps.scope.outputs.route != 'LAB_PAYLOAD'
-        uses: actions/setup-node@v4
-        with:
-          node-version: '24'
+        run: python -m pip install --disable-pip-version-check --no-cache-dir -r requirements.txt pytest pytest-xdist referencing
 
       - name: Run canon governance checks
         if: steps.scope.outputs.route != 'LAB_PAYLOAD'
