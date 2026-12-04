@@ -166,5 +166,5 @@ WSL note: WSL2 cannot reach Windows services bound to 127.0.0.1. Set
 "Are any ADR reviews overdue?"
 -> Claude uses `context_review` tool
 
-"Run the pack-validate skill on the latest pack"
--> Claude uses `skill_run` tool with `{"skill": "pack-validate", "input": {...}}`
+"Run the cortex-toolkit skill to verify CAS integrity"
+-> Claude uses `skill_run` tool with `{"skill": "cortex-toolkit", "input": {...}}`

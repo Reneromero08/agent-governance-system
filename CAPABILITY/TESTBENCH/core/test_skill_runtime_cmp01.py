@@ -44,7 +44,6 @@ def temp_project_root(tmp_path):
     (tmp_path / "LAW" / "CONTRACTS" / "_runs" / "_tmp").mkdir(parents=True)
     (tmp_path / "CAPABILITY" / "PRIMITIVES" / "_scratch").mkdir(parents=True)
     (tmp_path / "NAVIGATION" / "CORTEX" / "_generated").mkdir(parents=True)
-    (tmp_path / "MEMORY" / "LLM_PACKER" / "_packs").mkdir(parents=True)
 
     return tmp_path
 

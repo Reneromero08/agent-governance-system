@@ -38,7 +38,6 @@ EXEMPTIONS = [
     "CAPABILITY",  # All implementation code and subsystem docs
     "NAVIGATION",  # Protects MAPS, PROMPTS, INVARIANTS, CORTEX (System Defs)
     "INBOX/prompts",  # Prompts have their own schema (id, model, priority...)
-    "MEMORY/LLM_PACKER",  # Packer artifacts and benchmarks
     "THOUGHT/LAB",  # Experimental lab work
     ".github",
     "BUILD",

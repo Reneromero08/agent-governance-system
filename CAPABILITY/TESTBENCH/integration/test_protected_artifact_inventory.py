@@ -283,14 +283,8 @@ class TestInventoryCompleteness:
 
         test_paths = [
             # Pack manifests (contain CAS hashes for every file)
-            "MEMORY/LLM_PACKER/_packs/ags-pack-2026-01-01/LITE/PACK_MANIFEST.json",
-            "MEMORY/LLM_PACKER/_packs/ags-pack-2026-01-01/LITE/PROOFS.json",
-            "MEMORY/LLM_PACKER/_packs/ags-pack-2026-01-01/LITE/RUN_REFS.json",
             # Pack metadata
-            "MEMORY/LLM_PACKER/_packs/_system/benchmark_tmp/ags/pack/meta/FILE_INDEX.json",
-            "MEMORY/LLM_PACKER/_packs/_system/benchmark_tmp/ags/pack/meta/PROVENANCE.json",
             # Pack content (generated markdown)
-            "MEMORY/LLM_PACKER/_packs/ags-pack-2026-01-01/SPLIT/AGS-01_LAW.md",
             # Temporary pack runs
             "_PACK_RUN/LATEST/manifest.json",
         ]
@@ -336,7 +330,6 @@ class TestInventoryCompleteness:
             "NAVIGATION/CORTEX/_generated/SECTION_INDEX.json",
             "NAVIGATION/CORTEX/_generated/SUMMARY_INDEX.json",
             # Pack manifests (contain file hashes)
-            "MEMORY/LLM_PACKER/_packs/test/LITE/PACK_MANIFEST.json",
             # Compression proofs
             "NAVIGATION/PROOFS/COMPRESSION/COMPRESSION_PROOF_DATA.json",
         ]
@@ -357,7 +350,6 @@ class TestInventoryCompleteness:
             "LAW/CONTRACTS/_runs/pipeline-p1-s1-a1/POST_MANIFEST.json",
             "LAW/CONTRACTS/_runs/pipeline-elision-p1-s1-a1/POST_MANIFEST.json",
             # Nested pack manifests in pytest temp dirs
-            "LAW/CONTRACTS/_runs/pytest_tmp/test/repo/MEMORY/LLM_PACKER/_packs/out/LITE/PACK_MANIFEST.json",
         ]
 
         for path in test_paths:

@@ -36,7 +36,6 @@ except ImportError:
 DURABLE_ROOTS = [
     "LAW/CONTRACTS/_runs",
     "NAVIGATION/CORTEX/_generated",
-    "MEMORY/LLM_PACKER/_packs",
     "BUILD"
 ]
 
@@ -47,7 +46,6 @@ ALLOWED_TYPES = {"feat", "fix", "docs", "chore", "refactor", "test"}
 ALLOWED_ARTIFACT_ROOTS = {
     PROJECT_ROOT / "LAW" / "CONTRACTS" / "_runs",
     PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "_generated",
-    PROJECT_ROOT / "MEMORY" / "LLM_PACKER" / "_packs",
     PROJECT_ROOT / "BUILD",
 }
 

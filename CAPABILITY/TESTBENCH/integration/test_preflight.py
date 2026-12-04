@@ -308,7 +308,6 @@ def test_all_buckets_are_valid(preflight_validator, project_root):
         "LAW": "LAW/CONTRACTS/_runs/test/output.json",
         "CAPABILITY": "CAPABILITY/PRIMITIVES/_scratch/test/output.json",
         "NAVIGATION": "NAVIGATION/CORTEX/_generated/test/output.json",
-        "MEMORY": "MEMORY/LLM_PACKER/_packs/test/output.json",
         "THOUGHT": "THOUGHT/LAB/test/output.json",  # Not in allowed roots, but valid bucket
         "INBOX": "INBOX/reports/test/output.json",  # Not in allowed roots, but valid bucket
     }

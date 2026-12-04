@@ -395,7 +395,7 @@ Agents MAY:
   - CAPABILITY/SKILLS/
   - LAW/CONTRACTS/
   - NAVIGATION/CORTEX/ (implementation and cassettes)
-  - MEMORY/ (implementation), and `MEMORY/LLM_PACKER/_packs/` (generated)
+  - MEMORY/ (implementation and archives)
   - BUILD/ (user build outputs only)
 - append new records under LAW/CONTEXT/ (append-first; editing existing records requires explicit instruction)
 - ignore THOUGHT/research unless the user explicitly requests it (non-binding)
@@ -406,7 +406,6 @@ Agents MAY NOT:
 - rewrite history in LAW/CONTEXT/* without explicit instruction
 - touch generated artifacts outside:
   - LAW/CONTRACTS/_runs/
-  - MEMORY/LLM_PACKER/_packs/
 
 Generated files must be clearly marked as generated.
 
@@ -418,7 +417,6 @@ requested. It must not be treated as canon.
 System-generated artifacts MUST be written only to:
 
 - LAW/CONTRACTS/_runs/
-- MEMORY/LLM_PACKER/_packs/
 
 `BUILD/` is reserved for user build outputs. It must not be used for system artifacts.
 

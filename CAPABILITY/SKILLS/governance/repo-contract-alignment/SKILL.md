@@ -48,7 +48,7 @@ Use when asked to align repo behavior with canon/contract docs, audit governance
 
 7. Implement and re-check
    - Apply the smallest correct changes, add/adjust fixtures if behavior changes, then re-run checks until passing.
-   - Write artifacts only to allowed roots (`CONTRACTS/_runs/`, `CORTEX/_generated/`, `MEMORY/LLM_PACKER/_packs/`).
+   - Write artifacts only to allowed roots (`LAW/CONTRACTS/_runs/`, `NAVIGATION/CORTEX/_generated/`).
 
 ## Output format
 

@@ -47,7 +47,6 @@ Use when performing any CORTEX-related operation:
 
 **For `smoke_test`:**
 - `scope` (string): `ags` or `lab`
-- `out_dir` (string): Output directory under `MEMORY/LLM_PACKER/_packs/`
 - `mode` (string): `full` or `delta`
 - `profile` (string): `full` or `lite`
 - `combined` (bool): Generate `FULL/` outputs

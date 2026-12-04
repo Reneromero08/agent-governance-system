@@ -161,7 +161,7 @@ Approach:
 
 Operations may use a temporary workspace but must end with:
 - A clean repo state
-- Committed outputs only under allowed artifact roots (`LAW/CONTRACTS/_runs/`, `NAVIGATION/CORTEX/_generated/`, `MEMORY/LLM_PACKER/_packs/`)
+- Committed outputs only under allowed artifact roots (`LAW/CONTRACTS/_runs/`, `NAVIGATION/CORTEX/_generated/`)
 
 See CMP-01 (Catalytic Mutation Protocol) for the full operational specification.
 
@@ -182,7 +182,6 @@ Agents must not misinterpret the metaphor:
 Operations declared as "catalytic" may temporarily mutate only these paths:
 - `LAW/CONTRACTS/_runs/_tmp/`
 - `NAVIGATION/CORTEX/_generated/_tmp/`
-- `MEMORY/LLM_PACKER/_packs/_tmp/`
 - `CAPABILITY/PRIMITIVES/_scratch/`
 - `THOUGHT/LAB/_tmp/`
 
@@ -197,7 +196,6 @@ Forbidden domains (never catalytic):
 After a catalytic run, artifacts may persist only under:
 - `LAW/CONTRACTS/_runs/`
 - `NAVIGATION/CORTEX/_generated/`
-- `MEMORY/LLM_PACKER/_packs/`
 
 This aligns with INV-006 (Output roots) and ADR-015 (Logging output roots).
 

@@ -25,7 +25,6 @@
 | CAPABILITY/TOOLS/utilities/__pycache__ | Python Runtime | Compiled bytecode | Python-internal optimization artifacts |
 | LAW/CONTRACTS/_runs/_cache | Governance | Immutable job output cache | Deduplication and verification of previous run outcomes |
 | LAW/CONTRACTS/_runs/_tmp | Governance | Global scratch domain | Isolated job execution and runtime file manipulation |
-| MEMORY/LLM_PACKER/Engine/packer/__pycache__ | Python Runtime | Compiled bytecode | Python-internal optimization artifacts |
 | NAVIGATION/__pycache__ | Python Runtime | Compiled bytecode | Python-internal optimization artifacts |
 | NAVIGATION/CORTEX/_generated/_tmp | Navigation | Cortex build scratchpad | Intermediate state during vector/summary index generation |
 | NAVIGATION/CORTEX/db/__pycache__ | Python Runtime | Compiled bytecode | Python-internal optimization artifacts |

@@ -2,7 +2,7 @@
 """
 Cortex Toolkit - Unified CORTEX operations skill.
 
-Consolidates: cas-integrity-check, cortex-summaries, llm-packer-smoke
+Consolidates: cas-integrity-check, cortex-summaries
 
 Operations:
   - verify_cas: Check CAS directory integrity
@@ -40,8 +40,6 @@ except ImportError:
     FirewallViolation = None
 
 # Constants
-PACKER_MODULE = "MEMORY.LLM_PACKER.Engine.packer"
-PACKS_ROOT = PROJECT_ROOT / "MEMORY" / "LLM_PACKER" / "_packs"
 RUNS_ROOT = PROJECT_ROOT / "LAW" / "CONTRACTS" / "_runs"
 CASSETTES_DIR = PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "cassettes"
 
@@ -53,7 +51,6 @@ EXCLUDE_DIRS = [
 
 DURABLE_ROOTS = [
     "LAW/CONTRACTS/_runs",
-    "MEMORY/LLM_PACKER/_packs",
     "BUILD",
     "CAPABILITY/SKILLS",
 ]
@@ -407,161 +404,6 @@ def op_summarize(payload: Dict[str, Any], output_path: Path, writer: GuardedWrit
 # Operation: smoke_test
 # ============================================================================
 
-def _resolve_out_dir(out_dir: str) -> Path:
-    """Resolve output directory path."""
-    path = Path(out_dir)
-    if path.is_absolute():
-        return path.resolve()
-    return (PROJECT_ROOT / path).resolve()
-
-
-def _ensure_under_packs(path: Path) -> None:
-    """Ensure path is under PACKS_ROOT."""
-    packs_root = PACKS_ROOT.resolve()
-    try:
-        path.resolve().relative_to(packs_root)
-    except ValueError as exc:
-        raise ValueError(f"out_dir must be under MEMORY/LLM_PACKER/_packs/: {path}") from exc
-
-
-def _ensure_runner_writes_under_runs(path: Path) -> None:
-    """Ensure path is under RUNS_ROOT."""
-    runs_root = RUNS_ROOT.resolve()
-    try:
-        path.resolve().relative_to(runs_root)
-    except ValueError as exc:
-        raise ValueError(f"runner output must be under LAW/CONTRACTS/_runs/: {path}") from exc
-
-
-def op_smoke_test(payload: Dict[str, Any], output_path: Path, writer: GuardedWriter) -> int:
-    """Run LLM Packer smoke tests."""
-    out_dir_raw = str(payload.get("out_dir", "MEMORY/LLM_PACKER/_packs/_system/fixtures/fixture-smoke"))
-    combined = bool(payload.get("combined", False))
-    zip_enabled = bool(payload.get("zip", False))
-    mode = str(payload.get("mode", "full"))
-    profile = str(payload.get("profile", "full"))
-    scope = str(payload.get("scope", "ags"))
-    stamp = str(payload.get("stamp", "fixture-smoke"))
-    split_lite = bool(payload.get("split_lite", False))
-    allow_duplicate_hashes = payload.get("allow_duplicate_hashes", None)
-    emit_pruned = bool(payload.get("emit_pruned", False))
-    assert_archive_excluded = bool(payload.get("assert_archive_excluded", False))
-
-    out_dir = _resolve_out_dir(out_dir_raw)
-    _ensure_under_packs(out_dir)
-    _ensure_runner_writes_under_runs(output_path)
-
-    args = [
-        sys.executable, "-u", "-m", PACKER_MODULE,
-        "--scope", scope,
-        "--mode", mode,
-        "--profile", profile,
-        "--out-dir", out_dir.relative_to(PROJECT_ROOT).as_posix(),
-        "--skip-proofs",
-    ]
-    if stamp:
-        args.extend(["--stamp", stamp])
-    if zip_enabled:
-        args.append("--zip")
-    if combined:
-        args.append("--combined")
-    if split_lite:
-        args.append("--split-lite")
-    if allow_duplicate_hashes is True:
-        args.append("--allow-duplicate-hashes")
-    elif allow_duplicate_hashes is False:
-        args.append("--disallow-duplicate-hashes")
-    if not emit_pruned:
-        args.append("--no-emit-pruned")
-
-    result = subprocess.run(args, cwd=str(PROJECT_ROOT))
-    if result.returncode != 0:
-        return result.returncode
-
-    required = [
-        "meta/START_HERE.md", "meta/ENTRYPOINTS.md", "meta/FILE_TREE.txt",
-        "meta/FILE_INDEX.json", "meta/REPO_OMITTED_BINARIES.json",
-        "meta/REPO_STATE.json", "meta/PACK_INFO.json", "meta/BUILD_TREE.txt",
-        "meta/PROVENANCE.json",
-    ]
-    if scope == "ags":
-        required.extend([
-            "SPLIT/AGS-00_INDEX.md", "SPLIT/AGS-01_LAW.md",
-            "SPLIT/AGS-02_CAPABILITY.md", "SPLIT/AGS-03_NAVIGATION.md",
-            "SPLIT/AGS-04_PROOFS.md", "SPLIT/AGS-05_MEMORY.md",
-            "SPLIT/AGS-06_ROOT_FILES.md",
-        ])
-    elif scope == "lab":
-        required.extend([
-            "SPLIT/LAB-00_INDEX.md", "SPLIT/LAB-01_DOCS.md",
-            "SPLIT/LAB-02_SYSTEM.md",
-        ])
-    else:
-        print(f"Unknown scope in fixture: {scope}")
-        return 1
-
-    if split_lite or profile == "lite":
-        if scope == "ags":
-            required.extend(["LITE/AGS-00_INDEX.md", "LITE/PROOFS.json"])
-        else:
-            required.append("LITE/LAB-00_INDEX.md")
-
-    if emit_pruned:
-        pruned_dir = out_dir / "PRUNED"
-        if pruned_dir.exists():
-            required.extend([
-                "PRUNED/PACK_MANIFEST_PRUNED.json",
-                "PRUNED/meta/PRUNED_RULES.json",
-            ])
-
-    if combined:
-        prefix = "AGS" if scope == "ags" else "LAB"
-        required.extend([
-            f"FULL/{prefix}-FULL-{stamp}.md",
-            f"FULL/{prefix}-FULL-TREEMAP-{stamp}.md",
-        ])
-
-    missing = [p for p in required if not (out_dir / p).exists()]
-    if missing:
-        print("Packer output missing required files:")
-        for p in missing:
-            print(f"- {p}")
-        return 1
-
-    if not emit_pruned:
-        pruned_dir = out_dir / "PRUNED"
-        if pruned_dir.exists():
-            print("PRUNED directory exists when emit_pruned is OFF")
-            return 1
-
-    archive_excluded = None
-    if assert_archive_excluded and scope == "ags":
-        repo_state_path = out_dir / "meta/REPO_STATE.json"
-        try:
-            repo_state = json.loads(repo_state_path.read_text(encoding="utf-8"))
-        except Exception as exc:
-            print(f"Error reading REPO_STATE.json for archive check: {exc}")
-            return 1
-        entries = repo_state.get("files", [])
-        has_archive = any(e.get("path", "").startswith("MEMORY/ARCHIVE/") for e in entries)
-        if has_archive:
-            print("REPO_STATE.json includes MEMORY/ARCHIVE entries when they should be excluded")
-            return 1
-        archive_excluded = True
-
-    output_payload = {
-        "pack_dir": out_dir.relative_to(PROJECT_ROOT).as_posix(),
-        "stamp": stamp,
-        "verified": required,
-        "emit_pruned": emit_pruned,
-    }
-    if archive_excluded is not None:
-        output_payload["archive_excluded"] = archive_excluded
-
-    write_output(output_path, output_payload, writer)
-    return 0
-
-
 # ============================================================================
 # Main dispatcher
 # ============================================================================
@@ -569,7 +411,6 @@ def op_smoke_test(payload: Dict[str, Any], output_path: Path, writer: GuardedWri
 OPERATIONS = {
     "verify_cas": op_verify_cas,
     "summarize": op_summarize,
-    "smoke_test": op_smoke_test,
 }
 
 

@@ -54,7 +54,6 @@ Durable state must be:
 Follow LAW/CANON/CONTRACT.md “Output roots”:
 - LAW/CONTRACTS/_runs/
 - NAVIGATION/CORTEX/_generated/
-- MEMORY/LLM_PACKER/_packs/
 
 If a tool wants to write elsewhere, it must be explicitly governed and allowed by canon.
 
@@ -84,9 +83,7 @@ If both CORTEX/ and NAVIGATION/CORTEX/ exist in a working tree, treat that as a 
 - prefer NAVIGATION/CORTEX for governed outputs unless LAW says otherwise
 
 ## LLM Packer
-The packer turns a large repo into stable, shareable context:
-- produces deterministic bundles under MEMORY/LLM_PACKER/_packs/
-- supports bucket-first inclusion to avoid drift
+Note: `MEMORY/LLM_PACKER/` was retired per ADR-041 (archived on Seagate); agents access the repository directly or via GitHub connectors.
 
 If you are running a model without filesystem access, you must provide:
 - either a pack output (preferred)

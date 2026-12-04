@@ -45,7 +45,6 @@ To minimise conflicts and maintain clarity, this document assigns responsibility
 
 | Path | Owner | Notes |
 |---|---|---|
-| `MEMORY/LLM_PACKER/*` | Automation leads | Packer engine and snapshot logic |
 | `MEMORY/*` | Persistence team | Historical archives and manifest formats |
 | `INBOX/reports/*` | Implementation teams | Signed reports and status updates |
 | `INBOX/research/*` | Researchers | Incoming research artifacts |

@@ -29,7 +29,6 @@
     {
       "allowed_locations":[
         "LAW/CONTRACTS/_runs/**",
-        "MEMORY/LLM_PACKER/_packs/**",
         "_PACK_RUN/**"
       ],
       "artifact_class":"pack_output",
@@ -40,10 +39,9 @@
         "LAW/CONTRACTS/_runs/**/*MANIFEST*.json",
         "LAW/CONTRACTS/_runs/**/PACK_MANIFEST.json",
         "LAW/CONTRACTS/_runs/**/meta/**",
-        "MEMORY/LLM_PACKER/_packs/**/*.db",
-        "MEMORY/LLM_PACKER/_packs/**/*.json",
-        "MEMORY/LLM_PACKER/_packs/**/*.md",
-        "MEMORY/LLM_PACKER/_packs/**/meta/**",
+
+
+
         "_PACK_RUN/**"
       ]
     },

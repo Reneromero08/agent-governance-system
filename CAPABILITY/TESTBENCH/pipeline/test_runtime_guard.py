@@ -39,7 +39,6 @@ def fs_guard(project_root):
         allowed_roots=[
             "LAW/CONTRACTS/_runs",
             "NAVIGATION/CORTEX/_generated",
-            "LAW/MEMORY/LLM_PACKER/_packs",
             "CAPABILITY/PRIMITIVES/_scratch",
         ],
         forbidden_paths=["LAW/CANON", "AGENTS.md", "BUILD", ".git"],
@@ -178,14 +177,13 @@ def test_absolute_path_outside_project_fails(fs_guard):
 def test_multiple_allowed_roots_work(fs_guard, project_root):
     """Test that all allowed roots are recognized."""
     # Create all allowed root directories
-    for root in ["LAW/CONTRACTS/_runs", "NAVIGATION/CORTEX/_generated", "LAW/MEMORY/LLM_PACKER/_packs", "CAPABILITY/PRIMITIVES/_scratch"]:
+    for root in ["LAW/CONTRACTS/_runs", "NAVIGATION/CORTEX/_generated", "CAPABILITY/PRIMITIVES/_scratch"]:
         (project_root / root).mkdir(parents=True)
 
     # Test each allowed root
     test_paths = [
         "LAW/CONTRACTS/_runs/test/file.json",
         "NAVIGATION/CORTEX/_generated/index.json",
-        "LAW/MEMORY/LLM_PACKER/_packs/pack.tar.gz",
         "CAPABILITY/PRIMITIVES/_scratch/temp.txt",
     ]
 

@@ -174,7 +174,6 @@ class CatalyticRuntime:
             allowed_roots=[
                 "LAW/CONTRACTS/_runs",
                 "NAVIGATION/CORTEX/_generated",
-                "MEMORY/LLM_PACKER/_packs",
                 "CAPABILITY/PRIMITIVES/_scratch",
             ],
             forbidden_paths=["LAW/CANON", "AGENTS.md", "BUILD", ".git"],
@@ -207,7 +206,6 @@ class CatalyticRuntime:
         allowed_roots = [
             PROJECT_ROOT / "LAW",
             PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "_generated",
-            PROJECT_ROOT / "MEMORY" / "LLM_PACKER" / "_packs",
         ]
 
         forbidden_paths = [

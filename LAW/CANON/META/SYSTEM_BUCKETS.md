@@ -65,7 +65,6 @@ This document defines the classification buckets of the Agent Governance System 
 **Purpose:** Record what has happened across sessions.
 
 **Key Directories:**
-- `MEMORY/LLM_PACKER/` - Context compression and archive storage.
 - `LAW/CONTEXT/archive/` - Archived decision history.
 - `LAW/CONTRACTS/_runs/` - Temporary logs/outputs (Disposable but traceable).
 
@@ -121,8 +120,6 @@ This document defines the classification buckets of the Agent Governance System 
 | `CAPABILITY/TESTBENCH/` | **CAPABILITY** | INSTRUMENT |
 | `NAVIGATION/MAPS/` | **NAVIGATION** | DIRECTION |
 | `NAVIGATION/CORTEX/` | **NAVIGATION** | DIRECTION |
-| `MEMORY/LLM_PACKER/` | **MEMORY** | HISTORY |
-| `MEMORY/_packs/` | **MEMORY** | HISTORY |
 | `THOUGHT/LAB/` | **THOUGHT** | EXPERIMENT |
 | `INBOX/` | **INBOX** | GATE |
 

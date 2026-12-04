@@ -288,10 +288,6 @@ def get_default_inventory() -> ProtectedInventory:
         artifact_class=ArtifactClass.PACK_OUTPUT,
         patterns=[
             "_PACK_RUN/**",
-            "MEMORY/LLM_PACKER/_packs/**/*.json",  # ALL JSON (manifests, proofs, refs)
-            "MEMORY/LLM_PACKER/_packs/**/*.db",
-            "MEMORY/LLM_PACKER/_packs/**/meta/**",  # Pack metadata directories
-            "MEMORY/LLM_PACKER/_packs/**/*.md",  # Generated pack content
             # Pipeline/test run manifests (contain file hashes)
             "LAW/CONTRACTS/_runs/**/*MANIFEST*.json",  # PRE_MANIFEST, POST_MANIFEST
             "LAW/CONTRACTS/_runs/**/PACK_MANIFEST.json",  # Nested pack manifests
@@ -299,7 +295,6 @@ def get_default_inventory() -> ProtectedInventory:
             "LAW/CONTRACTS/_runs/**/meta/**"  # Metadata directories in test runs
         ],
         allowed_locations=[
-            "MEMORY/LLM_PACKER/_packs/**",
             "_PACK_RUN/**",
             "LAW/CONTRACTS/_runs/**"
         ],

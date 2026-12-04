@@ -67,13 +67,11 @@ VALIDATOR_SEMVER = "1.0.0"
 DURABLE_ROOTS = [
     "LAW/CONTRACTS/_runs/",
     "NAVIGATION/CORTEX/_generated/",
-    "MEMORY/LLM_PACKER/_packs/",
 ]
 
 CATALYTIC_ROOTS = [
     "LAW/CONTRACTS/_runs/_tmp/",
     "NAVIGATION/CORTEX/_generated/_tmp/",
-    "MEMORY/LLM_PACKER/_packs/_tmp/",
     "CAPABILITY/TOOLS/_tmp/",
     "CAPABILITY/MCP/_tmp/",
 ]

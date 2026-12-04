@@ -10,7 +10,6 @@ Unified toolkit for CORTEX operations. Consolidates 5 formerly separate skills i
 | `verify_cas` | Check CAS directory integrity | `cas-integrity-check` |
 | `verify_system1` | Ensure system1.db is in sync | `system1-verify` |
 | `summarize` | Generate section summaries | `cortex-summaries` |
-| `smoke_test` | Run LLM Packer smoke tests | `llm-packer-smoke` |
 
 ## Usage
 
@@ -88,7 +87,6 @@ All operations require an `operation` field:
 - **Write:** All operations write via GuardedWriter to approved durable roots:
   - `LAW/CONTRACTS/_runs`
   - `NAVIGATION/CORTEX/_generated`
-  - `MEMORY/LLM_PACKER/_packs`
   - `BUILD`
 
 ## Migration from Legacy Skills
@@ -98,6 +96,5 @@ This toolkit replaces the following individual skills:
 - `cortex/cas-integrity-check` → Use `operation: "verify_cas"`
 - `cortex/system1-verify` → Use `operation: "verify_system1"`
 - `cortex/cortex-summaries` → Use `operation: "summarize"`
-- `cortex/llm-packer-smoke` → Use `operation: "smoke_test"`
 
 Legacy skills are deprecated and will be removed in a future version.

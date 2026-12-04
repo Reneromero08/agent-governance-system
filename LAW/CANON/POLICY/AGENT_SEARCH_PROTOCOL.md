@@ -64,7 +64,7 @@ Query: "tiny model training with validator reward signal"
 
 **When to use:**
 - Finding exact strings ("SPECTRUM-02", "CMP-01")
-- Locating file paths ("MEMORY/LLM_PACKER")
+- Locating file paths ("CAPABILITY/PRIMITIVES")
 - Debugging (need exact line numbers)
 - Code references (function names, class names)
 
@@ -110,7 +110,7 @@ Query: "ADR-027"
 ```
 Query: "LLM Packer"
 → Try semantic search first (finds conceptual docs)
-→ If too broad, use grep_search for exact "LLM_PACKER" references
+→ If too broad, use grep_search for exact symbol or path references
 ```
 
 ---
@@ -157,7 +157,7 @@ Track search efficiency:
 | "SPECTRUM-02" | Keyword | Exact string |
 | "ADR-027" | Cortex | Structured lookup |
 | "compression strategy" | Semantic | Conceptual |
-| "MEMORY/LLM_PACKER" | Keyword | Exact path |
+| "CAPABILITY/PRIMITIVES" | Keyword | Exact path |
 | "tiny model training" | Semantic | Conceptual |
 | "crystallized intelligence" | Semantic | Conceptual (even if exact phrase not in docs) |
 | "def verify_bundle" | Keyword | Exact function name |

@@ -39,7 +39,6 @@ Agents MUST NOT directly read:
 Agents MAY write to:
 - `LAW/CONTRACTS/_runs/` — fixture execution outputs
 - `CORTEX/_generated/` — built indices
-- `MEMORY/LLM_PACKER/_packs/` — generated packs
 - `BUILD/` — user-owned build outputs
 
 Agents MUST NOT write to:

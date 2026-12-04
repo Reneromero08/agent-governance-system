@@ -100,7 +100,7 @@ A **migration ceremony** is required when:
 3. **Generate Fresh Pack**
    Create a new pack to verify the packer works with the new structure:
    ```bash
-   python MEMORY/LLM_PACKER/Engine/packer.py
+   python CAPABILITY/TOOLS/governance/critic.py
    ```
 
 4. **Document Completion**

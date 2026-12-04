@@ -2,6 +2,12 @@
 
 # Changelog
 
+## 2026-12-03: Retire LLM_PACKER subsystem across AGS (ADR-041)
+
+- Retire and remove `MEMORY/LLM_PACKER/`, `CAPABILITY/SKILLS/utilities/pack-validate/`, `cortex-toolkit` `smoke_test` operation and smoke fixtures, packer roadmap/draft docs, and 10 packer-only tests/benchmarks (archived to Seagate cold storage).
+
+- Add `LAW/CONTEXT/decisions/ADR-041-retire-llm-packer.md` superseding ADR-002 and ADR-013, and remove `MEMORY/LLM_PACKER/_packs/` from allowed generated output roots across `AGENTS.md`, `LAW/CANON/*`, `CAPABILITY/PRIMITIVES/*`, `CAPABILITY/MCP/*`, `CAPABILITY/TOOLS/*`, `CAPABILITY/SKILLS/*`, `NAVIGATION/*`, and `.gitignore`.
+
 ## 2026-12-03: CAT_CAS E215 45-qubit tape
 
 - Add E215: the 42-qubit double, the 39-qubit tape validation, and the 45-qubit nested

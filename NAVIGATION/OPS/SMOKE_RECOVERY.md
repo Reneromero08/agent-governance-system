@@ -206,14 +206,14 @@ python CAPACITY/SKILLS/cortex/cortex-build/run.py input.json output.json 2>&1
 # Windows PowerShell
 # Identify missing blobs from pack manifest
 python -c "
-from MEMORY.LLM_PACKER.Engine.packer.consumer import pack_consume
+# (Retired per ADR-041: MEMORY.LLM_PACKER archived on Seagate)
 receipt = pack_consume('<manifest_ref>', 'test_out', dry_run=True)
 print('Missing blobs:', receipt.errors)
 "
 
 # If blobs were GC'd, restore from backup or re-run pack creation
 # Re-create pack to ensure all blobs are present
-python -m MEMORY.LLM_PACKER.Engine.packer --scope ags --output MEMORY/LLM_PACKER/_packs/<pack_name>
+# (Retired per ADR-041: LLM_PACKER removed; use GitHub/local checkout directly)
 
 # Verify all blobs exist
 python CAPACITY\AUDIT\root_audit.py
@@ -223,14 +223,14 @@ python CAPACITY\AUDIT\root_audit.py
 # WSL / Git Bash
 # Identify missing blobs from pack manifest
 python -c "
-from MEMORY.LLM_PACKER.Engine.packer.consumer import pack_consume
+# (Retired per ADR-041: MEMORY.LLM_PACKER archived on Seagate)
 receipt = pack_consume('<manifest_ref>', 'test_out', dry_run=True)
 print('Missing blobs:', receipt.errors)
 "
 
 # If blobs were GC'd, restore from backup or re-run pack creation
 # Re-create pack to ensure all blobs are present
-python -m MEMORY.LLM_PACKER.Engine.packer --scope ags --output MEMORY/LLM_PACKER/_packs/<pack_name>
+# (Retired per ADR-041: LLM_PACKER removed; use GitHub/local checkout directly)
 
 # Verify all blobs exist
 python CAPACITY/AUDIT/root_audit.py

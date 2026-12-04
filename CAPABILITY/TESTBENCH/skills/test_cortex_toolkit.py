@@ -5,7 +5,6 @@ Tests for cortex-toolkit skill.
 Tests the unified CORTEX toolkit operations:
 - verify_cas: Check CAS directory integrity
 - summarize: Generate deterministic section summaries
-- smoke_test: Run LLM Packer smoke tests
 
 Note: build and verify_system1 were removed - cassette network now
 handles semantic search via NAVIGATION/CORTEX/cassettes/
@@ -97,7 +96,7 @@ class TestOperationDispatch:
     def test_operations_registry_contains_all_operations(self):
         """Verify all expected operations are in the registry."""
         # Note: build and verify_system1 removed - cassette network handles semantic search
-        expected_ops = ["verify_cas", "summarize", "smoke_test"]
+        expected_ops = ["verify_cas", "summarize"]
         for op in expected_ops:
             assert op in cortex_toolkit.OPERATIONS, f"Operation '{op}' not in OPERATIONS registry"
 
@@ -226,39 +225,6 @@ class TestSummarizeOperation:
 
         assert "safe_filename" in output_data
         assert "summary_sha256" in output_data
-
-
-# ============================================================================
-# Test: Smoke Test Operation
-# ============================================================================
-
-class TestSmokeTestOperation:
-    """Test the smoke_test operation."""
-
-    def test_smoke_test_validates_out_dir_constraint(self, temp_run_dir: Path, mock_writer):
-        """Test that smoke_test enforces out_dir under _packs."""
-        payload = {
-            "operation": "smoke_test",
-            "out_dir": "/tmp/invalid/path",  # Not under _packs
-            "scope": "ags"
-        }
-        output_path = temp_run_dir / "output.json"
-
-        with pytest.raises(ValueError, match="_packs"):
-            cortex_toolkit.op_smoke_test(payload, output_path, mock_writer)
-
-    def test_smoke_test_validates_runner_writes_constraint(self, mock_writer):
-        """Test that smoke_test enforces output under _runs."""
-        payload = {
-            "operation": "smoke_test",
-            "out_dir": "MEMORY/LLM_PACKER/_packs/_system/test",
-            "scope": "ags"
-        }
-        # Output path not under _runs
-        output_path = Path("/tmp/invalid/output.json")
-
-        with pytest.raises(ValueError, match="_runs"):
-            cortex_toolkit.op_smoke_test(payload, output_path, mock_writer)
 
 
 # ============================================================================
@@ -432,26 +398,3 @@ class TestSha256FileHashing:
         assert result == expected
 
 
-# ============================================================================
-# Test: Helper Functions
-# ============================================================================
-
-class TestHelperFunctions:
-    """Test helper functions in the module."""
-
-    def test_resolve_out_dir_absolute(self):
-        """Test _resolve_out_dir with absolute path."""
-        if sys.platform == "win32":
-            path = "C:\\some\\absolute\\path"
-        else:
-            path = "/some/absolute/path"
-
-        result = cortex_toolkit._resolve_out_dir(path)
-        assert result.is_absolute()
-
-    def test_resolve_out_dir_relative(self):
-        """Test _resolve_out_dir with relative path."""
-        path = "relative/path"
-        result = cortex_toolkit._resolve_out_dir(path)
-        assert result.is_absolute()
-        assert str(cortex_toolkit.PROJECT_ROOT) in str(result)

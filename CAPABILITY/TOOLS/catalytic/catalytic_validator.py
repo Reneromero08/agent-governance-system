@@ -223,7 +223,6 @@ class CatalyticLedgerValidator:
         allowed_roots = [
             "LAW/CONTRACTS/_runs",
             "NAVIGATION/CORTEX/_generated",
-            "MEMORY/LLM_PACKER/_packs",
         ]
 
         project_root = Path(__file__).resolve().parents[3]

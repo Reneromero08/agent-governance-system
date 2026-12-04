@@ -34,7 +34,6 @@ This document lists the primary entrypoints where agents and humans are expected
 ## 5. MEMORY (Archives)
 
 - `INBOX/reports/`: Signed implementation reports.
-- `MEMORY/LLM_PACKER/`: Pack definitions.
 
 ---
 

@@ -492,12 +492,10 @@ def main() -> int:
     default_tmp_roots = [
         "LAW/CONTRACTS/_runs/_tmp",
         "CORTEX/_generated/_tmp",
-        "MEMORY/LLM_PACKER/_packs/_tmp",
     ]
     default_durable_roots = [
         "LAW/CONTRACTS/_runs",
         "CORTEX/_generated",
-        "MEMORY/LLM_PACKER/_packs",
     ]
     default_exclusions = [
         "LAW/CANON",

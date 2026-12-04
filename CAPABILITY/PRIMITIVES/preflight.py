@@ -32,7 +32,6 @@ class PreflightValidator:
     ALLOWED_ROOTS = [
         "LAW/CONTRACTS/_runs",
         "NAVIGATION/CORTEX/_generated",
-        "MEMORY/LLM_PACKER/_packs",
         "CAPABILITY/PRIMITIVES/_scratch",
     ]
 

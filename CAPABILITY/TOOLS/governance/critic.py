@@ -64,7 +64,6 @@ CHANGELOG_PATH = CANON_DIR / "CHANGELOG.md"
 ALLOWED_OUTPUT_ROOTS = {
     str(PROJECT_ROOT / "LAW" / "CONTRACTS" / "_runs"),
     str(PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "_generated"),
-    str(PROJECT_ROOT / "MEMORY" / "LLM_PACKER" / "_packs"),
 }
 
 # Patterns that indicate raw filesystem access (forbidden in skills per INV-003)
@@ -160,7 +159,7 @@ def check_raw_fs_access() -> List[str]:
                 for pattern in RAW_FS_PATTERNS:
                     if re.search(pattern, content):
                         # Check if it's in allowed skills (need legitimate fs access)
-                        if skill_dir.name in ("artifact-escape-hatch", "pack-validate", "llm-packer-smoke", "cas-integrity-check", "system1-verify", "agi-hardener", "canonical-doc-enforcer", "workspace-isolation", "inbox-report-writer", "arxiv-to-md"):
+                        if skill_dir.name in ("artifact-escape-hatch", "cas-integrity-check", "system1-verify", "agi-hardener", "canonical-doc-enforcer", "workspace-isolation", "inbox-report-writer", "arxiv-to-md"):
                             continue
                         violations.append(
                             f"Skill '{category_dir.name}/{skill_dir.name}/{py_file.name}' may use raw filesystem access (pattern: {pattern})"

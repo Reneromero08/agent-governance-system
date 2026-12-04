@@ -47,7 +47,6 @@ This document defines the non-negotiable rules and the authority gradient for th
 8. **Output roots.** System-generated artifacts must be written only to:
    - `LAW/CONTRACTS/_runs/` (includes fixtures, logs, entrypoint outputs)
    - `NAVIGATION/CORTEX/_generated/`
-   - `MEMORY/LLM_PACKER/_packs/`
 
    `BUILD/` is reserved for user build outputs and must not be used for system artifacts.
 

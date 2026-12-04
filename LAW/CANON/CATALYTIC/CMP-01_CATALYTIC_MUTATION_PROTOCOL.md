@@ -49,7 +49,6 @@ Files MAY persist here after a catalytic run:
 ```
 LAW/CONTRACTS/_runs/
 NAVIGATION/CORTEX/_generated/
-MEMORY/LLM_PACKER/_packs/
 ```
 
 ### Catalytic Roots (Scratch Domains)
@@ -59,7 +58,6 @@ Temporary mutation is allowed here; MUST be restored byte-identical:
 ```
 LAW/CONTRACTS/_runs/_tmp/
 NAVIGATION/CORTEX/_generated/_tmp/
-MEMORY/LLM_PACKER/_packs/_tmp/
 CAPABILITY/PRIMITIVES/_scratch/
 THOUGHT/LAB/_tmp/
 ```
@@ -244,8 +242,8 @@ durable_outputs: ["NAVIGATION/CORTEX/_generated/cortex.json"]
 ### LLM Packer
 
 ```
-catalytic_domains: ["MEMORY/LLM_PACKER/_packs/_tmp/"]
-durable_outputs: ["MEMORY/LLM_PACKER/_packs/<pack_id>/"]
+catalytic_domains: ["LAW/CONTRACTS/_runs/_tmp/"]
+durable_outputs: ["LAW/CONTRACTS/_runs/<run_id>/"]
 ```
 
 ### Skill Execution

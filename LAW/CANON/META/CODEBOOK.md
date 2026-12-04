@@ -100,12 +100,10 @@ save tokens while maintaining precision.
 | `@S11` | example-echo | `SKILLS/example-echo/` |
 | `@S12` | Intent Guard Skill | `SKILLS/intent-guard/` |
 | `@S13` | Invariant Freeze | `SKILLS/invariant-freeze/` |
-| `@S14` | llm-packer-smoke | `SKILLS/llm-packer-smoke/` |
 | `@S15` | master-override | `SKILLS/master-override/` |
 | `@S16` | mcp-extension-verify | `SKILLS/mcp-extension-verify/` |
 | `@S17` | mcp-message-board | `SKILLS/mcp-message-board/` |
 | `@S18` | mcp-smoke | `SKILLS/mcp-smoke/` |
-| `@S19` | pack-validate | `SKILLS/pack-validate/` |
 | `@S2` | Agent Activity Monitor | `SKILLS/agent-activity/` |
 | `@S20` | pipeline-dag-receipts | `SKILLS/pipeline-dag-receipts/` |
 | `@S21` | pipeline-dag-restore | `SKILLS/pipeline-dag-restore/` |
@@ -129,14 +127,14 @@ save tokens while maintaining precision.
 | `@D10` | Authorized deletions with confirmation | `CONTEXT/decisions/ADR-010-authorized-deletions.md` |
 | `@D11` | Master Override Directive | `CONTEXT/decisions/ADR-011-master-override.md` |
 | `@D12` | Privacy Boundary for Agent File Access | `CONTEXT/decisions/ADR-012-privacy-boundary.md` |
-| `@D13` | LLM_PACKER LITE Profile + SPLIT_LITE Outputs | `CONTEXT/decisions/ADR-013-llm-packer-lite-split-lite.md` |
+| `@D13` | LLM_PACKER LITE Profile + SPLIT_LITE Outputs *(superseded by ADR-041)* | `CONTEXT/decisions/ADR-013-llm-packer-lite-split-lite.md` |
 | `@D14` | Cortex section index and CLI primitives | `CONTEXT/decisions/ADR-014-cortex-section-index-and-cli.md` |
 | `@D15` | Logging Output Roots | `CONTEXT/decisions/ADR-015-logging-output-roots.md` |
 | `@D16` | Context Edit Authority | `CONTEXT/decisions/ADR-016-context-edit-authority.md` |
 | `@D17` | Skill Formalization and Validation | `CONTEXT/decisions/ADR-017-skill-formalization.md` |
 | `@D18` | Catalytic Computing Canonical Note | `CONTEXT/decisions/ADR-018-catalytic-computing-canonical-note.md` |
 | `@D19` | Preflight Freshness Gate | `CONTEXT/decisions/ADR-019-preflight-freshness-gate.md` |
-| `@D2` | Store packs under MEMORY/LLM_PACKER | `CONTEXT/decisions/ADR-002-llm-packs-under-llm-packer.md` |
+| `@D2` | Store packs under MEMORY/LLM_PACKER *(superseded by ADR-041)* | `CONTEXT/decisions/ADR-002-llm-packs-under-llm-packer.md` |
 | `@D20` | Admission Control Gate | `CONTEXT/decisions/ADR-020-admission-control-gate.md` |
 | `@D21` | Mandatory Agent Identity and Observability | `CONTEXT/decisions/ADR-021-mandatory-agent-identity.md` |
 | `@D22` | Why Flash Bypassed the Law and How to Prevent It | `CONTEXT/decisions/ADR-022-why-flash-bypassed-the-law.md` |

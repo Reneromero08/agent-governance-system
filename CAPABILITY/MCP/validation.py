@@ -41,14 +41,12 @@ SKILLS_DIR = PROJECT_ROOT / "CAPABILITY" / "SKILLS"
 DURABLE_ROOTS = [
     "LAW/CONTRACTS/_runs/",
     "NAVIGATION/CORTEX/_generated/",
-    "MEMORY/LLM_PACKER/_packs/",
 ]
 
 # Catalytic domains (temporary, must be restored byte-identical)
 CATALYTIC_ROOTS = [
     "LAW/CONTRACTS/_runs/_tmp/",
     "NAVIGATION/CORTEX/_generated/_tmp/",
-    "MEMORY/LLM_PACKER/_packs/_tmp/",
     "CAPABILITY/TOOLS/_tmp/",
     "CAPABILITY/MCP/_tmp/",
 ]

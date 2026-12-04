@@ -67,7 +67,7 @@
                 "properties": {
                     "skill": {
                         "type": "string",
-                        "description": "Name of the skill to run (e.g., 'pack-validate')"
+                        "description": "Name of the skill to run (e.g., 'cortex-toolkit')"
                     },
                     "input": {
                         "type": "object",
