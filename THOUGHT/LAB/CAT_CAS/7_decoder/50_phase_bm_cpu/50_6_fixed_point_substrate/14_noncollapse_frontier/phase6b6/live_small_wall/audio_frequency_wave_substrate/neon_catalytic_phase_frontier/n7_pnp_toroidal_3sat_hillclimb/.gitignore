@@ -1,0 +1,20 @@
+# Compiled binaries
+build_corpus_and_baselines
+extreme_scale/build_extreme_corpus
+gen1_torus_symplectic/gen1_torus_symplectic
+gen1_chiral_spinor/gen1_chiral_spinor
+gen1_holo_sp_and_gf2/gen1_holo_sp_and_gf2
+gen2_unified/gen2_gen3_solvers
+
+# Generated DIMACS instances (reproducible via --gen-corpus; manifest.csv stays tracked)
+corpus/*/*.cnf
+corpus_extreme/*/*.cnf
+
+# Raw run logs and witness dumps (summarized in evidence_n7.json & FINDINGS_N7.md)
+logs/
+
+# Scratch tuning scripts/outputs
+*/tmp_*
+*/exp_*
+*/diag*
+*/test_gen1d*
