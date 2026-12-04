@@ -6,6 +6,7 @@
 
 - Enabled `--dist=loadgroup` with `pytest-xdist` across all suites (including `mcp-capability` via `@pytest.mark.xdist_group("phase65_registry")` on the 3 shared-registry files), parallelized `LAW/CONTRACTS/runner.py` across distinct skills (`ThreadPoolExecutor`, deterministic order, clean `--json` output), and updated `.github/workflows/contracts.yml` to use treeless checkout (`filter: blob:none`, `fetch-tags: false`) and `uv pip install` with pip fallback.
 - Added 3 high-ROI test suites: `01_core/test_contract_runner.py`, `01_core/test_canon_governance_check.py`, and `01_core/test_workflow_skills_negative.py`.
+- Hardened xdist worker isolation for `pytest 9.2+` compatibility: scoped `test_atomic_restore.py` `work_area` per test and `test_commit_manager.py` `TEST_RUNS_DIR` per PID, added OS file lock in `mcp-capability-tests/conftest.py` for `phase65_registry`, and switched `push_test_plan.py` back to `--dist=loadfile`.
 
 ## 2026-12-04: Harden test invariants, remove dead cassette checks, and add governance gate unit tests
 

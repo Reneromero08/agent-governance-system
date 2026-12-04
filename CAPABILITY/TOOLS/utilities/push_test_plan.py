@@ -348,7 +348,7 @@ def pytest_command(
         *suite.extra_args,
     ]
     if workers > 0 and xdist_available and suite.xdist:
-        command.extend(["-n", str(workers), "--dist=loadgroup"])
+        command.extend(["-n", str(workers), "--dist=loadfile"])
     return command
 
 

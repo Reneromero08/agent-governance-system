@@ -66,7 +66,7 @@ def test_shared_paths_primitive_selects_firewall_and_mcp_owners():
     ]
 
 
-def test_mcp_capability_suite_uses_loadgroup_xdist():
+def test_mcp_capability_suite_uses_loadfile_xdist():
     suite = next(
         suite
         for suite in build_plan(["CAPABILITY/MCP/server.py"])
@@ -79,7 +79,7 @@ def test_mcp_capability_suite_uses_loadgroup_xdist():
         xdist_available=True,
     )
     assert suite.xdist is True
-    assert command[-3:] == ["-n", "4", "--dist=loadgroup"]
+    assert command[-3:] == ["-n", "4", "--dist=loadfile"]
 
 
 def test_core_suite_keeps_xdist_parallelism():
@@ -91,7 +91,7 @@ def test_core_suite_keeps_xdist_parallelism():
         xdist_available=True,
     )
     assert core.xdist is True
-    assert command[-3:] == ["-n", "4", "--dist=loadgroup"]
+    assert command[-3:] == ["-n", "4", "--dist=loadfile"]
 
 
 def test_changing_a_conditional_test_selects_its_suite():

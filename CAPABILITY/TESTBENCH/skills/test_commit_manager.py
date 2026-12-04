@@ -15,6 +15,7 @@ Run: python -m pytest CAPABILITY/TESTBENCH/skills/test_commit_manager.py -v
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -34,7 +35,7 @@ FIXTURES_DIR = SKILL_DIR / "fixtures"
 
 # Use durable paths inside the project for input/output
 # Note: _tmp is a catalytic domain, not durable - use a test-specific subdirectory under _runs
-TEST_RUNS_DIR = REPO_ROOT / "LAW" / "CONTRACTS" / "_runs" / "_testbench_commit_manager"
+TEST_RUNS_DIR = REPO_ROOT / "LAW" / "CONTRACTS" / "_runs" / f"_testbench_commit_manager_{os.getpid()}"
 
 
 # ============================================================================

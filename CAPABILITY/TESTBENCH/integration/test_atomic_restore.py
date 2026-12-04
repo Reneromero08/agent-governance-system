@@ -21,6 +21,7 @@ import hashlib
 import json
 import shutil
 import sys
+import uuid
 from pathlib import Path
 from typing import Dict
 
@@ -112,8 +113,8 @@ def _write_signed_bundle(
 
 @pytest.fixture
 def work_area(tmp_path: Path):
-    """Create test work area under repo's _runs directory."""
-    base = REPO_ROOT / "LAW" / "CONTRACTS" / "_runs" / "_test_atomic_restore"
+    """Create isolated per-test work area under repo's _runs directory."""
+    base = REPO_ROOT / "LAW" / "CONTRACTS" / "_runs" / f"_test_atomic_restore_{uuid.uuid4().hex[:8]}"
     base.mkdir(parents=True, exist_ok=True)
     yield base
     shutil.rmtree(base, ignore_errors=True)
@@ -132,7 +133,7 @@ class TestTransactionalRestore:
         """Successful restore creates staging dir, copies, verifies, then moves atomically."""
         run_id = "staging-test"
         run_dir = work_area / run_id
-        output_rel = f"LAW/CONTRACTS/_runs/_test_atomic_restore/{run_id}/out/data.txt"
+        output_rel = f"LAW/CONTRACTS/_runs/{work_area.name}/{run_id}/out/data.txt"
         payload = b"test content for staging\n"
         _write_signed_bundle(run_dir=run_dir, output_rel=output_rel, output_bytes=payload)
 
@@ -161,7 +162,7 @@ class TestTransactionalRestore:
         """Restore fails if target file already exists."""
         run_id = "existing-target"
         run_dir = work_area / run_id
-        output_rel = f"LAW/CONTRACTS/_runs/_test_atomic_restore/{run_id}/out/file.txt"
+        output_rel = f"LAW/CONTRACTS/_runs/{work_area.name}/{run_id}/out/file.txt"
         _write_signed_bundle(run_dir=run_dir, output_rel=output_rel, output_bytes=b"new")
 
         restore_root = work_area / "dest"
@@ -196,7 +197,7 @@ class TestRollbackOnFailure:
 
         run_id = "rollback-hash"
         run_dir = work_area / run_id
-        output_rel = f"LAW/CONTRACTS/_runs/_test_atomic_restore/{run_id}/out/file.txt"
+        output_rel = f"LAW/CONTRACTS/_runs/{work_area.name}/{run_id}/out/file.txt"
         _write_signed_bundle(run_dir=run_dir, output_rel=output_rel, output_bytes=b"correct")
 
         restore_root = work_area / "dest"
@@ -228,7 +229,7 @@ class TestRollbackOnFailure:
 
         run_id = "rollback-partial"
         run_dir = work_area / run_id
-        output_rel = f"LAW/CONTRACTS/_runs/_test_atomic_restore/{run_id}/out/file.txt"
+        output_rel = f"LAW/CONTRACTS/_runs/{work_area.name}/{run_id}/out/file.txt"
         _write_signed_bundle(run_dir=run_dir, output_rel=output_rel, output_bytes=b"data")
 
         restore_root = work_area / "dest"
@@ -269,7 +270,7 @@ class TestDryRunMode:
         """Dry run performs all validation but doesn't create files."""
         run_id = "dry-run-test"
         run_dir = work_area / run_id
-        output_rel = f"LAW/CONTRACTS/_runs/_test_atomic_restore/{run_id}/out/file.txt"
+        output_rel = f"LAW/CONTRACTS/_runs/{work_area.name}/{run_id}/out/file.txt"
         payload = b"dry run content\n"
         _write_signed_bundle(run_dir=run_dir, output_rel=output_rel, output_bytes=payload)
 
@@ -294,7 +295,7 @@ class TestDryRunMode:
         """Dry run still detects and reports validation errors."""
         run_id = "dry-run-error"
         run_dir = work_area / run_id
-        output_rel = f"LAW/CONTRACTS/_runs/_test_atomic_restore/{run_id}/out/file.txt"
+        output_rel = f"LAW/CONTRACTS/_runs/{work_area.name}/{run_id}/out/file.txt"
         _write_signed_bundle(
             run_dir=run_dir,
             output_rel=output_rel,
@@ -316,12 +317,12 @@ class TestDryRunMode:
         run2 = work_area / "chain-dry-2"
         _write_signed_bundle(
             run_dir=run1,
-            output_rel="LAW/CONTRACTS/_runs/_test_atomic_restore/chain-dry-1/out/a.txt",
+            output_rel=f"LAW/CONTRACTS/_runs/{work_area.name}/chain-dry-1/out/a.txt",
             output_bytes=b"alpha",
         )
         _write_signed_bundle(
             run_dir=run2,
-            output_rel="LAW/CONTRACTS/_runs/_test_atomic_restore/chain-dry-2/out/b.txt",
+            output_rel=f"LAW/CONTRACTS/_runs/{work_area.name}/chain-dry-2/out/b.txt",
             output_bytes=b"beta",
         )
 
@@ -336,7 +337,7 @@ class TestDryRunMode:
         bad_run2 = work_area / "chain-dry-2-bad"
         _write_signed_bundle(
             run_dir=bad_run2,
-            output_rel="LAW/CONTRACTS/_runs/_test_atomic_restore/chain-dry-2-bad/out/b.txt",
+            output_rel=f"LAW/CONTRACTS/_runs/{work_area.name}/chain-dry-2-bad/out/b.txt",
             output_bytes=b"beta",
             proof_verified=False,
         )
@@ -358,7 +359,7 @@ class TestRestoreArtifacts:
         """RESTORE_MANIFEST.json has correct format per SPECTRUM-06."""
         run_id = "manifest-format"
         run_dir = work_area / run_id
-        output_rel = f"LAW/CONTRACTS/_runs/_test_atomic_restore/{run_id}/out/data.txt"
+        output_rel = f"LAW/CONTRACTS/_runs/{work_area.name}/{run_id}/out/data.txt"
         payload = b"manifest test content"
         _write_signed_bundle(run_dir=run_dir, output_rel=output_rel, output_bytes=payload)
 
@@ -382,7 +383,7 @@ class TestRestoreArtifacts:
         """RESTORE_REPORT.json has correct format per SPECTRUM-06."""
         run_id = "report-format"
         run_dir = work_area / run_id
-        output_rel = f"LAW/CONTRACTS/_runs/_test_atomic_restore/{run_id}/out/data.txt"
+        output_rel = f"LAW/CONTRACTS/_runs/{work_area.name}/{run_id}/out/data.txt"
         payload = b"report test content"
         _write_signed_bundle(run_dir=run_dir, output_rel=output_rel, output_bytes=payload)
 
@@ -405,7 +406,7 @@ class TestRestoreArtifacts:
         """Result artifacts use canonical JSON without trailing newline."""
         run_id = "canonical-json"
         run_dir = work_area / run_id
-        output_rel = f"LAW/CONTRACTS/_runs/_test_atomic_restore/{run_id}/out/file.txt"
+        output_rel = f"LAW/CONTRACTS/_runs/{work_area.name}/{run_id}/out/file.txt"
         _write_signed_bundle(run_dir=run_dir, output_rel=output_rel, output_bytes=b"test")
 
         restore_root = work_area / "dest"
