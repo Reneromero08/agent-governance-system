@@ -1,0 +1,13 @@
+=== leanchecker --verbose Wall2N17.QuantumCatalyticAmplification ===
+Running as unit: run-p625622-i644362.scope; invocation ID: 51d6b48d8d614b8094747460fc1a2cfe
+replaying Wall2N17.QuantumCatalyticAmplification
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N17.ClassicalAndQuantumObstructions ===
+Running as unit: run-p625731-i644383.scope; invocation ID: ef76aa1eb40e4b819f73f6dae600a590
+replaying Wall2N17.ClassicalAndQuantumObstructions
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p625791-i648579.scope; invocation ID: cf7897dbdcea49b79f3dbd8a3365bb94
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 3 LEAF MODULES PASSED LEANCHECKER!

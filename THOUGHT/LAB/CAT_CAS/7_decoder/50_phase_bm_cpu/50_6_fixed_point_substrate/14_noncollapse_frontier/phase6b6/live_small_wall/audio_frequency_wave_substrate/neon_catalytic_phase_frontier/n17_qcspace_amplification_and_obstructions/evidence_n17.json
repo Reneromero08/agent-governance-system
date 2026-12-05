@@ -1,0 +1,282 @@
+{
+  "stage": "N17_QCSPACE_AMPLIFICATION_AND_OBSTRUCTIONS",
+  "elapsed_seconds": 0.0933,
+  "overall_status": "PASS",
+  "track2a_bennett_qcspace_amplification": {
+    "status": "PASS",
+    "scales": {
+      "qubits_2_N_4": {
+        "catalyst_qubits": 2,
+        "catalyst_dim_N": 4,
+        "depth3_trials": 20,
+        "bennett_dag_max_l2_error": 2.8846192942871443e-15,
+        "bennett_dag_min_fidelity": 0.9999999999999964,
+        "bennett_dag_max_garbage_wire_norm": 0.0,
+        "neg_control_plus_state_raw_U_fidelity": 0.0,
+        "neg_control_plus_state_raw_U_l2_error": 1.4142135623730951,
+        "neg_control_plus_state_bennett_l2_error": 0.0,
+        "neg_control_plus_state_bennett_fidelity": 1.0,
+        "neg_control_random_raw_U_mean_fidelity": 0.28855090501876834,
+        "neg_control_random_raw_U_min_fidelity": 0.027513833955381952,
+        "neg_control_random_raw_U_mean_l2_error": 1.4873130939642418
+      },
+      "qubits_3_N_8": {
+        "catalyst_qubits": 3,
+        "catalyst_dim_N": 8,
+        "depth3_trials": 20,
+        "bennett_dag_max_l2_error": 2.5148892204624392e-15,
+        "bennett_dag_min_fidelity": 0.9999999999999971,
+        "bennett_dag_max_garbage_wire_norm": 0.0,
+        "neg_control_plus_state_raw_U_fidelity": 0.0,
+        "neg_control_plus_state_raw_U_l2_error": 1.414213562373095,
+        "neg_control_plus_state_bennett_l2_error": 0.0,
+        "neg_control_plus_state_bennett_fidelity": 0.9999999999999996,
+        "neg_control_random_raw_U_mean_fidelity": 0.22123937199910726,
+        "neg_control_random_raw_U_min_fidelity": 0.0017746474601734756,
+        "neg_control_random_raw_U_mean_l2_error": 1.4271344062846116
+      },
+      "qubits_4_N_16": {
+        "catalyst_qubits": 4,
+        "catalyst_dim_N": 16,
+        "depth3_trials": 12,
+        "bennett_dag_max_l2_error": 2.28807677007263e-15,
+        "bennett_dag_min_fidelity": 1.0,
+        "bennett_dag_max_garbage_wire_norm": 0.0,
+        "neg_control_plus_state_raw_U_fidelity": 0.0,
+        "neg_control_plus_state_raw_U_l2_error": 1.4142135623730951,
+        "neg_control_plus_state_bennett_l2_error": 0.0,
+        "neg_control_plus_state_bennett_fidelity": 1.0,
+        "neg_control_random_raw_U_mean_fidelity": 0.12705479312225793,
+        "neg_control_random_raw_U_min_fidelity": 0.02621943611241779,
+        "neg_control_random_raw_U_mean_l2_error": 1.3992634637901447
+      }
+    },
+    "bqcspace_amplification_table": [
+      {
+        "name": "witness_quarter_five_eighths",
+        "a": 0.25,
+        "c": 0.625,
+        "a_plus_c": 0.875,
+        "opt_exponent": 0.45454545454545453,
+        "opt_exact": "5/11",
+        "beats_half": true
+      },
+      {
+        "name": "witness_zero_nine_tenths",
+        "a": 0.0,
+        "c": 0.9,
+        "a_plus_c": 0.9,
+        "opt_exponent": 0.47368421052631576,
+        "opt_exact": "9/19",
+        "beats_half": true
+      },
+      {
+        "name": "williams_hyperbola_half_half",
+        "a": 0.5,
+        "c": 0.5,
+        "a_plus_c": 1.0,
+        "opt_exponent": 0.5,
+        "opt_exact": "1/2",
+        "beats_half": false
+      },
+      {
+        "name": "cook_mertz_hyperbola_third_twothirds",
+        "a": 0.3333333333333333,
+        "c": 0.6666666666666666,
+        "a_plus_c": 1.0,
+        "opt_exponent": 0.5,
+        "opt_exact": "1/2",
+        "beats_half": false
+      }
+    ]
+  },
+  "obstruction_1a_syndrome_pigeonhole_and_beaver": {
+    "status": "PASS",
+    "s_cat": 8,
+    "s_clean": 3,
+    "pigeonhole_lower_bound": 32,
+    "extractors_tested": 25,
+    "min_of_max_fibers": 32,
+    "named_extractors": {
+      "mod8": {
+        "counts": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "max_fiber": 32,
+        "ge_32": true
+      },
+      "top3_bits": {
+        "counts": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "max_fiber": 32,
+        "ge_32": true
+      },
+      "xor_fold": {
+        "counts": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "max_fiber": 32,
+        "ge_32": true
+      },
+      "quadratic_hash": {
+        "counts": [
+          0,
+          64,
+          0,
+          64,
+          0,
+          64,
+          0,
+          64
+        ],
+        "max_fiber": 64,
+        "ge_32": true
+      },
+      "constant_zero": {
+        "counts": [
+          256,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_fiber": 256,
+        "ge_32": true
+      }
+    },
+    "f2_exhaustive_64_verified": true,
+    "f2_nonzero_cubic_cross_term_cases": 12,
+    "f2_layer2_corrupted_cases": 16,
+    "int_witness": {
+      "l2_output": 3,
+      "true_xyz": 0,
+      "cubic_cross_term": 2
+    }
+  },
+  "obstruction_1b_utk_conjugation_collapse": {
+    "status": "PASS",
+    "dimensions": {
+      "UT_2": {
+        "trials": 100,
+        "ring_automorphism_collapse_exact": true,
+        "cross_term_expansion_exact": true,
+        "nonzero_cross_term_trials": 100
+      },
+      "UT_3": {
+        "trials": 100,
+        "ring_automorphism_collapse_exact": true,
+        "cross_term_expansion_exact": true,
+        "nonzero_cross_term_trials": 100
+      }
+    },
+    "lean_ut2_witness": {
+      "T_M1_Tinv": [
+        [
+          4,
+          -9
+        ],
+        [
+          1,
+          -2
+        ]
+      ],
+      "cross1": [
+        [
+          4,
+          -4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cross1_prime": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "input_dependent_and_nonzero": true
+    }
+  },
+  "obstruction_2b_2c_hilbert_dim_and_config_wall": {
+    "status": "PASS",
+    "T_benchmark": 1099511627776,
+    "T_ph_continuous": 13743895347.2,
+    "sqrt_T": 1048576.0,
+    "sqrt_T_ph": 117234.36077874097,
+    "cube_balance_r_continuous": 2395.3553311439787,
+    "live_config_width_N_continuous": 5737727.16243988,
+    "ratio_N_over_sqrt_T_ph": 48.94236744523067,
+    "ratio_N_over_sqrt_T": 5.471923029365425,
+    "discrete_witness_r2395": {
+      "r": 2395,
+      "T_ph": 13737779875,
+      "N": 5736025,
+      "N_cubed_eq_T_ph_squared": true,
+      "N_squared_over_T_ph": 2395,
+      "log2_hilbert_dim": 5736025
+    }
+  },
+  "hygiene_and_lean_certificate": {
+    "status": "PASS",
+    "non_lean_files_scanned": 9,
+    "non_lean_files": [
+      ".gitignore",
+      "FINDINGS_N17.md",
+      "evidence_n17.json",
+      "verify_n17.py",
+      "lean_proofs/axiom_audit_output.txt",
+      "lean_proofs/lake-manifest.json",
+      "lean_proofs/lakefile.toml",
+      "lean_proofs/lean-toolchain",
+      "lean_proofs/leanchecker_receipt.txt"
+    ],
+    "non_ascii_byte_count": 0,
+    "lean_files_scanned": [
+      "lean_proofs/Wall2N17/ClassicalAndQuantumObstructions.lean",
+      "lean_proofs/Wall2N17/QuantumCatalyticAmplification.lean",
+      "lean_proofs/Wall2N17.lean",
+      "lean_proofs/AxiomAudit.lean"
+    ],
+    "forbidden_lean_token_count": 0,
+    "declared_public_theorems": 73,
+    "audited_theorems_in_AxiomAudit_lean": 73,
+    "audited_theorems_in_output_txt": 73,
+    "non_standard_axioms_found": 0,
+    "leanchecker_leaf_modules_passed": [
+      "Wall2N17.QuantumCatalyticAmplification",
+      "Wall2N17.ClassicalAndQuantumObstructions",
+      "AxiomAudit"
+    ]
+  }
+}
