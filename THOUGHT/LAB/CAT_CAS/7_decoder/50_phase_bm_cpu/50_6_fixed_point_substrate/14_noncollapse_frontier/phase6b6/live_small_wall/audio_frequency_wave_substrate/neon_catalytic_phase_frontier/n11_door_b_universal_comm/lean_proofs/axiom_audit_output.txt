@@ -1,0 +1,13 @@
+=== AXIOM AUDIT ===
+'CatalyticN11.sl3_par2_t6_x15_strictly_dominates_n10_t8_x23' depends on axioms: [propext, Quot.sound]
+'CatalyticN11.par4_t7_x21_breaks_064_and_beats_vinc_m6' depends on axioms: [propext, Quot.sound]
+'CatalyticN11.n11_frontier_exponent_and_m8_dominance' depends on axioms: [propext, Quot.sound]
+'CatalyticN11.six_reg_m4_sl2_par3_6call_x15' depends on axioms: [propext, Quot.sound]
+'CatalyticN11.prog6reg_m4_sl2_par3_t6_x15_accesses' does not depend on any axioms
+'CatalyticN11.NonVacuity.nonvac_prog6reg_m4_sl2_par3_t6_x15' depends on axioms: [propext, Quot.sound]
+'CatalyticN11.six_reg_m4_sl3_par2_6call_x15' depends on axioms: [propext, Quot.sound]
+'CatalyticN11.prog6reg_m4_sl3_par2_t6_x15_accesses' does not depend on any axioms
+'CatalyticN11.NonVacuity.nonvac_prog6reg_m4_sl3_par2_t6_x15' depends on axioms: [propext, Quot.sound]
+'CatalyticN11.six_reg_m4_par4_7call_x21' depends on axioms: [propext, Quot.sound]
+'CatalyticN11.prog6reg_m4_par4_t7_x21_accesses' does not depend on any axioms
+'CatalyticN11.NonVacuity.nonvac_prog6reg_m4_par4_t7_x21' depends on axioms: [propext, Quot.sound]

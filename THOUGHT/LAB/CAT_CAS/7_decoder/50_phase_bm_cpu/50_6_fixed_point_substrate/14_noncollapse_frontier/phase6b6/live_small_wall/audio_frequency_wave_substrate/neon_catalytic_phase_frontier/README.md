@@ -1,7 +1,9 @@
 # Neon Catalytic Phase Frontier (`neon/catalytic-phase-frontier`)
 
-**Base:** `codex/audio-frequency-wave-substrate` (`50a44aa63`)
-**Mission:** Break the `M257` equal-access forward-shadow barrier and cross `C5` (`Gamma(n) -> infinity`) using genuinely phase-native (`pi` / `S^1` roots of unity / non-abelian holonomy), dirty-tape catalytic computation, verified both in native C (`-O3`) and inside a compiled **Phase-QEMU V14** PCI hardware device enforcing the clean-space wall.
+**Master Wall Map:** See `THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md` (plain-English separation of the Encoding Wall, Phenom II Small Wall, and Complexity Wall).
+**Verified Records Summary:** See `CATALYTIC_WORLD_RECORDS_REPORT.md` and `FRONTIER_REPORT.md`.
+**Base:** `codex/audio-frequency-wave-substrate` (`50a44aa63`, rebased onto `main` `7e333829`)
+**Mission:** Break the `M257` equal-access forward-shadow barrier, enforce clean-space catalysis inside a compiled **Phase-QEMU V14** PCI hardware device (`1234:11fe`), and push the algebraic catalytic frontier (Wall 3: Doors A and B) with Lean 4.35.0 kernel-verified witnesses.
 
 ## Why Previous Runs Stalled
 1. **Audio M1-M256 + M257:** In unconstrained clean RAM, stripping the post-hoc inverse from a deterministic software run always yields a faster forward shadow (`M257`).
@@ -20,3 +22,7 @@ In our mechanisms, **the inverse and dirty-tape phase cancellation occur INSIDE 
 - `n4_williams_sqrt_space/`: Ryan Williams (STOC 2025) `O(sqrt(t log t))` catalytic space simulation of `t`-time computation + catalytic space compression tests on hard Ising / `#SAT` instances.
 - `phase_qemu_v14/`: Compiled QEMU 10.2.4 PCI device (`phase-qemu-v14`, PCI ID `1234:11fe`) hardware-enforcing the clean-register cap, dirty phase tape, SHA-256 atomic restoration gate, QMP migration-sham burn, and live hardware `Gamma(N) -> infinity` scaling sweep.
 - `n6_physical_wave_catalysis/`: Continuous-phase `S^1` coupled-oscillator / FM-sideband / silicon-phononic noise-threshold physics analysis connecting catalytic roots-of-unity cancellation to `V13`/`M272`.
+- `n7_pnp_toroidal_3sat_hillclimb/`, `n8a_sota_below_ks_sat/`, `n9a_gen5_sat_frontier/`, `n10_t0_sat_calibration/`: SAT frontier & blind SAT-Comp 2024 calibration against `Kissat 4.0.4` (`GEN5` frozen at `21/50` vs `31/50`).
+- `n8b_catalytic_register_world_record/`, `n9b_lean_kernel_and_r5_ladder/`, `n10_t1_tame_catalysis/`: Lean 4.35.0 + `leanchecker` verified catalytic register & `Theta(m^4)` matrix-powering world records (down to `eps = 0.6632 < 2/3`, minimal factored `D`, plus affine degree bound `N <= t - 1` and `STame` audit).
+- `n8c_poseidon_algebraic_cryptanalysis/`, `n9c_poseidon_non_disjoint_attack/`, `n10_t2_zk_audit_killtest/`: Poseidon1 algebraic sweep (`RF=6, RP=14` CICO-1) and ZK auditor kill-test (`KILL`).
+- `n11_door_b_noncommutative/`, `n11_door_b_universal_comm/`, `n11_door_a_treeeval_cal/`: Active Stage N11 Door B (free non-commutative & commutative universal-register linear probes) and Door A (2-block `P(y, z)` `TreeEval` calibration over `F_2`/`F_q`).

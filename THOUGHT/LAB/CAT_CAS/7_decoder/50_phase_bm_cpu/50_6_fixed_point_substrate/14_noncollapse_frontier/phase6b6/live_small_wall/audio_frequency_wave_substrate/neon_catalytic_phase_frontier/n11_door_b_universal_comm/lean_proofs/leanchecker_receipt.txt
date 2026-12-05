@@ -1,0 +1,185 @@
+replaying CatalyticN11.CommRing
+CHECK [1/89] CatalyticN11.CommRing: elapsed=27.23s peak_rss=438832KB
+replaying CatalyticN11.Poly6
+CHECK [2/89] CatalyticN11.Poly6: elapsed=23.69s peak_rss=474752KB
+replaying CatalyticN11.Separations
+CHECK [3/89] CatalyticN11.Separations: elapsed=24.84s peak_rss=441848KB
+replaying CatalyticN11.SixRegM4SL2Par3T6WorkStates
+CHECK [4/89] CatalyticN11.SixRegM4SL2Par3T6WorkStates: elapsed=25.08s peak_rss=439112KB
+replaying CatalyticN11.SixRegM4SL2Par3T6States
+CHECK [5/89] CatalyticN11.SixRegM4SL2Par3T6States: elapsed=23.56s peak_rss=443780KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S0
+CHECK [6/89] CatalyticN11.SixRegM4SL2Par3T6S0: elapsed=29.53s peak_rss=1388876KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S1C0
+CHECK [7/89] CatalyticN11.SixRegM4SL2Par3T6S1C0: elapsed=37.84s peak_rss=3457836KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S1C1
+CHECK [8/89] CatalyticN11.SixRegM4SL2Par3T6S1C1: elapsed=38.21s peak_rss=3637648KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S1
+CHECK [9/89] CatalyticN11.SixRegM4SL2Par3T6S1: elapsed=26.22s peak_rss=695896KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S2C0
+CHECK [10/89] CatalyticN11.SixRegM4SL2Par3T6S2C0: elapsed=37.42s peak_rss=3197260KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S2C1
+CHECK [11/89] CatalyticN11.SixRegM4SL2Par3T6S2C1: elapsed=41.20s peak_rss=4047504KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S2
+CHECK [12/89] CatalyticN11.SixRegM4SL2Par3T6S2: elapsed=26.69s peak_rss=840932KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S3C0
+CHECK [13/89] CatalyticN11.SixRegM4SL2Par3T6S3C0: elapsed=39.39s peak_rss=3570648KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S3C1
+CHECK [14/89] CatalyticN11.SixRegM4SL2Par3T6S3C1: elapsed=41.12s peak_rss=4165200KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S3
+CHECK [15/89] CatalyticN11.SixRegM4SL2Par3T6S3: elapsed=26.94s peak_rss=831476KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S4C0
+CHECK [16/89] CatalyticN11.SixRegM4SL2Par3T6S4C0: elapsed=39.98s peak_rss=3666288KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S4C1
+CHECK [17/89] CatalyticN11.SixRegM4SL2Par3T6S4C1: elapsed=42.25s peak_rss=4113476KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S4
+CHECK [18/89] CatalyticN11.SixRegM4SL2Par3T6S4: elapsed=27.67s peak_rss=845428KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S5C0
+CHECK [19/89] CatalyticN11.SixRegM4SL2Par3T6S5C0: elapsed=34.43s peak_rss=2350580KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S5C1
+CHECK [20/89] CatalyticN11.SixRegM4SL2Par3T6S5C1: elapsed=32.35s peak_rss=2373220KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S5C2
+CHECK [21/89] CatalyticN11.SixRegM4SL2Par3T6S5C2: elapsed=34.36s peak_rss=2776340KB
+replaying CatalyticN11.SixRegM4SL2Par3T6S5
+CHECK [22/89] CatalyticN11.SixRegM4SL2Par3T6S5: elapsed=25.89s peak_rss=911708KB
+replaying CatalyticN11.SixRegM4SL2Par3T6
+CHECK [23/89] CatalyticN11.SixRegM4SL2Par3T6: elapsed=23.42s peak_rss=483020KB
+replaying CatalyticN11.SixRegM4SL3Par2T6WorkStates
+CHECK [24/89] CatalyticN11.SixRegM4SL3Par2T6WorkStates: elapsed=24.22s peak_rss=439044KB
+replaying CatalyticN11.SixRegM4SL3Par2T6States
+CHECK [25/89] CatalyticN11.SixRegM4SL3Par2T6States: elapsed=23.60s peak_rss=446764KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S0
+CHECK [26/89] CatalyticN11.SixRegM4SL3Par2T6S0: elapsed=32.46s peak_rss=2350168KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S1C0
+CHECK [27/89] CatalyticN11.SixRegM4SL3Par2T6S1C0: elapsed=43.83s peak_rss=4679048KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S1C1
+CHECK [28/89] CatalyticN11.SixRegM4SL3Par2T6S1C1: elapsed=39.54s peak_rss=3761900KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S1C2
+CHECK [29/89] CatalyticN11.SixRegM4SL3Par2T6S1C2: elapsed=34.52s peak_rss=3020500KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S1C3
+CHECK [30/89] CatalyticN11.SixRegM4SL3Par2T6S1C3: elapsed=37.91s peak_rss=3581648KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S1
+CHECK [31/89] CatalyticN11.SixRegM4SL3Par2T6S1: elapsed=27.86s peak_rss=1500008KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S2C0
+CHECK [32/89] CatalyticN11.SixRegM4SL3Par2T6S2C0: elapsed=50.34s peak_rss=5936320KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S2C1
+CHECK [33/89] CatalyticN11.SixRegM4SL3Par2T6S2C1: elapsed=42.78s peak_rss=4717584KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S2C2
+CHECK [34/89] CatalyticN11.SixRegM4SL3Par2T6S2C2: elapsed=40.76s peak_rss=4112848KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S2
+CHECK [35/89] CatalyticN11.SixRegM4SL3Par2T6S2: elapsed=26.93s peak_rss=1412784KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S3C0
+CHECK [36/89] CatalyticN11.SixRegM4SL3Par2T6S3C0: elapsed=46.34s peak_rss=5234104KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S3C1
+CHECK [37/89] CatalyticN11.SixRegM4SL3Par2T6S3C1: elapsed=42.62s peak_rss=4416504KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S3C2
+CHECK [38/89] CatalyticN11.SixRegM4SL3Par2T6S3C2: elapsed=39.74s peak_rss=4079676KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S3
+CHECK [39/89] CatalyticN11.SixRegM4SL3Par2T6S3: elapsed=28.45s peak_rss=1409172KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S4C0
+CHECK [40/89] CatalyticN11.SixRegM4SL3Par2T6S4C0: elapsed=43.70s peak_rss=4677020KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S4C1
+CHECK [41/89] CatalyticN11.SixRegM4SL3Par2T6S4C1: elapsed=40.24s peak_rss=3767816KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S4C2
+CHECK [42/89] CatalyticN11.SixRegM4SL3Par2T6S4C2: elapsed=34.42s peak_rss=3020612KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S4C3
+CHECK [43/89] CatalyticN11.SixRegM4SL3Par2T6S4C3: elapsed=37.36s peak_rss=3582676KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S4
+CHECK [44/89] CatalyticN11.SixRegM4SL3Par2T6S4: elapsed=28.62s peak_rss=1718028KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S5C0
+CHECK [45/89] CatalyticN11.SixRegM4SL3Par2T6S5C0: elapsed=44.53s peak_rss=4831604KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S5C1
+CHECK [46/89] CatalyticN11.SixRegM4SL3Par2T6S5C1: elapsed=39.88s peak_rss=3878284KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S5C2
+CHECK [47/89] CatalyticN11.SixRegM4SL3Par2T6S5C2: elapsed=37.11s peak_rss=3250668KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S5C3
+CHECK [48/89] CatalyticN11.SixRegM4SL3Par2T6S5C3: elapsed=37.83s peak_rss=3449140KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S5C4
+CHECK [49/89] CatalyticN11.SixRegM4SL3Par2T6S5C4: elapsed=32.65s peak_rss=2698368KB
+replaying CatalyticN11.SixRegM4SL3Par2T6S5
+CHECK [50/89] CatalyticN11.SixRegM4SL3Par2T6S5: elapsed=28.99s peak_rss=1627032KB
+replaying CatalyticN11.SixRegM4SL3Par2T6
+CHECK [51/89] CatalyticN11.SixRegM4SL3Par2T6: elapsed=23.14s peak_rss=537764KB
+replaying CatalyticN11.SixRegM4Par4T7WorkStates
+CHECK [52/89] CatalyticN11.SixRegM4Par4T7WorkStates: elapsed=23.91s peak_rss=439600KB
+replaying CatalyticN11.SixRegM4Par4T7States
+CHECK [53/89] CatalyticN11.SixRegM4Par4T7States: elapsed=22.85s peak_rss=452696KB
+replaying CatalyticN11.SixRegM4Par4T7S0
+CHECK [54/89] CatalyticN11.SixRegM4Par4T7S0: elapsed=30.54s peak_rss=1843692KB
+replaying CatalyticN11.SixRegM4Par4T7S1C0
+CHECK [55/89] CatalyticN11.SixRegM4Par4T7S1C0: elapsed=39.48s peak_rss=4045696KB
+replaying CatalyticN11.SixRegM4Par4T7S1C1
+CHECK [56/89] CatalyticN11.SixRegM4Par4T7S1C1: elapsed=39.98s peak_rss=3898628KB
+replaying CatalyticN11.SixRegM4Par4T7S1C2
+CHECK [57/89] CatalyticN11.SixRegM4Par4T7S1C2: elapsed=38.07s peak_rss=3764896KB
+replaying CatalyticN11.SixRegM4Par4T7S1C3
+CHECK [58/89] CatalyticN11.SixRegM4Par4T7S1C3: elapsed=39.74s peak_rss=3838228KB
+replaying CatalyticN11.SixRegM4Par4T7S1C4
+CHECK [59/89] CatalyticN11.SixRegM4Par4T7S1C4: elapsed=36.94s peak_rss=3379928KB
+replaying CatalyticN11.SixRegM4Par4T7S1
+CHECK [60/89] CatalyticN11.SixRegM4Par4T7S1: elapsed=29.92s peak_rss=1962208KB
+replaying CatalyticN11.SixRegM4Par4T7S2C0
+CHECK [61/89] CatalyticN11.SixRegM4Par4T7S2C0: elapsed=37.37s peak_rss=3242228KB
+replaying CatalyticN11.SixRegM4Par4T7S2C1
+CHECK [62/89] CatalyticN11.SixRegM4Par4T7S2C1: elapsed=37.68s peak_rss=3392544KB
+replaying CatalyticN11.SixRegM4Par4T7S2C2
+CHECK [63/89] CatalyticN11.SixRegM4Par4T7S2C2: elapsed=38.19s peak_rss=3504392KB
+replaying CatalyticN11.SixRegM4Par4T7S2C3
+CHECK [64/89] CatalyticN11.SixRegM4Par4T7S2C3: elapsed=42.78s peak_rss=4615992KB
+replaying CatalyticN11.SixRegM4Par4T7S2
+CHECK [65/89] CatalyticN11.SixRegM4Par4T7S2: elapsed=31.30s peak_rss=1981816KB
+replaying CatalyticN11.SixRegM4Par4T7S3C0
+CHECK [66/89] CatalyticN11.SixRegM4Par4T7S3C0: elapsed=41.52s peak_rss=4217248KB
+replaying CatalyticN11.SixRegM4Par4T7S3C1
+CHECK [67/89] CatalyticN11.SixRegM4Par4T7S3C1: elapsed=40.12s peak_rss=4019896KB
+replaying CatalyticN11.SixRegM4Par4T7S3
+CHECK [68/89] CatalyticN11.SixRegM4Par4T7S3: elapsed=26.78s peak_rss=1229124KB
+replaying CatalyticN11.SixRegM4Par4T7S4C0
+CHECK [69/89] CatalyticN11.SixRegM4Par4T7S4C0: elapsed=36.49s peak_rss=3294188KB
+replaying CatalyticN11.SixRegM4Par4T7S4C1
+CHECK [70/89] CatalyticN11.SixRegM4Par4T7S4C1: elapsed=36.96s peak_rss=3491144KB
+replaying CatalyticN11.SixRegM4Par4T7S4C2
+CHECK [71/89] CatalyticN11.SixRegM4Par4T7S4C2: elapsed=37.26s peak_rss=3640844KB
+replaying CatalyticN11.SixRegM4Par4T7S4C3
+CHECK [72/89] CatalyticN11.SixRegM4Par4T7S4C3: elapsed=44.02s peak_rss=4931808KB
+replaying CatalyticN11.SixRegM4Par4T7S4
+CHECK [73/89] CatalyticN11.SixRegM4Par4T7S4: elapsed=31.24s peak_rss=1995840KB
+replaying CatalyticN11.SixRegM4Par4T7S5C0
+CHECK [74/89] CatalyticN11.SixRegM4Par4T7S5C0: elapsed=40.56s peak_rss=4109404KB
+replaying CatalyticN11.SixRegM4Par4T7S5C1
+CHECK [75/89] CatalyticN11.SixRegM4Par4T7S5C1: elapsed=40.13s peak_rss=3934724KB
+replaying CatalyticN11.SixRegM4Par4T7S5C2
+CHECK [76/89] CatalyticN11.SixRegM4Par4T7S5C2: elapsed=38.82s peak_rss=3774540KB
+replaying CatalyticN11.SixRegM4Par4T7S5C3
+CHECK [77/89] CatalyticN11.SixRegM4Par4T7S5C3: elapsed=38.51s peak_rss=3835812KB
+replaying CatalyticN11.SixRegM4Par4T7S5C4
+CHECK [78/89] CatalyticN11.SixRegM4Par4T7S5C4: elapsed=37.26s peak_rss=3364580KB
+replaying CatalyticN11.SixRegM4Par4T7S5
+CHECK [79/89] CatalyticN11.SixRegM4Par4T7S5: elapsed=33.17s peak_rss=2311436KB
+replaying CatalyticN11.SixRegM4Par4T7S6C0
+CHECK [80/89] CatalyticN11.SixRegM4Par4T7S6C0: elapsed=27.37s peak_rss=1507344KB
+replaying CatalyticN11.SixRegM4Par4T7S6C1
+CHECK [81/89] CatalyticN11.SixRegM4Par4T7S6C1: elapsed=31.10s peak_rss=2331140KB
+replaying CatalyticN11.SixRegM4Par4T7S6C2
+CHECK [82/89] CatalyticN11.SixRegM4Par4T7S6C2: elapsed=34.75s peak_rss=2931740KB
+replaying CatalyticN11.SixRegM4Par4T7S6C3
+CHECK [83/89] CatalyticN11.SixRegM4Par4T7S6C3: elapsed=38.37s peak_rss=3625428KB
+replaying CatalyticN11.SixRegM4Par4T7S6C4
+CHECK [84/89] CatalyticN11.SixRegM4Par4T7S6C4: elapsed=37.49s peak_rss=3547724KB
+replaying CatalyticN11.SixRegM4Par4T7S6
+CHECK [85/89] CatalyticN11.SixRegM4Par4T7S6: elapsed=28.13s peak_rss=1722748KB
+replaying CatalyticN11.SixRegM4Par4T7
+CHECK [86/89] CatalyticN11.SixRegM4Par4T7: elapsed=22.95s peak_rss=563840KB
+replaying CatalyticN11.NonVacuity
+CHECK [87/89] CatalyticN11.NonVacuity: elapsed=24.11s peak_rss=690592KB
+replaying AxiomAudit
+CHECK [88/89] AxiomAudit: elapsed=23.64s peak_rss=690240KB
+Running as unit: run-p396738-i363684.scope; invocation ID: 9a17ab139ab54fd5b16b92f27e4e298b
+replaying CatalyticN11.Separations
+PATCH_CHECK CatalyticN11.Separations: elapsed=24.14s peak_rss=446140KB
+Running as unit: run-p396845-i339135.scope; invocation ID: 505e0cf253714ec68566cfba7a8d2bb5
+replaying CatalyticN11.NonVacuity
+PATCH_CHECK CatalyticN11.NonVacuity: elapsed=30.89s peak_rss=689216KB
+Running as unit: run-p397229-i399811.scope; invocation ID: 13cea7ca739a4bc7acbce4d4bb6d8799
+replaying AxiomAudit
+PATCH_CHECK AxiomAudit: elapsed=23.92s peak_rss=690504KB

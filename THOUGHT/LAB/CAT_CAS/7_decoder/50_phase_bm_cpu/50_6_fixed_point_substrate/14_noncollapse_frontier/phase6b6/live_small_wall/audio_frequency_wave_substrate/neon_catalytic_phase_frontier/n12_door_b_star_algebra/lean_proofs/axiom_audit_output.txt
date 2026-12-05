@@ -1,0 +1,34 @@
+Running as unit: run-p443549-i483763.scope; invocation ID: 0907bc4315584c4f983da0270fb39825
+'CatalyticN12.Barrier.passive_nc_barrier_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticN12.Barrier.nonpassive_nc_pure_power_barrier_universal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CatalyticN12.MulBarrier.mulAccess_passive_barrier_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticN12.MulBarrier.mulAccess_passive_barrier_2t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticN12.MulBarrier.mulAccess_passive_regMulOutput_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CatalyticN12.MulBarrier.mulAccess_nonpassive_pure_power_barrier_universal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CatalyticN12.MulBarrier.mulAccess_nonpassive_pure_power_barrier_2t' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CatalyticN12.MulBarrier.mulAccess_t1_achieves_x1' depends on axioms: [propext]
+'CatalyticN12.MulBarrier.mulAccess_t1_cannot_reach_x2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticN12.MulBarrier.mulAccess_t2_cannot_reach_x4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticN12.TraceBarrier.trace_passive_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticN12.TraceBarrier.trace_passive_barrier_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticN12.TraceBarrier.nonvac_circShift_trace_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticN12.TraceBarrier.traceFdProg_accessCount' depends on axioms: [propext, Quot.sound]
+'CatalyticN12.TraceBarrier.traceFdProg_correct_mat' depends on axioms: [propext, Quot.sound]
+'CatalyticN12.TraceBarrier.nonvac_trace_t4_no_trX4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticN12.StarBarrier.star_passive_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticN12.StarBarrier.star_passive_barrier_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticN12.StarBarrier.star_nonpassive_pure_power_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticN12.StarBarrier.star_nonpassive_pure_power_barrier_universal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CatalyticN12.StarBarrier.nonvac_star_ops_nontrivial' depends on axioms: [propext, Quot.sound]
+'CatalyticN12.StarBarrier.nonvac_star_passive_t4_no_x4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticN12.StarBarrier.nonvac_star_nonpassive_t4_no_x4' depends on axioms: [propext, Classical.choice, Quot.sound]

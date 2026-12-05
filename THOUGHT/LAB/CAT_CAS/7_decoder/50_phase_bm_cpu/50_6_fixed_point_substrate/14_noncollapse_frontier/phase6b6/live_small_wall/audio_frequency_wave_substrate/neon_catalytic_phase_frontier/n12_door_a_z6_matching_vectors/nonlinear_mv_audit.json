@@ -1,0 +1,137 @@
+{
+  "part_a_h1_exhaustive_S6": {
+    "affine_max_triples": 36,
+    "nonlinear_max_triples": 18,
+    "evals": [
+      {
+        "tag": "G0_AFFINE (all 36 triples)",
+        "n_triples": 36,
+        "rank": 16,
+        "max_N_weak": 4,
+        "max_N_strict": 4
+      },
+      {
+        "tag": "G0_AFFINE (scalar d=1,1,4)",
+        "n_triples": 6,
+        "rank": 15,
+        "max_N_weak": 3,
+        "max_N_strict": 3
+      },
+      {
+        "tag": "BEST_NONLINEAR #1 (18 tr)",
+        "n_triples": 18,
+        "rank": 15,
+        "max_N_weak": 4,
+        "max_N_strict": 4
+      },
+      {
+        "tag": "BEST_NONLINEAR #2 (18 tr)",
+        "n_triples": 18,
+        "rank": 15,
+        "max_N_weak": 4,
+        "max_N_strict": 4
+      },
+      {
+        "tag": "BEST_NONLINEAR #3 (18 tr)",
+        "n_triples": 18,
+        "rank": 15,
+        "max_N_weak": 4,
+        "max_N_strict": 4
+      }
+    ]
+  },
+  "part_b_h2_Z6_t4": [
+    {
+      "name": "G0_AFFINE d=(0,1,2,3)",
+      "rank": 127,
+      "max_N_weak": 8,
+      "max_N_strict": 8
+    },
+    {
+      "name": "G0_AFFINE d=(0,1,3,4)",
+      "rank": 119,
+      "max_N_weak": 9,
+      "max_N_strict": 9
+    },
+    {
+      "name": "best_all_35_Z6_polys",
+      "c2": 3,
+      "c3": 3,
+      "rank": 125,
+      "max_N_weak": 7,
+      "max_N_strict": 7
+    },
+    {
+      "name": "best_25_CRT_shears",
+      "p": [
+        0,
+        5,
+        5,
+        4,
+        3,
+        2
+      ],
+      "rank": 127,
+      "max_N_weak": 6,
+      "max_N_strict": 6
+    }
+  ],
+  "part_c_h3_Z6_mod2_mod3_quad": [
+    {
+      "label": "G0_AFFINE d=(0,1,2,3)",
+      "rk8": 777,
+      "ker8": 87,
+      "sep8": 8,
+      "rk16": 821,
+      "ker16": 43
+    },
+    {
+      "label": "G0_AFFINE d=(0,1,3,4)",
+      "rk8": 739,
+      "ker8": 125,
+      "sep8": 8,
+      "rk16": 795,
+      "ker16": 69
+    },
+    {
+      "label": "SANDWICH G0 (c=0)",
+      "rk8": 757,
+      "ker8": 107,
+      "sep8": 5,
+      "rk16": 781,
+      "ker16": 83
+    },
+    {
+      "label": "SANDWICH W+=X1*X2 (both Z2&Z3)",
+      "rk8": 766,
+      "ker8": 98,
+      "sep8": 3,
+      "rk16": 785,
+      "ker16": 79
+    },
+    {
+      "label": "SANDWICH W+=3*X1*X2 (Toff Z2)",
+      "rk8": 768,
+      "ker8": 96,
+      "sep8": 5,
+      "rk16": 785,
+      "ker16": 79
+    },
+    {
+      "label": "SANDWICH W+=2*X1*X2 (quad Z3)",
+      "rk8": 773,
+      "ker8": 91,
+      "sep8": 4,
+      "rk16": 781,
+      "ker16": 83
+    },
+    {
+      "label": "SANDWICH CRT-coupled",
+      "rk8": 777,
+      "ker8": 87,
+      "sep8": 3,
+      "rk16": 785,
+      "ker16": 79
+    }
+  ]
+}

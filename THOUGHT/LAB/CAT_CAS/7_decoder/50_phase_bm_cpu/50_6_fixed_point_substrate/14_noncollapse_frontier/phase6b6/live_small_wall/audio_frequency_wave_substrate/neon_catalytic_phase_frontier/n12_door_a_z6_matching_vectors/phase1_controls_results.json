@@ -1,0 +1,530 @@
+{
+  "positive_controls": [
+    {
+      "name": "Z6_t3_S34_AND2_h2",
+      "kind": "1block_MV",
+      "ring": "Z_6",
+      "m": 6,
+      "output_field": "F_7",
+      "gamma": 3,
+      "h": 2,
+      "total_work_bits": 5.17,
+      "clean_free_bits": 6,
+      "N": 4,
+      "s": 2,
+      "t": 3,
+      "exps": [
+        0,
+        1,
+        2
+      ],
+      "deltas": [
+        1,
+        1,
+        4
+      ],
+      "coeffs": [
+        3,
+        4,
+        1
+      ],
+      "S_observed": [
+        3,
+        4
+      ],
+      "exhaustive_R0": true,
+      "R0_checked": 36,
+      "total_R0_space": 36,
+      "pairs_checked": 144,
+      "fails_reset": 0,
+      "fails_zero_A": 0,
+      "fails_out_Fq": 0,
+      "fails_out_F2": 0,
+      "fails_out_Zm": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "Z6_t3_S34_AND3_h4",
+      "kind": "1block_MV",
+      "ring": "Z_6",
+      "m": 6,
+      "output_field": "F_7",
+      "gamma": 3,
+      "h": 4,
+      "total_work_bits": 10.34,
+      "clean_free_bits": 6,
+      "N": 8,
+      "s": 3,
+      "t": 3,
+      "exps": [
+        0,
+        1,
+        2
+      ],
+      "deltas": [
+        1,
+        1,
+        4
+      ],
+      "coeffs": [
+        3,
+        4,
+        1
+      ],
+      "S_observed": [
+        3,
+        4
+      ],
+      "exhaustive_R0": true,
+      "R0_checked": 1296,
+      "total_R0_space": 1296,
+      "pairs_checked": 10368,
+      "fails_reset": 0,
+      "fails_zero_A": 0,
+      "fails_out_Fq": 0,
+      "fails_out_F2": 0,
+      "fails_out_Zm": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "Z6_t3_S1245_AND2_h2",
+      "kind": "1block_MV",
+      "ring": "Z_6",
+      "m": 6,
+      "output_field": "F_7",
+      "gamma": 3,
+      "h": 2,
+      "total_work_bits": 5.17,
+      "clean_free_bits": 6,
+      "N": 4,
+      "s": 2,
+      "t": 3,
+      "exps": [
+        0,
+        2,
+        4
+      ],
+      "deltas": [
+        2,
+        2,
+        2
+      ],
+      "coeffs": [
+        5,
+        5,
+        5
+      ],
+      "S_observed": [
+        2,
+        4
+      ],
+      "exhaustive_R0": true,
+      "R0_checked": 36,
+      "total_R0_space": 36,
+      "pairs_checked": 144,
+      "fails_reset": 0,
+      "fails_zero_A": 0,
+      "fails_out_Fq": 0,
+      "fails_out_F2": 0,
+      "fails_out_Zm": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "Z6_t3_S1245_AND3_h4",
+      "kind": "1block_MV",
+      "ring": "Z_6",
+      "m": 6,
+      "output_field": "F_7",
+      "gamma": 3,
+      "h": 4,
+      "total_work_bits": 10.34,
+      "clean_free_bits": 6,
+      "N": 8,
+      "s": 3,
+      "t": 3,
+      "exps": [
+        0,
+        2,
+        4
+      ],
+      "deltas": [
+        2,
+        2,
+        2
+      ],
+      "coeffs": [
+        5,
+        5,
+        5
+      ],
+      "S_observed": [
+        2,
+        4
+      ],
+      "exhaustive_R0": true,
+      "R0_checked": 1296,
+      "total_R0_space": 1296,
+      "pairs_checked": 10368,
+      "fails_reset": 0,
+      "fails_zero_A": 0,
+      "fails_out_Fq": 0,
+      "fails_out_F2": 0,
+      "fails_out_Zm": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "Z6_t3_S1245_AND4_h6",
+      "kind": "1block_MV",
+      "ring": "Z_6",
+      "m": 6,
+      "output_field": "F_7",
+      "gamma": 3,
+      "h": 6,
+      "total_work_bits": 15.51,
+      "clean_free_bits": 6,
+      "N": 16,
+      "s": 4,
+      "t": 3,
+      "exps": [
+        0,
+        2,
+        4
+      ],
+      "deltas": [
+        2,
+        2,
+        2
+      ],
+      "coeffs": [
+        5,
+        5,
+        5
+      ],
+      "S_observed": [
+        2,
+        4
+      ],
+      "exhaustive_R0": true,
+      "R0_checked": 46656,
+      "total_R0_space": 46656,
+      "pairs_checked": 746496,
+      "fails_reset": 0,
+      "fails_zero_A": 0,
+      "fails_out_Fq": 0,
+      "fails_out_F2": 0,
+      "fails_out_Zm": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "Z6_t4_Grolmusz_AND2_h2",
+      "kind": "1block_MV",
+      "ring": "Z_6",
+      "m": 6,
+      "output_field": "F_7",
+      "gamma": 3,
+      "h": 2,
+      "total_work_bits": 5.17,
+      "clean_free_bits": 6,
+      "N": 4,
+      "s": 2,
+      "t": 4,
+      "exps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "deltas": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "coeffs": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "S_observed": [
+        1,
+        3,
+        4
+      ],
+      "exhaustive_R0": true,
+      "R0_checked": 36,
+      "total_R0_space": 36,
+      "pairs_checked": 144,
+      "fails_reset": 0,
+      "fails_zero_A": 0,
+      "fails_out_Fq": 0,
+      "fails_out_F2": 0,
+      "fails_out_Zm": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "Z6_t4_Grolmusz_AND3_h3",
+      "kind": "1block_MV",
+      "ring": "Z_6",
+      "m": 6,
+      "output_field": "F_7",
+      "gamma": 3,
+      "h": 3,
+      "total_work_bits": 7.755,
+      "clean_free_bits": 6,
+      "N": 8,
+      "s": 3,
+      "t": 4,
+      "exps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "deltas": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "coeffs": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "S_observed": [
+        1,
+        3,
+        4
+      ],
+      "exhaustive_R0": true,
+      "R0_checked": 216,
+      "total_R0_space": 216,
+      "pairs_checked": 1728,
+      "fails_reset": 0,
+      "fails_zero_A": 0,
+      "fails_out_Fq": 0,
+      "fails_out_F2": 0,
+      "fails_out_Zm": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "Z6_t4_Grolmusz_AND4_h4",
+      "kind": "1block_MV",
+      "ring": "Z_6",
+      "m": 6,
+      "output_field": "F_7",
+      "gamma": 3,
+      "h": 4,
+      "total_work_bits": 10.34,
+      "clean_free_bits": 6,
+      "N": 16,
+      "s": 4,
+      "t": 4,
+      "exps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "deltas": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "coeffs": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "S_observed": [
+        1,
+        3,
+        4
+      ],
+      "exhaustive_R0": true,
+      "R0_checked": 1296,
+      "total_R0_space": 1296,
+      "pairs_checked": 20736,
+      "fails_reset": 0,
+      "fails_zero_A": 0,
+      "fails_out_Fq": 0,
+      "fails_out_F2": 0,
+      "fails_out_Zm": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "Z6_2block_b2_t33_Universal",
+      "kind": "2block_MV",
+      "ring": "Z_6",
+      "m": 6,
+      "output_field": "F_7",
+      "gamma": 3,
+      "b": 2,
+      "h_child": 3,
+      "h_total": 6,
+      "total_work_bits": 15.51,
+      "clean_free_bits": 6,
+      "ty": 3,
+      "tz": 3,
+      "schedule": "YZYZYZ",
+      "exps": [
+        0,
+        2,
+        4
+      ],
+      "deltas": [
+        2,
+        2,
+        2
+      ],
+      "coeffs": [
+        5,
+        5,
+        5
+      ],
+      "S_observed": [
+        2,
+        4
+      ],
+      "targets_verified": [
+        "MON_00",
+        "MON_01",
+        "MON_02",
+        "MON_03",
+        "MON_04",
+        "MON_05",
+        "MON_06",
+        "MON_07",
+        "MON_08",
+        "MON_09",
+        "MON_10",
+        "MON_11",
+        "MON_12",
+        "MON_13",
+        "MON_14",
+        "MON_15",
+        "AND_22",
+        "IP_2",
+        "DEG3_SYM",
+        "LT_2",
+        "TREEEVAL_T1"
+      ],
+      "exhaustive_R0": true,
+      "R0_checked": 46656,
+      "total_R0_space": 46656,
+      "state_input_pairs_checked": 746496,
+      "fails_reset": 0,
+      "fails_zero_A": 0,
+      "fails_out": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "Z6_2block_b3_t33_AND33",
+      "kind": "2block_MV",
+      "ring": "Z_6",
+      "m": 6,
+      "output_field": "F_7",
+      "gamma": 3,
+      "b": 3,
+      "h_child": 8,
+      "h_total": 16,
+      "total_work_bits": 41.359,
+      "clean_free_bits": 6,
+      "ty": 3,
+      "tz": 3,
+      "schedule": "YZYZYZ",
+      "exps": [
+        0,
+        2,
+        4
+      ],
+      "deltas": [
+        2,
+        2,
+        2
+      ],
+      "coeffs": [
+        5,
+        5,
+        5
+      ],
+      "S_observed": [
+        2,
+        4
+      ],
+      "targets_verified": [
+        "AND_33",
+        "IP_3",
+        "TREEEVAL_B3_RAND"
+      ],
+      "exhaustive_R0": false,
+      "R0_checked": 2000,
+      "total_R0_space": 2821109907456,
+      "state_input_pairs_checked": 128000,
+      "fails_reset": 0,
+      "fails_zero_A": 0,
+      "fails_out": 0,
+      "status": "PASS"
+    }
+  ],
+  "negative_controls": {
+    "average_preservation_Z6_to_F7": [
+      {
+        "h": 1,
+        "M": 6,
+        "M_mod_7": 6,
+        "dim_P_mod_7": 1,
+        "status": "PASS"
+      },
+      {
+        "h": 2,
+        "M": 36,
+        "M_mod_7": 1,
+        "dim_P_mod_7": 1,
+        "status": "PASS"
+      }
+    ],
+    "f2_f3_z6_t3_deg2_cap": [
+      {
+        "ring": "F_2",
+        "h": 4,
+        "s": 3,
+        "t": 3,
+        "trials": 25,
+        "and3_hits": 0,
+        "status": "PASS"
+      },
+      {
+        "ring": "F_3",
+        "h": 2,
+        "s": 3,
+        "t": 3,
+        "trials": 25,
+        "and3_hits": 0,
+        "status": "PASS"
+      },
+      {
+        "ring": "F_3",
+        "h": 3,
+        "s": 3,
+        "t": 3,
+        "trials": 25,
+        "and3_hits": 0,
+        "status": "PASS"
+      },
+      {
+        "ring": "Z_6->F_2",
+        "h": 2,
+        "s": 3,
+        "t": 3,
+        "trials": 25,
+        "and3_hits": 0,
+        "status": "PASS"
+      }
+    ]
+  }
+}

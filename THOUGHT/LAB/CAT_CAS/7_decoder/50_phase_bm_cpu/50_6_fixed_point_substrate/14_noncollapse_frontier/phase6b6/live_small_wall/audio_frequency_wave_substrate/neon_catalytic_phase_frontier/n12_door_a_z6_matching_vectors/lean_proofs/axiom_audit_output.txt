@@ -1,0 +1,18 @@
+Running as unit: run-p444664-i407455.scope; invocation ID: 641ab142a9b244ffb8c22b60aa3f3e70
+'CatalyticZ6.t1_single_call_shift_trivial' does not depend on any axioms
+'CatalyticZ6.t1_single_call_output_constant' does not depend on any axioms
+'CatalyticZ6.average_preservation_mod' depends on axioms: [propext, Quot.sound]
+'CatalyticZ6.z6_pow_to_f7_constant' depends on axioms: [propext, Quot.sound]
+'CatalyticZ6.crt_marginal_collapse_z6_to_f2' depends on axioms: [propext, Quot.sound]
+'CatalyticZ6.crt_marginal_collapse_z6_to_f3' depends on axioms: [propext, Quot.sound]
+'CatalyticZ6.crt_marginal_collapse_z6_to_z6' depends on axioms: [propext, Quot.sound]
+'CatalyticZ6.abelian_g0_affine_degree_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticZ6.abelian_g0_t3_no_and3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticZ6.abelian_2block_t33_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticZ6.prim6_g3_eq_neg_one' does not depend on any axioms
+'CatalyticZ6.z6_S134_even_and_odd_sparsity' does not depend on any axioms
+'CatalyticZ6.f7IDom' does not depend on any axioms
+'CatalyticZ6.f7Prim6Root' does not depend on any axioms
+'CatalyticZ6.z6_S134_f7_exact_dft_sparsity_ge_4' depends on axioms: [propext, Quot.sound]
+'CatalyticZ6.z6_S134_f7_tight_witness_t4' does not depend on any axioms
+'CatalyticZ6.nonlinear_phase_fourier_collapse' depends on axioms: [Classical.choice]

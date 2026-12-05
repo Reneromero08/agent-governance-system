@@ -1,0 +1,19 @@
+import CatalyticZ6
+
+#print axioms CatalyticZ6.t1_single_call_shift_trivial
+#print axioms CatalyticZ6.t1_single_call_output_constant
+#print axioms CatalyticZ6.average_preservation_mod
+#print axioms CatalyticZ6.z6_pow_to_f7_constant
+#print axioms CatalyticZ6.crt_marginal_collapse_z6_to_f2
+#print axioms CatalyticZ6.crt_marginal_collapse_z6_to_f3
+#print axioms CatalyticZ6.crt_marginal_collapse_z6_to_z6
+#print axioms CatalyticZ6.abelian_g0_affine_degree_barrier
+#print axioms CatalyticZ6.abelian_g0_t3_no_and3
+#print axioms CatalyticZ6.abelian_2block_t33_barrier
+#print axioms CatalyticZ6.prim6_g3_eq_neg_one
+#print axioms CatalyticZ6.z6_S134_even_and_odd_sparsity
+#print axioms CatalyticZ6.f7IDom
+#print axioms CatalyticZ6.f7Prim6Root
+#print axioms CatalyticZ6.z6_S134_f7_exact_dft_sparsity_ge_4
+#print axioms CatalyticZ6.z6_S134_f7_tight_witness_t4
+#print axioms CatalyticZ6.nonlinear_phase_fourier_collapse

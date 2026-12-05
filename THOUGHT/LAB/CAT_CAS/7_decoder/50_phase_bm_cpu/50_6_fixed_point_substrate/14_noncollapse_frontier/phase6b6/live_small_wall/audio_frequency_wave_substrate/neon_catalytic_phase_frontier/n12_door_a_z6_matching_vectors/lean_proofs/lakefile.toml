@@ -1,0 +1,14 @@
+name = "catalytic_z6"
+version = "0.1.0"
+defaultTargets = ["CatalyticZ6", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "CatalyticZ6"
+
+[[lean_lib]]
+name = "AxiomAudit"

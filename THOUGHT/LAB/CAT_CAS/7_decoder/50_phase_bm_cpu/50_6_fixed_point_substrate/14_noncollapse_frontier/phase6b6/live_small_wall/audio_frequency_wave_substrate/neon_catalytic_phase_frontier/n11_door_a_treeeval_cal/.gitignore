@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.cnf
+*.drat
+*.tmp
+*.log
+drat_checker
+phase1_controls_result.json
+phase2a_b1_b2_results.json
+phase2b_b3_results.json
+diag_1block_and_results.json

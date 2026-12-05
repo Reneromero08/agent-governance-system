@@ -1,0 +1,18 @@
+Running as unit: run-p435977-i471684.scope; invocation ID: 653acc045813435ea1488290dcd7ddd3
+'NestedFM.char_orthogonality' depends on axioms: [propext]
+'NestedFM.fm1_exact_clean' depends on axioms: [propext, Quot.sound]
+'NestedFM.fm1_passive_clean' depends on axioms: [propext, Quot.sound]
+'NestedFM.fm1_vec_binary_exact' depends on axioms: [propext, Quot.sound]
+'NestedFM.t1_clean_impossible' depends on axioms: [propext, Quot.sound]
+'NestedFM.t2_passive_homomorphism_barrier' does not depend on any axioms
+'NestedFM.fm2_exact_clean' depends on axioms: [propext, Quot.sound]
+'NestedFM.fm2_passive_clean' depends on axioms: [propext, Quot.sound]
+'NestedFM.fm2_tc0_core_exact' depends on axioms: [propext, Quot.sound]
+'NestedFM.fm2_tc0_exact_indicator' depends on axioms: [propext, Quot.sound]
+'NestedFM.fm2_and_bb_collapse' depends on axioms: [propext, Quot.sound]
+'NestedFM.fm2_tc0_subset_collapse' depends on axioms: [propext, Quot.sound]
+'NestedFM.concrete_fm2_Z6_F7_F29' depends on axioms: [propext, Quot.sound]
+'NestedFM.concrete_and11_Z2_F3_F7' depends on axioms: [propext, Quot.sound]
+'NestedFM.concrete_and22_Z2_F5_F11' depends on axioms: [propext, Quot.sound]
+'NestedFM.concrete_and33_Z2_F7_F29' depends on axioms: [propext, Quot.sound]
+'NestedFM.concrete_and44_Z2_F11_F23' depends on axioms: [propext, Quot.sound]

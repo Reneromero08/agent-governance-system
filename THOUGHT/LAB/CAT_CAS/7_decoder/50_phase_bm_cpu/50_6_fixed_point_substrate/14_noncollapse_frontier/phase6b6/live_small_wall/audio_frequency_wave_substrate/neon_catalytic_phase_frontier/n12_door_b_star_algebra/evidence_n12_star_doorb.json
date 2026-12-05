@@ -1,0 +1,1455 @@
+{
+  "stage": "N12-B",
+  "title": "Door B Master-Key Closure (Lean 4.35.0) & *-Algebra / Structured Matrix-Operator Probe",
+  "lean_verification": {
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "zero_mathlib": true,
+    "autoImplicit": false,
+    "modules": [
+      {
+        "path": "lean_proofs/AxiomAudit.lean",
+        "lines": 41
+      },
+      {
+        "path": "lean_proofs/CatalyticN12.lean",
+        "lines": 10
+      },
+      {
+        "path": "lean_proofs/CatalyticN12/Barrier.lean",
+        "lines": 1312
+      },
+      {
+        "path": "lean_proofs/CatalyticN12/FiniteDiff.lean",
+        "lines": 740
+      },
+      {
+        "path": "lean_proofs/CatalyticN12/Mat.lean",
+        "lines": 468
+      },
+      {
+        "path": "lean_proofs/CatalyticN12/MulBarrier.lean",
+        "lines": 1136
+      },
+      {
+        "path": "lean_proofs/CatalyticN12/NCProgram.lean",
+        "lines": 395
+      },
+      {
+        "path": "lean_proofs/CatalyticN12/Ring.lean",
+        "lines": 313
+      },
+      {
+        "path": "lean_proofs/CatalyticN12/StarBarrier.lean",
+        "lines": 1936
+      },
+      {
+        "path": "lean_proofs/CatalyticN12/TraceBarrier.lean",
+        "lines": 1664
+      },
+      {
+        "path": "lean_proofs/CatalyticN12/TruncPoly.lean",
+        "lines": 552
+      }
+    ],
+    "total_lean_lines": 8567,
+    "theorems_audited_count": 23,
+    "allowed_axioms_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_sorry_zero_native_decide": true,
+    "axiom_audit": [
+      {
+        "theorem": "CatalyticN12.Barrier.passive_nc_barrier_universal",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.Barrier.nonpassive_nc_pure_power_barrier_universal",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.MulBarrier.mulAccess_passive_barrier_universal",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.MulBarrier.mulAccess_passive_barrier_2t",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.MulBarrier.mulAccess_passive_regMulOutput_barrier",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.MulBarrier.mulAccess_nonpassive_pure_power_barrier_universal",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.MulBarrier.mulAccess_nonpassive_pure_power_barrier_2t",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.MulBarrier.mulAccess_t1_achieves_x1",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.MulBarrier.mulAccess_t1_cannot_reach_x2",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.MulBarrier.mulAccess_t2_cannot_reach_x4",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.TraceBarrier.trace_passive_barrier",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.TraceBarrier.trace_passive_barrier_universal",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.TraceBarrier.nonvac_circShift_trace_nonzero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.TraceBarrier.traceFdProg_accessCount",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.TraceBarrier.traceFdProg_correct_mat",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.TraceBarrier.nonvac_trace_t4_no_trX4",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.StarBarrier.star_passive_barrier",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.StarBarrier.star_passive_barrier_universal",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.StarBarrier.star_nonpassive_pure_power_barrier",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.StarBarrier.star_nonpassive_pure_power_barrier_universal",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.StarBarrier.nonvac_star_ops_nontrivial",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.StarBarrier.nonvac_star_passive_t4_no_x4",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CatalyticN12.StarBarrier.nonvac_star_nonpassive_t4_no_x4",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "leanchecker_policy": "strictly sequential leaf-only under systemd-run MemoryMax=16G MemorySwapMax=0",
+    "leanchecker_modules": [
+      {
+        "module": "CatalyticN12.Ring",
+        "exit_code": 0,
+        "max_rss_kb": 436080,
+        "max_rss_gib": 0.4159,
+        "elapsed": "0:22.50"
+      },
+      {
+        "module": "CatalyticN12.Mat",
+        "exit_code": 0,
+        "max_rss_kb": 439072,
+        "max_rss_gib": 0.4187,
+        "elapsed": "0:23.77"
+      },
+      {
+        "module": "CatalyticN12.NCProgram",
+        "exit_code": 0,
+        "max_rss_kb": 439696,
+        "max_rss_gib": 0.4193,
+        "elapsed": "0:22.58"
+      },
+      {
+        "module": "CatalyticN12.Barrier",
+        "exit_code": 0,
+        "max_rss_kb": 443652,
+        "max_rss_gib": 0.4231,
+        "elapsed": "0:24.26"
+      },
+      {
+        "module": "CatalyticN12.FiniteDiff",
+        "exit_code": 0,
+        "max_rss_kb": 443404,
+        "max_rss_gib": 0.4229,
+        "elapsed": "0:22.63"
+      },
+      {
+        "module": "CatalyticN12.TruncPoly",
+        "exit_code": 0,
+        "max_rss_kb": 444212,
+        "max_rss_gib": 0.4236,
+        "elapsed": "0:24.49"
+      },
+      {
+        "module": "CatalyticN12.MulBarrier",
+        "exit_code": 0,
+        "max_rss_kb": 443664,
+        "max_rss_gib": 0.4231,
+        "elapsed": "0:23.44"
+      },
+      {
+        "module": "CatalyticN12.TraceBarrier",
+        "exit_code": 0,
+        "max_rss_kb": 454688,
+        "max_rss_gib": 0.4336,
+        "elapsed": "0:25.04"
+      },
+      {
+        "module": "CatalyticN12.StarBarrier",
+        "exit_code": 0,
+        "max_rss_kb": 453844,
+        "max_rss_gib": 0.4328,
+        "elapsed": "0:22.89"
+      },
+      {
+        "module": "AxiomAudit",
+        "exit_code": 0,
+        "max_rss_kb": 451196,
+        "max_rss_gib": 0.4303,
+        "elapsed": "0:21.96"
+      }
+    ],
+    "leanchecker_max_rss_kb": 454688,
+    "leanchecker_max_rss_gib": 0.4336,
+    "leanchecker_all_passed": true
+  },
+  "part2_mandatory_controls": {
+    "hard_gate_passed": true,
+    "controls_from_part2": {
+      "pos1_fd_x3_t4_m5": {
+        "m": 5,
+        "t": 4,
+        "k1": 1,
+        "target_N": 3,
+        "ops": [],
+        "n_atoms2": 1,
+        "d_v": 0,
+        "n_exprN": 1,
+        "n_cols": 4,
+        "n_samples": 8,
+        "rank_A": 4,
+        "rank_Ab": 4,
+        "feasible": true,
+        "fresh_verified": true
+      },
+      "pos1_fd_x3_t4_m6": {
+        "m": 6,
+        "t": 4,
+        "k1": 1,
+        "target_N": 3,
+        "ops": [],
+        "n_atoms2": 1,
+        "d_v": 0,
+        "n_exprN": 1,
+        "n_cols": 4,
+        "n_samples": 8,
+        "rank_A": 4,
+        "rank_Ab": 4,
+        "feasible": true,
+        "fresh_verified": true
+      },
+      "pos2_m1_star_x5_t4": {
+        "m": 1,
+        "t": 4,
+        "k1": 1,
+        "target_N": 5,
+        "ops": [
+          "T"
+        ],
+        "n_atoms2": 1,
+        "d_v": 1,
+        "n_exprN": 3,
+        "n_cols": 12,
+        "n_samples": 56,
+        "rank_A": 12,
+        "rank_Ab": 12,
+        "feasible": true,
+        "fresh_verified": true
+      },
+      "neg1_t2_x1_m5": {
+        "m": 5,
+        "t": 2,
+        "k1": 1,
+        "target_N": 1,
+        "ops": [
+          "T",
+          "diag",
+          "had"
+        ],
+        "n_atoms2": 15,
+        "d_v": 0,
+        "n_exprN": 3,
+        "n_cols": 6,
+        "n_samples": 8,
+        "rank_A": 6,
+        "rank_Ab": 6,
+        "feasible": true,
+        "fresh_verified": true
+      },
+      "neg1_t2_x2_m5": {
+        "m": 5,
+        "t": 2,
+        "k1": 1,
+        "target_N": 2,
+        "ops": [
+          "T",
+          "diag",
+          "had"
+        ],
+        "n_atoms2": 15,
+        "d_v": 0,
+        "n_exprN": 15,
+        "n_cols": 30,
+        "n_samples": 8,
+        "rank_A": 30,
+        "rank_Ab": 31,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "neg1_t2_x1_m6": {
+        "m": 6,
+        "t": 2,
+        "k1": 1,
+        "target_N": 1,
+        "ops": [
+          "T",
+          "diag",
+          "had"
+        ],
+        "n_atoms2": 15,
+        "d_v": 0,
+        "n_exprN": 3,
+        "n_cols": 6,
+        "n_samples": 8,
+        "rank_A": 6,
+        "rank_Ab": 6,
+        "feasible": true,
+        "fresh_verified": true
+      },
+      "neg1_t2_x2_m6": {
+        "m": 6,
+        "t": 2,
+        "k1": 1,
+        "target_N": 2,
+        "ops": [
+          "T",
+          "diag",
+          "had"
+        ],
+        "n_atoms2": 15,
+        "d_v": 0,
+        "n_exprN": 15,
+        "n_cols": 30,
+        "n_samples": 8,
+        "rank_A": 30,
+        "rank_Ab": 31,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "neg2_free_x4_t4_m5": {
+        "m": 5,
+        "t": 4,
+        "k1": 1,
+        "target_N": 4,
+        "ops": [],
+        "n_atoms2": 1,
+        "d_v": 1,
+        "n_exprN": 5,
+        "n_cols": 20,
+        "n_samples": 8,
+        "rank_A": 16,
+        "rank_Ab": 17,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "neg2_free_x4_t4_m6": {
+        "m": 6,
+        "t": 4,
+        "k1": 1,
+        "target_N": 4,
+        "ops": [],
+        "n_atoms2": 1,
+        "d_v": 1,
+        "n_exprN": 5,
+        "n_cols": 20,
+        "n_samples": 8,
+        "rank_A": 16,
+        "rank_Ab": 17,
+        "feasible": false,
+        "fresh_verified": false
+      }
+    },
+    "pos3_calibrated_polarized_X4_m1_free": {
+      "m": 1,
+      "mode": "general",
+      "ops": [],
+      "shifts": [
+        0
+      ],
+      "d_v": 1,
+      "n_specs": 11,
+      "n_cols": 44,
+      "rank_A": 15,
+      "rank_Ab": 15,
+      "feasible": true,
+      "fresh_verified": true
+    },
+    "pos3_calibrated_polarized_X4_m1_star": {
+      "m": 1,
+      "mode": "general",
+      "ops": [
+        "T"
+      ],
+      "shifts": [
+        0
+      ],
+      "d_v": 1,
+      "n_specs": 39,
+      "n_cols": 156,
+      "rank_A": 15,
+      "rank_Ab": 15,
+      "feasible": true,
+      "fresh_verified": true
+    }
+  },
+  "part2_probes": {
+    "graded_weight2_X4_equispaced": {
+      "star_m5_x4": {
+        "m": 5,
+        "t": 4,
+        "k1": 1,
+        "target_N": 4,
+        "ops": [
+          "T"
+        ],
+        "n_atoms2": 4,
+        "d_v": 4,
+        "n_exprN": 176,
+        "n_cols": 704,
+        "n_samples": 33,
+        "rank_A": 448,
+        "rank_Ab": 449,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "star_XT_m5_x4": {
+        "m": 5,
+        "t": 4,
+        "k1": 1,
+        "target_N": 4,
+        "ops": [
+          "T"
+        ],
+        "n_atoms2": 4,
+        "d_v": 2,
+        "n_exprN": 80,
+        "n_cols": 320,
+        "n_samples": 18,
+        "rank_A": 256,
+        "rank_Ab": 257,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "diag_m5_x4": {
+        "m": 5,
+        "t": 4,
+        "k1": 1,
+        "target_N": 4,
+        "ops": [
+          "diag"
+        ],
+        "n_atoms2": 5,
+        "d_v": 5,
+        "n_exprN": 326,
+        "n_cols": 1304,
+        "n_samples": 57,
+        "rank_A": 846,
+        "rank_Ab": 847,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "had_m5_x4": {
+        "m": 5,
+        "t": 4,
+        "k1": 1,
+        "target_N": 4,
+        "ops": [
+          "had"
+        ],
+        "n_atoms2": 2,
+        "d_v": 2,
+        "n_exprN": 44,
+        "n_cols": 176,
+        "n_samples": 12,
+        "rank_A": 148,
+        "rank_Ab": 149,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "star_m6_x4": {
+        "m": 6,
+        "t": 4,
+        "k1": 1,
+        "target_N": 4,
+        "ops": [
+          "T"
+        ],
+        "n_atoms2": 4,
+        "d_v": 4,
+        "n_exprN": 176,
+        "n_cols": 704,
+        "n_samples": 24,
+        "rank_A": 448,
+        "rank_Ab": 449,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "star_XT_m6_x4": {
+        "m": 6,
+        "t": 4,
+        "k1": 1,
+        "target_N": 4,
+        "ops": [
+          "T"
+        ],
+        "n_atoms2": 4,
+        "d_v": 2,
+        "n_exprN": 80,
+        "n_cols": 320,
+        "n_samples": 14,
+        "rank_A": 256,
+        "rank_Ab": 257,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "diag_m6_x4": {
+        "m": 6,
+        "t": 4,
+        "k1": 1,
+        "target_N": 4,
+        "ops": [
+          "diag"
+        ],
+        "n_atoms2": 5,
+        "d_v": 5,
+        "n_exprN": 326,
+        "n_cols": 1304,
+        "n_samples": 41,
+        "rank_A": 846,
+        "rank_Ab": 847,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "had_m6_x4": {
+        "m": 6,
+        "t": 4,
+        "k1": 1,
+        "target_N": 4,
+        "ops": [
+          "had"
+        ],
+        "n_atoms2": 2,
+        "d_v": 2,
+        "n_exprN": 44,
+        "n_cols": 176,
+        "n_samples": 10,
+        "rank_A": 148,
+        "rank_Ab": 149,
+        "feasible": false,
+        "fresh_verified": false
+      }
+    },
+    "graded_weight2_X5_homogeneous": {
+      "free_m5_x5": {
+        "m": 5,
+        "t": 4,
+        "k1": 1,
+        "target_N": 5,
+        "ops": [],
+        "n_atoms2": 1,
+        "d_v": 1,
+        "n_exprN": 8,
+        "n_cols": 32,
+        "n_samples": 8,
+        "rank_A": 32,
+        "rank_Ab": 33,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "free_m6_x5": {
+        "m": 6,
+        "t": 4,
+        "k1": 1,
+        "target_N": 5,
+        "ops": [],
+        "n_atoms2": 1,
+        "d_v": 1,
+        "n_exprN": 8,
+        "n_cols": 32,
+        "n_samples": 8,
+        "rank_A": 32,
+        "rank_Ab": 33,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "had_m5_x5": {
+        "m": 5,
+        "t": 4,
+        "k1": 1,
+        "target_N": 5,
+        "ops": [
+          "had"
+        ],
+        "n_atoms2": 2,
+        "d_v": 2,
+        "n_exprN": 175,
+        "n_cols": 700,
+        "n_samples": 33,
+        "rank_A": 700,
+        "rank_Ab": 701,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "had_m6_x5": {
+        "m": 6,
+        "t": 4,
+        "k1": 1,
+        "target_N": 5,
+        "ops": [
+          "had"
+        ],
+        "n_atoms2": 2,
+        "d_v": 2,
+        "n_exprN": 175,
+        "n_cols": 700,
+        "n_samples": 24,
+        "rank_A": 700,
+        "rank_Ab": 701,
+        "feasible": false,
+        "fresh_verified": false
+      }
+    },
+    "calibrated_polarized_X4_m5_m6": {
+      "m5_free_general": {
+        "m": 5,
+        "mode": "general",
+        "ops": [],
+        "shifts": [
+          0
+        ],
+        "d_v": 1,
+        "n_specs": 15,
+        "n_cols": 60,
+        "rank_A": 56,
+        "rank_Ab": 57,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "m6_free_general": {
+        "m": 6,
+        "mode": "general",
+        "ops": [],
+        "shifts": [
+          0
+        ],
+        "d_v": 1,
+        "n_specs": 15,
+        "n_cols": 60,
+        "rank_A": 56,
+        "rank_Ab": 57,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "m5_star_general": {
+        "m": 5,
+        "mode": "general",
+        "ops": [
+          "T"
+        ],
+        "shifts": [
+          0
+        ],
+        "d_v": 4,
+        "n_specs": 432,
+        "n_cols": 1728,
+        "rank_A": 1328,
+        "rank_Ab": 1329,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "m6_star_general": {
+        "m": 6,
+        "mode": "general",
+        "ops": [
+          "T"
+        ],
+        "shifts": [
+          0
+        ],
+        "d_v": 4,
+        "n_specs": 432,
+        "n_cols": 1728,
+        "rank_A": 1328,
+        "rank_Ab": 1329,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "m5_had_general": {
+        "m": 5,
+        "mode": "general",
+        "ops": [
+          "had"
+        ],
+        "shifts": [
+          0
+        ],
+        "d_v": 2,
+        "n_specs": 68,
+        "n_cols": 272,
+        "rank_A": 243,
+        "rank_Ab": 244,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "m6_had_general": {
+        "m": 6,
+        "mode": "general",
+        "ops": [
+          "had"
+        ],
+        "shifts": [
+          0
+        ],
+        "d_v": 2,
+        "n_specs": 68,
+        "n_cols": 272,
+        "rank_A": 243,
+        "rank_Ab": 244,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "m5_conj_wshift_s0m1": {
+        "m": 5,
+        "mode": "wshift",
+        "ops": [
+          "conj"
+        ],
+        "shifts": [
+          0,
+          4
+        ],
+        "d_v": 5,
+        "n_specs": 512,
+        "n_cols": 2048,
+        "rank_A": 1848,
+        "rank_Ab": 1848,
+        "feasible": true,
+        "fresh_verified": true
+      },
+      "m5_conj_two_offdiag_s0m1": {
+        "m": 5,
+        "mode": "two_offdiag",
+        "ops": [
+          "conj"
+        ],
+        "shifts": [
+          0,
+          4
+        ],
+        "d_v": 5,
+        "n_specs": 540,
+        "n_cols": 2160,
+        "rank_A": 2096,
+        "rank_Ab": 2097,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "m5_conj_general_s0m1": {
+        "m": 5,
+        "mode": "general",
+        "ops": [
+          "conj"
+        ],
+        "shifts": [
+          0,
+          4
+        ],
+        "d_v": 5,
+        "n_specs": 540,
+        "n_cols": 2160,
+        "rank_A": 2096,
+        "rank_Ab": 2097,
+        "feasible": false,
+        "fresh_verified": false
+      },
+      "m6_conj_general_s0m1": {
+        "m": 6,
+        "mode": "general",
+        "ops": [
+          "conj"
+        ],
+        "shifts": [
+          0,
+          5
+        ],
+        "d_v": 6,
+        "n_specs": 656,
+        "n_cols": 2624,
+        "rank_A": 2560,
+        "rank_Ab": 2561,
+        "feasible": false,
+        "fresh_verified": false
+      }
+    },
+    "weight3_and_ungraded_nonpassive": {
+      "free_w3_m5": {
+        "m": 5,
+        "ops": [],
+        "d_v": 1,
+        "n_atoms3": 3,
+        "ker3_dim": 0,
+        "nontrivial_w_dim": 0,
+        "weight3_X4_feasible": false,
+        "rank_A": 0,
+        "rank_Ab": 0
+      },
+      "free_w3_m6": {
+        "m": 6,
+        "ops": [],
+        "d_v": 1,
+        "n_atoms3": 3,
+        "ker3_dim": 0,
+        "nontrivial_w_dim": 0,
+        "weight3_X4_feasible": false,
+        "rank_A": 0,
+        "rank_Ab": 0
+      },
+      "star_w3_m5": {
+        "m": 5,
+        "ops": [
+          "T"
+        ],
+        "d_v": 4,
+        "n_atoms3": 40,
+        "ker3_dim": 32,
+        "nontrivial_w_dim": 32,
+        "weight3_X4_feasible": false,
+        "rank_A": 1008,
+        "rank_Ab": 1009
+      },
+      "star_w3_m6": {
+        "m": 6,
+        "ops": [
+          "T"
+        ],
+        "d_v": 4,
+        "n_atoms3": 40,
+        "ker3_dim": 32,
+        "nontrivial_w_dim": 32,
+        "weight3_X4_feasible": false,
+        "rank_A": 1008,
+        "rank_Ab": 1009
+      },
+      "ungraded_np_star_m5": {
+        "m": 5,
+        "ops_label": "star",
+        "inhomogeneous_deg4_feasible": false,
+        "inhom_rank": "253/254",
+        "nonpassive_feedback_X4_feasible": false,
+        "nonpassive_rank": "145/146"
+      },
+      "ungraded_np_star_m6": {
+        "m": 6,
+        "ops_label": "star",
+        "inhomogeneous_deg4_feasible": false,
+        "inhom_rank": "253/254",
+        "nonpassive_feedback_X4_feasible": false,
+        "nonpassive_rank": "145/146"
+      },
+      "ungraded_np_star_diag_had_m5": {
+        "m": 5,
+        "ops_label": "star_diag_had",
+        "inhomogeneous_deg4_feasible": false,
+        "inhom_rank": "640/641",
+        "nonpassive_feedback_X4_feasible": false,
+        "nonpassive_rank": "212/213"
+      },
+      "ungraded_np_star_diag_had_m6": {
+        "m": 6,
+        "ops_label": "star_diag_had",
+        "inhomogeneous_deg4_feasible": false,
+        "inhom_rank": "640/641",
+        "nonpassive_feedback_X4_feasible": false,
+        "nonpassive_rank": "212/213"
+      },
+      "ungraded_np_conj_m5": {
+        "m": 5,
+        "ops_label": "conj",
+        "inhomogeneous_deg4_feasible": false,
+        "inhom_rank": "640/641",
+        "nonpassive_feedback_X4_feasible": false,
+        "nonpassive_rank": "214/215"
+      },
+      "ungraded_np_conj_m6": {
+        "m": 6,
+        "ops_label": "conj",
+        "inhomogeneous_deg4_feasible": false,
+        "inhom_rank": "640/641",
+        "nonpassive_feedback_X4_feasible": false,
+        "nonpassive_rank": "214/215"
+      }
+    },
+    "conj_only_orbit_relaxed_X4": {
+      "conj_s2_m5_x4": {
+        "m": 5,
+        "ops": [
+          "conj"
+        ],
+        "max_shifts": 2,
+        "d_orb": 2,
+        "n_u1": 2,
+        "n_u2": 4,
+        "n_vall": 4,
+        "n_expr4": 80,
+        "n_cols": 320,
+        "rank_A": 284,
+        "rank_Ab": 285,
+        "feasible": false
+      },
+      "conj_s2_m6_x4": {
+        "m": 6,
+        "ops": [
+          "conj"
+        ],
+        "max_shifts": 2,
+        "d_orb": 2,
+        "n_u1": 2,
+        "n_u2": 4,
+        "n_vall": 4,
+        "n_expr4": 80,
+        "n_cols": 320,
+        "rank_A": 284,
+        "rank_Ab": 285,
+        "feasible": false
+      },
+      "conj_s3_m5_x4": {
+        "m": 5,
+        "ops": [
+          "conj"
+        ],
+        "max_shifts": 3,
+        "d_orb": 3,
+        "n_u1": 3,
+        "n_u2": 9,
+        "n_vall": 9,
+        "n_expr4": 405,
+        "n_cols": 1620,
+        "rank_A": 1476,
+        "rank_Ab": 1477,
+        "feasible": false
+      },
+      "conj_s3_m6_x4": {
+        "m": 6,
+        "ops": [
+          "conj"
+        ],
+        "max_shifts": 3,
+        "d_orb": 3,
+        "n_u1": 3,
+        "n_u2": 9,
+        "n_vall": 9,
+        "n_expr4": 405,
+        "n_cols": 1620,
+        "rank_A": 1476,
+        "rank_Ab": 1477,
+        "feasible": false
+      },
+      "had_conj_s2_m5_x4": {
+        "m": 5,
+        "ops": [
+          "conj",
+          "had"
+        ],
+        "max_shifts": 2,
+        "d_orb": 4,
+        "n_u1": 2,
+        "n_u2": 7,
+        "n_vall": 8,
+        "n_expr4": 376,
+        "n_cols": 1504,
+        "rank_A": 1276,
+        "rank_Ab": 1277,
+        "feasible": false
+      },
+      "had_conj_s2_m6_x4": {
+        "m": 6,
+        "ops": [
+          "conj",
+          "had"
+        ],
+        "max_shifts": 2,
+        "d_orb": 4,
+        "n_u1": 2,
+        "n_u2": 7,
+        "n_vall": 8,
+        "n_expr4": 376,
+        "n_cols": 1504,
+        "rank_A": 1276,
+        "rank_Ab": 1277,
+        "feasible": false
+      }
+    },
+    "conj_only_exact_Q_wshift_and_jordan": [
+      {
+        "m": 5,
+        "deg": 4,
+        "t_accesses": 4,
+        "input_kind": "random_wshift",
+        "init_kind": "single_diagonal",
+        "n_matrix_registers": 5,
+        "restored_identically": true,
+        "output_matches_X_deg": true
+      },
+      {
+        "m": 6,
+        "deg": 4,
+        "t_accesses": 4,
+        "input_kind": "random_wshift",
+        "init_kind": "single_diagonal",
+        "n_matrix_registers": 5,
+        "restored_identically": true,
+        "output_matches_X_deg": true
+      },
+      {
+        "m": 7,
+        "deg": 4,
+        "t_accesses": 4,
+        "input_kind": "random_wshift",
+        "init_kind": "single_diagonal",
+        "n_matrix_registers": 5,
+        "restored_identically": true,
+        "output_matches_X_deg": true
+      },
+      {
+        "m": 6,
+        "deg": 5,
+        "t_accesses": 4,
+        "input_kind": "random_wshift",
+        "init_kind": "single_diagonal",
+        "n_matrix_registers": 5,
+        "restored_identically": true,
+        "output_matches_X_deg": true
+      },
+      {
+        "m": 7,
+        "deg": 5,
+        "t_accesses": 4,
+        "input_kind": "random_wshift",
+        "init_kind": "single_diagonal",
+        "n_matrix_registers": 5,
+        "restored_identically": true,
+        "output_matches_X_deg": true
+      },
+      {
+        "m": 8,
+        "deg": 5,
+        "t_accesses": 4,
+        "input_kind": "random_wshift",
+        "init_kind": "single_diagonal",
+        "n_matrix_registers": 5,
+        "restored_identically": true,
+        "output_matches_X_deg": true
+      },
+      {
+        "m": 10,
+        "deg": 5,
+        "t_accesses": 4,
+        "input_kind": "random_wshift",
+        "init_kind": "single_diagonal",
+        "n_matrix_registers": 5,
+        "restored_identically": true,
+        "output_matches_X_deg": true
+      },
+      {
+        "m": 6,
+        "deg": 5,
+        "t_accesses": 4,
+        "input_kind": "jordan_Jm",
+        "init_kind": "single_diagonal",
+        "n_matrix_registers": 5,
+        "restored_identically": true,
+        "output_matches_X_deg": true
+      },
+      {
+        "m": 7,
+        "deg": 5,
+        "t_accesses": 4,
+        "input_kind": "jordan_Jm",
+        "init_kind": "single_diagonal",
+        "n_matrix_registers": 5,
+        "restored_identically": true,
+        "output_matches_X_deg": true
+      },
+      {
+        "m": 8,
+        "deg": 5,
+        "t_accesses": 4,
+        "input_kind": "jordan_Jm",
+        "init_kind": "single_diagonal",
+        "n_matrix_registers": 5,
+        "restored_identically": true,
+        "output_matches_X_deg": true
+      },
+      {
+        "m": 10,
+        "deg": 5,
+        "t_accesses": 4,
+        "input_kind": "jordan_Jm",
+        "init_kind": "single_diagonal",
+        "n_matrix_registers": 5,
+        "restored_identically": true,
+        "output_matches_X_deg": true
+      },
+      {
+        "m": 6,
+        "deg": 5,
+        "t_accesses": 4,
+        "input_kind": "jordan_Jm",
+        "init_kind": "arbitrary_dense",
+        "n_matrix_registers": 5,
+        "restored_identically": true,
+        "output_matches_X_deg": false
+      }
+    ],
+    "const_S_plus_diag_exact_Q_general_dense": {
+      "b_path": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "c_fd": [
+        3,
+        -8,
+        6,
+        -1
+      ],
+      "univar_sol5": [
+        [
+          0,
+          0,
+          "83/128"
+        ],
+        [
+          0,
+          1,
+          "35/64"
+        ],
+        [
+          0,
+          2,
+          "15/128"
+        ],
+        [
+          1,
+          0,
+          "-23/3"
+        ],
+        [
+          1,
+          1,
+          "5/2"
+        ],
+        [
+          1,
+          2,
+          "-5/16"
+        ],
+        [
+          2,
+          0,
+          "11/4"
+        ],
+        [
+          2,
+          1,
+          "5/4"
+        ],
+        [
+          2,
+          2,
+          "15/64"
+        ],
+        [
+          3,
+          0,
+          "1/96"
+        ],
+        [
+          3,
+          2,
+          "-5/128"
+        ]
+      ],
+      "exact_Q_checks": [
+        {
+          "m": 5,
+          "deg": 4,
+          "t_accesses": 4,
+          "n_diag_registers": 130,
+          "n_matrix_registers_packed": 27,
+          "n_scalars_total": 675,
+          "n_output_tuples": 625,
+          "exact_Q_verified": true,
+          "restored_identically": true
+        },
+        {
+          "m": 6,
+          "deg": 4,
+          "t_accesses": 4,
+          "n_diag_registers": 222,
+          "n_matrix_registers_packed": 38,
+          "n_scalars_total": 1368,
+          "n_output_tuples": 1296,
+          "exact_Q_verified": true,
+          "restored_identically": true
+        },
+        {
+          "m": 7,
+          "deg": 4,
+          "t_accesses": 4,
+          "n_diag_registers": 350,
+          "n_matrix_registers_packed": 51,
+          "n_scalars_total": 2499,
+          "n_output_tuples": 2401,
+          "exact_Q_verified": true,
+          "restored_identically": true
+        },
+        {
+          "m": 5,
+          "deg": 5,
+          "t_accesses": 4,
+          "n_diag_registers": 125,
+          "n_matrix_registers_packed": 26,
+          "n_scalars_total": 650,
+          "n_output_tuples": 3125,
+          "exact_Q_verified": true,
+          "restored_identically": true
+        },
+        {
+          "m": 6,
+          "deg": 5,
+          "t_accesses": 4,
+          "n_diag_registers": 216,
+          "n_matrix_registers_packed": 37,
+          "n_scalars_total": 1332,
+          "n_output_tuples": 7776,
+          "exact_Q_verified": true,
+          "restored_identically": true
+        },
+        {
+          "m": 8,
+          "deg": 4,
+          "t_accesses": 4,
+          "n_diag_registers": 520,
+          "n_matrix_registers_packed": 66,
+          "n_scalars_total": 4224,
+          "n_output_tuples": 4096,
+          "exact_Q_verified": true,
+          "restored_identically": true
+        }
+      ],
+      "comparison_vs_vinciguerra_Tsym": {
+        "t_accesses": 4,
+        "target": "X^5",
+        "const_S_diag_scalars": "m^4 + m^2 (m^2 + 1 packed matrix registers)",
+        "vinciguerra_Tsym_scalars": "m^4/2 + m^2/2 (symmetric entry pairs)",
+        "const_S_diag_output_tuples": "m^5 cyclic-offset paths (O(m^6) scalar ops)",
+        "general_X_k_scaling": "m^k cyclic-offset paths (exponential in k; NOT O(poly(m, k)))"
+      }
+    },
+    "mul_access_sharpness": {
+      "t3_1work_mulOut_X2": {
+        "N": 2,
+        "t_user": 3,
+        "t_compiled": 4,
+        "feasible": true,
+        "rank_A": 4,
+        "rank_Ab": 4
+      },
+      "t3_1work_mulOut_X3": {
+        "N": 3,
+        "t_user": 3,
+        "t_compiled": 4,
+        "feasible": false,
+        "rank_A": 5,
+        "rank_Ab": 6
+      },
+      "t4_2add_2mulOut_X3": {
+        "N": 3,
+        "t_user": 4,
+        "t_compiled": 6,
+        "feasible": true,
+        "rank_A": 8,
+        "rank_Ab": 8
+      },
+      "t4_2add_2mulOut_X4": {
+        "N": 4,
+        "t_user": 4,
+        "t_compiled": 6,
+        "feasible": false,
+        "rank_A": 10,
+        "rank_Ab": 11
+      },
+      "t4_2add_2mulOut_X5": {
+        "N": 5,
+        "t_user": 4,
+        "t_compiled": 6,
+        "feasible": false,
+        "rank_A": 12,
+        "rank_Ab": 13
+      },
+      "t6_3add_3mulOut_X3": {
+        "N": 3,
+        "t_user": 6,
+        "t_compiled": 9,
+        "feasible": true,
+        "rank_A": 8,
+        "rank_Ab": 8
+      },
+      "t6_3add_3mulOut_X4": {
+        "N": 4,
+        "t_user": 6,
+        "t_compiled": 9,
+        "feasible": true,
+        "rank_A": 14,
+        "rank_Ab": 14
+      },
+      "t6_3add_3mulOut_X5": {
+        "N": 5,
+        "t_user": 6,
+        "t_compiled": 9,
+        "feasible": true,
+        "rank_A": 18,
+        "rank_Ab": 18
+      }
+    }
+  },
+  "door_b_verdict": {
+    "uniform_poly_m_k_operator_catalysis_capped": true,
+    "tier1_lean_proven_sealed": [
+      "Free associative NC algebra {+, *, scalar}: N <= t - 1 (passive & non-passive pure power c0*1 + c*X^N)",
+      "Triangular NoVar-i multiplicative/controlled bilinear access & register-weighted multiplicative output O += R_b * (c*X^N) (Theorem A; excludes in-place R_i <- R_i*(I+X) and birational R_i^{-1}): N <= t_add + 2*t_mul - 1 <= 2t - 1 (passive & non-passive pure power; sharp at t=1)",
+      "Arbitrary polynomials in traces in passive output O_scalar with trace-free NCPoly working shears (Theorem B): N * coeff(tr(X^N)) = 0 for all N >= max(2, t)",
+      "*-Algebra (R^T) + diag(R) + Hadamard (A o B), including X + X^T accesses (Theorem C): N <= t - 1 (passive & non-passive pure power c0*1 + c*X^N)"
+    ],
+    "tier2_conj_only_dichotomy": "Cyclic conjugation S R S^{-1} alone (NO constant S) breaks single-diagonal / Jordan-block cut barriers via an exact-Q 5-register O(1)-space t=4 program for X^4 (m=5..7) and X^5 (m=6..10) on weighted cyclic shifts X=D(x)P_m and J_m with 1-diagonal catalytic init, but is empirically sealed (0 hits, not Lean-proved) on dense catalytic init (J_6: O == X^5: False), on 2-off-diagonal matrices X = D(a)P_m + D(b)P_m^2 (rk=2096/2097), and on general M_5, M_6 matrices.",
+    "tier3_const_S_plus_diag_entrywise_collapse": "Adding constant shift matrix S (S*R, R*S) + diag(R) unlocks exact-Q clean t=4 powering for general dense X^4 (m=5,6,7,8) and X^5 (m=5,6) with arbitrary dense catalytic init via cyclic-diagonal projectors pi_{p,d}(A) = S^p diag(A S^{-d}) S^{-p}, using m^4 + O(m^2) scalars and m^N path tuples -- which reproduces entrywise/coordinate commuting catalysis (exponential m^k in k, matching Vinciguerra T_sym scale) rather than O(poly(m, k)) uniform matrix-operator catalysis.",
+    "remaining_open_frontier": "Door B uniform O(poly(m, k)) polynomial/triangular matrix-operator catalysis is CLOSED across all Lean-proved scalar-algebra, triangular NoVar-i multiplicative-access, passive multi-trace (trace-free working shears), *-algebra, diag, and Hadamard models (with non-passive barriers scoped to pure powers c0*1 + c*X^N), and empirically zero-hit at m = 5, 6 for conjugation-only S R S^{-1} (not Lean-proved). Outside this scope lie in-place group-action accesses R_i <- R_i*(I+X), birational inversions R_i^{-1}, and coordinate/diagonal projectors (const S + diag or entrywise arithmetic circuits, which scale exponentially as m^k in degree k)."
+  },
+  "elapsed_seconds": 100.94
+}

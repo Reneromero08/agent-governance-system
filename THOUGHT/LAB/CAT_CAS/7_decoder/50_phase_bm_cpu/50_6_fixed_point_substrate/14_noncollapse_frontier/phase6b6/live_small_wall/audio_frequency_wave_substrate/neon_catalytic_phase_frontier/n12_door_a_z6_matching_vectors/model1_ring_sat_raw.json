@@ -1,0 +1,1294 @@
+[
+  {
+    "phase": "neg_ctrl",
+    "group": "Z4",
+    "target": "AND_2",
+    "t": 1,
+    "status": "UNSAT",
+    "clauses": 333,
+    "time": 0.0198
+  },
+  {
+    "phase": "neg_ctrl",
+    "group": "Z6",
+    "target": "AND_2",
+    "t": 1,
+    "status": "UNSAT",
+    "clauses": 869,
+    "time": 0.0258
+  },
+  {
+    "phase": "neg_ctrl",
+    "group": "Z10",
+    "target": "AND_2",
+    "t": 1,
+    "status": "UNSAT",
+    "clauses": 3165,
+    "time": 0.032
+  },
+  {
+    "phase": "neg_ctrl",
+    "group": "S3",
+    "target": "AND_2",
+    "t": 1,
+    "status": "UNSAT",
+    "clauses": 869,
+    "time": 0.0291
+  },
+  {
+    "phase": "neg_ctrl",
+    "group": "D4",
+    "target": "AND_2",
+    "t": 1,
+    "status": "UNSAT",
+    "clauses": 1781,
+    "time": 0.0096
+  },
+  {
+    "kind": "1block",
+    "group": "Z4",
+    "M": 4,
+    "bits": 2.0,
+    "s": 2,
+    "target": "AND_2",
+    "t": 2,
+    "gate_class": "G_ALL_BIJ",
+    "status": "UNSAT",
+    "vars": 264,
+    "clauses": 1316,
+    "time": 0.0096
+  },
+  {
+    "kind": "1block",
+    "group": "Z4",
+    "M": 4,
+    "bits": 2.0,
+    "s": 2,
+    "target": "AND_2",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "SAT",
+    "vars": 460,
+    "clauses": 2347,
+    "time": 0.0474,
+    "witness": {
+      "group": "Z4",
+      "M": 4,
+      "s": 2,
+      "target": "AND_2",
+      "t": 3,
+      "gate_class": "G_ALL_BIJ",
+      "access_type": "hom",
+      "shifts": [
+        [
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          2,
+          0
+        ]
+      ],
+      "U": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          1
+        ]
+      ],
+      "U_end": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "F": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "states_checked": 32,
+      "fails": 0
+    }
+  },
+  {
+    "kind": "1block",
+    "group": "Z6",
+    "M": 6,
+    "bits": 2.585,
+    "s": 2,
+    "target": "AND_2",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "UNSAT",
+    "vars": 954,
+    "clauses": 7147,
+    "time": 3.5938
+  },
+  {
+    "kind": "1block",
+    "group": "Z6",
+    "M": 6,
+    "bits": 2.585,
+    "s": 3,
+    "target": "AND_3",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "UNSAT",
+    "vars": 1836,
+    "clauses": 14347,
+    "time": 7.0437
+  },
+  {
+    "kind": "1block",
+    "group": "Z6",
+    "M": 6,
+    "bits": 2.585,
+    "s": 4,
+    "target": "AND_4",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "UNSAT",
+    "vars": 3654,
+    "clauses": 29323,
+    "time": 5.2984
+  },
+  {
+    "kind": "1block",
+    "group": "Z8",
+    "M": 8,
+    "bits": 3.0,
+    "s": 2,
+    "target": "AND_2",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "SAT",
+    "vars": 1624,
+    "clauses": 16163,
+    "time": 0.5751,
+    "witness": {
+      "group": "Z8",
+      "M": 8,
+      "s": 2,
+      "target": "AND_2",
+      "t": 3,
+      "gate_class": "G_ALL_BIJ",
+      "access_type": "hom",
+      "shifts": [
+        [
+          0,
+          6,
+          6,
+          4
+        ],
+        [
+          0,
+          4,
+          4,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          4
+        ]
+      ],
+      "U": [
+        [
+          0,
+          2,
+          1,
+          4,
+          7,
+          5,
+          6,
+          3
+        ],
+        [
+          0,
+          3,
+          6,
+          5,
+          1,
+          2,
+          7,
+          4
+        ]
+      ],
+      "U_end": [
+        0,
+        3,
+        5,
+        2,
+        4,
+        7,
+        1,
+        6
+      ],
+      "F": [
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "states_checked": 64,
+      "fails": 0
+    }
+  },
+  {
+    "kind": "1block",
+    "group": "Z8",
+    "M": 8,
+    "bits": 3.0,
+    "s": 3,
+    "target": "AND_3",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 3120,
+    "clauses": 32182,
+    "time": 15.0341
+  },
+  {
+    "kind": "1block",
+    "group": "Z8",
+    "M": 8,
+    "bits": 3.0,
+    "s": 4,
+    "target": "AND_4",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 6184,
+    "clauses": 65249,
+    "time": 15.0361
+  },
+  {
+    "kind": "1block",
+    "group": "Z10",
+    "M": 10,
+    "bits": 3.322,
+    "s": 3,
+    "target": "AND_3",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 4740,
+    "clauses": 60869,
+    "time": 15.0246
+  },
+  {
+    "kind": "1block",
+    "group": "Z12",
+    "M": 12,
+    "bits": 3.585,
+    "s": 3,
+    "target": "AND_3",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 6696,
+    "clauses": 103000,
+    "time": 15.0424
+  },
+  {
+    "kind": "1block",
+    "group": "Z12",
+    "M": 12,
+    "bits": 3.585,
+    "s": 4,
+    "target": "AND_4",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 13212,
+    "clauses": 206893,
+    "time": 15.0215
+  },
+  {
+    "kind": "1block",
+    "group": "Z4^2",
+    "M": 16,
+    "bits": 4.0,
+    "s": 2,
+    "target": "AND_2",
+    "t": 3,
+    "gate_class": "G0_AFFINE",
+    "status": "SAT",
+    "vars": 3504,
+    "clauses": 65265,
+    "time": 0.08,
+    "witness": {
+      "group": "Z4^2",
+      "M": 16,
+      "s": 2,
+      "target": "AND_2",
+      "t": 3,
+      "gate_class": "G0_AFFINE",
+      "access_type": "hom",
+      "shifts": [
+        [
+          0,
+          15,
+          8,
+          7
+        ],
+        [
+          0,
+          3,
+          2,
+          1
+        ],
+        [
+          0,
+          6,
+          10,
+          12
+        ]
+      ],
+      "U": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "U_end": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "F": [
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "states_checked": 128,
+      "fails": 0
+    }
+  },
+  {
+    "kind": "1block",
+    "group": "Z4^2",
+    "M": 16,
+    "bits": 4.0,
+    "s": 3,
+    "target": "AND_3",
+    "t": 3,
+    "gate_class": "G0_AFFINE",
+    "status": "TO(0)",
+    "vars": 7008,
+    "clauses": 133704,
+    "time": 15.0244
+  },
+  {
+    "kind": "1block",
+    "group": "Z4^2",
+    "M": 16,
+    "bits": 4.0,
+    "s": 3,
+    "target": "AND_3",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 11616,
+    "clauses": 237962,
+    "time": 15.0366
+  },
+  {
+    "kind": "1block",
+    "group": "Z4^2",
+    "M": 16,
+    "bits": 4.0,
+    "s": 4,
+    "target": "AND_4",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 22864,
+    "clauses": 475513,
+    "time": 15.0291
+  },
+  {
+    "kind": "1block",
+    "group": "Z16",
+    "M": 16,
+    "bits": 4.0,
+    "s": 3,
+    "target": "AND_3",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 11616,
+    "clauses": 237962,
+    "time": 15.0344
+  },
+  {
+    "kind": "1block",
+    "group": "Z16",
+    "M": 16,
+    "bits": 4.0,
+    "s": 4,
+    "target": "AND_4",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 22864,
+    "clauses": 475513,
+    "time": 15.0187
+  },
+  {
+    "kind": "1block",
+    "group": "S3",
+    "M": 6,
+    "bits": 2.585,
+    "s": 2,
+    "target": "AND_2",
+    "t": 2,
+    "gate_class": "G_ALL_BIJ",
+    "status": "UNSAT",
+    "vars": 552,
+    "clauses": 3972,
+    "time": 0.0391
+  },
+  {
+    "kind": "1block",
+    "group": "S3",
+    "M": 6,
+    "bits": 2.585,
+    "s": 2,
+    "target": "AND_2",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "UNSAT",
+    "vars": 954,
+    "clauses": 7147,
+    "time": 3.0223
+  },
+  {
+    "kind": "1block",
+    "group": "S3",
+    "M": 6,
+    "bits": 2.585,
+    "s": 3,
+    "target": "AND_3",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "UNSAT",
+    "vars": 1836,
+    "clauses": 14347,
+    "time": 4.9042
+  },
+  {
+    "kind": "1block",
+    "group": "S3",
+    "M": 6,
+    "bits": 2.585,
+    "s": 4,
+    "target": "AND_4",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "UNSAT",
+    "vars": 3654,
+    "clauses": 29323,
+    "time": 6.6909
+  },
+  {
+    "kind": "1block",
+    "group": "D4",
+    "M": 8,
+    "bits": 3.0,
+    "s": 2,
+    "target": "AND_2",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "SAT",
+    "vars": 1624,
+    "clauses": 16163,
+    "time": 0.1652,
+    "witness": {
+      "group": "D4",
+      "M": 8,
+      "s": 2,
+      "target": "AND_2",
+      "t": 3,
+      "gate_class": "G_ALL_BIJ",
+      "access_type": "hom",
+      "shifts": [
+        [
+          0,
+          5,
+          7,
+          2
+        ],
+        [
+          0,
+          1,
+          5,
+          4
+        ],
+        [
+          0,
+          7,
+          1,
+          4
+        ]
+      ],
+      "U": [
+        [
+          0,
+          7,
+          2,
+          5,
+          1,
+          4,
+          3,
+          6
+        ],
+        [
+          0,
+          3,
+          2,
+          1,
+          6,
+          5,
+          4,
+          7
+        ]
+      ],
+      "U_end": [
+        0,
+        6,
+        2,
+        4,
+        7,
+        3,
+        5,
+        1
+      ],
+      "F": [
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "states_checked": 64,
+      "fails": 0
+    }
+  },
+  {
+    "kind": "1block",
+    "group": "D4",
+    "M": 8,
+    "bits": 3.0,
+    "s": 3,
+    "target": "AND_3",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 3120,
+    "clauses": 32182,
+    "time": 15.0264
+  },
+  {
+    "kind": "1block",
+    "group": "A4",
+    "M": 12,
+    "bits": 3.585,
+    "s": 3,
+    "target": "AND_3",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 6696,
+    "clauses": 103000,
+    "time": 15.0326
+  },
+  {
+    "kind": "1block",
+    "group": "A4",
+    "M": 12,
+    "bits": 3.585,
+    "s": 4,
+    "target": "AND_4",
+    "t": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 13212,
+    "clauses": 206893,
+    "time": 15.025
+  },
+  {
+    "kind": "2block",
+    "group": "Z4",
+    "M": 4,
+    "bits": 2.0,
+    "b": 1,
+    "target": "AND_11",
+    "ty": 2,
+    "tz": 2,
+    "gate_class": "G0_AFFINE",
+    "status": "SAT",
+    "vars": 384,
+    "clauses": 1983,
+    "time": 0.0323,
+    "witness": {
+      "group": "Z4",
+      "M": 4,
+      "b": 1,
+      "target": "AND_11",
+      "ty": 2,
+      "tz": 2,
+      "schedule": "YZYZ",
+      "gate_class": "G0_AFFINE",
+      "blk_shifts": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "U": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "U_end": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "F": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "states_checked": 32,
+      "fails": 0
+    }
+  },
+  {
+    "kind": "2block",
+    "group": "Z6",
+    "M": 6,
+    "bits": 2.585,
+    "b": 1,
+    "target": "AND_11",
+    "ty": 2,
+    "tz": 2,
+    "gate_class": "G_ALL_BIJ",
+    "status": "UNSAT",
+    "vars": 1308,
+    "clauses": 10050,
+    "time": 0.8046
+  },
+  {
+    "kind": "2block",
+    "group": "S3",
+    "M": 6,
+    "bits": 2.585,
+    "b": 1,
+    "target": "AND_11",
+    "ty": 2,
+    "tz": 2,
+    "gate_class": "G_ALL_BIJ",
+    "status": "UNSAT",
+    "vars": 1308,
+    "clauses": 10050,
+    "time": 0.7751
+  },
+  {
+    "kind": "2block",
+    "group": "Z6",
+    "M": 6,
+    "bits": 2.585,
+    "b": 2,
+    "target": "AND_22",
+    "ty": 2,
+    "tz": 2,
+    "gate_class": "G_ALL_BIJ",
+    "status": "UNSAT",
+    "vars": 4740,
+    "clauses": 38546,
+    "time": 1.9351
+  },
+  {
+    "kind": "2block",
+    "group": "Z8",
+    "M": 8,
+    "bits": 3.0,
+    "b": 2,
+    "target": "AND_22",
+    "ty": 2,
+    "tz": 2,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 8160,
+    "clauses": 87626,
+    "time": 15.1307
+  },
+  {
+    "kind": "2block",
+    "group": "Z8",
+    "M": 8,
+    "bits": 3.0,
+    "b": 2,
+    "target": "DEG3_Y1Y2Z1",
+    "ty": 2,
+    "tz": 2,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 8160,
+    "clauses": 87626,
+    "time": 15.1179
+  },
+  {
+    "kind": "2block",
+    "group": "Z12",
+    "M": 12,
+    "bits": 3.585,
+    "b": 2,
+    "target": "AND_22",
+    "ty": 2,
+    "tz": 2,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 17760,
+    "clauses": 284786,
+    "time": 15.472
+  },
+  {
+    "kind": "2block",
+    "group": "Z4^2",
+    "M": 16,
+    "bits": 4.0,
+    "b": 2,
+    "target": "IP_2",
+    "ty": 2,
+    "tz": 2,
+    "gate_class": "G0_AFFINE",
+    "status": "SAT",
+    "vars": 17984,
+    "clauses": 362391,
+    "time": 0.4408,
+    "witness": {
+      "group": "Z4^2",
+      "M": 16,
+      "b": 2,
+      "target": "IP_2",
+      "ty": 2,
+      "tz": 2,
+      "schedule": "YZYZ",
+      "gate_class": "G0_AFFINE",
+      "blk_shifts": [
+        [
+          0,
+          13,
+          2,
+          15
+        ],
+        [
+          0,
+          7,
+          4,
+          11
+        ],
+        [
+          0,
+          7,
+          2,
+          5
+        ],
+        [
+          0,
+          13,
+          12,
+          9
+        ]
+      ],
+      "U": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "U_end": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "F": [
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "states_checked": 512,
+      "fails": 0
+    }
+  },
+  {
+    "kind": "2block",
+    "group": "Z4^2",
+    "M": 16,
+    "bits": 4.0,
+    "b": 2,
+    "target": "AND_22",
+    "ty": 2,
+    "tz": 2,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 31040,
+    "clauses": 663546,
+    "time": 16.5676
+  },
+  {
+    "kind": "2block",
+    "group": "Z4^2",
+    "M": 16,
+    "bits": 4.0,
+    "b": 2,
+    "target": "DEG3_Y1Y2Z1",
+    "ty": 2,
+    "tz": 2,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 31040,
+    "clauses": 663546,
+    "time": 16.5169
+  },
+  {
+    "kind": "2block",
+    "group": "S3",
+    "M": 6,
+    "bits": 2.585,
+    "b": 2,
+    "target": "AND_22",
+    "ty": 2,
+    "tz": 2,
+    "gate_class": "G_ALL_BIJ",
+    "status": "UNSAT",
+    "vars": 4740,
+    "clauses": 38546,
+    "time": 1.1147
+  },
+  {
+    "kind": "2block",
+    "group": "D4",
+    "M": 8,
+    "bits": 3.0,
+    "b": 2,
+    "target": "AND_22",
+    "ty": 2,
+    "tz": 2,
+    "gate_class": "G_ALL_BIJ",
+    "status": "UNSAT",
+    "vars": 8160,
+    "clauses": 87626,
+    "time": 10.6854
+  },
+  {
+    "kind": "2block",
+    "group": "Z6",
+    "M": 6,
+    "bits": 2.585,
+    "b": 2,
+    "target": "AND_22",
+    "ty": 3,
+    "tz": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 7560,
+    "clauses": 62176,
+    "time": 26.5202
+  },
+  {
+    "kind": "2block",
+    "group": "Z8",
+    "M": 8,
+    "bits": 3.0,
+    "b": 2,
+    "target": "AND_22",
+    "ty": 3,
+    "tz": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 12976,
+    "clauses": 141656,
+    "time": 16.1708
+  },
+  {
+    "kind": "2block",
+    "group": "S3",
+    "M": 6,
+    "bits": 2.585,
+    "b": 2,
+    "target": "AND_22",
+    "ty": 3,
+    "tz": 3,
+    "gate_class": "G_ALL_BIJ",
+    "status": "TO(0)",
+    "vars": 7560,
+    "clauses": 62176,
+    "time": 20.5872
+  }
+]

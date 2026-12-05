@@ -1,0 +1,25 @@
+=== leanchecker --verbose NestedFM.Algebra ===
+Running as unit: run-p434723-i471626.scope; invocation ID: f48cd2c20d62456a957fdc28c3e750cb
+replaying NestedFM.Algebra
+EXIT_CODE=0
+=== leanchecker --verbose NestedFM.FM1 ===
+Running as unit: run-p434985-i471639.scope; invocation ID: 9a74b2b58f9042fd9102eea4edddf2a9
+replaying NestedFM.FM1
+EXIT_CODE=0
+=== leanchecker --verbose NestedFM.FM2 ===
+Running as unit: run-p435074-i445361.scope; invocation ID: fa86c7de8fd1404391d432b955b38418
+replaying NestedFM.FM2
+EXIT_CODE=0
+=== leanchecker --verbose NestedFM.TC0Collapse ===
+Running as unit: run-p435174-i445371.scope; invocation ID: 6661da5d7b4e4b3ca72dc4c875ef3e32
+replaying NestedFM.TC0Collapse
+EXIT_CODE=0
+=== leanchecker --verbose NestedFM.ConcreteInstances ===
+Running as unit: run-p435312-i445390.scope; invocation ID: 9d5217b5b1844cf28960ceae5c6135b6
+replaying NestedFM.ConcreteInstances
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p435410-i407125.scope; invocation ID: b5efa07b17f1423b90a0f0e87a4751b9
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 6 LEAF MODULES PASSED LEANCHECKER!

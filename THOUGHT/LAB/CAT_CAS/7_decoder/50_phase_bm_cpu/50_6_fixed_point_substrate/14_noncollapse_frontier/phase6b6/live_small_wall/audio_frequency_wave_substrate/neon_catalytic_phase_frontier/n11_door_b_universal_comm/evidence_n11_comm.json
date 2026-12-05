@@ -1,0 +1,1048 @@
+{
+  "stage": "N11-B",
+  "title": "Commutative Universal-Register Exact Linear Test, Scaling Map & Record Hunt (Door B)",
+  "date": "2026-12-04",
+  "verified_crandall_primes": [
+    {
+      "formula": "2^61 - 1",
+      "p": 2305843009213693951
+    },
+    {
+      "formula": "2^61 - 31",
+      "p": 2305843009213693921
+    },
+    {
+      "formula": "2^61 - 45",
+      "p": 2305843009213693907
+    }
+  ],
+  "analytic_theorems": {
+    "hard_k1_ceiling_theorem": {
+      "statement": "For every fixed t >= 1 and every weight <= 2 passive commutative program over Q[x, u_1..u_{k1}, v_1..v_{k2}], N_max(t, k1, *) = N_max(t, min(k1, t - 1), *).",
+      "proof_sketch": "Translating b_0 = 0, the t path coordinates b_0..b_{t-1} span a subspace of Q^{k1} of dimension <= t - 1. Applying GL_{k1}(Q) on u isolates k1 - (t - 1) tail coordinates that never receive x; specializing u_tail := 0 preserves x^N, y_{k, head}, and closure sum_j H_j^{(hh)}(y_{j, head}) = 0 identically.",
+      "consequence": "Refutes the naive conjecture that increasing k1 at fixed t could drive eps = log_N(t) -> 0 with Theta(m^4) registers."
+    },
+    "gauge_quotient_universal_register_reduction": {
+      "generic_dim_W": "t * C(k1 + 1, 2) - C(k1 + 2, 2)",
+      "generic_dim_W_triv": "t * C(k1, 2) for k1 <= t - 1",
+      "generic_dim_W_eff": "t * k1 - C(k1 + 2, 2), peaking at t * (t - 3) / 2 for k1 in {t - 2, t - 1}",
+      "mechanism": "For any H in W_triv(b) = {H in W(b) : exists C(u), P_k(y_k) with Q_k + C(u) = P_k(y_k) for all k}, the ring homomorphism w_r |-> C^{(r)}(u) eliminates register w_r identically from every output polynomial F_k without altering x^N.",
+      "empirical_verification": {
+        "cell": "(t=4, k1=2)",
+        "dim_W": 6,
+        "dim_W_triv": 4,
+        "dim_W_eff": 2,
+        "checked_N": [
+          {
+            "N": 5,
+            "full_W_solvable": true,
+            "W_eff_solvable": true,
+            "exact_Q": true
+          },
+          {
+            "N": 6,
+            "full_W_solvable": false,
+            "W_eff_solvable": false,
+            "exact_Q": false
+          },
+          {
+            "N": 7,
+            "full_W_solvable": false,
+            "W_eff_solvable": false,
+            "exact_Q": false
+          },
+          {
+            "N": 8,
+            "full_W_solvable": false,
+            "W_eff_solvable": false,
+            "exact_Q": false
+          }
+        ],
+        "verdict": "PASS (exact bit-for-bit match on N=5,6,7,8)"
+      },
+      "total_effective_work_register_cap": "(t - 1) + t * (t - 3) / 2 = t * (t - 1) / 2 - 1 (independent of k1)",
+      "k1_eq_1_strang_edge_case": "At k1 = 1 on a 2-vertex alternating (Strang) path b in {0, 1}^t, rk(E) = 2 < 3 gives d_eff(b) = t - 2 (exceeding generic t - 3 by +1: e.g. d_eff = 2 at t = 4 and d_eff = 4 at t = 6). Because t - 2 <= t * (t - 3) / 2 for all t >= 4, the global fixed-t ceiling d_eff <= t * (t - 3) / 2 still holds unconditionally for all t >= 4."
+    }
+  },
+  "phase1_mandatory_controls": {
+    "gate_status": "PASS",
+    "negative_controls_k2_eq_0": [
+      {
+        "t": 4,
+        "k1": 1,
+        "N_solvable": 3,
+        "N_unsolvable": 4,
+        "exact_Q_verified": true
+      },
+      {
+        "t": 4,
+        "k1": 2,
+        "N_solvable": 3,
+        "N_unsolvable": 4,
+        "exact_Q_verified": true
+      },
+      {
+        "t": 5,
+        "k1": 1,
+        "N_solvable": 4,
+        "N_unsolvable": 5,
+        "exact_Q_verified": true
+      },
+      {
+        "t": 5,
+        "k1": 2,
+        "N_solvable": 4,
+        "N_unsolvable": 5,
+        "exact_Q_verified": true
+      },
+      {
+        "t": 6,
+        "k1": 1,
+        "N_solvable": 5,
+        "N_unsolvable": 6,
+        "exact_Q_verified": true
+      },
+      {
+        "t": 6,
+        "k1": 2,
+        "N_solvable": 5,
+        "N_unsolvable": 6,
+        "exact_Q_verified": true
+      }
+    ],
+    "positive_controls": [
+      {
+        "t": 4,
+        "k1": 1,
+        "k2_used": 1,
+        "N_max": 5,
+        "N_next_false": 6,
+        "sym_and_gen": true,
+        "exact_Q_verified": true
+      },
+      {
+        "t": 6,
+        "k1": 1,
+        "k2_used": 3,
+        "N_max": 13,
+        "N_next_false": [
+          14,
+          15
+        ],
+        "sym_and_gen": true,
+        "exact_Q_verified": true
+      },
+      {
+        "t": 6,
+        "k1": 2,
+        "k2_used": 1,
+        "N_verified": 11,
+        "mat": "161x210",
+        "rk": "161/161",
+        "exact_Q_verified": true
+      },
+      {
+        "t": 8,
+        "k1": 1,
+        "k2_used": 3,
+        "N_verified": 23,
+        "mat": "2366x2548",
+        "rk": "2366/2366",
+        "three_prime_verified": true
+      }
+    ],
+    "c_openmp_vs_python_flint_selftest": "PASS (9/9 cells bit-exact in general and symmetric-parity modes)"
+  },
+  "phase2_k1_eq_1_record_hunt": {
+    "rows": [
+      {
+        "t": 4,
+        "d_eff": 1,
+        "N_max_universal": 5,
+        "eps_best": 0.861353,
+        "by_k2": {
+          "0": 3,
+          "1": 5
+        },
+        "paths_tested": [
+          "sym",
+          "ap",
+          "gen"
+        ],
+        "exact_Q_boundary": "N=5 True, N=6,7 False"
+      },
+      {
+        "t": 5,
+        "d_eff": 2,
+        "N_max_universal": 7,
+        "eps_best": 0.827087,
+        "by_k2": {
+          "0": 4,
+          "1_generic": 5,
+          "1_donahue_special": 7,
+          "2": 7
+        },
+        "paths_tested": [
+          "sym",
+          "sym2",
+          "gen",
+          "donahue_special"
+        ],
+        "exact_Q_boundary": "N=7 True, N=8,9 False"
+      },
+      {
+        "t": 6,
+        "d_eff": 3,
+        "N_max_universal": 13,
+        "eps_best": 0.698555,
+        "by_k2": {
+          "0": 5,
+          "1": 9,
+          "2": 11,
+          "3": 13
+        },
+        "paths_tested": [
+          "sym",
+          "ap",
+          "cheb",
+          "gen"
+        ],
+        "exact_Q_boundary": "N=13 True, N=14,15 False"
+      },
+      {
+        "t": 7,
+        "d_eff": 4,
+        "N_max_universal": 21,
+        "eps_best": 0.639151,
+        "by_k2": {
+          "0": 6,
+          "1_sym_comb": 10,
+          "2": 15,
+          "3": 17,
+          "4": 21
+        },
+        "sym_sweep": {
+          "solvable": [
+            15,
+            16,
+            17,
+            19,
+            21
+          ],
+          "unsolvable": [
+            18,
+            20,
+            22,
+            23,
+            24,
+            25
+          ],
+          "N21_mat": "3003x3493",
+          "N21_rk": "3003/3003",
+          "N22_mat": "3696x4788",
+          "N22_rk": "3313/3314",
+          "N23_mat": "4368x4767",
+          "N23_rk": "4247/4248"
+        },
+        "gen_sweep": {
+          "N19": {
+            "mat": "3289x4290",
+            "rk": "3289/3289",
+            "solvable": true
+          },
+          "N21": {
+            "mat": "5005x6006",
+            "rk": "5005/5005",
+            "solvable": true
+          },
+          "N22": {
+            "mat": "6006x8190",
+            "rk": "5236/5237",
+            "solvable": false
+          },
+          "N23": {
+            "mat": "7371x8190",
+            "rk": "7140/7141",
+            "solvable": false
+          }
+        },
+        "exact_witness_name": "prog6reg_m4_par4_t7_x21",
+        "status": "EXACT UNIVERSAL CEILING + EXACT Z/Q WITNESS + LEAN 4.35.0 PROVED"
+      },
+      {
+        "t": 8,
+        "d_eff": 5,
+        "N_max_lower_bound": 27,
+        "eps_best": 0.6309297536,
+        "exact_exponent_identity": "log_27(8) = log_9(4) = log_3(2) = 0.6309297536 (matches Vinciguerra r=5 Theta(m^8) exponent at S(m) = 2 m^4 + 5 m^2!)",
+        "by_k2": {
+          "0": 7,
+          "1": 13,
+          "2": 17,
+          "3": 23,
+          "4": 27,
+          "5": "open_above_27 (sym mat 38760x46512 at N=29)"
+        },
+        "k2_eq_4_exhaustive_sym_subsets": {
+          "N27_solvable_combs": [
+            "(0,1,2,4)",
+            "(0,1,3,4)",
+            "(1,2,3,4)"
+          ],
+          "N27_unsolvable_combs": [
+            "(0,1,2,3)",
+            "(0,2,3,4)"
+          ],
+          "N29_all_5_combs_unsolvable": true,
+          "LLL_H8_N27_3prime": {
+            "mat": "8568x9520",
+            "rk": "8568/8568",
+            "solvable": true,
+            "elapsed_s": 62.77
+          }
+        },
+        "status": "3-PRIME 61-BIT CRANDALL VERIFIED FRONTIER (exact Z/Q lift deferred due to 8568x8568 rational solve memory alongside Lean)"
+      },
+      {
+        "t": 9,
+        "d_eff": 6,
+        "N_max_lower_bound": 29,
+        "eps_best": 0.652519,
+        "by_k2": {
+          "3": 27,
+          "4_comb_0134": 29
+        },
+        "checks": [
+          {
+            "k2": 3,
+            "comb": "(0,1,5)",
+            "N": 27,
+            "eps": 0.666667,
+            "solvable": true
+          },
+          {
+            "k2": 4,
+            "comb": "(0,1,3,4)",
+            "N": 29,
+            "mat": "11628x13752",
+            "rk": "11628/11628",
+            "solvable": true
+          },
+          {
+            "k2": 4,
+            "comb": "(0,1,3,4)",
+            "N": 31,
+            "mat": "15504x17424",
+            "rk": "15189/15190",
+            "solvable": false
+          }
+        ]
+      },
+      {
+        "t": 10,
+        "d_eff": 7,
+        "N_max_lower_bound": 31,
+        "eps_best": 0.670528,
+        "by_k2": {
+          "3_comb_015": 31
+        }
+      }
+    ]
+  },
+  "phase2_t_k1_scaling_map": {
+    "verdict": "NUANCED: GENUINE k1-GROWTH AT t=5 (+3: 7->10) AND t=6 (>=+4: 13->=17), FOLLOWED BY MANDATORY ANALYTIC PLATEAU AT k1 <= t - 1 (refuting eps -> 0 at fixed t)",
+    "cells": [
+      {
+        "t": 4,
+        "k1": 1,
+        "dim_W": 1,
+        "dim_W_triv": 0,
+        "d_eff": 1,
+        "N_max": 5,
+        "exact_or_lb": "exact",
+        "proof": "exact Q (N=5 True, N=6,7 False; sym/ap/gen)"
+      },
+      {
+        "t": 4,
+        "k1": 2,
+        "dim_W": 6,
+        "dim_W_triv": 4,
+        "d_eff": 2,
+        "N_max": 5,
+        "exact_or_lb": "exact",
+        "proof": "exact Q (N=5 True, N=6,7,8 False; sym/sq/gen1/gen2)"
+      },
+      {
+        "t": 4,
+        "k1": 3,
+        "dim_W": 14,
+        "dim_W_triv": 12,
+        "d_eff": 2,
+        "N_max": 5,
+        "exact_or_lb": "exact",
+        "proof": "exact Q (N=5 True, N=6,7,8 False; tet/gen)"
+      },
+      {
+        "t": 4,
+        "k1": ">=4",
+        "d_eff": 2,
+        "N_max": 5,
+        "exact_or_lb": "exact",
+        "proof": "Hard k1-Ceiling Theorem (k1 <= t-1 = 3)"
+      },
+      {
+        "t": 5,
+        "k1": 1,
+        "dim_W": 2,
+        "dim_W_triv": 0,
+        "d_eff": 2,
+        "N_max": 7,
+        "exact_or_lb": "exact",
+        "proof": "exact Q (N=7 True, N=8,9 False; sym/sym2/gen)"
+      },
+      {
+        "t": 5,
+        "k1": 2,
+        "dim_W": 9,
+        "dim_W_triv": 5,
+        "d_eff": 4,
+        "N_max": 10,
+        "exact_or_lb": "exact",
+        "proof": "exact witness D=12800 + exact Q N=7..9 + 3-prime N=10 True (714x1512), N=11 False (1082/1083) on sym/pent/gen; minimal k2* by degree: k2=1->8, k2=2->9, k2=3->9, k2=4->10"
+      },
+      {
+        "t": 5,
+        "k1": 3,
+        "dim_W": 20,
+        "dim_W_triv": 15,
+        "d_eff": 5,
+        "N_max": 10,
+        "exact_or_lb": "exact_up_to_N11",
+        "proof": "full-rank gen: exact Q N=7,8,9 True + 3-prime N=10 True (2640x7128), N=11 False (4412/4413)"
+      },
+      {
+        "t": 5,
+        "k1": 4,
+        "dim_W": 35,
+        "dim_W_triv": 30,
+        "d_eff": 5,
+        "N_max": 10,
+        "exact_or_lb": "exact_up_to_N11",
+        "proof": "simplex full-rank: 3-prime N=8,9,10 True (5830x17688), N=11 False (10242/10243)"
+      },
+      {
+        "t": 5,
+        "k1": ">=5",
+        "d_eff": 5,
+        "N_max": 10,
+        "exact_or_lb": "plateau_by_ceiling",
+        "proof": "Hard k1-Ceiling Theorem (k1 <= t-1 = 4)"
+      },
+      {
+        "t": 6,
+        "k1": 1,
+        "dim_W": 3,
+        "dim_W_triv": 0,
+        "d_eff": 3,
+        "N_max": 13,
+        "exact_or_lb": "exact",
+        "proof": "exact Q (N=13 True, N=14,15 False; sym/ap/cheb/gen)"
+      },
+      {
+        "t": 6,
+        "k1": 2,
+        "dim_W": 12,
+        "dim_W_triv": 6,
+        "d_eff": 6,
+        "N_max_lb": 17,
+        "exact_or_lb": "lower_bound",
+        "proof": "k2=2->13, k2=3->15 (exact witness D=2^31*3^9 + Lean), k2=4->17 (exact witness D=68d; N=18,19 False on tested combs), k2=5->=17 (11351x18018), k2=6->=15 (11119x20592 full rank)"
+      },
+      {
+        "t": 6,
+        "k1": 3,
+        "dim_W": 26,
+        "dim_W_triv": 18,
+        "d_eff": 8,
+        "N_max_lb": 17,
+        "exact_or_lb": "lower_bound",
+        "proof": "SL3 path: k2=2->15 (exact witness D=2^34*3^13*5^3*11 + Lean; N=16 False on comb(0,4)), k2=3->=17 (3-prime 9423x13959 rk=9423/9423)"
+      },
+      {
+        "t": 6,
+        "k1": 4,
+        "dim_W": 45,
+        "dim_W_triv": 36,
+        "d_eff": 9,
+        "N_max_lb": 17,
+        "exact_or_lb": "lower_bound",
+        "proof": "monotone in k1 (contains k1=3); universal d_eff peaks at 9 for k1 in {4,5}"
+      },
+      {
+        "t": 6,
+        "k1": ">=6",
+        "d_eff": 9,
+        "N_max_lb": 17,
+        "exact_or_lb": "bounded_by_k1_eq_5",
+        "proof": "Hard k1-Ceiling Theorem (k1 <= t-1 = 5)"
+      }
+    ]
+  },
+  "phase2_clean_space_and_scalar_audit": {
+    "scalar_register_formula_weight_le_2": "S(m) = (k2 / 2) * m^4 + (k1 + 2 + k2 / 2) * m^2",
+    "vinciguerra_r4_formula": "S_V(4, m) = (1/6) m^6 + m^4 + (23/6) m^2 (t=4, delta=7, eps=log_7 4 = 0.712414)",
+    "vinciguerra_r5_formula": "S_V(5, m) = 2 m^2 + C(m^2 + 4, 4) - 1 = (1/24) m^8 + (5/12) m^6 + (35/24) m^4 + (49/12) m^2 (t=4, delta=9, eps=log_9 4 = log_3 2 = 0.630930)",
+    "mu_N_symmetrization_audit": {
+      "source_refs": [
+        "preliminaries.tex:36-48",
+        "register_program.tex:495-501",
+        "catalytic_applications.tex:166-238",
+        "conclusion.tex:34-45"
+      ],
+      "instruction_count_scaling": "T_{mu_N}(m, N) = Theta(C(m^2 + N - 1, N)) = m^{Theta(N)} for naive symmetric-tensor basis; log T = Theta(N log m).",
+      "fixed_N_verdict": "VALID: for every fixed constant N, O(log T) = O_N(log m) preserves Buhrman Lemma 15 clean space O(log m) while reducing catalytic register space from Vinciguerra's Theta(m^{4^{1/eps}-1}) to Theta(m^4).",
+      "growing_N_verdict": "OBSTRUCTED: for growing N = omega(1) (required to attack NC(log n log log n) <= CL in conclusion.tex:38-45), log T_{mu_N} = Omega(N log m) exceeds O(log n) clean space, AND our Hard k1-Ceiling Theorem independently blocks fixed-t growing-N in weight <= 2 commutative programs anyway.",
+      "concrete_N15_vs_N23_instruction_win": {
+        "m=4": {
+          "C_16_15": 155117520,
+          "C_16_23": 15471286560,
+          "ratio_N23_over_N15": 99.74
+        },
+        "m=8": {
+          "C_64_15": 4367914309753280,
+          "C_64_23": 472683015379313668800,
+          "ratio_N23_over_N15": 108217.1
+        }
+      }
+    },
+    "pareto_comparison_table": [
+      {
+        "name": "Vinciguerra r=3 (t=4, x^5)",
+        "t": 4,
+        "N": 5,
+        "eps": 0.861353,
+        "S_m": {
+          "2": 22,
+          "3": 72,
+          "4": 184,
+          "6": 774,
+          "8": 2272,
+          "16": 33664
+        }
+      },
+      {
+        "name": "Donahue/N8-B r=3 (t=5, x^7)",
+        "t": 5,
+        "N": 7,
+        "eps": 0.827087,
+        "S_m": {
+          "2": 22,
+          "3": 72,
+          "4": 184,
+          "6": 774,
+          "8": 2272,
+          "16": 33664
+        }
+      },
+      {
+        "name": "Vinciguerra r=4 (t=4, x^7)",
+        "t": 4,
+        "N": 7,
+        "eps": 0.712414,
+        "S_m": {
+          "2": 42,
+          "3": 237,
+          "4": 1000,
+          "6": 9210,
+          "8": 48032,
+          "16": 2862720
+        }
+      },
+      {
+        "name": "Stage N9-B r=4 (t=6, x^13)",
+        "t": 6,
+        "N": 13,
+        "eps": 0.698555,
+        "S_m": {
+          "2": 42,
+          "3": 237,
+          "4": 1000,
+          "6": 9210,
+          "8": 48032,
+          "16": 2862720
+        }
+      },
+      {
+        "name": "Stage N10 r=5 Par (t=8, x^23)",
+        "t": 8,
+        "N": 23,
+        "eps": 0.663194,
+        "S_m": {
+          "2": 42,
+          "3": 162,
+          "4": 456,
+          "6": 2106,
+          "8": 6432,
+          "16": 99456
+        }
+      },
+      {
+        "name": "N11-B r=7 SL2+Par4 (t=5, x^10)",
+        "t": 5,
+        "N": 10,
+        "eps": 0.69897,
+        "S_m": {
+          "2": 56,
+          "3": 216,
+          "4": 608,
+          "6": 2808,
+          "8": 8576,
+          "16": 132608
+        }
+      },
+      {
+        "name": "N11-B r=6 SL3+Par2 (t=6, x^15) [LEAN]",
+        "t": 6,
+        "N": 15,
+        "eps": 0.661642,
+        "S_m": {
+          "2": 40,
+          "3": 135,
+          "4": 352,
+          "6": 1512,
+          "8": 4480,
+          "16": 67072
+        }
+      },
+      {
+        "name": "N11-B r=6 SL2+Par3 (t=6, x^15) [LEAN]",
+        "t": 6,
+        "N": 15,
+        "eps": 0.661642,
+        "S_m": {
+          "2": 46,
+          "3": 171,
+          "4": 472,
+          "6": 2142,
+          "8": 6496,
+          "16": 99712
+        }
+      },
+      {
+        "name": "N11-B r=6 Par4 (t=7, x^21) [LEAN]",
+        "t": 7,
+        "N": 21,
+        "eps": 0.639151,
+        "S_m": {
+          "2": 52,
+          "3": 207,
+          "4": 592,
+          "6": 2772,
+          "8": 8512,
+          "16": 132352
+        }
+      },
+      {
+        "name": "N11-B r=7 SL2+Par4 (t=6, x^17) [Z/Q]",
+        "t": 6,
+        "N": 17,
+        "eps": 0.632412,
+        "S_m": {
+          "2": 56,
+          "3": 216,
+          "4": 608,
+          "6": 2808,
+          "8": 8576,
+          "16": 132608
+        }
+      },
+      {
+        "name": "N11-B r=6 Par4 (t=8, x^27) [3-PRIME]",
+        "t": 8,
+        "N": 27,
+        "eps": 0.63093,
+        "S_m": {
+          "2": 52,
+          "3": 207,
+          "4": 592,
+          "6": 2772,
+          "8": 8512,
+          "16": 132352
+        }
+      },
+      {
+        "name": "Vinciguerra r=5 (t=4, x^9)",
+        "t": 4,
+        "N": 9,
+        "eps": 0.63093,
+        "S_m": {
+          "2": 77,
+          "3": 732,
+          "4": 4876,
+          "6": 91461,
+          "8": 814512,
+          "16": 186044096
+        }
+      }
+    ]
+  },
+  "phase3_certified_witnesses": {
+    "file": "witnesses_n11_comm.json",
+    "sha256": "53c834c50c3234d6d397a933d55f9e32c41e66c2846d9972477cd6c9694f16d1",
+    "bytes": 9505037,
+    "count": 5,
+    "programs": {
+      "prog7reg_m4_sl2_par4_t5_x10": {
+        "r": 7,
+        "t": 5,
+        "k1": 2,
+        "k2": 4,
+        "weights": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "degree_N": 10,
+        "exponent_eps": 0.6989700043,
+        "scalar_formula": "(4/2)*m^4 + (6.0)*m^2",
+        "S_m": {
+          "2": 56,
+          "3": 216,
+          "4": 608,
+          "6": 2808,
+          "8": 8576,
+          "16": 132608
+        },
+        "D": "12800",
+        "D_digits": 5,
+        "D_factorization": {
+          "2": 9,
+          "5": 2
+        },
+        "fully_factored": true,
+        "bad_primes": [
+          2,
+          5
+        ],
+        "globally_unavoidable_primes": null,
+        "reducible_mod_q_primes": null,
+        "exact_minimal_D": true,
+        "nonzero_terms_sym": 948,
+        "nonzero_terms_full": 1704,
+        "max_coeff_digits": 20,
+        "sympy_exact_Z_replay": "PASS",
+        "numerical_mod_p_and_M61_trials": "5200/5200 PASS (5 primes >= 10^9+7 x 1000 + M61 x 200)",
+        "lean_certified": false
+      },
+      "prog6reg_m4_sl2_par3_t6_x15": {
+        "r": 6,
+        "t": 6,
+        "k1": 2,
+        "k2": 3,
+        "weights": [
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "degree_N": 15,
+        "exponent_eps": 0.6616418959,
+        "scalar_formula": "(3/2)*m^4 + (5.5)*m^2",
+        "S_m": {
+          "2": 46,
+          "3": 171,
+          "4": 472,
+          "6": 2142,
+          "8": 6496,
+          "16": 99712
+        },
+        "D": "42268920643584",
+        "D_digits": 14,
+        "D_factorization": {
+          "2": 31,
+          "3": 9
+        },
+        "fully_factored": true,
+        "bad_primes": [
+          2,
+          3
+        ],
+        "globally_unavoidable_primes": [
+          2
+        ],
+        "reducible_mod_q_primes": [
+          3
+        ],
+        "exact_minimal_D": false,
+        "nonzero_terms_sym": 1472,
+        "nonzero_terms_full": 2944,
+        "max_coeff_digits": 49,
+        "sympy_exact_Z_replay": "PASS",
+        "numerical_mod_p_and_M61_trials": "5200/5200 PASS (5 primes >= 10^9+7 x 1000 + M61 x 200)",
+        "lean_certified": true
+      },
+      "prog6reg_m4_sl3_par2_t6_x15": {
+        "r": 6,
+        "t": 6,
+        "k1": 3,
+        "k2": 2,
+        "weights": [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "degree_N": 15,
+        "exponent_eps": 0.6616418959,
+        "scalar_formula": "(2/2)*m^4 + (6.0)*m^2",
+        "S_m": {
+          "2": 40,
+          "3": 135,
+          "4": 352,
+          "6": 1512,
+          "8": 4480,
+          "16": 67072
+        },
+        "D": "37661608293433344000",
+        "D_digits": 20,
+        "D_factorization": {
+          "2": 34,
+          "3": 13,
+          "5": 3,
+          "11": 1
+        },
+        "fully_factored": true,
+        "bad_primes": [
+          2,
+          3,
+          5,
+          11
+        ],
+        "globally_unavoidable_primes": [
+          2
+        ],
+        "reducible_mod_q_primes": [
+          3,
+          5,
+          11
+        ],
+        "exact_minimal_D": false,
+        "nonzero_terms_sym": 2546,
+        "nonzero_terms_full": 5092,
+        "max_coeff_digits": 80,
+        "sympy_exact_Z_replay": "PASS",
+        "numerical_mod_p_and_M61_trials": "5200/5200 PASS (5 primes >= 10^9+7 x 1000 + M61 x 200)",
+        "lean_certified": true
+      },
+      "prog6reg_m4_par4_t7_x21": {
+        "r": 6,
+        "t": 7,
+        "k1": 1,
+        "k2": 4,
+        "weights": [
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "degree_N": 21,
+        "exponent_eps": 0.6391511933,
+        "scalar_formula": "(4/2)*m^4 + (5.0)*m^2",
+        "S_m": {
+          "2": 52,
+          "3": 207,
+          "4": 592,
+          "6": 2772,
+          "8": 8512,
+          "16": 132352
+        },
+        "D": "136000252170731520000000",
+        "D_digits": 24,
+        "D_factorization": {
+          "2": 36,
+          "3": 11,
+          "5": 7,
+          "11": 1,
+          "13": 1
+        },
+        "fully_factored": true,
+        "bad_primes": [
+          2,
+          3,
+          5,
+          11,
+          13
+        ],
+        "globally_unavoidable_primes": [
+          2,
+          11,
+          13
+        ],
+        "reducible_mod_q_primes": [
+          3,
+          5
+        ],
+        "exact_minimal_D": false,
+        "nonzero_terms_sym": 3029,
+        "nonzero_terms_full": 5775,
+        "max_coeff_digits": 125,
+        "sympy_exact_Z_replay": "PASS",
+        "numerical_mod_p_and_M61_trials": "5200/5200 PASS (5 primes >= 10^9+7 x 1000 + M61 x 200)",
+        "lean_certified": true
+      },
+      "prog7reg_m4_sl2_par4_t6_x17": {
+        "r": 7,
+        "t": 6,
+        "k1": 2,
+        "k2": 4,
+        "weights": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "degree_N": 17,
+        "exponent_eps": 0.6324124772,
+        "scalar_formula": "(4/2)*m^4 + (6.0)*m^2",
+        "S_m": {
+          "2": 56,
+          "3": 216,
+          "4": 608,
+          "6": 2808,
+          "8": 8576,
+          "16": 132608
+        },
+        "D": "16314039573921029902574358396324539839562428520910028800000000000000",
+        "D_digits": 68,
+        "D_factorization": {
+          "2": 70,
+          "3": 25,
+          "5": 14,
+          "7": 12,
+          "11": 8,
+          "13": 2,
+          "73": 2
+        },
+        "fully_factored": true,
+        "bad_primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          73
+        ],
+        "globally_unavoidable_primes": [
+          2,
+          3
+        ],
+        "reducible_mod_q_primes": [
+          5,
+          7,
+          11,
+          13,
+          73
+        ],
+        "exact_minimal_D": false,
+        "nonzero_terms_sym": 5376,
+        "nonzero_terms_full": 10752,
+        "max_coeff_digits": 432,
+        "sympy_exact_Z_replay": "PASS",
+        "numerical_mod_p_and_M61_trials": "5200/5200 PASS (5 primes >= 10^9+7 x 1000 + M61 x 200)",
+        "lean_certified": false
+      }
+    }
+  },
+  "lean_formal_verification": {
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib": false,
+    "status": "VERIFIED_COMPLETE",
+    "total_lean_files": 89,
+    "audited_modules_count": 88,
+    "note_root_aggregator": "CatalyticN11.lean is an import-only barrel with 0 declarations (7 import lines only) and MUST NOT be passed as a package prefix to leanchecker (Lean expands package prefixes recursively in parallel); AxiomAudit.lean imports CatalyticN11 and passed leanchecker cleanly (23.64s, 690 MB).",
+    "certified_world_records": [
+      {
+        "program": "prog6reg_m4_sl2_par3_t6_x15",
+        "theorem": "CatalyticN11.six_reg_m4_sl2_par3_6call_x15",
+        "nonvacuity": "CatalyticN11.NonVacuity.nonvac_prog6reg_m4_sl2_par3_t6_x15",
+        "witness_prime": 5,
+        "D": "42268920643584",
+        "D_factored": "2^31 * 3^9"
+      },
+      {
+        "program": "prog6reg_m4_sl3_par2_t6_x15",
+        "theorem": "CatalyticN11.six_reg_m4_sl3_par2_6call_x15",
+        "nonvacuity": "CatalyticN11.NonVacuity.nonvac_prog6reg_m4_sl3_par2_t6_x15",
+        "witness_prime": 7,
+        "D": "37661608293433344000",
+        "D_factored": "2^34 * 3^13 * 5^3 * 11"
+      },
+      {
+        "program": "prog6reg_m4_par4_t7_x21",
+        "theorem": "CatalyticN11.six_reg_m4_par4_7call_x21",
+        "nonvacuity": "CatalyticN11.NonVacuity.nonvac_prog6reg_m4_par4_t7_x21",
+        "witness_prime": 7,
+        "D": "136000252170731520000000",
+        "D_factored": "2^36 * 3^11 * 5^7 * 11 * 13"
+      }
+    ],
+    "separations_theorems": [
+      "CatalyticN11.sl3_par2_t6_x15_strictly_dominates_n10_t8_x23",
+      "CatalyticN11.par4_t7_x21_breaks_064_and_beats_vinc_m6",
+      "CatalyticN11.n11_frontier_exponent_and_m8_dominance"
+    ],
+    "axiom_audit_verbatim": [
+      "=== AXIOM AUDIT ===",
+      "'CatalyticN11.sl3_par2_t6_x15_strictly_dominates_n10_t8_x23' depends on axioms: [propext, Quot.sound]",
+      "'CatalyticN11.par4_t7_x21_breaks_064_and_beats_vinc_m6' depends on axioms: [propext, Quot.sound]",
+      "'CatalyticN11.n11_frontier_exponent_and_m8_dominance' depends on axioms: [propext, Quot.sound]",
+      "'CatalyticN11.six_reg_m4_sl2_par3_6call_x15' depends on axioms: [propext, Quot.sound]",
+      "'CatalyticN11.prog6reg_m4_sl2_par3_t6_x15_accesses' does not depend on any axioms",
+      "'CatalyticN11.NonVacuity.nonvac_prog6reg_m4_sl2_par3_t6_x15' depends on axioms: [propext, Quot.sound]",
+      "'CatalyticN11.six_reg_m4_sl3_par2_6call_x15' depends on axioms: [propext, Quot.sound]",
+      "'CatalyticN11.prog6reg_m4_sl3_par2_t6_x15_accesses' does not depend on any axioms",
+      "'CatalyticN11.NonVacuity.nonvac_prog6reg_m4_sl3_par2_t6_x15' depends on axioms: [propext, Quot.sound]",
+      "'CatalyticN11.six_reg_m4_par4_7call_x21' depends on axioms: [propext, Quot.sound]",
+      "'CatalyticN11.prog6reg_m4_par4_t7_x21_accesses' does not depend on any axioms",
+      "'CatalyticN11.NonVacuity.nonvac_prog6reg_m4_par4_t7_x21' depends on axioms: [propext, Quot.sound]"
+    ],
+    "axioms_summary": "ONLY [propext, Quot.sound] (0 sorryAx, 0 Lean.ofReduceBool, 0 Classical.choice, 0 custom axioms; _accesses theorems use 0 axioms).",
+    "lean_hygiene_audit": "89 .lean files scanned, 0 forbidden tokens (sorry, admit, native_decide, axiom, unsafe, implemented_by, extern, Mathlib).",
+    "sequential_leanchecker": {
+      "mode": "strictly_sequential_one_module_at_a_time",
+      "modules_verified": "88/88",
+      "total_elapsed_s": 3019.18,
+      "peak_single_module_rss_kb": 5936320,
+      "peak_single_module_name": "CatalyticN11.SixRegM4SL3Par2T6S2C0",
+      "receipt_file": "lean_proofs/leanchecker_receipt.txt",
+      "receipt_sha256": "54e73c0a2057d9cbd894f363c2082b587d6702c1813bbfda334ff4606337a65d",
+      "post_audit_patch_rechecks": {
+        "cgroup_guard": "systemd-run --user --scope -p MemoryMax=20G -p MemorySwapMax=0",
+        "CatalyticN11.Separations": {
+          "elapsed_s": 24.14,
+          "peak_rss_kb": 446140,
+          "status": "PASS"
+        },
+        "CatalyticN11.NonVacuity": {
+          "elapsed_s": 30.89,
+          "peak_rss_kb": 689216,
+          "status": "PASS"
+        },
+        "AxiomAudit": {
+          "elapsed_s": 23.92,
+          "peak_rss_kb": 690504,
+          "status": "PASS"
+        }
+      }
+    }
+  }
+}

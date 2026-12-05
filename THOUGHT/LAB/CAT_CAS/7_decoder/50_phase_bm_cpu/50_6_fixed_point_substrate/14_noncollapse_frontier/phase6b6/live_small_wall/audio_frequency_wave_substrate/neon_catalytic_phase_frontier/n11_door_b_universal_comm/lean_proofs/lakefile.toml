@@ -1,0 +1,14 @@
+name = "catalytic_n11"
+version = "0.1.0"
+defaultTargets = ["CatalyticN11", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "CatalyticN11"
+
+[[lean_lib]]
+name = "AxiomAudit"

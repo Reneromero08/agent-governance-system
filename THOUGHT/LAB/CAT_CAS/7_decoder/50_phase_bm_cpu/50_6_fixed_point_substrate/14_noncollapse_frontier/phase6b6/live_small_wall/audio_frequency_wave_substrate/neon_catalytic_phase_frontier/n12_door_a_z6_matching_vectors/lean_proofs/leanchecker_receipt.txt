@@ -1,0 +1,16 @@
+=== leanchecker --verbose CatalyticZ6.GroupObs ===
+Running as unit: run-p444682-i407459.scope; invocation ID: f819690240014ded9841e1ab6094050b
+replaying CatalyticZ6.GroupObs
+=== leanchecker --verbose CatalyticZ6.CRTMarginal ===
+Running as unit: run-p444918-i445922.scope; invocation ID: 03f7bbcbf943427ea1950f506321ae76
+replaying CatalyticZ6.CRTMarginal
+=== leanchecker --verbose CatalyticZ6.AbelianBarrier ===
+Running as unit: run-p445031-i445932.scope; invocation ID: 0cec68656c50434bad3ba07ada2929c8
+replaying CatalyticZ6.AbelianBarrier
+=== leanchecker --verbose CatalyticZ6.FourierSparsity ===
+Running as unit: run-p445172-i445940.scope; invocation ID: f0b14354277c4a50b879077cf8021cb0
+replaying CatalyticZ6.FourierSparsity
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p445351-i445944.scope; invocation ID: 9fcca5e74b7e4fc991f6006835017eb8
+replaying AxiomAudit
+ALL 5 LEAF MODULES PASSED LEANCHECKER

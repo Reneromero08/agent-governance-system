@@ -1,0 +1,244 @@
+{
+  "control_1a_1layer_fm": {
+    "name": "1_layer_fm_Z6_F7",
+    "m0": 6,
+    "p1": 7,
+    "g": 3,
+    "raw_states": 252,
+    "raw_errs": 0,
+    "raw_calls": 2,
+    "passive_states": 12348,
+    "passive_errs": 0,
+    "passive_calls": 4,
+    "pass": true
+  },
+  "control_1b_2layer_fm": {
+    "name": "2_layer_fm_Z6_F7_F29",
+    "m0": 6,
+    "p1": 7,
+    "p2": 29,
+    "g": 3,
+    "h": 7,
+    "raw_states": 7308,
+    "raw_errs": 0,
+    "raw_calls": 4,
+    "passive_sample_states": 29232,
+    "passive_sample_errs": 0,
+    "passive_full_O0_states": 211932,
+    "passive_full_O0_errs": 0,
+    "passive_calls": 8,
+    "pass": true
+  },
+  "control_2a_prime_tower_and_tc0": [
+    {
+      "b": 1,
+      "p": 3,
+      "Q": 7,
+      "h": 4,
+      "mode": "full_joint_exhaustive",
+      "regs_R1": 1,
+      "regs_R2": 1,
+      "regs_R3": 2,
+      "regs_O": 1,
+      "regs_total": 5,
+      "bits_ceil": 12,
+      "bits_exact": 11.007,
+      "core_nonpassive_calls": [
+        4,
+        4
+      ],
+      "passive_calls": [
+        8,
+        8
+      ],
+      "checked_and": 8232,
+      "errs_and": 0,
+      "checked_maj": 1176,
+      "errs_maj": 0,
+      "checked_exact": 1176,
+      "errs_exact": 0,
+      "checked_core44": 1176,
+      "errs_core44": 0,
+      "pass": true
+    },
+    {
+      "b": 2,
+      "p": 5,
+      "Q": 11,
+      "h": 4,
+      "mode": "exhaustive_inputs_plus_dirty_sweep",
+      "regs_R1": 2,
+      "regs_R2": 2,
+      "regs_R3": 4,
+      "regs_O": 1,
+      "regs_total": 9,
+      "bits_ceil": 28,
+      "bits_exact": 23.941,
+      "core_nonpassive_calls": [
+        4,
+        4
+      ],
+      "passive_calls": [
+        8,
+        8
+      ],
+      "checked_and": 9600,
+      "errs_and": 0,
+      "checked_maj": 160,
+      "errs_maj": 0,
+      "checked_exact": 160,
+      "errs_exact": 0,
+      "checked_core44": 8000,
+      "errs_core44": 0,
+      "pass": true
+    },
+    {
+      "b": 3,
+      "p": 7,
+      "Q": 29,
+      "h": 16,
+      "mode": "exhaustive_inputs_plus_dirty_sweep",
+      "regs_R1": 3,
+      "regs_R2": 3,
+      "regs_R3": 6,
+      "regs_O": 1,
+      "regs_total": 13,
+      "bits_ceil": 47,
+      "bits_exact": 45.4279,
+      "core_nonpassive_calls": [
+        4,
+        4
+      ],
+      "passive_calls": [
+        8,
+        8
+      ],
+      "checked_and": 12800,
+      "errs_and": 0,
+      "checked_maj": 640,
+      "errs_maj": 0,
+      "checked_exact": 640,
+      "errs_exact": 0,
+      "checked_core44": 12800,
+      "errs_core44": 0,
+      "pass": true
+    },
+    {
+      "b": 4,
+      "p": 11,
+      "Q": 23,
+      "h": 4,
+      "mode": "exhaustive_inputs_plus_dirty_sweep",
+      "regs_R1": 4,
+      "regs_R2": 4,
+      "regs_R3": 10,
+      "regs_O": 1,
+      "regs_total": 19,
+      "bits_ceil": 75,
+      "bits_exact": 67.5969,
+      "core_nonpassive_calls": [
+        4,
+        4
+      ],
+      "passive_calls": [
+        8,
+        8
+      ],
+      "checked_and": 25600,
+      "errs_and": 0,
+      "checked_maj": 2560,
+      "errs_maj": 0,
+      "checked_exact": 2560,
+      "errs_exact": 0,
+      "checked_core44": 25600,
+      "errs_core44": 0,
+      "pass": true
+    }
+  ],
+  "control_2b_char2_self_composable": [
+    {
+      "b": 1,
+      "k": 2,
+      "m": 3,
+      "field_size": 4,
+      "bits_ceil": 8,
+      "bits_exact": 7.585,
+      "passive_calls": [
+        8,
+        8
+      ],
+      "checked": 768,
+      "errs": 0,
+      "pass": true
+    },
+    {
+      "b": 2,
+      "k": 3,
+      "m": 7,
+      "field_size": 8,
+      "bits_ceil": 27,
+      "bits_exact": 26.6147,
+      "passive_calls": [
+        8,
+        8
+      ],
+      "checked": 3200,
+      "errs": 0,
+      "pass": true
+    },
+    {
+      "b": 3,
+      "k": 3,
+      "m": 7,
+      "field_size": 8,
+      "bits_ceil": 31,
+      "bits_exact": 30.4221,
+      "passive_calls": [
+        8,
+        8
+      ],
+      "checked": 12800,
+      "errs": 0,
+      "pass": true
+    },
+    {
+      "b": 4,
+      "k": 4,
+      "m": 15,
+      "field_size": 16,
+      "bits_ceil": 77,
+      "bits_exact": 76.6276,
+      "passive_calls": [
+        8,
+        8
+      ],
+      "checked": 10240,
+      "errs": 0,
+      "pass": true
+    },
+    {
+      "b": 5,
+      "k": 4,
+      "m": 15,
+      "field_size": 16,
+      "bits_ceil": 82,
+      "bits_exact": 81.5345,
+      "passive_calls": [
+        8,
+        8
+      ],
+      "checked": 40960,
+      "errs": 0,
+      "pass": true
+    }
+  ],
+  "control_3_negative_controls": {
+    "state_space": "Z_2 x F_3 (6 states, all 720 bijections)",
+    "t1_clean_count": 0,
+    "ty1_clean_count": 0,
+    "t2_clean_U1_count": 48,
+    "t2_nonconst_F3_passive_output_count": 0,
+    "pass": true
+  },
+  "all_pass": true
+}

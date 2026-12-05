@@ -1,0 +1,12 @@
+# Build artifacts, Lean cache, Python bytecode, shared libraries
+.lake/
+*.olean
+*.ilean
+*.trace
+*.hash
+__pycache__/
+*.pyc
+*.pyo
+*.so
+*.o
+*_bin

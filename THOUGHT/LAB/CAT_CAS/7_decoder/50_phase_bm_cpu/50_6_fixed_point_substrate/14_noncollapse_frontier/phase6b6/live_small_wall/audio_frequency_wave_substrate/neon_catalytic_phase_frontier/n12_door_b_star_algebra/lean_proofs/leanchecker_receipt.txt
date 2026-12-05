@@ -1,0 +1,36 @@
+Stage N12-B Sequential Leaf-Only leanchecker Receipt (Lean 4.35.0)
+Safety wrapper: systemd-run --user --scope -p MemoryMax=16G -p MemorySwapMax=0
+Policy: strictly sequential ONE leaf submodule at a time (NO top-level package prefix)
+================================================================================
+--- Module: CatalyticN12.Ring ---
+exit_code=0 max_rss_kb=436080 elapsed=0:22.50
+replaying CatalyticN12.Ring
+--- Module: CatalyticN12.Mat ---
+exit_code=0 max_rss_kb=439072 elapsed=0:23.77
+replaying CatalyticN12.Mat
+--- Module: CatalyticN12.NCProgram ---
+exit_code=0 max_rss_kb=439696 elapsed=0:22.58
+replaying CatalyticN12.NCProgram
+--- Module: CatalyticN12.Barrier ---
+exit_code=0 max_rss_kb=443652 elapsed=0:24.26
+replaying CatalyticN12.Barrier
+--- Module: CatalyticN12.FiniteDiff ---
+exit_code=0 max_rss_kb=443404 elapsed=0:22.63
+replaying CatalyticN12.FiniteDiff
+--- Module: CatalyticN12.TruncPoly ---
+exit_code=0 max_rss_kb=444212 elapsed=0:24.49
+replaying CatalyticN12.TruncPoly
+--- Module: CatalyticN12.MulBarrier ---
+exit_code=0 max_rss_kb=443664 elapsed=0:23.44
+replaying CatalyticN12.MulBarrier
+--- Module: CatalyticN12.TraceBarrier ---
+exit_code=0 max_rss_kb=454688 elapsed=0:25.04
+replaying CatalyticN12.TraceBarrier
+--- Module: CatalyticN12.StarBarrier ---
+exit_code=0 max_rss_kb=453844 elapsed=0:22.89
+replaying CatalyticN12.StarBarrier
+--- Module: AxiomAudit ---
+exit_code=0 max_rss_kb=451196 elapsed=0:21.96
+replaying AxiomAudit
+================================================================================
+ALL 10 LEAF SUBMODULES PASSED INDEPENDENT KERNEL CHECK (FAIL = 0)

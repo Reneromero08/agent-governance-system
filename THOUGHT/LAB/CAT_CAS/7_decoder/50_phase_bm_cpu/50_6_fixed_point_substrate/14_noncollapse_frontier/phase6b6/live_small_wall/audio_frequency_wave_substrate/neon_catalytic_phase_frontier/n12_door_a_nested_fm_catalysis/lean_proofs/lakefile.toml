@@ -1,0 +1,14 @@
+name = "nested_fm"
+version = "0.1.0"
+defaultTargets = ["NestedFM", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "NestedFM"
+
+[[lean_lib]]
+name = "AxiomAudit"

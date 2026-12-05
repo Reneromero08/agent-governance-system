@@ -1,0 +1,117 @@
+=== PHASE A: Base, WorkStates, States, S0 (sequential) ===
+BUILD CatalyticN11.CommRing: elapsed=0.15s peak_rss=104660KB
+BUILD CatalyticN11.Poly6: elapsed=0.14s peak_rss=107020KB
+BUILD CatalyticN11.Separations: elapsed=0.14s peak_rss=105544KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6WorkStates: elapsed=0.14s peak_rss=107220KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6States: elapsed=0.14s peak_rss=107476KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6S0: elapsed=14.45s peak_rss=2066008KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6WorkStates: elapsed=0.14s peak_rss=107560KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6States: elapsed=24.36s peak_rss=2179688KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S0: elapsed=46.19s peak_rss=4082076KB
+BUILD CatalyticN11.SixRegM4Par4T7WorkStates: elapsed=0.14s peak_rss=107692KB
+BUILD CatalyticN11.SixRegM4Par4T7States: elapsed=38.07s peak_rss=3031476KB
+BUILD CatalyticN11.SixRegM4Par4T7S0: elapsed=20.75s peak_rss=2784064KB
+=== PHASE B: Independent Delta Chunks (RAM-guarded <=2 workers, avail>=15000MB) ===
+Total delta chunks: 55
+BUILD CatalyticN11.SixRegM4SL2Par3T6S1C0: elapsed=0.14s peak_rss=109080KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6S1C1: elapsed=0.14s peak_rss=109436KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6S2C0: elapsed=51.97s peak_rss=7332500KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6S2C1: elapsed=59.88s peak_rss=9214740KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6S3C0: elapsed=57.28s peak_rss=8521940KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6S3C1: elapsed=63.19s peak_rss=9608604KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6S4C0: elapsed=59.44s peak_rss=8717632KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6S4C1: elapsed=60.99s peak_rss=9035068KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6S5C0: elapsed=35.96s peak_rss=5281392KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6S5C1: elapsed=34.27s peak_rss=4984760KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S1C0: elapsed=0.14s peak_rss=109180KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6S5C2: elapsed=39.77s peak_rss=5700596KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S1C1: elapsed=64.78s peak_rss=10248432KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S1C2: elapsed=49.47s peak_rss=7683076KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S1C3: elapsed=59.08s peak_rss=8551140KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S2C0: elapsed=99.12s peak_rss=16635676KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S2C2: elapsed=77.60s peak_rss=10159312KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S2C1: elapsed=84.80s peak_rss=12851580KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S3C1: elapsed=83.00s peak_rss=11961444KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S3C0: elapsed=103.42s peak_rss=14707356KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S3C2: elapsed=66.80s peak_rss=10130584KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S4C0: elapsed=79.10s peak_rss=13104840KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S4C2: elapsed=50.47s peak_rss=7726176KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S4C1: elapsed=65.39s peak_rss=10196656KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S4C3: elapsed=57.38s peak_rss=8621904KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S5C0: elapsed=85.30s peak_rss=13653932KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S5C1: elapsed=66.39s peak_rss=10613028KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S5C2: elapsed=53.18s peak_rss=8249900KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S5C3: elapsed=54.58s peak_rss=8624576KB
+BUILD CatalyticN11.SixRegM4Par4T7S1C0: elapsed=0.14s peak_rss=107292KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S5C4: elapsed=38.37s peak_rss=5783248KB
+BUILD CatalyticN11.SixRegM4Par4T7S1C1: elapsed=68.19s peak_rss=10019012KB
+BUILD CatalyticN11.SixRegM4Par4T7S1C2: elapsed=67.29s peak_rss=9475132KB
+BUILD CatalyticN11.SixRegM4Par4T7S1C4: elapsed=50.48s peak_rss=7434468KB
+BUILD CatalyticN11.SixRegM4Par4T7S1C3: elapsed=60.28s peak_rss=9353248KB
+BUILD CatalyticN11.SixRegM4Par4T7S2C0: elapsed=53.20s peak_rss=8146580KB
+BUILD CatalyticN11.SixRegM4Par4T7S2C1: elapsed=56.79s peak_rss=8251404KB
+BUILD CatalyticN11.SixRegM4Par4T7S2C2: elapsed=57.38s peak_rss=8330220KB
+BUILD CatalyticN11.SixRegM4Par4T7S2C3: elapsed=70.45s peak_rss=11044076KB
+BUILD CatalyticN11.SixRegM4Par4T7S3C0: elapsed=71.99s peak_rss=11354752KB
+BUILD CatalyticN11.SixRegM4Par4T7S3C1: elapsed=67.29s peak_rss=10124224KB
+BUILD CatalyticN11.SixRegM4Par4T7S4C0: elapsed=62.68s peak_rss=8336216KB
+BUILD CatalyticN11.SixRegM4Par4T7S4C1: elapsed=58.88s peak_rss=8386296KB
+BUILD CatalyticN11.SixRegM4Par4T7S4C2: elapsed=65.69s peak_rss=8607548KB
+BUILD CatalyticN11.SixRegM4Par4T7S4C3: elapsed=92.80s peak_rss=11787268KB
+BUILD CatalyticN11.SixRegM4Par4T7S5C1: elapsed=84.90s peak_rss=10260532KB
+BUILD CatalyticN11.SixRegM4Par4T7S5C0: elapsed=136.64s peak_rss=11080912KB
+BUILD CatalyticN11.SixRegM4Par4T7S5C2: elapsed=92.61s peak_rss=9638300KB
+BUILD CatalyticN11.SixRegM4Par4T7S5C3: elapsed=98.91s peak_rss=9362080KB
+BUILD CatalyticN11.SixRegM4Par4T7S6C0: elapsed=18.86s peak_rss=2508684KB
+BUILD CatalyticN11.SixRegM4Par4T7S5C4: elapsed=61.68s peak_rss=7284872KB
+BUILD CatalyticN11.SixRegM4Par4T7S6C1: elapsed=31.36s peak_rss=4480232KB
+BUILD CatalyticN11.SixRegM4Par4T7S6C2: elapsed=43.07s peak_rss=6273064KB
+BUILD CatalyticN11.SixRegM4Par4T7S6C3: elapsed=55.98s peak_rss=8323096KB
+BUILD CatalyticN11.SixRegM4Par4T7S6C4: elapsed=48.98s peak_rss=7537316KB
+=== PHASE C: Step combiners, Master modules, NonVacuity, CatalyticN11, AxiomAudit (sequential) ===
+BUILD CatalyticN11.SixRegM4SL2Par3T6S1: elapsed=0.14s peak_rss=113772KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6S2: elapsed=8.95s peak_rss=1709768KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6S3: elapsed=9.95s peak_rss=1700896KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6S4: elapsed=10.35s peak_rss=1763184KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6S5: elapsed=8.15s peak_rss=953580KB
+BUILD CatalyticN11.SixRegM4SL2Par3T6: elapsed=2.54s peak_rss=520676KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S1: elapsed=20.15s peak_rss=3656868KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S2: elapsed=18.46s peak_rss=3339828KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S3: elapsed=18.75s peak_rss=3428716KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S4: elapsed=22.86s peak_rss=4169076KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6S5: elapsed=15.05s peak_rss=1683032KB
+BUILD CatalyticN11.SixRegM4SL3Par2T6: elapsed=2.64s peak_rss=576380KB
+BUILD CatalyticN11.SixRegM4Par4T7S1: elapsed=26.76s peak_rss=4860932KB
+BUILD CatalyticN11.SixRegM4Par4T7S2: elapsed=27.26s peak_rss=4921216KB
+BUILD CatalyticN11.SixRegM4Par4T7S3: elapsed=16.75s peak_rss=3106868KB
+BUILD CatalyticN11.SixRegM4Par4T7S4: elapsed=27.06s peak_rss=4903488KB
+BUILD CatalyticN11.SixRegM4Par4T7S5: elapsed=32.26s peak_rss=5788444KB
+BUILD CatalyticN11.SixRegM4Par4T7S6: elapsed=16.26s peak_rss=1769308KB
+BUILD CatalyticN11.SixRegM4Par4T7: elapsed=2.64s peak_rss=601224KB
+error: CatalyticN11/NonVacuity.lean:21:8: maximum recursion depth has been reached
+error: CatalyticN11/NonVacuity.lean:34:8: maximum recursion depth has been reached
+error: CatalyticN11/NonVacuity.lean:47:8: maximum recursion depth has been reached
+error: build failed
+BUILD CatalyticN11.NonVacuity: elapsed=1.84s peak_rss=721964KB
+[OK] [87/87] Built CatalyticN11.NonVacuity (1.5s)
+Build completed successfully (87 jobs).
+BUILD CatalyticN11.NonVacuity: elapsed=1.84s peak_rss=726172KB
+[OK] [89/90] Built CatalyticN11 (1.5s)
+Build completed successfully (90 jobs).
+BUILD CatalyticN11: elapsed=1.95s peak_rss=713824KB
+[INFO] [90/91] Built AxiomAudit (2.1s)
+info: AxiomAudit.lean:4:0: === AXIOM AUDIT ===
+info: AxiomAudit.lean:5:0: 'CatalyticN11.sl3_par2_t6_x15_strictly_dominates_n10_t8_x23' depends on axioms: [propext, Quot.sound]
+info: AxiomAudit.lean:6:0: 'CatalyticN11.par4_t7_x21_breaks_064_and_beats_vinc_m6' depends on axioms: [propext, Quot.sound]
+info: AxiomAudit.lean:7:0: 'CatalyticN11.n11_frontier_exponent_and_m8_dominance' depends on axioms: [propext, Quot.sound]
+info: AxiomAudit.lean:8:0: 'CatalyticN11.six_reg_m4_sl2_par3_6call_x15' depends on axioms: [propext, Quot.sound]
+info: AxiomAudit.lean:9:0: 'CatalyticN11.prog6reg_m4_sl2_par3_t6_x15_accesses' does not depend on any axioms
+info: AxiomAudit.lean:10:0: 'CatalyticN11.NonVacuity.nonvac_prog6reg_m4_sl2_par3_t6_x15' depends on axioms: [propext, Quot.sound]
+info: AxiomAudit.lean:11:0: 'CatalyticN11.six_reg_m4_sl3_par2_6call_x15' depends on axioms: [propext, Quot.sound]
+info: AxiomAudit.lean:12:0: 'CatalyticN11.prog6reg_m4_sl3_par2_t6_x15_accesses' does not depend on any axioms
+info: AxiomAudit.lean:13:0: 'CatalyticN11.NonVacuity.nonvac_prog6reg_m4_sl3_par2_t6_x15' depends on axioms: [propext, Quot.sound]
+info: AxiomAudit.lean:14:0: 'CatalyticN11.six_reg_m4_par4_7call_x21' depends on axioms: [propext, Quot.sound]
+info: AxiomAudit.lean:15:0: 'CatalyticN11.prog6reg_m4_par4_t7_x21_accesses' does not depend on any axioms
+info: AxiomAudit.lean:16:0: 'CatalyticN11.NonVacuity.nonvac_prog6reg_m4_par4_t7_x21' depends on axioms: [propext, Quot.sound]
+Build completed successfully (91 jobs).
+BUILD AxiomAudit: elapsed=2.94s peak_rss=723676KB

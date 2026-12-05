@@ -1,0 +1,2392 @@
+{
+  "stage": "N11-A",
+  "track": "Free Non-Commutative Catalytic Matrix Powering (Door B Primary Track)",
+  "verdict": "CASE_B_UNIVERSAL_FREE_ALGEBRA_NO_GO",
+  "exact_frontier": {
+    "passive_free_nc_all_t_ge_2": "D_nc^pass(t) = t - 1 for t >= 2; deg f <= 1 for t = 1; deg f <= 0 for t = 0 (EXACT, SHARP, UNGRADED, UNBOUNDED REGISTERS/DEGREE)",
+    "nonpassive_free_nc_pure_power_all_t_ge_2": "N_max(t) = t - 1 for pure powers O -> O + c0 + c*X^N (EXACT, UNCONDITIONAL; general non-passive f(X) with nonzero lower-order terms is bounded by deg f <= t via Theorem 3, with deg f = t formally open in Lean)",
+    "general_unclean_free_nc_all_t_ge_0": "deg f <= t for arbitrary f(X) even without passivity or work restoration",
+    "door_b_implication": "Pure free-algebra shortcuts over K<X, R, O> are unconditionally impossible; Door B MUST use matrix-unit constants E_ij in M_m(K) (multivariate entry-wise simulation) without exponential mu_N instruction blowup."
+  },
+  "phase1_controls": {
+    "status": "ALL_PASS",
+    "control1_nc_finite_differences": [
+      {
+        "t": 2,
+        "N_hit": 1,
+        "rank_hit": [
+          2,
+          2
+        ],
+        "N_miss": 2,
+        "rank_miss": [
+          2,
+          3
+        ],
+        "exact_nc_sim": "PASS",
+        "abelianization_check": "PASS"
+      },
+      {
+        "t": 3,
+        "N_hit": 2,
+        "rank_hit": [
+          3,
+          3
+        ],
+        "N_miss": 3,
+        "rank_miss": [
+          3,
+          4
+        ],
+        "exact_nc_sim": "PASS",
+        "abelianization_check": "PASS"
+      },
+      {
+        "t": 4,
+        "N_hit": 3,
+        "rank_hit": [
+          4,
+          4
+        ],
+        "N_miss": 4,
+        "rank_miss": [
+          4,
+          5
+        ],
+        "exact_nc_sim": "PASS",
+        "abelianization_check": "PASS"
+      },
+      {
+        "t": 5,
+        "N_hit": 4,
+        "rank_hit": [
+          5,
+          5
+        ],
+        "N_miss": 5,
+        "rank_miss": [
+          5,
+          6
+        ],
+        "exact_nc_sim": "PASS",
+        "abelianization_check": "PASS"
+      },
+      {
+        "t": 6,
+        "N_hit": 5,
+        "rank_hit": [
+          6,
+          6
+        ],
+        "N_miss": 6,
+        "rank_miss": [
+          6,
+          7
+        ],
+        "exact_nc_sim": "PASS",
+        "abelianization_check": "PASS"
+      }
+    ],
+    "control2_noncommutativity": {
+      "uX_ne_Xu": true,
+      "t4_k1_2_dim_W_comm": 6,
+      "t4_k1_2_dim_W_nc": 7,
+      "commutator_shift_expansion": 1
+    },
+    "control3_negative_t2_and_t3": [
+      {
+        "t": 2,
+        "k1": 1,
+        "dim_W_nc": 0,
+        "N1_feasible": true,
+        "N2_feasible": false,
+        "N2_rank": [
+          2,
+          3
+        ]
+      },
+      {
+        "t": 2,
+        "k1": 2,
+        "dim_W_nc": 1,
+        "N1_feasible": true,
+        "N2_feasible": false,
+        "N2_rank": [
+          8,
+          9
+        ]
+      },
+      {
+        "t": 2,
+        "k1": 3,
+        "dim_W_nc": 4,
+        "N1_feasible": true,
+        "N2_feasible": false,
+        "N2_rank": [
+          18,
+          19
+        ]
+      },
+      {
+        "t": 3,
+        "k1": 1,
+        "dim_W_nc": 0,
+        "N2_feasible": true,
+        "N3_feasible": false,
+        "N3_rank": [
+          3,
+          4
+        ]
+      },
+      {
+        "t": 3,
+        "k1": 2,
+        "dim_W_nc": 3,
+        "N2_feasible": true,
+        "N3_feasible": false,
+        "N3_rank": [
+          39,
+          40
+        ]
+      }
+    ],
+    "control4_abelianization_invariant": "PASS_ON_ALL_WITNESSES",
+    "commutative_solver_crosschecks": {
+      "t4_k1_1_N5_Q": {
+        "feasible": true,
+        "rank": [
+          12,
+          12
+        ]
+      },
+      "t4_k1_1_N6_Q": {
+        "feasible": false,
+        "rank": [
+          12,
+          13
+        ]
+      },
+      "t6_k1_1_N13_Fp": {
+        "feasible": true,
+        "rank": [
+          420,
+          420
+        ]
+      },
+      "t6_k1_1_N14_Fp": {
+        "feasible": false,
+        "rank": [
+          486,
+          487
+        ]
+      }
+    }
+  },
+  "phase2_graded_w2_nc": [
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 3,
+      "path": "arith_int",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 12,
+      "n_cols": 12,
+      "rank_A": 12,
+      "rank_Ab": 12,
+      "feasible": true
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 4,
+      "path": "arith_int",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 29,
+      "n_cols": 20,
+      "rank_A": 16,
+      "rank_Ab": 17,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 5,
+      "path": "arith_int",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 70,
+      "n_cols": 32,
+      "rank_A": 32,
+      "rank_Ab": 33,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 3,
+      "path": "strang_0101",
+      "field": "Q",
+      "dim_W_nc": 2,
+      "n_rows": 16,
+      "n_cols": 20,
+      "rank_A": 14,
+      "rank_Ab": 15,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 4,
+      "path": "strang_0101",
+      "field": "Q",
+      "dim_W_nc": 2,
+      "n_rows": 44,
+      "n_cols": 44,
+      "rank_A": 22,
+      "rank_Ab": 23,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 5,
+      "path": "strang_0101",
+      "field": "Q",
+      "dim_W_nc": 2,
+      "n_rows": 120,
+      "n_cols": 84,
+      "rank_A": 68,
+      "rank_Ab": 69,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 3,
+      "path": "sym_010m1",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 12,
+      "n_cols": 12,
+      "rank_A": 9,
+      "rank_Ab": 10,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 4,
+      "path": "sym_010m1",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 29,
+      "n_cols": 20,
+      "rank_A": 13,
+      "rank_Ab": 14,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 5,
+      "path": "sym_010m1",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 70,
+      "n_cols": 32,
+      "rank_A": 24,
+      "rank_Ab": 25,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 3,
+      "path": "sym_0121",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 12,
+      "n_cols": 12,
+      "rank_A": 9,
+      "rank_Ab": 10,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 4,
+      "path": "sym_0121",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 29,
+      "n_cols": 20,
+      "rank_A": 13,
+      "rank_Ab": 14,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 5,
+      "path": "sym_0121",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 70,
+      "n_cols": 32,
+      "rank_A": 24,
+      "rank_Ab": 25,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 3,
+      "path": "sym_0132",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 12,
+      "n_cols": 12,
+      "rank_A": 12,
+      "rank_Ab": 12,
+      "feasible": true
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 4,
+      "path": "sym_0132",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 29,
+      "n_cols": 20,
+      "rank_A": 16,
+      "rank_Ab": 17,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 5,
+      "path": "sym_0132",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 70,
+      "n_cols": 32,
+      "rank_A": 32,
+      "rank_Ab": 33,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 3,
+      "path": "rand_Q_0",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 12,
+      "n_cols": 12,
+      "rank_A": 12,
+      "rank_Ab": 12,
+      "feasible": true
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 4,
+      "path": "rand_Q_0",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 29,
+      "n_cols": 20,
+      "rank_A": 16,
+      "rank_Ab": 17,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 5,
+      "path": "rand_Q_0",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 70,
+      "n_cols": 32,
+      "rank_A": 32,
+      "rank_Ab": 33,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 3,
+      "path": "rand_Q_1",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 12,
+      "n_cols": 12,
+      "rank_A": 12,
+      "rank_Ab": 12,
+      "feasible": true
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 4,
+      "path": "rand_Q_1",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 29,
+      "n_cols": 20,
+      "rank_A": 16,
+      "rank_Ab": 17,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 1,
+      "N": 5,
+      "path": "rand_Q_1",
+      "field": "Q",
+      "dim_W_nc": 1,
+      "n_rows": 70,
+      "n_cols": 32,
+      "rank_A": 32,
+      "rank_Ab": 33,
+      "feasible": false
+    },
+    {
+      "t": 5,
+      "k1": 1,
+      "N": 4,
+      "path": "arith_int",
+      "field": "Q",
+      "dim_W_nc": 2,
+      "n_rows": 44,
+      "n_cols": 55,
+      "rank_A": 35,
+      "rank_Ab": 35,
+      "feasible": true
+    },
+    {
+      "t": 5,
+      "k1": 1,
+      "N": 5,
+      "path": "arith_int",
+      "field": "Q",
+      "dim_W_nc": 2,
+      "n_rows": 120,
+      "n_cols": 105,
+      "rank_A": 90,
+      "rank_Ab": 91,
+      "feasible": false
+    },
+    {
+      "t": 5,
+      "k1": 1,
+      "N": 4,
+      "path": "strang_01012",
+      "field": "Q",
+      "dim_W_nc": 2,
+      "n_rows": 44,
+      "n_cols": 55,
+      "rank_A": 29,
+      "rank_Ab": 30,
+      "feasible": false
+    },
+    {
+      "t": 5,
+      "k1": 1,
+      "N": 5,
+      "path": "strang_01012",
+      "field": "Q",
+      "dim_W_nc": 2,
+      "n_rows": 120,
+      "n_cols": 105,
+      "rank_A": 77,
+      "rank_Ab": 78,
+      "feasible": false
+    },
+    {
+      "t": 5,
+      "k1": 1,
+      "N": 4,
+      "path": "sym_01210_alt",
+      "field": "Q",
+      "dim_W_nc": 2,
+      "n_rows": 44,
+      "n_cols": 55,
+      "rank_A": 35,
+      "rank_Ab": 35,
+      "feasible": true
+    },
+    {
+      "t": 5,
+      "k1": 1,
+      "N": 5,
+      "path": "sym_01210_alt",
+      "field": "Q",
+      "dim_W_nc": 2,
+      "n_rows": 120,
+      "n_cols": 105,
+      "rank_A": 90,
+      "rank_Ab": 91,
+      "feasible": false
+    },
+    {
+      "t": 5,
+      "k1": 1,
+      "N": 4,
+      "path": "sym_010m10_nz",
+      "field": "Q",
+      "dim_W_nc": 2,
+      "n_rows": 44,
+      "n_cols": 55,
+      "rank_A": 32,
+      "rank_Ab": 33,
+      "feasible": false
+    },
+    {
+      "t": 5,
+      "k1": 1,
+      "N": 5,
+      "path": "sym_010m10_nz",
+      "field": "Q",
+      "dim_W_nc": 2,
+      "n_rows": 120,
+      "n_cols": 105,
+      "rank_A": 88,
+      "rank_Ab": 89,
+      "feasible": false
+    },
+    {
+      "t": 5,
+      "k1": 1,
+      "N": 4,
+      "path": "rand_Q_0",
+      "field": "Q",
+      "dim_W_nc": 2,
+      "n_rows": 44,
+      "n_cols": 55,
+      "rank_A": 35,
+      "rank_Ab": 35,
+      "feasible": true
+    },
+    {
+      "t": 5,
+      "k1": 1,
+      "N": 5,
+      "path": "rand_Q_0",
+      "field": "Q",
+      "dim_W_nc": 2,
+      "n_rows": 120,
+      "n_cols": 105,
+      "rank_A": 90,
+      "rank_Ab": 91,
+      "feasible": false
+    },
+    {
+      "t": 5,
+      "k1": 1,
+      "N": 4,
+      "path": "rand_Q_1",
+      "field": "Q",
+      "dim_W_nc": 2,
+      "n_rows": 44,
+      "n_cols": 55,
+      "rank_A": 35,
+      "rank_Ab": 35,
+      "feasible": true
+    },
+    {
+      "t": 5,
+      "k1": 1,
+      "N": 5,
+      "path": "rand_Q_1",
+      "field": "Q",
+      "dim_W_nc": 2,
+      "n_rows": 120,
+      "n_cols": 105,
+      "rank_A": 90,
+      "rank_Ab": 91,
+      "feasible": false
+    },
+    {
+      "t": 6,
+      "k1": 1,
+      "N": 5,
+      "path": "arith_int",
+      "field": "Q",
+      "dim_W_nc": 3,
+      "n_rows": 182,
+      "n_cols": 240,
+      "rank_A": 168,
+      "rank_Ab": 168,
+      "feasible": true
+    },
+    {
+      "t": 6,
+      "k1": 1,
+      "N": 6,
+      "path": "arith_int",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 3,
+      "n_rows": 547,
+      "n_cols": 582,
+      "prime_ranks": [
+        [
+          384,
+          385
+        ],
+        [
+          384,
+          385
+        ],
+        [
+          384,
+          385
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 6,
+      "k1": 1,
+      "N": 5,
+      "path": "strang_010101",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 4,
+      "n_rows": 256,
+      "n_cols": 390,
+      "prime_ranks": [
+        [
+          192,
+          193
+        ],
+        [
+          192,
+          193
+        ],
+        [
+          192,
+          193
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 6,
+      "k1": 1,
+      "N": 6,
+      "path": "strang_010101",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 4,
+      "n_rows": 832,
+      "n_cols": 1086,
+      "prime_ranks": [
+        [
+          386,
+          387
+        ],
+        [
+          386,
+          387
+        ],
+        [
+          386,
+          387
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 6,
+      "k1": 1,
+      "N": 5,
+      "path": "sym_012012",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 3,
+      "n_rows": 182,
+      "n_cols": 240,
+      "prime_ranks": [
+        [
+          162,
+          163
+        ],
+        [
+          162,
+          163
+        ],
+        [
+          162,
+          163
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 6,
+      "k1": 1,
+      "N": 6,
+      "path": "sym_012012",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 3,
+      "n_rows": 547,
+      "n_cols": 582,
+      "prime_ranks": [
+        [
+          384,
+          385
+        ],
+        [
+          384,
+          385
+        ],
+        [
+          384,
+          385
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 6,
+      "k1": 1,
+      "N": 5,
+      "path": "sym_012m2m1_alt",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 3,
+      "n_rows": 182,
+      "n_cols": 240,
+      "prime_ranks": [
+        [
+          168,
+          168
+        ],
+        [
+          168,
+          168
+        ],
+        [
+          168,
+          168
+        ]
+      ],
+      "feasible": true
+    },
+    {
+      "t": 6,
+      "k1": 1,
+      "N": 6,
+      "path": "sym_012m2m1_alt",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 3,
+      "n_rows": 547,
+      "n_cols": 582,
+      "prime_ranks": [
+        [
+          384,
+          385
+        ],
+        [
+          384,
+          385
+        ],
+        [
+          384,
+          385
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 6,
+      "k1": 1,
+      "N": 5,
+      "path": "rand_Q_0",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 3,
+      "n_rows": 182,
+      "n_cols": 240,
+      "prime_ranks": [
+        [
+          168,
+          168
+        ],
+        [
+          168,
+          168
+        ],
+        [
+          168,
+          168
+        ]
+      ],
+      "feasible": true
+    },
+    {
+      "t": 6,
+      "k1": 1,
+      "N": 6,
+      "path": "rand_Q_0",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 3,
+      "n_rows": 547,
+      "n_cols": 582,
+      "prime_ranks": [
+        [
+          384,
+          385
+        ],
+        [
+          384,
+          385
+        ],
+        [
+          384,
+          385
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 6,
+      "k1": 1,
+      "N": 5,
+      "path": "rand_Q_1",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 3,
+      "n_rows": 182,
+      "n_cols": 240,
+      "prime_ranks": [
+        [
+          168,
+          168
+        ],
+        [
+          168,
+          168
+        ],
+        [
+          168,
+          168
+        ]
+      ],
+      "feasible": true
+    },
+    {
+      "t": 6,
+      "k1": 1,
+      "N": 6,
+      "path": "rand_Q_1",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 3,
+      "n_rows": 547,
+      "n_cols": 582,
+      "prime_ranks": [
+        [
+          384,
+          385
+        ],
+        [
+          384,
+          385
+        ],
+        [
+          384,
+          385
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 2,
+      "N": 3,
+      "path": "square_int",
+      "field": "Q",
+      "dim_W_nc": 7,
+      "n_rows": 69,
+      "n_cols": 144,
+      "rank_A": 69,
+      "rank_Ab": 69,
+      "feasible": true
+    },
+    {
+      "t": 4,
+      "k1": 2,
+      "N": 4,
+      "path": "square_int",
+      "field": "Q",
+      "dim_W_nc": 7,
+      "n_rows": 319,
+      "n_cols": 596,
+      "rank_A": 310,
+      "rank_Ab": 311,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 2,
+      "N": 3,
+      "path": "strang2d_0x0y",
+      "field": "Q",
+      "dim_W_nc": 7,
+      "n_rows": 69,
+      "n_cols": 144,
+      "rank_A": 67,
+      "rank_Ab": 68,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 2,
+      "N": 4,
+      "path": "strang2d_0x0y",
+      "field": "Q",
+      "dim_W_nc": 7,
+      "n_rows": 319,
+      "n_cols": 596,
+      "rank_A": 291,
+      "rank_Ab": 292,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 2,
+      "N": 3,
+      "path": "tri_plus_int",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 7,
+      "n_rows": 69,
+      "n_cols": 144,
+      "prime_ranks": [
+        [
+          69,
+          69
+        ],
+        [
+          69,
+          69
+        ],
+        [
+          69,
+          69
+        ]
+      ],
+      "feasible": true
+    },
+    {
+      "t": 4,
+      "k1": 2,
+      "N": 4,
+      "path": "tri_plus_int",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 7,
+      "n_rows": 319,
+      "n_cols": 596,
+      "prime_ranks": [
+        [
+          310,
+          311
+        ],
+        [
+          310,
+          311
+        ],
+        [
+          310,
+          311
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 2,
+      "N": 3,
+      "path": "collinear_2d",
+      "field": "Q",
+      "dim_W_nc": 8,
+      "n_rows": 75,
+      "n_cols": 160,
+      "rank_A": 75,
+      "rank_Ab": 75,
+      "feasible": true
+    },
+    {
+      "t": 4,
+      "k1": 2,
+      "N": 4,
+      "path": "collinear_2d",
+      "field": "Q",
+      "dim_W_nc": 8,
+      "n_rows": 361,
+      "n_cols": 704,
+      "rank_A": 327,
+      "rank_Ab": 328,
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 2,
+      "N": 3,
+      "path": "rand_Q_0",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 7,
+      "n_rows": 69,
+      "n_cols": 144,
+      "prime_ranks": [
+        [
+          69,
+          69
+        ],
+        [
+          69,
+          69
+        ],
+        [
+          69,
+          69
+        ]
+      ],
+      "feasible": true
+    },
+    {
+      "t": 4,
+      "k1": 2,
+      "N": 4,
+      "path": "rand_Q_0",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 7,
+      "n_rows": 319,
+      "n_cols": 596,
+      "prime_ranks": [
+        [
+          310,
+          311
+        ],
+        [
+          310,
+          311
+        ],
+        [
+          310,
+          311
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 2,
+      "N": 3,
+      "path": "rand_Q_1",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 7,
+      "n_rows": 69,
+      "n_cols": 144,
+      "prime_ranks": [
+        [
+          69,
+          69
+        ],
+        [
+          69,
+          69
+        ],
+        [
+          69,
+          69
+        ]
+      ],
+      "feasible": true
+    },
+    {
+      "t": 4,
+      "k1": 2,
+      "N": 4,
+      "path": "rand_Q_1",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 7,
+      "n_rows": 319,
+      "n_cols": 596,
+      "prime_ranks": [
+        [
+          310,
+          311
+        ],
+        [
+          310,
+          311
+        ],
+        [
+          310,
+          311
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 3,
+      "N": 4,
+      "path": "basis_3d",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 20,
+      "n_rows": 1616,
+      "n_cols": 4084,
+      "prime_ranks": [
+        [
+          1608,
+          1609
+        ],
+        [
+          1608,
+          1609
+        ],
+        [
+          1608,
+          1609
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 3,
+      "N": 4,
+      "path": "cube_walk_4",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 20,
+      "n_rows": 1616,
+      "n_cols": 4084,
+      "prime_ranks": [
+        [
+          1608,
+          1609
+        ],
+        [
+          1608,
+          1609
+        ],
+        [
+          1608,
+          1609
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 3,
+      "N": 4,
+      "path": "strang3d_4",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 20,
+      "n_rows": 1616,
+      "n_cols": 4084,
+      "prime_ranks": [
+        [
+          1580,
+          1581
+        ],
+        [
+          1580,
+          1581
+        ],
+        [
+          1580,
+          1581
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 4,
+      "k1": 3,
+      "N": 4,
+      "path": "rand_Q_0",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 20,
+      "n_rows": 1616,
+      "n_cols": 4084,
+      "prime_ranks": [
+        [
+          1608,
+          1609
+        ],
+        [
+          1608,
+          1609
+        ],
+        [
+          1608,
+          1609
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 5,
+      "k1": 2,
+      "N": 5,
+      "path": "pentagon_int",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 11,
+      "n_rows": 2520,
+      "n_cols": 5550,
+      "prime_ranks": [
+        [
+          2510,
+          2511
+        ],
+        [
+          2510,
+          2511
+        ],
+        [
+          2510,
+          2511
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 5,
+      "k1": 2,
+      "N": 5,
+      "path": "strang2d_5",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 11,
+      "n_rows": 2520,
+      "n_cols": 5550,
+      "prime_ranks": [
+        [
+          2494,
+          2495
+        ],
+        [
+          2494,
+          2495
+        ],
+        [
+          2494,
+          2495
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "t": 5,
+      "k1": 2,
+      "N": 5,
+      "path": "rand_Q_0",
+      "field": "3_primes",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "dim_W_nc": 11,
+      "n_rows": 2520,
+      "n_cols": 5550,
+      "prime_ranks": [
+        [
+          2510,
+          2511
+        ],
+        [
+          2510,
+          2511
+        ],
+        [
+          2510,
+          2511
+        ]
+      ],
+      "feasible": false
+    }
+  ],
+  "phase2b_graded_w3_nc": [
+    {
+      "comm": true,
+      "t": 4,
+      "k1": 1,
+      "N": 5,
+      "path": "comm_ctrl_0123",
+      "field": "Fp",
+      "dim_W2": 1,
+      "dim_W3": 2,
+      "n_rows": 20,
+      "n_cols": 28,
+      "prime_ranks": [
+        [
+          20,
+          20
+        ]
+      ],
+      "feasible": true
+    },
+    {
+      "comm": true,
+      "t": 4,
+      "k1": 1,
+      "N": 7,
+      "path": "comm_ctrl_0123",
+      "field": "Fp",
+      "dim_W2": 1,
+      "dim_W3": 2,
+      "n_rows": 44,
+      "n_cols": 52,
+      "prime_ranks": [
+        [
+          44,
+          44
+        ]
+      ],
+      "feasible": true
+    },
+    {
+      "comm": true,
+      "t": 4,
+      "k1": 1,
+      "N": 8,
+      "path": "comm_ctrl_0123",
+      "field": "Fp",
+      "dim_W2": 1,
+      "dim_W3": 2,
+      "n_rows": 61,
+      "n_cols": 68,
+      "prime_ranks": [
+        [
+          52,
+          53
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 4,
+      "k1": 1,
+      "N": 3,
+      "path": "arith_0123",
+      "field": "Q",
+      "dim_W2": 1,
+      "dim_W3": 0,
+      "n_rows": 12,
+      "n_cols": 12,
+      "rank_A": 12,
+      "rank_Ab": 12,
+      "feasible": true
+    },
+    {
+      "comm": false,
+      "t": 4,
+      "k1": 1,
+      "N": 4,
+      "path": "arith_0123",
+      "field": "Q",
+      "dim_W2": 1,
+      "dim_W3": 0,
+      "n_rows": 29,
+      "n_cols": 20,
+      "rank_A": 16,
+      "rank_Ab": 17,
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 4,
+      "k1": 1,
+      "N": 5,
+      "path": "arith_0123",
+      "field": "Q",
+      "dim_W2": 1,
+      "dim_W3": 0,
+      "n_rows": 70,
+      "n_cols": 32,
+      "rank_A": 32,
+      "rank_Ab": 33,
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 4,
+      "k1": 1,
+      "N": 3,
+      "path": "strang_0101",
+      "field": "Q",
+      "dim_W2": 2,
+      "dim_W3": 6,
+      "n_rows": 22,
+      "n_cols": 44,
+      "rank_A": 20,
+      "rank_Ab": 21,
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 4,
+      "k1": 1,
+      "N": 4,
+      "path": "strang_0101",
+      "field": "Q",
+      "dim_W2": 2,
+      "dim_W3": 6,
+      "n_rows": 68,
+      "n_cols": 92,
+      "rank_A": 58,
+      "rank_Ab": 59,
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 4,
+      "k1": 1,
+      "N": 5,
+      "path": "strang_0101",
+      "field": "Q",
+      "dim_W2": 2,
+      "dim_W3": 6,
+      "n_rows": 216,
+      "n_cols": 252,
+      "rank_A": 134,
+      "rank_Ab": 135,
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 4,
+      "k1": 1,
+      "N": 3,
+      "path": "gen_0137",
+      "field": "Q",
+      "dim_W2": 1,
+      "dim_W3": 0,
+      "n_rows": 12,
+      "n_cols": 12,
+      "rank_A": 12,
+      "rank_Ab": 12,
+      "feasible": true
+    },
+    {
+      "comm": false,
+      "t": 4,
+      "k1": 1,
+      "N": 4,
+      "path": "gen_0137",
+      "field": "Q",
+      "dim_W2": 1,
+      "dim_W3": 0,
+      "n_rows": 29,
+      "n_cols": 20,
+      "rank_A": 16,
+      "rank_Ab": 17,
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 4,
+      "k1": 1,
+      "N": 5,
+      "path": "gen_0137",
+      "field": "Q",
+      "dim_W2": 1,
+      "dim_W3": 0,
+      "n_rows": 70,
+      "n_cols": 32,
+      "rank_A": 32,
+      "rank_Ab": 33,
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 4,
+      "k1": 1,
+      "N": 3,
+      "path": "rand_Q",
+      "field": "Q",
+      "dim_W2": 1,
+      "dim_W3": 0,
+      "n_rows": 12,
+      "n_cols": 12,
+      "rank_A": 12,
+      "rank_Ab": 12,
+      "feasible": true
+    },
+    {
+      "comm": false,
+      "t": 4,
+      "k1": 1,
+      "N": 4,
+      "path": "rand_Q",
+      "field": "Q",
+      "dim_W2": 1,
+      "dim_W3": 0,
+      "n_rows": 29,
+      "n_cols": 20,
+      "rank_A": 16,
+      "rank_Ab": 17,
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 4,
+      "k1": 1,
+      "N": 5,
+      "path": "rand_Q",
+      "field": "Q",
+      "dim_W2": 1,
+      "dim_W3": 0,
+      "n_rows": 70,
+      "n_cols": 32,
+      "rank_A": 32,
+      "rank_Ab": 33,
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 5,
+      "k1": 1,
+      "N": 4,
+      "path": "arith_01234",
+      "field": "3_primes",
+      "dim_W2": 2,
+      "dim_W3": 9,
+      "n_rows": 80,
+      "n_cols": 145,
+      "prime_ranks": [
+        [
+          80,
+          80
+        ],
+        [
+          80,
+          80
+        ],
+        [
+          80,
+          80
+        ]
+      ],
+      "feasible": true
+    },
+    {
+      "comm": false,
+      "t": 5,
+      "k1": 1,
+      "N": 5,
+      "path": "arith_01234",
+      "field": "3_primes",
+      "dim_W2": 2,
+      "dim_W3": 9,
+      "n_rows": 264,
+      "n_cols": 420,
+      "prime_ranks": [
+        [
+          215,
+          216
+        ],
+        [
+          215,
+          216
+        ],
+        [
+          215,
+          216
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 5,
+      "k1": 1,
+      "N": 6,
+      "path": "arith_01234",
+      "field": "3_primes",
+      "dim_W2": 2,
+      "dim_W3": 9,
+      "n_rows": 913,
+      "n_cols": 1340,
+      "prime_ranks": [
+        [
+          805,
+          806
+        ],
+        [
+          805,
+          806
+        ],
+        [
+          805,
+          806
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 5,
+      "k1": 1,
+      "N": 4,
+      "path": "strang_01012",
+      "field": "3_primes",
+      "dim_W2": 2,
+      "dim_W3": 10,
+      "n_rows": 84,
+      "n_cols": 155,
+      "prime_ranks": [
+        [
+          79,
+          80
+        ],
+        [
+          79,
+          80
+        ],
+        [
+          79,
+          80
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 5,
+      "k1": 1,
+      "N": 5,
+      "path": "strang_01012",
+      "field": "3_primes",
+      "dim_W2": 2,
+      "dim_W3": 10,
+      "n_rows": 280,
+      "n_cols": 455,
+      "prime_ranks": [
+        [
+          213,
+          214
+        ],
+        [
+          213,
+          214
+        ],
+        [
+          213,
+          214
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 5,
+      "k1": 1,
+      "N": 6,
+      "path": "strang_01012",
+      "field": "3_primes",
+      "dim_W2": 2,
+      "dim_W3": 10,
+      "n_rows": 988,
+      "n_cols": 1515,
+      "prime_ranks": [
+        [
+          783,
+          784
+        ],
+        [
+          783,
+          784
+        ],
+        [
+          783,
+          784
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 5,
+      "k1": 1,
+      "N": 4,
+      "path": "gen_013713",
+      "field": "3_primes",
+      "dim_W2": 2,
+      "dim_W3": 9,
+      "n_rows": 80,
+      "n_cols": 145,
+      "prime_ranks": [
+        [
+          80,
+          80
+        ],
+        [
+          80,
+          80
+        ],
+        [
+          80,
+          80
+        ]
+      ],
+      "feasible": true
+    },
+    {
+      "comm": false,
+      "t": 5,
+      "k1": 1,
+      "N": 5,
+      "path": "gen_013713",
+      "field": "3_primes",
+      "dim_W2": 2,
+      "dim_W3": 9,
+      "n_rows": 264,
+      "n_cols": 420,
+      "prime_ranks": [
+        [
+          215,
+          216
+        ],
+        [
+          215,
+          216
+        ],
+        [
+          215,
+          216
+        ]
+      ],
+      "feasible": false
+    },
+    {
+      "comm": false,
+      "t": 5,
+      "k1": 1,
+      "N": 6,
+      "path": "gen_013713",
+      "field": "3_primes",
+      "dim_W2": 2,
+      "dim_W3": 9,
+      "n_rows": 913,
+      "n_cols": 1340,
+      "prime_ranks": [
+        [
+          805,
+          806
+        ],
+        [
+          805,
+          806
+        ],
+        [
+          805,
+          806
+        ]
+      ],
+      "feasible": false
+    }
+  ],
+  "phase2_v0_vs_catalytic_diagnostic": [
+    {
+      "case": "t4_k3_basis_N4_w2",
+      "v0_feasible": false,
+      "catalytic_feasible": false,
+      "note": "At t=4, single permutation cut (1,0,3,2) already blocks even at v=0."
+    },
+    {
+      "case": "t5_k2_pentagon_N5_w2",
+      "v0_feasible": true,
+      "catalytic_feasible": false,
+      "note": "Feasible when v=0; blocked strictly by catalytic arbitrary v != 0 via M_6(Q) superdiag-2 shift."
+    },
+    {
+      "case": "t6_k1_arith_N6_w2",
+      "v0_feasible": true,
+      "catalytic_feasible": false,
+      "note": "Feasible when v=0; blocked strictly by catalytic arbitrary v != 0 via M_7(Q) superdiag-2 shift."
+    },
+    {
+      "case": "t5_k1_arith_N5_w3",
+      "v0_feasible": true,
+      "catalytic_feasible": false,
+      "note": "Feasible when v=0,z=0; blocked strictly by catalytic arbitrary v,z != 0 via M_6(Q) superdiag-2/3 shifts."
+    }
+  ],
+  "phase3_ungraded_t4_on_variety": [
+    {
+      "family": "U1_mixed_linear_plus_quadratic",
+      "label": "U1_ctrl_N3_b0123",
+      "t": 4,
+      "out_max_deg": 3,
+      "N": 3,
+      "feasible": true,
+      "exact_restoration": true,
+      "cut_certificate_M_Np1": false
+    },
+    {
+      "family": "U1_mixed_linear_plus_quadratic",
+      "label": "U1_mix_b0123_out4_N4",
+      "t": 4,
+      "out_max_deg": 4,
+      "N": 4,
+      "feasible": false,
+      "exact_restoration": true,
+      "cut_certificate_M_Np1": true
+    },
+    {
+      "family": "U1_mixed_linear_plus_quadratic",
+      "label": "U1_mix_b0137_out4_N4",
+      "t": 4,
+      "out_max_deg": 4,
+      "N": 4,
+      "feasible": false,
+      "exact_restoration": true,
+      "cut_certificate_M_Np1": true
+    },
+    {
+      "family": "U1_mixed_linear_plus_quadratic",
+      "label": "U1_mix_b0123_out5_N4",
+      "t": 4,
+      "out_max_deg": 5,
+      "N": 4,
+      "feasible": false,
+      "exact_restoration": true,
+      "cut_certificate_M_Np1": true
+    },
+    {
+      "family": "U1_mixed_linear_plus_quadratic",
+      "label": "U1_mix_b0123_out5_N5",
+      "t": 4,
+      "out_max_deg": 5,
+      "N": 5,
+      "feasible": false,
+      "exact_restoration": true,
+      "cut_certificate_M_Np1": true
+    }
+  ],
+  "phase3_cut_subalgebra_certificates": [
+    {
+      "name": "U2_inhom_comm_t4_N4",
+      "m_regs": 3,
+      "t": 4,
+      "N": 4,
+      "ring": "M_5(Q)",
+      "status": "PASS"
+    },
+    {
+      "name": "U2_inhom_comm_t4_N5",
+      "m_regs": 3,
+      "t": 4,
+      "N": 5,
+      "ring": "M_6(Q)",
+      "status": "PASS"
+    },
+    {
+      "name": "U3_nontri_henon_t4_N4",
+      "m_regs": 3,
+      "t": 4,
+      "N": 4,
+      "ring": "M_5(Q)",
+      "status": "PASS"
+    },
+    {
+      "name": "U3_nontri_henon_t4_N5",
+      "m_regs": 3,
+      "t": 4,
+      "N": 5,
+      "ring": "M_6(Q)",
+      "status": "PASS"
+    },
+    {
+      "name": "NP_coupled_u_v_O_t4_N4",
+      "m_regs": 3,
+      "t": 4,
+      "N": 4,
+      "ring": "M_5(Q)",
+      "status": "PASS"
+    }
+  ],
+  "phase3_escape_hatch_i_nonpassive": {
+    "cl_passivity_removability": "Buhrman et al. 2014 Lemma 15 (preliminaries.tex:36-48) simulates ANY clean (not necessarily passive) register program in O(log t + log n + log|R|) clean space and O(s log|R|) catalytic space. Passivity is load-bearing for recycled composition (Alekseev et al. 2025 Lemma 8, preliminaries.tex:94-103, max{r, s+1} registers), whereas CL's n^{O(1)} catalytic tape absorbs additive register growth O(d*s) across polylog depth d.",
+    "free_algebra_nonpassive_verdict": "Dropping passivity does NOT rescue pure free-algebra powering: Theorem 2 (Barrier.nonpassive_nc_pure_power_barrier, formally proved in Lean 4.35.0) proves that even non-passive clean programs over K<X, R_1..R_m, O> satisfy c = 0 for O -> O + c0 + c*X^N whenever N >= max(2, t). Furthermore Theorem 3 (Barrier.general_nc_unclean_barrier) bounds arbitrary inhomogeneous f(X) by deg f <= t even without restoration of work registers.",
+    "coupled_nonpassive_t4_symbolic_and_cut_cert": "PASS"
+  },
+  "phase3_escape_hatch_ii_matrix_units_door_b": [
+    {
+      "m": 2,
+      "k_n10": 5,
+      "t_n10": 4,
+      "eps_n10": 0.861353,
+      "S_n10_w2": 22,
+      "mu_N_n10": 56,
+      "r_vinc_match": 3,
+      "k_vinc_match": 5,
+      "eps_vinc_match": 0.861353,
+      "S_vinc_match": 22,
+      "mu_N_vinc_match": 56,
+      "ratio_S_vinc_match_over_S_n10": 1.0,
+      "T_sym_raw_same_k": 15,
+      "eps_vinc_same_k": 0.861353
+    },
+    {
+      "m": 3,
+      "k_n10": 5,
+      "t_n10": 4,
+      "eps_n10": 0.861353,
+      "S_n10_w2": 72,
+      "mu_N_n10": 1287,
+      "r_vinc_match": 3,
+      "k_vinc_match": 5,
+      "eps_vinc_match": 0.861353,
+      "S_vinc_match": 72,
+      "mu_N_vinc_match": 1287,
+      "ratio_S_vinc_match_over_S_n10": 1.0,
+      "T_sym_raw_same_k": 55,
+      "eps_vinc_same_k": 0.861353
+    },
+    {
+      "m": 4,
+      "k_n10": 5,
+      "t_n10": 4,
+      "eps_n10": 0.861353,
+      "S_n10_w2": 184,
+      "mu_N_n10": 15504,
+      "r_vinc_match": 3,
+      "k_vinc_match": 5,
+      "eps_vinc_match": 0.861353,
+      "S_vinc_match": 184,
+      "mu_N_vinc_match": 15504,
+      "ratio_S_vinc_match_over_S_n10": 1.0,
+      "T_sym_raw_same_k": 153,
+      "eps_vinc_same_k": 0.861353
+    },
+    {
+      "m": 8,
+      "k_n10": 5,
+      "t_n10": 4,
+      "eps_n10": 0.861353,
+      "S_n10_w2": 2272,
+      "mu_N_n10": 10424128,
+      "r_vinc_match": 3,
+      "k_vinc_match": 5,
+      "eps_vinc_match": 0.861353,
+      "S_vinc_match": 2272,
+      "mu_N_vinc_match": 10424128,
+      "ratio_S_vinc_match_over_S_n10": 1.0,
+      "T_sym_raw_same_k": 2145,
+      "eps_vinc_same_k": 0.861353
+    },
+    {
+      "m": 16,
+      "k_n10": 5,
+      "t_n10": 4,
+      "eps_n10": 0.861353,
+      "S_n10_w2": 33664,
+      "mu_N_n10": 9525431552,
+      "r_vinc_match": 3,
+      "k_vinc_match": 5,
+      "eps_vinc_match": 0.861353,
+      "S_vinc_match": 33664,
+      "mu_N_vinc_match": 9525431552,
+      "ratio_S_vinc_match_over_S_n10": 1.0,
+      "T_sym_raw_same_k": 33153,
+      "eps_vinc_same_k": 0.861353
+    },
+    {
+      "m": 2,
+      "k_n10": 11,
+      "t_n10": 6,
+      "eps_n10": 0.747222,
+      "S_n10_w2": 26,
+      "mu_N_n10": 364,
+      "r_vinc_match": 4,
+      "k_vinc_match": 7,
+      "eps_vinc_match": 0.712414,
+      "S_vinc_match": 42,
+      "mu_N_vinc_match": 120,
+      "ratio_S_vinc_match_over_S_n10": 1.6154,
+      "T_sym_raw_same_k": 126,
+      "eps_vinc_same_k": 0.57813
+    },
+    {
+      "m": 3,
+      "k_n10": 11,
+      "t_n10": 6,
+      "eps_n10": 0.747222,
+      "S_n10_w2": 81,
+      "mu_N_n10": 75582,
+      "r_vinc_match": 4,
+      "k_vinc_match": 7,
+      "eps_vinc_match": 0.712414,
+      "S_vinc_match": 237,
+      "mu_N_vinc_match": 6435,
+      "ratio_S_vinc_match_over_S_n10": 2.9259,
+      "T_sym_raw_same_k": 2002,
+      "eps_vinc_same_k": 0.57813
+    },
+    {
+      "m": 4,
+      "k_n10": 11,
+      "t_n10": 6,
+      "eps_n10": 0.747222,
+      "S_n10_w2": 200,
+      "mu_N_n10": 7726160,
+      "r_vinc_match": 4,
+      "k_vinc_match": 7,
+      "eps_vinc_match": 0.712414,
+      "S_vinc_match": 1000,
+      "mu_N_vinc_match": 170544,
+      "ratio_S_vinc_match_over_S_n10": 5.0,
+      "T_sym_raw_same_k": 20349,
+      "eps_vinc_same_k": 0.57813
+    },
+    {
+      "m": 8,
+      "k_n10": 11,
+      "t_n10": 6,
+      "eps_n10": 0.747222,
+      "S_n10_w2": 2336,
+      "mu_N_n10": 4179822305984,
+      "r_vinc_match": 4,
+      "k_vinc_match": 7,
+      "eps_vinc_match": 0.712414,
+      "S_vinc_match": 48032,
+      "mu_N_vinc_match": 1198774720,
+      "ratio_S_vinc_match_over_S_n10": 20.5616,
+      "T_sym_raw_same_k": 11238513,
+      "eps_vinc_same_k": 0.57813
+    },
+    {
+      "m": 16,
+      "k_n10": 11,
+      "t_n10": 6,
+      "eps_n10": 0.747222,
+      "S_n10_w2": 33920,
+      "mu_N_n10": 9583831582302618368,
+      "r_vinc_match": 4,
+      "k_vinc_match": 7,
+      "eps_vinc_match": 0.712414,
+      "S_vinc_match": 2862720,
+      "mu_N_vinc_match": 15508763342592,
+      "ratio_S_vinc_match_over_S_n10": 84.3962,
+      "T_sym_raw_same_k": 9711475137,
+      "eps_vinc_same_k": 0.57813
+    },
+    {
+      "m": 2,
+      "k_n10": 13,
+      "t_n10": 6,
+      "eps_n10": 0.698555,
+      "S_n10_w2": 30,
+      "mu_N_n10": 560,
+      "r_vinc_match": 5,
+      "k_vinc_match": 9,
+      "eps_vinc_match": 0.63093,
+      "S_vinc_match": 77,
+      "mu_N_vinc_match": 220,
+      "ratio_S_vinc_match_over_S_n10": 2.5667,
+      "T_sym_raw_same_k": 210,
+      "eps_vinc_same_k": 0.540476
+    },
+    {
+      "m": 3,
+      "k_n10": 13,
+      "t_n10": 6,
+      "eps_n10": 0.698555,
+      "S_n10_w2": 90,
+      "mu_N_n10": 203490,
+      "r_vinc_match": 5,
+      "k_vinc_match": 9,
+      "eps_vinc_match": 0.63093,
+      "S_vinc_match": 732,
+      "mu_N_vinc_match": 24310,
+      "ratio_S_vinc_match_over_S_n10": 8.1333,
+      "T_sym_raw_same_k": 5005,
+      "eps_vinc_same_k": 0.540476
+    },
+    {
+      "m": 4,
+      "k_n10": 13,
+      "t_n10": 6,
+      "eps_n10": 0.698555,
+      "S_n10_w2": 216,
+      "mu_N_n10": 37442160,
+      "r_vinc_match": 5,
+      "k_vinc_match": 9,
+      "eps_vinc_match": 0.63093,
+      "S_vinc_match": 4876,
+      "mu_N_vinc_match": 1307504,
+      "ratio_S_vinc_match_over_S_n10": 22.5741,
+      "T_sym_raw_same_k": 74613,
+      "eps_vinc_same_k": 0.540476
+    },
+    {
+      "m": 8,
+      "k_n10": 13,
+      "t_n10": 6,
+      "eps_n10": 0.698555,
+      "S_n10_w2": 2400,
+      "mu_N_n10": 152724276564800,
+      "r_vinc_match": 5,
+      "k_vinc_match": 9,
+      "eps_vinc_match": 0.63093,
+      "S_vinc_match": 814512,
+      "mu_N_vinc_match": 85113005120,
+      "ratio_S_vinc_match_over_S_n10": 339.38,
+      "T_sym_raw_same_k": 131115985,
+      "eps_vinc_same_k": 0.540476
+    },
+    {
+      "m": 16,
+      "k_n10": 13,
+      "t_n10": 6,
+      "eps_n10": 0.698555,
+      "S_n10_w2": 34176,
+      "mu_N_n10": 4396029825020808717568,
+      "r_vinc_match": 5,
+      "k_vinc_match": 9,
+      "eps_vinc_match": 0.63093,
+      "S_vinc_match": 186044096,
+      "mu_N_vinc_match": 14955617450039552,
+      "ratio_S_vinc_match_over_S_n10": 5443.706,
+      "T_sym_raw_same_k": 424067747649,
+      "eps_vinc_same_k": 0.540476
+    },
+    {
+      "m": 2,
+      "k_n10": 23,
+      "t_n10": 8,
+      "eps_n10": 0.663194,
+      "S_n10_w2": 42,
+      "mu_N_n10": 2600,
+      "r_vinc_match": 5,
+      "k_vinc_match": 9,
+      "eps_vinc_match": 0.63093,
+      "S_vinc_match": 77,
+      "mu_N_vinc_match": 220,
+      "ratio_S_vinc_match_over_S_n10": 1.8333,
+      "T_sym_raw_same_k": 1365,
+      "eps_vinc_same_k": 0.442129
+    },
+    {
+      "m": 3,
+      "k_n10": 23,
+      "t_n10": 8,
+      "eps_n10": 0.663194,
+      "S_n10_w2": 162,
+      "mu_N_n10": 7888725,
+      "r_vinc_match": 5,
+      "k_vinc_match": 9,
+      "eps_vinc_match": 0.63093,
+      "S_vinc_match": 732,
+      "mu_N_vinc_match": 24310,
+      "ratio_S_vinc_match_over_S_n10": 4.5185,
+      "T_sym_raw_same_k": 167960,
+      "eps_vinc_same_k": 0.442129
+    },
+    {
+      "m": 4,
+      "k_n10": 23,
+      "t_n10": 8,
+      "eps_n10": 0.663194,
+      "S_n10_w2": 456,
+      "mu_N_n10": 15471286560,
+      "r_vinc_match": 5,
+      "k_vinc_match": 9,
+      "eps_vinc_match": 0.63093,
+      "S_vinc_match": 4876,
+      "mu_N_vinc_match": 1307504,
+      "ratio_S_vinc_match_over_S_n10": 10.693,
+      "T_sym_raw_same_k": 13037895,
+      "eps_vinc_same_k": 0.442129
+    },
+    {
+      "m": 8,
+      "k_n10": 23,
+      "t_n10": 8,
+      "eps_n10": 0.663194,
+      "S_n10_w2": 6432,
+      "mu_N_n10": 472683015379313668800,
+      "r_vinc_match": 5,
+      "k_vinc_match": 9,
+      "eps_vinc_match": 0.63093,
+      "S_vinc_match": 814512,
+      "mu_N_vinc_match": 85113005120,
+      "ratio_S_vinc_match_over_S_n10": 126.6343,
+      "T_sym_raw_same_k": 4898229264825,
+      "eps_vinc_same_k": 0.442129
+    },
+    {
+      "m": 16,
+      "k_n10": 23,
+      "t_n10": 8,
+      "eps_n10": 0.663194,
+      "S_n10_w2": 99456,
+      "mu_N_n10": 2478450833646994522795543851022080,
+      "r_vinc_match": 5,
+      "k_vinc_match": 9,
+      "eps_vinc_match": 0.63093,
+      "S_vinc_match": 186044096,
+      "mu_N_vinc_match": 14955617450039552,
+      "ratio_S_vinc_match_over_S_n10": 1870.6171,
+      "T_sym_raw_same_k": 9995636845604684001,
+      "eps_vinc_same_k": 0.442129
+    }
+  ],
+  "lean_certification": {
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "zero_mathlib": true,
+    "zero_sorry": true,
+    "zero_native_decide": true,
+    "no_mul_comm_in_NRing_or_KAlg": true,
+    "modules": [
+      "CatalyticNC.Ring",
+      "CatalyticNC.Mat",
+      "CatalyticNC.NCProgram",
+      "CatalyticNC.Barrier",
+      "CatalyticNC.FiniteDiff",
+      "CatalyticNC.NonVacuity",
+      "CatalyticNC",
+      "AxiomAudit"
+    ],
+    "audited_theorems": [
+      "CatalyticNC.Barrier.passive_nc_barrier",
+      "CatalyticNC.Barrier.passive_nc_barrier_universal",
+      "CatalyticNC.Barrier.nonpassive_nc_pure_power_barrier",
+      "CatalyticNC.Barrier.nonpassive_nc_pure_power_barrier_universal",
+      "CatalyticNC.Barrier.general_nc_unclean_barrier",
+      "CatalyticNC.FiniteDiff.fdProg_accessCount",
+      "CatalyticNC.FiniteDiff.fdProg_correct",
+      "CatalyticNC.NonVacuity.mat2_noncommutative",
+      "CatalyticNC.NonVacuity.nonvac_fd_t4_mat2",
+      "CatalyticNC.NonVacuity.nonvac_passive_t4_no_x4",
+      "CatalyticNC.NonVacuity.nonvac_nonpassive_t4_no_x4"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "elapsed_seconds": 98.53
+}
