@@ -1,0 +1,13 @@
+=== leanchecker --verbose Wall2Part2.CatalyticAmplification ===
+Running as unit: run-p616429-i628297.scope; invocation ID: d417df0a4da743389b35683bb645fd2c
+replaying Wall2Part2.CatalyticAmplification
+EXIT_CODE=0
+=== leanchecker --verbose Wall2Part2.Part1CollapseAndA5Sponge ===
+Running as unit: run-p616547-i628298.scope; invocation ID: bbc6eb19d3c34bfcb8c69936cbf1a397
+replaying Wall2Part2.Part1CollapseAndA5Sponge
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p616662-i616380.scope; invocation ID: 9d67d9c13e1647bd8ed34b25440ad106
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 3 LEAF MODULES PASSED LEANCHECKER!

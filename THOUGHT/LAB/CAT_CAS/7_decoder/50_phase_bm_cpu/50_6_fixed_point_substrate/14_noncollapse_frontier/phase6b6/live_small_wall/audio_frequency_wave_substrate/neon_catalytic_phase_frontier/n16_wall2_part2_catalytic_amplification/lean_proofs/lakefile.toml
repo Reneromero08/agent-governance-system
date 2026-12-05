@@ -1,0 +1,14 @@
+name = "wall2_part2"
+version = "0.1.0"
+defaultTargets = ["Wall2Part2", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "Wall2Part2"
+
+[[lean_lib]]
+name = "AxiomAudit"
