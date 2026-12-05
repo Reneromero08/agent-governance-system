@@ -1,0 +1,27 @@
+Running as unit: run-p467788-i481050.scope; invocation ID: 0a44290489244f0a8d0574f2757c37c3
+'CatalyticPower.Mat.elemUnit_anticomm_nonzero' depends on axioms: [propext, Quot.sound]
+'CatalyticPower.FiniteDiff.fwdDiff_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticPower.FiniteDiff.nc_binomial_expand' depends on axioms: [propext, Quot.sound]
+'CatalyticPower.FiniteDiff.nc_finitediff_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticPower.FiniteDiff.fd1_unnormalized_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticPower.FiniteDiff.fd1_catalytic_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticPower.RecursivePower.recPower_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticPower.RecursivePower.recPower_mat2_mod7_r2_h2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticPower.RecursivePower.recPower_mat2_mod7_r3_h2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticPower.RecursivePower.recPower_mat3_mod7_r2_h2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticPower.RecursivePower.recPower_mat3_mod11_r4_h2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticPower.DepthZeroSweep.depth0_linear_sweep_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticPower.DepthZeroSweep.depth0_imm_sweep_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticPower.DepthZeroSweep.depth0_pow_sweep_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalyticPower.DepthZeroSweep.phiMV_add' depends on axioms: [propext, Quot.sound]
+'CatalyticPower.DepthZeroSweep.depth0_mahajan_vinay_sweep_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CatalyticPower.Barriers.one_call_additivity_law' does not depend on any axioms
+'CatalyticPower.Barriers.one_call_squaring_impossible' does not depend on any axioms
+'CatalyticPower.Barriers.one_call_squaring_impossible_mod7' depends on axioms: [propext, Quot.sound]
+'CatalyticPower.Barriers.one_call_squaring_impossible_mat2_mod2' depends on axioms: [propext, Quot.sound]
+'CatalyticPower.Barriers.one_call_squaring_impossible_matn' depends on axioms: [propext, Quot.sound]
+'CatalyticPower.Barriers.pebbling_chain_call_lower_bound' does not depend on any axioms
+'CatalyticPower.Barriers.two_call_clean_nc_squaring_impossible' depends on axioms: [propext, Quot.sound]
+'CatalyticPower.Barriers.three_call_sym_squaring_identity' does not depend on any axioms

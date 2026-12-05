@@ -1,0 +1,31 @@
+Lean 4.35.0 Sequential Leaf Kernel Verification Receipt (Stage N14-A)
+Toolchain: leanprover/lean4:v4.35.0
+Memory Guard: systemd-run --user --scope -p MemoryMax=16G -p MemorySwapMax=0
+Policy: Explicit leaf modules sequentially; NEVER bare package prefix.
+
+=== LEAF MODULE: SublinearSTCONN.ModArith ===
+Running as unit: run-p494315-i465980.scope; invocation ID: fa3c09ab85d84c8da7536a037e19cddd
+replaying SublinearSTCONN.ModArith
+EXIT_CODE=0
+
+=== LEAF MODULE: SublinearSTCONN.SublinearRecurrence ===
+Running as unit: run-p494482-i466012.scope; invocation ID: 82622764a5a341c5b5aaffa4ef4b6f99
+replaying SublinearSTCONN.SublinearRecurrence
+EXIT_CODE=0
+
+=== LEAF MODULE: SublinearSTCONN.DotProductExpander ===
+Running as unit: run-p494619-i466014.scope; invocation ID: 45f8c85e3446464eb1229ae7ec9a67d9
+replaying SublinearSTCONN.DotProductExpander
+EXIT_CODE=0
+
+=== LEAF MODULE: SublinearSTCONN.BarriersAndControls ===
+Running as unit: run-p494710-i466022.scope; invocation ID: 820e73e33eae46169a5c7ebe39815d41
+replaying SublinearSTCONN.BarriersAndControls
+EXIT_CODE=0
+
+=== LEAF MODULE: AxiomAudit ===
+Running as unit: run-p495684-i425217.scope; invocation ID: 94c77293c33c4bc187a7f3cb5b5516b8
+replaying AxiomAudit
+EXIT_CODE=0
+
+ALL 5 LEAF MODULES PASSED LEANCHECKER KERNEL VERIFICATION (EXIT_CODE=0).

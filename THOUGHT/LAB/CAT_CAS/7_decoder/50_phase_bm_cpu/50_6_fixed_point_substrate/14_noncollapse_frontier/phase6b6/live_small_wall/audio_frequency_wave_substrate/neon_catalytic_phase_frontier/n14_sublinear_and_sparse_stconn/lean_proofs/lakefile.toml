@@ -1,0 +1,14 @@
+name = "sublinear_stconn"
+version = "0.1.0"
+defaultTargets = ["SublinearSTCONN", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "SublinearSTCONN"
+
+[[lean_lib]]
+name = "AxiomAudit"

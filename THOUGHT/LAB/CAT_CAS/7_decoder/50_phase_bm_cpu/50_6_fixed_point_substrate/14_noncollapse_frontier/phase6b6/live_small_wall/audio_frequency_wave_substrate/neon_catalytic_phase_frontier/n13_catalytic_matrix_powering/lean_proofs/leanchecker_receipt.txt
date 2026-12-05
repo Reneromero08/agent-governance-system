@@ -1,0 +1,30 @@
+Stage N13-A Sequential Leaf-Only leanchecker Receipt (Lean 4.35.0)
+Safety wrapper: systemd-run --user --scope -p MemoryMax=16G -p MemorySwapMax=0
+Policy: strictly sequential ONE leaf submodule at a time (NO top-level package prefix)
+================================================================================
+--- Module: CatalyticPower.Ring ---
+exit_code=0 max_rss_kb=437916 elapsed=0:23.89
+Running as unit: run-p467807-i481053.scope; invocation ID: ebd2eef749c5439fb1b6ecc651a377b4
+replaying CatalyticPower.Ring
+--- Module: CatalyticPower.FiniteDiff ---
+exit_code=0 max_rss_kb=439152 elapsed=0:24.94
+Running as unit: run-p467943-i481059.scope; invocation ID: ae1a5e7ad6dd4ce1ac5cdf7c022f1f9a
+replaying CatalyticPower.FiniteDiff
+--- Module: CatalyticPower.RecursivePower ---
+exit_code=0 max_rss_kb=440028 elapsed=0:25.47
+Running as unit: run-p468100-i481073.scope; invocation ID: 6a7500c4200c4e8284109dc5e7b8adca
+replaying CatalyticPower.RecursivePower
+--- Module: CatalyticPower.DepthZeroSweep ---
+exit_code=0 max_rss_kb=438728 elapsed=0:26.14
+Running as unit: run-p468272-i481078.scope; invocation ID: 8bd1a96f952d4fa3aeb8b5f95c5eb8b9
+replaying CatalyticPower.DepthZeroSweep
+--- Module: CatalyticPower.Barriers ---
+exit_code=0 max_rss_kb=438164 elapsed=0:23.48
+Running as unit: run-p468531-i512428.scope; invocation ID: 9c565fa473f04c37af7b14705687138c
+replaying CatalyticPower.Barriers
+--- Module: AxiomAudit ---
+exit_code=0 max_rss_kb=438980 elapsed=0:23.31
+Running as unit: run-p469284-i512480.scope; invocation ID: 22f1dfbe512746a1856f93bda9520ad7
+replaying AxiomAudit
+================================================================================
+ALL 6/6 LEAF SUBMODULES PASSED INDEPENDENT KERNEL CHECK (FAIL = 0)

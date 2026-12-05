@@ -1,0 +1,25 @@
+=== leanchecker --verbose CatalyticSTCONN.ModArith ===
+Running as unit: run-p467076-i433004.scope; invocation ID: faa8210a93024d7981a97c4143bf7f9d
+replaying CatalyticSTCONN.ModArith
+EXIT_CODE=0
+=== leanchecker --verbose CatalyticSTCONN.ThresholdGadget ===
+Running as unit: run-p467281-i449661.scope; invocation ID: 6b6261d0f13243ec8964da47e2457c87
+replaying CatalyticSTCONN.ThresholdGadget
+EXIT_CODE=0
+=== leanchecker --verbose CatalyticSTCONN.MatrixPower ===
+Running as unit: run-p467397-i449666.scope; invocation ID: f612bfaf3ebb46ae9c06ac43a47c8f3d
+replaying CatalyticSTCONN.MatrixPower
+EXIT_CODE=0
+=== leanchecker --verbose CatalyticSTCONN.RecursiveCatalytic ===
+Running as unit: run-p467520-i449690.scope; invocation ID: 6df5819de13a4f09a023f4f821b93e23
+replaying CatalyticSTCONN.RecursiveCatalytic
+EXIT_CODE=0
+=== leanchecker --verbose CatalyticSTCONN.DiamondControl ===
+Running as unit: run-p467743-i488328.scope; invocation ID: da68a9fc816d4a24b85977146dc30429
+replaying CatalyticSTCONN.DiamondControl
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p467890-i488329.scope; invocation ID: 292a4c17e4ae43338e5ec1288c9c033a
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 6 LEAF MODULES PASSED LEANCHECKER!

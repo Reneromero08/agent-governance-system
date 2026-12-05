@@ -1,0 +1,9 @@
+.lake/
+__pycache__/
+*.pyc
+*.pyo
+*.o
+*.so
+*.pdf
+*.aux
+*.log

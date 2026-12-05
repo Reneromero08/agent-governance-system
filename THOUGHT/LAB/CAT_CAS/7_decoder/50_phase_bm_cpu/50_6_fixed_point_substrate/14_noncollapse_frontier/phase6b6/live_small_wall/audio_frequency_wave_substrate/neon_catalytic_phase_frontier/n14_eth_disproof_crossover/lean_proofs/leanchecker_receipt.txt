@@ -1,0 +1,21 @@
+=== leanchecker --verbose EthCrossover.SwapSpectral ===
+Running as unit: run-p491149-i465916.scope; invocation ID: 9383e1e1055d423e82de004bd645b8fb
+replaying EthCrossover.SwapSpectral
+EXIT_CODE=0
+=== leanchecker --verbose EthCrossover.BeigelTaruiAndMobius ===
+Running as unit: run-p491304-i465924.scope; invocation ID: 8cb9c96a8c604fd3a0f3cb71a61cfdab
+replaying EthCrossover.BeigelTaruiAndMobius
+EXIT_CODE=0
+=== leanchecker --verbose EthCrossover.CatalyticObstruction ===
+Running as unit: run-p491421-i513520.scope; invocation ID: 3447c988f1eb48bca9e41a548ab9b4d8
+replaying EthCrossover.CatalyticObstruction
+EXIT_CODE=0
+=== leanchecker --verbose EthCrossover.SublinearModularSAT ===
+Running as unit: run-p491519-i513521.scope; invocation ID: 54165eb4d4b047129050e64da8a6069d
+replaying EthCrossover.SublinearModularSAT
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p491664-i513523.scope; invocation ID: 3870fb8f05e544a681c0a6f2675d3b8f
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 5 LEAF MODULES PASSED LEANCHECKER!

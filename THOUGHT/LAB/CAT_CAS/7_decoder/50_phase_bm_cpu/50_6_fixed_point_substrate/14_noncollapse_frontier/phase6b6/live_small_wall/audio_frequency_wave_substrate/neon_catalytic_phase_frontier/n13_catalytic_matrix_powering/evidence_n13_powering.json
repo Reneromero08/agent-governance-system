@@ -1,0 +1,1181 @@
+{
+  "stage": "N13-A",
+  "verdict": "SHARP_OMEGA_PLUS_1_BASELINE",
+  "headline_summary": "Matches O(n^{omega + 1 + o(1)}) deterministic time in O(log n) clean space for A^n mod p, IMM(A_1..A_n) mod m, DET(A) mod m, and charpoly(A) mod m (improving naive arXiv:2610.24377 Thm 4.3 by n^{0.585} on A^n and achieving division-free depth-0 DET), beats n^{omega+1} on A^n v / Krylov (O~(n^3)) and Block-Krylov (n^{2.6787}), and establishes unconditional 1-call additivity, 2-call NC, tensor-flattening, and Sym^2(M_n) barriers obstructing sub-n^{omega+1} for A^n and DET.",
+  "primary_source_arxiv_2610_24377v1": {
+    "authors": "Adelmo Morrison Orozco, Nathan Sheffield, Ryan Williams",
+    "date": "2026-10-17",
+    "machine_model": "Catalytic RAM / Dirty-XOR-output TM (equivalent to 2-output-pass XOR model)",
+    "thm_1_1_sym": "O(log(w) + d) clean space, O(w log w) catalytic space, O~(w * 2^d) time",
+    "thm_4_3_arith": "O(log(w) + d + log(T) + S) clean space, O~(w log |K|) catalytic space, O~(w * 3^d * T) time",
+    "cor_4_11_matmul": "O(log n + log m) clean space, n^{omega+o(1)} polylog(m) time and catalytic space",
+    "mentions_An_IMM_DET": false,
+    "minor_clarification_noted": "Thm 4.3 proof p.14-15 omits explicit per-step helper-reset lines R_i^(1) -= R_k and R_i^(2) -= R_j during the 3rd call to A_ell; global restoration still holds under paired A_{ell+1} / A_{ell+1}^{-1} with private per-layer helpers, and adding those 2 lines restores per-step helper cleanliness cleanly at the same 3^d call count."
+  },
+  "phase0_thm43_helper_reset_audit": [
+    {
+      "p": 2,
+      "n": 3,
+      "output_Ri_exact": true,
+      "unpatched_helpers_left_dirty": true,
+      "patched_helpers_restored_in_3_calls": true,
+      "lower_layer_computed_invariant_kept": true
+    },
+    {
+      "p": 7,
+      "n": 3,
+      "output_Ri_exact": true,
+      "unpatched_helpers_left_dirty": true,
+      "patched_helpers_restored_in_3_calls": true,
+      "lower_layer_computed_invariant_kept": true
+    }
+  ],
+  "phase1_positive_control_1a_fd_1level": [
+    {
+      "r": 2,
+      "p": 7,
+      "n": 2,
+      "calls_A": 3,
+      "expected_calls": 3,
+      "matmuls": 3,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 2,
+      "p": 7,
+      "n": 3,
+      "calls_A": 3,
+      "expected_calls": 3,
+      "matmuls": 3,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 2,
+      "p": 7,
+      "n": 5,
+      "calls_A": 3,
+      "expected_calls": 3,
+      "matmuls": 3,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 2,
+      "p": 7,
+      "n": 8,
+      "calls_A": 3,
+      "expected_calls": 3,
+      "matmuls": 3,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 3,
+      "p": 7,
+      "n": 2,
+      "calls_A": 4,
+      "expected_calls": 4,
+      "matmuls": 8,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 3,
+      "p": 7,
+      "n": 3,
+      "calls_A": 4,
+      "expected_calls": 4,
+      "matmuls": 8,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 3,
+      "p": 7,
+      "n": 5,
+      "calls_A": 4,
+      "expected_calls": 4,
+      "matmuls": 8,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 3,
+      "p": 7,
+      "n": 8,
+      "calls_A": 4,
+      "expected_calls": 4,
+      "matmuls": 8,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 4,
+      "p": 11,
+      "n": 2,
+      "calls_A": 5,
+      "expected_calls": 5,
+      "matmuls": 10,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 4,
+      "p": 11,
+      "n": 3,
+      "calls_A": 5,
+      "expected_calls": 5,
+      "matmuls": 10,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 4,
+      "p": 11,
+      "n": 5,
+      "calls_A": 5,
+      "expected_calls": 5,
+      "matmuls": 10,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 4,
+      "p": 11,
+      "n": 8,
+      "calls_A": 5,
+      "expected_calls": 5,
+      "matmuls": 10,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 5,
+      "p": 11,
+      "n": 2,
+      "calls_A": 6,
+      "expected_calls": 6,
+      "matmuls": 18,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 5,
+      "p": 11,
+      "n": 3,
+      "calls_A": 6,
+      "expected_calls": 6,
+      "matmuls": 18,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 5,
+      "p": 11,
+      "n": 5,
+      "calls_A": 6,
+      "expected_calls": 6,
+      "matmuls": 18,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 5,
+      "p": 11,
+      "n": 8,
+      "calls_A": 6,
+      "expected_calls": 6,
+      "matmuls": 18,
+      "dirty_restored": true,
+      "output_exact": true
+    }
+  ],
+  "phase1_positive_control_1b_fd_recursive": [
+    {
+      "r": 2,
+      "h": 1,
+      "power": 2,
+      "p": 7,
+      "n": 2,
+      "leaf_calls": 3,
+      "expected_leaf_calls": 3,
+      "matmuls": 3,
+      "clean_stack_bits": 2,
+      "catalytic_matrix_regs": 2,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 2,
+      "h": 2,
+      "power": 4,
+      "p": 7,
+      "n": 4,
+      "leaf_calls": 9,
+      "expected_leaf_calls": 9,
+      "matmuls": 12,
+      "clean_stack_bits": 4,
+      "catalytic_matrix_regs": 3,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 2,
+      "h": 3,
+      "power": 8,
+      "p": 7,
+      "n": 6,
+      "leaf_calls": 27,
+      "expected_leaf_calls": 27,
+      "matmuls": 39,
+      "clean_stack_bits": 6,
+      "catalytic_matrix_regs": 4,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 2,
+      "h": 3,
+      "power": 8,
+      "p": 11,
+      "n": 8,
+      "leaf_calls": 27,
+      "expected_leaf_calls": 27,
+      "matmuls": 39,
+      "clean_stack_bits": 6,
+      "catalytic_matrix_regs": 4,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 3,
+      "h": 1,
+      "power": 3,
+      "p": 7,
+      "n": 3,
+      "leaf_calls": 4,
+      "expected_leaf_calls": 4,
+      "matmuls": 8,
+      "clean_stack_bits": 3,
+      "catalytic_matrix_regs": 2,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 3,
+      "h": 2,
+      "power": 9,
+      "p": 7,
+      "n": 5,
+      "leaf_calls": 16,
+      "expected_leaf_calls": 16,
+      "matmuls": 40,
+      "clean_stack_bits": 6,
+      "catalytic_matrix_regs": 3,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 3,
+      "h": 3,
+      "power": 27,
+      "p": 11,
+      "n": 4,
+      "leaf_calls": 64,
+      "expected_leaf_calls": 64,
+      "matmuls": 168,
+      "clean_stack_bits": 9,
+      "catalytic_matrix_regs": 4,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 4,
+      "h": 1,
+      "power": 4,
+      "p": 11,
+      "n": 3,
+      "leaf_calls": 5,
+      "expected_leaf_calls": 5,
+      "matmuls": 10,
+      "clean_stack_bits": 3,
+      "catalytic_matrix_regs": 2,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 4,
+      "h": 2,
+      "power": 16,
+      "p": 11,
+      "n": 6,
+      "leaf_calls": 25,
+      "expected_leaf_calls": 25,
+      "matmuls": 60,
+      "clean_stack_bits": 6,
+      "catalytic_matrix_regs": 3,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 4,
+      "h": 3,
+      "power": 64,
+      "p": 13,
+      "n": 3,
+      "leaf_calls": 125,
+      "expected_leaf_calls": 125,
+      "matmuls": 310,
+      "clean_stack_bits": 9,
+      "catalytic_matrix_regs": 4,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 5,
+      "h": 1,
+      "power": 5,
+      "p": 11,
+      "n": 4,
+      "leaf_calls": 6,
+      "expected_leaf_calls": 6,
+      "matmuls": 18,
+      "clean_stack_bits": 3,
+      "catalytic_matrix_regs": 2,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 5,
+      "h": 2,
+      "power": 25,
+      "p": 11,
+      "n": 8,
+      "leaf_calls": 36,
+      "expected_leaf_calls": 36,
+      "matmuls": 126,
+      "clean_stack_bits": 6,
+      "catalytic_matrix_regs": 3,
+      "dirty_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 5,
+      "h": 3,
+      "power": 125,
+      "p": 13,
+      "n": 2,
+      "leaf_calls": 216,
+      "expected_leaf_calls": 216,
+      "matmuls": 774,
+      "clean_stack_bits": 9,
+      "catalytic_matrix_regs": 4,
+      "dirty_restored": true,
+      "output_exact": true
+    }
+  ],
+  "phase1_positive_control_1c_padic_small_p": [
+    {
+      "r": 3,
+      "h": 1,
+      "power": 3,
+      "p": 2,
+      "n": 4,
+      "v_p_r_fact": 1,
+      "lifted_modulus": 4,
+      "lifted_bits_exact": 2.0,
+      "legendre_bound_r_plus_log2_r": 4.585,
+      "leaf_calls": 8,
+      "expected_leaf_calls": 8,
+      "dirty_W_T_H_all_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 3,
+      "h": 2,
+      "power": 9,
+      "p": 2,
+      "n": 4,
+      "v_p_r_fact": 1,
+      "lifted_modulus": 4,
+      "lifted_bits_exact": 2.0,
+      "legendre_bound_r_plus_log2_r": 4.585,
+      "leaf_calls": 128,
+      "expected_leaf_calls": 128,
+      "dirty_W_T_H_all_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 5,
+      "h": 1,
+      "power": 5,
+      "p": 2,
+      "n": 3,
+      "v_p_r_fact": 3,
+      "lifted_modulus": 16,
+      "lifted_bits_exact": 4.0,
+      "legendre_bound_r_plus_log2_r": 7.3219,
+      "leaf_calls": 12,
+      "expected_leaf_calls": 12,
+      "dirty_W_T_H_all_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 5,
+      "h": 2,
+      "power": 25,
+      "p": 2,
+      "n": 3,
+      "v_p_r_fact": 3,
+      "lifted_modulus": 16,
+      "lifted_bits_exact": 4.0,
+      "legendre_bound_r_plus_log2_r": 7.3219,
+      "leaf_calls": 288,
+      "expected_leaf_calls": 288,
+      "dirty_W_T_H_all_restored": true,
+      "output_exact": true
+    },
+    {
+      "r": 4,
+      "h": 2,
+      "power": 16,
+      "p": 3,
+      "n": 4,
+      "v_p_r_fact": 1,
+      "lifted_modulus": 9,
+      "lifted_bits_exact": 3.1699,
+      "legendre_bound_r_plus_log2_r": 6.0,
+      "leaf_calls": 200,
+      "expected_leaf_calls": 200,
+      "dirty_W_T_H_all_restored": true,
+      "output_exact": true
+    }
+  ],
+  "phase1_positive_control_1d_depth0_imm": [
+    {
+      "n": 3,
+      "k": 5,
+      "m": 2,
+      "matmuls_total_with_restore": 20,
+      "dirty_restored": true,
+      "all_prefixes_exact": true
+    },
+    {
+      "n": 4,
+      "k": 6,
+      "m": 6,
+      "matmuls_total_with_restore": 24,
+      "dirty_restored": true,
+      "all_prefixes_exact": true
+    },
+    {
+      "n": 5,
+      "k": 7,
+      "m": 11,
+      "matmuls_total_with_restore": 28,
+      "dirty_restored": true,
+      "all_prefixes_exact": true
+    },
+    {
+      "n": 6,
+      "k": 8,
+      "m": 101,
+      "matmuls_total_with_restore": 32,
+      "dirty_restored": true,
+      "all_prefixes_exact": true
+    }
+  ],
+  "phase1_positive_control_1d_depth0_det_charpoly": [
+    {
+      "n": 2,
+      "m": 2,
+      "matmuls_blackbox_dirty_T_scratch": 16,
+      "matmuls_fused_linear_output": 8,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 2,
+      "m": 3,
+      "matmuls_blackbox_dirty_T_scratch": 16,
+      "matmuls_fused_linear_output": 8,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 2,
+      "m": 6,
+      "matmuls_blackbox_dirty_T_scratch": 16,
+      "matmuls_fused_linear_output": 8,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 2,
+      "m": 10,
+      "matmuls_blackbox_dirty_T_scratch": 16,
+      "matmuls_fused_linear_output": 8,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 2,
+      "m": 101,
+      "matmuls_blackbox_dirty_T_scratch": 16,
+      "matmuls_fused_linear_output": 8,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 3,
+      "m": 2,
+      "matmuls_blackbox_dirty_T_scratch": 24,
+      "matmuls_fused_linear_output": 12,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 3,
+      "m": 3,
+      "matmuls_blackbox_dirty_T_scratch": 24,
+      "matmuls_fused_linear_output": 12,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 3,
+      "m": 6,
+      "matmuls_blackbox_dirty_T_scratch": 24,
+      "matmuls_fused_linear_output": 12,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 3,
+      "m": 10,
+      "matmuls_blackbox_dirty_T_scratch": 24,
+      "matmuls_fused_linear_output": 12,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 3,
+      "m": 101,
+      "matmuls_blackbox_dirty_T_scratch": 24,
+      "matmuls_fused_linear_output": 12,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 4,
+      "m": 2,
+      "matmuls_blackbox_dirty_T_scratch": 32,
+      "matmuls_fused_linear_output": 16,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 4,
+      "m": 3,
+      "matmuls_blackbox_dirty_T_scratch": 32,
+      "matmuls_fused_linear_output": 16,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 4,
+      "m": 6,
+      "matmuls_blackbox_dirty_T_scratch": 32,
+      "matmuls_fused_linear_output": 16,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 4,
+      "m": 10,
+      "matmuls_blackbox_dirty_T_scratch": 32,
+      "matmuls_fused_linear_output": 16,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 4,
+      "m": 101,
+      "matmuls_blackbox_dirty_T_scratch": 32,
+      "matmuls_fused_linear_output": 16,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 5,
+      "m": 2,
+      "matmuls_blackbox_dirty_T_scratch": 40,
+      "matmuls_fused_linear_output": 20,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 5,
+      "m": 3,
+      "matmuls_blackbox_dirty_T_scratch": 40,
+      "matmuls_fused_linear_output": 20,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 5,
+      "m": 6,
+      "matmuls_blackbox_dirty_T_scratch": 40,
+      "matmuls_fused_linear_output": 20,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 5,
+      "m": 10,
+      "matmuls_blackbox_dirty_T_scratch": 40,
+      "matmuls_fused_linear_output": 20,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 5,
+      "m": 101,
+      "matmuls_blackbox_dirty_T_scratch": 40,
+      "matmuls_fused_linear_output": 20,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 6,
+      "m": 2,
+      "matmuls_blackbox_dirty_T_scratch": 48,
+      "matmuls_fused_linear_output": 24,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 6,
+      "m": 3,
+      "matmuls_blackbox_dirty_T_scratch": 48,
+      "matmuls_fused_linear_output": 24,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 6,
+      "m": 6,
+      "matmuls_blackbox_dirty_T_scratch": 48,
+      "matmuls_fused_linear_output": 24,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 6,
+      "m": 10,
+      "matmuls_blackbox_dirty_T_scratch": 48,
+      "matmuls_fused_linear_output": 24,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 6,
+      "m": 101,
+      "matmuls_blackbox_dirty_T_scratch": 48,
+      "matmuls_fused_linear_output": 24,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 7,
+      "m": 2,
+      "matmuls_blackbox_dirty_T_scratch": 56,
+      "matmuls_fused_linear_output": 28,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 7,
+      "m": 3,
+      "matmuls_blackbox_dirty_T_scratch": 56,
+      "matmuls_fused_linear_output": 28,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 7,
+      "m": 6,
+      "matmuls_blackbox_dirty_T_scratch": 56,
+      "matmuls_fused_linear_output": 28,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 7,
+      "m": 10,
+      "matmuls_blackbox_dirty_T_scratch": 56,
+      "matmuls_fused_linear_output": 28,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 7,
+      "m": 101,
+      "matmuls_blackbox_dirty_T_scratch": 56,
+      "matmuls_fused_linear_output": 28,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 8,
+      "m": 2,
+      "matmuls_blackbox_dirty_T_scratch": 64,
+      "matmuls_fused_linear_output": 32,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 8,
+      "m": 3,
+      "matmuls_blackbox_dirty_T_scratch": 64,
+      "matmuls_fused_linear_output": 32,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 8,
+      "m": 6,
+      "matmuls_blackbox_dirty_T_scratch": 64,
+      "matmuls_fused_linear_output": 32,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 8,
+      "m": 10,
+      "matmuls_blackbox_dirty_T_scratch": 64,
+      "matmuls_fused_linear_output": 32,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    },
+    {
+      "n": 8,
+      "m": 101,
+      "matmuls_blackbox_dirty_T_scratch": 64,
+      "matmuls_fused_linear_output": 32,
+      "det_exact": true,
+      "charpoly_dirty_add_exact": true,
+      "dirty_R_C_T_all_restored": true
+    }
+  ],
+  "phase1_positive_control_1d_depth0_krylov": [
+    {
+      "n": 4,
+      "m": 2,
+      "matvecs_total_with_restore": 16,
+      "dirty_restored": true,
+      "krylov_exact": true
+    },
+    {
+      "n": 5,
+      "m": 6,
+      "matvecs_total_with_restore": 20,
+      "dirty_restored": true,
+      "krylov_exact": true
+    },
+    {
+      "n": 6,
+      "m": 11,
+      "matvecs_total_with_restore": 24,
+      "dirty_restored": true,
+      "krylov_exact": true
+    },
+    {
+      "n": 8,
+      "m": 101,
+      "matvecs_total_with_restore": 32,
+      "dirty_restored": true,
+      "krylov_exact": true
+    }
+  ],
+  "phase1_negative_control_1_2call_nc_squaring": {
+    "p": 7,
+    "exhaustive_2call_quad_space": 1764,
+    "two_call_valid_hits": 0,
+    "noncomm_witness_WA_minus_AW_nonzero": true,
+    "cross_term_leak_exact_match": true,
+    "three_call_sym_trials_passed": 100
+  },
+  "phase1_negative_control_2_p_le_r": [
+    {
+      "r": 2,
+      "p": 2,
+      "r_fact_mod_p": 0,
+      "fd_sum_is_zero": true,
+      "target_Ar_is_nonzero": true,
+      "fails_as_expected": true
+    },
+    {
+      "r": 3,
+      "p": 2,
+      "r_fact_mod_p": 0,
+      "fd_sum_is_zero": true,
+      "target_Ar_is_nonzero": true,
+      "fails_as_expected": true
+    },
+    {
+      "r": 3,
+      "p": 3,
+      "r_fact_mod_p": 0,
+      "fd_sum_is_zero": true,
+      "target_Ar_is_nonzero": true,
+      "fails_as_expected": true
+    },
+    {
+      "r": 4,
+      "p": 2,
+      "r_fact_mod_p": 0,
+      "fd_sum_is_zero": true,
+      "target_Ar_is_nonzero": true,
+      "fails_as_expected": true
+    },
+    {
+      "r": 4,
+      "p": 3,
+      "r_fact_mod_p": 0,
+      "fd_sum_is_zero": true,
+      "target_Ar_is_nonzero": true,
+      "fails_as_expected": true
+    },
+    {
+      "r": 5,
+      "p": 2,
+      "r_fact_mod_p": 0,
+      "fd_sum_is_zero": true,
+      "target_Ar_is_nonzero": true,
+      "fails_as_expected": true
+    },
+    {
+      "r": 5,
+      "p": 3,
+      "r_fact_mod_p": 0,
+      "fd_sum_is_zero": true,
+      "target_Ar_is_nonzero": true,
+      "fails_as_expected": true
+    },
+    {
+      "r": 5,
+      "p": 5,
+      "r_fact_mod_p": 0,
+      "fd_sum_is_zero": true,
+      "target_Ar_is_nonzero": true,
+      "fails_as_expected": true
+    }
+  ],
+  "phase2_indirect_table_2call_squaring": [
+    {
+      "n": 2,
+      "h": 1,
+      "power": 2,
+      "p": 2,
+      "leaf_calls_compute": 2,
+      "expected_2_pow_h": 2,
+      "thm43_3_pow_h": 3,
+      "dirty_R_restored": true,
+      "dirty_H_restored": true,
+      "output_exact": true
+    },
+    {
+      "n": 2,
+      "h": 2,
+      "power": 4,
+      "p": 2,
+      "leaf_calls_compute": 4,
+      "expected_2_pow_h": 4,
+      "thm43_3_pow_h": 9,
+      "dirty_R_restored": true,
+      "dirty_H_restored": true,
+      "output_exact": true
+    },
+    {
+      "n": 2,
+      "h": 3,
+      "power": 8,
+      "p": 2,
+      "leaf_calls_compute": 8,
+      "expected_2_pow_h": 8,
+      "thm43_3_pow_h": 27,
+      "dirty_R_restored": true,
+      "dirty_H_restored": true,
+      "output_exact": true
+    },
+    {
+      "n": 3,
+      "h": 2,
+      "power": 4,
+      "p": 2,
+      "leaf_calls_compute": 4,
+      "expected_2_pow_h": 4,
+      "thm43_3_pow_h": 9,
+      "dirty_R_restored": true,
+      "dirty_H_restored": true,
+      "output_exact": true
+    },
+    {
+      "n": 2,
+      "h": 2,
+      "power": 4,
+      "p": 3,
+      "leaf_calls_compute": 4,
+      "expected_2_pow_h": 4,
+      "thm43_3_pow_h": 9,
+      "dirty_R_restored": true,
+      "dirty_H_restored": true,
+      "output_exact": true
+    },
+    {
+      "n": 2,
+      "h": 3,
+      "power": 8,
+      "p": 3,
+      "leaf_calls_compute": 8,
+      "expected_2_pow_h": 8,
+      "thm43_3_pow_h": 27,
+      "dirty_R_restored": true,
+      "dirty_H_restored": true,
+      "output_exact": true
+    },
+    {
+      "n": 2,
+      "h": 2,
+      "power": 4,
+      "p": 5,
+      "leaf_calls_compute": 4,
+      "expected_2_pow_h": 4,
+      "thm43_3_pow_h": 9,
+      "dirty_R_restored": true,
+      "dirty_H_restored": true,
+      "output_exact": true
+    }
+  ],
+  "phase2_imm_tensor_flattening_ranks": [
+    {
+      "n": 2,
+      "r": 2,
+      "indep_set_size": 1,
+      "flattening_rank": 4,
+      "formula_n_pow_2k": 4,
+      "disjoint_support_proof": true
+    },
+    {
+      "n": 2,
+      "r": 3,
+      "indep_set_size": 2,
+      "flattening_rank": 16,
+      "formula_n_pow_2k": 16,
+      "disjoint_support_proof": true
+    },
+    {
+      "n": 2,
+      "r": 4,
+      "indep_set_size": 2,
+      "flattening_rank": 16,
+      "formula_n_pow_2k": 16,
+      "disjoint_support_proof": true
+    },
+    {
+      "n": 3,
+      "r": 2,
+      "indep_set_size": 1,
+      "flattening_rank": 9,
+      "formula_n_pow_2k": 9,
+      "disjoint_support_proof": true
+    },
+    {
+      "n": 3,
+      "r": 3,
+      "indep_set_size": 2,
+      "flattening_rank": 81,
+      "formula_n_pow_2k": 81,
+      "disjoint_support_proof": true
+    },
+    {
+      "n": 3,
+      "r": 4,
+      "indep_set_size": 2,
+      "flattening_rank": 81,
+      "formula_n_pow_2k": 81,
+      "disjoint_support_proof": true
+    }
+  ],
+  "phase2_1call_additivity_barrier": {
+    "M2_F2_char2_anticommutator_nonzero": true,
+    "M2_F2_witness_w": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "M2_F2_witness_B": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "M2_F2_wB_plus_Bw": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "Z3_exhaustive_F_for_squaring_hits": 0,
+    "Z3_linear_homomorphisms_hits": 3
+  },
+  "asymptotic_comparison": {
+    "omega_classical": 2.371339,
+    "alpha_rect_classical": 0.321334,
+    "omega_family379": 2.25,
+    "alpha_rect_family379": 0.5,
+    "omega_plus_1_classical": 3.371339,
+    "omega_plus_1_family379": 3.25,
+    "omega_plus_log2_3_classical": 3.956302,
+    "r_ary_call_exponents_log_r_of_r_plus_1": {
+      "r=2": 1.584963,
+      "r=3": 1.26186,
+      "r=4": 1.160964,
+      "r=5": 1.113283,
+      "r=8": 1.056642,
+      "r=16": 1.021866,
+      "r=32": 1.008879
+    },
+    "r_log_n_factor_check": {
+      "n=2^8": 1.36901,
+      "n=2^16": 1.274429,
+      "n=2^32": 1.217669,
+      "n=2^64": 1.179839,
+      "n=2^128": 1.152925
+    },
+    "algorithms": [
+      {
+        "problem": "MatMul A*B mod m (arXiv:2610.24377 Cor. 4.11)",
+        "time_exp_classical": 2.371339,
+        "time_exp_family379": 2.25,
+        "clean_space": "O(log n + log m)",
+        "catalytic_space": "n^{omega + o(1)} polylog(m)",
+        "notes": "Baseline from Orozco-Sheffield-Williams (Oct 2026); mult depth 1."
+      },
+      {
+        "problem": "A^n mod m via naive arXiv:2610.24377 Thm 4.3 (binary squaring)",
+        "time_exp_classical": 3.956302,
+        "time_exp_family379": 3.834963,
+        "clean_space": "O(log n + log m)",
+        "catalytic_space": "n^{omega + o(1)} polylog(m)",
+        "notes": "Depth d = log_2 n -> 3^d = n^{1.58496} calls."
+      },
+      {
+        "problem": "A^n mod p via r-ary FiniteDiff + Cor. 4.11 (r = ceil(log_2 n)) [THIS WORK]",
+        "time_exp_classical": 3.371339,
+        "time_exp_family379": 3.25,
+        "clean_space": "O(log n + log p)",
+        "catalytic_space": "n^{omega + o(1)} polylog(n, p) [SUB-CUBIC!]",
+        "notes": "Beats naive Thm 4.3 by n^{0.585}. Works directly for p > r, and for p <= r via Legendre O(log n)-bit p-adic lift Z/p^{v_p(r!)+1}Z + coprime r."
+      },
+      {
+        "problem": "A^n mod p via 2-Call Indirect Helper Tables (small p = n^{o(1)}) [THIS WORK]",
+        "time_exp_classical": 3.371339,
+        "time_exp_family379": 3.25,
+        "clean_space": "O(log n + log p)",
+        "catalytic_space": "p^2 * n^{omega + o(1)} polylog(n)",
+        "notes": "Breaks 3-call algebraic barrier down to 2^d = n calls via non-algebraic H[R_j - a, R_k - b]."
+      },
+      {
+        "problem": "A^1..A^n & IMM(A_1,...,A_n) mod m via Depth-0 Linear Matrix Sweep [THIS WORK]",
+        "time_exp_classical": 3.371339,
+        "time_exp_family379": 3.25,
+        "clean_space": "O(log n + log m)",
+        "catalytic_space": "O~(n^3 log m)",
+        "notes": "Zero recursion (mult depth 0), works for ALL m >= 2, exactly 4n MatMuls."
+      },
+      {
+        "problem": "DET(A) & charpoly(A) mod m via Depth-0 Matrix-Batched Mahajan-Vinay [THIS WORK]",
+        "time_exp_classical": 3.371339,
+        "time_exp_family379": 3.25,
+        "clean_space": "O(log n + log m)",
+        "catalytic_space": "O~(n^3 log m)",
+        "notes": "Zero recursion (mult depth 0), division-free, characteristic-free (all m >= 2 incl. F_2); 8n black-box Cor 4.11 calls (dirty T_scratch) or 4n linear-output-fused Cor 4.11 calls."
+      },
+      {
+        "problem": "A^n v & Krylov [v, Av, ..., A^{n-1}v] mod m via Depth-0 Vector Sweep [THIS WORK]",
+        "time_exp_classical": 3.0,
+        "time_exp_family379": 3.0,
+        "clean_space": "O(log n + log m)",
+        "catalytic_space": "O(n^2 log m)",
+        "notes": "Strictly beats n^{omega+1} under both classical (n^{3.3714}) and Family 379 (n^{3.25})."
+      },
+      {
+        "problem": "Block Krylov [V, AV, ..., A^{n/b}V] (b = n^{alpha_rect}, analytic) [THIS WORK]",
+        "time_exp_classical": 2.678666,
+        "time_exp_family379": 2.5,
+        "clean_space": "O(log n + log m)",
+        "catalytic_space": "O(n^{2 + o(1)} log m)",
+        "notes": "Analytic for b > 1; (n/b)*(n*b) = n^2 sweep scalars + n^{2+o(1)} rectangular MatMul scratch."
+      },
+      {
+        "problem": "N11-B Commutative Sym^2(M_n) lift (t=7 -> x^{21}, eps=0.639151) on M_n",
+        "time_exp_classical": 5.01049,
+        "time_exp_family379": 4.889151,
+        "clean_space": "O(log n + log p)",
+        "catalytic_space": "Theta(n^4 log p)",
+        "notes": "OBSTRUCTED for fast CTIME: weight-2 Sym^2(M_n) registers have Theta(n^4) entries and mu_N contraction costs >= n^{2+omega} per level!"
+      }
+    ]
+  }
+}

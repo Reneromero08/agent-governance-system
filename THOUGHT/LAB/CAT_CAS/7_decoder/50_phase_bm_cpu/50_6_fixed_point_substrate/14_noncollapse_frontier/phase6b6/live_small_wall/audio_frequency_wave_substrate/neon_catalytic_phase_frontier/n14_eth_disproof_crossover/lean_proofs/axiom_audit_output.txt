@@ -1,0 +1,30 @@
+Running as unit: run-p491123-i482068.scope; invocation ID: 7ac1fbe003f04189bdb9761ad744da4a
+'EthCrossover.int_binomial_expansion' depends on axioms: [propext, Quot.sound]
+'EthCrossover.newton_fI_interpolates_alt' depends on axioms: [propext, Quot.sound]
+'EthCrossover.newton_fI_full_window' depends on axioms: [propext, Quot.sound]
+'EthCrossover.pi1_involutive' does not depend on any axioms
+'EthCrossover.pi2_involutive' does not depend on any axioms
+'EthCrossover.pi1_pi2_commute' does not depend on any axioms
+'EthCrossover.remark44_at_zero' depends on axioms: [propext]
+'EthCrossover.remark44_at_one' depends on axioms: [propext, Quot.sound]
+'EthCrossover.remark44_at_two' depends on axioms: [propext, Quot.sound]
+'EthCrossover.remark44_kernel_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EthCrossover.remark44_direct_spectral_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EthCrossover.remark44_dropped_measurement_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EthCrossover.hQuad_even' depends on axioms: [propext, Quot.sound]
+'EthCrossover.global_V_truncation_mod_pow2' depends on axioms: [propext, Quot.sound]
+'EthCrossover.beigelTaruiP2_mod4' depends on axioms: [propext, Quot.sound]
+'EthCrossover.beigelTaruiP3_mod8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EthCrossover.disjoint_sparsify_partition' depends on axioms: [propext]
+'EthCrossover.boolean_mobius_deg2_pointwise' depends on axioms: [propext, Quot.sound]
+'EthCrossover.catalytic_paths_pairwise_disjoint' depends on axioms: [propext, Quot.sound]
+'EthCrossover.catalytic_total_time_le_config_space' depends on axioms: [propext, Quot.sound]
+'EthCrossover.catalytic_exists_fast_tape' depends on axioms: [propext, Quot.sound]
+'EthCrossover.catalytic_markov_half_fast_tapes' depends on axioms: [propext, Quot.sound]
+'EthCrossover.odd_prime_2adic_unit_obstruction' depends on axioms: [propext, Quot.sound]
+'EthCrossover.prime_support_engine1_invertible' depends on axioms: [propext, Quot.sound]
+'EthCrossover.dft_orthogonality_mod_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EthCrossover.direct_measurement_factorization' depends on axioms: [propext, Quot.sound]
+'EthCrossover.prime_17' depends on axioms: [propext]
+'EthCrossover.nonvacuous_indSet4_count_eq_7' does not depend on any axioms
+'EthCrossover.nonvacuous_prime17_engine1_valid' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,14 @@
+name = "catalytic_power"
+version = "0.1.0"
+defaultTargets = ["CatalyticPower", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "CatalyticPower"
+
+[[lean_lib]]
+name = "AxiomAudit"
