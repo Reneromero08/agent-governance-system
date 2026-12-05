@@ -1,0 +1,14 @@
+name = "wall2_phase"
+version = "0.1.0"
+defaultTargets = ["Wall2Phase", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "Wall2Phase"
+
+[[lean_lib]]
+name = "AxiomAudit"

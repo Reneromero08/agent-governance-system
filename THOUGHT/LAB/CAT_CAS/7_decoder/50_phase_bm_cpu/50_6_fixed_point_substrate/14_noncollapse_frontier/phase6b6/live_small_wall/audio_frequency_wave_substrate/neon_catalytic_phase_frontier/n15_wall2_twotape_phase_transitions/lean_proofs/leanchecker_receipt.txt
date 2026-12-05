@@ -1,0 +1,21 @@
+=== leanchecker --verbose Wall2Phase.PurePFTreewidth ===
+Running as unit: run-p554554-i590504.scope; invocation ID: 46f0ecb8d3ef45a2864e93d4c4663b63
+replaying Wall2Phase.PurePFTreewidth
+EXIT_CODE=0
+=== leanchecker --verbose Wall2Phase.LinearPFSeparator ===
+Running as unit: run-p554716-i590513.scope; invocation ID: 927fd4fcc6e94f379e78a3cb67d27f2a
+replaying Wall2Phase.LinearPFSeparator
+EXIT_CODE=0
+=== leanchecker --verbose Wall2Phase.FeistelSponge ===
+Running as unit: run-p554850-i574205.scope; invocation ID: 7aae56418cce42efb6e3ace7ca9e9f34
+replaying Wall2Phase.FeistelSponge
+EXIT_CODE=0
+=== leanchecker --verbose Wall2Phase.CatalyticPhaseBounds ===
+Running as unit: run-p555022-i574208.scope; invocation ID: c930a17ddabb4518bb697649d6583c03
+replaying Wall2Phase.CatalyticPhaseBounds
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p555345-i574210.scope; invocation ID: af4edf0d0ba24d82b0c49aaffc7a6c04
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 5 LEAF MODULES PASSED LEANCHECKER!
