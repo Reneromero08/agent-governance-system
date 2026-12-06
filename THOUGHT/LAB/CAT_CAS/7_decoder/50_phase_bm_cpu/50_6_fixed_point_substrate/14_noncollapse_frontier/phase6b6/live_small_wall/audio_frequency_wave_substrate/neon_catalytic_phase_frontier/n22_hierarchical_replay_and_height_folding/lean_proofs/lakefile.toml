@@ -1,0 +1,14 @@
+name = "n22_hierarchical_replay_and_height_folding"
+version = "0.1.0"
+defaultTargets = ["Wall2N22", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "Wall2N22"
+
+[[lean_lib]]
+name = "AxiomAudit"

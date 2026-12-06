@@ -1,0 +1,13 @@
+=== leanchecker --verbose Wall2N22.HierarchicalReplay ===
+Running as unit: run-p925412-i947067.scope; invocation ID: aabc40f62bc3463d8eabf29e116d454f
+replaying Wall2N22.HierarchicalReplay
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N22.HeightFoldingAndReset ===
+Running as unit: run-p925490-i947069.scope; invocation ID: b54c64cf0e1048b881521775fbe88d2e
+replaying Wall2N22.HeightFoldingAndReset
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p925545-i947073.scope; invocation ID: 0004ccb89d3c4906b0896b91144760ea
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 3 LEAF MODULES PASSED LEANCHECKER!
