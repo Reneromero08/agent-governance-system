@@ -1,0 +1,14 @@
+name = "n20_wormhole_residual_and_phased_dqc"
+version = "0.1.0"
+defaultTargets = ["Wall2N20", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "Wall2N20"
+
+[[lean_lib]]
+name = "AxiomAudit"

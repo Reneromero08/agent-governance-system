@@ -1,0 +1,345 @@
+{
+  "stage": "N20",
+  "title": "Wormhole Anchor+Residual beta=1 Factored Replay & Phased Disposable-Scratch Entropic DQC",
+  "elapsed_seconds": 0.0862,
+  "overall_status": "PASS",
+  "theorem_1a_windowed_sparse_replay": {
+    "status": "PASS",
+    "windowed_locality_and_time_cap": {
+      "T_steps": 128,
+      "block_size_b": 8,
+      "locality_cap_u": 3,
+      "k_tapes": 2,
+      "strict_beta_1_alpha_1": true,
+      "max_window_cells_t1": 3,
+      "max_window_cells_t2": 3,
+      "total_offset_pairs_tested": 64,
+      "uncut_offset_pairs_violating_cap": 64,
+      "uncut_max_visit_duration": 105,
+      "uncut_max_active_cells_per_visit": 8,
+      "time_capped_offset_pairs_violating_cap": 0,
+      "time_capped_max_visit_duration": 8,
+      "time_capped_max_active_cells_per_visit": 3,
+      "best_offsets": [
+        2,
+        3
+      ],
+      "best_R_visits": 29,
+      "best_crossings": 14,
+      "best_max_block_revisits_cmax": 20,
+      "cleared_bound_b_times_R": 232,
+      "cleared_bound_b_plus_kp1_T": 392,
+      "bound_holds": true
+    },
+    "canonical_sparse_uniqueness_and_negative_control": {
+      "block_size_b": 4,
+      "total_canonical_lists_exhausted": 625,
+      "true_sparse_list": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "strict_accepted_count": 1,
+      "strict_char2_sum_extracted": 1,
+      "broken_omitting_all_touched_accepted_count": 4,
+      "broken_char2_sum_cancelled_to_zero": true
+    }
+  },
+  "theorem_1b_1c_wormhole_and_wall": {
+    "status": "PASS",
+    "wormhole_beta1_full_block_lemma5": {
+      "field": "GF(2^4)",
+      "block_size_b": 4,
+      "all_b_cells_read_and_written": true,
+      "mutated_bits_mask_bin": "1111",
+      "c_max_revisits": 2,
+      "compressed_witness_bits": 2,
+      "exhaustive_canon_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "z_ref": 1,
+      "z_sim": 1,
+      "blocks_ref_bin": [
+        "1101",
+        "1101"
+      ],
+      "blocks_sim_bin": [
+        "1101",
+        "1101"
+      ],
+      "add_calls": 172,
+      "max_stack_frames": 2,
+      "pool_init_sha256": "8619cde4c9043f60a393896eed0043d1ab7a48664454bbdcd70d626a5a58b951",
+      "pool_mid_sha256_samples": [
+        "46c96d1417e5d6b41abab8448cfe62a3d7001ac0f59357a911cdf72605ea6a35",
+        "3075cc64bdbc656b36913aa8b2f05f2dcb9d572d7f7d1ac6a76bbe47987598f5",
+        "dbf18f59b858f62bd1d2f5999be3cae5b89a775656825a84c8636ba5ac1d47a9"
+      ],
+      "pool_final_sha256": "8619cde4c9043f60a393896eed0043d1ab7a48664454bbdcd70d626a5a58b951",
+      "bit_exact_pool_restored": true
+    },
+    "noncanonical_collision_negative_control": {
+      "R0_bin": "0000",
+      "R1_bin": "1100",
+      "hamming_dist_R0_R1": 2,
+      "u_bound": 1,
+      "target_B_bin": "1000",
+      "noncanon_accepted_pairs": [
+        [
+          0,
+          "1000"
+        ],
+        [
+          1,
+          "0100"
+        ]
+      ],
+      "noncanon_char2_sum_cancelled_to_zero": true,
+      "canon_accepted_pairs": [
+        [
+          0,
+          "1000"
+        ]
+      ],
+      "canon_char2_sum_recovered": true
+    },
+    "theorem_1c_incompressibility_and_exponents": {
+      "counting_cases": [
+        {
+          "A_anchor_bits": 16,
+          "M_blocks": 8,
+          "w_residual_bits": 4,
+          "b_block_bits": 8,
+          "A_plus_Mw": 48,
+          "M_times_b": 64,
+          "strictly_misses_tapes": true,
+          "missing_ratio_log2_gap": 16
+        },
+        {
+          "A_anchor_bits": 32,
+          "M_blocks": 16,
+          "w_residual_bits": 6,
+          "b_block_bits": 10,
+          "A_plus_Mw": 128,
+          "M_times_b": 160,
+          "strictly_misses_tapes": true,
+          "missing_ratio_log2_gap": 32
+        },
+        {
+          "A_anchor_bits": 64,
+          "M_blocks": 64,
+          "w_residual_bits": 15,
+          "b_block_bits": 16,
+          "A_plus_Mw": 1024,
+          "M_times_b": 1024,
+          "strictly_misses_tapes": false,
+          "missing_ratio_log2_gap": 0
+        }
+      ],
+      "T_2_40_exponent_table": [
+        {
+          "label": "rho_0_optimal_2_5",
+          "rho": "0/1",
+          "space_exponent": 0.4,
+          "sub_sqrt": true,
+          "T_2_40_space_bits_approx": 65536.0,
+          "williams_sqrt_T_bits": 1048576.0
+        },
+        {
+          "label": "rho_1_4",
+          "rho": "1/4",
+          "space_exponent": 0.444444,
+          "sub_sqrt": true,
+          "T_2_40_space_bits_approx": 224721.37,
+          "williams_sqrt_T_bits": 1048576.0
+        },
+        {
+          "label": "rho_1_3_witness_6_13",
+          "rho": "1/3",
+          "space_exponent": 0.461538,
+          "sub_sqrt": true,
+          "T_2_40_space_bits_approx": 360974.77,
+          "williams_sqrt_T_bits": 1048576.0
+        },
+        {
+          "label": "rho_2_5",
+          "rho": "2/5",
+          "space_exponent": 0.47619,
+          "sub_sqrt": true,
+          "T_2_40_space_bits_approx": 541881.94,
+          "williams_sqrt_T_bits": 1048576.0
+        },
+        {
+          "label": "rho_1_2_exact_boundary",
+          "rho": "1/2",
+          "space_exponent": 0.5,
+          "sub_sqrt": false,
+          "T_2_40_space_bits_approx": 1048576.0,
+          "williams_sqrt_T_bits": 1048576.0
+        },
+        {
+          "label": "rho_1_incompressible_wall",
+          "rho": "1/1",
+          "space_exponent": 0.666667,
+          "sub_sqrt": false,
+          "T_2_40_space_bits_approx": 106528681.31,
+          "williams_sqrt_T_bits": 1048576.0
+        }
+      ]
+    }
+  },
+  "theorem_2a_restoration_free_halting_and_entropy_ceiling": {
+    "status": "PASS",
+    "restoration_free_halting_graph": {
+      "s_bits": 3,
+      "c_bits": 4,
+      "state_space_size_2_pow_s_plus_c": 128,
+      "good_seed_count": 14,
+      "bad_seed_count": 2,
+      "eps_0": 0.125,
+      "step_injective_verified": true,
+      "entry_only_in_degree_zero_verified": true,
+      "trajectories_acyclic_and_pairwise_disjoint": true,
+      "sum_T_plus_1": 97,
+      "sum_le_2_pow_s_plus_c": true,
+      "avg_T_good": 5.928571,
+      "avg_T_bound_2s_over_1_minus_eps0_minus_1": 8.142857,
+      "halting_tau_restorations": 0
+    },
+    "reentry_counterexamples": {
+      "minimal_lean_s1_c1_V4_sum": 7,
+      "minimal_exceeds_V": true,
+      "larger_s2_c3_V32_sum": 228,
+      "larger_violation_factor": 7.125
+    },
+    "operator_norm_entropy_creation_ceiling": {
+      "s_bits": 2,
+      "c_bits": 4,
+      "hilbert_dim": 64,
+      "target_opnorm_2_minus_c": 0.0625,
+      "scrambling_U_opnorm_deviation": 7.632783294297951e-17,
+      "adversarial_U_opnorm_deviation": 0.0,
+      "k_sweep_records": [
+        {
+          "k_clean_target_bits": 2,
+          "excess_k_minus_s": 0,
+          "bound_2_pow_s_minus_k": 1.0,
+          "pr_0k_scrambling_U": 0.25,
+          "pr_0k_adversarial_U": 1.0,
+          "tightly_saturated_by_adversarial_U": true
+        },
+        {
+          "k_clean_target_bits": 3,
+          "excess_k_minus_s": 1,
+          "bound_2_pow_s_minus_k": 0.5,
+          "pr_0k_scrambling_U": 0.125,
+          "pr_0k_adversarial_U": 0.5,
+          "tightly_saturated_by_adversarial_U": true
+        },
+        {
+          "k_clean_target_bits": 4,
+          "excess_k_minus_s": 2,
+          "bound_2_pow_s_minus_k": 0.25,
+          "pr_0k_scrambling_U": 0.0625,
+          "pr_0k_adversarial_U": 0.25,
+          "tightly_saturated_by_adversarial_U": true
+        },
+        {
+          "k_clean_target_bits": 5,
+          "excess_k_minus_s": 3,
+          "bound_2_pow_s_minus_k": 0.125,
+          "pr_0k_scrambling_U": 0.046875,
+          "pr_0k_adversarial_U": 0.125,
+          "tightly_saturated_by_adversarial_U": true
+        }
+      ]
+    }
+  },
+  "theorem_2b_phased_disposable_scratch_dqc": {
+    "status": "PASS",
+    "two_phase_disposable_scratch_sim": {
+      "S_stack_bits": 1,
+      "d_scr_bits": 2,
+      "c_bits": 3,
+      "hilbert_dim": 64,
+      "bad_size": 1,
+      "eps_0": 0.125,
+      "N_oracle_calls": 2,
+      "max_opnorm_deviation_from_2_minus_c": 2.7755575615628914e-17,
+      "ideal_telescoping_verified": true,
+      "d_scr_penalty_eliminated_factor": 4,
+      "phase_records": [
+        {
+          "phase": 1,
+          "mid_phase_prob_D_scr_nonzero": 0.625,
+          "ideal_entry_prob_D_scr_nonzero": 0.0,
+          "ideal_entry_bad_weight": 0.125,
+          "rank1_bound_2_pow_S_stack_eps0": 0.25,
+          "naive_unreset_bound_2_pow_S_plus_dscr_eps0": 1.0,
+          "single_step_ideal_trace_err": 0.46058507,
+          "cumulative_trace_err": 0.46058507,
+          "cumulative_master_bound_4N_sqrt_2S_eps0": 2.0
+        },
+        {
+          "phase": 2,
+          "mid_phase_prob_D_scr_nonzero": 0.75,
+          "ideal_entry_prob_D_scr_nonzero": 0.0,
+          "ideal_entry_bad_weight": 0.125,
+          "rank1_bound_2_pow_S_stack_eps0": 0.25,
+          "naive_unreset_bound_2_pow_S_plus_dscr_eps0": 1.0,
+          "single_step_ideal_trace_err": 0.46058507,
+          "cumulative_trace_err": 0.42452572,
+          "cumulative_master_bound_4N_sqrt_2S_eps0": 4.0
+        }
+      ]
+    },
+    "unreset_dscr_negative_control": {
+      "reset_bad_weight_bound": 0.25,
+      "unreset_bad_weight_achieved": 1.0,
+      "penalty_factor_2_pow_d_scr": 4
+    },
+    "phased_exponent_witness": {
+      "a": "1/5",
+      "c": "3/5",
+      "space_exponent": "3/7",
+      "space_exponent_float": 0.428571,
+      "sub_sqrt": true,
+      "internal_phase_time_beats_buhrman_thm9": true
+    }
+  },
+  "hygiene_and_lean_gates": {
+    "status": "PASS",
+    "non_lean_files_checked": [
+      ".gitignore",
+      "FINDINGS_N20_WORMHOLE_AND_PHASED_DQC.md",
+      "evidence_n20_wormhole_and_phased_dqc.json",
+      "lean_proofs/axiom_audit_output.txt",
+      "lean_proofs/lake-manifest.json",
+      "lean_proofs/lakefile.toml",
+      "lean_proofs/lean-toolchain",
+      "lean_proofs/leanchecker_receipt.txt",
+      "verify_n20_wormhole_and_phased_dqc.py"
+    ],
+    "ascii_violations": 0,
+    "lean_files_checked": [
+      "lean_proofs/AxiomAudit.lean",
+      "lean_proofs/Wall2N20/PhasedEntropicDQC.lean",
+      "lean_proofs/Wall2N20/WormholeReplay.lean",
+      "lean_proofs/Wall2N20.lean"
+    ],
+    "lean_purity_violations": 0,
+    "axiom_audit_theorem_count": 87,
+    "axiom_audit_forbidden_count": 0,
+    "leaf_leanchecker_all_3_passed": true
+  }
+}

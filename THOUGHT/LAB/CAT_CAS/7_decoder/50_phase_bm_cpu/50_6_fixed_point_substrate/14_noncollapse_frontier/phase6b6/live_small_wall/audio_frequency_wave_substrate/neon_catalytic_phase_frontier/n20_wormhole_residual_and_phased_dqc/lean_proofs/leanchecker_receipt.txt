@@ -1,0 +1,13 @@
+=== leanchecker --verbose Wall2N20.WormholeReplay ===
+Running as unit: run-p903394-i835217.scope; invocation ID: df023d518c894953aef0b88fc4b1d586
+replaying Wall2N20.WormholeReplay
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N20.PhasedEntropicDQC ===
+Running as unit: run-p903480-i835218.scope; invocation ID: d3350f83c02b4029a422c6cf74ddc2b9
+replaying Wall2N20.PhasedEntropicDQC
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p903541-i835220.scope; invocation ID: deff44330bbf4d8ea98941b595be70c4
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 3 LEAF MODULES PASSED LEANCHECKER!
