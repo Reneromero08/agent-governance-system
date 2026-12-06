@@ -1,0 +1,17 @@
+=== leanchecker --verbose MultitapeReplay.OffsetAveraging ===
+Running as unit: run-p869772-i909503.scope; invocation ID: 6b5a9f43bc41402fa0801fe3a50dc8d8
+replaying MultitapeReplay.OffsetAveraging
+EXIT_CODE=0
+=== leanchecker --verbose MultitapeReplay.FactoredReplayUniqueness ===
+Running as unit: run-p870040-i909509.scope; invocation ID: 15f626910c6641aa8f449acd1c78e0e1
+replaying MultitapeReplay.FactoredReplayUniqueness
+EXIT_CODE=0
+=== leanchecker --verbose MultitapeReplay.AsymmetricExponents ===
+Running as unit: run-p870157-i909521.scope; invocation ID: cc85f01490f54c4eaaf176fb549af690
+replaying MultitapeReplay.AsymmetricExponents
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p870273-i838734.scope; invocation ID: 456f4ef17c7c452b897df64c55a443ef
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 4 LEAF MODULES PASSED LEANCHECKER!

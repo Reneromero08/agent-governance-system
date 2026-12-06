@@ -1,0 +1,758 @@
+{
+  "stage": "N18",
+  "title": "Asymmetric Multi-Tape Weighted-Path Factored Replay",
+  "runtime_seconds": 3.9732,
+  "gf2m_self_checks": {
+    "GF16": {
+      "field_order": 16,
+      "poly_hex": "0x13",
+      "inverses_ok": true,
+      "lemma3_partition_of_unity_ok": true,
+      "lemma4_extraction_ok": true
+    },
+    "GF32": {
+      "field_order": 32,
+      "poly_hex": "0x25",
+      "inverses_ok": true,
+      "lemma3_partition_of_unity_ok": true,
+      "lemma4_extraction_ok": true
+    },
+    "GF64": {
+      "field_order": 64,
+      "poly_hex": "0x43",
+      "inverses_ok": true,
+      "lemma3_partition_of_unity_ok": true,
+      "lemma4_extraction_ok": true
+    }
+  },
+  "theorem1_asymmetric_moves": {
+    "two_tape_tm": {
+      "T": 24,
+      "b1": 4,
+      "b2": 2,
+      "t1_moves": 24,
+      "t2_moves": 3,
+      "direct_final_state": 0,
+      "direct_final_pos": [
+        4,
+        3
+      ],
+      "best_offset_replay": {
+        "offsets": [
+          0,
+          0
+        ],
+        "genuine_visits": 3,
+        "completed": true,
+        "final_state": 0,
+        "final_tau": 24,
+        "final_pos": [
+          4,
+          3
+        ],
+        "guard_ok": true,
+        "all_p1_ok": true,
+        "all_psec_ok": true,
+        "buffers_match": true,
+        "guard1_rejects_bad_pad": true,
+        "guard2_rejects_oor": true,
+        "num_epochs": 3,
+        "rounds_per_epoch": 2
+      },
+      "averaging_witness": {
+        "offsets": [
+          0,
+          0
+        ],
+        "visits": 3,
+        "lhs": 24,
+        "rhs": 68
+      }
+    },
+    "three_tape_tm": {
+      "T": 24,
+      "b1": 4,
+      "b2": 2,
+      "t1_moves": 24,
+      "t2_total_moves": 5,
+      "direct_final_state": 2,
+      "direct_final_pos": [
+        6,
+        2,
+        -3
+      ],
+      "best_offset_replay": {
+        "offsets": [
+          2,
+          0,
+          0
+        ],
+        "genuine_visits": 5,
+        "completed": true,
+        "final_state": 2,
+        "final_tau": 24,
+        "final_pos": [
+          6,
+          2,
+          -3
+        ],
+        "guard_ok": true,
+        "all_p1_ok": true,
+        "all_psec_ok": true,
+        "buffers_match": true,
+        "guard1_rejects_bad_pad": true,
+        "guard2_rejects_oor": true,
+        "num_epochs": 4,
+        "rounds_per_epoch": 2
+      },
+      "averaging_witness": {
+        "offsets": [
+          1,
+          0,
+          0
+        ],
+        "visits": 9,
+        "lhs": 72,
+        "rhs": 76
+      }
+    },
+    "lemma5_2epoch_recursive_gf16": {
+      "meta": {
+        "d": 2,
+        "g": 2,
+        "epochs": 2,
+        "include_psec": true,
+        "z0": 0,
+        "z1": 1,
+        "z2": 0,
+        "a1_0": 3,
+        "a2_0": 1,
+        "a1_1": 3,
+        "a2_1": 1,
+        "a1_2": 1,
+        "a2_2": 0,
+        "h0_1_true": 3,
+        "h1_1_true": 2,
+        "passing_Y_epoch0": [
+          3
+        ],
+        "passing_Y_epoch1": [
+          2
+        ]
+      },
+      "trials": [
+        {
+          "seed": 100,
+          "lam": 1,
+          "target_slot": 0,
+          "init_pool_hash": "e3338ea6e4b647cd",
+          "after_add_pool_hash": "5aa4d0496d4f337b",
+          "final_pool_hash": "e3338ea6e4b647cd",
+          "mid_pool_mutations": 464455,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 2,
+          "decoded_word": 2,
+          "output_exact": true,
+          "total_add_calls": 672830,
+          "max_depth": 4,
+          "max_weighted_stack": 7
+        },
+        {
+          "seed": 101,
+          "lam": 2,
+          "target_slot": 1,
+          "init_pool_hash": "60ea40a54a80fd3c",
+          "after_add_pool_hash": "a1e3a6ec3467e981",
+          "final_pool_hash": "60ea40a54a80fd3c",
+          "mid_pool_mutations": 464454,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 2,
+          "decoded_word": 2,
+          "output_exact": true,
+          "total_add_calls": 672830,
+          "max_depth": 4,
+          "max_weighted_stack": 7
+        },
+        {
+          "seed": 102,
+          "lam": 3,
+          "target_slot": 2,
+          "init_pool_hash": "5f3af6d71e34c859",
+          "after_add_pool_hash": "d9e0543d7e24ba40",
+          "final_pool_hash": "5f3af6d71e34c859",
+          "mid_pool_mutations": 464456,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 2,
+          "decoded_word": 2,
+          "output_exact": true,
+          "total_add_calls": 672830,
+          "max_depth": 4,
+          "max_weighted_stack": 7
+        }
+      ],
+      "all_passed": true
+    },
+    "lemma5_3tape_gf32": {
+      "d": 3,
+      "g": 3,
+      "N": 3,
+      "D": 12,
+      "passing_Y": [
+        6
+      ],
+      "expected_word": 6,
+      "trials": [
+        {
+          "seed": 200,
+          "lam": 1,
+          "target_slot": 0,
+          "init_pool_hash": "3ded743027447d66",
+          "after_add_pool_hash": "6b7ac7aa19d2c3a2",
+          "final_pool_hash": "3ded743027447d66",
+          "mid_pool_mutations": 3753,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 6,
+          "decoded_word": 6,
+          "output_exact": true,
+          "total_add_calls": 5046,
+          "max_depth": 2,
+          "max_weighted_stack": 4
+        },
+        {
+          "seed": 201,
+          "lam": 2,
+          "target_slot": 1,
+          "init_pool_hash": "0d2414b555a900bb",
+          "after_add_pool_hash": "704f5bb78563f61d",
+          "final_pool_hash": "0d2414b555a900bb",
+          "mid_pool_mutations": 3753,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 6,
+          "decoded_word": 6,
+          "output_exact": true,
+          "total_add_calls": 5046,
+          "max_depth": 2,
+          "max_weighted_stack": 4
+        },
+        {
+          "seed": 202,
+          "lam": 3,
+          "target_slot": 2,
+          "init_pool_hash": "61c1966cc615ec1e",
+          "after_add_pool_hash": "1774c0428cf17598",
+          "final_pool_hash": "61c1966cc615ec1e",
+          "mid_pool_mutations": 3753,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 6,
+          "decoded_word": 6,
+          "output_exact": true,
+          "total_add_calls": 5046,
+          "max_depth": 2,
+          "max_weighted_stack": 4
+        },
+        {
+          "seed": 203,
+          "lam": 4,
+          "target_slot": 0,
+          "init_pool_hash": "5d9eb62764270b26",
+          "after_add_pool_hash": "9ae612f2021077ec",
+          "final_pool_hash": "5d9eb62764270b26",
+          "mid_pool_mutations": 3753,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 6,
+          "decoded_word": 6,
+          "output_exact": true,
+          "total_add_calls": 5046,
+          "max_depth": 2,
+          "max_weighted_stack": 4
+        }
+      ],
+      "all_passed": true
+    }
+  },
+  "theorem2_kparty_communication": {
+    "k_parties": 3,
+    "c_comm_bits": 3,
+    "adaptive_speaker": true,
+    "h0": 5,
+    "blocks": [
+      6,
+      3,
+      5
+    ],
+    "pi_true": 2,
+    "passing_transcripts": [
+      2
+    ],
+    "unique_transcript_ok": true,
+    "trials": [
+      {
+        "seed": 300,
+        "lam": 1,
+        "target_slot": 0,
+        "init_pool_hash": "68f8a2c2e77a61f1",
+        "after_add_pool_hash": "8be369a21514c9a2",
+        "final_pool_hash": "68f8a2c2e77a61f1",
+        "mid_pool_mutations": 3798,
+        "mid_mutated": true,
+        "non_target_restored": true,
+        "full_pool_restored": true,
+        "expected_word": 2,
+        "decoded_word": 2,
+        "output_exact": true,
+        "total_add_calls": 5046,
+        "max_depth": 2,
+        "max_weighted_stack": 4
+      },
+      {
+        "seed": 301,
+        "lam": 2,
+        "target_slot": 1,
+        "init_pool_hash": "1b42cba339edff12",
+        "after_add_pool_hash": "9d5b54cb77233f16",
+        "final_pool_hash": "1b42cba339edff12",
+        "mid_pool_mutations": 3798,
+        "mid_mutated": true,
+        "non_target_restored": true,
+        "full_pool_restored": true,
+        "expected_word": 2,
+        "decoded_word": 2,
+        "output_exact": true,
+        "total_add_calls": 5046,
+        "max_depth": 2,
+        "max_weighted_stack": 4
+      },
+      {
+        "seed": 302,
+        "lam": 3,
+        "target_slot": 2,
+        "init_pool_hash": "f152c106a25373f5",
+        "after_add_pool_hash": "e50f34d803ef0b4f",
+        "final_pool_hash": "f152c106a25373f5",
+        "mid_pool_mutations": 3798,
+        "mid_mutated": true,
+        "non_target_restored": true,
+        "full_pool_restored": true,
+        "expected_word": 2,
+        "decoded_word": 2,
+        "output_exact": true,
+        "total_add_calls": 5046,
+        "max_depth": 2,
+        "max_weighted_stack": 4
+      },
+      {
+        "seed": 303,
+        "lam": 4,
+        "target_slot": 0,
+        "init_pool_hash": "13d8a103fb416954",
+        "after_add_pool_hash": "5b201b156fbac79f",
+        "final_pool_hash": "13d8a103fb416954",
+        "mid_pool_mutations": 3798,
+        "mid_mutated": true,
+        "non_target_restored": true,
+        "full_pool_restored": true,
+        "expected_word": 2,
+        "decoded_word": 2,
+        "output_exact": true,
+        "total_add_calls": 5046,
+        "max_depth": 2,
+        "max_weighted_stack": 4
+      },
+      {
+        "seed": 304,
+        "lam": 5,
+        "target_slot": 1,
+        "init_pool_hash": "00ba5bfd0bd21e3a",
+        "after_add_pool_hash": "02994ec67747bd97",
+        "final_pool_hash": "00ba5bfd0bd21e3a",
+        "mid_pool_mutations": 3798,
+        "mid_mutated": true,
+        "non_target_restored": true,
+        "full_pool_restored": true,
+        "expected_word": 2,
+        "decoded_word": 2,
+        "output_exact": true,
+        "total_add_calls": 5046,
+        "max_depth": 2,
+        "max_weighted_stack": 4
+      }
+    ],
+    "all_passed": true
+  },
+  "theorem3_bounded_secondary_space": {
+    "T": 20,
+    "W2_cells": 2,
+    "t2_moves": 20,
+    "t2_moves_equals_T": true,
+    "secondary_block_crossings": 0,
+    "best_offset_replay": {
+      "offsets": [
+        1,
+        0
+      ],
+      "genuine_visits": 5,
+      "completed": true,
+      "final_state": 0,
+      "final_tau": 20,
+      "final_pos": [
+        -4,
+        0
+      ],
+      "guard_ok": true,
+      "all_p1_ok": true,
+      "all_psec_ok": true,
+      "buffers_match": true,
+      "guard1_rejects_bad_pad": true,
+      "guard2_rejects_oor": true,
+      "num_epochs": 3,
+      "rounds_per_epoch": 2
+    },
+    "lemma5_gf32": {
+      "d": 3,
+      "g": 3,
+      "N": 3,
+      "passing_Y": [
+        4
+      ],
+      "expected_word": 4,
+      "trials": [
+        {
+          "seed": 400,
+          "lam": 1,
+          "target_slot": 0,
+          "init_pool_hash": "c5dc02ea9e52e6b6",
+          "after_add_pool_hash": "f4d74a009ac39a1f",
+          "final_pool_hash": "c5dc02ea9e52e6b6",
+          "mid_pool_mutations": 3771,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 4,
+          "decoded_word": 4,
+          "output_exact": true,
+          "total_add_calls": 5046,
+          "max_depth": 2,
+          "max_weighted_stack": 4
+        },
+        {
+          "seed": 401,
+          "lam": 2,
+          "target_slot": 1,
+          "init_pool_hash": "cc356547fc04f3f2",
+          "after_add_pool_hash": "8473eb4c39c578ee",
+          "final_pool_hash": "cc356547fc04f3f2",
+          "mid_pool_mutations": 3771,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 4,
+          "decoded_word": 4,
+          "output_exact": true,
+          "total_add_calls": 5046,
+          "max_depth": 2,
+          "max_weighted_stack": 4
+        },
+        {
+          "seed": 402,
+          "lam": 3,
+          "target_slot": 2,
+          "init_pool_hash": "471b4fbf201e36f0",
+          "after_add_pool_hash": "9961f0dec2c7296a",
+          "final_pool_hash": "471b4fbf201e36f0",
+          "mid_pool_mutations": 3771,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 4,
+          "decoded_word": 4,
+          "output_exact": true,
+          "total_add_calls": 5046,
+          "max_depth": 2,
+          "max_weighted_stack": 4
+        },
+        {
+          "seed": 403,
+          "lam": 4,
+          "target_slot": 0,
+          "init_pool_hash": "5a110d1eefe62c9f",
+          "after_add_pool_hash": "62310f1f23d7033d",
+          "final_pool_hash": "5a110d1eefe62c9f",
+          "mid_pool_mutations": 3771,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 4,
+          "decoded_word": 4,
+          "output_exact": true,
+          "total_add_calls": 5046,
+          "max_depth": 2,
+          "max_weighted_stack": 4
+        },
+        {
+          "seed": 404,
+          "lam": 5,
+          "target_slot": 1,
+          "init_pool_hash": "486c2f0b9a971c2c",
+          "after_add_pool_hash": "27ebfd87b89d2b06",
+          "final_pool_hash": "486c2f0b9a971c2c",
+          "mid_pool_mutations": 3771,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 4,
+          "decoded_word": 4,
+          "output_exact": true,
+          "total_add_calls": 5046,
+          "max_depth": 2,
+          "max_weighted_stack": 4
+        }
+      ],
+      "all_passed": true
+    }
+  },
+  "negative_control_drop_Psec": {
+    "passing_Y_with_Psec": [
+      3
+    ],
+    "passing_Y_without_Psec": [
+      0,
+      3
+    ],
+    "forged_Y_fake": 0,
+    "true_Y": 3,
+    "expected_word": 3,
+    "lemma5_with_Psec_decoded": 3,
+    "lemma5_with_Psec_exact": true,
+    "lemma5_without_Psec_decoded": 1,
+    "lemma5_without_Psec_corrupted": true,
+    "negative_control_verified": true
+  },
+  "asymptotic_audit_T_2_40": {
+    "T": 1099511627776,
+    "log2_T": 40,
+    "sqrt_T": 1048576.0,
+    "williams_sqrt_T_logT": 6631776.92,
+    "theorem1_rows": [
+      {
+        "label": "0.50",
+        "beta": 0.5,
+        "exponent": 0.4,
+        "b1": 65536.0,
+        "b2": 1.0,
+        "L": 65536.0,
+        "q": 256.0,
+        "E": 273,
+        "dominant_scale_T_exp": 65536.0,
+        "d_plus_stack_scale": 205312.0,
+        "ratio_to_sqrt_T": 0.0625,
+        "ratio_to_williams_sqrt_T_logT": 0.030959,
+        "beats_williams_asymptotic": true
+      },
+      {
+        "label": "0.60 (3/5)",
+        "beta": 0.6,
+        "exponent": 0.4,
+        "b1": 65536.0,
+        "b2": 1.0,
+        "L": 65536.0,
+        "q": 256.0,
+        "E": 513,
+        "dominant_scale_T_exp": 65536.0,
+        "d_plus_stack_scale": 328192.0,
+        "ratio_to_sqrt_T": 0.0625,
+        "ratio_to_williams_sqrt_T_logT": 0.049488,
+        "beats_williams_asymptotic": true
+      },
+      {
+        "label": "0.667 (2/3)",
+        "beta": 0.666667,
+        "exponent": 0.444444,
+        "b1": 224721.37,
+        "b2": 21.77,
+        "L": 10321.27,
+        "q": 21.77,
+        "E": 949,
+        "dominant_scale_T_exp": 224721.37,
+        "d_plus_stack_scale": 1124464.19,
+        "ratio_to_sqrt_T": 0.214311,
+        "ratio_to_williams_sqrt_T_logT": 0.169557,
+        "beats_williams_asymptotic": true
+      },
+      {
+        "label": "0.70",
+        "beta": 0.7,
+        "exponent": 0.466667,
+        "b1": 416127.66,
+        "b2": 101.59,
+        "L": 4096.0,
+        "q": 6.35,
+        "E": 1291,
+        "dominant_scale_T_exp": 416127.66,
+        "d_plus_stack_scale": 2081723.13,
+        "ratio_to_sqrt_T": 0.39685,
+        "ratio_to_williams_sqrt_T_logT": 0.313901,
+        "beats_williams_asymptotic": true
+      },
+      {
+        "label": "0.75 (3/4 barrier)",
+        "beta": 0.75,
+        "exponent": 0.5,
+        "b1": 1048576.0,
+        "b2": 1024.0,
+        "L": 1024.0,
+        "q": 1.0,
+        "E": 2049,
+        "dominant_scale_T_exp": 1048576.0,
+        "d_plus_stack_scale": 5244928.0,
+        "ratio_to_sqrt_T": 1.0,
+        "ratio_to_williams_sqrt_T_logT": 0.790878,
+        "beats_williams_asymptotic": false
+      }
+    ],
+    "theorem2_rows": [
+      {
+        "label": "0.25 (1/4)",
+        "gamma": 0.25,
+        "exponent": 0.444444,
+        "b": 224721.37,
+        "w_v": 21.77,
+        "L": 10321.27,
+        "q": 21.77,
+        "E": 475,
+        "dominant_scale_T_exp": 224721.37,
+        "ratio_to_sqrt_T": 0.214311,
+        "beats_williams_asymptotic": true
+      },
+      {
+        "label": "0.333 (1/3)",
+        "gamma": 0.333333,
+        "exponent": 0.461538,
+        "b": 360974.77,
+        "w_v": 71.2,
+        "L": 5069.73,
+        "q": 8.44,
+        "E": 601,
+        "dominant_scale_T_exp": 360974.77,
+        "ratio_to_sqrt_T": 0.344252,
+        "beats_williams_asymptotic": true
+      },
+      {
+        "label": "0.40 (2/5)",
+        "gamma": 0.4,
+        "exponent": 0.47619,
+        "b": 541881.94,
+        "w_v": 196.59,
+        "L": 2756.4,
+        "q": 3.74,
+        "E": 737,
+        "dominant_scale_T_exp": 541881.94,
+        "ratio_to_sqrt_T": 0.516779,
+        "beats_williams_asymptotic": true
+      },
+      {
+        "label": "0.50 (1/2 barrier)",
+        "gamma": 0.5,
+        "exponent": 0.5,
+        "b": 1048576.0,
+        "w_v": 1024.0,
+        "L": 1024.0,
+        "q": 1.0,
+        "E": 1025,
+        "dominant_scale_T_exp": 1048576.0,
+        "ratio_to_sqrt_T": 1.0,
+        "beats_williams_asymptotic": false
+      }
+    ],
+    "theorem3_rows": [
+      {
+        "label": "0.15",
+        "alpha": 0.15,
+        "exponent": 0.46,
+        "b1": 345901.08,
+        "W2_b2": 64.0,
+        "L": 5404.7,
+        "q": 9.19,
+        "E": 589,
+        "dominant_scale_T_exp": 345901.08,
+        "ratio_to_sqrt_T": 0.329877,
+        "beats_williams_asymptotic": true
+      },
+      {
+        "label": "0.20 (1/5)",
+        "alpha": 0.2,
+        "exponent": 0.48,
+        "b1": 602248.76,
+        "W2_b2": 256.0,
+        "L": 2352.53,
+        "q": 3.03,
+        "E": 777,
+        "dominant_scale_T_exp": 602248.76,
+        "ratio_to_sqrt_T": 0.574349,
+        "beats_williams_asymptotic": true
+      },
+      {
+        "label": "0.25 (1/4 barrier)",
+        "alpha": 0.25,
+        "exponent": 0.5,
+        "b1": 1048576.0,
+        "W2_b2": 1024.0,
+        "L": 1024.0,
+        "q": 1.0,
+        "E": 1025,
+        "dominant_scale_T_exp": 1048576.0,
+        "ratio_to_sqrt_T": 1.0,
+        "beats_williams_asymptotic": false
+      }
+    ]
+  },
+  "hygiene_gates": {
+    "ascii_checked_files": [
+      ".gitignore",
+      "FINDINGS_N18_MULTITAPE_REPLAY.md",
+      "evidence_n18_multitape_replay.json",
+      "lean_proofs/axiom_audit_output.txt",
+      "lean_proofs/lake-manifest.json",
+      "lean_proofs/lakefile.toml",
+      "lean_proofs/lean-toolchain",
+      "lean_proofs/leanchecker_receipt.txt",
+      "verify_n18_multitape_replay.py"
+    ],
+    "non_ascii_violations": [],
+    "ascii_gate_pass": true,
+    "lean_files_checked": [
+      "lean_proofs/AxiomAudit.lean",
+      "lean_proofs/MultitapeReplay/AsymmetricExponents.lean",
+      "lean_proofs/MultitapeReplay/FactoredReplayUniqueness.lean",
+      "lean_proofs/MultitapeReplay/OffsetAveraging.lean",
+      "lean_proofs/MultitapeReplay.lean"
+    ],
+    "public_theorem_count": 54,
+    "lean_violations": [],
+    "lean_purity_pass": true,
+    "axiom_audit_count": 54,
+    "axiom_audit_matches_theorems": true,
+    "axiom_forbidden_hits": [],
+    "leanchecker_leaf_modules_passed": [
+      "MultitapeReplay.OffsetAveraging",
+      "MultitapeReplay.FactoredReplayUniqueness",
+      "MultitapeReplay.AsymmetricExponents",
+      "AxiomAudit"
+    ],
+    "leanchecker_all_4_pass": true
+  },
+  "all_verifications_passed": true
+}

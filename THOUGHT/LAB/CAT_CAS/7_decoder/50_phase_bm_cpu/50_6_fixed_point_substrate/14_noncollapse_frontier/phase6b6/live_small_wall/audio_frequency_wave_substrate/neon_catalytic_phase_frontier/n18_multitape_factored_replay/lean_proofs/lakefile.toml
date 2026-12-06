@@ -1,0 +1,14 @@
+name = "n18_multitape_replay"
+version = "0.1.0"
+defaultTargets = ["MultitapeReplay", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "MultitapeReplay"
+
+[[lean_lib]]
+name = "AxiomAudit"

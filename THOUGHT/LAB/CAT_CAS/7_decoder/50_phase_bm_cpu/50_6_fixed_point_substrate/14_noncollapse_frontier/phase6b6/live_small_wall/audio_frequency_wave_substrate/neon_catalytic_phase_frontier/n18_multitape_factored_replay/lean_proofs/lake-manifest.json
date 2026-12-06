@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "n18_multitape_replay",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
