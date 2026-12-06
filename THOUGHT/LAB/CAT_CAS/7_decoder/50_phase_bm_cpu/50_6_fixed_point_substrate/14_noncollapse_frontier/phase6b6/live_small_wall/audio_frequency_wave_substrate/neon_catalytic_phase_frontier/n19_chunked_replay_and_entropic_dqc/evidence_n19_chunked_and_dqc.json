@@ -1,0 +1,331 @@
+{
+  "stage": "N19",
+  "title": "Oblivious Chunked Hot-Cache Replay & Entropic DQC Operator-Norm Product Amplification",
+  "elapsed_seconds": 1.0564,
+  "overall_status": "PASS",
+  "breakthrough_1_chunked_replay": {
+    "status": "PASS",
+    "uniqueness_checks": [
+      {
+        "epoch": 0,
+        "chunk": 0,
+        "candidates_checked": 16,
+        "accepted_count": 1,
+        "Y_true": 14,
+        "exact_match": true
+      },
+      {
+        "epoch": 0,
+        "chunk": 1,
+        "candidates_checked": 16,
+        "accepted_count": 1,
+        "Y_true": 5,
+        "exact_match": true
+      },
+      {
+        "epoch": 1,
+        "chunk": 0,
+        "candidates_checked": 16,
+        "accepted_count": 1,
+        "Y_true": 15,
+        "exact_match": true
+      },
+      {
+        "epoch": 1,
+        "chunk": 1,
+        "candidates_checked": 16,
+        "accepted_count": 1,
+        "Y_true": 0,
+        "exact_match": true
+      }
+    ],
+    "lemma5_dirty_pool": {
+      "field": "GF(2^4)",
+      "epochs": 2,
+      "chunks_per_epoch": 2,
+      "hot_sets_changed_across_epochs": true,
+      "hot_sets": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "z_ref": 1,
+      "z_sim": 1,
+      "t1_ref": [
+        0,
+        0,
+        1
+      ],
+      "t1_sim": [
+        0,
+        0,
+        1
+      ],
+      "t2_ref": [
+        0,
+        1,
+        1
+      ],
+      "t2_sim": [
+        0,
+        1,
+        1
+      ],
+      "add_calls": 3708,
+      "max_stack_frames": 3,
+      "c_e0_assembly_max_depth": 1,
+      "linear_xor_slice_checks": 21754,
+      "linear_xor_qtmp_exact_restorations": 21754,
+      "standalone_8slice_assembly_exact": true,
+      "pool_init_sha256": "9904ac4e9b7e1ef315112ed6ed9570dc3fddcdee3a6514c4dba0d3b291d05993",
+      "pool_mid_sha256_samples": [
+        "51f491d7fd138007c3e5386c493837fa5cc8c2c6394d6fe7c949f3cd8dab53e9",
+        "7a82e037a9a2b38825fe63a622994a0a84c8bd553f50d8d3140fbe44bd939221",
+        "c626ed65861123bf13c14530bb613de4ea2f02cdf215958413121e66a6e088ac"
+      ],
+      "pool_final_sha256": "9904ac4e9b7e1ef315112ed6ed9570dc3fddcdee3a6514c4dba0d3b291d05993",
+      "bit_exact_pool_restored": true
+    },
+    "cmax2_negative_control": {
+      "stale_read_corrupted_output": true,
+      "true_chunk2_out": 0,
+      "stale_chunk2_out": 1,
+      "dag_scaling": [
+        {
+          "E": 3,
+          "m": 2,
+          "g": 4,
+          "cmax1_exact_stack": 18,
+          "cmax1_lean_upper_bound": 27,
+          "cmax2_exact_dp_stack": 21,
+          "cmax2_lean_lower_bound": 15,
+          "blowup_ratio": 1.1667
+        },
+        {
+          "E": 3,
+          "m": 4,
+          "g": 4,
+          "cmax1_exact_stack": 24,
+          "cmax1_lean_upper_bound": 33,
+          "cmax2_exact_dp_stack": 51,
+          "cmax2_lean_lower_bound": 45,
+          "blowup_ratio": 2.125
+        },
+        {
+          "E": 3,
+          "m": 8,
+          "g": 4,
+          "cmax1_exact_stack": 36,
+          "cmax1_lean_upper_bound": 45,
+          "cmax2_exact_dp_stack": 111,
+          "cmax2_lean_lower_bound": 105,
+          "blowup_ratio": 3.0833
+        },
+        {
+          "E": 3,
+          "m": 16,
+          "g": 4,
+          "cmax1_exact_stack": 60,
+          "cmax1_lean_upper_bound": 69,
+          "cmax2_exact_dp_stack": 231,
+          "cmax2_lean_lower_bound": 225,
+          "blowup_ratio": 3.85
+        }
+      ]
+    },
+    "asymptotic_witnesses": [
+      {
+        "label": "breaks_beta_3_4_and_N18",
+        "beta": "4/5",
+        "eta": "1/10",
+        "b2_optimal": 1,
+        "n19_space_exponent": 0.45,
+        "n18_space_exponent": 0.533333,
+        "sub_sqrt": true,
+        "beats_n18": true,
+        "T_2_40_space_bits_approx": 262144.0,
+        "williams_sqrt_T_bits": 1048576.0
+      },
+      {
+        "label": "eliminates_beta_half_floor_beats_2_5",
+        "beta": "1/2",
+        "eta": "1/10",
+        "b2_optimal": 1,
+        "n19_space_exponent": 0.366667,
+        "n18_space_exponent": 0.4,
+        "sub_sqrt": true,
+        "beats_n18": true,
+        "T_2_40_space_bits_approx": 26007.98,
+        "williams_sqrt_T_bits": 1048576.0
+      },
+      {
+        "label": "reaches_T_one_third",
+        "beta": "2/3",
+        "eta": "0/1",
+        "b2_optimal": 1,
+        "n19_space_exponent": 0.333333,
+        "n18_space_exponent": 0.444444,
+        "sub_sqrt": true,
+        "beats_n18": true,
+        "T_2_40_space_bits_approx": 10321.27,
+        "williams_sqrt_T_bits": 1048576.0
+      },
+      {
+        "label": "approaches_beta_1",
+        "beta": "9/10",
+        "eta": "0/1",
+        "b2_optimal": 1,
+        "n19_space_exponent": 0.45,
+        "n18_space_exponent": 0.6,
+        "sub_sqrt": true,
+        "beats_n18": true,
+        "T_2_40_space_bits_approx": 262144.0,
+        "williams_sqrt_T_bits": 1048576.0
+      }
+    ]
+  },
+  "breakthrough_2_entropic_dqc": {
+    "status": "PASS",
+    "density_matrix_opnorm_and_telescoping": {
+      "S_bits": 2,
+      "c_bits": 3,
+      "hilbert_dim": 32,
+      "bad_size": 1,
+      "eps_0": 0.125,
+      "N_calls": 4,
+      "max_opnorm_deviation_from_2_minus_c": 5.551115123125783e-17,
+      "max_bad_weight_to_bound_ratio": 0.25,
+      "ideal_telescoping_verified": true,
+      "step_records": [
+        {
+          "step": 1,
+          "op_norm_real": 0.125,
+          "op_norm_target": 0.125,
+          "bad_weight_real": 0.125,
+          "bad_weight_bound": 0.5,
+          "ideal_step_trace_norm_err": 0.2165063509,
+          "cumulative_trace_norm_err": 0.2165063509,
+          "master_bound_4N_sqrt_2S_eps0": 2.8284271247
+        },
+        {
+          "step": 2,
+          "op_norm_real": 0.125,
+          "op_norm_target": 0.125,
+          "bad_weight_real": 0.125,
+          "bad_weight_bound": 0.5,
+          "ideal_step_trace_norm_err": 0.2460125424,
+          "cumulative_trace_norm_err": 0.4625188934,
+          "master_bound_4N_sqrt_2S_eps0": 5.6568542495
+        },
+        {
+          "step": 3,
+          "op_norm_real": 0.125,
+          "op_norm_target": 0.125,
+          "bad_weight_real": 0.125,
+          "bad_weight_bound": 0.5,
+          "ideal_step_trace_norm_err": 0.2494145746,
+          "cumulative_trace_norm_err": 0.711933468,
+          "master_bound_4N_sqrt_2S_eps0": 8.4852813742
+        },
+        {
+          "step": 4,
+          "op_norm_real": 0.125,
+          "op_norm_target": 0.125,
+          "bad_weight_real": 0.125,
+          "bad_weight_bound": 0.5,
+          "ideal_step_trace_norm_err": 0.2165063509,
+          "cumulative_trace_norm_err": 0.928439819,
+          "master_bound_4N_sqrt_2S_eps0": 11.313708499
+        }
+      ],
+      "dim64_3call_trace_norm_err": 0.3024257406,
+      "dim64_3call_master_bound": 6.0,
+      "dim64_opnorm": 0.0625
+    },
+    "mgg_shared_seed_expander_amplification": {
+      "graph": "Margulis-Gabber-Galil 8-regular on Z_16^2 (256 vertices, c=8)",
+      "all_8_edges_bijective_reversible": true,
+      "base_bad_fraction": 0.320312,
+      "decay_curve": [
+        {
+          "M_steps": 1,
+          "total_C_prime_samples": 256,
+          "bad_majority_count": 82,
+          "amplified_bad_fraction": 0.320312
+        },
+        {
+          "M_steps": 11,
+          "total_C_prime_samples": 16384,
+          "bad_majority_count": 3983,
+          "amplified_bad_fraction": 0.243103
+        },
+        {
+          "M_steps": 31,
+          "total_C_prime_samples": 16384,
+          "bad_majority_count": 2546,
+          "amplified_bad_fraction": 0.155396
+        },
+        {
+          "M_steps": 61,
+          "total_C_prime_samples": 16384,
+          "bad_majority_count": 1369,
+          "amplified_bad_fraction": 0.083557
+        },
+        {
+          "M_steps": 121,
+          "total_C_prime_samples": 16384,
+          "bad_majority_count": 571,
+          "amplified_bad_fraction": 0.034851
+        },
+        {
+          "M_steps": 241,
+          "total_C_prime_samples": 16384,
+          "bad_majority_count": 73,
+          "amplified_bad_fraction": 0.004456
+        }
+      ],
+      "reversible_uncompute_restoration_trials": 1024,
+      "reversible_uncompute_exact_restorations": 1024,
+      "decisive_entangled_quantum_U_restoration_error": 0.0
+    },
+    "indecisive_quantum_poisoning_negative_control": {
+      "scenario": "tau0=1 visits (Bad=1, Good=2, Good=3); decisive U gets 1.0 maj & 0.0 leakage",
+      "step1_work1_leakage_prob": 0.5,
+      "final_work1_leakage_prob": 0.5,
+      "poisoned_majority_correct_prob": 0.5,
+      "tau0_double_bad_leakage_prob": 0.5,
+      "poisoning_confirmed": true
+    }
+  },
+  "hygiene_and_lean_gates": {
+    "status": "PASS",
+    "non_lean_files_checked": [
+      ".gitignore",
+      "FINDINGS_N19_CHUNKED_AND_DQC.md",
+      "evidence_n19_chunked_and_dqc.json",
+      "lean_proofs/axiom_audit_output.txt",
+      "lean_proofs/lake-manifest.json",
+      "lean_proofs/lakefile.toml",
+      "lean_proofs/lean-toolchain",
+      "lean_proofs/leanchecker_receipt.txt",
+      "verify_n19_chunked_and_dqc.py"
+    ],
+    "ascii_violations": 0,
+    "lean_files_checked": [
+      "lean_proofs/AxiomAudit.lean",
+      "lean_proofs/Wall2N19/ChunkedExponents.lean",
+      "lean_proofs/Wall2N19/ChunkedReplay.lean",
+      "lean_proofs/Wall2N19/EntropicDQC.lean",
+      "lean_proofs/Wall2N19.lean"
+    ],
+    "lean_purity_violations": 0,
+    "axiom_audit_theorem_count": 79,
+    "axiom_audit_forbidden_count": 0,
+    "leaf_leanchecker_all_4_passed": true
+  }
+}

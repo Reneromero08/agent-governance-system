@@ -1,0 +1,17 @@
+=== leanchecker --verbose Wall2N19.ChunkedReplay ===
+Running as unit: run-p891021-i926015.scope; invocation ID: 2f337179d7344c29a5b291082b2839ff
+replaying Wall2N19.ChunkedReplay
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N19.ChunkedExponents ===
+Running as unit: run-p891084-i902169.scope; invocation ID: 323cc85f2c6f4770ac8ad4da81d516b4
+replaying Wall2N19.ChunkedExponents
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N19.EntropicDQC ===
+Running as unit: run-p891160-i887102.scope; invocation ID: 0be847731d8f4eaeae8487747478122d
+replaying Wall2N19.EntropicDQC
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p891244-i887108.scope; invocation ID: ef80a92d727e456a8b2156e3a2709b26
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 4 LEAF MODULES PASSED LEANCHECKER!

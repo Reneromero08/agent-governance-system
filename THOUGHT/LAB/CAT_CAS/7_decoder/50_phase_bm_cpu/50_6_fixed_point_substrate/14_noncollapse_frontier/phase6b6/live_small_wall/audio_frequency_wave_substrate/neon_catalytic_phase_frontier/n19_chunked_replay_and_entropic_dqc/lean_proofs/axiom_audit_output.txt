@@ -1,0 +1,79 @@
+'Wall2N19.allFin_eq_true_iff' depends on axioms: [propext, Quot.sound]
+'Wall2N19.allFin_true' depends on axioms: [propext, Quot.sound]
+'Wall2N19.updateFin_same' depends on axioms: [propext]
+'Wall2N19.updateFin_other' depends on axioms: [propext]
+'Wall2N19.wxor_assoc' depends on axioms: [Quot.sound]
+'Wall2N19.wxor_comm' depends on axioms: [Quot.sound]
+'Wall2N19.wxor_self' depends on axioms: [Quot.sound]
+'Wall2N19.wxor_zero_left' depends on axioms: [Quot.sound]
+'Wall2N19.wxor_zero_right' depends on axioms: [Quot.sound]
+'Wall2N19.inRangeCtrl_sel1' depends on axioms: [propext]
+'Wall2N19.inRangeCtrl_selSec' depends on axioms: [propext, Quot.sound]
+'Wall2N19.ChunkVisitEntry.ext' depends on axioms: [Quot.sound]
+'Wall2N19.refChunkRun_length' depends on axioms: [propext, Quot.sound]
+'Wall2N19.chunked_replay_iff_true_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N19.xorSum_all_false' does not depend on any axioms
+'Wall2N19.char2_chunk_sum_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N19.refChunkRun_preserves_unvisited1' depends on axioms: [propext, Quot.sound]
+'Wall2N19.refChunkRun_preserves_unvisitedSec' depends on axioms: [propext, Quot.sound]
+'Wall2N19.epoch_cold_revisit_free_matches_full_trace' depends on axioms: [propext, Quot.sound]
+'Wall2N19.linear_xor_slice_exact_and_restores' depends on axioms: [Quot.sound]
+'Wall2N19.linear_xor_assembly_exact_and_restores' depends on axioms: [propext, Quot.sound]
+'Wall2N19.chunkDagEdge_pot_le' depends on axioms: [propext, Quot.sound]
+'Wall2N19.chunk_dag_path_weight_le' depends on axioms: [propext, Quot.sound]
+'Wall2N19.chunk_dag_weighted_path_bound' depends on axioms: [propext, Quot.sound]
+'Wall2N19.countFin_staggered_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N19.staggered_schedule_cmax_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N19.revisitPath_append' does not depend on any axioms
+'Wall2N19.staggeredIntraChain' depends on axioms: [propext, Quot.sound]
+'Wall2N19.staggeredMultiEpochChain' depends on axioms: [propext, Quot.sound]
+'Wall2N19.staggered_cmax2_path_weight_ge' depends on axioms: [propext, Quot.sound]
+'Wall2N19.staggered_cmax2_recovers_n18_barrier' depends on axioms: [propext, Quot.sound]
+'Wall2N19.cmax2_skipping_mid_checkpoint_corrupts' depends on axioms: [propext, Quot.sound]
+'Wall2N19.b2_one_globally_optimal' does not depend on any axioms
+'Wall2N19.b2_gt_one_strictly_worse' does not depend on any axioms
+'Wall2N19.b2_exp_zero_globally_optimal' depends on axioms: [propext, Quot.sound]
+'Wall2N19.nat_amgm_sq' depends on axioms: [propext, Quot.sound]
+'Wall2N19.chunk_q_amgm_lower_bound' depends on axioms: [propext, Quot.sound]
+'Wall2N19.chunk_q_balance_achieved' depends on axioms: [propext, Quot.sound]
+'Wall2N19.chunked_sub_sqrt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N19.chunked_eliminates_beta_half_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N19.regime1_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N19.regime1_b1_globally_optimal' depends on axioms: [propext, Quot.sound]
+'Wall2N19.regime2_balance_b1_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N19.regime2_balance_b1_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N19.witness_beta_4_5_eta_1_10' does not depend on any axioms
+'Wall2N19.witness_beta_1_2_eta_1_10' does not depend on any axioms
+'Wall2N19.witness_beta_2_3_eta_0' does not depend on any axioms
+'Wall2N19.witness_beta_9_10_eta_0' does not depend on any axioms
+'Wall2N19.n19_breaks_n18_beta_three_quarters_barrier' does not depend on any axioms
+'Wall2N19.finSum_zero' depends on axioms: [propext]
+'Wall2N19.finSum_add' depends on axioms: [propext, Quot.sound]
+'Wall2N19.finSum_mul_left' depends on axioms: [propext]
+'Wall2N19.finSum_le_finSum' depends on axioms: [propext, Quot.sound]
+'Wall2N19.finSum_const' depends on axioms: [propext]
+'Wall2N19.finSum_single_le' depends on axioms: [propext, Quot.sound]
+'Wall2N19.finSum_indicator_le' depends on axioms: [propext, Quot.sound]
+'Wall2N19.finSum_cauchy_schwarz' depends on axioms: [propext, Quot.sound]
+'Wall2N19.gNormSq_zero' does not depend on any axioms
+'Wall2N19.gNormSq_one' does not depend on any axioms
+'Wall2N19.unitary_rayleigh_bound_preserved' does not depend on any axioms
+'Wall2N19.unitary_trajectory_opnorm_conserved' does not depend on any axioms
+'Wall2N19.entropic_initial_state_opnorm_bound' depends on axioms: [propext, Quot.sound]
+'Wall2N19.entropic_bad_weight_bound' depends on axioms: [propext, Quot.sound]
+'Wall2N19.entropic_bad_weight_pow2' depends on axioms: [propext, Quot.sound]
+'Wall2N19.ideal_telescoping_step' does not depend on any axioms
+'Wall2N19.ideal_telescoping_induction' depends on axioms: [propext, Quot.sound]
+'Wall2N19.dqc_error_budget_vanishes' depends on axioms: [propext, Quot.sound]
+'Wall2N19.dqc_error_budget_with_delta' depends on axioms: [propext, Quot.sound]
+'Wall2N19.dqc_error_budget_concrete_S4' does not depend on any axioms
+'Wall2N19.decisive_cnot_preserves_product' depends on axioms: [Quot.sound]
+'Wall2N19.decisive_bennett_always_restores_even_on_bad' depends on axioms: [propext, Quot.sound]
+'Wall2N19.hadamard_scaled_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N19.indecisive_bennett_fails_restoration' depends on axioms: [propext]
+'Wall2N19.indecisive_second_step_poisoned' does not depend on any axioms
+'Wall2N19.entropic_dqc_sub_sqrt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N19.entropic_dqc_balance_identity' depends on axioms: [propext, Quot.sound]
+'Wall2N19.shared_seed_preserves_space_envelope' depends on axioms: [propext, Quot.sound]
+'Wall2N19.recursion_call_log_budget' depends on axioms: [propext, Quot.sound]
+'Wall2N19.entropic_dqc_evades_buhrman_thm9_witness' does not depend on any axioms
