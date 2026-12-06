@@ -1,0 +1,14 @@
+name = "n21_route_b_dqc1_and_dag_hyperbola"
+version = "0.1.0"
+defaultTargets = ["Wall2N21", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "Wall2N21"
+
+[[lean_lib]]
+name = "AxiomAudit"

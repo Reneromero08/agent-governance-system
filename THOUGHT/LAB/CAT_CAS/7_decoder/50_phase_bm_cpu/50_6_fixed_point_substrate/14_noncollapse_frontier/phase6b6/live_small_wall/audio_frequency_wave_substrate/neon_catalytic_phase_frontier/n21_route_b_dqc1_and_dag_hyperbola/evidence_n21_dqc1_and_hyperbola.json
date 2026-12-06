@@ -1,0 +1,210 @@
+{
+  "stage": "N21",
+  "frame": "bridge",
+  "carrier": "catalytic_tape",
+  "runtime_seconds": 0.2983,
+  "all_checks_passed": true,
+  "exp1_catalytic_parking": {
+    "classical_params": {
+      "w": 4,
+      "a": 2,
+      "c": 3,
+      "bound_2_pow_a_minus_w": 0.25
+    },
+    "classical_trials": [
+      {
+        "name": "faithful_prefix_xor_pad",
+        "per_x_injective": true,
+        "recovered_pairs": 32,
+        "total_pairs": 128,
+        "recovery_prob": 0.25,
+        "bound_2_pow_a_minus_w": 0.25,
+        "passed": true
+      },
+      {
+        "name": "modular_nonrestoring_mix",
+        "per_x_injective": true,
+        "recovered_pairs": 16,
+        "total_pairs": 128,
+        "recovery_prob": 0.125,
+        "bound_2_pow_a_minus_w": 0.25,
+        "passed": true
+      },
+      {
+        "name": "10_random_adversarial_injective_encoders",
+        "per_x_injective": true,
+        "max_recovered_pairs": 32,
+        "total_pairs": 128,
+        "max_recovery_prob": 0.25,
+        "bound_2_pow_a_minus_w": 0.25,
+        "passed": true
+      }
+    ],
+    "quantum_params": {
+      "w": 3,
+      "a": 1,
+      "c": 2,
+      "dim_D": 8,
+      "max_state_opnorm": 0.24356039234110077,
+      "expected_opnorm_ceiling": 0.25,
+      "pgm_povm_completeness_err": 5.355566920189248e-15,
+      "pgm_povm_min_eig": 0.01384452449632757,
+      "pgm_scaled_trace_sum": 5.310533267445326,
+      "tr_I_D_ceiling": 8,
+      "pgm_avg_recovery_prob": 0.16595416460766643,
+      "random_basis_avg_recovery_prob": 0.12441997299838839,
+      "bound_2_pow_a_minus_w": 0.25,
+      "passed": true
+    },
+    "all_passed": true
+  },
+  "exp2_unital_thermal_dqc": {
+    "params": {
+      "S_stack": 1,
+      "C_qubits": 3,
+      "dim": 16,
+      "num_bad_tau": 1,
+      "eps_0": 0.125,
+      "opnorm_ceiling": 0.125
+    },
+    "thermal_channel_unital_err": 0.0,
+    "microstate_restoration_absent": {
+      "pure_tau0_fidelity_after_Phi": 0.4,
+      "pure_tau0_purity_after_Phi": 0.28500000000000003,
+      "strictly_irreversible": true
+    },
+    "max_opnorm_violation": 0.0,
+    "all_steps_contractive": true,
+    "all_steps_telescoping_ok": true,
+    "steps": [
+      {
+        "step": 0,
+        "opnorm_ideal": 0.125,
+        "opnorm_actual": 0.125,
+        "opnorm_ceiling": 0.125,
+        "trace_dist_actual_vs_ideal": 0.0,
+        "master_bound_4N_sqrt": 0.0,
+        "contractive": true
+      },
+      {
+        "step": 1,
+        "opnorm_ideal": 0.11129782693937076,
+        "opnorm_actual": 0.11148497742854435,
+        "opnorm_ceiling": 0.125,
+        "dist_before_thermal": 0.0,
+        "dist_after_thermal": 0.0,
+        "contractive": true,
+        "one_step_ideal_err": 0.23063725145251493,
+        "cumulative_ideal_step_err": 0.23063725145251493,
+        "trace_dist_actual_vs_ideal": 0.23063725145251493,
+        "master_bound_4N_sqrt": 2.0,
+        "telescoping_ok": true
+      },
+      {
+        "step": 2,
+        "opnorm_ideal": 0.08954973367283472,
+        "opnorm_actual": 0.08884368725448108,
+        "opnorm_ceiling": 0.125,
+        "dist_before_thermal": 0.23063725145251499,
+        "dist_after_thermal": 0.14326029597585174,
+        "contractive": true,
+        "one_step_ideal_err": 0.12700493295903714,
+        "cumulative_ideal_step_err": 0.35764218441155204,
+        "trace_dist_actual_vs_ideal": 0.21333648789858667,
+        "master_bound_4N_sqrt": 4.0,
+        "telescoping_ok": true
+      },
+      {
+        "step": 3,
+        "opnorm_ideal": 0.0756055797083062,
+        "opnorm_actual": 0.07844959483839253,
+        "opnorm_ceiling": 0.125,
+        "dist_before_thermal": 0.2133364878985866,
+        "dist_after_thermal": 0.1205829010467097,
+        "contractive": true,
+        "one_step_ideal_err": 0.05562176118240705,
+        "cumulative_ideal_step_err": 0.41326394559395907,
+        "trace_dist_actual_vs_ideal": 0.13586932636195426,
+        "master_bound_4N_sqrt": 6.0,
+        "telescoping_ok": true
+      }
+    ],
+    "passed": true
+  },
+  "exp3_negative_controls": {
+    "negative_control_reset_blowup": {
+      "q": 1,
+      "c": 3,
+      "trajectory": [
+        {
+          "call_t": 0,
+          "opnorm": 0.125,
+          "expected_2_pow_t_minus_c": 0.125,
+          "abs_err": 0.0,
+          "trace": 1.0
+        },
+        {
+          "call_t": 1,
+          "opnorm": 0.25,
+          "expected_2_pow_t_minus_c": 0.25,
+          "abs_err": 0.0,
+          "trace": 1.0
+        },
+        {
+          "call_t": 2,
+          "opnorm": 0.5,
+          "expected_2_pow_t_minus_c": 0.5,
+          "abs_err": 0.0,
+          "trace": 1.0
+        },
+        {
+          "call_t": 3,
+          "opnorm": 1.0,
+          "expected_2_pow_t_minus_c": 1.0,
+          "abs_err": 0.0,
+          "trace": 1.0
+        }
+      ],
+      "exact_2_pow_t_blowup": true
+    },
+    "negative_control_superposed_decoherence": {
+      "initial_offdiag_coherence": 0.5,
+      "initial_visibility": 1.0,
+      "v0_I_v1_X_offdiag_coherence": 0.0,
+      "v0_I_v1_X_visibility": 0.0,
+      "v0_I_v1_I_offdiag_coherence": 0.5,
+      "v0_I_v1_I_visibility": 1.0,
+      "visibility_collapse_verified": true
+    },
+    "all_passed": true
+  },
+  "exp4_programmable_conjugation": {
+    "qubits": 3,
+    "dim": 8,
+    "scrambler_unitarity_err": 6.661338147750939e-16,
+    "w1_unitarity_err": 1.2212453270876722e-15,
+    "w2_unitarity_err": 1.3322676295501878e-15,
+    "w1_preserves_I_C_err": 1.5265566588595902e-16,
+    "w2_preserves_I_C_err": 1.6653345369377348e-16,
+    "w_id_dist_from_I": 1.7565135271065668e-15,
+    "w1_frob_dist_from_I": 3.9999999999999987,
+    "w2_frob_dist_from_I": 3.9999999999999987,
+    "w1_w2_frob_dist": 3.9999999999999973,
+    "breaks_gjw_identity_trap": true,
+    "passed": true
+  },
+  "exp5_hygiene_gates": {
+    "non_ascii_violations": [],
+    "forbidden_lean_hits": [],
+    "axiom_audit_theorem_count": 69,
+    "expected_theorem_count": 69,
+    "bad_axioms": [],
+    "leanchecker_leaves_ok": {
+      "Wall2N21.HyperbolaObstructions": true,
+      "Wall2N21.UnitalThermalDQC": true,
+      "AxiomAudit": true
+    },
+    "leanchecker_banner_ok": true,
+    "passed": true
+  }
+}
