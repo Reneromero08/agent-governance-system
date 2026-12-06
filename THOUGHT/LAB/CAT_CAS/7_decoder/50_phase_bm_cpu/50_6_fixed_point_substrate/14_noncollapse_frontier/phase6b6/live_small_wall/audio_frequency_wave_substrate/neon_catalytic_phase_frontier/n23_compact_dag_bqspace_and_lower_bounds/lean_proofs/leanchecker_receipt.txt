@@ -1,0 +1,13 @@
+=== leanchecker --verbose Wall2N23.CompactDagAndBQSpace ===
+Running as unit: run-p933838-i931355.scope; invocation ID: d771a84827c64c8d96ae1a385eed46ed
+replaying Wall2N23.CompactDagAndBQSpace
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N23.MultitapeTimeLowerBounds ===
+Running as unit: run-p933930-i810445.scope; invocation ID: 1500182c8d6f44b9b7d82a77560cda4a
+replaying Wall2N23.MultitapeTimeLowerBounds
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p933971-i810447.scope; invocation ID: cf1a645f6b15477aa0c58888f2718aa5
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 3 LEAF MODULES PASSED LEANCHECKER!

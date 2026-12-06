@@ -1,0 +1,14 @@
+name = "n23_compact_dag_bqspace_and_lower_bounds"
+version = "0.1.0"
+defaultTargets = ["Wall2N23", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "Wall2N23"
+
+[[lean_lib]]
+name = "AxiomAudit"
