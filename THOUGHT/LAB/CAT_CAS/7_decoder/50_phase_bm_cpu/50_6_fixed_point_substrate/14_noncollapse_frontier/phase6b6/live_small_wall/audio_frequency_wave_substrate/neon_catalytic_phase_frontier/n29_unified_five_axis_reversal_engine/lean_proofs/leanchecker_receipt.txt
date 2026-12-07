@@ -1,0 +1,17 @@
+=== leanchecker --verbose Wall2N29.RoleSwitchAndMultiCursor ===
+Running as unit: run-p999856-i1009902.scope; invocation ID: 43866f8e0dae458e8d571a0bef44c5db
+replaying Wall2N29.RoleSwitchAndMultiCursor
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N29.AdaptiveQuasinormAndCausalDepth ===
+Running as unit: run-p999898-i1009904.scope; invocation ID: 40399fb87a6a40e1abbeda3877eedd6c
+replaying Wall2N29.AdaptiveQuasinormAndCausalDepth
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N29.UnifiedLowerBoundsAndBarriers ===
+Running as unit: run-p999937-i1009906.scope; invocation ID: 2c086869e4da44a0b984ef6d275f52ff
+replaying Wall2N29.UnifiedLowerBoundsAndBarriers
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p999967-i1040603.scope; invocation ID: ee66f20838664df1a4ad0077d0326774
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 4 LEAF MODULES PASSED LEANCHECKER!

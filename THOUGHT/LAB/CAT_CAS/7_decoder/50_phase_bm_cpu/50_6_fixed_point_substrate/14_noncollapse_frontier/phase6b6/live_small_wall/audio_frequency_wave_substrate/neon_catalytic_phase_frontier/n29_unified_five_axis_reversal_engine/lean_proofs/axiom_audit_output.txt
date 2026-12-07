@@ -1,0 +1,125 @@
+'Wall2N29.finSum_zero' depends on axioms: [propext]
+'Wall2N29.finSum_add' depends on axioms: [propext, Quot.sound]
+'Wall2N29.finSum_const' depends on axioms: [propext]
+'Wall2N29.finSum_mul_left' depends on axioms: [propext]
+'Wall2N29.finSum_le_finSum' depends on axioms: [propext, Quot.sound]
+'Wall2N29.finSum_swap' depends on axioms: [propext, Quot.sound]
+'Wall2N29.finSum_eq_single' depends on axioms: [propext, Quot.sound]
+'Wall2N29.argminFin_le_avg' depends on axioms: [propext, Quot.sound]
+'Wall2N29.exists_fin_le_avg' depends on axioms: [propext, Quot.sound]
+'Wall2N29.finSum_stepCrosses_succ_le_one' depends on axioms: [propext, Quot.sound]
+'Wall2N29.finSum_stepCrosses_pred_le_one' depends on axioms: [propext, Quot.sound]
+'Wall2N29.finSum_stepCrosses_zero' depends on axioms: [propext, Quot.sound]
+'Wall2N29.finSum_trajCrossings_le_moves' depends on axioms: [propext, Quot.sound]
+'Wall2N29.finSum_div_le_div_finSum' depends on axioms: [propext, Quot.sound]
+'Wall2N29.single_shared_global_offset_k_tapes' depends on axioms: [propext, Quot.sound]
+'Wall2N29.bottom_up_budget_sum_bound_s' depends on axioms: [propext, Quot.sound]
+'Wall2N29.concrete_shared_global_offset_3tape_witness' does not depend on any axioms
+'Wall2N29.validSingleWildPhase_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.validSingleWildPhase_single_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.validSingleWildPhase_hereditary' depends on axioms: [propext, Quot.sound]
+'Wall2N29.simultaneous_two_tape_reversal_forces_cut' depends on axioms: [propext, Quot.sound]
+'Wall2N29.allFin_eq_true_iff' depends on axioms: [propext, Quot.sound]
+'Wall2N29.onlineRoleLock_valid_and_maximal' depends on axioms: [propext, Quot.sound]
+'Wall2N29.greedy_first_reversal_role_lock_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.cross_role_base_assembly_preserves_depth' depends on axioms: [propext, Quot.sound]
+'Wall2N29.refTape_eq_init_of_unwritten' depends on axioms: [propext, Quot.sound]
+'Wall2N29.readonly_reversals_zero_hazards' depends on axioms: [propext, Quot.sound]
+'Wall2N29.concrete_readonly_full_amplitude_reversals_witness' does not depend on any axioms
+'Wall2N29.lastTrueFin_some_spec' depends on axioms: [propext, Quot.sound]
+'Wall2N29.cursorIvtPred_monotone_after_lock' depends on axioms: [propext, Quot.sound]
+'Wall2N29.multicursor_disjoint_footprint_evalCell_exact' depends on axioms: [propext, Quot.sound]
+'Wall2N29.multicursor_space_exponent_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.multicursor_open_triangle_sub_sqrt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.multicursor_q_feasibility' depends on axioms: [propext, Quot.sound]
+'Wall2N29.multicursor_witness_0_0_two_fifths' does not depend on any axioms
+'Wall2N29.multicursor_witness_1_5_0_twelve_twentyfifths' does not depend on any axioms
+'Wall2N29.multicursor_witness_1_10_1_12_fortynine_hundredths' does not depend on any axioms
+'Wall2N29.multicursor_barrier_1_4_0_hits_sqrt' does not depend on any axioms
+'Wall2N29.multicursor_barrier_0_1_6_hits_sqrt' does not depend on any axioms
+'Wall2N29.dropping_cursor_disjointness_corrupts_evalCell' does not depend on any axioms
+'Wall2N29.dropping_growth_guard_corrupts_ivt' does not depend on any axioms
+'Wall2N29.freezing_primary_role_corrupts_switch' does not depend on any axioms
+'Wall2N29.lt_of_pow_lt_pow' does not depend on any axioms
+'Wall2N29.le_of_pow_le_pow' does not depend on any axioms
+'Wall2N29.bottom_up_M_doubling_within_2x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.doubling_total_sum_within_2x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.per_epoch_adaptive_offset_existence' depends on axioms: [propext, Quot.sound]
+'Wall2N29.cross_width_base_assembly_exact' does not depend on any axioms
+'Wall2N29.concrete_cross_width_straddle_witness' does not depend on any axioms
+'Wall2N29.single_epoch_adaptive_space_bound' depends on axioms: [propext, Quot.sound]
+'Wall2N29.adaptive_quasinorm_space_bound' depends on axioms: [propext, Quot.sound]
+'Wall2N29.bimodal_burst_sub_sqrt_iff' does not depend on any axioms
+'Wall2N29.geometric_splits_constant_factor_two_fifths' does not depend on any axioms
+'Wall2N29.zipf_p2_sub_sqrt_to_half' does not depend on any axioms
+'Wall2N29.zipf_p32_sub_sqrt_to_quarter' does not depend on any axioms
+'Wall2N29.zipf_p65_sub_sqrt_to_five_twenty_sixths' does not depend on any axioms
+'Wall2N29.adaptive_ell_two_fifths_beats_n26_at_sixth' does not depend on any axioms
+'Wall2N29.interval_disjoint_skips_epoch' depends on axioms: [propext, Quot.sound]
+'Wall2N29.fresh_epoch_zero_t2_recursion_is_fresh_guard' depends on axioms: [propext, Quot.sound]
+'Wall2N29.four_mul_le_sq_add' depends on axioms: [propext, Quot.sound]
+'Wall2N29.cauchy_schwarz_finSum_sq' depends on axioms: [propext, Quot.sound]
+'Wall2N29.per_epoch_qe_cauchy_schwarz_stack_bound' depends on axioms: [propext, Quot.sound]
+'Wall2N29.regime11a_exponent_balance_caseB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.regime11a_sub_sqrt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.regime11a_witness_1_5_0_two_fifths' does not depend on any axioms
+'Wall2N29.regime11a_witness_1_4_0_five_twelfths' does not depend on any axioms
+'Wall2N29.regime11a_witness_1_3_0_four_ninths' does not depend on any axioms
+'Wall2N29.regime11a_witness_9_20_0_twentynine_sixtieths' does not depend on any axioms
+'Wall2N29.regime11a_witness_1_3_1_12_seventeen_thirtysixths' does not depend on any axioms
+'Wall2N29.regime11a_barrier_1_2_0_hits_sqrt' does not depend on any axioms
+'Wall2N29.regime11a_barrier_0_1_6_hits_sqrt' does not depend on any axioms
+'Wall2N29.regime11a_beats_n26_from_sixth_to_half' depends on axioms: [propext, Quot.sound]
+'Wall2N29.boundState_decouples_entry_state' does not depend on any axioms
+'Wall2N29.cell_level_swept1_eliminates_block_straddle' depends on axioms: [propext, Quot.sound]
+'Wall2N29.depth_rem_guard_prunes_off_trace_recursion' depends on axioms: [propext, Quot.sound]
+'Wall2N29.regime11c_boundstate_swept1_swept2_depth_bound' depends on axioms: [propext, Quot.sound]
+'Wall2N29.regime11c_exponent_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.regime11c_sub_sqrt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.regime11c_two_sevenths_witness' does not depend on any axioms
+'Wall2N29.regime11c_witness_1_12_2_7' does not depend on any axioms
+'Wall2N29.regime11c_witness_0_1_6' does not depend on any axioms
+'Wall2N29.regime11c_witness_0_9_20' does not depend on any axioms
+'Wall2N29.regime11c_1d_disjoint_zones_feasible' depends on axioms: [propext]
+'Wall2N29.regime11c_nonuniform_bound_sub_sqrt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.regime11c_beats_williams_and_cubic_record' does not depend on any axioms
+'Wall2N29.le_log2_of_two_pow_le' depends on axioms: [propext, Quot.sound]
+'Wall2N29.two_pow_ge_succ' depends on axioms: [propext, Quot.sound]
+'Wall2N29.polylog_absorbed_by_two_pow' depends on axioms: [propext, Quot.sound]
+'Wall2N29.polylog_absorbed_by_power' depends on axioms: [propext, Quot.sound]
+'Wall2N29.strict_power_little_o' depends on axioms: [propext, Quot.sound]
+'Wall2N29.strict_rational_power_little_o' depends on axioms: [propext, Quot.sound]
+'Wall2N29.diagonal_language_separates_enumeration' does not depend on any axioms
+'Wall2N29.oddPow2Pair_left_inv' depends on axioms: [propext, Quot.sound]
+'Wall2N29.oddPow2Pair_ge_snd' depends on axioms: [propext, Quot.sound]
+'Wall2N29.cantor_diagonal_concrete' depends on axioms: [propext, Quot.sound]
+'Wall2N29.doubling_cap_eff_exponent_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.simulation_fits_strictly_inside_dspace' depends on axioms: [propext, Quot.sound]
+'Wall2N29.dspace_not_subset_time_class' depends on axioms: [propext, Quot.sound]
+'Wall2N29.dspace_complete_halting_lower_bound' depends on axioms: [propext, Quot.sound]
+'Wall2N29.role_switch_dspace_time_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.role_switch_dspace_five_halves_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.role_switch_halting_five_halves_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.multicursor_dspace_time_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.multicursor_dspace_five_halves_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.multicursor_dspace_twentyfive_twelfths_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.adaptive_bimodal_dspace_twenty_ninths_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.regime11a_dspace_time_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.regime11a_dspace_five_halves_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.regime11a_dspace_twelve_fifths_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.regime11a_dspace_nine_fourths_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.regime11a_dspace_sixty_twentyninths_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.regime11c_dspace_time_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.regime11c_dspace_seven_halves_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.regime11c_halting_seven_halves_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.binary_tree_evalcell_active_leaves_ge_r_plus_1' depends on axioms: [propext, Quot.sound]
+'Wall2N29.binary_tree_total_nodes_r_log_r' does not depend on any axioms
+'Wall2N29.coarse_superepoch_inner_nesting_cancels' does not depend on any axioms
+'Wall2N29.coarse_superepoch_psec_two_thirds_barrier' depends on axioms: [propext, Quot.sound]
+'Wall2N29.coarse_superepoch_joint_cc_sqrt_barrier' depends on axioms: [propext, Quot.sound]
+'Wall2N29.balanced_eviction_fifth_power_barrier' depends on axioms: [propext]
+'Wall2N29.mixed_t1_t2_coupling_exceeds_t2_depth' does not depend on any axioms
+'Wall2N29.mixed_t1_t2_coupling_scales_to_r_reuse_plus_1' depends on axioms: [propext, Quot.sound]
+'Wall2N29.swept1_without_boundstate_leaks_H0' does not depend on any axioms
+'Wall2N29.n29_unifies_n18_thm3_and_n26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2N29.n29_master_frontier_hierarchy_chain' does not depend on any axioms
