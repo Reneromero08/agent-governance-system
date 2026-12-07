@@ -1,0 +1,3355 @@
+{
+  "probe": "Stage N36 Probe 21: Uniform BPSPACE / RPSPACE(O~(T^{2/5})) on Full AC^0 & AC^0[3] Cross-Tape Circuits at ALL 10 AXES + Razborov-Smolensky Omega(sqrt(b)) Wall on Exact MAJ_b & MOD_6",
+  "frame": "exploration",
+  "carrier": "catalytic_tape",
+  "execution_mode": "stdlib_fork_parallel_4groups",
+  "overall_status": "PASS",
+  "runtime_sec": {
+    "init": 0.0112,
+    "exp21a1": 5.064,
+    "exp21a2": 8.408,
+    "exp21a3_nc3": 8.8349,
+    "exp21b_21c": 2.0248,
+    "total_compute": 8.8493,
+    "total_with_hygiene": 9.0363
+  },
+  "exp21a_live_zero_memo_ac0_and_ac03": {
+    "field_axioms": {
+      "gf2_4": {
+        "field": "GF(2^4)",
+        "characteristic": 2,
+        "order": 16,
+        "poly_hex": "0x13",
+        "axioms_lemma3_lemma4_ok": true
+      },
+      "gf3_3": {
+        "field": "GF(3^3)",
+        "characteristic": 3,
+        "order": 27,
+        "poly": "x^3 + 2x + 1 over GF(3)",
+        "axioms_lemma3_lemma4_ok": true
+      }
+    },
+    "lookup_bit_exact_cross_validation": {
+      "gf2_d6_bitplane_and_grouped_exact_checks": 8,
+      "gf2_d4_bitplane_and_sparse_exact_checks": 12,
+      "gf3_d4_factored_and_sparse_exact_checks": 12,
+      "all_bit_exact_vs_naive": true
+    },
+    "exp21a1_tribes6_gf2_4_rpspace": {
+      "predicate": "Tribes_6(x, y) = OR_{u=0}^2 AND_{v=0}^1 (x_{u,v} * y_{u,v})",
+      "w_tribes": 3,
+      "k_bits_per_tribe": 2,
+      "b_bits": 6,
+      "deterministic_ranks_tribes6": {
+        "tribes6_gf2_rank": 7,
+        "tribes6_gf3_rank": 7,
+        "not_tribes6_gf2_rank": 8,
+        "not_tribes6_gf3_rank": 8,
+        "honest_note": "On b=6 (w=3), Tribes_6 has exact rank 2^w - 1 = 7 (NOT Tribes_6 = DISJ_3(X,Y) has full tribe-space rank 2^w = 8); scaling to w=6 (b=12) reaches full 63 / 64 = 2^6, growing exponentially as 2^{b/k}."
+      },
+      "tribes_2w_exponential_rank_ladder": [
+        {
+          "w_tribes": 2,
+          "k_bits_per_tribe": 2,
+          "b_total_bits": 4,
+          "tribes_gf2_rank": 3,
+          "tribes_gf3_rank": 3,
+          "not_tribes_gf2_rank": 4,
+          "formula": "2^w - 1 (NOT Tribes = 2^w full tribe-space rank)"
+        },
+        {
+          "w_tribes": 3,
+          "k_bits_per_tribe": 2,
+          "b_total_bits": 6,
+          "tribes_gf2_rank": 7,
+          "tribes_gf3_rank": 7,
+          "not_tribes_gf2_rank": 8,
+          "formula": "2^w - 1 (NOT Tribes = 2^w full tribe-space rank)"
+        },
+        {
+          "w_tribes": 4,
+          "k_bits_per_tribe": 2,
+          "b_total_bits": 8,
+          "tribes_gf2_rank": 15,
+          "tribes_gf3_rank": 15,
+          "not_tribes_gf2_rank": 16,
+          "formula": "2^w - 1 (NOT Tribes = 2^w full tribe-space rank)"
+        },
+        {
+          "w_tribes": 5,
+          "k_bits_per_tribe": 2,
+          "b_total_bits": 10,
+          "tribes_gf2_rank": 31,
+          "tribes_gf3_rank": 31,
+          "not_tribes_gf2_rank": 32,
+          "formula": "2^w - 1 (NOT Tribes = 2^w full tribe-space rank)"
+        },
+        {
+          "w_tribes": 6,
+          "k_bits_per_tribe": 2,
+          "b_total_bits": 12,
+          "tribes_gf2_rank": 63,
+          "tribes_gf3_rank": 63,
+          "not_tribes_gf2_rank": 64,
+          "formula": "2^w - 1 (NOT Tribes = 2^w full tribe-space rank)"
+        }
+      ],
+      "aghp_seed_pairs_gf2_4": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "aghp_c_rows": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "raw_product_rank1_terms": 8,
+      "mod2_simplified_rank1_terms": 6,
+      "rank_upper_bound_w_plus_1_pow_r": 16,
+      "algebraic_4096_exact": 4096,
+      "rpspace_one_sided_soundness": {
+        "zero_output_pairs_count": 3375,
+        "errors_across_all_256_aghp_seeds": 0,
+        "errors_across_500_random_r2_seeds": 0,
+        "zero_errors_on_all_zero_tribes": true,
+        "yes_instance_miss_decay": [
+          {
+            "r_reps": 1,
+            "empirical_miss_rate": 0.485,
+            "aghp_upper_bound": 0.5625
+          },
+          {
+            "r_reps": 2,
+            "empirical_miss_rate": 0.22,
+            "aghp_upper_bound": 0.3164
+          },
+          {
+            "r_reps": 3,
+            "empirical_miss_rate": 0.112,
+            "aghp_upper_bound": 0.178
+          },
+          {
+            "r_reps": 4,
+            "empirical_miss_rate": 0.066,
+            "aghp_upper_bound": 0.1001
+          },
+          {
+            "r_reps": 5,
+            "empirical_miss_rate": 0.019,
+            "aghp_upper_bound": 0.0563
+          },
+          {
+            "r_reps": 6,
+            "empirical_miss_rate": 0.018,
+            "aghp_upper_bound": 0.0317
+          }
+        ]
+      },
+      "tm_n29_axis_telemetry": [
+        {
+          "epoch": 0,
+          "d_reg_bits": 6,
+          "b_block_bits": 6,
+          "block_entropy_bits": 6.0,
+          "marginal_entropy_bits": 1.0,
+          "beta_1": 1.0,
+          "beta_2": 1.0,
+          "alpha_writable_span": 1.0,
+          "local_steps_each_tape": 20,
+          "reversals_tape1": 3,
+          "reversals_tape2": 3,
+          "raw_hazards_each_tape": 14,
+          "cell_reuses_each_tape": 14,
+          "phi1_anf_degrees": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "phi2_anf_degrees": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "min_anf_degree": 5
+        },
+        {
+          "epoch": 1,
+          "d_reg_bits": 6,
+          "b_block_bits": 6,
+          "block_entropy_bits": 6.0,
+          "marginal_entropy_bits": 1.0,
+          "beta_1": 1.0,
+          "beta_2": 1.0,
+          "alpha_writable_span": 1.0,
+          "local_steps_each_tape": 20,
+          "reversals_tape1": 3,
+          "reversals_tape2": 3,
+          "raw_hazards_each_tape": 14,
+          "cell_reuses_each_tape": 14,
+          "phi1_anf_degrees": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "phi2_anf_degrees": [
+            5,
+            5,
+            5,
+            5,
+            4,
+            5
+          ],
+          "min_anf_degree": 4
+        }
+      ],
+      "live_h2_runs_count": 9,
+      "live_h2_runs": [
+        {
+          "seed": 21101,
+          "lam": 3,
+          "init_pool_hash": "7a587079db2786ca",
+          "first_mid_pool_hash": "6e9af468cf961303",
+          "after_add_pool_hash": "9492386be290b86b",
+          "final_pool_hash": "7a587079db2786ca",
+          "mid_pool_mutations": 272172,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 34,
+          "decoded_word": 34,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 1,
+          "total_add_calls": 261122,
+          "max_depth": 4,
+          "max_clean_stack_bits": 31,
+          "max_per_level_stack_bits": 12,
+          "case": "case_01_single_tribe",
+          "epoch_bits": [
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 21102,
+          "lam": 3,
+          "init_pool_hash": "661c3faed3dcbae1",
+          "first_mid_pool_hash": "8c2034dd51889927",
+          "after_add_pool_hash": "a0c92d530d0d86cb",
+          "final_pool_hash": "661c3faed3dcbae1",
+          "mid_pool_mutations": 272172,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 34,
+          "decoded_word": 34,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 1,
+          "total_add_calls": 261122,
+          "max_depth": 4,
+          "max_clean_stack_bits": 31,
+          "max_per_level_stack_bits": 12,
+          "case": "case_01_single_tribe",
+          "epoch_bits": [
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 21103,
+          "lam": 3,
+          "init_pool_hash": "b1d8597f8a1c660c",
+          "first_mid_pool_hash": "36653ff68086e5a6",
+          "after_add_pool_hash": "1c2e1684266f3e50",
+          "final_pool_hash": "b1d8597f8a1c660c",
+          "mid_pool_mutations": 272172,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 34,
+          "decoded_word": 34,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 1,
+          "total_add_calls": 261122,
+          "max_depth": 4,
+          "max_clean_stack_bits": 31,
+          "max_per_level_stack_bits": 12,
+          "case": "case_01_single_tribe",
+          "epoch_bits": [
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 21101,
+          "lam": 3,
+          "init_pool_hash": "7a587079db2786ca",
+          "first_mid_pool_hash": "6e9af468cf961303",
+          "after_add_pool_hash": "110c889a1db06e96",
+          "final_pool_hash": "7a587079db2786ca",
+          "mid_pool_mutations": 233724,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 0,
+          "decoded_word": 0,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 3,
+          "total_add_calls": 224234,
+          "max_depth": 4,
+          "max_clean_stack_bits": 31,
+          "max_per_level_stack_bits": 12,
+          "case": "case_10_two_tribes",
+          "epoch_bits": [
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 21102,
+          "lam": 3,
+          "init_pool_hash": "661c3faed3dcbae1",
+          "first_mid_pool_hash": "8c2034dd51889927",
+          "after_add_pool_hash": "1b0c296f80a12db0",
+          "final_pool_hash": "661c3faed3dcbae1",
+          "mid_pool_mutations": 233724,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 0,
+          "decoded_word": 0,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 3,
+          "total_add_calls": 224234,
+          "max_depth": 4,
+          "max_clean_stack_bits": 31,
+          "max_per_level_stack_bits": 12,
+          "case": "case_10_two_tribes",
+          "epoch_bits": [
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 21103,
+          "lam": 3,
+          "init_pool_hash": "b1d8597f8a1c660c",
+          "first_mid_pool_hash": "36653ff68086e5a6",
+          "after_add_pool_hash": "8edf0635f19c33ba",
+          "final_pool_hash": "b1d8597f8a1c660c",
+          "mid_pool_mutations": 233724,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 0,
+          "decoded_word": 0,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 3,
+          "total_add_calls": 224234,
+          "max_depth": 4,
+          "max_clean_stack_bits": 31,
+          "max_per_level_stack_bits": 12,
+          "case": "case_10_two_tribes",
+          "epoch_bits": [
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 21101,
+          "lam": 3,
+          "init_pool_hash": "7a587079db2786ca",
+          "first_mid_pool_hash": "7d6eeae1485b3e86",
+          "after_add_pool_hash": "46547c08cf77be05",
+          "final_pool_hash": "7a587079db2786ca",
+          "mid_pool_mutations": 380892,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 31,
+          "decoded_word": 31,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 3,
+          "total_add_calls": 362042,
+          "max_depth": 4,
+          "max_clean_stack_bits": 31,
+          "max_per_level_stack_bits": 12,
+          "case": "case_11_multi_fire",
+          "epoch_bits": [
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 21102,
+          "lam": 3,
+          "init_pool_hash": "661c3faed3dcbae1",
+          "first_mid_pool_hash": "b6f91304ad42519e",
+          "after_add_pool_hash": "9de2f7da9df57762",
+          "final_pool_hash": "661c3faed3dcbae1",
+          "mid_pool_mutations": 380892,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 31,
+          "decoded_word": 31,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 3,
+          "total_add_calls": 362042,
+          "max_depth": 4,
+          "max_clean_stack_bits": 31,
+          "max_per_level_stack_bits": 12,
+          "case": "case_11_multi_fire",
+          "epoch_bits": [
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 21103,
+          "lam": 3,
+          "init_pool_hash": "b1d8597f8a1c660c",
+          "first_mid_pool_hash": "99f5a1efd71194b0",
+          "after_add_pool_hash": "973bdf4744b2ac21",
+          "final_pool_hash": "b1d8597f8a1c660c",
+          "mid_pool_mutations": 380892,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 31,
+          "decoded_word": 31,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 3,
+          "total_add_calls": 362042,
+          "max_depth": 4,
+          "max_clean_stack_bits": 31,
+          "max_per_level_stack_bits": 12,
+          "case": "case_11_multi_fire",
+          "epoch_bits": [
+            1,
+            1
+          ]
+        }
+      ],
+      "output_block_checks": {
+        "A1_1": {
+          "seed": 21151,
+          "lam": 5,
+          "init_pool_hash": "16a402b26001a1b3",
+          "first_mid_pool_hash": "e374b85c84f818ec",
+          "after_add_pool_hash": "98d7ce9c7fd96a43",
+          "final_pool_hash": "16a402b26001a1b3",
+          "mid_pool_mutations": 2628,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 15,
+          "decoded_word": 15,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 1,
+          "total_add_calls": 2498,
+          "max_depth": 3,
+          "max_clean_stack_bits": 19,
+          "max_per_level_stack_bits": 12
+        },
+        "A2_1": {
+          "seed": 21152,
+          "lam": 7,
+          "init_pool_hash": "5ec87bfe72b4f641",
+          "first_mid_pool_hash": "fca70dc30dd6bcf3",
+          "after_add_pool_hash": "dd553233a22c1464",
+          "final_pool_hash": "5ec87bfe72b4f641",
+          "mid_pool_mutations": 2628,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 50,
+          "decoded_word": 50,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 1,
+          "total_add_calls": 2498,
+          "max_depth": 3,
+          "max_clean_stack_bits": 19,
+          "max_per_level_stack_bits": 12
+        }
+      },
+      "all_9_h2_plus_2_blocks_exact_and_restored": true
+    },
+    "exp21a2_mixed_or_xor_and_gf2_4_ac0": {
+      "predicate": "OR_{u=0}^2 ((x_{2u} XOR y_{2u}) AND (x_{2u+1} XOR y_{2u+1}))",
+      "w_clauses": 3,
+      "b_bits": 6,
+      "deterministic_ranks": {
+        "gf2_rank_64x64": 64,
+        "gf3_rank_64x64": 28,
+        "full_gf2_rank_64": true
+      },
+      "clause_bilinear_identity_16_of_16_ok": true,
+      "aghp_c_rows": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "raw_u_iota_v_iota_terms_count": 37,
+      "distributive_combined_u_iota_v_iota_terms_count": 28,
+      "algebraic_4096_exact": 4096,
+      "zero_output_pairs_count": 1728,
+      "zero_output_errors_all_256_aghp_seeds": 0,
+      "tm_n29_axis_telemetry": [
+        {
+          "epoch": 0,
+          "d_reg_bits": 4,
+          "b_block_bits": 6,
+          "block_entropy_bits": 4.0,
+          "marginal_entropy_bits": 1.0,
+          "beta_1": 1.0,
+          "beta_2": 1.0,
+          "alpha_writable_span": 1.0,
+          "local_steps_each_tape": 16,
+          "reversals_tape1": 5,
+          "reversals_tape2": 5,
+          "raw_hazards_each_tape": 12,
+          "cell_reuses_each_tape": 12,
+          "phi1_anf_degrees": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "phi2_anf_degrees": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "min_anf_degree": 3
+        },
+        {
+          "epoch": 1,
+          "d_reg_bits": 4,
+          "b_block_bits": 6,
+          "block_entropy_bits": 4.0,
+          "marginal_entropy_bits": 1.0,
+          "beta_1": 1.0,
+          "beta_2": 1.0,
+          "alpha_writable_span": 1.0,
+          "local_steps_each_tape": 16,
+          "reversals_tape1": 5,
+          "reversals_tape2": 5,
+          "raw_hazards_each_tape": 12,
+          "cell_reuses_each_tape": 12,
+          "phi1_anf_degrees": [
+            3,
+            3,
+            3,
+            2,
+            3,
+            3
+          ],
+          "phi2_anf_degrees": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "min_anf_degree": 2
+        }
+      ],
+      "live_h2_runs_count": 9,
+      "live_h2_runs": [
+        {
+          "seed": 21201,
+          "lam": 5,
+          "init_pool_hash": "62404f17f8478651",
+          "first_mid_pool_hash": "95b37fb72db6da85",
+          "after_add_pool_hash": "f178598f10ac525e",
+          "final_pool_hash": "62404f17f8478651",
+          "mid_pool_mutations": 1337608,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 0,
+          "decoded_word": 0,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 3,
+          "total_add_calls": 1321570,
+          "max_depth": 4,
+          "max_clean_stack_bits": 35,
+          "max_per_level_stack_bits": 14,
+          "case": "case_01_mixed",
+          "epoch_bits": [
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 21202,
+          "lam": 5,
+          "init_pool_hash": "9f554b5beb98efef",
+          "first_mid_pool_hash": "dbf2f9c577c2ea09",
+          "after_add_pool_hash": "da56b093ffdd9139",
+          "final_pool_hash": "9f554b5beb98efef",
+          "mid_pool_mutations": 1337608,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 0,
+          "decoded_word": 0,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 3,
+          "total_add_calls": 1321570,
+          "max_depth": 4,
+          "max_clean_stack_bits": 35,
+          "max_per_level_stack_bits": 14,
+          "case": "case_01_mixed",
+          "epoch_bits": [
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 21203,
+          "lam": 5,
+          "init_pool_hash": "1988559d361f872e",
+          "first_mid_pool_hash": "b6f6a5837723fe45",
+          "after_add_pool_hash": "697872549ea4947f",
+          "final_pool_hash": "1988559d361f872e",
+          "mid_pool_mutations": 1337608,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 0,
+          "decoded_word": 0,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 3,
+          "total_add_calls": 1321570,
+          "max_depth": 4,
+          "max_clean_stack_bits": 35,
+          "max_per_level_stack_bits": 14,
+          "case": "case_01_mixed",
+          "epoch_bits": [
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 21201,
+          "lam": 5,
+          "init_pool_hash": "62404f17f8478651",
+          "first_mid_pool_hash": "95b37fb72db6da85",
+          "after_add_pool_hash": "350bff4729003a40",
+          "final_pool_hash": "62404f17f8478651",
+          "mid_pool_mutations": 1337608,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 8,
+          "decoded_word": 8,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 5,
+          "total_add_calls": 1321570,
+          "max_depth": 4,
+          "max_clean_stack_bits": 35,
+          "max_per_level_stack_bits": 14,
+          "case": "case_10_mixed_two_clauses",
+          "epoch_bits": [
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 21202,
+          "lam": 5,
+          "init_pool_hash": "9f554b5beb98efef",
+          "first_mid_pool_hash": "dbf2f9c577c2ea09",
+          "after_add_pool_hash": "429889cd9601bba1",
+          "final_pool_hash": "9f554b5beb98efef",
+          "mid_pool_mutations": 1337608,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 8,
+          "decoded_word": 8,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 5,
+          "total_add_calls": 1321570,
+          "max_depth": 4,
+          "max_clean_stack_bits": 35,
+          "max_per_level_stack_bits": 14,
+          "case": "case_10_mixed_two_clauses",
+          "epoch_bits": [
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 21203,
+          "lam": 5,
+          "init_pool_hash": "1988559d361f872e",
+          "first_mid_pool_hash": "b6f6a5837723fe45",
+          "after_add_pool_hash": "3431d2ff421a6c31",
+          "final_pool_hash": "1988559d361f872e",
+          "mid_pool_mutations": 1337608,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 8,
+          "decoded_word": 8,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 5,
+          "total_add_calls": 1321570,
+          "max_depth": 4,
+          "max_clean_stack_bits": 35,
+          "max_per_level_stack_bits": 14,
+          "case": "case_10_mixed_two_clauses",
+          "epoch_bits": [
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 21201,
+          "lam": 5,
+          "init_pool_hash": "62404f17f8478651",
+          "first_mid_pool_hash": "26d8ea3878588e51",
+          "after_add_pool_hash": "ba648052d6d67f17",
+          "final_pool_hash": "62404f17f8478651",
+          "mid_pool_mutations": 1185160,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 2,
+          "decoded_word": 2,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 3,
+          "total_add_calls": 1171714,
+          "max_depth": 4,
+          "max_clean_stack_bits": 35,
+          "max_per_level_stack_bits": 14,
+          "case": "case_11_mixed_both",
+          "epoch_bits": [
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 21202,
+          "lam": 5,
+          "init_pool_hash": "9f554b5beb98efef",
+          "first_mid_pool_hash": "dc79dbe5b1aee199",
+          "after_add_pool_hash": "30fc4578d9b60d3a",
+          "final_pool_hash": "9f554b5beb98efef",
+          "mid_pool_mutations": 1185160,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 2,
+          "decoded_word": 2,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 3,
+          "total_add_calls": 1171714,
+          "max_depth": 4,
+          "max_clean_stack_bits": 35,
+          "max_per_level_stack_bits": 14,
+          "case": "case_11_mixed_both",
+          "epoch_bits": [
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 21203,
+          "lam": 5,
+          "init_pool_hash": "1988559d361f872e",
+          "first_mid_pool_hash": "cd63be77d53fc77c",
+          "after_add_pool_hash": "baf14d4da79ca70a",
+          "final_pool_hash": "1988559d361f872e",
+          "mid_pool_mutations": 1185160,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 2,
+          "decoded_word": 2,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 3,
+          "total_add_calls": 1171714,
+          "max_depth": 4,
+          "max_clean_stack_bits": 35,
+          "max_per_level_stack_bits": 14,
+          "case": "case_11_mixed_both",
+          "epoch_bits": [
+            1,
+            1
+          ]
+        }
+      ],
+      "output_block_checks": {
+        "A1_1": {
+          "seed": 21251,
+          "lam": 9,
+          "init_pool_hash": "c5d27bdeb5b5753a",
+          "first_mid_pool_hash": "64da738696eadef7",
+          "after_add_pool_hash": "25e24a0ebca0c462",
+          "final_pool_hash": "c5d27bdeb5b5753a",
+          "mid_pool_mutations": 4760,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 8,
+          "decoded_word": 8,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 3,
+          "total_add_calls": 4706,
+          "max_depth": 3,
+          "max_clean_stack_bits": 21,
+          "max_per_level_stack_bits": 14
+        },
+        "A2_1": {
+          "seed": 21252,
+          "lam": 11,
+          "init_pool_hash": "0fe3ec4aaa753543",
+          "first_mid_pool_hash": "143330e1cbebeb3b",
+          "after_add_pool_hash": "d6aeb6a31515488a",
+          "final_pool_hash": "0fe3ec4aaa753543",
+          "mid_pool_mutations": 4760,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 2,
+          "decoded_word": 2,
+          "z_star_exact": true,
+          "output_exact": true,
+          "max_terms_firing_in_eval": 3,
+          "total_add_calls": 4706,
+          "max_depth": 3,
+          "max_clean_stack_bits": 21,
+          "max_per_level_stack_bits": 14
+        }
+      },
+      "all_9_h2_plus_2_blocks_exact_and_restored": true
+    },
+    "exp21a3_ac03_or_mod3_gf3_3_signed_lemma5": {
+      "predicate": "OR_{u=0}^1 1[<x^{(u)}, y^{(u)}> == 0 mod 3] (k = 3 bits/tribe, genuine 3 == 0 mod 3)",
+      "w_tribes": 2,
+      "k_bits_per_tribe": 3,
+      "b_bits": 6,
+      "field": "GF(3^3) (order=27, x^3 + 2x + 1)",
+      "deterministic_ranks_64x64": {
+        "gf2_rank": 37,
+        "gf3_rank": 37
+      },
+      "char3_aghp_seed_pairs": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "char3_aghp_c_rows": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expanded_gf3_bilinear_terms": 37,
+      "algebraic_4096_exact": 4096,
+      "wraparound_overlap3_pairs_in_domain": 127,
+      "zero_output_pairs_count": 1296,
+      "zero_output_errors_all_9_gf3_vectors": 0,
+      "char3_multi_tribe_decay_audit": [
+        {
+          "r_reps": 1,
+          "uniform_miss_rate": 0.328,
+          "uniform_theory_1_over_3_pow_r": 0.3333,
+          "aghp_gf3cube_miss_rate": 0.3453,
+          "aghp_upper_bound": 0.3827
+        },
+        {
+          "r_reps": 2,
+          "uniform_miss_rate": 0.1053,
+          "uniform_theory_1_over_3_pow_r": 0.1111,
+          "aghp_gf3cube_miss_rate": 0.1173,
+          "aghp_upper_bound": 0.1465
+        },
+        {
+          "r_reps": 3,
+          "uniform_miss_rate": 0.038,
+          "uniform_theory_1_over_3_pow_r": 0.037,
+          "aghp_gf3cube_miss_rate": 0.032,
+          "aghp_upper_bound": 0.0561
+        },
+        {
+          "r_reps": 4,
+          "uniform_miss_rate": 0.0113,
+          "uniform_theory_1_over_3_pow_r": 0.0123,
+          "aghp_gf3cube_miss_rate": 0.008,
+          "aghp_upper_bound": 0.0215
+        }
+      ],
+      "tm_n29_axis_telemetry": [
+        {
+          "epoch": 0,
+          "d_reg_bits": 4,
+          "b_block_bits": 6,
+          "block_entropy_bits": 4.0,
+          "marginal_entropy_bits": 1.0,
+          "beta_1": 1.0,
+          "beta_2": 1.0,
+          "alpha_writable_span": 1.0,
+          "local_steps_each_tape": 16,
+          "reversals_tape1": 5,
+          "reversals_tape2": 5,
+          "raw_hazards_each_tape": 12,
+          "cell_reuses_each_tape": 12,
+          "phi1_anf_degrees": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "phi2_anf_degrees": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "min_anf_degree": 3
+        },
+        {
+          "epoch": 1,
+          "d_reg_bits": 4,
+          "b_block_bits": 6,
+          "block_entropy_bits": 4.0,
+          "marginal_entropy_bits": 1.0,
+          "beta_1": 1.0,
+          "beta_2": 1.0,
+          "alpha_writable_span": 1.0,
+          "local_steps_each_tape": 16,
+          "reversals_tape1": 5,
+          "reversals_tape2": 5,
+          "raw_hazards_each_tape": 12,
+          "cell_reuses_each_tape": 12,
+          "phi1_anf_degrees": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "phi2_anf_degrees": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "min_anf_degree": 3
+        }
+      ],
+      "live_h2_runs_count": 9,
+      "live_h2_runs": [
+        {
+          "seed": 21301,
+          "lam": 4,
+          "undo_lam": 8,
+          "init_pool_hash": "3103d7d1a5a0661a",
+          "first_mid_pool_hash": "4602ce05ba944d3d",
+          "after_add_pool_hash": "38629ac7f98aa64e",
+          "final_pool_hash": "3103d7d1a5a0661a",
+          "mid_pool_mutations": 840584,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 15,
+          "decoded_word": 15,
+          "decoded_elems_gf3_3": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "z_star_exact": true,
+          "output_exact": true,
+          "observed_s_vals_sample": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "total_add_calls": 828002,
+          "max_depth": 4,
+          "max_clean_stack_bits": 40,
+          "max_per_level_stack_bits": 16,
+          "case": "case_01_mod3_wraparound",
+          "epoch_bits": [
+            0,
+            1
+          ],
+          "epoch_overlaps": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "seed": 21302,
+          "lam": 4,
+          "undo_lam": 8,
+          "init_pool_hash": "8feddd252ff34a23",
+          "first_mid_pool_hash": "73c698544fa4e736",
+          "after_add_pool_hash": "98a77e1c5450af16",
+          "final_pool_hash": "8feddd252ff34a23",
+          "mid_pool_mutations": 840584,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 15,
+          "decoded_word": 15,
+          "decoded_elems_gf3_3": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "z_star_exact": true,
+          "output_exact": true,
+          "observed_s_vals_sample": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "total_add_calls": 828002,
+          "max_depth": 4,
+          "max_clean_stack_bits": 40,
+          "max_per_level_stack_bits": 16,
+          "case": "case_01_mod3_wraparound",
+          "epoch_bits": [
+            0,
+            1
+          ],
+          "epoch_overlaps": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "seed": 21303,
+          "lam": 4,
+          "undo_lam": 8,
+          "init_pool_hash": "52bbbc1d99fee655",
+          "first_mid_pool_hash": "c105226bde76ffe8",
+          "after_add_pool_hash": "ed41281187948021",
+          "final_pool_hash": "52bbbc1d99fee655",
+          "mid_pool_mutations": 840584,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 15,
+          "decoded_word": 15,
+          "decoded_elems_gf3_3": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "z_star_exact": true,
+          "output_exact": true,
+          "observed_s_vals_sample": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "total_add_calls": 828002,
+          "max_depth": 4,
+          "max_clean_stack_bits": 40,
+          "max_per_level_stack_bits": 16,
+          "case": "case_01_mod3_wraparound",
+          "epoch_bits": [
+            0,
+            1
+          ],
+          "epoch_overlaps": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "seed": 21301,
+          "lam": 4,
+          "undo_lam": 8,
+          "init_pool_hash": "3103d7d1a5a0661a",
+          "first_mid_pool_hash": "19fc01aba45379d0",
+          "after_add_pool_hash": "2b5e8a0964e27270",
+          "final_pool_hash": "3103d7d1a5a0661a",
+          "mid_pool_mutations": 673736,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 2,
+          "decoded_word": 2,
+          "decoded_elems_gf3_3": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "z_star_exact": true,
+          "output_exact": true,
+          "observed_s_vals_sample": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "total_add_calls": 662450,
+          "max_depth": 4,
+          "max_clean_stack_bits": 40,
+          "max_per_level_stack_bits": 16,
+          "case": "case_11_dual_P_eq_2",
+          "epoch_bits": [
+            1,
+            1
+          ],
+          "epoch_overlaps": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "seed": 21302,
+          "lam": 4,
+          "undo_lam": 8,
+          "init_pool_hash": "8feddd252ff34a23",
+          "first_mid_pool_hash": "6222100ba5e314ae",
+          "after_add_pool_hash": "170a54b8b6361598",
+          "final_pool_hash": "8feddd252ff34a23",
+          "mid_pool_mutations": 673736,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 2,
+          "decoded_word": 2,
+          "decoded_elems_gf3_3": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "z_star_exact": true,
+          "output_exact": true,
+          "observed_s_vals_sample": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "total_add_calls": 662450,
+          "max_depth": 4,
+          "max_clean_stack_bits": 40,
+          "max_per_level_stack_bits": 16,
+          "case": "case_11_dual_P_eq_2",
+          "epoch_bits": [
+            1,
+            1
+          ],
+          "epoch_overlaps": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "seed": 21303,
+          "lam": 4,
+          "undo_lam": 8,
+          "init_pool_hash": "52bbbc1d99fee655",
+          "first_mid_pool_hash": "78a153391ea0e9df",
+          "after_add_pool_hash": "deac1e33e324fed3",
+          "final_pool_hash": "52bbbc1d99fee655",
+          "mid_pool_mutations": 673736,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 2,
+          "decoded_word": 2,
+          "decoded_elems_gf3_3": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "z_star_exact": true,
+          "output_exact": true,
+          "observed_s_vals_sample": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "total_add_calls": 662450,
+          "max_depth": 4,
+          "max_clean_stack_bits": 40,
+          "max_per_level_stack_bits": 16,
+          "case": "case_11_dual_P_eq_2",
+          "epoch_bits": [
+            1,
+            1
+          ],
+          "epoch_overlaps": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "seed": 21301,
+          "lam": 4,
+          "undo_lam": 8,
+          "init_pool_hash": "3103d7d1a5a0661a",
+          "first_mid_pool_hash": "2852f19f8a3bedbf",
+          "after_add_pool_hash": "dcec7dbe54260474",
+          "final_pool_hash": "3103d7d1a5a0661a",
+          "mid_pool_mutations": 844488,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 1,
+          "decoded_word": 1,
+          "decoded_elems_gf3_3": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "z_star_exact": true,
+          "output_exact": true,
+          "observed_s_vals_sample": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "total_add_calls": 834066,
+          "max_depth": 4,
+          "max_clean_stack_bits": 40,
+          "max_per_level_stack_bits": 16,
+          "case": "case_10_both_tribes_P0_eq_2",
+          "epoch_bits": [
+            1,
+            0
+          ],
+          "epoch_overlaps": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "seed": 21302,
+          "lam": 4,
+          "undo_lam": 8,
+          "init_pool_hash": "8feddd252ff34a23",
+          "first_mid_pool_hash": "4079f795f604fedc",
+          "after_add_pool_hash": "85e7cf997eb7c96a",
+          "final_pool_hash": "8feddd252ff34a23",
+          "mid_pool_mutations": 844488,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 1,
+          "decoded_word": 1,
+          "decoded_elems_gf3_3": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "z_star_exact": true,
+          "output_exact": true,
+          "observed_s_vals_sample": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "total_add_calls": 834066,
+          "max_depth": 4,
+          "max_clean_stack_bits": 40,
+          "max_per_level_stack_bits": 16,
+          "case": "case_10_both_tribes_P0_eq_2",
+          "epoch_bits": [
+            1,
+            0
+          ],
+          "epoch_overlaps": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "seed": 21303,
+          "lam": 4,
+          "undo_lam": 8,
+          "init_pool_hash": "52bbbc1d99fee655",
+          "first_mid_pool_hash": "6a7a206a99987641",
+          "after_add_pool_hash": "65858904f0bcbcdc",
+          "final_pool_hash": "52bbbc1d99fee655",
+          "mid_pool_mutations": 844488,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 1,
+          "decoded_word": 1,
+          "decoded_elems_gf3_3": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "z_star_exact": true,
+          "output_exact": true,
+          "observed_s_vals_sample": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "total_add_calls": 834066,
+          "max_depth": 4,
+          "max_clean_stack_bits": 40,
+          "max_per_level_stack_bits": 16,
+          "case": "case_10_both_tribes_P0_eq_2",
+          "epoch_bits": [
+            1,
+            0
+          ],
+          "epoch_overlaps": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "output_block_checks": {
+        "A1_1": {
+          "seed": 21351,
+          "lam": 10,
+          "undo_lam": 20,
+          "init_pool_hash": "b1e950e91820faf9",
+          "first_mid_pool_hash": "e74b80f3732c3063",
+          "after_add_pool_hash": "51afa505ec496350",
+          "final_pool_hash": "b1e950e91820faf9",
+          "mid_pool_mutations": 3608,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 0,
+          "decoded_word": 0,
+          "decoded_elems_gf3_3": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "z_star_exact": true,
+          "output_exact": true,
+          "observed_s_vals_sample": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "total_add_calls": 3554,
+          "max_depth": 3,
+          "max_clean_stack_bits": 24,
+          "max_per_level_stack_bits": 16
+        },
+        "A2_1": {
+          "seed": 21352,
+          "lam": 14,
+          "undo_lam": 25,
+          "init_pool_hash": "496769b5b669c16e",
+          "first_mid_pool_hash": "df6aa9712c134647",
+          "after_add_pool_hash": "ac226ef4085bcbdf",
+          "final_pool_hash": "496769b5b669c16e",
+          "mid_pool_mutations": 3608,
+          "mid_mutated": true,
+          "non_target_restored": true,
+          "full_pool_restored": true,
+          "expected_word": 6,
+          "decoded_word": 6,
+          "decoded_elems_gf3_3": [
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "z_star_exact": true,
+          "output_exact": true,
+          "observed_s_vals_sample": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "total_add_calls": 3554,
+          "max_depth": 3,
+          "max_clean_stack_bits": 24,
+          "max_per_level_stack_bits": 16
+        }
+      },
+      "all_9_h2_plus_2_blocks_exact_and_restored_under_minus_lam": true,
+      "coherent_single_field_stack_recurrence_e2_delta_r_delta_q": {
+        "gf3_3_ac03_delta_r_delta_q": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gf2_4_ac0_delta_r_delta_q": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exact_zero_axis10_immune": true,
+        "note": "Exact single-field coherent stack recurrence verification matching Wall2N35.stackCohRec_closed_form (zero cross-prime handoff)."
+      }
+    }
+  },
+  "exp21b_razborov_smolensky_wall_and_ncs": {
+    "smolensky_exact_audit_b4_b6_b8": {
+      "b_4": {
+        "DISJ_b": {
+          "gf2_smolensky_lb_by_deg": [
+            0.0625,
+            0.0625,
+            0.0625,
+            0.0625,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.0625,
+            0.0625,
+            0.0625,
+            0.0625,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.0625,
+          "exact_min_deg1_error_gf3": 0.0625,
+          "exact_gf2_deg": 4,
+          "exact_gf3_deg": 4
+        },
+        "Tribes_b": {
+          "gf2_smolensky_lb_by_deg": [
+            0.3125,
+            0.3125,
+            0.0625,
+            0.0625,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.3125,
+            0.3125,
+            0.0625,
+            0.0625,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.3125,
+          "exact_min_deg1_error_gf3": 0.3125,
+          "exact_gf2_deg": 4,
+          "exact_gf3_deg": 4
+        },
+        "MOD_3": {
+          "gf2_smolensky_lb_by_deg": [
+            0.3125,
+            0.3125,
+            0.0625,
+            0.0625,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.25,
+            0.1875,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.3125,
+          "exact_min_deg1_error_gf3": 0.3125,
+          "exact_gf2_deg": 4,
+          "exact_gf3_deg": 2
+        },
+        "MOD_2": {
+          "gf2_smolensky_lb_by_deg": [
+            0.1875,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.3125,
+            0.3125,
+            0.0625,
+            0.0625,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.0,
+          "exact_min_deg1_error_gf3": 0.375,
+          "exact_gf2_deg": 1,
+          "exact_gf3_deg": 4
+        },
+        "MOD_6_eq0": {
+          "gf2_smolensky_lb_by_deg": [
+            0.0625,
+            0.0625,
+            0.0625,
+            0.0625,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.0625,
+            0.0625,
+            0.0625,
+            0.0625,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.0625,
+          "exact_min_deg1_error_gf3": 0.0625,
+          "exact_gf2_deg": 4,
+          "exact_gf3_deg": 4
+        },
+        "MOD_6_central": {
+          "gf2_smolensky_lb_by_deg": [
+            0.25,
+            0.125,
+            0.0625,
+            0.0,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.25,
+            0.1875,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.125,
+          "exact_min_deg1_error_gf3": 0.3125,
+          "exact_gf2_deg": 3,
+          "exact_gf3_deg": 2
+        },
+        "MAJ_b": {
+          "gf2_smolensky_lb_by_deg": [
+            0.3125,
+            0.3125,
+            0.0625,
+            0.0625,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.3125,
+            0.3125,
+            0.0625,
+            0.0,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.3125,
+          "exact_min_deg1_error_gf3": 0.3125,
+          "exact_gf2_deg": 4,
+          "exact_gf3_deg": 3
+        }
+      },
+      "b_6": {
+        "DISJ_b": {
+          "gf2_smolensky_lb_by_deg": [
+            0.0156,
+            0.0156,
+            0.0156,
+            0.0156,
+            0.0156,
+            0.0156,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.0156,
+            0.0156,
+            0.0156,
+            0.0156,
+            0.0156,
+            0.0156,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.0156,
+          "exact_min_deg1_error_gf3": 0.0156,
+          "exact_gf2_deg": 6,
+          "exact_gf3_deg": 6
+        },
+        "Tribes_b": {
+          "gf2_smolensky_lb_by_deg": [
+            0.2969,
+            0.2969,
+            0.1094,
+            0.1094,
+            0.0156,
+            0.0156,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.2969,
+            0.2969,
+            0.1094,
+            0.1094,
+            0.0156,
+            0.0156,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.3594,
+          "exact_min_deg1_error_gf3": 0.3594,
+          "exact_gf2_deg": 6,
+          "exact_gf3_deg": 6
+        },
+        "MOD_3": {
+          "gf2_smolensky_lb_by_deg": [
+            0.2656,
+            0.1875,
+            0.0938,
+            0.0312,
+            0.0156,
+            0.0,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.2188,
+            0.1406,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.2188,
+          "exact_min_deg1_error_gf3": 0.3281,
+          "exact_gf2_deg": 5,
+          "exact_gf3_deg": 2
+        },
+        "MOD_2": {
+          "gf2_smolensky_lb_by_deg": [
+            0.1562,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.3438,
+            0.3438,
+            0.1094,
+            0.1094,
+            0.0156,
+            0.0156,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.0,
+          "exact_min_deg1_error_gf3": 0.4531,
+          "exact_gf2_deg": 1,
+          "exact_gf3_deg": 6
+        },
+        "MOD_6_eq0": {
+          "gf2_smolensky_lb_by_deg": [
+            0.0312,
+            0.0312,
+            0.0312,
+            0.0312,
+            0.0156,
+            0.0,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.0312,
+            0.0312,
+            0.0312,
+            0.0312,
+            0.0156,
+            0.0156,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.0312,
+          "exact_min_deg1_error_gf3": 0.0312,
+          "exact_gf2_deg": 5,
+          "exact_gf3_deg": 6
+        },
+        "MOD_6_central": {
+          "gf2_smolensky_lb_by_deg": [
+            0.2344,
+            0.1562,
+            0.0781,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.2344,
+            0.1719,
+            0.0312,
+            0.0312,
+            0.0156,
+            0.0156,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.1875,
+          "exact_min_deg1_error_gf3": 0.3125,
+          "exact_gf2_deg": 3,
+          "exact_gf3_deg": 6
+        },
+        "MAJ_b": {
+          "gf2_smolensky_lb_by_deg": [
+            0.3438,
+            0.3438,
+            0.1094,
+            0.0938,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.3438,
+            0.3438,
+            0.1094,
+            0.0156,
+            0.0156,
+            0.0156,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.3438,
+          "exact_min_deg1_error_gf3": 0.3438,
+          "exact_gf2_deg": 4,
+          "exact_gf3_deg": 6
+        }
+      },
+      "b_8": {
+        "DISJ_b": {
+          "gf2_smolensky_lb_by_deg": [
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.0039,
+          "exact_min_deg1_error_gf3": 0.0039,
+          "exact_gf2_deg": 8,
+          "exact_gf3_deg": 8
+        },
+        "Tribes_b": {
+          "gf2_smolensky_lb_by_deg": [
+            0.2539,
+            0.2539,
+            0.1289,
+            0.1289,
+            0.0352,
+            0.0352,
+            0.0039,
+            0.0039,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.2539,
+            0.2539,
+            0.1289,
+            0.1289,
+            0.0352,
+            0.0352,
+            0.0039,
+            0.0039,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.3164,
+          "exact_min_deg1_error_gf3": 0.3164,
+          "exact_gf2_deg": 8,
+          "exact_gf3_deg": 8
+        },
+        "MOD_3": {
+          "gf2_smolensky_lb_by_deg": [
+            0.332,
+            0.332,
+            0.1445,
+            0.1445,
+            0.0352,
+            0.0352,
+            0.0039,
+            0.0039,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.1914,
+            0.1133,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.332,
+          "exact_min_deg1_error_gf3": 0.332,
+          "exact_gf2_deg": 8,
+          "exact_gf3_deg": 2
+        },
+        "MOD_2": {
+          "gf2_smolensky_lb_by_deg": [
+            0.1367,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.3633,
+            0.3633,
+            0.1445,
+            0.1445,
+            0.0352,
+            0.0352,
+            0.0039,
+            0.0039,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.0,
+          "exact_min_deg1_error_gf3": 0.5,
+          "exact_gf2_deg": 1,
+          "exact_gf3_deg": 8
+        },
+        "MOD_6_eq0": {
+          "gf2_smolensky_lb_by_deg": [
+            0.1133,
+            0.1133,
+            0.1133,
+            0.1133,
+            0.0312,
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.1133,
+            0.1133,
+            0.1094,
+            0.1094,
+            0.0312,
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.1133,
+          "exact_min_deg1_error_gf3": 0.1133,
+          "exact_gf2_deg": 8,
+          "exact_gf3_deg": 8
+        },
+        "MOD_6_central": {
+          "gf2_smolensky_lb_by_deg": [
+            0.2188,
+            0.1641,
+            0.0859,
+            0.0078,
+            0.0078,
+            0.0078,
+            0.0039,
+            0.0,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.2188,
+            0.168,
+            0.0586,
+            0.0586,
+            0.0312,
+            0.0312,
+            0.0039,
+            0.0039,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.2266,
+          "exact_min_deg1_error_gf3": 0.2734,
+          "exact_gf2_deg": 7,
+          "exact_gf3_deg": 8
+        },
+        "MAJ_b": {
+          "gf2_smolensky_lb_by_deg": [
+            0.3633,
+            0.3633,
+            0.1445,
+            0.1133,
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0039,
+            0.0
+          ],
+          "gf3_smolensky_lb_by_deg": [
+            0.3633,
+            0.3633,
+            0.1445,
+            0.0391,
+            0.0352,
+            0.0352,
+            0.0039,
+            0.0039,
+            0.0
+          ],
+          "exact_min_deg1_error_gf2": 0.3633,
+          "exact_min_deg1_error_gf3": 0.3633,
+          "exact_gf2_deg": 8,
+          "exact_gf3_deg": 8
+        }
+      }
+    },
+    "mod6_both_primes_hard_slice_proofs": {
+      "gf2_duplicated_pair_reduction_MOD6_to_MOD3": {
+        "reduction": "z = (w_0, w_0, ..., w_{m-1}, w_{m-1}) => |z| = 2|w| => MOD_6(z) == MOD_3(w)",
+        "b8_m4_d1_lb_gf2": 0.3125,
+        "b12_m6_d1_lb_gf2": 0.1875,
+        "b16_m8_d1_lb_gf2": 0.332,
+        "b16_m8_d2_lb_gf2": 0.1445
+      },
+      "gf3_triplicated_triple_reduction_MOD6_to_MOD2": {
+        "reduction": "z = (w_0, w_0, w_0, ..., w_{m-1}, w_{m-1}, w_{m-1}) => |z| = 3|w| => MOD_6(z) == MOD_2(w)",
+        "b12_m4_d1_lb_gf3": 0.3125,
+        "b18_m6_d1_lb_gf3": 0.3438,
+        "b24_m8_d1_lb_gf3": 0.3633,
+        "b24_m8_d2_lb_gf3": 0.1445
+      },
+      "every_prime_p_blocked": true
+    },
+    "razborov_smolensky_sqrt_b_wall_ladder": [
+      {
+        "b": 16,
+        "sqrt_b": 4,
+        "d_sub_0_35_sqrt_b": 1,
+        "smolensky_err_at_d_sub": 0.4018,
+        "d_min_for_err_lt_one_third": 2,
+        "ratio_d_min_over_sqrt_b": 0.5,
+        "log2_choose_b_d_min": 6.91,
+        "log2_choose_b_sqrt_b": 10.83,
+        "half_sqrt_b_log2_b": 8.0,
+        "effective_rho_poly_at_sqrt_b": 0.8592,
+        "disj_b_prob_deg_for_eps_0_01_gf2": 7,
+        "disj_b_prob_deg_for_eps_0_01_gf3": 10,
+        "tribes_k2_prob_deg_for_eps_0_01_gf2": 14
+      },
+      {
+        "b": 64,
+        "sqrt_b": 8,
+        "d_sub_0_35_sqrt_b": 2,
+        "smolensky_err_at_d_sub": 0.354,
+        "d_min_for_err_lt_one_third": 4,
+        "ratio_d_min_over_sqrt_b": 0.5,
+        "log2_choose_b_d_min": 19.28,
+        "log2_choose_b_sqrt_b": 32.04,
+        "half_sqrt_b_log2_b": 24.0,
+        "effective_rho_poly_at_sqrt_b": 0.8337,
+        "disj_b_prob_deg_for_eps_0_01_gf2": 7,
+        "disj_b_prob_deg_for_eps_0_01_gf3": 10,
+        "tribes_k2_prob_deg_for_eps_0_01_gf2": 14
+      },
+      {
+        "b": 256,
+        "sqrt_b": 16,
+        "d_sub_0_35_sqrt_b": 5,
+        "smolensky_err_at_d_sub": 0.3774,
+        "d_min_for_err_lt_one_third": 6,
+        "ratio_d_min_over_sqrt_b": 0.375,
+        "log2_choose_b_d_min": 38.42,
+        "log2_choose_b_sqrt_b": 83.06,
+        "half_sqrt_b_log2_b": 64.0,
+        "effective_rho_poly_at_sqrt_b": 0.797,
+        "disj_b_prob_deg_for_eps_0_01_gf2": 7,
+        "disj_b_prob_deg_for_eps_0_01_gf3": 10,
+        "tribes_k2_prob_deg_for_eps_0_01_gf2": 14
+      },
+      {
+        "b": 1024,
+        "sqrt_b": 32,
+        "d_sub_0_35_sqrt_b": 11,
+        "smolensky_err_at_d_sub": 0.3655,
+        "d_min_for_err_lt_one_third": 14,
+        "ratio_d_min_over_sqrt_b": 0.4375,
+        "log2_choose_b_d_min": 103.53,
+        "log2_choose_b_sqrt_b": 201.63,
+        "half_sqrt_b_log2_b": 160.0,
+        "effective_rho_poly_at_sqrt_b": 0.7656,
+        "disj_b_prob_deg_for_eps_0_01_gf2": 7,
+        "disj_b_prob_deg_for_eps_0_01_gf3": 10,
+        "tribes_k2_prob_deg_for_eps_0_01_gf2": 14
+      }
+    ],
+    "negative_controls": {
+      "NC1": {
+        "name": "NC1_gf2_low_degree_fails_mod3_and_maj",
+        "b8_mod3_gf2_d1_smolensky_lb": 0.332,
+        "b8_mod3_gf2_d2_smolensky_lb": 0.1445,
+        "b8_mod3_gf2_exact_min_d1_err": 0.332,
+        "b8_maj_gf2_d1_smolensky_lb": 0.3633,
+        "b8_maj_gf2_d2_smolensky_lb": 0.1445,
+        "b8_maj_gf2_exact_min_d1_err": 0.3633,
+        "b256_sub_sqrt_err_gt_one_third": 0.3774,
+        "triggered": true
+      },
+      "NC2": {
+        "name": "NC2_gf3_low_degree_fails_mod2_mod6_and_maj",
+        "b8_mod2_gf3_d1_smolensky_lb": 0.3633,
+        "b8_mod2_gf3_exact_min_d1_err": 0.5,
+        "b24_mod6_S3to6_slice_gf3_d1_lb": 0.3633,
+        "b8_mod6_central_gf3_d1_lb": 0.168,
+        "b8_maj_gf3_d1_smolensky_lb": 0.3633,
+        "b8_maj_gf3_d2_smolensky_lb": 0.1445,
+        "b8_maj_gf3_exact_min_d1_err": 0.3633,
+        "triggered": true
+      },
+      "NC3": {
+        "name": "NC3_char3_fermat_square_truncation_corrupts_live_gf3_3_lemma5",
+        "mode_a_nonbool_2_in_gf3": {
+          "c_rows": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "mechanism": "(M0,M1)=(1,1) => P0=2, P1=0 => 1-(1-2)(1-0) = 2 mod 3 (non-Boolean!)",
+          "expected_h2": 1,
+          "intact_fermat_sq_output_exact": true,
+          "intact_fermat_sq_decoded_word": 1,
+          "truncated_linear_output_exact": false,
+          "truncated_linear_decoded_word": null,
+          "truncated_linear_decoded_elems_gf3_3": [
+            1,
+            2,
+            1,
+            0,
+            1
+          ],
+          "truncated_linear_z_star_exact": true,
+          "truncated_linear_observed_s_vals": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "truncated_linear_pool_restored": true
+        },
+        "mode_b_silent_bit_flip_2x2_eq_1": {
+          "c_rows": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "mechanism": "(M0,M1)=(1,0) => P0=2, P1=2 => 1-(1-2)(1-2) = 1-1 = 0 != 1 (silent flip!)",
+          "expected_h2": 11,
+          "intact_fermat_sq_output_exact": true,
+          "intact_fermat_sq_decoded_word": 11,
+          "truncated_linear_output_exact": false,
+          "truncated_linear_decoded_word": 13,
+          "truncated_linear_observed_s_vals": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "truncated_linear_pool_restored": true
+        },
+        "triggered": true
+      },
+      "all_3_negative_controls_triggered": true
+    }
+  },
+  "exp21c_t40_t64_unified_ac0p_vs_tc0_mod6_table": {
+    "T40": 1099511627776,
+    "williams_T40_bits": 6631776.9,
+    "T64": 18446744073709551616,
+    "williams_T64_bits": 34359738368.0,
+    "t40_unified_separation_table": [
+      {
+        "family": "Exact DISJ_b (g = 1, depth-1 AC^0, GF(2^m) AGHP)",
+        "complexity_class": "coRPSPACE (one-sided 0-FP, D_adapt = T)",
+        "space_exponent": "2/5",
+        "time_lb": "5/2 (2.500)",
+        "beats_williams_asymptotic": true,
+        "beats_williams_concrete_T_bound": true,
+        "beats_williams_concrete_R_vis_bound": true,
+        "T_bound_with_addr": {
+          "b": 2359779,
+          "R_vis": 931877,
+          "w_raw_bits": 932,
+          "w_v_bits": 1012,
+          "explicit_seed_bits": 2288,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 2332,
+          "q_visits_per_round": 2,
+          "E_epochs": 400,
+          "history_bits": 2359984,
+          "stack_bits": 1276800,
+          "total_clean_bits": 3639072,
+          "ratio_vs_williams": 0.5487,
+          "beats_williams_concrete": true
+        },
+        "T_bound_raw_wv": {
+          "b": 2149209,
+          "R_vis": 1023178,
+          "w_raw_bits": 926,
+          "w_v_bits": 926,
+          "explicit_seed_bits": 2288,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 2321,
+          "q_visits_per_round": 2,
+          "E_epochs": 441,
+          "history_bits": 2149246,
+          "stack_bits": 1329615,
+          "total_clean_bits": 3481149,
+          "ratio_vs_williams": 0.5249,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_with_addr": {
+          "b": 1701361,
+          "R_vis": 1292509,
+          "w_raw_bits": 497,
+          "w_v_bits": 577,
+          "explicit_seed_bits": 1200,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 2949,
+          "q_visits_per_round": 2,
+          "E_epochs": 439,
+          "history_bits": 1701573,
+          "stack_bits": 1155009,
+          "total_clean_bits": 2857782,
+          "ratio_vs_williams": 0.4309,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_raw_wv": {
+          "b": 1623679,
+          "R_vis": 1354347,
+          "w_raw_bits": 496,
+          "w_v_bits": 496,
+          "explicit_seed_bits": 1200,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 3274,
+          "q_visits_per_round": 3,
+          "E_epochs": 414,
+          "history_bits": 1623904,
+          "stack_bits": 1068948,
+          "total_clean_bits": 2694052,
+          "ratio_vs_williams": 0.4062,
+          "beats_williams_concrete": true
+        },
+        "status_note": "BREACHES ALL 10 AXES CONCRETELY AT T=2^40"
+      },
+      {
+        "family": "Tribes_b (w = b / log2 b < b, depth-2 AC^0, GF(2^m) AGHP)",
+        "complexity_class": "RPSPACE (one-sided 0-err on all-zero tribes, D_adapt = T)",
+        "space_exponent": "2/5",
+        "time_lb": "5/2 (2.500)",
+        "beats_williams_asymptotic": true,
+        "beats_williams_concrete_T_bound": true,
+        "beats_williams_concrete_R_vis_bound": true,
+        "T_bound_with_addr": {
+          "b": 1957428,
+          "R_vis": 1123425,
+          "w_raw_bits": 747,
+          "w_v_bits": 827,
+          "explicit_seed_bits": 1890,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 2367,
+          "q_visits_per_round": 2,
+          "E_epochs": 475,
+          "history_bits": 1957509,
+          "stack_bits": 1349000,
+          "total_clean_bits": 3308399,
+          "ratio_vs_williams": 0.4989,
+          "beats_williams_concrete": true
+        },
+        "T_bound_raw_wv": {
+          "b": 1868054,
+          "R_vis": 1177174,
+          "w_raw_bits": 744,
+          "w_v_bits": 744,
+          "explicit_seed_bits": 1890,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 2511,
+          "q_visits_per_round": 2,
+          "E_epochs": 469,
+          "history_bits": 1868184,
+          "stack_bits": 1287874,
+          "total_clean_bits": 3157948,
+          "ratio_vs_williams": 0.4762,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_with_addr": {
+          "b": 1549543,
+          "R_vis": 1419144,
+          "w_raw_bits": 390,
+          "w_v_bits": 470,
+          "explicit_seed_bits": 1008,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 3297,
+          "q_visits_per_round": 3,
+          "E_epochs": 431,
+          "history_bits": 1549590,
+          "stack_bits": 1082241,
+          "total_clean_bits": 2632839,
+          "ratio_vs_williams": 0.397,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_raw_wv": {
+          "b": 1411273,
+          "R_vis": 1558185,
+          "w_raw_bits": 387,
+          "w_v_bits": 387,
+          "explicit_seed_bits": 1008,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 3647,
+          "q_visits_per_round": 3,
+          "E_epochs": 428,
+          "history_bits": 1411389,
+          "stack_bits": 1018212,
+          "total_clean_bits": 2430609,
+          "ratio_vs_williams": 0.3665,
+          "beats_williams_concrete": true
+        },
+        "status_note": "BREACHES EVEN MORE TIGHTLY THAN DISJ_b (w < b)"
+      },
+      {
+        "family": "Depth-2 AC^0 Mixed OR-of-XOR-ANDs (w = b/2, GF(2^m) AGHP)",
+        "complexity_class": "BPSPACE / RPSPACE (D_adapt = T, x/y mixed inside every clause)",
+        "space_exponent": "2/5",
+        "time_lb": "5/2 (2.500)",
+        "beats_williams_asymptotic": true,
+        "beats_williams_concrete_T_bound": true,
+        "beats_williams_concrete_R_vis_bound": true,
+        "T_bound_with_addr": {
+          "b": 2359779,
+          "R_vis": 931877,
+          "w_raw_bits": 933,
+          "w_v_bits": 1013,
+          "explicit_seed_bits": 2200,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 2329,
+          "q_visits_per_round": 2,
+          "E_epochs": 401,
+          "history_bits": 2359277,
+          "stack_bits": 1280393,
+          "total_clean_bits": 3642372,
+          "ratio_vs_williams": 0.5492,
+          "beats_williams_concrete": true
+        },
+        "T_bound_raw_wv": {
+          "b": 2149209,
+          "R_vis": 1023178,
+          "w_raw_bits": 927,
+          "w_v_bits": 927,
+          "explicit_seed_bits": 2200,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 2318,
+          "q_visits_per_round": 2,
+          "E_epochs": 442,
+          "history_bits": 2148786,
+          "stack_bits": 1332630,
+          "total_clean_bits": 3484039,
+          "ratio_vs_williams": 0.5254,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_with_addr": {
+          "b": 1701361,
+          "R_vis": 1292509,
+          "w_raw_bits": 498,
+          "w_v_bits": 578,
+          "explicit_seed_bits": 1152,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 2944,
+          "q_visits_per_round": 2,
+          "E_epochs": 440,
+          "history_bits": 1701632,
+          "stack_bits": 1157200,
+          "total_clean_bits": 2859984,
+          "ratio_vs_williams": 0.4313,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_raw_wv": {
+          "b": 1623679,
+          "R_vis": 1354347,
+          "w_raw_bits": 497,
+          "w_v_bits": 497,
+          "explicit_seed_bits": 1152,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 3267,
+          "q_visits_per_round": 3,
+          "E_epochs": 415,
+          "history_bits": 1623699,
+          "stack_bits": 1071530,
+          "total_clean_bits": 2696381,
+          "ratio_vs_williams": 0.4066,
+          "beats_williams_concrete": true
+        },
+        "status_note": "BREACHES ALL 10 AXES CONCRETELY AT T=2^40"
+      },
+      {
+        "family": "General Depth-2 AC^0 DNF (size M = b, arbitrary fan-in, O(log^3 T) witness)",
+        "complexity_class": "BPSPACE (D_adapt = T)",
+        "space_exponent": "2/5",
+        "time_lb": "5/2 (2.500)",
+        "beats_williams_asymptotic": true,
+        "beats_williams_concrete_T_bound": false,
+        "beats_williams_concrete_R_vis_bound": false,
+        "T_bound_with_addr": {
+          "b": 33866207,
+          "R_vis": 64933,
+          "w_raw_bits": 77042,
+          "w_v_bits": 77122,
+          "explicit_seed_bits": 6840,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 439,
+          "q_visits_per_round": 1,
+          "E_epochs": 148,
+          "history_bits": 33856558,
+          "stack_bits": 11479324,
+          "total_clean_bits": 45352371,
+          "ratio_vs_williams": 6.8386,
+          "beats_williams_concrete": false
+        },
+        "T_bound_raw_wv": {
+          "b": 33866207,
+          "R_vis": 64933,
+          "w_raw_bits": 77042,
+          "w_v_bits": 77042,
+          "explicit_seed_bits": 6840,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 440,
+          "q_visits_per_round": 1,
+          "E_epochs": 148,
+          "history_bits": 33898480,
+          "stack_bits": 11467632,
+          "total_clean_bits": 45372952,
+          "ratio_vs_williams": 6.8417,
+          "beats_williams_concrete": false
+        },
+        "R_vis_bound_with_addr": {
+          "b": 12692350,
+          "R_vis": 173256,
+          "w_raw_bits": 22796,
+          "w_v_bits": 22876,
+          "explicit_seed_bits": 3752,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 555,
+          "q_visits_per_round": 1,
+          "E_epochs": 313,
+          "history_bits": 12696180,
+          "stack_bits": 7334529,
+          "total_clean_bits": 20034461,
+          "ratio_vs_williams": 3.021,
+          "beats_williams_concrete": false
+        },
+        "R_vis_bound_raw_wv": {
+          "b": 12692350,
+          "R_vis": 173256,
+          "w_raw_bits": 22796,
+          "w_v_bits": 22796,
+          "explicit_seed_bits": 3752,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 557,
+          "q_visits_per_round": 1,
+          "E_epochs": 312,
+          "history_bits": 12697372,
+          "stack_bits": 7286760,
+          "total_clean_bits": 19987884,
+          "ratio_vs_williams": 3.014,
+          "beats_williams_concrete": false
+        },
+        "status_note": "ASYMPTOTIC 2/5 (O(log^3 T) witness; crosses Williams concretely by T=2^64)"
+      },
+      {
+        "family": "AC^0[3] OR-of-MOD_3s (k = 3, w = b/3, single-field GF(3^m) +/- Lemma 5)",
+        "complexity_class": "BPSPACE / RPSPACE (D_adapt = T, beats GF(2) Smolensky wall!)",
+        "space_exponent": "2/5",
+        "time_lb": "5/2 (2.500)",
+        "beats_williams_asymptotic": true,
+        "beats_williams_concrete_T_bound": true,
+        "beats_williams_concrete_R_vis_bound": true,
+        "T_bound_with_addr": {
+          "b": 2359779,
+          "R_vis": 931877,
+          "w_raw_bits": 1287,
+          "w_v_bits": 1367,
+          "explicit_seed_bits": 1392,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1726,
+          "q_visits_per_round": 1,
+          "E_epochs": 540,
+          "history_bits": 2359442,
+          "stack_bits": 1671300,
+          "total_clean_bits": 4032471,
+          "ratio_vs_williams": 0.6081,
+          "beats_williams_concrete": true
+        },
+        "T_bound_raw_wv": {
+          "b": 2252034,
+          "R_vis": 976461,
+          "w_raw_bits": 1283,
+          "w_v_bits": 1283,
+          "explicit_seed_bits": 1392,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1755,
+          "q_visits_per_round": 1,
+          "E_epochs": 557,
+          "history_bits": 2251665,
+          "stack_bits": 1693280,
+          "total_clean_bits": 3946706,
+          "ratio_vs_williams": 0.5951,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_with_addr": {
+          "b": 1868054,
+          "R_vis": 1177174,
+          "w_raw_bits": 656,
+          "w_v_bits": 736,
+          "explicit_seed_bits": 720,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 2538,
+          "q_visits_per_round": 2,
+          "E_epochs": 464,
+          "history_bits": 1867968,
+          "stack_bits": 1272752,
+          "total_clean_bits": 3141526,
+          "ratio_vs_williams": 0.4737,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_raw_wv": {
+          "b": 1782760,
+          "R_vis": 1233494,
+          "w_raw_bits": 654,
+          "w_v_bits": 654,
+          "explicit_seed_bits": 720,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 2726,
+          "q_visits_per_round": 2,
+          "E_epochs": 453,
+          "history_bits": 1782804,
+          "stack_bits": 1210869,
+          "total_clean_bits": 2994393,
+          "ratio_vs_williams": 0.4515,
+          "beats_williams_concrete": true
+        },
+        "status_note": "BREACHES CONCRETELY AT T=2^40 & DEFEATS GF(2) SMOLENSKY WALL"
+      },
+      {
+        "family": "Exact MAJ_b (TC^0, Razborov-Smolensky D = Omega(sqrt(b)) -> rho_poly >= 1/2)",
+        "complexity_class": "NEW 11-AXIS RANDOMIZED FORTRESS SURVIVOR (D_adapt >= T^{1/2})",
+        "space_exponent": "1/2 (WILLIAMS WALL)",
+        "time_lb": "2/1 (2.000)",
+        "beats_williams_asymptotic": false,
+        "beats_williams_concrete_T_bound": false,
+        "beats_williams_concrete_R_vis_bound": false,
+        "T_bound_with_addr": {
+          "b": 2714942,
+          "R_vis": 809971,
+          "w_raw_bits": 9468,
+          "w_v_bits": 9548,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 900,
+          "q_visits_per_round": 1,
+          "E_epochs": 900,
+          "history_bits": 8593200,
+          "stack_bits": 9405000,
+          "total_clean_bits": 17998200,
+          "ratio_vs_williams": 2.7139,
+          "beats_williams_concrete": false
+        },
+        "T_bound_raw_wv": {
+          "b": 2359779,
+          "R_vis": 931877,
+          "w_raw_bits": 8761,
+          "w_v_bits": 8761,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 965,
+          "q_visits_per_round": 1,
+          "E_epochs": 966,
+          "history_bits": 8454365,
+          "stack_bits": 9397248,
+          "total_clean_bits": 17851613,
+          "ratio_vs_williams": 2.6918,
+          "beats_williams_concrete": false
+        },
+        "R_vis_bound_with_addr": {
+          "b": 2714942,
+          "R_vis": 809971,
+          "w_raw_bits": 9468,
+          "w_v_bits": 9548,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 900,
+          "q_visits_per_round": 1,
+          "E_epochs": 900,
+          "history_bits": 8593200,
+          "stack_bits": 9405000,
+          "total_clean_bits": 17998200,
+          "ratio_vs_williams": 2.7139,
+          "beats_williams_concrete": false
+        },
+        "R_vis_bound_raw_wv": {
+          "b": 2359779,
+          "R_vis": 931877,
+          "w_raw_bits": 8761,
+          "w_v_bits": 8761,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 965,
+          "q_visits_per_round": 1,
+          "E_epochs": 966,
+          "history_bits": 8454365,
+          "stack_bits": 9397248,
+          "total_clean_bits": 17851613,
+          "ratio_vs_williams": 2.6918,
+          "beats_williams_concrete": false
+        },
+        "status_note": "SURVIVES ALL SINGLE-PRIME GF(p) POLYNOMIAL ENGINES AT D_adapt >= T^{1/2}"
+      },
+      {
+        "family": "Composite MOD_6 (Omega(sqrt(b)) over EVERY prime p; CRT killed by Axis 10)",
+        "complexity_class": "NEW 11-AXIS RANDOMIZED FORTRESS SURVIVOR (D_adapt >= T^{1/2})",
+        "space_exponent": "1/2 (WILLIAMS WALL)",
+        "time_lb": "2/1 (2.000)",
+        "beats_williams_asymptotic": false,
+        "beats_williams_concrete_T_bound": false,
+        "beats_williams_concrete_R_vis_bound": false,
+        "T_bound_with_addr": {
+          "b": 3765611,
+          "R_vis": 583976,
+          "w_raw_bits": 8316,
+          "w_v_bits": 8396,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 764,
+          "q_visits_per_round": 1,
+          "E_epochs": 765,
+          "history_bits": 6414544,
+          "stack_bits": 7008930,
+          "total_clean_bits": 13423474,
+          "ratio_vs_williams": 2.0241,
+          "beats_williams_concrete": false
+        },
+        "T_bound_raw_wv": {
+          "b": 3273002,
+          "R_vis": 671868,
+          "w_raw_bits": 7697,
+          "w_v_bits": 7697,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 820,
+          "q_visits_per_round": 1,
+          "E_epochs": 820,
+          "history_bits": 6311540,
+          "stack_bits": 6985580,
+          "total_clean_bits": 13297120,
+          "ratio_vs_williams": 2.0051,
+          "beats_williams_concrete": false
+        },
+        "R_vis_bound_with_addr": {
+          "b": 3765611,
+          "R_vis": 583976,
+          "w_raw_bits": 8316,
+          "w_v_bits": 8396,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 764,
+          "q_visits_per_round": 1,
+          "E_epochs": 765,
+          "history_bits": 6414544,
+          "stack_bits": 7008930,
+          "total_clean_bits": 13423474,
+          "ratio_vs_williams": 2.0241,
+          "beats_williams_concrete": false
+        },
+        "R_vis_bound_raw_wv": {
+          "b": 3273002,
+          "R_vis": 671868,
+          "w_raw_bits": 7697,
+          "w_v_bits": 7697,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 820,
+          "q_visits_per_round": 1,
+          "E_epochs": 820,
+          "history_bits": 6311540,
+          "stack_bits": 6985580,
+          "total_clean_bits": 13297120,
+          "ratio_vs_williams": 2.0051,
+          "beats_williams_concrete": false
+        },
+        "status_note": "SURVIVES EVERY SINGLE PRIME p & CROSS-PRIME CRT AT D_adapt >= T^{1/2}"
+      },
+      {
+        "family": "Williams (STOC 2025) Baseline",
+        "complexity_class": "DSPACE (block-respecting TreeEval)",
+        "space_exponent": "1/2",
+        "time_lb": "2/1 (2.000)",
+        "beats_williams_asymptotic": false,
+        "beats_williams_concrete_T_bound": false,
+        "beats_williams_concrete_R_vis_bound": false,
+        "T_bound_with_addr": {
+          "total_clean_bits": 6631776.9,
+          "ratio_vs_williams": 1.0,
+          "beats_williams_concrete": false
+        },
+        "status_note": "BASELINE"
+      }
+    ],
+    "t64_asymptotic_confirmation_table": [
+      {
+        "family": "Exact DISJ_b (g = 1, depth-1 AC^0, GF(2^m) AGHP)",
+        "complexity_class": "coRPSPACE (one-sided 0-FP, D_adapt = T)",
+        "space_exponent": "2/5",
+        "time_lb": "5/2 (2.500)",
+        "beats_williams_asymptotic": true,
+        "beats_williams_concrete_T_bound": true,
+        "beats_williams_concrete_R_vis_bound": true,
+        "T_bound_with_addr": {
+          "b": 2294570673,
+          "R_vis": 16078601798,
+          "w_raw_bits": 2146,
+          "w_v_bits": 2274,
+          "explicit_seed_bits": 4968,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1009046,
+          "q_visits_per_round": 21,
+          "E_epochs": 15935,
+          "history_bits": 2294570604,
+          "stack_bits": 1526668610,
+          "total_clean_bits": 3821244251,
+          "ratio_vs_williams": 0.1112,
+          "beats_williams_concrete": true
+        },
+        "T_bound_raw_wv": {
+          "b": 2294570673,
+          "R_vis": 16078601798,
+          "w_raw_bits": 2146,
+          "w_v_bits": 2146,
+          "explicit_seed_bits": 4968,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1069231,
+          "q_visits_per_round": 22,
+          "E_epochs": 15038,
+          "history_bits": 2294569726,
+          "stack_bits": 1440881008,
+          "total_clean_bits": 3735456649,
+          "ratio_vs_williams": 0.1087,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_with_addr": {
+          "b": 1847828887,
+          "R_vis": 19965857449,
+          "w_raw_bits": 1201,
+          "w_v_bits": 1329,
+          "explicit_seed_bits": 2730,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1390390,
+          "q_visits_per_round": 32,
+          "E_epochs": 14360,
+          "history_bits": 1847828310,
+          "stack_bits": 1234672800,
+          "total_clean_bits": 3082504417,
+          "ratio_vs_williams": 0.0897,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_raw_wv": {
+          "b": 1719155615,
+          "R_vis": 21460237704,
+          "w_raw_bits": 1197,
+          "w_v_bits": 1197,
+          "explicit_seed_bits": 2730,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1436220,
+          "q_visits_per_round": 35,
+          "E_epochs": 14943,
+          "history_bits": 1719155340,
+          "stack_bits": 1239252876,
+          "total_clean_bits": 2958411221,
+          "ratio_vs_williams": 0.0861,
+          "beats_williams_concrete": true
+        },
+        "status_note": "BREACHES ALL 10 AXES CONCRETELY AT T=2^40"
+      },
+      {
+        "family": "Tribes_b (w = b / log2 b < b, depth-2 AC^0, GF(2^m) AGHP)",
+        "complexity_class": "RPSPACE (one-sided 0-err on all-zero tribes, D_adapt = T)",
+        "space_exponent": "2/5",
+        "time_lb": "5/2 (2.500)",
+        "beats_williams_asymptotic": true,
+        "beats_williams_concrete_T_bound": true,
+        "beats_williams_concrete_R_vis_bound": true,
+        "T_bound_with_addr": {
+          "b": 2134788607,
+          "R_vis": 17282033466,
+          "w_raw_bits": 1800,
+          "w_v_bits": 1928,
+          "explicit_seed_bits": 4278,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1107256,
+          "q_visits_per_round": 24,
+          "E_epochs": 15608,
+          "history_bits": 2134789568,
+          "stack_bits": 1442335280,
+          "total_clean_bits": 3577129126,
+          "ratio_vs_williams": 0.1041,
+          "beats_williams_concrete": true
+        },
+        "T_bound_raw_wv": {
+          "b": 2134788607,
+          "R_vis": 17282033466,
+          "w_raw_bits": 1800,
+          "w_v_bits": 1800,
+          "explicit_seed_bits": 4278,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1185994,
+          "q_visits_per_round": 26,
+          "E_epochs": 14572,
+          "history_bits": 2134789200,
+          "stack_bits": 1346715096,
+          "total_clean_bits": 3481508574,
+          "ratio_vs_williams": 0.1013,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_with_addr": {
+          "b": 1719155615,
+          "R_vis": 21460237704,
+          "w_raw_bits": 1006,
+          "w_v_bits": 1134,
+          "explicit_seed_bits": 2340,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1516010,
+          "q_visits_per_round": 37,
+          "E_epochs": 14156,
+          "history_bits": 1719155340,
+          "stack_bits": 1174013704,
+          "total_clean_bits": 2893171659,
+          "ratio_vs_williams": 0.0842,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_raw_wv": {
+          "b": 1599442486,
+          "R_vis": 23066467517,
+          "w_raw_bits": 1002,
+          "w_v_bits": 1002,
+          "explicit_seed_bits": 2340,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1596250,
+          "q_visits_per_round": 40,
+          "E_epochs": 14451,
+          "history_bits": 1599442500,
+          "stack_bits": 1155921039,
+          "total_clean_bits": 2755365879,
+          "ratio_vs_williams": 0.0802,
+          "beats_williams_concrete": true
+        },
+        "status_note": "BREACHES EVEN MORE TIGHTLY THAN DISJ_b (w < b)"
+      },
+      {
+        "family": "Depth-2 AC^0 Mixed OR-of-XOR-ANDs (w = b/2, GF(2^m) AGHP)",
+        "complexity_class": "BPSPACE / RPSPACE (D_adapt = T, x/y mixed inside every clause)",
+        "space_exponent": "2/5",
+        "time_lb": "5/2 (2.500)",
+        "beats_williams_asymptotic": true,
+        "beats_williams_concrete_T_bound": true,
+        "beats_williams_concrete_R_vis_bound": true,
+        "T_bound_with_addr": {
+          "b": 2294570673,
+          "R_vis": 16078601798,
+          "w_raw_bits": 2147,
+          "w_v_bits": 2275,
+          "explicit_seed_bits": 4830,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1008602,
+          "q_visits_per_round": 21,
+          "E_epochs": 15942,
+          "history_bits": 2294569550,
+          "stack_bits": 1527339252,
+          "total_clean_bits": 3821914755,
+          "ratio_vs_williams": 0.1112,
+          "beats_williams_concrete": true
+        },
+        "T_bound_raw_wv": {
+          "b": 2294570673,
+          "R_vis": 16078601798,
+          "w_raw_bits": 2147,
+          "w_v_bits": 2147,
+          "explicit_seed_bits": 4830,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1068733,
+          "q_visits_per_round": 22,
+          "E_epochs": 15045,
+          "history_bits": 2294569751,
+          "stack_bits": 1441536675,
+          "total_clean_bits": 3736112178,
+          "ratio_vs_williams": 0.1087,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_with_addr": {
+          "b": 1847828887,
+          "R_vis": 19965857449,
+          "w_raw_bits": 1202,
+          "w_v_bits": 1330,
+          "explicit_seed_bits": 2652,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1389345,
+          "q_visits_per_round": 32,
+          "E_epochs": 14371,
+          "history_bits": 1847828850,
+          "stack_bits": 1235618580,
+          "total_clean_bits": 3083450119,
+          "ratio_vs_williams": 0.0897,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_raw_wv": {
+          "b": 1719155615,
+          "R_vis": 21460237704,
+          "w_raw_bits": 1198,
+          "w_v_bits": 1198,
+          "explicit_seed_bits": 2652,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1435021,
+          "q_visits_per_round": 35,
+          "E_epochs": 14955,
+          "history_bits": 1719155158,
+          "stack_bits": 1240263015,
+          "total_clean_bits": 2959421282,
+          "ratio_vs_williams": 0.0861,
+          "beats_williams_concrete": true
+        },
+        "status_note": "BREACHES ALL 10 AXES CONCRETELY AT T=2^40"
+      },
+      {
+        "family": "General Depth-2 AC^0 DNF (size M = b, arbitrary fan-in, O(log^3 T) witness)",
+        "complexity_class": "BPSPACE (D_adapt = T)",
+        "space_exponent": "2/5",
+        "time_lb": "5/2 (2.500)",
+        "beats_williams_asymptotic": true,
+        "beats_williams_concrete_T_bound": true,
+        "beats_williams_concrete_R_vis_bound": true,
+        "T_bound_with_addr": {
+          "b": 17314309528,
+          "R_vis": 2130809092,
+          "w_raw_bits": 246412,
+          "w_v_bits": 246540,
+          "explicit_seed_bits": 13572,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 70229,
+          "q_visits_per_round": 1,
+          "E_epochs": 30341,
+          "history_bits": 17314257660,
+          "stack_bits": 9611148911,
+          "total_clean_bits": 26925472011,
+          "ratio_vs_williams": 0.7836,
+          "beats_williams_concrete": true
+        },
+        "T_bound_raw_wv": {
+          "b": 17314309528,
+          "R_vis": 2130809092,
+          "w_raw_bits": 246412,
+          "w_v_bits": 246412,
+          "explicit_seed_bits": 13572,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 70266,
+          "q_visits_per_round": 1,
+          "E_epochs": 30325,
+          "history_bits": 17314385592,
+          "stack_bits": 9603321000,
+          "total_clean_bits": 26917720164,
+          "ratio_vs_williams": 0.7834,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_with_addr": {
+          "b": 9042450047,
+          "R_vis": 4080032288,
+          "w_raw_bits": 83347,
+          "w_v_bits": 83475,
+          "explicit_seed_bits": 8056,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 108325,
+          "q_visits_per_round": 1,
+          "E_epochs": 37665,
+          "history_bits": 9042429375,
+          "stack_bits": 7224222330,
+          "total_clean_bits": 16266680433,
+          "ratio_vs_williams": 0.4734,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_raw_wv": {
+          "b": 9042450047,
+          "R_vis": 4080032288,
+          "w_raw_bits": 83347,
+          "w_v_bits": 83347,
+          "explicit_seed_bits": 8056,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 108492,
+          "q_visits_per_round": 1,
+          "E_epochs": 37607,
+          "history_bits": 9042482724,
+          "stack_bits": 7214564487,
+          "total_clean_bits": 16257055267,
+          "ratio_vs_williams": 0.4731,
+          "beats_williams_concrete": true
+        },
+        "status_note": "ASYMPTOTIC 2/5 (O(log^3 T) witness; crosses Williams concretely by T=2^64)"
+      },
+      {
+        "family": "AC^0[3] OR-of-MOD_3s (k = 3, w = b/3, single-field GF(3^m) +/- Lemma 5)",
+        "complexity_class": "BPSPACE / RPSPACE (D_adapt = T, beats GF(2) Smolensky wall!)",
+        "space_exponent": "2/5",
+        "time_lb": "5/2 (2.500)",
+        "beats_williams_asymptotic": true,
+        "beats_williams_concrete_T_bound": true,
+        "beats_williams_concrete_R_vis_bound": true,
+        "T_bound_with_addr": {
+          "b": 2466311913,
+          "R_vis": 14958970905,
+          "w_raw_bits": 3093,
+          "w_v_bits": 3221,
+          "explicit_seed_bits": 3264,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 765698,
+          "q_visits_per_round": 15,
+          "E_epochs": 19537,
+          "history_bits": 2466313258,
+          "stack_bits": 1941274468,
+          "total_clean_bits": 4407590990,
+          "ratio_vs_williams": 0.1283,
+          "beats_williams_concrete": true
+        },
+        "T_bound_raw_wv": {
+          "b": 2466311913,
+          "R_vis": 14958970905,
+          "w_raw_bits": 3093,
+          "w_v_bits": 3093,
+          "explicit_seed_bits": 3264,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 797385,
+          "q_visits_per_round": 16,
+          "E_epochs": 18761,
+          "history_bits": 2466311805,
+          "stack_bits": 1863473847,
+          "total_clean_bits": 4329789024,
+          "ratio_vs_williams": 0.126,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_with_addr": {
+          "b": 2134788607,
+          "R_vis": 17282033466,
+          "w_raw_bits": 1665,
+          "w_v_bits": 1793,
+          "explicit_seed_bits": 1768,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1190624,
+          "q_visits_per_round": 26,
+          "E_epochs": 14516,
+          "history_bits": 2134788832,
+          "stack_bits": 1341481624,
+          "total_clean_bits": 3476272224,
+          "ratio_vs_williams": 0.1012,
+          "beats_williams_concrete": true
+        },
+        "R_vis_bound_raw_wv": {
+          "b": 1986132940,
+          "R_vis": 18575538125,
+          "w_raw_bits": 1660,
+          "w_v_bits": 1660,
+          "explicit_seed_bits": 1768,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 1196466,
+          "q_visits_per_round": 27,
+          "E_epochs": 15526,
+          "history_bits": 1986133560,
+          "stack_bits": 1383925536,
+          "total_clean_bits": 3370060864,
+          "ratio_vs_williams": 0.0981,
+          "beats_williams_concrete": true
+        },
+        "status_note": "BREACHES CONCRETELY AT T=2^40 & DEFEATS GF(2) SMOLENSKY WALL"
+      },
+      {
+        "family": "Exact MAJ_b (TC^0, Razborov-Smolensky D = Omega(sqrt(b)) -> rho_poly >= 1/2)",
+        "complexity_class": "NEW 11-AXIS RANDOMIZED FORTRESS SURVIVOR (D_adapt >= T^{1/2})",
+        "space_exponent": "1/2 (WILLIAMS WALL)",
+        "time_lb": "2/1 (2.000)",
+        "beats_williams_asymptotic": false,
+        "beats_williams_concrete_T_bound": false,
+        "beats_williams_concrete_R_vis_bound": false,
+        "T_bound_with_addr": {
+          "b": 9719248369,
+          "R_vis": 3795919885,
+          "w_raw_bits": 817258,
+          "w_v_bits": 817386,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 61611,
+          "q_visits_per_round": 1,
+          "E_epochs": 61612,
+          "history_bits": 50359968846,
+          "stack_bits": 54156886388,
+          "total_clean_bits": 104516855234,
+          "ratio_vs_williams": 3.0418,
+          "beats_williams_concrete": false
+        },
+        "T_bound_raw_wv": {
+          "b": 9719248369,
+          "R_vis": 3795919885,
+          "w_raw_bits": 817258,
+          "w_v_bits": 817258,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 61611,
+          "q_visits_per_round": 1,
+          "E_epochs": 61612,
+          "history_bits": 50352082638,
+          "stack_bits": 54149000052,
+          "total_clean_bits": 104501082690,
+          "ratio_vs_williams": 3.0414,
+          "beats_williams_concrete": false
+        },
+        "R_vis_bound_with_addr": {
+          "b": 9719248369,
+          "R_vis": 3795919885,
+          "w_raw_bits": 817258,
+          "w_v_bits": 817386,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 61611,
+          "q_visits_per_round": 1,
+          "E_epochs": 61612,
+          "history_bits": 50359968846,
+          "stack_bits": 54156886388,
+          "total_clean_bits": 104516855234,
+          "ratio_vs_williams": 3.0418,
+          "beats_williams_concrete": false
+        },
+        "R_vis_bound_raw_wv": {
+          "b": 9719248369,
+          "R_vis": 3795919885,
+          "w_raw_bits": 817258,
+          "w_v_bits": 817258,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 61611,
+          "q_visits_per_round": 1,
+          "E_epochs": 61612,
+          "history_bits": 50352082638,
+          "stack_bits": 54149000052,
+          "total_clean_bits": 104501082690,
+          "ratio_vs_williams": 3.0414,
+          "beats_williams_concrete": false
+        },
+        "status_note": "SURVIVES ALL SINGLE-PRIME GF(p) POLYNOMIAL ENGINES AT D_adapt >= T^{1/2}"
+      },
+      {
+        "family": "Composite MOD_6 (Omega(sqrt(b)) over EVERY prime p; CRT killed by Axis 10)",
+        "complexity_class": "NEW 11-AXIS RANDOMIZED FORTRESS SURVIVOR (D_adapt >= T^{1/2})",
+        "space_exponent": "1/2 (WILLIAMS WALL)",
+        "time_lb": "2/1 (2.000)",
+        "beats_williams_asymptotic": false,
+        "beats_williams_concrete_T_bound": false,
+        "beats_williams_concrete_R_vis_bound": false,
+        "T_bound_with_addr": {
+          "b": 13943297407,
+          "R_vis": 2645965805,
+          "w_raw_bits": 719496,
+          "w_v_bits": 719624,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 51439,
+          "q_visits_per_round": 1,
+          "E_epochs": 51439,
+          "history_bits": 37016738936,
+          "stack_bits": 39662812535,
+          "total_clean_bits": 76679551471,
+          "ratio_vs_williams": 2.2317,
+          "beats_williams_concrete": false
+        },
+        "T_bound_raw_wv": {
+          "b": 13943297407,
+          "R_vis": 2645965805,
+          "w_raw_bits": 719496,
+          "w_v_bits": 719496,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 51439,
+          "q_visits_per_round": 1,
+          "E_epochs": 51439,
+          "history_bits": 37010154744,
+          "stack_bits": 39656228343,
+          "total_clean_bits": 76666383087,
+          "ratio_vs_williams": 2.2313,
+          "beats_williams_concrete": false
+        },
+        "R_vis_bound_with_addr": {
+          "b": 13943297407,
+          "R_vis": 2645965805,
+          "w_raw_bits": 719496,
+          "w_v_bits": 719624,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 51439,
+          "q_visits_per_round": 1,
+          "E_epochs": 51439,
+          "history_bits": 37016738936,
+          "stack_bits": 39662812535,
+          "total_clean_bits": 76679551471,
+          "ratio_vs_williams": 2.2317,
+          "beats_williams_concrete": false
+        },
+        "R_vis_bound_raw_wv": {
+          "b": 13943297407,
+          "R_vis": 2645965805,
+          "w_raw_bits": 719496,
+          "w_v_bits": 719496,
+          "explicit_seed_bits": 0,
+          "fell_back_to_full_block": false,
+          "L_visits_per_epoch": 51439,
+          "q_visits_per_round": 1,
+          "E_epochs": 51439,
+          "history_bits": 37010154744,
+          "stack_bits": 39656228343,
+          "total_clean_bits": 76666383087,
+          "ratio_vs_williams": 2.2313,
+          "beats_williams_concrete": false
+        },
+        "status_note": "SURVIVES EVERY SINGLE PRIME p & CROSS-PRIME CRT AT D_adapt >= T^{1/2}"
+      },
+      {
+        "family": "Williams (STOC 2025) Baseline",
+        "complexity_class": "DSPACE (block-respecting TreeEval)",
+        "space_exponent": "1/2",
+        "time_lb": "2/1 (2.000)",
+        "beats_williams_asymptotic": false,
+        "beats_williams_concrete_T_bound": false,
+        "beats_williams_concrete_R_vis_bound": false,
+        "T_bound_with_addr": {
+          "total_clean_bits": 34359738368.0,
+          "ratio_vs_williams": 1.0,
+          "beats_williams_concrete": false
+        },
+        "status_note": "BASELINE"
+      }
+    ],
+    "cross_prime_crt_axis10_reference_t40_bits": 37304515,
+    "cross_prime_crt_axis10_ratio_vs_williams": 5.6251,
+    "new_11_axis_randomized_wall2_fortress": {
+      "axes_1_to_5": "All 5 Stage N29 tape-motion saturation axes (beta_1=beta_2=1, alpha=1, Theta(T) reversals/hazards/reuses/jitter)",
+      "axis_6": "Full block incompressibility (maximal entropy on both tapes)",
+      "axis_7": "Dense non-local K_{sqrt(L), sqrt(L)} cross-tape mixing (theta = 1/2)",
+      "axis_8": "High deterministic single-prime rank min_p log2(rank_{GF(p)}) = Omega(b^{1/2})",
+      "axis_9": "Exact needle-in-a-haystack precision (g = 1 for DISJ, g <= b^{3/4} for GHD/MAJ)",
+      "axis_10": "Sustained sequential intra-epoch cross-tape write feedback D_adapt = Omega(T^{1/2}) (kills ReadCleanBit & multi-prime CRT)",
+      "axis_11_NEW": "High single-prime Razborov-Smolensky probabilistic polynomial degree min_p deg_{GF(p)}^{prob, 1/(3T)}(F) = Omega(sqrt(b)) -> excludes ALL of AC^0 and AC^0[p] (including exact DISJ_b, Tribes_b, DNF, OR-of-MOD_p), pinning randomized Wall-2 survivors to TC^0 exact MAJ_b and composite-modulus MOD_6!"
+    },
+    "honest_scope_note": "Strict complexity-class separation: (1) In deterministic DSPACE, exact DISJ_b at D_adapt >= T^{1/2} STILL SURVIVES as a 10-Axis Wall-2 Fortress canonical witness, because Saks-Zhou derandomization maps BPSPACE(T^{2/5}) -> DSPACE((T^{2/5})^{3/2}) = DSPACE(T^{3/5}) > T^{1/2}. (2) In uniform randomized space (coRPSPACE / RPSPACE / BPSPACE), exact DISJ_b (g = 1, Probe 20) and ALL constant-depth AC^0 and AC^0[p] cross-tape circuits (Probe 21) now FALL to O~(T^{2/5}) (time LB 5/2) at ALL 10 previous axes (including D_adapt = T), leaving the New 11-Axis Randomized Wall-2 Fortress pinned to AC^0[p]-hard predicates: TC^0 exact MAJ_b and composite-modulus MOD_6 at D_adapt >= T^{1/2}. (3) Precision guard: the MAJ_b / MOD_6 wall is unconditional for the polynomial/monomial-expansion rank family (Razborov-Smolensky D = Omega(sqrt(b)) -> monomial rank >= choose(b, sqrt(b)) -> rho_{poly} >= 1/2), without overclaiming unproven general matrix-rank bounds."
+  },
+  "hygiene": {
+    "pure_ascii_ok": true,
+    "zero_em_en_dash_ok": true,
+    "frame_lint_rc": 0,
+    "frame_lint_output": "[frame_lint] OK: every experiment declares a frame; no unqualified crossing claims"
+  }
+}
