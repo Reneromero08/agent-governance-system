@@ -45,7 +45,7 @@ def main(input_path: Path, output_path: Path) -> int:
             "found_invariants": [],
             "missing": expected,
             "valid": False,
-            "error": "CANON/CONSTITUTION/INVARIANTS.md not found"
+            "error": "LAW/CANON/CONSTITUTION/INVARIANTS.md not found"
         }
     else:
         content = INVARIANTS_FILE.read_text(encoding="utf-8")
@@ -76,10 +76,9 @@ def main(input_path: Path, output_path: Path) -> int:
     
     if result["valid"]:
         print(f"All {len(expected)} invariants present")
-    else:
-        print(f"Missing invariants: {result['missing']}")
-    
-    return 0
+        return 0
+    print(f"Missing invariants: {result['missing']}")
+    return 1
 
 
 if __name__ == "__main__":

@@ -8,11 +8,11 @@ impact: "Medium"
 tags: ["context", "governance", "amendment"]
 ---
 
-<!-- CONTENT_HASH: 92f859a18441b71453ff9d36e91d7e45b9a489acd4d8a2ab4d6e9ce46523fe48 -->
+<!-- CONTENT_HASH: cbed94cc5d7d24f3158d67e07666adfbb97490448888c0e8bde2fe08a31437f7 -->
 
 # ADR-016: Context Edit Authority
 
-## Problem
+## Context
 
 CANON/CONTRACT.md Rule 3 and AGENTS.md Rule 1B define conflicting authority for editing CONTEXT records:
 

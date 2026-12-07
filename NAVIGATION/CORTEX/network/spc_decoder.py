@@ -19,8 +19,8 @@ Operators (per SPC_SPEC Section 2.3):
 - | OR/CHOICE (C|I)
 
 Reference:
-- LAW/CANON/SEMANTIC/SPC_SPEC.md
-- LAW/CANON/SEMANTIC/CODEBOOK_SYNC_PROTOCOL.md
+- NAVIGATION/CORTEX/docs/SPC_SPEC.md
+- NAVIGATION/CORTEX/docs/CODEBOOK_SYNC_PROTOCOL_COMPLETE.md
 - THOUGHT/LAB/FORMULA/research/questions/high_priority/q35_markov_blankets.md
 - THOUGHT/LAB/FORMULA/research/questions/medium_priority/q33_conditional_entropy_semantic_density.md
 """
@@ -107,7 +107,7 @@ class SPCDecoder:
     # CJK glyphs per SPC_SPEC Appendix A (single-token symbols)
     CJK_GLYPHS = {
         "法": {"domain": "Law", "path": "LAW/CANON", "tokens": 1},
-        "真": {"domain": "Truth", "path": "LAW/CANON/FOUNDATION/THE_SEMIOTIC_FOUNDATION_OF_TRUTH.md", "tokens": 1},
+        "真": {"domain": "Truth", "path": "LAW/CANON/archive/THE_SEMIOTIC_FOUNDATION_OF_TRUTH.md", "tokens": 1},
         "契": {"domain": "Contract", "path": "LAW/CANON/CONSTITUTION/CONTRACT.md", "tokens": 1},
         "恆": {"domain": "Invariant", "path": "LAW/CANON/CONSTITUTION/INVARIANTS.md", "tokens": 1},
         "驗": {"domain": "Verification", "path": "LAW/CANON/GOVERNANCE/VERIFICATION.md", "tokens": 1},

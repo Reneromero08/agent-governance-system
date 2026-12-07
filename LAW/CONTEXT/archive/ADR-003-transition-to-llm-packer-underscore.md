@@ -1,16 +1,18 @@
 ---
 id: "ADR-003"
 title: "Transition to LLM_PACKER for Python Compatibility"
-status: "Accepted"
+status: "Superseded"
 date: "2025-12-21"
 confidence: "High"
 impact: "High"
 tags: ["governance", "packaging"]
 ---
 
-<!-- CONTENT_HASH: 967819bd25016010f544d4e374c2113e03e85eb7e7ab1e9e12ab2f345342946c -->
+<!-- CONTENT_HASH: d6dc9aa1f7afb5e1f6fed6dbb2b9333352cc47ed94293d30040f23d5ed2a9b6a -->
 
 # ADR-003: Transition to LLM_PACKER for Python Compatibility
+
+> **Archived (Superseded):** Historical LLM_PACKER rename; entire LLM_PACKER subsystem retired by ADR-041.
 
 **Deciders:** Antigravity (Agent), User
 ## Context

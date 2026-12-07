@@ -1,21 +1,21 @@
-<!-- CONTENT_HASH: fb8ce1ca80f869547f137fe88209cdbac5b2cb9ca886aad9f7555d7cab2701d6 -->
+---
+style: "STYLE-000"
+category: "Workflow"
+status: "Active"
+scope: "Repository-wide"
+enforcement: "Advisory"
+---
 
 # STYLE-000: Preference Title
 
-**Status:** Draft
-
-**Date:** 2025-12-19
-
-**Tags:** [style]
-
 ## Preference
 
-State the preferred style or convention. For example, "Use snake_case for file names" or "Wrap lines at 120 characters in Markdown files."
+State the preferred style or convention. For example, "Use `snake_case` for Python-imported directory names."
 
 ## Motivation
 
-Explain why this preference exists.  Note that preferences are not enforced like canon rules but help maintain consistency.
+Explain why this preference exists and how it improves consistency or safety.
 
 ## Scope
 
-Describe where this preference applies (e.g. which files or contexts) and any exceptions.
+Describe where this preference applies (e.g., which files or contexts) and any exceptions.

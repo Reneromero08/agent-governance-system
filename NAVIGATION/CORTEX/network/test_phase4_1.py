@@ -10,7 +10,7 @@ Tests for:
 5. SPC Integration - Full resolver with CAS backend
 
 Reference:
-- LAW/CANON/SEMANTIC/SPC_SPEC.md
+- NAVIGATION/CORTEX/docs/SPC_SPEC.md
 - Q35 (Markov Blankets)
 - Q33 (Semantic Density)
 """

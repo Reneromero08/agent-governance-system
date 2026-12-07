@@ -8,14 +8,13 @@ impact: "Critical"
 tags: ["formula", "driver", "resonance", "philosophy"]
 ---
 
-<!-- CONTENT_HASH: 6b0ec72a9a1cc431c39b649aa92cccd3e626fb92c07d4f321c72cdf31392af03 -->
+<!-- CONTENT_HASH: 194b44526ccb090d4b3409aba2257ee7704f28f5ee43e45e18abca8a8d73f4c2 -->
 
 # ADR-∞: The Living Formula as System Driver
 
 ## Context
 
-## Context
-The Agent Governance System (AGS) has successfully established a "Rule of Law" via `CANON/CONTRACT.md` and `CANON/INVARIANTS.md`. These provide necessary constraints (negative liberty) but lack an explicit generative driver (positive liberty). The system knows *what not to do*, but relies on implicit prompt instructions for *how to orient*.
+The Agent Governance System (AGS) has successfully established a "Rule of Law" via `LAW/CANON/CONSTITUTION/CONTRACT.md` and `LAW/CANON/CONSTITUTION/INVARIANTS.md`. These provide necessary constraints (negative liberty) but lack an explicit generative driver (positive liberty). The system knows *what not to do*, but relies on implicit prompt instructions for *how to orient*.
 
 Entropy (`∇S`) is the fundamental challenge of autonomous systems. Without a clear directional heuristic, agents drift. We need a "Compass" that sits above the "Laws".
 
@@ -24,7 +23,7 @@ We formally adopt **The Living Formula** (`@F0`) as the primary driver of the sy
 
 **R = (E / ∇S) × σ(f)^Df**
 
-1.  **Elevation**: `CANON/FORMULA.md` is placed at Rank 1 in the Genesis Load Order, preceding the Contract.
+1.  **Elevation**: The Living Formula (`THOUGHT/LAB/FORMULA/` v5.2; historical canon snapshot in `LAW/CANON/archive/FORMULA.md`) serves as the conceptual generative driver alongside `LAW/CANON/CONSTITUTION/AGREEMENT.md` and `LAW/CANON/CONSTITUTION/CONTRACT.md`.
 2.  **Definition**:
     *   **The Formula (@F0)** provides the *Direction* (Driver). It defines Resonance (`R`) as the maximization of Essence (`E`) through Entropy (`∇S`) via Symbolic Compression (`σ`).
     *   **The Contract (@C0)** provides the *Authority* (Governor). It defines the legal boundaries and error-correction mechanisms.

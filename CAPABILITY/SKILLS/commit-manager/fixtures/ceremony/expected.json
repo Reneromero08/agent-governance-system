@@ -1,0 +1,30 @@
+{
+  "_mock_critic_passed": true,
+  "_mock_git_status": "M  CHANGELOG.md",
+  "_mock_runner_passed": true,
+  "_mock_staged_files": [
+    "CHANGELOG.md"
+  ],
+  "ceremony_prompt": "Ready for the Chunked Commit Ceremony? Shall I commit these 1 files?",
+  "checklist": {
+    "1_failsafe_critic": {
+      "output": "[MOCK] Critic check passed",
+      "passed": true,
+      "tool": "CAPABILITY/TOOLS/governance/critic.py"
+    },
+    "2_failsafe_runner": {
+      "output": "[MOCK] Runner check passed",
+      "passed": true,
+      "tool": "LAW/CONTRACTS/runner.py"
+    },
+    "3_files_staged": true,
+    "4_ready_for_commit": true
+  },
+  "dry_run": true,
+  "git_status": "M  CHANGELOG.md",
+  "operation": "ceremony",
+  "staged_count": 1,
+  "staged_files": [
+    "CHANGELOG.md"
+  ]
+}

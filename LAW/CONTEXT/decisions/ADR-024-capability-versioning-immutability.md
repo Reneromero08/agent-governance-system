@@ -8,7 +8,7 @@ impact: "High"
 tags: ["governance", "capability-versioning", "security"]
 ---
 
-<!-- CONTENT_HASH: 608f6529c2133ef9aafaf142a3d9f0108eb4985e3ac959163ab5b258fc8ed26a -->
+<!-- CONTENT_HASH: f4b6ffb958e3870ed548e0660c0ed0b96948f29d63689c569db3c225591b8c18 -->
 
 # ADR-024: Capability Versioning Semantics (Immutability-by-Content)
 
@@ -34,7 +34,7 @@ Any attempt to modify an adapter spec without changing its hash is detected and 
 
 ### Implementation
 
-The registry validator (`PRIMITIVES/registry_validators.py`) enforces this:
+The registry validator (`CAPABILITY/PRIMITIVES/registry_validators.py`) enforces this:
 
 ```python
 computed = hashlib.sha256(_canonical_json_bytes(adapter)).hexdigest()
@@ -125,7 +125,7 @@ Modifying a capability's adapter spec (without changing the hash) is impossible 
 3. **Automatic migration to latest version** - Rejected. Would break determinism and historical verification.
 
 ## References
-- Phase 6.8: Capability Versioning Semantics (ROADMAP_V2.3.md)
-- `PRIMITIVES/registry_validators.py` - Implementation
+- Phase 6.8: Capability Versioning Semantics (AGS_ROADMAP_V4.md)
+- `CAPABILITY/PRIMITIVES/registry_validators.py` - Implementation
 - `TESTBENCH/test_ags_phase6_registry_immutability.py::test_registry_tamper_detected_fail_closed` - Test coverage
-- ADR-023: Router/Model Trust Boundary (related principle)
+- ADR-026: Router/Model Trust Boundary (related principle)

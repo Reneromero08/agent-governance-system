@@ -3,12 +3,13 @@ id: "ADR-000"
 title: "Title Goes Here"
 status: "Proposed"
 date: "2025-12-19"
+review_date: null
 confidence: "Low"
 impact: "Low"
 tags: ["architecture"]
 ---
 
-<!-- CONTENT_HASH: 37df89aa3ab6a9dbd1e3e108bfe0caf93d5afa71d6fc08b4be90e08588b89a5b -->
+<!-- CONTENT_HASH: 638e41ecb795225ffb14ec20fe8489f59272fc42effb27fe7de98ef91c88d233 -->
 
 # ADR-000: Title Goes Here
 

@@ -34,13 +34,13 @@
 
 | URI | Source | MIME Type |
 |---|---|---|
+| `ags://canon/agreement` | `LAW/CANON/CONSTITUTION/AGREEMENT.md` | `text/markdown` |
 | `ags://canon/contract` | `LAW/CANON/CONSTITUTION/CONTRACT.md` | `text/markdown` |
 | `ags://canon/invariants` | `LAW/CANON/CONSTITUTION/INVARIANTS.md` | `text/markdown` |
-| `ags://canon/genesis` | `LAW/CANON/META/GENESIS.md` | `text/markdown` |
 | `ags://canon/versioning` | `LAW/CANON/GOVERNANCE/VERSIONING.md` | `text/markdown` |
-| `ags://canon/arbitration` | `LAW/CANON/GOVERNANCE/ARBITRATION.md` | `text/markdown` |
-| `ags://canon/deprecation` | `LAW/CANON/GOVERNANCE/DEPRECATION.md` | `text/markdown` |
-| `ags://canon/migration` | `LAW/CANON/GOVERNANCE/MIGRATION.md` | `text/markdown` |
+| `ags://canon/crisis` | `LAW/CANON/GOVERNANCE/CRISIS.md` | `text/markdown` |
+| `ags://canon/stewardship` | `LAW/CANON/GOVERNANCE/STEWARDSHIP.md` | `text/markdown` |
+| `ags://canon/verification` | `LAW/CANON/GOVERNANCE/VERIFICATION_PROTOCOL_CANON.md` | `text/markdown` |
 | `ags://context/decisions` | `LAW/CONTEXT/decisions/*.md` | `application/json` |
 | `ags://context/preferences` | `LAW/CONTEXT/preferences/*.md` | `application/json` |
 | `ags://context/rejected` | `LAW/CONTEXT/rejected/*.md` | `application/json` |
@@ -55,7 +55,7 @@
 ```text
 CAPABILITY/MCP/
 ├── __init__.py
-├── server.py                      # AGSMCPServer, 7 live tools, JSON-RPC 2.0 stdio loop
+├── server.py                      # AGSMCPServer, 8 live tools, JSON-RPC 2.0 stdio loop
 ├── protocol.py                    # Framed + JSONL stdio transport (10 MiB frame cap)
 ├── primitives.py                  # clamp_limit, MAX_RESULTS_PER_PAGE
 ├── validation.py                  # Canonical CMP-01 path validation (shared with skill_runtime.py)

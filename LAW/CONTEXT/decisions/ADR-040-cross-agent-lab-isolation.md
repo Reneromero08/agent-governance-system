@@ -8,7 +8,7 @@ impact: "High"
 tags: ["architecture", "agents", "git", "isolation", "lab"]
 ---
 
-<!-- CONTENT_HASH: 5b2034feab6336671df8d3987399ba73b18982f2c41b608bbd9027633630ac52 -->
+<!-- CONTENT_HASH: d3c0ba20463094df58be6509b3ad3b6e9e68f7a90639ca94d8751f5c1831cf75 -->
 # ADR-040: Cross-Agent Lab Isolation Boundary
 
 ## Context
@@ -46,20 +46,9 @@ task and full isolation acceptance when changed, and cannot share a commit
 with experiment payload. Payload mixed with main is also rejected with exact
 paths and no automatic repair.
 
-Codex uses a user-defined `ags-lab` permission profile selected only by the
-trusted Lab project config. The profile reads main source, writes the complete
-Lab subtree, carves boundary controls back to read-only, and denies root
-`AGENTS.md`. No legacy `sandbox_mode` configuration is combined with it.
+Codex uses a lightweight checked-in Lab project config (`THOUGHT/LAB/.codex/config.toml`) that isolates prompt discovery via `.agent-root` without replacing the user's normal Codex permissions (updated per commit `cc0ba3f3` to keep Lab isolation non-restrictive at the filesystem layer).
 
-OpenCode uses the same checked-in contract plus a dispatcher-generated inline
-permission layer. The dispatcher overwrites inherited
-`OPENCODE_CONFIG_CONTENT`, denies direct edit/write/patch outside Lab and on
-boundary controls, and denies root `AGENTS.md` reads. Because OpenCode Bash is
-not an OS filesystem sandbox, arbitrary shell writes are described accurately:
-they are detected by a managed-Scratch Git shim before every Git command, which
-then fails closed until the out-of-scope mutation is handed off. Ordinary Bash
-remains available; the adapter does not globally deny mutation commands merely
-because those commands could also target a main path.
+OpenCode uses the checked-in `THOUGHT/LAB/opencode.json` contract plus `CAPABILITY/TOOLS/utilities/ags_lab.py`'s inline policy (`opencode_inline_policy()`), which keeps normal read/edit/external-directory permissions while explicitly denying hook-bypass commands (`git *--no-verify*`, `git -c core.hooksPath=*`). Out-of-scope mutations are caught fail-closed by Git hooks (`lab_scope.py`) and CI before commit or push.
 
 The canonical Python scope engine routes pre-commit, pre-push, and CI. It uses
 repository-relative Git paths, retains both rename endpoints, rejects
@@ -123,10 +112,11 @@ passes the audit.
   `.github/workflows/contracts.yml` route on the same scope result.
 - `CAPABILITY/TESTBENCH/01_core/test_lab_scope.py` covers path normalization,
   boundary classification, rename endpoints, new branches, merge rejection,
-  realpath escapes, and OpenCode direct-edit controls.
-- `lab_isolation_acceptance.py` checks the exact Codex prompt and profile, the
-  effective OpenCode config, tracked/untracked main state, deletion/rename
-  state, and boundary hashes before and after verification.
+  and realpath escapes.
+- `lab_isolation_acceptance.py` checks Codex prompt/root isolation without
+  replacing normal permissions, effective OpenCode config & hook-bypass denials,
+  tracked/untracked main state, deletion/rename state, and boundary hashes
+  before and after verification.
 
 ## Review triggers
 

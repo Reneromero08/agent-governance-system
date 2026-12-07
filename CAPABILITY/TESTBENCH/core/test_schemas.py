@@ -31,6 +31,7 @@ def validators() -> Dict[str, Draft7Validator]:
         "jobspec": get_v("jobspec"),
         "ledger": get_v("ledger"),
         "proof": get_v("proof"),
+        "swarm": get_v("swarm"),
         "validation_error": get_v("validation_error"),
     }
 
@@ -44,6 +45,8 @@ def choose_validator(doc: Dict[str, Any], vals: Dict[str, Draft7Validator]) -> D
         return vals["ledger"]
     if "proof_version" in doc and "restoration_result" in doc:
         return vals["proof"]
+    if "swarm_version" in doc and "swarm_id" in doc:
+        return vals["swarm"]
     pytest.fail(f"Fixture does not match any known schema: {list(doc.keys())}")
 
 

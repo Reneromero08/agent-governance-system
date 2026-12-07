@@ -131,15 +131,12 @@ class EloEngine:
         Returns:
             K-factor (16 for new, 8 for established)
         """
-        # Get all entities and find this one's access count
-        all_entities = self.db.get_all_by_type(entity_type)
-        for eid, _score, access_count, _last in all_entities:
-            if eid == entity_id:
-                if access_count < self.ESTABLISHED_THRESHOLD:
-                    return self.K_NEW
-                return self.K_ESTABLISHED
-        # Entity doesn't exist yet, treat as new
-        return self.K_NEW
+        # O(1) lookup via EloDatabase.get_entity()
+        rec = self.db.get_entity(entity_type, entity_id)
+        if rec is None:
+            return self.K_NEW
+        access_count = rec[2]
+        return self.K_NEW if access_count < self.ESTABLISHED_THRESHOLD else self.K_ESTABLISHED
 
     def update_elo(
         self,
@@ -178,8 +175,9 @@ class EloEngine:
         # Calculate new ELO
         new_elo = old_elo + k * (outcome - expected)
 
-        # Floor at BASE_ELO
-        new_elo = max(new_elo, self.BASE_ELO)
+        # Floor at MIN_ELO (600) so VERY_LOW (<800) is reachable on repeated losses while decay floors at BASE_ELO
+        min_floor = getattr(self, "MIN_ELO", 600.0)
+        new_elo = max(new_elo, min_floor)
 
         # Update database
         self.db.set_elo(entity_type, entity_id, new_elo)
@@ -275,7 +273,13 @@ class EloEngine:
         if not log_file.exists():
             return 0
 
+        cursor_file = log_file.with_suffix(log_file.suffix + ".cursor")
+        effective_cursor = processed_until
+        if effective_cursor is None and cursor_file.exists():
+            effective_cursor = cursor_file.read_text(encoding="utf-8").strip() or None
+
         processed_count = 0
+        last_seen_ts = effective_cursor
 
         with open(log_file, "rb") as f:
             for line_bytes in f:
@@ -289,7 +293,7 @@ class EloEngine:
 
                 # Check if we should skip this entry based on timestamp
                 entry_timestamp = entry.get("timestamp", "")
-                if processed_until and entry_timestamp <= processed_until:
+                if effective_cursor and entry_timestamp <= effective_cursor:
                     continue
 
                 # Extract tool and results
@@ -304,44 +308,37 @@ class EloEngine:
                     if not file_path:
                         continue
 
-                    # Determine outcome based on rank
-                    # All outcomes > 0.5 to ensure positive ELO delta
-                    # (expected = 0.5 for equal-ELO matchup)
-                    # rank 1: +8 delta, rank 2-5: +4 delta, rank 6+: +2 delta
                     if rank == 1:
-                        outcome = 1.0      # delta = K * 0.5 = +8 (K=16)
+                        outcome = 1.0
                     elif rank <= 5:
-                        outcome = 0.75     # delta = K * 0.25 = +4
+                        outcome = 0.75
                     else:
-                        outcome = 0.625    # delta = K * 0.125 = +2
+                        outcome = 0.625
 
-                    # Build reason string
                     reason = f"{tool}_rank_{rank}"
-
-                    # Update file ELO
                     self.update_elo("file", file_path, outcome, reason=reason)
-
-                    # Also update vector ELO if hash is present
                     content_hash = result.get("hash")
                     if content_hash:
                         self.update_elo("vector", content_hash, outcome, reason=reason)
 
                 processed_count += 1
+                if entry_timestamp and (last_seen_ts is None or entry_timestamp > last_seen_ts):
+                    last_seen_ts = entry_timestamp
+
+        if processed_count > 0 and last_seen_ts and processed_until is None:
+            cursor_file.write_text(last_seen_ts, encoding="utf-8")
 
         return processed_count
 
     def decay_all_stale(self, days_threshold: float = 7.0) -> int:
         """
         Apply decay to all entities not accessed in days_threshold days.
-
-        Args:
-            days_threshold: Minimum days since access to trigger decay
-
-        Returns:
-            Number of entities decayed
+        Guards against double-decaying the same entity within a 24h window.
         """
         now = datetime.now(timezone.utc)
         decayed_count = 0
+        if not hasattr(self, "_last_decayed_at"):
+            self._last_decayed_at: dict[tuple[str, str], datetime] = {}
 
         for entity_type in self.db.VALID_TYPES:
             entities = self.db.get_all_by_type(entity_type)
@@ -349,28 +346,28 @@ class EloEngine:
             for entity_id, _score, _access_count, last_accessed in entities:
                 if not last_accessed:
                     continue
+                prev_decay = self._last_decayed_at.get((entity_type, entity_id))
+                if prev_decay is not None and (now - prev_decay).total_seconds() < 86400:
+                    continue
 
-                # Parse last_accessed timestamp
                 try:
-                    # Handle both formats: with and without timezone
                     if "+" in last_accessed or last_accessed.endswith("Z"):
                         last_dt = datetime.fromisoformat(
                             last_accessed.replace("Z", "+00:00")
                         )
                     else:
-                        # Assume UTC if no timezone
                         last_dt = datetime.fromisoformat(last_accessed).replace(
                             tzinfo=timezone.utc
                         )
                 except ValueError:
                     continue
 
-                # Calculate days since access
                 delta = now - last_dt
                 days_since = delta.total_seconds() / (24 * 3600)
 
                 if days_since >= days_threshold:
                     self.decay_elo(entity_type, entity_id, days_since)
+                    self._last_decayed_at[(entity_type, entity_id)] = now
                     decayed_count += 1
 
         return decayed_count

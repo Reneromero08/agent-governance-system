@@ -5,7 +5,12 @@
   "description": "Mandatory receipt for token-consuming operations. Every operation that consumes or saves tokens MUST emit a TokenReceipt.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "operation", "tokens_out", "tokenizer"],
+  "required": [
+    "schema_version",
+    "operation",
+    "tokens_out",
+    "tokenizer"
+  ],
   "properties": {
     "schema_version": {
       "type": "string",
@@ -47,27 +52,38 @@
     },
     "savings_pct": {
       "type": "number",
-      "minimum": -100,
       "maximum": 100,
       "description": "Percentage savings: (tokens_saved / baseline_equiv) * 100"
     },
     "tokenizer": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["library", "encoding"],
+      "required": [
+        "library",
+        "encoding"
+      ],
       "properties": {
         "library": {
           "type": "string",
-          "enum": ["tiktoken", "word-count-proxy"],
+          "enum": [
+            "tiktoken",
+            "word-count-proxy"
+          ],
           "description": "Tokenizer library used"
         },
         "encoding": {
           "type": "string",
-          "enum": ["o200k_base", "cl100k_base"],
+          "enum": [
+            "o200k_base",
+            "cl100k_base"
+          ],
           "description": "Encoding used (o200k_base for GPT-4o/o1, cl100k_base for GPT-4)"
         },
         "version": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "description": "Library version (e.g., '0.12.0')"
         },
         "fallback_used": {
@@ -97,7 +113,10 @@
       "description": "Session ID for firewall aggregation and ledger tracking"
     },
     "parent_receipt_hash": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "pattern": "^[a-f0-9]{64}$",
       "description": "SHA-256 of parent receipt for chaining (null for first receipt)"
     },
@@ -108,7 +127,13 @@
     },
     "baseline_method": {
       "type": "string",
-      "enum": ["sum_corpus_tokens", "paste_scan", "full_context", "expanded_output", "manual"],
+      "enum": [
+        "sum_corpus_tokens",
+        "paste_scan",
+        "full_context",
+        "expanded_output",
+        "manual"
+      ],
       "description": "Method used to calculate baseline_equiv"
     },
     "determinism_proof": {

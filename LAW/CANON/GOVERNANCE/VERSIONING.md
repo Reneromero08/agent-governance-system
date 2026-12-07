@@ -1,30 +1,51 @@
-<!-- CONTENT_HASH: 648a22830edaa1fac73bb5b77b37be17dd77145500e738eede3c16095d675f90 -->
+# Versioning, Deprecation & Migration Policy
 
-# Versioning
-
-This file defines the versioning policy for the Agent Governance System.  It tracks changes to the canon and describes the compatibility guarantees provided by each version.
+This document defines the canon version, compatibility contracts, deprecation lifecycle, and atomic migration rules for the Agent Governance System. *(Consolidates archived `DEPRECATION.md` and `MIGRATION.md` per `ADR-046`.)*
 
 ## Canon version
 
 ```
-canon_version: 3.0.0
+canon_version: 3.1.0
 ```
 
-The version consists of three numbers:
+- **Major (`X.0.0`)** — Breaking changes (removing/renaming tokens, changing invariants, incompatible schema changes).
+- **Minor (`3.X.0`)** — Backward-compatible governance/rule additions, consolidations, or non-breaking refinements.
+- **Patch (`3.1.X`)** — Clarifications or typographical fixes with no behavioral impact.
 
-- **Major** - Incremented when breaking changes are introduced (e.g. removing or renaming tokens, changing invariants).
-- **Minor** - Incremented when new, backward-compatible rules or tokens are added.
-- **Patch** - Incremented for clarifications or fixes that do not affect behavior.
+`LAW/CANON/canon.json` (`"version"`) MUST stay synchronized with `canon_version` above.
 
 ## Compatibility contracts
 
-- **Tokens** - Within a minor version series, existing tokens remain valid.  Tokens may be added but not removed.  Breaking changes require a major version bump and a migration strategy.
-- **Skills** - Each skill declares a `required_canon_version` range in its manifest.  A skill must check that the loaded canon version falls within this range before running.
+- **Tokens:** Within a minor version series, existing glossary tokens remain valid. Breaking changes require a major bump and migration path.
+- **Skills:** Each skill declares `required_canon_version` in `SKILL.md` and verifies compatibility before execution.
 
-## Deprecation policy
+## Deprecation policy & windows
 
-When deprecating a token or rule:
+| Item Type | Standard Deprecation Window | Notes |
+|-----------|-----------------------------|-------|
+| Canon rules | 2 major versions or 90 days | Dual-path compatibility during window unless retired via explicit Sovereign ADR |
+| Token grammar | 1 major version or 30 days | Update `LAW/CANON/META/GLOSSARY.md` |
+| Skills | 1 minor version or 14 days | Update `SKILL.md` status to `Deprecated` |
+| Cortex / Artifact schemas | 1 major version or 30 days | Preserve historical proof verification (`LAW/SCHEMAS/VERSIONING_POLICY.md`) |
 
-1. Add a note in this file documenting the deprecation and its replacement.
-2. Provide migration scripts or skills in `TOOLS/` to help update content.
-3. Maintain compatibility for at least one minor version.
+### Deprecation ceremony
+1. File `ADR-NNN-deprecate-*.md` (or subsystem retirement ADR) documenting replacement and rationale.
+2. Add a `[!WARNING]` deprecation notice in the affected Canon/Glossary/Skill file.
+3. Maintain compatibility fixtures covering old and new paths during the window (where applicable).
+4. Record under `### Deprecated` in `CHANGELOG.md`.
+
+### Removal / archiving ceremony
+1. Confirm deprecation window elapsed or explicit user-approved retirement ADR is accepted.
+2. Move superseded Canon rules to `LAW/CANON/archive/` (`INV-010`, never delete); remove retired non-canon code/skills per `ADR-010`.
+3. Update all references, record under `### Removed` in `CHANGELOG.md`, and bump version (`major` for breaking removals).
+
+### Early / emergency removal
+Security vulnerabilities or critical defects may bypass standard deprecation windows, provided an emergency ADR documents the risk, a migration path is stated, and the version is bumped appropriately.
+
+## Breaking migration protocol
+
+1. **Migration ADR with rollback plan:** Every breaking migration MUST include an explicit rollback plan in its ADR before implementation begins.
+2. **3-way compatibility fixtures:** Provide fixtures verifying (a) old baseline, (b) new target, and (c) migration conversion old → new.
+3. **Changelog notice:** Document breaking changes under `### ⚠️ BREAKING CHANGES` in `CHANGELOG.md`.
+4. **Atomic rollback invariant:** *Migrations must be atomic. Partial migrations are not acceptable.* If any verification step fails mid-migration, stop immediately, restore via git, record the failure in the migration ADR, and fix before retrying.
+5. **Post-migration record:** Update the migration ADR with completion date and verification results, and confirm `critic.py`, `runner.py`, and `verify_governance.py` all pass.

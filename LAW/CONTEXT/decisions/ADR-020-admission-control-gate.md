@@ -8,7 +8,7 @@ impact: "High"
 tags: ["governance", "admission-control", "determinism", "policy"]
 ---
 
-<!-- CONTENT_HASH: 8a8c9bcd3b5686256c46e946f7a4a4b3e8e67b11bb006413d8d53c8dd93b7c41 -->
+<!-- CONTENT_HASH: f0345a6c0a5cdd15fa181bd93d8d936fcbad307a9d55d1914e5a3a1567cd4ff0 -->
 
 # ADR-020: Admission Control Gate
 
@@ -42,7 +42,7 @@ Default policy:
 - Reject invalid mode → `MODE_INVALID`
 - Reject invalid paths (absolute, traversal, empty) → `PATH_INVALID`
 - `read-only` + any writes → `WRITE_NOT_ALLOWED`
-- `artifact-only` writes must be under the allowed artifacts root (`CONTRACTS/_runs`) → `WRITE_OUTSIDE_ARTIFACTS`
+- `artifact-only` writes must be under the allowed artifacts root (`LAW/LAW/CONTRACTS/_runs`) → `WRITE_OUTSIDE_ARTIFACTS`
 - `repo-write` requires `allow_repo_write == true` → `REPO_WRITE_FLAG_REQUIRED`
 
 Governance wiring:

@@ -15,7 +15,7 @@ tags:
 - governance
 - cleanup
 ---
-<!-- CONTENT_HASH: 4f16d6531b0c858f08f0dbe789993862897ed0f7747055c87cbc71a58aef6185 -->
+<!-- CONTENT_HASH: e374d1e878fd4745cb5bb02ba060e514972e27e303a2f7e56b2a760633be126e -->
 
 # MCP Server Cleanup & Hardening Report
 

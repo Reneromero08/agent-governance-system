@@ -8,24 +8,25 @@ impact: "High"
 tags: ["integration", "protocol", "architecture"]
 ---
 
-<!-- CONTENT_HASH: b0893e86492deb00f8420a0f12a22a8583a49830b3fbd10a46741c634de7c2fc -->
+<!-- CONTENT_HASH: d78acd68d89c63dddd6dd73aee7a8672336f93df475b504c602e5310d04dd8c8 -->
 
 # ADR-004: Model Context Protocol (MCP) Integration
 
 **Deciders:** Antigravity (Agent), User
+
 ## Context
 
-The Agent Governance System (AGS) needs a standardized way to expose its tools (`cortex_query`, `policy_check`, `context_search`) to external LLM clients (like Claude Desktop or IDE extensions) without rewriting custom glue code for every client.
+The Agent Governance System (AGS) needs a standardized way to expose its governance tools (`canon_read`, `context_search`, `context_review`, `cortex_query`, `governance_check`, `skill_discovery`, `skill_run`, `session_info`) to external LLM clients (like Claude Desktop or IDE extensions) without rewriting custom glue code for every client.
 
 ## Decision
 
 We will implement the **Model Context Protocol (MCP)** specification.
 
 1.  **Transport**: We will use `stdio` (Standard Input/Output) as the transport layer. This is the simplest and most robust method for local desktop integration.
-2.  **Server Location**: The implementation will reside in `CAPABILITY/MCP/server.py` and `CAPABILITY/MCP/schemas/`.
+2.  **Server Location**: The implementation resides in `CAPABILITY/MCP/server.py` (pure-stdlib, zero external DB/ML dependencies) and `CAPABILITY/MCP/schemas/`.
     - The recommended runtime entrypoint is `LAW/CONTRACTS/ags_mcp_entrypoint.py` to keep audit logs under allowed output roots.
-3.  **Governance Integration**: We will expose governance-critical tools (`critic`, `ceremony`) via MCP, turning the IDE into a governed environment.
-4.  **Verification**: MCP readiness is verified via `mcp-smoke` (CLI) and `mcp-extension-verify` (extension checklist).
+3.  **Governance Integration**: Expose read-only governance inspection (`canon_read`, `context_search`, `context_review`, `cortex_query`, `governance_check`, `skill_discovery`, `session_info`) and validated skill execution (`skill_run`) with MCP tool annotations and JSON Schema Draft-7 argument validation.
+4.  **Verification**: MCP readiness is verified via `CAPABILITY/MCP/verify_governance.py`, `LAW/CONTRACTS/ags_mcp_entrypoint.py --test`, and `CAPABILITY/SKILLS/mcp-toolkit/` (`smoke`, `verify_extension`).
 
 ## Alternatives considered
 
@@ -43,11 +44,11 @@ MCP is emerging as the standard for connecting AI models to local context. Adopt
 ## Consequences
 
 - **Dependency**: We implicitly depend on the stability of the MCP spec.
-- **Security**: Exposing `run_command` or file write tools via MCP requires strict `critic` gates (implemented via `heuristic_safe` flags).
-- **Audit Logs**: When launched via the wrapper entrypoint, MCP audit logs are written to `LAW/CONTRACTS/_runs/mcp_logs/`.
+- **Security**: All MCP tools enforce `.quarantine` fail-closed checks, Draft-7 input validation, path-traversal allowlists, and `GuardedWriter` / CMP-01 write boundaries (`CAPABILITY/MCP/validation.py`).
+- **Audit Logs**: MCP audit logs are written to `LAW/CONTRACTS/_runs/mcp_logs/audit.jsonl` tagged with `session_id` (ADR-021).
 
 ## Enforcement
 
-- All new external tools must be added to `CAPABILITY/MCP/schemas/tools.json`.
-- The `CAPABILITY/MCP/server.py` implementation is the reference implementation.
-- MCP verification uses the `mcp-smoke` and `mcp-extension-verify` skills.
+- All external tools must be declared in `CAPABILITY/MCP/schemas/tools.json`.
+- `CAPABILITY/MCP/server.py` is the reference implementation.
+- MCP verification runs via `CAPABILITY/MCP/verify_governance.py`, `CAPABILITY/MCP/selftest.py`, and `CAPABILITY/SKILLS/mcp-toolkit/`.

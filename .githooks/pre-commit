@@ -67,7 +67,7 @@ else
 fi
 
 echo "[PRE-COMMIT] Running canon governance check..."
-CANON_GOVERNANCE_SCOPE=staged node CAPABILITY/TOOLS/check-canon-governance.js
+CANON_GOVERNANCE_SCOPE=staged $PYTHON_CMD CAPABILITY/TOOLS/governance/critic.py --canon-governance-only
 
 echo "[PRE-COMMIT] Running INBOX policy check..."
 $PYTHON_CMD CAPABILITY/SKILLS/inbox/inbox-report-writer/check_inbox_policy.py
@@ -75,9 +75,8 @@ $PYTHON_CMD CAPABILITY/SKILLS/inbox/inbox-report-writer/check_inbox_policy.py
 echo "[PRE-COMMIT] Running main governance critic..."
 if ! $PYTHON_CMD CAPABILITY/TOOLS/governance/critic.py; then
     echo ""
-    echo "[PRE-COMMIT] CAT_CAS manifesto violations detected. Commit blocked."
-    echo "             Fix violations or request Lead Physicist waiver."
-    echo "             See: THOUGHT/LAB/CAT_CAS/REPORTS/VIOLATIONS/ROADMAP.md"
+    echo "[PRE-COMMIT] Governance critic failed. Commit blocked."
+    echo "             Fix the reported violations above before committing."
     exit 1
 fi
 

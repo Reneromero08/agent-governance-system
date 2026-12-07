@@ -8,10 +8,10 @@ This tool audits CONTEXT records for:
 - Records missing review dates
 
 Usage:
-  python CONTEXT/review-context.py              # Show all overdue reviews
-  python CONTEXT/review-context.py --due 30     # Show reviews due in 30 days
-  python CONTEXT/review-context.py --all        # Show full audit
-  python CONTEXT/review-context.py --json       # Output as JSON
+  python CAPABILITY/TOOLS/utilities/review_context.py              # Show all overdue reviews
+  python CAPABILITY/TOOLS/utilities/review_context.py --due 30     # Show reviews due in 30 days
+  python CAPABILITY/TOOLS/utilities/review_context.py --all        # Show full audit
+  python CAPABILITY/TOOLS/utilities/review_context.py --json       # Output as JSON
 """
 
 import argparse
@@ -21,105 +21,100 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Dict, List
 
-# Import from the query tool
-try:
-    from query_context import load_all_records, ContextRecord
-except ImportError:
-    # Fallback: inline the necessary parts
-    import re
-    from dataclasses import dataclass, field
+import re
+from dataclasses import dataclass, field
 
-    # utilities -> TOOLS -> CAPABILITY -> repo root
-    PROJECT_ROOT = Path(__file__).resolve().parents[3]
-    CONTEXT_DIR = PROJECT_ROOT / "LAW" / "CONTEXT"
+# utilities -> TOOLS -> CAPABILITY -> repo root
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+CONTEXT_DIR = PROJECT_ROOT / "LAW" / "CONTEXT"
 
-    @dataclass
-    class ContextRecord:
-        id: str
-        record_type: str
-        title: str
-        status: str = None
-        date: datetime = None
-        review: datetime = None
-        confidence: str = None
-        impact: str = None
-        tags: List[str] = field(default_factory=list)
-        path: Path = None
-        content: str = ""
+@dataclass
+class ContextRecord:
+    id: str
+    record_type: str
+    title: str
+    status: str = None
+    date: datetime = None
+    review: datetime = None
+    confidence: str = None
+    impact: str = None
+    tags: List[str] = field(default_factory=list)
+    path: Path = None
+    content: str = ""
 
-    def parse_metadata(content: str) -> Dict[str, str]:
-        metadata = {}
-        for line in content.split('\n')[:30]:
-            if match := re.match(r'\*\*(\w+):\*\*\s*(.+)', line):
-                key, value = match.groups()
+def parse_metadata(content: str) -> Dict[str, str]:
+    metadata = {}
+    for line in content.split('\n')[:30]:
+        if match := re.match(r'\*\*(\w+):\*\*\s*(.+)', line):
+            key, value = match.groups()
+            metadata[key.lower()] = value.strip()
+        elif match := re.match(r'^(\w+):\s+(.+)$', line):
+            key, value = match.groups()
+            if key.lower() in ('status', 'date', 'review', 'review_date',
+                               'confidence', 'impact', 'tags', 'type'):
                 metadata[key.lower()] = value.strip()
-            elif match := re.match(r'^(\w+):\s+(.+)$', line):
-                key, value = match.groups()
-                if key.lower() in ('status', 'date', 'review', 'review_date',
-                                   'confidence', 'impact', 'tags', 'type'):
-                    metadata[key.lower()] = value.strip()
-        # YAML frontmatter values are typically quoted
-        metadata = {k: v.strip('"\'') for k, v in metadata.items()}
-        # adr.schema.json names the field review_date; normalize to review
-        if 'review_date' in metadata and 'review' not in metadata:
-            metadata['review'] = metadata['review_date']
-        return metadata
+    # YAML frontmatter values are typically quoted
+    metadata = {k: v.strip('"\'') for k, v in metadata.items()}
+    # adr.schema.json names the field review_date; normalize to review
+    if 'review_date' in metadata and 'review' not in metadata:
+        metadata['review'] = metadata['review_date']
+    return metadata
 
-    def parse_record(path: Path):
+def parse_record(path: Path):
+    try:
+        content = path.read_text(encoding='utf-8', errors='ignore')
+    except Exception:
+        return None
+
+    metadata = parse_metadata(content)
+    title_match = re.search(r'^#\s+(.+)$', content, re.MULTILINE)
+    title = title_match.group(1).strip() if title_match else path.stem
+
+    tags = []
+    if 'tags' in metadata:
+        tag_str = metadata['tags'].strip('[]')
+        tags = [t.strip() for t in tag_str.split(',') if t.strip()]
+
+    date = None
+    if 'date' in metadata:
         try:
-            content = path.read_text(encoding='utf-8', errors='ignore')
-        except Exception:
-            return None
+            date = datetime.strptime(metadata['date'].strip(), '%Y-%m-%d')
+        except ValueError:
+            pass
 
-        metadata = parse_metadata(content)
-        title_match = re.search(r'^#\s+(.+)$', content, re.MULTILINE)
-        title = title_match.group(1).strip() if title_match else path.stem
+    review = None
+    if 'review' in metadata:
+        try:
+            review = datetime.strptime(metadata['review'].strip(), '%Y-%m-%d')
+        except ValueError:
+            pass
 
-        tags = []
-        if 'tags' in metadata:
-            tag_str = metadata['tags'].strip('[]')
-            tags = [t.strip() for t in tag_str.split(',') if t.strip()]
+    return ContextRecord(
+        id=path.stem,
+        record_type=path.parent.name,
+        title=title,
+        status=metadata.get('status'),
+        date=date,
+        review=review,
+        confidence=metadata.get('confidence'),
+        impact=metadata.get('impact'),
+        tags=tags,
+        path=path,
+        content=content
+    )
 
-        date = None
-        if 'date' in metadata:
-            try:
-                date = datetime.strptime(metadata['date'].strip(), '%Y-%m-%d')
-            except ValueError:
-                pass
-
-        review = None
-        if 'review' in metadata:
-            try:
-                review = datetime.strptime(metadata['review'].strip(), '%Y-%m-%d')
-            except ValueError:
-                pass
-
-        return ContextRecord(
-            id=path.stem,
-            record_type=path.parent.name,
-            title=title,
-            status=metadata.get('status'),
-            date=date,
-            review=review,
-            confidence=metadata.get('confidence'),
-            impact=metadata.get('impact'),
-            tags=tags,
-            path=path,
-            content=content
-        )
-
-    def load_all_records() -> List[ContextRecord]:
-        records = []
-        for subdir in ['decisions', 'preferences', 'rejected', 'open']:
-            dir_path = CONTEXT_DIR / subdir
-            if not dir_path.exists():
+def load_all_records() -> List[ContextRecord]:
+    records = []
+    for subdir in ['decisions', 'preferences', 'rejected', 'open']:
+        dir_path = CONTEXT_DIR / subdir
+        if not dir_path.exists():
+            continue
+        for md_file in dir_path.glob('*.md'):
+            if 'template' in md_file.stem.lower() or md_file.stem.startswith('_'):
                 continue
-            for md_file in dir_path.glob('*.md'):
-                if 'template' in md_file.stem.lower() or md_file.stem.startswith('_'):
-                    continue
-                if record := parse_record(md_file):
-                    records.append(record)
-        return records
+            if record := parse_record(md_file):
+                records.append(record)
+    return records
 
 
 # utilities -> TOOLS -> CAPABILITY -> repo root
@@ -215,10 +210,10 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python CONTEXT/review-context.py              # Show overdue reviews
-  python CONTEXT/review-context.py --due 30     # Include reviews due in 30 days
-  python CONTEXT/review-context.py --all        # Full audit report
-  python CONTEXT/review-context.py --json       # Machine-readable output
+  python CAPABILITY/TOOLS/utilities/review_context.py              # Show overdue reviews
+  python CAPABILITY/TOOLS/utilities/review_context.py --due 30     # Include reviews due in 30 days
+  python CAPABILITY/TOOLS/utilities/review_context.py --all        # Full audit report
+  python CAPABILITY/TOOLS/utilities/review_context.py --json       # Machine-readable output
         """
     )
     parser.add_argument('--due', type=int, default=30, metavar='DAYS',

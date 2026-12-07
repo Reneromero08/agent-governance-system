@@ -8,7 +8,7 @@ impact: "Medium"
 tags: ["governance", "deletion"]
 ---
 
-<!-- CONTENT_HASH: f021284dcde33d77ed40c8507eaa8326675e6cbd49af5f157325010b74d1eac7 -->
+<!-- CONTENT_HASH: ca637f1858d83bba1d68e05b96c4c955f9f9cc34c5b7b6ef57d19e25894852ee -->
 
 # ADR-010: Authorized deletions with confirmation
 
@@ -41,8 +41,8 @@ Separating CANON archiving requirements avoids violating invariants.
 
 ## Enforcement
 
-- Update `CANON/CONTRACT.md` and `AGENTS.md` to allow deletions with confirmation.
-- Add a governance fixture documenting the deletion approval requirement.
+- Update `LAW/CANON/CONSTITUTION/CONTRACT.md` and `AGENTS.md` to allow deletions with confirmation.
+- Enforced by `LAW/CANON/CONSTITUTION/CONTRACT.md` Rule 5 and `AGENTS.md` §3.
 
 ## Review triggers
 

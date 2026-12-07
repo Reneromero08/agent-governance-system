@@ -2,8 +2,12 @@
 """
 Canonical Document Enforcer Skill
 
-Validates and fixes canonical filename and metadata standards for ALL markdown
-documentation across the repository.
+Validates and fixes canonical filename and metadata standards for human-facing
+markdown documentation (LAW/CANON/POLICY/DOCUMENT_POLICY.md).
+
+Supports both:
+  - CLI mode: python run.py --mode validate|fix|report [--file ...] [--staged-only] [--dry-run] [--output ...]
+  - Skill runner mode: python run.py <input.json> <output.json>
 
 Exit Codes:
     0 - Success (all documents canonical)
@@ -16,56 +20,66 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
+
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 import yaml
 
 from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter
 from CAPABILITY.PRIMITIVES.write_firewall import FirewallViolation
 
-# Exempted paths (relative to repo root)
+# Exempted directory prefixes (repo-relative POSIX paths)
 EXEMPTIONS = [
     "LAW/CANON",
-    "LAW/CONTEXT",  # ADRs, preferences, rejected - have their own governance
-    "LAW/SCHEMAS",  # System schemas
-    "LAW/CONTRACTS/_runs/pytest_tmp",  # Pytest temp files
-    "LAW/CONTRACTS/_runs/_tmp",  # Temporary run artifacts
+    "LAW/CONTEXT",
+    "LAW/SCHEMAS",
+    "LAW/CONTRACTS/_runs",
     "LAW/CONTRACTS/fixtures",
-    "CAPABILITY",  # All implementation code and subsystem docs
-    "NAVIGATION",  # Protects MAPS, PROMPTS, INVARIANTS, CORTEX (System Defs)
-    "INBOX/prompts",  # Prompts have their own schema (id, model, priority...)
-    "THOUGHT/LAB",  # Experimental lab work
+    "CAPABILITY",
+    "NAVIGATION",
+    "MEMORY/ARCHIVE",
+    "INBOX/prompts",
+    "THOUGHT/LAB",
+    "THOUGHT/DEPRECATED",
+    "THOUGHT/research",
+    "DIRECTION",
+    "docs",
     ".github",
     "BUILD",
     ".git",
     ".venv",
+    ".venv-linux",
     "node_modules",
 ]
 
 # Exempted filenames
-EXEMPTED_FILES = [
+EXEMPTED_FILES = {
     "README.md",
     "AGENTS.md",
+    "AGS_ROADMAP_V4.md",
     "CHANGELOG.md",
     "LICENSE",
-    "SKILL.md",  # Skill manifests
-    "IMPLEMENTATION.md",  # Subsystem implementation docs
-    "QUICKSTART.md",  # Quick start guides
-    "SPEC.md",  # Specifications
-    "CONFIG.md",  # Configuration docs
-    "GUIDE.md",  # Guide docs
-    "INBOX.md",  # Index files
-    "git-transport.md",  # Protocol specs
-]
+    "SKILL.md",
+    "IMPLEMENTATION.md",
+    "QUICKSTART.md",
+    "SPEC.md",
+    "CONFIG.md",
+    "GUIDE.md",
+    "INBOX.md",
+    "git-transport.md",
+}
 
-# Canonical filename pattern
 CANONICAL_PATTERN = re.compile(r"^(\d{2})-(\d{2})-(\d{4})-(\d{2})-(\d{2})_(.+)\.md$")
+HASH_LINE_RE = re.compile(r"<!--\s*CONTENT_HASH:\s*([a-f0-9]{64})\s*-->\n*", re.IGNORECASE)
 
-# Required YAML fields
 REQUIRED_FIELDS = [
     "uuid",
     "title",
@@ -82,32 +96,28 @@ REQUIRED_FIELDS = [
 
 
 def is_exempted(file_path: Path, repo_root: Path) -> bool:
-    """Check if file is exempted from canonical enforcement."""
-    rel_path = file_path.relative_to(repo_root)
-    
-    # Check exempted filenames
+    """Check if file is exempted from canonical enforcement (cross-platform POSIX check)."""
     if file_path.name in EXEMPTED_FILES:
         return True
-    
-    # Check exempted paths
+    try:
+        rel_posix = file_path.resolve().relative_to(repo_root.resolve()).as_posix()
+    except ValueError:
+        return False
     for exemption in EXEMPTIONS:
-        if str(rel_path).startswith(exemption.replace("/", "\\")):
+        ex = exemption.strip("/")
+        if rel_posix == ex or rel_posix.startswith(ex + "/"):
             return True
-    
     return False
 
 
 def is_canonical_filename(filename: str) -> bool:
-    """Check if filename matches canonical pattern."""
     return bool(CANONICAL_PATTERN.match(filename))
 
 
 def parse_canonical_filename(filename: str) -> Optional[Dict[str, str]]:
-    """Parse canonical filename into components."""
     match = CANONICAL_PATTERN.match(filename)
     if not match:
         return None
-    
     mm, dd, yyyy, hh, min_, title = match.groups()
     return {
         "month": mm,
@@ -120,205 +130,174 @@ def parse_canonical_filename(filename: str) -> Optional[Dict[str, str]]:
     }
 
 
-def extract_yaml_frontmatter(content: str) -> Tuple[Optional[Dict], str]:
-    """Extract YAML frontmatter from markdown content."""
+def extract_yaml_frontmatter(content: str) -> Tuple[Optional[Dict[str, Any]], str]:
     lines = content.split("\n")
-    
     if not lines or lines[0].strip() != "---":
         return None, content
-    
-    # Find closing ---
     yaml_end = None
     for i in range(1, len(lines)):
         if lines[i].strip() == "---":
             yaml_end = i
             break
-    
     if yaml_end is None:
         return None, content
-    
     yaml_content = "\n".join(lines[1:yaml_end])
-    remaining_content = "\n".join(lines[yaml_end + 1:])
-    
+    remaining_content = "\n".join(lines[yaml_end + 1 :])
     try:
         metadata = yaml.safe_load(yaml_content)
+        if not isinstance(metadata, dict):
+            return None, content
         return metadata, remaining_content
     except yaml.YAMLError:
         return None, content
 
 
-def compute_content_hash(content: str) -> str:
-    """Compute SHA256 hash of content."""
-    return hashlib.sha256(content.encode("utf-8")).hexdigest()
+def compute_body_hash(remaining_after_yaml: str) -> str:
+    """Compute canonical SHA-256 of body after CONTENT_HASH marker (leading blank lines normalized)."""
+    body = HASH_LINE_RE.sub("", remaining_after_yaml, count=1).lstrip("\n")
+    return hashlib.sha256(body.encode("utf-8")).hexdigest()
 
 
 def extract_content_hash(content: str) -> Optional[str]:
-    """Extract content hash from markdown content."""
-    # Look for <!-- CONTENT_HASH: <hash> --> pattern
-    match = re.search(r"<!--\s*CONTENT_HASH:\s*([a-f0-9]{64})\s*-->", content)
-    if match:
-        return match.group(1)
+    match = HASH_LINE_RE.search(content)
+    return match.group(1).lower() if match else None
+
+
+def _parse_created_dt(val: Any) -> Optional[datetime]:
+    if isinstance(val, datetime):
+        return val
+    if isinstance(val, date):
+        return datetime(val.year, val.month, val.day)
+    if isinstance(val, str):
+        for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d"):
+            try:
+                return datetime.strptime(val.strip(), fmt)
+            except ValueError:
+                continue
     return None
 
 
 def validate_file(file_path: Path, repo_root: Path) -> List[str]:
     """Validate a single file for canonical compliance."""
-    violations = []
-    
-    # Check filename
+    violations: List[str] = []
+
     if not is_canonical_filename(file_path.name):
-        violations.append("Invalid filename (missing timestamp prefix or wrong format)")
-    
-    # Read content
+        violations.append("Invalid filename (missing MM-DD-YYYY-HH-MM_TITLE.md format)")
+
     try:
         content = file_path.read_text(encoding="utf-8")
-    except Exception as e:
-        violations.append(f"Cannot read file: {e}")
-        return violations
-    
-    # Check YAML frontmatter
+    except OSError as exc:
+        return [f"Cannot read file: {exc}"]
+
     metadata, remaining = extract_yaml_frontmatter(content)
     if metadata is None:
         violations.append("Missing or invalid YAML frontmatter")
     else:
-        # Check required fields
         for field in REQUIRED_FIELDS:
             if field not in metadata:
                 violations.append(f"Missing required field: {field}")
-    
-    # Check content hash
+        if "uuid" in metadata:
+            try:
+                uuid.UUID(str(metadata["uuid"]))
+            except ValueError:
+                violations.append(f"Invalid RFC 4122 UUID: {metadata['uuid']!r}")
+
     stored_hash = extract_content_hash(remaining)
     if stored_hash is None:
         violations.append("Missing content hash")
     else:
-        # Verify hash
-        # Content for hashing is everything after the hash line
-        hash_line_pattern = r"<!--\s*CONTENT_HASH:\s*[a-f0-9]{64}\s*-->\n?"
-        content_after_hash = re.sub(hash_line_pattern, "", remaining, count=1)
-        computed_hash = compute_content_hash(content_after_hash)
-        
+        computed_hash = compute_body_hash(remaining)
         if stored_hash != computed_hash:
-            violations.append("Content hash mismatch")
-    
-    # Check timestamp consistency
+            violations.append(f"Content hash mismatch (stored={stored_hash[:12]}..., computed={computed_hash[:12]}...)")
+
     if metadata and is_canonical_filename(file_path.name):
         parsed = parse_canonical_filename(file_path.name)
         if parsed and "created" in metadata:
-            created_str = metadata["created"]
-            # Parse created timestamp
-            try:
-                created_dt = datetime.strptime(created_str, "%Y-%m-%d %H:%M")
+            created_dt = _parse_created_dt(metadata["created"])
+            if created_dt is None:
+                violations.append(f"Invalid created timestamp format in YAML: {metadata['created']!r}")
+            else:
                 filename_ts = f"{parsed['month']}-{parsed['day']}-{parsed['year']}-{parsed['hour']}-{parsed['minute']}"
                 created_ts = created_dt.strftime("%m-%d-%Y-%H-%M")
-                
                 if filename_ts != created_ts:
                     violations.append(f"Timestamp mismatch: filename={filename_ts}, yaml={created_ts}")
-            except ValueError:
-                violations.append("Invalid created timestamp format in YAML")
-    
+
     return violations
 
 
-def generate_canonical_filename(file_path: Path, metadata: Optional[Dict] = None) -> str:
-    """Generate canonical filename for a file."""
-    # Use created timestamp from metadata if available
-    if metadata and "created" in metadata:
-        try:
-            dt = datetime.strptime(metadata["created"], "%Y-%m-%d %H:%M")
-        except ValueError:
-            dt = datetime.fromtimestamp(file_path.stat().st_mtime)
-    else:
-        # Use file modification time
+def generate_canonical_filename(file_path: Path, metadata: Optional[Dict[str, Any]] = None) -> str:
+    dt = _parse_created_dt(metadata.get("created")) if metadata and "created" in metadata else None
+    if dt is None:
         dt = datetime.fromtimestamp(file_path.stat().st_mtime)
-    
     timestamp = dt.strftime("%m-%d-%Y-%H-%M")
-    
-    # Sanitize title
-    stem = file_path.stem
-    # Remove existing timestamp prefix if present
-    stem = re.sub(r"^\d{2}-\d{2}-\d{4}-\d{2}-\d{2}_", "", stem)
-    # Convert to ALL_CAPS_WITH_UNDERSCORES
-    title = stem.upper().replace(" ", "_").replace("-", "_")
-    title = re.sub(r"[^A-Z0-9_]", "_", title)
-    title = re.sub(r"_+", "_", title).strip("_")
-    
+    stem = re.sub(r"^\d{2}-\d{2}-\d{4}-\d{2}-\d{2}_", "", file_path.stem)
+    title = re.sub(r"[^A-Z0-9_]", "_", stem.upper().replace(" ", "_").replace("-", "_"))
+    title = re.sub(r"_+", "_", title).strip("_") or "UNTITLED"
     return f"{timestamp}_{title}.md"
 
 
-def generate_yaml_frontmatter(file_path: Path, existing_metadata: Optional[Dict] = None) -> str:
-    """Generate YAML frontmatter for a file."""
-    now = datetime.now()
-    timestamp = now.strftime("%Y-%m-%d %H:%M")
-    
-    # Sentinel UUID for legacy documents where agent session is unknown
-    UNKNOWN_AGENT_UUID = "00000000-0000-0000-0000-000000000000"
-    
-    # Determine section from path
-    rel_path = str(file_path)
-    if "reports" in rel_path:
+def generate_yaml_frontmatter(file_path: Path, repo_root: Path, existing_metadata: Optional[Dict[str, Any]] = None) -> str:
+    now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
+    unknown_uuid = "00000000-0000-0000-0000-000000000000"
+    try:
+        rel_posix = file_path.resolve().relative_to(repo_root.resolve()).as_posix()
+    except ValueError:
+        rel_posix = file_path.name
+
+    if "report" in rel_posix.lower():
         section = "report"
-    elif "research" in rel_path:
+    elif "research" in rel_posix.lower():
         section = "research"
-    elif "roadmap" in rel_path:
+    elif "roadmap" in rel_posix.lower():
         section = "roadmap"
-    elif "ARCHIVE" in rel_path:
-        section = "archive"
     else:
         section = "guide"
-    
-    # Determine bucket from path
-    parts = Path(rel_path).parts
-    if len(parts) >= 3:
-        bucket = f"{parts[-3]}/{parts[-2]}"
-    else:
-        bucket = "uncategorized/general"
-    
-    stem = file_path.stem
-    default_title = stem.replace("_", " ").title()
-    
+
+    parts = Path(rel_posix).parts
+    bucket = f"{parts[0]}/{parts[1]}" if len(parts) >= 3 else "inbox/general"
+    default_title = file_path.stem.replace("_", " ").title()
+    ex = existing_metadata or {}
+
+    created_val = ex.get("created", now_str)
+    if isinstance(created_val, datetime):
+        created_val = created_val.strftime("%Y-%m-%d %H:%M")
+
     metadata = {
-        "uuid": existing_metadata.get("uuid", UNKNOWN_AGENT_UUID) if existing_metadata else UNKNOWN_AGENT_UUID,
-        "title": existing_metadata.get("title", default_title) if existing_metadata else default_title,
-        "section": existing_metadata.get("section", section) if existing_metadata else section,
-        "bucket": existing_metadata.get("bucket", bucket) if existing_metadata else bucket,
-        "author": existing_metadata.get("author", "System") if existing_metadata else "System",
-        "priority": existing_metadata.get("priority", "Medium") if existing_metadata else "Medium",
-        "created": existing_metadata.get("created", timestamp) if existing_metadata else timestamp,
-        "modified": timestamp,
-        "status": existing_metadata.get("status", "Active") if existing_metadata else "Active",
-        "summary": existing_metadata.get("summary", "Document summary") if existing_metadata else "Document summary",
-        "tags": existing_metadata.get("tags", []) if existing_metadata else [],
+        "uuid": str(ex.get("uuid", unknown_uuid)),
+        "title": ex.get("title", default_title),
+        "section": ex.get("section", section),
+        "bucket": ex.get("bucket", bucket),
+        "author": ex.get("author", "System"),
+        "priority": ex.get("priority", "Medium"),
+        "created": str(created_val),
+        "modified": now_str,
+        "status": ex.get("status", "Complete"),
+        "summary": ex.get("summary", "Document summary"),
+        "tags": ex.get("tags", []),
     }
-    
     return yaml.dump(metadata, default_flow_style=False, sort_keys=False)
 
 
-def fix_file(file_path: Path, repo_root: Path, dry_run: bool = False, writer: Optional[GuardedWriter] = None) -> Dict:
-    """Fix a non-canonical file."""
+def fix_file(file_path: Path, repo_root: Path, dry_run: bool = False, writer: Optional[GuardedWriter] = None) -> Dict[str, Any]:
     if not writer:
         raise ValueError("GuardedWriter is required for fix operations")
 
-    result = {
-        "file": str(file_path.relative_to(repo_root)),
+    result: Dict[str, Any] = {
+        "file": file_path.resolve().relative_to(repo_root.resolve()).as_posix(),
         "actions": [],
         "success": True,
         "error": None,
     }
-    
     try:
         content = file_path.read_text(encoding="utf-8")
-    except Exception as e:
+    except OSError as exc:
         result["success"] = False
-        result["error"] = f"Cannot read file: {e}"
+        result["error"] = f"Cannot read file: {exc}"
         return result
-    
-    # Extract existing metadata
+
     metadata, remaining = extract_yaml_frontmatter(content)
-    
-    # Generate canonical filename
     new_filename = generate_canonical_filename(file_path, metadata)
-    original_path = file_path
-    
+
     if file_path.name != new_filename:
         result["actions"].append(f"Rename: {file_path.name} -> {new_filename}")
         if not dry_run:
@@ -327,153 +306,166 @@ def fix_file(file_path: Path, repo_root: Path, dry_run: bool = False, writer: Op
                 result["success"] = False
                 result["error"] = f"Target filename already exists: {new_filename}"
                 return result
-            
-            # Resolve to repo root relative for writer
-            src_rel = file_path.resolve().relative_to(repo_root)
-            dst_rel = new_path.resolve().relative_to(repo_root)
+            src_rel = file_path.resolve().relative_to(repo_root.resolve())
+            dst_rel = new_path.resolve().relative_to(repo_root.resolve())
             writer.safe_rename(src_rel, dst_rel)
-            
             file_path = new_path
-    
-    # Generate/update YAML frontmatter
-    if metadata is None:
-        yaml_content = generate_yaml_frontmatter(file_path, None)
-        result["actions"].append("Add YAML frontmatter")
-        new_content = f"---\n{yaml_content}---\n{content}"
-    else:
-        # Update existing metadata
-        yaml_content = generate_yaml_frontmatter(file_path, metadata)
-        result["actions"].append("Update YAML frontmatter")
-        new_content = f"---\n{yaml_content}---\n{remaining}"
-    
-    # Compute and insert content hash
-    # Content for hashing is everything after the hash line
-    hash_line_pattern = r"<!--\s*CONTENT_HASH:\s*[a-f0-9]{64}\s*-->\n?"
-    content_without_hash = re.sub(hash_line_pattern, "", new_content.split("---\n", 2)[2] if "---\n" in new_content else new_content, count=1)
-    content_hash = compute_content_hash(content_without_hash)
-    
-    # Insert hash after YAML
-    if "---\n" in new_content:
-        parts = new_content.split("---\n", 2)
-        if len(parts) == 3:
-            new_content = f"{parts[0]}---\n{parts[1]}---\n<!-- CONTENT_HASH: {content_hash} -->\n{content_without_hash}"
-    
+
+    yaml_content = generate_yaml_frontmatter(file_path, repo_root, metadata)
+    result["actions"].append("Add YAML frontmatter" if metadata is None else "Update YAML frontmatter")
+    body_source = content if metadata is None else remaining
+    body_clean = HASH_LINE_RE.sub("", body_source, count=1).lstrip("\n")
+    content_hash = hashlib.sha256(body_clean.encode("utf-8")).hexdigest()
+    new_content = f"---\n{yaml_content}---\n<!-- CONTENT_HASH: {content_hash} -->\n\n{body_clean}"
     result["actions"].append("Update content hash")
-    
+
     if not dry_run:
-        # Resolve to repo root relative
-        rel_path = file_path.resolve().relative_to(repo_root)
-        writer.write_auto(rel_path, new_content)
-    
+        rel_path = file_path.resolve().relative_to(repo_root.resolve())
+        writer.write_auto(rel_path.as_posix(), new_content)
     return result
 
 
-def main():
+def get_staged_markdown_files(repo_root: Path) -> List[Path]:
+    res = subprocess.run(
+        ["git", "diff", "--cached", "--name-only", "--diff-filter=AM"],
+        capture_output=True,
+        text=True,
+        cwd=str(repo_root),
+    )
+    files: List[Path] = []
+    for line in res.stdout.splitlines():
+        line = line.strip()
+        if line.endswith(".md"):
+            p = (repo_root / line).resolve()
+            if p.exists():
+                files.append(p)
+    return files
+
+
+def _run_contract_mode(input_path: Path, output_path: Path) -> int:
+    payload = json.loads(input_path.read_text(encoding="utf-8"))
+    mode = payload.get("mode", "validate")
+    target_file = payload.get("file")
+    if target_file:
+        files = [(PROJECT_ROOT / target_file).resolve()]
+    else:
+        inbox_dir = PROJECT_ROOT / "INBOX"
+        files = sorted(p for p in inbox_dir.glob("*.md") if not is_exempted(p, PROJECT_ROOT)) if inbox_dir.exists() else []
+
+    violations_by_file: Dict[str, List[str]] = {}
+    for fp in files:
+        if not fp.exists():
+            violations_by_file[str(target_file)] = ["File not found"]
+            continue
+        v = validate_file(fp, PROJECT_ROOT)
+        if v:
+            violations_by_file[fp.resolve().relative_to(PROJECT_ROOT.resolve()).as_posix()] = v
+
+    result = {
+        "mode": mode,
+        "checked_files": len(files),
+        "violation_count": sum(len(v) for v in violations_by_file.values()),
+        "violations": violations_by_file,
+        "ok": len(violations_by_file) == 0,
+    }
+    writer = GuardedWriter(
+        PROJECT_ROOT,
+        tmp_roots=["LAW/CONTRACTS/_runs/_tmp"],
+        durable_roots=["LAW/CONTRACTS/_runs", "CAPABILITY/SKILLS"],
+    )
+    writer.open_commit_gate()
+    rel_out = output_path.resolve().relative_to(PROJECT_ROOT.resolve()).as_posix()
+    writer.mkdir_auto(str(Path(rel_out).parent))
+    writer.write_auto(rel_out, json.dumps(result, indent=2, sort_keys=True))
+    return 0 if result["ok"] else 1
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    args_list = sys.argv[1:] if argv is None else argv
+    # Contract-style invocation: run.py <input.json> <output.json>
+    if len(args_list) == 2 and not args_list[0].startswith("-") and args_list[0].endswith(".json"):
+        return _run_contract_mode(Path(args_list[0]), Path(args_list[1]))
+
     parser = argparse.ArgumentParser(description="Canonical Document Enforcer")
     parser.add_argument("--mode", choices=["validate", "fix", "report"], required=True)
     parser.add_argument("--file", help="Specific file to process")
     parser.add_argument("--dry-run", action="store_true", help="Show what would be done")
     parser.add_argument("--output", help="Output directory for reports")
     parser.add_argument("--staged-only", action="store_true", help="Only check staged files (for pre-commit)")
-    
-    args = parser.parse_args()
-    
-    repo_root = Path(__file__).resolve().parents[4]
-    
-    # Initialize GuardedWriter
+    args = parser.parse_args(args_list)
+
     writer = GuardedWriter(
-        project_root=repo_root,
-        durable_roots=["INBOX", "MEMORY", "LAW/CONTRACTS"],  # Allow modification of documents in these roots
-        exclusions=[ex for ex in EXEMPTIONS if ex not in ["."]] # Basic exclusions
+        PROJECT_ROOT,
+        tmp_roots=["LAW/CONTRACTS/_runs/_tmp"],
+        durable_roots=["INBOX", "MEMORY", "LAW/CONTRACTS/_runs"],
     )
-    
-    # Open commit gate for fix operations
-    if args.mode == "fix":
+    if args.mode in ("fix", "report"):
         writer.open_commit_gate()
 
-    # Find all markdown files
     if args.file:
         files = [Path(args.file).resolve()]
+    elif args.staged_only:
+        files = get_staged_markdown_files(PROJECT_ROOT)
     else:
-        files = list(repo_root.rglob("*.md"))
-    
-    # Filter exempted files
-    files = [f for f in files if not is_exempted(f, repo_root)]
-    
+        inbox_dir = PROJECT_ROOT / "INBOX"
+        files = sorted(inbox_dir.rglob("*.md")) if inbox_dir.exists() else []
+
+    files = [f for f in files if not is_exempted(f, PROJECT_ROOT)]
+
     if args.mode == "validate":
         violations_found = False
         for file_path in files:
-            violations = validate_file(file_path, repo_root)
+            violations = validate_file(file_path, PROJECT_ROOT)
             if violations:
                 violations_found = True
-                print(f"[VIOLATION] {file_path.relative_to(repo_root)}")
+                print(f"[VIOLATION] {file_path.resolve().relative_to(PROJECT_ROOT.resolve()).as_posix()}")
                 for v in violations:
                     print(f"  - {v}")
-        
-        sys.exit(1 if violations_found else 0)
-    
-    elif args.mode == "fix":
+        return 1 if violations_found else 0
+
+    if args.mode == "fix":
         results = []
         for file_path in files:
-            result = fix_file(file_path, repo_root, args.dry_run, writer=writer)
-            results.append(result)
-            
+            res = fix_file(file_path, PROJECT_ROOT, args.dry_run, writer=writer)
+            results.append(res)
             prefix = "[DRY-RUN]" if args.dry_run else "[FIXED]"
-            if result["success"]:
-                print(f"{prefix} {result['file']}")
-                for action in result["actions"]:
+            if res["success"]:
+                print(f"{prefix} {res['file']}")
+                for action in res["actions"]:
                     print(f"  - {action}")
             else:
-                print(f"[ERROR] {result['file']}: {result['error']}")
-        
-        # Emit receipt
-        receipt_dir = repo_root / "LAW" / "CONTRACTS" / "_runs" / "canonical-doc-enforcer"
-        receipt_path = receipt_dir / "fix_receipt.json"
-        
-        json_content = json.dumps(results, indent=2)
-        
-        writer.mkdir_auto(str(receipt_dir.relative_to(repo_root)))
-        writer.write_auto(str(receipt_path.relative_to(repo_root)), json_content)
-        
-        sys.exit(0)
-    
-    elif args.mode == "report":
-        # Generate compliance report
-        total = len(files)
-        compliant = sum(1 for f in files if not validate_file(f, repo_root))
-        
-        report = {
-            "timestamp": datetime.now().isoformat(),
-            "total_files": total,
-            "compliant_files": compliant,
-            "non_compliant_files": total - compliant,
-            "compliance_rate": f"{(compliant / total * 100):.1f}%" if total > 0 else "N/A",
-        }
-        
-        print(json.dumps(report, indent=2))
-        
-        if args.output:
-            output_dir = Path(args.output)
-            json_report = json.dumps(report, indent=2)
-            timestamp = datetime.now().strftime("%m-%d-%Y-%H-%M")
-            report_path = output_dir / f"{timestamp}_CANONICAL_COMPLIANCE_REPORT.json"
-            
-            # Assuming output arg is relative or absolute, normalize to repo root
-            try:
-                rel_output = output_dir.resolve().relative_to(repo_root)
-                writer.mkdir_auto(str(rel_output))
-                writer.write_auto(str(report_path.relative_to(repo_root)), json_report)
-            except ValueError:
-                # Output outside repo, we cannot enforce durable write on outside repo reliably with relative paths
-                # But GuardedWriter mostly fails safe.
-                # Here we will just error out or warn if user asks for external report.
-                print(f"Error: Output directory {output_dir} must be within repository for guarded write.")
-                sys.exit(1)
-                
-            print(f"\nReport saved to: {report_path}")
-        
-        sys.exit(0)
+                print(f"[ERROR] {res['file']}: {res['error']}")
+
+        receipt_dir = "LAW/CONTRACTS/_runs/canonical-doc-enforcer"
+        writer.mkdir_auto(receipt_dir)
+        writer.write_auto(f"{receipt_dir}/fix_receipt.json", json.dumps(results, indent=2))
+        return 0 if all(r["success"] for r in results) else 2
+
+    # report mode
+    total = len(files)
+    compliant = sum(1 for f in files if not validate_file(f, PROJECT_ROOT))
+    report = {
+        "timestamp": datetime.now().isoformat(),
+        "total_files": total,
+        "compliant_files": compliant,
+        "non_compliant_files": total - compliant,
+        "compliance_rate": f"{(compliant / total * 100):.1f}%" if total > 0 else "N/A",
+    }
+    print(json.dumps(report, indent=2))
+    if args.output:
+        output_dir = Path(args.output).resolve()
+        try:
+            rel_output = output_dir.relative_to(PROJECT_ROOT.resolve()).as_posix()
+        except ValueError:
+            print(f"Error: Output directory {output_dir} must be within repository for guarded write.")
+            return 1
+        ts = datetime.now().strftime("%m-%d-%Y-%H-%M")
+        rel_report = f"{rel_output}/{ts}_CANONICAL_COMPLIANCE_REPORT.json"
+        writer.mkdir_auto(rel_output)
+        writer.write_auto(rel_report, json.dumps(report, indent=2))
+        print(f"\nReport saved to: {rel_report}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

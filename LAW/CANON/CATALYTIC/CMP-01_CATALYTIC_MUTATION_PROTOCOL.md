@@ -9,8 +9,7 @@ An agent MAY mutate only inside declared catalytic domains and MUST restore them
 ## Scope
 
 CMP-01 governs any agent run that needs temporary mutation of filesystem state for:
-- Indexing and compilation passes (CORTEX indexes, section indexes, registries)
-- Pack generation and verification (LITE/FULL/TEST)
+- Indexing and compilation passes (CORTEX indexes, registries)
 - Large refactors that need intermediate transforms
 - Migration scripts that must be reversible until finalized
 
@@ -333,9 +332,9 @@ See [SPECTRUM-05_VERIFICATION_LAW.md](SPECTRUM-05_VERIFICATION_LAW.md) for full 
 
 ### Theory and Protocol
 - [CATALYTIC_COMPUTING.md](CATALYTIC_COMPUTING.md) — Catalytic computing theory
-- `LAW/CANON/INTEGRITY.md` — Integrity invariants
+- `LAW/CANON/CONSTITUTION/INVARIANTS.md` — Integrity invariants (`INV-013`–`INV-015`)
 - `LAW/CONTEXT/decisions/ADR-018-catalytic-computing-canonical-note.md` — Formal definitions
-- `NAVIGATION/maps/CATALYTIC_DOMAINS.md` — Domain inventory
+- `NAVIGATION/maps/SYSTEM_MAP.md` — Repository bucket and scratch-root map
 
 ### SPECTRUM Cryptographic Specifications
 - [SPECTRUM-02_RESUME_BUNDLE.md](SPECTRUM-02_RESUME_BUNDLE.md) — Adversarial resume without execution history

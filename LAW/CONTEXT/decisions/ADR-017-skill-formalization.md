@@ -8,7 +8,7 @@ impact: "Medium"
 tags: ["skills", "governance", "validation"]
 ---
 
-<!-- CONTENT_HASH: b83dab94ee8db91847ce941642e01999c4ef6671517199efe7cf13955e04b877 -->
+<!-- CONTENT_HASH: 9134630538875f37b12e10f589afe90007c00bca04647bdb5c24f53f24868330 -->
 
 # ADR-017: Skill Formalization and Validation
 
@@ -41,18 +41,18 @@ Each skill's `validate.py` must:
 - **Completeness**: Skills are reusable units; incomplete structure leads to runtime failures.
 - **Consistency**: Uniform contract makes it easier for agents to understand and extend skills.
 - **Testability**: Every skill must be fixture-verified before CI accepts it.
-- **Auditability**: Validation output is logged to `CONTRACTS/_runs/skill_logs/` for debugging.
+- **Auditability**: Validation output is logged to `LAW/CONTRACTS/_runs/_tmp/fixtures/` for debugging.
 
 ## Consequences
 
-- All existing skills now have complete structure (12/12 ✓).
+- All active skills implement `SKILL.md`, `run.py`, and `fixtures/`, with `validate.py` falling back to `CAPABILITY/SKILLS/_TEMPLATE/validate.py` when standard JSON equality suffices..
 - Agents cannot add skills without fixtures and validation.
 - Runner and critic can enforce this uniformly.
 - CI will fail if any skill is missing required files.
 
 ## Enforcement
 
-- `CONTRACTS/runner.py` executes all skill fixtures and validates outputs.
+- `LAW/CONTRACTS/runner.py` executes all skill fixtures and validates outputs.
 - Critic can be extended to check for missing validate.py (future enhancement).
 - SKILL.md schema validation already enforced.
 

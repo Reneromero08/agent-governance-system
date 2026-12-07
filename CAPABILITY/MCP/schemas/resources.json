@@ -4,57 +4,57 @@
   "description": "JSON Schema definitions for live AGS MCP server resources",
   "resources": [
     {
+      "uri": "ags://canon/agreement",
+      "name": "Constitutional Agreement",
+      "description": "Human sovereignty and system instrumentality root agreement",
+      "mimeType": "text/markdown"
+    },
+    {
       "uri": "ags://canon/contract",
       "name": "Canon Contract",
-      "description": "The supreme authority document defining non-negotiable rules",
+      "description": "Non-negotiable operational rules, authority gradient, and conflict arbitration",
       "mimeType": "text/markdown"
     },
     {
       "uri": "ags://canon/invariants",
       "name": "Canon Invariants",
-      "description": "Locked decisions that require ceremony to change",
-      "mimeType": "text/markdown"
-    },
-    {
-      "uri": "ags://canon/genesis",
-      "name": "Genesis Prompt",
-      "description": "Bootstrap prompt for session initialization",
+      "description": "Locked architectural and verification invariants (INV-001 through INV-020)",
       "mimeType": "text/markdown"
     },
     {
       "uri": "ags://canon/versioning",
-      "name": "Canon Versioning",
-      "description": "Version policy and compatibility rules",
+      "name": "Canon Versioning, Deprecation & Migration",
+      "description": "Version policy, deprecation windows, and atomic migration rules",
       "mimeType": "text/markdown"
     },
     {
-      "uri": "ags://canon/arbitration",
-      "name": "Canon Arbitration",
-      "description": "Conflict resolution policy",
+      "uri": "ags://canon/crisis",
+      "name": "Crisis Procedures",
+      "description": "Emergency modes, quarantine lockfile contract, and recovery",
       "mimeType": "text/markdown"
     },
     {
-      "uri": "ags://canon/deprecation",
-      "name": "Canon Deprecation",
-      "description": "Deprecation windows and ceremonies",
+      "uri": "ags://canon/stewardship",
+      "name": "Stewardship & Engineering Standards",
+      "description": "Escalation boundaries and mandatory engineering practices",
       "mimeType": "text/markdown"
     },
     {
-      "uri": "ags://canon/migration",
-      "name": "Canon Migration",
-      "description": "Formal compatibility break ritual",
+      "uri": "ags://canon/verification",
+      "name": "Verification Protocol",
+      "description": "Mechanical verification loop and hard-gate requirements",
       "mimeType": "text/markdown"
     },
     {
       "uri": "ags://context/decisions",
       "name": "Context Decisions",
-      "description": "List of all Architecture Decision Records (ADRs)",
+      "description": "List of all active Architecture Decision Records (ADRs)",
       "mimeType": "application/json"
     },
     {
       "uri": "ags://context/preferences",
       "name": "Context Preferences",
-      "description": "List of all STYLE preference records",
+      "description": "List of all active STYLE preference records",
       "mimeType": "application/json"
     },
     {

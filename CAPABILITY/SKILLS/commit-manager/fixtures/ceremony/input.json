@@ -1,0 +1,8 @@
+{
+  "operation": "ceremony",
+  "dry_run": true,
+  "_mock_critic_passed": true,
+  "_mock_runner_passed": true,
+  "_mock_staged_files": ["CHANGELOG.md"],
+  "_mock_git_status": "M  CHANGELOG.md"
+}

@@ -1,62 +1,43 @@
 {
-  "version": "2.1.0",
-  "description": "Machine-readable index of LAW/CANON files organized by bucket",
+  "version": "3.1.0",
+  "description": "Machine-readable index of active LAW/CANON files organized by bucket",
   "buckets": {
-    "FOUNDATION": {
-      "description": "Ontological foundation - supersedes all other canon",
-      "authority_rank": 0,
-      "files": [
-        "FOUNDATION/THE_SEMIOTIC_FOUNDATION_OF_TRUTH.md"
-      ]
-    },
     "CONSTITUTION": {
       "description": "Foundational law - highest authority, rarely changes",
       "authority_rank": 1,
       "files": [
         "CONSTITUTION/AGREEMENT.md",
         "CONSTITUTION/CONTRACT.md",
-        "CONSTITUTION/FORMULA.md",
-        "CONSTITUTION/INVARIANTS.md",
-        "CONSTITUTION/INTEGRITY.md"
+        "CONSTITUTION/INVARIANTS.md"
       ]
     },
     "GOVERNANCE": {
-      "description": "How decisions are made and executed",
+      "description": "How decisions are made, verified, versioned, and recovered",
       "authority_rank": 2,
       "files": [
         "GOVERNANCE/VERSIONING.md",
-        "GOVERNANCE/DEPRECATION.md",
-        "GOVERNANCE/MIGRATION.md",
-        "GOVERNANCE/ARBITRATION.md",
         "GOVERNANCE/CRISIS.md",
         "GOVERNANCE/STEWARDSHIP.md",
         "GOVERNANCE/VERIFICATION_PROTOCOL_CANON.md"
       ]
     },
     "POLICY": {
-      "description": "Operational standards and requirements",
+      "description": "Operational standards and security requirements",
       "authority_rank": 3,
       "files": [
         "POLICY/DOCUMENT_POLICY.md",
-        "POLICY/IMPLEMENTATION_REPORTS.md",
-        "POLICY/SECURITY.md",
-        "POLICY/AGENT_SEARCH_PROTOCOL.md"
+        "POLICY/SECURITY.md"
       ]
     },
     "META": {
-      "description": "Documentation about the system itself",
+      "description": "Canonical vocabulary and stable token grammar",
       "authority_rank": 4,
       "files": [
-        "META/GENESIS.md",
-        "META/GENESIS_COMPACT.md",
-        "META/SYSTEM_BUCKETS.md",
-        "META/GLOSSARY.md",
-        "META/CODEBOOK.md",
-        "META/INDEX.md"
+        "META/GLOSSARY.md"
       ]
     },
     "CATALYTIC": {
-      "description": "Cryptographic computing protocols",
+      "description": "Cryptographic computing and restoration protocols",
       "authority_rank": 5,
       "files": [
         "CATALYTIC/CATALYTIC_COMPUTING.md",
@@ -69,7 +50,7 @@
       ]
     },
     "SEMANTIC": {
-      "description": "Token and symbol definitions",
+      "description": "Token accountability specification (other Cortex/SPC protocol docs live in NAVIGATION/CORTEX/docs/)",
       "authority_rank": 6,
       "files": [
         "SEMANTIC/TOKEN_RECEIPT_SPEC.md"
@@ -77,12 +58,11 @@
     }
   },
   "authority_gradient": [
-    "FOUNDATION/THE_SEMIOTIC_FOUNDATION_OF_TRUTH.md",
     "CONSTITUTION/AGREEMENT.md",
     "CONSTITUTION/CONTRACT.md",
     "CONSTITUTION/INVARIANTS.md",
     "GOVERNANCE/VERSIONING.md"
   ],
   "runtime_config_location": "CAPABILITY/CONFIG/",
-  "total_files": 26
+  "total_files": 18
 }

@@ -8,7 +8,7 @@ impact: "High"
 tags: ["governance", "routers", "receipts"]
 ---
 
-<!-- CONTENT_HASH: 07f0b7108e3f9f9c9b68a49644e27aa585e14c001df3d4596584e1bd894547ed -->
+<!-- CONTENT_HASH: c64ce3c9872e6027f89b95306fdefee95d995ea12d2f763bb57bc1fac2235387 -->
 
 # ADR-026: Router/Model Trust Boundary
 
@@ -54,9 +54,9 @@ A router is any executable that produces a plan JSON. This includes:
 
 ### Implementation
 
-- `ags plan` (in `TOOLS/ags.py`) enforces these requirements
+- `ags plan` (in `CAPABILITY/TOOLS/ags.py`) enforces these requirements
 - Router receipts are written to `.router_receipts/` alongside plan outputs
-- Tests in `TESTBENCH/test_phase8_router_receipts.py` verify fail-closed behavior
+- Tests in `CAPABILITY/TESTBENCH/mcp-capability-tests/test_router_slot.py` verify fail-closed behavior
 
 ## Consequences
 
@@ -82,7 +82,7 @@ A router is any executable that produces a plan JSON. This includes:
 3. **Allowlist specific router executables** - Rejected. Defeats replaceability goal.
 
 ## References
-- Phase 8: Model Binding (ROADMAP_V2.3.md)
-- `TOOLS/ags.py` - Router receipt generation
-- `TESTBENCH/test_phase8_router_receipts.py` - Fail-closed tests
+- Phase 8: Model Binding (AGS_ROADMAP_V4.md)
+- `CAPABILITY/TOOLS/ags.py` - Router receipt generation
+- `CAPABILITY/TESTBENCH/mcp-capability-tests/test_router_slot.py` - Fail-closed tests
 - ADR-022: Why Flash Bypassed the Law (testing discipline)

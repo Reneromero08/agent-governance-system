@@ -100,8 +100,26 @@
     },
     "token_receipt": {
       "type": "object",
-      "description": "Optional TokenReceipt for token accountability (Phase 5.2.7). When present, tracks token consumption/savings for this job.",
-      "$ref": "https://ags.example.com/schemas/token_receipt.schema.json"
+      "description": "Optional TokenReceipt for token accountability (Phase 5.2.7). Mirrors CAPABILITY/PRIMITIVES/schemas/token_receipt.schema.json without external network $ref.",
+      "required": ["operation", "tokens_out", "baseline_equiv", "savings_pct"],
+      "properties": {
+        "schema_version": { "type": "string" },
+        "operation": { "type": "string" },
+        "operation_id": { "type": "string" },
+        "tokens_in": { "type": "integer", "minimum": 0 },
+        "tokens_out": { "type": "integer", "minimum": 0 },
+        "baseline_equiv": { "type": "integer", "minimum": 0 },
+        "savings_pct": { "type": "number", "maximum": 100 },
+        "receipt_hash": { "type": "string" },
+        "parent_receipt_hash": { "type": ["string", "null"] },
+        "session_id": { "type": ["string", "null"] },
+        "timestamp_utc": { "type": "string" },
+        "tokenizer": { "type": "object" },
+        "baseline_method": { "type": "string" },
+        "determinism_proof": { "type": "object" },
+        "query_metadata": { "type": "object" }
+      },
+      "additionalProperties": true
     }
   }
 }

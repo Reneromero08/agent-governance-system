@@ -23,6 +23,6 @@ Ensure that historical catalytic runs remains verifiable indefinitely, even as s
 ## 5. Release Ceremony for Schema Changes
 Changing a schema is a "Law Change" and requires:
 1. An ADR documenting the rationale.
-2. Updates to `SCHEMAS/` with appropriate versioning.
+2. Updates to `LAW/SCHEMAS/` with appropriate versioning.
 3. Verification that historical runs still pass with old schemas.
 4. Incrementing the `validator_semver` in `PipelineRuntime`.

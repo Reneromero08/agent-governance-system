@@ -145,17 +145,22 @@ def validate_file(file_path: str, schema_path: str) -> Optional[List[str]]:
             
         metadata = extract_markdown_metadata(content)
         
-        # Inject ID for ADRs/Styles if found in title
+        # Inject ID for ADRs/Styles from H1 only if not already set in YAML frontmatter
         if "adr-" in os.path.basename(file_path).lower():
-            match = re.search(r'# (ADR-\d{3})', content)
-            if match:
-                metadata["id"] = match.group(1)
+            if not metadata.get("id"):
+                match = re.search(r'# (ADR-(?:\d{3}|∞))', content)
+                if match:
+                    metadata["id"] = match.group(1)
         elif "STYLE-" in os.path.basename(file_path):
-            match = re.search(r'# (STYLE-\d{3})', content)
-            if match:
-                metadata["style"] = match.group(1)
+            if not metadata.get("style"):
+                match = re.search(r'# (STYLE-\d{3})', content)
+                if match:
+                    metadata["style"] = match.group(1)
 
-        jsonschema.validate(instance=metadata, schema=schema)
+        validator = jsonschema.Draft7Validator(schema, format_checker=jsonschema.FormatChecker())
+        errs = sorted(validator.iter_errors(metadata), key=lambda err: list(err.path))
+        if errs:
+            return [f"Validation error in {os.path.basename(file_path)}: {e.message}" for e in errs]
         return None
         
     except jsonschema.exceptions.ValidationError as e:

@@ -160,6 +160,13 @@ class SwarmRuntime:
         spec = json.loads(spec_path.read_text(encoding="utf-8"))
         if spec.get("swarm_version") != "1.0.0":
             raise ValueError("SWARM_INVALID_VERSION")
+        swarm_schema_path = self.repo_root / "LAW" / "SCHEMAS" / "swarm.schema.json"
+        if swarm_schema_path.exists():
+            from jsonschema import Draft7Validator
+            swarm_schema = json.loads(swarm_schema_path.read_text(encoding="utf-8"))
+            errs = list(Draft7Validator(swarm_schema).iter_errors(spec))
+            if errs:
+                raise ValueError(f"SWARM_SCHEMA_INVALID: {errs[0].message}")
 
         # 1. Compute Hash
         swarm_hash = self._compute_swarm_hash(spec)

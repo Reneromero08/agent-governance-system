@@ -8,7 +8,7 @@ impact: "High"
 tags: ["governance", "privacy", "access"]
 ---
 
-<!-- CONTENT_HASH: 4b2de9898635920a9e35ee8143474df6c567a959ecd8d5ff38b85fff3237a7cf -->
+<!-- CONTENT_HASH: b2de3eab9b812ebee8a5daa43ccf9e07ae9a337d1c6f1b8166b715085df69eb7 -->
 
 # ADR-012: Privacy Boundary for Agent File Access
 
@@ -60,9 +60,9 @@ during the search for the missing roadmap file.
 
 ## Enforcement
 
-- Update `CANON/CONTRACT.md` and `AGENTS.md` with the privacy boundary rule.
-- Update `MAPS/ENTRYPOINTS.md` for discoverability.
-- Add a governance fixture documenting the rule.
+- Update `LAW/CANON/CONSTITUTION/CONTRACT.md` and `AGENTS.md` with the privacy boundary rule.
+- Update `NAVIGATION/maps/ENTRYPOINTS.md` for discoverability.
+- Enforced by `LAW/CANON/CONSTITUTION/CONTRACT.md` Rule 12 and `AGENTS.md` §2B.
 
 ## Review triggers
 

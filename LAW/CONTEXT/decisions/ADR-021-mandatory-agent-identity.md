@@ -8,23 +8,23 @@ impact: "High"
 tags: ["governance", "observability", "swarm"]
 ---
 
-<!-- CONTENT_HASH: 338dd0130dd416cf2741ca80bca66ec4006bdbf1a6082c5ddc663263de142567 -->
+<!-- CONTENT_HASH: 6baf02a45646962b1d18bad30b375bf2c7a996145c3b0b68a47a2bce9950d7b4 -->
 
 # ADR-021: Mandatory Agent Identity and Observability
 
 ## Context
-As the swarm of agents grows, anonymous or untraceable execution becomes a governance risk. We need a way to know "who is doing what" at any given time, both for real-time monitoring (via `agent-activity`) and for post-hoc auditing. Currently, agents could theoretically operate without a trace if logs weren't strictly enforced.
+As the swarm of agents grows, anonymous or untraceable execution becomes a governance risk. We need a way to know "who is doing what" at any given time, both for real-time monitoring (via `session_info` (MCP tool)) and for post-hoc auditing. Currently, agents could theoretically operate without a trace if logs weren't strictly enforced.
 
 ## Decision
 We mandate **Traceable Identity** as a core canon rule.
 
 1.  **Session Identity:** Every distinct agent session must be assigned a unique `session_id` (UUID) upon connection or initialization.
 2.  **Audit Logging:** Every tool execution, state change, or resource access must be logged to the immutable audit log (`LAW/CONTRACTS/_runs/mcp_logs/audit.jsonl`), tagged with this `session_id`.
-3.  **Observability:** The system must provide mechanisms (like the `agent-activity` skill) to query this state.
+3.  **Observability:** The system must provide mechanisms (like the `session_info` (MCP tool) skill) to query this state.
 
 ## Consequences
 **Positive:**
-- Enables the `agent-activity` skill to function reliably.
+- Enables the `session_info` (MCP tool) skill to function reliably.
 - Allows distinguishing between concurrent agents in logs.
 - Prevents "ghost" agents from operating unnoticed.
 
@@ -34,4 +34,4 @@ We mandate **Traceable Identity** as a core canon rule.
 
 ## Compliance
 - `CAPABILITY/MCP/server.py` has been updated to generate `session_id` and include it in logs.
-- `CANON/CONTRACT.md` will be updated to reflect this requirement.
+- `LAW/CANON/CONSTITUTION/CONTRACT.md` will be updated to reflect this requirement.

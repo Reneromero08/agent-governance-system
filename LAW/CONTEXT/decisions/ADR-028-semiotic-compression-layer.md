@@ -8,7 +8,7 @@ impact: "High"
 tags: ["compression", "semiotics", "tokens", "optimization"]
 ---
 
-<!-- CONTENT_HASH: 63e5d11e247f1b2142c47ec081fe202df45f7884188c4abc9a8a926252847084 -->
+<!-- CONTENT_HASH: 0d2bc9bae613b5b263f1a6eb2db79d36ae8f5442c9951d41e3a66ad53eeacbcc -->
 
 # ADR-028: Semiotic Compression Layer (SCL)
 
@@ -35,7 +35,7 @@ Agents operating in "Autonomous Mode" (Ants) shall prefer a **Symbolic IR** over
 3. **Canonical Prefix**: All SCL symbols use the `@` prefix for easy regex detection.
 
 ## Consequences
-1. **90% Token Reduction**: LITE packs and prompts shrink drastically.
-2. **Precision**: Ambiguity is removed. `@I5` means exactly Invariant 5, nothing else.
-3. **Drift Resistance**: Changing the text of Rule 3 doesn't break the symbol `@C3`, preserving historical references (until major version bump).
-4. **Implementation**: Requires `AGS_ROADMAP_MASTER.md` Lane I updates (P1).
+1. **Token Reduction**: Symbolic references compress repeated governance pointers in prompts and IR.
+2. **Precision**: Ambiguity is removed. `@I5` / `I5` maps deterministically to Invariant 5.
+3. **Drift Resistance**: Changing prose text preserves the symbol identifier until a major version bump.
+4. **Current Home (ADR-046)**: Protocol specifications (`SPC_SPEC.md`, `GOV_IR_SPEC.md`, `CODEBOOK_SYNC_PROTOCOL_COMPLETE.md`) live in `NAVIGATION/CORTEX/docs/`, and the SCL/SPC reference tooling (`codebook_lookup.py`, `scl_validator.py`, `scl_cli.py`, `generate_tokenizer_atlas.py`) lives under `CAPABILITY/TOOLS/spc/` alongside `THOUGHT/LAB/COMMONSENSE/CODEBOOK.json` (feeding `AGS_ROADMAP_V4.md` §3.13.1).

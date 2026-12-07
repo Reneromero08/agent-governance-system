@@ -8,7 +8,7 @@ impact: "Medium"
 tags: ["governance", "catalytic-computing", "memory-model", "restore-guarantee"]
 ---
 
-<!-- CONTENT_HASH: 458559ffefd3a48563bc7c16810002e6af8f98928e9376924319604861329e08 -->
+<!-- CONTENT_HASH: 032038ec3253fe3fc5dc4c1554cdf0c87af8ad86dc3e26bb0d6d6dc0337ae3d8 -->
 
 # ADR-018: Catalytic Computing Canonical Note
 
@@ -24,7 +24,7 @@ No canonical document exists that separates theory from engineering translation,
 
 ## Decision
 
-Create `CANON/CATALYTIC_COMPUTING.md` as the authoritative reference for catalytic computing in AGS.
+Create `LAW/CANON/CATALYTIC/CATALYTIC_COMPUTING.md` as the authoritative reference for catalytic computing in AGS.
 
 The document will:
 1. **Synopsis the formal model** - One paragraph defining catalytic space (clean + catalytic memory, restore constraint)

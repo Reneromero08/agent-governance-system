@@ -176,11 +176,11 @@
       "gold_ir": {
         "type": "reference",
         "ref_type": "path",
-        "value": "LAW/CANON/FOUNDATION/THE_SEMIOTIC_FOUNDATION_OF_TRUTH.md"
+        "value": "LAW/CANON/archive/THE_SEMIOTIC_FOUNDATION_OF_TRUTH.md"
       },
       "codebook_entry": {
         "type": "file",
-        "path": "LAW/CANON/FOUNDATION/THE_SEMIOTIC_FOUNDATION_OF_TRUTH.md",
+        "path": "LAW/CANON/archive/THE_SEMIOTIC_FOUNDATION_OF_TRUTH.md",
         "compression": 8200
       }
     },

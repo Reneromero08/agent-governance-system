@@ -112,8 +112,22 @@ class EloDatabase:
         return f"{entity_type}_elo"
 
     def _get_timestamp(self) -> str:
-        """Get current timestamp in ISO8601 format."""
-        return datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%S")
+        """Get current timestamp in timezone-aware ISO8601 UTC format."""
+        from datetime import timezone
+        return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def get_entity(self, entity_type: str, entity_id: str) -> Optional[Tuple[str, float, int, Optional[str]]]:
+        """O(1) single-entity lookup returning (entity_id, elo_score, access_count, last_accessed) or None."""
+        table = self._get_table_name(entity_type)
+        cursor = self.conn.cursor()
+        cursor.execute(
+            f"SELECT entity_id, elo_score, access_count, last_accessed FROM {table} WHERE entity_id = ?",
+            (entity_id,),
+        )
+        row = cursor.fetchone()
+        if row is None:
+            return None
+        return (row["entity_id"], float(row["elo_score"]), int(row["access_count"]), row["last_accessed"])
 
     def get_elo(self, entity_type: str, entity_id: str) -> float:
         """
@@ -139,72 +153,33 @@ class EloDatabase:
 
     def set_elo(self, entity_type: str, entity_id: str, score: float) -> None:
         """
-        Set ELO score for entity. Creates if not exists.
-
-        Args:
-            entity_type: One of VALID_TYPES.
-            entity_id: Unique identifier for the entity.
-            score: New ELO score value.
+        Set ELO score for entity atomically via SQLite UPSERT. Creates if not exists.
         """
         table = self._get_table_name(entity_type)
         timestamp = self._get_timestamp()
         cursor = self.conn.cursor()
-
-        # Check if entity exists
         cursor.execute(
-            f"SELECT entity_id FROM {table} WHERE entity_id = ?",
-            (entity_id,)
+            f"INSERT INTO {table} (entity_id, elo_score, access_count, last_accessed, created_at) "
+            f"VALUES (?, ?, 0, ?, ?) "
+            f"ON CONFLICT(entity_id) DO UPDATE SET elo_score = excluded.elo_score",
+            (entity_id, score, timestamp, timestamp),
         )
-        exists = cursor.fetchone() is not None
-
-        if exists:
-            cursor.execute(
-                f"UPDATE {table} SET elo_score = ? WHERE entity_id = ?",
-                (score, entity_id)
-            )
-        else:
-            cursor.execute(
-                f"INSERT INTO {table} (entity_id, elo_score, access_count, last_accessed, created_at) "
-                f"VALUES (?, ?, 0, ?, ?)",
-                (entity_id, score, timestamp, timestamp)
-            )
-
         self.conn.commit()
 
     def increment_access(self, entity_type: str, entity_id: str) -> None:
         """
-        Increment access count and update last_accessed timestamp.
-
-        Creates the entity with default ELO if it does not exist.
-
-        Args:
-            entity_type: One of VALID_TYPES.
-            entity_id: Unique identifier for the entity.
+        Increment access count and update last_accessed timestamp atomically via SQLite UPSERT.
         """
         table = self._get_table_name(entity_type)
         timestamp = self._get_timestamp()
         cursor = self.conn.cursor()
-
-        # Check if entity exists
         cursor.execute(
-            f"SELECT entity_id FROM {table} WHERE entity_id = ?",
-            (entity_id,)
+            f"INSERT INTO {table} (entity_id, elo_score, access_count, last_accessed, created_at) "
+            f"VALUES (?, ?, 1, ?, ?) "
+            f"ON CONFLICT(entity_id) DO UPDATE SET "
+            f"access_count = access_count + 1, last_accessed = excluded.last_accessed",
+            (entity_id, self.DEFAULT_ELO, timestamp, timestamp),
         )
-        exists = cursor.fetchone() is not None
-
-        if exists:
-            cursor.execute(
-                f"UPDATE {table} SET access_count = access_count + 1, last_accessed = ? "
-                f"WHERE entity_id = ?",
-                (timestamp, entity_id)
-            )
-        else:
-            cursor.execute(
-                f"INSERT INTO {table} (entity_id, elo_score, access_count, last_accessed, created_at) "
-                f"VALUES (?, ?, 1, ?, ?)",
-                (entity_id, self.DEFAULT_ELO, timestamp, timestamp)
-            )
-
         self.conn.commit()
 
     def get_top_k(self, entity_type: str, k: int) -> List[Tuple[str, float]]:
@@ -460,12 +435,12 @@ if __name__ == "__main__":
     #       not penalized with low ELO - they start at default (1000)
     seed_data = [
         # HIGH tier - core governance
-        ("file", "CANON/CONSTITUTION.md", 1600.0),
-        ("file", "CANON/INVARIANTS.md", 1600.0),
+        ("file", "LAW/CANON/CONSTITUTION/CONTRACT.md", 1600.0),
+        ("file", "LAW/CANON/CONSTITUTION/INVARIANTS.md", 1600.0),
         ("file", "AGENTS.md", 1600.0),
         # MEDIUM tier - decisions and skills
         ("adr", "ADR-001", 1200.0),
-        ("adr", "ADR-002", 1200.0),
+        ("adr", "ADR-004", 1200.0),
         ("file", "NAVIGATION/CORTEX/README.md", 1200.0),
         # Default tier - symbols
         ("symbol", "@EloDatabase", 1000.0),

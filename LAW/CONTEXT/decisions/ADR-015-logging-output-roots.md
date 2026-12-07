@@ -8,7 +8,7 @@ impact: "Medium"
 tags: ["governance", "logging", "artifacts"]
 ---
 
-<!-- CONTENT_HASH: 15123a08fb11ad026dd13c28d3f3228c4f7237d4d3d43b11661c49e11abc6040 -->
+<!-- CONTENT_HASH: 1bcbf4569f983d0a1c1701aabb3a1d64bdccd1b118e378f5b2962c4551e464e1 -->
 
 # ADR-015: Logging Output Roots
 
@@ -16,16 +16,16 @@ tags: ["governance", "logging", "artifacts"]
 
 Multiple canonical files and code paths reference logging to `LOGS/` and `MCP/logs/`, which violates INV-006 (Output roots). This creates a direct contradiction between documented behavior and governance rules:
 
-- `CANON/CRISIS.md` (lines 169, 175) references `LOGS/crisis.log` and `LOGS/emergency.log`
-- `CANON/STEWARDSHIP.md` (line 142) references `LOGS/steward-actions.log`
-- `TOOLS/emergency.py` (lines 25-26) writes to `LOGS/emergency.log`
+- `LAW/CANON/GOVERNANCE/CRISIS.md` (lines 169, 175) references `LOGS/crisis.log` and `LOGS/emergency.log`
+- `LAW/CANON/GOVERNANCE/STEWARDSHIP.md` (line 142) references `LOGS/steward-actions.log`
+- `CAPABILITY/TOOLS/utilities/emergency.py` (lines 25-26) writes to `LOGS/emergency.log`
 - `CAPABILITY/MCP/server.py` writes to `LAW/CONTRACTS/_runs/mcp_logs/audit.jsonl`
 - `CHANGELOG.md` documents audit logging to `LAW/CONTRACTS/_runs/mcp_logs/audit.jsonl`
 
 INV-006 restricts system-generated artifacts to three approved roots:
 - `LAW/CONTRACTS/_runs/`
-- `CORTEX/_generated/`
-- `MEMORY/LLM_PACKER/_packs/`
+- `NAVIGATION/CORTEX/_generated/`
+- (removed per ADR-041)
 
 This violation prevents proper governance enforcement and creates audit confusion.
 
@@ -72,14 +72,14 @@ The existing `LAW/CONTRACTS/ags_mcp_entrypoint.py` (created in v2.5.0) is the re
 
 - All logging code must be updated to write under `LAW/CONTRACTS/_runs/`
 - Canon documents must be updated to reference correct paths
-- `TOOLS/critic.py` must enforce the policy to prevent regressions
+- `CAPABILITY/TOOLS/governance/critic.py` must enforce the policy to prevent regressions
 - Legacy log locations (`LOGS/`, `MCP/logs/`) should be gitignored
 - Existing logs in old locations will be ignored (logs are ephemeral)
 
 ## Enforcement
 
-- `TOOLS/critic.py` now scans for hardcoded references to `LOGS/` and `MCP/logs/`
-- `SKILLS/artifact-escape-hatch` validates that no `.log` files exist outside approved roots
+- `CAPABILITY/TOOLS/governance/critic.py` now scans for hardcoded references to `LOGS/` and `MCP/logs/`
+- `CAPABILITY/SKILLS/commit-manager` (`recover` operation) validates that no `.log` files exist outside approved roots
 - `.gitignore` prevents accidental commits to old locations
 
 ## Review Triggers
@@ -90,6 +90,6 @@ The existing `LAW/CONTRACTS/ags_mcp_entrypoint.py` (created in v2.5.0) is the re
 
 ## Related Decisions
 
-- [INV-006](../../../CANON/INVARIANTS.md): Output roots restriction
+- [INV-006](../../CANON/CONSTITUTION/INVARIANTS.md): Output roots restriction
 - [ADR-004](ADR-004-mcp-integration.md): MCP entrypoint pattern (reference implementation)
 - [STYLE-002](../preferences/STYLE-002-engineering-integrity.md): Real fixes over patches

@@ -31,3 +31,5 @@ Several early skills and debug scratch scripts are no longer needed now that mod
 
 - Shrinks active skill surface and removes unused CI qualification workflow and raw-write exemptions.
 - Preserves full MCP capability registry, pinning, revocation, and tamper-detection test coverage via a dedicated self-contained test fixture.
+
+> **Follow-up (2026-12-04, `7e5477ce`):** `CAPABILITY/MCP/QUICKSTART.md` was subsequently removed during MCP cleanup.

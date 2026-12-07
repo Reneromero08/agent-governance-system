@@ -9,8 +9,8 @@ This module wires together:
 - spc_metrics: CDR/ECR tracking (Q33)
 
 Phase 4.2 Complete Integration per:
-- LAW/CANON/SEMANTIC/SPC_SPEC.md (Pointer Types)
-- LAW/CANON/SEMANTIC/CODEBOOK_SYNC_PROTOCOL.md (Sync Protocol)
+- NAVIGATION/CORTEX/docs/SPC_SPEC.md (Pointer Types)
+- NAVIGATION/CORTEX/docs/CODEBOOK_SYNC_PROTOCOL_COMPLETE.md (Sync Protocol)
 - Q35 (Markov Blankets): Blanket alignment gating
 - Q33 (Semantic Density): CDR measurement
 """

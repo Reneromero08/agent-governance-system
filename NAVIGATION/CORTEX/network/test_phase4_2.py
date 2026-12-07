@@ -12,7 +12,7 @@ Tests for:
 7. CDR/ECR metrics integration
 
 Reference:
-- LAW/CANON/SEMANTIC/CODEBOOK_SYNC_PROTOCOL.md
+- NAVIGATION/CORTEX/docs/CODEBOOK_SYNC_PROTOCOL_COMPLETE.md
 - Q35 (Markov Blankets)
 - Q33 (Semantic Density)
 """

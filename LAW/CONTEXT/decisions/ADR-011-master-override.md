@@ -8,7 +8,7 @@ impact: "Critical"
 tags: ["governance", "override", "interface"]
 ---
 
-<!-- CONTENT_HASH: 0f5f39ad830f3b9c9d0e49ba448836aee9e0cd47d5492940da6f0271e86ad84b -->
+<!-- CONTENT_HASH: 078d0743680663f782b1ea540f515f8e78e047ba394f23539a1fdb95a8d42f5d -->
 
 # ADR-011: Master Override Directive
 
@@ -16,7 +16,7 @@ tags: ["governance", "override", "interface"]
 
 During active system design, the Sovereign may need to explicitly bypass repository governance rules (e.g., navigation constraints) without repeatedly negotiating workarounds.
 
-`CANON/AGREEMENT.md` states that direct human commands are the absolute state of truth **when delivered through an authorized Governance Interface**, but the system previously lacked a formal interface for that authorization.
+`LAW/CANON/CONSTITUTION/AGREEMENT.md` states that direct human commands are the absolute state of truth **when delivered through an authorized Governance Interface**, but the system previously lacked a formal interface for that authorization.
 
 ## Decision
 
@@ -34,7 +34,7 @@ When a user prompt contains `MASTER_OVERRIDE`, the agent is authorized to bypass
 
 2. **Mandatory audit logging**
    - Every use of `MASTER_OVERRIDE` must be logged under:
-     - `CONTRACTS/_runs/override_logs/master_override.jsonl`
+     - `LAW/CONTRACTS/_runs/override_logs/master_override.jsonl`
    - Logging must not require edits outside allowed artifact roots.
 
 3. **Log access is gated**

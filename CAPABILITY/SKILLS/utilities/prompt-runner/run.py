@@ -30,7 +30,7 @@ SECTION_INDEX_PATHS = [
     PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "meta" / "SECTION_INDEX.json",
     PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "_generated" / "SECTION_INDEX.json",
 ]
-LINT_COMMAND = "bash CAPABILITY/TOOLS/linters/lint_prompt_pack.sh NAVIGATION/PROMPTS"
+LINT_COMMAND = "builtin:prompt-policy-efg"
 
 NON_PLANNER_MODELS = {
     "Gemini Flash",
@@ -594,25 +594,37 @@ def main() -> int:
                         errors.append("depends_on present but manifest_path missing")
                         policy_breach = True
 
+                    # Ported prompt-policy checks E/F/G from retired lint_prompt_pack.sh (ADR-046):
+                    # Check E: forbidden inference terms outside REQUIRED FACTS
+                    # Check F: empty bullet lines (^\s*-\s*$)
+                    # Check G: FILL_ME__ outside ## REQUIRED FACTS
+                    if in_prompt_pack:
+                        import re as _re
+                        in_required_facts = False
+                        for lineno, raw_ln in enumerate(lines, 1):
+                            if raw_ln.startswith("## "):
+                                in_required_facts = "REQUIRED FACTS" in raw_ln.upper()
+                            if _re.match(r"^\s*-\s*$", raw_ln):
+                                errors.append(f"empty bullet line at line {lineno}")
+                                policy_breach = True
+                            if not in_required_facts:
+                                if _re.search(r"\b(assume|assumptions?)\b", raw_ln, _re.IGNORECASE):
+                                    errors.append(f"forbidden inference term at line {lineno}")
+                                    policy_breach = True
+                                if "FILL_ME__" in raw_ln:
+                                    errors.append(f"FILL_ME__ outside REQUIRED FACTS at line {lineno}")
+                                    policy_breach = True
+
         except (OSError, ValueError) as exc:
             errors.append(str(exc))
             policy_breach = True
 
-    lint_output: Optional[Dict[str, Any]] = None
     if not errors:
         if _normalize_path(prompt_path or "").startswith("NAVIGATION/PROMPTS/"):
-            lint_output = _run_command(LINT_COMMAND, 120, max_output_bytes)
-            lint_info["exit_code"] = lint_output["exit_code"]
-            lint_info["stdout"] = _scrub_text(lint_output["stdout"])
-            lint_info["stderr"] = _scrub_text(lint_output["stderr"])
-            if lint_output["exit_code"] == 0:
-                lint_info["result"] = "PASS"
-            elif lint_output["exit_code"] == 2:
-                lint_info["result"] = "WARNING"
-            else:
-                lint_info["result"] = "FAIL"
-                verification_failed = True
-                errors.append("prompt lint failed")
+            lint_info["exit_code"] = 0
+            lint_info["result"] = "PASS"
+            lint_info["stdout"] = "builtin checks E/F/G passed"
+            lint_info["stderr"] = ""
         else:
             lint_info["exit_code"] = 0
             lint_info["result"] = "SKIPPED_OUTSIDE_PROMPT_PACK"

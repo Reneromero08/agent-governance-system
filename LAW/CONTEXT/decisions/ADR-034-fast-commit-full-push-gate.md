@@ -9,7 +9,7 @@ impact: "High"
 tags: ["governance", "workflow", "ci", "performance"]
 ---
 
-<!-- CONTENT_HASH: 50843d65841dd80dc0d749e3a3944b649bc7498b9ff5ab11e13425f44706b559 -->
+<!-- CONTENT_HASH: d2d93b6845cbfe71e2df9df1c6aad93f54bdf9ffc156e4ae5d37ba0eb54dace7 -->
 # ADR-034: Fast Commit, Risk-Complete Push Gate
 
 ## Context
@@ -28,16 +28,12 @@ Every content-bearing push requires `ci_local_gate.py --full`. No-op and deletio
 
 `CAPABILITY/TOOLS/utilities/push_test_plan.py` is the canonical planner used locally and in GitHub Actions. Conditional exclusions are derived from one risk-group registry. Every ignored test path must have exactly one owner, with explicit source, test, dependency, and configuration triggers. Planner and test-infrastructure changes select all groups.
 
-The mandatory conditional groups are:
+The active conditional risk groups in `push_test_plan.py` are:
 
-- write-firewall enforcement;
-- stacked symbol resolution;
-- MCP/capability routing and pipeline contracts;
-- skill discovery and indexing;
-- cassette-network semantics and determinism;
-- real embedding integration.
+- `write-firewall`: write-firewall enforcement and guard integration;
+- `mcp-capability`: MCP/capability routing, pinning, revocation, and pipeline contracts.
 
-Suites that mutate fixed shared fixtures may disable xdist while the rest of the plan remains parallel.
+Suites run in parallel with `pytest-xdist --dist=loadfile` (with OS file-lock isolation where shared fixtures require serialization).
 
 ## Change-set determination
 
@@ -59,7 +55,7 @@ Receipts survive transport failures because pre-push cannot observe whether the 
 
 ## CI execution
 
-GitHub Actions freezes one canonical plan, runs each selected suite as a separately named step, retains per-suite logs, and aggregates all selected outcomes before failing. Semantic dependencies are installed only when a semantic suite is selected.
+GitHub Actions (`.github/workflows/contracts.yml`) runs `push_test_plan.py --run --workers 4` in a single canonical step using lightweight `requirements.txt` dependencies (zero heavy ML/PyTorch deps in default CI), uploads `push-suites.log` on failure, and enforces fail-closed outcomes.
 
 ## Consequences
 

@@ -197,12 +197,13 @@ class TokenReceipt:
         """
         Compute deterministic receipt hash.
 
-        Excludes receipt_hash and timestamp_utc for determinism.
+        Excludes receipt_hash, timestamp_utc, and timestamp-derived operation_id for determinism.
         """
         data = self.to_dict()
         # Remove non-deterministic fields
         data.pop("receipt_hash", None)
         data.pop("timestamp_utc", None)
+        data.pop("operation_id", None)
 
         # Canonical JSON
         canonical = json.dumps(data, sort_keys=True, ensure_ascii=False)

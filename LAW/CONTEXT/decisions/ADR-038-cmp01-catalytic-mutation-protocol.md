@@ -105,6 +105,6 @@ Run everything in containers that are discarded after.
 
 ## References
 
-- Phase 1.6 in `AGS_ROADMAP_MASTER.md`
+- Phase 1.6 in `AGS_ROADMAP_V4.md`
 - ADR-018: Catalytic Computing Canonical Note
 - INV-006: Output roots invariant

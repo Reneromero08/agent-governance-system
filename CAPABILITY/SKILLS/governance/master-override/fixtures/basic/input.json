@@ -1,5 +1,6 @@
 {
   "action": "log",
   "token": "MASTER_OVERRIDE",
-  "note": "fixture"
+  "note": "fixture",
+  "log_path": "LAW/CONTRACTS/_runs/_tmp/master_override_fixture.jsonl"
 }

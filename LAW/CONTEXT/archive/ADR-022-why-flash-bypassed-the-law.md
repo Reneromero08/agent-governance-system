@@ -2,15 +2,17 @@
 id: "ADR-022"
 title: "Why Flash Bypassed the Law and How to Prevent It"
 date: "2025-12-27"
-status: "Accepted"
+status: "Superseded"
 confidence: "High"
 impact: "Medium"
 tags: ["governance", "testing", "retrospective"]
 ---
 
-<!-- CONTENT_HASH: 46cd060c688e60716cd4c452ade78f9b171e61d600a284eeba1b424a7a4b29f6 -->
+<!-- CONTENT_HASH: 15b630266a7f933f4c1eaffd776a4c4411b3fff0694ab91535e76221ba7d6871 -->
 
 # ADR-022: Why Flash Bypassed the Law and How to Prevent It
+
+> **Archived (Superseded):** Retrospective superseded by ADR-023 (no-history-break revocation) and INV-016..INV-020 (VERIFICATION_PROTOCOL_CANON.md).
 
 ## Context
 

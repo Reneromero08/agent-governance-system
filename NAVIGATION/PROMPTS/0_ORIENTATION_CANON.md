@@ -5,7 +5,7 @@ status: CANONICAL
 generated_on: 2026-01-06
 scope: Repository-wide AGS orientation document
 ---
-<!-- CANON_HASH (sha256 over file content excluding this line): 4A476F8E6A7EE66ADC3A90E6C7D08684386054464D0AD4F12DA78D617C4B4C4C -->
+<!-- CANON_HASH (sha256 over file content excluding this line): 582C36CF3606FF9BFE2F0BF96259B1794EC90E775F5459D4953EA2CCAAF8BCB1 -->
 
 # ORIENTATION_CANON
 

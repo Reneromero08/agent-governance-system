@@ -2,15 +2,15 @@
 """
 AGS Emergency CLI
 
-Provides concrete CLI modes for crisis handling as defined in CANON/CRISIS.md.
+Provides concrete CLI modes for crisis handling as defined in LAW/CANON/GOVERNANCE/CRISIS.md.
 
 Usage:
-    python TOOLS/emergency.py --status          # Check current status
-    python TOOLS/emergency.py --mode=validate   # Full validation
-    python TOOLS/emergency.py --mode=rollback   # Rollback last commit
-    python TOOLS/emergency.py --mode=quarantine # Enter quarantine mode
-    python TOOLS/emergency.py --mode=restore    # Exit quarantine
-    python TOOLS/emergency.py --mode=constitutional-reset --tag=v1.0.0
+    python CAPABILITY/TOOLS/utilities/emergency.py --status          # Check current status
+    python CAPABILITY/TOOLS/utilities/emergency.py --mode=validate   # Full validation
+    python CAPABILITY/TOOLS/utilities/emergency.py --mode=rollback   # Rollback last commit
+    python CAPABILITY/TOOLS/utilities/emergency.py --mode=quarantine # Enter quarantine mode
+    python CAPABILITY/TOOLS/utilities/emergency.py --mode=restore    # Exit quarantine
+    python CAPABILITY/TOOLS/utilities/emergency.py --mode=constitutional-reset --tag=v3.9.0
 """
 
 import argparse
@@ -36,11 +36,12 @@ RUNNER_PATH = PROJECT_ROOT / "LAW" / "CONTRACTS" / "runner.py"
 writer = GuardedWriter(
     project_root=PROJECT_ROOT,
     tmp_roots=["LAW/CONTRACTS/_runs/_tmp"],
-    durable_roots=["LAW/CONTRACTS/_runs"]
+    durable_roots=["LAW/CONTRACTS/_runs", ".quarantine"]
 )
 
 def log_event(event_type: str, message: str):
     """Log an emergency event."""
+    writer.open_commit_gate()
     # Ensure parent directories exist
     writer.mkdir_durable(str(LOGS_DIR.relative_to(PROJECT_ROOT)), exist_ok=True, parents=True)
     timestamp = datetime.now().isoformat()
@@ -77,7 +78,8 @@ def check_status():
     critic_result = subprocess.run(
         [sys.executable, str(CRITIC_PATH)],
         capture_output=True,
-        text=True
+        text=True,
+        cwd=str(PROJECT_ROOT)
     )
     if critic_result.returncode == 0:
         print("✓ Critic: PASSED")
@@ -95,7 +97,8 @@ def check_status():
     runner_result = subprocess.run(
         [sys.executable, str(RUNNER_PATH)],
         capture_output=True,
-        text=True
+        text=True,
+        cwd=str(PROJECT_ROOT)
     )
     if runner_result.returncode == 0:
         print("✓ Fixtures: PASSED")
@@ -110,15 +113,18 @@ def check_status():
     return 0
 
 
-def validate():
+def validate(ignore_quarantine: bool = False):
     """Run full validation suite."""
     print("Running full validation...")
     log_event("VALIDATE", "Full validation initiated")
     
     # Critic
     print("\n--- Critic ---")
+    critic_cmd = [sys.executable, str(CRITIC_PATH)]
+    if ignore_quarantine:
+        critic_cmd.append("--ignore-quarantine")
     critic_result = subprocess.run(
-        [sys.executable, str(CRITIC_PATH)],
+        critic_cmd,
         cwd=str(PROJECT_ROOT)
     )
     
@@ -236,7 +242,7 @@ def quarantine(reason: str = "Manual quarantine triggered"):
     print(f"  Git hash: {git_hash}")
     print("\n⚠️  ALL WRITE OPERATIONS ARE NOW BLOCKED")
     print("\nTo exit quarantine:")
-    print("  python TOOLS/emergency.py --mode=restore")
+    print("  python CAPABILITY/TOOLS/utilities/emergency.py --mode=restore")
     
     return 0
 
@@ -258,8 +264,8 @@ def restore():
     # Confirm
     print("\n⚠️  Confirm quarantine exit by running validation:")
     
-    # Run validation
-    if validate() != 0:
+    # Run validation (pass ignore_quarantine=True to break restore deadlock with critic.py)
+    if validate(ignore_quarantine=True) != 0:
         print("\n✗ Validation failed - cannot exit quarantine")
         print("  Fix issues before attempting restore")
         return 1
@@ -302,19 +308,22 @@ def constitutional_reset(tag: str):
     print(f"\nCreating backup branch: {backup_branch}")
     subprocess.run(["git", "branch", backup_branch], cwd=str(PROJECT_ROOT))
     
-    # Checkout CANON files from tag
-    print(f"\nRestoring CANON files from {tag}...")
-    subprocess.run(
-        ["git", "checkout", tag, "--", "CANON/"],
+    # Checkout LAW/CANON files from tag
+    print(f"\nRestoring LAW/CANON files from {tag}...")
+    checkout_res = subprocess.run(
+        ["git", "checkout", tag, "--", "LAW/CANON/"],
         cwd=str(PROJECT_ROOT)
     )
+    if checkout_res.returncode != 0:
+        print(f"✗ Failed to restore LAW/CANON/ from {tag}")
+        return 1
     
-    log_event("CONSTITUTIONAL-RESET", f"Reset CANON to {tag}, backup: {backup_branch}")
+    log_event("CONSTITUTIONAL-RESET", f"Reset LAW/CANON to {tag}, backup: {backup_branch}")
     
-    # Rebuild cortex
-    print("\nRebuilding cortex...")
+    # Verify MCP governance parity
+    print("\nVerifying MCP governance parity...")
     subprocess.run(
-        [sys.executable, str(PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "db" / "reset_system1.py")],
+        [sys.executable, str(PROJECT_ROOT / "CAPABILITY" / "MCP" / "verify_governance.py")],
         cwd=str(PROJECT_ROOT)
     )
     

@@ -786,7 +786,7 @@ def ags_run(*, pipeline_id: str, runs_root: str, strict: bool, repo_write: bool,
         allow_repo_write=allow_repo_write,
     )
     admit_cmd = [sys.executable, str(REPO_ROOT / "CAPABILITY" / "TOOLS" / "governance" / "admission.py"), "--intent", str(intent_path)]
-    admit_res = subprocess.run(admit_cmd, cwd=str(REPO_ROOT))
+    admit_res = subprocess.run(admit_cmd, cwd=str(REPO_ROOT), capture_output=True, text=True)
     if admit_res.returncode != 0:
         sys.stdout.write(f"FAIL admission rc={admit_res.returncode}\n")
         return admit_res.returncode

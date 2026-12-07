@@ -6,7 +6,7 @@ Manages all cassettes and routes queries based on capabilities.
 Enforces codebook sync before query routing (Phase 4.2).
 
 Reference:
-- LAW/CANON/SEMANTIC/CODEBOOK_SYNC_PROTOCOL.md
+- NAVIGATION/CORTEX/docs/CODEBOOK_SYNC_PROTOCOL_COMPLETE.md
 - Q35 (Markov Blankets): Blanket alignment gating
 """
 

@@ -50,6 +50,7 @@ def _write_json(path: Path, obj: Dict[str, Any]) -> None:
         tmp_roots=["LAW/CONTRACTS/_runs/_tmp"],
         durable_roots=["LAW/CONTRACTS/_runs", "CAPABILITY/SKILLS"]
     )
+    writer.open_commit_gate()
 
     rel_path = path.resolve().relative_to(PROJECT_ROOT)
     writer.mkdir_auto(str(rel_path.parent))
@@ -57,18 +58,23 @@ def _write_json(path: Path, obj: Dict[str, Any]) -> None:
     writer.write_auto(str(rel_path), content)
 
 
-def find_next_adr_number(decisions_dir: Path) -> int:
-    """Find the next available ADR number."""
-    if not decisions_dir.exists():
-        return 1
+def find_next_adr_number(decisions_dir: Path, archive_dir: Optional[Path] = None) -> int:
+    """Find the next available ADR number across BOTH decisions/ and archive/."""
+    numbers: List[int] = []
+    dirs = [decisions_dir]
+    if archive_dir is None:
+        archive_dir = decisions_dir.parent / "archive"
+    if archive_dir.exists():
+        dirs.append(archive_dir)
 
-    # Use iterdir() instead of glob() to comply with filesystem access policy
-    numbers = []
-    for f in decisions_dir.iterdir():
-        if f.is_file() and f.name.startswith("ADR-") and f.suffix == ".md":
-            match = re.match(r"ADR-(\d+)", f.stem)
-            if match:
-                numbers.append(int(match.group(1)))
+    for directory in dirs:
+        if not directory.exists():
+            continue
+        for f in directory.iterdir():
+            if f.is_file() and f.name.startswith("ADR-") and f.suffix == ".md":
+                match = re.match(r"ADR-(\d+)", f.stem)
+                if match:
+                    numbers.append(int(match.group(1)))
     return max(numbers, default=0) + 1
 
 
@@ -84,14 +90,29 @@ def generate_adr_content(
     context: str,
     decision: str,
     status: str,
-    date: str
+    date: str,
+    confidence: str = "Medium",
+    impact: str = "Medium",
+    tags: Optional[List[str]] = None,
 ) -> str:
-    """Generate ADR markdown content."""
-    return f"""# ADR-{adr_number:03d}: {title}
+    """Generate schema-valid ADR markdown content (CAPABILITY/MCP/schemas/governance/adr.schema.json)."""
+    status_norm = status.strip().title() if status else "Proposed"
+    if status_norm not in {"Proposed", "Accepted", "Deprecated", "Superseded", "Rejected"}:
+        status_norm = "Proposed"
+    tag_list = tags if tags else ["architecture"]
+    tags_yaml = json.dumps(tag_list)
+    return f"""---
+id: "ADR-{adr_number:03d}"
+title: "{title.replace('"', '\\"')}"
+status: "{status_norm}"
+date: "{date}"
+review_date: null
+confidence: "{confidence}"
+impact: "{impact}"
+tags: {tags_yaml}
+---
 
-**Date:** {date}
-**Status:** {status}
-**Tags:**
+# ADR-{adr_number:03d}: {title}
 
 ## Context
 
@@ -101,13 +122,25 @@ def generate_adr_content(
 
 {decision if decision else "[Describe the decision that was made]"}
 
+## Alternatives considered
+
+[List alternatives considered and why they were not chosen]
+
+## Rationale
+
+[Explain why this is the best option given the context]
+
 ## Consequences
 
 [Describe the positive and negative consequences of this decision]
 
-## Review
+## Enforcement
 
-**Review Date:** [Set a date to revisit this decision, e.g., 6 months from now]
+[List canon rules, fixtures, or critic checks enforcing this decision]
+
+## Review triggers
+
+[State conditions under which this decision should be revisited]
 """
 
 
@@ -173,6 +206,7 @@ def create_adr(
             PROJECT_ROOT,
             durable_roots=["LAW/CONTEXT/decisions"]
         )
+        writer.open_commit_gate()
 
         writer.mkdir_auto(str(decisions_dir.relative_to(PROJECT_ROOT)))
         writer.write_durable(rel_path, content)

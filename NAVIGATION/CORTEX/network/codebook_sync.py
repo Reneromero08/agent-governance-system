@@ -11,7 +11,7 @@ Per the protocol:
 - When they diverge, the system fails closed until resync
 
 Reference:
-- LAW/CANON/SEMANTIC/CODEBOOK_SYNC_PROTOCOL.md
+- NAVIGATION/CORTEX/docs/CODEBOOK_SYNC_PROTOCOL_COMPLETE.md
 - Q35 (Markov Blankets): R-gating = blanket maintenance
 - Q33 (Conditional Entropy): σ^Df = N derivation
 """

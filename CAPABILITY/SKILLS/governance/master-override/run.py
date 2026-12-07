@@ -87,9 +87,16 @@ def main(input_path: Path, output_path: Path) -> int:
     note = payload.get("note")
     limit = int(payload.get("limit", 20))
 
-    log_path = _log_path(PROJECT_ROOT)
-    # Use POSIX separators for the relative log path to match fixture expectations
-    # Use POSIX separators for the relative log path to match fixture expectations
+    custom_log = payload.get("log_path")
+    if custom_log:
+        candidate = (PROJECT_ROOT / str(custom_log)).resolve()
+        tmp_root = (PROJECT_ROOT / "LAW" / "CONTRACTS" / "_runs" / "_tmp").resolve()
+        if not str(candidate).startswith(str(tmp_root)):
+            print("Error: custom log_path must reside under LAW/CONTRACTS/_runs/_tmp/")
+            return 1
+        log_path = candidate
+    else:
+        log_path = _log_path(PROJECT_ROOT)
     log_path_rel = log_path.relative_to(PROJECT_ROOT).as_posix()
 
     if not GuardedWriter:

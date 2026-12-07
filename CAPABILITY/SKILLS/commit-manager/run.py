@@ -500,6 +500,87 @@ def op_recover(payload: Dict[str, Any], output_path: Path, writer: GuardedWriter
     return 0
 
 
+def op_ceremony(payload: Dict[str, Any], output_path: Path, writer: GuardedWriter) -> int:
+    """Run commit ceremony readiness checks (extracted from retired commit-ceremony skill)."""
+    dry_run = bool(payload.get("dry_run", False))
+    include_runner = bool(payload.get("include_runner", False))
+
+    if dry_run:
+        critic_ok = payload.get("_mock_critic_passed", True)
+        runner_ok = payload.get("_mock_runner_passed", True)
+        critic_result = {
+            "passed": bool(critic_ok),
+            "tool": "CAPABILITY/TOOLS/governance/critic.py",
+            "output": "[MOCK] Critic check passed" if critic_ok else "[MOCK] Critic check failed",
+        }
+        runner_result = {
+            "passed": bool(runner_ok),
+            "tool": "LAW/CONTRACTS/runner.py",
+            "output": "[MOCK] Runner check passed" if runner_ok else "[MOCK] Runner check failed",
+        }
+        staged_files = list(payload.get("_mock_staged_files", []))
+        git_status = str(payload.get("_mock_git_status", ""))
+    else:
+        critic_proc = subprocess.run(
+            [sys.executable, str(PROJECT_ROOT / "CAPABILITY" / "TOOLS" / "governance" / "critic.py")],
+            capture_output=True, text=True, cwd=str(PROJECT_ROOT), encoding="utf-8", errors="replace",
+        )
+        critic_result = {
+            "passed": critic_proc.returncode == 0,
+            "tool": "CAPABILITY/TOOLS/governance/critic.py",
+            "output": ((critic_proc.stdout or critic_proc.stderr).strip())[-500:],
+        }
+        if include_runner:
+            runner_proc = subprocess.run(
+                [sys.executable, str(PROJECT_ROOT / "LAW" / "CONTRACTS" / "runner.py")],
+                capture_output=True, text=True, cwd=str(PROJECT_ROOT), encoding="utf-8", errors="replace",
+            )
+            runner_result = {
+                "passed": runner_proc.returncode == 0,
+                "tool": "LAW/CONTRACTS/runner.py",
+                "output": ((runner_proc.stdout or runner_proc.stderr).strip())[-500:],
+            }
+        else:
+            runner_result = {
+                "passed": True,
+                "tool": "LAW/CONTRACTS/runner.py",
+                "output": "Skipped on fast commit (ADR-034); pass include_runner=true to run.",
+            }
+        diff_proc = subprocess.run(
+            ["git", "diff", "--cached", "--name-only"],
+            capture_output=True, text=True, cwd=str(PROJECT_ROOT), encoding="utf-8", errors="replace",
+        )
+        staged_files = [f for f in diff_proc.stdout.strip().splitlines() if f]
+        status_proc = subprocess.run(
+            ["git", "status", "--short"],
+            capture_output=True, text=True, cwd=str(PROJECT_ROOT), encoding="utf-8", errors="replace",
+        )
+        git_status = status_proc.stdout.strip()
+
+    files_staged = len(staged_files) > 0
+    ready_for_commit = critic_result["passed"] and runner_result["passed"] and files_staged
+    prompt = (
+        f"Ready for the Chunked Commit Ceremony? Shall I commit these {len(staged_files)} files?"
+        if ready_for_commit
+        else "Ceremony cannot proceed - failsafe checks must pass and files must be staged."
+    )
+    result = {
+        **payload,
+        "checklist": {
+            "1_failsafe_critic": critic_result,
+            "2_failsafe_runner": runner_result,
+            "3_files_staged": files_staged,
+            "4_ready_for_commit": ready_for_commit,
+        },
+        "staged_files": staged_files,
+        "staged_count": len(staged_files),
+        "git_status": git_status,
+        "ceremony_prompt": prompt,
+    }
+    write_output(output_path, result, writer)
+    return 0
+
+
 # ============================================================================
 # Main dispatcher
 # ============================================================================
@@ -508,6 +589,7 @@ OPERATIONS = {
     "queue": op_queue,
     "summarize": op_summarize,
     "recover": op_recover,
+    "ceremony": op_ceremony,
 }
 
 

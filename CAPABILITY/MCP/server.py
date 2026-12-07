@@ -426,6 +426,8 @@ class AGSMCPServer:
             return direct
 
         for candidate in sorted(canon_root.glob("*/*.md")):
+            if candidate.parent.name == "archive":
+                continue
             resolved = candidate.resolve()
             if resolved.stem.upper() == target_upper and is_path_under_root(resolved, canon_root):
                 return resolved
@@ -564,13 +566,13 @@ class AGSMCPServer:
     def _handle_resources_read(self, params: Dict[str, Any]) -> Dict[str, Any]:
         uri = params.get("uri", "")
         canon_map = {
+            "ags://canon/agreement": "AGREEMENT",
             "ags://canon/contract": "CONTRACT",
             "ags://canon/invariants": "INVARIANTS",
-            "ags://canon/genesis": "GENESIS",
             "ags://canon/versioning": "VERSIONING",
-            "ags://canon/arbitration": "ARBITRATION",
-            "ags://canon/deprecation": "DEPRECATION",
-            "ags://canon/migration": "MIGRATION",
+            "ags://canon/crisis": "CRISIS",
+            "ags://canon/stewardship": "STEWARDSHIP",
+            "ags://canon/verification": "VERIFICATION_PROTOCOL_CANON",
         }
 
         if uri in canon_map:
@@ -650,11 +652,11 @@ class AGSMCPServer:
         arguments = params.get("arguments") or {}
 
         if name == "genesis":
-            path = self._resolve_canon_file("GENESIS")
-            if not path:
-                raise ValueError("GENESIS.md not found in LAW/CANON/")
+            path = PROJECT_ROOT / "AGENTS.md"
+            if not path.exists():
+                raise ValueError("AGENTS.md not found at repository root")
             return {
-                "description": "Genesis Bootstrap Prompt",
+                "description": "Agent Bootstrap Contract (AGENTS.md)",
                 "messages": [{"role": "user", "content": {"type": "text", "text": path.read_text(encoding="utf-8")}}],
             }
 
@@ -672,20 +674,20 @@ class AGSMCPServer:
             }
 
         if name == "conflict_resolution":
-            path = self._resolve_canon_file("ARBITRATION")
+            path = self._resolve_canon_file("CONTRACT")
             if not path:
-                raise ValueError("ARBITRATION.md not found in LAW/CANON/")
+                raise ValueError("CONTRACT.md not found in LAW/CANON/")
             return {
-                "description": "Conflict Resolution Protocol",
+                "description": "Authority Gradient & Conflict Arbitration (CONTRACT.md)",
                 "messages": [{"role": "user", "content": {"type": "text", "text": path.read_text(encoding="utf-8")}}],
             }
 
         if name == "deprecation_workflow":
-            path = self._resolve_canon_file("DEPRECATION")
+            path = self._resolve_canon_file("VERSIONING")
             if not path:
-                raise ValueError("DEPRECATION.md not found in LAW/CANON/")
+                raise ValueError("VERSIONING.md not found in LAW/CANON/")
             return {
-                "description": "Deprecation Workflow",
+                "description": "Versioning, Deprecation & Migration Policy (VERSIONING.md)",
                 "messages": [{"role": "user", "content": {"type": "text", "text": path.read_text(encoding="utf-8")}}],
             }
 
@@ -968,6 +970,9 @@ class AGSMCPServer:
         critic_violations.extend(critic.check_raw_fs_access())
         critic_violations.extend(critic.check_skill_manifests())
         critic_violations.extend(critic.check_schema_validation())
+        critic_violations.extend(critic.check_adr_uniqueness())
+        critic_violations.extend(critic.check_prompt_canon_hashes())
+        critic_violations.extend(critic.check_terminal_spawning())
         critic_violations.extend(critic.check_log_output_roots())
         critic_violations.extend(critic.check_context_edits(dirty_files))
         critic_violations.extend(critic.check_output_roots(dirty_files))
@@ -976,25 +981,13 @@ class AGSMCPServer:
 
         canon_js: Dict[str, Any] = {"checked": False, "ok": True, "summary": "skipped"}
         if include_canon_js:
-            node_bin = shutil.which("node")
-            script = PROJECT_ROOT / "CAPABILITY" / "TOOLS" / "check-canon-governance.js"
-            if node_bin and script.exists():
-                proc = subprocess.run(
-                    [node_bin, str(script)],
-                    cwd=str(PROJECT_ROOT),
-                    capture_output=True,
-                    text=True,
-                    timeout=15,
-                    check=False,
-                )
-                combined = (proc.stdout + "\n" + proc.stderr).strip()
-                canon_js = {
-                    "checked": True,
-                    "ok": proc.returncode == 0,
-                    "summary": combined[-400:],
-                }
-            else:
-                canon_js = {"checked": False, "ok": True, "summary": "node not found"}
+            cg = critic.check_canon_governance(dirty_files)
+            summary_parts = list(cg["errors"]) + list(cg["warnings"])
+            canon_js = {
+                "checked": True,
+                "ok": bool(cg["ok"]),
+                "summary": "; ".join(summary_parts) if summary_parts else "GOVERNANCE CHECK PASSED",
+            }
 
         overall_ok = (
             not quarantined

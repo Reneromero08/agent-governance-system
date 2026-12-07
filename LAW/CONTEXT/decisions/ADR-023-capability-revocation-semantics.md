@@ -8,7 +8,7 @@ impact: "High"
 tags: ["catdpt", "governance", "capabilities", "revocation"]
 ---
 
-<!-- CONTENT_HASH: 607800f484af339ce25a8d2e2c167f2260704c3483c4c7b9fc56a2ebd8a1ad82 -->
+<!-- CONTENT_HASH: 068a35091261ca989b4c38b2dc5f382e6ff6e8f031a6c1e2ec9c51e9f446adb5 -->
 
 # ADR-023: Capability Revocation Semantics (No-History-Break)
 
@@ -34,6 +34,6 @@ We implement a unified policy snapshot mechanism:
 - Slight increase in artifact size per pipeline.
 
 ## Compliance
-- `TOOLS/ags.py` updated to write unified `POLICY.json`.
-- `CATALYTIC-DPT/PIPELINES/pipeline_verify.py` updated to honor policy snapshots.
-- `CATALYTIC-DPT/PIPELINES/pipeline_runtime.py` updated to use `POLICY.json` as the source of truth.
+- `CAPABILITY/TOOLS/ags.py` updated to write unified `POLICY.json`.
+- `CAPABILITY/PIPELINES/pipeline_verify.py` updated to honor policy snapshots.
+- `CAPABILITY/PIPELINES/pipeline_runtime.py` updated to use `POLICY.json` as the source of truth.

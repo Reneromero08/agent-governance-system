@@ -316,40 +316,82 @@ class PreflightValidator:
 
 if __name__ == "__main__":
     import argparse
+    import hashlib
+    import subprocess
     import sys
-    
+    from datetime import datetime, timezone
+
     parser = argparse.ArgumentParser(description="CAT-DPT Preflight Validator")
     parser.add_argument("--json", action="store_true", help="Emit JSON verdict")
     parser.add_argument("--allow-dirty-tracked", action="store_true", help="Allow dirty tracked files")
-    parser.add_argument("--strict", action="store_true", help="Treat untracked files as blocking")
-    
+    parser.add_argument("--strict", action="store_true", help="Report untracked files")
+    parser.add_argument("--require-clean", action="store_true", help="Fail closed on dirty tracked files")
+
     args = parser.parse_args()
-    
-    project_root = Path.cwd()
-    # In a real scenario, we might want to find the repo root properly.
-    # For now, assume we are run from project root.
-    
-    # We don't have a jobspec to validate in this CLI mode yet, 
-    # it seems 'ags preflight' expects a general system health check.
-    # Looking at ags.py, it expects: verdict, reasons, etc.
-    
-    # Heuristic: verify schemas and core directories exist.
-    errors = []
-    required_dirs = ["LAW/SCHEMAS", "LAW/CONTRACTS/_runs", "CAPABILITY/PRIMITIVES"]
+    project_root = Path(__file__).resolve().parents[2]
+
+    errors: List[Dict[str, Any]] = []
+    if (project_root / ".quarantine").exists():
+        errors.append({"code": "QUARANTINE_ACTIVE", "message": "Repository is in quarantine mode (.quarantine present)"})
+
+    required_dirs = ["LAW/CANON", "LAW/SCHEMAS", "LAW/CONTRACTS/_runs", "CAPABILITY/PRIMITIVES"]
     for d in required_dirs:
         if not (project_root / d).exists():
             errors.append({"code": "MISSING_DIR", "message": f"Required directory missing: {d}"})
-            
-    # Mock some of the required fields for tests
+
+    # Real deterministic canon SHA-256 over active LAW/CANON/**/*.md (excluding archive/)
+    canon_hasher = hashlib.sha256()
+    canon_dir = project_root / "LAW" / "CANON"
+    if canon_dir.exists():
+        for md in sorted(p for p in canon_dir.rglob("*.md") if "archive" not in p.parts):
+            rel = md.relative_to(project_root).as_posix()
+            raw = md.read_bytes().replace(b"\r\n", b"\n")
+            canon_hasher.update(rel.encode("utf-8") + b"\n" + raw + b"\n")
+    canon_sha256 = canon_hasher.hexdigest()
+
+    # Real cortex/index SHA-256 (resident.db or canon.json fallback)
+    cortex_target = project_root / "NAVIGATION" / "CORTEX" / "cassettes" / "resident.db"
+    if not cortex_target.exists():
+        cortex_target = project_root / "LAW" / "CANON" / "canon.json"
+    if cortex_target.exists():
+        cortex_sha256 = hashlib.sha256(cortex_target.read_bytes()).hexdigest()
+        cortex_mtime = datetime.fromtimestamp(cortex_target.stat().st_mtime, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    else:
+        cortex_sha256 = "0" * 64
+        cortex_mtime = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # Real git HEAD SHA and working-tree telemetry
+    head_res = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=str(project_root))
+    git_head_sha = head_res.stdout.strip() if head_res.returncode == 0 else "0" * 64
+
+    status_res = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, cwd=str(project_root))
+    tracked_dirty: List[str] = []
+    untracked_count = 0
+    if status_res.returncode == 0:
+        for line in status_res.stdout.splitlines():
+            if line.startswith("?? "):
+                untracked_count += 1
+            elif line.strip():
+                tracked_dirty.append(line[3:].strip())
+
+    if args.require_clean and tracked_dirty and not args.allow_dirty_tracked:
+        errors.append({
+            "code": "DIRTY_TRACKED",
+            "message": f"{len(tracked_dirty)} dirty tracked file(s)",
+            "files": tracked_dirty[:20],
+        })
+
     verdict = {
         "verdict": "PASS" if not errors else "FAIL",
         "reasons": errors,
-        "canon_sha256": "0"*64,
-        "cortex_sha256": "0"*64,
-        "git_head_sha": "0"*64,
-        "cortex_generated_at": "2025-01-01T00:00:00Z"
+        "canon_sha256": canon_sha256,
+        "cortex_sha256": cortex_sha256,
+        "git_head_sha": git_head_sha,
+        "cortex_generated_at": cortex_mtime,
+        "dirty_tracked_count": len(tracked_dirty),
+        "untracked_count": untracked_count,
     }
-    
+
     if args.json:
         print(json.dumps(verdict))
     else:
@@ -358,6 +400,6 @@ if __name__ == "__main__":
             for e in errors:
                 print(f"  [{e['code']}] {e['message']}")
         else:
-            print("Preflight PASSED")
-            
-    sys.exit(0 if not errors else 1)
+            print(f"Preflight PASSED (HEAD={git_head_sha[:12]} canon={canon_sha256[:12]})")
+
+    sys.exit(0 if not errors else 2)

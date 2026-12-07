@@ -124,6 +124,6 @@ Add references to SPECTRUM in CMP-01 pointing to implementation files.
 
 ## References
 
-- Phase 1.7.1 in `AGS_ROADMAP_MASTER.md`
+- Phase 1.7.1 in `AGS_ROADMAP_V4.md`
 - ADR-038: CMP-01 Catalytic Mutation Protocol
 - Original SPECTRUM source: `MEMORY/LLM_PACKER/_packs/_archive/catalytic-dpt-pack-2025-12-27_13-21-43/repo/SPECTRUM/`

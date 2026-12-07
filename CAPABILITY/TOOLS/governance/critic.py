@@ -18,12 +18,13 @@ Exit codes:
 """
 
 import ast
+import json
 import os
 import re
 import subprocess
 import sys
 from pathlib import Path
-from typing import List, Tuple
+from typing import Any, Dict, List, Tuple
 try:
     from . import schema_validator
 except ImportError:
@@ -115,13 +116,255 @@ def get_changed_files() -> List[str]:
 def check_canon_changelog(changed_files: List[str]) -> List[str]:
     """Check that LAW/CANON changes have corresponding CHANGELOG.md entries."""
     violations = []
-    canon_changes = [f for f in changed_files if f.startswith("LAW/CANON/")]
+    canon_changes = [
+        f for f in changed_files
+        if f.startswith("LAW/CANON/") and not f.startswith("LAW/CANON/archive/") and not f.startswith("LAW/CANON/planning/")
+    ]
     changelog_changed = any(f in ("CHANGELOG.md", "LAW/CANON/CHANGELOG.md") for f in changed_files)
-    
+
     if canon_changes and not changelog_changed:
         violations.append(
             f"LAW/CANON files changed ({', '.join(canon_changes)}) but CHANGELOG.md was not updated"
         )
+    return violations
+
+
+def _is_behavior_change(p: str) -> bool:
+    if not p or p.startswith("THOUGHT/LAB/"):
+        return False
+    for prefix in (
+        "CAPABILITY/TOOLS/",
+        "CAPABILITY/PRIMITIVES/",
+        "CAPABILITY/PIPELINES/",
+        "CAPABILITY/SKILLS/",
+    ):
+        if p.startswith(prefix) and not p.endswith(".md"):
+            return True
+    if p.startswith(".github/workflows/"):
+        return True
+    return False
+
+
+def _is_rule_change(p: str) -> bool:
+    if not p:
+        return False
+    if p.startswith("LAW/CANON/") and p.endswith(".md"):
+        if p.startswith("LAW/CANON/planning/") or p.startswith("LAW/CANON/archive/"):
+            return False
+        return True
+    if p.startswith("LAW/SCHEMAS/") and p.endswith(".json"):
+        return True
+    return False
+
+
+def _is_decision_change(p: str) -> bool:
+    return bool(p and p.startswith("LAW/CONTEXT/decisions/") and p.endswith(".md"))
+
+
+def _is_planning_change(p: str) -> bool:
+    if not p:
+        return False
+    if p.startswith("LAW/CANON/planning/") or p.startswith("LAW/CONTEXT/planning/"):
+        return True
+    return "ROADMAP" in p and p.endswith(".md")
+
+
+def _get_canon_governance_changed_paths() -> List[str]:
+    """Resolve changed paths for canon-governance gate (ported from check-canon-governance.js)."""
+    raw_override = os.environ.get("CANON_GOVERNANCE_CHANGED_PATHS")
+    if raw_override is not None:
+        return list(dict.fromkeys(
+            line.strip().replace("\\", "/") for line in raw_override.splitlines() if line.strip()
+        ))
+
+    diff_range = os.environ.get("CANON_GOVERNANCE_DIFF_RANGE", "").strip()
+    if diff_range and re.fullmatch(r"[0-9a-fA-F.^~]+", diff_range):
+        res = subprocess.run(
+            ["git", "diff", "--name-only", diff_range],
+            capture_output=True, text=True, cwd=PROJECT_ROOT,
+        )
+        if res.returncode == 0:
+            return [line.strip() for line in res.stdout.splitlines() if line.strip()]
+
+    scope = os.environ.get("CANON_GOVERNANCE_SCOPE", "").strip().lower()
+    if scope == "staged":
+        res = subprocess.run(
+            ["git", "diff", "--cached", "--name-only"],
+            capture_output=True, text=True, cwd=PROJECT_ROOT,
+        )
+        return [line.strip() for line in res.stdout.splitlines() if line.strip()] if res.returncode == 0 else []
+
+    staged = subprocess.run(["git", "diff", "--cached", "--name-only"], capture_output=True, text=True, cwd=PROJECT_ROOT)
+    unstaged = subprocess.run(["git", "diff", "--name-only"], capture_output=True, text=True, cwd=PROJECT_ROOT)
+    paths: List[str] = []
+    for res in (staged, unstaged):
+        if res.returncode == 0:
+            paths.extend(line.strip() for line in res.stdout.splitlines() if line.strip())
+    return list(dict.fromkeys(paths))
+
+
+def check_canon_governance(changed_files: List[str]) -> Dict[str, Any]:
+    """Python port of CAPABILITY/TOOLS/check-canon-governance.js (ADR-046)."""
+    behavior = [p for p in changed_files if _is_behavior_change(p)]
+    rules = [p for p in changed_files if _is_rule_change(p)]
+    decisions = [p for p in changed_files if _is_decision_change(p)]
+    planning = [p for p in changed_files if _is_planning_change(p)]
+    changelog_updated = any(p == "CHANGELOG.md" for p in changed_files)
+    agents_updated = any(p == "AGENTS.md" for p in changed_files)
+
+    has_ags_changes = bool(behavior or rules or decisions)
+    errors: List[str] = []
+    warnings: List[str] = []
+
+    if has_ags_changes and not changelog_updated:
+        details = []
+        if behavior:
+            details.append(f"behavior={behavior[:5]}")
+        if rules:
+            details.append(f"rules={rules[:5]}")
+        if decisions:
+            details.append(f"decisions={decisions[:5]}")
+        errors.append(
+            "CHANGELOG.md REQUIRED: tracked behavior/canon/decision changes detected without CHANGELOG.md "
+            f"({'; '.join(details)})."
+        )
+
+    if rules and not agents_updated:
+        warnings.append("AGENTS.MD SYNC WARNING: Canon docs changed without updating AGENTS.md.")
+
+    return {
+        "ok": len(errors) == 0,
+        "errors": errors,
+        "warnings": warnings,
+        "behavior_changes": behavior,
+        "rule_changes": rules,
+        "decision_changes": decisions,
+        "planning_changes": planning,
+        "changelog_updated": changelog_updated,
+        "agents_updated": agents_updated,
+    }
+
+
+def check_adr_uniqueness() -> List[str]:
+    """Enforce global ADR ID uniqueness across BOTH LAW/CONTEXT/decisions/ and LAW/CONTEXT/archive/."""
+    violations: List[str] = []
+    seen: Dict[str, str] = {}
+    for subdir in ("decisions", "archive"):
+        adr_dir = CONTEXT_DIR / subdir
+        if not adr_dir.exists():
+            continue
+        for adr_path in sorted(adr_dir.glob("ADR-*.md")):
+            content = adr_path.read_text(encoding="utf-8", errors="ignore")
+            meta = schema_validator.extract_markdown_metadata(content)
+            adr_id = meta.get("id")
+            if not adr_id:
+                m = re.search(r"# (ADR-(?:\d{3}|∞))", content)
+                adr_id = m.group(1) if m else None
+            if not adr_id:
+                violations.append(f"ADR missing ID: {adr_path.relative_to(PROJECT_ROOT).as_posix()}")
+                continue
+            rel = adr_path.relative_to(PROJECT_ROOT).as_posix()
+            if adr_id in seen:
+                violations.append(f"Duplicate ADR ID {adr_id}: {seen[adr_id]} collides with {rel}")
+            else:
+                seen[adr_id] = rel
+    return violations
+
+
+def check_prompt_canon_hashes() -> List[str]:
+    """Verify NAVIGATION/PROMPTS/PROMPTS_CANON_SHA256SUMS.json and inline CANON_HASH headers."""
+    import hashlib
+    violations: List[str] = []
+    prompts_dir = PROJECT_ROOT / "NAVIGATION" / "PROMPTS"
+    sums_path = prompts_dir / "PROMPTS_CANON_SHA256SUMS.json"
+    if not sums_path.exists():
+        return violations
+    try:
+        sums_data = json.loads(sums_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return [f"Invalid PROMPTS_CANON_SHA256SUMS.json: {exc}"]
+
+    files_map = sums_data.get("files", sums_data)
+    if isinstance(files_map, dict):
+        for fname, expected_raw in sorted(files_map.items()):
+            if not isinstance(expected_raw, str) or not fname.endswith(".md"):
+                continue
+            fp = prompts_dir / fname
+            if not fp.exists():
+                violations.append(f"Prompt canon missing: NAVIGATION/PROMPTS/{fname}")
+                continue
+            actual = hashlib.sha256(fp.read_bytes()).hexdigest().upper()
+            if actual != expected_raw.upper():
+                violations.append(
+                    f"Prompt canon SHA-256 drift in NAVIGATION/PROMPTS/{fname}: "
+                    f"expected={expected_raw[:12]}... actual={actual[:12]}..."
+                )
+
+    inline_re = re.compile(r"<!--\s*CANON_HASH[^:]*:\s*([a-fA-F0-9]{64})\s*-->")
+    for md in sorted(prompts_dir.glob("*.md")):
+        raw = md.read_text(encoding="utf-8", errors="ignore")
+        m = inline_re.search(raw)
+        if m:
+            stored = m.group(1).upper()
+            lines = [ln for ln in raw.splitlines(keepends=True) if not inline_re.search(ln)]
+            computed = hashlib.sha256("".join(lines).encode("utf-8")).hexdigest().upper()
+            if stored != computed:
+                violations.append(
+                    f"Inline CANON_HASH drift in NAVIGATION/PROMPTS/{md.name}: "
+                    f"stored={stored[:12]}... computed={computed[:12]}..."
+                )
+    return violations
+
+
+def check_terminal_spawning() -> List[str]:
+    """Enforce INV-012 / ADR-029: no visible terminal spawning in CAPABILITY/ or LAW/ executable code."""
+    violations: List[str] = []
+    forbidden_tokens = (
+        "cmd.exe /c start",
+        "start wt",
+        "gnome-terminal",
+        "konsole",
+        "CREATE_NEW_CONSOLE",
+    )
+    shell_re = re.compile(r"\b(xterm|gnome-terminal|konsole)\b|cmd\.exe\s+/c\s+start|\bstart\s+wt\b", re.IGNORECASE)
+
+    for root_name in ("CAPABILITY", "LAW"):
+        base = PROJECT_ROOT / root_name
+        if not base.exists():
+            continue
+        for fp in sorted(base.rglob("*")):
+            if not fp.is_file() or "__pycache__" in fp.parts or "_runs" in fp.parts or "TESTBENCH" in fp.parts:
+                continue
+            rel = fp.relative_to(PROJECT_ROOT).as_posix()
+            if fp.name == "critic.py":
+                continue
+            if fp.suffix == ".py":
+                content = fp.read_text(encoding="utf-8", errors="ignore")
+                try:
+                    tree = ast.parse(content, filename=rel)
+                except SyntaxError:
+                    continue
+                seen_lines: set[int] = set()
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.Attribute) and node.attr == "CREATE_NEW_CONSOLE":
+                        if node.lineno not in seen_lines:
+                            seen_lines.add(node.lineno)
+                            violations.append(f"{rel}:{node.lineno}: INV-012 forbidden CREATE_NEW_CONSOLE")
+                    elif isinstance(node, ast.Call):
+                        call_src = ast.get_source_segment(content, node) or ""
+                        for tok in forbidden_tokens:
+                            if tok.lower() in call_src.lower():
+                                if node.lineno not in seen_lines:
+                                    seen_lines.add(node.lineno)
+                                    violations.append(f"{rel}:{node.lineno}: INV-012 forbidden terminal spawner ({tok})")
+                                break
+            elif fp.suffix in (".sh", ".ps1", ".js"):
+                for lineno, line in enumerate(fp.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+                    stripped = line.strip()
+                    if stripped.startswith("#") or stripped.startswith("//"):
+                        continue
+                    if shell_re.search(line):
+                        violations.append(f"{rel}:{lineno}: INV-012 forbidden terminal spawner in script")
     return violations
 
 
@@ -278,48 +521,74 @@ def check_log_output_roots() -> List[str]:
 
 
 def check_context_edits(changed_files: List[str]) -> List[str]:
-    """Check that CONTEXT record edits are not made (ADR-016 enforcement).
+    """Check that CONTEXT record edits obey ADR-016 ceremony.
 
-    Editing existing CONTEXT records requires explicit user instruction AND task intent.
-    New files (appends) are allowed. Modifications to existing files are flagged.
+    Editing/deleting/renaming existing LAW/CONTEXT/{decisions,rejected,preferences} records
+    requires explicit user instruction AND governance ceremony (a new authorizing ADR added
+    under LAW/CONTEXT/decisions/ADR-*.md plus CHANGELOG.md in the same change set).
     """
-    violations = []
-    context_files = {
-        str(CONTEXT_DIR / "decisions"),
-        str(CONTEXT_DIR / "rejected"),
-        str(CONTEXT_DIR / "preferences"),
-    }
+    violations: List[str] = []
+    context_prefixes = (
+        "LAW/CONTEXT/decisions/",
+        "LAW/CONTEXT/rejected/",
+        "LAW/CONTEXT/preferences/",
+    )
     diff_range = os.environ.get("CRITIC_DIFF_RANGE")
     if diff_range and not re.fullmatch(r"[0-9a-fA-F.^~]+", diff_range):
         diff_range = None
 
-    for changed_file in changed_files:
-        # Check if file is in CONTEXT subdirectories
-        file_path = PROJECT_ROOT / changed_file
-        for context_subdir in context_files:
-            if str(file_path).startswith(context_subdir):
-                # If it's a new file (.json or .md in CONTEXT), it's an append - OK
-                if file_path.exists():
-                    # Get git status to see if this is a modification (not new file)
-                    try:
-                        cmd = (
-                            ["git", "diff", "--name-status", diff_range, "--", changed_file]
-                            if diff_range
-                            else ["git", "diff", "--cached", "--name-status", "--", changed_file]
-                        )
-                        result = subprocess.run(
-                            cmd,
-                            capture_output=True, text=True, cwd=PROJECT_ROOT
-                        )
-                        status = result.stdout.strip().split('\t')[0] if result.stdout.strip() else ""
-                        # M = modified, A = added, D = deleted
-                        if status == "M":
-                            violations.append(
-                                f"CONTEXT record edited: {changed_file}. "
-                                f"Editing existing CONTEXT requires explicit user instruction AND task intent (ADR-016)."
-                            )
-                    except Exception:
-                        pass
+    # Gather name-status entries for the active diff range or staged+unstaged changes
+    status_entries: List[tuple[str, str]] = []
+    try:
+        cmds = (
+            [["git", "diff", "--name-status", diff_range]]
+            if diff_range
+            else [
+                ["git", "diff", "--cached", "--name-status"],
+                ["git", "diff", "--name-status"],
+            ]
+        )
+        for cmd in cmds:
+            res = subprocess.run(cmd, capture_output=True, text=True, cwd=PROJECT_ROOT)
+            if res.returncode != 0:
+                continue
+            for line in res.stdout.splitlines():
+                parts = line.split("\t")
+                if len(parts) >= 2:
+                    st = parts[0].strip()
+                    path = parts[1].strip().replace("\\", "/")
+                    status_entries.append((st, path))
+        if not diff_range:
+            untracked = subprocess.run(
+                ["git", "status", "--porcelain", "--", "LAW/CONTEXT/decisions"],
+                capture_output=True, text=True, cwd=PROJECT_ROOT,
+            )
+            if untracked.returncode == 0:
+                for line in untracked.stdout.splitlines():
+                    if line.startswith("?? "):
+                        status_entries.append(("A", line[3:].strip().replace("\\", "/")))
+    except Exception:
+        return violations
+
+    has_new_authorizing_adr = any(
+        st == "A" and path.startswith("LAW/CONTEXT/decisions/ADR-") and path.endswith(".md")
+        for st, path in status_entries
+    )
+    has_changelog = any(path == "CHANGELOG.md" for _, path in status_entries) or ("CHANGELOG.md" in changed_files)
+
+    seen_flagged = set()
+    for st, path in status_entries:
+        if not any(path.startswith(pref) for pref in context_prefixes):
+            continue
+        if st.startswith(("M", "D", "R")):
+            if has_new_authorizing_adr and has_changelog:
+                continue  # Governed ADR-016 refactor accompanied by authorizing ADR + CHANGELOG
+            if path not in seen_flagged:
+                seen_flagged.add(path)
+                violations.append(
+                    f"CONTEXT record mutated ({st}): {path}. "
+                    f"Editing/archiving existing CONTEXT requires explicit user instruction AND a new authorizing ADR + CHANGELOG.md (ADR-016)."
+                )
 
     return violations
 
@@ -546,8 +815,6 @@ def _hardcoded_output_path_check(content: str, relpath: str) -> List[str]:
     pattern = re.compile(
         r'THOUGHT[/\\]LAB[/\\]CAT_CAS[/\\]\d+_phase',
         re.IGNORECASE)
-    if pattern.search(content) and 'open(' not in content:
-        pass  # Only flag if it's in a file open/write call
     if pattern.search(content):
         violations.append(
             f"{relpath}: M-7 HARDCODED OUTPUT PATH — "
@@ -699,26 +966,41 @@ def check_testbench_hygiene() -> List[str]:
 
 
 def main() -> int:
+    if "--canon-governance-only" in sys.argv:
+        changed = _get_canon_governance_changed_paths()
+        res = check_canon_governance(changed)
+        for w in res["warnings"]:
+            print(f"[WARN] {w}")
+        if not res["ok"]:
+            for err in res["errors"]:
+                print(f"[FAIL] {err}", file=sys.stderr)
+            return 1
+        print("[OK] GOVERNANCE CHECK PASSED")
+        return 0
+
     quarantine_file = PROJECT_ROOT / ".quarantine"
-    if quarantine_file.exists():
+    ignore_quarantine = "--ignore-quarantine" in sys.argv
+    if quarantine_file.exists() and not ignore_quarantine:
         print("[critic] QUARANTINE: System is in quarantine mode. No changes allowed.")
         return 1
     print("[critic] Running governance checks...")
-    
+
     all_violations = []
     full_cat_cas = "--all-cat-cas" in sys.argv
-    
+
     # Get changed files for context-aware checks
     changed_files = get_changed_files()
-    
-    # Run all checks (canon changelog is enforced by check-canon-governance.js)
+
     all_violations.extend(check_skill_fixtures())
     all_violations.extend(check_raw_fs_access())
     all_violations.extend(check_skill_manifests())
     all_violations.extend(check_schema_validation())
+    all_violations.extend(check_adr_uniqueness())
+    all_violations.extend(check_prompt_canon_hashes())
+    all_violations.extend(check_terminal_spawning())
     all_violations.extend(check_log_output_roots())  # Check ADR-015 compliance
     all_violations.extend(check_context_edits(changed_files))  # Check ADR-016 compliance
-    all_violations.extend(check_output_roots(changed_files))  # Check CONTRACT Rule 6
+    all_violations.extend(check_output_roots(changed_files))  # Check CONTRACT Rule 7
     all_violations.extend(check_cat_cas_manifesto(changed_files, full_scan=full_cat_cas))
     all_violations.extend(check_testbench_hygiene())  # Check INV-018 anti-theater hygiene
 

@@ -7,7 +7,7 @@ Measures semantic density across pointer types to verify:
 - Goal: CDR > 10 (10+ concepts per token via semantic multiplexing)
 
 Reference:
-- LAW/CANON/SEMANTIC/SPC_SPEC.md
+- NAVIGATION/CORTEX/docs/SPC_SPEC.md
 - Q33 (Semantic Density)
 """
 

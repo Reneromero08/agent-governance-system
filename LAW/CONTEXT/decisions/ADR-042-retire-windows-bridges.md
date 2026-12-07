@@ -24,3 +24,5 @@ tags: ["governance", "skills", "mcp", "retirement", "windows"]
 
 - Eliminates unused Windows-only skills, fixtures, and PowerShell bridge configuration.
 - Fixes `mcp-toolkit` PID checking on Linux to work natively without PowerShell.
+
+> **Follow-up (2026-12-04, `7e5477ce`):** `CAPABILITY/MCP/QUICKSTART.md` and daemon PID-check logic in `mcp-toolkit` were subsequently removed during the pure-stdlib MCP cleanup.

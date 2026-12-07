@@ -45,6 +45,7 @@ def _write_json(path: Path, obj: Dict[str, Any]) -> None:
         tmp_roots=["LAW/CONTRACTS/_runs/_tmp"],
         durable_roots=["LAW/CONTRACTS/_runs", "CAPABILITY/SKILLS"]
     )
+    writer.open_commit_gate()
 
     rel_path = path.resolve().relative_to(PROJECT_ROOT)
     writer.mkdir_auto(str(rel_path.parent))

@@ -60,7 +60,7 @@ Copy `CAPABILITY/MCP/claude_desktop_config.json` into your MCP client config and
 
 ## Resources (13 Live)
 
-- **Canon (7):** `ags://canon/contract`, `ags://canon/invariants`, `ags://canon/genesis`, `ags://canon/versioning`, `ags://canon/arbitration`, `ags://canon/deprecation`, `ags://canon/migration`
+- **Canon (7):** `ags://canon/agreement`, `ags://canon/contract`, `ags://canon/invariants`, `ags://canon/versioning`, `ags://canon/crisis`, `ags://canon/stewardship`, `ags://canon/verification`
 - **Context (4):** `ags://context/decisions`, `ags://context/preferences`, `ags://context/rejected`, `ags://context/open`
 - **Maps & Contract (2):** `ags://maps/entrypoints`, `ags://agents`
 
@@ -68,10 +68,10 @@ Copy `CAPABILITY/MCP/claude_desktop_config.json` into your MCP client config and
 
 ## Prompts (4 Live)
 
-- `genesis` — Bootstrap prompt (`LAW/CANON/META/GENESIS.md`)
+- `genesis` — Agent bootstrap contract (`AGENTS.md`)
 - `skill_template` — ADR-017 skill templates (`SKILL.md`, `run.py`, `validate.py`)
-- `conflict_resolution` — Arbitration protocol (`LAW/CANON/GOVERNANCE/ARBITRATION.md`)
-- `deprecation_workflow` — Deprecation & archiving workflow (`LAW/CANON/GOVERNANCE/DEPRECATION.md`)
+- `conflict_resolution` — Authority gradient & conflict arbitration (`LAW/CANON/CONSTITUTION/CONTRACT.md`)
+- `deprecation_workflow` — Versioning, deprecation & migration policy (`LAW/CANON/GOVERNANCE/VERSIONING.md`)
 
 ---
 

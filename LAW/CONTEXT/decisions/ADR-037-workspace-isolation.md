@@ -8,7 +8,7 @@ impact: "High"
 tags: ["agents", "git", "worktrees", "parallel-execution", "governance"]
 ---
 
-<!-- CONTENT_HASH: pending -->
+<!-- CONTENT_HASH: 0676f0f65d7e58797a309fec19a409bd0fcc3985c8a6456cc8e9a69515492838 -->
 
 # ADR-037: Workspace Isolation for Parallel Agent Work
 

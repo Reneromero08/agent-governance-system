@@ -53,9 +53,9 @@ def run_selftest() -> int:
 
     read_resp = server.handle_request({
         "jsonrpc": "2.0", "id": 5, "method": "resources/read",
-        "params": {"uri": "ags://canon/genesis"},
+        "params": {"uri": "ags://canon/agreement"},
     })
-    check("resources/read(ags://canon/genesis)", bool(read_resp and "result" in read_resp and read_resp["result"]["contents"][0]["text"]))
+    check("resources/read(ags://canon/agreement)", bool(read_resp and "result" in read_resp and read_resp["result"]["contents"][0]["text"]))
 
     # 4. Prompts list & get
     prompts_resp = server.handle_request({"jsonrpc": "2.0", "id": 6, "method": "prompts/list", "params": {}})

@@ -155,3 +155,118 @@ def test_check_testbench_hygiene_skips_quarantined(
     monkeypatch.setattr(critic, "PROJECT_ROOT", tmp_path)
     monkeypatch.setattr(critic, "TESTBENCH_DIR", tb)
     assert critic.check_testbench_hygiene() == []
+
+
+def test_check_adr_uniqueness_blocks_decisions_archive_collision(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ctx = tmp_path / "LAW" / "CONTEXT"
+    (ctx / "decisions").mkdir(parents=True)
+    (ctx / "archive").mkdir(parents=True)
+    adr_body = (
+        '---\nid: "ADR-036"\ntitle: "Test"\nstatus: "Accepted"\n'
+        'date: "2026-01-01"\nconfidence: "High"\nimpact: "Low"\ntags: ["test"]\n---\n# ADR-036: Test\n'
+    )
+    (ctx / "decisions" / "ADR-036-new.md").write_text(adr_body, encoding="utf-8")
+    (ctx / "archive" / "ADR-036-old.md").write_text(adr_body, encoding="utf-8")
+
+    monkeypatch.setattr(critic, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(critic, "CONTEXT_DIR", ctx)
+    hits = critic.check_adr_uniqueness()
+    assert len(hits) == 1
+    assert "Duplicate ADR ID ADR-036" in hits[0]
+
+
+def test_schema_validator_enforces_date_format_and_required_id(tmp_path: Path) -> None:
+    from CAPABILITY.TOOLS.governance import schema_validator
+
+    adr_schema = REPO_ROOT / "CAPABILITY" / "MCP" / "schemas" / "governance" / "adr.schema.json"
+    bad_date = tmp_path / "ADR-991-bad-date.md"
+    bad_date.write_text(
+        '---\nid: "ADR-991"\ntitle: "Bad Date"\nstatus: "Proposed"\n'
+        'date: "not-a-date"\nconfidence: "Low"\nimpact: "Low"\ntags: ["test"]\n---\n# ADR-991: Bad Date\n',
+        encoding="utf-8",
+    )
+    errs = schema_validator.validate_file(str(bad_date), str(adr_schema))
+    assert errs and any("not-a-date" in e for e in errs)
+
+
+def test_check_terminal_spawning_blocks_create_new_console(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cap = tmp_path / "CAPABILITY" / "TOOLS"
+    cap.mkdir(parents=True)
+    (cap / "bad.py").write_text(
+        "import subprocess\nsubprocess.Popen(['echo'], creationflags=subprocess.CREATE_NEW_CONSOLE)\n",
+        encoding="utf-8",
+    )
+    (cap / "good.py").write_text(
+        "# comment mentioning gnome-terminal is fine\nimport subprocess\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(critic, "PROJECT_ROOT", tmp_path)
+    hits = critic.check_terminal_spawning()
+    assert len(hits) == 1
+    assert "bad.py" in hits[0]
+
+
+def test_token_receipt_deterministic_hash_and_jobspec_schema_validation() -> None:
+    import json
+    from jsonschema import Draft7Validator
+    from CAPABILITY.PRIMITIVES.token_receipt import TokenReceipt, TokenizerInfo
+
+    tok = TokenizerInfo(library="word-count-proxy", encoding="fallback", version="1.0")
+    r1 = TokenReceipt(
+        operation="scl_decode",
+        tokens_in=5,
+        tokens_out=2,
+        baseline_equiv=100,
+        tokenizer=tok,
+        timestamp_utc="2026-12-06T00:00:01Z",
+    )
+    r2 = TokenReceipt(
+        operation="scl_decode",
+        tokens_in=5,
+        tokens_out=2,
+        baseline_equiv=100,
+        tokenizer=tok,
+        timestamp_utc="2026-12-06T00:05:09Z",
+    )
+    assert r1.receipt_hash == r2.receipt_hash
+
+    jobspec_schema = json.loads((REPO_ROOT / "LAW" / "SCHEMAS" / "jobspec.schema.json").read_text(encoding="utf-8"))
+    jobspec_ok = json.loads(
+        (REPO_ROOT / "LAW" / "CONTRACTS" / "fixtures" / "catalytic" / "phase0" / "valid" / "jobspec_ok.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    jobspec_ok["token_receipt"] = r1.to_dict()
+    errors = list(Draft7Validator(jobspec_schema).iter_errors(jobspec_ok))
+    assert errors == []
+
+
+def test_elo_engine_salvaged_fixes(tmp_path: Path) -> None:
+    from CAPABILITY.PRIMITIVES.elo_db import EloDatabase
+    from CAPABILITY.PRIMITIVES.elo_engine import EloEngine
+
+    db = EloDatabase(str(tmp_path / "elo.db"))
+    try:
+        engine = EloEngine(db, updates_log_path=str(tmp_path / "elo_updates.jsonl"))
+        # Repeated losses reach VERY_LOW (< 800) instead of being clamped unreachable at 800
+        score = 1000.0
+        for _ in range(40):
+            score = engine.update_elo("file", "stale.md", outcome=0.0, opponent_elo=600.0)
+        assert 600.0 <= score < 800.0
+        assert engine.get_tier(score) == "VERY_LOW"
+        assert db.get_entity("file", "stale.md") is not None
+
+        # Search log cursor prevents replaying the same entry twice
+        search_log = tmp_path / "search_log.jsonl"
+        search_log.write_text(
+            '{"timestamp": "2026-12-06T01:00:00Z", "tool": "cortex_query", "results": [{"file_path": "AGENTS.md", "rank": 1}]}\n',
+            encoding="utf-8",
+        )
+        assert engine.process_search_log(str(search_log)) == 1
+        assert engine.process_search_log(str(search_log)) == 0
+    finally:
+        db.close()

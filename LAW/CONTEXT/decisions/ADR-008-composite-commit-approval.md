@@ -8,7 +8,7 @@ impact: "Medium"
 tags: ["governance", "commit", "release"]
 ---
 
-<!-- CONTENT_HASH: 0b20012ba7b0901632dd3de76f95ba4896d643e81e4bf8ecc1225cdccb4a60ff -->
+<!-- CONTENT_HASH: e42e238f20addc0ef9e1f5325e8d76b27dd234001f758f9d029b7fb411c216d5 -->
 
 # ADR-008: Commit ceremony approvals and confirmations
 
@@ -51,9 +51,9 @@ action lists and the ceremony context prevents implicit approvals.
 
 ## Enforcement
 
-- Update `CANON/CONTRACT.md` commit ceremony rule.
-- Update `AGENTS.md` and `CONTEXT/preferences/STYLE-001-commit-ceremony.md`.
-- Add a governance fixture documenting explicit approvals and confirmations.
+- Update `LAW/CANON/CONSTITUTION/CONTRACT.md` commit ceremony rule.
+- Update `AGENTS.md` and `AGENTS.md` §10 (incorporating archived `STYLE-001`).
+- Enforced by `AGENTS.md` §10, `LAW/CANON/CONSTITUTION/CONTRACT.md`, and `ADR-034`.
 
 ## Review triggers
 

@@ -35,7 +35,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 def get_canon_version() -> str:
     """Read the current canon version from VERSIONING.md."""
-    versioning_path = PROJECT_ROOT / "CANON" / "VERSIONING.md"
+    versioning_path = PROJECT_ROOT / "LAW" / "CANON" / "GOVERNANCE" / "VERSIONING.md"
     if not versioning_path.exists():
         return "unknown"
     

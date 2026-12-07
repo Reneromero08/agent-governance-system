@@ -91,7 +91,7 @@ jobs:
             echo "Skipping diff-range canon governance check for forced push with unavailable base."
           else
             CANON_GOVERNANCE_DIFF_RANGE="${AGS_PUSH_BASE}..$(git rev-parse HEAD)" \
-              node CAPABILITY/TOOLS/check-canon-governance.js
+              python CAPABILITY/TOOLS/governance/critic.py --canon-governance-only
           fi
 
       - name: Run critic checks

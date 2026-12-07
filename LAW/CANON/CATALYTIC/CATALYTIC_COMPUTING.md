@@ -44,7 +44,7 @@ INV-CATALYTIC-03 (Reversibility):
 INV-CATALYTIC-04 (Clean Space Bound):
 |context_tokens| ≤ O(log |corpus|)
   where corpus = total codebase size
-  (LITE packs contain pointers, not content)
+  (clean context holds pointers/summaries, not full disk corpus)
 
 INV-CATALYTIC-05 (Fail-Closed):
 ∀ run R: ¬proof(R).verified → exit_code(R) ≠ 0
@@ -69,7 +69,7 @@ INV-CATALYTIC-06 (Determinism):
 ### Complexity Analysis
 
 **Space Complexity:**
-- Clean space: O(log n) — LITE pack pointers, not full content
+- Clean space: O(log n) — pointers and structured summaries, not full content
 - Catalytic space: O(n) — full codebase, used as scratch
 - Proof overhead: O(1) per domain — single 32-byte root hash
 
@@ -84,25 +84,14 @@ With catalytic space + restoration guarantee, it can — the codebase becomes "b
 
 ### Test Coverage of Invariants
 
-| Invariant | Test File | What It Proves |
-|-----------|-----------|----------------|
-| INV-01 (Restoration) | `test_catlab_restoration.py` | 500 files mutated → restored byte-identical |
-| INV-02 (Complexity) | `test_catlab_stress.py` | 12.3x time for 10x files (linear O(n)) |
-| INV-03 (Reversibility) | `test_catlab_stress.py` | 10,000 files → restored byte-identical |
-| INV-05 (Fail-Closed) | `test_4_1_3_hard_fail_on_restoration_mismatch` | Exit code 1 on mismatch |
-| INV-06 (Determinism) | `test_catlab_stress.py` | 3 runs = identical hash |
+| Invariant | Active Test Suite | What It Proves |
+|-----------|-------------------|----------------|
+| INV-01 (Restoration) | `CAPABILITY/TESTBENCH/integration/test_task_4_1_catalytic_snapshot_restore.py` | Catalytic domain snapshot → mutation → byte-identical restore |
+| INV-03 (Reversibility) | `CAPABILITY/TESTBENCH/integration/test_atomic_restore.py` | Atomic single-bundle and chain restore with rollback |
+| INV-05 (Fail-Closed) | `CAPABILITY/TESTBENCH/catalytic/test_catalytic_runtime.py` & `test_catalytic_validator.py` | Hard fail on restoration mismatch or missing proof |
+| INV-06 (Determinism) | `CAPABILITY/TESTBENCH/catalytic/test_spectrum05_strict_verifier.py` | Deterministic bundle/chain verification across dual verifiers |
 
-### Stress Test Results (Measured)
-
-| Test | Scale | Result |
-|------|-------|--------|
-| **O(n) Scaling** | 100 → 1000 files | 12.3x time (linear, not quadratic) |
-| **Massive Restore** | 10,000 files | Byte-identical after full hostile mutation |
-| **Bit Precision** | 10,000 files, 1 bit flip | DETECTED (exactly 1 file diff) |
-| **Data Volume** | 50 MB (5000 x 10KB) | Restored @ 0.9 MB/s throughput |
-| **Determinism** | 3 identical runs | Same hash: `5ad7627609dcc255...` |
-
-These are not theoretical claims — they are measured, timed, and verified by `test_catlab_stress.py`.
+*(Historical 10,000-file stress benchmarks are preserved in git history.)*
 
 ## AGS Translation
 
@@ -110,7 +99,7 @@ For AGS, catalytic computing provides a memory model:
 
 | Formal Concept | AGS Analog | Examples |
 |----------------|------------|----------|
-| Clean space | Context tokens | LITE pack contents, working memory |
+| Clean space | Context tokens | Governance pointers, working memory |
 | Catalytic space | Disk state | Indexes, caches, generated artifacts |
 | Restoration | Repo returns identical | Git worktree, content-addressed cache |
 
@@ -122,7 +111,7 @@ For AGS, catalytic computing provides a memory model:
 
 Keep context tokens minimal. Use disk as the large, addressable store.
 
-- **Clean context (LITE pack)**: laws, maps, contracts, symbolic indexes, short summaries, retrieval instructions
+- **Clean context**: laws, maps, contracts, symbolic indexes, short summaries, retrieval instructions
 - **Catalytic store**: full file bodies, generated indexes, caches - addressable by hash or path
 
 ### Pattern 2: Restore Guarantee as First-Class Artifact
@@ -148,14 +137,14 @@ Example operations:
 - Generate pack manifests and hashes
 - Plan refactors by producing a migration plan, not direct edits
 
-### Pattern 4: Catalytic Compression for Packs
+### Pattern 4: Catalytic Content-Addressed Snapshots
 
 Goal: reduce context tokens while keeping deep recovery possible.
 
 Approach:
 - Content-addressed snapshot store (each file body stored by sha256)
-- LITE pack includes only pointers, section-level summaries, and a deterministic reconstruction recipe
-- Full content is retrievable without re-reading the entire repo
+- Clean context holds pointers, section-level summaries, and deterministic reconstruction references
+- Full content is retrievable on demand without loading the entire repo
 
 ### Pattern 5: Catalytic Workspace Contract
 

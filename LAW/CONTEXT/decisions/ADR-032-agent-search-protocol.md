@@ -1,60 +1,45 @@
 ---
 id: "ADR-032"
-title: "Agent Search Protocol (Semantic by Default)"
+title: "Agent Search Protocol (Structured & Grep Routing)"
 status: "Accepted"
 date: "2026-01-02"
+review_date: null
 confidence: "High"
 impact: "High"
 tags: ["governance", "agents", "search", "protocol"]
-priority: "High"
 ---
 
-# ADR-032: Agent Search Protocol (Semantic by Default)
+# ADR-032: Agent Search Protocol (Structured & Grep Routing)
 
 ## Context
 
-For nearly a month, agents have had access to high-quality semantic search tools (`semantic_search`, `cortex_query`) but have defaulted to using `grep_search` (keyword search) for almost all queries. This behavior is inefficient for several reasons:
-1.  **Missed Connections**: Keyword search only finds exact string matches, missing conceptual relationships vital for understanding a complex system like AGS.
-2.  **Token Waste**: Passing full file contents from grep results wastes tokens compared to the optimized chunks returned by the semantic index (96% token savings).
-3.  **Entropy**: Relying on brute-force keyword search increases "systemic surprise" (free energy) by failing to leverage the system's own crystallized knowledge structure.
-
-The system needs a clear, governed decision framework (protocol) to dictate when agents must use which search tool.
+Agents need a clear, deterministic decision framework for choosing between MCP governance search tools (`cortex_query`, `context_search`, `canon_read`) and exact keyword/code search (`rg` / `grep`) so they do not waste tokens reading entire governance directories when targeted section lookup suffices.
 
 ## Decision
 
-We adopt the **Agent Search Protocol** as a mandatory governance standard for all agents operating within the repository.
+We adopt the **Agent Search Protocol** as a standard for agents operating within the repository (updated per `ADR-046` and `AGS_ROADMAP_V4.md` §3.11.9 following the pure-stdlib MCP rebuild):
 
 ### 1. The Protocol
-The protocol is defined by a strict decision tree:
 
-*   **Conceptual Queries** (e.g., "How does compression work?", "What is the relationship between X and Y?"):
-    *   **MUST** use `semantic_search`.
-    *   **Rationale**: Leveraging the vector index is faster, cheaper, and yields better qualitative results.
-*   **Exact String/Path Matches** (e.g., "Find all files containing 'SPECTRUM-02'", "Where is 'MEMORY/LLM_PACKER'?"):
-    *   **MUST** use `grep_search`.
-    *   **Rationale**: Semantic search is probabilistic; keyword search is deterministic and necessary for code refactoring or specific target location.
-*   **Structured Lookups** (e.g., "Find all ADRs about governance"):
-    *   **SHOULD** use `cortex_query` or `context_search`.
-    *   **Rationale**: Queries against the structured metadata index are most efficient for entity retrieval.
-*   **Ambiguous Queries**:
-    *   **SHOULD** try `semantic_search` first.
-    *   **Rationale**: It is better to start broad and narrow down than to miss the target entirely with a failed keyword guess.
+- **Governance, ADR, Map & INBOX Lookups** (e.g., "What are the rules for output roots?", "Find ADRs about isolation"):
+  - **MUST** prefer MCP `cortex_query` (heading-aware section snippets), `context_search`, or `canon_read`.
+- **Exact String, Symbol & Code Searches** (e.g., "Find all callers of `SPECTRUM-02`", "Find `GuardedWriter` imports"):
+  - **MUST** use `rg` / `grep_search`.
+- **Cross-Session Semantic Memory** (when `resident.db` is active):
+  - Use `resident.db` for cross-session memory rather than stale whole-repo mirror DBs.
 
 ### 2. Location
-The protocol is codified in `LAW/CANON/AGENT_SEARCH_PROTOCOL.md` and referenced mandatorily in `AGENTS.md`.
+The protocol is summarized directly in `AGENTS.md` §0.2 (historical `AGENT_SEARCH_PROTOCOL.md` archived under `LAW/CANON/archive/` per `ADR-046`).
 
 ## Consequences
 
 ### Positive
-*   **Higher Intelligence**: Agents will retrieve more relevant, conceptually linked information.
-*   **Lower Cost**: Significant reduction in token usage by retrieving relevant chunks instead of full files.
-*   **Systemic Intuition**: Aligns agent behavior with the "Free Energy Principle" by using the system's internal model (vectors) to minimize surprise.
+- Deterministic, zero-ML-dependency governance lookup via pure-stdlib MCP `cortex_query`.
+- Fast exact code search via native `rg`/Git.
 
 ### Negative
-*   **Habit Breaking**: Current agent prompts/habits heavily favor `grep`; this requires explicit instruction (which has been added to `AGENTS.md`).
-*   **Tool Overhead**: Agents must choose between multiple search tools instead of defaulting to one.
+- Agents must pick the appropriate surface (`cortex_query`/`context_search` vs `rg`) instead of brute-forcing full files.
 
-## Implementation status
-*   [x] Protocol Document created: `LAW/CANON/AGENT_SEARCH_PROTOCOL.md` (2026-01-02)
-*   [x] `AGENTS.md` updated with mandatory instruction (2026-01-02)
-*   [ ] Tool enforcement (future `critic.py` check)
+## Enforcement
+
+- Documented in `AGENTS.md` §0.2 and exposed via `CAPABILITY/MCP/server.py` (`cortex_query`, `context_search`, `canon_read`).
