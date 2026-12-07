@@ -1,0 +1,5114 @@
+{
+  "probe": "probe3_suffix_bisimulation_nonmonotone",
+  "frame": "exploration",
+  "carrier": "catalytic_tape",
+  "elapsed_seconds": 0.5546,
+  "reversible_bijection_checks": {
+    "toffoli_sponge": true,
+    "fredkin_sponge": true
+  },
+  "part_3a_nfa_baseline_and_extension": {
+    "fast_vs_bruteforce_crosscheck_ok": true,
+    "homogeneous_formula_ok": true,
+    "report_d6_repro_exact_14_ok": true,
+    "homogeneous_and": [
+      {
+        "depth": 2,
+        "raw_states": 4,
+        "live_states": 3,
+        "ranks_live": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "ranks_all": [
+          2,
+          4,
+          4,
+          4
+        ],
+        "expected_live": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "matches_formula": true
+      },
+      {
+        "depth": 3,
+        "raw_states": 8,
+        "live_states": 4,
+        "ranks_live": [
+          2,
+          4,
+          4,
+          4,
+          4
+        ],
+        "ranks_all": [
+          2,
+          5,
+          5,
+          5,
+          5
+        ],
+        "expected_live": [
+          2,
+          4,
+          4,
+          4,
+          4
+        ],
+        "matches_formula": true
+      },
+      {
+        "depth": 4,
+        "raw_states": 16,
+        "live_states": 5,
+        "ranks_live": [
+          2,
+          4,
+          5,
+          5,
+          5,
+          5
+        ],
+        "ranks_all": [
+          2,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "expected_live": [
+          2,
+          4,
+          5,
+          5,
+          5,
+          5
+        ],
+        "matches_formula": true
+      },
+      {
+        "depth": 5,
+        "raw_states": 32,
+        "live_states": 6,
+        "ranks_live": [
+          2,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "ranks_all": [
+          2,
+          5,
+          6,
+          7,
+          7,
+          7,
+          7
+        ],
+        "expected_live": [
+          2,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "matches_formula": true
+      },
+      {
+        "depth": 6,
+        "raw_states": 64,
+        "live_states": 7,
+        "ranks_live": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          7,
+          7,
+          7
+        ],
+        "ranks_all": [
+          2,
+          5,
+          6,
+          7,
+          8,
+          8,
+          8,
+          8
+        ],
+        "expected_live": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          7,
+          7,
+          7
+        ],
+        "matches_formula": true
+      },
+      {
+        "depth": 7,
+        "raw_states": 128,
+        "live_states": 8,
+        "ranks_live": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          8,
+          8,
+          8
+        ],
+        "ranks_all": [
+          2,
+          5,
+          6,
+          7,
+          8,
+          9,
+          9,
+          9,
+          9
+        ],
+        "expected_live": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          8,
+          8,
+          8
+        ],
+        "matches_formula": true
+      },
+      {
+        "depth": 8,
+        "raw_states": 256,
+        "live_states": 9,
+        "ranks_live": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          9,
+          9,
+          9
+        ],
+        "ranks_all": [
+          2,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          10,
+          10,
+          10
+        ],
+        "expected_live": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          9,
+          9,
+          9
+        ],
+        "matches_formula": true
+      }
+    ],
+    "homogeneous_or": [
+      {
+        "depth": 2,
+        "raw_states": 4,
+        "live_states": 3,
+        "ranks_live": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "matches_formula": true
+      },
+      {
+        "depth": 3,
+        "raw_states": 8,
+        "live_states": 4,
+        "ranks_live": [
+          2,
+          4,
+          4,
+          4,
+          4
+        ],
+        "matches_formula": true
+      },
+      {
+        "depth": 4,
+        "raw_states": 16,
+        "live_states": 5,
+        "ranks_live": [
+          2,
+          4,
+          5,
+          5,
+          5,
+          5
+        ],
+        "matches_formula": true
+      },
+      {
+        "depth": 5,
+        "raw_states": 32,
+        "live_states": 6,
+        "ranks_live": [
+          2,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "matches_formula": true
+      },
+      {
+        "depth": 6,
+        "raw_states": 64,
+        "live_states": 7,
+        "ranks_live": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          7,
+          7,
+          7
+        ],
+        "matches_formula": true
+      },
+      {
+        "depth": 7,
+        "raw_states": 128,
+        "live_states": 8,
+        "ranks_live": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          8,
+          8,
+          8
+        ],
+        "matches_formula": true
+      },
+      {
+        "depth": 8,
+        "raw_states": 256,
+        "live_states": 9,
+        "ranks_live": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          9,
+          9,
+          9
+        ],
+        "matches_formula": true
+      }
+    ],
+    "report_d6_repro": {
+      "alternating": {
+        "ops": [
+          "and",
+          "or",
+          "and",
+          "or",
+          "and",
+          "or"
+        ],
+        "ranks_all": [
+          2,
+          7,
+          14,
+          14,
+          14,
+          14
+        ],
+        "ranks_live": [
+          2,
+          6,
+          13,
+          13,
+          13,
+          13
+        ],
+        "live_states": 21,
+        "dead_states": 43,
+        "matches_report_2_7_14_14_14_14": true
+      },
+      "nonperiodic": {
+        "ops": [
+          "and",
+          "and",
+          "or",
+          "and",
+          "or",
+          "or"
+        ],
+        "ranks_all": [
+          2,
+          7,
+          14,
+          14,
+          14,
+          14
+        ],
+        "ranks_live": [
+          2,
+          6,
+          13,
+          13,
+          13,
+          13
+        ],
+        "live_states": 18,
+        "dead_states": 46,
+        "matches_report_2_7_14_14_14_14": true
+      },
+      "reverse_nonperiodic": {
+        "ops": [
+          "or",
+          "or",
+          "and",
+          "or",
+          "and",
+          "and"
+        ],
+        "ranks_all": [
+          2,
+          7,
+          14,
+          14,
+          14,
+          14
+        ],
+        "ranks_live": [
+          2,
+          6,
+          13,
+          13,
+          13,
+          13
+        ],
+        "live_states": 18,
+        "dead_states": 46,
+        "matches_report_2_7_14_14_14_14": true
+      }
+    },
+    "alternating_and_or_d2_to_d10": [
+      {
+        "depth": 2,
+        "raw_states": 4,
+        "live_states": 3,
+        "fib_d_plus_1": 2,
+        "rank_all_at_L_d": 4,
+        "rank_all_at_L_d_plus_2": 4,
+        "rank_live_at_L_d": 3,
+        "rank_live_at_L_d_plus_2": 3,
+        "log2_rank_live_over_d": 0.792481
+      },
+      {
+        "depth": 3,
+        "raw_states": 8,
+        "live_states": 5,
+        "fib_d_plus_1": 3,
+        "rank_all_at_L_d": 6,
+        "rank_all_at_L_d_plus_2": 6,
+        "rank_live_at_L_d": 5,
+        "rank_live_at_L_d_plus_2": 5,
+        "log2_rank_live_over_d": 0.773976
+      },
+      {
+        "depth": 4,
+        "raw_states": 16,
+        "live_states": 8,
+        "fib_d_plus_1": 5,
+        "rank_all_at_L_d": 9,
+        "rank_all_at_L_d_plus_2": 9,
+        "rank_live_at_L_d": 8,
+        "rank_live_at_L_d_plus_2": 8,
+        "log2_rank_live_over_d": 0.75
+      },
+      {
+        "depth": 5,
+        "raw_states": 32,
+        "live_states": 13,
+        "fib_d_plus_1": 8,
+        "rank_all_at_L_d": 12,
+        "rank_all_at_L_d_plus_2": 12,
+        "rank_live_at_L_d": 11,
+        "rank_live_at_L_d_plus_2": 11,
+        "log2_rank_live_over_d": 0.691886
+      },
+      {
+        "depth": 6,
+        "raw_states": 64,
+        "live_states": 21,
+        "fib_d_plus_1": 13,
+        "rank_all_at_L_d": 14,
+        "rank_all_at_L_d_plus_2": 14,
+        "rank_live_at_L_d": 13,
+        "rank_live_at_L_d_plus_2": 13,
+        "log2_rank_live_over_d": 0.61674
+      },
+      {
+        "depth": 7,
+        "raw_states": 128,
+        "live_states": 34,
+        "fib_d_plus_1": 21,
+        "rank_all_at_L_d": 17,
+        "rank_all_at_L_d_plus_2": 17,
+        "rank_live_at_L_d": 16,
+        "rank_live_at_L_d_plus_2": 16,
+        "log2_rank_live_over_d": 0.571429
+      },
+      {
+        "depth": 8,
+        "raw_states": 256,
+        "live_states": 55,
+        "fib_d_plus_1": 34,
+        "rank_all_at_L_d": 21,
+        "rank_all_at_L_d_plus_2": 21,
+        "rank_live_at_L_d": 20,
+        "rank_live_at_L_d_plus_2": 20,
+        "log2_rank_live_over_d": 0.540241
+      },
+      {
+        "depth": 9,
+        "raw_states": 512,
+        "live_states": 89,
+        "fib_d_plus_1": 55,
+        "rank_all_at_L_d": 26,
+        "rank_all_at_L_d_plus_2": 26,
+        "rank_live_at_L_d": 25,
+        "rank_live_at_L_d_plus_2": 25,
+        "log2_rank_live_over_d": 0.515984
+      },
+      {
+        "depth": 10,
+        "raw_states": 1024,
+        "live_states": 144,
+        "fib_d_plus_1": 89,
+        "rank_all_at_L_d": 33,
+        "rank_all_at_L_d_plus_2": 33,
+        "rank_live_at_L_d": 32,
+        "rank_live_at_L_d_plus_2": 32,
+        "log2_rank_live_over_d": 0.5
+      }
+    ],
+    "thue_morse_and_or_d2_to_d10": [
+      {
+        "depth": 2,
+        "ops": [
+          "and",
+          "or"
+        ],
+        "raw_states": 4,
+        "live_states": 3,
+        "rank_all_at_L_d": 4,
+        "rank_all_at_L_d_plus_2": 4,
+        "rank_live_at_L_d": 3,
+        "rank_live_at_L_d_plus_2": 3,
+        "log2_rank_live_over_d": 0.792481
+      },
+      {
+        "depth": 3,
+        "ops": [
+          "and",
+          "or",
+          "or"
+        ],
+        "raw_states": 8,
+        "live_states": 5,
+        "rank_all_at_L_d": 6,
+        "rank_all_at_L_d_plus_2": 6,
+        "rank_live_at_L_d": 5,
+        "rank_live_at_L_d_plus_2": 5,
+        "log2_rank_live_over_d": 0.773976
+      },
+      {
+        "depth": 4,
+        "ops": [
+          "and",
+          "or",
+          "or",
+          "and"
+        ],
+        "raw_states": 16,
+        "live_states": 7,
+        "rank_all_at_L_d": 8,
+        "rank_all_at_L_d_plus_2": 8,
+        "rank_live_at_L_d": 7,
+        "rank_live_at_L_d_plus_2": 7,
+        "log2_rank_live_over_d": 0.701839
+      },
+      {
+        "depth": 5,
+        "ops": [
+          "and",
+          "or",
+          "or",
+          "and",
+          "or"
+        ],
+        "raw_states": 32,
+        "live_states": 12,
+        "rank_all_at_L_d": 11,
+        "rank_all_at_L_d_plus_2": 11,
+        "rank_live_at_L_d": 10,
+        "rank_live_at_L_d_plus_2": 10,
+        "log2_rank_live_over_d": 0.664386
+      },
+      {
+        "depth": 6,
+        "ops": [
+          "and",
+          "or",
+          "or",
+          "and",
+          "or",
+          "and"
+        ],
+        "raw_states": 64,
+        "live_states": 19,
+        "rank_all_at_L_d": 14,
+        "rank_all_at_L_d_plus_2": 14,
+        "rank_live_at_L_d": 13,
+        "rank_live_at_L_d_plus_2": 13,
+        "log2_rank_live_over_d": 0.61674
+      },
+      {
+        "depth": 7,
+        "ops": [
+          "and",
+          "or",
+          "or",
+          "and",
+          "or",
+          "and",
+          "and"
+        ],
+        "raw_states": 128,
+        "live_states": 31,
+        "rank_all_at_L_d": 18,
+        "rank_all_at_L_d_plus_2": 18,
+        "rank_live_at_L_d": 17,
+        "rank_live_at_L_d_plus_2": 17,
+        "log2_rank_live_over_d": 0.583923
+      },
+      {
+        "depth": 8,
+        "ops": [
+          "and",
+          "or",
+          "or",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or"
+        ],
+        "raw_states": 256,
+        "live_states": 43,
+        "rank_all_at_L_d": 24,
+        "rank_all_at_L_d_plus_2": 24,
+        "rank_live_at_L_d": 23,
+        "rank_live_at_L_d_plus_2": 23,
+        "log2_rank_live_over_d": 0.565445
+      },
+      {
+        "depth": 9,
+        "ops": [
+          "and",
+          "or",
+          "or",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "or"
+        ],
+        "raw_states": 512,
+        "live_states": 74,
+        "rank_all_at_L_d": 27,
+        "rank_all_at_L_d_plus_2": 27,
+        "rank_live_at_L_d": 26,
+        "rank_live_at_L_d_plus_2": 26,
+        "log2_rank_live_over_d": 0.522271
+      },
+      {
+        "depth": 10,
+        "ops": [
+          "and",
+          "or",
+          "or",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "or",
+          "and"
+        ],
+        "raw_states": 1024,
+        "live_states": 105,
+        "rank_all_at_L_d": 38,
+        "rank_all_at_L_d_plus_2": 38,
+        "rank_live_at_L_d": 37,
+        "rank_live_at_L_d_plus_2": 37,
+        "log2_rank_live_over_d": 0.520945
+      }
+    ]
+  },
+  "part_3b_3c_mealy_families": {
+    "homogeneous_AND": {
+      "family": "homogeneous_AND",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        {
+          "depth": 2,
+          "bond_bits": 2,
+          "raw_states": 4,
+          "warm_reachable_states": 3,
+          "r_exact_all": 3,
+          "r_exact_warm": 3,
+          "log2_r_exact_over_d": 0.792481,
+          "log2_r_exact_over_bond_bits": 0.792481,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 3,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.089e-13,
+            "power_iters": 46,
+            "prng_l1_diff": null,
+            "r_support": 3,
+            "r_67pct": 2,
+            "r_90pct": 3,
+            "r_99pct": 3,
+            "entropy_bits": 1.5,
+            "perplexity": 2.8284,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.25,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.792481,
+          "log2_r90_over_bond_bits": 0.792481,
+          "entropy_over_bond_bits": 0.75
+        },
+        {
+          "depth": 3,
+          "bond_bits": 3,
+          "raw_states": 8,
+          "warm_reachable_states": 4,
+          "r_exact_all": 4,
+          "r_exact_warm": 4,
+          "log2_r_exact_over_d": 0.666667,
+          "log2_r_exact_over_bond_bits": 0.666667,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 6,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.416e-13,
+            "power_iters": 50,
+            "prng_l1_diff": null,
+            "r_support": 4,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 4,
+            "entropy_bits": 1.75,
+            "perplexity": 3.3636,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.125,
+            "next_bit_err_keep_r67": 0.0625,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.666667,
+          "log2_r90_over_bond_bits": 0.666667,
+          "entropy_over_bond_bits": 0.583333
+        },
+        {
+          "depth": 4,
+          "bond_bits": 4,
+          "raw_states": 16,
+          "warm_reachable_states": 5,
+          "r_exact_all": 5,
+          "r_exact_warm": 5,
+          "log2_r_exact_over_d": 0.580482,
+          "log2_r_exact_over_bond_bits": 0.580482,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 10,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.109e-13,
+            "power_iters": 53,
+            "prng_l1_diff": 0.000925,
+            "r_support": 5,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 5,
+            "entropy_bits": 1.875,
+            "perplexity": 3.668,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.03125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.5,
+          "log2_r90_over_bond_bits": 0.5,
+          "entropy_over_bond_bits": 0.46875
+        },
+        {
+          "depth": 5,
+          "bond_bits": 5,
+          "raw_states": 32,
+          "warm_reachable_states": 6,
+          "r_exact_all": 6,
+          "r_exact_warm": 6,
+          "log2_r_exact_over_d": 0.516993,
+          "log2_r_exact_over_bond_bits": 0.516993,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 15,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 5
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.28e-13,
+            "power_iters": 57,
+            "prng_l1_diff": null,
+            "r_support": 6,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 6,
+            "entropy_bits": 1.9375,
+            "perplexity": 3.8304,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.03125,
+            "next_bit_err_keep_r67": 0.015625,
+            "next_bit_err_keep_r90": 0.015625
+          },
+          "log2_r90_over_d": 0.4,
+          "log2_r90_over_bond_bits": 0.4,
+          "entropy_over_bond_bits": 0.3875
+        },
+        {
+          "depth": 6,
+          "bond_bits": 6,
+          "raw_states": 64,
+          "warm_reachable_states": 7,
+          "r_exact_all": 7,
+          "r_exact_warm": 7,
+          "log2_r_exact_over_d": 0.467892,
+          "log2_r_exact_over_bond_bits": 0.467892,
+          "refinement_rounds": 6,
+          "distinguishing_control": {
+            "pairs_checked": 21,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 6
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.225e-13,
+            "power_iters": 60,
+            "prng_l1_diff": null,
+            "r_support": 7,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 7,
+            "entropy_bits": 1.96875,
+            "perplexity": 3.9143,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.015625,
+            "next_bit_err_keep_r67": 0.007813,
+            "next_bit_err_keep_r90": 0.007813
+          },
+          "log2_r90_over_d": 0.333333,
+          "log2_r90_over_bond_bits": 0.333333,
+          "entropy_over_bond_bits": 0.328125
+        },
+        {
+          "depth": 7,
+          "bond_bits": 7,
+          "raw_states": 128,
+          "warm_reachable_states": 8,
+          "r_exact_all": 8,
+          "r_exact_warm": 8,
+          "log2_r_exact_over_d": 0.428571,
+          "log2_r_exact_over_bond_bits": 0.428571,
+          "refinement_rounds": 7,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 7
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.88e-13,
+            "power_iters": 62,
+            "prng_l1_diff": null,
+            "r_support": 8,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 7,
+            "entropy_bits": 1.984375,
+            "perplexity": 3.9569,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.007812,
+            "next_bit_err_keep_r67": 0.003906,
+            "next_bit_err_keep_r90": 0.003906
+          },
+          "log2_r90_over_d": 0.285714,
+          "log2_r90_over_bond_bits": 0.285714,
+          "entropy_over_bond_bits": 0.283482
+        },
+        {
+          "depth": 8,
+          "bond_bits": 8,
+          "raw_states": 256,
+          "warm_reachable_states": 9,
+          "r_exact_all": 9,
+          "r_exact_warm": 9,
+          "log2_r_exact_over_d": 0.396241,
+          "log2_r_exact_over_bond_bits": 0.396241,
+          "refinement_rounds": 8,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 8
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.425e-13,
+            "power_iters": 65,
+            "prng_l1_diff": null,
+            "r_support": 9,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 7,
+            "entropy_bits": 1.992188,
+            "perplexity": 3.9784,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.003906,
+            "next_bit_err_keep_r67": 0.001953,
+            "next_bit_err_keep_r90": 0.001953
+          },
+          "log2_r90_over_d": 0.25,
+          "log2_r90_over_bond_bits": 0.25,
+          "entropy_over_bond_bits": 0.249024
+        },
+        {
+          "depth": 9,
+          "bond_bits": 9,
+          "raw_states": 512,
+          "warm_reachable_states": 10,
+          "r_exact_all": 10,
+          "r_exact_warm": 10,
+          "log2_r_exact_over_d": 0.369103,
+          "log2_r_exact_over_bond_bits": 0.369103,
+          "refinement_rounds": 9,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 9
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.778e-13,
+            "power_iters": 67,
+            "prng_l1_diff": null,
+            "r_support": 10,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 7,
+            "entropy_bits": 1.996094,
+            "perplexity": 3.9892,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.001953,
+            "next_bit_err_keep_r67": 0.000977,
+            "next_bit_err_keep_r90": 0.000977
+          },
+          "log2_r90_over_d": 0.222222,
+          "log2_r90_over_bond_bits": 0.222222,
+          "entropy_over_bond_bits": 0.221788
+        },
+        {
+          "depth": 10,
+          "bond_bits": 10,
+          "raw_states": 1024,
+          "warm_reachable_states": 11,
+          "r_exact_all": 11,
+          "r_exact_warm": 11,
+          "log2_r_exact_over_d": 0.345943,
+          "log2_r_exact_over_bond_bits": 0.345943,
+          "refinement_rounds": 10,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 10
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.049e-13,
+            "power_iters": 69,
+            "prng_l1_diff": null,
+            "r_support": 11,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 7,
+            "entropy_bits": 1.998047,
+            "perplexity": 3.9946,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.000977,
+            "next_bit_err_keep_r67": 0.000488,
+            "next_bit_err_keep_r90": 0.000488
+          },
+          "log2_r90_over_d": 0.2,
+          "log2_r90_over_bond_bits": 0.2,
+          "entropy_over_bond_bits": 0.199805
+        }
+      ],
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact_warm": 11,
+      "final_log2_r_over_bond_bits": 0.345943,
+      "final_r_90pct": 4,
+      "final_entropy_over_bond_bits": 0.199805
+    },
+    "homogeneous_OR": {
+      "family": "homogeneous_OR",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        {
+          "depth": 2,
+          "bond_bits": 2,
+          "raw_states": 4,
+          "warm_reachable_states": 3,
+          "r_exact_all": 3,
+          "r_exact_warm": 3,
+          "log2_r_exact_over_d": 0.792481,
+          "log2_r_exact_over_bond_bits": 0.792481,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 3,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.09e-13,
+            "power_iters": 46,
+            "prng_l1_diff": null,
+            "r_support": 3,
+            "r_67pct": 2,
+            "r_90pct": 3,
+            "r_99pct": 3,
+            "entropy_bits": 1.5,
+            "perplexity": 2.8284,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.25,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.792481,
+          "log2_r90_over_bond_bits": 0.792481,
+          "entropy_over_bond_bits": 0.75
+        },
+        {
+          "depth": 3,
+          "bond_bits": 3,
+          "raw_states": 8,
+          "warm_reachable_states": 4,
+          "r_exact_all": 4,
+          "r_exact_warm": 4,
+          "log2_r_exact_over_d": 0.666667,
+          "log2_r_exact_over_bond_bits": 0.666667,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 6,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.416e-13,
+            "power_iters": 50,
+            "prng_l1_diff": null,
+            "r_support": 4,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 4,
+            "entropy_bits": 1.75,
+            "perplexity": 3.3636,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.125,
+            "next_bit_err_keep_r67": 0.0625,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.666667,
+          "log2_r90_over_bond_bits": 0.666667,
+          "entropy_over_bond_bits": 0.583333
+        },
+        {
+          "depth": 4,
+          "bond_bits": 4,
+          "raw_states": 16,
+          "warm_reachable_states": 5,
+          "r_exact_all": 5,
+          "r_exact_warm": 5,
+          "log2_r_exact_over_d": 0.580482,
+          "log2_r_exact_over_bond_bits": 0.580482,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 10,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.109e-13,
+            "power_iters": 53,
+            "prng_l1_diff": 0.0015,
+            "r_support": 5,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 5,
+            "entropy_bits": 1.875,
+            "perplexity": 3.668,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.03125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.5,
+          "log2_r90_over_bond_bits": 0.5,
+          "entropy_over_bond_bits": 0.46875
+        },
+        {
+          "depth": 5,
+          "bond_bits": 5,
+          "raw_states": 32,
+          "warm_reachable_states": 6,
+          "r_exact_all": 6,
+          "r_exact_warm": 6,
+          "log2_r_exact_over_d": 0.516993,
+          "log2_r_exact_over_bond_bits": 0.516993,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 15,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 5
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.279e-13,
+            "power_iters": 57,
+            "prng_l1_diff": null,
+            "r_support": 6,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 6,
+            "entropy_bits": 1.9375,
+            "perplexity": 3.8304,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.03125,
+            "next_bit_err_keep_r67": 0.015625,
+            "next_bit_err_keep_r90": 0.015625
+          },
+          "log2_r90_over_d": 0.4,
+          "log2_r90_over_bond_bits": 0.4,
+          "entropy_over_bond_bits": 0.3875
+        },
+        {
+          "depth": 6,
+          "bond_bits": 6,
+          "raw_states": 64,
+          "warm_reachable_states": 7,
+          "r_exact_all": 7,
+          "r_exact_warm": 7,
+          "log2_r_exact_over_d": 0.467892,
+          "log2_r_exact_over_bond_bits": 0.467892,
+          "refinement_rounds": 6,
+          "distinguishing_control": {
+            "pairs_checked": 21,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 6
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.226e-13,
+            "power_iters": 60,
+            "prng_l1_diff": null,
+            "r_support": 7,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 7,
+            "entropy_bits": 1.96875,
+            "perplexity": 3.9143,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.015625,
+            "next_bit_err_keep_r67": 0.007813,
+            "next_bit_err_keep_r90": 0.007813
+          },
+          "log2_r90_over_d": 0.333333,
+          "log2_r90_over_bond_bits": 0.333333,
+          "entropy_over_bond_bits": 0.328125
+        },
+        {
+          "depth": 7,
+          "bond_bits": 7,
+          "raw_states": 128,
+          "warm_reachable_states": 8,
+          "r_exact_all": 8,
+          "r_exact_warm": 8,
+          "log2_r_exact_over_d": 0.428571,
+          "log2_r_exact_over_bond_bits": 0.428571,
+          "refinement_rounds": 7,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 7
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.878e-13,
+            "power_iters": 62,
+            "prng_l1_diff": null,
+            "r_support": 8,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 7,
+            "entropy_bits": 1.984375,
+            "perplexity": 3.9569,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.007812,
+            "next_bit_err_keep_r67": 0.003906,
+            "next_bit_err_keep_r90": 0.003906
+          },
+          "log2_r90_over_d": 0.285714,
+          "log2_r90_over_bond_bits": 0.285714,
+          "entropy_over_bond_bits": 0.283482
+        },
+        {
+          "depth": 8,
+          "bond_bits": 8,
+          "raw_states": 256,
+          "warm_reachable_states": 9,
+          "r_exact_all": 9,
+          "r_exact_warm": 9,
+          "log2_r_exact_over_d": 0.396241,
+          "log2_r_exact_over_bond_bits": 0.396241,
+          "refinement_rounds": 8,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 7
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.424e-13,
+            "power_iters": 65,
+            "prng_l1_diff": null,
+            "r_support": 9,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 7,
+            "entropy_bits": 1.992188,
+            "perplexity": 3.9784,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.003906,
+            "next_bit_err_keep_r67": 0.001953,
+            "next_bit_err_keep_r90": 0.001953
+          },
+          "log2_r90_over_d": 0.25,
+          "log2_r90_over_bond_bits": 0.25,
+          "entropy_over_bond_bits": 0.249024
+        },
+        {
+          "depth": 9,
+          "bond_bits": 9,
+          "raw_states": 512,
+          "warm_reachable_states": 10,
+          "r_exact_all": 10,
+          "r_exact_warm": 10,
+          "log2_r_exact_over_d": 0.369103,
+          "log2_r_exact_over_bond_bits": 0.369103,
+          "refinement_rounds": 9,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 8
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.778e-13,
+            "power_iters": 67,
+            "prng_l1_diff": null,
+            "r_support": 10,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 7,
+            "entropy_bits": 1.996094,
+            "perplexity": 3.9892,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.001953,
+            "next_bit_err_keep_r67": 0.000977,
+            "next_bit_err_keep_r90": 0.000977
+          },
+          "log2_r90_over_d": 0.222222,
+          "log2_r90_over_bond_bits": 0.222222,
+          "entropy_over_bond_bits": 0.221788
+        },
+        {
+          "depth": 10,
+          "bond_bits": 10,
+          "raw_states": 1024,
+          "warm_reachable_states": 11,
+          "r_exact_all": 11,
+          "r_exact_warm": 11,
+          "log2_r_exact_over_d": 0.345943,
+          "log2_r_exact_over_bond_bits": 0.345943,
+          "refinement_rounds": 10,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 10
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.049e-13,
+            "power_iters": 69,
+            "prng_l1_diff": null,
+            "r_support": 11,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 7,
+            "entropy_bits": 1.998047,
+            "perplexity": 3.9946,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.000977,
+            "next_bit_err_keep_r67": 0.000488,
+            "next_bit_err_keep_r90": 0.000488
+          },
+          "log2_r90_over_d": 0.2,
+          "log2_r90_over_bond_bits": 0.2,
+          "entropy_over_bond_bits": 0.199805
+        }
+      ],
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact_warm": 11,
+      "final_log2_r_over_bond_bits": 0.345943,
+      "final_r_90pct": 4,
+      "final_entropy_over_bond_bits": 0.199805
+    },
+    "alternating_AND_OR": {
+      "family": "alternating_AND_OR",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        {
+          "depth": 2,
+          "bond_bits": 2,
+          "raw_states": 4,
+          "warm_reachable_states": 3,
+          "r_exact_all": 4,
+          "r_exact_warm": 3,
+          "log2_r_exact_over_d": 0.792481,
+          "log2_r_exact_over_bond_bits": 0.792481,
+          "refinement_rounds": 1,
+          "distinguishing_control": {
+            "pairs_checked": 3,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 1
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.089e-13,
+            "power_iters": 46,
+            "prng_l1_diff": null,
+            "r_support": 3,
+            "r_67pct": 2,
+            "r_90pct": 3,
+            "r_99pct": 3,
+            "entropy_bits": 1.5,
+            "perplexity": 2.8284,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.25,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.792481,
+          "log2_r90_over_bond_bits": 0.792481,
+          "entropy_over_bond_bits": 0.75
+        },
+        {
+          "depth": 3,
+          "bond_bits": 3,
+          "raw_states": 8,
+          "warm_reachable_states": 4,
+          "r_exact_all": 6,
+          "r_exact_warm": 3,
+          "log2_r_exact_over_d": 0.528321,
+          "log2_r_exact_over_bond_bits": 0.528321,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 3,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.089e-13,
+            "power_iters": 46,
+            "prng_l1_diff": null,
+            "r_support": 3,
+            "r_67pct": 2,
+            "r_90pct": 3,
+            "r_99pct": 3,
+            "entropy_bits": 1.5,
+            "perplexity": 2.8284,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.25,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.528321,
+          "log2_r90_over_bond_bits": 0.528321,
+          "entropy_over_bond_bits": 0.5
+        },
+        {
+          "depth": 4,
+          "bond_bits": 4,
+          "raw_states": 16,
+          "warm_reachable_states": 5,
+          "r_exact_all": 9,
+          "r_exact_warm": 4,
+          "log2_r_exact_over_d": 0.5,
+          "log2_r_exact_over_bond_bits": 0.5,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 6,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.137e-13,
+            "power_iters": 41,
+            "prng_l1_diff": 0.00055,
+            "r_support": 4,
+            "r_67pct": 3,
+            "r_90pct": 4,
+            "r_99pct": 4,
+            "entropy_bits": 1.905639,
+            "perplexity": 3.7467,
+            "max_class_prob": 0.375,
+            "min_support_class_prob": 0.125,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.5,
+          "log2_r90_over_bond_bits": 0.5,
+          "entropy_over_bond_bits": 0.47641
+        },
+        {
+          "depth": 5,
+          "bond_bits": 5,
+          "raw_states": 32,
+          "warm_reachable_states": 7,
+          "r_exact_all": 13,
+          "r_exact_warm": 5,
+          "log2_r_exact_over_d": 0.464386,
+          "log2_r_exact_over_bond_bits": 0.464386,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 10,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.263e-13,
+            "power_iters": 49,
+            "prng_l1_diff": null,
+            "r_support": 5,
+            "r_67pct": 3,
+            "r_90pct": 5,
+            "r_99pct": 5,
+            "entropy_bits": 2.155639,
+            "perplexity": 4.4557,
+            "max_class_prob": 0.375,
+            "min_support_class_prob": 0.125,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.464386,
+          "log2_r90_over_bond_bits": 0.464386,
+          "entropy_over_bond_bits": 0.431128
+        },
+        {
+          "depth": 6,
+          "bond_bits": 6,
+          "raw_states": 64,
+          "warm_reachable_states": 9,
+          "r_exact_all": 18,
+          "r_exact_warm": 7,
+          "log2_r_exact_over_d": 0.467892,
+          "log2_r_exact_over_bond_bits": 0.467892,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 21,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 3.709e-13,
+            "power_iters": 51,
+            "prng_l1_diff": null,
+            "r_support": 7,
+            "r_67pct": 4,
+            "r_90pct": 6,
+            "r_99pct": 7,
+            "entropy_bits": 2.602217,
+            "perplexity": 6.0722,
+            "max_class_prob": 0.3125,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.430827,
+          "log2_r90_over_bond_bits": 0.430827,
+          "entropy_over_bond_bits": 0.433703
+        },
+        {
+          "depth": 7,
+          "bond_bits": 7,
+          "raw_states": 128,
+          "warm_reachable_states": 12,
+          "r_exact_all": 25,
+          "r_exact_warm": 9,
+          "log2_r_exact_over_d": 0.452846,
+          "log2_r_exact_over_bond_bits": 0.452846,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 5.818e-13,
+            "power_iters": 51,
+            "prng_l1_diff": null,
+            "r_support": 9,
+            "r_67pct": 4,
+            "r_90pct": 8,
+            "r_99pct": 9,
+            "entropy_bits": 2.852217,
+            "perplexity": 7.2211,
+            "max_class_prob": 0.3125,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.428571,
+          "log2_r90_over_bond_bits": 0.428571,
+          "entropy_over_bond_bits": 0.40746
+        },
+        {
+          "depth": 8,
+          "bond_bits": 8,
+          "raw_states": 256,
+          "warm_reachable_states": 16,
+          "r_exact_all": 34,
+          "r_exact_warm": 12,
+          "log2_r_exact_over_d": 0.44812,
+          "log2_r_exact_over_bond_bits": 0.44812,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.622e-13,
+            "power_iters": 56,
+            "prng_l1_diff": null,
+            "r_support": 12,
+            "r_67pct": 6,
+            "r_90pct": 10,
+            "r_99pct": 12,
+            "entropy_bits": 3.301109,
+            "perplexity": 9.8567,
+            "max_class_prob": 0.25,
+            "min_support_class_prob": 0.03125,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.415241,
+          "log2_r90_over_bond_bits": 0.415241,
+          "entropy_over_bond_bits": 0.412639
+        },
+        {
+          "depth": 9,
+          "bond_bits": 9,
+          "raw_states": 512,
+          "warm_reachable_states": 21,
+          "r_exact_all": 46,
+          "r_exact_warm": 16,
+          "log2_r_exact_over_d": 0.444444,
+          "log2_r_exact_over_bond_bits": 0.444444,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 5
+          },
+          "lossy": {
+            "stationary_l1_residual": 6.427e-13,
+            "power_iters": 55,
+            "prng_l1_diff": null,
+            "r_support": 16,
+            "r_67pct": 6,
+            "r_90pct": 13,
+            "r_99pct": 16,
+            "entropy_bits": 3.551109,
+            "perplexity": 11.7217,
+            "max_class_prob": 0.25,
+            "min_support_class_prob": 0.03125,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.41116,
+          "log2_r90_over_bond_bits": 0.41116,
+          "entropy_over_bond_bits": 0.394568
+        },
+        {
+          "depth": 10,
+          "bond_bits": 10,
+          "raw_states": 1024,
+          "warm_reachable_states": 28,
+          "r_exact_all": 62,
+          "r_exact_warm": 21,
+          "log2_r_exact_over_d": 0.439232,
+          "log2_r_exact_over_bond_bits": 0.439232,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 4.125e-13,
+            "power_iters": 59,
+            "prng_l1_diff": null,
+            "r_support": 21,
+            "r_67pct": 9,
+            "r_90pct": 17,
+            "r_99pct": 21,
+            "entropy_bits": 4.000312,
+            "perplexity": 16.0035,
+            "max_class_prob": 0.203125,
+            "min_support_class_prob": 0.015625,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.03125
+          },
+          "log2_r90_over_d": 0.408746,
+          "log2_r90_over_bond_bits": 0.408746,
+          "entropy_over_bond_bits": 0.400031
+        }
+      ],
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact_warm": 21,
+      "final_log2_r_over_bond_bits": 0.439232,
+      "final_r_90pct": 17,
+      "final_entropy_over_bond_bits": 0.400031
+    },
+    "thue_morse_AND_OR": {
+      "family": "thue_morse_AND_OR",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        {
+          "depth": 2,
+          "bond_bits": 2,
+          "raw_states": 4,
+          "warm_reachable_states": 3,
+          "r_exact_all": 4,
+          "r_exact_warm": 3,
+          "log2_r_exact_over_d": 0.792481,
+          "log2_r_exact_over_bond_bits": 0.792481,
+          "refinement_rounds": 1,
+          "distinguishing_control": {
+            "pairs_checked": 3,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 1
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.089e-13,
+            "power_iters": 46,
+            "prng_l1_diff": null,
+            "r_support": 3,
+            "r_67pct": 2,
+            "r_90pct": 3,
+            "r_99pct": 3,
+            "entropy_bits": 1.5,
+            "perplexity": 2.8284,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.25,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.792481,
+          "log2_r90_over_bond_bits": 0.792481,
+          "entropy_over_bond_bits": 0.75
+        },
+        {
+          "depth": 3,
+          "bond_bits": 3,
+          "raw_states": 8,
+          "warm_reachable_states": 4,
+          "r_exact_all": 6,
+          "r_exact_warm": 4,
+          "log2_r_exact_over_d": 0.666667,
+          "log2_r_exact_over_bond_bits": 0.666667,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 6,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.137e-13,
+            "power_iters": 41,
+            "prng_l1_diff": null,
+            "r_support": 4,
+            "r_67pct": 3,
+            "r_90pct": 4,
+            "r_99pct": 4,
+            "entropy_bits": 1.905639,
+            "perplexity": 3.7467,
+            "max_class_prob": 0.375,
+            "min_support_class_prob": 0.125,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.666667,
+          "log2_r90_over_bond_bits": 0.666667,
+          "entropy_over_bond_bits": 0.635213
+        },
+        {
+          "depth": 4,
+          "bond_bits": 4,
+          "raw_states": 16,
+          "warm_reachable_states": 6,
+          "r_exact_all": 10,
+          "r_exact_warm": 5,
+          "log2_r_exact_over_d": 0.580482,
+          "log2_r_exact_over_bond_bits": 0.580482,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 10,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.335e-13,
+            "power_iters": 51,
+            "prng_l1_diff": 0.0007,
+            "r_support": 5,
+            "r_67pct": 3,
+            "r_90pct": 4,
+            "r_99pct": 5,
+            "entropy_bits": 2.108459,
+            "perplexity": 4.3123,
+            "max_class_prob": 0.375,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.03125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.5,
+          "log2_r90_over_bond_bits": 0.5,
+          "entropy_over_bond_bits": 0.527115
+        },
+        {
+          "depth": 5,
+          "bond_bits": 5,
+          "raw_states": 32,
+          "warm_reachable_states": 7,
+          "r_exact_all": 13,
+          "r_exact_warm": 6,
+          "log2_r_exact_over_d": 0.516993,
+          "log2_r_exact_over_bond_bits": 0.516993,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 15,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 3.186e-13,
+            "power_iters": 48,
+            "prng_l1_diff": null,
+            "r_support": 6,
+            "r_67pct": 3,
+            "r_90pct": 5,
+            "r_99pct": 6,
+            "entropy_bits": 2.352217,
+            "perplexity": 5.1061,
+            "max_class_prob": 0.3125,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.464386,
+          "log2_r90_over_bond_bits": 0.464386,
+          "entropy_over_bond_bits": 0.470443
+        },
+        {
+          "depth": 6,
+          "bond_bits": 6,
+          "raw_states": 64,
+          "warm_reachable_states": 9,
+          "r_exact_all": 19,
+          "r_exact_warm": 7,
+          "log2_r_exact_over_d": 0.467892,
+          "log2_r_exact_over_bond_bits": 0.467892,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 21,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.118e-13,
+            "power_iters": 54,
+            "prng_l1_diff": null,
+            "r_support": 7,
+            "r_67pct": 4,
+            "r_90pct": 6,
+            "r_99pct": 7,
+            "entropy_bits": 2.590826,
+            "perplexity": 6.0244,
+            "max_class_prob": 0.3125,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.09375,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.430827,
+          "log2_r90_over_bond_bits": 0.430827,
+          "entropy_over_bond_bits": 0.431804
+        },
+        {
+          "depth": 7,
+          "bond_bits": 7,
+          "raw_states": 128,
+          "warm_reachable_states": 11,
+          "r_exact_all": 23,
+          "r_exact_warm": 9,
+          "log2_r_exact_over_d": 0.452846,
+          "log2_r_exact_over_bond_bits": 0.452846,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.801e-13,
+            "power_iters": 57,
+            "prng_l1_diff": null,
+            "r_support": 9,
+            "r_67pct": 4,
+            "r_90pct": 7,
+            "r_99pct": 9,
+            "entropy_bits": 2.847831,
+            "perplexity": 7.1992,
+            "max_class_prob": 0.3125,
+            "min_support_class_prob": 0.046875,
+            "next_bit_err_keep_r67": 0.09375,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.401051,
+          "log2_r90_over_bond_bits": 0.401051,
+          "entropy_over_bond_bits": 0.406833
+        },
+        {
+          "depth": 8,
+          "bond_bits": 8,
+          "raw_states": 256,
+          "warm_reachable_states": 15,
+          "r_exact_all": 34,
+          "r_exact_warm": 11,
+          "log2_r_exact_over_d": 0.432429,
+          "log2_r_exact_over_bond_bits": 0.432429,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 4.453e-13,
+            "power_iters": 56,
+            "prng_l1_diff": null,
+            "r_support": 11,
+            "r_67pct": 5,
+            "r_90pct": 9,
+            "r_99pct": 11,
+            "entropy_bits": 3.195313,
+            "perplexity": 9.1598,
+            "max_class_prob": 0.25,
+            "min_support_class_prob": 0.03125,
+            "next_bit_err_keep_r67": 0.09375,
+            "next_bit_err_keep_r90": 0.03125
+          },
+          "log2_r90_over_d": 0.396241,
+          "log2_r90_over_bond_bits": 0.396241,
+          "entropy_over_bond_bits": 0.399414
+        },
+        {
+          "depth": 9,
+          "bond_bits": 9,
+          "raw_states": 512,
+          "warm_reachable_states": 18,
+          "r_exact_all": 41,
+          "r_exact_warm": 14,
+          "log2_r_exact_over_d": 0.423039,
+          "log2_r_exact_over_bond_bits": 0.423039,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 3.424e-13,
+            "power_iters": 59,
+            "prng_l1_diff": null,
+            "r_support": 14,
+            "r_67pct": 7,
+            "r_90pct": 11,
+            "r_99pct": 14,
+            "entropy_bits": 3.543107,
+            "perplexity": 11.6569,
+            "max_class_prob": 0.203125,
+            "min_support_class_prob": 0.015625,
+            "next_bit_err_keep_r67": 0.09375,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.384381,
+          "log2_r90_over_bond_bits": 0.384381,
+          "entropy_over_bond_bits": 0.393679
+        },
+        {
+          "depth": 10,
+          "bond_bits": 10,
+          "raw_states": 1024,
+          "warm_reachable_states": 23,
+          "r_exact_all": 57,
+          "r_exact_warm": 18,
+          "log2_r_exact_over_d": 0.416993,
+          "log2_r_exact_over_bond_bits": 0.416993,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 5
+          },
+          "lossy": {
+            "stationary_l1_residual": 8.439e-13,
+            "power_iters": 59,
+            "prng_l1_diff": null,
+            "r_support": 18,
+            "r_67pct": 8,
+            "r_90pct": 14,
+            "r_99pct": 18,
+            "entropy_bits": 3.813249,
+            "perplexity": 14.0573,
+            "max_class_prob": 0.203125,
+            "min_support_class_prob": 0.015625,
+            "next_bit_err_keep_r67": 0.140625,
+            "next_bit_err_keep_r90": 0.015625
+          },
+          "log2_r90_over_d": 0.380735,
+          "log2_r90_over_bond_bits": 0.380735,
+          "entropy_over_bond_bits": 0.381325
+        }
+      ],
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact_warm": 18,
+      "final_log2_r_over_bond_bits": 0.416993,
+      "final_r_90pct": 14,
+      "final_entropy_over_bond_bits": 0.381325
+    },
+    "pure_NAND": {
+      "family": "pure_NAND",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        {
+          "depth": 2,
+          "bond_bits": 2,
+          "raw_states": 4,
+          "warm_reachable_states": 3,
+          "r_exact_all": 4,
+          "r_exact_warm": 3,
+          "log2_r_exact_over_d": 0.792481,
+          "log2_r_exact_over_bond_bits": 0.792481,
+          "refinement_rounds": 1,
+          "distinguishing_control": {
+            "pairs_checked": 3,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 1
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.09e-13,
+            "power_iters": 46,
+            "prng_l1_diff": null,
+            "r_support": 3,
+            "r_67pct": 2,
+            "r_90pct": 3,
+            "r_99pct": 3,
+            "entropy_bits": 1.5,
+            "perplexity": 2.8284,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.25,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.792481,
+          "log2_r90_over_bond_bits": 0.792481,
+          "entropy_over_bond_bits": 0.75
+        },
+        {
+          "depth": 3,
+          "bond_bits": 3,
+          "raw_states": 8,
+          "warm_reachable_states": 4,
+          "r_exact_all": 6,
+          "r_exact_warm": 3,
+          "log2_r_exact_over_d": 0.528321,
+          "log2_r_exact_over_bond_bits": 0.528321,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 3,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.089e-13,
+            "power_iters": 46,
+            "prng_l1_diff": null,
+            "r_support": 3,
+            "r_67pct": 2,
+            "r_90pct": 3,
+            "r_99pct": 3,
+            "entropy_bits": 1.5,
+            "perplexity": 2.8284,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.25,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.528321,
+          "log2_r90_over_bond_bits": 0.528321,
+          "entropy_over_bond_bits": 0.5
+        },
+        {
+          "depth": 4,
+          "bond_bits": 4,
+          "raw_states": 16,
+          "warm_reachable_states": 5,
+          "r_exact_all": 9,
+          "r_exact_warm": 4,
+          "log2_r_exact_over_d": 0.5,
+          "log2_r_exact_over_bond_bits": 0.5,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 6,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.137e-13,
+            "power_iters": 41,
+            "prng_l1_diff": 0.00055,
+            "r_support": 4,
+            "r_67pct": 3,
+            "r_90pct": 4,
+            "r_99pct": 4,
+            "entropy_bits": 1.905639,
+            "perplexity": 3.7467,
+            "max_class_prob": 0.375,
+            "min_support_class_prob": 0.125,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.5,
+          "log2_r90_over_bond_bits": 0.5,
+          "entropy_over_bond_bits": 0.47641
+        },
+        {
+          "depth": 5,
+          "bond_bits": 5,
+          "raw_states": 32,
+          "warm_reachable_states": 7,
+          "r_exact_all": 13,
+          "r_exact_warm": 5,
+          "log2_r_exact_over_d": 0.464386,
+          "log2_r_exact_over_bond_bits": 0.464386,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 10,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.263e-13,
+            "power_iters": 49,
+            "prng_l1_diff": null,
+            "r_support": 5,
+            "r_67pct": 3,
+            "r_90pct": 5,
+            "r_99pct": 5,
+            "entropy_bits": 2.155639,
+            "perplexity": 4.4557,
+            "max_class_prob": 0.375,
+            "min_support_class_prob": 0.125,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.464386,
+          "log2_r90_over_bond_bits": 0.464386,
+          "entropy_over_bond_bits": 0.431128
+        },
+        {
+          "depth": 6,
+          "bond_bits": 6,
+          "raw_states": 64,
+          "warm_reachable_states": 9,
+          "r_exact_all": 18,
+          "r_exact_warm": 7,
+          "log2_r_exact_over_d": 0.467892,
+          "log2_r_exact_over_bond_bits": 0.467892,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 21,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 3.71e-13,
+            "power_iters": 51,
+            "prng_l1_diff": null,
+            "r_support": 7,
+            "r_67pct": 4,
+            "r_90pct": 6,
+            "r_99pct": 7,
+            "entropy_bits": 2.602217,
+            "perplexity": 6.0722,
+            "max_class_prob": 0.3125,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.430827,
+          "log2_r90_over_bond_bits": 0.430827,
+          "entropy_over_bond_bits": 0.433703
+        },
+        {
+          "depth": 7,
+          "bond_bits": 7,
+          "raw_states": 128,
+          "warm_reachable_states": 12,
+          "r_exact_all": 25,
+          "r_exact_warm": 9,
+          "log2_r_exact_over_d": 0.452846,
+          "log2_r_exact_over_bond_bits": 0.452846,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 5.818e-13,
+            "power_iters": 51,
+            "prng_l1_diff": null,
+            "r_support": 9,
+            "r_67pct": 4,
+            "r_90pct": 8,
+            "r_99pct": 9,
+            "entropy_bits": 2.852217,
+            "perplexity": 7.2211,
+            "max_class_prob": 0.3125,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.428571,
+          "log2_r90_over_bond_bits": 0.428571,
+          "entropy_over_bond_bits": 0.40746
+        },
+        {
+          "depth": 8,
+          "bond_bits": 8,
+          "raw_states": 256,
+          "warm_reachable_states": 16,
+          "r_exact_all": 34,
+          "r_exact_warm": 12,
+          "log2_r_exact_over_d": 0.44812,
+          "log2_r_exact_over_bond_bits": 0.44812,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.622e-13,
+            "power_iters": 56,
+            "prng_l1_diff": null,
+            "r_support": 12,
+            "r_67pct": 6,
+            "r_90pct": 10,
+            "r_99pct": 12,
+            "entropy_bits": 3.301109,
+            "perplexity": 9.8567,
+            "max_class_prob": 0.25,
+            "min_support_class_prob": 0.03125,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.415241,
+          "log2_r90_over_bond_bits": 0.415241,
+          "entropy_over_bond_bits": 0.412639
+        },
+        {
+          "depth": 9,
+          "bond_bits": 9,
+          "raw_states": 512,
+          "warm_reachable_states": 21,
+          "r_exact_all": 46,
+          "r_exact_warm": 16,
+          "log2_r_exact_over_d": 0.444444,
+          "log2_r_exact_over_bond_bits": 0.444444,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 5
+          },
+          "lossy": {
+            "stationary_l1_residual": 6.427e-13,
+            "power_iters": 55,
+            "prng_l1_diff": null,
+            "r_support": 16,
+            "r_67pct": 6,
+            "r_90pct": 13,
+            "r_99pct": 16,
+            "entropy_bits": 3.551109,
+            "perplexity": 11.7217,
+            "max_class_prob": 0.25,
+            "min_support_class_prob": 0.03125,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.41116,
+          "log2_r90_over_bond_bits": 0.41116,
+          "entropy_over_bond_bits": 0.394568
+        },
+        {
+          "depth": 10,
+          "bond_bits": 10,
+          "raw_states": 1024,
+          "warm_reachable_states": 28,
+          "r_exact_all": 62,
+          "r_exact_warm": 21,
+          "log2_r_exact_over_d": 0.439232,
+          "log2_r_exact_over_bond_bits": 0.439232,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 4.125e-13,
+            "power_iters": 59,
+            "prng_l1_diff": null,
+            "r_support": 21,
+            "r_67pct": 9,
+            "r_90pct": 17,
+            "r_99pct": 21,
+            "entropy_bits": 4.000312,
+            "perplexity": 16.0035,
+            "max_class_prob": 0.203125,
+            "min_support_class_prob": 0.015625,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.03125
+          },
+          "log2_r90_over_d": 0.408746,
+          "log2_r90_over_bond_bits": 0.408746,
+          "entropy_over_bond_bits": 0.400031
+        }
+      ],
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact_warm": 21,
+      "final_log2_r_over_bond_bits": 0.439232,
+      "final_r_90pct": 17,
+      "final_entropy_over_bond_bits": 0.400031
+    },
+    "pure_XOR_rule60": {
+      "family": "pure_XOR_rule60",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        {
+          "depth": 2,
+          "bond_bits": 2,
+          "raw_states": 4,
+          "warm_reachable_states": 4,
+          "r_exact_all": 4,
+          "r_exact_warm": 4,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 6,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 4,
+            "r_67pct": 3,
+            "r_90pct": 4,
+            "r_99pct": 4,
+            "entropy_bits": 2.0,
+            "perplexity": 4.0,
+            "max_class_prob": 0.25,
+            "min_support_class_prob": 0.25,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 1.0,
+          "log2_r90_over_bond_bits": 1.0,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 3,
+          "bond_bits": 3,
+          "raw_states": 8,
+          "warm_reachable_states": 8,
+          "r_exact_all": 8,
+          "r_exact_warm": 8,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 8,
+            "r_67pct": 6,
+            "r_90pct": 8,
+            "r_99pct": 8,
+            "entropy_bits": 3.0,
+            "perplexity": 8.0,
+            "max_class_prob": 0.125,
+            "min_support_class_prob": 0.125,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 1.0,
+          "log2_r90_over_bond_bits": 1.0,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 4,
+          "bond_bits": 4,
+          "raw_states": 16,
+          "warm_reachable_states": 16,
+          "r_exact_all": 16,
+          "r_exact_warm": 16,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": 0.005175,
+            "r_support": 16,
+            "r_67pct": 11,
+            "r_90pct": 15,
+            "r_99pct": 16,
+            "entropy_bits": 4.0,
+            "perplexity": 16.0,
+            "max_class_prob": 0.0625,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.976723,
+          "log2_r90_over_bond_bits": 0.976723,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 5,
+          "bond_bits": 5,
+          "raw_states": 32,
+          "warm_reachable_states": 32,
+          "r_exact_all": 32,
+          "r_exact_warm": 32,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 5
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 32,
+            "r_67pct": 22,
+            "r_90pct": 29,
+            "r_99pct": 32,
+            "entropy_bits": 5.0,
+            "perplexity": 32.0,
+            "max_class_prob": 0.03125,
+            "min_support_class_prob": 0.03125,
+            "next_bit_err_keep_r67": 0.15625,
+            "next_bit_err_keep_r90": 0.03125
+          },
+          "log2_r90_over_d": 0.971596,
+          "log2_r90_over_bond_bits": 0.971596,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 6,
+          "bond_bits": 6,
+          "raw_states": 64,
+          "warm_reachable_states": 64,
+          "r_exact_all": 64,
+          "r_exact_warm": 64,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 6,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 64,
+            "r_67pct": 43,
+            "r_90pct": 58,
+            "r_99pct": 64,
+            "entropy_bits": 6.0,
+            "perplexity": 64.0,
+            "max_class_prob": 0.015625,
+            "min_support_class_prob": 0.015625,
+            "next_bit_err_keep_r67": 0.15625,
+            "next_bit_err_keep_r90": 0.046875
+          },
+          "log2_r90_over_d": 0.97633,
+          "log2_r90_over_bond_bits": 0.97633,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 7,
+          "bond_bits": 7,
+          "raw_states": 128,
+          "warm_reachable_states": 128,
+          "r_exact_all": 128,
+          "r_exact_warm": 128,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 7,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 5
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 128,
+            "r_67pct": 86,
+            "r_90pct": 116,
+            "r_99pct": 127,
+            "entropy_bits": 7.0,
+            "perplexity": 128.0,
+            "max_class_prob": 0.007812,
+            "min_support_class_prob": 0.007812,
+            "next_bit_err_keep_r67": 0.164062,
+            "next_bit_err_keep_r90": 0.046875
+          },
+          "log2_r90_over_d": 0.979712,
+          "log2_r90_over_bond_bits": 0.979712,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 8,
+          "bond_bits": 8,
+          "raw_states": 256,
+          "warm_reachable_states": 256,
+          "r_exact_all": 256,
+          "r_exact_warm": 256,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 8,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 5
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 256,
+            "r_67pct": 171,
+            "r_90pct": 231,
+            "r_99pct": 254,
+            "entropy_bits": 8.0,
+            "perplexity": 256.0,
+            "max_class_prob": 0.003906,
+            "min_support_class_prob": 0.003906,
+            "next_bit_err_keep_r67": 0.164062,
+            "next_bit_err_keep_r90": 0.046875
+          },
+          "log2_r90_over_d": 0.981469,
+          "log2_r90_over_bond_bits": 0.981469,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 9,
+          "bond_bits": 9,
+          "raw_states": 512,
+          "warm_reachable_states": 512,
+          "r_exact_all": 512,
+          "r_exact_warm": 512,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 9,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 9
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 512,
+            "r_67pct": 342,
+            "r_90pct": 461,
+            "r_99pct": 507,
+            "entropy_bits": 9.0,
+            "perplexity": 512.0,
+            "max_class_prob": 0.001953,
+            "min_support_class_prob": 0.001953,
+            "next_bit_err_keep_r67": 0.166016,
+            "next_bit_err_keep_r90": 0.048828
+          },
+          "log2_r90_over_d": 0.98318,
+          "log2_r90_over_bond_bits": 0.98318,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 10,
+          "bond_bits": 10,
+          "raw_states": 1024,
+          "warm_reachable_states": 1024,
+          "r_exact_all": 1024,
+          "r_exact_warm": 1024,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 10,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 9
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 1024,
+            "r_67pct": 683,
+            "r_90pct": 922,
+            "r_99pct": 1014,
+            "entropy_bits": 10.0,
+            "perplexity": 1024.0,
+            "max_class_prob": 0.000977,
+            "min_support_class_prob": 0.000977,
+            "next_bit_err_keep_r67": 0.166016,
+            "next_bit_err_keep_r90": 0.049805
+          },
+          "log2_r90_over_d": 0.984862,
+          "log2_r90_over_bond_bits": 0.984862,
+          "entropy_over_bond_bits": 1.0
+        }
+      ],
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact_warm": 1024,
+      "final_log2_r_over_bond_bits": 1.0,
+      "final_r_90pct": 922,
+      "final_entropy_over_bond_bits": 1.0
+    },
+    "mixed_NAND_XOR": {
+      "family": "mixed_NAND_XOR",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        {
+          "depth": 2,
+          "bond_bits": 2,
+          "raw_states": 4,
+          "warm_reachable_states": 3,
+          "r_exact_all": 4,
+          "r_exact_warm": 3,
+          "log2_r_exact_over_d": 0.792481,
+          "log2_r_exact_over_bond_bits": 0.792481,
+          "refinement_rounds": 1,
+          "distinguishing_control": {
+            "pairs_checked": 3,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 1
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.09e-13,
+            "power_iters": 46,
+            "prng_l1_diff": null,
+            "r_support": 3,
+            "r_67pct": 2,
+            "r_90pct": 3,
+            "r_99pct": 3,
+            "entropy_bits": 1.5,
+            "perplexity": 2.8284,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.25,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.792481,
+          "log2_r90_over_bond_bits": 0.792481,
+          "entropy_over_bond_bits": 0.75
+        },
+        {
+          "depth": 3,
+          "bond_bits": 3,
+          "raw_states": 8,
+          "warm_reachable_states": 5,
+          "r_exact_all": 7,
+          "r_exact_warm": 4,
+          "log2_r_exact_over_d": 0.666667,
+          "log2_r_exact_over_bond_bits": 0.666667,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 6,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.416e-13,
+            "power_iters": 50,
+            "prng_l1_diff": null,
+            "r_support": 4,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 4,
+            "entropy_bits": 1.75,
+            "perplexity": 3.3636,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.125,
+            "next_bit_err_keep_r67": 0.0625,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.666667,
+          "log2_r90_over_bond_bits": 0.666667,
+          "entropy_over_bond_bits": 0.583333
+        },
+        {
+          "depth": 4,
+          "bond_bits": 4,
+          "raw_states": 16,
+          "warm_reachable_states": 6,
+          "r_exact_all": 14,
+          "r_exact_warm": 5,
+          "log2_r_exact_over_d": 0.580482,
+          "log2_r_exact_over_bond_bits": 0.580482,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 10,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.372e-13,
+            "power_iters": 52,
+            "prng_l1_diff": 0.000775,
+            "r_support": 5,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 5,
+            "entropy_bits": 2.021782,
+            "perplexity": 4.0609,
+            "max_class_prob": 0.4375,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.09375,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.5,
+          "log2_r90_over_bond_bits": 0.5,
+          "entropy_over_bond_bits": 0.505445
+        },
+        {
+          "depth": 5,
+          "bond_bits": 5,
+          "raw_states": 32,
+          "warm_reachable_states": 8,
+          "r_exact_all": 18,
+          "r_exact_warm": 5,
+          "log2_r_exact_over_d": 0.464386,
+          "log2_r_exact_over_bond_bits": 0.464386,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 10,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.374e-13,
+            "power_iters": 52,
+            "prng_l1_diff": null,
+            "r_support": 5,
+            "r_67pct": 2,
+            "r_90pct": 4,
+            "r_99pct": 5,
+            "entropy_bits": 2.021782,
+            "perplexity": 4.0609,
+            "max_class_prob": 0.4375,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.0625,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.4,
+          "log2_r90_over_bond_bits": 0.4,
+          "entropy_over_bond_bits": 0.404356
+        },
+        {
+          "depth": 6,
+          "bond_bits": 6,
+          "raw_states": 64,
+          "warm_reachable_states": 8,
+          "r_exact_all": 36,
+          "r_exact_warm": 7,
+          "log2_r_exact_over_d": 0.467892,
+          "log2_r_exact_over_bond_bits": 0.467892,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 21,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.882e-13,
+            "power_iters": 54,
+            "prng_l1_diff": null,
+            "r_support": 7,
+            "r_67pct": 3,
+            "r_90pct": 5,
+            "r_99pct": 7,
+            "entropy_bits": 2.320087,
+            "perplexity": 4.9936,
+            "max_class_prob": 0.40625,
+            "min_support_class_prob": 0.03125,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.386988,
+          "log2_r90_over_bond_bits": 0.386988,
+          "entropy_over_bond_bits": 0.386681
+        },
+        {
+          "depth": 7,
+          "bond_bits": 7,
+          "raw_states": 128,
+          "warm_reachable_states": 11,
+          "r_exact_all": 39,
+          "r_exact_warm": 7,
+          "log2_r_exact_over_d": 0.401051,
+          "log2_r_exact_over_bond_bits": 0.401051,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 21,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 5
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.883e-13,
+            "power_iters": 54,
+            "prng_l1_diff": null,
+            "r_support": 7,
+            "r_67pct": 3,
+            "r_90pct": 5,
+            "r_99pct": 7,
+            "entropy_bits": 2.320087,
+            "perplexity": 4.9936,
+            "max_class_prob": 0.40625,
+            "min_support_class_prob": 0.03125,
+            "next_bit_err_keep_r67": 0.0625,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.331704,
+          "log2_r90_over_bond_bits": 0.331704,
+          "entropy_over_bond_bits": 0.331441
+        },
+        {
+          "depth": 8,
+          "bond_bits": 8,
+          "raw_states": 256,
+          "warm_reachable_states": 11,
+          "r_exact_all": 78,
+          "r_exact_warm": 10,
+          "log2_r_exact_over_d": 0.415241,
+          "log2_r_exact_over_bond_bits": 0.415241,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 3.52e-13,
+            "power_iters": 58,
+            "prng_l1_diff": null,
+            "r_support": 10,
+            "r_67pct": 3,
+            "r_90pct": 6,
+            "r_99pct": 10,
+            "entropy_bits": 2.628183,
+            "perplexity": 6.1825,
+            "max_class_prob": 0.375,
+            "min_support_class_prob": 0.015625,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.32312,
+          "log2_r90_over_bond_bits": 0.32312,
+          "entropy_over_bond_bits": 0.328523
+        },
+        {
+          "depth": 9,
+          "bond_bits": 9,
+          "raw_states": 512,
+          "warm_reachable_states": 16,
+          "r_exact_all": 68,
+          "r_exact_warm": 10,
+          "log2_r_exact_over_d": 0.369103,
+          "log2_r_exact_over_bond_bits": 0.369103,
+          "refinement_rounds": 6,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 6
+          },
+          "lossy": {
+            "stationary_l1_residual": 3.519e-13,
+            "power_iters": 58,
+            "prng_l1_diff": null,
+            "r_support": 10,
+            "r_67pct": 3,
+            "r_90pct": 6,
+            "r_99pct": 10,
+            "entropy_bits": 2.628183,
+            "perplexity": 6.1825,
+            "max_class_prob": 0.375,
+            "min_support_class_prob": 0.015625,
+            "next_bit_err_keep_r67": 0.0625,
+            "next_bit_err_keep_r90": 0.03125
+          },
+          "log2_r90_over_d": 0.287218,
+          "log2_r90_over_bond_bits": 0.287218,
+          "entropy_over_bond_bits": 0.29202
+        },
+        {
+          "depth": 10,
+          "bond_bits": 10,
+          "raw_states": 1024,
+          "warm_reachable_states": 16,
+          "r_exact_all": 136,
+          "r_exact_warm": 15,
+          "log2_r_exact_over_d": 0.390689,
+          "log2_r_exact_over_bond_bits": 0.390689,
+          "refinement_rounds": 6,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 6
+          },
+          "lossy": {
+            "stationary_l1_residual": 5.608e-13,
+            "power_iters": 61,
+            "prng_l1_diff": null,
+            "r_support": 15,
+            "r_67pct": 4,
+            "r_90pct": 8,
+            "r_99pct": 14,
+            "entropy_bits": 2.950875,
+            "perplexity": 7.7322,
+            "max_class_prob": 0.351563,
+            "min_support_class_prob": 0.007812,
+            "next_bit_err_keep_r67": 0.117188,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.3,
+          "log2_r90_over_bond_bits": 0.3,
+          "entropy_over_bond_bits": 0.295088
+        }
+      ],
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact_warm": 15,
+      "final_log2_r_over_bond_bits": 0.390689,
+      "final_r_90pct": 8,
+      "final_entropy_over_bond_bits": 0.295088
+    },
+    "mixed_NAND_XOR_XOR": {
+      "family": "mixed_NAND_XOR_XOR",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        {
+          "depth": 2,
+          "bond_bits": 2,
+          "raw_states": 4,
+          "warm_reachable_states": 3,
+          "r_exact_all": 4,
+          "r_exact_warm": 3,
+          "log2_r_exact_over_d": 0.792481,
+          "log2_r_exact_over_bond_bits": 0.792481,
+          "refinement_rounds": 1,
+          "distinguishing_control": {
+            "pairs_checked": 3,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 1
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.09e-13,
+            "power_iters": 46,
+            "prng_l1_diff": null,
+            "r_support": 3,
+            "r_67pct": 2,
+            "r_90pct": 3,
+            "r_99pct": 3,
+            "entropy_bits": 1.5,
+            "perplexity": 2.8284,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.25,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.792481,
+          "log2_r90_over_bond_bits": 0.792481,
+          "entropy_over_bond_bits": 0.75
+        },
+        {
+          "depth": 3,
+          "bond_bits": 3,
+          "raw_states": 8,
+          "warm_reachable_states": 5,
+          "r_exact_all": 8,
+          "r_exact_warm": 5,
+          "log2_r_exact_over_d": 0.773976,
+          "log2_r_exact_over_bond_bits": 0.773976,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 10,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.263e-13,
+            "power_iters": 49,
+            "prng_l1_diff": null,
+            "r_support": 5,
+            "r_67pct": 3,
+            "r_90pct": 5,
+            "r_99pct": 5,
+            "entropy_bits": 2.155639,
+            "perplexity": 4.4557,
+            "max_class_prob": 0.375,
+            "min_support_class_prob": 0.125,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.773976,
+          "log2_r90_over_bond_bits": 0.773976,
+          "entropy_over_bond_bits": 0.718546
+        },
+        {
+          "depth": 4,
+          "bond_bits": 4,
+          "raw_states": 16,
+          "warm_reachable_states": 9,
+          "r_exact_all": 14,
+          "r_exact_warm": 8,
+          "log2_r_exact_over_d": 0.75,
+          "log2_r_exact_over_bond_bits": 0.75,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 4.898e-13,
+            "power_iters": 52,
+            "prng_l1_diff": 0.00145,
+            "r_support": 8,
+            "r_67pct": 3,
+            "r_90pct": 7,
+            "r_99pct": 8,
+            "entropy_bits": 2.608459,
+            "perplexity": 6.0985,
+            "max_class_prob": 0.375,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.701839,
+          "log2_r90_over_bond_bits": 0.701839,
+          "entropy_over_bond_bits": 0.652115
+        },
+        {
+          "depth": 5,
+          "bond_bits": 5,
+          "raw_states": 32,
+          "warm_reachable_states": 13,
+          "r_exact_all": 28,
+          "r_exact_warm": 12,
+          "log2_r_exact_over_d": 0.716993,
+          "log2_r_exact_over_bond_bits": 0.716993,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 8.231e-13,
+            "power_iters": 54,
+            "prng_l1_diff": null,
+            "r_support": 12,
+            "r_67pct": 4,
+            "r_90pct": 9,
+            "r_99pct": 12,
+            "entropy_bits": 2.99005,
+            "perplexity": 7.945,
+            "max_class_prob": 0.34375,
+            "min_support_class_prob": 0.03125,
+            "next_bit_err_keep_r67": 0.140625,
+            "next_bit_err_keep_r90": 0.03125
+          },
+          "log2_r90_over_d": 0.633985,
+          "log2_r90_over_bond_bits": 0.633985,
+          "entropy_over_bond_bits": 0.59801
+        },
+        {
+          "depth": 6,
+          "bond_bits": 6,
+          "raw_states": 64,
+          "warm_reachable_states": 21,
+          "r_exact_all": 56,
+          "r_exact_warm": 20,
+          "log2_r_exact_over_d": 0.720321,
+          "log2_r_exact_over_bond_bits": 0.720321,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 4.98e-13,
+            "power_iters": 59,
+            "prng_l1_diff": null,
+            "r_support": 20,
+            "r_67pct": 5,
+            "r_90pct": 14,
+            "r_99pct": 20,
+            "entropy_bits": 3.476377,
+            "perplexity": 11.13,
+            "max_class_prob": 0.3125,
+            "min_support_class_prob": 0.015625,
+            "next_bit_err_keep_r67": 0.132813,
+            "next_bit_err_keep_r90": 0.039062
+          },
+          "log2_r90_over_d": 0.634559,
+          "log2_r90_over_bond_bits": 0.634559,
+          "entropy_over_bond_bits": 0.579396
+        },
+        {
+          "depth": 7,
+          "bond_bits": 7,
+          "raw_states": 128,
+          "warm_reachable_states": 35,
+          "r_exact_all": 88,
+          "r_exact_warm": 28,
+          "log2_r_exact_over_d": 0.686765,
+          "log2_r_exact_over_bond_bits": 0.686765,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.101e-12,
+            "power_iters": 61,
+            "prng_l1_diff": null,
+            "r_support": 28,
+            "r_67pct": 5,
+            "r_90pct": 17,
+            "r_99pct": 27,
+            "entropy_bits": 3.600251,
+            "perplexity": 12.1278,
+            "max_class_prob": 0.328125,
+            "min_support_class_prob": 0.007812,
+            "next_bit_err_keep_r67": 0.085938,
+            "next_bit_err_keep_r90": 0.035156
+          },
+          "log2_r90_over_d": 0.583923,
+          "log2_r90_over_bond_bits": 0.583923,
+          "entropy_over_bond_bits": 0.514322
+        },
+        {
+          "depth": 8,
+          "bond_bits": 8,
+          "raw_states": 256,
+          "warm_reachable_states": 48,
+          "r_exact_all": 176,
+          "r_exact_warm": 41,
+          "log2_r_exact_over_d": 0.669694,
+          "log2_r_exact_over_bond_bits": 0.669694,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.016e-12,
+            "power_iters": 64,
+            "prng_l1_diff": null,
+            "r_support": 41,
+            "r_67pct": 6,
+            "r_90pct": 23,
+            "r_99pct": 39,
+            "entropy_bits": 3.886317,
+            "perplexity": 14.7876,
+            "max_class_prob": 0.3125,
+            "min_support_class_prob": 0.003906,
+            "next_bit_err_keep_r67": 0.134766,
+            "next_bit_err_keep_r90": 0.039063
+          },
+          "log2_r90_over_d": 0.565445,
+          "log2_r90_over_bond_bits": 0.565445,
+          "entropy_over_bond_bits": 0.48579
+        },
+        {
+          "depth": 9,
+          "bond_bits": 9,
+          "raw_states": 512,
+          "warm_reachable_states": 73,
+          "r_exact_all": 352,
+          "r_exact_warm": 65,
+          "log2_r_exact_over_d": 0.669152,
+          "log2_r_exact_over_bond_bits": 0.669152,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.923e-12,
+            "power_iters": 66,
+            "prng_l1_diff": null,
+            "r_support": 65,
+            "r_67pct": 8,
+            "r_90pct": 30,
+            "r_99pct": 60,
+            "entropy_bits": 4.227177,
+            "perplexity": 18.7287,
+            "max_class_prob": 0.291016,
+            "min_support_class_prob": 0.001953,
+            "next_bit_err_keep_r67": 0.136719,
+            "next_bit_err_keep_r90": 0.037109
+          },
+          "log2_r90_over_d": 0.54521,
+          "log2_r90_over_bond_bits": 0.54521,
+          "entropy_over_bond_bits": 0.469686
+        },
+        {
+          "depth": 10,
+          "bond_bits": 10,
+          "raw_states": 1024,
+          "warm_reachable_states": 118,
+          "r_exact_all": 507,
+          "r_exact_warm": 84,
+          "log2_r_exact_over_d": 0.639232,
+          "log2_r_exact_over_bond_bits": 0.639232,
+          "refinement_rounds": 6,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 9.646e-13,
+            "power_iters": 70,
+            "prng_l1_diff": null,
+            "r_support": 84,
+            "r_67pct": 6,
+            "r_90pct": 30,
+            "r_99pct": 74,
+            "entropy_bits": 4.093036,
+            "perplexity": 17.0658,
+            "max_class_prob": 0.322266,
+            "min_support_class_prob": 0.000977,
+            "next_bit_err_keep_r67": 0.058594,
+            "next_bit_err_keep_r90": 0.029297
+          },
+          "log2_r90_over_d": 0.490689,
+          "log2_r90_over_bond_bits": 0.490689,
+          "entropy_over_bond_bits": 0.409304
+        }
+      ],
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact_warm": 84,
+      "final_log2_r_over_bond_bits": 0.639232,
+      "final_r_90pct": 30,
+      "final_entropy_over_bond_bits": 0.409304
+    },
+    "mixed_asym_NAND_XOR": {
+      "family": "mixed_asym_NAND_XOR",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        {
+          "depth": 2,
+          "bond_bits": 2,
+          "raw_states": 4,
+          "warm_reachable_states": 3,
+          "r_exact_all": 4,
+          "r_exact_warm": 3,
+          "log2_r_exact_over_d": 0.792481,
+          "log2_r_exact_over_bond_bits": 0.792481,
+          "refinement_rounds": 1,
+          "distinguishing_control": {
+            "pairs_checked": 3,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 1
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.09e-13,
+            "power_iters": 46,
+            "prng_l1_diff": null,
+            "r_support": 3,
+            "r_67pct": 2,
+            "r_90pct": 3,
+            "r_99pct": 3,
+            "entropy_bits": 1.5,
+            "perplexity": 2.8284,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.25,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.792481,
+          "log2_r90_over_bond_bits": 0.792481,
+          "entropy_over_bond_bits": 0.75
+        },
+        {
+          "depth": 3,
+          "bond_bits": 3,
+          "raw_states": 8,
+          "warm_reachable_states": 5,
+          "r_exact_all": 7,
+          "r_exact_warm": 5,
+          "log2_r_exact_over_d": 0.773976,
+          "log2_r_exact_over_bond_bits": 0.773976,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 10,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.169e-13,
+            "power_iters": 49,
+            "prng_l1_diff": null,
+            "r_support": 5,
+            "r_67pct": 3,
+            "r_90pct": 5,
+            "r_99pct": 5,
+            "entropy_bits": 2.155639,
+            "perplexity": 4.4557,
+            "max_class_prob": 0.375,
+            "min_support_class_prob": 0.125,
+            "next_bit_err_keep_r67": 0.0625,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.773976,
+          "log2_r90_over_bond_bits": 0.773976,
+          "entropy_over_bond_bits": 0.718546
+        },
+        {
+          "depth": 4,
+          "bond_bits": 4,
+          "raw_states": 16,
+          "warm_reachable_states": 7,
+          "r_exact_all": 14,
+          "r_exact_warm": 7,
+          "log2_r_exact_over_d": 0.701839,
+          "log2_r_exact_over_bond_bits": 0.701839,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 21,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 3.154e-13,
+            "power_iters": 52,
+            "prng_l1_diff": 0.003975,
+            "r_support": 7,
+            "r_67pct": 4,
+            "r_90pct": 6,
+            "r_99pct": 7,
+            "entropy_bits": 2.625,
+            "perplexity": 6.1688,
+            "max_class_prob": 0.25,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.0625,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.646241,
+          "log2_r90_over_bond_bits": 0.646241,
+          "entropy_over_bond_bits": 0.65625
+        },
+        {
+          "depth": 5,
+          "bond_bits": 5,
+          "raw_states": 32,
+          "warm_reachable_states": 10,
+          "r_exact_all": 22,
+          "r_exact_warm": 10,
+          "log2_r_exact_over_d": 0.664386,
+          "log2_r_exact_over_bond_bits": 0.664386,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 5
+          },
+          "lossy": {
+            "stationary_l1_residual": 4.131e-13,
+            "power_iters": 56,
+            "prng_l1_diff": null,
+            "r_support": 10,
+            "r_67pct": 5,
+            "r_90pct": 8,
+            "r_99pct": 10,
+            "entropy_bits": 3.128928,
+            "perplexity": 8.7478,
+            "max_class_prob": 0.1875,
+            "min_support_class_prob": 0.03125,
+            "next_bit_err_keep_r67": 0.09375,
+            "next_bit_err_keep_r90": 0.03125
+          },
+          "log2_r90_over_d": 0.6,
+          "log2_r90_over_bond_bits": 0.6,
+          "entropy_over_bond_bits": 0.625786
+        },
+        {
+          "depth": 6,
+          "bond_bits": 6,
+          "raw_states": 64,
+          "warm_reachable_states": 15,
+          "r_exact_all": 44,
+          "r_exact_warm": 15,
+          "log2_r_exact_over_d": 0.651148,
+          "log2_r_exact_over_bond_bits": 0.651148,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 5
+          },
+          "lossy": {
+            "stationary_l1_residual": 3.863e-13,
+            "power_iters": 60,
+            "prng_l1_diff": null,
+            "r_support": 15,
+            "r_67pct": 7,
+            "r_90pct": 11,
+            "r_99pct": 15,
+            "entropy_bits": 3.666823,
+            "perplexity": 12.7006,
+            "max_class_prob": 0.140625,
+            "min_support_class_prob": 0.015625,
+            "next_bit_err_keep_r67": 0.015625,
+            "next_bit_err_keep_r90": 0.015625
+          },
+          "log2_r90_over_d": 0.576572,
+          "log2_r90_over_bond_bits": 0.576572,
+          "entropy_over_bond_bits": 0.611137
+        },
+        {
+          "depth": 7,
+          "bond_bits": 7,
+          "raw_states": 128,
+          "warm_reachable_states": 22,
+          "r_exact_all": 59,
+          "r_exact_warm": 22,
+          "log2_r_exact_over_d": 0.637062,
+          "log2_r_exact_over_bond_bits": 0.637062,
+          "refinement_rounds": 7,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 7
+          },
+          "lossy": {
+            "stationary_l1_residual": 5.778e-13,
+            "power_iters": 63,
+            "prng_l1_diff": null,
+            "r_support": 22,
+            "r_67pct": 10,
+            "r_90pct": 16,
+            "r_99pct": 21,
+            "entropy_bits": 4.207676,
+            "perplexity": 18.4772,
+            "max_class_prob": 0.09375,
+            "min_support_class_prob": 0.007812,
+            "next_bit_err_keep_r67": 0.117188,
+            "next_bit_err_keep_r90": 0.023438
+          },
+          "log2_r90_over_d": 0.571429,
+          "log2_r90_over_bond_bits": 0.571429,
+          "entropy_over_bond_bits": 0.601097
+        },
+        {
+          "depth": 8,
+          "bond_bits": 8,
+          "raw_states": 256,
+          "warm_reachable_states": 32,
+          "r_exact_all": 118,
+          "r_exact_warm": 32,
+          "log2_r_exact_over_d": 0.625,
+          "log2_r_exact_over_bond_bits": 0.625,
+          "refinement_rounds": 7,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 6
+          },
+          "lossy": {
+            "stationary_l1_residual": 8.568e-13,
+            "power_iters": 66,
+            "prng_l1_diff": null,
+            "r_support": 32,
+            "r_67pct": 14,
+            "r_90pct": 24,
+            "r_99pct": 30,
+            "entropy_bits": 4.750794,
+            "perplexity": 26.9235,
+            "max_class_prob": 0.070313,
+            "min_support_class_prob": 0.003906,
+            "next_bit_err_keep_r67": 0.042969,
+            "next_bit_err_keep_r90": 0.019531
+          },
+          "log2_r90_over_d": 0.57312,
+          "log2_r90_over_bond_bits": 0.57312,
+          "entropy_over_bond_bits": 0.593849
+        },
+        {
+          "depth": 9,
+          "bond_bits": 9,
+          "raw_states": 512,
+          "warm_reachable_states": 47,
+          "r_exact_all": 149,
+          "r_exact_warm": 47,
+          "log2_r_exact_over_d": 0.617177,
+          "log2_r_exact_over_bond_bits": 0.617177,
+          "refinement_rounds": 9,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 6
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.175e-12,
+            "power_iters": 69,
+            "prng_l1_diff": null,
+            "r_support": 47,
+            "r_67pct": 21,
+            "r_90pct": 34,
+            "r_99pct": 44,
+            "entropy_bits": 5.294392,
+            "perplexity": 39.2438,
+            "max_class_prob": 0.052734,
+            "min_support_class_prob": 0.001953,
+            "next_bit_err_keep_r67": 0.134766,
+            "next_bit_err_keep_r90": 0.033203
+          },
+          "log2_r90_over_d": 0.565274,
+          "log2_r90_over_bond_bits": 0.565274,
+          "entropy_over_bond_bits": 0.588266
+        },
+        {
+          "depth": 10,
+          "bond_bits": 10,
+          "raw_states": 1024,
+          "warm_reachable_states": 69,
+          "r_exact_all": 298,
+          "r_exact_warm": 69,
+          "log2_r_exact_over_d": 0.610852,
+          "log2_r_exact_over_bond_bits": 0.610852,
+          "refinement_rounds": 9,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 6
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.501e-12,
+            "power_iters": 72,
+            "prng_l1_diff": null,
+            "r_support": 69,
+            "r_67pct": 30,
+            "r_90pct": 50,
+            "r_99pct": 64,
+            "entropy_bits": 5.83832,
+            "perplexity": 57.215,
+            "max_class_prob": 0.035156,
+            "min_support_class_prob": 0.000977,
+            "next_bit_err_keep_r67": 0.072266,
+            "next_bit_err_keep_r90": 0.010742
+          },
+          "log2_r90_over_d": 0.564386,
+          "log2_r90_over_bond_bits": 0.564386,
+          "entropy_over_bond_bits": 0.583832
+        }
+      ],
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact_warm": 69,
+      "final_log2_r_over_bond_bits": 0.610852,
+      "final_r_90pct": 50,
+      "final_entropy_over_bond_bits": 0.583832
+    },
+    "rule110_tilted": {
+      "family": "rule110_tilted",
+      "depths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        {
+          "depth": 1,
+          "bond_bits": 2,
+          "raw_states": 4,
+          "warm_reachable_states": 4,
+          "r_exact_all": 3,
+          "r_exact_warm": 3,
+          "log2_r_exact_over_d": 1.584963,
+          "log2_r_exact_over_bond_bits": 0.792481,
+          "refinement_rounds": 1,
+          "distinguishing_control": {
+            "pairs_checked": 3,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 1
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.089e-13,
+            "power_iters": 46,
+            "prng_l1_diff": null,
+            "r_support": 3,
+            "r_67pct": 2,
+            "r_90pct": 3,
+            "r_99pct": 3,
+            "entropy_bits": 1.5,
+            "perplexity": 2.8284,
+            "max_class_prob": 0.5,
+            "min_support_class_prob": 0.25,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 1.584963,
+          "log2_r90_over_bond_bits": 0.792481,
+          "entropy_over_bond_bits": 0.75
+        },
+        {
+          "depth": 2,
+          "bond_bits": 4,
+          "raw_states": 16,
+          "warm_reachable_states": 9,
+          "r_exact_all": 9,
+          "r_exact_warm": 7,
+          "log2_r_exact_over_d": 1.403677,
+          "log2_r_exact_over_bond_bits": 0.701839,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 21,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.057e-13,
+            "power_iters": 51,
+            "prng_l1_diff": null,
+            "r_support": 7,
+            "r_67pct": 4,
+            "r_90pct": 6,
+            "r_99pct": 7,
+            "entropy_bits": 2.70282,
+            "perplexity": 6.5107,
+            "max_class_prob": 0.25,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.0625,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 1.292481,
+          "log2_r90_over_bond_bits": 0.646241,
+          "entropy_over_bond_bits": 0.675705
+        },
+        {
+          "depth": 3,
+          "bond_bits": 6,
+          "raw_states": 64,
+          "warm_reachable_states": 21,
+          "r_exact_all": 26,
+          "r_exact_warm": 16,
+          "log2_r_exact_over_d": 1.333333,
+          "log2_r_exact_over_bond_bits": 0.666667,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 4.907e-13,
+            "power_iters": 54,
+            "prng_l1_diff": 0.00705,
+            "r_support": 16,
+            "r_67pct": 9,
+            "r_90pct": 13,
+            "r_99pct": 16,
+            "entropy_bits": 3.85141,
+            "perplexity": 14.4341,
+            "max_class_prob": 0.125,
+            "min_support_class_prob": 0.03125,
+            "next_bit_err_keep_r67": 0.078125,
+            "next_bit_err_keep_r90": 0.03125
+          },
+          "log2_r90_over_d": 1.23348,
+          "log2_r90_over_bond_bits": 0.61674,
+          "entropy_over_bond_bits": 0.641902
+        },
+        {
+          "depth": 4,
+          "bond_bits": 8,
+          "raw_states": 256,
+          "warm_reachable_states": 47,
+          "r_exact_all": 72,
+          "r_exact_warm": 35,
+          "log2_r_exact_over_d": 1.282321,
+          "log2_r_exact_over_bond_bits": 0.64116,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 7.394e-13,
+            "power_iters": 59,
+            "prng_l1_diff": null,
+            "r_support": 35,
+            "r_67pct": 17,
+            "r_90pct": 28,
+            "r_99pct": 34,
+            "entropy_bits": 4.927871,
+            "perplexity": 30.4395,
+            "max_class_prob": 0.078125,
+            "min_support_class_prob": 0.007812,
+            "next_bit_err_keep_r67": 0.109375,
+            "next_bit_err_keep_r90": 0.039062
+          },
+          "log2_r90_over_d": 1.201839,
+          "log2_r90_over_bond_bits": 0.600919,
+          "entropy_over_bond_bits": 0.615984
+        },
+        {
+          "depth": 5,
+          "bond_bits": 10,
+          "raw_states": 1024,
+          "warm_reachable_states": 103,
+          "r_exact_all": 192,
+          "r_exact_warm": 77,
+          "log2_r_exact_over_d": 1.253357,
+          "log2_r_exact_over_bond_bits": 0.626679,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 1.226e-12,
+            "power_iters": 64,
+            "prng_l1_diff": null,
+            "r_support": 77,
+            "r_67pct": 35,
+            "r_90pct": 59,
+            "r_99pct": 74,
+            "entropy_bits": 6.009786,
+            "perplexity": 64.4356,
+            "max_class_prob": 0.054687,
+            "min_support_class_prob": 0.001953,
+            "next_bit_err_keep_r67": 0.115234,
+            "next_bit_err_keep_r90": 0.042969
+          },
+          "log2_r90_over_d": 1.176529,
+          "log2_r90_over_bond_bits": 0.588264,
+          "entropy_over_bond_bits": 0.600979
+        },
+        {
+          "depth": 6,
+          "bond_bits": 12,
+          "raw_states": 4096,
+          "warm_reachable_states": 223,
+          "r_exact_all": 499,
+          "r_exact_warm": 165,
+          "log2_r_exact_over_d": 1.22772,
+          "log2_r_exact_over_bond_bits": 0.61386,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 4
+          },
+          "lossy": {
+            "stationary_l1_residual": 2.106e-12,
+            "power_iters": 67,
+            "prng_l1_diff": null,
+            "r_support": 165,
+            "r_67pct": 67,
+            "r_90pct": 120,
+            "r_99pct": 155,
+            "entropy_bits": 7.032167,
+            "perplexity": 130.886,
+            "max_class_prob": 0.035156,
+            "min_support_class_prob": 0.000977,
+            "next_bit_err_keep_r67": 0.147949,
+            "next_bit_err_keep_r90": 0.043945
+          },
+          "log2_r90_over_d": 1.151148,
+          "log2_r90_over_bond_bits": 0.575574,
+          "entropy_over_bond_bits": 0.586014
+        }
+      ],
+      "final_depth": 6,
+      "final_bond_bits": 12,
+      "final_raw_states": 4096,
+      "final_r_exact_warm": 165,
+      "final_log2_r_over_bond_bits": 0.61386,
+      "final_r_90pct": 120,
+      "final_entropy_over_bond_bits": 0.586014
+    },
+    "reversible_toffoli_sponge": {
+      "family": "reversible_toffoli_sponge",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        {
+          "depth": 2,
+          "bond_bits": 2,
+          "raw_states": 4,
+          "warm_reachable_states": 4,
+          "r_exact_all": 4,
+          "r_exact_warm": 4,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 1,
+          "distinguishing_control": {
+            "pairs_checked": 6,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 1
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 4,
+            "r_67pct": 3,
+            "r_90pct": 4,
+            "r_99pct": 4,
+            "entropy_bits": 2.0,
+            "perplexity": 4.0,
+            "max_class_prob": 0.25,
+            "min_support_class_prob": 0.25,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 1.0,
+          "log2_r90_over_bond_bits": 1.0,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 3,
+          "bond_bits": 3,
+          "raw_states": 8,
+          "warm_reachable_states": 8,
+          "r_exact_all": 8,
+          "r_exact_warm": 8,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 8,
+            "r_67pct": 6,
+            "r_90pct": 8,
+            "r_99pct": 8,
+            "entropy_bits": 3.0,
+            "perplexity": 8.0,
+            "max_class_prob": 0.125,
+            "min_support_class_prob": 0.125,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 1.0,
+          "log2_r90_over_bond_bits": 1.0,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 4,
+          "bond_bits": 4,
+          "raw_states": 16,
+          "warm_reachable_states": 16,
+          "r_exact_all": 16,
+          "r_exact_warm": 16,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": 0.015525,
+            "r_support": 16,
+            "r_67pct": 11,
+            "r_90pct": 15,
+            "r_99pct": 16,
+            "entropy_bits": 4.0,
+            "perplexity": 16.0,
+            "max_class_prob": 0.0625,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.046875,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.976723,
+          "log2_r90_over_bond_bits": 0.976723,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 5,
+          "bond_bits": 5,
+          "raw_states": 32,
+          "warm_reachable_states": 32,
+          "r_exact_all": 32,
+          "r_exact_warm": 32,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 32,
+            "r_67pct": 22,
+            "r_90pct": 29,
+            "r_99pct": 32,
+            "entropy_bits": 5.0,
+            "perplexity": 32.0,
+            "max_class_prob": 0.03125,
+            "min_support_class_prob": 0.03125,
+            "next_bit_err_keep_r67": 0.046875,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.971596,
+          "log2_r90_over_bond_bits": 0.971596,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 6,
+          "bond_bits": 6,
+          "raw_states": 64,
+          "warm_reachable_states": 64,
+          "r_exact_all": 64,
+          "r_exact_warm": 64,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 64,
+            "r_67pct": 43,
+            "r_90pct": 58,
+            "r_99pct": 64,
+            "entropy_bits": 6.0,
+            "perplexity": 64.0,
+            "max_class_prob": 0.015625,
+            "min_support_class_prob": 0.015625,
+            "next_bit_err_keep_r67": 0.050781,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.97633,
+          "log2_r90_over_bond_bits": 0.97633,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 7,
+          "bond_bits": 7,
+          "raw_states": 128,
+          "warm_reachable_states": 128,
+          "r_exact_all": 128,
+          "r_exact_warm": 128,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 128,
+            "r_67pct": 86,
+            "r_90pct": 116,
+            "r_99pct": 127,
+            "entropy_bits": 7.0,
+            "perplexity": 128.0,
+            "max_class_prob": 0.007812,
+            "min_support_class_prob": 0.007812,
+            "next_bit_err_keep_r67": 0.050781,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.979712,
+          "log2_r90_over_bond_bits": 0.979712,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 8,
+          "bond_bits": 8,
+          "raw_states": 256,
+          "warm_reachable_states": 256,
+          "r_exact_all": 256,
+          "r_exact_warm": 256,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 256,
+            "r_67pct": 171,
+            "r_90pct": 231,
+            "r_99pct": 254,
+            "entropy_bits": 8.0,
+            "perplexity": 256.0,
+            "max_class_prob": 0.003906,
+            "min_support_class_prob": 0.003906,
+            "next_bit_err_keep_r67": 0.050781,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.981469,
+          "log2_r90_over_bond_bits": 0.981469,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 9,
+          "bond_bits": 9,
+          "raw_states": 512,
+          "warm_reachable_states": 512,
+          "r_exact_all": 512,
+          "r_exact_warm": 512,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 512,
+            "r_67pct": 342,
+            "r_90pct": 461,
+            "r_99pct": 507,
+            "entropy_bits": 9.0,
+            "perplexity": 512.0,
+            "max_class_prob": 0.001953,
+            "min_support_class_prob": 0.001953,
+            "next_bit_err_keep_r67": 0.050781,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.98318,
+          "log2_r90_over_bond_bits": 0.98318,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 10,
+          "bond_bits": 10,
+          "raw_states": 1024,
+          "warm_reachable_states": 1024,
+          "r_exact_all": 1024,
+          "r_exact_warm": 1024,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 1024,
+            "r_67pct": 683,
+            "r_90pct": 922,
+            "r_99pct": 1014,
+            "entropy_bits": 10.0,
+            "perplexity": 1024.0,
+            "max_class_prob": 0.000977,
+            "min_support_class_prob": 0.000977,
+            "next_bit_err_keep_r67": 0.051514,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.984862,
+          "log2_r90_over_bond_bits": 0.984862,
+          "entropy_over_bond_bits": 1.0
+        }
+      ],
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact_warm": 1024,
+      "final_log2_r_over_bond_bits": 1.0,
+      "final_r_90pct": 922,
+      "final_entropy_over_bond_bits": 1.0
+    },
+    "reversible_fredkin_sponge": {
+      "family": "reversible_fredkin_sponge",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        {
+          "depth": 2,
+          "bond_bits": 2,
+          "raw_states": 4,
+          "warm_reachable_states": 4,
+          "r_exact_all": 4,
+          "r_exact_warm": 4,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 6,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 4,
+            "r_67pct": 3,
+            "r_90pct": 4,
+            "r_99pct": 4,
+            "entropy_bits": 2.0,
+            "perplexity": 4.0,
+            "max_class_prob": 0.25,
+            "min_support_class_prob": 0.25,
+            "next_bit_err_keep_r67": 0.0,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 1.0,
+          "log2_r90_over_bond_bits": 1.0,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 3,
+          "bond_bits": 3,
+          "raw_states": 8,
+          "warm_reachable_states": 8,
+          "r_exact_all": 8,
+          "r_exact_warm": 8,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 2,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 8,
+            "r_67pct": 6,
+            "r_90pct": 8,
+            "r_99pct": 8,
+            "entropy_bits": 3.0,
+            "perplexity": 8.0,
+            "max_class_prob": 0.125,
+            "min_support_class_prob": 0.125,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 1.0,
+          "log2_r90_over_bond_bits": 1.0,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 4,
+          "bond_bits": 4,
+          "raw_states": 16,
+          "warm_reachable_states": 16,
+          "r_exact_all": 16,
+          "r_exact_warm": 16,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": 0.00835,
+            "r_support": 16,
+            "r_67pct": 11,
+            "r_90pct": 15,
+            "r_99pct": 16,
+            "entropy_bits": 4.0,
+            "perplexity": 16.0,
+            "max_class_prob": 0.0625,
+            "min_support_class_prob": 0.0625,
+            "next_bit_err_keep_r67": 0.125,
+            "next_bit_err_keep_r90": 0.0
+          },
+          "log2_r90_over_d": 0.976723,
+          "log2_r90_over_bond_bits": 0.976723,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 5,
+          "bond_bits": 5,
+          "raw_states": 32,
+          "warm_reachable_states": 32,
+          "r_exact_all": 32,
+          "r_exact_warm": 32,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 3,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 32,
+            "r_67pct": 22,
+            "r_90pct": 29,
+            "r_99pct": 32,
+            "entropy_bits": 5.0,
+            "perplexity": 32.0,
+            "max_class_prob": 0.03125,
+            "min_support_class_prob": 0.03125,
+            "next_bit_err_keep_r67": 0.15625,
+            "next_bit_err_keep_r90": 0.03125
+          },
+          "log2_r90_over_d": 0.971596,
+          "log2_r90_over_bond_bits": 0.971596,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 6,
+          "bond_bits": 6,
+          "raw_states": 64,
+          "warm_reachable_states": 64,
+          "r_exact_all": 64,
+          "r_exact_warm": 64,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 64,
+            "r_67pct": 43,
+            "r_90pct": 58,
+            "r_99pct": 64,
+            "entropy_bits": 6.0,
+            "perplexity": 64.0,
+            "max_class_prob": 0.015625,
+            "min_support_class_prob": 0.015625,
+            "next_bit_err_keep_r67": 0.15625,
+            "next_bit_err_keep_r90": 0.046875
+          },
+          "log2_r90_over_d": 0.97633,
+          "log2_r90_over_bond_bits": 0.97633,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 7,
+          "bond_bits": 7,
+          "raw_states": 128,
+          "warm_reachable_states": 128,
+          "r_exact_all": 128,
+          "r_exact_warm": 128,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 4,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 2
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 128,
+            "r_67pct": 86,
+            "r_90pct": 116,
+            "r_99pct": 127,
+            "entropy_bits": 7.0,
+            "perplexity": 128.0,
+            "max_class_prob": 0.007812,
+            "min_support_class_prob": 0.007812,
+            "next_bit_err_keep_r67": 0.164062,
+            "next_bit_err_keep_r90": 0.046875
+          },
+          "log2_r90_over_d": 0.979712,
+          "log2_r90_over_bond_bits": 0.979712,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 8,
+          "bond_bits": 8,
+          "raw_states": 256,
+          "warm_reachable_states": 256,
+          "r_exact_all": 256,
+          "r_exact_warm": 256,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 256,
+            "r_67pct": 171,
+            "r_90pct": 231,
+            "r_99pct": 254,
+            "entropy_bits": 8.0,
+            "perplexity": 256.0,
+            "max_class_prob": 0.003906,
+            "min_support_class_prob": 0.003906,
+            "next_bit_err_keep_r67": 0.164062,
+            "next_bit_err_keep_r90": 0.046875
+          },
+          "log2_r90_over_d": 0.981469,
+          "log2_r90_over_bond_bits": 0.981469,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 9,
+          "bond_bits": 9,
+          "raw_states": 512,
+          "warm_reachable_states": 512,
+          "r_exact_all": 512,
+          "r_exact_warm": 512,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 5,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 512,
+            "r_67pct": 342,
+            "r_90pct": 461,
+            "r_99pct": 507,
+            "entropy_bits": 9.0,
+            "perplexity": 512.0,
+            "max_class_prob": 0.001953,
+            "min_support_class_prob": 0.001953,
+            "next_bit_err_keep_r67": 0.166016,
+            "next_bit_err_keep_r90": 0.048828
+          },
+          "log2_r90_over_d": 0.98318,
+          "log2_r90_over_bond_bits": 0.98318,
+          "entropy_over_bond_bits": 1.0
+        },
+        {
+          "depth": 10,
+          "bond_bits": 10,
+          "raw_states": 1024,
+          "warm_reachable_states": 1024,
+          "r_exact_all": 1024,
+          "r_exact_warm": 1024,
+          "log2_r_exact_over_d": 1.0,
+          "log2_r_exact_over_bond_bits": 1.0,
+          "refinement_rounds": 6,
+          "distinguishing_control": {
+            "pairs_checked": 24,
+            "all_distinguished": true,
+            "max_witness_suffix_len": 3
+          },
+          "lossy": {
+            "stationary_l1_residual": 0.0,
+            "power_iters": 1,
+            "prng_l1_diff": null,
+            "r_support": 1024,
+            "r_67pct": 683,
+            "r_90pct": 922,
+            "r_99pct": 1014,
+            "entropy_bits": 10.0,
+            "perplexity": 1024.0,
+            "max_class_prob": 0.000977,
+            "min_support_class_prob": 0.000977,
+            "next_bit_err_keep_r67": 0.166016,
+            "next_bit_err_keep_r90": 0.049805
+          },
+          "log2_r90_over_d": 0.984862,
+          "log2_r90_over_bond_bits": 0.984862,
+          "entropy_over_bond_bits": 1.0
+        }
+      ],
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact_warm": 1024,
+      "final_log2_r_over_bond_bits": 1.0,
+      "final_r_90pct": 922,
+      "final_entropy_over_bond_bits": 1.0
+    }
+  },
+  "deep_bfs_extensions": {
+    "alternating_AND_OR_d2_16": [
+      {
+        "depth": 2,
+        "raw_states": 4,
+        "warm_states": 3,
+        "r_exact_warm": 3,
+        "log2_r_over_d": 0.792481
+      },
+      {
+        "depth": 3,
+        "raw_states": 8,
+        "warm_states": 4,
+        "r_exact_warm": 3,
+        "log2_r_over_d": 0.528321
+      },
+      {
+        "depth": 4,
+        "raw_states": 16,
+        "warm_states": 5,
+        "r_exact_warm": 4,
+        "log2_r_over_d": 0.5
+      },
+      {
+        "depth": 5,
+        "raw_states": 32,
+        "warm_states": 7,
+        "r_exact_warm": 5,
+        "log2_r_over_d": 0.464386
+      },
+      {
+        "depth": 6,
+        "raw_states": 64,
+        "warm_states": 9,
+        "r_exact_warm": 7,
+        "log2_r_over_d": 0.467892
+      },
+      {
+        "depth": 7,
+        "raw_states": 128,
+        "warm_states": 12,
+        "r_exact_warm": 9,
+        "log2_r_over_d": 0.452846
+      },
+      {
+        "depth": 8,
+        "raw_states": 256,
+        "warm_states": 16,
+        "r_exact_warm": 12,
+        "log2_r_over_d": 0.44812
+      },
+      {
+        "depth": 9,
+        "raw_states": 512,
+        "warm_states": 21,
+        "r_exact_warm": 16,
+        "log2_r_over_d": 0.444444
+      },
+      {
+        "depth": 10,
+        "raw_states": 1024,
+        "warm_states": 28,
+        "r_exact_warm": 21,
+        "log2_r_over_d": 0.439232
+      },
+      {
+        "depth": 11,
+        "raw_states": 2048,
+        "warm_states": 37,
+        "r_exact_warm": 28,
+        "log2_r_over_d": 0.437032
+      },
+      {
+        "depth": 12,
+        "raw_states": 4096,
+        "warm_states": 49,
+        "r_exact_warm": 37,
+        "log2_r_over_d": 0.434121
+      },
+      {
+        "depth": 13,
+        "raw_states": 8192,
+        "warm_states": 65,
+        "r_exact_warm": 49,
+        "log2_r_over_d": 0.431901
+      },
+      {
+        "depth": 14,
+        "raw_states": 16384,
+        "warm_states": 86,
+        "r_exact_warm": 65,
+        "log2_r_over_d": 0.430169
+      },
+      {
+        "depth": 15,
+        "raw_states": 32768,
+        "warm_states": 114,
+        "r_exact_warm": 86,
+        "log2_r_over_d": 0.428418
+      },
+      {
+        "depth": 16,
+        "raw_states": 65536,
+        "warm_states": 151,
+        "r_exact_warm": 114,
+        "log2_r_over_d": 0.427056
+      }
+    ],
+    "pure_NAND_d2_16": [
+      {
+        "depth": 2,
+        "raw_states": 4,
+        "warm_states": 3,
+        "r_exact_warm": 3,
+        "log2_r_over_d": 0.792481
+      },
+      {
+        "depth": 3,
+        "raw_states": 8,
+        "warm_states": 4,
+        "r_exact_warm": 3,
+        "log2_r_over_d": 0.528321
+      },
+      {
+        "depth": 4,
+        "raw_states": 16,
+        "warm_states": 5,
+        "r_exact_warm": 4,
+        "log2_r_over_d": 0.5
+      },
+      {
+        "depth": 5,
+        "raw_states": 32,
+        "warm_states": 7,
+        "r_exact_warm": 5,
+        "log2_r_over_d": 0.464386
+      },
+      {
+        "depth": 6,
+        "raw_states": 64,
+        "warm_states": 9,
+        "r_exact_warm": 7,
+        "log2_r_over_d": 0.467892
+      },
+      {
+        "depth": 7,
+        "raw_states": 128,
+        "warm_states": 12,
+        "r_exact_warm": 9,
+        "log2_r_over_d": 0.452846
+      },
+      {
+        "depth": 8,
+        "raw_states": 256,
+        "warm_states": 16,
+        "r_exact_warm": 12,
+        "log2_r_over_d": 0.44812
+      },
+      {
+        "depth": 9,
+        "raw_states": 512,
+        "warm_states": 21,
+        "r_exact_warm": 16,
+        "log2_r_over_d": 0.444444
+      },
+      {
+        "depth": 10,
+        "raw_states": 1024,
+        "warm_states": 28,
+        "r_exact_warm": 21,
+        "log2_r_over_d": 0.439232
+      },
+      {
+        "depth": 11,
+        "raw_states": 2048,
+        "warm_states": 37,
+        "r_exact_warm": 28,
+        "log2_r_over_d": 0.437032
+      },
+      {
+        "depth": 12,
+        "raw_states": 4096,
+        "warm_states": 49,
+        "r_exact_warm": 37,
+        "log2_r_over_d": 0.434121
+      },
+      {
+        "depth": 13,
+        "raw_states": 8192,
+        "warm_states": 65,
+        "r_exact_warm": 49,
+        "log2_r_over_d": 0.431901
+      },
+      {
+        "depth": 14,
+        "raw_states": 16384,
+        "warm_states": 86,
+        "r_exact_warm": 65,
+        "log2_r_over_d": 0.430169
+      },
+      {
+        "depth": 15,
+        "raw_states": 32768,
+        "warm_states": 114,
+        "r_exact_warm": 86,
+        "log2_r_over_d": 0.428418
+      },
+      {
+        "depth": 16,
+        "raw_states": 65536,
+        "warm_states": 151,
+        "r_exact_warm": 114,
+        "log2_r_over_d": 0.427056
+      }
+    ],
+    "mixed_NAND_XOR_d2_16": [
+      {
+        "depth": 2,
+        "raw_states": 4,
+        "warm_states": 3,
+        "r_exact_warm": 3,
+        "log2_r_over_d": 0.792481
+      },
+      {
+        "depth": 3,
+        "raw_states": 8,
+        "warm_states": 5,
+        "r_exact_warm": 4,
+        "log2_r_over_d": 0.666667
+      },
+      {
+        "depth": 4,
+        "raw_states": 16,
+        "warm_states": 6,
+        "r_exact_warm": 5,
+        "log2_r_over_d": 0.580482
+      },
+      {
+        "depth": 5,
+        "raw_states": 32,
+        "warm_states": 8,
+        "r_exact_warm": 5,
+        "log2_r_over_d": 0.464386
+      },
+      {
+        "depth": 6,
+        "raw_states": 64,
+        "warm_states": 8,
+        "r_exact_warm": 7,
+        "log2_r_over_d": 0.467892
+      },
+      {
+        "depth": 7,
+        "raw_states": 128,
+        "warm_states": 11,
+        "r_exact_warm": 7,
+        "log2_r_over_d": 0.401051
+      },
+      {
+        "depth": 8,
+        "raw_states": 256,
+        "warm_states": 11,
+        "r_exact_warm": 10,
+        "log2_r_over_d": 0.415241
+      },
+      {
+        "depth": 9,
+        "raw_states": 512,
+        "warm_states": 16,
+        "r_exact_warm": 10,
+        "log2_r_over_d": 0.369103
+      },
+      {
+        "depth": 10,
+        "raw_states": 1024,
+        "warm_states": 16,
+        "r_exact_warm": 15,
+        "log2_r_over_d": 0.390689
+      },
+      {
+        "depth": 11,
+        "raw_states": 2048,
+        "warm_states": 24,
+        "r_exact_warm": 15,
+        "log2_r_over_d": 0.355172
+      },
+      {
+        "depth": 12,
+        "raw_states": 4096,
+        "warm_states": 24,
+        "r_exact_warm": 22,
+        "log2_r_over_d": 0.371619
+      },
+      {
+        "depth": 13,
+        "raw_states": 8192,
+        "warm_states": 35,
+        "r_exact_warm": 22,
+        "log2_r_over_d": 0.343033
+      },
+      {
+        "depth": 14,
+        "raw_states": 16384,
+        "warm_states": 35,
+        "r_exact_warm": 32,
+        "log2_r_over_d": 0.357143
+      },
+      {
+        "depth": 15,
+        "raw_states": 32768,
+        "warm_states": 51,
+        "r_exact_warm": 32,
+        "log2_r_over_d": 0.333333
+      },
+      {
+        "depth": 16,
+        "raw_states": 65536,
+        "warm_states": 51,
+        "r_exact_warm": 47,
+        "log2_r_over_d": 0.347162
+      }
+    ],
+    "mixed_NAND_XOR_XOR_d2_14": [
+      {
+        "depth": 2,
+        "raw_states": 4,
+        "warm_states": 3,
+        "r_exact_warm": 3,
+        "log2_r_over_d": 0.792481
+      },
+      {
+        "depth": 3,
+        "raw_states": 8,
+        "warm_states": 5,
+        "r_exact_warm": 5,
+        "log2_r_over_d": 0.773976
+      },
+      {
+        "depth": 4,
+        "raw_states": 16,
+        "warm_states": 9,
+        "r_exact_warm": 8,
+        "log2_r_over_d": 0.75
+      },
+      {
+        "depth": 5,
+        "raw_states": 32,
+        "warm_states": 13,
+        "r_exact_warm": 12,
+        "log2_r_over_d": 0.716993
+      },
+      {
+        "depth": 6,
+        "raw_states": 64,
+        "warm_states": 21,
+        "r_exact_warm": 20,
+        "log2_r_over_d": 0.720321
+      },
+      {
+        "depth": 7,
+        "raw_states": 128,
+        "warm_states": 35,
+        "r_exact_warm": 28,
+        "log2_r_over_d": 0.686765
+      },
+      {
+        "depth": 8,
+        "raw_states": 256,
+        "warm_states": 48,
+        "r_exact_warm": 41,
+        "log2_r_over_d": 0.669694
+      },
+      {
+        "depth": 9,
+        "raw_states": 512,
+        "warm_states": 73,
+        "r_exact_warm": 65,
+        "log2_r_over_d": 0.669152
+      },
+      {
+        "depth": 10,
+        "raw_states": 1024,
+        "warm_states": 118,
+        "r_exact_warm": 84,
+        "log2_r_over_d": 0.639232
+      },
+      {
+        "depth": 11,
+        "raw_states": 2048,
+        "warm_states": 157,
+        "r_exact_warm": 120,
+        "log2_r_over_d": 0.627899
+      },
+      {
+        "depth": 12,
+        "raw_states": 4096,
+        "warm_states": 225,
+        "r_exact_warm": 181,
+        "log2_r_over_d": 0.624987
+      },
+      {
+        "depth": 13,
+        "raw_states": 8192,
+        "warm_states": 345,
+        "r_exact_warm": 203,
+        "log2_r_over_d": 0.589641
+      },
+      {
+        "depth": 14,
+        "raw_states": 16384,
+        "warm_states": 438,
+        "r_exact_warm": 279,
+        "log2_r_over_d": 0.580294
+      }
+    ],
+    "rule110_tilted_d1_7": [
+      {
+        "depth": 1,
+        "bond_bits": 2,
+        "raw_states": 4,
+        "warm_states": 4,
+        "r_exact_warm": 3,
+        "r_90pct": 3,
+        "entropy_bits": 1.5,
+        "log2_r_over_d": 1.584963,
+        "log2_r_over_bond_bits": 0.792481
+      },
+      {
+        "depth": 2,
+        "bond_bits": 4,
+        "raw_states": 16,
+        "warm_states": 9,
+        "r_exact_warm": 7,
+        "r_90pct": 6,
+        "entropy_bits": 2.70282,
+        "log2_r_over_d": 1.403677,
+        "log2_r_over_bond_bits": 0.701839
+      },
+      {
+        "depth": 3,
+        "bond_bits": 6,
+        "raw_states": 64,
+        "warm_states": 21,
+        "r_exact_warm": 16,
+        "r_90pct": 13,
+        "entropy_bits": 3.85141,
+        "log2_r_over_d": 1.333333,
+        "log2_r_over_bond_bits": 0.666667
+      },
+      {
+        "depth": 4,
+        "bond_bits": 8,
+        "raw_states": 256,
+        "warm_states": 47,
+        "r_exact_warm": 35,
+        "r_90pct": 28,
+        "entropy_bits": 4.927871,
+        "log2_r_over_d": 1.282321,
+        "log2_r_over_bond_bits": 0.64116
+      },
+      {
+        "depth": 5,
+        "bond_bits": 10,
+        "raw_states": 1024,
+        "warm_states": 103,
+        "r_exact_warm": 77,
+        "r_90pct": 59,
+        "entropy_bits": 6.009786,
+        "log2_r_over_d": 1.253357,
+        "log2_r_over_bond_bits": 0.626679
+      },
+      {
+        "depth": 6,
+        "bond_bits": 12,
+        "raw_states": 4096,
+        "warm_states": 223,
+        "r_exact_warm": 165,
+        "r_90pct": 120,
+        "entropy_bits": 7.032167,
+        "log2_r_over_d": 1.22772,
+        "log2_r_over_bond_bits": 0.61386
+      },
+      {
+        "depth": 7,
+        "bond_bits": 14,
+        "raw_states": 16384,
+        "warm_states": 475,
+        "r_exact_warm": 349,
+        "r_90pct": 244,
+        "entropy_bits": 8.049526,
+        "log2_r_over_d": 1.206726,
+        "log2_r_over_bond_bits": 0.603363
+      }
+    ]
+  },
+  "universal_nonmonotone_summary": {
+    "pure_NAND": {
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact": 21,
+      "log2_r_exact_over_bond_bits": 0.439232,
+      "final_r_90pct": 17,
+      "entropy_over_bond_bits": 0.400031
+    },
+    "mixed_NAND_XOR": {
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact": 15,
+      "log2_r_exact_over_bond_bits": 0.390689,
+      "final_r_90pct": 8,
+      "entropy_over_bond_bits": 0.295088
+    },
+    "mixed_NAND_XOR_XOR": {
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact": 84,
+      "log2_r_exact_over_bond_bits": 0.639232,
+      "final_r_90pct": 30,
+      "entropy_over_bond_bits": 0.409304
+    },
+    "mixed_asym_NAND_XOR": {
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact": 69,
+      "log2_r_exact_over_bond_bits": 0.610852,
+      "final_r_90pct": 50,
+      "entropy_over_bond_bits": 0.583832
+    },
+    "rule110_tilted": {
+      "final_depth": 6,
+      "final_bond_bits": 12,
+      "final_raw_states": 4096,
+      "final_r_exact": 165,
+      "log2_r_exact_over_bond_bits": 0.61386,
+      "final_r_90pct": 120,
+      "entropy_over_bond_bits": 0.586014
+    },
+    "reversible_toffoli_sponge": {
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact": 1024,
+      "log2_r_exact_over_bond_bits": 1.0,
+      "final_r_90pct": 922,
+      "entropy_over_bond_bits": 1.0
+    },
+    "reversible_fredkin_sponge": {
+      "final_depth": 10,
+      "final_bond_bits": 10,
+      "final_raw_states": 1024,
+      "final_r_exact": 1024,
+      "log2_r_exact_over_bond_bits": 1.0,
+      "final_r_90pct": 922,
+      "entropy_over_bond_bits": 1.0
+    }
+  }
+}
