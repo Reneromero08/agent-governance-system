@@ -1,0 +1,3 @@
+lean_proofs/.lake/
+__pycache__/
+*.pyc

@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "n37_dspace_exact_disj_ac0p_and_smolensky_wall2",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

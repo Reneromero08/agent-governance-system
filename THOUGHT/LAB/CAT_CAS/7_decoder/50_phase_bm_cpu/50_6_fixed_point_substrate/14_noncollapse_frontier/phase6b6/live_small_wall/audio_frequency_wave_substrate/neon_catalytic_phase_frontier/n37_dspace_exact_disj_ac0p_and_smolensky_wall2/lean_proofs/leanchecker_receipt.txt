@@ -1,0 +1,17 @@
+=== leanchecker --verbose Wall2N37.AGHPExactDisjAndDerandomization ===
+Running as unit: run-p1160487-i1109408.scope; invocation ID: 610008eda4ac4b0a83772a68b6c6c0c9
+replaying Wall2N37.AGHPExactDisjAndDerandomization
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N37.AC0pCircuitsAndSmolenskyWall ===
+Running as unit: run-p1160511-i1109409.scope; invocation ID: 83c879f2ffa24b1c8f0921124a53b838
+replaying Wall2N37.AC0pCircuitsAndSmolenskyWall
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N37.UnifiedElevenAxisFortressAndBounds ===
+Running as unit: run-p1160530-i1145987.scope; invocation ID: d845a2e9ce2d476b9afe34a1f9395a1c
+replaying Wall2N37.UnifiedElevenAxisFortressAndBounds
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p1160577-i1145988.scope; invocation ID: d979f06df5da4da39396904ab9b2186c
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 4 LEAF MODULES PASSED LEANCHECKER!

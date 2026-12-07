@@ -1,0 +1,14 @@
+name = "n37_dspace_exact_disj_ac0p_and_smolensky_wall2"
+version = "0.1.0"
+defaultTargets = ["Wall2N37", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "Wall2N37"
+
+[[lean_lib]]
+name = "AxiomAudit"
