@@ -1,0 +1,17 @@
+=== leanchecker --verbose Wall2N35.DAdaptAndCrossPrimeBarrier ===
+Running as unit: run-p1118475-i1155389.scope; invocation ID: d4a24abba655407e8479f4778ea567a7
+replaying Wall2N35.DAdaptAndCrossPrimeBarrier
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N35.AdaptiveGapSubsampling ===
+Running as unit: run-p1118516-i1155395.scope; invocation ID: 64ff9c7a201045ceb9e5306fc3c951de
+replaying Wall2N35.AdaptiveGapSubsampling
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N35.UnifiedAxis10FortressAndBounds ===
+Running as unit: run-p1118536-i1163535.scope; invocation ID: c9dd7909d84a418e852666b3e4f14be1
+replaying Wall2N35.UnifiedAxis10FortressAndBounds
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p1118564-i1163541.scope; invocation ID: cce70b5b23d54d159d50ae45f06fb95a
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 4 LEAF MODULES PASSED LEANCHECKER!

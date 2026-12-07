@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "n35_dadapt_crossprime_and_gapdisj_wall2",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

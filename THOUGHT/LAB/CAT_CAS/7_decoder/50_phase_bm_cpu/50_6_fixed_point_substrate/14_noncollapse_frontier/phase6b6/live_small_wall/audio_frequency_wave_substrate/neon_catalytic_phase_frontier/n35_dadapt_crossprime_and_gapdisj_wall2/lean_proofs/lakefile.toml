@@ -1,0 +1,14 @@
+name = "n35_dadapt_crossprime_and_gapdisj_wall2"
+version = "0.1.0"
+defaultTargets = ["Wall2N35", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "Wall2N35"
+
+[[lean_lib]]
+name = "AxiomAudit"
