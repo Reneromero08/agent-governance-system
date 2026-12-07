@@ -1,0 +1,213 @@
+'Wall2N39.finSum_const' depends on axioms: [propext]
+'Wall2N39.finSum_add' depends on axioms: [propext, Quot.sound]
+'Wall2N39.finSum_mul_left' depends on axioms: [propext]
+'Wall2N39.finSum_mul_right' depends on axioms: [propext]
+'Wall2N39.finSum_le_finSum' does not depend on any axioms
+'Wall2N39.finSum_congr' does not depend on any axioms
+'Wall2N39.finSum_le_mul_of_le' depends on axioms: [propext]
+'Wall2N39.finSum_swap' depends on axioms: [propext, Quot.sound]
+'Wall2N39.finSum_bij' depends on axioms: [propext, Quot.sound]
+'Wall2N39.finCount_add_not' depends on axioms: [propext, Quot.sound]
+'Wall2N39.finCount_congr' depends on axioms: [propext]
+'Wall2N39.finCount_le_finCount' depends on axioms: [propext, Quot.sound]
+'Wall2N39.finSum_ge_one_of_witness' depends on axioms: [propext, Quot.sound]
+'Wall2N39.xorSum_zero' does not depend on any axioms
+'Wall2N39.xorSum_congr' does not depend on any axioms
+'Wall2N39.xorSum_xor' does not depend on any axioms
+'Wall2N39.xorSum_and_left' depends on axioms: [propext, Quot.sound]
+'Wall2N39.xorSum_and_right' depends on axioms: [propext, Quot.sound]
+'Wall2N39.xorSum_swap' does not depend on any axioms
+'Wall2N39.xorSum_single' depends on axioms: [propext, Quot.sound]
+'Wall2N39.xorSum_eq_finCount_mod2' depends on axioms: [propext, Quot.sound]
+'Wall2N39.xorSum_involution_zero' depends on axioms: [propext, Quot.sound]
+'Wall2N39.flipBit_involution' depends on axioms: [propext, Quot.sound]
+'Wall2N39.flipBit_ne_self' depends on axioms: [propext, Quot.sound]
+'Wall2N39.fin_nonzero_has_set_bit' depends on axioms: [propext, Quot.sound]
+'Wall2N39.and_eq_right_iff_testBit' depends on axioms: [propext, Quot.sound]
+'Wall2N39.xorSum_subset_indicator' depends on axioms: [propext, Quot.sound]
+'Wall2N39.choose_zero_right' does not depend on any axioms
+'Wall2N39.choose_gt_zero' depends on axioms: [propext, Quot.sound]
+'Wall2N39.choose_self' depends on axioms: [propext, Quot.sound]
+'Wall2N39.choose_one' depends on axioms: [propext, Quot.sound]
+'Wall2N39.lucas_mod2_step' depends on axioms: [propext, Quot.sound]
+'Wall2N39.lucas_choose_two_pow_mod2' depends on axioms: [propext, Quot.sound]
+'Wall2N39.lucas_choose_mod2_iff_subset' depends on axioms: [propext, Quot.sound]
+'Wall2N39.gWindow_exact_on_window' depends on axioms: [propext, Quot.sound]
+'Wall2N39.nc1_gWindow_undersized_wraparound_fp' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mux3_selection_and_dontcare_laws' does not depend on any axioms
+'Wall2N39.mux3_four_region_exact' depends on axioms: [propext, Quot.sound]
+'Wall2N39.w_div_4_minimax_optimal' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mux3_equals_deterministic_active_child' does not depend on any axioms
+'Wall2N39.deterministic_path_linear_union_bound' depends on axioms: [propext, Quot.sound]
+'Wall2N39.linear_events_strictly_below_two_pow' depends on axioms: [propext, Quot.sound]
+'Wall2N39.fact_pos' does not depend on any axioms
+'Wall2N39.df_pos' depends on axioms: [propext, Quot.sound]
+'Wall2N39.df_mul_two_pow_mul_fact' depends on axioms: [propext, Quot.sound]
+'Wall2N39.choose_absorption' depends on axioms: [propext, Quot.sound]
+'Wall2N39.choose_mul_fact' depends on axioms: [propext, Quot.sound]
+'Wall2N39.choose_two_mul_df_identity' depends on axioms: [propext, Quot.sound]
+'Wall2N39.df_le_pow' depends on axioms: [propext, Quot.sound]
+'Wall2N39.nat_binomial_add_one' depends on axioms: [propext, Quot.sound]
+'Wall2N39.even_pow_binomial_sum' depends on axioms: [propext, Quot.sound]
+'Wall2N39.centralMoment2k_succ' depends on axioms: [propext, Quot.sound]
+'Wall2N39.centralMoment2k_le_df_bound' depends on axioms: [propext, Quot.sound]
+'Wall2N39.centralMoment2k_le_kN_pow' depends on axioms: [propext, Quot.sound]
+'Wall2N39.centralMoment2k_markov_tail' depends on axioms: [propext, Quot.sound]
+'Wall2N39.region4_monotone_tail_decay' depends on axioms: [propext, Quot.sound]
+'Wall2N39.concrete_centralMoment2k_and_df_checks' does not depend on any axioms
+'Wall2N39.guarded_contraction_step' depends on axioms: [propext, Quot.sound]
+'Wall2N39.iterated_contraction_3_4' depends on axioms: [propext, Quot.sound]
+'Wall2N39.nc3_sub_B0_stall_and_underflow_witness' does not depend on any axioms
+'Wall2N39.fBase_eq_gf2_or' does not depend on any axioms
+'Wall2N39.fBase_exact_all_weights' depends on axioms: [propext, Quot.sound]
+'Wall2N39.nc2_gBase_only_aliases_at_two_pow_k0' depends on axioms: [propext, Quot.sound]
+'Wall2N39.choose_le_pow' depends on axioms: [propext, Quot.sound]
+'Wall2N39.single_poly_degree_D_rank_ub' depends on axioms: [propext, Quot.sound]
+'Wall2N39.single_poly_witness_bits_cover_monomials' depends on axioms: [propext, Quot.sound]
+'Wall2N39.complementMask_testBit' depends on axioms: [propext, Quot.sound]
+'Wall2N39.dual_affine_degree_non_increasing' depends on axioms: [propext, Quot.sound]
+'Wall2N39.dual_affine_eval_eq_complement' depends on axioms: [propext, Quot.sound]
+'Wall2N39.complementMask_popcount' depends on axioms: [propext, Quot.sound]
+'Wall2N39.dual_thr_affine_zero_overhead' depends on axioms: [propext, Quot.sound]
+'Wall2N39.coherentStackRec_closed_form' depends on axioms: [propext, Quot.sound]
+'Wall2N39.tc0_single_field_axis10_immune' depends on axioms: [propext, Quot.sound]
+'Wall2N39.majority_vote_exact_of_lt_half_bad' depends on axioms: [propext, Quot.sound]
+'Wall2N39.derand_catalytic_loop_invariant' does not depend on any axioms
+'Wall2N39.derand_catalytic_loop_restores_pool_and_exact' depends on axioms: [propext, Quot.sound]
+'Wall2N39.tc0_sublinear_exponent_beats_williams' depends on axioms: [propext, Quot.sound]
+'Wall2N39.tc0_sublinear_delta_ladder_exact_exponents' depends on axioms: [propext, Quot.sound]
+'Wall2N39.tc0_sublinear_whitebox_dspace_upgrade' depends on axioms: [propext, Quot.sound]
+'Wall2N39.nc4_bad_seed_restoration_and_2wise_vs_8wise_tail' does not depend on any axioms
+'Wall2N39.probe22_tc0_lucas_mux_master_summary' depends on axioms: [propext, Quot.sound]
+'Wall2N39.fin_inj_le' depends on axioms: [propext, Quot.sound]
+'Wall2N39.fin_prod_inj_le' depends on axioms: [propext, Quot.sound]
+'Wall2N39.le_of_pow_le_pow_base' depends on axioms: [propext, Quot.sound]
+'Wall2N39.decodeVecQ_encodeVecQ' depends on axioms: [propext, Quot.sound]
+'Wall2N39.encodeVecQ_decodeVecQ' depends on axioms: [propext, Quot.sound]
+'Wall2N39.bool_vec_inj_le' depends on axioms: [propext, Quot.sound]
+'Wall2N39.matMulGF2_assoc' depends on axioms: [propext, Quot.sound]
+'Wall2N39.matMulGF2_id_left' depends on axioms: [propext, Quot.sound]
+'Wall2N39.matMulGF2_id_right' depends on axioms: [propext, Quot.sound]
+'Wall2N39.matPowGF2_add' depends on axioms: [propext, Quot.sound]
+'Wall2N39.bilinEvalGF2_mul_split' depends on axioms: [propext, Quot.sound]
+'Wall2N39.C6_order_six_exact' depends on axioms: [propext, Quot.sound]
+'Wall2N39.C6_pow_mod_six' depends on axioms: [propext, Quot.sound]
+'Wall2N39.C6_computes_mod6_all_s' depends on axioms: [propext, Quot.sound]
+'Wall2N39.H6_is_involution' depends on axioms: [Quot.sound]
+'Wall2N39.involution_gf2_rank_lb' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mod6_no_lt_6_dim_gf2_matrix_rep' depends on axioms: [propext, Quot.sound]
+'Wall2N39.nc1_gl5_direct_sum_fails_mod6' depends on axioms: [propext, Quot.sound]
+'Wall2N39.rho5_homomorphism' depends on axioms: [propext, Quot.sound]
+'Wall2N39.rho5_id_and_readout' depends on axioms: [Quot.sound]
+'Wall2N39.barrington_5cycle_readout_one' does not depend on any axioms
+'Wall2N39.s5_barrington_nonabelian_commutator_exact' depends on axioms: [propext, Quot.sound]
+'Wall2N39.barringtonReadout_mkPerm5_eq_movesZero' depends on axioms: [propext, Quot.sound]
+'Wall2N39.s5_exhaustive_120_barrington_audit' depends on axioms: [propext]
+'Wall2N39.nc2_s5_non_derangement_collides_with_id' depends on axioms: [propext]
+'Wall2N39.mbp_a1_bilinear_rank_k' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mbp_a2_bilinear_rank_k_cubed' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mbp_general_a_bilinear_rank_le_k_pow' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mbp_witness_bits_cover_terms' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mbp_pure_dspace_exponent_beats_williams' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mbp_eta_ladder_exact_exponents' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mbp_single_field_axis10_immune' depends on axioms: [propext, Quot.sound]
+'Wall2N39.nc3_mbp_missing_state_truncation_corrupts' does not depend on any axioms
+'Wall2N39.zetaMat_involution' depends on axioms: [propext, Quot.sound]
+'Wall2N39.finCount_subset_popcount_eq_choose' depends on axioms: [propext, Quot.sound]
+'Wall2N39.zeta_transform_sym_eq_mobiusCoeff' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mobius_zeta_matrix_factorization' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mobius_zeta_diagonalization' depends on axioms: [propext, Quot.sound]
+'Wall2N39.finCount_active_masks_eq_mobiusRankFormula' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mobius_zeta_exact_gf2_rank' depends on axioms: [propext, Quot.sound]
+'Wall2N39.binomRes6_succ' depends on axioms: [propext, Quot.sound]
+'Wall2N39.res6ParityVec_succ' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mobiusCoeff_mod6_eq_res6Parity' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mobiusCoeff_mod6_period6' depends on axioms: [propext, Quot.sound]
+'Wall2N39.sum_choose_eq_two_pow' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mod6_rank_plus_S0_S1_exact' depends on axioms: [propext, Quot.sound]
+'Wall2N39.binomRes6_adjacent_pair_le_half' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mod6_rank_ge_two_pow_sub_one' depends on axioms: [propext, Quot.sound]
+'Wall2N39.choose_le_central' depends on axioms: [propext, Quot.sound]
+'Wall2N39.majb_rank_ge_central_and_two_pow' depends on axioms: [propext, Quot.sound]
+'Wall2N39.axis12_converse_mod6_and_majb_omega_b' depends on axioms: [propext, Quot.sound]
+'Wall2N39.concrete_mobius_ranks_b1_to_b8_exact' does not depend on any axioms
+'Wall2N39.C6_is_invertible_in_GL6' depends on axioms: [propext, Quot.sound]
+'Wall2N39.C6_order_strictly_six' depends on axioms: [propext, Quot.sound]
+'Wall2N39.C6_s_0_to_60_exact' depends on axioms: [propext, Quot.sound]
+'Wall2N39.rho5_invertible_in_GL5' depends on axioms: [propext, Quot.sound]
+'Wall2N39.s5_generators_invertible_in_GL5' depends on axioms: [propext, Quot.sound]
+'Wall2N39.mobiusCoeff_mod6_values_0_to_13' does not depend on any axioms
+'Wall2N39.mod6_b8_adjacent_pair_max_126_witness' does not depend on any axioms
+'Wall2N39.mod6_rank_b13_exact_min_ratio_witness' does not depend on any axioms
+'Wall2N39.axis12_breach_vs_wall_dichotomy' depends on axioms: [propext, Quot.sound]
+'Wall2N39.probe23_mbp_mobius_axis12_master_summary' depends on axioms: [propext, Quot.sound]
+'Wall2N39.fieldCore_add_zero' does not depend on any axioms
+'Wall2N39.fieldCore_neg_add' does not depend on any axioms
+'Wall2N39.fieldCore_right_distrib' does not depend on any axioms
+'Wall2N39.fieldCore_add_left_cancel' does not depend on any axioms
+'Wall2N39.fieldCore_mul_zero' does not depend on any axioms
+'Wall2N39.fieldCore_zero_mul' does not depend on any axioms
+'Wall2N39.fieldCore_mul_neg_right' does not depend on any axioms
+'Wall2N39.fieldCore_neg_add_distrib' does not depend on any axioms
+'Wall2N39.fieldCore_sub_eq_zero_iff' does not depend on any axioms
+'Wall2N39.fieldCore_sub_left_cancel' does not depend on any axioms
+'Wall2N39.fieldCore_mul_left_cancel' does not depend on any axioms
+'Wall2N39.fieldCore_mul_ne_zero' does not depend on any axioms
+'Wall2N39.smolensky_rational_pq_codimension_lb' depends on axioms: [propext, Quot.sound]
+'Wall2N39.smolensky_rational_cleared_degree_ub' depends on axioms: [propext, Quot.sound]
+'Wall2N39.smolensky_rational_error_exceeds_third' depends on axioms: [propext, Quot.sound]
+'Wall2N39.choose_absorption_n39' depends on axioms: [propext, Quot.sound]
+'Wall2N39.div_pow_le_choose_n39' depends on axioms: [propext, Quot.sound]
+'Wall2N39.choose_le_monomialCount_n39' depends on axioms: [propext, Quot.sound]
+'Wall2N39.smolensky_rational_sqrt_degree_forces_williams_wall' depends on axioms: [propext, Quot.sound]
+'Wall2N39.in_dag_fermat_inversion_degree_explosion' depends on axioms: [propext, Quot.sound]
+'Wall2N39.concrete_gf3_rational_injection_witness_b6' depends on axioms: [propext]
+'Wall2N39.polyEval_eq_linear_mul_add_rem' depends on axioms: [propext]
+'Wall2N39.polyDivLinear_rem_eq_eval' depends on axioms: [propext]
+'Wall2N39.polyDivLinear_len_and_lead' depends on axioms: [propext, Quot.sound]
+'Wall2N39.poly_root_implies_quotient_root' depends on axioms: [propext]
+'Wall2N39.poly_root_count_le_deg' depends on axioms: [propext, Quot.sound]
+'Wall2N39.poly_any_nonzero_root_count_le_deg' depends on axioms: [propext, Quot.sound]
+'Wall2N39.poly_has_nonzero_of_eval_ne_zero' depends on axioms: [propext]
+'Wall2N39.polyOneSub_eval_and_len' depends on axioms: [propext]
+'Wall2N39.large_prime_gfp_maj_degree_lb' depends on axioms: [propext, Quot.sound]
+'Wall2N39.large_prime_gfp_mod6_degree_lb' depends on axioms: [propext, Quot.sound]
+'Wall2N39.large_prime_gf101_concrete_witness' does not depend on any axioms
+'Wall2N39.l1_clean_cpu_epoch_boundary_wall' depends on axioms: [propext, Quot.sound]
+'Wall2N39.l1_epoch_boundary_concrete_t40_to_t64_table' does not depend on any axioms
+'Wall2N39.candidate3_triple_obstruction_kill_summary' depends on axioms: [propext, Quot.sound]
+'Wall2N39.lt_of_pow_lt_pow' depends on axioms: [propext, Quot.sound]
+'Wall2N39.le_log2_of_two_pow_le' depends on axioms: [propext, Quot.sound]
+'Wall2N39.two_pow_ge_succ' depends on axioms: [propext, Quot.sound]
+'Wall2N39.polylog_absorbed_by_two_pow' depends on axioms: [propext, Quot.sound]
+'Wall2N39.polylog_absorbed_by_power' depends on axioms: [propext, Quot.sound]
+'Wall2N39.strict_rational_power_little_o' depends on axioms: [propext, Quot.sound]
+'Wall2N39.oddPow2Pair_left_inv' depends on axioms: [propext, Quot.sound]
+'Wall2N39.oddPow2Pair_ge_snd' depends on axioms: [propext, Quot.sound]
+'Wall2N39.cantor_diagonal_concrete' depends on axioms: [propext, Quot.sound]
+'Wall2N39.simulation_fits_strictly_inside_space' depends on axioms: [propext, Quot.sound]
+'Wall2N39.dspace_not_subset_time_class' depends on axioms: [propext, Quot.sound]
+'Wall2N39.dspace_tc0_sublinear_transfer' depends on axioms: [propext, Quot.sound]
+'Wall2N39.dspace_mbp_bounded_alt_transfer' depends on axioms: [propext, Quot.sound]
+'Wall2N39.dspace_n39_direct_vs_whitebox_vs_saks_zhou' depends on axioms: [propext, Quot.sound]
+'Wall2N39.t40_to_t64_williams_exact_brackets' does not depend on any axioms
+'Wall2N39.probe22_constant_t1_to_t8_t40_and_t64_certificates' does not depend on any axioms
+'Wall2N39.probe22_sublinear_delta_crossovers_t50_to_t172_certificates' does not depend on any axioms
+'Wall2N39.probe23_t40_s5_mod6_maj_pure_dspace_certificates' does not depend on any axioms
+'Wall2N39.probe23_t48_to_t64_scaling_and_axis12_wall_certificates' does not depend on any axioms
+'Wall2N39.t40_master_n39_deterministic_ordering_certificate' does not depend on any axioms
+'Wall2N39.taxonomy18_complete' depends on axioms: [propext]
+'Wall2N39.taxonomy18_direct_dspace_count_eq_6' depends on axioms: [propext]
+'Wall2N39.taxonomy18_whitebox_dspace_count_eq_10' depends on axioms: [propext]
+'Wall2N39.taxonomy18_dspace_breached_eq_16_and_survivors_eq_2' depends on axioms: [propext]
+'Wall2N39.taxonomy18_full_dadapt_breach_count_eq_14' depends on axioms: [propext]
+'Wall2N39.taxonomy18_classes_disjoint_cover' depends on axioms: [propext]
+'Wall2N39.master_deterministic_dspace_consolidation_16_families' depends on axioms: [propext]
+'Wall2N39.dadapt_piecewise_sub_sqrt_iff_n39' depends on axioms: [propext, Quot.sound]
+'Wall2N39.twelve_axis_wall2_fortress_theorem' depends on axioms: [propext, Quot.sound]
+'Wall2N39.fortress_n39_subset_n37' does not depend on any axioms
+'Wall2N39.fortress_n39_strict_subset_n37' depends on axioms: [propext, Quot.sound]
+'Wall2N39.canonical_12axis_survivors_maj_and_mod6' depends on axioms: [propext, Quot.sound]
+'Wall2N39.fortress_n39_requires_both_axis11b_and_axis12' depends on axioms: [propext, Quot.sound]
+'Wall2N39.wall2_axis_monotone_escalation_n18_to_n39' depends on axioms: [propext]
+'Wall2N39.stage_n39_master_frontier_certificate' depends on axioms: [propext, Quot.sound]

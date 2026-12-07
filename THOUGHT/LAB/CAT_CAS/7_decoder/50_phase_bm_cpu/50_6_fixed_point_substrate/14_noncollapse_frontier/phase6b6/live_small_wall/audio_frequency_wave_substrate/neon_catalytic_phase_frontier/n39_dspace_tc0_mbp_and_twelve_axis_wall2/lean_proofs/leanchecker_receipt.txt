@@ -1,0 +1,17 @@
+=== leanchecker --verbose Wall2N39.TC0SublinearThresholdLucasMux ===
+Running as unit: run-p1191517-i1193853.scope; invocation ID: b7a4cefb4e204d54bbc6f7b6dc687b9c
+replaying Wall2N39.TC0SublinearThresholdLucasMux
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N39.SingleFieldMBPAndMobiusAxis12 ===
+Running as unit: run-p1191561-i1193854.scope; invocation ID: 2055327c31a449ec8d3008c0eb5e9aa0
+replaying Wall2N39.SingleFieldMBPAndMobiusAxis12
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N39.UnifiedTwelveAxisFortressAndBounds ===
+Running as unit: run-p1191586-i1193857.scope; invocation ID: 3eb7209a5deb439f83d8476ede90dbf1
+replaying Wall2N39.UnifiedTwelveAxisFortressAndBounds
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p1191623-i1113602.scope; invocation ID: 2ea4e129ed894ac18945fc31c3a96fb4
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 4 LEAF MODULES PASSED LEANCHECKER!

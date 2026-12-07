@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "n39_dspace_tc0_mbp_and_twelve_axis_wall2",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
