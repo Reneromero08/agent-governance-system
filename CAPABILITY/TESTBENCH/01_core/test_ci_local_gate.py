@@ -109,3 +109,38 @@ def test_freeze_base_preserves_initial_history(monkeypatch):
     monkeypatch.setattr(ci_local_gate, "resolve_base_ref", lambda explicit=None: None)
     monkeypatch.setattr(ci_local_gate, "_resolve_base_sha", lambda base_ref: None)
     assert ci_local_gate._freeze_base("0" * 40) == (None, None, "0" * 40)
+
+
+def test_full_mode_runs_canon_governance_and_critic_with_frozen_range(monkeypatch):
+    head = "a" * 40
+    base = "b" * 40
+    stages = []
+
+    monkeypatch.setattr(ci_local_gate, "_git_stdout", lambda args, required=False: head)
+    monkeypatch.setattr(ci_local_gate, "_ensure_clean_tree", lambda phase: True)
+    monkeypatch.setattr(ci_local_gate, "_ensure_head_unchanged", lambda expected: True)
+    monkeypatch.setattr(ci_local_gate, "_restore_generated_indexes", lambda: None)
+    monkeypatch.setattr(ci_local_gate, "_freeze_base", lambda explicit=None: ("origin/main", base, base))
+    monkeypatch.setattr(ci_local_gate, "changed_paths", lambda frozen: (["AGENTS.md"], False, False))
+    monkeypatch.setattr(
+        ci_local_gate,
+        "plan_payload",
+        lambda paths, **kwargs: {
+            "mode": "full",
+            "plan_hash": "c" * 64,
+            "risk_groups": [],
+            "suites": [{"name": "core", "paths": ["CAPABILITY/TESTBENCH"]}],
+        },
+    )
+    monkeypatch.setattr(ci_local_gate, "run_plan", lambda payload: 0)
+
+    def fake_stage(name, args, *, env=None):
+        stages.append((name, list(args), env))
+        return 0
+
+    monkeypatch.setattr(ci_local_gate, "_run_stage", fake_stage)
+    rc = ci_local_gate.main(["--full", "--no-token"])
+    assert rc == 0
+    assert [s[0] for s in stages] == ["canon-governance", "critic", "mcp-governance", "contracts"]
+    assert stages[0][2] == {"CANON_GOVERNANCE_DIFF_RANGE": f"{base}..{head}"}
+    assert stages[1][2] == {"CRITIC_DIFF_RANGE": f"{base}..{head}"}

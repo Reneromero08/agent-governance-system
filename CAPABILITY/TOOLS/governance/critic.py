@@ -18,6 +18,8 @@ Exit codes:
 """
 
 import ast
+import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -333,9 +335,13 @@ def check_terminal_spawning() -> List[str]:
         if not base.exists():
             continue
         for fp in sorted(base.rglob("*")):
-            if not fp.is_file() or "__pycache__" in fp.parts or "_runs" in fp.parts or "TESTBENCH" in fp.parts:
+            if not fp.is_file():
                 continue
-            rel = fp.relative_to(PROJECT_ROOT).as_posix()
+            rel_path = fp.relative_to(PROJECT_ROOT)
+            rel_parts = rel_path.parts
+            if "__pycache__" in rel_parts or "_runs" in rel_parts or "TESTBENCH" in rel_parts:
+                continue
+            rel = rel_path.as_posix()
             if fp.name == "critic.py":
                 continue
             if fp.suffix == ".py":
@@ -450,17 +456,110 @@ def check_schema_validation() -> List[str]:
                 if errors:
                     violations.extend(errors)
                 
-    # Check Styles
+    # Check Styles (including STYLE-000-template.md)
     style_dir = PROJECT_ROOT / "LAW" / "CONTEXT" / "preferences"
     style_schema = PROJECT_ROOT / "CAPABILITY" / "MCP" / "schemas" / "governance" / "style.schema.json"
     if style_dir.exists():
-        for style_path in style_dir.glob("STYLE-*.md"):
-            if style_path.name.endswith("-template.md"):
-                continue
+        for style_path in sorted(style_dir.glob("STYLE-*.md")):
             errors = schema_validator.validate_file(str(style_path), str(style_schema))
             if errors:
                 violations.extend(errors)
                 
+    return violations
+
+
+def _load_canonical_doc_enforcer():
+    """Load canonical-doc-enforcer/run.py dynamically (hyphenated skill directory)."""
+    enforcer_path = (
+        PROJECT_ROOT / "CAPABILITY" / "SKILLS" / "governance" / "canonical-doc-enforcer" / "run.py"
+    )
+    if not enforcer_path.exists():
+        return None
+    spec = importlib.util.spec_from_file_location("_ags_canonical_doc_enforcer", str(enforcer_path))
+    if spec is None or spec.loader is None:
+        return None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def check_content_hashes(
+    context_root: Path | None = None,
+    inbox_root: Path | None = None,
+) -> List[str]:
+    """Verify CONTENT_HASH integrity in LAW/CONTEXT/{decisions,preferences} and INBOX/."""
+    violations: List[str] = []
+    ctx_dir = context_root if context_root is not None else CONTEXT_DIR
+    inb_dir = inbox_root if inbox_root is not None else (PROJECT_ROOT / "INBOX")
+
+    marker_re = re.compile(r"<!--\s*CONTENT_HASH:\s*([^>\s]+)\s*-->", re.IGNORECASE)
+    hex64_re = re.compile(r"^[0-9a-f]{64}$", re.IGNORECASE)
+    strip_marker_re = re.compile(r"<!--\s*CONTENT_HASH:[^>]*-->\r?\n?", re.IGNORECASE)
+    frontmatter_re = re.compile(r"^---\r?\n.*?\r?\n---\r?\n", re.DOTALL)
+
+    for subdir_name in ("decisions", "preferences"):
+        subdir = ctx_dir / subdir_name
+        if not subdir.exists():
+            continue
+        for md_path in sorted(subdir.glob("*.md")):
+            try:
+                content = md_path.read_text(encoding="utf-8")
+            except OSError as exc:
+                violations.append(f"{md_path}: cannot read file ({exc})")
+                continue
+            match = marker_re.search(content)
+            if not match:
+                continue
+            try:
+                rel = md_path.resolve().relative_to(PROJECT_ROOT.resolve()).as_posix()
+            except ValueError:
+                rel = md_path.as_posix()
+
+            stored = match.group(1).strip()
+            if not hex64_re.match(stored):
+                violations.append(
+                    f"{rel}: invalid CONTENT_HASH value {stored!r} (expected 64-char SHA-256 hex)"
+                )
+                continue
+
+            stored_low = stored.lower()
+            full_minus_hash = hashlib.sha256(
+                strip_marker_re.sub("", content, count=1).encode("utf-8")
+            ).hexdigest()
+            after_yaml = frontmatter_re.sub("", content, count=1)
+            body_canonical = hashlib.sha256(
+                re.sub(r"<!--\s*CONTENT_HASH:[^>]*-->\n*", "", after_yaml, count=1, flags=re.IGNORECASE)
+                .lstrip("\n")
+                .encode("utf-8")
+            ).hexdigest()
+            body_stripped = hashlib.sha256(
+                strip_marker_re.sub("", after_yaml, count=1).strip().encode("utf-8")
+            ).hexdigest()
+
+            if stored_low not in {full_minus_hash, body_canonical, body_stripped}:
+                violations.append(
+                    f"{rel}: CONTENT_HASH mismatch (stored={stored_low[:12]}..., "
+                    f"expected={full_minus_hash[:12]}... [full] or {body_canonical[:12]}... [body])"
+                )
+
+    if inb_dir.exists():
+        enforcer = _load_canonical_doc_enforcer()
+        if enforcer is None:
+            violations.append("canonical-doc-enforcer/run.py missing; cannot verify INBOX/ compliance")
+        else:
+            repo_base = inb_dir.parent if inbox_root is not None else PROJECT_ROOT
+            for md_path in sorted(inb_dir.rglob("*.md")):
+                if enforcer.is_exempted(md_path, repo_base):
+                    continue
+                errs = enforcer.validate_file(md_path, repo_base)
+                if errs:
+                    try:
+                        rel = md_path.resolve().relative_to(repo_base.resolve()).as_posix()
+                    except ValueError:
+                        rel = md_path.as_posix()
+                    for err in errs:
+                        violations.append(f"{rel}: {err}")
+
     return violations
 
 
@@ -953,9 +1052,10 @@ def check_testbench_hygiene() -> List[str]:
         return violations
 
     for py_file in sorted(TESTBENCH_DIR.rglob("test_*.py")):
-        if "_quarantined" in py_file.parts or "__pycache__" in py_file.parts:
+        rel_path = py_file.relative_to(PROJECT_ROOT)
+        if "_quarantined" in rel_path.parts or "__pycache__" in rel_path.parts:
             continue
-        relpath = py_file.relative_to(PROJECT_ROOT).as_posix()
+        relpath = rel_path.as_posix()
         content = py_file.read_text(encoding="utf-8", errors="ignore")
         violations.extend(check_testbench_source(content, relpath))
 
@@ -995,6 +1095,7 @@ def main() -> int:
     all_violations.extend(check_raw_fs_access())
     all_violations.extend(check_skill_manifests())
     all_violations.extend(check_schema_validation())
+    all_violations.extend(check_content_hashes())
     all_violations.extend(check_adr_uniqueness())
     all_violations.extend(check_prompt_canon_hashes())
     all_violations.extend(check_terminal_spawning())

@@ -206,18 +206,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     }
 
     total_start = time.perf_counter()
-    rc = _run_stage("critic", [repo_python(), "CAPABILITY/TOOLS/governance/critic.py"])
-    if rc != 0:
-        return rc
-
     if not is_full:
+        rc = _run_stage("critic", [repo_python(), "CAPABILITY/TOOLS/governance/critic.py"])
+        if rc != 0:
+            return rc
         print(f"[ci-local-gate] FAST OK elapsed={time.perf_counter() - total_start:.2f}s (no push receipt)")
         print("[ci-local-gate] Run with --full before push.")
         return 0
-
-    rc = _run_stage("mcp-governance", [repo_python(), "CAPABILITY/MCP/verify_governance.py"])
-    if rc != 0:
-        return rc
 
     try:
         base_ref, base_sha, frozen_base = _freeze_base(args.base_ref)
@@ -232,6 +227,30 @@ def main(argv: Sequence[str] | None = None) -> int:
     except (PlanError, RuntimeError) as exc:
         sys.stderr.write(f"[ci-local-gate] FAIL: test planning failed: {exc}\n")
         return 2
+
+    diff_range = f"{base_sha}..{head}" if base_sha else None
+    canon_env = {"CANON_GOVERNANCE_DIFF_RANGE": diff_range} if diff_range else None
+    critic_env = {"CRITIC_DIFF_RANGE": diff_range} if diff_range else None
+
+    rc = _run_stage(
+        "canon-governance",
+        [repo_python(), "CAPABILITY/TOOLS/governance/critic.py", "--canon-governance-only"],
+        env=canon_env,
+    )
+    if rc != 0:
+        return rc
+
+    rc = _run_stage(
+        "critic",
+        [repo_python(), "CAPABILITY/TOOLS/governance/critic.py"],
+        env=critic_env,
+    )
+    if rc != 0:
+        return rc
+
+    rc = _run_stage("mcp-governance", [repo_python(), "CAPABILITY/MCP/verify_governance.py"])
+    if rc != 0:
+        return rc
 
     groups = ",".join(item["name"] for item in payload["risk_groups"]) or "none"
     print(

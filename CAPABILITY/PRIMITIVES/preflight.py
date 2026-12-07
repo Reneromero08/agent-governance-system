@@ -314,21 +314,16 @@ class PreflightValidator:
 
         return errors
 
-if __name__ == "__main__":
-    import argparse
+def run_repo_preflight(
+    project_root: Path,
+    *,
+    require_clean: bool = False,
+    allow_dirty_tracked: bool = False,
+) -> Dict[str, Any]:
+    """Run live repository preflight checks (quarantine, required dirs, real hashes, git status)."""
     import hashlib
     import subprocess
-    import sys
     from datetime import datetime, timezone
-
-    parser = argparse.ArgumentParser(description="CAT-DPT Preflight Validator")
-    parser.add_argument("--json", action="store_true", help="Emit JSON verdict")
-    parser.add_argument("--allow-dirty-tracked", action="store_true", help="Allow dirty tracked files")
-    parser.add_argument("--strict", action="store_true", help="Report untracked files")
-    parser.add_argument("--require-clean", action="store_true", help="Fail closed on dirty tracked files")
-
-    args = parser.parse_args()
-    project_root = Path(__file__).resolve().parents[2]
 
     errors: List[Dict[str, Any]] = []
     if (project_root / ".quarantine").exists():
@@ -374,14 +369,14 @@ if __name__ == "__main__":
             elif line.strip():
                 tracked_dirty.append(line[3:].strip())
 
-    if args.require_clean and tracked_dirty and not args.allow_dirty_tracked:
+    if require_clean and tracked_dirty and not allow_dirty_tracked:
         errors.append({
             "code": "DIRTY_TRACKED",
             "message": f"{len(tracked_dirty)} dirty tracked file(s)",
             "files": tracked_dirty[:20],
         })
 
-    verdict = {
+    return {
         "verdict": "PASS" if not errors else "FAIL",
         "reasons": errors,
         "canon_sha256": canon_sha256,
@@ -392,14 +387,33 @@ if __name__ == "__main__":
         "untracked_count": untracked_count,
     }
 
+
+if __name__ == "__main__":
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(description="CAT-DPT Preflight Validator")
+    parser.add_argument("--json", action="store_true", help="Emit JSON verdict")
+    parser.add_argument("--allow-dirty-tracked", action="store_true", help="Allow dirty tracked files")
+    parser.add_argument("--strict", action="store_true", help="Report untracked files")
+    parser.add_argument("--require-clean", action="store_true", help="Fail closed on dirty tracked files")
+
+    args = parser.parse_args()
+    project_root = Path(__file__).resolve().parents[2]
+    verdict = run_repo_preflight(
+        project_root,
+        require_clean=args.require_clean,
+        allow_dirty_tracked=args.allow_dirty_tracked,
+    )
+
     if args.json:
         print(json.dumps(verdict))
     else:
-        if errors:
+        if verdict["reasons"]:
             print("Preflight FAILED:")
-            for e in errors:
+            for e in verdict["reasons"]:
                 print(f"  [{e['code']}] {e['message']}")
         else:
-            print(f"Preflight PASSED (HEAD={git_head_sha[:12]} canon={canon_sha256[:12]})")
+            print(f"Preflight PASSED (HEAD={verdict['git_head_sha'][:12]} canon={verdict['canon_sha256'][:12]})")
 
-    sys.exit(0 if not errors else 2)
+    sys.exit(0 if verdict["verdict"] == "PASS" else 2)

@@ -2,6 +2,12 @@
 
 # Changelog
 
+## 2026-12-06: Harden critic drift gates, salvaged-tool tests, and ci_local_gate CI parity
+
+- **Critic drift closure (`CAPABILITY/TOOLS/governance/critic.py`):** Added `check_content_hashes()` to verify `CONTENT_HASH` integrity across `LAW/CONTEXT/{decisions,preferences}` (fail-closed on stale/placeholder hashes) and full `canonical-doc-enforcer` compliance across `INBOX/`, and removed the `-template.md` skip so `STYLE-000-template.md` is schema-validated.
+- **Salvaged-tool regression tests (`CAPABILITY/TESTBENCH/01_core/test_salvaged_governance_tools.py`):** Extracted importable `run_repo_preflight()` in `CAPABILITY/PRIMITIVES/preflight.py` and added 6 isolated tests covering `critic.check_content_hashes()`, `STYLE-000-template.md`, `emergency.py` quarantine/restore round-trip (`--ignore-quarantine`), `canonical-doc-enforcer --staged-only` + hash parity with `hash_inbox_file.py`, `preflight.py --require-clean`/`.quarantine`, and `cleanup.py` dry-run/apply/protections.
+- **Push gate CI parity (`CAPABILITY/TOOLS/utilities/ci_local_gate.py`):** Aligned `--full` mode 1-to-1 with `.github/workflows/contracts.yml` by running `critic.py --canon-governance-only` (`CANON_GOVERNANCE_DIFF_RANGE`) and `critic.py` (`CRITIC_DIFF_RANGE`) against the frozen `base_sha..HEAD` push range before `verify_governance.py`, `LAW/CONTRACTS/runner.py`, and `push_test_plan.py`, plus added a unit test in `test_ci_local_gate.py`.
+
 ## 2026-12-06: Forensic Governance, ADR, Canon, Skill & Tooling Deslopification (`ADR-046`, Canon `v3.1.0`)
 
 - **ADRs (`LAW/CONTEXT/`):** Filed `ADR-046`, resolved the `ADR-036` ID collision by renumbering `decisions/ADR-036-runs-directory-hygiene.md` to `ADR-045-runs-directory-hygiene.md`, archived 11 superseded/deprecated/rejected ADRs (`002, 005, 013, 014, 019, 025, 027, 030, 031, 033, 035`) with accurate statuses, fixed statuses on `archive/{003, 022, 036}`, preserved `ADR-028` and `ADR-042..044`, and deslopified active ADRs (`ADR-040`, `ADR-034`, `ADR-032`, `ADR-004`, `ADR-006`, `ADR-024`, `ADR-029`, `ADR-∞`, etc.) and `LAW/CONTEXT/README.md`.
