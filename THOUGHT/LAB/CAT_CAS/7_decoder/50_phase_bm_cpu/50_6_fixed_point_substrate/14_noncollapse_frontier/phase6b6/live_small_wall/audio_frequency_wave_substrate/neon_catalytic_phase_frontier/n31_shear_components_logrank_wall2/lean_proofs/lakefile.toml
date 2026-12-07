@@ -1,0 +1,14 @@
+name = "n31_shear_components_logrank_wall2"
+version = "0.1.0"
+defaultTargets = ["Wall2N31", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "Wall2N31"
+
+[[lean_lib]]
+name = "AxiomAudit"

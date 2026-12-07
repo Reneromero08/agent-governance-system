@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "n31_shear_components_logrank_wall2",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

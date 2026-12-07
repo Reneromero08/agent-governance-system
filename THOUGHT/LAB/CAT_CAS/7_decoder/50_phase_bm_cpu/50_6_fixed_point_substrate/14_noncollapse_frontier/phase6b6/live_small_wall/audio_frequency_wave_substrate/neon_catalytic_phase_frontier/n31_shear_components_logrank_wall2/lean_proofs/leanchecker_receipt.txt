@@ -1,0 +1,17 @@
+=== leanchecker --verbose Wall2N31.CoordinateShearStraddle ===
+Running as unit: run-p1049253-i1078937.scope; invocation ID: af94293f354a478ba343129fa2f45f71
+replaying Wall2N31.CoordinateShearStraddle
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N31.BipartiteComponentsAndLogRank ===
+Running as unit: run-p1049327-i1082217.scope; invocation ID: dad370a4f41c42f19fa78e9a2168bac3
+replaying Wall2N31.BipartiteComponentsAndLogRank
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N31.UnifiedFrontierAndLowerBounds ===
+Running as unit: run-p1049514-i1046045.scope; invocation ID: 3b769f3e3fa9488ea73ad5f526d8c9ab
+replaying Wall2N31.UnifiedFrontierAndLowerBounds
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p1049545-i1046051.scope; invocation ID: bbd4ffbe9eae4290bacf97160ea93e21
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 4 LEAF MODULES PASSED LEANCHECKER!
