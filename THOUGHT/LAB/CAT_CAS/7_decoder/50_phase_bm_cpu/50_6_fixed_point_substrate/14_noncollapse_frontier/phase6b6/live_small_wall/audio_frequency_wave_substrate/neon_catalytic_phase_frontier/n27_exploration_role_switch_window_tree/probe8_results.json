@@ -1,0 +1,1246 @@
+{
+  "probe": "probe8_dynamic_role_switching",
+  "frame": "exploration",
+  "carrier": "catalytic_tape",
+  "overall_status": "PASS",
+  "runtime_sec": 12.758,
+  "subtleties_caught_and_resolved": [
+    "Linear O(k*s) sequential greedy role discovery (argmax t_end(p) per phase) eliminates exponential k^s role guessing and matches exact DP min alt(M) on 100% of runs.",
+    "Single shared global offset a in [0, b) across ALL k tapes suffices via linearity of expectation (E_a[sum_e R_e(a)] <= s + T/b), eliminating b^k multi-offset search.",
+    "Simultaneous first reversals by two tapes at step t are handled cleanly by deterministic smallest-index tie-breaking matching the canonical greedy trace.",
+    "Cross-role handoff works bidirectionally on one shared 3-register GF(2^4) dirty pool: incoming wild tape assembles blocks cell-by-cell via EvalCell(e-1, p_e, j), while outgoing wild tape becomes monotonic and queries its own Phase-(e-1) ending wild blocks."
+  ],
+  "exp8a_zero_memo_gf24_role_switch": {
+    "status": "PASS",
+    "zero_memoization": true,
+    "shared_dirty_pool_regs": 3,
+    "mono_witness_bits_in_Y": 0,
+    "data_dependent_initial_role_verified": true,
+    "data_dependent_switch_timestamp_verified": true,
+    "cases": [
+      {
+        "case": "Input_A_role_1_to_2",
+        "T": 8,
+        "beta_both_tapes": 1.0,
+        "r1_raw_revs": 4,
+        "r2_raw_revs": 4,
+        "global_cmax": [
+          3,
+          3
+        ],
+        "phase_roles": [
+          1,
+          2
+        ],
+        "switch_timestamps": [
+          4
+        ],
+        "per_phase_cmax": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "exact_dp_min_alt": 2,
+        "seed_runs": [
+          {
+            "seed": 27801,
+            "discovered_roles": [
+              1,
+              2
+            ],
+            "p0_candidate_t_ends": {
+              "p0_eq_1": 4,
+              "p0_eq_2": 2
+            },
+            "p1_same_role_rejected_early_t": 6,
+            "role_switch_timestamp": 4,
+            "exact_ground_truth_match": true,
+            "mono_witness_bits_in_Y": 0,
+            "total_lemma5_add_calls": 2674560,
+            "cross_role_base_assembly_calls": 2744,
+            "cross_role_evalcell_calls": 5517,
+            "cross_role_in_flight_pool_preserved": true,
+            "pool_init_sha256": "6397f43e5a3df2b3",
+            "pool_mid_sha256_sample": "61c52d7737348117",
+            "pool_final_sha256": "6397f43e5a3df2b3",
+            "pool_bit_exact_restored": true
+          },
+          {
+            "seed": 27802,
+            "discovered_roles": [
+              1,
+              2
+            ],
+            "p0_candidate_t_ends": {
+              "p0_eq_1": 4,
+              "p0_eq_2": 2
+            },
+            "p1_same_role_rejected_early_t": 6,
+            "role_switch_timestamp": 4,
+            "exact_ground_truth_match": true,
+            "mono_witness_bits_in_Y": 0,
+            "total_lemma5_add_calls": 2674560,
+            "cross_role_base_assembly_calls": 2744,
+            "cross_role_evalcell_calls": 5517,
+            "cross_role_in_flight_pool_preserved": true,
+            "pool_init_sha256": "fa5dd5184e5d51d8",
+            "pool_mid_sha256_sample": "76565c26103482f6",
+            "pool_final_sha256": "fa5dd5184e5d51d8",
+            "pool_bit_exact_restored": true
+          },
+          {
+            "seed": 27803,
+            "discovered_roles": [
+              1,
+              2
+            ],
+            "p0_candidate_t_ends": {
+              "p0_eq_1": 4,
+              "p0_eq_2": 2
+            },
+            "p1_same_role_rejected_early_t": 6,
+            "role_switch_timestamp": 4,
+            "exact_ground_truth_match": true,
+            "mono_witness_bits_in_Y": 0,
+            "total_lemma5_add_calls": 2674560,
+            "cross_role_base_assembly_calls": 2744,
+            "cross_role_evalcell_calls": 5517,
+            "cross_role_in_flight_pool_preserved": true,
+            "pool_init_sha256": "bba8ffd2ebce7d7a",
+            "pool_mid_sha256_sample": "35b0cb9370225479",
+            "pool_final_sha256": "bba8ffd2ebce7d7a",
+            "pool_bit_exact_restored": true
+          }
+        ]
+      },
+      {
+        "case": "Input_B_role_2_to_1",
+        "T": 8,
+        "beta_both_tapes": 1.0,
+        "r1_raw_revs": 3,
+        "r2_raw_revs": 2,
+        "global_cmax": [
+          3,
+          2
+        ],
+        "phase_roles": [
+          2,
+          1
+        ],
+        "switch_timestamps": [
+          3
+        ],
+        "per_phase_cmax": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "exact_dp_min_alt": 2,
+        "seed_runs": [
+          {
+            "seed": 27811,
+            "discovered_roles": [
+              2,
+              1
+            ],
+            "p0_candidate_t_ends": {
+              "p0_eq_1": 2,
+              "p0_eq_2": 3
+            },
+            "p1_same_role_rejected_early_t": 5,
+            "role_switch_timestamp": 3,
+            "exact_ground_truth_match": true,
+            "mono_witness_bits_in_Y": 0,
+            "total_lemma5_add_calls": 3102060,
+            "cross_role_base_assembly_calls": 3194,
+            "cross_role_evalcell_calls": 6419,
+            "cross_role_in_flight_pool_preserved": true,
+            "pool_init_sha256": "e78bd1389c698070",
+            "pool_mid_sha256_sample": "365fbd585cdf6677",
+            "pool_final_sha256": "e78bd1389c698070",
+            "pool_bit_exact_restored": true
+          },
+          {
+            "seed": 27812,
+            "discovered_roles": [
+              2,
+              1
+            ],
+            "p0_candidate_t_ends": {
+              "p0_eq_1": 2,
+              "p0_eq_2": 3
+            },
+            "p1_same_role_rejected_early_t": 5,
+            "role_switch_timestamp": 3,
+            "exact_ground_truth_match": true,
+            "mono_witness_bits_in_Y": 0,
+            "total_lemma5_add_calls": 3102060,
+            "cross_role_base_assembly_calls": 3194,
+            "cross_role_evalcell_calls": 6419,
+            "cross_role_in_flight_pool_preserved": true,
+            "pool_init_sha256": "b4dad55bcdb73b73",
+            "pool_mid_sha256_sample": "dd943bec1c692312",
+            "pool_final_sha256": "b4dad55bcdb73b73",
+            "pool_bit_exact_restored": true
+          },
+          {
+            "seed": 27813,
+            "discovered_roles": [
+              2,
+              1
+            ],
+            "p0_candidate_t_ends": {
+              "p0_eq_1": 2,
+              "p0_eq_2": 3
+            },
+            "p1_same_role_rejected_early_t": 5,
+            "role_switch_timestamp": 3,
+            "exact_ground_truth_match": true,
+            "mono_witness_bits_in_Y": 0,
+            "total_lemma5_add_calls": 3102060,
+            "cross_role_base_assembly_calls": 3194,
+            "cross_role_evalcell_calls": 6419,
+            "cross_role_in_flight_pool_preserved": true,
+            "pool_init_sha256": "b50ac0827da24730",
+            "pool_mid_sha256_sample": "8e07da39c17e1aa9",
+            "pool_final_sha256": "b50ac0827da24730",
+            "pool_bit_exact_restored": true
+          }
+        ]
+      }
+    ]
+  },
+  "exp8b_scale_audit_and_t2p40": {
+    "status": "PASS",
+    "total_runs": 24,
+    "all_exact_match": true,
+    "all_greedy_optimal": true,
+    "all_shared_offset_bound_ok": true,
+    "all_budget_ok": true,
+    "min_global_cmax_across_all_tapes_and_runs": 10,
+    "min_wild_phase_cmax_when_Te_ge_16": 8,
+    "max_mono_phase_cmax_observed": 1,
+    "runs": [
+      {
+        "k": 2,
+        "T": 64,
+        "s_phases": 2,
+        "s_switches": 1,
+        "b_unif": 4,
+        "L_unif": 4,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2
+        ],
+        "phase_count": 2,
+        "exact_dp_min_alt": 2,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          26,
+          26
+        ],
+        "n26_fixed_t1_r_sec": 26,
+        "global_cmax_per_tape": [
+          10,
+          12
+        ],
+        "min_wild_phase_cmax": 10,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 6,
+        "R_bound": 18,
+        "sum_E_cap": 2,
+        "E_tot_max": 6,
+        "cross_role_blocks_assembled": 2,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 2,
+        "T": 64,
+        "s_phases": 4,
+        "s_switches": 3,
+        "b_unif": 4,
+        "L_unif": 4,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "phase_count": 4,
+        "exact_dp_min_alt": 4,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          33,
+          33
+        ],
+        "n26_fixed_t1_r_sec": 33,
+        "global_cmax_per_tape": [
+          10,
+          10
+        ],
+        "min_wild_phase_cmax": 8,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 4,
+        "R_bound": 20,
+        "sum_E_cap": 4,
+        "E_tot_max": 9,
+        "cross_role_blocks_assembled": 3,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 2,
+        "T": 64,
+        "s_phases": 8,
+        "s_switches": 7,
+        "b_unif": 3,
+        "L_unif": 3,
+        "a_shared": 2,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "phase_count": 8,
+        "exact_dp_min_alt": 8,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          35,
+          35
+        ],
+        "n26_fixed_t1_r_sec": 35,
+        "global_cmax_per_tape": [
+          12,
+          12
+        ],
+        "min_wild_phase_cmax": 4,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 8,
+        "R_bound": 29,
+        "sum_E_cap": 8,
+        "E_tot_max": 17,
+        "cross_role_blocks_assembled": 7,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 3,
+        "T": 64,
+        "s_phases": 3,
+        "s_switches": 2,
+        "b_unif": 4,
+        "L_unif": 4,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          3
+        ],
+        "phase_count": 3,
+        "exact_dp_min_alt": 3,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          19,
+          22,
+          21
+        ],
+        "n26_fixed_t1_r_sec": 43,
+        "global_cmax_per_tape": [
+          10,
+          13,
+          13
+        ],
+        "min_wild_phase_cmax": 10,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 3,
+        "R_bound": 19,
+        "sum_E_cap": 3,
+        "E_tot_max": 7,
+        "cross_role_blocks_assembled": 6,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 3,
+        "T": 64,
+        "s_phases": 5,
+        "s_switches": 4,
+        "b_unif": 3,
+        "L_unif": 3,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          3,
+          1,
+          2
+        ],
+        "phase_count": 5,
+        "exact_dp_min_alt": 5,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          27,
+          28,
+          16
+        ],
+        "n26_fixed_t1_r_sec": 44,
+        "global_cmax_per_tape": [
+          15,
+          10,
+          11
+        ],
+        "min_wild_phase_cmax": 6,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 17,
+        "R_bound": 26,
+        "sum_E_cap": 9,
+        "E_tot_max": 13,
+        "cross_role_blocks_assembled": 9,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 3,
+        "T": 64,
+        "s_phases": 9,
+        "s_switches": 8,
+        "b_unif": 3,
+        "L_unif": 3,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          1,
+          2,
+          3
+        ],
+        "phase_count": 9,
+        "exact_dp_min_alt": 9,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          25,
+          26,
+          27
+        ],
+        "n26_fixed_t1_r_sec": 53,
+        "global_cmax_per_tape": [
+          11,
+          14,
+          14
+        ],
+        "min_wild_phase_cmax": 4,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 21,
+        "R_bound": 30,
+        "sum_E_cap": 13,
+        "E_tot_max": 19,
+        "cross_role_blocks_assembled": 20,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 2,
+        "T": 128,
+        "s_phases": 2,
+        "s_switches": 1,
+        "b_unif": 6,
+        "L_unif": 6,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2
+        ],
+        "phase_count": 2,
+        "exact_dp_min_alt": 2,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          40,
+          40
+        ],
+        "n26_fixed_t1_r_sec": 40,
+        "global_cmax_per_tape": [
+          17,
+          19
+        ],
+        "min_wild_phase_cmax": 16,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 10,
+        "R_bound": 23,
+        "sum_E_cap": 2,
+        "E_tot_max": 5,
+        "cross_role_blocks_assembled": 2,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 2,
+        "T": 128,
+        "s_phases": 4,
+        "s_switches": 3,
+        "b_unif": 4,
+        "L_unif": 4,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "phase_count": 4,
+        "exact_dp_min_alt": 4,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          53,
+          53
+        ],
+        "n26_fixed_t1_r_sec": 53,
+        "global_cmax_per_tape": [
+          13,
+          13
+        ],
+        "min_wild_phase_cmax": 10,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 35,
+        "R_bound": 36,
+        "sum_E_cap": 10,
+        "E_tot_max": 13,
+        "cross_role_blocks_assembled": 7,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 2,
+        "T": 128,
+        "s_phases": 8,
+        "s_switches": 7,
+        "b_unif": 4,
+        "L_unif": 4,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "phase_count": 8,
+        "exact_dp_min_alt": 8,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          67,
+          67
+        ],
+        "n26_fixed_t1_r_sec": 67,
+        "global_cmax_per_tape": [
+          20,
+          20
+        ],
+        "min_wild_phase_cmax": 8,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 8,
+        "R_bound": 40,
+        "sum_E_cap": 8,
+        "E_tot_max": 18,
+        "cross_role_blocks_assembled": 7,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 3,
+        "T": 128,
+        "s_phases": 3,
+        "s_switches": 2,
+        "b_unif": 5,
+        "L_unif": 5,
+        "a_shared": 2,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          3
+        ],
+        "phase_count": 3,
+        "exact_dp_min_alt": 3,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          31,
+          36,
+          36
+        ],
+        "n26_fixed_t1_r_sec": 72,
+        "global_cmax_per_tape": [
+          16,
+          18,
+          18
+        ],
+        "min_wild_phase_cmax": 14,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 15,
+        "R_bound": 28,
+        "sum_E_cap": 4,
+        "E_tot_max": 8,
+        "cross_role_blocks_assembled": 6,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 3,
+        "T": 128,
+        "s_phases": 5,
+        "s_switches": 4,
+        "b_unif": 4,
+        "L_unif": 4,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          3,
+          1,
+          2
+        ],
+        "phase_count": 5,
+        "exact_dp_min_alt": 5,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          45,
+          45,
+          24
+        ],
+        "n26_fixed_t1_r_sec": 69,
+        "global_cmax_per_tape": [
+          14,
+          12,
+          13
+        ],
+        "min_wild_phase_cmax": 10,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 31,
+        "R_bound": 37,
+        "sum_E_cap": 10,
+        "E_tot_max": 14,
+        "cross_role_blocks_assembled": 16,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 3,
+        "T": 128,
+        "s_phases": 9,
+        "s_switches": 8,
+        "b_unif": 3,
+        "L_unif": 3,
+        "a_shared": 1,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          1,
+          2,
+          3
+        ],
+        "phase_count": 9,
+        "exact_dp_min_alt": 9,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          49,
+          46,
+          46
+        ],
+        "n26_fixed_t1_r_sec": 92,
+        "global_cmax_per_tape": [
+          19,
+          18,
+          19
+        ],
+        "min_wild_phase_cmax": 7,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 48,
+        "R_bound": 51,
+        "sum_E_cap": 21,
+        "E_tot_max": 26,
+        "cross_role_blocks_assembled": 20,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 2,
+        "T": 256,
+        "s_phases": 2,
+        "s_switches": 1,
+        "b_unif": 7,
+        "L_unif": 7,
+        "a_shared": 3,
+        "discovered_roles_1idx": [
+          1,
+          2
+        ],
+        "phase_count": 2,
+        "exact_dp_min_alt": 2,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          60,
+          76
+        ],
+        "n26_fixed_t1_r_sec": 76,
+        "global_cmax_per_tape": [
+          26,
+          32
+        ],
+        "min_wild_phase_cmax": 26,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 20,
+        "R_bound": 38,
+        "sum_E_cap": 4,
+        "E_tot_max": 7,
+        "cross_role_blocks_assembled": 2,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 2,
+        "T": 256,
+        "s_phases": 4,
+        "s_switches": 3,
+        "b_unif": 6,
+        "L_unif": 6,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "phase_count": 4,
+        "exact_dp_min_alt": 4,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          81,
+          81
+        ],
+        "n26_fixed_t1_r_sec": 81,
+        "global_cmax_per_tape": [
+          20,
+          20
+        ],
+        "min_wild_phase_cmax": 16,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 20,
+        "R_bound": 46,
+        "sum_E_cap": 4,
+        "E_tot_max": 11,
+        "cross_role_blocks_assembled": 6,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 2,
+        "T": 256,
+        "s_phases": 8,
+        "s_switches": 7,
+        "b_unif": 4,
+        "L_unif": 4,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "phase_count": 8,
+        "exact_dp_min_alt": 8,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          107,
+          107
+        ],
+        "n26_fixed_t1_r_sec": 107,
+        "global_cmax_per_tape": [
+          17,
+          19
+        ],
+        "min_wild_phase_cmax": 10,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 70,
+        "R_bound": 72,
+        "sum_E_cap": 20,
+        "E_tot_max": 26,
+        "cross_role_blocks_assembled": 16,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 3,
+        "T": 256,
+        "s_phases": 3,
+        "s_switches": 2,
+        "b_unif": 6,
+        "L_unif": 6,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          3
+        ],
+        "phase_count": 3,
+        "exact_dp_min_alt": 3,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          51,
+          50,
+          51
+        ],
+        "n26_fixed_t1_r_sec": 101,
+        "global_cmax_per_tape": [
+          18,
+          24,
+          24
+        ],
+        "min_wild_phase_cmax": 18,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 21,
+        "R_bound": 45,
+        "sum_E_cap": 6,
+        "E_tot_max": 10,
+        "cross_role_blocks_assembled": 7,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 3,
+        "T": 256,
+        "s_phases": 5,
+        "s_switches": 4,
+        "b_unif": 5,
+        "L_unif": 5,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          3,
+          1,
+          2
+        ],
+        "phase_count": 5,
+        "exact_dp_min_alt": 5,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          73,
+          75,
+          42
+        ],
+        "n26_fixed_t1_r_sec": 117,
+        "global_cmax_per_tape": [
+          19,
+          17,
+          18
+        ],
+        "min_wild_phase_cmax": 14,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 45,
+        "R_bound": 56,
+        "sum_E_cap": 10,
+        "E_tot_max": 16,
+        "cross_role_blocks_assembled": 14,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 3,
+        "T": 256,
+        "s_phases": 9,
+        "s_switches": 8,
+        "b_unif": 4,
+        "L_unif": 4,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          1,
+          2,
+          3
+        ],
+        "phase_count": 9,
+        "exact_dp_min_alt": 9,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          79,
+          76,
+          78
+        ],
+        "n26_fixed_t1_r_sec": 154,
+        "global_cmax_per_tape": [
+          18,
+          19,
+          27
+        ],
+        "min_wild_phase_cmax": 10,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 18,
+        "R_bound": 73,
+        "sum_E_cap": 9,
+        "E_tot_max": 27,
+        "cross_role_blocks_assembled": 25,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 2,
+        "T": 512,
+        "s_phases": 2,
+        "s_switches": 1,
+        "b_unif": 10,
+        "L_unif": 10,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2
+        ],
+        "phase_count": 2,
+        "exact_dp_min_alt": 2,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          106,
+          106
+        ],
+        "n26_fixed_t1_r_sec": 106,
+        "global_cmax_per_tape": [
+          38,
+          47
+        ],
+        "min_wild_phase_cmax": 38,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 32,
+        "R_bound": 53,
+        "sum_E_cap": 4,
+        "E_tot_max": 7,
+        "cross_role_blocks_assembled": 2,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 2,
+        "T": 512,
+        "s_phases": 4,
+        "s_switches": 3,
+        "b_unif": 7,
+        "L_unif": 7,
+        "a_shared": 2,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "phase_count": 4,
+        "exact_dp_min_alt": 4,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          137,
+          137
+        ],
+        "n26_fixed_t1_r_sec": 137,
+        "global_cmax_per_tape": [
+          33,
+          33
+        ],
+        "min_wild_phase_cmax": 26,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 63,
+        "R_bound": 77,
+        "sum_E_cap": 11,
+        "E_tot_max": 15,
+        "cross_role_blocks_assembled": 6,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 2,
+        "T": 512,
+        "s_phases": 8,
+        "s_switches": 7,
+        "b_unif": 6,
+        "L_unif": 6,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "phase_count": 8,
+        "exact_dp_min_alt": 8,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          163,
+          163
+        ],
+        "n26_fixed_t1_r_sec": 163,
+        "global_cmax_per_tape": [
+          40,
+          40
+        ],
+        "min_wild_phase_cmax": 16,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 40,
+        "R_bound": 93,
+        "sum_E_cap": 8,
+        "E_tot_max": 23,
+        "cross_role_blocks_assembled": 14,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 3,
+        "T": 512,
+        "s_phases": 3,
+        "s_switches": 2,
+        "b_unif": 8,
+        "L_unif": 8,
+        "a_shared": 2,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          3
+        ],
+        "phase_count": 3,
+        "exact_dp_min_alt": 3,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          83,
+          84,
+          84
+        ],
+        "n26_fixed_t1_r_sec": 168,
+        "global_cmax_per_tape": [
+          30,
+          37,
+          38
+        ],
+        "min_wild_phase_cmax": 30,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 36,
+        "R_bound": 67,
+        "sum_E_cap": 6,
+        "E_tot_max": 11,
+        "cross_role_blocks_assembled": 6,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 3,
+        "T": 512,
+        "s_phases": 5,
+        "s_switches": 4,
+        "b_unif": 7,
+        "L_unif": 7,
+        "a_shared": 0,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          3,
+          1,
+          2
+        ],
+        "phase_count": 5,
+        "exact_dp_min_alt": 5,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          115,
+          112,
+          66
+        ],
+        "n26_fixed_t1_r_sec": 178,
+        "global_cmax_per_tape": [
+          36,
+          27,
+          28
+        ],
+        "min_wild_phase_cmax": 22,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 38,
+        "R_bound": 78,
+        "sum_E_cap": 8,
+        "E_tot_max": 16,
+        "cross_role_blocks_assembled": 12,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      },
+      {
+        "k": 3,
+        "T": 512,
+        "s_phases": 9,
+        "s_switches": 8,
+        "b_unif": 6,
+        "L_unif": 6,
+        "a_shared": 1,
+        "discovered_roles_1idx": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          1,
+          2,
+          3
+        ],
+        "phase_count": 9,
+        "exact_dp_min_alt": 9,
+        "greedy_optimal": true,
+        "raw_revs_per_tape": [
+          119,
+          118,
+          118
+        ],
+        "n26_fixed_t1_r_sec": 236,
+        "global_cmax_per_tape": [
+          26,
+          25,
+          25
+        ],
+        "min_wild_phase_cmax": 14,
+        "max_mono_phase_cmax": 1,
+        "sum_R": 74,
+        "R_bound": 94,
+        "sum_E_cap": 15,
+        "E_tot_max": 24,
+        "cross_role_blocks_assembled": 25,
+        "mono_witness_bits_in_Y": 0,
+        "exact_match": true
+      }
+    ],
+    "T_2p40_table": [
+      {
+        "eta": "0 (s=O(1))",
+        "s_phases_at_T2p40": 2,
+        "probe8_gamma_exact": "2/5",
+        "probe8_gamma_decimal": 0.4,
+        "beats_williams_sqrt_T": true,
+        "n26_fixed_primary_exp_when_all_r_Theta_T": "1 (collapses)",
+        "T_2p40_b": 758272,
+        "T_2p40_L": 5265,
+        "T_2p40_q": 38,
+        "T_2p40_S_probe8_bits": 15188088,
+        "T_2p40_williams_sqrt_TlogT_bits": 6631776.9,
+        "asymptotic_ratio_to_sqrt_T": 0.0625
+      },
+      {
+        "eta": "1/20",
+        "s_phases_at_T2p40": 4,
+        "probe8_gamma_exact": "43/100",
+        "probe8_gamma_decimal": 0.43,
+        "beats_williams_sqrt_T": true,
+        "n26_fixed_primary_exp_when_all_r_Theta_T": "1 (collapses)",
+        "T_2p40_b": 574663,
+        "T_2p40_L": 3990,
+        "T_2p40_q": 33,
+        "T_2p40_S_probe8_bits": 16125964,
+        "T_2p40_williams_sqrt_TlogT_bits": 6631776.9,
+        "asymptotic_ratio_to_sqrt_T": 0.143587
+      },
+      {
+        "eta": "1/12",
+        "s_phases_at_T2p40": 10,
+        "probe8_gamma_exact": "9/20",
+        "probe8_gamma_decimal": 0.45,
+        "beats_williams_sqrt_T": true,
+        "n26_fixed_primary_exp_when_all_r_Theta_T": "1 (collapses)",
+        "T_2p40_b": 398325,
+        "T_2p40_L": 2766,
+        "T_2p40_q": 28,
+        "T_2p40_S_probe8_bits": 20794566,
+        "T_2p40_williams_sqrt_TlogT_bits": 6631776.9,
+        "asymptotic_ratio_to_sqrt_T": 0.25
+      },
+      {
+        "eta": "1/10",
+        "s_phases_at_T2p40": 16,
+        "probe8_gamma_exact": "23/50",
+        "probe8_gamma_decimal": 0.46,
+        "beats_williams_sqrt_T": true,
+        "n26_fixed_primary_exp_when_all_r_Theta_T": "1 (collapses)",
+        "T_2p40_b": 330057,
+        "T_2p40_L": 2292,
+        "T_2p40_q": 25,
+        "T_2p40_S_probe8_bits": 25217368,
+        "T_2p40_williams_sqrt_TlogT_bits": 6631776.9,
+        "asymptotic_ratio_to_sqrt_T": 0.329877
+      },
+      {
+        "eta": "1/8",
+        "s_phases_at_T2p40": 32,
+        "probe8_gamma_exact": "19/40",
+        "probe8_gamma_decimal": 0.475,
+        "beats_williams_sqrt_T": true,
+        "n26_fixed_primary_exp_when_all_r_Theta_T": "1 (collapses)",
+        "T_2p40_b": 250137,
+        "T_2p40_L": 1737,
+        "T_2p40_q": 22,
+        "T_2p40_S_probe8_bits": 35223816,
+        "T_2p40_williams_sqrt_TlogT_bits": 6631776.9,
+        "asymptotic_ratio_to_sqrt_T": 0.5
+      },
+      {
+        "eta": "1/6 (barrier)",
+        "s_phases_at_T2p40": 102,
+        "probe8_gamma_exact": "1/2",
+        "probe8_gamma_decimal": 0.5,
+        "beats_williams_sqrt_T": false,
+        "n26_fixed_primary_exp_when_all_r_Theta_T": "1 (collapses)",
+        "T_2p40_b": 157325,
+        "T_2p40_L": 1092,
+        "T_2p40_q": 17,
+        "T_2p40_S_probe8_bits": 66800738,
+        "T_2p40_williams_sqrt_TlogT_bits": 6631776.9,
+        "asymptotic_ratio_to_sqrt_T": 1.0
+      }
+    ]
+  },
+  "exp8c_negative_controls": {
+    "status": "PASS",
+    "baseline_probe8_matches": true,
+    "nc1_freeze_p1_stale_reads": 93,
+    "nc1_freeze_p1_corrupts_output": true,
+    "nc2_skip_cross_role_evalcell_corrupts_output": true,
+    "nc2_cross_role_blocks_skipped": 7
+  }
+}
