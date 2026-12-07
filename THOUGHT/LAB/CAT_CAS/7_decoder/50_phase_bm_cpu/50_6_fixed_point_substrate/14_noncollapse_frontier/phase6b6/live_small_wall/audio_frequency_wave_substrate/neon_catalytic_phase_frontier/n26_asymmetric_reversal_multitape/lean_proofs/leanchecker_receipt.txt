@@ -1,0 +1,13 @@
+=== leanchecker --verbose Wall2N26.ReversalCutReplay ===
+Running as unit: run-p965842-i962095.scope; invocation ID: c15797185a1a44c28857689d1f6ca824
+replaying Wall2N26.ReversalCutReplay
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N26.AsymmetricReversalBounds ===
+Running as unit: run-p965910-i962096.scope; invocation ID: 7788b8f535e24891ae71ba4eeb2e0cb6
+replaying Wall2N26.AsymmetricReversalBounds
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p966008-i962098.scope; invocation ID: dd33c55b272b4823a2a6217198e15efa
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 3 LEAF MODULES PASSED LEANCHECKER!

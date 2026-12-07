@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "n26_asymmetric_reversal_multitape",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
