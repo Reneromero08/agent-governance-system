@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "n33_bpspace_sketch_and_gfp_crt_wall2",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

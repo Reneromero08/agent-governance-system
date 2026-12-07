@@ -1,0 +1,14 @@
+name = "n33_bpspace_sketch_and_gfp_crt_wall2"
+version = "0.1.0"
+defaultTargets = ["Wall2N33", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "Wall2N33"
+
+[[lean_lib]]
+name = "AxiomAudit"
