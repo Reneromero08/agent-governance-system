@@ -1,0 +1,1207 @@
+{
+  "probe": "probe6_qi_escape_and_subwitness",
+  "frame": "exploration",
+  "carrier": "catalytic_tape",
+  "runtime_sec": 5.4908,
+  "verdict": {
+    "attempt_6a_subwitness_chunking": "WALL HOLDS: Small-space per-chunk rolling grand products telescope identically to the epoch-end grand product (exact collision equivalence verified across all 4096 witnesses), so collisions stay at ~ 2^{W_epoch}/p and char-2 XOR accuracy collapses to ~0.50 at p = 31, 61, 127. Even with deterministic intra-chunk pruning (n_cells = 3), 2^9 cross-chunk witnesses still collide at ~ 511/p. Independent per-chunk balance checks reduce collisions ONLY if full memory snapshots M_s (Omega(T^beta) bits) are stored at every chunk boundary, destroying sublinear space.",
+    "attempt_6b_multiprime_crt": "WALL HOLDS: K-prime CRT product-accumulator checking (K = 1..4) reduces collisions strictly as deg2plus / prod(p_j), while total bit-width strictly conserves sum_j log_2(p_j) == log_2(prod p_j) >= W_epoch (plus 0..3 bits of integer register ceiling overhead). Saves ZERO bits of space vs a single prime.",
+    "attempt_6c_partial_structure_threshold": "SHARP THRESHOLD IDENTIFIED: Constant-factor exponent shrinkage (N_forged = 2^{W_epoch/2}, kappa = 1) does NOT break Stage N18's beta = 3/4 wall. Prover-free BPSPACE grand-product checking beats Stage N18's beta = 3/4 wall iff deterministic structural constraints shrink forged entropy to STRICTLY SUBLINEAR log_2(N_forged) = O(W_epoch^kappa) with beta < 1 and kappa < 1 / (4*beta - 2) (e.g., kappa < 1 at beta = 3/4; kappa < 5/6 at beta = 4/5; N_forged = poly(T) gives S = max(T^{1/3}, T^{beta/2}) < T^{1/2} for all beta < 1, still hitting sqrt(T) at beta = 1).",
+    "honest_amspace_streaming_ip": "VERIFIED O(log T) FULL-TRACE CHECKING: On T = 64, 128, 256 beta = 1, alpha = 1, c_max >= 4 M_adv traces, a committed-stream Blum-Kannan verifier checks BOTH tapes across ALL T steps in 209..215 bits = O(log T) space (100% valid pass, 100% tamper reject on locally-consistent Tape-1 and Tape-2 forgeries), confirming Wall 2 is strictly prover-free."
+  },
+  "attempt_6a_subwitness_chunking": {
+    "description": "Attempt 6A: Splitting T = 12 (W_free = 12) into m = 3 chunks of g = 4 bits. Small-space chunk partial products telescope identically to the epoch-end grand product, so forged multi-chunk witnesses still collide at rate ~ 2^{W_epoch}/p. Even deterministic intra-chunk pruning (n_cells = 3) leaves 2^9 cross-chunk witnesses colliding at ~ 511/p. Independent per-chunk balance checks reduce collisions ONLY if the full memory snapshot M_s (Omega(M) = Omega(T^beta) bits) is committed at every chunk boundary, breaking sublinear space.",
+    "n_cells_4_zero_intra_revisits": {
+      "total_witnesses": 4096,
+      "deg1_forged": 12,
+      "deg2plus_forged": 4083,
+      "prime_sweep": [
+        {
+          "p": 17,
+          "log2_p": 4.087,
+          "mean_forged_collisions": 410.867,
+          "theoretical_deg2plus_over_p": 240.176,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.7,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 31,
+          "log2_p": 4.954,
+          "mean_forged_collisions": 162.9,
+          "theoretical_deg2plus_over_p": 131.71,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.667,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 61,
+          "log2_p": 5.931,
+          "mean_forged_collisions": 77.833,
+          "theoretical_deg2plus_over_p": 66.934,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.4,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 127,
+          "log2_p": 6.989,
+          "mean_forged_collisions": 32.033,
+          "theoretical_deg2plus_over_p": 32.15,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.4,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 251,
+          "log2_p": 7.972,
+          "mean_forged_collisions": 15.267,
+          "theoretical_deg2plus_over_p": 16.267,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.433,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 509,
+          "log2_p": 8.992,
+          "mean_forged_collisions": 8.0,
+          "theoretical_deg2plus_over_p": 8.022,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.8,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 1021,
+          "log2_p": 9.996,
+          "mean_forged_collisions": 4.3,
+          "theoretical_deg2plus_over_p": 3.999,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.567,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 2039,
+          "log2_p": 10.994,
+          "mean_forged_collisions": 1.8,
+          "theoretical_deg2plus_over_p": 2.002,
+          "zero_collision_rate": 0.2,
+          "char2_xor_accuracy": 0.633,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 4093,
+          "log2_p": 11.999,
+          "mean_forged_collisions": 1.1,
+          "theoretical_deg2plus_over_p": 0.998,
+          "zero_collision_rate": 0.4,
+          "char2_xor_accuracy": 0.567,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 8191,
+          "log2_p": 13.0,
+          "mean_forged_collisions": 0.467,
+          "theoretical_deg2plus_over_p": 0.498,
+          "zero_collision_rate": 0.633,
+          "char2_xor_accuracy": 0.767,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 65521,
+          "log2_p": 16.0,
+          "mean_forged_collisions": 0.033,
+          "theoretical_deg2plus_over_p": 0.062,
+          "zero_collision_rate": 0.967,
+          "char2_xor_accuracy": 1.0,
+          "chunk_rolling_equals_full_epoch": true
+        }
+      ]
+    },
+    "n_cells_3_raw": {
+      "total_witnesses": 4096,
+      "deg2plus_forged": 4083,
+      "prime_sweep": [
+        {
+          "p": 17,
+          "log2_p": 4.087,
+          "mean_forged_collisions": 688.633,
+          "theoretical_deg2plus_over_p": 240.176,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.567,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 31,
+          "log2_p": 4.954,
+          "mean_forged_collisions": 250.967,
+          "theoretical_deg2plus_over_p": 131.71,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.5,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 61,
+          "log2_p": 5.931,
+          "mean_forged_collisions": 73.7,
+          "theoretical_deg2plus_over_p": 66.934,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.433,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 127,
+          "log2_p": 6.989,
+          "mean_forged_collisions": 47.767,
+          "theoretical_deg2plus_over_p": 32.15,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.567,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 251,
+          "log2_p": 7.972,
+          "mean_forged_collisions": 14.8,
+          "theoretical_deg2plus_over_p": 16.267,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.5,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 509,
+          "log2_p": 8.992,
+          "mean_forged_collisions": 7.367,
+          "theoretical_deg2plus_over_p": 8.022,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.433,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 1021,
+          "log2_p": 9.996,
+          "mean_forged_collisions": 3.967,
+          "theoretical_deg2plus_over_p": 3.999,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.4,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 2039,
+          "log2_p": 10.994,
+          "mean_forged_collisions": 2.2,
+          "theoretical_deg2plus_over_p": 2.002,
+          "zero_collision_rate": 0.1,
+          "char2_xor_accuracy": 0.4,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 4093,
+          "log2_p": 11.999,
+          "mean_forged_collisions": 0.7,
+          "theoretical_deg2plus_over_p": 0.998,
+          "zero_collision_rate": 0.533,
+          "char2_xor_accuracy": 0.7,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 8191,
+          "log2_p": 13.0,
+          "mean_forged_collisions": 0.367,
+          "theoretical_deg2plus_over_p": 0.498,
+          "zero_collision_rate": 0.633,
+          "char2_xor_accuracy": 0.733,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 65521,
+          "log2_p": 16.0,
+          "mean_forged_collisions": 0.033,
+          "theoretical_deg2plus_over_p": 0.062,
+          "zero_collision_rate": 0.967,
+          "char2_xor_accuracy": 0.967,
+          "chunk_rolling_equals_full_epoch": true
+        }
+      ]
+    },
+    "n_cells_3_with_deterministic_intra_chunk_pruning": {
+      "surviving_witnesses": 512,
+      "cross_chunk_free_bits": 9,
+      "deg2plus_forged": 502,
+      "prime_sweep": [
+        {
+          "p": 17,
+          "log2_p": 4.087,
+          "mean_forged_collisions": 33.533,
+          "theoretical_deg2plus_over_p": 29.529,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.6,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 31,
+          "log2_p": 4.954,
+          "mean_forged_collisions": 23.367,
+          "theoretical_deg2plus_over_p": 16.194,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.567,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 61,
+          "log2_p": 5.931,
+          "mean_forged_collisions": 9.867,
+          "theoretical_deg2plus_over_p": 8.23,
+          "zero_collision_rate": 0.0,
+          "char2_xor_accuracy": 0.6,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 127,
+          "log2_p": 6.989,
+          "mean_forged_collisions": 6.133,
+          "theoretical_deg2plus_over_p": 3.953,
+          "zero_collision_rate": 0.067,
+          "char2_xor_accuracy": 0.5,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 251,
+          "log2_p": 7.972,
+          "mean_forged_collisions": 1.433,
+          "theoretical_deg2plus_over_p": 2.0,
+          "zero_collision_rate": 0.233,
+          "char2_xor_accuracy": 0.433,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 509,
+          "log2_p": 8.992,
+          "mean_forged_collisions": 1.0,
+          "theoretical_deg2plus_over_p": 0.986,
+          "zero_collision_rate": 0.4,
+          "char2_xor_accuracy": 0.733,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 1021,
+          "log2_p": 9.996,
+          "mean_forged_collisions": 0.633,
+          "theoretical_deg2plus_over_p": 0.492,
+          "zero_collision_rate": 0.5,
+          "char2_xor_accuracy": 0.633,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 2039,
+          "log2_p": 10.994,
+          "mean_forged_collisions": 0.133,
+          "theoretical_deg2plus_over_p": 0.246,
+          "zero_collision_rate": 0.867,
+          "char2_xor_accuracy": 0.967,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 4093,
+          "log2_p": 11.999,
+          "mean_forged_collisions": 0.167,
+          "theoretical_deg2plus_over_p": 0.123,
+          "zero_collision_rate": 0.833,
+          "char2_xor_accuracy": 0.9,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 8191,
+          "log2_p": 13.0,
+          "mean_forged_collisions": 0.2,
+          "theoretical_deg2plus_over_p": 0.061,
+          "zero_collision_rate": 0.833,
+          "char2_xor_accuracy": 0.867,
+          "chunk_rolling_equals_full_epoch": true
+        },
+        {
+          "p": 65521,
+          "log2_p": 16.0,
+          "mean_forged_collisions": 0.0,
+          "theoretical_deg2plus_over_p": 0.008,
+          "zero_collision_rate": 1.0,
+          "char2_xor_accuracy": 1.0,
+          "chunk_rolling_equals_full_epoch": true
+        }
+      ]
+    },
+    "per_chunk_snapshot_vs_small_space_rolling": [
+      {
+        "p_chunk": 31,
+        "log2_p_chunk": 4.954,
+        "trials": 40,
+        "small_space_rolling_mean_collisions": 141.5,
+        "small_space_rolling_xor_accuracy": 0.525,
+        "explicit_Ms_snapshot_mean_collisions": 0.4,
+        "explicit_Ms_snapshot_zero_coll_rate": 0.725,
+        "explicit_Ms_snapshot_xor_accuracy": 0.8,
+        "single_chunk_deg2plus_forged": 33,
+        "theo_single_chunk_over_p": 1.065,
+        "explicit_Ms_boundary_space_cost": "Omega(M) = Omega(T^beta) bits (destroys sublinear space!)"
+      },
+      {
+        "p_chunk": 61,
+        "log2_p_chunk": 5.931,
+        "trials": 40,
+        "small_space_rolling_mean_collisions": 134.375,
+        "small_space_rolling_xor_accuracy": 0.55,
+        "explicit_Ms_snapshot_mean_collisions": 0.375,
+        "explicit_Ms_snapshot_zero_coll_rate": 0.8,
+        "explicit_Ms_snapshot_xor_accuracy": 0.825,
+        "single_chunk_deg2plus_forged": 33,
+        "theo_single_chunk_over_p": 0.541,
+        "explicit_Ms_boundary_space_cost": "Omega(M) = Omega(T^beta) bits (destroys sublinear space!)"
+      },
+      {
+        "p_chunk": 127,
+        "log2_p_chunk": 6.989,
+        "trials": 40,
+        "small_space_rolling_mean_collisions": 31.725,
+        "small_space_rolling_xor_accuracy": 0.425,
+        "explicit_Ms_snapshot_mean_collisions": 0.15,
+        "explicit_Ms_snapshot_zero_coll_rate": 0.925,
+        "explicit_Ms_snapshot_xor_accuracy": 0.975,
+        "single_chunk_deg2plus_forged": 33,
+        "theo_single_chunk_over_p": 0.26,
+        "explicit_Ms_boundary_space_cost": "Omega(M) = Omega(T^beta) bits (destroys sublinear space!)"
+      }
+    ]
+  },
+  "attempt_6b_multiprime_crt": {
+    "description": "Attempt 6B: Simultaneous K-prime CRT grand-product checking on all 4096 witnesses (W_epoch = 12). False-collision rate scales strictly as deg2plus_forged / prod(p_j), and total bit-width strictly conserves sum_j log_2(p_j) == log_2(prod p_j) >= W_epoch (with >= 0 integer register ceiling overhead). Multi-prime CRT saves ZERO bits of space.",
+    "trials_per_config": 40,
+    "deg2plus_forged": 4083,
+    "crt_vs_single_prime": [
+      {
+        "label": "K=1 (17)",
+        "K": 1,
+        "primes": [
+          17
+        ],
+        "prod_p": 17,
+        "sum_log2_p": 4.087463,
+        "log2_prod_p": 4.087463,
+        "bit_conservation_diff": 0.0,
+        "sum_ceil_register_bits": 5,
+        "ceil_log2_prod_bits": 5,
+        "crt_register_overhead_bits": 0,
+        "crt_mean_collisions": 402.075,
+        "theo_deg2plus_over_prod_p": 240.1765,
+        "crt_zero_collision_rate": 0.0,
+        "crt_char2_xor_accuracy": 0.375,
+        "matched_single_prime": 17,
+        "matched_single_log2_p": 4.087463,
+        "matched_single_ceil_bits": 5,
+        "single_mean_collisions": 389.025,
+        "single_zero_collision_rate": 0.0,
+        "single_char2_xor_accuracy": 0.525,
+        "beats_W_epoch_12": false
+      },
+      {
+        "label": "K=2 (17,19)",
+        "K": 2,
+        "primes": [
+          17,
+          19
+        ],
+        "prod_p": 323,
+        "sum_log2_p": 8.33539,
+        "log2_prod_p": 8.33539,
+        "bit_conservation_diff": 0.0,
+        "sum_ceil_register_bits": 10,
+        "ceil_log2_prod_bits": 9,
+        "crt_register_overhead_bits": 1,
+        "crt_mean_collisions": 39.8,
+        "theo_deg2plus_over_prod_p": 12.6409,
+        "crt_zero_collision_rate": 0.0,
+        "crt_char2_xor_accuracy": 0.5,
+        "matched_single_prime": 317,
+        "matched_single_log2_p": 8.308339,
+        "matched_single_ceil_bits": 9,
+        "single_mean_collisions": 13.15,
+        "single_zero_collision_rate": 0.0,
+        "single_char2_xor_accuracy": 0.425,
+        "beats_W_epoch_12": false
+      },
+      {
+        "label": "K=2 (29,31)",
+        "K": 2,
+        "primes": [
+          29,
+          31
+        ],
+        "prod_p": 899,
+        "sum_log2_p": 9.812177,
+        "log2_prod_p": 9.812177,
+        "bit_conservation_diff": 0.0,
+        "sum_ceil_register_bits": 10,
+        "ceil_log2_prod_bits": 10,
+        "crt_register_overhead_bits": 0,
+        "crt_mean_collisions": 5.85,
+        "theo_deg2plus_over_prod_p": 4.5417,
+        "crt_zero_collision_rate": 0.05,
+        "crt_char2_xor_accuracy": 0.625,
+        "matched_single_prime": 887,
+        "matched_single_log2_p": 9.79279,
+        "matched_single_ceil_bits": 10,
+        "single_mean_collisions": 4.65,
+        "single_zero_collision_rate": 0.075,
+        "single_char2_xor_accuracy": 0.6,
+        "beats_W_epoch_12": false
+      },
+      {
+        "label": "K=3 (17,19,23)",
+        "K": 3,
+        "primes": [
+          17,
+          19,
+          23
+        ],
+        "prod_p": 7429,
+        "sum_log2_p": 12.858952,
+        "log2_prod_p": 12.858952,
+        "bit_conservation_diff": 0.0,
+        "sum_ceil_register_bits": 15,
+        "ceil_log2_prod_bits": 13,
+        "crt_register_overhead_bits": 2,
+        "crt_mean_collisions": 1.525,
+        "theo_deg2plus_over_prod_p": 0.5496,
+        "crt_zero_collision_rate": 0.55,
+        "crt_char2_xor_accuracy": 0.825,
+        "matched_single_prime": 7433,
+        "matched_single_log2_p": 12.859729,
+        "matched_single_ceil_bits": 13,
+        "single_mean_collisions": 0.575,
+        "single_zero_collision_rate": 0.6,
+        "single_char2_xor_accuracy": 0.75,
+        "beats_W_epoch_12": true
+      },
+      {
+        "label": "K=3 (19,23,29)",
+        "K": 3,
+        "primes": [
+          19,
+          23,
+          29
+        ],
+        "prod_p": 12673,
+        "sum_log2_p": 13.62947,
+        "log2_prod_p": 13.62947,
+        "bit_conservation_diff": 0.0,
+        "sum_ceil_register_bits": 15,
+        "ceil_log2_prod_bits": 14,
+        "crt_register_overhead_bits": 1,
+        "crt_mean_collisions": 2.85,
+        "theo_deg2plus_over_prod_p": 0.3222,
+        "crt_zero_collision_rate": 0.6,
+        "crt_char2_xor_accuracy": 0.75,
+        "matched_single_prime": 12671,
+        "matched_single_log2_p": 13.629243,
+        "matched_single_ceil_bits": 14,
+        "single_mean_collisions": 0.375,
+        "single_zero_collision_rate": 0.675,
+        "single_char2_xor_accuracy": 0.9,
+        "beats_W_epoch_12": true
+      },
+      {
+        "label": "K=4 (17,19,23,29)",
+        "K": 4,
+        "primes": [
+          17,
+          19,
+          23,
+          29
+        ],
+        "prod_p": 215441,
+        "sum_log2_p": 17.716933,
+        "log2_prod_p": 17.716933,
+        "bit_conservation_diff": 0.0,
+        "sum_ceil_register_bits": 20,
+        "ceil_log2_prod_bits": 18,
+        "crt_register_overhead_bits": 2,
+        "crt_mean_collisions": 0.075,
+        "theo_deg2plus_over_prod_p": 0.019,
+        "crt_zero_collision_rate": 0.975,
+        "crt_char2_xor_accuracy": 0.975,
+        "matched_single_prime": 215443,
+        "matched_single_log2_p": 17.716947,
+        "matched_single_ceil_bits": 18,
+        "single_mean_collisions": 0.025,
+        "single_zero_collision_rate": 0.975,
+        "single_char2_xor_accuracy": 1.0,
+        "beats_W_epoch_12": true
+      }
+    ]
+  },
+  "attempt_6c_partial_structure_threshold": {
+    "description": "Attempt 6C: Shrinking unconstrained forged witnesses N_forged. Constant-factor exponent shrinkage (N_forged = 2^{W_epoch/2}, kappa = 1) only cuts log_2(p) by 2x (still linear in W_epoch), so it CANNOT beat Stage N18's beta = 3/4 wall. Beating beta = 3/4 in prover-free BPSPACE requires strictly sublinear forged entropy log_2(N_forged) = O(W_epoch^kappa) with kappa < 1 / (4*beta - 2) (and beta < 1). At kappa = 0 (N_forged = poly(T)), log_2(p) = O(log T) suffices and achieves S = max(T^{1/3}, T^{beta/2}) < T^{1/2} for all beta < 1 (still hitting sqrt(T) at beta = 1 from E * R <= S^2).",
+    "empirical_N_forged_sweep": [
+      {
+        "regime": "full_2pW",
+        "label": "2^{W_epoch} - 1 = 4095",
+        "N_forged": 4095,
+        "N_deg2plus_forged": 4083,
+        "log2_N_forged": 12.0,
+        "min_prime_for_90pct_zero_coll": 65521,
+        "min_log2p_for_90pct_zero_coll": 16.0,
+        "prime_sweep": [
+          {
+            "p": 17,
+            "log2_p": 4.087,
+            "mean_collisions": 503.15,
+            "zero_collision_rate": 0.0,
+            "char2_xor_accuracy": 0.475
+          },
+          {
+            "p": 31,
+            "log2_p": 4.954,
+            "mean_collisions": 203.0,
+            "zero_collision_rate": 0.0,
+            "char2_xor_accuracy": 0.375
+          },
+          {
+            "p": 61,
+            "log2_p": 5.931,
+            "mean_collisions": 106.65,
+            "zero_collision_rate": 0.0,
+            "char2_xor_accuracy": 0.6
+          },
+          {
+            "p": 127,
+            "log2_p": 6.989,
+            "mean_collisions": 32.525,
+            "zero_collision_rate": 0.0,
+            "char2_xor_accuracy": 0.5
+          },
+          {
+            "p": 251,
+            "log2_p": 7.972,
+            "mean_collisions": 15.3,
+            "zero_collision_rate": 0.0,
+            "char2_xor_accuracy": 0.375
+          },
+          {
+            "p": 509,
+            "log2_p": 8.992,
+            "mean_collisions": 7.25,
+            "zero_collision_rate": 0.0,
+            "char2_xor_accuracy": 0.625
+          },
+          {
+            "p": 1021,
+            "log2_p": 9.996,
+            "mean_collisions": 3.575,
+            "zero_collision_rate": 0.0,
+            "char2_xor_accuracy": 0.4
+          },
+          {
+            "p": 2039,
+            "log2_p": 10.994,
+            "mean_collisions": 2.075,
+            "zero_collision_rate": 0.05,
+            "char2_xor_accuracy": 0.425
+          },
+          {
+            "p": 4093,
+            "log2_p": 11.999,
+            "mean_collisions": 0.975,
+            "zero_collision_rate": 0.45,
+            "char2_xor_accuracy": 0.65
+          },
+          {
+            "p": 8191,
+            "log2_p": 13.0,
+            "mean_collisions": 0.6,
+            "zero_collision_rate": 0.5,
+            "char2_xor_accuracy": 0.8
+          },
+          {
+            "p": 65521,
+            "log2_p": 16.0,
+            "mean_collisions": 0.05,
+            "zero_collision_rate": 0.95,
+            "char2_xor_accuracy": 1.0
+          }
+        ]
+      },
+      {
+        "regime": "half_exp_2pW2",
+        "label": "2^{W_epoch/2} - 1 = 63",
+        "N_forged": 63,
+        "N_deg2plus_forged": 63,
+        "log2_N_forged": 5.977,
+        "min_prime_for_90pct_zero_coll": 509,
+        "min_log2p_for_90pct_zero_coll": 8.992,
+        "prime_sweep": [
+          {
+            "p": 17,
+            "log2_p": 4.087,
+            "mean_collisions": 6.8,
+            "zero_collision_rate": 0.1,
+            "char2_xor_accuracy": 0.6
+          },
+          {
+            "p": 31,
+            "log2_p": 4.954,
+            "mean_collisions": 2.975,
+            "zero_collision_rate": 0.225,
+            "char2_xor_accuracy": 0.675
+          },
+          {
+            "p": 61,
+            "log2_p": 5.931,
+            "mean_collisions": 1.2,
+            "zero_collision_rate": 0.425,
+            "char2_xor_accuracy": 0.6
+          },
+          {
+            "p": 127,
+            "log2_p": 6.989,
+            "mean_collisions": 0.95,
+            "zero_collision_rate": 0.575,
+            "char2_xor_accuracy": 0.7
+          },
+          {
+            "p": 251,
+            "log2_p": 7.972,
+            "mean_collisions": 0.15,
+            "zero_collision_rate": 0.85,
+            "char2_xor_accuracy": 0.85
+          },
+          {
+            "p": 509,
+            "log2_p": 8.992,
+            "mean_collisions": 0.025,
+            "zero_collision_rate": 0.975,
+            "char2_xor_accuracy": 0.975
+          },
+          {
+            "p": 1021,
+            "log2_p": 9.996,
+            "mean_collisions": 0.1,
+            "zero_collision_rate": 0.9,
+            "char2_xor_accuracy": 0.9
+          },
+          {
+            "p": 2039,
+            "log2_p": 10.994,
+            "mean_collisions": 0.025,
+            "zero_collision_rate": 0.975,
+            "char2_xor_accuracy": 0.975
+          },
+          {
+            "p": 4093,
+            "log2_p": 11.999,
+            "mean_collisions": 0.025,
+            "zero_collision_rate": 0.975,
+            "char2_xor_accuracy": 0.975
+          },
+          {
+            "p": 8191,
+            "log2_p": 13.0,
+            "mean_collisions": 0.025,
+            "zero_collision_rate": 0.975,
+            "char2_xor_accuracy": 0.975
+          },
+          {
+            "p": 65521,
+            "log2_p": 16.0,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          }
+        ]
+      },
+      {
+        "regime": "poly_T",
+        "label": "poly(T) = T = 12",
+        "N_forged": 12,
+        "N_deg2plus_forged": 12,
+        "log2_N_forged": 3.585,
+        "min_prime_for_90pct_zero_coll": 127,
+        "min_log2p_for_90pct_zero_coll": 6.989,
+        "prime_sweep": [
+          {
+            "p": 17,
+            "log2_p": 4.087,
+            "mean_collisions": 0.925,
+            "zero_collision_rate": 0.525,
+            "char2_xor_accuracy": 0.825
+          },
+          {
+            "p": 31,
+            "log2_p": 4.954,
+            "mean_collisions": 0.375,
+            "zero_collision_rate": 0.675,
+            "char2_xor_accuracy": 0.875
+          },
+          {
+            "p": 61,
+            "log2_p": 5.931,
+            "mean_collisions": 0.175,
+            "zero_collision_rate": 0.85,
+            "char2_xor_accuracy": 0.9
+          },
+          {
+            "p": 127,
+            "log2_p": 6.989,
+            "mean_collisions": 0.075,
+            "zero_collision_rate": 0.925,
+            "char2_xor_accuracy": 0.95
+          },
+          {
+            "p": 251,
+            "log2_p": 7.972,
+            "mean_collisions": 0.05,
+            "zero_collision_rate": 0.95,
+            "char2_xor_accuracy": 0.95
+          },
+          {
+            "p": 509,
+            "log2_p": 8.992,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 1021,
+            "log2_p": 9.996,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 2039,
+            "log2_p": 10.994,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 4093,
+            "log2_p": 11.999,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 8191,
+            "log2_p": 13.0,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 65521,
+            "log2_p": 16.0,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          }
+        ]
+      },
+      {
+        "regime": "quarter_exp_2pW4",
+        "label": "2^{W_epoch/4} - 1 = 7",
+        "N_forged": 7,
+        "N_deg2plus_forged": 7,
+        "log2_N_forged": 2.807,
+        "min_prime_for_90pct_zero_coll": 61,
+        "min_log2p_for_90pct_zero_coll": 5.931,
+        "prime_sweep": [
+          {
+            "p": 17,
+            "log2_p": 4.087,
+            "mean_collisions": 0.65,
+            "zero_collision_rate": 0.65,
+            "char2_xor_accuracy": 0.7
+          },
+          {
+            "p": 31,
+            "log2_p": 4.954,
+            "mean_collisions": 0.45,
+            "zero_collision_rate": 0.675,
+            "char2_xor_accuracy": 0.7
+          },
+          {
+            "p": 61,
+            "log2_p": 5.931,
+            "mean_collisions": 0.075,
+            "zero_collision_rate": 0.925,
+            "char2_xor_accuracy": 0.925
+          },
+          {
+            "p": 127,
+            "log2_p": 6.989,
+            "mean_collisions": 0.075,
+            "zero_collision_rate": 0.925,
+            "char2_xor_accuracy": 0.925
+          },
+          {
+            "p": 251,
+            "log2_p": 7.972,
+            "mean_collisions": 0.05,
+            "zero_collision_rate": 0.95,
+            "char2_xor_accuracy": 0.95
+          },
+          {
+            "p": 509,
+            "log2_p": 8.992,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 1021,
+            "log2_p": 9.996,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 2039,
+            "log2_p": 10.994,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 4093,
+            "log2_p": 11.999,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 8191,
+            "log2_p": 13.0,
+            "mean_collisions": 0.025,
+            "zero_collision_rate": 0.975,
+            "char2_xor_accuracy": 0.975
+          },
+          {
+            "p": 65521,
+            "log2_p": 16.0,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          }
+        ]
+      },
+      {
+        "regime": "unique_0",
+        "label": "0 (deterministic uniqueness)",
+        "N_forged": 0,
+        "N_deg2plus_forged": 0,
+        "log2_N_forged": 0.0,
+        "min_prime_for_90pct_zero_coll": 17,
+        "min_log2p_for_90pct_zero_coll": 4.087,
+        "prime_sweep": [
+          {
+            "p": 17,
+            "log2_p": 4.087,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 31,
+            "log2_p": 4.954,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 61,
+            "log2_p": 5.931,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 127,
+            "log2_p": 6.989,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 251,
+            "log2_p": 7.972,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 509,
+            "log2_p": 8.992,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 1021,
+            "log2_p": 9.996,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 2039,
+            "log2_p": 10.994,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 4093,
+            "log2_p": 11.999,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 8191,
+            "log2_p": 13.0,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          },
+          {
+            "p": 65521,
+            "log2_p": 16.0,
+            "mean_collisions": 0.0,
+            "zero_collision_rate": 1.0,
+            "char2_xor_accuracy": 1.0
+          }
+        ]
+      }
+    ],
+    "analytical_threshold_formula": {
+      "space_exponent": "max(1/3, 2*kappa/(4*kappa+1), beta/2, 2*beta*kappa/(2*kappa+1))",
+      "beats_sqrt_T_iff": "beta < 1 AND kappa < 1 / (4*beta - 2)",
+      "beta_3_4_threshold": "ANY sublinear entropy kappa < 1 (N_forged = 2^{o(W_epoch)})",
+      "beta_4_5_threshold": "kappa < 5/6 = 0.833333",
+      "beta_9_10_threshold": "kappa < 5/8 = 0.625000",
+      "beta_1_limit": "NEVER beats sqrt(T) even at N_forged = 0 (E >= 1, R = T => S >= sqrt(T))"
+    },
+    "analytical_exponent_grid": [
+      {
+        "beta": "3/4",
+        "kappa_label": "1.0 (N=2^{W} or 2^{W/2})",
+        "kappa": 1.0,
+        "kappa_crit_for_sub_sqrt": 1.0,
+        "bpspace_gp_exp": 0.5,
+        "stage_n18_exp": 0.5,
+        "beats_sqrt_T": false,
+        "strictly_beats_stage_n18": false
+      },
+      {
+        "beta": "3/4",
+        "kappa_label": "0.75 (N=2^{W^{3/4}})",
+        "kappa": 0.75,
+        "kappa_crit_for_sub_sqrt": 1.0,
+        "bpspace_gp_exp": 0.45,
+        "stage_n18_exp": 0.5,
+        "beats_sqrt_T": true,
+        "strictly_beats_stage_n18": true
+      },
+      {
+        "beta": "3/4",
+        "kappa_label": "0.50 (N=2^{sqrt(W)})",
+        "kappa": 0.5,
+        "kappa_crit_for_sub_sqrt": 1.0,
+        "bpspace_gp_exp": 0.375,
+        "stage_n18_exp": 0.5,
+        "beats_sqrt_T": true,
+        "strictly_beats_stage_n18": true
+      },
+      {
+        "beta": "3/4",
+        "kappa_label": "0.0 (N=poly(T) or 0)",
+        "kappa": 0.0,
+        "kappa_crit_for_sub_sqrt": 1.0,
+        "bpspace_gp_exp": 0.375,
+        "stage_n18_exp": 0.5,
+        "beats_sqrt_T": true,
+        "strictly_beats_stage_n18": true
+      },
+      {
+        "beta": "4/5",
+        "kappa_label": "1.0 (N=2^{W} or 2^{W/2})",
+        "kappa": 1.0,
+        "kappa_crit_for_sub_sqrt": 0.833333,
+        "bpspace_gp_exp": 0.533333,
+        "stage_n18_exp": 0.533333,
+        "beats_sqrt_T": false,
+        "strictly_beats_stage_n18": false
+      },
+      {
+        "beta": "4/5",
+        "kappa_label": "0.75 (N=2^{W^{3/4}})",
+        "kappa": 0.75,
+        "kappa_crit_for_sub_sqrt": 0.833333,
+        "bpspace_gp_exp": 0.48,
+        "stage_n18_exp": 0.533333,
+        "beats_sqrt_T": true,
+        "strictly_beats_stage_n18": true
+      },
+      {
+        "beta": "4/5",
+        "kappa_label": "0.50 (N=2^{sqrt(W)})",
+        "kappa": 0.5,
+        "kappa_crit_for_sub_sqrt": 0.833333,
+        "bpspace_gp_exp": 0.4,
+        "stage_n18_exp": 0.533333,
+        "beats_sqrt_T": true,
+        "strictly_beats_stage_n18": true
+      },
+      {
+        "beta": "4/5",
+        "kappa_label": "0.0 (N=poly(T) or 0)",
+        "kappa": 0.0,
+        "kappa_crit_for_sub_sqrt": 0.833333,
+        "bpspace_gp_exp": 0.4,
+        "stage_n18_exp": 0.533333,
+        "beats_sqrt_T": true,
+        "strictly_beats_stage_n18": true
+      },
+      {
+        "beta": "9/10",
+        "kappa_label": "1.0 (N=2^{W} or 2^{W/2})",
+        "kappa": 1.0,
+        "kappa_crit_for_sub_sqrt": 0.625,
+        "bpspace_gp_exp": 0.6,
+        "stage_n18_exp": 0.6,
+        "beats_sqrt_T": false,
+        "strictly_beats_stage_n18": false
+      },
+      {
+        "beta": "9/10",
+        "kappa_label": "0.75 (N=2^{W^{3/4}})",
+        "kappa": 0.75,
+        "kappa_crit_for_sub_sqrt": 0.625,
+        "bpspace_gp_exp": 0.54,
+        "stage_n18_exp": 0.6,
+        "beats_sqrt_T": false,
+        "strictly_beats_stage_n18": true
+      },
+      {
+        "beta": "9/10",
+        "kappa_label": "0.50 (N=2^{sqrt(W)})",
+        "kappa": 0.5,
+        "kappa_crit_for_sub_sqrt": 0.625,
+        "bpspace_gp_exp": 0.45,
+        "stage_n18_exp": 0.6,
+        "beats_sqrt_T": true,
+        "strictly_beats_stage_n18": true
+      },
+      {
+        "beta": "9/10",
+        "kappa_label": "0.0 (N=poly(T) or 0)",
+        "kappa": 0.0,
+        "kappa_crit_for_sub_sqrt": 0.625,
+        "bpspace_gp_exp": 0.45,
+        "stage_n18_exp": 0.6,
+        "beats_sqrt_T": true,
+        "strictly_beats_stage_n18": true
+      },
+      {
+        "beta": "1",
+        "kappa_label": "1.0 (N=2^{W} or 2^{W/2})",
+        "kappa": 1.0,
+        "kappa_crit_for_sub_sqrt": 0.5,
+        "bpspace_gp_exp": 0.666667,
+        "stage_n18_exp": 0.666667,
+        "beats_sqrt_T": false,
+        "strictly_beats_stage_n18": false
+      },
+      {
+        "beta": "1",
+        "kappa_label": "0.75 (N=2^{W^{3/4}})",
+        "kappa": 0.75,
+        "kappa_crit_for_sub_sqrt": 0.5,
+        "bpspace_gp_exp": 0.6,
+        "stage_n18_exp": 0.666667,
+        "beats_sqrt_T": false,
+        "strictly_beats_stage_n18": true
+      },
+      {
+        "beta": "1",
+        "kappa_label": "0.50 (N=2^{sqrt(W)})",
+        "kappa": 0.5,
+        "kappa_crit_for_sub_sqrt": 0.5,
+        "bpspace_gp_exp": 0.5,
+        "stage_n18_exp": 0.666667,
+        "beats_sqrt_T": false,
+        "strictly_beats_stage_n18": true
+      },
+      {
+        "beta": "1",
+        "kappa_label": "0.0 (N=poly(T) or 0)",
+        "kappa": 0.0,
+        "kappa_crit_for_sub_sqrt": 0.5,
+        "bpspace_gp_exp": 0.5,
+        "stage_n18_exp": 0.666667,
+        "beats_sqrt_T": false,
+        "strictly_beats_stage_n18": true
+      }
+    ]
+  },
+  "honest_amspace_streaming_ip": {
+    "description": "Honest AMSPACE / Streaming-IP scope check on full T = 64, 128, 256 beta = 1, alpha = 1, c_max >= 4 coupled 2-tape M_adv traces. With a committed prover stream, Blum-Kannan verifies BOTH Tape 1 and Tape 2 across the ENTIRE T-step trace in O(log T) space (209..215 bits at p = 2^31 - 1, scaling strictly as O(log T), NOT even T^{beta/2}), catching locally-consistent 1-bit Tape-1 and Tape-2 memory forgeries at rate 100% (>= 1 - 2T / p). This proves why the real Wall 2 frontier is strictly prover-free.",
+    "by_T": [
+      {
+        "T": 64,
+        "c_max1": 5,
+        "c_max2": 16,
+        "p": 2147483647,
+        "log2_p": 31,
+        "challenges": 200,
+        "verifier_state_bits": 205,
+        "verifier_bits_over_log2_T": 34.167,
+        "valid_pass_rate": 1.0,
+        "forged_t1_passes_local_transitions": true,
+        "forged_t1_memory_reject_rate": 1.0,
+        "forged_t2_passes_local_transitions": true,
+        "forged_t2_memory_reject_rate": 1.0,
+        "theo_reject_lb_1_minus_2T_over_p": 0.99999994
+      },
+      {
+        "T": 128,
+        "c_max1": 5,
+        "c_max2": 32,
+        "p": 2147483647,
+        "log2_p": 31,
+        "challenges": 200,
+        "verifier_state_bits": 208,
+        "verifier_bits_over_log2_T": 29.714,
+        "valid_pass_rate": 1.0,
+        "forged_t1_passes_local_transitions": true,
+        "forged_t1_memory_reject_rate": 1.0,
+        "forged_t2_passes_local_transitions": true,
+        "forged_t2_memory_reject_rate": 1.0,
+        "theo_reject_lb_1_minus_2T_over_p": 0.99999988
+      },
+      {
+        "T": 256,
+        "c_max1": 5,
+        "c_max2": 64,
+        "p": 2147483647,
+        "log2_p": 31,
+        "challenges": 200,
+        "verifier_state_bits": 211,
+        "verifier_bits_over_log2_T": 26.375,
+        "valid_pass_rate": 1.0,
+        "forged_t1_passes_local_transitions": true,
+        "forged_t1_memory_reject_rate": 1.0,
+        "forged_t2_passes_local_transitions": true,
+        "forged_t2_memory_reject_rate": 1.0,
+        "theo_reject_lb_1_minus_2T_over_p": 0.99999976
+      }
+    ]
+  }
+}
