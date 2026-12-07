@@ -1,0 +1,2237 @@
+{
+  "probe": "Stage N40 Exploration Probe 25: Physical 2-Tape TM Block-Depth Theorem (d_eff(b) <= O(min((r_block + 1)*(log b)^2, w_span * log b))), Honest Dual-Regime A/B Space Bounds, Live Real 2-Tape TM Compilers + Zero-Memo S_5 Block + Rule-110 Witness, Axis 13 Carving, and Candidate 3 Formal Triple-Point Kill Record",
+  "stage": "N40",
+  "overall_status": "PASS",
+  "runtime_seconds": 8.0534,
+  "frame": "exploration",
+  "carrier": "catalytic_tape",
+  "ast_stdlib_only_verified": true,
+  "exp25a": {
+    "status": "PASS",
+    "elapsed_sec": 6.5593,
+    "bool_matmul_cross_validation": {
+      "matrix_dim_N": 24,
+      "dense_random_bit_exact": true,
+      "sparse_deterministic_bit_exact": true
+    },
+    "compiler1_1dfa2_few_reversals": {
+      "bound": "d_1(b) <= O((r_block + 1) * (log b)^2)",
+      "state_tuple": "(q, p_1, p_2, sym_1, sym_2) + REV_ABSORB (size O(|Q| * |Sigma|^2 * b^2))",
+      "b4_exhaustive_TM_S5_BLOCK": {
+        "pairs_tested": 256,
+        "bit_exact_matches": 256,
+        "pairs_with_pause_and_overwrite": 240,
+        "max_1dfa2_states_N": 201,
+        "exact_squaring_depth_ub": 27
+      },
+      "r_block_0_monotonic_pause_stress": [
+        {
+          "tm": "TM_MONO_PAUSE",
+          "b_steps": 8,
+          "trials": 128,
+          "bit_exact_matches": 128,
+          "r_block": 0,
+          "desynchronized_head_trials": 88,
+          "overwrite_while_paused_trials": 126,
+          "max_1dfa2_states_N": 1297,
+          "exact_squaring_depth_ub": 48
+        },
+        {
+          "tm": "TM_MONO_PAUSE",
+          "b_steps": 12,
+          "trials": 64,
+          "bit_exact_matches": 64,
+          "r_block": 0,
+          "desynchronized_head_trials": 47,
+          "overwrite_while_paused_trials": 64,
+          "max_1dfa2_states_N": 2705,
+          "exact_squaring_depth_ub": 52
+        }
+      ],
+      "r_block_0_1_2_data_dependent_reversal_stress": [
+        {
+          "tm": "TM_REV_PAUSE",
+          "b_steps": 8,
+          "trials": 128,
+          "bit_exact_matches": 128,
+          "r_block_distribution": {
+            "0": 74,
+            "1": 44,
+            "2": 10
+          },
+          "max_sweeps_executed": 3,
+          "all_trials_satisfy_sweeps_le_r_plus_1": true,
+          "max_1dfa2_states_N": 3673
+        },
+        {
+          "tm": "TM_REV_PAUSE",
+          "b_steps": 10,
+          "trials": 64,
+          "bit_exact_matches": 64,
+          "r_block_distribution": {
+            "0": 31,
+            "1": 20,
+            "2": 13
+          },
+          "max_sweeps_executed": 3,
+          "all_trials_satisfy_sweeps_le_r_plus_1": true,
+          "max_1dfa2_states_N": 5545
+        }
+      ],
+      "all_compiler1_checks_100pct_bit_exact": true
+    },
+    "live_zero_memo_s5_compiled_block_eval": {
+      "tm": "TM_S5_BLOCK",
+      "b_steps": 4,
+      "runtime_dag_memoization_used": false,
+      "shared_dirty_register_bits": 7,
+      "S5_order": 120,
+      "reach_sizes_t0_to_t4": [
+        4,
+        12,
+        24,
+        41,
+        63
+      ],
+      "and_commutator_depth": 4,
+      "standard_fanin2_circuit_depth": 13,
+      "s5_ops_forward_per_eval": 8952,
+      "peak_clean_stack_bits": 17,
+      "exhaustive_256_xy_exact": 256,
+      "exhaustive_256_tau_restored": 256,
+      "exhaustive_256_mid_run_mutated": 256,
+      "output_balance_256": {
+        "ones": 110,
+        "zeros": 146
+      },
+      "exhaustive_120_tau0_on_f1_pause_overwrite_witness": 120,
+      "exhaustive_120_tau0_on_f0_pause_overwrite_witness": 120,
+      "all_s5_checks_exact_and_restored": true
+    },
+    "compiler2_savitch_narrow_span": {
+      "bound": "d_2(b) <= O(w_span * log b)",
+      "state_tuple": "(q, p_1, p_2, active_tape1, active_tape2) (size N <= |Q| * w_span^2 * |Sigma|^{w_span} = 2^{O(w_span)})",
+      "cases": [
+        {
+          "tm": "TM_NARROW_HIGH_REV_w3",
+          "w1": 2,
+          "w2": 1,
+          "w_span": 3,
+          "b_steps": 32,
+          "exhaustive_initial_states": 32,
+          "bit_exact_matches": 32,
+          "outer_inactive_tape_untouched": true,
+          "r_block_min": 31,
+          "r_block_max": 31,
+          "active_graph_states_N": 65,
+          "squaring_rounds": 5,
+          "savitch_depth_d2_ub": 40,
+          "compiler1_reversal_depth_would_be": 800,
+          "savitch_strictly_beats_compiler1": true
+        },
+        {
+          "tm": "TM_NARROW_HIGH_REV_w3",
+          "w1": 2,
+          "w2": 1,
+          "w_span": 3,
+          "b_steps": 64,
+          "exhaustive_initial_states": 32,
+          "bit_exact_matches": 32,
+          "outer_inactive_tape_untouched": true,
+          "r_block_min": 63,
+          "r_block_max": 63,
+          "active_graph_states_N": 65,
+          "squaring_rounds": 6,
+          "savitch_depth_d2_ub": 48,
+          "compiler1_reversal_depth_would_be": 2304,
+          "savitch_strictly_beats_compiler1": true
+        },
+        {
+          "tm": "TM_NARROW_HIGH_REV_w4",
+          "w1": 2,
+          "w2": 2,
+          "w_span": 4,
+          "b_steps": 32,
+          "exhaustive_initial_states": 64,
+          "bit_exact_matches": 64,
+          "outer_inactive_tape_untouched": true,
+          "r_block_min": 62,
+          "r_block_max": 62,
+          "active_graph_states_N": 257,
+          "squaring_rounds": 5,
+          "savitch_depth_d2_ub": 50,
+          "compiler1_reversal_depth_would_be": 1575,
+          "savitch_strictly_beats_compiler1": true
+        },
+        {
+          "tm": "TM_NARROW_HIGH_REV_w4",
+          "w1": 2,
+          "w2": 2,
+          "w_span": 4,
+          "b_steps": 64,
+          "exhaustive_initial_states": 64,
+          "bit_exact_matches": 64,
+          "outer_inactive_tape_untouched": true,
+          "r_block_min": 126,
+          "r_block_max": 126,
+          "active_graph_states_N": 257,
+          "squaring_rounds": 6,
+          "savitch_depth_d2_ub": 60,
+          "compiler1_reversal_depth_would_be": 4572,
+          "savitch_strictly_beats_compiler1": true
+        }
+      ],
+      "all_compiler2_checks_100pct_bit_exact": true
+    },
+    "live_rule110_converse_witness": {
+      "tm": "TM_RULE110_2TAPE",
+      "num_states_Q": 12,
+      "alphabet_Sigma": "{0, 1, #=2}",
+      "rule110_truth_table_0_to_7": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "exact_scaling_formulas": {
+        "steps_b": "w_ca * (w_ca + 2) = Theta(w_ca^2)",
+        "r_block": "2 * (w_ca - 1) = Theta(sqrt(b))",
+        "w_span": "2 * (w_ca + 2) = Theta(sqrt(b))",
+        "causal_depth": "t_ca = w_ca = Theta(sqrt(b)) (P-complete CA)"
+      },
+      "widths_verified": [
+        {
+          "w_ca": 4,
+          "t_ca": 4,
+          "patterns_tested": 4,
+          "all_generations_1_to_t_ca_bit_exact": true,
+          "exact_tm_steps_b": 24,
+          "exact_r_block": 6,
+          "exact_w_span": 12,
+          "min_r_block_w_span": 6,
+          "ratio_steps_over_w_sq": 1.5,
+          "ratio_r_block_over_sqrt_b": 1.2247,
+          "ratio_w_span_over_sqrt_b": 2.4495,
+          "final_generation_samples": [
+            "right_seed:1111",
+            "alternating:1111",
+            "glider_block:1111",
+            "pseudorandom:0000"
+          ]
+        },
+        {
+          "w_ca": 8,
+          "t_ca": 8,
+          "patterns_tested": 4,
+          "all_generations_1_to_t_ca_bit_exact": true,
+          "exact_tm_steps_b": 80,
+          "exact_r_block": 14,
+          "exact_w_span": 20,
+          "min_r_block_w_span": 14,
+          "ratio_steps_over_w_sq": 1.25,
+          "ratio_r_block_over_sqrt_b": 1.5652,
+          "ratio_w_span_over_sqrt_b": 2.2361,
+          "final_generation_samples": [
+            "right_seed:11111101",
+            "alternating:11110011",
+            "glider_block:11110011",
+            "pseudorandom:00000000"
+          ]
+        },
+        {
+          "w_ca": 16,
+          "t_ca": 16,
+          "patterns_tested": 4,
+          "all_generations_1_to_t_ca_bit_exact": true,
+          "exact_tm_steps_b": 288,
+          "exact_r_block": 30,
+          "exact_w_span": 36,
+          "min_r_block_w_span": 30,
+          "ratio_steps_over_w_sq": 1.125,
+          "ratio_r_block_over_sqrt_b": 1.7678,
+          "ratio_w_span_over_sqrt_b": 2.1213,
+          "final_generation_samples": [
+            "right_seed:1111111011000111",
+            "alternating:1111001111010111",
+            "glider_block:1111001111010111",
+            "pseudorandom:1001011001111101"
+          ]
+        },
+        {
+          "w_ca": 32,
+          "t_ca": 32,
+          "patterns_tested": 4,
+          "all_generations_1_to_t_ca_bit_exact": true,
+          "exact_tm_steps_b": 1088,
+          "exact_r_block": 62,
+          "exact_w_span": 68,
+          "min_r_block_w_span": 62,
+          "ratio_steps_over_w_sq": 1.0625,
+          "ratio_r_block_over_sqrt_b": 1.8797,
+          "ratio_w_span_over_sqrt_b": 2.0616,
+          "final_generation_samples": [
+            "right_seed:11111110110111110101101000011111",
+            "alternating:11110011110001110100011000000111",
+            "glider_block:10100111100011101000110000001110",
+            "pseudorandom:10010110010011011100111000001101"
+          ]
+        }
+      ],
+      "all_widths_all_generations_100pct_bit_exact": true
+    }
+  },
+  "exp25b": {
+    "status": "PASS",
+    "elapsed_sec": 1.1023,
+    "all_3_of_3_negative_controls_triggered": true,
+    "NC1_data_dependent_pause_breaks_naive_sync_prefix": {
+      "triggered": true,
+      "conclusion": "Naive O(log b) fixed-position synchronized parallel prefix (p1(t)=p2(t)=t) fails massively under data-dependent head pauses, proving the O(b^2) 1DFA(2) configuration graph (O((log b)^2) depth) is strictly necessary.",
+      "by_b": [
+        {
+          "b_steps": 8,
+          "trials": 128,
+          "exact_1dfa2_accuracy": "128/128",
+          "naive_sync_failures_any": 128,
+          "naive_sync_failures_q_final": 89,
+          "naive_sync_failures_tape": 128,
+          "naive_sync_failure_rate": 1.0
+        },
+        {
+          "b_steps": 12,
+          "trials": 64,
+          "exact_1dfa2_accuracy": "64/64",
+          "naive_sync_failures_any": 64,
+          "naive_sync_failures_q_final": 53,
+          "naive_sync_failures_tape": 64,
+          "naive_sync_failure_rate": 1.0
+        }
+      ],
+      "explicit_witness": {
+        "b_steps": 8,
+        "tape1_init": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "tape2_init": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "true_tm_q_final": 3,
+        "true_tm_heads": [
+          5,
+          7
+        ],
+        "naive_sync_q_final": 0,
+        "naive_sync_assumed_heads": [
+          8,
+          8
+        ],
+        "true_tape1_final": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "naive_tape1_final": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "exact_1dfa2_q_final": 3,
+        "exact_1dfa2_matches_true": true
+      }
+    },
+    "NC2_dropping_sym_state_or_active_cell_corrupts_output": {
+      "triggered": true,
+      "NC2a_drop_sym1_sym2_from_1dfa2_on_pause_overwrite": {
+        "triggered": true,
+        "trials": 128,
+        "corrupted_any": 127,
+        "corrupted_q_final": 88,
+        "corrupted_tape": 127,
+        "corruption_rate": 0.9922,
+        "explicit_witness": {
+          "b_steps": 8,
+          "tape1_init": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "tape2_init": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "overwrite_while_paused_steps": 4,
+          "true_q_final": 3,
+          "crippled_no_sym_q_final": 0,
+          "true_tape1_final": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "crippled_no_sym_tape1_final": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "full_5tuple_1dfa2_exact": true
+        }
+      },
+      "NC2b_drop_1_active_cell_from_savitch_w_span": {
+        "triggered": true,
+        "trials": 64,
+        "corrupted_count": 64,
+        "corruption_rate": 1.0,
+        "explicit_witness": {
+          "b_steps": 32,
+          "true_w_span": 4,
+          "crippled_w_span": 3,
+          "q0": 0,
+          "true_q_final": 0,
+          "true_active_t1": [
+            0,
+            0
+          ],
+          "true_active_t2": [
+            1,
+            1
+          ],
+          "crippled_overflowed": true,
+          "crippled_q_final": -1
+        }
+      }
+    },
+    "NC3_L1_unrestricted_counterexample_and_rule110_guard": {
+      "triggered": true,
+      "NC3a_L1_unrestricted_r1_every_T2_5_counterexample": {
+        "triggered": true,
+        "algebraic_law": "Without an L > 1 frozen-epoch IntraEpochAdaptive promise, making r_block = 1 reversal every b_0 = T^{2/5} steps (with net advance -> w_B = Theta(B)) yields R_total = T / b_0 = T^{3/5} >> T^{1/2}. Enlarging superblock size B multiplies r_B by B / b_0 while dividing T / B by B / b_0, keeping (T / B) * r_B = R_total = T^{3/5} strictly invariant and forcing S_real = Omega(T^{3/5} * (log T)^2) >> W for EVERY B in [1, T].",
+        "by_log2_T": [
+          {
+            "log2_T": 40,
+            "b0_floor_T_2_5": 65536,
+            "R_total_T_3_5": 16777216,
+            "williams_bits": 6631776.9,
+            "num_B_tested": 40,
+            "best_B": 524288,
+            "min_S_real_over_all_B": 30291263495,
+            "min_ratio_vs_williams_over_all_B": 4567.5939,
+            "exceeds_williams_for_EVERY_B": true,
+            "scale_invariance_samples": [
+              {
+                "B": 65536,
+                "r_B": 1,
+                "w_B": 21845,
+                "blocks_T_div_B": 16777216,
+                "blocks_times_rB_plus_1": 33554432,
+                "S_real_bits": 39996882951,
+                "ratio_vs_williams": 6031.096
+              },
+              {
+                "B": 1048576,
+                "r_B": 16,
+                "w_B": 349525,
+                "blocks_T_div_B": 1048576,
+                "blocks_times_rB_plus_1": 17825792,
+                "S_real_bits": 31457280007,
+                "ratio_vs_williams": 4743.4165
+              },
+              {
+                "B": 68719476736,
+                "r_B": 1048576,
+                "w_B": 22906492245,
+                "blocks_T_div_B": 16,
+                "blocks_times_rB_plus_1": 16777232,
+                "S_real_bits": 91805014791,
+                "ratio_vs_williams": 13843.2001
+              },
+              {
+                "B": 1099511627776,
+                "r_B": 16777216,
+                "w_B": 366503875925,
+                "blocks_T_div_B": 1,
+                "blocks_times_rB_plus_1": 16777217,
+                "S_real_bits": 112742898327,
+                "ratio_vs_williams": 17000.4057
+              }
+            ]
+          },
+          {
+            "log2_T": 48,
+            "b0_floor_T_2_5": 602248,
+            "R_total_T_3_5": 467373867,
+            "williams_bits": 116235962.1,
+            "num_B_tested": 49,
+            "best_B": 524288,
+            "min_S_real_over_all_B": 908385583111,
+            "min_ratio_vs_williams_over_all_B": 7815.0132,
+            "exceeds_williams_for_EVERY_B": true,
+            "scale_invariance_samples": [
+              {
+                "B": 602248,
+                "r_B": 1,
+                "w_B": 200749,
+                "blocks_T_div_B": 467373868,
+                "blocks_times_rB_plus_1": 934747736,
+                "S_real_bits": 1690023906695,
+                "ratio_vs_williams": 14539.5958
+              },
+              {
+                "B": 16777216,
+                "r_B": 27,
+                "w_B": 5592405,
+                "blocks_T_div_B": 16777216,
+                "blocks_times_rB_plus_1": 469762048,
+                "S_real_bits": 1174136684551,
+                "ratio_vs_williams": 10101.3203
+              },
+              {
+                "B": 17592186044416,
+                "r_B": 29210866,
+                "w_B": 5864062014805,
+                "blocks_T_div_B": 16,
+                "blocks_times_rB_plus_1": 467373872,
+                "S_real_bits": 3783858869255,
+                "ratio_vs_williams": 32553.2546
+              },
+              {
+                "B": 281474976710656,
+                "r_B": 467373867,
+                "w_B": 93824992236885,
+                "blocks_T_div_B": 1,
+                "blocks_times_rB_plus_1": 467373868,
+                "S_real_bits": 4486789132903,
+                "ratio_vs_williams": 38600.6968
+              }
+            ]
+          },
+          {
+            "log2_T": 56,
+            "b0_floor_T_2_5": 5534417,
+            "R_total_T_3_5": 13019906891,
+            "williams_bits": 2008787013.6,
+            "num_B_tested": 57,
+            "best_B": 4194304,
+            "min_S_real_over_all_B": 38208029065223,
+            "min_ratio_vs_williams_over_all_B": 19020.4481,
+            "exceeds_williams_for_EVERY_B": true,
+            "scale_invariance_samples": [
+              {
+                "B": 5534417,
+                "r_B": 1,
+                "w_B": 1844805,
+                "blocks_T_div_B": 13019906892,
+                "blocks_times_rB_plus_1": 26039813784,
+                "S_real_bits": 61349801275111,
+                "ratio_vs_williams": 30540.7198
+              },
+              {
+                "B": 268435456,
+                "r_B": 48,
+                "w_B": 89478485,
+                "blocks_T_div_B": 268435456,
+                "blocks_times_rB_plus_1": 13153337344,
+                "S_real_bits": 44225278246919,
+                "ratio_vs_williams": 22015.9121
+              },
+              {
+                "B": 4503599627370496,
+                "r_B": 813744180,
+                "w_B": 1501199875790165,
+                "blocks_T_div_B": 16,
+                "blocks_times_rB_plus_1": 13019906896,
+                "S_real_bits": 146239594257671,
+                "ratio_vs_williams": 72799.9501
+              },
+              {
+                "B": 72057594037927936,
+                "r_B": 13019906891,
+                "w_B": 24019198012642645,
+                "blocks_T_div_B": 1,
+                "blocks_times_rB_plus_1": 13019906892,
+                "S_real_bits": 169154630340983,
+                "ratio_vs_williams": 84207.3496
+              }
+            ]
+          },
+          {
+            "log2_T": 64,
+            "b0_floor_T_2_5": 50859008,
+            "R_total_T_3_5": 362703576005,
+            "williams_bits": 34359738368.0,
+            "num_B_tested": 65,
+            "best_B": 134217728,
+            "min_S_real_over_all_B": 1308968592867335,
+            "min_ratio_vs_williams_over_all_B": 38096.0,
+            "exceeds_williams_for_EVERY_B": true,
+            "scale_invariance_samples": [
+              {
+                "B": 50859008,
+                "r_B": 1,
+                "w_B": 16953002,
+                "blocks_T_div_B": 362703576006,
+                "blocks_times_rB_plus_1": 725407152012,
+                "S_real_bits": 2158811684387719,
+                "ratio_vs_williams": 62829.6893
+              },
+              {
+                "B": 4294967296,
+                "r_B": 84,
+                "w_B": 1431655765,
+                "blocks_T_div_B": 4294967296,
+                "blocks_times_rB_plus_1": 365072220160,
+                "S_real_bits": 1589344057950215,
+                "ratio_vs_williams": 46256.0
+              },
+              {
+                "B": 1152921504606846976,
+                "r_B": 22668973500,
+                "w_B": 384307168202282325,
+                "blocks_T_div_B": 16,
+                "blocks_times_rB_plus_1": 362703576016,
+                "S_real_bits": 5397029211120135,
+                "ratio_vs_williams": 157074.2231
+              },
+              {
+                "B": 18446744073709551616,
+                "r_B": 362703576005,
+                "w_B": 6148914691236517205,
+                "blocks_T_div_B": 1,
+                "blocks_times_rB_plus_1": 362703576006,
+                "S_real_bits": 6128239620197511,
+                "ratio_vs_williams": 178355.2469
+              }
+            ]
+          }
+        ]
+      },
+      "NC3b_rule110_w_t_sqrtB_invariance_guard": {
+        "triggered": true,
+        "algebraic_law": "For Rule-110 on w = t = sqrt(B), (T / B) * sqrt(B) = T / sqrt(B) >= sqrt(T) for EVERY B in [1, T]; and on one fixed w_ca = t_ca = sqrt(T) Rule-110 2-tape TM (w_span = 2*sqrt(T) across both tapes), S_real(T, B) >= 25.2988x W at T = 2^40 growing to 32.0x W at T = 2^64 for EVERY simulator superblock size B in [1, T].",
+        "by_log2_T": [
+          {
+            "log2_T": 40,
+            "sqrt_T": 1048576,
+            "williams_bits": 6631776.9,
+            "num_B_tested": 40,
+            "min_T_div_sqrtB_over_all_B": 1048576.0,
+            "exact_T_div_sqrtB_ge_sqrtT_all_B": true,
+            "fixed_rule110_best_B": 1099511627776,
+            "fixed_rule110_min_S_real_over_all_B": 167775927,
+            "fixed_rule110_min_ratio_vs_williams": 25.2988,
+            "exceeds_williams_for_EVERY_B": true
+          },
+          {
+            "log2_T": 48,
+            "sqrt_T": 16777216,
+            "williams_bits": 116235962.1,
+            "num_B_tested": 48,
+            "min_T_div_sqrtB_over_all_B": 16777216.0,
+            "exact_T_div_sqrtB_ge_sqrtT_all_B": true,
+            "fixed_rule110_best_B": 281474976710656,
+            "fixed_rule110_min_S_real_over_all_B": 3221230759,
+            "fixed_rule110_min_ratio_vs_williams": 27.7129,
+            "exceeds_williams_for_EVERY_B": true
+          },
+          {
+            "log2_T": 56,
+            "sqrt_T": 268435456,
+            "williams_bits": 2008787013.6,
+            "num_B_tested": 56,
+            "min_T_div_sqrtB_over_all_B": 268435456.0,
+            "exact_T_div_sqrtB_ge_sqrtT_all_B": true,
+            "fixed_rule110_best_B": 72057594037927936,
+            "fixed_rule110_min_S_real_over_all_B": 60129549207,
+            "fixed_rule110_min_ratio_vs_williams": 29.9333,
+            "exceeds_williams_for_EVERY_B": true
+          },
+          {
+            "log2_T": 64,
+            "sqrt_T": 4294967296,
+            "williams_bits": 34359738368.0,
+            "num_B_tested": 64,
+            "min_T_div_sqrtB_over_all_B": 4294967296.0,
+            "exact_T_div_sqrtB_ge_sqrtT_all_B": true,
+            "fixed_rule110_best_B": 18446744073709551616,
+            "fixed_rule110_min_S_real_over_all_B": 1099511636871,
+            "fixed_rule110_min_ratio_vs_williams": 32.0,
+            "exceeds_williams_for_EVERY_B": true
+          }
+        ]
+      }
+    }
+  },
+  "exp25c": {
+    "status": "PASS",
+    "elapsed_sec": 0.197,
+    "williams_benchmark_formula": "W(T) = sqrt(T * log2(T)) (6,631,776.9 bits at T = 2^40)",
+    "honest_time_complexity_disclosure": "Nested superblock / E-epoch S_5 Barrington execution runs in exponential time M^E = 2^{O(E * d)} <= 2^S (100% valid for deterministic DSPACE(S), NOT poly(T) time).",
+    "regime_A_unrestricted_L1_2tape_tm": {
+      "model": "Unrestricted real arbitrary-delta 2-tape TM (L = 1, ZERO frozen-epoch promise): S_real(T, B) = ceil(T / B) * (2 * d_eff(B) + 2 * log2(T)) + 7, where d_eff(B) = min((r_B + 1)*ceil(log2 B)*(2*ceil(log2 B) + 4), ceil(log2 B)*(w_B + 2*ceil(log2 w_B) + 4)).",
+      "crossover_log2_T": {
+        "alpha_1_4_s5_chaining": 41,
+        "alpha_1_3_savitch_direct": 60,
+        "alpha_1_3_s5_chaining": 67
+      },
+      "scaling_table_T40_to_T64": [
+        {
+          "log2_T": 40,
+          "T": 1099511627776,
+          "williams_sqrt_TlogT_bits": 6631776.9,
+          "global_reversal_regimes": {
+            "alpha_0_R1": {
+              "alpha": "0 (R = 1)",
+              "R_total": 1,
+              "B_oblivious": 1099511627776,
+              "d1_exact": 6720,
+              "S_s5_chaining_bits": 13527,
+              "ratio_s5_vs_williams": 0.002,
+              "beats_williams_s5": true,
+              "S_savitch_direct_bits": 6807,
+              "ratio_savitch_vs_williams": 0.001,
+              "beats_williams_savitch": true
+            },
+            "alpha_1_4": {
+              "alpha": "1/4",
+              "R_total": 1024,
+              "B_oblivious": 1099511627776,
+              "d1_exact": 3444000,
+              "S_s5_chaining_bits": 6888087,
+              "ratio_s5_vs_williams": 1.0386,
+              "beats_williams_s5": false,
+              "S_savitch_direct_bits": 3444087,
+              "ratio_savitch_vs_williams": 0.5193,
+              "beats_williams_savitch": true
+            },
+            "alpha_1_3": {
+              "alpha": "1/3",
+              "R_total": 10322,
+              "B_oblivious": 1099511627776,
+              "d1_exact": 34685280,
+              "S_s5_chaining_bits": 69370647,
+              "ratio_s5_vs_williams": 10.4603,
+              "beats_williams_s5": false,
+              "S_savitch_direct_bits": 34685367,
+              "ratio_savitch_vs_williams": 5.2302,
+              "beats_williams_savitch": false
+            },
+            "alpha_1_2_WALL": {
+              "alpha": "1/2 (WALL)",
+              "R_total": 1048576,
+              "B_oblivious": 1099511627776,
+              "d1_exact": 3523218720,
+              "S_s5_chaining_bits": 7046437527,
+              "ratio_s5_vs_williams": 1062.5263,
+              "beats_williams_s5": false,
+              "S_savitch_direct_bits": 3523218807,
+              "ratio_savitch_vs_williams": 531.2632,
+              "beats_williams_savitch": false
+            }
+          },
+          "superblock_active_span_regimes": {
+            "wT_T_1_4": {
+              "description": "Global active span w_T = T^{1/4} (B = T, r = Theta(T))",
+              "M_superblocks": 1,
+              "B_superblock_len": 1099511627776,
+              "w_B_active_span": 1024,
+              "r_B_reversals": 1099511627776,
+              "d2_savitch_exact": 41920,
+              "d_eff": 41920,
+              "S_s5_chaining_bits": 83927,
+              "ratio_s5_vs_williams": 0.0127,
+              "beats_williams_s5": true
+            },
+            "rate_T_1_3": {
+              "description": "Superblock span rate (T/B)*w_B = T^{1/3} (M=T^{1/6}, w_B=T^{1/6}, r_B=B)",
+              "M_superblocks": 102,
+              "B_superblock_len": 10779525763,
+              "w_B_active_span": 102,
+              "r_B_reversals": 10779525763,
+              "d2_savitch_exact": 4080,
+              "d_eff": 4080,
+              "S_s5_chaining_bits": 840487,
+              "ratio_s5_vs_williams": 0.1267,
+              "beats_williams_s5": true
+            },
+            "rate_T_3_8": {
+              "description": "Superblock span rate (T/B)*w_B = T^{3/8} (M=T^{1/4}, w_B=T^{1/8}, r_B=B)",
+              "M_superblocks": 1024,
+              "B_superblock_len": 1073741824,
+              "w_B_active_span": 32,
+              "r_B_reversals": 1073741824,
+              "d2_savitch_exact": 1380,
+              "d_eff": 1380,
+              "S_s5_chaining_bits": 2908167,
+              "ratio_s5_vs_williams": 0.4385,
+              "beats_williams_s5": true
+            },
+            "rule110_WALL": {
+              "description": "Rule-110 converse w = t = sqrt(T) (r_T = w_T = 2*sqrt(T), WALL)",
+              "M_superblocks": 1,
+              "B_superblock_len": 1099511627776,
+              "w_B_active_span": 2097152,
+              "r_B_reversals": 2097152,
+              "d2_savitch_exact": 83887920,
+              "d_eff": 83887920,
+              "S_s5_chaining_bits": 167775927,
+              "ratio_s5_vs_williams": 25.2988,
+              "beats_williams_s5": false
+            }
+          }
+        },
+        {
+          "log2_T": 48,
+          "T": 281474976710656,
+          "williams_sqrt_TlogT_bits": 116235962.1,
+          "global_reversal_regimes": {
+            "alpha_0_R1": {
+              "alpha": "0 (R = 1)",
+              "R_total": 1,
+              "B_oblivious": 281474976710656,
+              "d1_exact": 9600,
+              "S_s5_chaining_bits": 19303,
+              "ratio_s5_vs_williams": 0.0002,
+              "beats_williams_s5": true,
+              "S_savitch_direct_bits": 9703,
+              "ratio_savitch_vs_williams": 0.0001,
+              "beats_williams_savitch": true
+            },
+            "alpha_1_4": {
+              "alpha": "1/4",
+              "R_total": 4096,
+              "B_oblivious": 281474976710656,
+              "d1_exact": 19665600,
+              "S_s5_chaining_bits": 39331303,
+              "ratio_s5_vs_williams": 0.3384,
+              "beats_williams_s5": true,
+              "S_savitch_direct_bits": 19665703,
+              "ratio_savitch_vs_williams": 0.1692,
+              "beats_williams_savitch": true
+            },
+            "alpha_1_3": {
+              "alpha": "1/3",
+              "R_total": 65536,
+              "B_oblivious": 281474976710656,
+              "d1_exact": 314577600,
+              "S_s5_chaining_bits": 629155303,
+              "ratio_s5_vs_williams": 5.4127,
+              "beats_williams_s5": false,
+              "S_savitch_direct_bits": 314577703,
+              "ratio_savitch_vs_williams": 2.7064,
+              "beats_williams_savitch": false
+            },
+            "alpha_1_2_WALL": {
+              "alpha": "1/2 (WALL)",
+              "R_total": 16777216,
+              "B_oblivious": 281474976710656,
+              "d1_exact": 80530641600,
+              "S_s5_chaining_bits": 161061283303,
+              "ratio_s5_vs_williams": 1385.6407,
+              "beats_williams_s5": false,
+              "S_savitch_direct_bits": 80530641703,
+              "ratio_savitch_vs_williams": 692.8204,
+              "beats_williams_savitch": false
+            }
+          },
+          "superblock_active_span_regimes": {
+            "wT_T_1_4": {
+              "description": "Global active span w_T = T^{1/4} (B = T, r = Theta(T))",
+              "M_superblocks": 1,
+              "B_superblock_len": 281474976710656,
+              "w_B_active_span": 4096,
+              "r_B_reversals": 281474976710656,
+              "d2_savitch_exact": 197952,
+              "d_eff": 197952,
+              "S_s5_chaining_bits": 396007,
+              "ratio_s5_vs_williams": 0.0034,
+              "beats_williams_s5": true
+            },
+            "rate_T_1_3": {
+              "description": "Superblock span rate (T/B)*w_B = T^{1/3} (M=T^{1/6}, w_B=T^{1/6}, r_B=B)",
+              "M_superblocks": 256,
+              "B_superblock_len": 1099511627776,
+              "w_B_active_span": 256,
+              "r_B_reversals": 1099511627776,
+              "d2_savitch_exact": 11040,
+              "d_eff": 11040,
+              "S_s5_chaining_bits": 5677063,
+              "ratio_s5_vs_williams": 0.0488,
+              "beats_williams_s5": true
+            },
+            "rate_T_3_8": {
+              "description": "Superblock span rate (T/B)*w_B = T^{3/8} (M=T^{1/4}, w_B=T^{1/8}, r_B=B)",
+              "M_superblocks": 4096,
+              "B_superblock_len": 68719476736,
+              "w_B_active_span": 64,
+              "r_B_reversals": 68719476736,
+              "d2_savitch_exact": 2880,
+              "d_eff": 2880,
+              "S_s5_chaining_bits": 23986183,
+              "ratio_s5_vs_williams": 0.2064,
+              "beats_williams_s5": true
+            },
+            "rule110_WALL": {
+              "description": "Rule-110 converse w = t = sqrt(T) (r_T = w_T = 2*sqrt(T), WALL)",
+              "M_superblocks": 1,
+              "B_superblock_len": 281474976710656,
+              "w_B_active_span": 33554432,
+              "r_B_reversals": 33554432,
+              "d2_savitch_exact": 1610615328,
+              "d_eff": 1610615328,
+              "S_s5_chaining_bits": 3221230759,
+              "ratio_s5_vs_williams": 27.7129,
+              "beats_williams_s5": false
+            }
+          }
+        },
+        {
+          "log2_T": 56,
+          "T": 72057594037927936,
+          "williams_sqrt_TlogT_bits": 2008787013.6,
+          "global_reversal_regimes": {
+            "alpha_0_R1": {
+              "alpha": "0 (R = 1)",
+              "R_total": 1,
+              "B_oblivious": 72057594037927936,
+              "d1_exact": 12992,
+              "S_s5_chaining_bits": 26103,
+              "ratio_s5_vs_williams": 0.0,
+              "beats_williams_s5": true,
+              "S_savitch_direct_bits": 13111,
+              "ratio_savitch_vs_williams": 0.0,
+              "beats_williams_savitch": true
+            },
+            "alpha_1_4": {
+              "alpha": "1/4",
+              "R_total": 16384,
+              "B_oblivious": 72057594037927936,
+              "d1_exact": 106436960,
+              "S_s5_chaining_bits": 212874039,
+              "ratio_s5_vs_williams": 0.106,
+              "beats_williams_s5": true,
+              "S_savitch_direct_bits": 106437079,
+              "ratio_savitch_vs_williams": 0.053,
+              "beats_williams_savitch": true
+            },
+            "alpha_1_3": {
+              "alpha": "1/3",
+              "R_total": 416128,
+              "B_oblivious": 72057594037927936,
+              "d1_exact": 2703173984,
+              "S_s5_chaining_bits": 5406348087,
+              "ratio_s5_vs_williams": 2.6913,
+              "beats_williams_s5": false,
+              "S_savitch_direct_bits": 2703174103,
+              "ratio_savitch_vs_williams": 1.3457,
+              "beats_williams_savitch": false
+            },
+            "alpha_1_2_WALL": {
+              "alpha": "1/2 (WALL)",
+              "R_total": 268435456,
+              "B_oblivious": 72057594037927936,
+              "d1_exact": 1743756728672,
+              "S_s5_chaining_bits": 3487513457463,
+              "ratio_s5_vs_williams": 1736.129,
+              "beats_williams_s5": false,
+              "S_savitch_direct_bits": 1743756728791,
+              "ratio_savitch_vs_williams": 868.0645,
+              "beats_williams_savitch": false
+            }
+          },
+          "superblock_active_span_regimes": {
+            "wT_T_1_4": {
+              "description": "Global active span w_T = T^{1/4} (B = T, r = Theta(T))",
+              "M_superblocks": 1,
+              "B_superblock_len": 72057594037927936,
+              "w_B_active_span": 16384,
+              "r_B_reversals": 72057594037927936,
+              "d2_savitch_exact": 919296,
+              "d_eff": 919296,
+              "S_s5_chaining_bits": 1838711,
+              "ratio_s5_vs_williams": 0.0009,
+              "beats_williams_s5": true
+            },
+            "rate_T_1_3": {
+              "description": "Superblock span rate (T/B)*w_B = T^{1/3} (M=T^{1/6}, w_B=T^{1/6}, r_B=B)",
+              "M_superblocks": 646,
+              "B_superblock_len": 111544263216607,
+              "w_B_active_span": 646,
+              "r_B_reversals": 111544263216607,
+              "d2_savitch_exact": 31490,
+              "d_eff": 31490,
+              "S_s5_chaining_bits": 40757439,
+              "ratio_s5_vs_williams": 0.0203,
+              "beats_williams_s5": true
+            },
+            "rate_T_3_8": {
+              "description": "Superblock span rate (T/B)*w_B = T^{3/8} (M=T^{1/4}, w_B=T^{1/8}, r_B=B)",
+              "M_superblocks": 16384,
+              "B_superblock_len": 4398046511104,
+              "w_B_active_span": 128,
+              "r_B_reversals": 4398046511104,
+              "d2_savitch_exact": 6132,
+              "d_eff": 6132,
+              "S_s5_chaining_bits": 202768391,
+              "ratio_s5_vs_williams": 0.1009,
+              "beats_williams_s5": true
+            },
+            "rule110_WALL": {
+              "description": "Rule-110 converse w = t = sqrt(T) (r_T = w_T = 2*sqrt(T), WALL)",
+              "M_superblocks": 1,
+              "B_superblock_len": 72057594037927936,
+              "w_B_active_span": 536870912,
+              "r_B_reversals": 536870912,
+              "d2_savitch_exact": 30064774544,
+              "d_eff": 30064774544,
+              "S_s5_chaining_bits": 60129549207,
+              "ratio_s5_vs_williams": 29.9333,
+              "beats_williams_s5": false
+            }
+          }
+        },
+        {
+          "log2_T": 64,
+          "T": 18446744073709551616,
+          "williams_sqrt_TlogT_bits": 34359738368.0,
+          "global_reversal_regimes": {
+            "alpha_0_R1": {
+              "alpha": "0 (R = 1)",
+              "R_total": 1,
+              "B_oblivious": 18446744073709551616,
+              "d1_exact": 16896,
+              "S_s5_chaining_bits": 33927,
+              "ratio_s5_vs_williams": 0.0,
+              "beats_williams_s5": true,
+              "S_savitch_direct_bits": 17031,
+              "ratio_savitch_vs_williams": 0.0,
+              "beats_williams_savitch": true
+            },
+            "alpha_1_4": {
+              "alpha": "1/4",
+              "R_total": 65536,
+              "B_oblivious": 18446744073709551616,
+              "d1_exact": 553656576,
+              "S_s5_chaining_bits": 1107313287,
+              "ratio_s5_vs_williams": 0.0322,
+              "beats_williams_s5": true,
+              "S_savitch_direct_bits": 553656711,
+              "ratio_savitch_vs_williams": 0.0161,
+              "beats_williams_savitch": true
+            },
+            "alpha_1_3": {
+              "alpha": "1/3",
+              "R_total": 2642246,
+              "B_oblivious": 18446744073709551616,
+              "d1_exact": 22321702656,
+              "S_s5_chaining_bits": 44643405447,
+              "ratio_s5_vs_williams": 1.2993,
+              "beats_williams_s5": false,
+              "S_savitch_direct_bits": 22321702791,
+              "ratio_savitch_vs_williams": 0.6496,
+              "beats_williams_savitch": true
+            },
+            "alpha_1_2_WALL": {
+              "alpha": "1/2 (WALL)",
+              "R_total": 4294967296,
+              "B_oblivious": 18446744073709551616,
+              "d1_exact": 36283883725056,
+              "S_s5_chaining_bits": 72567767450247,
+              "ratio_s5_vs_williams": 2112.0,
+              "beats_williams_s5": false,
+              "S_savitch_direct_bits": 36283883725191,
+              "ratio_savitch_vs_williams": 1056.0,
+              "beats_williams_savitch": false
+            }
+          },
+          "superblock_active_span_regimes": {
+            "wT_T_1_4": {
+              "description": "Global active span w_T = T^{1/4} (B = T, r = Theta(T))",
+              "M_superblocks": 1,
+              "B_superblock_len": 18446744073709551616,
+              "w_B_active_span": 65536,
+              "r_B_reversals": 18446744073709551616,
+              "d2_savitch_exact": 4196608,
+              "d_eff": 4196608,
+              "S_s5_chaining_bits": 8393351,
+              "ratio_s5_vs_williams": 0.0002,
+              "beats_williams_s5": true
+            },
+            "rate_T_1_3": {
+              "description": "Superblock span rate (T/B)*w_B = T^{1/3} (M=T^{1/6}, w_B=T^{1/6}, r_B=B)",
+              "M_superblocks": 1626,
+              "B_superblock_len": 11344861053941914,
+              "w_B_active_span": 1626,
+              "r_B_reversals": 11344861053941914,
+              "d2_savitch_exact": 89208,
+              "d_eff": 89208,
+              "S_s5_chaining_bits": 290312551,
+              "ratio_s5_vs_williams": 0.0084,
+              "beats_williams_s5": true
+            },
+            "rate_T_3_8": {
+              "description": "Superblock span rate (T/B)*w_B = T^{3/8} (M=T^{1/4}, w_B=T^{1/8}, r_B=B)",
+              "M_superblocks": 65536,
+              "B_superblock_len": 281474976710656,
+              "w_B_active_span": 256,
+              "r_B_reversals": 281474976710656,
+              "d2_savitch_exact": 13248,
+              "d_eff": 13248,
+              "S_s5_chaining_bits": 1744830471,
+              "ratio_s5_vs_williams": 0.0508,
+              "beats_williams_s5": true
+            },
+            "rule110_WALL": {
+              "description": "Rule-110 converse w = t = sqrt(T) (r_T = w_T = 2*sqrt(T), WALL)",
+              "M_superblocks": 1,
+              "B_superblock_len": 18446744073709551616,
+              "w_B_active_span": 8589934592,
+              "r_B_reversals": 8589934592,
+              "d2_savitch_exact": 549755818368,
+              "d_eff": 549755818368,
+              "S_s5_chaining_bits": 1099511636871,
+              "ratio_s5_vs_williams": 32.0,
+              "beats_williams_s5": false
+            }
+          }
+        }
+      ]
+    },
+    "regime_B_E_epoch_IntraEpochAdaptive_real_2tape_subblock": {
+      "conservative_model": "S_cons = max(b, L*w_v) + E*(ceil(L/q) + q*w_v + 2) + 7, w_v = min(b, d_eff(b)) + 2*log2(T)",
+      "additive_model": "S_add = max(b, L) + E*(2*ceil(L/q) + 2*q + 2*d_eff(b) + 2*log2(T)) + 7",
+      "d_eff_formula": "d_eff(b) = min((r_block + 1) * (ceil(log2 b))^2, w_span * ceil(log2 b))",
+      "scaling_table_T40_to_T64": [
+        {
+          "log2_T": 40,
+          "T": 1099511627776,
+          "williams_sqrt_TlogT_bits": 6631776.9,
+          "subblock_families": {
+            "r0_1dfa2": {
+              "description": "r_block = 0 (monotonic 1DFA(2), d_eff = (log2 b)^2)",
+              "gamma": "0",
+              "asymptotic_exp_conservative": "2/5 (0.4000)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 1672507,
+                "L": 3209,
+                "q": 3,
+                "E": 410,
+                "d_eff_at_b": 441,
+                "w_v_bits": 521,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 2752864,
+                "ratio_vs_williams": 0.4151,
+                "beats_williams_concrete": true
+              },
+              "additive_q_plus_d": {
+                "b": 205807,
+                "L": 205806,
+                "q": 453,
+                "E": 52,
+                "d_eff_at_b": 324,
+                "frame_bits": 2544,
+                "total_dspace_bits": 338102,
+                "ratio_vs_williams": 0.051,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b1_4_savitch": {
+              "description": "w_span = b^{1/4} (Savitch narrow-span, r = Theta(b), d_eff = b^{1/4} log2 b)",
+              "gamma": "1/4",
+              "asymptotic_exp_conservative": "4/9 (0.4444)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 2023423,
+                "L": 2304,
+                "q": 2,
+                "E": 472,
+                "d_eff_at_b": 798,
+                "w_v_bits": 878,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 3396950,
+                "ratio_vs_williams": 0.5122,
+                "beats_williams_concrete": true
+              },
+              "additive_q_plus_d": {
+                "b": 205807,
+                "L": 205806,
+                "q": 453,
+                "E": 52,
+                "d_eff_at_b": 396,
+                "frame_bits": 2688,
+                "total_dspace_bits": 345590,
+                "ratio_vs_williams": 0.0521,
+                "beats_williams_concrete": true
+              }
+            },
+            "r_b1_4_1dfa2": {
+              "description": "r_block = b^{1/4} (1DFA(2), w = b, d_eff = (b^{1/4}+1) (log2 b)^2)",
+              "gamma": "1/4",
+              "asymptotic_exp_conservative": "4/9 (0.4444)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 16443503,
+                "L": 439,
+                "q": 1,
+                "E": 305,
+                "d_eff_at_b": 37440,
+                "w_v_bits": 37520,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 28049392,
+                "ratio_vs_williams": 4.2295,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 475799,
+                "L": 475798,
+                "q": 689,
+                "E": 10,
+                "d_eff_at_b": 10108,
+                "frame_bits": 23056,
+                "total_dspace_bits": 706366,
+                "ratio_vs_williams": 0.1065,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b1_3_savitch": {
+              "description": "w_span = b^{1/3} (Savitch narrow-span, r = Theta(b), d_eff = b^{1/3} log2 b)",
+              "gamma": "1/3",
+              "asymptotic_exp_conservative": "6/13 (0.4615)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 3722092,
+                "L": 1067,
+                "q": 1,
+                "E": 554,
+                "d_eff_at_b": 3410,
+                "w_v_bits": 3490,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 6249523,
+                "ratio_vs_williams": 0.9424,
+                "beats_williams_concrete": true
+              },
+              "additive_q_plus_d": {
+                "b": 258656,
+                "L": 258656,
+                "q": 508,
+                "E": 33,
+                "d_eff_at_b": 1152,
+                "frame_bits": 4420,
+                "total_dspace_bits": 404523,
+                "ratio_vs_williams": 0.061,
+                "beats_williams_concrete": true
+              }
+            },
+            "rule110_gamma_1_2": {
+              "description": "Rule-110 witness r_block = w_span = b^{1/2} (d_eff = b^{1/2} log2 b: CONS WALL, ADD BREACH!)",
+              "gamma": "1/2",
+              "asymptotic_exp_conservative": "1/2 (0.5000 CONS WALL)",
+              "asymptotic_exp_additive": "2/5 (0.4000 ADD BREACH!)",
+              "conservative_q_times_wv": {
+                "b": 513465,
+                "L": 2069,
+                "q": 1,
+                "E": 2070,
+                "d_eff_at_b": 13623,
+                "w_v_bits": 13703,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 61003694,
+                "ratio_vs_williams": 9.1987,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 475799,
+                "L": 475798,
+                "q": 689,
+                "E": 10,
+                "d_eff_at_b": 13110,
+                "frame_bits": 29060,
+                "total_dspace_bits": 766406,
+                "ratio_vs_williams": 0.1156,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b2_3_savitch": {
+              "description": "min(r_block, w_span) = b^{2/3} (d_eff = b^{2/3} log2 b: CONS WALL, ADD 3/7 BREACH!)",
+              "gamma": "2/3",
+              "asymptotic_exp_conservative": "1/2 (CONS WALL)",
+              "asymptotic_exp_additive": "3/7 (0.4286 ADD BREACH!)",
+              "conservative_q_times_wv": {
+                "b": 31828,
+                "L": 8312,
+                "q": 1,
+                "E": 8313,
+                "d_eff_at_b": 15075,
+                "w_v_bits": 15155,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 321066164,
+                "ratio_vs_williams": 48.4133,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 1058870,
+                "L": 1058869,
+                "q": 1028,
+                "E": 2,
+                "d_eff_at_b": 218169,
+                "frame_bits": 440536,
+                "total_dspace_bits": 1939949,
+                "ratio_vs_williams": 0.2925,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b3_4_savitch": {
+              "description": "min(r_block, w_span) = b^{3/4} (d_eff = b^{3/4} log2 b: CONS WALL, ADD 4/9 BREACH!)",
+              "gamma": "3/4",
+              "asymptotic_exp_conservative": "1/2 (CONS WALL)",
+              "asymptotic_exp_additive": "4/9 (0.4444 ADD BREACH!)",
+              "conservative_q_times_wv": {
+                "b": 13253,
+                "L": 12881,
+                "q": 1,
+                "E": 12882,
+                "d_eff_at_b": 17304,
+                "w_v_bits": 13333,
+                "fell_back_to_b": true,
+                "total_dspace_bits": 509456892,
+                "ratio_vs_williams": 76.8206,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 1491889,
+                "L": 1491888,
+                "q": 1220,
+                "E": 1,
+                "d_eff_at_b": 896448,
+                "frame_bits": 1797862,
+                "total_dspace_bits": 3289758,
+                "ratio_vs_williams": 0.4961,
+                "beats_williams_concrete": true
+              }
+            },
+            "linear_gamma_1_WALL": {
+              "description": "Full sequential min(r_block, w_span) = b (d_eff = b log2 b: BOTH CONS & ADD WALL!)",
+              "gamma": "1",
+              "asymptotic_exp_conservative": "1/2 (0.5000 WALL)",
+              "asymptotic_exp_additive": "1/2 (0.5000 WALL)",
+              "conservative_q_times_wv": {
+                "b": 13253,
+                "L": 12881,
+                "q": 1,
+                "E": 12882,
+                "d_eff_at_b": 185542,
+                "w_v_bits": 13333,
+                "fell_back_to_b": true,
+                "total_dspace_bits": 509456892,
+                "ratio_vs_williams": 76.8206,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 4069,
+                "L": 5136952,
+                "q": 2265,
+                "E": 106,
+                "d_eff_at_b": 48828,
+                "frame_bits": 106802,
+                "total_dspace_bits": 16457971,
+                "ratio_vs_williams": 2.4817,
+                "beats_williams_concrete": false
+              }
+            }
+          }
+        },
+        {
+          "log2_T": 48,
+          "T": 281474976710656,
+          "williams_sqrt_TlogT_bits": 116235962.1,
+          "subblock_families": {
+            "r0_1dfa2": {
+              "description": "r_block = 0 (monotonic 1DFA(2), d_eff = (log2 b)^2)",
+              "gamma": "0",
+              "asymptotic_exp_conservative": "2/5 (0.4000)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 16246847,
+                "L": 24176,
+                "q": 6,
+                "E": 1434,
+                "d_eff_at_b": 576,
+                "w_v_bits": 672,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 27810630,
+                "ratio_vs_williams": 0.2393,
+                "beats_williams_concrete": true
+              },
+              "additive_q_plus_d": {
+                "b": 1769170,
+                "L": 1769169,
+                "q": 1329,
+                "E": 180,
+                "d_eff_at_b": 441,
+                "frame_bits": 6300,
+                "total_dspace_bits": 2903177,
+                "ratio_vs_williams": 0.025,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b1_4_savitch": {
+              "description": "w_span = b^{1/4} (Savitch narrow-span, r = Theta(b), d_eff = b^{1/4} log2 b)",
+              "gamma": "1/4",
+              "asymptotic_exp_conservative": "4/9 (0.4444)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 23334231,
+                "L": 12639,
+                "q": 3,
+                "E": 1909,
+                "d_eff_at_b": 1750,
+                "w_v_bits": 1846,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 41952715,
+                "ratio_vs_williams": 0.3609,
+                "beats_williams_concrete": true
+              },
+              "additive_q_plus_d": {
+                "b": 1851069,
+                "L": 1851068,
+                "q": 1360,
+                "E": 165,
+                "d_eff_at_b": 777,
+                "frame_bits": 7094,
+                "total_dspace_bits": 3021586,
+                "ratio_vs_williams": 0.026,
+                "beats_williams_concrete": true
+              }
+            },
+            "r_b1_4_1dfa2": {
+              "description": "r_block = b^{1/4} (1DFA(2), w = b, d_eff = (b^{1/4}+1) (log2 b)^2)",
+              "gamma": "1/4",
+              "asymptotic_exp_conservative": "4/9 (0.4444)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 187082800,
+                "L": 2021,
+                "q": 1,
+                "E": 1489,
+                "d_eff_at_b": 92512,
+                "w_v_bits": 92608,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 328066334,
+                "ratio_vs_williams": 2.8224,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 3649374,
+                "L": 3649373,
+                "q": 1909,
+                "E": 43,
+                "d_eff_at_b": 21780,
+                "frame_bits": 51298,
+                "total_dspace_bits": 5855195,
+                "ratio_vs_williams": 0.0504,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b1_3_savitch": {
+              "description": "w_span = b^{1/3} (Savitch narrow-span, r = Theta(b), d_eff = b^{1/3} log2 b)",
+              "gamma": "1/3",
+              "asymptotic_exp_conservative": "6/13 (0.4615)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 43967950,
+                "L": 4741,
+                "q": 1,
+                "E": 2701,
+                "d_eff_at_b": 9178,
+                "w_v_bits": 9274,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 81827958,
+                "ratio_vs_williams": 0.704,
+                "beats_williams_concrete": true
+              },
+              "additive_q_plus_d": {
+                "b": 2026417,
+                "L": 2026416,
+                "q": 1423,
+                "E": 138,
+                "d_eff_at_b": 2667,
+                "frame_bits": 11126,
+                "total_dspace_bits": 3561812,
+                "ratio_vs_williams": 0.0306,
+                "beats_williams_concrete": true
+              }
+            },
+            "rule110_gamma_1_2": {
+              "description": "Rule-110 witness r_block = w_span = b^{1/2} (d_eff = b^{1/2} log2 b: CONS WALL, ADD BREACH!)",
+              "gamma": "1/2",
+              "asymptotic_exp_conservative": "1/2 (0.5000 CONS WALL)",
+              "asymptotic_exp_additive": "2/5 (0.4000 ADD BREACH!)",
+              "conservative_q_times_wv": {
+                "b": 8240875,
+                "L": 8265,
+                "q": 1,
+                "E": 8266,
+                "d_eff_at_b": 66033,
+                "w_v_bits": 66129,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 1161513528,
+                "ratio_vs_williams": 9.9927,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 4180012,
+                "L": 4180011,
+                "q": 2044,
+                "E": 33,
+                "d_eff_at_b": 44990,
+                "frame_bits": 98256,
+                "total_dspace_bits": 7422467,
+                "ratio_vs_williams": 0.0639,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b2_3_savitch": {
+              "description": "min(r_block, w_span) = b^{2/3} (d_eff = b^{2/3} log2 b: CONS WALL, ADD 3/7 BREACH!)",
+              "gamma": "2/3",
+              "asymptotic_exp_conservative": "1/2 (CONS WALL)",
+              "asymptotic_exp_additive": "3/7 (0.4286 ADD BREACH!)",
+              "conservative_q_times_wv": {
+                "b": 252748,
+                "L": 47194,
+                "q": 1,
+                "E": 47195,
+                "d_eff_at_b": 71964,
+                "w_v_bits": 72060,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 9029086567,
+                "ratio_vs_williams": 77.6789,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 10811641,
+                "L": 10811640,
+                "q": 3287,
+                "E": 5,
+                "d_eff_at_b": 1173480,
+                "frame_bits": 2360210,
+                "total_dspace_bits": 22612698,
+                "ratio_vs_williams": 0.1945,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b3_4_savitch": {
+              "description": "min(r_block, w_span) = b^{3/4} (d_eff = b^{3/4} log2 b: CONS WALL, ADD 4/9 BREACH!)",
+              "gamma": "3/4",
+              "asymptotic_exp_conservative": "1/2 (CONS WALL)",
+              "asymptotic_exp_additive": "4/9 (0.4444 ADD BREACH!)",
+              "conservative_q_times_wv": {
+                "b": 128201,
+                "L": 66266,
+                "q": 1,
+                "E": 66266,
+                "d_eff_at_b": 115192,
+                "w_v_bits": 115288,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 19670664511,
+                "ratio_vs_williams": 169.2305,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 24414428,
+                "L": 24414427,
+                "q": 4940,
+                "E": 1,
+                "d_eff_at_b": 8683125,
+                "frame_bits": 17386112,
+                "total_dspace_bits": 41800547,
+                "ratio_vs_williams": 0.3596,
+                "beats_williams_concrete": true
+              }
+            },
+            "linear_gamma_1_WALL": {
+              "description": "Full sequential min(r_block, w_span) = b (d_eff = b log2 b: BOTH CONS & ADD WALL!)",
+              "gamma": "1",
+              "asymptotic_exp_conservative": "1/2 (0.5000 WALL)",
+              "asymptotic_exp_additive": "1/2 (0.5000 WALL)",
+              "conservative_q_times_wv": {
+                "b": 81538,
+                "L": 83091,
+                "q": 1,
+                "E": 83092,
+                "d_eff_at_b": 1386146,
+                "w_v_bits": 81634,
+                "fell_back_to_b": true,
+                "total_dspace_bits": 20470546585,
+                "ratio_vs_williams": 176.112,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 15990,
+                "L": 88776682,
+                "q": 9421,
+                "E": 397,
+                "d_eff_at_b": 223860,
+                "frame_bits": 485506,
+                "total_dspace_bits": 281522571,
+                "ratio_vs_williams": 2.422,
+                "beats_williams_concrete": false
+              }
+            }
+          }
+        },
+        {
+          "log2_T": 56,
+          "T": 72057594037927936,
+          "williams_sqrt_TlogT_bits": 2008787013.6,
+          "subblock_families": {
+            "r0_1dfa2": {
+              "description": "r_block = 0 (monotonic 1DFA(2), d_eff = (log2 b)^2)",
+              "gamma": "0",
+              "asymptotic_exp_conservative": "2/5 (0.4000)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 175222880,
+                "L": 195560,
+                "q": 15,
+                "E": 4206,
+                "d_eff_at_b": 784,
+                "w_v_bits": 896,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 286597767,
+                "ratio_vs_williams": 0.1427,
+                "beats_williams_concrete": true
+              },
+              "additive_q_plus_d": {
+                "b": 15748066,
+                "L": 15748065,
+                "q": 3967,
+                "E": 582,
+                "d_eff_at_b": 576,
+                "frame_bits": 17138,
+                "total_dspace_bits": 25722389,
+                "ratio_vs_williams": 0.0128,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b1_4_savitch": {
+              "description": "w_span = b^{1/4} (Savitch narrow-span, r = Theta(b), d_eff = b^{1/4} log2 b)",
+              "gamma": "1/4",
+              "asymptotic_exp_conservative": "4/9 (0.4444)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 266420165,
+                "L": 72082,
+                "q": 4,
+                "E": 7505,
+                "d_eff_at_b": 3584,
+                "w_v_bits": 3696,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 512636707,
+                "ratio_vs_williams": 0.2552,
+                "beats_williams_concrete": true
+              },
+              "additive_q_plus_d": {
+                "b": 16594885,
+                "L": 16594884,
+                "q": 4073,
+                "E": 524,
+                "d_eff_at_b": 1536,
+                "frame_bits": 19480,
+                "total_dspace_bits": 26802412,
+                "ratio_vs_williams": 0.0133,
+                "beats_williams_concrete": true
+              }
+            },
+            "r_b1_4_1dfa2": {
+              "description": "r_block = b^{1/4} (1DFA(2), w = b, d_eff = (b^{1/4}+1) (log2 b)^2)",
+              "gamma": "1/4",
+              "asymptotic_exp_conservative": "4/9 (0.4444)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 2054477783,
+                "L": 9984,
+                "q": 1,
+                "E": 7026,
+                "d_eff_at_b": 205654,
+                "w_v_bits": 205766,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 3570351342,
+                "ratio_vs_williams": 1.7774,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 31112769,
+                "L": 31112768,
+                "q": 5577,
+                "E": 149,
+                "d_eff_at_b": 47500,
+                "frame_bits": 117424,
+                "total_dspace_bits": 48608952,
+                "ratio_vs_williams": 0.0242,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b1_3_savitch": {
+              "description": "w_span = b^{1/3} (Savitch narrow-span, r = Theta(b), d_eff = b^{1/3} log2 b)",
+              "gamma": "1/3",
+              "asymptotic_exp_conservative": "6/13 (0.4615)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 526354748,
+                "L": 22357,
+                "q": 1,
+                "E": 12247,
+                "d_eff_at_b": 23432,
+                "w_v_bits": 23544,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 1088547256,
+                "ratio_vs_williams": 0.5419,
+                "beats_williams_concrete": true
+              },
+              "additive_q_plus_d": {
+                "b": 19418485,
+                "L": 19418484,
+                "q": 4406,
+                "E": 383,
+                "d_eff_at_b": 6725,
+                "frame_bits": 31190,
+                "total_dspace_bits": 31364262,
+                "ratio_vs_williams": 0.0156,
+                "beats_williams_concrete": true
+              }
+            },
+            "rule110_gamma_1_2": {
+              "description": "Rule-110 witness r_block = w_span = b^{1/2} (d_eff = b^{1/2} log2 b: CONS WALL, ADD BREACH!)",
+              "gamma": "1/2",
+              "asymptotic_exp_conservative": "1/2 (0.5000 CONS WALL)",
+              "asymptotic_exp_additive": "2/5 (0.4000 ADD BREACH!)",
+              "conservative_q_times_wv": {
+                "b": 127970129,
+                "L": 33558,
+                "q": 1,
+                "E": 33559,
+                "d_eff_at_b": 305451,
+                "w_v_bits": 305563,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 21634711918,
+                "ratio_vs_williams": 10.77,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 42601106,
+                "L": 42601105,
+                "q": 6526,
+                "E": 80,
+                "d_eff_at_b": 169702,
+                "frame_bits": 365624,
+                "total_dspace_bits": 71851033,
+                "ratio_vs_williams": 0.0358,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b2_3_savitch": {
+              "description": "min(r_block, w_span) = b^{2/3} (d_eff = b^{2/3} log2 b: CONS WALL, ADD 3/7 BREACH!)",
+              "gamma": "2/3",
+              "asymptotic_exp_conservative": "1/2 (CONS WALL)",
+              "asymptotic_exp_additive": "3/7 (0.4286 ADD BREACH!)",
+              "conservative_q_times_wv": {
+                "b": 4034636,
+                "L": 188996,
+                "q": 1,
+                "E": 188997,
+                "d_eff_at_b": 557568,
+                "w_v_bits": 557680,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 246519191253,
+                "ratio_vs_williams": 122.7204,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 127970129,
+                "L": 127970128,
+                "q": 11311,
+                "E": 9,
+                "d_eff_at_b": 6856515,
+                "frame_bits": 13758392,
+                "total_dspace_bits": 251795664,
+                "ratio_vs_williams": 0.1253,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b3_4_savitch": {
+              "description": "min(r_block, w_span) = b^{3/4} (d_eff = b^{3/4} log2 b: CONS WALL, ADD 4/9 BREACH!)",
+              "gamma": "3/4",
+              "asymptotic_exp_conservative": "1/2 (CONS WALL)",
+              "asymptotic_exp_additive": "4/9 (0.4444 ADD BREACH!)",
+              "conservative_q_times_wv": {
+                "b": 1033669,
+                "L": 373391,
+                "q": 1,
+                "E": 373392,
+                "d_eff_at_b": 648360,
+                "w_v_bits": 648472,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 623689824639,
+                "ratio_vs_williams": 310.4808,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 280746356,
+                "L": 280746355,
+                "q": 16754,
+                "E": 2,
+                "d_eff_at_b": 62897549,
+                "frame_bits": 125862232,
+                "total_dspace_bits": 532470827,
+                "ratio_vs_williams": 0.2651,
+                "beats_williams_concrete": true
+              }
+            },
+            "linear_gamma_1_WALL": {
+              "description": "Full sequential min(r_block, w_span) = b (d_eff = b log2 b: BOTH CONS & ADD WALL!)",
+              "gamma": "1",
+              "asymptotic_exp_conservative": "1/2 (0.5000 WALL)",
+              "asymptotic_exp_additive": "1/2 (0.5000 WALL)",
+              "conservative_q_times_wv": {
+                "b": 523203,
+                "L": 524831,
+                "q": 1,
+                "E": 524832,
+                "d_eff_at_b": 9940857,
+                "w_v_bits": 523315,
+                "fell_back_to_b": true,
+                "total_dspace_bits": 824753545908,
+                "ratio_vs_williams": 410.5729,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 64386,
+                "L": 1518500250,
+                "q": 38967,
+                "E": 1475,
+                "d_eff_at_b": 1030176,
+                "frame_bits": 2216336,
+                "total_dspace_bits": 4787595857,
+                "ratio_vs_williams": 2.3833,
+                "beats_williams_concrete": false
+              }
+            }
+          }
+        },
+        {
+          "log2_T": 64,
+          "T": 18446744073709551616,
+          "williams_sqrt_TlogT_bits": 34359738368.0,
+          "subblock_families": {
+            "r0_1dfa2": {
+              "description": "r_block = 0 (monotonic 1DFA(2), d_eff = (log2 b)^2)",
+              "gamma": "0",
+              "asymptotic_exp_conservative": "2/5 (0.4000)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 1758609752,
+                "L": 1614884,
+                "q": 38,
+                "E": 12991,
+                "d_eff_at_b": 961,
+                "w_v_bits": 1089,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 2848307830,
+                "ratio_vs_williams": 0.0829,
+                "beats_williams_concrete": true
+              },
+              "additive_q_plus_d": {
+                "b": 136297226,
+                "L": 136297225,
+                "q": 11674,
+                "E": 1986,
+                "d_eff_at_b": 784,
+                "frame_bits": 48396,
+                "total_dspace_bits": 232411689,
+                "ratio_vs_williams": 0.0068,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b1_4_savitch": {
+              "description": "w_span = b^{1/4} (Savitch narrow-span, r = Theta(b), d_eff = b^{1/4} log2 b)",
+              "gamma": "1/4",
+              "asymptotic_exp_conservative": "4/9 (0.4444)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 3590272174,
+                "L": 450585,
+                "q": 8,
+                "E": 22806,
+                "d_eff_at_b": 7840,
+                "w_v_bits": 7968,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 6328588601,
+                "ratio_vs_williams": 0.1842,
+                "beats_williams_concrete": true
+              },
+              "additive_q_plus_d": {
+                "b": 144649468,
+                "L": 144649467,
+                "q": 12026,
+                "E": 1764,
+                "d_eff_at_b": 3080,
+                "frame_bits": 54398,
+                "total_dspace_bits": 240607547,
+                "ratio_vs_williams": 0.007,
+                "beats_williams_concrete": true
+              }
+            },
+            "r_b1_4_1dfa2": {
+              "description": "r_block = b^{1/4} (1DFA(2), w = b, d_eff = (b^{1/4}+1) (log2 b)^2)",
+              "gamma": "1/4",
+              "asymptotic_exp_conservative": "4/9 (0.4444)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 24081401713,
+                "L": 49756,
+                "q": 1,
+                "E": 30791,
+                "d_eff_at_b": 483875,
+                "w_v_bits": 484003,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 40517088226,
+                "ratio_vs_williams": 1.1792,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 247050230,
+                "L": 247050229,
+                "q": 15717,
+                "E": 605,
+                "d_eff_at_b": 99568,
+                "frame_bits": 262136,
+                "total_dspace_bits": 405642517,
+                "ratio_vs_williams": 0.0118,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b1_3_savitch": {
+              "description": "w_span = b^{1/3} (Savitch narrow-span, r = Theta(b), d_eff = b^{1/3} log2 b)",
+              "gamma": "1/3",
+              "asymptotic_exp_conservative": "6/13 (0.4615)",
+              "asymptotic_exp_additive": "2/5 (0.4000)",
+              "conservative_q_times_wv": {
+                "b": 7778844568,
+                "L": 118698,
+                "q": 1,
+                "E": 39957,
+                "d_eff_at_b": 65406,
+                "w_v_bits": 65534,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 15140282513,
+                "ratio_vs_williams": 0.4406,
+                "beats_williams_concrete": true
+              },
+              "additive_q_plus_d": {
+                "b": 172904508,
+                "L": 172904507,
+                "q": 13148,
+                "E": 1235,
+                "d_eff_at_b": 15624,
+                "frame_bits": 83974,
+                "total_dspace_bits": 276612405,
+                "ratio_vs_williams": 0.0081,
+                "beats_williams_concrete": true
+              }
+            },
+            "rule110_gamma_1_2": {
+              "description": "Rule-110 witness r_block = w_span = b^{1/2} (d_eff = b^{1/2} log2 b: CONS WALL, ADD BREACH!)",
+              "gamma": "1/2",
+              "asymptotic_exp_conservative": "1/2 (0.5000 CONS WALL)",
+              "asymptotic_exp_additive": "2/5 (0.4000 ADD BREACH!)",
+              "conservative_q_times_wv": {
+                "b": 2102127004,
+                "L": 132478,
+                "q": 1,
+                "E": 132479,
+                "d_eff_at_b": 1421319,
+                "w_v_bits": 1421447,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 394173150706,
+                "ratio_vs_williams": 11.4719,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 421942902,
+                "L": 421942901,
+                "q": 20540,
+                "E": 208,
+                "d_eff_at_b": 595718,
+                "frame_bits": 1273730,
+                "total_dspace_bits": 686878749,
+                "ratio_vs_williams": 0.02,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b2_3_savitch": {
+              "description": "min(r_block, w_span) = b^{2/3} (d_eff = b^{2/3} log2 b: CONS WALL, ADD 3/7 BREACH!)",
+              "gamma": "2/3",
+              "asymptotic_exp_conservative": "1/2 (CONS WALL)",
+              "asymptotic_exp_additive": "3/7 (0.4286 ADD BREACH!)",
+              "conservative_q_times_wv": {
+                "b": 32701767,
+                "L": 1062158,
+                "q": 1,
+                "E": 1062159,
+                "d_eff_at_b": 2556550,
+                "w_v_bits": 2556678,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 6559377342373,
+                "ratio_vs_williams": 190.903,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 1758609752,
+                "L": 1758609751,
+                "q": 41935,
+                "E": 12,
+                "d_eff_at_b": 45165636,
+                "frame_bits": 90499144,
+                "total_dspace_bits": 2844599487,
+                "ratio_vs_williams": 0.0828,
+                "beats_williams_concrete": true
+              }
+            },
+            "w_b3_4_savitch": {
+              "description": "min(r_block, w_span) = b^{3/4} (d_eff = b^{3/4} log2 b: CONS WALL, ADD 4/9 BREACH!)",
+              "gamma": "3/4",
+              "asymptotic_exp_conservative": "1/2 (CONS WALL)",
+              "asymptotic_exp_additive": "4/9 (0.4444 ADD BREACH!)",
+              "conservative_q_times_wv": {
+                "b": 8326937,
+                "L": 2104904,
+                "q": 1,
+                "E": 2104904,
+                "d_eff_at_b": 3565276,
+                "w_v_bits": 3565404,
+                "fell_back_to_b": false,
+                "total_dspace_bits": 19440291341463,
+                "ratio_vs_williams": 565.7869,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 3590272174,
+                "L": 3590272173,
+                "q": 59918,
+                "E": 3,
+                "d_eff_at_b": 469348608,
+                "frame_bits": 938937020,
+                "total_dspace_bits": 6407083241,
+                "ratio_vs_williams": 0.1865,
+                "beats_williams_concrete": true
+              }
+            },
+            "linear_gamma_1_WALL": {
+              "description": "Full sequential min(r_block, w_span) = b (d_eff = b log2 b: BOTH CONS & ADD WALL!)",
+              "gamma": "1",
+              "asymptotic_exp_conservative": "1/2 (0.5000 WALL)",
+              "asymptotic_exp_additive": "1/2 (0.5000 WALL)",
+              "conservative_q_times_wv": {
+                "b": 3412227,
+                "L": 3288182,
+                "q": 1,
+                "E": 3288183,
+                "d_eff_at_b": 75068994,
+                "w_v_bits": 3412355,
+                "fell_back_to_b": true,
+                "total_dspace_bits": 33253042719254,
+                "ratio_vs_williams": 967.7909,
+                "beats_williams_concrete": false
+              },
+              "additive_q_plus_d": {
+                "b": 249187,
+                "L": 25769803776,
+                "q": 160529,
+                "E": 5746,
+                "d_eff_at_b": 4485366,
+                "frame_bits": 9612980,
+                "total_dspace_bits": 81005986863,
+                "ratio_vs_williams": 2.3576,
+                "beats_williams_concrete": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "axis13_carving": {
+      "axis_number": 13,
+      "axis_name": "Axis 13: Physical 2-Tape Reversal/Active-Span Budget & P-Complete Sequential Circuit Depth",
+      "block_depth_theorem": "d_eff(b) <= O(min((r_block + 1) * (log b)^2, w_span * log b))",
+      "regime_A_unrestricted_L1": {
+        "space_bound": "DSPACE(O~((T / B) * min((r_B + 1) * (log B)^2, w_B * log B))) (clean + 7 bits, S_seed = 0)",
+        "breach_condition": "Global reversals R_total = O~(T^{1/2 - eps}) OR superblock active-span rate (T / B) * w_B = O~(T^{1/2 - eps})",
+        "wall_condition": "R_total = Omega(T^{1/2}) AND (T / B) * w_B = Omega(T^{1/2}) for all B (witnessed by Rule-110 w = t = sqrt(T))"
+      },
+      "regime_B_E_epoch_IntraEpochAdaptive": {
+        "conservative_accounting_q_times_wv": {
+          "space_bound": "DSPACE(O~(T^{2 / (5 - 2*gamma)})) < T^{1/2} for 0 <= gamma < 1/2",
+          "axis13_wall": "min(r_block, w_span) = Omega(sqrt(b)) AND P-complete sequential depth d = Omega(sqrt(b)) (Rule-110 witness!)"
+        },
+        "additive_accounting_q_plus_d": {
+          "space_bound": "DSPACE(O~(T^{2/5})) for 0 <= gamma <= 1/2; DSPACE(O~(T^{1 / (3 - gamma)})) < T^{1/2} for 1/2 <= gamma < 1",
+          "axis13_wall": "min(r_block, w_span) = Omega(b) AND P-complete sequential depth d = Omega(b) (gamma = 1 linear-depth CVP_b wall!)"
+        }
+      },
+      "post_probe24_fortress_impact": "Probe 24's non-abelian S_5/A_5 7-bit catalytic engine shatters BOTH remaining 12-Axis Fortress survivors (bit-by-bit interleaved MOD_6(<x, y>) and central MAJ_b(<x, y>)) as well as ALL NC^1, NL, NC^2, and sublinear-depth d = b^gamma circuits. Probe 25 proves that ANY surviving real 2-tape TM block must simultaneously violate BOTH few-reversals (1DFA(2)) AND narrow-active-span (Savitch), forcing min(r_block, w_span) = Omega(sqrt(b)) [conservative] / Omega(b) [additive] AND genuine P-complete sequential circuit depth d!"
+    },
+    "candidate3_formal_triple_point_kill_record": {
+      "candidate": "Candidate 3: Can S_5 / GL_n / BCKLS Catalysis Break P-Complete CVP_b or Rule-110 Depth-Omega(sqrt(b))/Omega(b) Blocks?",
+      "verdict": "CONFIRMED KILL (0 builder budget; 3 independent complexity-theoretic & algebraic walls)",
+      "point_1_width_O1_pbp_vs_P_eq_NC": {
+        "obstruction": "By Barrington's theorem, width-O(1) permutation branching programs (e.g., width-5 S_5) of length L_PBP correspond to circuits of depth d = Theta(log L_PBP), requiring clean instruction-pointer stack w_v = Omega(d) bits. Compressing a depth-d P-complete block (CVP_b or Rule-110) to w_v = O(polylog b) would prove P subset NC, and compressing d = Omega(sqrt(b)) general P-complete blocks to w_v = o(sqrt(b)) would yield P subset DSPACE(n^{1/2 - eps}), violating standard P-completeness / circuit-depth barriers.",
+        "concrete_barrington_stack_witness": [
+          {
+            "depth_d": 4,
+            "pbp_length_4_pow_d_log2": 8,
+            "clean_stack_bits_lb": 8
+          },
+          {
+            "depth_d": 8,
+            "pbp_length_4_pow_d_log2": 16,
+            "clean_stack_bits_lb": 16
+          },
+          {
+            "depth_d": 16,
+            "pbp_length_4_pow_d_log2": 32,
+            "clean_stack_bits_lb": 32
+          },
+          {
+            "depth_d": 32,
+            "pbp_length_4_pow_d_log2": 64,
+            "clean_stack_bits_lb": 64
+          },
+          {
+            "depth_d": 64,
+            "pbp_length_4_pow_d_log2": 128,
+            "clean_stack_bits_lb": 128
+          }
+        ]
+      },
+      "point_2_bckls_cspace_log_n_is_TC1_not_P_complete_CVP": {
+        "obstruction": "Buhrman-Cleve-Koucky-Loff-Speelman (BCKLS, STOC 2014) prove TC^1 subset CSPACE(log n) (depth O((log b)^2) uniform threshold circuits via transparent register straight-line programs), and Cook-Mertz (2024) TreeEval gives DSPACE(log n * log log n) for trees, NOT general DAG P-complete Circuit Value Problem CVP_b. Whether P subset CSPACE(log n) (or even P subset CSPACE(n^{1/2 - eps})) remains completely open; BCKLS / GL_n ring catalysis cannot collapse P-complete sequential depth d = Omega(sqrt(b)) or Omega(b).",
+        "known_inclusion_boundary": "NC^1 subset L subset NL subset TC^1 subset CSPACE(log n) <=? P (CVP_b, Rule-110)"
+      },
+      "point_3_exact_additive_gamma1_and_unrestricted_rule110_walls": {
+        "obstruction": "Even with zero-overhead additive q + d leaf-stack in E-epoch IntraEpochAdaptive (Regime B), linear depth d = Theta(b) (gamma = 1) hits exact exponent 1/(3-1) = 1/2 (raw d = b gives S >= 4*sqrt(T); real 2-tape Savitch d_eff = b*log2(b) gives 2.4817x W at T = 2^40 and 2.3576x W at T = 2^64, converging strictly above exact asymptotic lower bound 2.0000x W). Simultaneously, on unrestricted L = 1 2-tape TMs (Regime A), Rule-110 with w = t = sqrt(B) hits (T / B) * sqrt(B) = T / sqrt(B) >= sqrt(T) for EVERY B in [1, T] (25.2988x W at T = 2^40 growing to 32.0x W at T = 2^64).",
+        "regime_B_additive_gamma1_real_2tape_T40_ratio": 2.4817,
+        "regime_B_additive_gamma1_real_2tape_T64_ratio": 2.3576,
+        "regime_B_additive_raw_d_eq_b_wall": [
+          {
+            "log2_T": 40,
+            "opt_bits_raw_d_eq_b": 4241389,
+            "exact_lower_bound_4_sqrt_T": 4194304.0,
+            "ratio_over_sqrt_T": 4.0449,
+            "asymptotic_space_exponent": "1/2 (0.5000 -- ZERO T^{1/2 - eps} gain!)"
+          },
+          {
+            "log2_T": 48,
+            "opt_bits_raw_d_eq_b": 68019235,
+            "exact_lower_bound_4_sqrt_T": 67108864.0,
+            "ratio_over_sqrt_T": 4.0543,
+            "asymptotic_space_exponent": "1/2 (0.5000 -- ZERO T^{1/2 - eps} gain!)"
+          },
+          {
+            "log2_T": 56,
+            "opt_bits_raw_d_eq_b": 1123080327,
+            "exact_lower_bound_4_sqrt_T": 1073741824.0,
+            "ratio_over_sqrt_T": 4.1838,
+            "asymptotic_space_exponent": "1/2 (0.5000 -- ZERO T^{1/2 - eps} gain!)"
+          },
+          {
+            "log2_T": 64,
+            "opt_bits_raw_d_eq_b": 18218632143,
+            "exact_lower_bound_4_sqrt_T": 17179869184.0,
+            "ratio_over_sqrt_T": 4.2419,
+            "asymptotic_space_exponent": "1/2 (0.5000 -- ZERO T^{1/2 - eps} gain!)"
+          }
+        ],
+        "regime_A_rule110_T40_ratio": 25.2988,
+        "regime_A_rule110_T64_ratio": 32.0
+      }
+    }
+  },
+  "hygiene": {
+    "ast_stdlib_only_verified": true,
+    "imported_stdlib_modules": [
+      "__future__",
+      "ast",
+      "dataclasses",
+      "itertools",
+      "json",
+      "math",
+      "pathlib",
+      "random",
+      "subprocess",
+      "sys",
+      "time",
+      "typing"
+    ],
+    "pure_ascii_ok": true,
+    "zero_em_en_dash_ok": true,
+    "docstring_headers_ok": true,
+    "frame_lint_rc": 0,
+    "frame_lint_output": "[frame_lint] OK: every experiment declares a frame; no unqualified crossing claims",
+    "runtime_dag_memoization_used": false
+  }
+}
