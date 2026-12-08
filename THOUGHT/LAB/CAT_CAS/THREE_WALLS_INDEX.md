@@ -36,8 +36,9 @@ A **Wall** is a boundary projection `W : X -> X / ~` that keeps an invariant `I`
 
 ## 4. Minimum Context Boot
 
-1. This file (`THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md`) -- 1 page, the 5 open walls.
-2. `.../neon_catalytic_phase_frontier/moonshot_core/TREE_LEDGER.md` -- pruned methods and open strikes.
-3. `.../neon_catalytic_phase_frontier/moonshot_core/core_wall2_harness.py` -- immutable unrestricted benchmark oracle.
-4. `THOUGHT/LAB/CAT_CAS/AGENTS.md` (Section `0.4`) and `THOUGHT/LAB/CAT_CAS/DIRECTION_LOCK.md`.
-5. `THOUGHT/LAB/CAT_CAS/CHANGELOG.md` -- full historical archive and completed baseline log.
+1. `THOUGHT/LAB/CAT_CAS/LAB_MAP.md` -- 1-page master lab boot map (active, dormant gold, primitives, baselines, refuted).
+2. This file (`THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md`) -- 1 page, the 5 open walls.
+3. `THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/moonshot_core/TREE_LEDGER.md` -- pruned methods and open strikes.
+4. `THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/moonshot_core/core_wall2_harness.py` -- immutable unrestricted benchmark oracle.
+5. `THOUGHT/LAB/CAT_CAS/AGENTS.md` (Section `0.4`) and `THOUGHT/LAB/CAT_CAS/DIRECTION_LOCK.md`.
+6. `THOUGHT/LAB/CAT_CAS/CHANGELOG.md` -- full historical archive and completed baseline log.

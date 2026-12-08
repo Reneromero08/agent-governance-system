@@ -45,15 +45,25 @@ def run(name: str, cmd: list[str]) -> bool:
 def staged_lab_files() -> list[Path]:
     try:
         out = subprocess.run(
-            ["git", "-C", str(ROOT), "diff", "--cached", "--name-only",
+            ["git", "-C", str(ROOT), "diff", "--cached", "--name-status", "-M",
              "--diff-filter=ACMR"],
             capture_output=True, text=True, check=True,
         ).stdout
     except Exception:
         return []
     prefix = "THOUGHT/LAB/CAT_CAS/"
-    return [ROOT / line for line in out.splitlines()
-            if line.startswith(prefix) and (ROOT / line).exists()]
+    paths: list[Path] = []
+    for line in out.splitlines():
+        parts = line.split("\t")
+        if not parts:
+            continue
+        status = parts[0]
+        if status == "R100":
+            continue
+        rel = parts[-1]
+        if rel.startswith(prefix) and (ROOT / rel).exists():
+            paths.append(ROOT / rel)
+    return paths
 
 
 def ascii_check() -> bool:

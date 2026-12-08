@@ -1,4 +1,34 @@
+import json
 from pathlib import Path
+from typing import Dict, Optional
+
+_ALIAS_CACHE: Optional[Dict[str, str]] = None
+
+
+def _load_aliases() -> Dict[str, str]:
+    global _ALIAS_CACHE
+    if _ALIAS_CACHE is None:
+        alias_file = cat_cas_root() / "control" / "path_aliases.json"
+        if alias_file.is_file():
+            _ALIAS_CACHE = json.loads(alias_file.read_text(encoding="utf-8"))
+        else:
+            _ALIAS_CACHE = {}
+    return _ALIAS_CACHE
+
+
+def resolve_path(rel_path: str | Path, base: Optional[Path] = None) -> Path:
+    """Resolve a CAT_CAS-relative or repo-relative path via control/path_aliases.json."""
+    root = base if base is not None else repo_root()
+    raw = str(rel_path).replace("\\", "/")
+    direct = root / raw
+    if direct.exists():
+        return direct
+    for old_prefix, new_prefix in _load_aliases().items():
+        if old_prefix in raw:
+            cand = root / raw.replace(old_prefix, new_prefix, 1)
+            if cand.exists():
+                return cand
+    return direct
 
 
 def repo_root() -> Path:

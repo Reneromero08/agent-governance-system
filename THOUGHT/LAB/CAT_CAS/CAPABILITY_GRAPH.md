@@ -95,7 +95,7 @@ Code entrypoints:
 
 ### HOLO_GEN5 - Executable geometric memory runtime
 
-- Path: `7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier`
+- Path: `active/small_wall_phase6/frontier_core`
 - Mission rungs: `C3_NONCOLLAPSE_REPRESENTATION`, `C4_NATIVE_GLOBAL_OPERATOR`
 - Task class: `enabling_infrastructure`
 - Status: `IMPLEMENTED_ACTIVE_FRONTIER`
@@ -104,14 +104,14 @@ Code entrypoints:
 
 Code entrypoints:
 
-- `7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/holo_runtime/holo_geometry.c`
-- `7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/holo_runtime/holo_semantic_integrity.c`
-- `7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/holo_runtime/holo_invariant_family.c`
-- `7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/l4b_orbitstate/holo_path_history.c`
+- `primitives/p03_holo_runtime/holo_runtime/holo_geometry.c`
+- `primitives/p03_holo_runtime/holo_runtime/holo_semantic_integrity.c`
+- `primitives/p03_holo_runtime/holo_runtime/holo_invariant_family.c`
+- `active/small_wall_phase6/frontier_core/l4b_orbitstate/holo_path_history.c`
 
 ### EXP49 - Decoder and forward-wall characterization
 
-- Path: `7_decoder/49_the_decoder`
+- Path: `baselines/b07_decoder_49`
 - Mission rungs: `C4_NATIVE_GLOBAL_OPERATOR`
 - Task class: `evidence_audit`
 - Status: `CLOSED_OUT_LOCAL_CLAIM`
@@ -120,7 +120,7 @@ Code entrypoints:
 
 ### EXP50 - Physical substrate and Small Wall
 
-- Path: `7_decoder/50_phase_bm_cpu`
+- Path: `baselines/b08_phase_bm_reference/exp50_root`
 - Mission rungs: `C4_NATIVE_GLOBAL_OPERATOR`, `C5_FIXED_POINT_ADVANTAGE`
 - Task class: `flagship_compute`
 - Status: `ACTIVE_WITH_BLOCKERS`
@@ -129,7 +129,7 @@ Code entrypoints:
 
 ### AUDIO_SIDEQUEST - Pi-native audio and toroidal compute
 
-- Path: `7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/audio_frequency_wave_substrate`
+- Path: `dormant_gold/d02_audio_phase_lane`
 - Mission rungs: `C3_NONCOLLAPSE_REPRESENTATION`, `C4_NATIVE_GLOBAL_OPERATOR`
 - Task class: `enabling_infrastructure`
 - Status: `P0_BUILD_READINESS_COMPONENTS_SEEDED`
@@ -138,14 +138,14 @@ Code entrypoints:
 
 Code entrypoints:
 
-- `7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/audio_frequency_wave_substrate/AGENTS.md`
-- `7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/audio_frequency_wave_substrate/AUDIO_SIDE_QUEST_ROADMAP.md`
-- `7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/audio_frequency_wave_substrate/physical_phase_carrier_v1/p0_analysis_conformance.py`
-- `7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/audio_frequency_wave_substrate/physical_phase_carrier_v1/p0_packet_validator.py`
+- `dormant_gold/d02_audio_phase_lane/AGENTS.md`
+- `dormant_gold/d02_audio_phase_lane/AUDIO_SIDE_QUEST_ROADMAP.md`
+- `dormant_gold/d04_physical_phase_carrier_p0/p0_analysis_conformance.py`
+- `dormant_gold/d04_physical_phase_carrier_p0/p0_packet_validator.py`
 
 ### TRACK8 - Externally adjudicated bounty transfer
 
-- Path: `8_external_frontiers`
+- Path: `active/external_frontiers`
 - Mission rungs: `C6_EXTERNAL_ACCEPTANCE`, `C7_CROSS_DOMAIN_TRANSFER`
 - Task class: `flagship_compute`
 - Status: `ARCHITECTURE_PRESENT_ADAPTERS_PENDING`

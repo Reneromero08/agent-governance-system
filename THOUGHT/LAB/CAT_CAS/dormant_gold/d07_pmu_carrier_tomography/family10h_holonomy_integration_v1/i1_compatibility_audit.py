@@ -18,6 +18,22 @@ PACKAGE_ROOT = Path(__file__).resolve().parent
 MATRIX_PATH = PACKAGE_ROOT / "I1_COMPATIBILITY_MATRIX.json"
 
 
+
+def _resolve_aliased_path(repo_root: Path, rel_path: str) -> Path:
+    direct = repo_root / rel_path
+    if direct.exists():
+        return direct
+    alias_file = repo_root / "THOUGHT/LAB/CAT_CAS/control/path_aliases.json"
+    if alias_file.is_file():
+        aliases = json.loads(alias_file.read_text(encoding="utf-8"))
+        for old_p, new_p in aliases.items():
+            if old_p in rel_path:
+                cand = repo_root / rel_path.replace(old_p, new_p, 1)
+                if cand.exists():
+                    return cand
+    return direct
+
+
 def find_repo_root() -> Path:
     """Locate the repository root from this package path."""
 
@@ -58,7 +74,7 @@ def validate_source_identity(repo_root: Path, matrix: dict[str, Any]) -> dict[st
 
     verified: dict[str, str] = {}
     for name, source in matrix["source_blobs"].items():
-        path = repo_root / source["path"]
+        path = _resolve_aliased_path(repo_root, source["path"])
         if not path.is_file():
             raise FileNotFoundError(path)
         actual = git_blob_sha(path)
@@ -73,7 +89,7 @@ def validate_retained_evidence(repo_root: Path, matrix: dict[str, Any]) -> dict[
     """Check the exact retained statements that force the I1 classification."""
 
     sources = matrix["source_blobs"]
-    path = lambda name: repo_root / sources[name]["path"]  # noqa: E731
+    path = lambda name: _resolve_aliased_path(repo_root, sources[name]["path"])  # noqa: E731
 
     goal = load_json(path("AUTONOMOUS_SMALL_WALL_GOAL_STATE.json"))
     claim = goal["claim_state"]

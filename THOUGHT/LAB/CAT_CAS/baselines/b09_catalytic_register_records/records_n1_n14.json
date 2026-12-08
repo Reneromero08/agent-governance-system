@@ -1,0 +1,206 @@
+{
+  "range": "n1..n14",
+  "stages": [
+    {
+      "dir": "n1_catalytic_phase_dft",
+      "wall_target": "C-Wall 1",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "Catalytic phase-DFT with S_clean=12 beat optimal non-catalytic Bailey by up to 20.73x at N=2^20, with exact SHA-256 dirty-tape restoration.",
+      "obstruction_or_ceiling": "Gain is empirical runtime only; exact integer-grid DFT needs phase noise <=3.61e-4 rad at N=4096, and no complexity-class separation is claimed."
+    },
+    {
+      "dir": "n2_catalytic_holo_treeeval",
+      "wall_target": "C-Wall 1",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 0,
+      "one_line_result": "Single-scalar catalytic roots-of-unity TreeEval passed 138 tree configs plus 75 reuse generations and 140 adversarial trials, all SHA-256 exact.",
+      "obstruction_or_ceiling": "Engines are empirical C implementations under a CleanArena cap; no asymptotic or complexity-class separation, and M257 forward-shadow stripping fails 0/20."
+    },
+    {
+      "dir": "n3_n4_nonabelian_and_williams",
+      "wall_target": "C-Wall 1",
+      "status": "REFUTED_OR_CLOSED",
+      "lean_files": 0,
+      "one_line_result": "Refuted the abelian M267 obstruction: non-abelian S_5, SL(2,F_p), SU(2), and UT(3,F_p) commutator catalysis gave 7,840/7,840 exact evaluations.",
+      "obstruction_or_ceiling": "Formula-tree commutator cost is 4^d in depth d; continuous SU(2) accumulates 1e-11..1e-9 drift and cannot give bit-exact restoration, so only finite modular carriers qualify."
+    },
+    {
+      "dir": "n5_zero_scratch_lazy_reduction",
+      "wall_target": "other",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 0,
+      "one_line_result": "Zero-scratch dirty-ancilla 2048-bit lazy reduction fit Design A at 2.565e10 CCX (0.86x budget) and cut RSA-2048 workspace by 2,040 logical / 6.54M physical qubits.",
+      "obstruction_or_ceiling": "Claim is gate-count and qubit-budget accounting only; it assumes the Ekera-Hastad trajectory and k=4 QROM multiplier, with no hardware execution."
+    },
+    {
+      "dir": "n6_physical_wave_catalysis",
+      "wall_target": "other",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 0,
+      "one_line_result": "Continuous S^1 catalytic phase-DFT obeyed exact noise laws (about 4.77 dB penalty) and exact-readout thresholds fell to 3.61e-4 rad at N=4096.",
+      "obstruction_or_ceiling": "Simulation and theory only; no live audio, silicon, or M272 certificate, and passive recursive Cook-Mertz suffers a dissipation wall unless active limit-cycle stabilization is used."
+    },
+    {
+      "dir": "n7_pnp_toroidal_3sat_hillclimb",
+      "wall_target": "SAT",
+      "status": "REFUTED_OR_CLOSED",
+      "lean_files": 0,
+      "one_line_result": "Gen-1 toroidal/spectral 3-SAT architectures verified 2,239/2,239 witnesses but failed to beat SOTA, with clear stalls at n>=800 and on XOR/factoring.",
+      "obstruction_or_ceiling": "Synchronous O(m) step ceiling, small-n ceiling effects, no non-local cavity/GF(2) awareness, and no external-binary head-to-head or SIMD-matched control."
+    },
+    {
+      "dir": "n8a_sota_below_ks_sat",
+      "wall_target": "SAT",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 0,
+      "one_line_result": "Real Kissat 4.0.4 and 8-lane AVX2 DMM were benchmarked head-to-head; GEN3 solved 395/397 SAT with 0 false positives on 30 UNSAT controls.",
+      "obstruction_or_ceiling": "Benchmarks are custom corpora, not SAT Competition sets; Kissat still wins 32-bit factoring, and GEN3/GEN4 results were superseded by GEN5 in N9-A."
+    },
+    {
+      "dir": "n8b_catalytic_register_world_record",
+      "wall_target": "C-Wall 2",
+      "status": "DORMANT_GOLD",
+      "lean_files": 1,
+      "one_line_result": "Exact Q/Z programs beat the r=4 record with x^19 in 8 accesses (log_19 8=0.7062267) and matrix x^13 in 8 accesses (log_13 8=0.8107145).",
+      "obstruction_or_ceiling": "Only r=3 stayed at 2t-3; the r=4 finite-characteristic x^13 at t=6 witness fails over Q (rank 55 vs 56), so it is not a rational record."
+    },
+    {
+      "dir": "n8c_poseidon_algebraic_cryptanalysis",
+      "wall_target": "ZK",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "Poseidon1 CICO-1 was broken to 27 total rounds (RP=25) and the official Zero-Test to 21 rounds (RP=19), with 51/51 triple-verified witnesses.",
+      "obstruction_or_ceiling": "Attacks are algebraic degree/resultant limited; full production Poseidon and larger RP remain out of reach, and two structural obstructions cap disjoint-support skips."
+    },
+    {
+      "dir": "n9a_gen5_sat_frontier",
+      "wall_target": "SAT",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "GEN5 solved 288/288 N7 corpus, 139/139 extreme, and beat Kissat on 32/36-bit factoring; pure no-CDCL GEN5 penetrated to p0=0.155 at n=1500.",
+      "obstruction_or_ceiling": "Spinodal wall persists at n=3000 and p0=0.250,n>=1500 (0/5), and GEN5 trails Kissat on larger PHP; no publication-grade external comparison yet."
+    },
+    {
+      "dir": "n9b_lean_kernel_and_r5_ladder",
+      "wall_target": "C-Wall 2",
+      "status": "DORMANT_GOLD",
+      "lean_files": 13,
+      "one_line_result": "Lean 4.35.0 kernel proved x^13 in RP_pass(4,6) with log_13 6=0.6985555, resolving Donahue op:r4 and proving t=6 globally optimal for r=4.",
+      "obstruction_or_ceiling": "No r=5 or r=6 construction beats Vinciguerra log_{2r-1}4; slope-4 and slope-5 even-t ansaetze are provably above it, so the ladder stops at r=4."
+    },
+    {
+      "dir": "n9c_poseidon_non_disjoint_attack",
+      "wall_target": "ZK",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "Poseidon1 CICO-1 reached RP=27 and RF=6 CICO-1 reached RP=14, while official Zero-Test RF=6 reached RP=5; all 17/17 witnesses triple-verified.",
+      "obstruction_or_ceiling": "Official RF=6 Zero-Test RP=6..9 and full RP=20 are unsolved on the workstation; RP=9 crosses the 2^24 NTT ceiling at D_aff=3^16."
+    },
+    {
+      "dir": "n10_t1_tame_catalysis",
+      "wall_target": "C-Wall 3",
+      "status": "DORMANT_GOLD",
+      "lean_files": 28,
+      "one_line_result": "Four graded-triangular low-weight matrix-powering records were built (best r=5,t=8,x^23,eps=0.663194) with exact factored denominators and 20/20 Lean leaf checks.",
+      "obstruction_or_ceiling": "All 7 fixed-r scalar target cells remain open; Suite 2 was retracted as an invalid obstruction, and nonlinear-cycle tame programs cannot lift in finite-degree K[z]."
+    },
+    {
+      "dir": "n11_door_a_treeeval_cal",
+      "wall_target": "C-Wall 3",
+      "status": "REFUTED_OR_CLOSED",
+      "lean_files": 0,
+      "one_line_result": "F_2 calibration found universal b=2 in 7 bits at (4,4) calls and strict gate separation, but no degree>=3 target at b=2,3 achieved (2,2) calls.",
+      "obstruction_or_ceiling": "All F_2 constructions scale as t_y,t_z=Theta(b); no O(1)-call superlinear-degree mechanism exists at r<=6,b<=3, so Door A TreeEval in L is not reached."
+    },
+    {
+      "dir": "n11_door_b_noncommutative",
+      "wall_target": "C-Wall 3",
+      "status": "REFUTED_OR_CLOSED",
+      "lean_files": 8,
+      "one_line_result": "Zero-Mathlib Lean proved D_nc_pass(t)=t-1 for all t>=2 even without passivity, killing free-algebra non-commutative powering.",
+      "obstruction_or_ceiling": "The no-go covers scalar-coefficient K<X,R,O> only; Door B must use matrix-unit constants E_ij and entry-wise multivariate programs, which scale as m^k."
+    },
+    {
+      "dir": "n11_door_b_universal_comm",
+      "wall_target": "C-Wall 3",
+      "status": "DORMANT_GOLD",
+      "lean_files": 89,
+      "one_line_result": "Universal-register analysis proved the hard k1 ceiling and produced x^15 in r=6,t=6 (eps=0.661642) with D=2^31*3^9 valid over every F_p for p>=5.",
+      "obstruction_or_ceiling": "Fixed-t effective registers are capped at t(t-1)/2 - 1, so eps cannot go to 0 at fixed t; gains come only from raising t and weight."
+    },
+    {
+      "dir": "n12_door_a_nested_fm_catalysis",
+      "wall_target": "C-Wall 4",
+      "status": "DORMANT_GOLD",
+      "lean_files": 7,
+      "one_line_result": "Nested FM towers computed AND_{b,b} and TC^0 gates in (8,8) calls independent of b, with a char-2 self-composable variant.",
+      "obstruction_or_ceiling": "Arbitrary 2^s-row TreeEval gets no worst-case beat: dirty-tape rigidity, linear-exponent rigidity, and total-bit lower bounds force exponential 2^{Theta(s)} register width."
+    },
+    {
+      "dir": "n12_door_a_z6_matching_vectors",
+      "wall_target": "C-Wall 4",
+      "status": "REFUTED_OR_CLOSED",
+      "lean_files": 6,
+      "one_line_result": "The composite-ring nonlinear-shear master-key hypothesis was killed: zero compressions of h_lin across Z_6, Z_4, Z_12, Z_15, M_2(F_2), and F_2[S_3].",
+      "obstruction_or_ceiling": "CRT-marginal collapse and the average-preservation obstruction erase nonlinear shear advantage; nilpotent Z_{2^k} carry catalysis still obeys t=Theta(b)."
+    },
+    {
+      "dir": "n12_door_b_star_algebra",
+      "wall_target": "C-Wall 4",
+      "status": "REFUTED_OR_CLOSED",
+      "lean_files": 11,
+      "one_line_result": "Door B uniform poly(m,k) catalysis was capped by three Lean barriers covering triangular multiplicative access, trace outputs, and *-algebra/diag/Hadamard models.",
+      "obstruction_or_ceiling": "Cyclic conjugation gives exact X^4/X^5 at t=4 only on 1-diagonal matrices and fails on dense tapes; constant-shift plus diag needs m^k offsets, exponential in k."
+    },
+    {
+      "dir": "n13_catalytic_matrix_powering",
+      "wall_target": "C-Wall 4",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 7,
+      "one_line_result": "Deterministic catalytic logspace A^n, IMM, and DET were placed in n^{omega+1+o(1)} time with O(log n) clean and n^{omega+o(1)} catalytic space.",
+      "obstruction_or_ceiling": "n^{omega+1} is the sharp black-box recursive ceiling; sub-n^{omega+1} remains open for dense full powering, and arXiv:2610.24377 states no A^n/DET bound."
+    },
+    {
+      "dir": "n13_catalytic_stconn",
+      "wall_target": "C-Wall 4",
+      "status": "DORMANT_GOLD",
+      "lean_files": 7,
+      "one_line_result": "Deterministic catalytic STCONN and transitive closure were improved to n^{omega+1+o(1)} time, beating Cook-Pyne across every density.",
+      "obstruction_or_ceiling": "Dense-graph n^{omega+1} is the black-box ceiling; single-pair B2 gets O~(n^2 m) in O~(n) catalytic space but dense sub-n^{omega+1} needs non-black-box derandomization."
+    },
+    {
+      "dir": "n14_eth_disproof_crossover",
+      "wall_target": "other",
+      "status": "DORMANT_GOLD",
+      "lean_files": 6,
+      "one_line_result": "Family 378 gives no CL, TreeEval, MV, STCONN, NC^2, or T^{1/2-eps} breakthrough; its genuine win is sublinear-space #k-SAT at O(n (log log n)^2/sqrt(log n)) bits.",
+      "obstruction_or_ceiling": "BCKLS14 pigeonhole forces CSPACE(s,c) <= ZPTIME(O(2^s)), so 3-SAT in CL would imply NP<=ZPP; OSW26 only speeds inner poly(n) subroutines, not the outer exponential enumeration."
+    },
+    {
+      "dir": "n14_sublinear_and_sparse_stconn",
+      "wall_target": "C-Wall 4",
+      "status": "DORMANT_GOLD",
+      "lean_files": 6,
+      "one_line_result": "Sublinear-space catalytic STCONN reached randomized O(m n^{1+eps}) and deterministic O(m n^{5+eps}), with a Lean-proved 3L+1 DAG barrier at Omega~(n^2 m).",
+      "obstruction_or_ceiling": "Any poly-time CSPACE(O(log n), O(n^{1-eps})) algorithm would solve STCONN in non-catalytic O(n^{1-eps}) space, breaking BBRS98; dense deterministic O~(n^2 m) is a sharp barrier."
+    }
+  ],
+  "do_not_repeat_summary": [
+    "M257 inverse stripping in catalytic DFT/TreeEval: 0/1024 and 0/20, corrupts dirty tape.",
+    "Abelian Z_p or U(1) commutator catalysis: MCC=0 and zero non-identity commutators.",
+    "Gen-1 continuous-phase and local spectral SAT hill-climbing: stalls at n>=800, fails XOR/factoring.",
+    "Composite-ring nonlinear or CRT-coupling shears for matching-vector compression: zero beats.",
+    "Free-algebra non-commutative register powering: D_nc=t-1 no-go.",
+    "Door B uniform triangular, trace, *-algebra, diag, or Hadamard catalysis: Lean-capped.",
+    "Conjugation-only matrix powering on dense tapes: restoration true but output false.",
+    "S plus diag coordinate extraction for uniform matrix powering: m^k offsets, exponential in k.",
+    "Naive OSW26 Theorem 4.3 repeated squaring: n^{omega+log_2 3}, worse than n^{omega+1}.",
+    "r>=5 slope-(r-1) even-t, Pascal-row, or 5-step unipotent families: cannot beat log_{2r-1}4.",
+    "N10 Suite 2 Jacobian rank deficiency at off-variety theta: retracted, no positive control.",
+    "F_2 O(1)-call TreeEval at r<=6,b<=3: Theta(b) wall and UNSAT for degree>=3 at (2,2).",
+    "Nested FM for arbitrary TreeEval tables: no worst-case beat, exponential register width.",
+    "Family 378 in CL or as a STCONN/NC^2 lever: BCKLS14 and the exponential outer loop block it.",
+    "Dense sub-n^{omega+1} deterministic catalytic STCONN via black-box powering: sharp barrier."
+  ]
+}

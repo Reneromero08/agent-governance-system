@@ -37,12 +37,7 @@ from typing import Iterable, List, Sequence
 
 LAB = Path(__file__).resolve().parent.parent
 ROOT = LAB.parents[2]
-FRONTIER = (
-    LAB
-    / "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate"
-    / "14_noncollapse_frontier/phase6b6/live_small_wall"
-    / "audio_frequency_wave_substrate/neon_catalytic_phase_frontier"
-)
+FRONTIER = LAB / "active/c_wall_2_multitape"
 
 ARCHIVE_STAGE_RE = re.compile(r"^(?:n(?:[0-3]?[0-9]|4[0-4])[a-z]?(?:_|$)|phase_qemu_v14$)")
 AXIS_INFLATION_RE = re.compile(r"\baxis[\s_-]*(?:1[6-9]|[2-9][0-9])\b", re.I)

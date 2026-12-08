@@ -1,0 +1,97 @@
+{
+  "range": "n15..n24",
+  "stages": [
+    {
+      "dir": "n15_wall2_twotape_phase_transitions",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 6,
+      "one_line_result": "Sharp exponent-1/2 transitions for two-tape mechanisms A1/A2/A3 (alpha<1/2, beta<1/2, gamma<1/4); H_PF^pure exact treewidth 2; M_adv Feistel sponge bijective and both regimes collapse.",
+      "obstruction_or_ceiling": "Only parameter-restricted sub-sqrt regimes; general k-tape beta=1 Wall 2 untouched, and the block-black-box collapse yields no universal simulator."
+    },
+    {
+      "dir": "n16_wall2_part2_catalytic_amplification",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 4,
+      "one_line_result": "Catalytic product amplification T^{c/(d-a+c)}<T^{1/2} iff 2a<d and a+c<d; Williams hyperbola a+c=d locked at 1/2; Part-1 TC^0 prefix collapse; A_5 30/30 balanced sponge; cube balance r=M=W=T^{1/3} lifts to T^{2/3}.",
+      "obstruction_or_ceiling": "a+c=d hyperbola invariance plus legal block B<=T; amplification conditional on a+c<1, and the Section 4.3 no-phase-catalysis claim is later overturned by N17."
+    },
+    {
+      "dir": "n17_qcspace_amplification_and_obstructions",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 4,
+      "one_line_result": "Bennett U^dagger-CNOT-U cancels tau-dependent phases on all superpositions, reviving phase-free QCSPACE/BQCSPACE amplification at a<1/2 and a+c<1; mechanisms 1A/1B/1C/2B/2C closed as Wall 2 offenses.",
+      "obstruction_or_ceiling": "Still conditional on constructing a block simulator with a<1/2 and a+c<1; a+c=1 remains locked and no unconditional BQSPACE o(sqrt(T)) is claimed."
+    },
+    {
+      "dir": "n18_multitape_factored_replay",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 5,
+      "one_line_result": "Asymmetric multitape replay gives DSPACE(O~(T^{2/5})) for beta<=3/5 and O~(T^{2beta/3}) for 3/5<=beta<3/4, plus gamma<1/2 and alpha<1/4 regimes, certified by S^3>=R^2 w_v^2.",
+      "obstruction_or_ceiling": "Single-level replay hits the exact T^{1/2} ceiling at beta>=3/4, alpha>=1/4, gamma>=1/2; unrestricted k-tape beta=1 stays open."
+    },
+    {
+      "dir": "n19_chunked_replay_and_entropic_dqc",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 5,
+      "one_line_result": "Unconditional DSPACE(O~(max(T^{(1+eta)/3},T^{(beta+eta)/2}))) for oblivious (E,H_hot)-chunk-revisit-free k-tape TMs, sub-sqrt iff eta<1/2 and beta+eta<1; conditional entropic DQC conserves op-norm 2^{-c}.",
+      "obstruction_or_ceiling": "Requires oblivious chunk-revisit-free c_max=1; Pippenger-Fischer conversion does not preserve c_max=1, and the DQC half is conditional on a<1/2, a+c<1."
+    },
+    {
+      "dir": "n20_wormhole_residual_and_phased_dqc",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 4,
+      "one_line_result": "Unconditional beta=1, alpha=1, c_max>=2 sub-sqrt DSPACE for windowed-locality and wormhole anchor+sparse-residual regimes (rho<1/2); exact incompressibility wall A+Mw<Mb; phased disposable-scratch DQC keeps a+c<1.",
+      "obstruction_or_ceiling": "Unstructured worst-case beta=1 alpha=1 c_max>=2 forces R*w=Omega(T) back to Wall 2; phased DQC conditional on a<1/2, a+c<1."
+    },
+    {
+      "dir": "n21_route_b_dqc1_and_dag_hyperbola",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 4,
+      "one_line_result": "Catalytic parking wall (classical and unital POVM) bounds recovery by 2^{a-w}, closing Tracks 1-3; unital thermal-channel DQC conserves op-norm and trace distance without microstate restoration, keeping the a+c<1 engine conditionally alive.",
+      "obstruction_or_ceiling": "a+c=1 invariant under k-level collapse, P_scr shrinking, and bounded-depth blocks; unital DQC still needs an a<1/2, a+c<1 block simulator."
+    },
+    {
+      "dir": "n22_hierarchical_replay_and_height_folding",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 4,
+      "one_line_result": "Multi-level D>=1 hierarchies and heavy-light theta=2 do not break R^2 w_v^2<=S^3 (beta=3/4); GF(2) linear-code residual replay is unconditional sub-sqrt for rho<1/2; master DAG-Eval frontier is alpha+beta<1 iff sub-sqrt.",
+      "obstruction_or_ceiling": "Unstructured worst-case 2^b blocks still hit the pigeonhole wall; no unrestricted alpha+beta<1 DAG-Eval algorithm exists, and active D_scr reset pays 2^{d_scr} op-norm bleed."
+    },
+    {
+      "dir": "n23_compact_dag_bqspace_and_lower_bounds",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 4,
+      "one_line_result": "TreeEval needs S>=h addressing while compact m-node DAG-Eval needs log2 m; nilpotent BQSPACE kappa_2<=2m vs 2-input nonlinear cutwidth Omega(m/log m); unconditional multitape DSPACE(s) time lower bounds past Family 137.",
+      "obstruction_or_ceiling": "No breakthrough on alpha+beta=1; linear-layer collapse is trivial, GF(p) interpolation aliases when p<=degree, and the cutwidth wall forces Omega(T/log T)>>sqrt(T)."
+    },
+    {
+      "dir": "n24_exploration_dag_probes",
+      "wall_target": "C-Wall 2",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "Exploratory Python probes only: offline grand-product memory checking, hybrid catalytic-pebble DAG rematerialization, and suffix-bisimulation quotienting on small instances.",
+      "obstruction_or_ceiling": "No Lean certificate or theorem; results are heuristic and empirical, not yet promoted to a verified sub-sqrt construction or barrier."
+    }
+  ],
+  "do_not_repeat_summary": [
+    "H_PF^pure is not a true 2-tree; it is a chordal partial 2-tree with 3*2^{m-1}-2 edges.",
+    "N16 claim that basis catalysis cannot support phase-free superposition amplification is dead after the N17 Bennett wrap.",
+    "Mechanisms 1A Beaver/syndrome, 1B UT_k affine conjugation, 1C A_5 wreath, 2B/2C QSVT and Feynman-Kitaev are closed as Wall 2 attacks.",
+    "Single-level factored replay cannot pass beta=3/4, alpha=1/4, gamma=1/2 because S^3>=R^2 w_v^2.",
+    "c_max>=2 chunk revisits and naive Pippenger-Fischer oblivious conversion do not give sub-sqrt space.",
+    "Unstructured beta=1, alpha=1, c_max>=2 blocks hit the A+Mw<Mb pigeonhole wall.",
+    "Catalytic parking, k-level super-node collapse, P_scr shrinking, and bounded-depth blocks all leave a+c=1 invariant.",
+    "Multi-level D>=1 and heavy-light theta=2 do not break beta=3/4; active D_scr reset bleeds 2^{d_scr}.",
+    "Diagonal polynomial, HPR free-space, GKR layer, and GF(p) interpolation routes conserve space or alias.",
+    "N24 probes are exploratory only and carry no formal verification."
+  ]
+}

@@ -18,6 +18,22 @@ PACKAGE_ROOT = Path(__file__).resolve().parent
 CATALOG_PATH = PACKAGE_ROOT / "I2_GENERATOR_CATALOG.json"
 
 
+
+def _resolve_aliased_path(repo_root: Path, rel_path: str) -> Path:
+    direct = repo_root / rel_path
+    if direct.exists():
+        return direct
+    alias_file = repo_root / "THOUGHT/LAB/CAT_CAS/control/path_aliases.json"
+    if alias_file.is_file():
+        aliases = json.loads(alias_file.read_text(encoding="utf-8"))
+        for old_p, new_p in aliases.items():
+            if old_p in rel_path:
+                cand = repo_root / rel_path.replace(old_p, new_p, 1)
+                if cand.exists():
+                    return cand
+    return direct
+
+
 def find_repo_root() -> Path:
     """Find the repository root from this package location."""
 
@@ -59,7 +75,7 @@ def validate_source_blobs(repo_root: Path, catalog: dict[str, Any]) -> dict[str,
 
     verified: dict[str, str] = {}
     for source_id, source in catalog["source_blobs"].items():
-        path = repo_root / source["path"]
+        path = _resolve_aliased_path(repo_root, source["path"])
         if not path.is_file():
             raise FileNotFoundError(path)
         actual = git_blob_sha(path)
@@ -75,7 +91,7 @@ def validate_runtime_classification(repo_root: Path, catalog: dict[str, Any]) ->
     """Check the code facts that separate preparation, readout, reset, and primitive."""
 
     sources = catalog["source_blobs"]
-    path = lambda source_id: repo_root / sources[source_id]["path"]  # noqa: E731
+    path = lambda source_id: _resolve_aliased_path(repo_root, sources[source_id]["path"])  # noqa: E731
 
     require_markers(
         path("base_runtime_h"),
@@ -136,7 +152,7 @@ def validate_runtime_classification(repo_root: Path, catalog: dict[str, Any]) ->
         "base_runtime_unmaps_state_after_one_query": True,
         "relation_composition_is_source_preparation": True,
         "relation_primary_probe_can_keep_source_alive": True,
-        "post_death_reset_controls_are_destructive": True,
+        "post_death_resetcontrols_are_destructive": True,
         "post_death_mutation_reprepares_full_state": True,
         "remote_store_same_value_is_confirmed_legacy_primitive": True,
         "remote_store_same_value_not_bound_to_successor_word_runtime": True,

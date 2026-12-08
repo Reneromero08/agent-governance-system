@@ -8,10 +8,8 @@ import unittest
 CAT_CAS_ROOT = Path(__file__).resolve().parents[2]
 PACKAGE_PARENT = (
     CAT_CAS_ROOT
-    / "7_decoder"
-    / "50_phase_bm_cpu"
-    / "50_6_fixed_point_substrate"
-    / "14_noncollapse_frontier"
+    / "dormant_gold"
+    / "d12_jacobian_holonomy_bridge"
 )
 PACKAGE_ROOT = PACKAGE_PARENT / "jacobian_holonomy_small_wall_bridge_v1"
 sys.path.insert(0, str(PACKAGE_PARENT))

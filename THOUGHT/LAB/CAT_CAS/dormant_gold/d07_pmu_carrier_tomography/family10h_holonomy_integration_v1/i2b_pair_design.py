@@ -17,6 +17,22 @@ PACKAGE_ROOT = Path(__file__).resolve().parent
 DESIGN_PATH = PACKAGE_ROOT / "I2B_PAIR_DESIGN.json"
 
 
+
+def _resolve_aliased_path(repo_root: Path, rel_path: str) -> Path:
+    direct = repo_root / rel_path
+    if direct.exists():
+        return direct
+    alias_file = repo_root / "THOUGHT/LAB/CAT_CAS/control/path_aliases.json"
+    if alias_file.is_file():
+        aliases = json.loads(alias_file.read_text(encoding="utf-8"))
+        for old_p, new_p in aliases.items():
+            if old_p in rel_path:
+                cand = repo_root / rel_path.replace(old_p, new_p, 1)
+                if cand.exists():
+                    return cand
+    return direct
+
+
 def find_repo_root() -> Path:
     """Locate the repository root in full or sparse Git checkouts."""
 
@@ -51,7 +67,7 @@ def validate_source_blobs(repo_root: Path, design: dict[str, Any]) -> dict[str, 
 
     verified: dict[str, str] = {}
     for source_id, source in design["source_blobs"].items():
-        path = repo_root / source["path"]
+        path = _resolve_aliased_path(repo_root, source["path"])
         if not path.is_file():
             raise FileNotFoundError(path)
         actual = git_blob_sha(path)
@@ -67,7 +83,7 @@ def validate_retained_attacks(repo_root: Path, design: dict[str, Any]) -> dict[s
     """Check retained results that kill the obvious pair constructions."""
 
     source = design["source_blobs"]
-    read = lambda source_id: load_json(repo_root / source[source_id]["path"])  # noqa: E731
+    read = lambda source_id: load_json(_resolve_aliased_path(repo_root, source[source_id]["path"]))  # noqa: E731
 
     coherence = read("coherence_operator_checkpoint")
     assert coherence["classification"] == "CONTROLLED_COHERENCE_STATE_FOUND"

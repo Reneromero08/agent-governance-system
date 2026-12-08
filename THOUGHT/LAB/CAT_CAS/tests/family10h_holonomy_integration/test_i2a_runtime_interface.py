@@ -7,13 +7,8 @@ import sys
 CAT_CAS_ROOT = Path(__file__).resolve().parents[2]
 PACKAGE_ROOT = (
     CAT_CAS_ROOT
-    / "7_decoder"
-    / "50_phase_bm_cpu"
-    / "50_6_fixed_point_substrate"
-    / "14_noncollapse_frontier"
-    / "phase6b6"
-    / "live_small_wall"
-    / "carrier_state_tomography"
+    / "dormant_gold"
+    / "d07_pmu_carrier_tomography"
     / "family10h_holonomy_integration_v1"
 )
 sys.path.insert(0, str(PACKAGE_ROOT))

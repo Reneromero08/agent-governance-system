@@ -1,0 +1,95 @@
+{
+  "range": "n35..n44",
+  "stages": [
+    {
+      "dir": "n35_dadapt_crossprime_and_gapdisj_wall2",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 5,
+      "one_line_result": "163 Lean theorems (36 zero-axiom, 157/163 choice-free): ReadCleanBit crushes DISJ_b/MAJ_b/THR to DSPACE(O~(max(T^2/5,(T*D_adapt)^1/3))) < T^1/2 iff D_adapt < T^1/2 (1,299,423 bits = 0.1959x Williams at D_adapt<=T^1/5), and multi-epoch CRT gives exact Delta_r Delta_q = (0,0,2,4) at E=2.",
+      "obstruction_or_ceiling": "Axis 10 (D_adapt = Omega(T^1/2)): true intra-epoch write feedback forces S >= sqrt(T) for ReadCleanBit and multi-prime CRT; only single-field GF(p^m) stays Delta_r Delta_q = 0, so the barrier ceiling holds at D_adapt >= T^1/2."
+    },
+    {
+      "dir": "n36_exploration_rs_poly_exact_disj_ac0",
+      "wall_target": "C-Wall 2",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "Probes 20/21 in Python: Frobenius-free AGHP/Razborov-Smolensky single-field GF(2^m) cracks EXACT DISJ_b (g=1) at D_adapt=T, plus GF(3^3) AC^0 and AC^0[3] engines, and derives an Omega(sqrt(b)) probabilistic-degree wall on MAJ_b/MOD_6.",
+      "obstruction_or_ceiling": "Unverified exploration only; the claimed breach is capped by the new Razborov-Smolensky probabilistic-degree wall Omega(sqrt(b)) on exact MAJ_b and composite MOD_6."
+    },
+    {
+      "dir": "n37_dspace_exact_disj_ac0p_and_smolensky_wall2",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 5,
+      "one_line_result": "167 Lean theorems (41 zero-axiom, 167/167 choice-free, zero Classical.choice): white-box explicit-seed majority vote DSPACE(S+2*S_seed+1) dissolves Saks-Zhou and upgrades exact DISJ_b (g=1) and all AC^0/AC^0[3] to deterministic DSPACE(O~(T^2/5)); 11-axis fortress carved.",
+      "obstruction_or_ceiling": "Axis 11: choice-free Smolensky subspace-codimension bound forces probabilistic degree Omega(sqrt(b)) on exact MAJ_b (TC^0) and composite MOD_6 over every prime; these two remain the canonical 11-axis survivors."
+    },
+    {
+      "dir": "n38_exploration_tc0_mbp_fortress_assault",
+      "wall_target": "C-Wall 2",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "Probes 22/23 in Python: Lucas-window 4-region 3-way mux breaches sublinear THR_{b,t} and dual THR_{b,b-t}; S_seed=0 GF(2) width-k MBP engines cover non-abelian S_5, GL_6(GF(2)) MOD_6 and MAJ_b, with a Mobius-Zeta converse rank theorem proposing Axis 12.",
+      "obstruction_or_ceiling": "Unverified exploration; leaves the exact Mobius-Zeta rank lower bounds (MOD_6 >= 2^(b-1), (b+1)*rank(MAJ_b) >= 2^b) as the provisional Axis 12 ceiling."
+    },
+    {
+      "dir": "n39_dspace_tc0_mbp_and_twelve_axis_wall2",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 5,
+      "one_line_result": "213 Lean theorems (42 zero-axiom, 213/213 choice-free): TC^0 sublinear THR_{b,t} reach DSPACE(O~(T^{2/(5-delta)})); S_seed=0 GF(2) matrix branching programs cover S_5, MOD_6 and MAJ_b at DSPACE(O~(T^{2/(5-2*eta)})); Mobius-Zeta gives rank_GF(2)(MOD_6) >= 2^(b-1).",
+      "obstruction_or_ceiling": "Axis 12 (a_alt * log_2 k = Omega(sqrt(b))): the exact MAJ_b and composite MOD_6 rank statements remain the 2 canonical 12-axis fortress survivors (16 of 18 regimes breached)."
+    },
+    {
+      "dir": "n40_exploration_s5_group_catalysis_and_2tape_depth",
+      "wall_target": "C-Wall 2",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "Probes 24/25 in Python: one single 7-bit S_5/A_5 non-abelian E-epoch dirty register (S_seed=0) shatters both 12-axis survivors MOD_6 and central MAJ_b via a 40*b-step A_5 commutator program, plus a 2-tape block-depth law and a live Rule-110 P-complete witness for Axis 13.",
+      "obstruction_or_ceiling": "Unverified exploration; leaves linear-depth P-complete CVP_B and unrestricted L=1 Rule-110 as the provisional Axis 13 survivors."
+    },
+    {
+      "dir": "n41_dspace_s5_catalysis_2tape_depth_and_axis13_wall2",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 5,
+      "one_line_result": "213 Lean theorems (36 zero-axiom, 213/213 choice-free): 7-bit S_5 group catalysis (S_seed=0, non-catalytic DSPACE = clean+7 bits) computes MOD_6 and MAJ_b at DSPACE(O~(T^2/5)) and O~(T^{2/(5-2*gamma)}), proves d_eff(b) <= O(min((r_block+1)log^2 b, w_span*log b)), and carves a 13-axis fortress.",
+      "obstruction_or_ceiling": "Axis 13: Barrington PBP log_2(M) = 2*d and ceiling-safe AM-GM leave 2 survivors, linear-depth P-complete CVP_B and unrestricted L=1 Rule-110 (T <= B*ceil(T/B)^2), with 16 of 20 regimes breached."
+    },
+    {
+      "dir": "n42_exploration_lightcone_treeeval_and_axis14",
+      "wall_target": "C-Wall 2",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "Probes 26/27 in Python: light-cone Cook-Mertz TreeEval with exact GF(2^m) register packing breaks Rule-110 to DSPACE(O(T^1/4 sqrt(log T))) and D-dim CA to T^{D/(2D+1)}, and the master 2-parameter causal-height law h_dag(B) <= C*T^alpha/B^gamma yields DSPACE(O(T^{alpha/(1+gamma)})) plus a balanced bidirectional S_5 ping-pong converse for Axis 14.",
+      "obstruction_or_ceiling": "Unverified exploration; E_head = o(sqrt T) required, and balanced bidirectional ping-pong with oblivious full-tape carry is proposed as the Axis 14 survivor."
+    },
+    {
+      "dir": "n43_dspace_lightcone_treeeval_and_axis14_wall2",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 5,
+      "one_line_result": "220 Lean theorems (50 zero-axiom, 220/220 choice-free): light-cone register-packing TreeEval smashes Rule-110 to DSPACE(O(T^1/4 sqrt(log T))), proves 1D-CA <= T^1/3 and D-Dim-CA <= T^{D/(2D+1)} < T^1/2, and formally verifies the 2-parameter causal-height law and 14-axis fortress (2,163 cumulative theorems).",
+      "obstruction_or_ceiling": "Axis 14 leaves 2 survivors: balanced bidirectional oblivious S_5 ping-pong (r_c = Omega(sqrt T), k_rev = Omega(sqrt T)) and non-oblivious adaptive linear-height CVP; Threshold Statement: linear-height CVP needs h_dag = o(sqrt T) to breach."
+    },
+    {
+      "dir": "n44_axis14_mesoscopic_carry_and_nonoblivious_reversals_wall2",
+      "wall_target": "C-Wall 2",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "Probes 28/29 in Python: 5 new pure non-catalytic DSPACE engines carve Axis 14 interior (mesoscopic carry T^{1/4+rho/2}, sparse reverse-sweep T^{1/4+nu/2}, online non-oblivious stack O(T^nu log T), bounded drift O(T^{nu+delta} log T), adaptive 1-tape min-crossing split), honest Redheffer kill, 25/27 regimes breached, Axis 15 taxonomy.",
+      "obstruction_or_ceiling": "Axis15a survivor: dense full-tape balanced bidirectional non-abelian S_5 ping-pong with simultaneous r_c = Omega(sqrt T) (rho=1/2), k_rev = Omega(sqrt T) (nu=1/2) and 2^{Omega(s)} table blowup blocking the binary Redheffer composition kill."
+    }
+  ],
+  "do_not_repeat_summary": [
+    "Multi-prime CRT GF(2^4)xGF(3^3) under intra-epoch feedback: collapses to sqrt(T); only single-field GF(p^m) stays Delta_r Delta_q = 0",
+    "Black-box Saks-Zhou T^{3/5} derandomization: superseded by white-box explicit-seed majority vote DSPACE(S+2*S_seed+1)",
+    "Commutative GF(p^m) dirty polynomial pool (51.5 Mb at T=2^40): replaced by one 7-bit S_5 register",
+    "Abelian commutators (Z_6/Z_5) identically zero: cannot realize MOD_6, requires non-abelian A_5/S_5",
+    "Redheffer/Shepherdson binary star product on non-abelian S_5: stalls at 63.5x-65.4x Williams",
+    "Savitch/Dinic grid-cut and static passive R->L elimination: strictly worse or cyclic on balanced ping-pong",
+    "Dropping uncompute/restore and naive midpoint splits: corrupt the dirty pool or overflow (negative controls)",
+    "Axes 10-14 singleton tricks alone: each successive axis wall reopens only after the prior axiom/obliviousness assumption is dropped"
+  ]
+}

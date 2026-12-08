@@ -80,7 +80,7 @@ BLOCK_EXEMPT = (
 
 
 def audit_dirs() -> list[Path]:
-    return [p for p in [LAB / "7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit", *sorted(LAB.glob("9_claim_audit/*"))] if (p / "experiments").exists()]
+    return [p for p in [LAB / "active/c_wall_0_dihedral/wall_and_dynamics_audit", *sorted(LAB.glob("9_claim_audit/*"))] if (p / "experiments").exists()]
 
 
 def rel(p: Path) -> str:
@@ -239,32 +239,41 @@ def check_agents() -> list[str]:
     return []
 
 
+def _parse_non_r100(out: str) -> set[str]:
+    prefix = "THOUGHT/LAB/CAT_CAS/"
+    found: set[str] = set()
+    for line in out.splitlines():
+        parts = line.split("\t")
+        if not parts or parts[0] == "R100":
+            continue
+        rel = parts[-1]
+        if rel.startswith(prefix):
+            found.add(rel[len(prefix):])
+    return found
+
+
 def staged_lab_files() -> set[str]:
     try:
         out = subprocess.run(
-            ["git", "-C", str(ROOT), "diff", "--cached", "--name-only",
+            ["git", "-C", str(ROOT), "diff", "--cached", "--name-status", "-M",
              "--diff-filter=ACMR"],
             capture_output=True, text=True, check=True,
         ).stdout
     except Exception:
         return set()
-    prefix = "THOUGHT/LAB/CAT_CAS/"
-    return {line[len(prefix):] for line in out.splitlines()
-            if line.startswith(prefix)}
+    return _parse_non_r100(out)
 
 
 def diff_lab_files(ref: str) -> set[str]:
     try:
         out = subprocess.run(
-            ["git", "-C", str(ROOT), "diff", "--name-only", "--diff-filter=ACMR",
+            ["git", "-C", str(ROOT), "diff", "--name-status", "-M", "--diff-filter=ACMR",
              f"{ref}...HEAD"],
             capture_output=True, text=True, check=True,
         ).stdout
     except Exception:
         return set()
-    prefix = "THOUGHT/LAB/CAT_CAS/"
-    return {line[len(prefix):] for line in out.splitlines()
-            if line.startswith(prefix)}
+    return _parse_non_r100(out)
 
 
 def collect() -> list[tuple[str, Path]]:

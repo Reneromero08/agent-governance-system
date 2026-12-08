@@ -129,7 +129,7 @@
     {
       "id": "HOLO_GEN5",
       "title": "Executable geometric memory runtime",
-      "path": "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier",
+      "path": "active/small_wall_phase6/frontier_core",
       "mission_rungs": [
         "C3_NONCOLLAPSE_REPRESENTATION",
         "C4_NATIVE_GLOBAL_OPERATOR"
@@ -146,16 +146,16 @@
         "restoration_record"
       ],
       "code_entrypoints": [
-        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/holo_runtime/holo_geometry.c",
-        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/holo_runtime/holo_semantic_integrity.c",
-        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/holo_runtime/holo_invariant_family.c",
-        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/l4b_orbitstate/holo_path_history.c"
+        "primitives/p03_holo_runtime/holo_runtime/holo_geometry.c",
+        "primitives/p03_holo_runtime/holo_runtime/holo_semantic_integrity.c",
+        "primitives/p03_holo_runtime/holo_runtime/holo_invariant_family.c",
+        "active/small_wall_phase6/frontier_core/l4b_orbitstate/holo_path_history.c"
       ]
     },
     {
       "id": "EXP49",
       "title": "Decoder and forward-wall characterization",
-      "path": "7_decoder/49_the_decoder",
+      "path": "baselines/b07_decoder_49",
       "mission_rungs": [
         "C4_NATIVE_GLOBAL_OPERATOR"
       ],
@@ -172,7 +172,7 @@
     {
       "id": "EXP50",
       "title": "Physical substrate and Small Wall",
-      "path": "7_decoder/50_phase_bm_cpu",
+      "path": "baselines/b08_phase_bm_reference/exp50_root",
       "mission_rungs": [
         "C4_NATIVE_GLOBAL_OPERATOR",
         "C5_FIXED_POINT_ADVANTAGE"
@@ -192,12 +192,12 @@
         "physical_R2_restoration",
         "fixed_point_scaling"
       ],
-      "state_source": "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/SMALL_WALL_STATE.md"
+      "state_source": "active/small_wall_phase6/live_small_wall/SMALL_WALL_STATE.md"
     },
     {
       "id": "AUDIO_SIDEQUEST",
       "title": "Pi-native audio and toroidal compute",
-      "path": "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/audio_frequency_wave_substrate",
+      "path": "dormant_gold/d02_audio_phase_lane",
       "branch": "codex/audio-frequency-wave-substrate",
       "branch_commit": "6c1875b2b4c39588ab5bdc4878a317671329b0f0",
       "mission_rungs": [
@@ -216,10 +216,10 @@
         "classical_waveform_projection"
       ],
       "code_entrypoints": [
-        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/audio_frequency_wave_substrate/AGENTS.md",
-        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/audio_frequency_wave_substrate/AUDIO_SIDE_QUEST_ROADMAP.md",
-        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/audio_frequency_wave_substrate/physical_phase_carrier_v1/p0_analysis_conformance.py",
-        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/audio_frequency_wave_substrate/physical_phase_carrier_v1/p0_packet_validator.py"
+        "dormant_gold/d02_audio_phase_lane/AGENTS.md",
+        "dormant_gold/d02_audio_phase_lane/AUDIO_SIDE_QUEST_ROADMAP.md",
+        "dormant_gold/d04_physical_phase_carrier_p0/p0_analysis_conformance.py",
+        "dormant_gold/d04_physical_phase_carrier_p0/p0_packet_validator.py"
       ],
       "prime_directive": "REPLACE THE BIT WITH PI",
       "does_not_establish": [
@@ -231,7 +231,7 @@
     {
       "id": "TRACK8",
       "title": "Externally adjudicated bounty transfer",
-      "path": "8_external_frontiers",
+      "path": "active/external_frontiers",
       "mission_rungs": [
         "C6_EXTERNAL_ACCEPTANCE",
         "C7_CROSS_DOMAIN_TRANSFER"

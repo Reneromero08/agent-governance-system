@@ -1,0 +1,78 @@
+{
+  "families": {
+    "algebraic": [
+      "algebraic",
+      "relation",
+      "two",
+      "small",
+      "nonlinear",
+      "multi",
+      "recursive",
+      "quadratic",
+      "typed",
+      "dag",
+      "general",
+      "compact",
+      "local",
+      "cycle",
+      "projective",
+      "automatic",
+      "internal",
+      "lazy",
+      "nested",
+      "topology",
+      "wide",
+      "affine",
+      "oblivious",
+      "quotient"
+    ],
+    "catvm": [
+      "catvm",
+      "controlled",
+      "phase",
+      "open",
+      "software",
+      "fixed",
+      "pancharatnam",
+      "parallel",
+      "spatial",
+      "wilczek",
+      "exact",
+      "streaming",
+      "fredkin",
+      "probe"
+    ],
+    "growing_rotor_finite_field": [
+      "f17",
+      "growing",
+      "f103",
+      "four",
+      "zeta5",
+      "necklace",
+      "cubic",
+      "cyclotomic",
+      "grassmann",
+      "cleanroom"
+    ],
+    "continuous_kerr_stokes_su2": [
+      "su2",
+      "continuous",
+      "root"
+    ],
+    "scaffolding": [
+      "qualify",
+      "negative",
+      "benchmark",
+      ".gitignore",
+      "generate"
+    ],
+    "misc_docs": [
+      "current",
+      "direct",
+      "public"
+    ]
+  },
+  "notes": [
+    "Group by shared milestone stem and keep that stem's FORMAT, RESULTS (raw/oracle/provenance), REVIEW (independent/focused/cleanroom) and code/source files together in one target directory, never split by extension."
+  ]
+}

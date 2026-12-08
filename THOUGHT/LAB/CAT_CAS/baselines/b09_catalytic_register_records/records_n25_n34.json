@@ -1,0 +1,95 @@
+{
+  "range": "n25..n34",
+  "stages": [
+    {
+      "dir": "n25_exploration_simd_qi_reversals",
+      "wall_target": "C-Wall 2",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "Probe 7 live engines give all-tape bounded-reversal 2-tape DSPACE O~((r+1)log T) < T^{1/2} for eta<1/2 and asymmetric secondary-reversal DSPACE O~(T^{(2+3eta)/5}) < T^{1/2} for eta<1/6 (O~(T^{2/5}) at r_sec=O(1)); Probes 5-6 map SIMD Cook-Mertz multi-vertex packing and three QI-wall escape attempts.",
+      "obstruction_or_ceiling": "Exploration only (0 Lean files); asymmetric-reversal exponent hard-capped at eta<1/6 by the nested Lemma-3 5th-power balance, and Probe 6's prover-free QI wall (log2 p >= L*w_v) is only probed, not escaped."
+    },
+    {
+      "dir": "n26_asymmetric_reversal_multitape",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 4,
+      "one_line_result": "Unconditional non-oblivious full-speed asymmetric secondary-reversal k-tape: DSPACE(O~((r+1)^{3/5} T^{2/5})) = O~(T^{(2+3eta)/5}) < T^{1/2} for eta<1/6, with DSPACE(s(n)) time LB s(n)^{5/(2+3eta)-eps} peaking at 5/2 at eta=0 plus a Halting corollary.",
+      "obstruction_or_ceiling": "eta<1/6 is proved tight for the nested Lemma-3/5 architecture ((3S)^5 >= (r+1)^3 T^2 w_v^2); at eta=1/6 it lands exactly on Williams' sqrt(T) barrier."
+    },
+    {
+      "dir": "n27_exploration_role_switch_window_tree",
+      "wall_target": "C-Wall 2",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "Probes 8-10 test dynamic role-switching, sliding-window micro-reversals, and binary-tree reversal merging; the sliding-window engine yields O~(T^{(2+2delta+3eta)/5}) < T^{1/2} when 2delta+3eta<1/2, while role-switching targets alt(M)=Theta(T).",
+      "obstruction_or_ceiling": "All three attacks fail to break N26's balanced eta=1/6 ceiling: active leaves still hit r+1, tree frames inflate stack to O(r log r), and multi-segment super-epochs either cancel exactly or degrade to T^{2/3}."
+    },
+    {
+      "dir": "n28_exploration_causal_depth_multicursor",
+      "wall_target": "C-Wall 2",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "Probes 11-12: bounded-reuse/disjoint-zone causal depth pushes balanced eta<1/2 (DSPACE LB 5/2 at (1/5,0)), and exact RAW-hazard epoch cutting makes read-only and full-amplitude reversals free, giving DSPACE O~(T^{2/5}) when r_haz=O(1).",
+      "obstruction_or_ceiling": "Requires bounded reuse and causal depth; fully balanced dense simultaneous rewrites (r_reuse, D_joint = Theta(T)) still hit the 5th-power wall, and RAW cuts help only when genuine write hazards are sparse."
+    },
+    {
+      "dir": "n29_unified_five_axis_reversal_engine",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 5,
+      "one_line_result": "Unified 5-axis engine formalized (125 theorems): role-switch/multicursor give DSPACE LB 5/2 at (s,delta,eta)=(O(1),0,0) and causal-decomposable T^{2/7} gives DSPACE LB 7/2, all strictly below Williams sqrt(T log T).",
+      "obstruction_or_ceiling": "Each axis assumes structure (s=O(1), open triangle 2delta+3eta<1/2, causal decomposability with D_joint<=T^delta and L_max<=T^{1-eta}); simultaneous saturation of all five axes and the balanced 5th-power barrier remain open."
+    },
+    {
+      "dir": "n30_exploration_shear_components_logrank",
+      "wall_target": "C-Wall 2",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "Probes 13-15: coordinate shear breaks all five N29 axes when heads stay piecewise-linearly correlated (O~(T^{(2+2delta+3eta)/5}) < T^{1/2} iff 2delta+3eta<1/2), bipartite V=L^theta components give S=O~(T^{2/(5-2theta)}) < T^{1/2} for theta<1/2, and GF(2) log-rank rank=b breaks gamma=1/2.",
+      "obstruction_or_ceiling": "Shear needs |h1 - c2*h2 - d_e| <= W co-movement; the exact 2D K_{sqrt L, sqrt L} AM-GM wall caps theta<1/2 and DISJ_b survives the rank route."
+    },
+    {
+      "dir": "n31_shear_components_logrank_wall2",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 5,
+      "one_line_result": "Formalizes the three n30 families (148 theorems, cumulative 1024): shear-family DSPACE LB 5/2 and causal-decomp T^{2/7} LB 7/2, plus bipartite-component and GF(2)-log-rank additive Lemma 5 engines.",
+      "obstruction_or_ceiling": "Exact K_{sqrt L, sqrt L} asymmetric AM-GM wall (theta -> 1/2 hits sqrt) and the GF(2) algebraic-rank wall; DISJ_b remains the fortress survivor."
+    },
+    {
+      "dir": "n32_exploration_bpspace_sketch_and_gfp",
+      "wall_target": "C-Wall 2",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "Probes 16-17: explicit-seed RS-sketch gives uniform BPSPACE(O~(T^{2/5})) LB 5/2 for EQ/GT/CARRY/Hamming while evading N24's QI wall, and GF(3^3)/multi-prime CRT gives deterministic DSPACE 5/2 double-sided separation for F_mix/MOD_3.",
+      "obstruction_or_ceiling": "RS-sketch is strictly BPSPACE not DSPACE (Saks-Zhou derandomization gives T^{3/5} > T^{1/2}); DISJ_b survives BPSPACE and the Z/6Z BBR binomial wall sits at Williams rho=1/2."
+    },
+    {
+      "dir": "n33_bpspace_sketch_and_gfp_crt_wall2",
+      "wall_target": "C-Wall 2",
+      "status": "VERIFIED_BASELINE",
+      "lean_files": 5,
+      "one_line_result": "Formalizes n32 (163 theorems, cumulative 1187): uniform BPSPACE O~(T^{2/5}) RS-sketch LB 5/2 and deterministic odd-prime/CRT DSPACE 5/2 separation, all inside the shrunk Wall-2 fortress.",
+      "obstruction_or_ceiling": "Claim ceiling is BPSPACE for family 9 (strict BPSPACE vs DSPACE separation); DISJ_b survives as canonical fortress survivor and Z/6Z BBR hits the Williams rho=1/2 wall."
+    },
+    {
+      "dir": "n34_exploration_disj_fortress_assault",
+      "wall_target": "C-Wall 2",
+      "status": "DORMANT_GOLD",
+      "lean_files": 0,
+      "one_line_result": "Probes 18-19: single-field ReadCleanBit streaming Lemma 5 crushes DISJ_b/MAJ_b for D_adapt<T^{1/2} in DSPACE, and explicit-seed subsampling extends coRPSPACE/BPSPACE O~(T^{2/5}) to dense GapDISJ/GapMAJ/GHD.",
+      "obstruction_or_ceiling": "Full intra-epoch feedback D_adapt=Theta(T) hits the multi-epoch feedback / cross-prime barrier (Axis 10); DISJ_b defeat requires D_adapt<T^{1/2}; no Lean verification yet."
+    }
+  ],
+  "do_not_repeat_summary": [
+    "Binary-tree EvalCell does not shrink active leaves below r+1 and inflates stack to O(r log r).",
+    "Multi-segment coarse super-epochs of m reversals either cancel exactly (r'*m = r+1) or degrade to T^{2/3}.",
+    "Balanced nested Lemma-3 5th-power barrier keeps symmetric/balanced reversal stuck at eta=1/6.",
+    "Frozen primary role, dropped cursor disjointness, and missing growth guards corrupt EvalCell replay (negative controls).",
+    "Coordinate shear works only under piecewise-linear head correlation; K_{sqrt L, sqrt L} 2D AM-GM wall caps theta at 1/2.",
+    "RS-sketch BPSPACE bound cannot be derandomized to sub-sqrt DSPACE (Saks-Zhou T^{3/5}).",
+    "DISJ_b survives both DSPACE log-rank and BPSPACE subsampling; Z/6Z BBR binomial wall hits Williams rho=1/2.",
+    "Full intra-epoch adaptive feedback (D_adapt=Theta(T)) is blocked by the cross-prime/multi-epoch barrier."
+  ]
+}

@@ -133,7 +133,7 @@ not special-case boundary carving. Enforced mechanically by `tools/moonshot_lint
 into `tools/lab_gate.py`).
 
 1. **Read the Search Tree First (~300 tokens):** Before proposing any Wall-2 experiment, read
-   `7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/audio_frequency_wave_substrate/neon_catalytic_phase_frontier/moonshot_core/TREE_LEDGER.md`.
+   `active/c_wall_2_multitape/moonshot_core/TREE_LEDGER.md`.
    Never re-walk a pruned branch.
 2. **Immutable Adversarial Core Harness (`core_wall2_harness.py`):** Every new candidate
    (`moonshot_core/candidates/<branch>.py`, target `< 150` lines, copied from
@@ -161,7 +161,7 @@ re-derived instead of being read. Do not rebuild what is written down.
 Read these first, and cite rather than re-derive:
 
 ```text
-7_decoder/50_phase_bm_cpu/50_5_10_encoding_wall/REPORT_PHASE5_10.md
+active/c_wall_0_dihedral/encoding_wall_50_5_10/REPORT_PHASE5_10.md
     THE wall map. The wall is an ENCODING / SYMMETRY wall. Public data is even,
     cos(2 pi k d/N) = cos(2 pi k (N-d)/N). The selecting bit is odd and
     INFORMATION-ABSENT, because products of even functions are even, so no lift
@@ -186,7 +186,7 @@ Read these first, and cite rather than re-derive:
     "Catalytic restoration as a compute advantage" is a FORBIDDEN claim.
     Flagship results 0. Ceiling NATIVE_CATALYTIC_FIBER_PUSHFORWARD_NOT_ESTABLISHED.
 
-7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/papers/ALREADY_ANSWERED.md
+active/c_wall_0_dihedral/wall_and_dynamics_audit/papers/ALREADY_ANSWERED.md
     The index of all of the above.
 ```
 
@@ -519,7 +519,7 @@ oracle           -> possibility generation -> interaction -> cancellation/scorin
 phase cavity     -> eigenbasis / resonant subspace; one-pass harmonic sieve
 the decoder      -> boundary readout of a global invariant; candidate resonance and
                     argmax are one collapsed chart, not the universal native mechanism
-                    (the measured boundary is characterized in 7_decoder/49_the_decoder/)
+                    (the measured boundary is characterized in baselines/b07_decoder_49/)
 winding W        -> topological count of phase wrapping (halting: W=0 acyclic)
 Chern/Bott       -> global topological invariant; integer, cannot continuously diverge
 exceptional pt   -> spectral singularity where eigenvalues+eigenvectors coalesce
