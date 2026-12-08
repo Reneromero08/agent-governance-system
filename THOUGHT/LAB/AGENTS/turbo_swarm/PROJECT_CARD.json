@@ -15,7 +15,6 @@
     "swarm scale without measured throughput"
   ],
   "bridges": [
-    "supplies swarm primitives consumed by FERAL_RESIDENT collective",
     "carries the MCP_EXPERIMENTAL deferred task-queue backlog",
     "dispatch layer over MODEL_TESTS evaluation runs",
     "receipt and provenance conventions shared with CAT_CHAT"

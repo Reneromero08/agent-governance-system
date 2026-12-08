@@ -16,8 +16,7 @@
     "swarm convergence as proof of emergence"
   ],
   "bridges": [
-    "imports NativeEigenReasoner from EIGEN_BUDDY",
-    "consumes TURBO_SWARM swarm primitives",
+    "imports NativeEigenReasoner from EIGEN_HOLO/eigen_buddy/feral/reasoner.py",
     "shares receipt and R-gate primitives with CAT_CHAT",
     "memory ranking uses the VECTOR_ELO annotation-only rule"
   ],

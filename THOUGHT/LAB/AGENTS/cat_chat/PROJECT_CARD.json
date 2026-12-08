@@ -15,7 +15,7 @@
     "compass_agi market results as validated trading edge"
   ],
   "bridges": [
-    "consumes COMMONSENSE CODEBOOK.json",
+    "uses NAVIGATION/CORTEX/network spc_decoder (CODEBOOK.json bridge to commonsense not yet wired)",
     "shares receipt and R-gate primitives with FERAL_RESIDENT",
     "conversation layer for TURBO_SWARM work dispatch",
     "compass_agi regime detection moved to MARKET_BOT"

@@ -358,3 +358,38 @@ def test_agents_depth_shift_no_stale_thought_root():
         assert ".git" in src or "env_paths" in src, f"Missing upward root lookup in {fpath}"
         assert "THOUGHT/LAB/TURBO_SWARM" not in src
         assert "THOUGHT/LAB/FERAL_RESIDENT" not in src
+
+
+def test_eigen_holo_dedupe_and_gitignore_hygiene():
+    import hashlib
+    from collections import defaultdict
+
+    eh_root = LAB_ROOT / "EIGEN_HOLO"
+    skip_names = {"vocab.json", "merges.txt", "tokenizer_config.json", "special_tokens_map.json"}
+    by_sha = defaultdict(list)
+    for p in sorted(eh_root.rglob("*")):
+        if not p.is_file() or p.name in skip_names or p.stat().st_size <= 16:
+            continue
+        if any(part in {"__pycache__", ".git", "_generated"} for part in p.parts):
+            continue
+        by_sha[hashlib.sha256(p.read_bytes()).hexdigest()].append(p.relative_to(eh_root).as_posix())
+    dup_groups = [ps for ps in by_sha.values() if len(ps) >= 2]
+    assert not dup_groups, f"Remaining byte-identical duplicates in EIGEN_HOLO: {dup_groups}"
+
+    # Single canonical load_holo_v2.py
+    lh_copies = sorted(p.relative_to(eh_root).as_posix() for p in eh_root.rglob("load_holo_v2.py"))
+    assert lh_copies == ["holo/weights/lib/load_holo_v2.py"]
+
+    # native_eigen_reasoner shim resolves to canonical EIGEN_HOLO reasoner
+    shim = _load_module_from_path(
+        "feral_reasoner_shim_smoke",
+        LAB_ROOT / "AGENTS/feral_resident/cognition/native_eigen_reasoner.py",
+    )
+    assert Path(shim.CANONICAL_REASONER_PATH).is_file()
+    assert Path(shim.CANONICAL_REASONER_PATH).resolve() == (
+        eh_root / "eigen_buddy/feral/reasoner.py"
+    ).resolve()
+
+    # Zero stale THOUGHT/DEPRECATED patterns in root .gitignore
+    gi_text = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
+    assert "THOUGHT/DEPRECATED/" not in gi_text

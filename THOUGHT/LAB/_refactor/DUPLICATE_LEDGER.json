@@ -846,5 +846,403 @@
         "DEPRECATED/TINY_COMPRESS/llm-spectral/sweeps/sweep_task8.json"
       ]
     }
-  ]
+  ],
+  "phase2_consolidation": {
+    "retired_count": 55,
+    "retired_bytes": 504478,
+    "retirements": [
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth/distill_0_5b_holo.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/distill_0_5b_holo.py",
+        "sha256": "4cbd405740b2b649630ef5c18ff21455ac0e523ccb0d9be8acd8f53cbd5b371a",
+        "bytes": 2053,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth/distill_27b_holo.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/distill_27b_holo.py",
+        "sha256": "1588e13fbff988802b8431430adbe6d88c1794ca5cb4e31bc0fea1fdebf11f06",
+        "bytes": 3472,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth/distill_catalytic.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/distill_catalytic.py",
+        "sha256": "37b8905457a1101dc72a6e79b4d66a8defedf4e4b02dbf900dce651c6365b09f",
+        "bytes": 8671,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth/distill_deepseek_flash.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/distill_deepseek_flash.py",
+        "sha256": "4d9914867cca8e5fc5a20de0891a4f0c9ba202ab8d7681d6c0438a23db8de826",
+        "bytes": 21491,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth/distill_deepseek_flash_2.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/distill_deepseek_flash_2.py",
+        "sha256": "80bfa7b78aa8770f8fca8dc95833c89e70029a779de2feddfd7c247da12d80f8",
+        "bytes": 11699,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth/distill_flash.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/distill_flash.py",
+        "sha256": "5c86905043fd873474554aeee3d204ab4813ad94b90550b3c9ae57145c8d42e1",
+        "bytes": 10145,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth/distill_gguf_catalytic.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/distill_gguf_catalytic.py",
+        "sha256": "0e82f8abbf9b4476ed39e88d4fd0f01fcd3b5a2bebbef2e89d5877b1ced4f9ef",
+        "bytes": 4266,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth/distill_gguf_mtp.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/distill_gguf_mtp.py",
+        "sha256": "c60712fcd42c582bcc63bcfd54260bd8f919a740add415ec9b88b4fb735b3369",
+        "bytes": 4546,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth/holographic_cybernetic_engine.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/holographic_cybernetic_engine.py",
+        "sha256": "4c261adad344d7b4b045ef4a6024445bb3515280f56182f41cbe6fe44c6c44b4",
+        "canonical_sha256_now": "1331e45e54f9dfe6dbf9e6abd897f3932560cf92c25f81c3106c36c39590fa61",
+        "bytes": 12108,
+        "proof": "pre_phase2_git_blob_identical:16ba465b:771a9a0f24456a493bcfd73e9d38d89d333729ad"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth/load_holo_v2.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/lib/load_holo_v2.py",
+        "sha256": "a1240de8f903c618af71962256d9bc85ca861a0fa0e4d8f6279aae7b877e5adf",
+        "bytes": 2929,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth/test_gguf_fast_distill.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/test_gguf_fast_distill.py",
+        "sha256": "12f68b29ea04102a00f00da22f5c8daf94f1c82bd5f735e43289df6b8ef85e11",
+        "bytes": 4231,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/distill/distill_qwen.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/distill_qwen.py",
+        "sha256": "769eb090a1389ee1ff1e66b2f45aa63f7779c2c58daf47f7f03dc66757386212",
+        "bytes": 6874,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/extensions/03_flat_llm/REPORT.md",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/REPORT.md",
+        "sha256": "e6c32c78df9f769af789a5442077fa4079713b21b1c16fb11aee14f20188e906",
+        "bytes": 6487,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/extensions/03_flat_llm/REPORT_DIAGNOSTICS.md",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/REPORT_DIAGNOSTICS.md",
+        "sha256": "3395bf777e5932a3c601ba280afadaca9884056c9b9ea42d702ce7b53c4eb6f1",
+        "bytes": 6367,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/extensions/03_flat_llm/TRAIN_REPORT.md",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/TRAIN_REPORT.md",
+        "sha256": "15f8e9ab65b79ccbd85e71e9c5ec534f2acaf0942ba28f37f48afd1f2769ffbf",
+        "bytes": 3555,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/extensions/03_flat_llm/complex_gpt2_compress.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/complex_gpt2_compress.py",
+        "sha256": "6c41e30342f5c03ac7c0522ec56601e66147999b8dec85b41eae29e3cab6f7ad",
+        "bytes": 13625,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/extensions/03_flat_llm/flat_llm_adapter.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/flat_llm_adapter.py",
+        "sha256": "90576645b69df4b5128d7b8cb32d676a04fe2ace6334a8a29bad3f64861dc4e1",
+        "bytes": 23930,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/extensions/03_flat_llm/gemma_complex_sweep.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/gemma_complex_sweep.py",
+        "sha256": "820fc14bd669309ad85bdba82114f374ff9822ac7a1c31dce25b89fceb4ee860",
+        "bytes": 12100,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/extensions/03_flat_llm/gguf_backend.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/gguf_backend.py",
+        "sha256": "65c2ecbae7deba68b5ab8cc30c7e1630b87a40304d67914708084e1eddb5c7b6",
+        "bytes": 9317,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/extensions/03_flat_llm/task3_diagnostics.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/task3_diagnostics.py",
+        "sha256": "975570c78dc5cd966cf2807d79cf797fa91c00affddc75b97870b5ab8b7a1ef9",
+        "bytes": 21913,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/extensions/03_flat_llm/train_adapter.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/train_adapter.py",
+        "sha256": "32ab9a91fd26c490522596f253c2a2d9e41e9d8e7629e91f4bf46ff24db8c0d0",
+        "bytes": 13112,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/README.md",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/README.md",
+        "sha256": "a66d769211063c949e7e454744b32c42622852c9460ce0f5622c54da6b1b5139",
+        "bytes": 2200,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/activation_compress.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/activation_compress.py",
+        "sha256": "0bf27c02d2ba4d6ccd2709d0119fc7b57ce17403b4df96d2d0a70aa1624bac4c",
+        "bytes": 13867,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/compress_and_finetune.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/compress_and_finetune.py",
+        "sha256": "eb84d6edf3c60dd2fecb592854e972e0a318751ce60ad5ebe3680e47c535e3b9",
+        "bytes": 10015,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/compressed_inference.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/compressed_inference.py",
+        "sha256": "621187493560d21f2e7ee917075d86f2104cf25847c2cd5f05e2609f69e158c0",
+        "bytes": 14086,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/eigen_attention.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/eigen_attention.py",
+        "sha256": "609deb0fe2c8fe88b2062b3c969f4b7e1b21c29df49246c60374179363d32ba2",
+        "bytes": 17955,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/eigen_gpt2.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/eigen_gpt2.py",
+        "sha256": "607ee664a7113d64da023d9d01ef430810f94d1eca2e8d5fcfea7c7580e403c6",
+        "bytes": 25739,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/gemma/FINAL_REPORT.md",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/gemma/FINAL_REPORT.md",
+        "sha256": "b7e397f0883f48c95140c0909ed6477229ba04eb2a9b0a9cd5d0339109c85123",
+        "bytes": 2625,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/gemma/GAMMA_REPORT.md",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/gemma/GAMMA_REPORT.md",
+        "sha256": "bc55833d1329c2d47a4719632a4e21335fa545226c362f77b25c76fd306320ff",
+        "bytes": 2618,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/gemma/calibrate_gemma.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/gemma/calibrate_gemma.py",
+        "sha256": "24db3517255f71e5ea7c9128c88a1d435d8dace7b3cd85a792f6aec47ad70448",
+        "bytes": 8550,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/gemma/step3_validate.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/gemma/step3_validate.py",
+        "sha256": "b253eb58a242aaa0c18524dc2aff976d2c7b58f73491f96ac7fb9e50bb378ba6",
+        "bytes": 6702,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/phase/PHASE_REPORT.md",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/phase/PHASE_REPORT.md",
+        "sha256": "26a36cf94244a262770ec00112c48dff6a79f0d756463badbed9e043427be4bf",
+        "bytes": 5303,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/phase/task1_plv.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/phase/task1_plv.py",
+        "sha256": "99cd5d86a707861bef99c180a8979c9e1443404777692aed82f1d9488207c171",
+        "bytes": 8951,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/phase/task2_dispersion.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/phase/task2_dispersion.py",
+        "sha256": "e5e075fdab19faf90a3d0dc5d1b3f5d5d4e57f59f85592412898b95d034a54fd",
+        "bytes": 5809,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/phase/tasks_345.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/phase/tasks_345.py",
+        "sha256": "6096ce5fbbc1b42973c0a99b547931da228f1a8ad9bb960958f1694bfeb65bca",
+        "bytes": 12310,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/results/REPORT_COMPRESSION_BARRIER.md",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/results/REPORT_COMPRESSION_BARRIER.md",
+        "sha256": "0f0d4b994d3f8c0eda515dd210fefbf006ba69d328070ce58c2854492a31d0fd",
+        "bytes": 3268,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/results/REPORT_SPECTRAL_COMPRESSION.md",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/results/REPORT_SPECTRAL_COMPRESSION.md",
+        "sha256": "f2b3584b9e3b0b127a94d0e25e313c52dfeb7fdd1c70fe3b46d31948c62c9b9a",
+        "bytes": 5811,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/run_eigen.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/run_eigen.py",
+        "sha256": "ca1dec5594f5bbdc7e31a2e684250561222ca8bf39de266fb098a710a57f91e0",
+        "bytes": 6524,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/spectral_compress.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/spectral_compress.py",
+        "sha256": "ce33d2c61c940514d2e90c04dfe8615ec386eafc9dd1319936d61126b8c5bcb5",
+        "bytes": 13673,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/spectral_llm.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/03_adapter/spectral_llm.py",
+        "sha256": "b8e0010a36fafbc05d54157802ab25f3619cea3596ef17c98fdccd6ec9121ee1",
+        "bytes": 14934,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral/sweeps/sweep.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/sweeps/sweep.py",
+        "sha256": "cd3d0e76d4a8fb4275903e074795d302b5ef514ec8fa1f8884f7f3bf1a1302ad",
+        "bytes": 34937,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/_archive/phase_projection_duplicate.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/phase_projection.py",
+        "sha256": "1484983cee21770b4fdb21077dff3f2c152a7f3b21e50e2241142ee39d271438",
+        "canonical_sha256_now": "e5f4accc4db4023ebb85c7348964f9c52a6313ce9666a2d882ca36d3cd37569e",
+        "bytes": 23348,
+        "proof": "pre_phase2_git_blob_identical:16ba465b:f3d6430843133a001fd008345c9ff0ad66e2fb24"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/load_holo_v2.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/lib/load_holo_v2.py",
+        "sha256": "a1240de8f903c618af71962256d9bc85ca861a0fa0e4d8f6279aae7b877e5adf",
+        "bytes": 2929,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/04_inference/__init__.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/__init__.py",
+        "sha256": "cc6e385ad0c51ca5274d109f4bc82117517185975a861817045854fdc6016f9f",
+        "bytes": 361,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/04_inference/attention.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/attention.py",
+        "sha256": "dd62140c6d54035025d465cfe819a4d12f4470cc68cf368b22af33497db8014d",
+        "bytes": 8401,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/04_inference/catalytic.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/catalytic.py",
+        "sha256": "3e8114dcab2b79a8e9d24bbc10ce729c73bbd65978beed9852f2e4d8bc7a8a5b",
+        "canonical_sha256_now": "41eaf533aa81da423cdb83c2edd1efc73a487a78b7d66dcb162dbfb46ee1b156",
+        "bytes": 6978,
+        "proof": "pre_phase2_git_blob_identical:16ba465b:4f3fd4b03ac5d3863e485685d9dc925604a5303d"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/04_inference/catalytic_core.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/catalytic_core.py",
+        "sha256": "06ff7594b0940172cfa9064a56aa1b0079bdbecf4bfa5e11449131b3d6796c35",
+        "bytes": 5521,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/04_inference/catalytic_inference.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/catalytic_inference.py",
+        "sha256": "d037603ad745b17a7deb03fa17cc247c129b3ab5d8e02aa5c2fd4093bb7a2d92",
+        "canonical_sha256_now": "e3e2220a4bfd7e61f0238eb45062104c1b22a97ef62fd41856d4ee3691f8a043",
+        "bytes": 4689,
+        "proof": "pre_phase2_git_blob_identical:16ba465b:ce60bb2e88701141a5e63810f1608a0deebbc567"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/04_inference/curvature.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/curvature.py",
+        "sha256": "c481017faf9e22fa30f81c644eb8381876668f69658d0b60edb1f402fccbc9d5",
+        "bytes": 709,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/04_inference/engine.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/engine.py",
+        "sha256": "5651535fdbb22e299a4e38db98ecee49669b3da40c4e9e63e7c5cfc3a4e56b85",
+        "bytes": 3470,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/04_inference/gpu_distill.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/gpu_distill.py",
+        "sha256": "7d2f0d1d8446627f745c6ce4ba658dafac3c3689f2f1096a0ebf40057119c3cf",
+        "canonical_sha256_now": "f8ccab869e95e7ca02dccb3afbf561448f1629fb291bc22ace6782be5abb0c4b",
+        "bytes": 7436,
+        "proof": "pre_phase2_git_blob_identical:16ba465b:bb808c2664b246c75ef4c9830352f5ed30ce85de"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/04_inference/hybrid.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/hybrid.py",
+        "sha256": "ed6a53d428d7f54ccdfa39153d8ed8a57d29e942a444af2f0109adc6fe14efb3",
+        "canonical_sha256_now": "e66bcbd068f2d4b88970344c1d39b1cd339960c432e6665381f5721e1e261124",
+        "bytes": 5825,
+        "proof": "pre_phase2_git_blob_identical:16ba465b:44028337f9364d868057172151142a0d5de8e365"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/04_inference/nvme_harness.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/nvme_harness.py",
+        "sha256": "1d132420fb2cadc3ea340548198cc5f19dd2f2997424da46cb41f823c90fcaff",
+        "canonical_sha256_now": "de9c21e3baf1230aaad25e7a03885f5e82146551a7677c25e5fc6bc18c3e1bd2",
+        "bytes": 14652,
+        "proof": "pre_phase2_git_blob_identical:16ba465b:ea1344b5fa57caa7e211b806e006eaef18f52e96"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/04_inference/phase.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/phase.py",
+        "sha256": "74479a860cb848010160897c7ca930890ff17cc013b1728e19e634379a2528ec",
+        "bytes": 502,
+        "proof": "live_sha256_identical"
+      },
+      {
+        "retired_path": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/04_inference/position.py",
+        "canonical_path": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/position.py",
+        "sha256": "2786e5689f9f06158aa495e4a024e84387a49a6a89d9c8aef419bb24f9f674c1",
+        "bytes": 889,
+        "proof": "live_sha256_identical"
+      }
+    ]
+  }
 }

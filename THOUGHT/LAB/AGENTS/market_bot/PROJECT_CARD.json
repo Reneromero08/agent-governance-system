@@ -7,7 +7,7 @@
     "MARKET_BOT",
     "CAT_CHAT/compass_agi"
   ],
-  "one_line_purpose": "Applied catalytic market experiment: Compass AGI regime detection plus cat_chat context reasoning over paper trading.",
+  "one_line_purpose": "Applied catalytic market experiment: Compass AGI regime detection over paper trading.",
   "honest_limitations": "Experimental and paper-only, with path dependencies and no test suite. The Trecena and resonance results are small-sample with p near 0.05 and do not establish a trading edge.",
   "do_not_cite": [
     "trading profitability",
@@ -16,8 +16,7 @@
     "paper results as live performance"
   ],
   "bridges": [
-    "absorbs CAT_CHAT/compass_agi regime detection",
-    "consumes cat_chat context reasoning",
+    "absorbs CAT_CHAT/compass_agi regime detection (imported by cat_chat/catalytic_chat/paradigm_aware_hydration.py)",
     "applied test of FORMULA semiotic claims"
   ],
   "path": "AGENTS/market_bot"
