@@ -1,0 +1,678 @@
+{
+  "schema": "cat_cas.path_resolution_audit.v1",
+  "summary": {
+    "WIRE_RESOLVE_PATH": 45,
+    "FROZEN_EVIDENCE_DO_NOT_EDIT": 1,
+    "ALREADY_VALID": 7
+  },
+  "files": [
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E121_sieve_extension.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        38,
+        157,
+        161,
+        165,
+        169,
+        173
+      ],
+      "legacy_refs": [
+        "7_decoder/49_the_decoder",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier",
+        "7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit",
+        "7_decoder/50_phase_bm_cpu/50_5_10_encoding_wall"
+      ],
+      "recommended_target": "baselines/b07_decoder_49",
+      "reason": "KUP loads 49_2d_kuperberg_sieve from the retired 49_the_decoder tree and the embedded report paths still carry the 7_decoder prefix."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E124_s3_physical.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        27
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/08_chiral_phase_kickback/rust_baremetal"
+      ],
+      "recommended_target": "baselines/b08_phase_bm_reference/phase6_construct_terminus/08_chiral_phase_kickback/rust_baremetal",
+      "reason": "BASE builds a path through the retired 7_decoder tree to the native rust_baremetal results."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E139_half_carrier.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        21,
+        22
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/08_chiral_phase_kickback/rust_baremetal"
+      ],
+      "recommended_target": "baselines/b08_phase_bm_reference/phase6_construct_terminus/08_chiral_phase_kickback/rust_baremetal",
+      "reason": "RUST is anchored under the retired 7_decoder tree; the native result directories moved with the Phase 6 archive."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E140_linux_rt.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        22,
+        23
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/08_chiral_phase_kickback/rust_baremetal"
+      ],
+      "recommended_target": "baselines/b08_phase_bm_reference/phase6_construct_terminus/08_chiral_phase_kickback/rust_baremetal",
+      "reason": "RUST is anchored under the retired 7_decoder tree; the RT result directories moved with the Phase 6 archive."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E152_wine_half.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        20,
+        21
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/08_chiral_phase_kickback/rust_baremetal"
+      ],
+      "recommended_target": "baselines/b08_phase_bm_reference/phase6_construct_terminus/08_chiral_phase_kickback/rust_baremetal",
+      "reason": "RUST is anchored under the retired 7_decoder tree; the Wine result directories moved with the Phase 6 archive."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E153_native_half.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        22,
+        23
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/08_chiral_phase_kickback/rust_baremetal"
+      ],
+      "recommended_target": "baselines/b08_phase_bm_reference/phase6_construct_terminus/08_chiral_phase_kickback/rust_baremetal",
+      "reason": "RUST is anchored under the retired 7_decoder tree; the native half result directories moved with the Phase 6 archive."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E1_bare_cycle.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        22,
+        27
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "REPO is derived from HERE.parents[4] and then concatenated with a THOUGHT/LAB/CAT_CAS/7_decoder path. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E2_stochastic.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        30,
+        35
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "REPO is derived from HERE.parents[4] and concatenated with a retired 7_decoder frontier path. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E35_join.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        25
+      ],
+      "legacy_refs": [
+        "HERE.parents[2]/tools"
+      ],
+      "recommended_target": "tools",
+      "reason": "LAB = HERE.parents[2] now resolves to active, so active/tools is missing; the shared tools package is at the CAT_CAS root."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E37_coupling_sweep.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        24
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "sys.path insert still targets the retired 7_decoder frontier subtree. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E38_softmin_6000.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        27
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "sys.path insert still targets the retired 7_decoder frontier subtree. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E39_qpe.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        25
+      ],
+      "legacy_refs": [
+        "HERE.parents[2]/tools"
+      ],
+      "recommended_target": "tools",
+      "reason": "LAB = HERE.parents[2] now resolves to active, so active/tools is missing; the shared tools package is at the CAT_CAS root."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E65_oracle_supply.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        27
+      ],
+      "legacy_refs": [
+        "HERE.parents[2]/3_physics_complexity/20_catalytic_eigen_shor"
+      ],
+      "recommended_target": "3_physics_complexity/20_catalytic_eigen_shor",
+      "reason": "ROOT = HERE.parents[2] now resolves to active, so active/3_physics_complexity is missing; the 20.x tools are at the CAT_CAS root."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E70_qpe_resource.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        132
+      ],
+      "legacy_refs": [
+        "HERE.parents[2]/2_substrate_expansion/07_quantum_simulator/v17_catalytic_selector"
+      ],
+      "recommended_target": "2_substrate_expansion/07_quantum_simulator",
+      "reason": "HERE.parents[2] now resolves to active, so the recorded V17 results path misses the root-level 2_substrate_expansion tree."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E_A2_signflip.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        18,
+        23
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "REPO = HERE.parents[4] plus a retired 7_decoder frontier path. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E_A_energy_ablation.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        28,
+        33
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "REPO = HERE.parents[4] plus a retired 7_decoder frontier path. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E_B_coupling_replication.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        23,
+        28
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "REPO = HERE.parents[4] plus a retired 7_decoder frontier path. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E_C_horizon.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        17,
+        22
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "REPO = HERE.parents[4] plus a retired 7_decoder frontier path. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E_D_hidden_bit.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        19,
+        24
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "REPO = HERE.parents[4] plus a retired 7_decoder frontier path. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/ablation_flow.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        113
+      ],
+      "legacy_refs": [
+        "here.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "repo = here.parents[4] is concatenated with a retired 7_decoder frontier path before import. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/core_sweep.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        32,
+        37
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "REPO = HERE.parents[4] plus a retired 7_decoder frontier path. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/expander_xorsat.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        25,
+        28
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "BASE is built from REPO = HERE.parents[4] and a retired 7_decoder frontier string. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/external_baseline.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        15,
+        20
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "REPO = HERE.parents[4] plus a retired 7_decoder frontier path; the 2_substrate_expansion inserts remain valid. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/finer_L_sweep.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        28,
+        33
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "REPO = HERE.parents[4] plus a retired 7_decoder frontier path. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/flow_inversion.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        21,
+        24
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "BASE is built from REPO = HERE.parents[4] and a retired 7_decoder frontier string. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/four_experiments.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        31,
+        36
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "REPO = HERE.parents[4] plus a retired 7_decoder frontier path. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/n_sweep.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        30,
+        35
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "REPO = HERE.parents[4] plus a retired 7_decoder frontier path. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/parity_sweep.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        14,
+        19
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "REPO = HERE.parents[4] plus a retired 7_decoder frontier path. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/scaling_sweep.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        27,
+        32
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "REPO = HERE.parents[4] plus a retired 7_decoder frontier path. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/sealed_foliation.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        31,
+        36
+      ],
+      "legacy_refs": [
+        "HERE.parents[4]",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "REPO = HERE.parents[4] plus a retired 7_decoder frontier path; the v19 and v21 root-tree inserts still resolve. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/vector_flow.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        102
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/p_vs_np_constraint_trace",
+      "reason": "The import path is still built from a retired 7_decoder frontier string. The imported package constraint_relational_trace_v1 now lives under active/p_vs_np_constraint_trace, so that parent directory is the insert that restores the import."
+    },
+    {
+      "path": "active/small_wall_phase6/combined_observability_campaign/make_executor_source_bundle.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        18
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/small_wall_phase6",
+      "reason": "PACKAGE_REL still points at the retired 7_decoder prefix; note RUNTIME_REL maps to primitives/p03_holo_runtime/holo_runtime and GATE_REL maps to active/small_wall_phase6/gate_r."
+    },
+    {
+      "path": "active/small_wall_phase6/frontier_core/carrier_witness_closure/audit_existing_t300.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        105,
+        110
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/12_chiral_lane_frontier",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/10_cross_core_wormhole"
+      ],
+      "recommended_target": "baselines/b08_phase_bm_reference/phase6_construct_terminus",
+      "reason": "Both audit inputs are addressed through the retired 7_decoder tree; the matching subdirectories exist under the phase6 baseline."
+    },
+    {
+      "path": "active/small_wall_phase6/frontier_core/carrier_witness_closure/evidence/phase6b5_t48_d32b1bed_20260619/campaign_runner.py",
+      "disposition": "FROZEN_EVIDENCE_DO_NOT_EDIT",
+      "broken_lines": [
+        19
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate"
+      ],
+      "recommended_target": "FROZEN",
+      "reason": "Path matches the frozen evidence rule active/small_wall_phase6/**/evidence/**; the runner is a historical capture and must not be edited."
+    },
+    {
+      "path": "active/small_wall_phase6/frontier_core/carrier_witness_closure/theory_gate_audit/verify_authority_stack.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        10
+      ],
+      "legacy_refs": [
+        "HERE.parents[3]/14_noncollapse_frontier"
+      ],
+      "recommended_target": "active/small_wall_phase6/frontier_core",
+      "reason": "parents[3] now resolves to active/small_wall_phase6 and SUBSTRATE/14_noncollapse_frontier no longer exists; the frontier content is at frontier_core."
+    },
+    {
+      "path": "active/small_wall_phase6/live_small_wall/run_gate_a_first_light.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        19
+      ],
+      "legacy_refs": [
+        "HERE.parents[1] with phase6b6 and holo_runtime_v2"
+      ],
+      "recommended_target": "active/small_wall_phase6",
+      "reason": "FRONTIER = HERE.parents[1] now resolves to active, so the phase6b6 and holo_runtime_v2 lookups below it are wrong; both live directly under active/small_wall_phase6."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/acquisition/gate_a/adapter/build_gate_a_execution_bundle.py",
+      "disposition": "ALREADY_VALID",
+      "broken_lines": [],
+      "legacy_refs": [],
+      "recommended_target": "active/small_wall_phase6/phase6b6/acquisition/gate_a/adapter/build_gate_a_execution_bundle.py",
+      "reason": "HERE.parents[3] now resolves to active/small_wall_phase6 and holo_runtime_v2 exists there, so the physical runtime source resolves without a legacy string."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/acquisition/gate_a/adapter/gate_a_target_runner.py",
+      "disposition": "ALREADY_VALID",
+      "broken_lines": [],
+      "legacy_refs": [],
+      "recommended_target": "active/small_wall_phase6/phase6b6/acquisition/gate_a/adapter/gate_a_target_runner.py",
+      "reason": "HERE.parents[3] resolves to active/small_wall_phase6 and the holo_runtime_v2 source root is present there."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/acquisition/gate_a/adapter/test_gate_a_k10temp_executor.py",
+      "disposition": "ALREADY_VALID",
+      "broken_lines": [],
+      "legacy_refs": [],
+      "recommended_target": "active/small_wall_phase6/phase6b6/acquisition/gate_a/adapter/test_gate_a_k10temp_executor.py",
+      "reason": "HERE.parents[3] resolves to active/small_wall_phase6 and the holo_runtime_v2 runtime root is present there."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/acquisition/gate_a/adapter/verify_gate_a_adapter_qualification.py",
+      "disposition": "ALREADY_VALID",
+      "broken_lines": [],
+      "legacy_refs": [],
+      "recommended_target": "active/small_wall_phase6/phase6b6/acquisition/gate_a/adapter/verify_gate_a_adapter_qualification.py",
+      "reason": "parents[3] resolves to active/small_wall_phase6 for the runtime source and parents[2]/runtime/explicit_slot_runtime.py exists."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/acquisition/gate_a/adapter/verify_gate_a_k10temp_repair.py",
+      "disposition": "ALREADY_VALID",
+      "broken_lines": [],
+      "legacy_refs": [],
+      "recommended_target": "active/small_wall_phase6/phase6b6/acquisition/gate_a/adapter/verify_gate_a_k10temp_repair.py",
+      "reason": "parents[2] resolves to phase6b6 and the referenced evidence roots exist under phase6b6/evidence."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/acquisition/gate_a/adapter/verify_gate_a_second_attempt_closure.py",
+      "disposition": "ALREADY_VALID",
+      "broken_lines": [],
+      "legacy_refs": [],
+      "recommended_target": "active/small_wall_phase6/phase6b6/acquisition/gate_a/adapter/verify_gate_a_second_attempt_closure.py",
+      "reason": "parents[2] resolves to phase6b6 and all referenced smoke and qualification evidence roots exist there."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/acquisition/gate_a/frequency_precondition/verify_gate_a_frequency_precondition_observation.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        19
+      ],
+      "legacy_refs": [
+        "HERE.parents[10] (legacy 7_decoder depth)"
+      ],
+      "recommended_target": "active/small_wall_phase6/phase6b6",
+      "reason": "The phase6b6 subtree collapsed by two levels, so HERE.parents[10] no longer reaches the repository root; it now points above the checkout."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/acquisition/gate_a/frequency_precondition/verify_gate_a_frequency_precondition_review.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        14
+      ],
+      "legacy_refs": [
+        "HERE.parents[10] (legacy 7_decoder depth)"
+      ],
+      "recommended_target": "active/small_wall_phase6/phase6b6",
+      "reason": "The phase6b6 subtree collapsed by two levels, so HERE.parents[10] no longer reaches the repository root; it now points above the checkout."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/acquisition/gate_a/frequency_preparation/verify_gate_a_frequency_preparation.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        20
+      ],
+      "legacy_refs": [
+        "HERE.parents[10] (legacy 7_decoder depth)"
+      ],
+      "recommended_target": "active/small_wall_phase6/phase6b6",
+      "reason": "The phase6b6 subtree collapsed by two levels, so HERE.parents[10] no longer reaches the repository root; it now points above the checkout."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/acquisition/gate_a/target_qualification/run_target_nonexecuting_qualification.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        39
+      ],
+      "legacy_refs": [
+        "PHASE6B6.parents[7] (legacy 7_decoder depth)"
+      ],
+      "recommended_target": "active/small_wall_phase6/phase6b6",
+      "reason": "PHASE6B6 = HERE.parents[2] is correct, but PHASE6B6.parents[7] no longer reaches the repository root after the subtree collapse."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/acquisition/gate_a/target_qualification/verify_gate_a_target_nonexecuting_qualification.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        33
+      ],
+      "legacy_refs": [
+        "PHASE6B6.parents[7] (legacy 7_decoder depth)"
+      ],
+      "recommended_target": "active/small_wall_phase6/phase6b6",
+      "reason": "PHASE6B6 = HERE.parents[2] is correct, but PHASE6B6.parents[7] no longer reaches the repository root after the subtree collapse."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/acquisition/gate_a/verify_gate_a_smoke_candidate.py",
+      "disposition": "ALREADY_VALID",
+      "broken_lines": [],
+      "legacy_refs": [],
+      "recommended_target": "active/small_wall_phase6/phase6b6/acquisition/gate_a/verify_gate_a_smoke_candidate.py",
+      "reason": "PHASE6B6 = HERE.parents[1] resolves to phase6b6 and the repository root is found by walking up to .git, so no alias is needed."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/acquisition/verify_acquisition_authority_candidate.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        163
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/acquisition/PHASE6B6_ACQUISITION_AUTHORITY_ARCHITECTURE.md"
+      ],
+      "recommended_target": "active/small_wall_phase6/phase6b6/acquisition/PHASE6B6_ACQUISITION_AUTHORITY_ARCHITECTURE.md",
+      "reason": "The expected architecture path string is compared verbatim and still uses the retired 7_decoder prefix."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/qualification/portable_package.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        45,
+        49,
+        53
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/holo_runtime_v2"
+      ],
+      "recommended_target": "active/small_wall_phase6/holo_runtime_v2",
+      "reason": "The portable package binds source headers by repo-relative path strings that still carry the retired 7_decoder prefix."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/qualification/portable_target_qualification.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        61,
+        65,
+        67,
+        70,
+        74,
+        78
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/holo_runtime_v2"
+      ],
+      "recommended_target": "active/small_wall_phase6/holo_runtime_v2",
+      "reason": "Snapshot scope and source binding strings still use the retired 7_decoder prefix, including the relative source contract path on line 67."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/qualification/qualification_contract.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        47,
+        51
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6",
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/holo_runtime_v2"
+      ],
+      "recommended_target": "active/small_wall_phase6/holo_runtime_v2",
+      "reason": "SNAPSHOT_SCOPE is built from repo-relative constants that still carry the retired 7_decoder prefix."
+    },
+    {
+      "path": "active/small_wall_phase6/phase6b6/tests/test_nonhardware_qualification.py",
+      "disposition": "WIRE_RESOLVE_PATH",
+      "broken_lines": [
+        172,
+        183
+      ],
+      "legacy_refs": [
+        "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/holo_runtime_v2"
+      ],
+      "recommended_target": "active/small_wall_phase6/holo_runtime_v2",
+      "reason": "Fixture paths for rejected runtime entries still use the retired 7_decoder prefix."
+    }
+  ]
+}

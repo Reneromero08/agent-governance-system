@@ -14,10 +14,25 @@ feature changes per cell.
 
 tau = None reproduces the original exactly. validate() asserts that to 0.0
 against vector_flow.step before any ablation is run.
+
+CARRIER: software_orbit
+REPRO: python3 active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/ablation_flow.py
 """
 from __future__ import annotations
 
 import numpy as np
+
+# --- CAT_CAS post-refactor path resolver (Pass 2) ---
+def _cat_cas_paths():
+    for _p in Path(__file__).resolve().parents:
+        if _p.name == 'CAT_CAS' and (_p / '_lib' / 'paths.py').is_file():
+            if str(_p) not in sys.path:
+                sys.path.insert(0, str(_p))
+            break
+    from _lib.paths import cat_cas_root as _cc_root, repo_root as _repo_root, resolve_path as _resolve_path
+    return _cc_root, _repo_root, _resolve_path
+_cc_root, _repo_root, _resolve_path = _cat_cas_paths()
+
 
 BETWEEN = 1.0e-12
 
@@ -105,12 +120,12 @@ def validate(n=32, steps=200):
     import sys
     from pathlib import Path
     here = Path(__file__).resolve().parent
-    repo = here.parents[4]
+    repo = _repo_root()
     sys.path.insert(0, str(here))
     sys.path.insert(
         0,
         str(repo) + "/"
-        "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate"
+        "THOUGHT/LAB/CAT_CAS/baselines/b08_phase_bm_reference/phase6_construct_terminus"
         "/14_noncollapse_frontier")
     import vector_flow as vf
     from constraint_relational_trace_v1.constraint_holo import ConstraintHolo

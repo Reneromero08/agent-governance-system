@@ -35,7 +35,7 @@
       "status": "DORMANT_GOLD",
       "front_door": "HOLO_WEIGHTS/docs/LAB_HISTORY.md",
       "one_line_purpose": "Weights-as-.holo catalytic inference on Qwen3.6-27B, SVD-distilling real weights onto eigenbasis geometry without materializing matrices.",
-      "cat_cas_bridge": "W-level rank wall mirrors 49_the_decoder; native/ 431/431 byte-copies mapped in CANONICAL_POINTERS.json"
+      "cat_cas_bridge": "W-level rank wall mirrors 49_the_decoder; native/ 431/431 byte-copies retired and pointer-mapped in CANONICAL_POINTERS.json"
     },
     {
       "name": "MARKET_BOT",

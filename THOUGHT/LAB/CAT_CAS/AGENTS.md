@@ -197,7 +197,7 @@ If a question is answered above, quote it and stop. Do not re-measure it.
 ## 2. What is actually open
 
 All active open targets are indexed in `THREE_WALLS_INDEX.md` (`C-Wall 0..4`) and tracked
-in `neon_catalytic_phase_frontier/moonshot_core/TREE_LEDGER.md`:
+in `active/c_wall_2_multitape/moonshot_core/TREE_LEDGER.md`:
 
 - `C-Wall 0` (Dihedral fold / HSP): re-encode `50.14` to reach the missing `sin` quadrature
   in `poly(log N)` shots, beating Kuperberg `2^{O(sqrt n)}` (or prove `>= 2^{Omega(sqrt n)}`).

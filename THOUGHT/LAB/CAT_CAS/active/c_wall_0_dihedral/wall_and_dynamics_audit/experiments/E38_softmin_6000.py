@@ -9,6 +9,9 @@ late-window mean and slope. Pre-registered in goals/PREREGISTRATION_TASK3.md.
 
 Execution is one process per seed. The design is unchanged: T = 6000, 15 seeds,
 logging every 500. Only the wall-clock strategy is parallel.
+
+CARRIER: software_orbit
+REPRO: python3 active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E38_softmin_6000.py
 """
 from __future__ import annotations
 
@@ -20,11 +23,23 @@ from pathlib import Path
 
 import numpy as np
 
+# --- CAT_CAS post-refactor path resolver (Pass 2) ---
+def _cat_cas_paths():
+    for _p in Path(__file__).resolve().parents:
+        if _p.name == 'CAT_CAS' and (_p / '_lib' / 'paths.py').is_file():
+            if str(_p) not in sys.path:
+                sys.path.insert(0, str(_p))
+            break
+    from _lib.paths import cat_cas_root as _cc_root, repo_root as _repo_root, resolve_path as _resolve_path
+    return _cc_root, _repo_root, _resolve_path
+_cc_root, _repo_root, _resolve_path = _cat_cas_paths()
+
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(
     0,
-    str(HERE.parents[2] / "7_decoder/50_phase_bm_cpu/"
+    str(_cc_root() / "baselines/b08_phase_bm_reference/exp50_root/"
         "50_6_fixed_point_substrate/14_noncollapse_frontier"),
 )
 

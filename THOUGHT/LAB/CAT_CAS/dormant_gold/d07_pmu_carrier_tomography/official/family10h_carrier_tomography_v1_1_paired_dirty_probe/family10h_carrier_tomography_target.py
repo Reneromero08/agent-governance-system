@@ -25,6 +25,20 @@ from typing import Any
 
 import family10h_carrier_tomography_public as public
 
+# --- CAT_CAS post-refactor data resolver (Pass 2) ---
+def _resolve_d07_tsv(path_obj: Path) -> Path:
+    if path_obj.exists():
+        return path_obj
+    import sys as _sys
+    for _p in Path(__file__).resolve().parents:
+        if _p.name == 'CAT_CAS' and (_p / '_lib' / 'paths.py').is_file():
+            if str(_p) not in _sys.path:
+                _sys.path.insert(0, str(_p))
+            from _lib.paths import resolve_path as _rp
+            return _rp(path_obj)
+    return path_obj
+
+
 
 SOURCE_FILE_NAMES = [
     "CARRIER_TOMOGRAPHY_CONTRACT.md",
@@ -293,7 +307,7 @@ def write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
 def validate_schedule_artifacts(source_root: Path) -> dict[str, Any]:
     schedule_path = source_root / "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.json"
     sidecar_path = source_root / "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.sha256"
-    tsv_path = source_root / "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.tsv"
+    tsv_path = _resolve_d07_tsv(source_root / "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.tsv")
     require(schedule_path.exists(), "schedule JSON missing")
     require(sidecar_path.exists(), "schedule sidecar missing")
     require(tsv_path.exists(), "schedule TSV missing")
@@ -4530,7 +4544,7 @@ def execute_authorized(source_root: Path, output_root: Path) -> dict[str, Any]:
         runtime_env = os.environ.copy()
         runtime_env[RUNTIME_AUTHORITY_ENV] = public.TRANSACTION_RUN_ID
         completed = subprocess.run(
-            [str(runtime), "--execute-schedule", str(source_root / "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.tsv"), str(output_root)],
+            [str(runtime), "--execute-schedule", str(_resolve_d07_tsv(source_root / "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.tsv")), str(output_root)],
             text=True,
             capture_output=True,
             timeout=3600,

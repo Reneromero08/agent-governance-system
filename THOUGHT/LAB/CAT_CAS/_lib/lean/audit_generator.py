@@ -19,11 +19,13 @@ Output is pure ASCII and byte-for-byte deterministic for a given input.
 
 import argparse
 import json
+import re
 import sys
 from typing import List, Sequence
 
 NL = chr(10)
 SORRY_TOKENS = ("sorry", "admit")
+_SORRY_WORD_RE = re.compile(r"\b(?:sorry|admit)\b", re.IGNORECASE)
 
 HEADER_LINES = [
     "-- SPDX-License-Identifier: Apache-2.0",
@@ -71,10 +73,8 @@ def _clean_name(value, kind: str) -> str:
         for ch in segment[1:]:
             if not _is_ident_part(ch):
                 raise ValueError(kind + " is not a dotted Lean identifier: " + repr(value))
-    lowered = name.lower()
-    for token in SORRY_TOKENS:
-        if token in lowered:
-            raise ValueError(kind + " must not contain the token " + repr(token))
+        if segment.lower() in SORRY_TOKENS:
+            raise ValueError(kind + " must not contain the forbidden tactic token " + repr(segment))
     return name
 
 
@@ -107,10 +107,8 @@ def render(module: str, theorems: Sequence[str]) -> str:
     text = NL.join(lines) + NL
     if not text.isascii():
         raise ValueError("generated audit must be pure ASCII")
-    lowered = text.lower()
-    for token in SORRY_TOKENS:
-        if token in lowered:
-            raise ValueError("generated audit must contain zero " + repr(token) + " tokens")
+    if _SORRY_WORD_RE.search(text):
+        raise ValueError("generated audit must contain zero sorry/admit tactic tokens")
     return text
 
 
@@ -140,8 +138,12 @@ def self_test() -> int:
         problems.append("rendered output does not match the expected literal")
     if not actual.isascii():
         problems.append("rendered output is not pure ASCII")
-    if "sorry" in actual.lower():
-        problems.append("rendered output contains a sorry token")
+    if _SORRY_WORD_RE.search(actual):
+        problems.append("rendered output contains a sorry/admit tactic token")
+    # Valid identifier containing substring 'admit' must be accepted
+    adm_out = render(module, ["CatCasLib.admissible_bound"])
+    if "#print axioms CatCasLib.admissible_bound" not in adm_out:
+        problems.append("valid identifier containing substring 'admit' was wrongly rejected")
     deduped = render(module, ["CatCasLib.demo_one", "CatCasLib.demo_one", "CatCasLib.demo_two"])
     if deduped != SELF_TEST_EXPECTED:
         problems.append("duplicate theorem names are not collapsed deterministically")

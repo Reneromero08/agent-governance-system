@@ -1,0 +1,1081 @@
+{
+  "schema": "cat_cas.d07_data_path_audit.v1",
+  "summary": {
+    "official_readers": 9,
+    "official_affected": 8,
+    "screens_readers": 54,
+    "screens_affected": 54,
+    "orbit_coupling_readers": 14,
+    "orbit_coupling_affected": 0,
+    "total_readers": 77,
+    "total_affected": 62
+  },
+  "readers": [
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/official/family10h_carrier_tomography_v1/family10h_carrier_tomography_public.py",
+      "tier": "official",
+      "tsv_lines": [
+        114
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "official/family10h_carrier_tomography_v1",
+      "notes": "Reads the moved CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.tsv; HERE/source_root path must resolve to this dump."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/official/family10h_carrier_tomography_v1/family10h_carrier_tomography_target.py",
+      "tier": "official",
+      "tsv_lines": [
+        32,
+        296,
+        4492
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "official/family10h_carrier_tomography_v1",
+      "notes": "Reads the moved CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.tsv; HERE/source_root path must resolve to this dump."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/official/family10h_carrier_tomography_v1_1_paired_dirty_probe/family10h_carrier_tomography_public.py",
+      "tier": "official",
+      "tsv_lines": [
+        114
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "official/family10h_carrier_tomography_v1_1_paired_dirty_probe",
+      "notes": "Reads the moved CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.tsv; HERE/source_root path must resolve to this dump."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/official/family10h_carrier_tomography_v1_1_paired_dirty_probe/family10h_carrier_tomography_target.py",
+      "tier": "official",
+      "tsv_lines": [
+        32,
+        296,
+        4533
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "official/family10h_carrier_tomography_v1_1_paired_dirty_probe",
+      "notes": "Reads the moved CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.tsv; HERE/source_root path must resolve to this dump."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/official/family10h_relation_spatial_pair_readout_v1/relation_spatial_target.py",
+      "tier": "official",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "official/family10h_relation_spatial_pair_readout_v1",
+      "notes": "References small local RELATION_GRAMMAR.tsv plus the moved RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv; grammar stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/official/family10h_relation_spatial_pair_readout_v1/run_relation_spatial_pair_readout.py",
+      "tier": "official",
+      "tsv_lines": [
+        21,
+        24
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "official/family10h_relation_spatial_pair_readout_v1",
+      "notes": "References small local RELATION_GRAMMAR.tsv plus the moved RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv; grammar stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/official/family10h_relation_spatial_pair_readout_v1_1_segmented/relation_spatial_target.py",
+      "tier": "official",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "official/family10h_relation_spatial_pair_readout_v1_1_segmented",
+      "notes": "References small local RELATION_GRAMMAR.tsv plus the moved RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv; grammar stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/official/family10h_relation_spatial_pair_readout_v1_1_segmented/run_relation_spatial_pair_readout.py",
+      "tier": "official",
+      "tsv_lines": [
+        21,
+        24
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "official/family10h_relation_spatial_pair_readout_v1_1_segmented",
+      "notes": "References small local RELATION_GRAMMAR.tsv plus the moved RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv; grammar stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/orbitstate_gain_covariant_confirmation_v1/gain_covariant_confirmation_public.py",
+      "tier": "orbit_coupling",
+      "tsv_lines": [
+        43,
+        1612,
+        1615
+      ],
+      "needs_resolve_path": false,
+      "target_data_dir": "LOCAL_SMALL_TSV",
+      "notes": "Only references a sub-100 KB local schedule that remains in dormant_gold; no bulk-data resolve needed."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/orbitstate_gain_covariant_confirmation_v1/gain_covariant_confirmation_target.py",
+      "tier": "orbit_coupling",
+      "tsv_lines": [
+        49,
+        165,
+        168,
+        172,
+        231,
+        486,
+        488,
+        1098,
+        1267,
+        1271
+      ],
+      "needs_resolve_path": false,
+      "target_data_dir": "LOCAL_SMALL_TSV",
+      "notes": "Only references a sub-100 KB local schedule that remains in dormant_gold; no bulk-data resolve needed."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/orbitstate_gain_covariant_confirmation_v1/run_gain_covariant_confirmation_v1.py",
+      "tier": "orbit_coupling",
+      "tsv_lines": [
+        179,
+        410
+      ],
+      "needs_resolve_path": false,
+      "target_data_dir": "LOCAL_SMALL_TSV",
+      "notes": "Only references a sub-100 KB local schedule that remains in dormant_gold; no bulk-data resolve needed."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/orbitstate_independent_v2/orbitstate_independent_public.py",
+      "tier": "orbit_coupling",
+      "tsv_lines": [
+        43,
+        1333,
+        1336
+      ],
+      "needs_resolve_path": false,
+      "target_data_dir": "LOCAL_SMALL_TSV",
+      "notes": "Only references a sub-100 KB local schedule that remains in dormant_gold; no bulk-data resolve needed."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/orbitstate_independent_v2/orbitstate_independent_target.py",
+      "tier": "orbit_coupling",
+      "tsv_lines": [
+        49,
+        165,
+        168,
+        172,
+        231,
+        456,
+        458,
+        1026,
+        1194,
+        1198
+      ],
+      "needs_resolve_path": false,
+      "target_data_dir": "LOCAL_SMALL_TSV",
+      "notes": "Only references a sub-100 KB local schedule that remains in dormant_gold; no bulk-data resolve needed."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/orbitstate_independent_v2/run_orbitstate_independent_v2.py",
+      "tier": "orbit_coupling",
+      "tsv_lines": [
+        63,
+        425
+      ],
+      "needs_resolve_path": false,
+      "target_data_dir": "LOCAL_SMALL_TSV",
+      "notes": "Only references a sub-100 KB local schedule that remains in dormant_gold; no bulk-data resolve needed."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/transducer_calibration/adjudication_v2/confirmation_v2_public.py",
+      "tier": "orbit_coupling",
+      "tsv_lines": [
+        362
+      ],
+      "needs_resolve_path": false,
+      "target_data_dir": "LOCAL_SMALL_TSV",
+      "notes": "Only references a sub-100 KB local schedule that remains in dormant_gold; no bulk-data resolve needed."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/transducer_calibration/adjudication_v2/confirmation_v2_target.py",
+      "tier": "orbit_coupling",
+      "tsv_lines": [
+        60,
+        143,
+        150,
+        152
+      ],
+      "needs_resolve_path": false,
+      "target_data_dir": "LOCAL_SMALL_TSV",
+      "notes": "Only references a sub-100 KB local schedule that remains in dormant_gold; no bulk-data resolve needed."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/transducer_calibration/adjudication_v2/run_confirmation_v2.py",
+      "tier": "orbit_coupling",
+      "tsv_lines": [
+        47,
+        587,
+        604,
+        673
+      ],
+      "needs_resolve_path": false,
+      "target_data_dir": "LOCAL_SMALL_TSV",
+      "notes": "Only references a sub-100 KB local schedule that remains in dormant_gold; no bulk-data resolve needed."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/transducer_calibration/balanced_transducer_target.py",
+      "tier": "orbit_coupling",
+      "tsv_lines": [
+        25,
+        93,
+        108
+      ],
+      "needs_resolve_path": false,
+      "target_data_dir": "LOCAL_SMALL_TSV",
+      "notes": "Only references a sub-100 KB local schedule that remains in dormant_gold; no bulk-data resolve needed."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/transducer_calibration/independent_window_v3/independent_window_public.py",
+      "tier": "orbit_coupling",
+      "tsv_lines": [
+        392
+      ],
+      "needs_resolve_path": false,
+      "target_data_dir": "LOCAL_SMALL_TSV",
+      "notes": "Only references a sub-100 KB local schedule that remains in dormant_gold; no bulk-data resolve needed."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/transducer_calibration/independent_window_v3/independent_window_target.py",
+      "tier": "orbit_coupling",
+      "tsv_lines": [
+        67,
+        79,
+        206,
+        217,
+        835,
+        971,
+        1002,
+        1215,
+        1218
+      ],
+      "needs_resolve_path": false,
+      "target_data_dir": "LOCAL_SMALL_TSV",
+      "notes": "Only references a sub-100 KB local schedule that remains in dormant_gold; no bulk-data resolve needed."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/transducer_calibration/independent_window_v3/run_independent_window_v3.py",
+      "tier": "orbit_coupling",
+      "tsv_lines": [
+        51,
+        220,
+        464,
+        465,
+        801,
+        826,
+        947
+      ],
+      "needs_resolve_path": false,
+      "target_data_dir": "LOCAL_SMALL_TSV",
+      "notes": "Only references a sub-100 KB local schedule that remains in dormant_gold; no bulk-data resolve needed."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/transducer_calibration/run_balanced_transducer_calibration.py",
+      "tier": "orbit_coupling",
+      "tsv_lines": [
+        26
+      ],
+      "needs_resolve_path": false,
+      "target_data_dir": "LOCAL_SMALL_TSV",
+      "notes": "Only references a sub-100 KB local schedule that remains in dormant_gold; no bulk-data resolve needed."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/runs/family10h_carrier_tomography_v1_1_paired_dirty_probe_0/attempt_1/postrun_custody_audit.py",
+      "tier": "official",
+      "tsv_lines": [
+        317
+      ],
+      "needs_resolve_path": false,
+      "target_data_dir": "official/family10h_carrier_tomography_v1_1_paired_dirty_probe",
+      "notes": "Looks up CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.tsv as an inventory member name in run evidence, not as a filesystem data path."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/runs/family10h_primary_minus_sham_local_paired_differential_v1_0/attempt_1/OFFICIAL_LOCAL_PAIRED_LIVE_CONTROLLER.py",
+      "tier": "screens",
+      "tsv_lines": [
+        373
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Embedded remote shell reads LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES/$variant.tsv from the moved local paired dumps."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_primary_minus_sham_differential_v1/primary_minus_sham_differential_public.py",
+      "tier": "screens",
+      "tsv_lines": [
+        82,
+        124,
+        198
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_differential_v1/PRIMARY_MINUS_SHAM_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads the official segmented relation schedule and writes the moved PRIMARY_MINUS_SHAM_DIFFERENTIAL_SCHEDULES; local grammar stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_primary_minus_sham_local_paired_differential_v1/local_paired_differential_public.py",
+      "tier": "screens",
+      "tsv_lines": [
+        89,
+        131,
+        224
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads the official segmented relation schedule and writes the moved LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES; local grammar stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_balanced_phase_source_off_screen_v1/generated_source/relation_spatial_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_balanced_phase_source_off_screen_v1/generated_source",
+      "notes": "Bundled relation spatial package copy; its RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv moved to this generated_source dump while RELATION_GRAMMAR.tsv stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_loop_discovery_v1/generated_source/relation_spatial_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_composition_loop_discovery_v1/generated_source",
+      "notes": "Bundled relation spatial package copy; its RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv moved to this generated_source dump while RELATION_GRAMMAR.tsv stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_loop_discovery_v1/run_relation_composition_loop_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        475,
+        535,
+        546
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_composition_loop_discovery_v1/generated_source/COMPOSITION_LOOP_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and writes/indexes the moved schedule dir for this screen."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_loop_reset_screen_v1/generated_source/relation_spatial_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_composition_loop_reset_screen_v1/generated_source",
+      "notes": "Bundled relation spatial package copy; its RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv moved to this generated_source dump while RELATION_GRAMMAR.tsv stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_loop_reset_screen_v1/run_relation_composition_loop_reset_screen.py",
+      "tier": "screens",
+      "tsv_lines": [
+        587,
+        647,
+        658
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_composition_loop_reset_screen_v1/generated_source/COMPOSITION_LOOP_RESET_SCREEN_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and writes/indexes the moved schedule dir for this screen."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_phase_correction_discovery_v1/generated_source/relation_spatial_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_composition_phase_correction_discovery_v1/generated_source",
+      "notes": "Bundled relation spatial package copy; its RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv moved to this generated_source dump while RELATION_GRAMMAR.tsv stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_phase_correction_discovery_v1/run_relation_composition_phase_correction_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        774,
+        834,
+        845
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_composition_phase_correction_discovery_v1/generated_source/COMPOSITION_PHASE_CORRECTION_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and writes/indexes the moved schedule dir for this screen."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_replay_exclusion_discovery_v1/generated_source/relation_spatial_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_composition_replay_exclusion_discovery_v1/generated_source",
+      "notes": "Bundled relation spatial package copy; its RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv moved to this generated_source dump while RELATION_GRAMMAR.tsv stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_replay_exclusion_discovery_v1/run_relation_composition_replay_exclusion_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        590,
+        650,
+        661
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_composition_replay_exclusion_discovery_v1/generated_source/COMPOSITION_REPLAY_EXCLUSION_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and writes/indexes the moved schedule dir for this screen."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_fixed_marginal_order_discovery_v1/run_relation_fixed_marginal_order_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        330,
+        390,
+        400
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_lifetime_twin_v1/relation_lifetime_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        398,
+        461,
+        1282
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_lifetime_twin_v1",
+      "notes": "References small local RELATION_GRAMMAR.tsv plus the moved RELATION_LIFETIME_PUBLIC_SCHEDULE.tsv."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_lifetime_twin_v1/run_relation_lifetime_twin.py",
+      "tier": "screens",
+      "tsv_lines": [
+        29,
+        44,
+        129,
+        1699
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_lifetime_twin_v1",
+      "notes": "References small local RELATION_GRAMMAR.tsv plus the moved RELATION_LIFETIME_PUBLIC_SCHEDULE.tsv."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_loop_transport_source_off_screen_discovery_v1/run_relation_loop_transport_source_off_screen_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        160,
+        165,
+        773,
+        795,
+        803,
+        938
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset16_origin2048_ab_lifecycle_probe_v1/generated_source/relation_spatial_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_offset16_origin2048_ab_lifecycle_probe_v1/generated_source",
+      "notes": "Bundled relation spatial package copy; its RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv moved to this generated_source dump while RELATION_GRAMMAR.tsv stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset16_origin2048_ab_lifecycle_probe_v1/run_relation_offset16_origin2048_ab_lifecycle_probe.py",
+      "tier": "screens",
+      "tsv_lines": [
+        149,
+        154,
+        555,
+        598,
+        611,
+        747
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_offset16_origin2048_ab_lifecycle_probe_v1/generated_source/OFFSET16_ORIGIN2048_AB_LIFECYCLE_PROBE_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and writes/indexes the moved schedule dir for this screen."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset16_origin3072_ba_lifecycle_probe_v1/generated_source/relation_spatial_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_offset16_origin3072_ba_lifecycle_probe_v1/generated_source",
+      "notes": "Bundled relation spatial package copy; its RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv moved to this generated_source dump while RELATION_GRAMMAR.tsv stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset16_origin3072_ba_lifecycle_probe_v1/run_relation_offset16_origin3072_ba_lifecycle_probe.py",
+      "tier": "screens",
+      "tsv_lines": [
+        149,
+        154,
+        555,
+        598,
+        611,
+        747
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_offset16_origin3072_ba_lifecycle_probe_v1/generated_source/OFFSET16_ORIGIN3072_BA_LIFECYCLE_PROBE_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and writes/indexes the moved schedule dir for this screen."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset2_handoff_decay_discovery_v1/generated_source/relation_spatial_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_offset2_handoff_decay_discovery_v1/generated_source",
+      "notes": "Bundled relation spatial package copy; its RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv moved to this generated_source dump while RELATION_GRAMMAR.tsv stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset2_handoff_decay_discovery_v1/run_relation_offset2_handoff_decay_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        184,
+        210,
+        220
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_offset2_handoff_decay_discovery_v1/generated_source/OFFSET2_HANDOFF_DECAY_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and writes/indexes the moved schedule dir for this screen."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset2_signed_projection_source_off_screen_discovery_v1/run_relation_offset2_signed_projection_source_off_screen_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        142,
+        147,
+        532,
+        554,
+        562,
+        698
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset8_residue_discovery_v1/run_relation_offset8_residue_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        143,
+        148,
+        382,
+        411,
+        419,
+        561
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset_signed_source_off_sweep_discovery_v1/generated_source/relation_spatial_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_offset_signed_source_off_sweep_discovery_v1/generated_source",
+      "notes": "Bundled relation spatial package copy; its RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv moved to this generated_source dump while RELATION_GRAMMAR.tsv stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset_signed_source_off_sweep_discovery_v1/run_relation_offset_signed_source_off_sweep_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        146,
+        151,
+        536,
+        558,
+        568,
+        704
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_offset_signed_source_off_sweep_discovery_v1/generated_source/OFFSET_SIGNED_SOURCE_OFF_SWEEP_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and writes/indexes the moved schedule dir for this screen."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_only_matched_permutation_v1/relation_only_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        398,
+        461,
+        1282
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_only_matched_permutation_v1",
+      "notes": "References small local RELATION_GRAMMAR.tsv plus the moved RELATION_ONLY_PUBLIC_SCHEDULE.tsv."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_only_matched_permutation_v1/run_relation_only_matched_permutation.py",
+      "tier": "screens",
+      "tsv_lines": [
+        29,
+        44,
+        129,
+        1697
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_only_matched_permutation_v1",
+      "notes": "References small local RELATION_GRAMMAR.tsv plus the moved RELATION_ONLY_PUBLIC_SCHEDULE.tsv."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_orientation_balance_discovery_v1/run_relation_orientation_balance_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        138,
+        143,
+        305,
+        327,
+        335,
+        467
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_origin_scope_discovery_v1/run_relation_origin_scope_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        157,
+        162,
+        324,
+        355,
+        365,
+        499
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_palindrome_holonomy_source_off_screen_v1/generated_source/relation_spatial_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_palindrome_holonomy_source_off_screen_v1/generated_source",
+      "notes": "Bundled relation spatial package copy; its RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv moved to this generated_source dump while RELATION_GRAMMAR.tsv stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_palindrome_minus_block_source_off_screen_v1/generated_source/relation_spatial_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_palindrome_minus_block_source_off_screen_v1/generated_source",
+      "notes": "Bundled relation spatial package copy; its RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv moved to this generated_source dump while RELATION_GRAMMAR.tsv stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_prep_ablation_discovery_v1/run_relation_prep_ablation_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        136,
+        141,
+        336,
+        358,
+        366,
+        498
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_prep_axis_composition_screen_v1/generated_source/relation_spatial_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_prep_axis_composition_screen_v1/generated_source",
+      "notes": "Bundled relation spatial package copy; its RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv moved to this generated_source dump while RELATION_GRAMMAR.tsv stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_prep_mutation_discovery_v1/run_relation_prep_mutation_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        136,
+        141,
+        284,
+        306,
+        314,
+        446
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_query_odd_lifecycle_probe_v1/generated_source/relation_spatial_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_query_odd_lifecycle_probe_v1/generated_source",
+      "notes": "Bundled relation spatial package copy; its RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv moved to this generated_source dump while RELATION_GRAMMAR.tsv stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_query_odd_lifecycle_probe_v1/run_relation_query_odd_lifecycle_probe.py",
+      "tier": "screens",
+      "tsv_lines": [
+        146,
+        151,
+        677,
+        699,
+        707,
+        842
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_query_odd_lifecycle_probe_v1/generated_source/QUERY_ODD_LIFECYCLE_PROBE_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and writes/indexes the moved schedule dir for this screen."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_receiver_offset_sweep_discovery_v1/run_relation_receiver_offset_sweep_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        154,
+        159,
+        392,
+        414,
+        422,
+        557
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_rspatial_full_schedule_lifetime_reset_discovery_v1/run_relation_rspatial_full_schedule_lifetime_reset_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        144,
+        149,
+        536,
+        558,
+        566,
+        701
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_rspatial_full_schedule_source_off_reset_crosscheck_discovery_v1/run_relation_rspatial_full_schedule_source_off_reset_crosscheck_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        144,
+        149,
+        569,
+        591,
+        599,
+        734
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_rspatial_lifetime_reset_discovery_v1/run_relation_rspatial_lifetime_reset_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        140,
+        145,
+        441,
+        463,
+        471,
+        606
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_rspatial_origin_reset_tuning_discovery_v1/run_relation_rspatial_origin_reset_tuning_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        161,
+        166,
+        604,
+        626,
+        634,
+        770
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_rspatial_phase_mutation_discovery_v1/run_relation_rspatial_phase_mutation_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        148,
+        153,
+        598,
+        620,
+        628,
+        763
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_rspatial_phase_reset_reuse_discovery_v1/run_relation_rspatial_phase_reset_reuse_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        148,
+        153,
+        603,
+        625,
+        633,
+        768
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_rspatial_phase_source_restore_discovery_v1/run_relation_rspatial_phase_source_restore_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        148,
+        153,
+        606,
+        628,
+        636,
+        771
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_rspatial_reset_method_sweep_discovery_v1/run_relation_rspatial_reset_method_sweep_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        152,
+        157,
+        544,
+        566,
+        574,
+        709
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_rspatial_shift_sweep_discovery_v1/run_relation_rspatial_shift_sweep_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        138,
+        143,
+        622,
+        646,
+        655,
+        791
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_source_map_odd_composition_lifecycle_probe_v1/generated_source/relation_spatial_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_source_map_odd_composition_lifecycle_probe_v1/generated_source",
+      "notes": "Bundled relation spatial package copy; its RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv moved to this generated_source dump while RELATION_GRAMMAR.tsv stays local."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_source_map_odd_composition_lifecycle_probe_v1/run_relation_source_map_odd_composition_lifecycle_probe.py",
+      "tier": "screens",
+      "tsv_lines": [
+        703,
+        766,
+        779
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_source_map_odd_composition_lifecycle_probe_v1/generated_source/SOURCE_MAP_ODD_COMPOSITION_LIFECYCLE_PROBE_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and writes/indexes the moved schedule dir for this screen."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_temporal_lifetime_mutation_discovery_v1/run_relation_temporal_lifetime_mutation_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        148,
+        153,
+        646,
+        668,
+        676,
+        811
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_temporal_order_discovery_v1/run_relation_temporal_order_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        132,
+        137,
+        630,
+        652,
+        661,
+        796
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_temporal_source_off_discovery_v1/run_relation_temporal_source_off_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        136,
+        141,
+        667,
+        689,
+        697,
+        832
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_transform_kill_discovery_v1/run_relation_transform_kill_discovery.py",
+      "tier": "screens",
+      "tsv_lines": [
+        136,
+        141,
+        298,
+        320,
+        328,
+        460
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_primary_minus_sham_local_paired_differential_v1/LOCAL_PAIRED_DIFFERENTIAL_SCHEDULES",
+      "notes": "Reads round0_query_relation_pair.tsv from the local paired dumps and generates schedules at runtime; also names the official segmented schedule via SEGMENTED_ROOT."
+    },
+    {
+      "path": "dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_true_composition_replay_screen_v1/generated_source/relation_spatial_target.py",
+      "tier": "screens",
+      "tsv_lines": [
+        238,
+        241,
+        283,
+        400,
+        463,
+        1284
+      ],
+      "needs_resolve_path": true,
+      "target_data_dir": "screens/family10h_relation_true_composition_replay_screen_v1/generated_source",
+      "notes": "Bundled relation spatial package copy; its RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv moved to this generated_source dump while RELATION_GRAMMAR.tsv stays local."
+    }
+  ]
+}

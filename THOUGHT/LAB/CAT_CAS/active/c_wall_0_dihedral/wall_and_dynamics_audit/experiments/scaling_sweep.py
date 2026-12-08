@@ -11,6 +11,9 @@ Fixes applied, each traceable to an audit finding:
   ground truth      every XORSAT instance is GF(2)-checked; UNSAT rows excluded
   statistics        p_success(cap), median, p90, max, and the count censored
   seeds             20 per cell
+
+CARRIER: software_orbit
+REPRO: python3 active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/scaling_sweep.py
 """
 from __future__ import annotations
 
@@ -23,13 +26,25 @@ from pathlib import Path
 
 import numpy as np
 
+# --- CAT_CAS post-refactor path resolver (Pass 2) ---
+def _cat_cas_paths():
+    for _p in Path(__file__).resolve().parents:
+        if _p.name == 'CAT_CAS' and (_p / '_lib' / 'paths.py').is_file():
+            if str(_p) not in sys.path:
+                sys.path.insert(0, str(_p))
+            break
+    from _lib.paths import cat_cas_root as _cc_root, repo_root as _repo_root, resolve_path as _resolve_path
+    return _cc_root, _repo_root, _resolve_path
+_cc_root, _repo_root, _resolve_path = _cat_cas_paths()
+
+
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[4]
+REPO = _repo_root()
 sys.path.insert(0, str(HERE))
 sys.path.insert(
     0,
     str(REPO) + "/"
-    "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/"
+    "THOUGHT/LAB/CAT_CAS/baselines/b08_phase_bm_reference/phase6_construct_terminus/"
     "14_noncollapse_frontier",
 )
 
@@ -169,8 +184,8 @@ def main():
                 print(f"{fam:>22} {n:>4} {h:>7.3f} {int(T_MAX/h):>6} "
                       f"{s['solved']:>3}/{s['n']:<3} {s['p']:>6.2f} "
                       f"[{s['ci95'][0]:.2f},{s['ci95'][1]:.2f}] "
-                      f"{(int(s['median']) if s['median'] else 0):>7} "
-                      f"{(int(s['p90']) if s['p90'] else 0):>7} "
+                      f"{(int(s['median_unconditional']) if s['median_unconditional'] else 0):>7} "
+                      f"{(int(s['p90_unconditional']) if s['p90_unconditional'] else 0):>7} "
                       f"{(s['max'] if s['max'] else 0):>7}", flush=True)
                 out["family_rows"].append({"family": fam, "n": n, "h": h,
                                            "sat_instances": sat_rows, **s})

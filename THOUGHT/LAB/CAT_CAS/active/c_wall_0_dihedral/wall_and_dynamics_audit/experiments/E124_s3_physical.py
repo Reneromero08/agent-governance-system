@@ -16,16 +16,31 @@ E119's information-absence theorem. The Phenom-specific replication is not the m
 piece; the public orientation is not in the data.
 
 PREREG: goals/PREREG_E124_S3_PHYSICAL.md
+
+CARRIER: pdn_lockin
+REPRO: python3 active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E124_s3_physical.py
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
+import sys
+
+# --- CAT_CAS post-refactor path resolver (Pass 2) ---
+def _cat_cas_paths():
+    for _p in Path(__file__).resolve().parents:
+        if _p.name == 'CAT_CAS' and (_p / '_lib' / 'paths.py').is_file():
+            if str(_p) not in sys.path:
+                sys.path.insert(0, str(_p))
+            break
+    from _lib.paths import cat_cas_root as _cc_root, repo_root as _repo_root, resolve_path as _resolve_path
+    return _cc_root, _repo_root, _resolve_path
+_cc_root, _repo_root, _resolve_path = _cat_cas_paths()
+
 
 HERE = Path(__file__).resolve().parent
 PREG = HERE.parent / "goals" / "PREREG_E124_S3_PHYSICAL.md"
-BASE = (HERE.parents[2] / "7_decoder" / "50_phase_bm_cpu" /
-        "50_6_fixed_point_substrate" / "08_chiral_phase_kickback" / "rust_baremetal" /
+BASE = (_cc_root() / "baselines" / "b08_phase_bm_reference" / "phase6_construct_terminus" / "08_chiral_phase_kickback" / "rust_baremetal" /
         "results")
 
 

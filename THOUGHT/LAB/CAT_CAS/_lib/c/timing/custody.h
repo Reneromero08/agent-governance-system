@@ -13,6 +13,7 @@
 
 static inline int pin_to_core(int core) {
     cpu_set_t cpuset;
+    cpu_set_t checkset;
 
     if (core < 0 || core >= CPU_SETSIZE) {
         return -1;
@@ -22,6 +23,14 @@ static inline int pin_to_core(int core) {
     CPU_SET((size_t)core, &cpuset);
     if (sched_setaffinity(0, sizeof(cpu_set_t), &cpuset) != 0) {
         perror("sched_setaffinity");
+        return -1;
+    }
+    CPU_ZERO(&checkset);
+    if (sched_getaffinity(0, sizeof(cpu_set_t), &checkset) != 0) {
+        perror("sched_getaffinity");
+        return -1;
+    }
+    if (!CPU_ISSET((size_t)core, &checkset) || CPU_COUNT(&checkset) != 1) {
         return -1;
     }
     return 0;
@@ -52,16 +61,27 @@ static inline void *aligned_alloc_touched(size_t size, size_t align) {
 }
 
 /*
- * Allocate page-touched aligned memory and attempt mlock.  An mlock failure is
- * non-fatal; custody-critical tape/key/backup buffers use this path.
+ * Allocate page-touched aligned memory and attempt mlock.  Sets *mlock_ok to 1
+ * on success or 0 on failure so custody callers can verify or fail closed.
  */
-static inline void *aligned_alloc_mlock(size_t size, size_t align) {
+static inline void *aligned_alloc_mlock_ex(size_t size, size_t align, int *mlock_ok) {
     void *buf = aligned_alloc_touched(size, align);
+    int locked = 0;
 
     if (buf != NULL && size != 0) {
-        (void)mlock(buf, size);
+        if (mlock(buf, size) == 0) {
+            locked = 1;
+        }
+    }
+    if (mlock_ok != NULL) {
+        *mlock_ok = locked;
     }
     return buf;
+}
+
+static inline void *aligned_alloc_mlock(size_t size, size_t align) {
+    int locked = 0;
+    return aligned_alloc_mlock_ex(size, align, &locked);
 }
 
 static inline int custody_verify_buffer(const uint8_t *buf, size_t len,

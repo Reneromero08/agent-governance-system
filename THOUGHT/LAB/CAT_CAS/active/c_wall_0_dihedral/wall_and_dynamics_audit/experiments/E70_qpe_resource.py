@@ -12,6 +12,9 @@ PREREG: goals/PREREG_E70_QPE_RESOURCE_AUDIT.md, declared before this audit.
 
 This is a deterministic audit of recorded objects; the only re-run is the exact small-N
 QPE distribution. There is no sampling, so no CI is reported.
+
+CARRIER: software_orbit
+REPRO: python3 active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E70_qpe_resource.py
 """
 from __future__ import annotations
 
@@ -22,6 +25,18 @@ import sys
 from pathlib import Path
 
 import numpy as np
+
+# --- CAT_CAS post-refactor path resolver (Pass 2) ---
+def _cat_cas_paths():
+    for _p in Path(__file__).resolve().parents:
+        if _p.name == 'CAT_CAS' and (_p / '_lib' / 'paths.py').is_file():
+            if str(_p) not in sys.path:
+                sys.path.insert(0, str(_p))
+            break
+    from _lib.paths import cat_cas_root as _cc_root, repo_root as _repo_root, resolve_path as _resolve_path
+    return _cc_root, _repo_root, _resolve_path
+_cc_root, _repo_root, _resolve_path = _cat_cas_paths()
+
 
 HERE = Path(__file__).resolve().parent
 PREG = HERE.parent / "goals" / "PREREG_E70_QPE_RESOURCE_AUDIT.md"
@@ -129,7 +144,7 @@ def main():
                    0.0 < V15_GAMMA < 1.0))
 
     print(f"\n[5] the cotangent lift (V17)")
-    v17 = json.loads((Path(HERE.parents[2]) / "2_substrate_expansion"
+    v17 = json.loads((_cc_root() / "2_substrate_expansion"
                       / "07_quantum_simulator" / "v17_catalytic_selector"
                       / "exp_v17_catalytic_selector_results.json").read_text())
     lift = v17["lift"]

@@ -1,7 +1,7 @@
 """
 Canonical merged catalytic tape for CAT_CAS.
 
-Provenance — this module reconciles four formerly-divergent copies into one
+Provenance -- this module reconciles four formerly-divergent copies into one
 canonical source:
 
   - CAT_CAS/catalytic_tape.py (root) and 43_phase_math/catalytic_tape.py were
@@ -79,6 +79,13 @@ class CatalyticTape:
             for i in range(length):
                 pos = (off + i) % self.size_bytes
                 self.tape[pos] ^= b[i]
+        self._offset = 0
+        self.bytes_written = 0
+
+    def reset_for_reuse(self):
+        """Reset pointer and modification flag after a verified uncompute cycle."""
+        self.uncompute()
+        self.was_modified = False
 
     def verify(self):
         if not self.was_modified:
@@ -137,6 +144,13 @@ class BennettHistoryTape:
             for i in range(length):
                 pos = (offset + i) % self.size_bytes
                 self.tape[pos] ^= data_bytes[i]
+        self.next_offset = 0
+        self.bytes_written = 0
+
+    def reset_for_reuse(self):
+        """Reset pointer and modification flag after a verified uncompute cycle."""
+        self.uncompute()
+        self.was_modified = False
 
     def verify(self):
         if not self.was_modified:

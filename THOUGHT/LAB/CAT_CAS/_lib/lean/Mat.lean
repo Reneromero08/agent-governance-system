@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: Apache-2.0
-import CatalyticNC.Ring
+import Ring
 
 /-!
 # Matrices, Cut Subalgebras, Superdiagonal Truncation, and Jordan Shift (`CatalyticNC.Mat`)

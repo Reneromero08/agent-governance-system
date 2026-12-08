@@ -43,8 +43,15 @@ static inline uint64_t rdtsc_end(void) {
     return ((uint64_t)hi << 32) | lo;
 }
 
+#define CAT_CAS_HAS_HW_CLFLUSH 1
+
 static inline void clflush(volatile void *p) {
     __asm__ volatile("clflush (%0)" :: "r"(p));
+}
+
+static inline int clflush_checked(volatile void *p) {
+    clflush(p);
+    return 0;
 }
 
 #else /* !defined(__x86_64__) */
@@ -67,8 +74,15 @@ static inline uint64_t rdtsc_end(void) {
     return cat_cas_monotonic_ns();
 }
 
+#define CAT_CAS_HAS_HW_CLFLUSH 0
+
 static inline void clflush(volatile void *p) {
     (void)p;
+}
+
+static inline int clflush_checked(volatile void *p) {
+    (void)p;
+    return -1;
 }
 
 #endif /* defined(__x86_64__) */

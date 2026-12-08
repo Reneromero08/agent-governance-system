@@ -40,7 +40,7 @@ static int test_register_map(void)
 static int test_happy_path(void)
 {
     const uint64_t digest = UINT64_C(0x0123456789abcdef);
-    phase_tape_state_t state;
+    phase_tape_state_t state = {0};
 
     CHECK(phase_tape_init(&state) == PHASE_TAPE_OK);
     CHECK(state.lifecycle == PHASE_LIFE_IDLE);
@@ -78,7 +78,7 @@ static int test_happy_path(void)
 static int test_corrupted_return(void)
 {
     const uint64_t digest = UINT64_C(0xfedcba9876543210);
-    phase_tape_state_t state;
+    phase_tape_state_t state = {0};
 
     CHECK(phase_tape_init(&state) == PHASE_TAPE_OK);
     CHECK(phase_tape_prepare(&state, digest) == PHASE_TAPE_OK);
@@ -101,7 +101,7 @@ static int test_corrupted_return(void)
 static int test_sanitize_dispatch(void)
 {
     const uint64_t digest = UINT64_C(0x00ff00ff00ff00ff);
-    phase_tape_state_t state;
+    phase_tape_state_t state = {0};
 
     CHECK(phase_tape_init(&state) == PHASE_TAPE_OK);
     CHECK(phase_tape_prepare(&state, digest) == PHASE_TAPE_OK);
@@ -119,7 +119,7 @@ static int test_sanitize_dispatch(void)
 static int test_sanitize_returned(void)
 {
     const uint64_t digest = UINT64_C(0x0011223344556677);
-    phase_tape_state_t state;
+    phase_tape_state_t state = {0};
 
     CHECK(phase_tape_init(&state) == PHASE_TAPE_OK);
     CHECK(phase_tape_prepare(&state, digest) == PHASE_TAPE_OK);
@@ -139,21 +139,28 @@ static int test_sanitize_returned(void)
 static int test_invalid_transitions(void)
 {
     const uint64_t digest = UINT64_C(0x1234567890abcdef);
-    phase_tape_state_t state;
+    phase_tape_state_t s1 = {0};
+    phase_tape_state_t s2 = {0};
+    phase_tape_state_t s3 = {0};
 
-    CHECK(phase_tape_init(&state) == PHASE_TAPE_OK);
-    CHECK(phase_tape_dispatch(&state) != PHASE_TAPE_OK);
-    CHECK(state.lifecycle == PHASE_LIFE_SHAM);
+    CHECK(phase_tape_init(&s1) == PHASE_TAPE_OK);
+    CHECK(phase_tape_dispatch(&s1) != PHASE_TAPE_OK);
+    CHECK(s1.lifecycle == PHASE_LIFE_SHAM);
 
-    CHECK(phase_tape_init(&state) == PHASE_TAPE_OK);
-    CHECK(phase_tape_prepare(&state, digest) == PHASE_TAPE_OK);
-    CHECK(phase_tape_complete_return(&state, digest) != PHASE_TAPE_OK);
-    CHECK(state.lifecycle == PHASE_LIFE_SHAM);
+    CHECK(phase_tape_init(&s2) == PHASE_TAPE_OK);
+    CHECK(phase_tape_prepare(&s2, digest) == PHASE_TAPE_OK);
+    CHECK(phase_tape_complete_return(&s2, digest) != PHASE_TAPE_OK);
+    CHECK(s2.lifecycle == PHASE_LIFE_SHAM);
 
-    CHECK(phase_tape_init(&state) == PHASE_TAPE_OK);
-    CHECK(phase_tape_ack(&state) != PHASE_TAPE_OK);
-    CHECK(state.lifecycle == PHASE_LIFE_SHAM);
-    CHECK(!state.receipt_released);
+    /* Re-init on a used state must fail closed and preserve generation */
+    CHECK(phase_tape_init(&s2) == PHASE_TAPE_ERROR_STATE);
+    CHECK(s2.lifecycle == PHASE_LIFE_SHAM);
+    CHECK(s2.generation == 1u);
+
+    CHECK(phase_tape_init(&s3) == PHASE_TAPE_OK);
+    CHECK(phase_tape_ack(&s3) != PHASE_TAPE_OK);
+    CHECK(s3.lifecycle == PHASE_LIFE_SHAM);
+    CHECK(!s3.receipt_released);
     return 0;
 }
 

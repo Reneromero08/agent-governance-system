@@ -160,6 +160,21 @@ static void test_lockin(void) {
     check_double("lockin magnitude", out_mag, amplitude, 0.05);
     check_double("lockin in-phase", out_i, amplitude, 0.05);
     check_double("lockin quadrature", out_q, 0.0, 0.05);
+    /* Verify DC mean-removal rejects large +1000.0 DC offset on non-integer cycles */
+    for (i = 0; i < LOCKIN_N - 17; i++) {
+        double seconds = ((double)t[i] - (double)t0) / tsc_hz;
+        x[i] = (amplitude * cos(2.0 * CAT_CAS_PI * signal_hz * seconds)) + 1000.0;
+    }
+    lockin_demod(t, x, LOCKIN_N - 17, signal_hz, t0, tsc_hz,
+                 &out_i, &out_q, &out_mag);
+    check_double("lockin DC-offset magnitude", out_mag, amplitude, 0.05);
+}
+
+static void test_workers_link(void) {
+    worker_state_t empty_workers[1];
+    memset(empty_workers, 0, sizeof(empty_workers));
+    worker_stop_all(empty_workers, 0);
+    worker_join_all(empty_workers, 0);
 }
 
 static void test_custody(void) {
@@ -194,6 +209,7 @@ int main(void) {
     test_lcg();
     test_run_config();
     test_lockin();
+    test_workers_link();
     test_custody();
 
     if (g_failures != 0) {

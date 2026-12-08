@@ -11,15 +11,31 @@ liveness control; if it is not live, the half-carrier null is confounded and the
 INCONCLUSIVE, not a half-carrier negative.
 
 PREREG: goals/PREREG_E139_HALF_CARRIER.md (amended in place 2026-12-02)
+
+CARRIER: pdn_lockin
+REPRO: python3 active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E139_half_carrier.py
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
+import sys
+
+# --- CAT_CAS post-refactor path resolver (Pass 2) ---
+def _cat_cas_paths():
+    for _p in Path(__file__).resolve().parents:
+        if _p.name == 'CAT_CAS' and (_p / '_lib' / 'paths.py').is_file():
+            if str(_p) not in sys.path:
+                sys.path.insert(0, str(_p))
+            break
+    from _lib.paths import cat_cas_root as _cc_root, repo_root as _repo_root, resolve_path as _resolve_path
+    return _cc_root, _repo_root, _resolve_path
+_cc_root, _repo_root, _resolve_path = _cat_cas_paths()
+
 
 HERE = Path(__file__).resolve().parent
-LAB = HERE.parents[2]
-RUST = LAB / "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/08_chiral_phase_kickback/rust_baremetal"
+LAB = _cc_root()
+RUST = LAB / "baselines/b08_phase_bm_reference/phase6_construct_terminus/08_chiral_phase_kickback/rust_baremetal"
 EVEN_WIN = RUST / "results/chiral_pdn_native_result.json"
 EVEN_WIN_SEARCH = RUST / "results/chiral_pdn_candidate_search_result.json"
 EVEN_LINUX = RUST / "results_even_linux/chiral_pdn_native_result.json"

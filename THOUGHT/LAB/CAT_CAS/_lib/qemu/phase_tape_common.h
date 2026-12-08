@@ -134,7 +134,10 @@ enum PhaseTapeStatus {
     PHASE_TAPE_ERROR_DIGEST = -3,
 };
 
+#define PHASE_TAPE_INIT_MAGIC 0x5054494du /* PTIM */
+
 typedef struct phase_tape_state {
+    uint32_t init_magic;
     enum PhaseTapeLifecycle lifecycle;
     uint64_t generation;
     uint64_t exact_return_generation;
@@ -172,6 +175,12 @@ static inline int phase_tape_init(phase_tape_state_t *state)
     if (state == NULL) {
         return PHASE_TAPE_ERROR_NULL;
     }
+    /* Refuse re-init on an already-initialized active/used state so callers
+     * cannot silently rewind monotone generation replay protection. */
+    if (state->init_magic == PHASE_TAPE_INIT_MAGIC && state->generation > 0u) {
+        return phase_tape_fail(state, PHASE_TAPE_ERROR_STATE);
+    }
+    state->init_magic = PHASE_TAPE_INIT_MAGIC;
     state->lifecycle = PHASE_LIFE_IDLE;
     state->generation = 0u;
     state->exact_return_generation = 0u;

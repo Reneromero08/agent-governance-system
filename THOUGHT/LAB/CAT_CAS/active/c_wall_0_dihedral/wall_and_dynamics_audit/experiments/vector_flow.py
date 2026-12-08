@@ -9,10 +9,25 @@ exactly the same update.
 
 `validate()` asserts the vectorised step reproduces the scalar step to < 1e-12 on
 random states, for several sizes. It must be run before any result is trusted.
+
+CARRIER: software_orbit
+REPRO: python3 active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/vector_flow.py
 """
 from __future__ import annotations
 
 import numpy as np
+
+# --- CAT_CAS post-refactor path resolver (Pass 2) ---
+def _cat_cas_paths():
+    for _p in Path(__file__).resolve().parents:
+        if _p.name == 'CAT_CAS' and (_p / '_lib' / 'paths.py').is_file():
+            if str(_p) not in sys.path:
+                sys.path.insert(0, str(_p))
+            break
+    from _lib.paths import cat_cas_root as _cc_root, repo_root as _repo_root, resolve_path as _resolve_path
+    return _cc_root, _repo_root, _resolve_path
+_cc_root, _repo_root, _resolve_path = _cat_cas_paths()
+
 
 BETWEEN = 1.0e-12
 
@@ -99,7 +114,7 @@ def validate(ns=(16, 32), steps=200):
     from pathlib import Path
     repo = Path(__file__).resolve().parents[4]
     BASE = (
-        str(repo) + "/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/"
+        str(repo) + "/THOUGHT/LAB/CAT_CAS/baselines/b08_phase_bm_reference/exp50_root/"
         "50_6_fixed_point_substrate/14_noncollapse_frontier"
     )
     sys.path.insert(0, BASE)

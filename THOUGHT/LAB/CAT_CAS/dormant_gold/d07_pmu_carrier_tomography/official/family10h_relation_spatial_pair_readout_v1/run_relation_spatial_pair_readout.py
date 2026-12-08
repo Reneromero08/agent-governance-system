@@ -15,13 +15,27 @@ import relation_spatial_adjudication as synthetic_adjudication
 import relation_spatial_physical_adjudication as physical_adjudication
 import relation_spatial_public as pub
 
+# --- CAT_CAS post-refactor data resolver (Pass 2) ---
+def _resolve_d07_tsv(path_obj: Path) -> Path:
+    if path_obj.exists():
+        return path_obj
+    import sys as _sys
+    for _p in Path(__file__).resolve().parents:
+        if _p.name == 'CAT_CAS' and (_p / '_lib' / 'paths.py').is_file():
+            if str(_p) not in _sys.path:
+                _sys.path.insert(0, str(_p))
+            from _lib.paths import resolve_path as _rp
+            return _rp(path_obj)
+    return path_obj
+
+
 
 HERE = Path(__file__).resolve().parent
 GRAMMAR_JSON = HERE / "RELATION_GRAMMAR.json"
 GRAMMAR_TSV = HERE / "RELATION_GRAMMAR.tsv"
 GRAMMAR_SHA = HERE / "RELATION_GRAMMAR.sha256"
 SCHEDULE_JSON = HERE / "RELATION_SPATIAL_PUBLIC_SCHEDULE.json"
-SCHEDULE_TSV = HERE / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv"
+SCHEDULE_TSV = _resolve_d07_tsv(HERE / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv")
 SCHEDULE_SHA = HERE / "RELATION_SPATIAL_PUBLIC_SCHEDULE.sha256"
 MANIFEST_JSON = HERE / "RELATION_SPATIAL_IMPLEMENTATION_MANIFEST.json"
 MANIFEST_SHA = HERE / "RELATION_SPATIAL_IMPLEMENTATION_MANIFEST.sha256"

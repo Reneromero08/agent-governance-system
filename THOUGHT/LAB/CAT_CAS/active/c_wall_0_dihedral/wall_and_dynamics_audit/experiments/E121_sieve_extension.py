@@ -18,6 +18,9 @@ n=36..60, which would beat 2^sqrt(n) IF it were the quantum cost; it is not veri
 The amplitude test is the next experiment.
 
 PREREG: goals/PREREG_E121_SIEVE_EXTENSION.md
+
+CARRIER: software_orbit
+REPRO: python3 active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E121_sieve_extension.py
 """
 from __future__ import annotations
 
@@ -32,10 +35,23 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+import sys
+
+# --- CAT_CAS post-refactor path resolver (Pass 2) ---
+def _cat_cas_paths():
+    for _p in Path(__file__).resolve().parents:
+        if _p.name == 'CAT_CAS' and (_p / '_lib' / 'paths.py').is_file():
+            if str(_p) not in sys.path:
+                sys.path.insert(0, str(_p))
+            break
+    from _lib.paths import cat_cas_root as _cc_root, repo_root as _repo_root, resolve_path as _resolve_path
+    return _cc_root, _repo_root, _resolve_path
+_cc_root, _repo_root, _resolve_path = _cat_cas_paths()
+
 
 HERE = Path(__file__).resolve().parent
 PREG = HERE.parent / "goals" / "PREREG_E121_SIEVE_EXTENSION.md"
-KUP = (HERE.parents[2] / "7_decoder" / "49_the_decoder" /
+KUP = (_cc_root() / "baselines" / "b07_decoder_49" /
        "49_2_decodability_gradient" / "49_2d_kuperberg_sieve.py")
 SEED = 12100
 
@@ -154,23 +170,23 @@ def main() -> int:
     # ---- D. the S3 audit ----
     audit = [
         {"source": "HOLO phase-cavity homodyne (Phase 6)",
-         "path": "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/04_holo_phase_substrate/REPORT_HOLO_PHASE_SUBSTRATE.md",
+         "path": "baselines/b08_phase_bm_reference/phase6_construct_terminus/04_holo_phase_substrate/REPORT_HOLO_PHASE_SUBSTRATE.md",
          "kind": "numerical phase cavity", "public_orientation": "FAIL_CHANCE",
          "hidden_control": "1.000", "supplies_quadrature": False},
         {"source": "chiral phase-kickback probe",
-         "path": "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/08_chiral_phase_kickback/PHASE6_CHIRAL_PHASE_KICKBACK_PROBE.md",
+         "path": "baselines/b08_phase_bm_reference/phase6_construct_terminus/08_chiral_phase_kickback/PHASE6_CHIRAL_PHASE_KICKBACK_PROBE.md",
          "kind": "numerical + unlaunched PDN", "public_orientation": "FAIL_CHANCE",
          "hidden_control": "1.000", "supplies_quadrature": False},
         {"source": "Exp 20.5 grating / .holo SVD (E120)",
-         "path": "7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/reports/REPORT_E120_INLAB_SOURCE.md",
+         "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/reports/REPORT_E120_INLAB_SOURCE.md",
          "kind": "numerical processor", "public_orientation": "chance on even data",
          "hidden_control": "1.000 with quadrature", "supplies_quadrature": False},
         {"source": "Phenom PDN (Phase 5.10)",
-         "path": "7_decoder/50_phase_bm_cpu/50_5_10_encoding_wall/REPORT_PHASE5_10.md",
+         "path": "active/c_wall_0_dihedral/encoding_wall_50_5_10/REPORT_PHASE5_10.md",
          "kind": "physical scalar", "public_orientation": "even-only",
          "hidden_control": "n/a", "supplies_quadrature": False},
         {"source": "chiral PDN native run",
-         "path": "7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/08_chiral_phase_kickback/rust_baremetal/PHASE6_CHIRAL_PDN_NATIVE_RUST.md",
+         "path": "baselines/b08_phase_bm_reference/phase6_construct_terminus/08_chiral_phase_kickback/rust_baremetal/PHASE6_CHIRAL_PDN_NATIVE_RUST.md",
          "kind": "physical, unlaunched", "public_orientation": "not run",
          "hidden_control": "n/a", "supplies_quadrature": False},
     ]

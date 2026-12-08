@@ -31,7 +31,7 @@
 
 - `CAT_CAS/dormant_gold/d02_audio_phase_lane/` (399 files) -- audio/waveform phase experiments + SILICON_PHONONIC_TARGET.md
 - `CAT_CAS/dormant_gold/d04_physical_phase_carrier_p0/` (73 files) -- P0 quartz phase-carrier build-readiness packet
-- `CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/` (1,570 files) -- Family 10h tomography (official/ vs screens/ + orbit_coupling/; bulk >100 KB .tsv dumps in data/family10h_dumps/)
+- `CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/` (1,571 files) -- Family 10h tomography (official/ vs screens/ + orbit_coupling/; bulk >100 KB .tsv dumps in data/family10h_dumps/)
 - `CAT_CAS/dormant_gold/d11_cross_substrate_transfer/` (105 files) -- imported audio/CATVM verification evidence (140 exact dupes retired via SNAPSHOT_CANONICAL_POINTERS.json; 9 unique preserved)
 - `CAT_CAS/dormant_gold/d12_jacobian_holonomy_bridge/` (17 files) -- exact weighted fiber trace = #SAT (pushforward open)
 - `CAT_CAS/dormant_gold/d13_class_b_pdn_screen/` (6 files) -- repaired Class B PDN screen (deferred)

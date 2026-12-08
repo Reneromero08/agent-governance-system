@@ -34,7 +34,7 @@
 
 #define DUAL_LANE_PI 3.14159265358979323846
 #define DUAL_LANE_MAX_SAMPLES 8192
-#define DUAL_LANE_MAX_OPS 1024
+#define DUAL_LANE_MAX_OPS 4096
 #define DUAL_LANE_MODE_COUNT 7
 
 typedef struct {
@@ -168,6 +168,7 @@ static int dl_simulate_lane(const char *mode, int cand, const dl_config *cfg,
     if (strcmp(mode, "no_sender") == 0) {
         amp = 0.0;
     } else if (strcmp(mode, "hidden_positive") == 0) {
+        /* 5x drive-amplitude liveness control (measures detector gain, NOT hidden-d read) */
         amp = 5.0;
     } else if (strcmp(mode, "off_tone") == 0) {
         carrier_hz = cfg->drive_hz * 1.555;

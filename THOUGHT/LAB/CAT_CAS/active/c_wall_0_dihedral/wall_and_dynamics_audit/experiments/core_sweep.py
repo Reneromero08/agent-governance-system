@@ -17,6 +17,9 @@ the cycle, of size c.
 
 So: n fixed, clause count fixed, solution count fixed at 2. Only c/n varies.
 If p_success falls monotonically in c/n, the 2-core is the mechanism.
+
+CARRIER: software_orbit
+REPRO: python3 active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/core_sweep.py
 """
 from __future__ import annotations
 
@@ -28,13 +31,25 @@ from pathlib import Path
 
 import numpy as np
 
+# --- CAT_CAS post-refactor path resolver (Pass 2) ---
+def _cat_cas_paths():
+    for _p in Path(__file__).resolve().parents:
+        if _p.name == 'CAT_CAS' and (_p / '_lib' / 'paths.py').is_file():
+            if str(_p) not in sys.path:
+                sys.path.insert(0, str(_p))
+            break
+    from _lib.paths import cat_cas_root as _cc_root, repo_root as _repo_root, resolve_path as _resolve_path
+    return _cc_root, _repo_root, _resolve_path
+_cc_root, _repo_root, _resolve_path = _cat_cas_paths()
+
+
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[4]
+REPO = _repo_root()
 sys.path.insert(0, str(HERE))
 sys.path.insert(
     0,
     str(REPO) + "/"
-    "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/"
+    "THOUGHT/LAB/CAT_CAS/baselines/b08_phase_bm_reference/phase6_construct_terminus/"
     "14_noncollapse_frontier",
 )
 

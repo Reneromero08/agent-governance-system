@@ -22,6 +22,20 @@ from typing import Any, Iterator
 
 import relation_spatial_public as pub
 
+# --- CAT_CAS post-refactor data resolver (Pass 2) ---
+def _resolve_d07_tsv(path_obj: Path) -> Path:
+    if path_obj.exists():
+        return path_obj
+    import sys as _sys
+    for _p in Path(__file__).resolve().parents:
+        if _p.name == 'CAT_CAS' and (_p / '_lib' / 'paths.py').is_file():
+            if str(_p) not in _sys.path:
+                _sys.path.insert(0, str(_p))
+            from _lib.paths import resolve_path as _rp
+            return _rp(path_obj)
+    return path_obj
+
+
 
 AUTHORITY_ENV = "FAMILY10H_RELATION_SPATIAL_LIVE_AUTHORITY"
 SOURCE_AUTHORITY_ENV = "FAMILY10H_RELATION_SPATIAL_SOURCE_AUTHORITY_COMMIT"
@@ -280,7 +294,7 @@ def validate_source_root(source_root: Path) -> dict[str, Any]:
     if grammar.get("grammar_sha256") != digest_without(grammar, "grammar_sha256"):
         failures.append("canonical grammar digest mismatch")
 
-    schedule_tsv_sha = pub.sha256_file(source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv")
+    schedule_tsv_sha = pub.sha256_file(_resolve_d07_tsv(source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv"))
     if schedule_tsv_sha != (source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.sha256").read_text(encoding="utf-8").strip():
         failures.append("expanded schedule TSV sha sidecar mismatch")
     if schedule_manifest.get("schema") != "FAMILY10H_RELATION_SPATIAL_PUBLIC_SCHEDULE_MANIFEST_V3":
@@ -397,7 +411,7 @@ def artifact_identity(source_root: Path) -> dict[str, Any]:
     return {
         "grammar_file_sha256": pub.sha256_file(source_root / "RELATION_GRAMMAR.json"),
         "grammar_canonical_sha256": grammar.get("grammar_sha256"),
-        "schedule_tsv_sha256": pub.sha256_file(source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv"),
+        "schedule_tsv_sha256": pub.sha256_file(_resolve_d07_tsv(source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv")),
         "schedule_canonical_sha256": schedule_manifest.get("canonical_schedule_sha256"),
         "schedule_manifest_sha256": schedule_manifest.get("schedule_manifest_sha256"),
         "manifest_file_sha256": pub.sha256_file(source_root / "RELATION_SPATIAL_IMPLEMENTATION_MANIFEST.json"),
@@ -460,7 +474,7 @@ def runtime_refusal_probe(source_root: Path) -> dict[str, Any]:
     command, launch_mode = runtime_command(
         source_root,
         runtime,
-        ["--execute-schedule", source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv", source_root / "_no_live_output"],
+        ["--execute-schedule", _resolve_d07_tsv(source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv"), source_root / "_no_live_output"],
     )
     completed = subprocess.run(
         command,
@@ -1281,7 +1295,7 @@ def execute_authorized(source_root: Path, output_root: Path) -> dict[str, Any]:
     command, launch_mode = runtime_command(
         source_root,
         runtime,
-        [runtime_mode, source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv", output_root],
+        [runtime_mode, _resolve_d07_tsv(source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv"), output_root],
     )
     completed = subprocess.run(command, text=True, capture_output=True, check=False, timeout=3600, env=env)
     schedule = pub.build_schedule(read_json(source_root / "RELATION_GRAMMAR.json"))

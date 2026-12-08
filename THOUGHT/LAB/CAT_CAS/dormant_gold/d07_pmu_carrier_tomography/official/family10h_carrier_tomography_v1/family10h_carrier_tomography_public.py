@@ -18,6 +18,20 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Iterable
 
+# --- CAT_CAS post-refactor data resolver (Pass 2) ---
+def _resolve_d07_tsv(path_obj: Path) -> Path:
+    if path_obj.exists():
+        return path_obj
+    import sys as _sys
+    for _p in Path(__file__).resolve().parents:
+        if _p.name == 'CAT_CAS' and (_p / '_lib' / 'paths.py').is_file():
+            if str(_p) not in _sys.path:
+                _sys.path.insert(0, str(_p))
+            from _lib.paths import resolve_path as _rp
+            return _rp(path_obj)
+    return path_obj
+
+
 
 HERE = Path(__file__).resolve().parent
 
@@ -111,7 +125,7 @@ SOURCE_CPU_EXPECTED = 4
 RECEIVER_CPU_EXPECTED = 5
 
 SCHEDULE_JSON = HERE / "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.json"
-SCHEDULE_TSV = HERE / "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.tsv"
+SCHEDULE_TSV = _resolve_d07_tsv(HERE / "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.tsv")
 SCHEDULE_SHA = HERE / "CARRIER_TOMOGRAPHY_PUBLIC_SCHEDULE.sha256"
 CONTRACT_MD = HERE / "CARRIER_TOMOGRAPHY_CONTRACT.md"
 
