@@ -2,7 +2,7 @@
 
 - **Location:** `THOUGHT/LAB/CAT_CAS/active/entropy_hardening/ROADMAP.md`
 - **Date:** 2026-12-08
-- **Status:** `ALL_4_STAGES_VERIFIED` (`EH-01`..`EH-10` + `GROK-FG` complete; live Lean 4.35.0 FormalGen certified)
+- **Status:** `ALL_5_STAGES_VERIFIED` (`EH-01`..`EH-12` + `GROK-FG` complete; live Lean 4.35.0 FormalGen certified)
 - **FRAME:** exploration
 - **CARRIER:** catalytic_tape
 - **Target Canon (Obsidian):** `AGI/AGS/CAT_CAS/Core/Canon/ENTROPY.md` (heart-prefixed in Obsidian)
@@ -38,6 +38,8 @@ This roadmap defends and hardens the Entropy Canon **offensively** through falsi
 | `EH-08` | 4 | Critique Gap 3 (Dimensionless Living Formula Test) | `eh08_dimensionless_formula_test.py` + `eh08_dimensionless_formula.mechanism.json` | `THOUGHT/LAB/FORMULA/baselines/v4/SEMIOTIC_LIGHT_CONE_1_1/01_FORMULA_5_2.md`, `THOUGHT/LAB/FORMULA/active/v2_3/VARIABLES.md` | `[x] SHARPENED_BOUNDARY` |
 | `EH-09` | 4 | Critique Gap 6 (Cross-Cache Silicon Null-Model Kill-Test) | `eh09_silicon_cache_cliff_null.c` + `eh09_analyze_silicon_null.py` + `eh09_silicon_cache_null.mechanism.json` | `dormant_gold/d18_boundary_program/50_5_8_boundary_scaling/REPORT_PHASE5_8_FINAL.md` | `[x] SHARPENED_BOUNDARY` |
 | `EH-10` | 4 | Empirical Gap 4 (Decoupling Proof & Moonshot Handoff) | `eh10_moonshot_handoff_and_decoupling.py` + `eh10_runtime_readout_decoupling.mechanism.json` | `THREE_WALLS_INDEX.md`, `active/c_wall_2_multitape/moonshot_core/TREE_LEDGER.md` | `[x] HARDENED_IN_LAB` |
+| `EH-11` | 5 | Emergent Bulk Geometry (`[[5,1,3]]` Perfect-Tensor RT + `Q57` + `4 l_P^2` Bridge) | `eh11_holographic_rt_geometry.py` + `eh11_holographic_rt_geometry.mechanism.json` | `THOUGHT/LAB/FORMULA/baselines/v2_2/q57_mera_holography/test_mera_rt.py` | `[x] HARDENED_IN_LAB` |
+| `EH-12` | 5 | Time Critique #3 & #1 (Lieb-Robinson Light Cones & Bidirectional Janus Arrow) | `eh12_lieb_robinson_light_cone.py` + `eh12_lieb_robinson_light_cone.mechanism.json` | `THOUGHT/LAB/FORMULA/baselines/v2_2/q32_meaning_field/verify_q32_fabric.py` | `[x] HARDENED_IN_LAB` |
 
 ---
 
@@ -153,6 +155,15 @@ Goal: Settle the two genuinely vulnerable claims head-on with hard data (`Living
 - [x] **`EH-10` Differentiating Prediction Handoff (`C-Wall 2` / `C-Wall 3` Moonshot Factory)** (`HARDENED_IN_LAB`)
   - **Attack answered:** Empirical Gap 4 ("every proven lab result so far is consistent with standard QIT/stat-mech; where does your framework produce a new theorem or capability?").
   - **Action:** Feed the hardened results from `EH-01` (max-entropy dirty-tape operator-norm conservation), `EH-03` (`CSPACE`/`DQC1`/`N19` resource bounds), and `EH-07` (commuting vs. non-commuting step accounting) directly into the unrestricted Moonshot Factory at `active/c_wall_2_multitape/moonshot_core/TREE_LEDGER.md` (`Branch 1`: Catalytic Call-Stack Compression `H -> o(H)`; `Branch 2`: Nonlinear/Batched/Adaptive Catalytic LDCs).
+
+---
+
+## Stage 5: Emergent Discrete Holographic Geometry & Causal Light Cones
+
+- [x] **`EH-11` Discrete Holographic Geometry (`[[5,1,3]]` Perfect-Tensor RT + `Q57` + `4 l_P^2` Bridge)** (`HARDENED_IN_LAB`)
+  - **Result:** `41/41` perfect-tensor cuts exact (`8.88e-16`), `30/30` boundary RT regions exact (`2.22e-16`), `10/10` two-qubit erasure wedge recoveries exact (`fidelity = 1.0`), `Q57` multi-scale Feistel max cut `4 <= 8` (`32x` vs linear standard), FormalGen prunes raw `bits -> m^2` while accepting explicit `4 l_P^2` SI bridge.
+- [x] **`EH-12` Emergent Lieb-Robinson Causal Light Cones & Bidirectional Janus Arrow** (`HARDENED_IN_LAB`)
+  - **Result:** 10-qubit local unitary spin chain generates a sharp linear light cone (`v_LR = 2.3438`, `R^2 = 0.9961`), outside-cone suppression `2.59e-09` (pure) / `2.94e-09` (dirty catalytic background), and exact time-symmetric Janus arrow `S(+2.8) = S(-2.8) = 3.4668 bits` (`asym = 0.00e+00`, `S_global = 0.0`).
 
 ---
 

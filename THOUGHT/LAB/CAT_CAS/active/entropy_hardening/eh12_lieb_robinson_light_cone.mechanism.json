@@ -1,0 +1,150 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "local_unitary_origin_state",
+  "exit_object": "emergent_causal_cone_and_janus_arrow",
+  "mechanism_id": "cat_cas_eh12_lieb_robinson_light_cone",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Hamiltonian H is strictly nearest-neighbor local and time-reversal symmetric (real symmetric in computational basis)",
+        "Global state remains strictly pure (S_global == 0) across all positive and negative evolution times"
+      ],
+      "description": "Local unitary evolution exp(-i H t) generates both a finite emergent Lieb-Robinson causal speed limit v_LR (exponentially suppressed outside the cone) and symmetric bidirectional entanglement growth away from a low-entropy t=0 origin.",
+      "domain_proof_id": "proof_eh12_lieb_robinson_and_janus_symmetry",
+      "dst": "emergent_causal_cone_and_janus_arrow",
+      "law_expr": "t_arr(x) ~ x / v_LR; C_outside < 1e-4; S_half(-t) == S_half(+t); S_global == 0",
+      "morphism_id": "local_unitary_causal_propagation",
+      "nonzero_guards": [
+        "n_sites >= 8"
+      ],
+      "parameters": [
+        [
+          "n_sites",
+          10.0
+        ]
+      ],
+      "provenance": "standard",
+      "retained_from": null,
+      "src": "local_unitary_origin_state"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Localized zero-entanglement origin state on a 10-qubit nearest-neighbor unitary lattice.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "origin_half_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "S_origin_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "count",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "lattice_sites",
+          "lower": 8.0,
+          "math_type": "integer",
+          "name": "n_sites",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "local_unitary_origin_state",
+      "witness": {
+        "S_origin_bits": 0.0,
+        "n_sites": 10.0
+      }
+    },
+    {
+      "description": "Emergent finite Lieb-Robinson causal speed limit and time-symmetric bidirectional arrow.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "sites_per_time",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "lieb_robinson_speed",
+          "lower": 0.5,
+          "math_type": "scalar",
+          "name": "v_LR",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 10.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "janus_symmetry_asymmetry",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "janus_asym_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1e-10
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "emergent_causal_cone_and_janus_arrow",
+      "witness": {
+        "janus_asym_bits": 0.0,
+        "v_LR": 2.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_eh06_operational_arrow",
+    "cat_cas_eh07_catalytic_clock"
+  ],
+  "predeclared_test_criteria": [
+    "Signal arrival time grows linearly with lattice distance x (R^2 > 0.96, finite emergent v_LR)",
+    "Outside-light-cone signal at early t=0.4 (x=7..9) stays < 1e-4 for both pure and dirty catalytic backgrounds",
+    "Bidirectional evolution from t=0 obeys S_half(-t) == S_half(+t) (< 1e-10) while S_global == 0"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh12_lieb_robinson_light_cone.py",
+  "title": "EH-12 Emergent Lieb-Robinson Causal Light Cones & Bidirectional Janus Arrow"
+}

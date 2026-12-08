@@ -1,0 +1,184 @@
+{
+  "experiment": "EH-12",
+  "title": "Emergent Lieb-Robinson Causal Light Cones & Bidirectional Janus-Point Arrow",
+  "verdict": "HARDENED_IN_LAB",
+  "lieb_robinson_light_cone": {
+    "n_qubits": 10,
+    "dim": 1024,
+    "emergent_speed_v_LR": 2.34375,
+    "light_cone_linear_R2": 0.996089,
+    "max_outside_cone_signal_t0_4_x7to9": 2.5888465007178446e-09,
+    "max_dirty_substrate_outside_cone_t0_4": 2.93845073364538e-09,
+    "arrival_rows": [
+      {
+        "distance_x": 1,
+        "arrival_time_t": 0.15,
+        "signal_at_early_t0_4": 0.1391634,
+        "peak_signal": 0.44595
+      },
+      {
+        "distance_x": 2,
+        "arrival_time_t": 0.45,
+        "signal_at_early_t0_4": 0.009199179,
+        "peak_signal": 0.293859
+      },
+      {
+        "distance_x": 3,
+        "arrival_time_t": 0.8,
+        "signal_at_early_t0_4": 0.0002907076,
+        "peak_signal": 0.237806
+      },
+      {
+        "distance_x": 4,
+        "arrival_time_t": 1.25,
+        "signal_at_early_t0_4": 1.448568e-05,
+        "peak_signal": 0.176526
+      },
+      {
+        "distance_x": 5,
+        "arrival_time_t": 1.65,
+        "signal_at_early_t0_4": 9.349305e-07,
+        "peak_signal": 0.145229
+      },
+      {
+        "distance_x": 6,
+        "arrival_time_t": 2.1,
+        "signal_at_early_t0_4": 5.290054e-08,
+        "peak_signal": 0.071761
+      },
+      {
+        "distance_x": 7,
+        "arrival_time_t": 2.6,
+        "signal_at_early_t0_4": 2.588847e-09,
+        "peak_signal": 0.061651
+      },
+      {
+        "distance_x": 8,
+        "arrival_time_t": 3.1,
+        "signal_at_early_t0_4": 1.134509e-10,
+        "peak_signal": 0.048394
+      },
+      {
+        "distance_x": 9,
+        "arrival_time_t": 3.45,
+        "signal_at_early_t0_4": 5.478433e-12,
+        "peak_signal": 0.067209
+      }
+    ]
+  },
+  "bidirectional_janus_arrow": {
+    "S_global_bits": 0.0,
+    "S_half_at_origin_t0": -0.0,
+    "S_half_at_plus_2_8": 3.466789,
+    "S_half_at_minus_2_8": 3.466789,
+    "max_bidirectional_asymmetry": 0.0,
+    "janus_rows": [
+      {
+        "abs_t": 0.0,
+        "S_half_plus_t_bits": -0.0,
+        "S_half_minus_t_bits": -0.0,
+        "abs_symmetry_diff": 0.0
+      },
+      {
+        "abs_t": 0.2,
+        "S_half_plus_t_bits": 0.234034,
+        "S_half_minus_t_bits": 0.234034,
+        "abs_symmetry_diff": 0.0
+      },
+      {
+        "abs_t": 0.4,
+        "S_half_plus_t_bits": 0.57794,
+        "S_half_minus_t_bits": 0.57794,
+        "abs_symmetry_diff": 0.0
+      },
+      {
+        "abs_t": 0.6,
+        "S_half_plus_t_bits": 0.880732,
+        "S_half_minus_t_bits": 0.880732,
+        "abs_symmetry_diff": 0.0
+      },
+      {
+        "abs_t": 0.8,
+        "S_half_plus_t_bits": 1.167167,
+        "S_half_minus_t_bits": 1.167167,
+        "abs_symmetry_diff": 0.0
+      },
+      {
+        "abs_t": 1.0,
+        "S_half_plus_t_bits": 1.459039,
+        "S_half_minus_t_bits": 1.459039,
+        "abs_symmetry_diff": 0.0
+      },
+      {
+        "abs_t": 1.2,
+        "S_half_plus_t_bits": 1.742662,
+        "S_half_minus_t_bits": 1.742662,
+        "abs_symmetry_diff": 0.0
+      },
+      {
+        "abs_t": 1.4,
+        "S_half_plus_t_bits": 2.014712,
+        "S_half_minus_t_bits": 2.014712,
+        "abs_symmetry_diff": 0.0
+      },
+      {
+        "abs_t": 1.6,
+        "S_half_plus_t_bits": 2.282446,
+        "S_half_minus_t_bits": 2.282446,
+        "abs_symmetry_diff": 0.0
+      },
+      {
+        "abs_t": 1.8,
+        "S_half_plus_t_bits": 2.543886,
+        "S_half_minus_t_bits": 2.543886,
+        "abs_symmetry_diff": 0.0
+      },
+      {
+        "abs_t": 2.0,
+        "S_half_plus_t_bits": 2.790103,
+        "S_half_minus_t_bits": 2.790103,
+        "abs_symmetry_diff": 0.0
+      },
+      {
+        "abs_t": 2.2,
+        "S_half_plus_t_bits": 3.012997,
+        "S_half_minus_t_bits": 3.012997,
+        "abs_symmetry_diff": 0.0
+      },
+      {
+        "abs_t": 2.4,
+        "S_half_plus_t_bits": 3.206131,
+        "S_half_minus_t_bits": 3.206131,
+        "abs_symmetry_diff": 0.0
+      },
+      {
+        "abs_t": 2.6,
+        "S_half_plus_t_bits": 3.361232,
+        "S_half_minus_t_bits": 3.361232,
+        "abs_symmetry_diff": 0.0
+      },
+      {
+        "abs_t": 2.8,
+        "S_half_plus_t_bits": 3.466789,
+        "S_half_minus_t_bits": 3.466789,
+        "abs_symmetry_diff": 0.0
+      }
+    ]
+  },
+  "honest_scope_ceiling": "Proves emergent finite speed limit (Lieb-Robinson causal light cone v_LR with exponential outside-cone decay), strict locality under dirty catalytic backgrounds, and symmetric bidirectional entropy growth away from a t=0 pure boundary inside time-symmetric unitary dynamics. Does NOT derive continuous Lorentz boost invariance or cosmological initial conditions.",
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "eh12_lieb_robinson_light_cone",
+    "pre_sha256": "ee5317d2902e6af89bc6fb89d0ad2503d2dee3b59ff4dfb024e2a482243614b3",
+    "post_sha256": "ee5317d2902e6af89bc6fb89d0ad2503d2dee3b59ff4dfb024e2a482243614b3",
+    "pure_catalytic": true,
+    "restored": true,
+    "parent_receipt_hash": "",
+    "metadata": {
+      "experiment": "EH-12",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "receipt_hash": "f1b2f39b8387a27482ed7003aacd0eef7cce9bd90b49bbbf1461010a6e924843"
+  }
+}

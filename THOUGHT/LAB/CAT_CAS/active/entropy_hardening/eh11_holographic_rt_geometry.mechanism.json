@@ -1,0 +1,130 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "perfect_tensor_holographic_boundary",
+  "exit_object": "planck_scaled_rt_surface",
+  "mechanism_id": "cat_cas_eh11_holographic_rt_geometry",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Boundary state is encoded by an exact [[5,1,3]] perfect tensor obeying S(A) == |gamma_A| bits across all 30 regions",
+        "Explicit Planck-area scale constant 4 * l_P^2 * ln(2) converts dimensionless RT entanglement bits to SI m^2 (parallel to k_B T ln 2 in EH-05)"
+      ],
+      "description": "Explicit Planck-area bridge maps exact discrete Ryu-Takayanagi entanglement bits to SI extremal surface area (m^2), whereas raw untyped bits->m^2 leaps remain mechanically pruned.",
+      "domain_proof_id": "proof_eh11_perfect_tensor_rt_planck_bridge",
+      "dst": "planck_scaled_rt_surface",
+      "law_expr": "A_RT_m2 = 4 * l_P^2 * ln(2) * S_RT_bits; wedge_fidelity == 1.0",
+      "morphism_id": "planck_area_rt_bridge",
+      "nonzero_guards": [
+        "rt_mincut_bits >= 0"
+      ],
+      "parameters": [
+        [
+          "area_per_bit_m2",
+          7.24276e-70
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "perfect_tensor_holographic_boundary"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "[[5,1,3]] perfect-tensor holographic boundary satisfying exact RT area law and 10/10 two-qubit erasure wedge recovery.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "rt_entanglement_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "rt_mincut_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 5.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "entanglement_wedge_fidelity",
+          "lower": 0.999999,
+          "math_type": "probability",
+          "name": "wedge_recovery_fid",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "perfect_tensor_holographic_boundary",
+      "witness": {
+        "rt_mincut_bits": 2.0,
+        "wedge_recovery_fid": 1.0
+      }
+    },
+    {
+      "description": "Explicitly Planck-scaled RT extremal surface area in SI m^2 (length=2).",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "m2",
+            "length": 2,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "horizon_area_flux",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "A_RT_m2",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1e-60
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "planck_scaled_rt_surface",
+      "witness": {
+        "A_RT_m2": 1.44855e-69
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_eh04_entanglement_boundary"
+  ],
+  "predeclared_test_criteria": [
+    "All 41 cuts of the 6-leg [[5,1,3]] perfect tensor satisfy S(A) == |A| (< 1e-12)",
+    "All 30 boundary regions satisfy exact discrete RT law S(A) == min(|A|, 5-|A|) (< 1e-12)",
+    "All 10 two-qubit boundary erasures recover bulk state unitarily (fidelity > 1 - 1e-12) with 0 causal-shadow leak",
+    "FORMULA Q57 multi-scale Feistel min-cut stays bounded <= R = 8 vs linear 4*L standard Feistel",
+    "FormalGen prunes untyped bits->m2 while accepting explicit 4*l_P^2 Planck-area SI bridge"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh11_holographic_rt_geometry.py",
+  "title": "EH-11 Exact Discrete Holographic RT Geometry ([[5,1,3]] Perfect Tensor + Q57 + 4 l_P^2 Bridge)"
+}

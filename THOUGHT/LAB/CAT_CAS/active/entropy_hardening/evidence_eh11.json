@@ -1,0 +1,100 @@
+{
+  "experiment": "EH-11",
+  "title": "Exact Discrete Holographic Geometry ([[5,1,3]] Perfect Tensor RT + Q57 Feistel + 4 l_P^2 SI Bridge)",
+  "verdict": "HARDENED_IN_LAB",
+  "perfect_tensor_rt_code": {
+    "perfect_tensor_cuts_verified": 41,
+    "max_perfect_tensor_entropy_err": 8.881784197001252e-16,
+    "rt_boundary_regions_verified": 30,
+    "rt_entropy_by_region_size": {
+      "1": 1.0,
+      "2": 2.0,
+      "3": 2.0,
+      "4": 1.0
+    },
+    "max_rt_area_law_err": 2.220446049250313e-16,
+    "two_qubit_erasures_verified": 10,
+    "min_entanglement_wedge_recovery_fidelity": 1.0,
+    "max_causal_shadow_mutual_info_bits": 8.881784197001252e-16
+  },
+  "q57_multiscale_feistel_rt": {
+    "N_sites": 256,
+    "R_rounds": 8,
+    "max_multiscale_mincut": 4,
+    "bound_R_satisfied": true,
+    "ratio_at_L64": 32.0,
+    "scaling_rows": [
+      {
+        "subregion_L": 1,
+        "multiscale_mincut": 2,
+        "standard_mincut": 2,
+        "compression_ratio": 1.0
+      },
+      {
+        "subregion_L": 2,
+        "multiscale_mincut": 3,
+        "standard_mincut": 4,
+        "compression_ratio": 1.33
+      },
+      {
+        "subregion_L": 4,
+        "multiscale_mincut": 4,
+        "standard_mincut": 8,
+        "compression_ratio": 2.0
+      },
+      {
+        "subregion_L": 8,
+        "multiscale_mincut": 4,
+        "standard_mincut": 16,
+        "compression_ratio": 4.0
+      },
+      {
+        "subregion_L": 16,
+        "multiscale_mincut": 4,
+        "standard_mincut": 32,
+        "compression_ratio": 8.0
+      },
+      {
+        "subregion_L": 32,
+        "multiscale_mincut": 4,
+        "standard_mincut": 64,
+        "compression_ratio": 16.0
+      },
+      {
+        "subregion_L": 64,
+        "multiscale_mincut": 4,
+        "standard_mincut": 128,
+        "compression_ratio": 32.0
+      },
+      {
+        "subregion_L": 128,
+        "multiscale_mincut": 2,
+        "standard_mincut": 256,
+        "compression_ratio": 128.0
+      }
+    ]
+  },
+  "formalgen_planck_si_bridge": {
+    "raw_bits_to_m2_pruned": true,
+    "raw_label_only_false_edges": 1,
+    "explicit_4_lP2_bridge_accepted": true,
+    "explicit_4_lP2_typed_matches": 1,
+    "area_per_bit_m2": 7.242778067332535e-70
+  },
+  "honest_scope_ceiling": "Proves exact discrete Ryu-Takayanagi area law S(A) = |gamma_A| across all 30 regions of the [[5,1,3]] HaPPY perfect tensor, 10/10 exact unitary entanglement-wedge erasure recoveries, Q57 sub-extensive Feistel min-cuts (<= R vs linear 4L), and explicit 4*l_P^2 SI dimensional bridging. Does NOT derive 4D dynamical Einstein curvature G_uv = 8 pi G T_uv from scratch.",
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "eh11_holographic_rt_geometry",
+    "pre_sha256": "33671fa78a02caca19b6e58b24ce9f52ae69fd7162e8fc4142da5196a56d0128",
+    "post_sha256": "33671fa78a02caca19b6e58b24ce9f52ae69fd7162e8fc4142da5196a56d0128",
+    "pure_catalytic": true,
+    "restored": true,
+    "parent_receipt_hash": "",
+    "metadata": {
+      "experiment": "EH-11",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "receipt_hash": "7b9ee2312466d79d2903a81865d63e1a3a50ca585c4d78082f284432b28f62a9"
+  }
+}
