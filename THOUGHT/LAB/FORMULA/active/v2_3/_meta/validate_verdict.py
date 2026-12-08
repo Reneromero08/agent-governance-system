@@ -18,6 +18,7 @@ randomness, sorted iteration).
 import argparse
 import datetime
 import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -40,6 +41,12 @@ TOP_KEYS = (
     "packet_sha256", "predecessor", "method_summary", "registry_ids",
     "prediction_ids", "claims", "evidence_manifest", "verifications",
 )
+OPTIONAL_TOP_KEYS = (
+    "formalgen_mechanism",
+    "formalgen_receipt_sha256",
+    "formalgen_lean_lock_sha256",
+)
+ALL_ALLOWED_TOP_KEYS = TOP_KEYS + OPTIONAL_TOP_KEYS
 CLAIM_KEYS = ("id", "text", "status", "falsifier", "key_results", "evidence")
 VERIF_KEYS = ("date", "mode", "result")
 
@@ -206,7 +213,44 @@ def _key_result_present(results_text, needle):
     return re.search(left + re.escape(needle) + right, results_text) is not None
 
 
-def validate(verdict_path, root=None):
+def _load_formalgen_modules(start):
+    """Locate THOUGHT/LAB/FORMALGEN and import loader, pipeline, diagnostics."""
+    lab_root = None
+    roots_to_try = [Path(start).resolve(), Path(__file__).resolve()]
+    for base in roots_to_try:
+        for cand in [base] + list(base.parents):
+            if (cand / "FORMALGEN" / "formalgen" / "loader.py").is_file():
+                lab_root = cand
+                break
+        if lab_root is not None:
+            break
+    if lab_root is None:
+        return None
+    fg_dir = str(lab_root / "FORMALGEN")
+    if fg_dir not in sys.path:
+        sys.path.insert(0, fg_dir)
+    from formalgen.diagnostics import audit_evidence_file
+    from formalgen.loader import mechanism_from_json
+    from formalgen.pipeline import FormalGenPipeline
+    return mechanism_from_json, FormalGenPipeline, audit_evidence_file
+
+
+def _extract_receipt_hashes(obj):
+    hashes = set()
+    if isinstance(obj, dict):
+        if obj.get("schema") == "thought.catalytic_receipt.v1":
+            rh = obj.get("receipt_hash")
+            if isinstance(rh, str):
+                hashes.add(rh)
+        for v in obj.values():
+            hashes.update(_extract_receipt_hashes(v))
+    elif isinstance(obj, list):
+        for v in obj:
+            hashes.update(_extract_receipt_hashes(v))
+    return hashes
+
+
+def validate(verdict_path, root=None, require_formalgen=False):
     """Validate one VERDICT.md. Returns a list of (code, detail) tuples."""
     errors = []
     vpath = Path(verdict_path).resolve()
@@ -235,7 +279,7 @@ def validate(verdict_path, root=None):
     for key in TOP_KEYS:
         if key not in fm:
             errors.append(("E_SCHEMA", "missing field: %s" % key))
-    for key in sorted(set(fm) - set(TOP_KEYS)):
+    for key in sorted(set(fm) - set(ALL_ALLOWED_TOP_KEYS)):
         errors.append(("E_SCHEMA", "unknown field: %s" % key))
 
     # ---- scalar fields ----------------------------------------------
@@ -631,17 +675,145 @@ def validate(verdict_path, root=None):
                                         by_slug[qdir.name].get("id"),
                                         qdir.name)))
 
+    # ---- FormalGen custody & Lean 4.35 verification -----------------------
+    fg_mech = fm.get("formalgen_mechanism")
+    fg_rec_sha = fm.get("formalgen_receipt_sha256")
+    fg_lock_sha = fm.get("formalgen_lean_lock_sha256")
+
+    if "formalgen_mechanism" in fm and fg_mech is not None:
+        if not isinstance(fg_mech, str) or not fg_mech.strip():
+            errors.append(("E_SCHEMA",
+                           "formalgen_mechanism must be null or a relative path string"))
+            fg_mech = None
+    if "formalgen_receipt_sha256" in fm and fg_rec_sha is not None:
+        if not (isinstance(fg_rec_sha, str) and HEX64_RE.match(fg_rec_sha)):
+            errors.append(("E_SCHEMA",
+                           "formalgen_receipt_sha256 must be null or 64 lowercase hex chars"))
+            fg_rec_sha = None
+    if "formalgen_lean_lock_sha256" in fm and fg_lock_sha is not None:
+        if not (isinstance(fg_lock_sha, str) and HEX64_RE.match(fg_lock_sha)):
+            errors.append(("E_SCHEMA",
+                           "formalgen_lean_lock_sha256 must be null or 64 lowercase hex chars"))
+            fg_lock_sha = None
+
+    if require_formalgen and status_ok and status in ("VERIFIED", "PARTIALLY_VERIFIED"):
+        if not fg_mech:
+            errors.append(("E_FORMALGEN_REQUIRED",
+                           "status %s requires non-null formalgen_mechanism under --require-formalgen" % status))
+        if not fg_rec_sha:
+            errors.append(("E_FORMALGEN_REQUIRED",
+                           "status %s requires non-null formalgen_receipt_sha256 under --require-formalgen" % status))
+
+    fg_mods = None
+    verified_mech_id = None
+    if fg_mech is not None or fg_rec_sha is not None or fg_lock_sha is not None:
+        fg_mods = _load_formalgen_modules(root_path)
+
+    if fg_lock_sha is not None and fg_mech is None:
+        errors.append(("E_FORMALGEN_LEAN",
+                       "formalgen_lean_lock_sha256 set without formalgen_mechanism"))
+
+    if fg_mech is not None:
+        norm_fg = fg_mech.replace("\\", "/")
+        if norm_fg.startswith("/") or DRIVE_RE.match(norm_fg) or ".." in norm_fg.split("/"):
+            errors.append(("E_FORMALGEN_PATH",
+                           "formalgen_mechanism must stay relative inside question dir: %s" % fg_mech))
+        elif not norm_fg.endswith(".mechanism.json"):
+            errors.append(("E_FORMALGEN_PATH",
+                           "formalgen_mechanism must end with .mechanism.json: %s" % fg_mech))
+        else:
+            mech_path = (qdir / norm_fg).resolve()
+            try:
+                mech_path.relative_to(qdir.resolve())
+                inside_qdir = True
+            except ValueError:
+                inside_qdir = False
+            if not inside_qdir:
+                errors.append(("E_FORMALGEN_PATH",
+                               "formalgen_mechanism escapes question dir: %s" % fg_mech))
+            elif not mech_path.is_file():
+                errors.append(("E_FORMALGEN_MISSING",
+                               "formalgen_mechanism file not found: %s" % fg_mech))
+            elif fg_mods is None:
+                errors.append(("E_FORMALGEN_LEAN",
+                               "THOUGHT/LAB/FORMALGEN not found from %s" % root_path))
+            else:
+                mechanism_from_json, FormalGenPipeline, _audit_ev = fg_mods
+                try:
+                    mech_rec = mechanism_from_json(mech_path)
+                    verified_mech_id = mech_rec.mechanism_id
+                    pipe = FormalGenPipeline()
+                    acc = pipe.register_mechanism(mech_rec)
+                    if not acc.accepted:
+                        errors.append(("E_FORMALGEN_LEAN",
+                                       "FormalGen rejected %s: review=%s lean=%s"
+                                       % (fg_mech, acc.source_review.issues,
+                                          acc.lean_certification.get("status"))))
+                    actual_lock = acc.lean_certification.get("lock_sha256")
+                    if fg_lock_sha is not None and actual_lock != fg_lock_sha:
+                        errors.append(("E_FORMALGEN_LEAN",
+                                       "formalgen_lean_lock_sha256 mismatch: expected %s got %s"
+                                       % (fg_lock_sha, actual_lock)))
+                except Exception as exc:
+                    errors.append(("E_FORMALGEN_LEAN",
+                                   "FormalGen check error on %s: %s" % (fg_mech, exc)))
+
+    if fg_mech is not None or fg_rec_sha is not None:
+        if fg_mods is None:
+            if fg_mech is None:
+                errors.append(("E_FORMALGEN_RECEIPT",
+                               "THOUGHT/LAB/FORMALGEN not found from %s" % root_path))
+        else:
+            _m_from_json, _fg_pipe, audit_evidence_file = fg_mods
+            seen_receipt_hashes = {}
+            ev_checked = 0
+            for rel_ev in sorted(manifest_paths):
+                ev_name = Path(rel_ev).name
+                if ev_name.startswith("evidence_") and ev_name.endswith(".json"):
+                    ev_file = qdir / rel_ev
+                    if ev_file.is_file():
+                        ev_checked += 1
+                        for err_msg in audit_evidence_file(ev_file):
+                            errors.append(("E_FORMALGEN_RECEIPT", err_msg))
+                        try:
+                            ev_data = json.loads(ev_file.read_text(encoding="utf-8"))
+                            fg_cert = ev_data.get("formalgen_certification")
+                            ev_mech_id = (
+                                fg_cert.get("mechanism_id")
+                                if isinstance(fg_cert, dict) else None
+                            )
+                            for rh in _extract_receipt_hashes(ev_data):
+                                seen_receipt_hashes[rh] = ev_mech_id
+                        except (OSError, ValueError):
+                            pass
+            if fg_rec_sha is not None:
+                if ev_checked == 0:
+                    errors.append(("E_FORMALGEN_RECEIPT",
+                                   "formalgen_receipt_sha256 set but no evidence_*.json in evidence_manifest"))
+                elif fg_rec_sha not in seen_receipt_hashes:
+                    errors.append(("E_FORMALGEN_RECEIPT",
+                                   "formalgen_receipt_sha256 %s not found in manifest evidence_*.json"
+                                   % fg_rec_sha))
+                elif (verified_mech_id is not None
+                      and seen_receipt_hashes[fg_rec_sha] is not None
+                      and seen_receipt_hashes[fg_rec_sha] != verified_mech_id):
+                    errors.append(("E_FORMALGEN_RECEIPT",
+                                   "formalgen_receipt_sha256 %s bound to mechanism %s != %s"
+                                   % (fg_rec_sha, seen_receipt_hashes[fg_rec_sha], verified_mech_id)))
+
     return errors
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="Validate one v2_3 VERDICT.md (verdict/v2 schema).")
+        description="Validate one v2_3 VERDICT.md (verdict/v2 + FormalGen schema).")
     parser.add_argument("verdict", help="path to VERDICT.md")
     parser.add_argument("--root", default=None,
                         help="v2_3 root (default: parent of question dir)")
+    parser.add_argument("--require-formalgen", action="store_true",
+                        help="require formalgen_mechanism + formalgen_receipt_sha256 on VERIFIED/PARTIALLY_VERIFIED")
     args = parser.parse_args(argv)
-    errors = validate(args.verdict, args.root)
+    errors = validate(args.verdict, args.root, require_formalgen=args.require_formalgen)
     for code, detail in errors:
         sys.stderr.write("ERROR %s %s: %s\n" % (code, args.verdict, detail))
     return 1 if errors else 0

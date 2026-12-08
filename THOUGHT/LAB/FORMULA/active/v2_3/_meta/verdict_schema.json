@@ -83,6 +83,24 @@
       "type": "list",
       "items": "verification_entry",
       "required": true
+    },
+    "formalgen_mechanism": {
+      "type": ["string", "null"],
+      "required": false,
+      "pattern": "^.+\\.mechanism\\.json$",
+      "constraint": "relative path inside the question dir to a FormalGen *.mechanism.json; required on VERIFIED/PARTIALLY_VERIFIED under --require-formalgen"
+    },
+    "formalgen_receipt_sha256": {
+      "type": ["string", "null"],
+      "required": false,
+      "pattern": "^[0-9a-f]{64}$",
+      "constraint": "receipt_hash of a chained thought.catalytic_receipt.v1 inside an evidence_*.json in evidence_manifest; required on VERIFIED/PARTIALLY_VERIFIED under --require-formalgen"
+    },
+    "formalgen_lean_lock_sha256": {
+      "type": ["string", "null"],
+      "required": false,
+      "pattern": "^[0-9a-f]{64}$",
+      "constraint": "if non-null, must match the Lean 4.35 lock_sha256 produced for formalgen_mechanism"
     }
   },
   "claim": {
@@ -172,6 +190,11 @@
     "E_FALSIFIER": "empty/missing falsifier on any claim",
     "E_PREDECESSOR": "predecessor non-null and path does not exist",
     "E_CATALOG": "question dir slug not present in _meta/questions.yaml, or duplicate question id",
-    "E_BLIND": "verification blind without valid packet (null hash, missing packet file, or hash mismatch)"
+    "E_BLIND": "verification blind without valid packet (null hash, missing packet file, or hash mismatch)",
+    "E_FORMALGEN_REQUIRED": "VERIFIED or PARTIALLY_VERIFIED verdict missing formalgen_mechanism or formalgen_receipt_sha256 under --require-formalgen",
+    "E_FORMALGEN_PATH": "formalgen_mechanism is absolute, escapes question dir, or does not end with .mechanism.json",
+    "E_FORMALGEN_MISSING": "formalgen_mechanism file does not exist on disk",
+    "E_FORMALGEN_LEAN": "FormalGen loader, Lean 4.35 kernel check, or lean_lock_sha256 mismatch failed",
+    "E_FORMALGEN_RECEIPT": "manifest evidence_*.json failed chained thought.catalytic_receipt.v1 custody check or formalgen_receipt_sha256 not matched"
   }
 }

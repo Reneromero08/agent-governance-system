@@ -43,6 +43,9 @@ STRICT: unknown keys are validation errors. All keys required unless noted.
 | `claims` | list of maps | See section 4. |
 | `evidence_manifest` | list of maps | See section 5. |
 | `verifications` | list of maps | See section 6. |
+| `formalgen_mechanism` | string or null (optional) | Relative path inside the question dir to `q<NN>_<slug>.mechanism.json`. Required on `VERIFIED`/`PARTIALLY_VERIFIED` when `--require-formalgen` is passed (standard `v23_gate.py` mode). |
+| `formalgen_receipt_sha256` | string or null (optional) | 64 lowercase hex chars matching the `receipt_hash` of a chained `thought.catalytic_receipt.v1` inside a manifest `evidence_*.json` sealed via `certify_mechanism_with_evidence(...)`. |
+| `formalgen_lean_lock_sha256` | string or null (optional) | 64 lowercase hex chars matching the FormalGen Lean 4.35 `lock_sha256` of `formalgen_mechanism`. |
 
 ## 4. Claims
 
@@ -205,13 +208,13 @@ file, exit 0.
    pre-existing implementation of the measurement. A Stage 9 BLIND agent
    additionally reads only: its packet, its question directory,
    `_meta/VERDICT_SCHEMA.md`, `VARIABLES.md`, `PREDICTIONS.md`.
-3. PRIME RULE - fresh code only (owner ruling, 2026-06-12): no file from
-   v2_2 or any other FORMULA version is ever copied into v2_3; no v2_3 code
-   imports, executes, or reads v2_2 code. The blind verifier WRITES ITS OWN
-   implementation from the packet spec - it never runs pre-existing
-   experiment code, and a question directory must contain no executable
-   experiment code before the verifier starts. Evidence produced by copied
-   or pre-existing code is invalid regardless of result; a verdict citing
-   such evidence is void. Questions are answered SEPARATELY: no experiment
-   code is shared between questions. Verdicts must state under Provenance
-   that the verifier authored the implementation itself.
+3. PRIME RULE - fresh experiment code only (updated for FormalGen v2.3):
+   no experiment code, data, or status from `v2_2` or any prior FORMULA
+   version is ever copied, imported, or cited as evidence. Every question's
+   verifier writes its OWN measurement implementation from spec inside
+   `q<NN>_<slug>/`. The ONLY allowed shared cross-lab verification layer is
+   `THOUGHT/LAB/FORMALGEN/` (`cli.py wires`, `certify_mechanism_with_evidence`,
+   `cli.py audit --strict`) and `THOUGHT/LAB/_lib/receipt.py` for typed
+   interface checking, Lean 4.35 certification, and chained receipt custody.
+   Verdicts must state under Provenance that the verifier authored the
+   experiment implementation itself.

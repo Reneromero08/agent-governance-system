@@ -11,10 +11,14 @@
 #   only that section and standard libraries can implement the experiment.
 #   Pin only the parameters the claim depends on; everything else is
 #   explicitly the verifier's choice.
+# - The FormalGen interface plan must use exact canonical wire labels from
+#   `PYTHONDONTWRITEBYTECODE=1 python3 ../../../FORMALGEN/cli.py wires`, with
+#   SI/domain units and explicit finite domain bounds.
 # - ASCII only.
 # - When done: delete this whole block, run
-#       python _meta/lint_packet.py q<NN>_<slug>/HYPOTHESIS.md
-#   and require exit 0.
+#       PYTHONDONTWRITEBYTECODE=1 python3 _meta/lint_packet.py q<NN>_<slug>/HYPOTHESIS.md
+#   and require exit 0 (when the Predecessor is "none"; otherwise use the
+#   targeted rg check in RUNBOOK Gate 1).
 # END TEMPLATE INSTRUCTIONS
 
 # Q<FILL_ME_NUMBER>: <FILL_ME short title>
@@ -43,9 +47,19 @@ falsifier>
 <FILL_ME: the complete recipe. Substrate and setup; procedure step by step;
 parameters - state which are PINNED (the claim depends on them) and which
 are IMPLEMENTER'S CHOICE (each choice must be documented in the report);
-quantities to
-record; exactly how each statistic in the falsifiers is computed (estimator,
-error bars, fit method). A stranger implements from this section alone.>
+quantities to record; exactly how each statistic in the falsifiers is
+computed (estimator, error bars, fit method). A stranger implements from
+this section alone.>
+
+## FormalGen interface plan
+
+<FILL_ME: candidate canonical wire labels, copied exactly from
+`PYTHONDONTWRITEBYTECODE=1 python3 ../../../FORMALGEN/cli.py wires`, each with
+its SI/domain units and declared finite domain bounds. State whether this
+question is expected to compose with any other v2_3 question mechanism (or
+"none" when the question stands alone). Concrete upstream receipt hashes go in
+the Stage 3 context brief, not here. Never overclaim: an unproved relation is
+"assumed", not "derived".>
 
 ## Data and dependencies
 
@@ -56,4 +70,4 @@ If the experiment generates its own data, say so.>
 ## Predecessor
 
 <FILL_ME: repo-relative v2_2 path from _meta/questions.yaml, or "none".
-This is a history pointer. It is never opened by any agent in this lab.>
+This is a history pointer. It is never read by any agent in this lab.>

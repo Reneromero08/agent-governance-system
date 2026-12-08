@@ -13,39 +13,51 @@ The 57 questions are CONNECTED. Verified results are citable premises for
 later campaigns - the more questions solved, the easier the rest become.
 Verifiers are INFORMED: they work with the lab's accumulated knowledge.
 Rigor comes from preregistration, in-experiment controls, adversarial
-refuters, and hard gates - not from keeping the scientist ignorant.
+refuters, FormalGen typed mechanism certification, and hard gates - not from
+keeping the scientist ignorant.
 
 ## Roles
 
-- ORCHESTRATOR: the agent reading this file. Prepares files, dispatches
-  other agents, runs gates. The orchestrator never writes experiment code,
-  never writes or edits a VERDICT.md body, never decides a status. Its
-  only permitted verdict edits: appending rows to `verifications:`.
-- VERIFIER: a fable-class agent doing the science for ONE question. It
-  receives the context brief, may read the entire v2_3 lab, writes ITS OWN
-  implementation, runs it, drafts the verdict.
-- REFUTER: a fresh fable-class agent that receives the brief plus the
-  numeric results and tries to break the finding.
-- BLIND CONTROL (optional, Stage 9): a fresh agent with packet-only
-  context, used AFTER the informed run to measure what lab knowledge adds.
-  Never gates a status.
+- ORCHESTRATOR (lead): the agent reading this file. Prepares files,
+  dispatches other agents, runs gates, and owns git. The orchestrator never
+  writes experiment code, never writes or edits a VERDICT.md body, never
+  decides a status. Its only permitted verdict edits: appending rows to
+  `verifications:`.
+- VERIFIER: a Frontier reasoning model doing the science for ONE question.
+  It receives the context brief, may read the entire v2_3 lab, writes ITS OWN
+  implementation, authors the question's FormalGen mechanism, seals its
+  evidence receipt, runs it, and drafts the verdict.
+- REFUTER: a fresh Frontier reasoning model that receives the brief plus the
+  numeric results and tries to break the finding, including auditing the
+  FormalGen mechanism and provenance.
+- BLIND CONTROL (optional, Stage 9): a fresh agent with packet-only context,
+  used AFTER the informed run to measure what lab knowledge adds. Never gates
+  a status.
+- MECHANICAL LABORER: DeepSeek Flash or the orchestrator's own shell. Runs
+  gates, indexing, file hygiene, formatting, and test scaffolding. Never
+  touches git and never makes scientific judgments.
 
 ## Model ladder (owner directive - violating this wastes owner money)
 
 Waste = model mismatched to task, in EITHER direction.
 
-- THE SCIENCE RUNS ON FABLE. Verifiers and refuters ARE the science:
-  they design implementations from spec, write the code, do the math,
-  attack the statistics. Dispatch them on fable-class. A weaker model
-  produces weaker science that has to be redone - that is the expensive
-  failure, not the token price.
-- Mechanical work NEVER runs on fable: gates, greps, file checks, copying,
-  formatting, index regeneration. The orchestrator runs these itself via
-  shell commands, or dispatches haiku-class.
-- sonnet-class has no lane in this lab: too expensive for plumbing, too
-  weak for the science.
-- Set the model explicitly on EVERY dispatch. An unset model field is a
-  violation.
+1. FRONTIER REASONING MODEL (e.g. Opus / Gemini Pro / Codex Frontier): ALL
+   scientific judgment, experiment design, independent verifier
+   implementation, FormalGen mechanism authoring, and adversarial
+   refutation. Verifiers and refuters ARE the science; dispatch them on a
+   Frontier reasoning model. A weaker model produces weaker science that has
+   to be redone - that is the expensive failure, not the token price.
+2. DEEPSEEK FLASH (`opencode-go/deepseek-v4.1-flash`, $0) or the
+   orchestrator's shell: bounded mechanical plumbing ONLY - gates, greps,
+   file checks, copying, formatting, index regeneration, test scaffolding.
+   Laborers never touch git.
+3. FORMALGEN + LEAN 4.35.0 KERNEL (`THOUGHT/LAB/FORMALGEN/`): deterministic
+   typed string-diagram checking, exact rational joint feasibility (HiGHS +
+   `fractions.Fraction`), locked Lean 4.35.0 proofs, and chained
+   `thought.catalytic_receipt.v1` receipts.
+
+Set the model explicitly on EVERY dispatch. An unset model field is a
+violation.
 
 ## The Prime Rule (README section 0 - overrides everything)
 
@@ -55,6 +67,14 @@ the spec. Evidence from copied or pre-existing code is void. A question dir
 contains no executable code until its verifier writes it. Reading another
 question's VERDICT is encouraged; reusing another question's CODE is a
 violation.
+
+Shared Lab verification/custody exception (matches VERDICT_SCHEMA section 14
+item 3): the SOLE permitted cross-lab imports are `THOUGHT/LAB/FORMALGEN/`
+(mechanism certification, canonical wire vocabulary, Lean 4.35 kernel
+verification, compositional audit) and `THOUGHT/LAB/_lib/receipt.py`
+(canonical `thought.catalytic_receipt.v1` custody). No experiment logic,
+solvers, or analysis helpers may ever be imported from v2_2 or other question
+directories.
 
 ---
 
@@ -88,16 +108,33 @@ GATE 0: you can state the exact slug, tier, and predecessor path.
    TEMPLATE INSTRUCTIONS block. HYPOTHESIS.md is the CLAIM document:
    forward-looking, no observed results. Context belongs in the brief
    (Stage 3), not here.
-3. The completeness test: could a competent scientist implement the
+3. Inspect the lab's canonical wire vocabulary so future questions compose
+   cleanly into multi-question chains:
+
+       PYTHONDONTWRITEBYTECODE=1 python3 ../../../FORMALGEN/cli.py wires
+       # from the repo root: PYTHONDONTWRITEBYTECODE=1 python3 THOUGHT/LAB/FORMALGEN/cli.py wires
+
+   In the Measurement Specification, declare the candidate canonical wire
+   labels the question's mechanism will expose or consume, their SI/domain
+   units, and explicit finite domain bounds. This is the
+   `## FormalGen interface plan` section.
+4. The completeness test: could a competent scientist implement the
    Measurement Specification with standard libraries alone? If no, fix it
    now.
 
 GATE 1 (all must pass):
 
-    Select-String -Path q<NN>_<slug>/HYPOTHESIS.md -Pattern "TEMPLATE INSTRUCTIONS","FILL_ME"
+    rg -n "TEMPLATE INSTRUCTIONS|FILL_ME" q<NN>_<slug>/HYPOTHESIS.md
                                                             -> no output
-    Select-String -Path q<NN>_<slug>/HYPOTHESIS.md -Pattern "v2_2"
+    rg -n "v2_2" q<NN>_<slug>/HYPOTHESIS.md
                                                             -> only the Predecessor line
+    PYTHONDONTWRITEBYTECODE=1 python3 _meta/lint_packet.py q<NN>_<slug>/HYPOTHESIS.md
+                                                            -> exit 0 when predecessor is "none"
+
+   When the predecessor is non-null, `lint_packet.py` will flag the
+   intentional v2_2 history pointer in the Predecessor section. In that case
+   use the targeted `rg -n "v2_2"` above and confirm that the ONLY hit is the
+   Predecessor line.
 
 ## STAGE 2 - Preregister (orchestrator)
 
@@ -118,6 +155,10 @@ anything runs.
    `q<NN>_<slug>/_packets/brief_<YYYY-MM-DD>.md` and fill it:
    - Hypothesis, claims, measurement spec, data notes: VERBATIM from
      HYPOTHESIS.md. Do NOT include the Predecessor section.
+   - FormalGen interface plan: copy it verbatim from HYPOTHESIS.md, and list
+     every verified v2_3 upstream `formalgen_receipt_sha256` from established
+     premises that the verifier may chain with `upstream_receipt_hash`, or
+     write "none yet".
    - Registry entries: quote rows VERBATIM from VARIABLES.md.
    - Established results: ONLY claims with status VERIFIED in this lab's
      INDEX.md, each as one line: claim, key number, verdict path. If
@@ -130,11 +171,11 @@ anything runs.
 
 GATE 3 (all must pass):
 
-    Select-String -Path <brief> -Pattern "TEMPLATE INSTRUCTIONS","FILL_ME"  -> no output
-    Select-String -Path <brief> -Pattern "v2_2"                             -> no output
+    rg -n "TEMPLATE INSTRUCTIONS|FILL_ME" <brief>   -> no output
+    rg -n "v2_2" <brief>                            -> no output
+    sha256sum <brief>                               -> record the hash
 
-   Record the brief's sha256 (Get-FileHash) - the verifier cites it in
-   Provenance.
+   Record the brief's sha256 - the verifier cites it in Provenance.
 
 ## STAGE 4 - Dispatch the verifier (orchestrator)
 
@@ -163,9 +204,28 @@ GATE 3 (all must pass):
        anything under THOUGHT/LAB/FORMULA/v2_2 or any other FORMULA
        version, and any pre-existing implementation of this measurement.
        You may cite other verdicts; you may NEVER reuse their code.
-       ASCII only. All writes inside your question directory. No git.
+       ASCII only. All writes inside your question directory. Do NOT run
+       any git command; the lead commits verified checkpoints.
 
-3. Launch as a FRESH agent, model = fable-class, set explicitly.
+3. Launch as a FRESH agent on a Frontier reasoning model, set explicitly.
+
+VERIFIER DELIVERABLES (the Stage 4 contract):
+
+- Creates `scripts/` and writes its fresh experiment code there.
+- Authors `q<NN>_<slug>.mechanism.json` inside `q<NN>_<slug>/`: strict
+  provenance tags (`"source"`, `"derived"`, `"standard"`, or `"assumed"` -
+  never overclaim `"derived"` for an unproved heuristic), explicit finite
+  bounds, `linear_constraints`, valid witness points for every object, and
+  canonical wire labels taken from `cli.py wires`.
+- Seals `results/evidence_q<NN>.json` using
+  `certify_mechanism_with_evidence(...)` from
+  `THOUGHT/LAB/FORMALGEN/formalgen/pipeline.py` with `NumericalTestSpec`
+  checks against the preregistered falsifier thresholds, and an optional
+  `upstream_receipt_hash` when building on a verified v2_3 premise.
+- Populates `formalgen_mechanism`, `formalgen_receipt_sha256`, and
+  `formalgen_lean_lock_sha256` in VERDICT.md frontmatter.
+- Lists BOTH `results/evidence_q<NN>.json` and
+  `q<NN>_<slug>.mechanism.json` in `evidence_manifest`.
 
 RULES DURING THE RUN:
 - If the verifier reports the spec is incomplete or ambiguous: the
@@ -176,12 +236,23 @@ RULES DURING THE RUN:
 
 ## STAGE 5 - Validate (orchestrator)
 
-    python _meta/validate_verdict.py q<NN>_<slug>/VERDICT.md --root .
+Run BOTH, from the v2_3 root:
 
-- Exit 0: continue.
+    PYTHONDONTWRITEBYTECODE=1 python3 _meta/validate_verdict.py q<NN>_<slug>/VERDICT.md --root . --require-formalgen
+    PYTHONDONTWRITEBYTECODE=1 python3 _meta/v23_gate.py
+
+- Exit 0 on both: continue.
 - Non-zero: send the EXACT error output back to the SAME verifier agent and
   have it fix its own verdict. The orchestrator NEVER edits the verdict
   body, claims, statuses, or evidence. Repeat until exit 0.
+
+FormalGen enforcement note:
+- On FALSIFIED or UNSUPPORTED verdicts, `formalgen_mechanism` may be `null`
+  (or a negative-control screen mechanism such as Q49).
+- On VERIFIED or PARTIALLY_VERIFIED verdicts, `--require-formalgen` mandates
+  both `formalgen_mechanism` and `formalgen_receipt_sha256`, and the live
+  Lean 4.35 kernel plus chained `thought.catalytic_receipt.v1` custody must
+  pass.
 
 ## STAGE 6 - Refuters (orchestrator; required before VERIFIED stands)
 
@@ -189,12 +260,18 @@ RULES DURING THE RUN:
    d > 1.0, R2 > 0.99, or p < 1e-5 -> N = 2. Otherwise N = 1.
    (Required when overall status is VERIFIED; recommended for
    PARTIALLY_VERIFIED, owner's call.)
-2. For each refuter: fresh fable-class agent, prompt =
+2. For each refuter: fresh Frontier reasoning model, prompt =
    `_meta/prompts/refuter_prompt.md` + the brief + the numeric results
-   (the JSON contents, never the verdict narrative). Each refuter gets a
-   DIFFERENT attack lens (statistics/fit integrity vs
-   implementation/mechanism).
-3. Outcomes:
+   (the JSON contents, never the verdict narrative) + the FormalGen
+   mechanism and sealed evidence. Each refuter gets a DIFFERENT attack lens
+   (statistics/fit integrity vs implementation/mechanism).
+3. In addition to the five empirical attacks, refuters audit
+   `q<NN>_<slug>.mechanism.json` and `results/evidence_q<NN>.json`:
+   dishonest provenance tags (e.g. `"derived"` used for an assumed or
+   empirical fit), vacuous or over-wide domain bounds, omitted nonlinear
+   constraints, unattested/mis-specified `NumericalTestSpec` tolerances, and
+   unchained or detached receipts.
+4. Outcomes:
    - UNREFUTED: orchestrator appends {date, mode: refute,
      result: UNREFUTED} to the verdict's `verifications:` list and re-runs
      Stage 5.
@@ -205,9 +282,9 @@ RULES DURING THE RUN:
 
 ## STAGE 7 - Regenerate the index (orchestrator)
 
-    python _meta/generate_index.py --root .
-    python _meta/generate_index.py --root .          (run twice)
-    python _meta/generate_index.py --root . --check  (must exit 0)
+    PYTHONDONTWRITEBYTECODE=1 python3 _meta/generate_index.py --root .
+    PYTHONDONTWRITEBYTECODE=1 python3 _meta/generate_index.py --root .          (run twice)
+    PYTHONDONTWRITEBYTECODE=1 python3 _meta/generate_index.py --root . --check  (must exit 0)
 
 The two runs must produce byte-identical INDEX.md. Update the P-row's
 "linked verdict" column with the verdict path (the one permitted
@@ -215,18 +292,26 @@ PREDICTIONS.md edit: filling a "-" cell).
 
 ## STAGE 8 - Done check (all must be true)
 
-- [ ] VERDICT.md validates exit 0
+- [ ] `v23_gate.py` exits 0
+- [ ] The gate's `FORMALGEN/cli.py audit` passes (with `--strict` once at
+      least 2 question mechanisms exist)
+- [ ] The FormalGen Lean 4.35 lock and chained receipt are verified
 - [ ] verification: primed; brief file exists in _packets/ and its sha256
       is cited in the verdict's Provenance
 - [ ] Every results file is in evidence_manifest with a matching sha256
 - [ ] In-experiment controls (if the spec defined them) are reported
 - [ ] Refuter rows appended per Stage 6 (if status is VERIFIED)
 - [ ] INDEX.md regenerated, --check exit 0
+- [ ] All authored files are ASCII-only
 - [ ] Nothing written outside the question dir except the P-row and the
       generated INDEX.md
 - [ ] No file anywhere in the question dir originates from v2_2 or any
       pre-existing implementation
-- [ ] git: NOTHING committed (commits are owner-only, on explicit request)
+- [ ] `ADR-047` commit hygiene: laborers/verifiers/refuters never touched
+      git; the lead commits only verified pure LAB_PAYLOAD on a non-`main`
+      worktree/feature branch through the normal hooks, staging explicit
+      paths (never `git add .`), never mixing THOUGHT/LAB/ with MAIN; no
+      push, merge, or governance mutation without explicit owner approval
 
 ## STAGE 9 - OPTIONAL blind comparison (owner approval required)
 
@@ -239,14 +324,17 @@ protocol - it NEVER changes the question's status.
    (hypothesis + registry + criteria ONLY - no established results, no lab
    context). Gates:
 
-       Select-String -Path <packet> -Pattern "TEMPLATE INSTRUCTIONS","FILL_ME" -> no output
-       python _meta/lint_packet.py <packet>                                    -> exit 0, prints sha256
+       rg -n "TEMPLATE INSTRUCTIONS|FILL_ME" <packet>  -> no output
+       PYTHONDONTWRITEBYTECODE=1 python3 _meta/lint_packet.py <packet>
+                                                       -> exit 0, prints sha256
 
-3. Dispatch a fresh agent with `_meta/prompts/blind_verifier_prompt.md` +
-   the packet ONLY (its strict read allowlist is in that template). It
-   writes its own independent implementation; its outputs go to
-   `results/blind_control_<date>/` and its report to
-   `_archive/BLIND_REPORT_<date>.md`. It does NOT touch VERDICT.md.
+3. Dispatch a fresh agent on a Frontier reasoning model with
+   `_meta/prompts/blind_verifier_prompt.md` + the packet ONLY (its strict
+   read allowlist is in that template). It writes its own independent
+   implementation under `scripts/blind_control_<date>/`, its numeric outputs
+   under `results/blind_control_<date>/`, and its report to
+   `_archive/BLIND_REPORT_<date>.md`. It NEVER creates or modifies
+   VERDICT.md.
 4. Orchestrator appends {date, mode: blind, result: <its outcome>} to the
    verdict's `verifications:` list, re-runs Stage 5, regenerates the
    index, and writes a 5-line comparison (agree/disagree, on what, why)
@@ -254,8 +342,11 @@ protocol - it NEVER changes the question's status.
 
 ## THE NEVER LIST
 
-1. NEVER copy, import, read, or execute anything from v2_2 or any other
-   FORMULA version. Pointers (path strings) only.
+1. NEVER copy, import, read, or execute any experiment code, data, or
+   analysis helper from v2_2 or any other FORMULA version. Pointers (path
+   strings) only. The FormalGen verification layer and `_lib/receipt.py`
+   custody primitive are the SOLE permitted shared imports, and they never
+   carry experiment logic.
 2. NEVER run pre-existing code as evidence. The verifier writes its own.
    Reading another question's verdict: encouraged. Reusing its code:
    violation.
@@ -271,12 +362,17 @@ protocol - it NEVER changes the question's status.
 7. NEVER proceed past a red gate. A failed gate means stop and fix, or
    stop and ask the owner.
 8. NEVER mismatch the model ladder: the science (verifiers, refuters,
-   experiment design) runs on fable; mechanical work runs on haiku or the
-   orchestrator's own shell. Never burn fable on plumbing; never burn
-   anything weaker than fable on the science. Set the model explicitly on
-   EVERY dispatch.
+   experiment design, FormalGen mechanism authoring) runs on a Frontier
+   reasoning model; mechanical work runs on DeepSeek Flash or the
+   orchestrator's own shell. Set the model explicitly on EVERY dispatch.
 9. NEVER reuse an agent across questions, and never reuse a voided run's
    agent.
-10. NEVER commit to git. The owner commits.
+10. NEVER let a laborer, verifier, or refuter touch git. The lead commits
+    only after the gates pass: pure LAB_PAYLOAD on a non-`main`
+    worktree/feature branch, normal hooks, explicit path staging, never
+    mixing THOUGHT/LAB/ with MAIN. Worker agents return files to the lead.
+    Explicit owner approval is STILL required for `git push`, merging into
+    `main`, direct commits on `main`, or any governance mutation under
+    `LAW/CANON/` or `LAW/CONTEXT/`.
 11. NEVER let a Stage 9 blind comparison change a status. It is
     measurement of the protocol, not of the question.

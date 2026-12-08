@@ -13,7 +13,7 @@
 # - Success criteria: copy VERBATIM from the P-row in PREDICTIONS.md.
 # - Nothing else goes in. No expected outcomes, no history, no commentary.
 # - When done: delete this whole block, then
-#       python _meta/lint_packet.py <this file>
+#       PYTHONDONTWRITEBYTECODE=1 python3 _meta/lint_packet.py <this file>
 #   must exit 0. Record the printed sha256 for the dispatch block.
 # END TEMPLATE INSTRUCTIONS
 

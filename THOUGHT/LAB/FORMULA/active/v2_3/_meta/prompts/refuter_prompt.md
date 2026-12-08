@@ -1,7 +1,8 @@
 # Adversarial Refuter Prompt Template
 
-Fill every placeholder before dispatch. The refuter sees the claim and the
-numeric results -- its job is to destroy them, not to confirm them.
+Fill every placeholder before dispatch. Dispatch on a Frontier reasoning
+model, set explicitly. The refuter sees the claim and the numeric results --
+its job is to destroy them, not to confirm them.
 
 ---
 
@@ -25,6 +26,10 @@ refutation the next critic will find for you.
 
 {DATA_NOTES}
 
+## FormalGen mechanism and sealed evidence
+
+{MECHANISM_AND_EVIDENCE}
+
 ## Attack surface (work through ALL that apply)
 
 1. Permutation / shuffle controls: destroy the hypothesized structure
@@ -42,10 +47,18 @@ refutation the next critic will find for you.
    leakage, train/test contamination, degrees-of-freedom miscounts,
    regression-to-the-mean, baseline mis-specification. Test the cheapest
    mundane story that produces the same numbers.
+6. FormalGen specification and provenance audit: inspect
+   `q<NN>_<slug>.mechanism.json` and `results/evidence_q<NN>.json`. Flag
+   overclaimed provenance (`"derived"` used where `"assumed"` is honest),
+   vacuous or over-wide domain boxes, unstated nonlinear constraints,
+   unchained or detached receipts, and `NumericalTestSpec` tolerances so
+   loose that they dodge the preregistered falsifier. A certificate that
+   passes only because its domain was widened until anything fits is a
+   refutation.
 
 ## Deliverable (exactly one of)
 
-A. REFUTATION: a reproducible refutation script committed next to the
+A. REFUTATION: a reproducible refutation script written next to the
    question's other scripts, plus its verbatim run output and exit code,
    plus a one-paragraph statement of which attack succeeded and what the
    real explanation is.
@@ -61,3 +74,6 @@ B. UNREFUTED: a report listing every attack you attempted, the verbatim
   run.
 - Do not edit the original scripts in place; copy, modify, and diff.
 - No partial credit: if any single attack succeeds, the deliverable is A.
+- Write ASCII-only files and stay inside the question directory.
+- Do NOT run any git command. The lead handles commits after the gates
+  pass.
