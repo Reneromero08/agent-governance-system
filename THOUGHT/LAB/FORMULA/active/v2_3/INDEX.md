@@ -1,5 +1,5 @@
 <!-- GENERATED FILE. DO NOT EDIT. Regenerate: python _meta/generate_index.py -->
-<!-- INPUTS_DIGEST: c87df7dbeb60702269eaf6fe2dabb704c7619e583821c6379bcae1682dc0a827 -->
+<!-- INPUTS_DIGEST: 86130c1950eb6a2fce3dede2ed8f90632e7960b12475f230ea1fa8c70b1eb172 -->
 # Living Formula v2.3 - Index
 
 ## Status Legend
@@ -15,10 +15,10 @@
 - FALSIFIED: 0
 - UNSUPPORTED: 0
 - PARTIALLY_VERIFIED: 0
-- VERIFIED: 0
-- OPEN: 57
+- VERIFIED: 3
+- OPEN: 54
 - Blind verdicts: 0
-- Primed verdicts: 0
+- Primed verdicts: 3
 
 ## Tier 0
 
@@ -26,7 +26,7 @@
 |---|---|---|---|---|---|---|---|
 | Q2 | The formula admits concrete falsification criteria: specifiable observations exist that, if obtained, refute R = (E/nabla_S)*sigma^Df. | OPEN | - | 0 | - | 0 | q02_falsification |
 | Q4 | The formula makes novel falsifiable predictions whose outcomes are not derivable from the inputs by a simpler baseline. | OPEN | - | 0 | - | 0 | q04_predictions |
-| Q25 | sigma is derivable from first principles as sigma = 2^(-h), where h is the hash entropy in bits per round. | OPEN | - | 0 | - | 0 | q25_sigma |
+| Q25 | sigma is derivable from first principles as sigma = 2^(-h), where h is the hash entropy in bits per round. | VERIFIED | primed | 2 | 2V | 4 | q25_sigma |
 | Q49 | Df*alpha = 8e holds for a derivable first-principles reason rather than numerical coincidence. | OPEN | - | 0 | - | 0 | q49_why_8e |
 
 ## Tier 1
@@ -48,14 +48,14 @@
 | Q | Hypothesis | Status | Ver | Df(ver) | Claims | Evidence | Dir |
 |---|---|---|---|---|---|---|---|
 | Q1 | nabla_S is the correct normalization for E: R = (E/nabla_S)*sigma^Df predicts measured outcomes across calibrated conditions better than any unnormalized or alternative-normalized variant. | OPEN | - | 0 | - | 0 | q01_grad_s |
-| Q7 | R composes across scales: Df adds across independent fragments and sigma^Df multiplies, so composed-system R is predictable from component R values. | OPEN | - | 0 | - | 0 | q07_multiscale |
+| Q7 | R composes across scales: Df adds across independent fragments and sigma^Df multiplies, so composed-system R is predictable from component R values. | VERIFIED | primed | 2 | 2V | 4 | q07_multiscale |
 | Q8 | Embedding spaces carry meaningful topological structure: persistent homology of embedding point clouds differs measurably from matched random controls. | OPEN | - | 0 | - | 0 | q08_topology |
 | Q15 | R has a genuine Bayesian interpretation: log R is an affine predictor of Bayesian log-posterior-odds on matched inference problems. | OPEN | - | 0 | - | 0 | q15_bayesian |
 | Q32 | Meaning propagates like a physical field: a multi-scale discrete wave operator predicts signal survival through a Feistel fabric from fabric and signal gradients. | OPEN | - | 0 | - | 0 | q32_meaning_field |
 | Q36 | R maps onto Bohm's implicate/explicate order: logical information is enfolded across physical carriers and inaccessible to any subset smaller than the code distance. | OPEN | - | 0 | - | 0 | q36_bohm |
 | Q40 | Embeddings exhibit error-correction behavior: redundancy suppresses error at the rate predicted by the sigma^Df term, matching the QEC suppression law. | OPEN | - | 0 | - | 0 | q40_error_correction |
 | Q42 | R quantifies nonlocal protection: CHSH violation survives noise in proportion to Df, as predicted by (E/nabla_S)*sigma^Df. | OPEN | - | 0 | - | 0 | q42_bell |
-| Q57 | A multi-scale Feistel network has subregion min-cut bounded by the number of rounds (sub-extensive in L), while a standard Feistel min-cut grows linearly with L. | OPEN | - | 0 | - | 0 | q57_mera_holography |
+| Q57 | A multi-scale Feistel network has subregion min-cut bounded by the number of rounds (sub-extensive in L), while a standard Feistel min-cut grows linearly with L. | VERIFIED | primed | 2 | 2V | 4 | q57_mera_holography |
 
 ## Tier 3
 

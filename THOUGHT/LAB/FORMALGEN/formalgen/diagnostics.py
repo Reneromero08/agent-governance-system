@@ -139,9 +139,18 @@ def audit_theory_directory(
         for mor in m.morphisms:
             prov_counts[mor.provenance] = prov_counts.get(mor.provenance, 0) + 1
 
-    # Evidence receipt custody audit across sibling evidence_*.json files
+    # Evidence receipt custody audit across nested evidence_*.json files
     lab_rec = _load_receipt_module()
-    evidence_files = sorted(dir_path.glob("evidence_*.json")) if dir_path.is_dir() else []
+    _skip_parts = {"_meta", "_archive", "__pycache__", ".lake", ".git"}
+    evidence_files = (
+        sorted(
+            p
+            for p in dir_path.rglob("evidence_*.json")
+            if p.is_file() and not (_skip_parts & set(p.relative_to(dir_path).parts))
+        )
+        if dir_path.is_dir()
+        else []
+    )
     ev_summary = {
         "files_scanned": len(evidence_files),
         "valid_receipts": 0,

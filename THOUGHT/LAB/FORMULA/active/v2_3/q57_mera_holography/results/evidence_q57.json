@@ -1,0 +1,312 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "3a0ac4fd9df3b17a567117ae72c8f7de25c2cc19b602f839dc0b27058b70ef0f",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "q57_mera_holography.mechanism.json",
+    "mechanism_id": "q57_mera_holography",
+    "mechanism_receipt_hash": "724a7bdc8b19538df5c4d157660fc8f3bff0f1ec7a5ddd877dd27daeb5ca4ce3",
+    "numerical_results": [
+      {
+        "actual": 0.0,
+        "description": "Primary MERA R_small=2 excess outside [1, 4] or above 0.125*N across N in {32,64,128} and all shifts",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c1_rsmall2_bound_excess"
+      },
+      {
+        "actual": 0.0,
+        "description": "Primary MERA R_small=2 N=64 offset=0 OLS slope <= 0.01 bits/site",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.01,
+        "relative_error": 0.0,
+        "test_id": "c1_rsmall2_off0_slope"
+      },
+      {
+        "actual": 0.0,
+        "description": "Primary MERA R_small=2 N=64 worst-case shift OLS slope on L in {8,12,16,24,32} <= 0.01 bits/site",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.01,
+        "relative_error": 0.0,
+        "test_id": "c1_rsmall2_n64_max_shift_slope_l_ge_8"
+      },
+      {
+        "actual": 0.0087181904,
+        "description": "Primary MERA R_small=2 N=128 worst-case shift all-L OLS slope <= 0.01 bits/site",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.01,
+        "relative_error": 0.0087181904,
+        "test_id": "c1_rsmall2_n128_max_shift_slope"
+      },
+      {
+        "actual": 0.0,
+        "description": "Primary MERA R_full=6 N=64 excess above 2*R_full=12 bits across all L and shifts",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c1_rfull6_bound_excess"
+      },
+      {
+        "actual": 0.0,
+        "description": "Primary MERA R_full=6 N=64 excess of min_cut(32)/32 above 0.25 (off0, mean, max)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c1_rfull6_half_ratio_excess"
+      },
+      {
+        "actual": 1.0,
+        "description": "Primary MERA R_full=6 N=64 R2_log > R2_lin across offset=0, shift-mean, and shift-max",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c1_rfull6_log_beats_lin"
+      },
+      {
+        "actual": 1.0,
+        "description": "Topology B standard half-to-half Feistel (R_small=2, N=64) OLS R2 >= 0.999",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.001,
+        "relative_error": 0.0,
+        "test_id": "c2_std_feistel_r2"
+      },
+      {
+        "actual": 2.0,
+        "description": "Topology B standard half-to-half Feistel (R_small=2, N=64) OLS slope in [1.99, 2.01]",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.005,
+        "relative_error": 0.0,
+        "test_id": "c2_std_feistel_slope"
+      },
+      {
+        "actual": 0.0,
+        "description": "Wire-shuffled primary MERA control shortfall below 3.0x at L=32 (R=2 and R=6)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c2_shuffled_ratio_shortfall"
+      },
+      {
+        "actual": 0.0,
+        "description": "Zero residual-partition max_flow != cut_edges discrepancies across all Dinic runs",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "control_maxflow_mincut_audit"
+      },
+      {
+        "actual": 1.0,
+        "description": "100% bit-identical forward+inverse recovery across 300 random 64-bit Feistel trials",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "control_bit_reversibility"
+      },
+      {
+        "actual": 1.0,
+        "description": "Zero-search FormalGen + Lean 4.35 certification of q57_mera_holography -> cat_cas_eh11_holographic_rt_geometry with physical witness (rt>=1, N>=32)",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "cross_lab_eh11_zero_search_bridge"
+      }
+    ],
+    "record_sha256": "01287222e4b771b9f2ae5b124afde95c99f92472d5c4ca4b084f60ba68d2b756",
+    "upstream_receipt_hash": "662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13"
+  },
+  "metrics_file": "results/q57_metrics.json",
+  "metrics_sha256": "a914aee54261a676d60d4f2c583a1cb6a11c8f3b6d40d606ad9ae0cf72557815",
+  "overall_status": "VERIFIED",
+  "prediction_id": "P-004",
+  "question": "Q57",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "3a0ac4fd9df3b17a567117ae72c8f7de25c2cc19b602f839dc0b27058b70ef0f",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "q57_mera_holography.mechanism.json",
+      "mechanism_id": "q57_mera_holography",
+      "mechanism_receipt_hash": "724a7bdc8b19538df5c4d157660fc8f3bff0f1ec7a5ddd877dd27daeb5ca4ce3",
+      "numerical_tests_passed": 13,
+      "numerical_tests_run": 13,
+      "producer": "formalgen_evidence",
+      "record_sha256": "01287222e4b771b9f2ae5b124afde95c99f92472d5c4ca4b084f60ba68d2b756"
+    },
+    "operation": "evidence_q57_mera_holography",
+    "parent_receipt_hash": "724a7bdc8b19538df5c4d157660fc8f3bff0f1ec7a5ddd877dd27daeb5ca4ce3",
+    "post_sha256": "915189cb2ff492723349de14f5c2931971c635f2ac637bce5726d7fb2ae486f5",
+    "pre_sha256": "01287222e4b771b9f2ae5b124afde95c99f92472d5c4ca4b084f60ba68d2b756",
+    "pure_catalytic": false,
+    "receipt_hash": "eae60d7d3f70237aa6a3b6a6d6c174d27d00eff170e2ba29f7b7267a73791e54",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "registry_ids": [
+    "DF-FEISTEL-01",
+    "SIGMA-FEISTEL-01"
+  ],
+  "slug": "q57_mera_holography",
+  "summary": {
+    "a1_n64_r2_max_shift": [
+      3,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "a1_n64_r2_off0": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "a1_n64_r2_off0_slope": 0.0,
+    "a1_n64_r6_fits": {
+      "max_shift": {
+        "linear": {
+          "intercept": 2.4767255217,
+          "r2": 0.8852498207,
+          "rmse": 0.4691833299,
+          "slope": 0.1292134831
+        },
+        "logarithmic": {
+          "intercept": 0.8756472078,
+          "r2": 0.9628272923,
+          "rmse": 0.2670410242,
+          "slope": 1.0302350804
+        },
+        "r2_log_gt_r2_lin": true
+      },
+      "mean_shift": {
+        "linear": {
+          "intercept": 1.950391252,
+          "r2": 0.8548750269,
+          "rmse": 0.3406886282,
+          "slope": 0.0819873596
+        },
+        "logarithmic": {
+          "intercept": 0.8551371549,
+          "r2": 0.9992395478,
+          "rmse": 0.0246616728,
+          "slope": 0.6776690004
+        },
+        "r2_log_gt_r2_lin": true
+      },
+      "offset_0": {
+        "linear": {
+          "intercept": 1.1284109149,
+          "r2": 0.0629213483,
+          "rmse": 0.4373105775,
+          "slope": 0.0112359551
+        },
+        "logarithmic": {
+          "intercept": 0.8645633811,
+          "r2": 0.1380466519,
+          "rmse": 0.4194148859,
+          "slope": 0.1272363347
+        },
+        "r2_log_gt_r2_lin": true
+      }
+    },
+    "a1_n64_r6_max_shift": [
+      2,
+      3,
+      4,
+      4,
+      5,
+      6,
+      6
+    ],
+    "a1_n64_r6_mean_shift": [
+      1.5,
+      2.25,
+      2.875,
+      3.3125,
+      3.5625,
+      3.96875,
+      4.21875
+    ],
+    "a1_n64_r6_off0": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1
+    ],
+    "b_n64_r2_fit": {
+      "intercept": 0.0,
+      "r2": 1.0,
+      "rmse": 0.0,
+      "slope": 2.0
+    },
+    "cross_lab_bridge_eh11": {
+      "certified": true,
+      "chain_certificate_sha256": "0cfe4878af2d03edb3bb82cd7424b285a1029bfc70bcb3fe2b9a40dfb326d99f",
+      "chain_id": "q57_mera_holography -> cat_cas_eh11_holographic_rt_geometry",
+      "lean_lock_sha256": "63899e0fcf118770020515d97e9435791a8096d8ee91b597ac5cea7921ce275f",
+      "lean_status": "lean_kernel_verified",
+      "morphism_steps": [
+        "q57_mera_holography.mera_feistel_maxflow_mincut",
+        "q57_mera_holography.rt_cut_to_boundary_entropy_bridge",
+        "cat_cas_eh11_holographic_rt_geometry.planck_area_rt_bridge"
+      ],
+      "receipt_errors": [],
+      "transfer_witness_physical": true,
+      "transfer_witnesses": [
+        {
+          "d:global_bulk_bits": 32.0,
+          "d:rt_mincut_bits": 1.0
+        }
+      ],
+      "zero_search_assembled": true
+    },
+    "maxflow_calls": 6680,
+    "maxflow_verification_failures": 0,
+    "reversibility_exact": "300/300",
+    "shuffled_a1_n64_r2_mean": 21.85,
+    "shuffled_a1_n64_r2_ratios": {
+      "vs_max_shift": 5.4625,
+      "vs_mean_shift": 6.242857,
+      "vs_offset_0": 10.925
+    },
+    "shuffled_a1_n64_r6_mean": 21.65,
+    "shuffled_a1_n64_r6_ratios": {
+      "vs_max_shift": 3.608333,
+      "vs_mean_shift": 5.131852,
+      "vs_offset_0": 21.65
+    }
+  },
+  "upstream_q25_receipt_hash": "662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13"
+}

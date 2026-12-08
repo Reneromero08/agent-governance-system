@@ -1,0 +1,323 @@
+{
+  "commutativity_claims": [],
+  "door": "FORMULA",
+  "entry_object": "component_coherence_state",
+  "exit_object": "composed_multiscale_state",
+  "mechanism_id": "q07_multiscale",
+  "morphisms": [
+    {
+      "assumptions": [
+        "disjoint_fresh_per_round_keys",
+        "independent_fragment_trajectories",
+        "uniform_independent_masked_hash_bits",
+        "unit_input_normalized_gradient_e_feistel_02"
+      ],
+      "description": "Exact multiplicative survival factorization S_AB = S_A * S_B = sigma^(Df_A + Df_B) and additive redundancy exponent Df_AB = Df_A + Df_B for independent parallel or sequential masked cryptographic Feistel fragments under E-FEISTEL-02.",
+      "domain_proof_id": "proof_feistel_independent_composition",
+      "dst": "composed_multiscale_state",
+      "law_expr": "composed_df = fragment_df_a + fragment_df_b; composed_survival_factor = coherence_sigma ** (fragment_df_a + fragment_df_b)",
+      "morphism_id": "feistel_independent_composition",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "byte_width_bits",
+          8.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "component_coherence_state"
+    },
+    {
+      "assumptions": [
+        "orthogonal_disjoint_spectral_subspaces",
+        "matched_per_mode_variance",
+        "finite_sample_wishart_covariance_stability",
+        "direct_sum_covariance_not_kronecker_product"
+      ],
+      "description": "Additive participation ratio DF-EMB-01 across orthogonal disjoint direct-sum spectral subspaces with matched per-mode variance (PR(H_A + H_B) = PR(H_A) + PR(H_B)), mapped onto composed_df and the survival envelope sigma^composed_df.",
+      "domain_proof_id": "proof_spectral_direct_sum_pr_composition",
+      "dst": "composed_multiscale_state",
+      "law_expr": "composed_df = PR(H_A + H_B) = fragment_df_a + fragment_df_b; composed_survival_factor = coherence_sigma ** composed_df",
+      "morphism_id": "spectral_direct_sum_pr_composition",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "ambient_dimension",
+          32.0
+        ]
+      ],
+      "provenance": "assumed",
+      "retained_from": null,
+      "src": "component_coherence_state"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Component coherence and fragment redundancy inputs entering multiscale composition from single-round Feistel survival coherence_sigma and optional fragment exponents (fragment_df_a, fragment_df_b).",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "coherence_sigma",
+          "lower": 0.00390625,
+          "math_type": "scalar",
+          "name": "coherence_sigma",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rank",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "fragment_df_a",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "fragment_df_a",
+          "required": false,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 8.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rank",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "fragment_df_b",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "fragment_df_b",
+          "required": false,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 8.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "coherence_sigma",
+              1.0
+            ]
+          ],
+          "description": "Single-round byte survival coherence_sigma >= 2^(-8) = 1/256",
+          "rhs": 0.00390625,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "coherence_sigma",
+              1.0
+            ]
+          ],
+          "description": "Single-round byte survival coherence_sigma <= 1.0",
+          "rhs": 1.0,
+          "sense": "<="
+        },
+        {
+          "coeffs": [
+            [
+              "fragment_df_a",
+              1.0
+            ],
+            [
+              "fragment_df_b",
+              1.0
+            ]
+          ],
+          "description": "Additive fragment exponent sum Df_A + Df_B >= 2.0",
+          "rhs": 2.0,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "fragment_df_a",
+              1.0
+            ],
+            [
+              "fragment_df_b",
+              1.0
+            ]
+          ],
+          "description": "Additive fragment exponent sum Df_A + Df_B <= 16.0",
+          "rhs": 16.0,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "component_coherence_state",
+      "witness": {
+        "coherence_sigma": 0.5,
+        "fragment_df_a": 1.0,
+        "fragment_df_b": 1.0
+      }
+    },
+    {
+      "description": "Composed multiscale output state carrying additive participation_ratio composed_df, per-round coherence_sigma, and multiplicative composed_survival_factor = coherence_sigma ** composed_df.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rank",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "participation_ratio",
+          "lower": 2.0,
+          "math_type": "scalar",
+          "name": "composed_df",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "coherence_sigma",
+          "lower": 0.00390625,
+          "math_type": "scalar",
+          "name": "coherence_sigma",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "composed_survival_factor",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "composed_survival_factor",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "composed_survival_factor",
+              1.0
+            ],
+            [
+              "coherence_sigma",
+              -1.0
+            ]
+          ],
+          "description": "Multiplicative survival attenuation for composed_df >= 2: composed_survival_factor <= coherence_sigma",
+          "rhs": 0.0,
+          "sense": "<="
+        },
+        {
+          "coeffs": [
+            [
+              "composed_survival_factor",
+              1.0
+            ]
+          ],
+          "description": "Composed survival probability is non-negative",
+          "rhs": 0.0,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "composed_df",
+              1.0
+            ]
+          ],
+          "description": "Composed redundancy exponent composed_df >= 2.0",
+          "rhs": 2.0,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "composed_df",
+              1.0
+            ]
+          ],
+          "description": "Composed redundancy exponent composed_df <= 16.0",
+          "rhs": 16.0,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [
+        {
+          "description": "Exact multiplicative multiscale survival power law S_AB = sigma^(Df_A + Df_B) = sigma^composed_df across independent subsystems",
+          "expr": "composed_survival_factor == coherence_sigma ** composed_df"
+        }
+      ],
+      "object_id": "composed_multiscale_state",
+      "witness": {
+        "coherence_sigma": 0.5,
+        "composed_df": 2.0,
+        "composed_survival_factor": 0.25
+      }
+    }
+  ],
+  "parent_mechanisms": [],
+  "predeclared_test_criteria": [
+    "C1 survival OLS (12 Feistel pairs, B=256, T=1000): S_AB vs S_A * S_B has R2 >= 0.99, slope in [0.98, 1.02], abs(intercept) <= 0.01, and <= 1 of 12 pairs deviates by > 3 SE",
+    "C1 exponent WLS (12 Feistel pairs, B=256, T=1000): Df_hat = log(S_AB)/log(sigma) vs Df_A + Df_B under delta-method inverse-variance WLS has weighted R2 >= 0.99, slope in [0.98, 1.02], abs(intercept) <= 0.05 (verified under both empirical-variance and theoretical-variance WLS, plus sequential composition, exact Binomial MLE, and unweighted OLS diagnostics)",
+    "C2 spectral PR additivity (10 orthogonal equal-mode-variance disjoint subspace pairs in D=32): empirical PR(A + B) vs PR(A) + PR(B) has OLS R2 >= 0.99 and max relative error <= 0.02 (both exact analytical and N_samples=4000 empirical covariance)",
+    "Control 1 (shared-key correlated Feistel, T=1000): C1 fails cleanly under both OLS survival and WLS Df_hat",
+    "Control 2 (non-orthogonal spectral overlap rho=0.85): mean relative error exceeds 15 percent across the 10 pairs",
+    "Control 3 (tensor-product spectral scope diagnostic): PR(rho_A kron rho_B) multiplies while log(PR) adds",
+    "Reversibility: exact d-round Feistel inversion recovers (L_0, R_0) with 0 residual bytes on every trial"
+  ],
+  "source_ref": "THOUGHT/LAB/FORMULA/active/v2_3/q07_multiscale/VERDICT.md",
+  "title": "Multiscale Composition of Redundancy Exponent Df and Survival Factor sigma^Df"
+}

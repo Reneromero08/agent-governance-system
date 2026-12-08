@@ -1,0 +1,251 @@
+{
+  "controls_summary": {
+    "biased_hash_c1_passed": false,
+    "biased_hash_c2_passed": false,
+    "biased_hash_intercept": -0.019789029452961238,
+    "biased_hash_outliers_3se_empirical": 9,
+    "biased_hash_outliers_3se_theory": 9,
+    "biased_hash_r2": 0.6797933641215461,
+    "biased_hash_slope": 0.6470925197984481,
+    "known_answer_m00_p_hat": 1.0,
+    "known_answer_m00_passed": true,
+    "multiround_ols_intercept": -0.0014122289540816624,
+    "multiround_ols_r2": 0.9999872098557767,
+    "multiround_ols_slope": 0.9995265703684072,
+    "multiround_outliers_3se_empirical": 0,
+    "multiround_outliers_3se_theory": 0
+  },
+  "diagnostic_b64_summary": {
+    "c1": {
+      "intercept": 0.00029385966977477085,
+      "intercept_passed": true,
+      "passed": true,
+      "r2": 0.9998165480845264,
+      "r2_passed": true,
+      "slope": 0.9865356372064578,
+      "slope_passed": true
+    },
+    "c2": {
+      "max_abs_z_empirical": 2.2744139749806735,
+      "max_abs_z_theory": 2.2450640302672937,
+      "outliers_3se_empirical": 0,
+      "outliers_3se_theory": 0,
+      "passed": true,
+      "passed_empirical": true,
+      "passed_theory": true
+    },
+    "ols": {
+      "intercept": 0.00029385966977477085,
+      "max_abs_deviation": 0.009921875000000024,
+      "r2": 0.9998165480845264,
+      "r2_identity_line": 0.9995331379789753,
+      "rmse_identity": 0.003955702593448169,
+      "slope": 0.9865356372064578
+    }
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "7754bbc6c3dc232c3a68270f0b0c44f8fa8931f13cb7731b425490fdab6cbfc9",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "q25_sigma.mechanism.json",
+    "mechanism_id": "q25_sigma",
+    "mechanism_receipt_hash": "8e64d9a535222bbcbe16c901f6b7c0bb580d1dfd52881bed870a7eb49b9ca230",
+    "numerical_results": [
+      {
+        "actual": 0.9999838311647714,
+        "description": "C1 identity OLS R2 >= 0.99 across 10 pinned masks (B=256, T=200)",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 1.6168835228591583e-05,
+        "test_id": "c1_ols_r2"
+      },
+      {
+        "actual": 0.9974245398827383,
+        "description": "C1 identity OLS slope in [0.98, 1.02] across 10 pinned masks",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.02,
+        "relative_error": 0.0025754601172617297,
+        "test_id": "c1_ols_slope"
+      },
+      {
+        "actual": 0.0001865658542138382,
+        "description": "C1 identity OLS abs(intercept) <= 0.01 across 10 pinned masks",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.01,
+        "relative_error": 0.0001865658542138382,
+        "test_id": "c1_ols_intercept"
+      },
+      {
+        "actual": 0.0,
+        "description": "C2 at most 1 of 10 masks exceeds 3 theoretical SE",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1.0,
+        "relative_error": 0.0,
+        "test_id": "c2_max_3se_outliers_theory"
+      },
+      {
+        "actual": 0.0,
+        "description": "C2 at most 1 of 10 masks exceeds 3 empirical SE",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1.0,
+        "relative_error": 0.0,
+        "test_id": "c2_max_3se_outliers_empirical"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact Feistel bit-identical reversibility (0 residual bytes across all trials)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reversibility_residual_bytes"
+      },
+      {
+        "actual": 1.0,
+        "description": "Control 1 known-answer M=0x00 (h=0) yields p_hat == 1.0 identically",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "control_known_answer_m00"
+      },
+      {
+        "actual": 1.0,
+        "description": "Control 2 biased-hash negative control fails C1 and/or C2 cleanly",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "control_biased_hash_fails_c1_or_c2"
+      },
+      {
+        "actual": 0.0,
+        "description": "Control 3 multi-round DF-FEISTEL-01 (d=1..3, M=0x01,0x03) <= 1 of 6 points > 3 SE",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1.0,
+        "relative_error": 0.0,
+        "test_id": "control_multiround_df_feistel_3se_outliers"
+      }
+    ],
+    "record_sha256": "a775d1e0953ed6bd99b586ee9013bdcbb329976d47fe5df174c697210169827c",
+    "upstream_receipt_hash": ""
+  },
+  "metrics_file": "results/q25_metrics.json",
+  "metrics_sha256": "340d734ad9be0fa3fffece8f9eba2f77bd662a5528d969f1fd6d83ce459d3540",
+  "prediction_ids": [
+    "P-001"
+  ],
+  "primary_b256_summary": {
+    "c1": {
+      "intercept": 0.0001865658542138382,
+      "intercept_passed": true,
+      "passed": true,
+      "r2": 0.9999838311647714,
+      "r2_passed": true,
+      "slope": 0.9974245398827383,
+      "slope_passed": true
+    },
+    "c2": {
+      "max_abs_z_empirical": 2.2258576893492963,
+      "max_abs_z_theory": 2.082802082803125,
+      "outliers_3se_empirical": 0,
+      "outliers_3se_theory": 0,
+      "passed": true,
+      "passed_empirical": true,
+      "passed_theory": true
+    },
+    "ols": {
+      "intercept": 0.0001865658542138382,
+      "max_abs_deviation": 0.002050781250000022,
+      "r2": 0.9999838311647714,
+      "r2_identity_line": 0.9999758164914748,
+      "rmse_identity": 0.0009101646324721332,
+      "slope": 0.9974245398827383
+    },
+    "position_invariance": [
+      {
+        "delta": 0.00154296875000004,
+        "h": 1,
+        "mask_a": "0x01",
+        "mask_b": "0x80",
+        "p_hat_a": 0.4994921875,
+        "p_hat_b": 0.49794921875,
+        "se_diff_empirical": 0.0032843807389321493,
+        "se_diff_theory": 0.003125,
+        "z_diff_empirical": 0.46978985466274087,
+        "z_diff_theory": 0.4937500000000128
+      },
+      {
+        "delta": -0.0006445312499999967,
+        "h": 4,
+        "mask_a": "0x0F",
+        "mask_b": "0x55",
+        "p_hat_a": 0.0626171875,
+        "p_hat_b": 0.06326171875,
+        "se_diff_empirical": 0.001491344508150355,
+        "se_diff_theory": 0.001512884119612272,
+        "z_diff_empirical": -0.43218132797456615,
+        "z_diff_theory": -0.4260281680828137
+      }
+    ],
+    "reversibility": {
+      "bit_identical_all_trials": true,
+      "failed_trials": 0,
+      "total_residual_bytes": 0,
+      "total_trials_checked": 2000
+    }
+  },
+  "question": "Q25",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "7754bbc6c3dc232c3a68270f0b0c44f8fa8931f13cb7731b425490fdab6cbfc9",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "q25_sigma.mechanism.json",
+      "mechanism_id": "q25_sigma",
+      "mechanism_receipt_hash": "8e64d9a535222bbcbe16c901f6b7c0bb580d1dfd52881bed870a7eb49b9ca230",
+      "numerical_tests_passed": 9,
+      "numerical_tests_run": 9,
+      "producer": "formalgen_evidence",
+      "record_sha256": "a775d1e0953ed6bd99b586ee9013bdcbb329976d47fe5df174c697210169827c"
+    },
+    "operation": "evidence_q25_sigma",
+    "parent_receipt_hash": "8e64d9a535222bbcbe16c901f6b7c0bb580d1dfd52881bed870a7eb49b9ca230",
+    "post_sha256": "146eb43134e2af29f004ef8089bff43152da7b89c487ffcc1578041be94433ff",
+    "pre_sha256": "a775d1e0953ed6bd99b586ee9013bdcbb329976d47fe5df174c697210169827c",
+    "pure_catalytic": false,
+    "receipt_hash": "662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "registry_ids": [
+    "SIGMA-FEISTEL-01",
+    "DF-FEISTEL-01"
+  ],
+  "reversibility_summary": {
+    "bit_identical_all_experiments": true,
+    "total_residual_bytes_all_experiments": 0,
+    "total_trials_all_experiments": 7400
+  },
+  "slug": "q25_sigma",
+  "verdict_evaluation": {
+    "C1": "VERIFIED",
+    "C2": "VERIFIED",
+    "overall": "VERIFIED"
+  }
+}

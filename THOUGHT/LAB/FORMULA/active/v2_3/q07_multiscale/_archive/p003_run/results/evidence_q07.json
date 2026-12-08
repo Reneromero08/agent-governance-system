@@ -1,0 +1,250 @@
+{
+  "earned_status": {
+    "C1": "VERIFIED",
+    "C2": "VERIFIED",
+    "overall": "VERIFIED"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "b176fdbc05bd564246968ba398832ae54f0fc18779a182ed188eca52480f861f",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "q07_multiscale.mechanism.json",
+    "mechanism_id": "q07_multiscale",
+    "mechanism_receipt_hash": "2c08aa45e805cecd11a394e5c5c1bcf277df73da6182bacf02d8b73de51925dc",
+    "numerical_results": [
+      {
+        "actual": 0.9999600338138578,
+        "description": "C1 P-003: OLS R2 of S_AB vs S_A*S_B >= 0.99",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 3.996618614221514e-05,
+        "test_id": "c1_survival_ols_r2"
+      },
+      {
+        "actual": 1.0043538475500426,
+        "description": "C1 P-003: OLS slope of S_AB vs S_A*S_B in [0.98, 1.02]",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.02,
+        "relative_error": 0.004353847550042644,
+        "test_id": "c1_survival_ols_slope"
+      },
+      {
+        "actual": 0.00019551633831703386,
+        "description": "C1 P-003: abs(intercept) of S_AB vs S_A*S_B <= 0.01",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.01,
+        "relative_error": 0.00019551633831703386,
+        "test_id": "c1_survival_ols_intercept"
+      },
+      {
+        "actual": 0.0,
+        "description": "C1 P-003: <= 1/12 pairs > 3 theoretical SE vs S_A*S_B",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1.0,
+        "relative_error": 0.0,
+        "test_id": "c1_survival_outliers_th_prod"
+      },
+      {
+        "actual": 0.0,
+        "description": "C1 P-003: <= 1/12 pairs > 3 empirical SE vs S_A*S_B",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1.0,
+        "relative_error": 0.0,
+        "test_id": "c1_survival_outliers_emp_prod"
+      },
+      {
+        "actual": 0.0,
+        "description": "C1 P-003: <= 1/12 pairs > 3 theoretical SE vs sigma^(Df_A+Df_B)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1.0,
+        "relative_error": 0.0,
+        "test_id": "c1_survival_outliers_th_theory"
+      },
+      {
+        "actual": 0.0,
+        "description": "C1 P-003: <= 1/12 pairs > 3 empirical SE vs sigma^(Df_A+Df_B)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1.0,
+        "relative_error": 0.0,
+        "test_id": "c1_survival_outliers_emp_theory"
+      },
+      {
+        "actual": 0.9991391727907003,
+        "description": "C1 P-003: OLS R2 of Df_hat vs (Df_A + Df_B) >= 0.99",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 0.0008608272092996971,
+        "test_id": "c1_df_ols_r2"
+      },
+      {
+        "actual": 1.0096354238450647,
+        "description": "C1 P-003: OLS slope of Df_hat vs (Df_A + Df_B) in [0.98, 1.02]",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.02,
+        "relative_error": 0.009635423845064661,
+        "test_id": "c1_df_ols_slope"
+      },
+      {
+        "actual": -0.04829407460695512,
+        "description": "C1 P-003: abs(intercept) of Df_hat vs (Df_A + Df_B) <= 0.05",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.05,
+        "relative_error": 0.04829407460695512,
+        "test_id": "c1_df_ols_intercept"
+      },
+      {
+        "actual": 1.0,
+        "description": "C2 P-003: exact orthogonal PR(A+B) vs PR(A)+PR(B) OLS R2 >= 0.99",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 0.0,
+        "test_id": "c2_spectral_exact_r2"
+      },
+      {
+        "actual": 2.220446049250313e-16,
+        "description": "C2 P-003: exact orthogonal PR max relative error <= 0.02",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.02,
+        "relative_error": 2.220446049250313e-16,
+        "test_id": "c2_spectral_exact_max_rel_err"
+      },
+      {
+        "actual": 0.9999985669909299,
+        "description": "C2 P-003: empirical (N=4000) orthogonal PR OLS R2 >= 0.99",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 1.4330090700731546e-06,
+        "test_id": "c2_spectral_emp_r2"
+      },
+      {
+        "actual": 0.0026841531567596433,
+        "description": "C2 P-003: empirical (N=4000) orthogonal PR max relative error <= 0.02",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.02,
+        "relative_error": 0.0026841531567596433,
+        "test_id": "c2_spectral_emp_max_rel_err"
+      },
+      {
+        "actual": 1.0,
+        "description": "C2 P-003: correlated spectral control (rho=0.85) mean rel err > 15%",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "control_spectral_corr_violation"
+      },
+      {
+        "actual": 1.0,
+        "description": "C2 P-003: shared-key correlated Feistel control breaks C1",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "control_feistel_shared_key_violation"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact d-round Feistel invertibility: 0 residual bytes across all trials",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "feistel_reversibility_residual_bytes"
+      }
+    ],
+    "record_sha256": "a365d39f92f2be1575aa00c0a717cbeddb419a7f2ef7171c87b67811d4f7fbe0",
+    "upstream_receipt_hash": "662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13"
+  },
+  "metrics_file": "results/q07_metrics.json",
+  "metrics_sha256": "da32da70f00cfc6bd2fa49ef6628ac1b30b53aabfdf2c4b1014abfa61d19af9a",
+  "prediction_id": "P-003",
+  "question": "Q7",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "b176fdbc05bd564246968ba398832ae54f0fc18779a182ed188eca52480f861f",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "q07_multiscale.mechanism.json",
+      "mechanism_id": "q07_multiscale",
+      "mechanism_receipt_hash": "2c08aa45e805cecd11a394e5c5c1bcf277df73da6182bacf02d8b73de51925dc",
+      "numerical_tests_passed": 17,
+      "numerical_tests_run": 17,
+      "producer": "formalgen_evidence",
+      "record_sha256": "a365d39f92f2be1575aa00c0a717cbeddb419a7f2ef7171c87b67811d4f7fbe0"
+    },
+    "operation": "evidence_q07_multiscale",
+    "parent_receipt_hash": "2c08aa45e805cecd11a394e5c5c1bcf277df73da6182bacf02d8b73de51925dc",
+    "post_sha256": "953f8a272839050f3b472cd57106b2431d86c9c730cce8d841a38ea5b8ffff25",
+    "pre_sha256": "a365d39f92f2be1575aa00c0a717cbeddb419a7f2ef7171c87b67811d4f7fbe0",
+    "pure_catalytic": false,
+    "receipt_hash": "de65d2572ba3e3fccf932a2c9629d2b8414270c7290099c447fc7bddd263a123",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "registry_ids": [
+    "SIGMA-FEISTEL-01",
+    "DF-FEISTEL-01",
+    "DF-EMB-01",
+    "E-FEISTEL-02"
+  ],
+  "slug": "q07_multiscale",
+  "summary_metrics": {
+    "c1_df_intercept": -0.04829407460695512,
+    "c1_df_r2": 0.9991391727907003,
+    "c1_df_slope": 1.0096354238450647,
+    "c1_outliers_emp_vs_prod": 0,
+    "c1_outliers_emp_vs_theory": 0,
+    "c1_outliers_th_vs_prod": 0,
+    "c1_outliers_th_vs_theory": 0,
+    "c1_seq_vs_par_outliers": 0,
+    "c1_seq_vs_par_r2": 0.9999535671866593,
+    "c1_survival_intercept": 0.00019551633831703386,
+    "c1_survival_r2": 0.9999600338138578,
+    "c1_survival_slope": 1.0043538475500426,
+    "c2_emp_max_rel_err": 0.0026841531567596433,
+    "c2_emp_r2": 0.9999985669909299,
+    "c2_exact_max_rel_err": 2.220446049250313e-16,
+    "c2_exact_r2": 1.0,
+    "chain_q25_q07_certificate_sha256": "8cd814c13e21240caf8dd1cb2316489905273cc43b168a3275d2c10fe8e61888",
+    "chain_q25_q07_certified": true,
+    "ctrl1_shared_key_c1_pass": false,
+    "ctrl1_shared_key_outliers_th_prod": 12,
+    "ctrl2_corr_mean_rel_err_emp": 0.35297448871229337,
+    "ctrl2_corr_mean_rel_err_exact": 0.35352739598711913,
+    "diag3_kron_max_abs_err_log_add": 8.881784197001252e-16,
+    "diag3_kron_max_rel_err_mult": 2.96059473233375e-16,
+    "reversibility_residual_bytes": 0,
+    "reversibility_total_trials": 12000
+  }
+}

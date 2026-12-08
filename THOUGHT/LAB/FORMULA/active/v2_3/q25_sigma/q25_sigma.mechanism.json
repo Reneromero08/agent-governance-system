@@ -1,0 +1,226 @@
+{
+  "commutativity_claims": [],
+  "door": "FORMULA",
+  "entry_object": "feistel_mask_spec",
+  "exit_object": "feistel_sigma_state",
+  "mechanism_id": "q25_sigma",
+  "morphisms": [
+    {
+      "assumptions": [
+        "uniform_independent_masked_hash_bits",
+        "sha256_counter_mode_prf_pseudorandomness",
+        "bytewise_xor_feistel_round_independence"
+      ],
+      "description": "Combinatorial derivation of single-round masked Feistel byte survival sigma = 2^(-h) under uniform independent masked SHA-256 counter-mode hash bits (h = popcount(M)); independent multi-round survival extends as sigma^Df = 2^(-h * Df).",
+      "domain_proof_id": "proof_feistel_hash_entropy_to_sigma",
+      "dst": "feistel_sigma_state",
+      "law_expr": "coherence_sigma = 2^(-hash_entropy_bits)",
+      "morphism_id": "feistel_hash_entropy_to_sigma",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "byte_width_bits",
+          8.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "feistel_mask_spec"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Single- or multi-round masked 8-bit cryptographic Feistel configuration carrying active hash entropy bits h = popcount(M) and optional round count Df.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "catalytic_min_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "hash_entropy_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 8.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rank",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "participation_ratio",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "feistel_rounds",
+          "required": false,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "hash_entropy_bits",
+              1.0
+            ]
+          ],
+          "description": "8-bit mask Hamming weight h = popcount(M) is non-negative",
+          "rhs": 0.0,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "hash_entropy_bits",
+              1.0
+            ]
+          ],
+          "description": "8-bit mask Hamming weight h = popcount(M) is bounded by byte width 8",
+          "rhs": 8.0,
+          "sense": "<="
+        },
+        {
+          "coeffs": [
+            [
+              "feistel_rounds",
+              1.0
+            ]
+          ],
+          "description": "Feistel round count Df must be at least 1",
+          "rhs": 1.0,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "feistel_mask_spec",
+      "witness": {
+        "feistel_rounds": 1.0,
+        "hash_entropy_bits": 4.0
+      }
+    },
+    {
+      "description": "Masked Feistel survival output state carrying per-round byte survival factor coherence_sigma = 2^(-h) and active mask hash_entropy_bits h.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "coherence_sigma",
+          "lower": 0.00390625,
+          "math_type": "scalar",
+          "name": "coherence_sigma",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "catalytic_min_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "hash_entropy_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 8.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "coherence_sigma",
+              1.0
+            ]
+          ],
+          "description": "Single-round byte survival sigma >= 2^(-8) = 1/256 for 8-bit masks",
+          "rhs": 0.00390625,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "coherence_sigma",
+              1.0
+            ]
+          ],
+          "description": "Byte survival probability sigma <= 1.0",
+          "rhs": 1.0,
+          "sense": "<="
+        },
+        {
+          "coeffs": [
+            [
+              "coherence_sigma",
+              1.0
+            ],
+            [
+              "hash_entropy_bits",
+              0.12451171875
+            ]
+          ],
+          "description": "Convexity secant upper envelope for sigma = 2^(-h) over h in [0, 8]: sigma + (255/2048)*h <= 1",
+          "rhs": 1.0,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [
+        {
+          "description": "First-principles combinatorial identity sigma = 2^(-h) for single-round masked 8-bit Feistel survival",
+          "expr": "coherence_sigma == 2**(-hash_entropy_bits)"
+        }
+      ],
+      "object_id": "feistel_sigma_state",
+      "witness": {
+        "coherence_sigma": 0.0625,
+        "hash_entropy_bits": 4.0
+      }
+    }
+  ],
+  "parent_mechanisms": [],
+  "predeclared_test_criteria": [
+    "C1: OLS identity fit over 10 pinned masks (h=1..8, B=256, T=200): R2 >= 0.99, slope in [0.98, 1.02], abs(intercept) <= 0.01",
+    "C2: at most 1 of 10 masks deviates from 2^(-h) by more than 3 standard errors (T=200 trials per mask)",
+    "Control 1 (M=0x00, h=0): known-answer empirical byte match rate == 1.0 identically across 200 trials",
+    "Control 2 (biased round function): C1 and/or C2 fail cleanly when bit 0 is biased toward 1",
+    "Control 3 (DF-FEISTEL-01 multi-round): joint survival over d in {1, 2, 3} matches sigma^d = 2^(-h*d) for M=0x03 and M=0x01",
+    "Reversibility: inverse Feistel step recovers (L, R) bit-identically with 0 residual bytes on every trial"
+  ],
+  "source_ref": "THOUGHT/LAB/FORMULA/active/v2_3/q25_sigma/VERDICT.md",
+  "title": "First-Principles Feistel Survival Factor sigma = 2^(-h)"
+}

@@ -1,0 +1,302 @@
+{
+  "commutativity_claims": [],
+  "door": "FORMULA",
+  "entry_object": "multiscale_feistel_depth",
+  "exit_object": "mera_rt_mincut_surface",
+  "mechanism_id": "q57_mera_holography",
+  "morphisms": [
+    {
+      "assumptions": [
+        "1D periodic N-site binary-tree MERA Feistel graph (N in {32, 64, 128}) with unit-capacity (1-bit) wires and top-scale 1-bit ring bridge at fixed depth feistel_rounds == 2",
+        "Non-empty contiguous boundary subregion A of length 1 <= L <= N / 2 separated from complement A^c via exact integer s-t max-flow / min-cut"
+      ],
+      "description": "Exact graph max-flow / min-cut combinatorics on the fixed-depth R_small=2 binary-tree MERA Feistel graph bounds every contiguous subregion min-cut universally in [1, 4] bits across N in {32, 64, 128} and all N cyclic shifts, satisfying graph_mincut_bits <= 2 * feistel_rounds = 4 <= 0.125 * global_bulk_bits.",
+      "domain_proof_id": "proof_q57_mera_feistel_mincut_bound",
+      "dst": "mera_graph_cut_bound",
+      "law_expr": "1 <= graph_mincut_bits(A) <= 2 * feistel_rounds = 4 <= 0.125 * global_bulk_bits (fixed-depth R_small=2 Primary MERA Feistel on N in [32, 128])",
+      "morphism_id": "mera_feistel_maxflow_mincut",
+      "nonzero_guards": [
+        "feistel_rounds >= 2"
+      ],
+      "parameters": [
+        [
+          "endpoints_per_interval",
+          2.0
+        ],
+        [
+          "wire_capacity_bits",
+          1.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "multiscale_feistel_depth"
+    },
+    {
+      "assumptions": [
+        "Discrete Ryu-Takayanagi identification maps 1-bit graph min-cut capacity to boundary entanglement entropy upper bound in bits",
+        "Fixed-depth R_small=2 regime on N in [32, 128] preserves [1, 4] x [32, 128] identically into boundary_entropy_bits in [1, 4] subset [0, 5] for zero-search composition into EH-11"
+      ],
+      "description": "Holographic Ryu-Takayanagi identification projecting the derived fixed-depth R_small=2 MERA Feistel graph cut bound [1, 4] bits onto the canonical boundary_entropy_bits wire with universal domain preservation f(D_X) <= D_Y.",
+      "domain_proof_id": "proof_q57_rt_boundary_entropy_identification",
+      "dst": "mera_rt_mincut_surface",
+      "law_expr": "rt_mincut_bits = graph_mincut_bits; global_bulk_bits = global_bulk_bits (universal domain preservation on [1.0, 4.0] x [32.0, 128.0])",
+      "morphism_id": "rt_cut_to_boundary_entropy_bridge",
+      "nonzero_guards": [
+        "graph_mincut_bits >= 1",
+        "global_bulk_bits >= 32"
+      ],
+      "parameters": [
+        [
+          "r_small_rounds",
+          2.0
+        ],
+        [
+          "sub_extensive_half_ratio_cap",
+          0.25
+        ]
+      ],
+      "provenance": "assumed",
+      "retained_from": null,
+      "src": "mera_graph_cut_bound"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Fixed-depth R_small=2 multi-scale Feistel circuit depth DF-FEISTEL-01 (participation_ratio wire == 2.0, overlapping Q7 exit [2.0, 16.0]) with optional per-round Feistel survival factor SIGMA-FEISTEL-01 (coherence_sigma wire from Q25).",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rank",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "participation_ratio",
+          "lower": 2.0,
+          "math_type": "scalar",
+          "name": "feistel_rounds",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 2.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "coherence_sigma",
+          "lower": 0.00390625,
+          "math_type": "scalar",
+          "name": "coherence_sigma",
+          "required": false,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "feistel_rounds",
+              1.0
+            ]
+          ],
+          "description": "Fixed-depth R_small=2 RT surface regime (DF-FEISTEL-01 == 2.0)",
+          "rhs": 2.0,
+          "sense": "=="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "multiscale_feistel_depth",
+      "witness": {
+        "coherence_sigma": 0.5,
+        "feistel_rounds": 2.0
+      }
+    },
+    {
+      "description": "Derived exact integer graph s-t min-cut capacity in [1, 4] bits on the fixed-depth R_small=2 Primary MERA Feistel graph over N in [32, 128] boundary sites.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "boundary_entropy_bits",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "graph_mincut_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "global_entropy_bits",
+          "lower": 32.0,
+          "math_type": "scalar",
+          "name": "global_bulk_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 128.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "graph_mincut_bits",
+              1.0
+            ]
+          ],
+          "description": "Fixed-depth R_small=2 MERA Feistel graph cut upper bound: graph_mincut_bits <= 2 * R_small = 4.0 bits",
+          "rhs": 4.0,
+          "sense": "<="
+        },
+        {
+          "coeffs": [
+            [
+              "graph_mincut_bits",
+              1.0
+            ],
+            [
+              "global_bulk_bits",
+              -0.125
+            ]
+          ],
+          "description": "Universal sub-extensive ratio bound on N in [32, 128]: graph_mincut_bits <= 0.125 * global_bulk_bits",
+          "rhs": 0.0,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "mera_graph_cut_bound",
+      "witness": {
+        "global_bulk_bits": 64.0,
+        "graph_mincut_bits": 2.0
+      }
+    },
+    {
+      "description": "Fixed-depth R_small=2 MERA Feistel Ryu-Takayanagi min-cut surface strictly bounded in [1, 4] subset [0, 5] bits over N in [32, 128] for direct zero-search composition into CAT_CAS EH-11 with physical non-zero transfer witness.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "boundary_entropy_bits",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "rt_mincut_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "global_entropy_bits",
+          "lower": 32.0,
+          "math_type": "scalar",
+          "name": "global_bulk_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 128.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "rt_mincut_bits",
+              1.0
+            ]
+          ],
+          "description": "Fixed-depth R_small=2 MERA min-cut bound: rt_mincut_bits <= 2 * R_small = 4.0 bits",
+          "rhs": 4.0,
+          "sense": "<="
+        },
+        {
+          "coeffs": [
+            [
+              "rt_mincut_bits",
+              1.0
+            ],
+            [
+              "global_bulk_bits",
+              -0.125
+            ]
+          ],
+          "description": "Universal sub-extensive half-boundary ratio bound on N in [32, 128]: rt_mincut_bits / (global_bulk_bits / 2) <= 0.25",
+          "rhs": 0.0,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "mera_rt_mincut_surface",
+      "witness": {
+        "global_bulk_bits": 64.0,
+        "rt_mincut_bits": 2.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "q25_sigma"
+  ],
+  "predeclared_test_criteria": [
+    "C1: R_small=2 N=64 MERA Feistel min-cut in [1, 4] bits across L in {4,8,12,16,24,32} with off0 slope <= 0.01, max_shift L>=8 slope == 0.0, and N=128 max_shift all-L slope <= 0.01 bits/site",
+    "C1: R_full=6 N=64 MERA Feistel max min-cut <= 12 bits, min_cut(32)/32 <= 0.25, and R2_log > R2_lin",
+    "C2: Standard balanced half-to-half Feistel (R_small=2, N=64) obeys min_cut(L) = 2*L (R2 >= 0.999, slope in [1.99, 2.01])",
+    "C2: Wire-shuffled MERA topology control (20 seeds) exceeds MERA min-cut at L=32 by >= 3.0x",
+    "Reversibility: 50/50 bit-identical forward+inverse recovery on 64-bit states for MERA and standard Feistel",
+    "Cross-lab EH-11 bridge: zero-search certified with physical witness rt_mincut_bits >= 1.0 and global_bulk_bits >= 32.0"
+  ],
+  "source_ref": "THOUGHT/LAB/FORMULA/active/v2_3/q57_mera_holography/VERDICT.md",
+  "title": "Q57 Multi-Scale MERA Feistel Ryu-Takayanagi Min-Cut Bound (Fixed-Depth R_small=2 Regime)"
+}

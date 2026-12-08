@@ -1,0 +1,425 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "d52e0d73384696bbc43b09f128828a66030d074eeb2a0c321849ccf1b994602b",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "q07_multiscale.mechanism.json",
+    "mechanism_id": "q07_multiscale",
+    "mechanism_receipt_hash": "f4349d8cc98ca329ba5507e06984a5cd7c4e61a2e74c8b7c94edbeb72a87a13b",
+    "numerical_results": [
+      {
+        "actual": 0.9999898586767408,
+        "description": "C1 parallel S_AB vs S_A*S_B OLS R2 >= 0.99",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 1.0141323259160728e-05,
+        "test_id": "c1_par_survival_ols_r2"
+      },
+      {
+        "actual": 1.0016504059400797,
+        "description": "C1 parallel S_AB vs S_A*S_B OLS slope in [0.98, 1.02]",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.02,
+        "relative_error": 0.0016504059400797022,
+        "test_id": "c1_par_survival_ols_slope"
+      },
+      {
+        "actual": 4.048179178123279e-07,
+        "description": "C1 parallel S_AB vs S_A*S_B abs(intercept) <= 0.01",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.01,
+        "relative_error": 4.048179178123279e-07,
+        "test_id": "c1_par_survival_ols_intercept"
+      },
+      {
+        "actual": 0.0,
+        "description": "C1 parallel <= 1 of 12 pairs deviates by > 3 SE (theory and empirical)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1.0,
+        "relative_error": 0.0,
+        "test_id": "c1_par_outliers_3se"
+      },
+      {
+        "actual": 0.9999314994351854,
+        "description": "C1 parallel empirical-variance WLS Df_hat R2 >= 0.99",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 6.850056481455535e-05,
+        "test_id": "c1_par_wls_emp_r2"
+      },
+      {
+        "actual": 0.9999110093439199,
+        "description": "C1 parallel empirical-variance WLS Df_hat slope in [0.98, 1.02]",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.02,
+        "relative_error": 8.899065608014567e-05,
+        "test_id": "c1_par_wls_emp_slope"
+      },
+      {
+        "actual": -0.0009053127168900943,
+        "description": "C1 parallel empirical-variance WLS Df_hat abs(intercept) <= 0.05",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.05,
+        "relative_error": 0.0009053127168900943,
+        "test_id": "c1_par_wls_emp_intercept"
+      },
+      {
+        "actual": 0.9999317119335535,
+        "description": "C1 parallel theoretical-variance WLS Df_hat R2 >= 0.99",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 6.82880664465424e-05,
+        "test_id": "c1_par_wls_th_r2"
+      },
+      {
+        "actual": 0.9999921337721794,
+        "description": "C1 parallel theoretical-variance WLS Df_hat slope in [0.98, 1.02]",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.02,
+        "relative_error": 7.866227820563232e-06,
+        "test_id": "c1_par_wls_th_slope"
+      },
+      {
+        "actual": -0.0010613676842727848,
+        "description": "C1 parallel theoretical-variance WLS Df_hat abs(intercept) <= 0.05",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.05,
+        "relative_error": 0.0010613676842727848,
+        "test_id": "c1_par_wls_th_intercept"
+      },
+      {
+        "actual": 0.9999853745984808,
+        "description": "C1 sequential S_seq vs S_A*S_B OLS R2 >= 0.99",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 1.4625401519197112e-05,
+        "test_id": "c1_seq_survival_ols_r2"
+      },
+      {
+        "actual": 0.9997347315116801,
+        "description": "C1 sequential S_seq vs S_A*S_B OLS slope in [0.98, 1.02]",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.02,
+        "relative_error": 0.0002652684883198697,
+        "test_id": "c1_seq_survival_ols_slope"
+      },
+      {
+        "actual": -5.722560257002962e-05,
+        "description": "C1 sequential S_seq vs S_A*S_B abs(intercept) <= 0.01",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.01,
+        "relative_error": 5.722560257002962e-05,
+        "test_id": "c1_seq_survival_ols_intercept"
+      },
+      {
+        "actual": 0.9998652796779687,
+        "description": "C1 sequential empirical-variance WLS Df_hat R2 >= 0.99",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 0.00013472032203132311,
+        "test_id": "c1_seq_wls_emp_r2"
+      },
+      {
+        "actual": 0.9986854438708037,
+        "description": "C1 sequential empirical-variance WLS Df_hat slope in [0.98, 1.02]",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.02,
+        "relative_error": 0.001314556129196287,
+        "test_id": "c1_seq_wls_emp_slope"
+      },
+      {
+        "actual": 0.004128923384526306,
+        "description": "C1 sequential empirical-variance WLS Df_hat abs(intercept) <= 0.05",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.05,
+        "relative_error": 0.004128923384526306,
+        "test_id": "c1_seq_wls_emp_intercept"
+      },
+      {
+        "actual": 0.9990230118857136,
+        "description": "C1 sequential theoretical-variance WLS Df_hat slope in [0.98, 1.02]",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.02,
+        "relative_error": 0.0009769881142863701,
+        "test_id": "c1_seq_wls_th_slope"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact d-round Feistel invertibility has 0 residual bytes across all trials",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "feistel_reversibility_zero_residual"
+      },
+      {
+        "actual": 1.0,
+        "description": "C2 exact orthogonal spectral PR(A+B) vs PR(A)+PR(B) OLS R2 >= 0.99",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 0.0,
+        "test_id": "c2_spectral_exact_ols_r2"
+      },
+      {
+        "actual": 3.552713678800501e-16,
+        "description": "C2 exact orthogonal spectral PR max relative error <= 0.02",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.02,
+        "relative_error": 3.552713678800501e-16,
+        "test_id": "c2_spectral_exact_max_rel_err"
+      },
+      {
+        "actual": 0.9999989958292123,
+        "description": "C2 empirical (N=4000) orthogonal spectral PR OLS R2 >= 0.99",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 1.004170787743952e-06,
+        "test_id": "c2_spectral_emp_ols_r2"
+      },
+      {
+        "actual": 0.002465218864697897,
+        "description": "C2 empirical (N=4000) orthogonal spectral PR max relative error <= 0.02",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.02,
+        "relative_error": 0.002465218864697897,
+        "test_id": "c2_spectral_emp_max_rel_err"
+      },
+      {
+        "actual": 1.0,
+        "description": "Control 1 (shared-key Feistel) breaks C1 cleanly under both OLS survival and WLS Df_hat",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "control_shared_key_feistel_fails_c1"
+      },
+      {
+        "actual": 1.0,
+        "description": "Control 2 (rho=0.85 spectral overlap) violates PR additivity by > 15% mean relative error",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "control_nonorthogonal_spectral_gt_15pct"
+      },
+      {
+        "actual": 6.025473453519225e-16,
+        "description": "Control 3 scope diagnostic: PR(rho_A kron rho_B) multiplies and log(PR) adds",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-09,
+        "relative_error": 6.025473453519225e-16,
+        "test_id": "diagnostic_tensor_product_pr_multiplicative"
+      }
+    ],
+    "record_sha256": "4120d0a60bd5f6692fbe972f90dd54e998905588a2bdc817858d6f6953854609",
+    "upstream_receipt_hash": "662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13"
+  },
+  "metrics_file": "results/q07_metrics.json",
+  "metrics_sha256": "73da1dbac3e98c98c406554479644ff4378f4d2a9b4bc910fab8f2631d90dc5c",
+  "prediction_id": "P-005",
+  "question": "Q7",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "d52e0d73384696bbc43b09f128828a66030d074eeb2a0c321849ccf1b994602b",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "q07_multiscale.mechanism.json",
+      "mechanism_id": "q07_multiscale",
+      "mechanism_receipt_hash": "f4349d8cc98ca329ba5507e06984a5cd7c4e61a2e74c8b7c94edbeb72a87a13b",
+      "numerical_tests_passed": 25,
+      "numerical_tests_run": 25,
+      "producer": "formalgen_evidence",
+      "record_sha256": "4120d0a60bd5f6692fbe972f90dd54e998905588a2bdc817858d6f6953854609"
+    },
+    "operation": "evidence_q07_multiscale_p005",
+    "parent_receipt_hash": "f4349d8cc98ca329ba5507e06984a5cd7c4e61a2e74c8b7c94edbeb72a87a13b",
+    "post_sha256": "f6cba998af9c896561d9beb5b2527ac32ef1202347a3b3b8f7c6a2d4ce8967a1",
+    "pre_sha256": "4120d0a60bd5f6692fbe972f90dd54e998905588a2bdc817858d6f6953854609",
+    "pure_catalytic": false,
+    "receipt_hash": "6d766fe555901097d4fac971adaec6beb35e8f6f3fcc027f04e3d2715bbc2490",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "registry_ids": [
+    "SIGMA-FEISTEL-01",
+    "DF-FEISTEL-01",
+    "DF-EMB-01",
+    "E-FEISTEL-02"
+  ],
+  "slug": "q07_multiscale",
+  "summary": {
+    "c1_parallel_binomial_mle": {
+      "deviance": 8.168206104193814,
+      "intercept": -0.000984283816119276,
+      "se_intercept": 0.008307801041149601,
+      "se_slope": 0.0029001551032886083,
+      "slope": 0.9999523537593451
+    },
+    "c1_parallel_ols_df_unweighted": {
+      "intercept": 0.003992506699665999,
+      "r2": 0.9998225815692018,
+      "slope": 0.9980041339763419
+    },
+    "c1_parallel_ols_survival": {
+      "intercept": 4.048179178123279e-07,
+      "r2": 0.9999898586767408,
+      "r2_identity": 0.9999855553866137,
+      "slope": 1.0016504059400797
+    },
+    "c1_parallel_outliers_3se": {
+      "max_abs_z_emp": 1.6574634167517395,
+      "max_abs_z_prod_emp": 1.5204526249124677,
+      "max_abs_z_prod_exact": 1.7239482774291623,
+      "max_abs_z_prod_th": 1.520379471738583,
+      "max_abs_z_th": 1.6573836716103607,
+      "vs_prod_se_emp": 0,
+      "vs_prod_se_exact": 0,
+      "vs_prod_se_th": 0,
+      "vs_theory_se_emp": 0,
+      "vs_theory_se_th": 0
+    },
+    "c1_parallel_wls_emp": {
+      "intercept": -0.0009053127168900943,
+      "r2_weighted": 0.9999314994351854,
+      "se_intercept": 0.008284391768543134,
+      "se_slope": 0.0028917339782585693,
+      "slope": 0.9999110093439199
+    },
+    "c1_parallel_wls_th": {
+      "intercept": -0.0010613676842727848,
+      "r2_weighted": 0.9999317119335535,
+      "slope": 0.9999921337721794
+    },
+    "c1_sequential_binomial_mle": {
+      "deviance": 16.693610562942922,
+      "intercept": 0.0037667817937002126,
+      "slope": 0.9988512638419045
+    },
+    "c1_sequential_ols_df_unweighted": {
+      "intercept": -0.006121757884952395,
+      "r2": 0.9988369804406088,
+      "slope": 1.0049692537468733
+    },
+    "c1_sequential_ols_survival": {
+      "intercept": -5.722560257002962e-05,
+      "r2": 0.9999853745984808,
+      "slope": 0.9997347315116801
+    },
+    "c1_sequential_wls_emp": {
+      "intercept": 0.004128923384526306,
+      "r2_weighted": 0.9998652796779687,
+      "slope": 0.9986854438708037
+    },
+    "c1_sequential_wls_th": {
+      "intercept": 0.0033889340067250195,
+      "r2_weighted": 0.999845321922879,
+      "slope": 0.9990230118857136
+    },
+    "c2_spectral_empirical": {
+      "intercept": 0.015494833337218239,
+      "max_rel_err": 0.002465218864697897,
+      "ols_r2": 0.9999989958292123,
+      "slope": 0.9972286600335414
+    },
+    "c2_spectral_exact": {
+      "intercept": 3.552713678800501e-15,
+      "max_rel_err": 3.552713678800501e-16,
+      "ols_r2": 1.0,
+      "slope": 0.9999999999999998
+    },
+    "control_shared_key": {
+      "clean_failure": true,
+      "ols_intercept": 0.051316161441422065,
+      "ols_r2": 0.8928224705377901,
+      "ols_slope": 1.864666245022339,
+      "outliers_th": 12,
+      "wls_emp_intercept": -0.0917338993414667,
+      "wls_emp_r2": 0.8742916503498994,
+      "wls_emp_slope": 0.5836929744890902
+    },
+    "control_spectral_overlap": {
+      "emp_mean_rel_err": 0.35310336539026915,
+      "exact_mean_rel_err": 0.35352739598711913,
+      "passed_gt_15pct": true,
+      "rho": 0.85
+    },
+    "diagnostic_tensor_product": {
+      "confirmed": true,
+      "max_abs_err_log_PR_additive": 4.440892098500626e-16,
+      "max_rel_err_PR_multiplicative": 6.025473453519225e-16
+    },
+    "formalgen_chain_q25_to_q07": {
+      "certified": true,
+      "chain_certificate_sha256": "a5d7dc4eb27107b7c87166da66d7946b98fbca5533d78f99bc9da50633e1c91d",
+      "chain_id": "q25_sigma -> q07_multiscale",
+      "lean_lock_sha256": "6555b763d79be42e22edb2590b172485c76b9edbadfdc5abe7d9de40e5e369c8",
+      "lean_status": "lean_kernel_verified",
+      "q07_accepted": true,
+      "q25_accepted": true,
+      "reason": null,
+      "zero_search_assembled": true
+    },
+    "reversibility_total": {
+      "all_exact": true,
+      "residual_bytes": 0,
+      "trials_checked": 60000
+    },
+    "statuses": {
+      "C1": "VERIFIED",
+      "C2": "VERIFIED",
+      "overall": "VERIFIED"
+    }
+  },
+  "upstream_premise": {
+    "question": "Q25",
+    "receipt_hash": "662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13",
+    "slug": "q25_sigma"
+  }
+}
