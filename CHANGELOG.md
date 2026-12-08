@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 2026-12-07: Add justified `.criticignore` waivers for archived deterministic CAT_CAS frontier verifiers
+
+- Added 9 per-file `.criticignore` waivers (matching the 2026-12-04 deterministic-validator precedent) for archived Stages N10-N26 exact SAT/algebraic/TM verifier scripts (`n10_t0_sat_calibration`, `n11_door_a_treeeval_cal`, `n12_door_a_z6_matching_vectors`, `n12_door_b_star_algebra`, `n18_multitape_factored_replay`, `n26_asymmetric_reversal_multitape`) so `critic.py` and `ci_local_gate.py --full` pass cleanly on `main` following the linear integration of `neon/catalytic-phase-frontier` (`c2b437af`).
+
 ## 2026-12-06: Harden critic drift gates, salvaged-tool tests, and ci_local_gate CI parity
 
 - **Critic drift closure (`CAPABILITY/TOOLS/governance/critic.py`):** Added `check_content_hashes()` to verify `CONTENT_HASH` integrity across `LAW/CONTEXT/{decisions,preferences}` (fail-closed on stale/placeholder hashes) and full `canonical-doc-enforcer` compliance across `INBOX/`, and removed the `-template.md` skip so `STYLE-000-template.md` is schema-validated.
