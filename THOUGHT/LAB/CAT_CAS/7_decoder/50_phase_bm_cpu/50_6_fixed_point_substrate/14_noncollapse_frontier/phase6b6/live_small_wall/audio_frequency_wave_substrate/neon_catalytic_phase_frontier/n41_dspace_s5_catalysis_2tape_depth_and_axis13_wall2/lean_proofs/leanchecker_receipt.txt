@@ -1,0 +1,17 @@
+=== leanchecker --verbose Wall2N41.NonAbelianS5GroupCatalysis ===
+Running as unit: run-p1213047-i1170562.scope; invocation ID: 98c6dcfef06440298a189bd6e29d1cac
+replaying Wall2N41.NonAbelianS5GroupCatalysis
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N41.TwoTapeBlockDepthAndAxis13 ===
+Running as unit: run-p1213138-i1170563.scope; invocation ID: 5092e4f82cea44e8984ac13dcaca4fb6
+replaying Wall2N41.TwoTapeBlockDepthAndAxis13
+EXIT_CODE=0
+=== leanchecker --verbose Wall2N41.UnifiedThirteenAxisFortressAndBounds ===
+Running as unit: run-p1213205-i1170564.scope; invocation ID: edf3f2c034a94a0c9ae4d0cb3529f721
+replaying Wall2N41.UnifiedThirteenAxisFortressAndBounds
+EXIT_CODE=0
+=== leanchecker --verbose AxiomAudit ===
+Running as unit: run-p1213254-i1170568.scope; invocation ID: ffa9843fab0c4e5a961da32783972e43
+replaying AxiomAudit
+EXIT_CODE=0
+ALL 4 LEAF MODULES PASSED LEANCHECKER!

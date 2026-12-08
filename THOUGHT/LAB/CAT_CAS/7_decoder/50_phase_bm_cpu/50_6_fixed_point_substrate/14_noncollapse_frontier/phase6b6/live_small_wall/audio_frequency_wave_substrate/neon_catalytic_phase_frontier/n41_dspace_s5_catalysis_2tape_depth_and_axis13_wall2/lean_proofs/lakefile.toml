@@ -1,0 +1,14 @@
+name = "n41_dspace_s5_catalysis_2tape_depth_and_axis13_wall2"
+version = "0.1.0"
+defaultTargets = ["Wall2N41", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "Wall2N41"
+
+[[lean_lib]]
+name = "AxiomAudit"
