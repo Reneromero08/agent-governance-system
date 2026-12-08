@@ -1,26 +1,44 @@
-"""Detached server launcher: starts server.py in a fully-detached subprocess."""
+"""Cross-platform detached server launcher for ORACLE visualizer."""
+from __future__ import annotations
+
+import os
 import subprocess
 import sys
-import os
 from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-VENV_PY = str(next(p for p in Path(__file__).resolve().parents if (p / ".git").exists()) / ".venv" / "Scripts" / "python.exe")
-SERVER_PY = os.path.join(HERE, "server.py")
-LOG = os.path.join(HERE, "server.log")
-ERR = os.path.join(HERE, "server.err")
+HERE = Path(__file__).resolve().parent
+LAB_ROOT = HERE.parents[1]
+if str(LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(LAB_ROOT))
 
-# DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
-DETACHED = 0x00000008
-NEW_PG = 0x00000200
+try:
+    from _lib.env_paths import python_exe
+    PY_EXE = python_exe()
+except ImportError:
+    PY_EXE = sys.executable
 
-log_f = open(LOG, "ab")
-err_f = open(ERR, "ab")
-p = subprocess.Popen(
-    [VENV_PY, "-u", SERVER_PY],
-    stdout=log_f, stderr=err_f, stdin=subprocess.DEVNULL,
-    creationflags=DETACHED | NEW_PG,
-    cwd=HERE,
-    close_fds=True,
-)
-print(f"server pid: {p.pid}")
+SERVER_PY = HERE / "server.py"
+LOG = HERE / "server.log"
+ERR = HERE / "server.err"
+
+
+def launch() -> int:
+    with LOG.open("ab") as log_f, ERR.open("ab") as err_f:
+        kwargs: dict[str, object] = {
+            "stdout": log_f,
+            "stderr": err_f,
+            "stdin": subprocess.DEVNULL,
+            "cwd": str(HERE),
+            "close_fds": True,
+        }
+        if os.name == "nt":
+            kwargs["creationflags"] = 0x00000008 | 0x00000200
+        else:
+            kwargs["start_new_session"] = True
+        p = subprocess.Popen([PY_EXE, "-u", str(SERVER_PY)], **kwargs)
+    print(f"server pid: {p.pid}")
+    return p.pid
+
+
+if __name__ == "__main__":
+    launch()

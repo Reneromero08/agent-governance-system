@@ -1,0 +1,23 @@
+{
+  "id": "model_tests",
+  "pillar": "P4_AGENTS",
+  "status": "APPLIED_EXPERIMENT",
+  "front_door": "README.md",
+  "absorbed_from": [
+    "MODEL_TESTS"
+  ],
+  "one_line_purpose": "Tool-augmented LLM evaluation harness: reasoning-limit suites, tool executors and an AI-to-AI oracle bridge.",
+  "honest_limitations": "A harness, not a result: outputs and temp data are mixed into the project, some API endpoints are hardcoded, and no fixtures gate regressions. Findings are model- and run-specific.",
+  "do_not_cite": [
+    "per-model scores as general model rankings",
+    "hardcoded endpoint runs as reproducible",
+    "temp outputs as archived evidence",
+    "the harness as a benchmark standard"
+  ],
+  "bridges": [
+    "evaluates models used by the AGENTS projects",
+    "oracle_bridge connects to CAT_CAS oracles",
+    "findings feed FORMULA claim decisions"
+  ],
+  "path": "AGENTS/model_tests"
+}

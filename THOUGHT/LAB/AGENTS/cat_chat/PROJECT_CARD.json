@@ -1,0 +1,24 @@
+{
+  "id": "cat_chat",
+  "pillar": "P4_AGENTS",
+  "status": "VERIFIED_BASELINE",
+  "front_door": "CAT_CHAT_README_1.1.md",
+  "absorbed_from": [
+    "CAT_CHAT"
+  ],
+  "one_line_purpose": "Deterministic catalytic chat substrate: frozen Section, Symbol, Message, Expansion and Receipt contracts, bundle and trust specs, hierarchical retrieval and a golden fresh-clone demo.",
+  "honest_limitations": "The deterministic substrate works; a hardware-level catalytic KV cache is not done. The 1.1, 2.0 and 3.0 roadmaps disagree on phase status. A passing test count is not a science result. The compass_agi market work moves out to MARKET_BOT.",
+  "do_not_cite": [
+    "739 tests as evidence for the formula",
+    "Phase 7 complete",
+    "catalytic KV cache as implemented",
+    "compass_agi market results as validated trading edge"
+  ],
+  "bridges": [
+    "consumes COMMONSENSE CODEBOOK.json",
+    "shares receipt and R-gate primitives with FERAL_RESIDENT",
+    "conversation layer for TURBO_SWARM work dispatch",
+    "compass_agi regime detection moved to MARKET_BOT"
+  ],
+  "path": "AGENTS/cat_chat"
+}

@@ -26,8 +26,11 @@ def main() -> int:
     parser.add_argument("--prompt", required=True, help="Path to Markdown prompt file")
     parser.add_argument("--out", required=True, help="Output Markdown path for Savant response")
     parser.add_argument("--title", default="CAT_CAS Savant Synthesis", help="opencode session title")
+    parser.add_argument("--cwd", default=None, help="Working directory for opencode (default: THOUGHT/LAB)")
     parser.add_argument("files", nargs="+", help="One or more pack files (<10 MiB each)")
     args = parser.parse_args()
+
+    work_dir = Path(args.cwd).resolve() if args.cwd else LAB_ROOT
 
     prompt_path = Path(args.prompt).resolve()
     out_path = Path(args.out).resolve()
@@ -53,7 +56,7 @@ def main() -> int:
     print(f"Launching {args.model} with {len(attach_files)} attached pack file(s)...", flush=True)
     proc = subprocess.Popen(
         cmd,
-        cwd=str(LAB_ROOT),
+        cwd=str(work_dir),
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,

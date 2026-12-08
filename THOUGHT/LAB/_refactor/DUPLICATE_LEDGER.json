@@ -1,0 +1,850 @@
+{
+  "schema": "thought.duplicate_ledger.v1",
+  "cross_project_duplicate_groups": 70,
+  "total_redundant_bytes": 559526,
+  "groups": [
+    {
+      "sha256": "cd3d0e76d4a8fb4275903e074795d302b5ef514ec8fa1f8884f7f3bf1a1302ad",
+      "bytes": 34937,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/05_validate/sweeps/sweep.py",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/sweeps/sweep.py"
+      ]
+    },
+    {
+      "sha256": "607ee664a7113d64da023d9d01ef430810f94d1eca2e8d5fcfea7c7580e403c6",
+      "bytes": 25739,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/eigen_gpt2.py",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/eigen_gpt2.py"
+      ]
+    },
+    {
+      "sha256": "90576645b69df4b5128d7b8cb32d676a04fe2ace6334a8a29bad3f64861dc4e1",
+      "bytes": 23930,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/flat_llm_adapter.py",
+        "DEPRECATED/TINY_COMPRESS/extensions/03_flat_llm/flat_llm_adapter.py"
+      ]
+    },
+    {
+      "sha256": "1484983cee21770b4fdb21077dff3f2c152a7f3b21e50e2241142ee39d271438",
+      "bytes": 23348,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/core/phase_projection.py",
+        "LAB/HOLO_WEIGHTS/pipeline/04_inference/phase_projection.py"
+      ]
+    },
+    {
+      "sha256": "975570c78dc5cd966cf2807d79cf797fa91c00affddc75b97870b5ab8b7a1ef9",
+      "bytes": 21913,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/task3_diagnostics.py",
+        "DEPRECATED/TINY_COMPRESS/extensions/03_flat_llm/task3_diagnostics.py"
+      ]
+    },
+    {
+      "sha256": "4d9914867cca8e5fc5a20de0891a4f0c9ba202ab8d7681d6c0438a23db8de826",
+      "bytes": 21491,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/cybernetic_truth/distill_deepseek_flash.py",
+        "LAB/HOLO_WEIGHTS/pipeline/01_distill/distill_deepseek_flash.py"
+      ]
+    },
+    {
+      "sha256": "609deb0fe2c8fe88b2062b3c969f4b7e1b21c29df49246c60374179363d32ba2",
+      "bytes": 17955,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/eigen_attention.py",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/eigen_attention.py"
+      ]
+    },
+    {
+      "sha256": "b8e0010a36fafbc05d54157802ab25f3619cea3596ef17c98fdccd6ec9121ee1",
+      "bytes": 14934,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/spectral_llm.py",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/spectral_llm.py"
+      ]
+    },
+    {
+      "sha256": "1d132420fb2cadc3ea340548198cc5f19dd2f2997424da46cb41f823c90fcaff",
+      "bytes": 14652,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/core/nvme_harness.py",
+        "LAB/HOLO_WEIGHTS/pipeline/04_inference/nvme_harness.py"
+      ]
+    },
+    {
+      "sha256": "621187493560d21f2e7ee917075d86f2104cf25847c2cd5f05e2609f69e158c0",
+      "bytes": 14086,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/compressed_inference.py",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/compressed_inference.py"
+      ]
+    },
+    {
+      "sha256": "0bf27c02d2ba4d6ccd2709d0119fc7b57ce17403b4df96d2d0a70aa1624bac4c",
+      "bytes": 13867,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/activation_compress.py",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/activation_compress.py"
+      ]
+    },
+    {
+      "sha256": "ce33d2c61c940514d2e90c04dfe8615ec386eafc9dd1319936d61126b8c5bcb5",
+      "bytes": 13673,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/spectral_compress.py",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/spectral_compress.py"
+      ]
+    },
+    {
+      "sha256": "6c41e30342f5c03ac7c0522ec56601e66147999b8dec85b41eae29e3cab6f7ad",
+      "bytes": 13625,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/complex_gpt2_compress.py",
+        "DEPRECATED/TINY_COMPRESS/extensions/03_flat_llm/complex_gpt2_compress.py"
+      ]
+    },
+    {
+      "sha256": "32ab9a91fd26c490522596f253c2a2d9e41e9d8e7629e91f4bf46ff24db8c0d0",
+      "bytes": 13112,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/train_adapter.py",
+        "DEPRECATED/TINY_COMPRESS/extensions/03_flat_llm/train_adapter.py"
+      ]
+    },
+    {
+      "sha256": "6096ce5fbbc1b42973c0a99b547931da228f1a8ad9bb960958f1694bfeb65bca",
+      "bytes": 12310,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/05_validate/phase/tasks_345.py",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/phase/tasks_345.py"
+      ]
+    },
+    {
+      "sha256": "4c261adad344d7b4b045ef4a6024445bb3515280f56182f41cbe6fe44c6c44b4",
+      "bytes": 12108,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/cybernetic_truth/holographic_cybernetic_engine.py",
+        "LAB/HOLO_WEIGHTS/pipeline/01_distill/holographic_cybernetic_engine.py"
+      ]
+    },
+    {
+      "sha256": "820fc14bd669309ad85bdba82114f374ff9822ac7a1c31dce25b89fceb4ee860",
+      "bytes": 12100,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/gemma_complex_sweep.py",
+        "DEPRECATED/TINY_COMPRESS/extensions/03_flat_llm/gemma_complex_sweep.py"
+      ]
+    },
+    {
+      "sha256": "80bfa7b78aa8770f8fca8dc95833c89e70029a779de2feddfd7c247da12d80f8",
+      "bytes": 11699,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/cybernetic_truth/distill_deepseek_flash_2.py",
+        "LAB/HOLO_WEIGHTS/pipeline/01_distill/distill_deepseek_flash_2.py"
+      ]
+    },
+    {
+      "sha256": "5c86905043fd873474554aeee3d204ab4813ad94b90550b3c9ae57145c8d42e1",
+      "bytes": 10145,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/cybernetic_truth/distill_flash.py",
+        "LAB/HOLO_WEIGHTS/pipeline/01_distill/distill_flash.py"
+      ]
+    },
+    {
+      "sha256": "eb84d6edf3c60dd2fecb592854e972e0a318751ce60ad5ebe3680e47c535e3b9",
+      "bytes": 10015,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/compress_and_finetune.py",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/compress_and_finetune.py"
+      ]
+    },
+    {
+      "sha256": "65c2ecbae7deba68b5ab8cc30c7e1630b87a40304d67914708084e1eddb5c7b6",
+      "bytes": 9317,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/gguf_backend.py",
+        "DEPRECATED/TINY_COMPRESS/extensions/03_flat_llm/gguf_backend.py"
+      ]
+    },
+    {
+      "sha256": "99cd5d86a707861bef99c180a8979c9e1443404777692aed82f1d9488207c171",
+      "bytes": 8951,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/05_validate/phase/task1_plv.py",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/phase/task1_plv.py"
+      ]
+    },
+    {
+      "sha256": "37b8905457a1101dc72a6e79b4d66a8defedf4e4b02dbf900dce651c6365b09f",
+      "bytes": 8671,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/cybernetic_truth/distill_catalytic.py",
+        "LAB/HOLO_WEIGHTS/pipeline/01_distill/distill_catalytic.py"
+      ]
+    },
+    {
+      "sha256": "24db3517255f71e5ea7c9128c88a1d435d8dace7b3cd85a792f6aec47ad70448",
+      "bytes": 8550,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/05_validate/gemma/calibrate_gemma.py",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/gemma/calibrate_gemma.py"
+      ]
+    },
+    {
+      "sha256": "dd62140c6d54035025d465cfe819a4d12f4470cc68cf368b22af33497db8014d",
+      "bytes": 8401,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/core/attention.py",
+        "LAB/HOLO_WEIGHTS/pipeline/04_inference/attention.py"
+      ]
+    },
+    {
+      "sha256": "7d2f0d1d8446627f745c6ce4ba658dafac3c3689f2f1096a0ebf40057119c3cf",
+      "bytes": 7436,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/core/gpu_distill.py",
+        "LAB/HOLO_WEIGHTS/pipeline/04_inference/gpu_distill.py"
+      ]
+    },
+    {
+      "sha256": "3e8114dcab2b79a8e9d24bbc10ce729c73bbd65978beed9852f2e4d8bc7a8a5b",
+      "bytes": 6978,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/core/catalytic.py",
+        "LAB/HOLO_WEIGHTS/pipeline/04_inference/catalytic.py"
+      ]
+    },
+    {
+      "sha256": "769eb090a1389ee1ff1e66b2f45aa63f7779c2c58daf47f7f03dc66757386212",
+      "bytes": 6874,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/distill/distill_qwen.py",
+        "LAB/HOLO_WEIGHTS/pipeline/01_distill/distill_qwen.py"
+      ]
+    },
+    {
+      "sha256": "b253eb58a242aaa0c18524dc2aff976d2c7b58f73491f96ac7fb9e50bb378ba6",
+      "bytes": 6702,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/05_validate/gemma/step3_validate.py",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/gemma/step3_validate.py"
+      ]
+    },
+    {
+      "sha256": "ca1dec5594f5bbdc7e31a2e684250561222ca8bf39de266fb098a710a57f91e0",
+      "bytes": 6524,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/run_eigen.py",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/run_eigen.py"
+      ]
+    },
+    {
+      "sha256": "e6c32c78df9f769af789a5442077fa4079713b21b1c16fb11aee14f20188e906",
+      "bytes": 6487,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/REPORT.md",
+        "DEPRECATED/TINY_COMPRESS/extensions/03_flat_llm/REPORT.md"
+      ]
+    },
+    {
+      "sha256": "3395bf777e5932a3c601ba280afadaca9884056c9b9ea42d702ce7b53c4eb6f1",
+      "bytes": 6367,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/REPORT_DIAGNOSTICS.md",
+        "DEPRECATED/TINY_COMPRESS/extensions/03_flat_llm/REPORT_DIAGNOSTICS.md"
+      ]
+    },
+    {
+      "sha256": "5319cb811247be948bd72a5a9ae1953c8672ca074417cc62544fa343eb368b17",
+      "bytes": 6121,
+      "projects": [
+        "DEPRECATED/LIL_Q",
+        "DEPRECATED/TINY_COMPRESS"
+      ],
+      "paths": [
+        "DEPRECATED/LIL_Q/test_sandbox/docs/logic/truth_tables.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/auto_feedback/docs/logic/truth_tables.md"
+      ]
+    },
+    {
+      "sha256": "ed6a53d428d7f54ccdfa39153d8ed8a57d29e942a444af2f0109adc6fe14efb3",
+      "bytes": 5825,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/core/hybrid.py",
+        "LAB/HOLO_WEIGHTS/pipeline/04_inference/hybrid.py"
+      ]
+    },
+    {
+      "sha256": "f2b3584b9e3b0b127a94d0e25e313c52dfeb7fdd1c70fe3b46d31948c62c9b9a",
+      "bytes": 5811,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/05_validate/results/REPORT_SPECTRAL_COMPRESSION.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/results/REPORT_SPECTRAL_COMPRESSION.md"
+      ]
+    },
+    {
+      "sha256": "96ada1f3ca6326846a11404403c40c09269e81cf94afc82360fa79c45f52f6f7",
+      "bytes": 5810,
+      "projects": [
+        "DEPRECATED/LIL_Q",
+        "DEPRECATED/TINY_COMPRESS"
+      ],
+      "paths": [
+        "DEPRECATED/LIL_Q/test_sandbox/docs/code/caching_patterns.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/auto_feedback/docs/code/caching_patterns.md"
+      ]
+    },
+    {
+      "sha256": "e5e075fdab19faf90a3d0dc5d1b3f5d5d4e57f59f85592412898b95d034a54fd",
+      "bytes": 5809,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/05_validate/phase/task2_dispersion.py",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/phase/task2_dispersion.py"
+      ]
+    },
+    {
+      "sha256": "06ff7594b0940172cfa9064a56aa1b0079bdbecf4bfa5e11449131b3d6796c35",
+      "bytes": 5521,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/core/catalytic_core.py",
+        "LAB/HOLO_WEIGHTS/pipeline/04_inference/catalytic_core.py"
+      ]
+    },
+    {
+      "sha256": "26a36cf94244a262770ec00112c48dff6a79f0d756463badbed9e043427be4bf",
+      "bytes": 5303,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/05_validate/phase/PHASE_REPORT.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/phase/PHASE_REPORT.md"
+      ]
+    },
+    {
+      "sha256": "c8ed90b4fa72c1cd530db5c028a49afe042b9ebd5241e285aa329fce1807712e",
+      "bytes": 5268,
+      "projects": [
+        "DEPRECATED/LIL_Q",
+        "DEPRECATED/TINY_COMPRESS"
+      ],
+      "paths": [
+        "DEPRECATED/LIL_Q/test_sandbox/docs/logic/logical_deduction.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/auto_feedback/docs/logic/logical_deduction.md"
+      ]
+    },
+    {
+      "sha256": "c5ab9f8f0a9ec5bda4f1192651426089a1e3b649dfab7ac8037cb7df67363e94",
+      "bytes": 5129,
+      "projects": [
+        "DEPRECATED/LIL_Q",
+        "DEPRECATED/TINY_COMPRESS"
+      ],
+      "paths": [
+        "DEPRECATED/LIL_Q/test_sandbox/docs/code/recursive_optimization.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/auto_feedback/docs/code/recursive_optimization.md"
+      ]
+    },
+    {
+      "sha256": "78fe523a69b06b22a71f70c1cdd68fc67595c0b5898c4f540e6ee6deeac66e3e",
+      "bytes": 4864,
+      "projects": [
+        "DEPRECATED/LIL_Q",
+        "DEPRECATED/TINY_COMPRESS"
+      ],
+      "paths": [
+        "DEPRECATED/LIL_Q/test_sandbox/docs/chemistry/stoichiometry.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/auto_feedback/docs/chemistry/stoichiometry.md"
+      ]
+    },
+    {
+      "sha256": "d037603ad745b17a7deb03fa17cc247c129b3ab5d8e02aa5c2fd4093bb7a2d92",
+      "bytes": 4689,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/core/catalytic_inference.py",
+        "LAB/HOLO_WEIGHTS/pipeline/04_inference/catalytic_inference.py"
+      ]
+    },
+    {
+      "sha256": "e4f2ab9690c425e6383590d583ac9df7aa9ba348094582b90ae94f986812dc53",
+      "bytes": 4591,
+      "projects": [
+        "DEPRECATED/LIL_Q",
+        "DEPRECATED/TINY_COMPRESS"
+      ],
+      "paths": [
+        "DEPRECATED/LIL_Q/test_sandbox/docs/chemistry/balancing_equations.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/auto_feedback/docs/chemistry/balancing_equations.md"
+      ]
+    },
+    {
+      "sha256": "c60712fcd42c582bcc63bcfd54260bd8f919a740add415ec9b88b4fb735b3369",
+      "bytes": 4546,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/cybernetic_truth/distill_gguf_mtp.py",
+        "LAB/HOLO_WEIGHTS/pipeline/01_distill/distill_gguf_mtp.py"
+      ]
+    },
+    {
+      "sha256": "95a3b53ed5cee1081f7e3fd7ab08d7b879ec0e663316ea57e55114c22ff12771",
+      "bytes": 4538,
+      "projects": [
+        "DEPRECATED/LIL_Q",
+        "DEPRECATED/TINY_COMPRESS"
+      ],
+      "paths": [
+        "DEPRECATED/LIL_Q/test_sandbox/docs/logic/knights_and_knaves_strategy.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/auto_feedback/docs/logic/knights_and_knaves_strategy.md"
+      ]
+    },
+    {
+      "sha256": "a1240de8f903c618af71962256d9bc85ca861a0fa0e4d8f6279aae7b877e5adf",
+      "bytes": 2929,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/cybernetic_truth/load_holo_v2.py",
+        "LAB/HOLO_WEIGHTS/lib/load_holo_v2.py",
+        "LAB/HOLO_WEIGHTS/pipeline/01_distill/load_holo_v2.py"
+      ]
+    },
+    {
+      "sha256": "0e82f8abbf9b4476ed39e88d4fd0f01fcd3b5a2bebbef2e89d5877b1ced4f9ef",
+      "bytes": 4266,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/cybernetic_truth/distill_gguf_catalytic.py",
+        "LAB/HOLO_WEIGHTS/pipeline/01_distill/distill_gguf_catalytic.py"
+      ]
+    },
+    {
+      "sha256": "12f68b29ea04102a00f00da22f5c8daf94f1c82bd5f735e43289df6b8ef85e11",
+      "bytes": 4231,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/cybernetic_truth/test_gguf_fast_distill.py",
+        "LAB/HOLO_WEIGHTS/pipeline/01_distill/test_gguf_fast_distill.py"
+      ]
+    },
+    {
+      "sha256": "66d9f5768a719ebb66328266d4eb62e44ba59b188f58c7fef854636887cc71d6",
+      "bytes": 4225,
+      "projects": [
+        "DEPRECATED/LIL_Q",
+        "DEPRECATED/TINY_COMPRESS"
+      ],
+      "paths": [
+        "DEPRECATED/LIL_Q/test_sandbox/docs/chemistry/oxidation_states.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/auto_feedback/docs/chemistry/oxidation_states.md"
+      ]
+    },
+    {
+      "sha256": "6c0eb747c5b9666c181d3a70dff461d53becb43ac71db7ba536acb4c9f27ad07",
+      "bytes": 4185,
+      "projects": [
+        "DEPRECATED/LIL_Q",
+        "DEPRECATED/TINY_COMPRESS"
+      ],
+      "paths": [
+        "DEPRECATED/LIL_Q/test_sandbox/docs/code/memoization.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/auto_feedback/docs/code/memoization.md"
+      ]
+    },
+    {
+      "sha256": "15f8e9ab65b79ccbd85e71e9c5ec534f2acaf0942ba28f37f48afd1f2769ffbf",
+      "bytes": 3555,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/TRAIN_REPORT.md",
+        "DEPRECATED/TINY_COMPRESS/extensions/03_flat_llm/TRAIN_REPORT.md"
+      ]
+    },
+    {
+      "sha256": "1588e13fbff988802b8431430adbe6d88c1794ca5cb4e31bc0fea1fdebf11f06",
+      "bytes": 3472,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/cybernetic_truth/distill_27b_holo.py",
+        "LAB/HOLO_WEIGHTS/pipeline/01_distill/distill_27b_holo.py"
+      ]
+    },
+    {
+      "sha256": "5651535fdbb22e299a4e38db98ecee49669b3da40c4e9e63e7c5cfc3a4e56b85",
+      "bytes": 3470,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/core/engine.py",
+        "LAB/HOLO_WEIGHTS/pipeline/04_inference/engine.py"
+      ]
+    },
+    {
+      "sha256": "0f0d4b994d3f8c0eda515dd210fefbf006ba69d328070ce58c2854492a31d0fd",
+      "bytes": 3268,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/05_validate/results/REPORT_COMPRESSION_BARRIER.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/results/REPORT_COMPRESSION_BARRIER.md"
+      ]
+    },
+    {
+      "sha256": "b7e397f0883f48c95140c0909ed6477229ba04eb2a9b0a9cd5d0339109c85123",
+      "bytes": 2625,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/05_validate/gemma/FINAL_REPORT.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/gemma/FINAL_REPORT.md"
+      ]
+    },
+    {
+      "sha256": "bc55833d1329c2d47a4719632a4e21335fa545226c362f77b25c76fd306320ff",
+      "bytes": 2618,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/05_validate/gemma/GAMMA_REPORT.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/gemma/GAMMA_REPORT.md"
+      ]
+    },
+    {
+      "sha256": "480a9fb6861fb683f39cfbae4b15a4e5d9097074de0df7a445ccdcbc92df81f3",
+      "bytes": 2606,
+      "projects": [
+        "DEPRECATED/LIL_Q",
+        "DEPRECATED/TINY_COMPRESS"
+      ],
+      "paths": [
+        "DEPRECATED/LIL_Q/test_sandbox/docs/math/quadratic_formula.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/auto_feedback/docs/math/quadratic_formula.md"
+      ]
+    },
+    {
+      "sha256": "5c55d7b6be68dfc77b07446dfdf8c0a08cd09a5ee22ee437231f362d91041cd2",
+      "bytes": 2275,
+      "projects": [
+        "DEPRECATED/LIL_Q",
+        "DEPRECATED/TINY_COMPRESS"
+      ],
+      "paths": [
+        "DEPRECATED/LIL_Q/test_sandbox/docs/math/difference_of_squares.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/auto_feedback/docs/math/difference_of_squares.md"
+      ]
+    },
+    {
+      "sha256": "a66d769211063c949e7e454744b32c42622852c9460ce0f5622c54da6b1b5139",
+      "bytes": 2200,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/HOLO_WEIGHTS/pipeline/03_adapter/README.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/README.md"
+      ]
+    },
+    {
+      "sha256": "4cbd405740b2b649630ef5c18ff21455ac0e523ccb0d9be8acd8f53cbd5b371a",
+      "bytes": 2053,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/cybernetic_truth/distill_0_5b_holo.py",
+        "LAB/HOLO_WEIGHTS/pipeline/01_distill/distill_0_5b_holo.py"
+      ]
+    },
+    {
+      "sha256": "b6d5d8ec40ee50ffe56845bb10e38685d7595b9322074899b7743ac414470aed",
+      "bytes": 1844,
+      "projects": [
+        "DEPRECATED/LIL_Q",
+        "DEPRECATED/TINY_COMPRESS"
+      ],
+      "paths": [
+        "DEPRECATED/LIL_Q/test_sandbox/docs/math/expanding_squares.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/auto_feedback/docs/math/expanding_squares.md"
+      ]
+    },
+    {
+      "sha256": "f9551c72cbec6f58166e54f7377ad0f5fd83a2f0858342b6b6ee56b69a4340d7",
+      "bytes": 1645,
+      "projects": [
+        "DEPRECATED/LIL_Q",
+        "DEPRECATED/TINY_COMPRESS"
+      ],
+      "paths": [
+        "DEPRECATED/LIL_Q/test_sandbox/docs/code/lru_cache_maxsize.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/auto_feedback/docs/code/lru_cache_maxsize.md"
+      ]
+    },
+    {
+      "sha256": "0fcbb26cc0f64d9bb0115669c9c71e3cd16526ce722144c0865960ee03c47e81",
+      "bytes": 1154,
+      "projects": [
+        "DEPRECATED/LIL_Q",
+        "DEPRECATED/TINY_COMPRESS"
+      ],
+      "paths": [
+        "DEPRECATED/LIL_Q/test_sandbox/docs/chemistry/iron_rust_stoichiometry.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/auto_feedback/docs/chemistry/iron_rust_stoichiometry.md"
+      ]
+    },
+    {
+      "sha256": "2786e5689f9f06158aa495e4a024e84387a49a6a89d9c8aef419bb24f9f674c1",
+      "bytes": 889,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/core/position.py",
+        "LAB/HOLO_WEIGHTS/pipeline/04_inference/position.py"
+      ]
+    },
+    {
+      "sha256": "3e7f116e8f4f7b029a53bd3c4999ae0f7ca3afd07cc38a0fc4a2ca4d4731ce3a",
+      "bytes": 787,
+      "projects": [
+        "DEPRECATED/LIL_Q",
+        "DEPRECATED/TINY_COMPRESS"
+      ],
+      "paths": [
+        "DEPRECATED/LIL_Q/test_sandbox/docs/logic/both_knaves_statement.md",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/auto_feedback/docs/logic/both_knaves_statement.md"
+      ]
+    },
+    {
+      "sha256": "c481017faf9e22fa30f81c644eb8381876668f69658d0b60edb1f402fccbc9d5",
+      "bytes": 709,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/core/curvature.py",
+        "LAB/HOLO_WEIGHTS/pipeline/04_inference/curvature.py"
+      ]
+    },
+    {
+      "sha256": "74479a860cb848010160897c7ca930890ff17cc013b1728e19e634379a2528ec",
+      "bytes": 502,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/core/phase.py",
+        "LAB/HOLO_WEIGHTS/pipeline/04_inference/phase.py"
+      ]
+    },
+    {
+      "sha256": "cc6e385ad0c51ca5274d109f4bc82117517185975a861817045854fdc6016f9f",
+      "bytes": 361,
+      "projects": [
+        "LAB/EIGEN_BUDDY",
+        "LAB/HOLO_WEIGHTS"
+      ],
+      "paths": [
+        "LAB/EIGEN_BUDDY/core/__init__.py",
+        "LAB/HOLO_WEIGHTS/pipeline/04_inference/__init__.py"
+      ]
+    },
+    {
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2,
+      "projects": [
+        "DEPRECATED/TINY_COMPRESS",
+        "LAB/TURBO_SWARM"
+      ],
+      "paths": [
+        "LAB/TURBO_SWARM/agents_skills_alpha/agent-activity/fixtures/smoke/expected.json",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/sweeps/sweep_task6.json",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/sweeps/sweep_task7.json",
+        "DEPRECATED/TINY_COMPRESS/llm-spectral/sweeps/sweep_task8.json"
+      ]
+    }
+  ]
+}

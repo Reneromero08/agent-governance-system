@@ -4,7 +4,7 @@
 
 **Paths:** All paths below are relative to `THOUGHT/LAB/` unless prefixed with `CAT_CAS/`.
 **Indexed Records:** `50` Track 1-6 experiments + `53` Neon stages (`n1..n44`) + `229` Wall Audit experiments (`E1..E235`) in `CAT_CAS/control/EXPERIMENT_LEDGER.md`.
-**Sibling Labs (`THOUGHT/LAB/`):** `COMMONSENSE`, `EIGEN_BUDDY`, `FORMULA`, `HOLO`, `HOLO_WEIGHTS`, `MARKET_BOT`, `MODEL_TESTS`, `ORACLE`, `SYSTEM_EVOLUTION`, `TURBO_SWARM`.
+**Sibling Labs (`THOUGHT/LAB/`):** `AGENTS`, `EIGEN_HOLO`, `FORMULA`, `ORACLE`.
 
 ## The 5 Open Complexity Walls (Start Here)
 

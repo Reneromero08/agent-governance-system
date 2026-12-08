@@ -1,0 +1,25 @@
+{
+  "id": "commonsense",
+  "pillar": "P4_AGENTS",
+  "status": "DORMANT_GOLD",
+  "front_door": "META_LOGIC.md",
+  "absorbed_from": [
+    "COMMONSENSE",
+    "LIL_Q"
+  ],
+  "one_line_purpose": "Meta-logic spine that generates defeasible defaults, revises them under surprise and resolves competing explanations, and the canonical home of CODEBOOK.json.",
+  "honest_limitations": "A design spine with incomplete nodes and a live _BETA area. FERAL_RESIDENT names it but does not import it. The CODEBOOK is referenced by CAT_CHAT but owned here. LIL_Q evidence is small-corpus and model-size dependent; a 0.5B model failed even with perfect context.",
+  "do_not_cite": [
+    "commonsense as an implemented runtime",
+    "LIL_Q across ALL domains as universal",
+    "the 15-document corpus as broad evidence",
+    "unfinished _BETA nodes as results"
+  ],
+  "bridges": [
+    "canonical CODEBOOK.json consumed by CAT_CHAT",
+    "absorbs LIL_Q E-gated tiny-model evidence",
+    "meta-logic spine intended for FERAL_RESIDENT",
+    "symbol grammar shared with FORMULA SPC"
+  ],
+  "path": "AGENTS/commonsense"
+}

@@ -1,76 +1,120 @@
 {
-  "schema": "thought_lab.siblings.v1",
-  "updated": "2026-12-08",
+  "schema": "thought_lab.siblings.v2",
+  "layout": "5_doors",
   "projects": [
     {
-      "name": "COMMONSENSE",
-      "status": "DORMANT_GOLD",
-      "front_door": "COMMONSENSE/META_LOGIC.md",
-      "one_line_purpose": "Meta-logic spine for a local agent's defeasible common-sense defaults, belief revision, and coherence-driven explanation choice.",
-      "cat_cas_bridge": "Section 4B AGM belief revision maps directly to CAT_CAS claim-retraction hierarchy"
+      "name": "AGENTS/cat_chat",
+      "pillar": "P4_AGENTS",
+      "status": "VERIFIED_BASELINE",
+      "front_door": "AGENTS/cat_chat/CAT_CHAT_README_1.1.md",
+      "absorbed_from": [
+        "CAT_CHAT"
+      ],
+      "one_line_purpose": "Deterministic catalytic chat substrate: frozen Section, Symbol, Message, Expansion and Receipt contracts, bundle and trust specs, hierarchical retrieval and a golden fresh-clone demo.",
+      "cat_cas_bridge": "consumes COMMONSENSE CODEBOOK.json; shares receipt and R-gate primitives with FERAL_RESIDENT"
     },
     {
-      "name": "EIGEN_BUDDY",
+      "name": "AGENTS/commonsense",
+      "pillar": "P4_AGENTS",
       "status": "DORMANT_GOLD",
-      "front_door": "EIGEN_BUDDY/FINAL_REPORT.md",
-      "one_line_purpose": "Native Eigen complex-plane transformer: Hermitian attention, phase accumulation, and catalytic phase substrate proven across a 15-section math curriculum.",
-      "cat_cas_bridge": "Forward-only Hebbian stall mirrors n11 passive-register degree barrier; pins CAT_CAS exp 16/33 weights"
+      "front_door": "AGENTS/commonsense/META_LOGIC.md",
+      "absorbed_from": [
+        "COMMONSENSE",
+        "LIL_Q"
+      ],
+      "one_line_purpose": "Meta-logic spine that generates defeasible defaults, revises them under surprise and resolves competing explanations, and the canonical home of CODEBOOK.json.",
+      "cat_cas_bridge": "canonical CODEBOOK.json consumed by CAT_CHAT; absorbs LIL_Q E-gated tiny-model evidence"
+    },
+    {
+      "name": "AGENTS/feral_resident",
+      "pillar": "P4_AGENTS",
+      "status": "FUNCTIONAL_PROTOTYPE",
+      "front_door": "AGENTS/feral_resident/README.md",
+      "absorbed_from": [
+        "FERAL_RESIDENT"
+      ],
+      "one_line_purpose": "Vector-native resident runtime: geometric memory, E-graph relationships, catalytic closure receipts and a multi-resident swarm dashboard.",
+      "cat_cas_bridge": "imports NativeEigenReasoner from EIGEN_BUDDY; consumes TURBO_SWARM swarm primitives"
+    },
+    {
+      "name": "AGENTS/market_bot",
+      "pillar": "P4_AGENTS",
+      "status": "APPLIED_EXPERIMENT",
+      "front_door": "AGENTS/market_bot/docs/README.md",
+      "absorbed_from": [
+        "MARKET_BOT",
+        "CAT_CHAT/compass_agi"
+      ],
+      "one_line_purpose": "Applied catalytic market experiment: Compass AGI regime detection plus cat_chat context reasoning over paper trading.",
+      "cat_cas_bridge": "absorbs CAT_CHAT/compass_agi regime detection; consumes cat_chat context reasoning"
+    },
+    {
+      "name": "AGENTS/model_tests",
+      "pillar": "P4_AGENTS",
+      "status": "APPLIED_EXPERIMENT",
+      "front_door": "AGENTS/model_tests/README.md",
+      "absorbed_from": [
+        "MODEL_TESTS"
+      ],
+      "one_line_purpose": "Tool-augmented LLM evaluation harness: reasoning-limit suites, tool executors and an AI-to-AI oracle bridge.",
+      "cat_cas_bridge": "evaluates models used by the AGENTS projects; oracle_bridge connects to CAT_CAS oracles"
+    },
+    {
+      "name": "AGENTS/turbo_swarm",
+      "pillar": "P4_AGENTS",
+      "status": "ACTIVE_FRONTIER",
+      "front_door": "AGENTS/turbo_swarm/PHASE_9_SWARM_ROADMAP.md",
+      "absorbed_from": [
+        "TURBO_SWARM"
+      ],
+      "one_line_purpose": "Parallel worker and governor orchestration: swarm manifests, event logging, failure dispatch, provenance ledger and a TUI dashboard.",
+      "cat_cas_bridge": "supplies swarm primitives consumed by FERAL_RESIDENT collective; carries the MCP_EXPERIMENTAL deferred task-queue backlog"
+    },
+    {
+      "name": "EIGEN_HOLO/eigen_buddy",
+      "pillar": "P3_EIGEN_HOLO",
+      "status": "ACTIVE_FRONTIER",
+      "front_door": "EIGEN_HOLO/eigen_buddy/FINAL_REPORT.md",
+      "absorbed_from": [
+        "EIGEN_BUDDY",
+        "EIGEN_ALIGNMENT",
+        "VECTOR_ELO"
+      ],
+      "one_line_purpose": "Complex-plane native eigen architecture: phase-native attention, a 15-section curriculum, spectral alignment and invariant search across models.",
+      "cat_cas_bridge": "absorbs EIGEN_ALIGNMENT spectral alignment and VECTOR_ELO invariant_search; owns NativeEigenReasoner consumed by FERAL_RESIDENT"
+    },
+    {
+      "name": "EIGEN_HOLO/holo",
+      "pillar": "P3_EIGEN_HOLO",
+      "status": "VERIFIED_BASELINE",
+      "front_door": "EIGEN_HOLO/holo/HOLO_HISTORY.md",
+      "absorbed_from": [
+        "HOLO",
+        "HOLO_WEIGHTS",
+        "TINY_COMPRESS"
+      ],
+      "one_line_purpose": "Canonical .holo geometric-memory format, wormhole compression pipeline and single home for holographic image and LLM spectral codecs.",
+      "cat_cas_bridge": "single .holo home for HOLO_WEIGHTS and the TINY_COMPRESS image codec; canon-symbol extraction feeds FORMULA/_lib/spc"
     },
     {
       "name": "FORMULA",
+      "pillar": "P2_FORMULA",
       "status": "ACTIVE_FRONTIER",
-      "front_door": "FORMULA/v2_3/README.md",
-      "one_line_purpose": "Large discovery corpus testing R = (E/grad_S)*sigma^Df across 57 questions with verdicts, biological validation, and open gaps.",
-      "cat_cas_bridge": "v2_3 Prime Rule + blind verifier schema adopted by CAT_CAS/_schemas/VERDICT_SCHEMA.md"
-    },
-    {
-      "name": "HOLO",
-      "status": "DORMANT_GOLD",
-      "front_door": "HOLO/HOLO_HISTORY.md",
-      "one_line_purpose": "Canonical geometric-memory .holo format plus staged distill/cavity/wormhole/calibrate/inference pipeline lineage.",
-      "cat_cas_bridge": "direct - phase cavity recursion sourced from CAT_CAS/3_physics_complexity/21_holographic_elliptic_sieve"
-    },
-    {
-      "name": "HOLO_WEIGHTS",
-      "status": "DORMANT_GOLD",
-      "front_door": "HOLO_WEIGHTS/docs/LAB_HISTORY.md",
-      "one_line_purpose": "Weights-as-.holo catalytic inference on Qwen3.6-27B, SVD-distilling real weights onto eigenbasis geometry without materializing matrices.",
-      "cat_cas_bridge": "W-level rank wall mirrors 49_the_decoder; native/ 431/431 byte-copies retired and pointer-mapped in CANONICAL_POINTERS.json"
-    },
-    {
-      "name": "MARKET_BOT",
-      "status": "ARCHIVED",
-      "front_door": "MARKET_BOT/docs/README.md",
-      "one_line_purpose": "Experimental paper-trading bot combining Compass AGI regime detection with cat_chat context reasoning.",
-      "cat_cas_bridge": "none - built on cat_chat and Compass AGI, not CAT_CAS"
-    },
-    {
-      "name": "MODEL_TESTS",
-      "status": "VERIFIED_BASELINE",
-      "front_door": "MODEL_TESTS/README.md",
-      "one_line_purpose": "Tool-augmented LLM reasoning-limit test framework with persistent state, oracle bridge, and documented findings.",
-      "cat_cas_bridge": "none - general model evaluation harness with no CAT_CAS coupling"
+      "front_door": "FORMULA/FORMULA_MAP.md",
+      "absorbed_from": [
+        "COMPRESSION"
+      ],
+      "one_line_purpose": "Formula and physics-discovery lab: eight internal versions, its own verdict schema, a Prime Rule and a validator for E-score, Born-rule and semiotic claims.",
+      "cat_cas_bridge": "absorbs COMPRESSION SPC and eigenvalue-alignment proofs; imports _lib/qgt_lib shared with EIGEN_HOLO"
     },
     {
       "name": "ORACLE",
-      "status": "ACTIVE_FRONTIER",
+      "pillar": "P1_CATALYTIC",
+      "status": "FUNCTIONAL_PROTOTYPE",
       "front_door": "ORACLE/README.md",
-      "one_line_purpose": "FastAPI plus ES6 visualizer rendering the 1D-5D CAT_CAS topological halting, Chern, Weyl, axion, and Floquet oracles.",
-      "cat_cas_bridge": "direct - engines load CAT_CAS topological oracle experiments 35 through 40 from the sibling lab"
-    },
-    {
-      "name": "SYSTEM_EVOLUTION",
-      "status": "ARCHIVED",
-      "front_door": "SYSTEM_EVOLUTION/README.md",
-      "one_line_purpose": "Unstarted AGS Phase 10 stub for post-substrate performance, federation, scale, and UX evolution.",
-      "cat_cas_bridge": "none - AGS post-substrate planning stub gated on Phases 5-9"
-    },
-    {
-      "name": "TURBO_SWARM",
-      "status": "DORMANT_GOLD",
-      "front_door": "TURBO_SWARM/PHASE_9_SWARM_ROADMAP.md",
-      "one_line_purpose": "Parallel swarm orchestration with lightweight-model workers, marked ready for pipeline integration but not yet merged.",
-      "cat_cas_bridge": "Directive/Receipt fail-closed schema mirrors CAT_CAS Phase 6B.6 authority packets"
+      "absorbed_from": [],
+      "one_line_purpose": "Standalone FastAPI plus ES6 visualizer that renders the CAT_CAS 1D-5D topological halting, Chern, Weyl, axion and Floquet oracles.",
+      "cat_cas_bridge": "direct consumer of CAT_CAS 5_topological_proofs; pinned-reference guard must include its imports"
     }
   ]
 }

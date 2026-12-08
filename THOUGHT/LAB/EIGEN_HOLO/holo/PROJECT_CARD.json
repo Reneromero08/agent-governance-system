@@ -1,0 +1,27 @@
+{
+  "id": "holo",
+  "pillar": "P3_EIGEN_HOLO",
+  "status": "VERIFIED_BASELINE",
+  "front_door": "HOLO_HISTORY.md",
+  "absorbed_from": [
+    "HOLO",
+    "HOLO_WEIGHTS",
+    "TINY_COMPRESS"
+  ],
+  "one_line_purpose": "Canonical .holo geometric-memory format, wormhole compression pipeline and single home for holographic image and LLM spectral codecs.",
+  "honest_limitations": "The format is canonical but the surrounding tree still holds deprecated code, drive-absolute paths and stale roadmaps. The image VQ result is real at reduced quality; the LLM 85x compression is not achieved in code. HOLO_WEIGHTS files are copies, and TINY_COMPRESS adds duplicated adapter and knowledge content.",
+  "do_not_cite": [
+    "85x LLM compression as achieved",
+    "30x over JPEG as quality-equivalent",
+    "BREAKTHROUGH ACHIEVED headlines",
+    "HOLO_WEIGHTS manifest counts",
+    "Jf as the direct selector of k"
+  ],
+  "bridges": [
+    "single .holo home for HOLO_WEIGHTS and the TINY_COMPRESS image codec",
+    "canon-symbol extraction feeds FORMULA/_lib/spc",
+    "shares spectral and eigenbasis primitives with EIGEN_BUDDY",
+    "ESAP handshake reusable by CAT_CHAT and FERAL_RESIDENT"
+  ],
+  "path": "EIGEN_HOLO/holo"
+}

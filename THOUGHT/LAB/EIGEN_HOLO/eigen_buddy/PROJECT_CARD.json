@@ -1,0 +1,26 @@
+{
+  "id": "eigen_buddy",
+  "pillar": "P3_EIGEN_HOLO",
+  "status": "ACTIVE_FRONTIER",
+  "front_door": "FINAL_REPORT.md",
+  "absorbed_from": [
+    "EIGEN_BUDDY",
+    "EIGEN_ALIGNMENT",
+    "VECTOR_ELO"
+  ],
+  "one_line_purpose": "Complex-plane native eigen architecture: phase-native attention, a 15-section curriculum, spectral alignment and invariant search across models.",
+  "honest_limitations": "Five overlapping roadmaps and two handoffs disagree with a 'sealed' status, and open issues remain. Cross-architecture alignment is asymmetric at about 58 percent. The eigenvalue spectrum, not raw coordinates, is the only stable invariant, and Df does not mean the same number across activations, embeddings and proteins.",
+  "do_not_cite": [
+    "'sealed' or complete status",
+    "raw distance correlation as the invariant",
+    "one numeric Df across activations, embeddings and proteins",
+    "83 or 58 percent alignment as a general cross-model guarantee"
+  ],
+  "bridges": [
+    "absorbs EIGEN_ALIGNMENT spectral alignment and VECTOR_ELO invariant_search",
+    "owns NativeEigenReasoner consumed by FERAL_RESIDENT",
+    "shares _lib/qgt_lib with FORMULA and HOLO",
+    "ELO annotation-only rule shared with CAT_CHAT and FERAL memory ranking"
+  ],
+  "path": "EIGEN_HOLO/eigen_buddy"
+}

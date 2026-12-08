@@ -1,0 +1,23 @@
+{
+  "id": "formula",
+  "pillar": "P2_FORMULA",
+  "status": "ACTIVE_FRONTIER",
+  "front_door": "FORMULA_MAP.md",
+  "absorbed_from": [
+    "COMPRESSION"
+  ],
+  "one_line_purpose": "Formula and physics-discovery lab: eight internal versions, its own verdict schema, a Prime Rule and a validator for E-score, Born-rule and semiotic claims.",
+  "honest_limitations": "A lab inside a lab with contradictory version verdicts. The 8e relation is called numerology in v1 and falsified as N-dependent in v2_2. It absorbs COMPRESSION Phase 5 research, which is a fork of its own baseline, so only the honest SPC numbers carry.",
+  "do_not_cite": [
+    "Df * alpha = 8e as a conservation law",
+    "9 nines as a measured semantic result",
+    "version claims its own validator does not pass"
+  ],
+  "bridges": [
+    "absorbs COMPRESSION SPC and eigenvalue-alignment proofs",
+    "imports _lib/qgt_lib shared with EIGEN_HOLO",
+    "feeds COMMONSENSE CODEBOOK symbols",
+    "E-score and Born-rule primitives shared with CAT_CHAT"
+  ],
+  "path": "FORMULA"
+}

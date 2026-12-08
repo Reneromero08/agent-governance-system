@@ -1,0 +1,19 @@
+{
+  "id": "oracle",
+  "pillar": "P1_CATALYTIC",
+  "status": "FUNCTIONAL_PROTOTYPE",
+  "front_door": "README.md",
+  "absorbed_from": [],
+  "one_line_purpose": "Standalone FastAPI plus ES6 visualizer that renders the CAT_CAS 1D-5D topological halting, Chern, Weyl, axion and Floquet oracles.",
+  "honest_limitations": "Not a research peer: it is a viewer over CAT_CAS source loaded through importlib. visualizer/launch_server.py hardcodes a Windows .venv/Scripts/python.exe path and is broken on Linux. It is coupled to the CAT_CAS directory layout.",
+  "do_not_cite": [
+    "ORACLE as independent evidence for oracle results",
+    "the visualizer as a cross-platform tool",
+    "rendered plots as new physics"
+  ],
+  "bridges": [
+    "direct consumer of CAT_CAS 5_topological_proofs",
+    "pinned-reference guard must include its imports"
+  ],
+  "path": "ORACLE"
+}

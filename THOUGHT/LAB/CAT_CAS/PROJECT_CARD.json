@@ -1,0 +1,22 @@
+{
+  "id": "cat_cas",
+  "pillar": "P1_CATALYTIC",
+  "status": "ANCHOR_ACTIVE",
+  "front_door": "LAB_MAP.md",
+  "absorbed_from": [],
+  "one_line_purpose": "Anchor for catalytic and phase-native computation: borrow, disturb, extract, uncompute and restore on a dirty phase/pi tape.",
+  "honest_limitations": "The wall is an encoding and symmetry wall, not an instrumentation gap, so the scalar Phenom channel provably cannot read the odd bit. Compute-advantage claims remain unresolved, and the 700 MB anchor plus pinned external contracts make relocation a governance error.",
+  "do_not_cite": [
+    "catalytic restoration as a compute advantage",
+    "the Windows-host 1.000 result",
+    "the E152 Wine run as a native result",
+    "any wall closure without a complete enumeration"
+  ],
+  "bridges": [
+    "ORACLE imports the 1D-5D topological oracles",
+    "FORMULA consumes Q44/Q45 and QGT verdicts",
+    "EIGEN_HOLO share the .holo format and eigenbasis primitives",
+    "AGENTS consume E-gate and receipt primitives"
+  ],
+  "path": "CAT_CAS"
+}

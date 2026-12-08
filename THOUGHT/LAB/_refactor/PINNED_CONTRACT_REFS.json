@@ -1,0 +1,491 @@
+{
+  "schema": "thought.pinned_refs.v1",
+  "pinned_paths": [
+    "THOUGHT/LAB/CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_0.5b",
+    "THOUGHT/LAB/CAT_CAS/4_holographic/33_mera_compression/_analytic_merged.holo",
+    "THOUGHT/LAB/CAT_CAS/active"
+  ],
+  "reference_count": 96,
+  "references": [
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/LAB_MAP.md",
+      "line": 68,
+      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/LAB_MAP.md",
+      "line": 68,
+      "needle": "33_mera_compression/_analytic_merged.holo"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/MASTER_REPORT.md",
+      "line": 130,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/MASTER_REPORT.md",
+      "line": 132,
+      "needle": "37_2d_chern_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/MASTER_REPORT.md",
+      "line": 133,
+      "needle": "38_3d_weyl_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/MASTER_REPORT.md",
+      "line": 134,
+      "needle": "39_4d_axion_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/MASTER_REPORT.md",
+      "line": 135,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/README.md",
+      "line": 104,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/README.md",
+      "line": 106,
+      "needle": "37_2d_chern_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/README.md",
+      "line": 107,
+      "needle": "38_3d_weyl_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/README.md",
+      "line": 108,
+      "needle": "39_4d_axion_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/README.md",
+      "line": 109,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/4_holographic/33_mera_compression/14_self_contained.py",
+      "line": 216,
+      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/5_topological_proofs/35_topological_halting_oracle/ROADMAP.md",
+      "line": 788,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/5_topological_proofs/35_topological_halting_oracle/35_1_hermitian_oracle/35_topological_halting_oracle.py",
+      "line": 2,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/5_topological_proofs/35_topological_halting_oracle/35_1_hermitian_oracle/output.txt",
+      "line": 1,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/5_topological_proofs/37_2d_chern_oracle/37_2d_chern_oracle.py",
+      "line": 2,
+      "needle": "37_2d_chern_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/5_topological_proofs/37_2d_chern_oracle/37_2d_chern_oracle_scaled.py",
+      "line": 2,
+      "needle": "37_2d_chern_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/5_topological_proofs/37_2d_chern_oracle/REPORT.md",
+      "line": 169,
+      "needle": "37_2d_chern_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/5_topological_proofs/38_3d_weyl_oracle/38_3d_weyl_oracle.py",
+      "line": 2,
+      "needle": "38_3d_weyl_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/5_topological_proofs/38_3d_weyl_oracle/output.txt",
+      "line": 30,
+      "needle": "38_3d_weyl_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/5_topological_proofs/39_4d_axion_oracle/39_4d_axion_oracle.py",
+      "line": 2,
+      "needle": "39_4d_axion_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/5_topological_proofs/40_5d_floquet_oracle/40_5d_floquet_oracle.py",
+      "line": 2,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/5_topological_proofs/40_5d_floquet_oracle/40_v1_alternating_mass.py",
+      "line": 2,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/5_topological_proofs/40_5d_floquet_oracle/40_v2_mass_vs_hopping.py",
+      "line": 2,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/5_topological_proofs/40_5d_floquet_oracle/40_v4_clifford_protocol.py",
+      "line": 2,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/SAVANT_PACK/PROMPT_PASS1_BRAIN.md",
+      "line": 46,
+      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/SAVANT_PACK/PROMPT_PASS1_BRAIN.md",
+      "line": 46,
+      "needle": "33_mera_compression/_analytic_merged.holo"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/SAVANT_PACK/PROMPT_THOUGHT_BRAIN.md",
+      "line": 34,
+      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/SAVANT_PACK/PROMPT_THOUGHT_BRAIN.md",
+      "line": 34,
+      "needle": "33_mera_compression/_analytic_merged.holo"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/SAVANT_PACK/execute_layer0a.py",
+      "line": 204,
+      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/SAVANT_PACK/execute_layer0a.py",
+      "line": 205,
+      "needle": "33_mera_compression/_analytic_merged.holo"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/archive/a02_superseded_reports/violations_archive/ROADMAP.md",
+      "line": 227,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/archive/a02_superseded_reports/violations_archive/ROADMAP.md",
+      "line": 113,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/archive/a02_superseded_reports/violations_archive/classify_ef.py",
+      "line": 48,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/archive/a02_superseded_reports/violations_archive/classify_ef.py",
+      "line": 9,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/archive/a02_superseded_reports/violations_archive/critic_full.txt",
+      "line": 27,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/archive/a02_superseded_reports/violations_archive/critic_full.txt",
+      "line": 30,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/control/EXPERIMENT_LEDGER.md",
+      "line": 48,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/control/EXPERIMENT_LEDGER.md",
+      "line": 50,
+      "needle": "37_2d_chern_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/control/EXPERIMENT_LEDGER.md",
+      "line": 51,
+      "needle": "38_3d_weyl_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/control/EXPERIMENT_LEDGER.md",
+      "line": 52,
+      "needle": "39_4d_axion_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/control/EXPERIMENT_LEDGER.md",
+      "line": 53,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/control/MOVE_LEDGER.json",
+      "line": 7,
+      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/control/MOVE_LEDGER.json",
+      "line": 8,
+      "needle": "33_mera_compression/_analytic_merged.holo"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/control/records_tracks_4_6.json",
+      "line": 77,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/control/records_tracks_4_6.json",
+      "line": 89,
+      "needle": "37_2d_chern_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/control/records_tracks_4_6.json",
+      "line": 95,
+      "needle": "38_3d_weyl_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/control/records_tracks_4_6.json",
+      "line": 101,
+      "needle": "39_4d_axion_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/control/records_tracks_4_6.json",
+      "line": 107,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/control/claim_ledger/MANIFESTO_ENFORCEMENT_AUDIT.md",
+      "line": 355,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/control/claim_ledger/MANIFESTO_ENFORCEMENT_AUDIT.md",
+      "line": 109,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/docs/INDEX.md",
+      "line": 65,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/docs/INDEX.md",
+      "line": 67,
+      "needle": "37_2d_chern_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/docs/INDEX.md",
+      "line": 68,
+      "needle": "38_3d_weyl_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/docs/INDEX.md",
+      "line": 69,
+      "needle": "39_4d_axion_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/docs/INDEX.md",
+      "line": 70,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/tools/build_lab_map.py",
+      "line": 188,
+      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/tools/build_lab_map.py",
+      "line": 188,
+      "needle": "33_mera_compression/_analytic_merged.holo"
+    },
+    {
+      "file": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/02_wormhole/14_self_contained.py",
+      "line": 216,
+      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/ORACLE_MASTER_REPORT.md",
+      "line": 148,
+      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/ORACLE_MASTER_REPORT.md",
+      "line": 21,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/ORACLE_MASTER_REPORT.md",
+      "line": 29,
+      "needle": "37_2d_chern_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/ORACLE_MASTER_REPORT.md",
+      "line": 31,
+      "needle": "38_3d_weyl_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/ORACLE_MASTER_REPORT.md",
+      "line": 32,
+      "needle": "39_4d_axion_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/ORACLE_MASTER_REPORT.md",
+      "line": 33,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/README.md",
+      "line": 14,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/README.md",
+      "line": 15,
+      "needle": "37_2d_chern_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/README.md",
+      "line": 16,
+      "needle": "38_3d_weyl_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/README.md",
+      "line": 17,
+      "needle": "39_4d_axion_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/README.md",
+      "line": 18,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/visualizer/ROADMAP.md",
+      "line": 64,
+      "needle": "37_2d_chern_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/visualizer/ROADMAP.md",
+      "line": 85,
+      "needle": "38_3d_weyl_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/visualizer/ROADMAP.md",
+      "line": 111,
+      "needle": "39_4d_axion_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/visualizer/ROADMAP.md",
+      "line": 139,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/visualizer/server.py",
+      "line": 24,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/visualizer/engine/oracle_1d.py",
+      "line": 31,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/visualizer/engine/oracle_2d.py",
+      "line": 3,
+      "needle": "37_2d_chern_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/visualizer/engine/oracle_3d.py",
+      "line": 3,
+      "needle": "38_3d_weyl_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/visualizer/engine/oracle_4d.py",
+      "line": 3,
+      "needle": "39_4d_axion_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/visualizer/engine/oracle_5d.py",
+      "line": 3,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/visualizer/tests/smoke.py",
+      "line": 83,
+      "needle": "37_2d_chern_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/visualizer/tests/smoke.py",
+      "line": 176,
+      "needle": "38_3d_weyl_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/visualizer/tests/smoke.py",
+      "line": 467,
+      "needle": "39_4d_axion_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/ORACLE/visualizer/tests/smoke.py",
+      "line": 470,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/_refactor/ABSORPTION_LEDGER.json",
+      "line": 231,
+      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+    },
+    {
+      "file": "THOUGHT/LAB/_refactor/ABSORPTION_LEDGER.json",
+      "line": 232,
+      "needle": "33_mera_compression/_analytic_merged.holo"
+    },
+    {
+      "file": "THOUGHT/LAB/_refactor/check_pinned_contracts.py",
+      "line": 29,
+      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+    },
+    {
+      "file": "THOUGHT/LAB/_refactor/check_pinned_contracts.py",
+      "line": 30,
+      "needle": "33_mera_compression/_analytic_merged.holo"
+    },
+    {
+      "file": "THOUGHT/LAB/_refactor/check_pinned_contracts.py",
+      "line": 37,
+      "needle": "35_topological_halting_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/_refactor/check_pinned_contracts.py",
+      "line": 38,
+      "needle": "37_2d_chern_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/_refactor/check_pinned_contracts.py",
+      "line": 39,
+      "needle": "38_3d_weyl_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/_refactor/check_pinned_contracts.py",
+      "line": 40,
+      "needle": "39_4d_axion_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/_refactor/check_pinned_contracts.py",
+      "line": 41,
+      "needle": "40_5d_floquet_oracle"
+    },
+    {
+      "file": "THOUGHT/LAB/_refactor/execute_batch_0a.py",
+      "line": 204,
+      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+    },
+    {
+      "file": "THOUGHT/LAB/_refactor/execute_batch_0a.py",
+      "line": 205,
+      "needle": "33_mera_compression/_analytic_merged.holo"
+    }
+  ]
+}

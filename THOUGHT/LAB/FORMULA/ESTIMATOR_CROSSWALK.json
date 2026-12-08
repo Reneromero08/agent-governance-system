@@ -1,0 +1,68 @@
+{
+  "reconciliation_rule": "Df and sigma are not universal numbers. Each use must name the estimator and the object. A value is never transferable merely because the symbol matches.",
+  "df_definitions": [
+    {
+      "symbol": "Df_activation",
+      "estimator": "Participation ratio of covariance eigenvalues on residual-stream activations: Df = (sum ev)^2 / sum(ev^2).",
+      "object": "Transformer residual-stream activation covariance.",
+      "typical_value": "1.7",
+      "do_not_conflate_note": "A low activation participation ratio. It is not an embedding-corpus dimension, a protein spectral dimension, or a universal constant."
+    },
+    {
+      "symbol": "Df_BERT",
+      "estimator": "Participation ratio of covariance eigenvalues on BERT embeddings: Df = (sum ev)^2 / sum(ev^2), registry DF-EMB-01.",
+      "object": "BERT sentence/token embedding covariance.",
+      "typical_value": "22",
+      "do_not_conflate_note": "Model- and layer-specific embedding participation ratio. Do not average it with activation Df or treat it as architecture-invariant."
+    },
+    {
+      "symbol": "Df_8e_over_0.5",
+      "estimator": "Conservation-derived target Df = 8e / alpha with alpha fixed at 0.5.",
+      "object": "Hypothetical universal spectral target, not a measured object.",
+      "typical_value": "43.5",
+      "do_not_conflate_note": "Derived from the falsified 8e constant and an assumed alpha=0.5. There is no independent measurement of 43.5. Do not cite it as a universal dimensionality."
+    },
+    {
+      "symbol": "Df_protein",
+      "estimator": "Spectral dimension estimated from the eigenvalue spectrum of protein contact or coordinate geometry.",
+      "object": "Protein structure ensembles.",
+      "typical_value": "45",
+      "do_not_conflate_note": "A domain-specific spectral dimension of protein geometry. It is not evidence for a universal 43.5 or 22."
+    },
+    {
+      "symbol": "Df_HistWords",
+      "estimator": "Spectral dimension estimated from historical word-embedding spectra.",
+      "object": "HistWords diachronic embeddings.",
+      "typical_value": "58",
+      "do_not_conflate_note": "Corpus- and time-dependent historical-embedding spectral dimension. Do not pool it with static BERT Df or activation Df."
+    }
+  ],
+  "sigma_definitions": [
+    {
+      "symbol": "sigma_Feistel",
+      "estimator": "sigma = 2^(-h), where h = popcount(mask) is the number of hash bits forced to zero per byte per Feistel round.",
+      "object": "Feistel/XOR catalytic fabric single-round byte survival.",
+      "typical_value": "Varies with h; for example h=3 gives 0.125.",
+      "do_not_conflate_note": "This is the v2_3 Q25 / P-001 Feistel hash-entropy sigma. It is a measured per-round survival factor, not the embedding noise floor."
+    },
+    {
+      "symbol": "sigma_embedding_noise_floor",
+      "estimator": "Inverse participation ratio of normalized Gram eigenvalues: sigma = 1 / max((sum ev)^2 / sum(ev^2), 1e-10), equivalent to sum(ev^2) when sum(ev)=1; registry SIGMA-EMB-01.",
+      "object": "Embedding covariance or Gram-matrix noise floor.",
+      "typical_value": "Domain-dependent; observed to vary about 15x across domains and not universal.",
+      "do_not_conflate_note": "This is a different quantity that happens to share the symbol sigma. Do not substitute it into the Feistel Q25 claim or use the Feistel 2^(-h) value as an embedding noise floor."
+    }
+  ],
+  "excluded_estimators": [
+    {
+      "symbol": "sigma_posthoc",
+      "estimator": "sigma = e^(-4/pi), proposed post hoc in v1 Q25.",
+      "reason": "Not derived and not reproducible as a universal value. Do not cite it as a sigma definition."
+    },
+    {
+      "symbol": "Df_universal_43_5",
+      "estimator": "Df approximately 43.5 treated as a universal dimensionality.",
+      "reason": "It is the arithmetic 8e/0.5, inherited from a falsified constant. Do not cite it as a measurement."
+    }
+  ]
+}

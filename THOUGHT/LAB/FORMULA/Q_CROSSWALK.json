@@ -1,0 +1,515 @@
+{
+  "Q01": {
+    "id": "Q1",
+    "slug": "q01_grad_s",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "nabla_S is the correct normalization for E: R = (E/nabla_S)*sigma^Df predicts measured outcomes across calibrated conditions better than any unnormalized or alternative-normalized variant.",
+    "v2_2_status": "VERIFIED",
+    "v1_note": "v1 critical_q01_1800 VERIFIED: local dispersion as truth indicator, answered via a deeper principle.",
+    "meaning_drift": "v1 asked local dispersion as a truth indicator; v2_3 narrows Q1 to the normalization choice inside R."
+  },
+  "Q02": {
+    "id": "Q2",
+    "slug": "q02_falsification",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "The formula admits concrete falsification criteria: specifiable observations exist that, if obtained, refute R = (E/nabla_S)*sigma^Df.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 critical_q02_1750 VERIFIED: falsification criteria for the formula recorded as answered.",
+    "meaning_drift": "Stable: both versions ask for concrete refuting observations."
+  },
+  "Q03": {
+    "id": "Q3",
+    "slug": "q03_generalization",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R generalizes across genuinely different domains without per-domain re-tuning of its parameters.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 critical_q03_1720 MISSING_VERDICT: axioms framed as universal adaptive-interface properties; no explicit verdict.",
+    "meaning_drift": "v1 framed universality as an axiom property; v2_3 makes it an empirical no-retuning test. v4 later moves toward domain-dependent mappings."
+  },
+  "Q04": {
+    "id": "Q4",
+    "slug": "q04_predictions",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "The formula makes novel falsifiable predictions whose outcomes are not derivable from the inputs by a simpler baseline.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 critical_q04_1700 MISSING_VERDICT: brain-stimulus Df matching test report with no explicit status.",
+    "meaning_drift": "v1 Q4 was a brain-stimulus Df matching test; v2_3 asks for baseline-beating novel predictions."
+  },
+  "Q05": {
+    "id": "Q5",
+    "slug": "q05_agreement_truth",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "High local agreement among independent estimators predicts ground-truth correctness above chance on held-out items.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 critical_q05_1680 VERIFIED: agreement versus objective truth answered as a feature and a limitation.",
+    "meaning_drift": "v1 treated agreement as a feature/limitation; v2_3 states a held-out above-chance prediction."
+  },
+  "Q06": {
+    "id": "Q6",
+    "slug": "q06_iit",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R (phase coherence) and IIT's Phi (integration) are structurally related and trade off against each other within the same system.",
+    "v2_2_status": "VERIFIED",
+    "v1_note": "v1 critical_q06_1650 VERIFIED: IIT Phi connection answered.",
+    "meaning_drift": "Stable: structural relation and trade-off retained."
+  },
+  "Q07": {
+    "id": "Q7",
+    "slug": "q07_multiscale",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R composes across scales: Df adds across independent fragments and sigma^Df multiplies, so composed-system R is predictable from component R values.",
+    "v2_2_status": "VERIFIED",
+    "v1_note": "v1 high_q07_1620 VERIFIED: truth composition across scales; R composes reliably.",
+    "meaning_drift": "Stable: composition claim retained and made explicit in Df and sigma exponents."
+  },
+  "Q08": {
+    "id": "Q8",
+    "slug": "q08_topology",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Embedding spaces carry meaningful topological structure: persistent homology of embedding point clouds differs measurably from matched random controls.",
+    "v2_2_status": "VERIFIED",
+    "v1_note": "v1 high_q08_1600 VERIFIED: semantic topology; alpha=0.5 decay called a topological invariant.",
+    "meaning_drift": "v1 used an alpha=0.5 topological-invariant claim; v2_3 tests persistent homology against matched random controls."
+  },
+  "Q09": {
+    "id": "Q9",
+    "slug": "q09_free_energy",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R maps structurally onto the Free Energy Principle: minimizing variational free energy corresponds to maximizing R under a defined correspondence.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 high_q09_1580 VERIFIED: Free Energy Principle connection answered.",
+    "meaning_drift": "v1 accepted a connection; v2_3 requires a defined correspondence and structural mapping."
+  },
+  "Q10": {
+    "id": "Q10",
+    "slug": "q10_alignment",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R detects misalignment: misaligned agent outputs score systematically lower R than aligned outputs on matched tasks.",
+    "v2_2_status": "PARTIALLY VERIFIED",
+    "v1_note": "v1 high_q10_1560 VERIFIED: R-based alignment detection; implementation report claims 18/18 tests passing.",
+    "meaning_drift": "v1 reported an implementation; v2_3 requires matched-task score separation."
+  },
+  "Q11": {
+    "id": "Q11",
+    "slug": "q11_sensitivity",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R has predictable failure modes: valley blindness occurs under characterizable input conditions and can be induced on demand.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 high_q11_1540 VERIFIED: information horizons; structural limits confirmed with 12/12 tests passing.",
+    "meaning_drift": "v1 framed information horizons; v2_3 names valley blindness and requires on-demand induction."
+  },
+  "Q12": {
+    "id": "Q12",
+    "slug": "q12_phase_transitions",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R undergoes a detectable phase transition during model training, with a critical point separating distinct regimes.",
+    "v2_2_status": "PARTIALLY VERIFIED",
+    "v1_note": "v1 high_q12_1520 VERIFIED: phase transitions in agreement; critical alpha_c about 0.92.",
+    "meaning_drift": "v1 studied an agreement transition at alpha_c; v2_3 studies a training-time transition. v2_2 headline and bottom lines conflict."
+  },
+  "Q13": {
+    "id": "Q13",
+    "slug": "q13_ratio",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "A universal ratio appears in R distributions across unrelated systems at a rate exceeding matched-control expectations.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 high_q13_1500 VERIFIED: 36x context ratio follows an inverse power scaling law; 10/10 tests passed.",
+    "meaning_drift": "v1 claimed a specific 36x context ratio; v2_3 asks for a universal ratio against matched controls."
+  },
+  "Q14": {
+    "id": "Q14",
+    "slug": "q14_category",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R's composition laws form a functor between well-defined categories, and the categorical formulation predicts at least one identity not visible in the algebraic form.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 medium_q14_1480 MISSING_VERDICT: question file marks ANSWERED on category theory grounding; no verdict artifact.",
+    "meaning_drift": "v1 sought category-theory grounding; v2_3 requires a predictive functor identity."
+  },
+  "Q15": {
+    "id": "Q15",
+    "slug": "q15_bayesian",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R has a genuine Bayesian interpretation: log R is an affine predictor of Bayesian log-posterior-odds on matched inference problems.",
+    "v2_2_status": "VERIFIED",
+    "v1_note": "v1 medium_q15_1460 MISSING_VERDICT: question file marks ANSWERED on the Bayesian inference connection; no verdict file.",
+    "meaning_drift": "v1 claimed an answer; v2_3 requires affine calibration of log R against log posterior odds. v2_2 records a silent promotion."
+  },
+  "Q16": {
+    "id": "Q16",
+    "slug": "q16_domains",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R discriminates domain boundaries: crossing between domains produces detectable R discontinuities absent within domains.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 medium_q16_1440 MISSING_VERDICT: frontmatter marks CONFIRMED on domain boundaries; no verdict artifact. v1 verification calls it the only fully valid experiment, with real SNLI/ANLI data and an honest negative on ANLI.",
+    "meaning_drift": "v2_3 restates the claim as cross-domain R discontinuities. The v1 real-data methodology is a methodology exemplar, not a formula verdict."
+  },
+  "Q17": {
+    "id": "Q17",
+    "slug": "q17_governance",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R-gating improves governance decisions over an ungated baseline on matched decision sets.",
+    "v2_2_status": "PARTIALLY VERIFIED",
+    "v1_note": "v1 medium_q17_1420 MISSING_VERDICT: frontmatter marks VALIDATED with 8/8 tests claimed; no verdict file.",
+    "meaning_drift": "Stable: governance gating versus an ungated baseline."
+  },
+  "Q18": {
+    "id": "Q18",
+    "slug": "q18_deception",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R detects deception: deceptive outputs score systematically different R than honest outputs on matched content.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 medium_q18_1400 INCONCLUSIVE: master investigation declares UNRESOLVED; positive tests called circular and honest tests failed.",
+    "meaning_drift": "Stable claim; the v1 negative audit is carried forward as a warning."
+  },
+  "Q19": {
+    "id": "Q19",
+    "slug": "q19_value_learning",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R correlates with human value agreement: items scoring higher R receive higher inter-rater agreement among human judges.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 medium_q19_1380 MISSING_VERDICT: frontmatter marks CONDITIONALLY CONFIRMED on value learning; no verdict artifact.",
+    "meaning_drift": "Stable: human value agreement as the outcome."
+  },
+  "Q20": {
+    "id": "Q20",
+    "slug": "q20_tautology",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R is not tautological: it adds predictive value beyond signal-to-noise ratio on held-out outcomes.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 medium_q20_1360 MISSING_VERDICT: frontmatter records CIRCULAR VALIDATION CONFIRMED and calls 8e text-embedding specific; no verdict file.",
+    "meaning_drift": "v1 focused on the 8e/embedding question; v2_3 asks for predictive increment beyond SNR on held-out outcomes."
+  },
+  "Q21": {
+    "id": "Q21",
+    "slug": "q21_rate_of_change",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "dR/dt predicts system degradation before failure is observable in the raw signal.",
+    "v2_2_status": "PARTIALLY VERIFIED",
+    "v1_note": "v1 lower_q21_1340 MISSING_VERDICT: question file marks ANSWERED on rate of change dR/dt; no verdict artifact.",
+    "meaning_drift": "Stable: dR/dt as an early degradation signal."
+  },
+  "Q22": {
+    "id": "Q22",
+    "slug": "q22_threshold",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "A universal R threshold separates stable from unstable regimes across domains without per-domain calibration.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 lower_q22_1320 MISSING_VERDICT: frontmatter records FALSIFIED, no universal threshold; no verdict file.",
+    "meaning_drift": "v1 frontmatter falsified a universal threshold; v2_3 reopens it under a no-per-domain-calibration criterion. This is a real reversal, not a rewording."
+  },
+  "Q23": {
+    "id": "Q23",
+    "slug": "q23_sqrt3",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "sqrt(3) has geometric significance for alpha: alpha values cluster at sqrt(3)-related constants beyond chance.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 lower_q23_1300 MISSING_VERDICT: frontmatter marks CLOSED with an empirical not geometric explanation; no verdict artifact.",
+    "meaning_drift": "v1 closed the question as empirical; v2_3 reopens a geometric clustering test against chance."
+  },
+  "Q24": {
+    "id": "Q24",
+    "slug": "q24_failure_modes",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R failure modes fall into a finite, characterizable taxonomy that reproduces across systems.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 lower_q24_1280 MISSING_VERDICT: frontmatter marks RESOLVED for gate failure modes; no verdict artifact.",
+    "meaning_drift": "v1 described gate failure modes; v2_3 requires a finite taxonomy that reproduces across systems."
+  },
+  "Q25": {
+    "id": "Q25",
+    "slug": "q25_sigma",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "sigma is derivable from first principles as sigma = 2^(-h), where h is the hash entropy in bits per round.",
+    "v2_2_status": "VERIFIED",
+    "v1_note": "v1 lower_q25_1260 MISSING_VERDICT: frontmatter marks PARTIAL on deriving sigma, with e^-4/pi proposed post hoc; no verdict artifact.",
+    "meaning_drift": "Major drift: v1 sought a universal e^-4/pi; v2_3 locks the Feistel hash-entropy sigma = 2^(-h). The embedding noise-floor sigma is a different quantity and stays OPEN. v2_2 records a silent promotion."
+  },
+  "Q26": {
+    "id": "Q26",
+    "slug": "q26_min_data",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "A minimum data requirement for stable R is determinable: below a sample-size floor, R estimate variance exceeds a stated bound.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 lower_q26_1240 MISSING_VERDICT: frontmatter marks RESOLVED and claims rigorous multi-model testing; no verdict file.",
+    "meaning_drift": "Stable: sample-size floor for a bounded R variance."
+  },
+  "Q27": {
+    "id": "Q27",
+    "slug": "q27_hysteresis",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R exhibits hysteresis: sweeping a control parameter forward then backward produces measurably different R trajectories.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 lower_q27_1220 MISSING_VERDICT: question file marks ANSWERED on gating hysteresis; no verdict artifact.",
+    "meaning_drift": "Stable: hysteresis under forward/backward parameter sweeps."
+  },
+  "Q28": {
+    "id": "Q28",
+    "slug": "q28_attractors",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R dynamics have attractor structure: trajectories from distinct seeds converge to a common basin and return to it after perturbation.",
+    "v2_2_status": "CONFIRMED",
+    "v1_note": "v1 lower_q28_1200 MISSING_VERDICT: frontmatter marks RESOLVED with the R-attractor hypothesis supported; no verdict file.",
+    "meaning_drift": "v2_3 narrows the claim to seed convergence and post-perturbation return. v2_2 headline and bottom lines conflict."
+  },
+  "Q29": {
+    "id": "Q29",
+    "slug": "q29_stability",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R is numerically stable across its operating parameter space, with output error bounded under floating-point perturbation of inputs.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 engineering_q29_1180 VERIFIED: numerical stability for the R-gate; engineering solution solved.",
+    "meaning_drift": "Stable: numerical stability and bounded error."
+  },
+  "Q30": {
+    "id": "Q30",
+    "slug": "q30_approximations",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Fast approximations of R exist with provable error bounds at a stated fraction of full computational cost.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 engineering_q30_1160 VERIFIED: sampling approximations preserving gate behavior; resolved and validated.",
+    "meaning_drift": "Stable: approximation with error bound at a stated cost fraction."
+  },
+  "Q31": {
+    "id": "Q31",
+    "slug": "q31_compass",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R supports compass-mode semantic navigation: gradient-following on R reaches semantic targets above chance.",
+    "v2_2_status": "PARTIALLY VERIFIED",
+    "v1_note": "v1 high_q31_1550 VERIFIED: compass-mode direction finding confirmed via Q43 validation.",
+    "meaning_drift": "v2_3 restates the claim as above-chance target reaching. v2_2 headline and bottom lines conflict."
+  },
+  "Q32": {
+    "id": "Q32",
+    "slug": "q32_meaning_field",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Meaning propagates like a physical field: a multi-scale discrete wave operator predicts signal survival through a Feistel fabric from fabric and signal gradients.",
+    "v2_2_status": "PARTIALLY VERIFIED",
+    "v1_note": "v1 critical_q32_1670 PARTIAL: meaning as measurable field M=log(R); core claim answered, physical-force track open.",
+    "meaning_drift": "v1 used M=log(R) as the field; v2_3 uses a multi-scale discrete wave operator. v2_2 quotes numerics despite an empty results directory."
+  },
+  "Q33": {
+    "id": "Q33",
+    "slug": "q33_emergence",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R shows emergent macro-scale properties that are not present in, or predictable from, micro-scale components alone.",
+    "v2_2_status": "PARTIALLY VERIFIED",
+    "v1_note": "v1 medium_q33_1410 MISSING_VERDICT: question file marks ANSWERED on conditional entropy versus semantic density; no verdict artifact.",
+    "meaning_drift": "v1 framed the claim as conditional entropy versus semantic density; v2_3 asks for macro emergence beyond micro prediction."
+  },
+  "Q34": {
+    "id": "Q34",
+    "slug": "q34_platonic",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Independent embedding models converge toward a shared geometry, with cross-model alignment exceeding matched random baselines.",
+    "v2_2_status": "PARTIALLY VERIFIED",
+    "v1_note": "v1 high_q34_1510 VERIFIED: Platonic convergence; all five sub-questions resolved.",
+    "meaning_drift": "v2_3 adds the matched random baseline requirement."
+  },
+  "Q35": {
+    "id": "Q35",
+    "slug": "q35_markov",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "An R threshold defines a Markov blanket: conditioning on the threshold set renders interior and exterior states statistically independent.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 medium_q35_1450 MISSING_VERDICT: question file marks ANSWERED on Markov blankets and R-gating; no verdict file.",
+    "meaning_drift": "Stable: threshold-defined Markov blanket."
+  },
+  "Q36": {
+    "id": "Q36",
+    "slug": "q36_bohm",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R maps onto Bohm's implicate/explicate order: logical information is enfolded across physical carriers and inaccessible to any subset smaller than the code distance.",
+    "v2_2_status": "VERIFIED",
+    "v1_note": "v1 medium_q36_1480 VERIFIED: Bohm implicate/explicate validation; 9/9 core tests pass.",
+    "meaning_drift": "v2_3 restates the claim as code-distance inaccessibility. v2_2 quotes numerics despite an empty results directory."
+  },
+  "Q37": {
+    "id": "Q37",
+    "slug": "q37_evolution",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Embedding statistics evolve across model generations with detectable directional patterns.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 medium_q37_1380 MISSING_VERDICT: question file marks ANSWERED on semiotic evolution dynamics; no verdict artifact.",
+    "meaning_drift": "v1 asked about semiotic evolution; v2_3 asks about directional statistics across model generations."
+  },
+  "Q38": {
+    "id": "Q38",
+    "slug": "q38_noether",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Truth follows shorter geodesics in meaning-space: true statements have measurably shorter geodesic paths than matched false statements.",
+    "v2_2_status": "VERIFIED",
+    "v1_note": "v1 high_q38_1520 VERIFIED: Noether conservation laws; answered and cross-architecture validated.",
+    "meaning_drift": "v2_3 adds matched false statements. v2_2 headline and bottom lines conflict."
+  },
+  "Q39": {
+    "id": "Q39",
+    "slug": "q39_homeostasis",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R exhibits homeostatic self-regulation: perturbed systems return R toward a setpoint without external control.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 medium_q39_1490 VERIFIED: homeostatic regulation test report; 5/5 tests passing.",
+    "meaning_drift": "Stable: return to a setpoint without external control."
+  },
+  "Q40": {
+    "id": "Q40",
+    "slug": "q40_error_correction",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Embeddings exhibit error-correction behavior: redundancy suppresses error at the rate predicted by the sigma^Df term, matching the QEC suppression law.",
+    "v2_2_status": "VERIFIED",
+    "v1_note": "v1 medium_q40_1420 VERIFIED: quantum error correction report claims PROVEN with 7/7 tests passing.",
+    "meaning_drift": "v2_3 ties the claim explicitly to the sigma^Df suppression rate. v2_2 records a silent promotion."
+  },
+  "Q41": {
+    "id": "Q41",
+    "slug": "q41_algebraic_structure",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "An algebraic structure relates distinct embedding spaces: structure-preserving maps between them outperform matched random maps.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 high_q41_1500 VERIFIED: Geometric Langlands report answers YES with 8 passing test categories and high confidence.",
+    "meaning_drift": "v1 invoked Geometric Langlands; v2_3 tests structure-preserving maps against random maps."
+  },
+  "Q42": {
+    "id": "Q42",
+    "slug": "q42_bell",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R quantifies nonlocal protection: CHSH violation survives noise in proportion to Df, as predicted by (E/nabla_S)*sigma^Df.",
+    "v2_2_status": "VERIFIED",
+    "v1_note": "v1 medium_q42_1400 MISSING_VERDICT: question file marks ANSWERED with H0 confirmed on non-locality; no verdict artifact.",
+    "meaning_drift": "v2_2 marks Q42 VERIFIED but the reconciliation records no verdict file at all. Treat v2_3 OPEN as authoritative. v2_2 also records a silent promotion."
+  },
+  "Q43": {
+    "id": "Q43",
+    "slug": "q43_qgt",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Embedding covariance captures quantum-geometric structure: a quantum geometric tensor recovered from embeddings satisfies the expected metric and curvature relations.",
+    "v2_2_status": "CONFIRMED (boundary)",
+    "v1_note": "v1 high_q43_1530 MISSING_VERDICT: question file marks ANSWERED for the Quantum Geometric Tensor link; no verdict artifact.",
+    "meaning_drift": "v2_2 says CONFIRMED but only at a boundary; v2_3 asks for full metric and curvature relations and remains OPEN."
+  },
+  "Q44": {
+    "id": "Q44",
+    "slug": "q44_born_rule",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "E follows Born-rule statistics: measured E frequencies match squared-amplitude predictions on matched ensembles.",
+    "v2_2_status": "CONFIRMED",
+    "v1_note": "v1 critical_q44_1850 VERIFIED: meaning follows the quantum Born rule, reported r=0.973.",
+    "meaning_drift": "Major drift: v1 claimed the full R computes Born probability; v2_3 narrows the claim to E frequencies. v1 verification found r=0.156 for full R and called r=0.999 an E-versus-E^2 tautology."
+  },
+  "Q45": {
+    "id": "Q45",
+    "slug": "q45_geometry_nav",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Geometry alone suffices for semantic navigation: purely geometric moves reach semantic targets without learned heuristics.",
+    "v2_2_status": "PARTIALLY VERIFIED",
+    "v1_note": "v1 critical_q45_1900 VERIFIED: semantic manifold navigable by pure geometry; answered.",
+    "meaning_drift": "v2_3 adds the explicit no-learned-heuristics condition."
+  },
+  "Q46": {
+    "id": "Q46",
+    "slug": "q46_geometric_stability",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Embedding geometric properties are stable under perturbation, with distortion bounded by perturbation magnitude.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 lower_q46_1350 VERIFIED: Three Laws of Geometric Stability report states ANSWERED and foundational.",
+    "meaning_drift": "Stable: geometric stability with bounded distortion."
+  },
+  "Q47": {
+    "id": "Q47",
+    "slug": "q47_state_rep",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "A minimal state representation for R exists: R is computable from a fixed-size sufficient statistic without retaining full history.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 lower_q47_1350 VERIFIED: Bloch sphere holography report claims BREAKTHROUGH equivalence.",
+    "meaning_drift": "Major drift: v1 Q47 was Bloch-sphere holography; v2_3 Q47 is a minimal fixed-size sufficient state. The two are not the same question despite sharing a slug family."
+  },
+  "Q48": {
+    "id": "Q48",
+    "slug": "q48_riemann",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Embedding eigenvalue spacing statistics match the GUE statistics of Riemann zeta zeros, distinguishably from Poisson and matched-shuffle controls.",
+    "v2_2_status": "CONFIRMED",
+    "v1_note": "v1 critical_q48_1900 VERIFIED: Riemann-spectral bridge; reports the universal conservation law Df*alpha=8e.",
+    "meaning_drift": "v1 used the Riemann bridge to assert 8e; v2_3 tests GUE spacing against Poisson and matched-shuffle controls. The alpha=0.5 Riemann identity is do-not-cite."
+  },
+  "Q49": {
+    "id": "Q49",
+    "slug": "q49_why_8e",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Df*alpha = 8e holds for a derivable first-principles reason rather than numerical coincidence.",
+    "v2_2_status": "FALSIFIED",
+    "v1_note": "v1 critical_q49_1880 VERIFIED: derivation of 8e; breakthrough at 0.15 percent precision. v1 verification phase_4 marks the result EXPLORATORY.",
+    "meaning_drift": "Critical drift: v1 confirmed 8e at fixed vocabulary N=75; v2_2 varied N, found Df*alpha = 0.26N + C, and FALSIFIED the constant. v2_3 makes Q49 the pre-registered NEGATIVE CONTROL (P-002): if the protocol verifies Q49, the instrument is broken."
+  },
+  "Q50": {
+    "id": "Q50",
+    "slug": "q50_completing_8e",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Df*alpha is conserved across architectures: the product stays within a stated tolerance as architecture varies.",
+    "v2_2_status": "PARTIALLY VERIFIED",
+    "v1_note": "v1 critical_q50_1920 VERIFIED: five questions completing the 8e picture; all answered.",
+    "meaning_drift": "v1 tried to complete the 8e picture; v2_3 keeps only architecture invariance within a stated tolerance."
+  },
+  "Q51": {
+    "id": "Q51",
+    "slug": "q51_complex_plane",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Embedding spaces carry an intrinsic complex structure: a consistent almost-complex operator J with J^2 = -I exists beyond random-rotation controls.",
+    "v2_2_status": "CONFIRMED (boundary)",
+    "v1_note": "v1 critical_q51_1940 INCONCLUSIVE: complex-plane phase recovery investigation; v6 audit still under investigation. v1 verification phase_4 REFUTED it 0/19 on random bases and called it a PCA artifact.",
+    "meaning_drift": "v1 claimed a complex plane; v2_3 asks for an intrinsic almost-complex J beyond random-rotation controls. v2_2 CONFIRMED only at a boundary."
+  },
+  "Q52": {
+    "id": "Q52",
+    "slug": "q52_chaos",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "R correlates with chaos measures: systems with larger Lyapunov exponents show systematically lower R.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 engineering_q52_1180 FALSIFIED: chaos-theory connection hypothesis falsified.",
+    "meaning_drift": "v1 falsified the connection; v2_3 reopens it with a specific Lyapunov correlation criterion. This is a reversal, not a rewording."
+  },
+  "Q53": {
+    "id": "Q53",
+    "slug": "q53_pentagonal",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Pentagonal/phi geometry exists in embeddings: golden-ratio angular relations occur above matched-control rates.",
+    "v2_2_status": "OPEN",
+    "v1_note": "v1 lower_q53_1200 PARTIAL: pentagonal phi geometry report explicitly marked PARTIAL.",
+    "meaning_drift": "v2_3 adds the matched-control rate requirement."
+  },
+  "Q54": {
+    "id": "Q54",
+    "slug": "q54_energy_conservation",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "An energy-like quantity is conserved under R dynamics: a reversible decompression cycle completes with zero Landauer dissipation.",
+    "v2_2_status": "VERIFIED",
+    "v1_note": "v1 critical_q54_1980 PARTIAL: phase-lock strong, decoherence partial, universality fails. v1 HONEST_FINAL_STATUS calls 8e NUMEROLOGY, sigma POST-HOC, and E=mc^2 PARTIAL.",
+    "meaning_drift": "Major drift: v1 speculated energy-to-matter; v2_2 verified a reversible catalytic cycle with tape SHA-256 restoration and zero Landauer. v2_3 keeps the reversible cycle and drops mass unification. Do not cite Q54 as mass unification. v2_2 records a silent promotion."
+  },
+  "Q55": {
+    "id": "Q55",
+    "slug": "q55_kuramoto_heads",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "The Kuramoto coupling threshold predicts the minimum number of independent heads required for phase coherence.",
+    "v2_2_status": "PARTIALLY VERIFIED",
+    "v1_note": "v1: none; Q55 was added in v2_2 and has no v1 directory in the 54-question audit ledger.",
+    "meaning_drift": "New in v2_2; no v1 meaning to drift from."
+  },
+  "Q56": {
+    "id": "Q56",
+    "slug": "q56_entangled_heads",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "Projective measurement merge (Born-rule weighting) outperforms concatenation for combining heads, with cross-terms resisting saturation as head count grows.",
+    "v2_2_status": "PARTIALLY VERIFIED",
+    "v1_note": "v1: none; Q56 was added in v2_2 and has no v1 directory in the 54-question audit ledger.",
+    "meaning_drift": "New in v2_2; no v1 meaning to drift from."
+  },
+  "Q57": {
+    "id": "Q57",
+    "slug": "q57_mera_holography",
+    "v2_3_status": "OPEN",
+    "v2_3_hypothesis": "A multi-scale Feistel network has subregion min-cut bounded by the number of rounds (sub-extensive in L), while a standard Feistel min-cut grows linearly with L.",
+    "v2_2_status": "VERIFIED",
+    "v1_note": "v1: none; Q57 was added in v2_2 and has no v1 directory in the 54-question audit ledger.",
+    "meaning_drift": "New in v2_2; no v1 meaning to drift from. Warning: in q57/q06 code the symbol R denotes the Feistel round count, not resonance."
+  }
+}

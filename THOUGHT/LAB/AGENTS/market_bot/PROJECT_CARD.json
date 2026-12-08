@@ -1,0 +1,24 @@
+{
+  "id": "market_bot",
+  "pillar": "P4_AGENTS",
+  "status": "APPLIED_EXPERIMENT",
+  "front_door": "docs/README.md",
+  "absorbed_from": [
+    "MARKET_BOT",
+    "CAT_CHAT/compass_agi"
+  ],
+  "one_line_purpose": "Applied catalytic market experiment: Compass AGI regime detection plus cat_chat context reasoning over paper trading.",
+  "honest_limitations": "Experimental and paper-only, with path dependencies and no test suite. The Trecena and resonance results are small-sample with p near 0.05 and do not establish a trading edge.",
+  "do_not_cite": [
+    "trading profitability",
+    "Trecena p=0.049 as a validated edge",
+    "resonance timing as predictive",
+    "paper results as live performance"
+  ],
+  "bridges": [
+    "absorbs CAT_CHAT/compass_agi regime detection",
+    "consumes cat_chat context reasoning",
+    "applied test of FORMULA semiotic claims"
+  ],
+  "path": "AGENTS/market_bot"
+}

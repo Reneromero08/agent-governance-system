@@ -33,7 +33,7 @@ def lib_dir() -> Path:
 
 
 def eigen_buddy_rust() -> Path:
-    return repo_root() / "THOUGHT" / "LAB" / "EIGEN_BUDDY" / "core" / "rust_ffi" / "target" / "release"
+    return repo_root() / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "eigen_buddy" / "core" / "rust_ffi" / "target" / "release"
 
 
 def _load_aliases() -> List[Tuple[str, str]]:

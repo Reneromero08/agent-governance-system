@@ -1,0 +1,25 @@
+{
+  "id": "feral_resident",
+  "pillar": "P4_AGENTS",
+  "status": "FUNCTIONAL_PROTOTYPE",
+  "front_door": "README.md",
+  "absorbed_from": [
+    "FERAL_RESIDENT"
+  ],
+  "one_line_purpose": "Vector-native resident runtime: geometric memory, E-graph relationships, catalytic closure receipts and a multi-resident swarm dashboard.",
+  "honest_limitations": "Truthful status is a functional prototype, not all phases complete: the E-relationship daemon phase is not started, dashboard integration is unstarted, and QUANTUM_AUDIT.md documents an unfixed memory-blending bug. The 8e health ratio is a heuristic, not a conservation law.",
+  "do_not_cite": [
+    "ALL PHASES COMPLETE",
+    "quantum cognition as quantum hardware",
+    "8e as a conservation law",
+    "the dashboard as production-ready",
+    "swarm convergence as proof of emergence"
+  ],
+  "bridges": [
+    "imports NativeEigenReasoner from EIGEN_BUDDY",
+    "consumes TURBO_SWARM swarm primitives",
+    "shares receipt and R-gate primitives with CAT_CHAT",
+    "memory ranking uses the VECTOR_ELO annotation-only rule"
+  ],
+  "path": "AGENTS/feral_resident"
+}

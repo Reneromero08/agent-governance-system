@@ -1,3 +1,5 @@
+> **Note (`SUPERSEDED_BY_LAB_INDEX`):** Historical research index. See `THOUGHT/LAB/LAB_INDEX.md` (auto-generated from live `PROJECT_CARD.json` manifests) for the canonical 5-door lab map.
+
 # Research Index
 
 **Updated:** 2026-12-08 (Post-Merge & Layer-0A/Wave-2 Refactor)

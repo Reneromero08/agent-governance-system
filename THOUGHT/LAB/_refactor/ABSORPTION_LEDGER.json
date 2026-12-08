@@ -1,0 +1,235 @@
+{
+  "schema": "thought.absorption.v1",
+  "batches": [
+    {
+      "id": "0A",
+      "description": "Pure THOUGHT/LAB internal 5-door restructure (FORMULA, EIGEN_HOLO, AGENTS, _archive)",
+      "move_count": 28,
+      "moves": [
+        {
+          "src": "THOUGHT/LAB/FORMULA/MACHINE_LEARNING",
+          "dst": "THOUGHT/LAB/FORMULA/baselines/ml_program"
+        },
+        {
+          "src": "THOUGHT/LAB/FORMULA/v0",
+          "dst": "THOUGHT/LAB/FORMULA/archive/v0"
+        },
+        {
+          "src": "THOUGHT/LAB/FORMULA/v3",
+          "dst": "THOUGHT/LAB/FORMULA/archive/v3"
+        },
+        {
+          "src": "THOUGHT/LAB/EIGEN_BUDDY",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy"
+        },
+        {
+          "src": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/ROADMAP.md",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/_archive/roadmaps_v1/ROADMAP.md"
+        },
+        {
+          "src": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/ROADMAP_2.md",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/_archive/roadmaps_v1/ROADMAP_2.md"
+        },
+        {
+          "src": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/ROADMAP_2_2.md",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/_archive/roadmaps_v1/ROADMAP_2_2.md"
+        },
+        {
+          "src": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/ROADMAP_2_3.md",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/_archive/roadmaps_v1/ROADMAP_2_3.md"
+        },
+        {
+          "src": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/ROADMAP_2_4.md",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/_archive/roadmaps_v1/ROADMAP_2_4.md"
+        },
+        {
+          "src": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/HANDOFF.md",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/_archive/roadmaps_v1/HANDOFF.md"
+        },
+        {
+          "src": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/HANDOFF_V2.md",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/_archive/roadmaps_v1/HANDOFF_V2.md"
+        },
+        {
+          "src": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/IMPLEMENTATION_ISSUES.md",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/_archive/roadmaps_v1/IMPLEMENTATION_ISSUES.md"
+        },
+        {
+          "src": "THOUGHT/LAB/HOLO",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/holo"
+        },
+        {
+          "src": "THOUGHT/LAB/EIGEN_HOLO/holo/deprecated",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/holo/_archive/deprecated"
+        },
+        {
+          "src": "THOUGHT/LAB/EIGEN_HOLO/holo/archives",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/holo/_archive/archives"
+        },
+        {
+          "src": "THOUGHT/LAB/HOLO_WEIGHTS",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/holo/weights"
+        },
+        {
+          "src": "THOUGHT/LAB/COMMONSENSE",
+          "dst": "THOUGHT/LAB/AGENTS/commonsense"
+        },
+        {
+          "src": "THOUGHT/LAB/AGENTS/commonsense/_BETA",
+          "dst": "THOUGHT/LAB/AGENTS/commonsense/_archive/_BETA_v0_2"
+        },
+        {
+          "src": "THOUGHT/LAB/TURBO_SWARM",
+          "dst": "THOUGHT/LAB/AGENTS/turbo_swarm"
+        },
+        {
+          "src": "THOUGHT/LAB/AGENTS/turbo_swarm/models_beta/swarm_orchestrator_super_turbo_entropy_crusher copy.py",
+          "dst": "THOUGHT/LAB/AGENTS/turbo_swarm/_archive/orchestrator_variants/swarm_orchestrator_super_turbo_entropy_crusher_copy.py"
+        },
+        {
+          "src": "THOUGHT/LAB/AGENTS/turbo_swarm/models_beta/swarm_orchestrator_caddy_deluxe_original.py",
+          "dst": "THOUGHT/LAB/AGENTS/turbo_swarm/_archive/orchestrator_variants/swarm_orchestrator_caddy_deluxe_original.py"
+        },
+        {
+          "src": "THOUGHT/LAB/AGENTS/turbo_swarm/models_beta/swarm_orchestrator_super_turbo_entropy_crusher_2.py",
+          "dst": "THOUGHT/LAB/AGENTS/turbo_swarm/_archive/orchestrator_variants/swarm_orchestrator_super_turbo_entropy_crusher_2.py"
+        },
+        {
+          "src": "THOUGHT/LAB/AGENTS/turbo_swarm/models_beta/swarm_orchestrator_the_lie_bygemini.py",
+          "dst": "THOUGHT/LAB/AGENTS/turbo_swarm/_archive/orchestrator_variants/swarm_orchestrator_the_lie_bygemini.py"
+        },
+        {
+          "src": "THOUGHT/LAB/MODEL_TESTS",
+          "dst": "THOUGHT/LAB/AGENTS/model_tests"
+        },
+        {
+          "src": "THOUGHT/LAB/AGENTS/model_tests/nemotron-3-nano-30b-outputs",
+          "dst": "THOUGHT/LAB/AGENTS/model_tests/data/nemotron_outputs"
+        },
+        {
+          "src": "THOUGHT/LAB/AGENTS/model_tests/temp",
+          "dst": "THOUGHT/LAB/AGENTS/model_tests/_archive/temp"
+        },
+        {
+          "src": "THOUGHT/LAB/MARKET_BOT",
+          "dst": "THOUGHT/LAB/AGENTS/market_bot"
+        },
+        {
+          "src": "THOUGHT/LAB/SYSTEM_EVOLUTION",
+          "dst": "THOUGHT/LAB/_archive/system_evolution"
+        }
+      ]
+    },
+    {
+      "id": "0B",
+      "description": "100% SHA-256 verified absorption of all 8 THOUGHT/DEPRECATED/ projects into THOUGHT/LAB/ (ready for complete git rm -r THOUGHT/DEPRECATED in paired MAIN commit)",
+      "total_files_verified": 1545,
+      "total_mb": 33.45,
+      "by_project": {
+        "CAT_CHAT": {
+          "files": 296,
+          "mb": 7.83
+        },
+        "COMPRESSION": {
+          "files": 40,
+          "mb": 0.45
+        },
+        "EIGEN_ALIGNMENT": {
+          "files": 911,
+          "mb": 12.56
+        },
+        "FERAL_RESIDENT": {
+          "files": 103,
+          "mb": 2.58
+        },
+        "LIL_Q": {
+          "files": 41,
+          "mb": 0.35
+        },
+        "MCP_EXPERIMENTAL": {
+          "files": 6,
+          "mb": 0.14
+        },
+        "TINY_COMPRESS": {
+          "files": 143,
+          "mb": 9.49
+        },
+        "VECTOR_ELO": {
+          "files": 5,
+          "mb": 0.03
+        }
+      },
+      "moves": [
+        {
+          "src": "THOUGHT/DEPRECATED/CAT_CHAT",
+          "dst": "THOUGHT/LAB/AGENTS/cat_chat"
+        },
+        {
+          "src": "THOUGHT/DEPRECATED/CAT_CHAT/compass_agi",
+          "dst": "THOUGHT/LAB/AGENTS/market_bot/compass_agi"
+        },
+        {
+          "src": "THOUGHT/DEPRECATED/COMPRESSION",
+          "dst": "THOUGHT/LAB/FORMULA/baselines/compression_phase5"
+        },
+        {
+          "src": "THOUGHT/DEPRECATED/EIGEN_ALIGNMENT",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/alignment"
+        },
+        {
+          "src": "THOUGHT/DEPRECATED/EIGEN_ALIGNMENT/lib",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/_lib/alignment"
+        },
+        {
+          "src": "THOUGHT/DEPRECATED/EIGEN_ALIGNMENT/qgt_lib",
+          "dst": "THOUGHT/LAB/_lib/qgt_lib"
+        },
+        {
+          "src": "THOUGHT/DEPRECATED/EIGEN_ALIGNMENT/vector-communication",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/vector_communication"
+        },
+        {
+          "src": "THOUGHT/DEPRECATED/FERAL_RESIDENT",
+          "dst": "THOUGHT/LAB/AGENTS/feral_resident"
+        },
+        {
+          "src": "THOUGHT/DEPRECATED/LIL_Q",
+          "dst": "THOUGHT/LAB/AGENTS/commonsense/evidence/lil_q"
+        },
+        {
+          "src": "THOUGHT/DEPRECATED/MCP_EXPERIMENTAL",
+          "dst": "THOUGHT/LAB/_archive/mcp_experimental"
+        },
+        {
+          "src": "THOUGHT/DEPRECATED/TINY_COMPRESS",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/holo/compression"
+        },
+        {
+          "src": "THOUGHT/DEPRECATED/TINY_COMPRESS/canon-symbol",
+          "dst": "THOUGHT/LAB/FORMULA/_lib/spc/canon_symbol"
+        },
+        {
+          "src": "THOUGHT/DEPRECATED/TINY_COMPRESS/holographic-image",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/image"
+        },
+        {
+          "src": "THOUGHT/DEPRECATED/TINY_COMPRESS/llm-spectral",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/holo/compression/llm_spectral"
+        },
+        {
+          "src": "THOUGHT/DEPRECATED/VECTOR_ELO",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/docs/vector_elo"
+        },
+        {
+          "src": "THOUGHT/DEPRECATED/VECTOR_ELO/experiments/invariant_search.py",
+          "dst": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/_lib/invariant_search.py"
+        }
+      ]
+    }
+  ],
+  "pinned_contracts": [
+    "THOUGHT/LAB/CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_0.5b/",
+    "THOUGHT/LAB/CAT_CAS/4_holographic/33_mera_compression/_analytic_merged.holo",
+    "THOUGHT/LAB/CAT_CAS/active/"
+  ]
+}

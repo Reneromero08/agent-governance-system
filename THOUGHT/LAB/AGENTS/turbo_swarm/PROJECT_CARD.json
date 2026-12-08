@@ -1,0 +1,24 @@
+{
+  "id": "turbo_swarm",
+  "pillar": "P4_AGENTS",
+  "status": "ACTIVE_FRONTIER",
+  "front_door": "PHASE_9_SWARM_ROADMAP.md",
+  "absorbed_from": [
+    "TURBO_SWARM"
+  ],
+  "one_line_purpose": "Parallel worker and governor orchestration: swarm manifests, event logging, failure dispatch, provenance ledger and a TUI dashboard.",
+  "honest_limitations": "Several duplicate orchestrators and legacy paths remain, and the honest phase status is behind the roadmap. The experimental MCP_SWARM_SERVER is not the canonical CAPABILITY/MCP server.",
+  "do_not_cite": [
+    "Phase 9 complete",
+    "MCP_SWARM_SERVER as the canonical MCP server",
+    "duplicate orchestrators as separate capabilities",
+    "swarm scale without measured throughput"
+  ],
+  "bridges": [
+    "supplies swarm primitives consumed by FERAL_RESIDENT collective",
+    "carries the MCP_EXPERIMENTAL deferred task-queue backlog",
+    "dispatch layer over MODEL_TESTS evaluation runs",
+    "receipt and provenance conventions shared with CAT_CHAT"
+  ],
+  "path": "AGENTS/turbo_swarm"
+}

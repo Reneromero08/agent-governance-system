@@ -1,3 +1,5 @@
+> **Note (`SUPERSEDED_BY_LAB_INDEX`):** Historical pre-refactor consolidation map. See `THOUGHT/LAB/LAB_INDEX.md` (auto-generated) and `THOUGHT/LAB/_refactor/ABSORPTION_LEDGER.json` for the live 5-door lab layout.
+
 # Lab Consolidation Map (`lab/consolidated`)
 
 **Created:** 2026-12-03
