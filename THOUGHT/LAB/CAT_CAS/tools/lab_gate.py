@@ -120,6 +120,8 @@ def main() -> int:
     ok &= run("moonshot", moonshot)
     ok &= run("provenance", [sys.executable, str(TOOLS / "provenance_check.py"),
                              "--self-test"])
+    if (TOOLS / "build_lab_map.py").is_file():
+        ok &= run("lab_map", [sys.executable, str(TOOLS / "build_lab_map.py"), "--check"])
     if changed:
         ok &= ascii_check()
     print("[lab_gate] OK" if ok else "[lab_gate] FAILED")

@@ -9,6 +9,7 @@ PACKAGE_ROOT = (
     CAT_CAS_ROOT
     / "dormant_gold"
     / "d07_pmu_carrier_tomography"
+    / "official"
     / "family10h_holonomy_integration_v1"
 )
 sys.path.insert(0, str(PACKAGE_ROOT))

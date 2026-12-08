@@ -1,0 +1,225 @@
+{
+  "range": "E200_E235",
+  "experiments": [
+    {
+      "id": "E200",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Quadrature sign orientation is the last untested public feature; the public-source boundary remains open."
+    },
+    {
+      "id": "E201",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "BTB timing resolves an FFT bin only; no family is carried."
+    },
+    {
+      "id": "E202",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Prefetcher timing resolves an FFT bin only; no family is carried."
+    },
+    {
+      "id": "E203",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Store-buffer timing resolves an FFT bin only; no family is carried."
+    },
+    {
+      "id": "E204",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Return-stack timing resolves an FFT bin only; no family is carried."
+    },
+    {
+      "id": "E205",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Poly(log N) RSB compression resolves an FFT bin only; no family is carried."
+    },
+    {
+      "id": "E206",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "RSB high-bit compression resolves an FFT bin only; no family is carried."
+    },
+    {
+      "id": "E207",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Uop-cache loop-stream timing resolves an FFT bin only; no family is carried."
+    },
+    {
+      "id": "E208",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "RSB middle-slice compression resolves an FFT bin only; no family is carried."
+    },
+    {
+      "id": "E209",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "RSB odd-bit slice compression resolves an FFT bin only; no family is carried."
+    },
+    {
+      "id": "E210",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "RSB even-bit slice compression resolves an FFT bin only; no family is carried."
+    },
+    {
+      "id": "E211",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Device-native modular exponentiation for order finding is verified on the QEMU carrier."
+    },
+    {
+      "id": "E212",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Dense statevector QPE scaling establishes the statevector wall."
+    },
+    {
+      "id": "E213",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Exact sparse marginal QPE works beyond the dense statevector wall."
+    },
+    {
+      "id": "E214",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Sparse QPE reaches 36/39 qubits; RSA-2048 still needs 4098 logical qubits."
+    },
+    {
+      "id": "E215",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "45-qubit QPE runs on the catalytic tape; no general RSA break."
+    },
+    {
+      "id": "E217",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "48-qubit packed nested tape QPE runs; no general RSA break."
+    },
+    {
+      "id": "E218",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Kloosterman pre-fold channel yields a matched-filter statistic only."
+    },
+    {
+      "id": "E219",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Griffiths-Niu semi-classical QPE is verified with O(2^n) work space."
+    },
+    {
+      "id": "E220",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "2-array Griffiths-Niu QPE reports 84/90-qubit real semiprimes; no general break."
+    },
+    {
+      "id": "E221",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Adelic product-formula pilot yields 0/8 usable short rows."
+    },
+    {
+      "id": "E222",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "EH smooth-divisor recovery returns zero at n=32/48/64."
+    },
+    {
+      "id": "E223",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Exact Gaussian-CVP short-DLP postprocessor gives no quantum gain."
+    },
+    {
+      "id": "E224",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Two-phase Griffiths-Niu loop factors small semiprimes; single-shot rate only."
+    },
+    {
+      "id": "E225",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Windowed k=5 multiplier is exact at n=64/256/2048; cost model only."
+    },
+    {
+      "id": "E226",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Gate-level modular doubling is exact with a 2n CCX plus 4n CNOT decomposition."
+    },
+    {
+      "id": "E227",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Lazy reduction is exact at n=64/256/2048 within the stated bound."
+    },
+    {
+      "id": "E228",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "2n+2 tape layout lacks workspace for lazy reduction without in-place synthesis."
+    },
+    {
+      "id": "E229",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Gate-level lazy reduction is implemented and CCX-counted."
+    },
+    {
+      "id": "E230",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Bit-level short-DLP trajectory is exact at n=16/32; cost is extrapolated."
+    },
+    {
+      "id": "E231",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "C windowed k=5 lazy multiplier matches big integers at n=2048."
+    },
+    {
+      "id": "E232",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "QROM load cost erases the /5 gate budget."
+    },
+    {
+      "id": "E233",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "QROM cost split into CCX plus CNOT shows the load dominates."
+    },
+    {
+      "id": "E234",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Gate-level k=4 QROM multiplier is exact at n=16/32 with CCX/CNOT counts."
+    },
+    {
+      "id": "E235",
+      "frame": "readout",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Surface-code CNOT-load budget is under at p<=1e-3 and over at p=2e-3."
+    }
+  ],
+  "key_closures": [
+    "Physical timing bins E201-E210 are off-frame and carry no family",
+    "Kloosterman pre-fold channel is readout-only",
+    "Adelic product-formula pilot yielded 0/8 usable short rows",
+    "EH smooth-divisor recovery returned zero at all tested sizes",
+    "EH short-DLP postprocessor showed no quantum gain",
+    "QROM load cost erases the /5 gate budget",
+    "2n+2 tape layout lacks workspace for lazy reduction",
+    "Surface-code p=2e-3 CNOT load exceeds the error budget"
+  ]
+}

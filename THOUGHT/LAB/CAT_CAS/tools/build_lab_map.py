@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""build_lab_map.py - Deterministic self-healing generator for LAB_MAP.md and control/EXPERIMENT_LEDGER.md.
+
+Computes the 1-page boot map (`LAB_MAP.md`) and consolidated searchable
+experiment ledger (`control/EXPERIMENT_LEDGER.md`) directly from the live
+filesystem + `control/` + Wave-1/Wave-2 `records_*.json` indices so navigation
+docs can never silently rot.
+
+Usage:
+  python3 THOUGHT/LAB/CAT_CAS/tools/build_lab_map.py --write   generate/update docs
+  python3 THOUGHT/LAB/CAT_CAS/tools/build_lab_map.py --check   fail if stale (exit 1)
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+TOOLS_DIR = Path(__file__).resolve().parent
+CC = TOOLS_DIR.parent
+LAB = CC.parent
+
+IGNORE_WALK = {".lake", "__pycache__", ".git", "_generated", "target"}
+
+ROLE_DESCRIPTIONS = {
+    "active": {
+        "c_wall_0_dihedral": "50.14 fold, encoding wall (50_5_10), wall_and_dynamics_audit (E1-E235)",
+        "c_wall_2_multitape": "moonshot_core/ C-Wall 0..4 search tree & immutable harness",
+        "external_frontiers": "Exp 51 Poseidon, 61-63 live bounty lanes",
+        "p_vs_np_constraint_trace": "constraint_relational_trace_v1 (public 3-CNF phase carrier)",
+        "small_wall_phase6": "Phase 6B.6 software-entered lane (see PHASE6_AUTHORITY.json)",
+    },
+    "dormant_gold": {
+        "d02_audio_phase_lane": "audio/waveform phase experiments + SILICON_PHONONIC_TARGET.md",
+        "d04_physical_phase_carrier_p0": "P0 quartz phase-carrier build-readiness packet",
+        "d07_pmu_carrier_tomography": "Family 10h tomography (official/ vs screens/ + orbit_coupling/)",
+        "d11_cross_substrate_transfer": "imported audio/CATVM verification evidence",
+        "d12_jacobian_holonomy_bridge": "exact weighted fiber trace = #SAT (pushforward open)",
+        "d13_class_b_pdn_screen": "repaired Class B PDN screen (deferred)",
+        "d14_k10_voltage_tape": "K10 MSR + catalytic tape restoration",
+        "d15_agesa_firmware": "AGESA no-op rebuild & P4 MSR tracing",
+        "d18_boundary_program": "Phase 5.1..5.9 boundary scaling & geometry",
+    },
+    "primitives": {
+        "p01_catalytic_tape": "50_3 ladder + 50_3b relational_carrier",
+        "p02_phase_algebra": "milestones/ partitioned into 6 family subdirs (see milestones/INDEX.md)",
+        "p03_holo_runtime": "holo_runtime/ (schema 1.4.0) + 50_4 eigenbasis",
+        "p03_qemu_phase_devices": "compiled Phase-QEMU V0..V13 devices (V13 = highest compiled gate)",
+    },
+    "baselines": {
+        "b07_decoder_49": "49_the_decoder (extractive L4-5, wall localized)",
+        "b08_phase_bm_reference": "phase6_construct_terminus (01-13 + TERMINUS.md) + exp50_root",
+        "b09_catalytic_register_records": "n_stages/ (n1..n44, 2,163 Lean 4.35 theorems) + records_n*.json",
+    },
+    "archive": {
+        "a01_deprecated_claims": "annotated overclaims (see archive/SALVAGE.md)",
+        "a02_superseded_reports": "pre-pivot specs, superseded roadmaps (see archive/SALVAGE.md)",
+        "a03_retired_frontiers": "phase_qemu_v14, gen5_sat_and_zk_killtest, phenom_phase_network",
+    },
+}
+
+
+def count_files(d: Path) -> int:
+    total = 0
+    for root, dirs, files in os.walk(d):
+        dirs[:] = [x for x in dirs if x not in IGNORE_WALK]
+        total += len(files)
+    return total
+
+
+def load_neon_records() -> List[Dict[str, str]]:
+    base = CC / "baselines/b09_catalytic_register_records"
+    out: List[Dict[str, str]] = []
+    for p in sorted(base.glob("records_n*.json")):
+        data = json.loads(p.read_text(encoding="utf-8"))
+        for st in data.get("stages", []):
+            out.append({
+                "source": "neon_n1_n44",
+                "id": st.get("dir", ""),
+                "target": st.get("wall_target", ""),
+                "status": st.get("status", ""),
+                "finding": st.get("one_line_result", ""),
+                "ceiling": st.get("obstruction_or_ceiling", ""),
+            })
+    return out
+
+
+def load_wall_audit_records() -> List[Dict[str, str]]:
+    base = CC / "active/c_wall_0_dihedral/wall_and_dynamics_audit"
+    out: List[Dict[str, str]] = []
+    for p in sorted(base.glob("records_E*.json")):
+        data = json.loads(p.read_text(encoding="utf-8"))
+        for exp in data.get("experiments", []):
+            out.append({
+                "source": "wall_audit",
+                "id": exp.get("id", ""),
+                "target": "C-Wall 0",
+                "status": exp.get("status", ""),
+                "finding": exp.get("one_line_finding", ""),
+                "ceiling": f"frame={exp.get('frame', 'unknown')}",
+            })
+    return out
+
+
+def render_lab_map(neon_count: int, audit_count: int) -> str:
+    siblings = sorted(
+        d.name for d in LAB.iterdir()
+        if d.is_dir() and not d.name.startswith(".") and d.name != "CAT_CAS"
+    )
+    p6_auth = CC / "active/small_wall_phase6/PHASE6_AUTHORITY.json"
+    p6_state = "software-entered (hardware Gate A blocked)"
+    if p6_auth.is_file():
+        pa = json.loads(p6_auth.read_text(encoding="utf-8"))
+        p6_state = f"{pa.get('entry_mode')} / {pa.get('gate_a_smoke_status')}"
+
+    lines = [
+        "# LAB MAP (CAT_CAS + THOUGHT/LAB)",
+        "",
+        "<!-- GENERATED BY tools/build_lab_map.py -- DO NOT HAND-EDIT -->",
+        "",
+        "**Paths:** All paths below are relative to `THOUGHT/LAB/` unless prefixed with `CAT_CAS/`.",
+        f"**Indexed Records:** `{neon_count}` Neon stages (`n1..n44`) + `{audit_count}` Wall Audit experiments (`E1..E235`) in `CAT_CAS/control/EXPERIMENT_LEDGER.md`.",
+        f"**Sibling Labs (`THOUGHT/LAB/`):** {', '.join(f'`{s}`' for s in siblings)}.",
+        "",
+        "## The 5 Open Complexity Walls (Start Here)",
+        "",
+        "1. `CAT_CAS/THREE_WALLS_INDEX.md` -- 1-page canonical wall map (`C-Wall 0..4`)",
+        "2. `CAT_CAS/active/c_wall_2_multitape/moonshot_core/TREE_LEDGER.md` -- pruned methods + open strikes",
+        "3. `CAT_CAS/active/c_wall_2_multitape/moonshot_core/core_wall2_harness.py` -- immutable unrestricted benchmark",
+        "4. `CAT_CAS/control/EXPERIMENT_LEDGER.md` -- searchable do-not-repeat ledger",
+        "",
+        "- `C-Wall 0`  Dihedral HSP / lattice (beat Kuperberg `2^{O(sqrt n)}` / Regev 1-bit-LWE)",
+        "- `C-Wall 1`  Directed `STCONN` (`O(n^{1-eps})` space & `poly(n)` time)",
+        "- `C-Wall 2`  Multitape `DTIME(T) <= DSPACE(T^{1/2-eps})` (break `S_cat * S_clean = T`)",
+        "- `C-Wall 3`  Adaptive / non-oblivious catalysis (`NC^2 <= CL`, `TreeEval in L`)",
+        "- `C-Wall 4`  Weak ETH (`2^{O(n^{1-eps})}` SAT past `1 / sqrt(log n)`)",
+        "",
+    ]
+
+    for role, title in [
+        ("active", "## Active Campaigns (`CAT_CAS/active/`)"),
+        ("dormant_gold", "## Dormant Gold (`CAT_CAS/dormant_gold/` -- First-Class Peer, Do NOT Delete)"),
+        ("primitives", "## Reusable Primitives (`CAT_CAS/primitives/` & `CAT_CAS/_lib/`)"),
+        ("baselines", "## Trusted Baselines (`CAT_CAS/baselines/` & Shallow Tracks `1..6`)"),
+        ("archive", "## Archive (`CAT_CAS/archive/` -- See `archive/SALVAGE.md`)"),
+    ]:
+        rdir = CC / role
+        lines.append(title)
+        lines.append("")
+        if rdir.is_dir():
+            for child in sorted(rdir.iterdir()):
+                if not child.is_dir() or child.name.startswith("."):
+                    continue
+                nf = count_files(child)
+                desc = ROLE_DESCRIPTIONS.get(role, {}).get(child.name, "")
+                if role == "active" and child.name == "small_wall_phase6":
+                    desc = f"Phase 6B.6 ({p6_state})"
+                lines.append(f"- `CAT_CAS/{role}/{child.name}/` ({nf:,d} files) -- {desc}")
+        lines.append("")
+
+    lines.extend([
+        "## Control, Tooling & Pinned External Contracts",
+        "",
+        "- `CAT_CAS/control/` -- `MOVE_LEDGER.json`, `path_aliases.json`, `EXPERIMENT_LEDGER.md`, `claim_ledger/ROADMAP_3_VERIFIED.md`, `lessons/`, `capability_graph.json`",
+        "- `CAT_CAS/tools/` -- `lab_gate.py`, `moonshot_lint.py`, `frame_lint.py`, `canon_lint.py`, `build_lab_map.py`",
+        "- **Pinned NO-MOVE contracts:** `CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_0.5b/` and `CAT_CAS/4_holographic/33_mera_compression/_analytic_merged.holo`",
+        "",
+        "## Already Refuted or Closed (Do Not Repeat)",
+        "",
+        "- Public even data cannot yield orientation bit (6 sensors + phase cavity `FAIL_CHANCE`; `baselines/b08_phase_bm_reference/phase6_construct_terminus/TERMINUS.md`).",
+        "- `17_temporal_bootstrap` (pre-seeded SAT answer); `25_lattice_holography` (toy scale); `31_graph_isomorphism` (spectrum-bounded).",
+        "- `34_zeta_eigenbasis` proof claims & `43_phase_math` Millennium claims (model-level/tautology; see `control/claim_ledger/ROADMAP_3_VERIFIED.md`).",
+        "- Phenom runtime undervolt clamped; passive Kuramoto/MESI exhausted (`archive/a03_retired_frontiers/phenom_phase_network/`).",
+        "- Phase 5.10 encoding wall: no retained electrical basin under randomization (`active/c_wall_0_dihedral/encoding_wall_50_5_10/REPORT_PHASE5_10.md`).",
+        "- GEN5 does not beat Kissat (`21/50` vs `31/50`) & `n10_t2` ZK audit killed (`archive/a03_retired_frontiers/gen5_sat_and_zk_killtest/`).",
+        "- `phase_qemu_v14` superseded (`archive/a03_retired_frontiers/phase_qemu_v14/`); `MODEL_TESTS/kimi-K2.5/q51` not established.",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def render_experiment_ledger(neon: List[Dict[str, str]], audit: List[Dict[str, str]]) -> str:
+    lines = [
+        "# CAT_CAS Master Experiment & Stage Ledger",
+        "",
+        "<!-- GENERATED BY tools/build_lab_map.py -- DO NOT HAND-EDIT -->",
+        "",
+        f"Total indexed entries: **{len(neon) + len(audit)}** (`{len(neon)}` Neon `n1..n44` stages + `{len(audit)}` Wall Audit `E1..E235` experiments).",
+        "Grep this file BEFORE launching any new probe so closed/pruned branches are never repeated.",
+        "",
+        "## 1. Neon Catalytic Register Stages (`n1..n44`)",
+        "",
+        "| Stage | Wall | Status | Key Result | Ceiling / Obstruction |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for r in neon:
+        f = r["finding"].replace("|", "/")[:180]
+        c = r["ceiling"].replace("|", "/")[:160]
+        lines.append(f"| `{r['id']}` | {r['target']} | `{r['status']}` | {f} | {c} |")
+
+    lines.extend([
+        "",
+        "## 2. Wall & Dynamics Audit (`E1..E235`)",
+        "",
+        "| Exp | Frame | Status | 1-Line Finding |",
+        "| :--- | :--- | :--- | :--- |",
+    ])
+    for r in audit:
+        f = r["finding"].replace("|", "/")[:200]
+        fr = r["ceiling"].replace("frame=", "")
+        lines.append(f"| `{r['id']}` | `{fr}` | `{r['status']}` | {f} |")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    write_mode = "--write" in sys.argv
+    check_mode = "--check" in sys.argv
+    if not write_mode and not check_mode:
+        check_mode = True
+
+    neon = load_neon_records()
+    audit = load_wall_audit_records()
+    lab_map_txt = render_lab_map(len(neon), len(audit))
+    ledger_txt = render_experiment_ledger(neon, audit)
+
+    targets: List[Tuple[Path, str]] = [
+        (CC / "LAB_MAP.md", lab_map_txt),
+        (CC / "control/EXPERIMENT_LEDGER.md", ledger_txt),
+    ]
+
+    if write_mode:
+        for path, content in targets:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(path.suffix + ".tmp")
+            tmp.write_text(content, encoding="utf-8")
+            tmp.replace(path)
+            print(f"[build_lab_map] wrote {path.relative_to(CC)} ({len(content):,d} B)")
+        return 0
+
+    stale = []
+    for path, expected in targets:
+        if not path.is_file() or path.read_text(encoding="utf-8") != expected:
+            stale.append(str(path.relative_to(CC)))
+    if stale:
+        print(f"[build_lab_map] STALE: {', '.join(stale)} (run: python3 THOUGHT/LAB/CAT_CAS/tools/build_lab_map.py --write)")
+        return 1
+    print(f"[build_lab_map] OK ({len(neon)} neon + {len(audit)} wall-audit records current)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,15 @@
+{
+  "layer": "Layer-2-Wave-2",
+  "milestones_partitioned": 1711,
+  "milestone_family_counts": {
+    "algebraic": 320,
+    "catvm": 273,
+    "continuous_kerr_stokes_su2": 129,
+    "growing_rotor_finite_field": 728,
+    "misc_docs": 3,
+    "scaffolding": 258
+  },
+  "tomography_dirs_moved": 50,
+  "exploratory_summaries_stamped": 36,
+  "archive_salvage_entries": 50
+}

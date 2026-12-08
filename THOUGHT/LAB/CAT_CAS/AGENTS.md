@@ -112,10 +112,12 @@ The record checks are diagnostic. They never gate the next experiment.
 
 Do not hand-edit generated docs; use `--write`, or put the note in the SOK/README.
 
-## 0.3 Native Linux only
+## 0.3 Native Linux only (no Windows/Wine; QEMU allowed per DIRECTION_LOCK)
 
 Rust is the portability layer: one source, a native binary on the host. Do not add
-Windows, Wine, QEMU, or cross-target PE layers to recover a result.
+Windows, Wine, or cross-target PE compatibility layers to recover a native hardware
+result. (QEMU is permitted and is the primary virtual hardware stack per section 0.00
+and `DIRECTION_LOCK.md`; do not confuse a QEMU device claim with a native Phenom run.)
 
 If the native channel is dead, debug the native path: CPU pair and topology,
 sched_setaffinity, SCHED_FIFO, CLOCK_MONOTONIC/rdtsc, perf, isolcpus, cpufreq. The

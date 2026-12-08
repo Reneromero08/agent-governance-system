@@ -1,0 +1,312 @@
+{
+  "range": "E100_E149",
+  "experiments": [
+    {
+      "id": "E100",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Tape-native WalkSAT on the multiplier CNF stalls at small m; heuristic floor confirmed as a wall."
+    },
+    {
+      "id": "E101",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Strengthened factoring search at m=4 cannot separate heuristic failure from CNF hardness; the m=6 wall stands."
+    },
+    {
+      "id": "E102",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Self-seeded tape order search fails to recover the order r; pure wall measurement."
+    },
+    {
+      "id": "E103",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Division-circuit encoding does not move the E101 m=6 factoring wall."
+    },
+    {
+      "id": "E104",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "ACZ eigenphase c/r reconstruction recovers the order; continued-fraction bridge validated."
+    },
+    {
+      "id": "E105",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Controlled-U source with E104 reconstruction inherited the non-feedback Kitaev readout bug; superseded."
+    },
+    {
+      "id": "E106",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "w=17 fits and restores but w=19-20 hit the exact 2^20 tape cutoff; readout still buggy."
+    },
+    {
+      "id": "E107",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Orbit-basis compression reaches 5.24e4x yet map=None from the Kitaev bit-convention bug; the bug is isolated exactly."
+    },
+    {
+      "id": "E108",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Corrected LSB-first Kitaev readout with feedback phase repairs the source readout convention."
+    },
+    {
+      "id": "E109",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "QFT eigenstate ACZ readout at r=40940 has zero phase error and recovers factors [179,461]."
+    },
+    {
+      "id": "E110",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Sine-bit observable on the eigenstate fails (phase_err 0.327, map None); the |1> source does not recover here."
+    },
+    {
+      "id": "E111",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Semiclassical QFT as-run failed; later traced to control-reset and H-sign bugs, not a circuit-family wall."
+    },
+    {
+      "id": "E112",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Exact QPE conditional bit probabilities establish the reference distribution for semiclassical tests."
+    },
+    {
+      "id": "E113",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Per-bit p0 target does not match msb/k/none variants; best mismatch 0.3998, TV 0.684."
+    },
+    {
+      "id": "E114",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Rank gap measured the post-bit work marginal, not the sequential circuit state; claim corrected by E116."
+    },
+    {
+      "id": "E116",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Fixed semiclassical Griffiths-Niu QFT from |1> matches qpe_distribution (TV 0.0014-0.0221) and recovers r with no r."
+    },
+    {
+      "id": "E117",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "E116 work state is an exact eigenbasis product after q measurements; the r-sum observable is the compression wall."
+    },
+    {
+      "id": "E118",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Exact r-point observable is accurate to 2e-15 but the CRT route yields NaNs; CRT approach fails."
+    },
+    {
+      "id": "E119",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Orientation-bit no-go: even sign sits at chance 0.500 while sine and complex fully orient; 50.14 encoding wall."
+    },
+    {
+      "id": "E120",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "In-lab FFT/SVD phase processors match the existing homodyne 50.14 result; not a new crossing."
+    },
+    {
+      "id": "E121",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Sieve extends labels to n=36-62 with standard b=round(sqrt(n)); the cheap-route audit leaves no gain."
+    },
+    {
+      "id": "E122",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "b=2 first-label amplitude test closes the E121 lead; the label-count anomaly is explained away."
+    },
+    {
+      "id": "E123",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Pairing collimation gives the amplitude-corrected sieve bound; first-label and pairing both stay classical."
+    },
+    {
+      "id": "E124",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Physical S3 chiral PDN run exists on-host (Ryzen, 64 slots, 144 s); E121 audit claim corrected."
+    },
+    {
+      "id": "E125",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Computation-signature period proposed as a new physical order readout; the line closed via E126-E128."
+    },
+    {
+      "id": "E126",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Birthday-collision order readout conflates image size with description length and hits the injectivity wall."
+    },
+    {
+      "id": "E127",
+      "frame": "readout",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Full-v signature is compact despite its Omega(r) image size; timing probe corrects the E126 error."
+    },
+    {
+      "id": "E128",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Full-v birthday collision loses to structured index-calculus/qs_factor across bit sizes."
+    },
+    {
+      "id": "E129",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Group-algebra trace prefix hits the first-jump barrier; the order is not recoverable cheaply."
+    },
+    {
+      "id": "E130",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Induced-character cycle-index estimator hits the phi barrier via the coset count."
+    },
+    {
+      "id": "E131",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Character-order estimator avoids phi but requires the character table via mod-p/q discrete logs."
+    },
+    {
+      "id": "E132",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Fixed-order characters constrain only the B-bounded part of r; the lcm barrier holds."
+    },
+    {
+      "id": "E133",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Bounded-character smooth part is p-1 with a restricted exponent; no gain over ECM/p-1."
+    },
+    {
+      "id": "E134",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "ECM/QS/class-group head-to-head at 40-48 bits establishes the classical factor baseline ordering."
+    },
+    {
+      "id": "E135",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "ECM/QS at 52-56 bits extends the baseline and records the scaling verdict."
+    },
+    {
+      "id": "E136",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "QS/NFS ledger at 64-72 bits completes the classical factor ledger under an 80-bit cap."
+    },
+    {
+      "id": "E137",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Reduced-period route captures only the smooth part of r; the missing cofactor blocks full order recovery."
+    },
+    {
+      "id": "E138",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Half-frequency fold-odd readout cannot separate the dihedral fold; candidate closed."
+    },
+    {
+      "id": "E139",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Ryzen Linux port is dead (hidden control at chance); the native Phenom is the carrier."
+    },
+    {
+      "id": "E140",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Real-time priority does not revive the Linux port; the E139 confound is controlled."
+    },
+    {
+      "id": "E141",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Bit-vector SMT order-finder is exact at toy size but is not a scalable order route."
+    },
+    {
+      "id": "E142",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Learned MLP order-finder fails held-out generalization; shuffled-label null confirms no signal."
+    },
+    {
+      "id": "E144",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Phenom dual-lane PDN is live for the hidden control (0.658) while the public stays at chance."
+    },
+    {
+      "id": "E145",
+      "frame": "readout",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "5x true-candidate drive raises the hidden control to 0.792; public remains null."
+    },
+    {
+      "id": "E146",
+      "frame": "readout",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "16x drive keeps the hidden control live (0.792) while the public tape stays null (0.497/0.600)."
+    },
+    {
+      "id": "E147",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Half-frequency public tape stays null (0.512); native half hidden not established and the Wine result did not reproduce."
+    },
+    {
+      "id": "E148",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Scalar public-tape re-encoding family is closed; phase channel and native bound half remain open."
+    },
+    {
+      "id": "E149",
+      "frame": "readout",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Phenom 50.14 sine quadrature probes the odd fold channel as precursor to the live phase channel."
+    }
+  ],
+  "key_closures": [
+    "Tape-native WalkSAT and tape order search stall on the multiplier CNF; factoring heuristics are not a bridge.",
+    "Division-circuit encoding does not move the m=6 factoring wall.",
+    "The non-feedback Kitaev readout family (E81/E105/E106/E111) was buggy, not a circuit-family wall.",
+    "Pre-reset semiclassical QFT failure came from control-reset and H-sign bugs; fixed by E116.",
+    "Rank-gap and p0-target readings mistook work marginals; corrected by E116.",
+    "Sine-bit observable on the QFT eigenstate failed to recover any map.",
+    "Orientation-bit and quadrature no-go at 50.14 leaves the even sign at chance.",
+    "In-lab FFT/SVD phase processors add no new crossing over the existing homodyne result.",
+    "The E121 b=2 sieve amplitude lead is closed.",
+    "Birthday-collision order readout conflated image size with description length and loses to index calculus.",
+    "Group-algebra trace-prefix and induced-character routes hit first-jump and phi barriers.",
+    "Bounded-character smooth part is p-1 with a restricted exponent; no ECM gain.",
+    "Small-modulus reduction period captures only the smooth part of r.",
+    "Half-frequency fold-odd readout candidate is closed.",
+    "Ryzen Linux port is dead even under real-time priority; native Phenom is the carrier.",
+    "Native half-frequency hidden control was not established; the Wine result did not reproduce.",
+    "Scalar public-tape re-encoding family is closed while the public binding remains open."
+  ]
+}

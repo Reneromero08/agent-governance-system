@@ -1,0 +1,600 @@
+{
+  "range": "E1_E99",
+  "experiments": [
+    {
+      "id": "E1",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Baseline bare 128-cycle has degree 2, rank 127, and exactly two global-flip solutions."
+    },
+    {
+      "id": "E2",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Baseline 2-body sampler rerun removes the cross-arity dynamics confound at n=128."
+    },
+    {
+      "id": "E3",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Verified 4-body construction: 130 constraints, rank 127, two solutions, even-arity energy sign fixed."
+    },
+    {
+      "id": "E4",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Committed n=252 3-body measurement gives only p=0.01 at T=0.2 over 200 chains."
+    },
+    {
+      "id": "E5",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open test: whether the 3-body size decay is a 5000-sweep truncation artifact."
+    },
+    {
+      "id": "E6",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open test: whether the 4-body rung rises under a 20000 to 40000 sweep horizon."
+    },
+    {
+      "id": "E7",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open test: whether the Gaussian arm solves 3-body at 40000 sweeps."
+    },
+    {
+      "id": "E8",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open test: whether the Gaussian arm stays at zero for 4-body."
+    },
+    {
+      "id": "E9",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open comparison of sign flip, block, defect, and parallel-tempering repairs at 4-body."
+    },
+    {
+      "id": "E10",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Catalytic closure prices one orientation fold: I(o;x) + H(x|o) = H(x)."
+    },
+    {
+      "id": "E11",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open test of additivity and pooling across k product-torus fold channels."
+    },
+    {
+      "id": "E12",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open test: whether the factoring period fold is the same involution as the orientation fold."
+    },
+    {
+      "id": "E13",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open rebuild of the wall on S^1 with winding and quotient structure."
+    },
+    {
+      "id": "E14",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open test of which catalytic loops restore the carrier exactly and what imperfect restoration costs."
+    },
+    {
+      "id": "E15",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open closure of alphabet, prior, and adaptivity loopholes in the entropy budget."
+    },
+    {
+      "id": "E16",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Decision procedure establishes the odd orientation channel is absent from the declared projection."
+    },
+    {
+      "id": "E17",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open classification of realizations by whether the shift channel is physically exposed."
+    },
+    {
+      "id": "E18",
+      "frame": "calibration",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Retracted the crossing label; the result is only a lossy projection, not a boundary crossing."
+    },
+    {
+      "id": "E19",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Shows .holo objects may compose and carry geometry between stages, collapsing only at output."
+    },
+    {
+      "id": "E20",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Off-frame quadrature re-encoding question; resolving d is factoring, not the bridge programme."
+    },
+    {
+      "id": "E21",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Separates reference-offset from iid noise; iid averages down while reference offset does not."
+    },
+    {
+      "id": "E22",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Carries the Fourier fold on RSA data and verifies against p and q without resolving it."
+    },
+    {
+      "id": "E23",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Catalytic tape supports topological winding read while restoring exact tape bytes."
+    },
+    {
+      "id": "E24",
+      "frame": "calibration",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Withdrawn circular crossing: the write took d as input and the read returned it."
+    },
+    {
+      "id": "E25",
+      "frame": "calibration",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Acceptance certificate must be a provenance history, not a property of field values."
+    },
+    {
+      "id": "E26",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Real TSC captures pass the provenance certificate against a matched null."
+    },
+    {
+      "id": "E27",
+      "frame": "calibration",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Real 60 Hz mains phase shows cos projection is blind to the fold while winding is not."
+    },
+    {
+      "id": "E28",
+      "frame": "calibration",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Capture input is a mains sensor, not a transceiver; instance-driven winding cannot use it."
+    },
+    {
+      "id": "E29",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Three independent estimators agree on an unknown mains phase, confirming faithful topological transport."
+    },
+    {
+      "id": "E30",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Two physical captures show one reliable orientation and one untrustworthy disagreeing capture."
+    },
+    {
+      "id": "E31",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open test: whether whole-turn disagreements in five captures are transient interference or a read defect."
+    },
+    {
+      "id": "E32",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Diagnosed whole-turn failure as an unwrap defect and fixed it, not a carrier problem."
+    },
+    {
+      "id": "E33",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Clipping caused the rejected captures; a gain fix recovers both orientations."
+    },
+    {
+      "id": "E34",
+      "frame": "calibration",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Defines acceptable provenance for a source the solver does not set, closing the E24 audit gap."
+    },
+    {
+      "id": "E35",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open join test: whether public-graph energy carries instance structure in a windable phase trajectory."
+    },
+    {
+      "id": "E36",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Confirmatory join on fresh seeds with a validity gate that does not reject the analytic null."
+    },
+    {
+      "id": "E37",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open coupling-point law test at a second L and n."
+    },
+    {
+      "id": "E38",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open softmin relaxation test at T=6000 with independent random initializations."
+    },
+    {
+      "id": "E39",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Small-N QPE reproduces arithmetic order finding as a class-5 exact simulation, not a compute advantage."
+    },
+    {
+      "id": "E40",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "QEMU guest to EVO4 DAC to HDA ADC validates the analog readout chain but not a hardware cell."
+    },
+    {
+      "id": "E41",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "A commuting read sees s/r, not the order r; it cannot separate r from unknown s."
+    },
+    {
+      "id": "E42",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Gap-clock read still needs resolving power scaling with r; the order is not a cheap eigenvalue."
+    },
+    {
+      "id": "E43",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Proves QPE branch restoration overlap equals the branch amplitude c_x."
+    },
+    {
+      "id": "E44",
+      "frame": "calibration",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Moire/CRT scanner is O(sqrt N) time and O(1) memory, not a polynomial break."
+    },
+    {
+      "id": "E45",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open measure of the precision cost for the range prior to select d from even cosine data."
+    },
+    {
+      "id": "E46",
+      "frame": "calibration",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Birthday collision route needs about N^(1/4) samples, better than sqrt N but not polynomial."
+    },
+    {
+      "id": "E47",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Sparse powers-of-two lags cannot reliably hit a multiple of the order in O(log N) samples."
+    },
+    {
+      "id": "E48",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Dixon/QS sieve is the best classical route and remains subexponential, not poly(log N)."
+    },
+    {
+      "id": "E49",
+      "frame": "calibration",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Phase-oracle grating length scales with the period, not log N."
+    },
+    {
+      "id": "E50",
+      "frame": "calibration",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Resonant shatter only post-processes the scanner-found p and adds no factoring advantage."
+    },
+    {
+      "id": "E51",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Structured attacks break only weak RSA instances, with random semiprimes as control."
+    },
+    {
+      "id": "E52",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "RSA-2048 needs about 20 million physical qubits, vastly above the 11-qubit E39 simulation."
+    },
+    {
+      "id": "E53",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Side-channel bits plus Coppersmith can factor when the top quarter of p leaks."
+    },
+    {
+      "id": "E54",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Measured real CPU timing leak separates multiply and square steps."
+    },
+    {
+      "id": "E55",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Catalytic accumulator reuses one restored tape across side-channel queries."
+    },
+    {
+      "id": "E56",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Full RSA decryption timing trace supports bit recovery and factorization."
+    },
+    {
+      "id": "E57",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Kocher correlation attack recovers the exponent from total decryption time."
+    },
+    {
+      "id": "E58",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Conditional-subtraction reduction leaks popcount-based timing usable by Kocher."
+    },
+    {
+      "id": "E59",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Flush+Reload on table-based RSA reads exponent bits from SMT sibling."
+    },
+    {
+      "id": "E60",
+      "frame": "calibration",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "OpenSSL 3.5 constant-time exponentiation blocks the E59 table attack."
+    },
+    {
+      "id": "E61",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Open stack-spy test: whether non-consttime OpenSSL leaves base^2 mod N discoverable."
+    },
+    {
+      "id": "E62",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Cross-process Flush+Reload recovers d without sharing the victim address space."
+    },
+    {
+      "id": "E63",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Adaptive cosine zoom re-encodes the 50.14 oracle but loses d on a wrong mode at n=14."
+    },
+    {
+      "id": "E64",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Restarted four-branch ACZ fixes E63 mode loss by pooled-likelihood selection."
+    },
+    {
+      "id": "E65",
+      "frame": "calibration",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "The 20.x tools do not expose the tunable-frequency ACZ oracle interface."
+    },
+    {
+      "id": "E66",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Analog audio chain realizes the cosine oracle and recovers a digital delay."
+    },
+    {
+      "id": "E67",
+      "frame": "calibration",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Extends the analog ACZ to N=256 with an orientation control."
+    },
+    {
+      "id": "E68",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Arithmetic-to-phase I/Q grating recovers order and factor from an FFT peak."
+    },
+    {
+      "id": "E69",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Gauss-sum closed form predicts flat nontrivial coefficients for the arithmetic phase."
+    },
+    {
+      "id": "E70",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Resource audit confirms QPE recovery, scaling, branch restoration, and catalytic prep ledger."
+    },
+    {
+      "id": "E71",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Exact inverse restores the full E39 QPE state and branch fidelity."
+    },
+    {
+      "id": "E72",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Tape-based phase estimation writes, reads, and uncomputes k*d mod N per query."
+    },
+    {
+      "id": "E73",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Gate-level QPE runs on the catalytic tape with inverse restoration and norm checks."
+    },
+    {
+      "id": "E74",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Extends tape QPE and ACZ from N=1024 to N=8192."
+    },
+    {
+      "id": "E75",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Zoom grid on tape at N=65536 competes with O(N) posterior and O(N^2) gate QPE."
+    },
+    {
+      "id": "E76",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Order zoom in u=1/r recovers r and factors on the tape."
+    },
+    {
+      "id": "E77",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Alias-aware u grid targets the low branch and verifies r by pow."
+    },
+    {
+      "id": "E78",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Multi-rung QPE on the tape reads order from FFT rungs."
+    },
+    {
+      "id": "E79",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Kitaev iterative rungs extract the eigenfrequency and order on the tape."
+    },
+    {
+      "id": "E80",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Unknown-order oracle uses the E39 controlled-U with no r or c input."
+    },
+    {
+      "id": "E81",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Pushes the unknown-order oracle to 19-21 bit semiprimes and the tape cutoff."
+    },
+    {
+      "id": "E82",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Recursive saturated tape preserves winding and digest on dirty entropy."
+    },
+    {
+      "id": "E83",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Pushes the unknown-order oracle into the 24-26 bit RAM window."
+    },
+    {
+      "id": "E84",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Retries 25-bit case, extends to 27-28 bits, and tests 2048-bit compression."
+    },
+    {
+      "id": "E85",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Recursive power state generates 2^T amplitudes from T tape cells."
+    },
+    {
+      "id": "E86",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Sampled QFT at 2048 bits combines p^2 isqrt factor and O(T) measurements."
+    },
+    {
+      "id": "E87",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Chosen-order 2048-bit sampled QFT is flawed; E90 identifies what E87 got wrong."
+    },
+    {
+      "id": "E90",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Conditional sampled QFT recovers a 2047-bit order at T=4096; the phase source remains the wall and no break."
+    },
+    {
+      "id": "E91",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Off-frame Schmidt-spectrum measurement of the resolved orbit is a wall measurement, not a bridge."
+    },
+    {
+      "id": "E92",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Off-frame additive Gauss-sum probe measures orbit structure but does not advance the bridge."
+    },
+    {
+      "id": "E93",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Conductor-N membership test cannot recover phi(N); the counting extension fails."
+    },
+    {
+      "id": "E94",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Coppersmith lattice only calibrates the known-bits threshold on public data."
+    },
+    {
+      "id": "E95",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "ECM curve-count scaling is a classical factor-size calibration, not a break."
+    },
+    {
+      "id": "E96",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Class-group 2-torsion via ambiguous forms is the cheapest route but still a wall measurement."
+    },
+    {
+      "id": "E97",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Full reduced-form class-group enumeration is a classical wall measurement."
+    },
+    {
+      "id": "E98",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Jacobi-symbol lattice exposes only character ambiguity; hidden chi_p and chi_q remain hidden."
+    },
+    {
+      "id": "E99",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Self-seeded catalytic bootstrap is measured on the tape only as an off-frame wall test."
+    }
+  ],
+  "key_closures": [
+    "E18 crossing label withdrawn; only a lossy projection was shown.",
+    "E24 circular crossing withdrawn; the write used d and the read returned it.",
+    "E28 capture input is a mains sensor, not a transceiver.",
+    "E41 commuting read cannot separate order r from unknown s.",
+    "E42 gap clock does not make the order a cheap eigenvalue.",
+    "E44, E46, E49, and E50 20.x scanners and shunts stay classical, not polynomial.",
+    "E48 Dixon/QS remains subexponential, not poly(log N).",
+    "E60 OpenSSL constant-time exponentiation defeats the E59 table attack.",
+    "E87 chosen-order 2048-bit QFT is flawed per E90.",
+    "E93 conductor-N membership test cannot recover phi(N).",
+    "E94 to E98 Coppersmith, ECM, class-group, and Jacobi routes only calibrate classical walls."
+  ]
+}

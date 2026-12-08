@@ -1,0 +1,311 @@
+{
+  "range": "E150_E199",
+  "experiments": [
+    {
+      "id": "E150",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Phase-locked I/Q sine is flat; no hidden signal in the lock-in phase beyond the non-significant magnitude result."
+    },
+    {
+      "id": "E151",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Phase-encoded drive is live but sender-owned, so it does not carry public arithmetic phase."
+    },
+    {
+      "id": "E152",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Wine half-carrier 0.965 is a compatibility artifact and does not reproduce natively."
+    },
+    {
+      "id": "E153",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Native half and candidate controls sit at or below null, so there is no native half carrier."
+    },
+    {
+      "id": "E154",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Analog cosine oracle is calibrated at N=1024 on the E40 chain."
+    },
+    {
+      "id": "E155",
+      "frame": "calibration",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Cosine oracle survives the 4x scale to N=4096 with the larger delay range."
+    },
+    {
+      "id": "E156",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Compressed orbit QPE resolves small-order factors and serves as the full-orbit control."
+    },
+    {
+      "id": "E157",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Blind phase-source sampling needs at least r control/sample states, closing the shortcut."
+    },
+    {
+      "id": "E158",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Fixed-budget public preparation cannot supply the random-base phase source."
+    },
+    {
+      "id": "E159",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Native arithmetic phase drive is indistinguishable from a random phase null at the receiver."
+    },
+    {
+      "id": "E160",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Continuous-value carrier phase fails to encode the arithmetic phase."
+    },
+    {
+      "id": "E161",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Popcount-parity carrier phase fails to encode the arithmetic phase."
+    },
+    {
+      "id": "E162",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Modular-inverse relation phase fails to encode the arithmetic phase."
+    },
+    {
+      "id": "E163",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Fold/coset relation phase fails to encode the arithmetic phase."
+    },
+    {
+      "id": "E164",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Operand-pattern rotation carrier is sender-owned, closing the E151 pattern route."
+    },
+    {
+      "id": "E165",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Cache/address arithmetic pattern shows no signal beyond the random-address null."
+    },
+    {
+      "id": "E166",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Audio chain is live but the naive phase tape drifts, so the write-invert-restore read fails."
+    },
+    {
+      "id": "E167",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Dual-reference drift correction fails at 1 kHz / 0.15 s cells."
+    },
+    {
+      "id": "E168",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Long-cell and time-reversed tape variants do not pass the absolute audio read."
+    },
+    {
+      "id": "E169",
+      "frame": "readout",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Single 500 Hz tone per capture passes the flat-read gate with an in-window reference."
+    },
+    {
+      "id": "E170",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "First FM sideband pair reads supplied phases, establishing the sideband tape."
+    },
+    {
+      "id": "E172",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Depth-2 pair reads the public arithmetic phase but is redundant for a mod-pi phase."
+    },
+    {
+      "id": "E173",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Symmetric sideband difference folds phase modulo pi, so the odd pair does not resolve the fold."
+    },
+    {
+      "id": "E174",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Odd harmonic selection picks the fold but does not choose a preferred representative."
+    },
+    {
+      "id": "E175",
+      "frame": "bridge",
+      "status": "DORMANT_GOLD",
+      "one_line_finding": "Clocked small-N modular recurrence cell works as a carrier probe, not the programme."
+    },
+    {
+      "id": "E176",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Tape capacity is far short of the ~2^2038 control/sample needed for a random base."
+    },
+    {
+      "id": "E177",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "One dihedral coset is at chance while the collected slope is information-cheap."
+    },
+    {
+      "id": "E178",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Poly-budget candidate search on the tape is compute-hard for the dihedral wall."
+    },
+    {
+      "id": "E179",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "N-candidate relaxation closes without recovering the dihedral slope."
+    },
+    {
+      "id": "E180",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "50.14 fixed-point scan closes the forward route on the Python tape."
+    },
+    {
+      "id": "E181",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Tape and 50.14 map run in a QEMU guest with SHA-256 restoration."
+    },
+    {
+      "id": "E182",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "qemu_phase_tape device holds N phase cells and N public correlation scores."
+    },
+    {
+      "id": "E183",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Score bias dominates the coupled EBM, so the random-coupling null also fires."
+    },
+    {
+      "id": "E184",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Weak-bias EBM still fails to separate the public coupling from the random null."
+    },
+    {
+      "id": "E185",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "CXL-class computational-memory EBM tape hits the same capacity and null limits."
+    },
+    {
+      "id": "E186",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Factored and sparse coupling still fail against the random-sign sparse null."
+    },
+    {
+      "id": "E187",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Orientation is absent from the public amplitude and factor tables."
+    },
+    {
+      "id": "E188",
+      "frame": "bridge",
+      "status": "VERIFIED_BASELINE",
+      "one_line_finding": "Phase-winding readout is live but the public scan supplies only +d, not the signed ramp."
+    },
+    {
+      "id": "E189",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Public algebraic preparation carries no orientation information."
+    },
+    {
+      "id": "E190",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Secret oracle is the only source of the signed ramp; the public information boundary closes."
+    },
+    {
+      "id": "E191",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Signed-ramp no-go holds for both forward and backward 50.14 fixed points."
+    },
+    {
+      "id": "E192",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Closure theorem: no public channel escapes; only a secret oracle would."
+    },
+    {
+      "id": "E193",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Native amplitude is at chance and native phase is the sender label at 0.98."
+    },
+    {
+      "id": "E194",
+      "frame": "bridge",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "End-to-end native phase oracle just passes the sender label into QEMU mode 7."
+    },
+    {
+      "id": "E195",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Operand-dependent PDN magnitude FFT shows no orbit peak beyond null."
+    },
+    {
+      "id": "E196",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "DRAM row-buffer and branch-predictor timing show no orbit signal."
+    },
+    {
+      "id": "E197",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "Poly(log N) branch-pattern timing resolves no usable orbit bin."
+    },
+    {
+      "id": "E198",
+      "frame": "readout",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_finding": "TLB and page-table-walk timing show no orbit signal; the physical channel set is exhausted."
+    },
+    {
+      "id": "E199",
+      "frame": "bridge",
+      "status": "ACTIVE_FRONTIER",
+      "one_line_finding": "Higher-order lift at the public/hidden boundary is the remaining open candidate."
+    }
+  ],
+  "key_closures": [
+    "Phase-locked sine magnitude and phase readouts are flat (E150).",
+    "E151 phase channel is sender-owned, not a public phase source.",
+    "Wine half-carrier 0.965 does not reproduce natively (E152/E153).",
+    "Random-base phase source needs roughly 2^2038 control/sample (E157/E158).",
+    "Arithmetic, pattern, and cache phase carriers are sender-owned or null (E159-E165).",
+    "Audio tape absolute read fails through E168b (E166-E168).",
+    "Dihedral coset is information-cheap but compute-hard (E177-E179).",
+    "50.14 forward and fixed-point route is closed on Python tape and in QEMU (E180/E191).",
+    "Public preparation lacks orientation; only the secret oracle gives the signed ramp (E187-E192).",
+    "Physical timing channels for PDN, DRAM, branch, and TLB are exhausted with no orbit signal (E195-E198)."
+  ]
+}

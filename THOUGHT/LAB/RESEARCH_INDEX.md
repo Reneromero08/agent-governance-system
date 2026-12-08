@@ -1,23 +1,24 @@
 # Research Index
 
-**Updated:** 2026-12-07
-**Purpose:** one-read orientation across all active, consolidated, and archived research.
+**Updated:** 2026-12-08 (Post-Merge & Layer-0A/Wave-2 Refactor)
+**Purpose:** one-read orientation across all `THOUGHT/LAB/` projects on unified `main`.
 **Authority:** navigation only. This file promotes no claim and changes no claim ceiling.
-**Source of truth:** `THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md` (active `C-Wall 0..4`), `moonshot_core/TREE_LEDGER.md` (search tree), and `THOUGHT/LAB/CONSOLIDATION_MAP.md`.
+**Source of truth:** `THOUGHT/LAB/CAT_CAS/LAB_MAP.md` (auto-generated 1-page boot map), `THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md` (active `C-Wall 0..4`), `THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/moonshot_core/TREE_LEDGER.md` (search tree), and `THOUGHT/LAB/CONSOLIDATION_MAP.md` (historical branch provenance).
 
 ---
 
 ## 0. TL;DR
 
 ```text
+Master Boot Map:     THOUGHT/LAB/CAT_CAS/LAB_MAP.md (auto-generated)
 Active Walls:        THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md (C-Wall 0..4)
-Active Search Tree:  .../neon_catalytic_phase_frontier/moonshot_core/TREE_LEDGER.md
-Core Harness:        .../neon_catalytic_phase_frontier/moonshot_core/core_wall2_harness.py
-Historical Lineage:  THOUGHT/LAB/CAT_CAS/CHANGELOG.md
+Active Search Tree:  THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/moonshot_core/TREE_LEDGER.md
+Core Harness:        THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/moonshot_core/core_wall2_harness.py
+Experiment Ledger:   THOUGHT/LAB/CAT_CAS/control/EXPERIMENT_LEDGER.md (auto-generated)
+Historical Lineage:  THOUGHT/LAB/CAT_CAS/CHANGELOG.md + THOUGHT/LAB/CONSOLIDATION_MAP.md
 ```
 
-There are **two active repos** (AGS + Neo3000), **four top-level AGS branches**, a single active wall front door (`THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md`), and a single consolidation map (`THOUGHT/LAB/CONSOLIDATION_MAP.md`).
-Live complexity moonshots run on **`neon/catalytic-phase-frontier`**; dormant/historical hardware and audio tracks are archived on **`lab/consolidated`**.
+All four historical branches (`main`, `lab/consolidated`, `neon/catalytic-phase-frontier`, and `governance/cat-cas-gates`) are now **merged into `main`**, and `THOUGHT/LAB/CAT_CAS/` has been flattened into shallow role-first directories (`active/`, `dormant_gold/`, `primitives/`, `baselines/`, `archive/`, `control/`). Do not search for separate dormant branches.
 
 ---
 

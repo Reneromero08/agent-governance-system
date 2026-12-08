@@ -1,0 +1,15 @@
+{
+  "schema": "cat_cas.phase6_authority.v1",
+  "reconciled_date": "2026-12-08",
+  "phase6b6_entered": true,
+  "entry_mode": "SOFTWARE_ENTERED_ONLY",
+  "hardware_acquisition_authorized": false,
+  "gate_a_smoke_status": "FAILED_CLOSED_PRECONDITION_TEMP_FREQ",
+  "gate_r_status": "INTEGRATION_APPROVED_SOFTWARE",
+  "authoritative_records": [
+    "active/small_wall_phase6/phase6b6/PHASE6B6_SOFTWARE_ENTRY_APPROVAL.json",
+    "active/small_wall_phase6/gate_r/PROJECT_OWNER_RATIFICATION.md",
+    "active/small_wall_phase6/PHASE6_ROADMAP.md"
+  ],
+  "notes": "Reconciles stale phase6b6_entered=false in PHASE6_NAVIGATION.md against PHASE6_ROADMAP.md and PHASE6B6_SOFTWARE_ENTRY_APPROVAL.json. Software entry is approved; hardware acquisition remains unauthorized."
+}
