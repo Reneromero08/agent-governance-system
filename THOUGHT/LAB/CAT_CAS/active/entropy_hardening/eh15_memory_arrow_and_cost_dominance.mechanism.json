@@ -8,7 +8,7 @@
     {
       "assumptions": [
         "Unitary record coupling CNOT(S->M) requires low-entropy ready memory |0>_M (saturated I/2 yields 0 mutual info)",
-        "Option #8 uses Williams O(sqrt(V log V)) clean space and 0 J reversible cycles plus Q_query readout bits vs Option #12 Omega(K*V)",
+        "Williams TIME[t] <= SPACE[O(sqrt(t log t))] uses total work t = V * T_steps (beats V iff T_steps << V/log2 V); catalytic reuse pays explicit gate/time overhead gamma_cat >= 2 and wins in net Landauer erasure energy V/Q_query",
         "Live occupied catalyst concurrency requires serialization (P=1) or disjoint sharding (P < P_crit = sqrt(V/log2 V)) with physical embedding overhead alpha = o(1)"
       ],
       "description": "Certifies unitary alignment of observer memory formation, #8-vs-#12 cost dominance, and live-catalyst concurrency vs serialization and embedding-overhead tradeoffs.",
@@ -206,7 +206,7 @@
   ],
   "predeclared_test_criteria": [
     "Low-entropy ready memory records I(M:S_0) == 1.0 bit while bath entropy grows; saturated I/2 records 0.0 bits",
-    "Option #8 dominates Option #12 by > 10^5x clean space and > 10^10x net Landauer free energy at V=1e12, K=1e6",
+    "Williams t = V * T_steps beats clean bulk V iff T_steps << V/log2(V) (fails at T=V), while Option #8 pays explicit gamma_cat >= 2 gate overhead and beats #12 by V/Q_query = 1.5625e10x in net Landauer free energy at V=1e12, K=1e6",
     "Two-regime phase diagram honestly awards K=1 infinite-clean wall-clock latency to Option #12",
     "Exact 6-qubit live-host catalyst proves naive concurrent overlap corrupts F_HC while serialized (P=1) and disjoint-shard (P=2) preserve F_HC==1.0, with P_crit=sqrt(V/log2 V) and alpha=o(1) cliff"
   ],

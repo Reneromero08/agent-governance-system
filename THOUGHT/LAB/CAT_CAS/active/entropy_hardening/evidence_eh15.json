@@ -19,11 +19,75 @@
   "option8_vs_option12_cost_dominance": {
     "temperature_K": 300.0,
     "macro_query_bits": 64.0,
+    "catalytic_gate_overhead_gamma": 4.0,
+    "peak_V1e12_T1_clean_space_advantage": 158385.08,
     "peak_V1e12_clean_space_advantage": 158385.08,
     "peak_V1e12_net_energy_advantage": 15625000000.0,
+    "williams_t_eq_V_times_T_sweep_V1e12": [
+      {
+        "bulk_volume_V_bits": 1000000000000.0,
+        "evolution_steps_T": 1,
+        "total_work_t_eq_V_times_T": 1000000000000.0,
+        "williams_space_sqrt_t_log2_t": 6313726.09,
+        "ratio_V_over_williams_space": 158385.0781,
+        "williams_beats_single_clean_bulk_V": true,
+        "option8_total_gates_over_12_gamma": 4.0,
+        "option8_serialized_wall_time_steps": 4000000
+      },
+      {
+        "bulk_volume_V_bits": 1000000000000.0,
+        "evolution_steps_T": 100,
+        "total_work_t_eq_V_times_T": 100000000000000.0,
+        "williams_space_sqrt_t_log2_t": 68196036.05,
+        "ratio_V_over_williams_space": 14663.6089,
+        "williams_beats_single_clean_bulk_V": true,
+        "option8_total_gates_over_12_gamma": 4.0,
+        "option8_serialized_wall_time_steps": 400000000
+      },
+      {
+        "bulk_volume_V_bits": 1000000000000.0,
+        "evolution_steps_T": 10000,
+        "total_work_t_eq_V_times_T": 1e+16,
+        "williams_space_sqrt_t_log2_t": 729046291.52,
+        "ratio_V_over_williams_space": 1371.655,
+        "williams_beats_single_clean_bulk_V": true,
+        "option8_total_gates_over_12_gamma": 4.0,
+        "option8_serialized_wall_time_steps": 40000000000
+      },
+      {
+        "bulk_volume_V_bits": 1000000000000.0,
+        "evolution_steps_T": 1000000,
+        "total_work_t_eq_V_times_T": 1e+18,
+        "williams_space_sqrt_t_log2_t": 7732703648.01,
+        "ratio_V_over_williams_space": 129.3209,
+        "williams_beats_single_clean_bulk_V": true,
+        "option8_total_gates_over_12_gamma": 4.0,
+        "option8_serialized_wall_time_steps": 4000000000000
+      },
+      {
+        "bulk_volume_V_bits": 1000000000000.0,
+        "evolution_steps_T": 10000000000,
+        "total_work_t_eq_V_times_T": 1e+22,
+        "williams_space_sqrt_t_log2_t": 854882553848.9,
+        "ratio_V_over_williams_space": 1.1698,
+        "williams_beats_single_clean_bulk_V": true,
+        "option8_total_gates_over_12_gamma": 4.0,
+        "option8_serialized_wall_time_steps": 40000000000000000
+      },
+      {
+        "bulk_volume_V_bits": 1000000000000.0,
+        "evolution_steps_T": 1000000000000,
+        "total_work_t_eq_V_times_T": 1e+24,
+        "williams_space_sqrt_t_log2_t": 8928957065486.24,
+        "ratio_V_over_williams_space": 0.112,
+        "williams_beats_single_clean_bulk_V": false,
+        "option8_total_gates_over_12_gamma": 4.0,
+        "option8_serialized_wall_time_steps": 4000000000000000000
+      }
+    ],
     "phase_diagram_summary": {
-      "regime_I_infinite_clean_space_K1_latency_bound": "Option #12 wins (no reversible uncomputation time overhead).",
-      "regime_II_scarce_clean_space_or_K_gt_1_counterfactuals": "Option #8 dominates Option #12 asymptotically in both clean space O(sqrt(V log V)) vs Omega(V) and net Landauer free energy O(K * Q_query) vs Omega(K * V)."
+      "regime_I_infinite_clean_space_K1_latency_bound": "Option #12 wins (zero reversible/catalytic time or gate overhead; Option #8 pays gamma_cat >= 2).",
+      "regime_II_scarce_clean_space_or_K_gt_1_counterfactuals": "Option #8 wins in net Landauer erasure energy O(K * Q_query) vs Omega(K * V) across all T_steps, and wins in clean space under Williams TIME[t] <= SPACE[O(sqrt(t log t))] iff T_steps << V / log2(V) (or via catalytic dirty-tape reuse at explicit gate-overhead gamma_cat >= 2 and embedding overhead alpha = o(1)); sequential time and gate count NEVER shrink."
     },
     "cost_table_rows": [
       {
@@ -31,6 +95,7 @@
         "counterfactual_runs_K": 1,
         "clean_space_ratio_12_over_8": 10.02,
         "net_free_energy_ratio_12_over_8": 15.62,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_12_DIRECT_BULK"
       },
@@ -39,6 +104,7 @@
         "counterfactual_runs_K": 10,
         "clean_space_ratio_12_over_8": 10.02,
         "net_free_energy_ratio_12_over_8": 15.62,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_8_CATALYTIC_BOUNDARY"
       },
@@ -47,6 +113,7 @@
         "counterfactual_runs_K": 1000,
         "clean_space_ratio_12_over_8": 10.02,
         "net_free_energy_ratio_12_over_8": 15.62,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_8_CATALYTIC_BOUNDARY"
       },
@@ -55,6 +122,7 @@
         "counterfactual_runs_K": 1000000,
         "clean_space_ratio_12_over_8": 10.02,
         "net_free_energy_ratio_12_over_8": 15.62,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_8_CATALYTIC_BOUNDARY"
       },
@@ -63,6 +131,7 @@
         "counterfactual_runs_K": 1,
         "clean_space_ratio_12_over_8": 223.99,
         "net_free_energy_ratio_12_over_8": 15625.0,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_12_DIRECT_BULK"
       },
@@ -71,6 +140,7 @@
         "counterfactual_runs_K": 10,
         "clean_space_ratio_12_over_8": 223.99,
         "net_free_energy_ratio_12_over_8": 15625.0,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_8_CATALYTIC_BOUNDARY"
       },
@@ -79,6 +149,7 @@
         "counterfactual_runs_K": 1000,
         "clean_space_ratio_12_over_8": 223.99,
         "net_free_energy_ratio_12_over_8": 15625.0,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_8_CATALYTIC_BOUNDARY"
       },
@@ -87,6 +158,7 @@
         "counterfactual_runs_K": 1000000,
         "clean_space_ratio_12_over_8": 223.99,
         "net_free_energy_ratio_12_over_8": 15625.0,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_8_CATALYTIC_BOUNDARY"
       },
@@ -95,6 +167,7 @@
         "counterfactual_runs_K": 1,
         "clean_space_ratio_12_over_8": 5783.41,
         "net_free_energy_ratio_12_over_8": 15625000.0,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_12_DIRECT_BULK"
       },
@@ -103,6 +176,7 @@
         "counterfactual_runs_K": 10,
         "clean_space_ratio_12_over_8": 5783.41,
         "net_free_energy_ratio_12_over_8": 15625000.0,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_8_CATALYTIC_BOUNDARY"
       },
@@ -111,6 +185,7 @@
         "counterfactual_runs_K": 1000,
         "clean_space_ratio_12_over_8": 5783.41,
         "net_free_energy_ratio_12_over_8": 15625000.0,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_8_CATALYTIC_BOUNDARY"
       },
@@ -119,6 +194,7 @@
         "counterfactual_runs_K": 1000000,
         "clean_space_ratio_12_over_8": 5783.41,
         "net_free_energy_ratio_12_over_8": 15625000.0,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_8_CATALYTIC_BOUNDARY"
       },
@@ -127,6 +203,7 @@
         "counterfactual_runs_K": 1,
         "clean_space_ratio_12_over_8": 158385.08,
         "net_free_energy_ratio_12_over_8": 15625000000.0,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_12_DIRECT_BULK"
       },
@@ -135,6 +212,7 @@
         "counterfactual_runs_K": 10,
         "clean_space_ratio_12_over_8": 158385.08,
         "net_free_energy_ratio_12_over_8": 15625000000.0,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_8_CATALYTIC_BOUNDARY"
       },
@@ -143,6 +221,7 @@
         "counterfactual_runs_K": 1000,
         "clean_space_ratio_12_over_8": 158385.08,
         "net_free_energy_ratio_12_over_8": 15625000000.0,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_8_CATALYTIC_BOUNDARY"
       },
@@ -151,6 +230,7 @@
         "counterfactual_runs_K": 1000000,
         "clean_space_ratio_12_over_8": 158385.08,
         "net_free_energy_ratio_12_over_8": 15625000000.0,
+        "catalytic_gate_overhead_multiplier_gamma": 4.0,
         "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
         "regime_winner_infinite_clean_K1_latency": "OPTION_8_CATALYTIC_BOUNDARY"
       }
@@ -280,10 +360,10 @@
     "mechanism_id": "cat_cas_eh15_memory_and_cost_dominance",
     "mechanism_file": "eh15_memory_arrow_and_cost_dominance.mechanism.json",
     "accepted": true,
-    "record_sha256": "3888a84f631fd9bbf4f623e06c6697fc44c6ad40afe80274694aa96758eab428",
+    "record_sha256": "b8aa1adf67d8e3acb7bb05035b2ea0888b86d6adf4f4f6fb6b8e0bab59574a3d",
     "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "8763a1257a2daa312b207f3096d05c8a3ba499bad096b8f58b04e57409126889",
-    "mechanism_receipt_hash": "c96a561062d8a2732cc0caa27b1935b8d9f0905f263c6b92b0153dcf72808a18",
+    "lean_lock_sha256": "7c500248b057159b1c22ff9d193a48aac023e9ca565a82bc6504aab87394f807",
+    "mechanism_receipt_hash": "0a98392b65a5961b1c0ce974974d9614e7c91a77e9ae45abce32067ba766f09c",
     "upstream_receipt_hash": "1e3d0f595aab1db0635a2a1fdd3cc3a5b6512d09a04ddc2cec462a539588bbda",
     "numerical_results": [
       {
@@ -345,6 +425,16 @@
         "relative_error": 1.1851469354253576e-08,
         "passed": true,
         "error": null
+      },
+      {
+        "test_id": "eh15_williams_t_eq_V2_exceeds_V",
+        "description": "Williams TIME[t] <= SPACE[sqrt(t log2 t)] at T_steps=V (t=V^2=1e24) exceeds V (ratio < 1)",
+        "predicted": 0.11199516277946658,
+        "rel_tol": 0.001,
+        "actual": 0.112,
+        "relative_error": 4.319133445918231e-05,
+        "passed": true,
+        "error": null
       }
     ]
   },
@@ -352,22 +442,22 @@
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh15_memory_arrow_and_cost_dominance",
-    "pre_sha256": "3888a84f631fd9bbf4f623e06c6697fc44c6ad40afe80274694aa96758eab428",
-    "post_sha256": "09f1728a09f394711eb65c9c9c27ad93329eb6da0aaa45e17fe6a14cffdf206a",
+    "pre_sha256": "b8aa1adf67d8e3acb7bb05035b2ea0888b86d6adf4f4f6fb6b8e0bab59574a3d",
+    "post_sha256": "3faf57e29d95b72a045a8e5c18210b496755915c4337cdb4c03794a20fa21019",
     "pure_catalytic": false,
     "restored": false,
-    "parent_receipt_hash": "c96a561062d8a2732cc0caa27b1935b8d9f0905f263c6b92b0153dcf72808a18",
+    "parent_receipt_hash": "0a98392b65a5961b1c0ce974974d9614e7c91a77e9ae45abce32067ba766f09c",
     "metadata": {
       "producer": "formalgen_evidence",
       "mechanism_id": "cat_cas_eh15_memory_and_cost_dominance",
       "mechanism_file": "eh15_memory_arrow_and_cost_dominance.mechanism.json",
-      "record_sha256": "3888a84f631fd9bbf4f623e06c6697fc44c6ad40afe80274694aa96758eab428",
-      "mechanism_receipt_hash": "c96a561062d8a2732cc0caa27b1935b8d9f0905f263c6b92b0153dcf72808a18",
+      "record_sha256": "b8aa1adf67d8e3acb7bb05035b2ea0888b86d6adf4f4f6fb6b8e0bab59574a3d",
+      "mechanism_receipt_hash": "0a98392b65a5961b1c0ce974974d9614e7c91a77e9ae45abce32067ba766f09c",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "8763a1257a2daa312b207f3096d05c8a3ba499bad096b8f58b04e57409126889",
-      "numerical_tests_run": 6,
-      "numerical_tests_passed": 6
+      "lean_lock_sha256": "7c500248b057159b1c22ff9d193a48aac023e9ca565a82bc6504aab87394f807",
+      "numerical_tests_run": 7,
+      "numerical_tests_passed": 7
     },
-    "receipt_hash": "89a982cb841fbdb2b2f96204327d55c8e12038e7195390ac27d60e96a231cf75"
+    "receipt_hash": "1de78c8603bf64eb8cfc77bc0785f0fc22f849c8b36e539edcbfdeb51abdcdd7"
   }
 }

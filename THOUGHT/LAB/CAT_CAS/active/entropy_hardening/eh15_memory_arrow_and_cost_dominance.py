@@ -11,9 +11,16 @@ Defense target (Past Hypothesis Memory-Arrow Alignment, #8 vs #12 Cost, & Grok C
        bath entropy grows S(B): 0.0 -> > 0.8 bits (memory strictly records the lower-entropy side!).
      - High-entropy saturated branch (rho_M = I_2/2 matching a saturated thermal bath): the EXACT
        SAME unitary CNOT(S->M) yields I(M_post : S_init) == 0.000000 bits (0% record fidelity!).
-  2. Exact #8 (Catalytic Boundary) vs #12 (1:1 Bulk Run) Cost Dominance Phase Diagram:
-     - Compares clean low-entropy space S_clean and net SI Landauer free energy E_net(K, V) across
-       bulk size V in {10^3, 10^6, 10^9, 10^12} bits and counterfactual run count K in {1, 10, 10^3, 10^6}.
+  2. Exact #8 (Catalytic Boundary) vs #12 (1:1 Bulk Run) Cost Dominance & Time-Volume Accounting:
+     - Explicitly distinguishes spatial bulk volume V (bits) from total computation time
+       t_work = V * T_steps (fixing any conflation of Williams TIME[t] <= SPACE[O(sqrt(t log t))]
+       with static state volume V!):
+       * Under Williams time-to-space alone, S_clean = sqrt(t_work * log2(t_work)) beats V ONLY
+         when evolution duration T_steps << V / log2(V); for T_steps >= V it exceeds V!
+       * Under catalytic dirty-tape reuse (Buhrman/Cook-Mertz), clean space stays sub-volumetric
+         ONLY by paying an explicit reversible/catalytic gate-and-time overhead multiplier
+         gamma_cat >= 2 (W_gates^(8) = gamma_cat * K * V * T_steps >= W_gates^(12)): time and
+         gate count NEVER shrink; the win is strictly in clean space and net Landauer erasure energy.
   3. Live Occupied Catalyst Concurrency vs. Serialization & Embedding Overhead (Grok's Final Point):
      - Exact 6-qubit (dim=64) live-host test: 2 live host bulk qubits (H0, H1) maximally entangled
        with 2 occupied catalyst boundary qubits (C0, C1) (I(H:C) == 4.0 bits), borrowed by 2
@@ -142,14 +149,15 @@ def verify_memory_arrow_alignment(rng: np.random.Generator) -> Dict[str, Any]:
 
 
 def verify_option8_vs_option12_cost_dominance() -> Dict[str, Any]:
-    """Exact asymptotic clean-space and SI Landauer free-energy comparison (#8 vs #12)."""
+    """Exact clean-space, SI Landauer free-energy, and Williams t=V*T_steps / gate-overhead comparison."""
     temp_k = 300.0
     e_bit_j = K_B * temp_k * math.log(2.0)
     q_query_bits = 64.0  # Macro/topological invariant query kept per run
+    gamma_cat_default = 4.0  # Explicit reversible + catalytic time/gate overhead multiplier (>= 2)
 
     rows: List[Dict[str, Any]] = []
     for v_bits in (1e3, 1e6, 1e9, 1e12):
-        # Williams O(sqrt(V log V)) clean space bound for catalytic boundary (#8) vs V for #12
+        # Single-step / catalytic-boundary clean workspace O(sqrt(V log2 V)) vs #12 Omega(V)
         s_clean_12 = v_bits
         s_clean_8 = math.sqrt(v_bits * math.log2(v_bits))
         clean_space_advantage = s_clean_12 / s_clean_8
@@ -165,9 +173,34 @@ def verify_option8_vs_option12_cost_dominance() -> Dict[str, Any]:
                 "counterfactual_runs_K": k_runs,
                 "clean_space_ratio_12_over_8": round(clean_space_advantage, 2),
                 "net_free_energy_ratio_12_over_8": round(energy_advantage, 2),
+                "catalytic_gate_overhead_multiplier_gamma": gamma_cat_default,
                 "regime_winner_scarce_clean_or_multi_run": "OPTION_8_CATALYTIC_BOUNDARY",
                 "regime_winner_infinite_clean_K1_latency": "OPTION_12_DIRECT_BULK" if k_runs == 1 else "OPTION_8_CATALYTIC_BOUNDARY",
             })
+
+    # Explicit Williams TIME[t] <= SPACE[O(sqrt(t log t))] sweep over evolution duration T_steps
+    # at V = 10^12 bits, K = 10^6 runs: total work t_work = V * T_steps (NEVER conflating t with V!).
+    v_ref = 1e12
+    k_ref = 1_000_000
+    williams_time_volume_rows: List[Dict[str, Any]] = []
+    for t_steps in (1, 100, 10_000, 10**6, 10**10, 10**12):
+        t_work = v_ref * float(t_steps)
+        s_williams = math.sqrt(t_work * math.log2(t_work))
+        ratio_v_over_williams = v_ref / s_williams
+        williams_time_volume_rows.append({
+            "bulk_volume_V_bits": v_ref,
+            "evolution_steps_T": t_steps,
+            "total_work_t_eq_V_times_T": t_work,
+            "williams_space_sqrt_t_log2_t": round(s_williams, 2),
+            "ratio_V_over_williams_space": round(ratio_v_over_williams, 4),
+            "williams_beats_single_clean_bulk_V": bool(s_williams < v_ref),
+            "option8_total_gates_over_12_gamma": gamma_cat_default,
+            "option8_serialized_wall_time_steps": int(k_ref * gamma_cat_default * t_steps),
+        })
+    # Verify exact Williams duration crossover: beats V for T=1..10^10, FAILS to beat V once T >= V (10^12)!
+    assert williams_time_volume_rows[0]["williams_beats_single_clean_bulk_V"]
+    assert williams_time_volume_rows[-2]["williams_beats_single_clean_bulk_V"]
+    assert not williams_time_volume_rows[-1]["williams_beats_single_clean_bulk_V"]
 
     peak_clean_adv = rows[-1]["clean_space_ratio_12_over_8"]
     peak_energy_adv = rows[-1]["net_free_energy_ratio_12_over_8"]
@@ -177,13 +210,20 @@ def verify_option8_vs_option12_cost_dominance() -> Dict[str, Any]:
     return {
         "temperature_K": temp_k,
         "macro_query_bits": q_query_bits,
+        "catalytic_gate_overhead_gamma": gamma_cat_default,
+        "peak_V1e12_T1_clean_space_advantage": peak_clean_adv,
         "peak_V1e12_clean_space_advantage": peak_clean_adv,
         "peak_V1e12_net_energy_advantage": peak_energy_adv,
+        "williams_t_eq_V_times_T_sweep_V1e12": williams_time_volume_rows,
         "phase_diagram_summary": {
-            "regime_I_infinite_clean_space_K1_latency_bound": "Option #12 wins (no reversible uncomputation time overhead).",
+            "regime_I_infinite_clean_space_K1_latency_bound": (
+                "Option #12 wins (zero reversible/catalytic time or gate overhead; Option #8 pays gamma_cat >= 2)."
+            ),
             "regime_II_scarce_clean_space_or_K_gt_1_counterfactuals": (
-                "Option #8 dominates Option #12 asymptotically in both clean space O(sqrt(V log V)) vs Omega(V) "
-                "and net Landauer free energy O(K * Q_query) vs Omega(K * V)."
+                "Option #8 wins in net Landauer erasure energy O(K * Q_query) vs Omega(K * V) across all T_steps, "
+                "and wins in clean space under Williams TIME[t] <= SPACE[O(sqrt(t log t))] iff T_steps << V / log2(V) "
+                "(or via catalytic dirty-tape reuse at explicit gate-overhead gamma_cat >= 2 and embedding overhead alpha = o(1)); "
+                "sequential time and gate count NEVER shrink."
             ),
         },
         "cost_table_rows": rows,
@@ -478,6 +518,13 @@ def main() -> int:
                 predicted=math.sqrt(1e12 / math.log2(1e12)),
                 rel_tol=1e-4,
             ),
+            NumericalTestSpec(
+                test_id="eh15_williams_t_eq_V2_exceeds_V",
+                description="Williams TIME[t] <= SPACE[sqrt(t log2 t)] at T_steps=V (t=V^2=1e24) exceeds V (ratio < 1)",
+                evaluator=lambda: float(cost["williams_t_eq_V_times_T_sweep_V1e12"][-1]["ratio_V_over_williams_space"]),
+                predicted=1e12 / math.sqrt(1e24 * math.log2(1e24)),
+                rel_tol=1e-3,
+            ),
         ),
         upstream_receipt_hash=upstream,
         operation="eh15_memory_arrow_and_cost_dominance",
@@ -490,11 +537,14 @@ def main() -> int:
     p_a = protos["protocol_A_serialized_P1"]
     p_b = protos["protocol_B_naive_concurrent_overlap_P2"]
     p_c = protos["protocol_C_disjoint_shard_concurrent_P2"]
+    w_t1 = cost["williams_t_eq_V_times_T_sweep_V1e12"][0]
+    w_tv = cost["williams_t_eq_V_times_T_sweep_V1e12"][-1]
     print("=" * 78)
     print("EH-15  MEMORY-ARROW, #8-VS-#12 COST & LIVE CATALYST CONCURRENCY  [HARDENED]")
     print("=" * 78)
     print(f"[Memory Arrow] Low-entropy ready: I(M:S0)={mem['low_entropy_origin_branch']['I_memory_past_bits']:.4f} bit (dS_bath={mem['low_entropy_origin_branch']['delta_S_bath_bits']:+.4f}) | Saturated: I(M:S0)={mem['high_entropy_saturated_branch']['I_memory_past_bits']:.4f}")
-    print(f"[#8 vs #12]    At V=1e12, K=1e6: Clean-Space advantage={cost['peak_V1e12_clean_space_advantage']:.2e}x | Net Free-Energy advantage={cost['peak_V1e12_net_energy_advantage']:.2e}x")
+    print(f"[#8 vs #12]    At V=1e12, K=1e6 (gamma_cat={cost['catalytic_gate_overhead_gamma']:.1f}x gates): Clean-Space(T=1)={cost['peak_V1e12_clean_space_advantage']:.2e}x | Net Free-Energy={cost['peak_V1e12_net_energy_advantage']:.2e}x")
+    print(f"[Williams t]   t=V*T_steps at V=1e12: T=1 -> V/S={w_t1['ratio_V_over_williams_space']:.2f}x (wins={w_t1['williams_beats_single_clean_bulk_V']}) | T=V (t=1e24) -> V/S={w_tv['ratio_V_over_williams_space']:.4f}x (wins={w_tv['williams_beats_single_clean_bulk_V']})")
     print(
         f"[Concurrency]  6q live host (std=0.0, no empirical variance): "
         f"Serial(P=1) F_HC={p_a['live_host_fidelity_F_HC']:.6f} (mid={p_a['mid_flight_live_host_fidelity_F_HC']:.3f}) | "
