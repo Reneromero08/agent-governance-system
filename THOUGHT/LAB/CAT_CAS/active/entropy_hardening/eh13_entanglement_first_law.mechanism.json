@@ -1,0 +1,143 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "perturbed_subsystem_density",
+  "exit_object": "entanglement_first_law_ledger",
+  "mechanism_id": "cat_cas_eh13_entanglement_first_law",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Reference reduced density matrix rho_A^(0) is full-rank with modular Hamiltonian K_A = -ln(rho_A^(0))",
+        "Perturbations |psi(eps)> = exp(-i eps V)|psi_0> remain globally pure and unitary"
+      ],
+      "description": "Exact Entanglement First Law maps perturbed subsystem states to delta S_A == delta <K_A> + O(eps^2) and strictly non-negative relative entropy S_rel = delta <K_A> - delta S_A >= 0 (linearized Einstein / positive energy QIT identity).",
+      "domain_proof_id": "proof_eh13_entanglement_first_law_and_srel",
+      "dst": "entanglement_first_law_ledger",
+      "law_expr": "delta_K_A - delta_S_A == S_rel >= 0; S_rel == O(eps^2)",
+      "morphism_id": "modular_first_law_map",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "n_perturbations",
+          120.0
+        ]
+      ],
+      "provenance": "standard",
+      "retained_from": null,
+      "src": "perturbed_subsystem_density"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Unitary perturbation amplitude eps applied to a 6-qubit entangled pure ground state.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "perturbation_amplitude",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "eps_amp",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.1
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "perturbed_subsystem_density",
+      "witness": {
+        "eps_amp": 0.001
+      }
+    },
+    {
+      "description": "First-order modular energy vs entropy variation satisfying exact relative entropy positivity S_rel = delta_K_A - delta_S_A >= 0.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "nats",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "delta_entanglement_entropy_nats",
+          "lower": -5.0,
+          "math_type": "scalar",
+          "name": "delta_S_A",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 5.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "nats",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "delta_modular_energy_nats",
+          "lower": -5.0,
+          "math_type": "scalar",
+          "name": "delta_K_A",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 5.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "delta_S_A",
+              1.0
+            ],
+            [
+              "delta_K_A",
+              -1.0
+            ]
+          ],
+          "description": "Holographic positive energy theorem: S_rel = delta <K_A> - delta S_A >= 0",
+          "rhs": 0.0,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "entanglement_first_law_ledger",
+      "witness": {
+        "delta_K_A": 0.01,
+        "delta_S_A": 0.00999
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_eh05_landauer_si_bridge",
+    "cat_cas_eh11_holographic_rt_geometry"
+  ],
+  "predeclared_test_criteria": [
+    "120/120 finite perturbations satisfy S_rel = delta <K_A> - delta S_A >= 0 with 0 violations",
+    "Relative entropy scales quadratically in eps (log-log slope = 2.00 +- 0.03), proving exact 1st-order delta S_A == delta <K_A>",
+    "Thermal Gibbs state reduces identically to EH-05 dE = T dS (< 1e-14)"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh13_entanglement_first_law.py",
+  "title": "EH-13 Holographic Entanglement First Law & Relative Entropy Positivity"
+}

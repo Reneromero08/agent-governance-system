@@ -1,0 +1,132 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "critical_fermion_ground_state",
+  "exit_object": "continuum_cft_ads2_lorentz_data",
+  "mechanism_id": "cat_cas_eh14_critical_cft_lorentz",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Periodic L=256 critical half-filled XX/free-fermion chain solved exactly via Peschel correlation matrix (C^2 == C)",
+        "Global pure state has S_global == 0 across 2^256 Hilbert space"
+      ],
+      "description": "Continuum critical correlation spectrum yields exact Calabrese-Cardy AdS_2 geodesic entropy S(l) = (c/3) ln((L/pi) sin(pi l/L)) (c=1.0) and Bisognano-Wichmann Lorentz boost modular Hamiltonian K_A.",
+      "domain_proof_id": "proof_eh14_cft_ads2_and_bw_lorentz_boost",
+      "dst": "continuum_cft_ads2_lorentz_data",
+      "law_expr": "c_meas == 1.0; ads2_R2 > 0.9999; bw_lorentz_boost_R2 > 0.995",
+      "morphism_id": "peschel_cft_continuum_map",
+      "nonzero_guards": [
+        "n_sites >= 128"
+      ],
+      "parameters": [
+        [
+          "n_sites",
+          256.0
+        ],
+        [
+          "exact_central_charge_c",
+          1.0
+        ]
+      ],
+      "provenance": "standard",
+      "retained_from": null,
+      "src": "critical_fermion_ground_state"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Exact L=256 critical XX ground state (dim = 2^256, S_global == 0).",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "count",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "lattice_sites",
+          "lower": 128.0,
+          "math_type": "integer",
+          "name": "n_sites",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1024.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "critical_fermion_ground_state",
+      "witness": {
+        "n_sites": 256.0
+      }
+    },
+    {
+      "description": "Extracted continuum CFT central charge matching AdS_2 geodesics and Bisognano-Wichmann Lorentz boost R^2.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "cft_central_charge",
+          "lower": 0.99,
+          "math_type": "scalar",
+          "name": "central_charge_c",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.01
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "lorentz_boost_r2",
+          "lower": 0.995,
+          "math_type": "probability",
+          "name": "bw_boost_R2",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "continuum_cft_ads2_lorentz_data",
+      "witness": {
+        "bw_boost_R2": 0.999,
+        "central_charge_c": 1.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_eh11_holographic_rt_geometry",
+    "cat_cas_eh12_lieb_robinson_light_cone"
+  ],
+  "predeclared_test_criteria": [
+    "L=256 critical XX ground state reproduces Calabrese-Cardy AdS_2 geodesic entropy with c=1.000 (+-0.01) and R^2 > 0.9999",
+    "Single-particle modular Hamiltonian h_mod converges to exact relativistic Bisognano-Wichmann Lorentz boost envelope (R^2 > 0.995)"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh14_critical_cft_and_lorentz_boost.py",
+  "title": "EH-14 L=256 Critical CFT Continuum Limit & Emergent Bisognano-Wichmann Lorentz Boosts"
+}

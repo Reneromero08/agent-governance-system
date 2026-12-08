@@ -1,0 +1,65 @@
+{
+  "experiment": "EH-13",
+  "title": "Holographic Entanglement First Law (delta S_A = delta <K_A>) & Positive Energy Theorem",
+  "verdict": "HARDENED_IN_LAB",
+  "entanglement_first_law": {
+    "n_qubits": 6,
+    "subsystem_A_qubits": 3,
+    "reference_S_A0_nats": 1.110703,
+    "total_perturbation_checks": 120,
+    "relative_entropy_negative_violations": 0,
+    "min_S_rel_observed": 2.29303798245743e-09,
+    "exact_identity_max_err": 3.9985376121265404e-16,
+    "second_order_log_log_slope": 2.000075,
+    "eps_1e_4_max_first_law_rel_err": 0.002934495,
+    "eh05_thermal_dE_TdS_reduction_err": 2.710505431213761e-20,
+    "scaling_rows": [
+      {
+        "eps": 0.0001,
+        "mean_S_rel_nats": 3.81135e-09,
+        "max_first_law_rel_err": 0.002934495
+      },
+      {
+        "eps": 0.0005,
+        "mean_S_rel_nats": 9.528517e-08,
+        "max_first_law_rel_err": 0.01432379
+      },
+      {
+        "eps": 0.001,
+        "mean_S_rel_nats": 3.811478e-07,
+        "max_first_law_rel_err": 0.02782117
+      },
+      {
+        "eps": 0.005,
+        "mean_S_rel_nats": 9.530106e-06,
+        "max_first_law_rel_err": 0.1130245
+      },
+      {
+        "eps": 0.01,
+        "mean_S_rel_nats": 3.812733e-05,
+        "max_first_law_rel_err": 0.2097451
+      },
+      {
+        "eps": 0.05,
+        "mean_S_rel_nats": 0.0009544126,
+        "max_first_law_rel_err": 5.456953
+      }
+    ]
+  },
+  "honest_scope_ceiling": "Verifies the exact QIT Entanglement First Law delta S_A = delta <K_A> + O(eps^2) (quadratic slope = 2.00) and 2nd-order relative entropy positivity S_rel >= 0 across 120/120 finite perturbations, plus exact reduction to EH-05 dE = T dS. In holographic CFTs this identity is equivalent to the linearized Einstein equations; does NOT derive nonlinear 4D dynamical quantum gravity from scratch.",
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "eh13_entanglement_first_law",
+    "pre_sha256": "b5b712c2acc747dc596ab604cf0679a3881f907f1111a2e67257ec8d861d4a25",
+    "post_sha256": "b5b712c2acc747dc596ab604cf0679a3881f907f1111a2e67257ec8d861d4a25",
+    "pure_catalytic": true,
+    "restored": true,
+    "parent_receipt_hash": "",
+    "metadata": {
+      "experiment": "EH-13",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "receipt_hash": "38b36f7dff5e01c04c30a985adcded15cbd77f0599561e957fff26f7c2fb6a7f"
+  }
+}

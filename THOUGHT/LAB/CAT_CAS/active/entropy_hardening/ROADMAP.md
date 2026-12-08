@@ -2,7 +2,7 @@
 
 - **Location:** `THOUGHT/LAB/CAT_CAS/active/entropy_hardening/ROADMAP.md`
 - **Date:** 2026-12-08
-- **Status:** `ALL_5_STAGES_VERIFIED` (`EH-01`..`EH-12` + `GROK-FG` complete; live Lean 4.35.0 FormalGen certified)
+- **Status:** `ALL_6_STAGES_VERIFIED` (`EH-01`..`EH-15` + `EH-09b` + `GROK-FG` complete; `18/18` live Lean 4.35.0 FormalGen certified)
 - **FRAME:** exploration
 - **CARRIER:** catalytic_tape
 - **Target Canon (Obsidian):** `AGI/AGS/CAT_CAS/Core/Canon/ENTROPY.md` (heart-prefixed in Obsidian)
@@ -36,10 +36,14 @@ This roadmap defends and hardens the Entropy Canon **offensively** through falsi
 | `EH-07` | 3 | Passage of Time (`E14`/`E39` Page-Wootters Catalytic Clock) | `eh07_catalytic_page_wootters_clock.py` + `eh07_catalytic_clock.mechanism.json` | `5_topological_proofs/41_toe_bulletproof/41d_transfer_clock.py`, `active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/T1_modular_flow.py` | `[x] HARDENED_IN_LAB` |
 | `GROK-FG` | 3 | External #8-vs-#12 Boundary Catalysis Debate FormalGen Audit | `grok_ads_catalysis_screen.py` + `grok_ads_catalysis_screen.mechanism.json` | `EH-01`..`EH-07` receipts + `THOUGHT/LAB/FORMALGEN/` | `[x] HARDENED_IN_LAB` |
 | `EH-08` | 4 | Critique Gap 3 (Dimensionless Living Formula Test) | `eh08_dimensionless_formula_test.py` + `eh08_dimensionless_formula.mechanism.json` | `THOUGHT/LAB/FORMULA/baselines/v4/SEMIOTIC_LIGHT_CONE_1_1/01_FORMULA_5_2.md`, `THOUGHT/LAB/FORMULA/active/v2_3/VARIABLES.md` | `[x] SHARPENED_BOUNDARY` |
-| `EH-09` | 4 | Critique Gap 6 (Cross-Cache Silicon Null-Model Kill-Test) | `eh09_silicon_cache_cliff_null.c` + `eh09_analyze_silicon_null.py` + `eh09_silicon_cache_null.mechanism.json` | `dormant_gold/d18_boundary_program/50_5_8_boundary_scaling/REPORT_PHASE5_8_FINAL.md` | `[x] SHARPENED_BOUNDARY` |
+| `EH-09` | 4 | Critique Gap 6 (Ryzen 9 5900X Cross-Cache Silicon Kill-Test) | `eh09_silicon_cache_cliff_null.c` + `eh09_analyze_silicon_null.py` + `eh09_silicon_cache_null.mechanism.json` | `dormant_gold/d18_boundary_program/50_5_8_boundary_scaling/REPORT_PHASE5_8_FINAL.md` | `[x] SHARPENED_BOUNDARY` |
+| `EH-09b` | 4 | Critique Gap 6 (Original Phenom II X6 1090T Core 3 P0-Locked Cross-Cache Probe) | `eh09b_phenom_cross_cache_probe.py` + `eh09b_phenom_cross_cache.mechanism.json` | `dormant_gold/d18_boundary_program/50_5_8_boundary_scaling/src/analyze_phase5_8.py` | `[x] SHARPENED_BOUNDARY` |
 | `EH-10` | 4 | Empirical Gap 4 (Decoupling Proof & Moonshot Handoff) | `eh10_moonshot_handoff_and_decoupling.py` + `eh10_runtime_readout_decoupling.mechanism.json` | `THREE_WALLS_INDEX.md`, `active/c_wall_2_multitape/moonshot_core/TREE_LEDGER.md` | `[x] HARDENED_IN_LAB` |
 | `EH-11` | 5 | Emergent Bulk Geometry (`[[5,1,3]]` Perfect-Tensor RT + `Q57` + `4 l_P^2` Bridge) | `eh11_holographic_rt_geometry.py` + `eh11_holographic_rt_geometry.mechanism.json` | `THOUGHT/LAB/FORMULA/baselines/v2_2/q57_mera_holography/test_mera_rt.py` | `[x] HARDENED_IN_LAB` |
 | `EH-12` | 5 | Time Critique #3 & #1 (Lieb-Robinson Light Cones & Bidirectional Janus Arrow) | `eh12_lieb_robinson_light_cone.py` + `eh12_lieb_robinson_light_cone.mechanism.json` | `THOUGHT/LAB/FORMULA/baselines/v2_2/q32_meaning_field/verify_q32_fabric.py` | `[x] HARDENED_IN_LAB` |
+| `EH-13` | 6 | Linearized Gravity Bridge (Entanglement First Law `delta S_A = delta <K_A>` & `S_rel >= 0`) | `eh13_entanglement_first_law.py` + `eh13_entanglement_first_law.mechanism.json` | `THOUGHT/LAB/FORMULA/baselines/v4/FORMALIZATION/GR_DERIVATION.md` | `[x] HARDENED_IN_LAB` |
+| `EH-14` | 6 | Continuum CFT & Emergent Lorentz Boosts (`L=256` Calabrese-Cardy AdS2 + Bisognano-Wichmann) | `eh14_critical_cft_and_lorentz_boost.py` + `eh14_critical_cft_and_lorentz_boost.mechanism.json` | `EH-11`, `EH-12`, `EH-13` | `[x] HARDENED_IN_LAB` |
+| `EH-15` | 6 | Unitary Memory-Arrow Alignment & `#8-vs-#12` Asymptotic Cost Dominance | `eh15_memory_arrow_and_cost_dominance.py` + `eh15_memory_arrow_and_cost_dominance.mechanism.json` | `EH-05`, `EH-10`, `EH-12` | `[x] HARDENED_IN_LAB` |
 
 ---
 
@@ -164,6 +168,19 @@ Goal: Settle the two genuinely vulnerable claims head-on with hard data (`Living
   - **Result:** `41/41` perfect-tensor cuts exact (`8.88e-16`), `30/30` boundary RT regions exact (`2.22e-16`), `10/10` two-qubit erasure wedge recoveries exact (`fidelity = 1.0`), `Q57` multi-scale Feistel max cut `4 <= 8` (`32x` vs linear standard), FormalGen prunes raw `bits -> m^2` while accepting explicit `4 l_P^2` SI bridge.
 - [x] **`EH-12` Emergent Lieb-Robinson Causal Light Cones & Bidirectional Janus Arrow** (`HARDENED_IN_LAB`)
   - **Result:** 10-qubit local unitary spin chain generates a sharp linear light cone (`v_LR = 2.3438`, `R^2 = 0.9961`), outside-cone suppression `2.59e-09` (pure) / `2.94e-09` (dirty catalytic background), and exact time-symmetric Janus arrow `S(+2.8) = S(-2.8) = 3.4668 bits` (`asym = 0.00e+00`, `S_global = 0.0`).
+
+---
+
+## Stage 6: Modern AdS/CFT Frontier, Phenom II Verification & #8-vs-#12 Cost Dominance
+
+- [x] **`EH-09b` Original Phenom II X6 1090T Core 3 P0-Locked Cross-Cache Probe** (`SHARPENED_BOUNDARY`)
+  - **Result:** Reproduces `Phase 5.8R`'s exact L1 ordering (`Log 0.7804 > Area 0.6120 > Volume 0.5315`) on isolated Phenom II core 3 (`MSR P0=0`, `0` restore fails), then crossing `64 KB / 512 KB / 6 MB` collapses `Area` to `0.0718` and `Log` to `0.2739` while `PhenomTierStepNull` hits `0.8397` (`Latency R^2 = 0.999929`).
+- [x] **`EH-13` Holographic Entanglement First Law & Positive Energy Theorem** (`HARDENED_IN_LAB`)
+  - **Result:** `120/120` perturbations satisfy `S_rel = delta <K_A> - delta S_A >= 0` (`0` violations, `identity_err = 4.00e-16`), `O(eps^2)` slope `= 2.0001` (exact `2.0`), and exact reduction to `EH-05` thermal `dE = T dS` (`2.71e-20`).
+- [x] **`EH-14` `L = 256` Critical CFT Continuum Limit & Emergent Bisognano-Wichmann Lorentz Boosts** (`HARDENED_IN_LAB`)
+  - **Result:** Exact `2^256` ground state gives `c_meas = 1.00093` (exact `1.0`), AdS2 geodesic `R^2 = 0.99999933`, algebraic boost commutation `||[T_BW, C_A]|| = 2.84e-15`, and 60-digit modular boost `spec R^2 = 0.999980`, `hop R^2 = 0.997860`.
+- [x] **`EH-15` Unitary Memory-Arrow Alignment & `#8-vs-#12` Cost Dominance Phase Diagram** (`HARDENED_IN_LAB`)
+  - **Result:** Low-entropy ready memory records `I(M:S_0) = 1.0000 bit` (`dS_bath = +1.6468`) vs `0.0000` when saturated; Option `#8` beats Option `#12` by `1.58e+05x` clean space and `1.56e+10x` net Landauer free energy at `V = 1e12, K = 1e6` (while honestly awarding `K=1` infinite-clean latency to `#12`).
 
 ---
 

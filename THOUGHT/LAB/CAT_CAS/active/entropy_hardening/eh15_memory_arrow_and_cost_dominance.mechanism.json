@@ -1,0 +1,155 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "simulation_workload_and_memory_branch",
+  "exit_object": "memory_arrow_and_cost_phase_diagram",
+  "mechanism_id": "cat_cas_eh15_memory_and_cost_dominance",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Unitary record coupling CNOT(S->M) requires low-entropy ready memory |0>_M (saturated I/2 yields 0 mutual info)",
+        "Option #8 uses Williams O(sqrt(V log V)) clean space and 0 J reversible cycles plus Q_query readout bits vs Option #12 Omega(K*V)"
+      ],
+      "description": "Certifies unitary alignment of observer memory formation with the low-entropy boundary direction and the two-regime #8-vs-#12 asymptotic cost dominance phase diagram.",
+      "domain_proof_id": "proof_eh15_memory_arrow_and_option8_dominance",
+      "dst": "memory_arrow_and_cost_phase_diagram",
+      "law_expr": "I_ready == 1; I_sat == 0; S_clean_12/S_clean_8 == sqrt(V/log V); E_12/E_8 == V/Q_query",
+      "morphism_id": "memory_and_asymptotic_cost_map",
+      "nonzero_guards": [
+        "bulk_bits_V > 64"
+      ],
+      "parameters": [
+        [
+          "macro_query_bits",
+          64.0
+        ],
+        [
+          "temperature_K",
+          300.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "simulation_workload_and_memory_branch"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Simulation bulk size V (bits) and counterfactual run count K.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "bulk_state_bits",
+          "lower": 1000.0,
+          "math_type": "scalar",
+          "name": "bulk_bits_V",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1e12
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "count",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "counterfactual_runs",
+          "lower": 1.0,
+          "math_type": "integer",
+          "name": "runs_K",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1000000.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "simulation_workload_and_memory_branch",
+      "witness": {
+        "bulk_bits_V": 1e12,
+        "runs_K": 1000000.0
+      }
+    },
+    {
+      "description": "Memory-arrow mutual info separation and Option #8 vs #12 clean-space and free-energy advantage ratios.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "ready_memory_mutual_info",
+          "lower": 0.999,
+          "math_type": "scalar",
+          "name": "I_ready_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "clean_space_advantage_ratio",
+          "lower": 10.0,
+          "math_type": "scalar",
+          "name": "clean_space_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1e12
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "memory_arrow_and_cost_phase_diagram",
+      "witness": {
+        "I_ready_bits": 1.0,
+        "clean_space_ratio": 158389.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_eh05_landauer_si_bridge",
+    "cat_cas_eh10_runtime_readout_decoupling",
+    "cat_cas_eh12_lieb_robinson_light_cone"
+  ],
+  "predeclared_test_criteria": [
+    "Low-entropy ready memory records I(M:S_0) == 1.0 bit while bath entropy grows; saturated I/2 records 0.0 bits",
+    "Option #8 dominates Option #12 by > 10^5x clean space and > 10^10x net Landauer free energy at V=1e12, K=1e6",
+    "Two-regime phase diagram honestly awards K=1 infinite-clean wall-clock latency to Option #12"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh15_memory_arrow_and_cost_dominance.py",
+  "title": "EH-15 Unitary Memory-Arrow Alignment & #8-vs-#12 Cost Dominance Phase Diagram"
+}

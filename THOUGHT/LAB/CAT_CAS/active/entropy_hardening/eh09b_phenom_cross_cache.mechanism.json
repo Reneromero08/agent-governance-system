@@ -1,0 +1,136 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "phenom_isolated_catalytic_workload",
+  "exit_object": "phenom_tier_geometry_cloud",
+  "mechanism_id": "cat_cas_eh09b_phenom_cross_cache",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Runs exact Phase 5.8R byte-by-byte forward+reverse catalytic XOR on original Phenom II X6 1090T core 3",
+        "Core 3 isolated via isolcpus=2-5, idle=poll, P0 frequency locked via wrmsr 0xC0010062=0"
+      ],
+      "description": "Maps catalytic working set across Phenom II K10 64 KB L1D, 512 KB L2, 6 MB L3, and DRAM cliffs into exact 15-feature Phase 5.8R boundary-cloud thickness, reproducing L1 ordering while proving cross-tier collapse of Area/Log to cache-tier steps.",
+      "domain_proof_id": "proof_eh09b_phenom_cross_cache_null",
+      "dst": "phenom_tier_geometry_cloud",
+      "law_expr": "L1_thick_log_R2=0.78; cross_tier_area_R2=0.07; tier_step_null_R2=0.84; restore_fails==0",
+      "morphism_id": "phenom_k10_cache_tier_map",
+      "nonzero_guards": [
+        "working_set_bytes >= 512"
+      ],
+      "parameters": [
+        [
+          "phenom_l1d_bytes",
+          65536.0
+        ],
+        [
+          "phenom_l2_bytes",
+          524288.0
+        ],
+        [
+          "phenom_l3_bytes",
+          6291456.0
+        ]
+      ],
+      "provenance": "standard",
+      "retained_from": null,
+      "src": "phenom_isolated_catalytic_workload"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Exact Phase 5.8R catalytic XOR workload (256 B .. 8 MB tape, 512 B .. 16 MB working set) on P0-locked Phenom II core 3.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bytes",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "working_set_bytes",
+          "lower": 512.0,
+          "math_type": "scalar",
+          "name": "working_set_bytes",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16777216.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "phenom_isolated_catalytic_workload",
+      "witness": {
+        "working_set_bytes": 8192.0
+      }
+    },
+    {
+      "description": "Measured 15-feature Phase 5.8R boundary thickness and zero-failure FNV-1a catalytic restoration on Phenom II.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "phase58_thickness_nn",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "thickness_nn",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 20.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "count",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_failures",
+          "lower": 0.0,
+          "math_type": "integer",
+          "name": "restore_fails",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "phenom_tier_geometry_cloud",
+      "witness": {
+        "restore_fails": 0.0,
+        "thickness_nn": 1.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_eh09_silicon_cache_null"
+  ],
+  "predeclared_test_criteria": [
+    "Reproduces Phase 5.8R L1 ordering (Log > Area > Volume) on original Phenom II core 3 (MSR P0=0)",
+    "Cross-tier 256 B .. 8 MB tape collapses smooth Area/Log fits while Phenom cache-tier step null dominates",
+    "0 bit-exact FNV-1a restoration failures through 16 MB DRAM working set"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh09b_phenom_cross_cache_probe.py",
+  "title": "EH-09b Live Phenom II X6 1090T Cross-Cache Verification (Exact Phase 5.8R Geometry)"
+}
