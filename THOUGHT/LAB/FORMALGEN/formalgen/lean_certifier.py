@@ -16,6 +16,7 @@ Implements FormalGen's core anti-cheating verification contract:
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 import shutil
 import subprocess
@@ -244,6 +245,41 @@ class LeanCertificationResult:
     compiler_output: str
 
 
+def find_lean_binary() -> Optional[str]:
+    """Locate Lean 4 binary across env override, PATH, ELAN_HOME/bin, and ELAN_HOME/toolchains."""
+    for env_key in ("THOUGHT_LEAN_BIN", "LEAN_BIN"):
+        override = os.environ.get(env_key)
+        if override and Path(override).is_file():
+            return override
+    on_path = shutil.which("lean")
+    if on_path:
+        return on_path
+
+    elan_home = Path(os.environ.get("ELAN_HOME") or (Path.home() / ".elan"))
+    exe_suffix = ".exe" if os.name == "nt" else ""
+    direct = elan_home / "bin" / f"lean{exe_suffix}"
+    if direct.is_file():
+        return str(direct)
+
+    toolchains_dir = elan_home / "toolchains"
+    if toolchains_dir.is_dir():
+        # Prefer the CAT_CAS pinned toolchain when present (e.g. leanprover/lean4:v4.35.0)
+        lab_root = Path(__file__).resolve().parents[2]
+        tc_file = lab_root / "CAT_CAS" / "_lib" / "lean" / "lean-toolchain"
+        if tc_file.is_file():
+            raw = tc_file.read_text(encoding="utf-8").strip()
+            if raw:
+                slug = raw.replace("/", "--").replace(":", "---")
+                cand = toolchains_dir / slug / "bin" / f"lean{exe_suffix}"
+                if cand.is_file():
+                    return str(cand)
+        for tc in sorted(toolchains_dir.iterdir(), reverse=True):
+            cand = tc / "bin" / f"lean{exe_suffix}"
+            if cand.is_file():
+                return str(cand)
+    return None
+
+
 def certify_lean_source(
     lean_source: str,
     original_locked_source: Optional[str] = None,
@@ -253,6 +289,7 @@ def certify_lean_source(
     audit_errs = list(audit_lean_certificate(lean_source))
     _, lock_sha = extract_locked_skeleton(lean_source)
     cert_sha = hashlib.sha256(lean_source.encode("utf-8")).hexdigest()
+    lean_bin = find_lean_binary()
 
     if original_locked_source is not None:
         ok_lock, msg = verify_repair_preserves_lock(original_locked_source, lean_source)
@@ -263,14 +300,13 @@ def certify_lean_source(
         return LeanCertificationResult(
             passed=False,
             status="failed",
-            lean_binary_available=shutil.which("lean") is not None,
+            lean_binary_available=lean_bin is not None,
             lock_sha256=lock_sha,
             certificate_sha256=cert_sha,
             audit_errors=tuple(audit_errs),
             compiler_output="",
         )
 
-    lean_bin = shutil.which("lean")
     if lean_bin is None:
         return LeanCertificationResult(
             passed=True,
@@ -279,7 +315,7 @@ def certify_lean_source(
             lock_sha256=lock_sha,
             certificate_sha256=cert_sha,
             audit_errors=(),
-            compiler_output="lean binary not on PATH; static lock + axiom audit passed",
+            compiler_output="lean binary not found on PATH or ELAN_HOME/toolchains; static lock + axiom audit passed",
         )
 
     with tempfile.TemporaryDirectory(prefix="formalgen_lean_") as td:

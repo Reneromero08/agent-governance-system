@@ -246,3 +246,28 @@ def test_pipeline_end_to_end_and_all_four_receipt_layers():
     assert {r_tape["layer"], r_holo["layer"], r_formula["layer"], r_chat["layer"]} == set(
         lab_receipt.VALID_LAYERS
     )
+
+
+def test_real_lean_kernel_verification_and_broken_tactic_rejection():
+    from formalgen import certify_lean_source, find_lean_binary, generate_mechanism_lean
+
+    lean_bin = find_lean_binary()
+    if lean_bin is None:
+        pytest.skip("Lean 4 binary not installed in PATH or ELAN_HOME/toolchains")
+
+    mech = get_mechanism_by_id("cat_cas_xor_tape")
+    src, _ = generate_mechanism_lean(mech)
+
+    # 1. Valid certificate must compile cleanly in the real Lean 4 kernel
+    ok = certify_lean_source(src)
+    assert ok.passed is True
+    assert ok.lean_binary_available is True
+    assert ok.status == "lean_kernel_verified", ok
+
+    # 2. A broken tactic inside the editable proof block preserves lock but MUST fail the Lean kernel
+    broken = src.replace("exact f.domain_ok x hx", "exact trivial", 1)
+    assert broken != src
+    bad = certify_lean_source(broken, original_locked_source=src)
+    assert bad.passed is False
+    assert bad.status == "failed"
+    assert any("LEAN_KERNEL_ERROR" in e for e in bad.audit_errors)

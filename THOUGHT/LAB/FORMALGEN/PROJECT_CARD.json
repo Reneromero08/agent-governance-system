@@ -7,7 +7,7 @@
     "arXiv:2611.41809v1"
   ],
   "one_line_purpose": "Category-theoretic mechanism algebra for THOUGHT/LAB: exact field-signature typing, rational joint feasibility, zero-search chain certificates, and Lean 4 certificates protected by a locked-statement repair guard.",
-  "honest_limitations": "A 12-mechanism Lab corpus with 3 negative controls, not the 2,225-paper materials benchmark of the source paper. Lean kernel execution requires a local `lean` binary on PATH; without it certification stops at static lock + axiom audit (`audited_no_lean_binary`) and is never claimed as verified. The feasibility screen is linear plus exact rational witness verification, so nonlinear identities (Df, Kc, c_sem) are reported as omitted constraints. Object witnesses are declared and re-checked, not physically correct. A certified chain proves diagram and rational-domain consistency, never that the underlying law is true.",
+  "honest_limitations": "A 12-mechanism Lab corpus with 3 negative controls, not the 2,225-paper materials benchmark of the source paper. Lean kernel execution auto-discovers lean via PATH or ELAN_HOME/toolchains (preferring pinned v4.35.0); on hosts without any Lean binary it falls back honestly to static lock + axiom audit (`audited_no_lean_binary`). The feasibility screen is linear plus exact rational witness verification, so nonlinear identities (Df, Kc, c_sem) are reported as omitted constraints. A certified chain proves diagram and rational-domain consistency, never that the underlying empirical law holds in nature.",
   "do_not_cite": [
     "the 12-mechanism corpus as a reproduction of the 2,225-paper materials benchmark",
     "Lean kernel verification when no `lean` binary is on PATH",
@@ -21,7 +21,8 @@
     "Savant Bridge 4 coherence chain: formula_kuramoto_threshold -> agents_lilq_context_rescue",
     "Savant Bridge 5 regime chain: formula_meaning_wave_speed -> agents_market_shift_regime",
     "shares _lib/spectral.py definitions of participation ratio and power-law alpha with EIGEN_HOLO and FORMULA",
-    "pins Lean toolchain leanprover/lean4:v4.35.0 from CAT_CAS/_lib/lean/lakefile.toml"
+    "pins Lean toolchain leanprover/lean4:v4.35.0 from CAT_CAS/_lib/lean/lakefile.toml",
+    "keeps the arXiv:2611.41809v1 sunflower/bamboo coupling mechanics as an optional reference record"
   ],
   "path": "FORMALGEN"
 }

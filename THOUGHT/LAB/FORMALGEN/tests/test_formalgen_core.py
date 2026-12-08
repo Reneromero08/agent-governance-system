@@ -673,11 +673,16 @@ def test_generated_lean_is_lean_4_35_shaped_and_certifies(mech) -> None:
     assert result.status in ("lean_kernel_verified", "audited_no_lean_binary")
     assert len(result.certificate_sha256) == 64
 
-    if shutil.which("lean") is None:
+    from formalgen.lean_certifier import find_lean_binary
+
+    if find_lean_binary() is None:
         # Honest status: static audit passed, no kernel execution available.
         assert result.status == "audited_no_lean_binary"
         assert result.lean_binary_available is False
         assert "PATH" in result.compiler_output
+    else:
+        assert result.status == "lean_kernel_verified"
+        assert result.lean_binary_available is True
 
 
 def test_chain_lean_certificate_encodes_all_chain_steps() -> None:

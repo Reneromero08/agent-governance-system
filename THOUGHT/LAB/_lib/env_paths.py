@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -60,6 +61,58 @@ def models_dir() -> Path:
 def llm_api_url(default: str = "http://127.0.0.1:1234/v1") -> str:
     """Return local OpenAI-compatible LLM endpoint without hardcoding LAN IPs."""
     return os.environ.get("THOUGHT_LLM_API_URL") or _load_env_cfg().get("llm_api_url") or default
+
+
+def _preferred_lean_toolchain_slug() -> Optional[str]:
+    tc_file = lab_root() / "CAT_CAS" / "_lib" / "lean" / "lean-toolchain"
+    if tc_file.is_file():
+        raw = tc_file.read_text(encoding="utf-8").strip()
+        if raw:
+            # elan stores "leanprover/lean4:v4.35.0" as "leanprover--lean4---v4.35.0"
+            return raw.replace("/", "--").replace(":", "---")
+    return None
+
+
+def _resolve_elan_tool(tool_name: str, env_keys: Tuple[str, ...]) -> Optional[str]:
+    for key in env_keys:
+        override = os.environ.get(key)
+        if override and Path(override).is_file():
+            return override
+    cfg_val = _load_env_cfg().get(f"{tool_name}_exe")
+    if cfg_val and Path(cfg_val).is_file():
+        return cfg_val
+    on_path = shutil.which(tool_name)
+    if on_path:
+        return on_path
+
+    elan_home = Path(os.environ.get("ELAN_HOME") or (Path.home() / ".elan"))
+    exe_suffix = ".exe" if os.name == "nt" else ""
+    direct = elan_home / "bin" / f"{tool_name}{exe_suffix}"
+    if direct.is_file():
+        return str(direct)
+
+    toolchains_dir = elan_home / "toolchains"
+    if toolchains_dir.is_dir():
+        preferred = _preferred_lean_toolchain_slug()
+        if preferred:
+            cand = toolchains_dir / preferred / "bin" / f"{tool_name}{exe_suffix}"
+            if cand.is_file():
+                return str(cand)
+        for tc in sorted(toolchains_dir.iterdir(), reverse=True):
+            cand = tc / "bin" / f"{tool_name}{exe_suffix}"
+            if cand.is_file():
+                return str(cand)
+    return None
+
+
+def lean_exe() -> Optional[str]:
+    """Locate the Lean 4 binary across PATH, ELAN_HOME/bin, and ELAN_HOME/toolchains."""
+    return _resolve_elan_tool("lean", ("THOUGHT_LEAN_BIN", "LEAN_BIN"))
+
+
+def lake_exe() -> Optional[str]:
+    """Locate the Lake build tool across PATH, ELAN_HOME/bin, and ELAN_HOME/toolchains."""
+    return _resolve_elan_tool("lake", ("THOUGHT_LAKE_BIN", "LAKE_BIN"))
 
 
 def _load_aliases() -> List[Tuple[str, str]]:

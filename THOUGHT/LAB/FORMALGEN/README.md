@@ -13,7 +13,7 @@ applied to AGS/THOUGHT/LAB and chained to the Lab's
 - **Status:** frontier instrument, calibrated on a 12-mechanism Lab corpus.
 - **Door:** `FORMALGEN/` (pillar `P2_FORMULA`, shared by CAT_CAS / EIGEN_HOLO /
   FORMULA / AGENTS).
-- **Tests:** `93 passed` - `PYTHONDONTWRITEBYTECODE=1 python3 -m pytest FORMALGEN/tests/test_formalgen_core.py -v`
+- **Tests:** `94 passed` - `PYTHONDONTWRITEBYTECODE=1 python3 -m pytest FORMALGEN/tests/test_formalgen_core.py -v`
 
 ---
 
@@ -52,7 +52,7 @@ FORMALGEN/
   corpus/
     lab_mechanisms.py          12 Lab mechanisms + 3 negative controls
   tests/
-    test_formalgen_core.py     93 deterministic tests
+    test_formalgen_core.py     94 deterministic tests
 ```
 
 ### Stage 1 - `schema.py`: typed objects and laws
