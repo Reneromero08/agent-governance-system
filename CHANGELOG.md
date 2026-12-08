@@ -2,6 +2,11 @@
 
 # Changelog
 
+## 2026-12-08: Consolidate THOUGHT/ into 5-door THOUGHT/LAB/ architecture and dissolve THOUGHT/DEPRECATED/
+
+- **Complete `THOUGHT/DEPRECATED/` absorption & removal:** All 8 projects (`1,545` files, `33.45 MB`: `EIGEN_ALIGNMENT`, `CAT_CHAT`, `COMPRESSION`, `FERAL_RESIDENT`, `LIL_Q`, `MCP_EXPERIMENTAL`, `TINY_COMPRESS`, `VECTOR_ELO`) were 100% SHA-256 verified into `THOUGHT/LAB/` (ledger: `THOUGHT/LAB/_refactor/ABSORPTION_LEDGER.json`) in `af863ab8`; `THOUGHT/DEPRECATED/` is now completely removed so `THOUGHT/` contains only `THOUGHT/LAB/`.
+- **Submodule sync (`.gitmodules`):** Updated `tripartite_discord` submodule path from `THOUGHT/LAB/FORMULA/v1/...` to `THOUGHT/LAB/FORMULA/baselines/v1/...` matching the chronological `FORMULA/` layout.
+
 ## 2026-12-08: Skip byte-identical R100 renames in `lab_checks.py` and sync `.criticignore` + Savant INBOX report
 
 - **Lab hook performance & rename hygiene (`CAPABILITY/TOOLS/utilities/lab_checks.py`):** Kept full `classify_paths()` scope enforcement on all staged/pushed paths (including renames), while skipping content re-parsing on `R100` byte-identical renames and non-`.py`/`.json` blobs so large `git mv` refactors inside `THOUGHT/LAB/` do not trip on pre-existing 0-byte negative-test fixtures.
