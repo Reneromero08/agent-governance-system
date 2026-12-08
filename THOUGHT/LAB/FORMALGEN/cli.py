@@ -1,0 +1,797 @@
+#!/usr/bin/env python3
+"""FormalGen command-line interface for ``THOUGHT/LAB`` science payload.
+
+Subcommands
+-----------
+``check``
+    Register mechanisms through the full :class:`FormalGenPipeline`
+    (source review + Lean 4.35 kernel certificate + canonical
+    ``thought.catalytic_receipt.v1`` receipt) and fail closed on any rejection.
+
+    * ``check [path ...]`` -- check exactly the listed ``*.mechanism.json`` files.
+    * ``check --changed``  -- inspect ``git diff --cached --name-only``; exit 0
+      immediately when no staged path touches the science surface, otherwise
+      validate every staged mechanism file plus the built-in corpus (unless
+      ``--skip-corpus``) and the 3-mechanism Savant custody chain.
+    * ``check``            -- discover every ``*.mechanism.json`` below
+      ``THOUGHT/LAB``, register the 12-mechanism corpus, run the Fig. 5
+      compositional-graph pruning check and certify the Savant custody chain.
+
+``graph``
+    Fig. 5 pruning metrics plus zero-search certified chains over the corpus and
+    every discovered mechanism file (deduplicated by ``mechanism_id``).
+
+``certify``
+    Full pipeline certification for one mechanism (corpus id or file path),
+    returning the Lean status, lock/record digests and canonical receipt.
+
+The CLI is executable from any working directory; it puts the ``FORMALGEN``
+directory on ``sys.path`` itself and uses no third-party dependencies beyond the
+repository's stdlib/Lean toolchain.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+
+FORMALGEN_DIR = Path(__file__).resolve().parent
+LAB_ROOT = FORMALGEN_DIR.parent
+_DEFAULT_REPO_ROOT = LAB_ROOT.parent.parent
+
+if str(FORMALGEN_DIR) not in sys.path:
+    sys.path.insert(0, str(FORMALGEN_DIR))
+
+from corpus.lab_mechanisms import (  # noqa: E402  (path bootstrap must come first)
+    build_lab_mechanism_corpus,
+    get_mechanism_by_id,
+)
+from formalgen.compositional_graph import CompositionalGraph  # noqa: E402
+from formalgen.lean_certifier import (  # noqa: E402
+    find_lean_binary,
+    generate_mechanism_lean,
+)
+from formalgen.loader import (  # noqa: E402
+    discover_mechanism_files,
+    mechanism_from_json,
+)
+from formalgen.pipeline import FormalGenPipeline  # noqa: E402
+from formalgen.schema import MechanismRecord  # noqa: E402
+
+SAVANT_CUSTODY_CHAIN: Tuple[str, ...] = (
+    "cat_cas_xor_tape",
+    "holo_borrow_return",
+    "cat_chat_bundle_attest",
+)
+
+SCIENCE_PREFIXES: Tuple[str, ...] = (
+    "THOUGHT/LAB/FORMALGEN/",
+    "THOUGHT/LAB/FORMULA/active/v2_3/",
+)
+MECHANISM_SUFFIX = ".mechanism.json"
+
+GRAPH_MAX_LENGTH = 3
+GRAPH_MAX_CHAINS = 500
+CHANGED_SKIP_MESSAGE = "[formalgen] SKIP (no staged science/mechanism changes)"
+
+
+# --------------------------------------------------------------------------- #
+# Environment helpers
+# --------------------------------------------------------------------------- #
+def repo_root() -> Path:
+    """Best-effort repository root: ask git, else fall back to the path layout."""
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(LAB_ROOT), "rev-parse", "--show-toplevel"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return _DEFAULT_REPO_ROOT
+    if proc.returncode == 0 and proc.stdout.strip():
+        return Path(proc.stdout.strip()).resolve()
+    return _DEFAULT_REPO_ROOT
+
+
+def staged_paths(root: Path) -> List[str]:
+    """Staged paths relative to ``root`` (``git diff --cached --name-only``)."""
+    proc = subprocess.run(
+        ["git", "-C", str(root), "diff", "--cached", "--name-only"],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(
+            "git diff --cached failed: "
+            + (proc.stderr.strip() or proc.stdout.strip() or f"exit={proc.returncode}")
+        )
+    return [line.strip() for line in proc.stdout.splitlines() if line.strip()]
+
+
+def is_science_path(rel_path: str) -> bool:
+    posix = rel_path.replace("\\", "/")
+    if posix.endswith(MECHANISM_SUFFIX):
+        return True
+    return any(posix == prefix.rstrip("/") or posix.startswith(prefix) for prefix in SCIENCE_PREFIXES)
+
+
+# --------------------------------------------------------------------------- #
+# Reporting helpers
+# --------------------------------------------------------------------------- #
+def emit_json(payload: Dict[str, Any]) -> None:
+    sys.stdout.write(json.dumps(payload, indent=2, sort_keys=True, allow_nan=False) + "\n")
+
+
+def _relative(path: Path) -> str:
+    for base in (LAB_ROOT, _DEFAULT_REPO_ROOT):
+        try:
+            return path.resolve().relative_to(base.resolve()).as_posix()
+        except ValueError:
+            continue
+    return str(path)
+
+
+def _registered_sha256(pipeline: FormalGenPipeline) -> Dict[str, str]:
+    return {
+        mech.mechanism_id: pipeline.acceptance_record(mech.mechanism_id).record_sha256
+        for mech in pipeline.registered_mechanisms()
+    }
+
+
+def _register(
+    pipeline: FormalGenPipeline,
+    mech: MechanismRecord,
+    parent_receipt_hash: Optional[str],
+) -> Dict[str, Any]:
+    """Register one mechanism, converting any pipeline error into a report row."""
+    try:
+        record = pipeline.register_mechanism(mech, parent_receipt_hash=parent_receipt_hash)
+    except (KeyError, ValueError) as exc:
+        return {
+            "mechanism_id": mech.mechanism_id,
+            "registered": False,
+            "accepted": False,
+            "error": f"{type(exc).__name__}: {exc}",
+        }
+    receipt = record.canonical_receipt
+    return {
+        "mechanism_id": mech.mechanism_id,
+        "registered": True,
+        "accepted": bool(record.accepted),
+        "record_sha256": record.record_sha256,
+        "source_review_passed": bool(record.source_review.passed),
+        "source_review_issues": list(record.source_review.issues),
+        "lean_status": record.lean_certification["status"],
+        "lean_kernel_verified": record.lean_certification["status"] == "lean_kernel_verified",
+        "lean_lock_sha256": record.lean_certification["lock_sha256"],
+        "receipt_hash": receipt["receipt_hash"],
+        "receipt_errors": list(pipeline.receipt_module.verify_receipt(receipt)),
+    }
+
+
+def _failure_rows(rows: Iterable[Dict[str, Any]]) -> List[str]:
+    failures: List[str] = []
+    for row in rows:
+        if row.get("accepted"):
+            continue
+        label = row.get("mechanism_id") or row.get("path") or "<unknown>"
+        detail: List[str] = []
+        if row.get("error"):
+            detail.append(str(row["error"]))
+        if row.get("source_review_issues"):
+            detail.append("source_review=" + "; ".join(row["source_review_issues"]))
+        if row.get("receipt_errors"):
+            detail.append("receipt=" + "; ".join(row["receipt_errors"]))
+        if row.get("lean_status") and not row.get("lean_kernel_verified"):
+            detail.append(f"lean_status={row['lean_status']}")
+        failures.append(f"{label}: " + (" | ".join(detail) if detail else "rejected"))
+    return failures
+
+
+def _chain_row(pipeline: FormalGenPipeline) -> Dict[str, Any]:
+    chain = pipeline.certify_chain(SAVANT_CUSTODY_CHAIN)
+    receipt = chain.get("canonical_receipt") or {}
+    lean = chain.get("lean") or {}
+    return {
+        "chain": list(SAVANT_CUSTODY_CHAIN),
+        "certified": bool(chain.get("certified")),
+        "reason": chain.get("reason"),
+        "chain_certificate_sha256": chain.get("chain_certificate_sha256"),
+        "lean_status": lean.get("status"),
+        "lean_kernel_verified": lean.get("status") == "lean_kernel_verified",
+        "receipt_hash": receipt.get("receipt_hash"),
+        "receipt_errors": list(chain.get("receipt_errors") or []),
+    }
+
+
+def _graph_payload(mechanisms: Sequence[MechanismRecord]) -> Dict[str, Any]:
+    graph = CompositionalGraph(mechanisms)
+    benchmark = graph.benchmark_pruning()
+    chains = graph.enumerate_certified_chains(
+        max_length=GRAPH_MAX_LENGTH, max_chains=GRAPH_MAX_CHAINS
+    )
+    return {
+        "mechanisms": [mech.mechanism_id for mech in mechanisms],
+        "mechanism_count": len(mechanisms),
+        "benchmark": benchmark,
+        "chains_by_length": dict(chains["chains_by_length"]),
+        "total_certified_chains": chains["total_certified_chains"],
+        "compositional_boundary_edges": chains["compositional_boundary_edges"],
+        "rejected_chain_count": chains["rejected_chain_count"],
+        "truncated": chains["truncated"],
+        "max_length": chains["max_length"],
+        "sample_chains": list(chains["sample_chains"]),
+    }
+
+
+def _collect_mechanisms() -> Tuple[List[MechanismRecord], List[Dict[str, str]], List[str]]:
+    """Corpus + every discovered mechanism file, deduplicated by mechanism_id."""
+    ordered: Dict[str, MechanismRecord] = {}
+    for mech in build_lab_mechanism_corpus():
+        ordered.setdefault(mech.mechanism_id, mech)
+
+    discovered: List[Dict[str, str]] = []
+    failures: List[str] = []
+    for path in discover_mechanism_files(LAB_ROOT):
+        try:
+            mech = mechanism_from_json(path)
+        except ValueError as exc:
+            failures.append(f"{_relative(path)}: {exc}")
+            discovered.append({"path": _relative(path), "loaded": "false"})
+            continue
+        row = {
+            "path": _relative(path),
+            "mechanism_id": mech.mechanism_id,
+            "record_sha256": mech.sha256(),
+        }
+        if mech.mechanism_id in ordered:
+            row["deduplicated"] = "true"
+        else:
+            ordered[mech.mechanism_id] = mech
+        discovered.append(row)
+    return list(ordered.values()), discovered, failures
+
+
+# --------------------------------------------------------------------------- #
+# check: explicit mechanism files
+# --------------------------------------------------------------------------- #
+def _check_paths(paths: Sequence[str]) -> Tuple[int, Dict[str, Any]]:
+    pipeline = FormalGenPipeline()
+    rows: List[Dict[str, Any]] = []
+    parent: Optional[str] = None
+
+    for raw in paths:
+        path = Path(raw).expanduser()
+        if not path.is_absolute():
+            path = (Path.cwd() / path).resolve()
+        if not path.is_file():
+            rows.append(
+                {
+                    "path": str(path),
+                    "loaded": False,
+                    "accepted": False,
+                    "error": "file does not exist",
+                }
+            )
+            continue
+        try:
+            mech = mechanism_from_json(path)
+        except ValueError as exc:
+            rows.append({"path": str(path), "loaded": False, "accepted": False, "error": str(exc)})
+            continue
+        row = _register(pipeline, mech, parent)
+        row["path"] = str(path)
+        row["loaded"] = True
+        if row.get("receipt_hash"):
+            parent = row["receipt_hash"]
+        rows.append(row)
+
+    failures = _failure_rows(rows)
+    passed = not failures
+    return (
+        0 if passed else 1,
+        {
+            "command": "check",
+            "mode": "paths",
+            "passed": passed,
+            "lean_binary": find_lean_binary(),
+            "checked_files": rows,
+            "failures": failures,
+        },
+    )
+
+
+# --------------------------------------------------------------------------- #
+# check: changed-mode and full mode share one validators block
+# --------------------------------------------------------------------------- #
+def _validate_staged_mechanisms(
+    pipeline: FormalGenPipeline, staged: Sequence[str], root: Path
+) -> List[Dict[str, Any]]:
+    rows: List[Dict[str, Any]] = []
+    seen = _registered_sha256(pipeline)
+    parent: Optional[str] = None
+
+    for rel in staged:
+        if not rel.endswith(MECHANISM_SUFFIX):
+            continue
+        path = (root / rel).resolve()
+        if not path.is_file():
+            rows.append(
+                {
+                    "path": rel,
+                    "loaded": False,
+                    "accepted": True,
+                    "skipped": "staged mechanism file no longer exists on disk",
+                }
+            )
+            continue
+        try:
+            mech = mechanism_from_json(path)
+        except ValueError as exc:
+            rows.append({"path": rel, "loaded": False, "accepted": False, "error": str(exc)})
+            continue
+        if mech.mechanism_id in seen:
+            if seen[mech.mechanism_id] == mech.sha256():
+                rows.append(
+                    {
+                        "path": rel,
+                        "loaded": True,
+                        "accepted": True,
+                        "mechanism_id": mech.mechanism_id,
+                        "deduplicated": True,
+                        "record_sha256": mech.sha256(),
+                    }
+                )
+            else:
+                rows.append(
+                    {
+                        "path": rel,
+                        "loaded": True,
+                        "accepted": False,
+                        "mechanism_id": mech.mechanism_id,
+                        "record_sha256": mech.sha256(),
+                        "error": (
+                            f"mechanism_id {mech.mechanism_id!r} collides with a registered "
+                            "mechanism carrying different content"
+                        ),
+                    }
+                )
+            continue
+        row = _register(pipeline, mech, parent)
+        row["path"] = rel
+        row["loaded"] = True
+        if row.get("receipt_hash"):
+            parent = row["receipt_hash"]
+        seen[mech.mechanism_id] = mech.sha256()
+        rows.append(row)
+    return rows
+
+
+def _register_corpus(
+    pipeline: FormalGenPipeline, parent: Optional[str]
+) -> List[Dict[str, Any]]:
+    rows: List[Dict[str, Any]] = []
+    seen = _registered_sha256(pipeline)
+    for mech in build_lab_mechanism_corpus():
+        if mech.mechanism_id in seen:
+            if seen[mech.mechanism_id] == mech.sha256():
+                rows.append(
+                    {
+                        "mechanism_id": mech.mechanism_id,
+                        "registered": True,
+                        "accepted": True,
+                        "deduplicated": True,
+                        "record_sha256": seen[mech.mechanism_id],
+                    }
+                )
+            else:
+                rows.append(
+                    {
+                        "mechanism_id": mech.mechanism_id,
+                        "registered": True,
+                        "accepted": False,
+                        "record_sha256": seen[mech.mechanism_id],
+                        "error": (
+                            f"mechanism_id {mech.mechanism_id!r} was already registered with "
+                            "different content; the corpus record cannot be shadowed"
+                        ),
+                    }
+                )
+            continue
+        row = _register(pipeline, mech, parent)
+        if row.get("receipt_hash"):
+            parent = row["receipt_hash"]
+        rows.append(row)
+    return rows
+
+
+def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
+    root = repo_root()
+    staged = staged_paths(root)
+    relevant = [rel for rel in staged if is_science_path(rel)]
+
+    payload: Dict[str, Any] = {
+        "command": "check",
+        "mode": "changed",
+        "repo_root": str(root),
+        "staged_file_count": len(staged),
+        "relevant_paths": relevant,
+        "lean_binary": find_lean_binary(),
+        "passed": True,
+        "failures": [],
+    }
+
+    if not relevant:
+        payload["skipped"] = True
+        payload["message"] = CHANGED_SKIP_MESSAGE
+        return 0, payload
+
+    pipeline = FormalGenPipeline()
+    failures: List[str] = []
+
+    staged_rows = _validate_staged_mechanisms(pipeline, staged, root)
+    payload["staged_mechanisms"] = staged_rows
+    failures.extend(_failure_rows(staged_rows))
+
+    if skip_corpus:
+        payload["corpus_skipped"] = True
+        payload["savant_chain_skipped"] = True
+    else:
+        corpus_rows = _register_corpus(pipeline, None)
+        payload["corpus"] = {
+            "registered": len(corpus_rows),
+            "accepted": sum(1 for row in corpus_rows if row.get("accepted")),
+            "mechanisms": corpus_rows,
+        }
+        failures.extend(_failure_rows(corpus_rows))
+
+        chain = _chain_row(pipeline)
+        payload["savant_chain"] = chain
+        if not chain["certified"]:
+            failures.append(f"savant custody chain failed: {chain['reason']}")
+
+    payload["failures"] = failures
+    payload["passed"] = not failures
+    return (0 if payload["passed"] else 1), payload
+
+
+def _check_full(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
+    pipeline = FormalGenPipeline()
+    failures: List[str] = []
+    payload: Dict[str, Any] = {
+        "command": "check",
+        "mode": "full" if not skip_corpus else "full_skip_corpus",
+        "lean_binary": find_lean_binary(),
+        "corpus_skipped": bool(skip_corpus),
+    }
+
+    corpus_rows: List[Dict[str, Any]] = []
+    if skip_corpus:
+        payload["corpus"] = {"registered": 0, "accepted": 0, "mechanisms": []}
+    else:
+        corpus_rows = _register_corpus(pipeline, None)
+        payload["corpus"] = {
+            "registered": len(corpus_rows),
+            "accepted": sum(1 for row in corpus_rows if row.get("accepted")),
+            "mechanisms": corpus_rows,
+        }
+        failures.extend(_failure_rows(corpus_rows))
+
+    discovered_rows: List[Dict[str, Any]] = []
+    seen = _registered_sha256(pipeline)
+    parent: Optional[str] = None
+    for path in discover_mechanism_files(LAB_ROOT):
+        row: Dict[str, Any] = {"path": _relative(path)}
+        try:
+            mech = mechanism_from_json(path)
+        except ValueError as exc:
+            row.update({"loaded": False, "accepted": False, "error": str(exc)})
+            discovered_rows.append(row)
+            failures.append(f"{row['path']}: {exc}")
+            continue
+        row.update({"loaded": True, "mechanism_id": mech.mechanism_id})
+        if mech.mechanism_id in seen:
+            row["record_sha256"] = seen[mech.mechanism_id]
+            if seen[mech.mechanism_id] == mech.sha256():
+                row.update({"accepted": True, "deduplicated": True})
+            else:
+                row.update(
+                    {
+                        "accepted": False,
+                        "error": (
+                            f"mechanism_id {mech.mechanism_id!r} collides with a registered "
+                            "mechanism carrying different content"
+                        ),
+                    }
+                )
+                failures.append(f"{row['path']}: {row['error']}")
+            discovered_rows.append(row)
+            continue
+        registered = _register(pipeline, mech, parent)
+        row.update(registered)
+        row["path"] = _relative(path)
+        seen[mech.mechanism_id] = mech.sha256()
+        if registered.get("receipt_hash"):
+            parent = registered["receipt_hash"]
+        discovered_rows.append(row)
+
+    payload["discovered"] = discovered_rows
+    payload["discovered_accepted"] = sum(1 for row in discovered_rows if row.get("accepted"))
+    failures.extend(_failure_rows(discovered_rows))
+
+    mechanisms = list(pipeline.registered_mechanisms())
+    payload["graph"] = _graph_payload(mechanisms)
+
+    if skip_corpus:
+        payload["savant_chain"] = {"skipped": True}
+    else:
+        chain = _chain_row(pipeline)
+        payload["savant_chain"] = chain
+        if not chain["certified"]:
+            failures.append(f"savant custody chain failed: {chain['reason']}")
+
+    payload["failures"] = failures
+    payload["passed"] = not failures
+    return (0 if payload["passed"] else 1), payload
+
+
+# --------------------------------------------------------------------------- #
+# Command implementations
+# --------------------------------------------------------------------------- #
+def run_check(paths: Sequence[str], changed: bool, skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
+    if paths:
+        return _check_paths(paths)
+    if changed:
+        return _check_changed(skip_corpus)
+    return _check_full(skip_corpus)
+
+
+def run_graph() -> Tuple[int, Dict[str, Any]]:
+    mechanisms, discovered, failures = _collect_mechanisms()
+    graph = _graph_payload(mechanisms)
+    benchmark = graph["benchmark"]
+    passed = (
+        not failures
+        and graph["mechanism_count"] > 0
+        and benchmark["compositional_edge_count"] > 0
+        and graph["total_certified_chains"] > 0
+    )
+    return (
+        0 if passed else 1,
+        {
+            "command": "graph",
+            "passed": passed,
+            "lean_binary": find_lean_binary(),
+            "discovered": discovered,
+            "discovery_failures": failures,
+            **graph,
+        },
+    )
+
+
+def _load_certification_target(target: str) -> MechanismRecord:
+    candidate = Path(target).expanduser()
+    if candidate.suffix == ".json" or candidate.is_file():
+        if not candidate.is_file():
+            raise ValueError(f"{target}: mechanism file does not exist")
+        return mechanism_from_json(candidate)
+    return get_mechanism_by_id(target)
+
+
+def run_certify(target: str, emit_lean: bool) -> Tuple[int, Dict[str, Any]]:
+    mech = _load_certification_target(target)
+    pipeline = FormalGenPipeline()
+    row = _register(pipeline, mech, None)
+    accepted = bool(row.get("accepted"))
+    payload: Dict[str, Any] = {
+        "command": "certify",
+        "passed": accepted,
+        "mechanism_id": mech.mechanism_id,
+        "record_sha256": mech.sha256(),
+        "lock_sha256": row.get("lean_lock_sha256"),
+        "lean_kernel_verified": bool(row.get("lean_kernel_verified")),
+        "lean": {
+            "status": row.get("lean_status"),
+            "lean_kernel_verified": bool(row.get("lean_kernel_verified")),
+            "lock_sha256": row.get("lean_lock_sha256"),
+        },
+        "source_review": {
+            "passed": row.get("source_review_passed"),
+            "issues": row.get("source_review_issues", []),
+        },
+        "accepted": accepted,
+        "receipt_hash": row.get("receipt_hash"),
+        "canonical_receipt": (
+            pipeline.acceptance_record(mech.mechanism_id).canonical_receipt
+            if accepted or row.get("registered")
+            else None
+        ),
+        "failures": _failure_rows([row]),
+    }
+    if emit_lean:
+        payload["lean_source"] = generate_mechanism_lean(mech)[0]
+    return (0 if accepted else 1), payload
+
+
+# --------------------------------------------------------------------------- #
+# Human-readable output
+# --------------------------------------------------------------------------- #
+def _print_check(payload: Dict[str, Any]) -> None:
+    mode = payload.get("mode")
+    if payload.get("skipped") and payload.get("message"):
+        print(payload["message"])
+        return
+    if mode == "paths":
+        for row in payload["checked_files"]:
+            status = "ok" if row.get("accepted") else "FAIL"
+            print(f"[formalgen] file {status}: {row['path']}")
+    else:
+        corpus = payload.get("corpus") or {}
+        if payload.get("corpus_skipped"):
+            print("[formalgen] corpus: SKIPPED")
+        elif corpus:
+            print(
+                f"[formalgen] corpus: {corpus.get('accepted', 0)}/{corpus.get('registered', 0)} "
+                "mechanisms accepted"
+            )
+        if "discovered" in payload:
+            print(
+                f"[formalgen] discovered: {payload.get('discovered_accepted', 0)}/"
+                f"{len(payload['discovered'])} mechanism files accepted"
+            )
+        for row in payload.get("discovered", []):
+            if row.get("mechanism_id"):
+                status = "ok" if row.get("accepted") else "FAIL"
+                print(f"[formalgen]   {status}: {row['mechanism_id']} ({row['path']})")
+        graph = payload.get("graph")
+        if graph:
+            bench = graph["benchmark"]
+            print(
+                "[formalgen] graph: "
+                f"pairs={bench['total_directed_object_pairs']} "
+                f"kg={bench['kg_edge_count']} typed={bench['typed_edge_count']} "
+                f"compositional={bench['compositional_edge_count']} "
+                f"prune={bench['compositional_pruning_fraction']:.3f} "
+                f"chains={graph['total_certified_chains']} "
+                f"by_length={graph['chains_by_length']}"
+            )
+        chain = payload.get("savant_chain") or {}
+        if chain.get("skipped"):
+            print("[formalgen] savant custody chain: SKIPPED")
+        elif chain:
+            status = "certified" if chain.get("certified") else "FAILED"
+            print(
+                f"[formalgen] savant custody chain: {status} "
+                f"({' -> '.join(chain.get('chain') or [])})"
+            )
+    for failure in payload.get("failures", []):
+        print(f"[formalgen] FAIL: {failure}")
+    lean_bin = payload.get("lean_binary")
+    kernel_note = (
+        f"lean={lean_bin}" if lean_bin else "lean=unavailable (static audit only)"
+    )
+    verdict = "PASS" if payload.get("passed") else "FAIL"
+    print(f"[formalgen] {verdict} ({kernel_note})")
+
+
+def _print_graph(payload: Dict[str, Any]) -> None:
+    if payload.get("discovery_failures"):
+        for failure in payload["discovery_failures"]:
+            print(f"[formalgen] FAIL: {failure}")
+    bench = payload["benchmark"]
+    print(f"[formalgen] mechanisms: {payload['mechanism_count']}")
+    print(
+        "[formalgen] fig.5: "
+        f"pairs={bench['total_directed_object_pairs']} "
+        f"kg={bench['kg_edge_count']} typed={bench['typed_edge_count']} "
+        f"compositional={bench['compositional_edge_count']}"
+    )
+    print(
+        "[formalgen] pruning: "
+        f"typing={bench['typing_pruning_fraction']:.4f} "
+        f"compositional={bench['compositional_pruning_fraction']:.4f} "
+        f"precision(kg)={bench['kg_precision']:.4f} "
+        f"precision(typed)={bench['typed_precision']:.4f} "
+        f"precision(compositional)={bench['compositional_precision']:.4f}"
+    )
+    print(
+        "[formalgen] chains: "
+        f"total_certified={payload['total_certified_chains']} "
+        f"by_length={payload['chains_by_length']} "
+        f"boundary_edges={payload['compositional_boundary_edges']} "
+        f"rejected={payload['rejected_chain_count']}"
+    )
+    for chain in payload["sample_chains"]:
+        print(f"[formalgen]   chain[{chain['length']}]: {chain['chain_id']}")
+    print(f"[formalgen] {'PASS' if payload['passed'] else 'FAIL'}")
+
+
+def _print_certify(payload: Dict[str, Any], emit_lean: bool) -> None:
+    print(f"[formalgen] mechanism: {payload['mechanism_id']}")
+    print(f"[formalgen] record_sha256: {payload['record_sha256']}")
+    print(
+        f"[formalgen] lean: {payload['lean']['status']} "
+        f"(lock_sha256={payload['lock_sha256']})"
+    )
+    for issue in payload["source_review"]["issues"]:
+        print(f"[formalgen] source review: {issue}")
+    print(f"[formalgen] receipt_hash: {payload.get('receipt_hash')}")
+    for failure in payload.get("failures", []):
+        print(f"[formalgen] FAIL: {failure}")
+    print(f"[formalgen] {'PASS' if payload['passed'] else 'FAIL'}")
+    if emit_lean and payload.get("lean_source"):
+        print(payload["lean_source"])
+
+
+# --------------------------------------------------------------------------- #
+# Argument parsing / entry point
+# --------------------------------------------------------------------------- #
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="formalgen",
+        description="FormalGen category-theoretic verification CLI (Lean 4.35).",
+    )
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    check = subparsers.add_parser(
+        "check", help="register mechanisms through the full FormalGen pipeline"
+    )
+    check.add_argument("paths", nargs="*", help="explicit *.mechanism.json files to check")
+    check.add_argument("--json", dest="json_output", action="store_true", help="strict JSON output")
+    check.add_argument(
+        "--changed",
+        action="store_true",
+        help="only run when staged paths touch FORMALGEN, FORMULA v2_3 or a mechanism file",
+    )
+    check.add_argument(
+        "--skip-corpus", action="store_true", help="skip the built-in corpus and custody chain"
+    )
+
+    graph = subparsers.add_parser("graph", help="Fig. 5 pruning metrics and certified chains")
+    graph.add_argument("--json", dest="json_output", action="store_true", help="strict JSON output")
+
+    certify = subparsers.add_parser("certify", help="certify one mechanism by id or file path")
+    certify.add_argument("target", help="corpus mechanism id or *.mechanism.json path")
+    certify.add_argument("--json", dest="json_output", action="store_true", help="strict JSON output")
+    certify.add_argument("--emit-lean", action="store_true", help="emit the generated Lean source")
+
+    return parser
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        if args.command == "check":
+            code, payload = run_check(args.paths, args.changed, args.skip_corpus)
+            if args.json_output:
+                emit_json(payload)
+            else:
+                _print_check(payload)
+            return code
+        if args.command == "graph":
+            code, payload = run_graph()
+            if args.json_output:
+                emit_json(payload)
+            else:
+                _print_graph(payload)
+            return code
+        if args.command == "certify":
+            code, payload = run_certify(args.target, args.emit_lean)
+            if args.json_output:
+                emit_json(payload)
+            else:
+                _print_certify(payload, args.emit_lean)
+            return code
+    except (KeyError, ValueError, RuntimeError, OSError, subprocess.SubprocessError) as exc:
+        print(f"[formalgen] ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 1
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

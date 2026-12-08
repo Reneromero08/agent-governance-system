@@ -127,6 +127,12 @@ def main() -> int:
                              "--self-test"])
     if (TOOLS / "build_lab_map.py").is_file():
         ok &= run("lab_map", [sys.executable, str(TOOLS / "build_lab_map.py"), "--check"])
+    formalgen_cli = LAB.parent / "FORMALGEN" / "cli.py"
+    if formalgen_cli.is_file():
+        fg_cmd = [sys.executable, str(formalgen_cli), "check"]
+        if changed:
+            fg_cmd.append("--changed")
+        ok &= run("formalgen", fg_cmd)
     if changed:
         ok &= ascii_check()
     print("[lab_gate] OK" if ok else "[lab_gate] FAILED")

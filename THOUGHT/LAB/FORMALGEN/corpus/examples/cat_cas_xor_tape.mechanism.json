@@ -1,0 +1,217 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "tape_state",
+  "exit_object": "restored_receipt",
+  "mechanism_id": "example_cat_cas_xor_tape_json",
+  "morphisms": [
+    {
+      "assumptions": [
+        "XOR is an involution on fixed-width words"
+      ],
+      "description": "Pure catalytic restore: the tape substrate is bit-identical after the round trip.",
+      "domain_proof_id": "proof_cat_cas_xor_involution",
+      "dst": "restored_receipt",
+      "law_expr": "restored = XOR(XOR(tape, key), key); substrate_sha256(post) == substrate_sha256(pre)",
+      "morphism_id": "xor_tape_involution",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "word_width_bits",
+          64.0
+        ]
+      ],
+      "provenance": "source",
+      "retained_from": null,
+      "src": "tape_state"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Pre-state of a fixed-width reversible XOR custody tape.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "tape_occupancy",
+          "lower": 0.0,
+          "math_type": "probability",
+          "name": "tape_occupancy",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "xor_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "xor_entropy_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "xor_entropy_bits",
+              1.0
+            ],
+            [
+              "tape_occupancy",
+              -16.0
+            ]
+          ],
+          "description": "live XOR key entropy cannot exceed 16 bits times tape occupancy",
+          "rhs": 0.0,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "tape_state",
+      "witness": {
+        "tape_occupancy": 0.5,
+        "xor_entropy_bits": 4.0
+      }
+    },
+    {
+      "description": "Post-state custody receipt: XOR(XOR(tape, key), key) is the identity, so the substrate digest is preserved and the catalytic receipt is engraved.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "hash256",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "catalytic_receipt_hash",
+          "lower": 0.0,
+          "math_type": "receipt_hash",
+          "name": "catalytic_receipt_hash",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "hash256",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "substrate_sha256",
+          "lower": 0.0,
+          "math_type": "receipt_hash",
+          "name": "substrate_sha256",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "xor_involution_residual",
+          "lower": 0.0,
+          "math_type": "probability",
+          "name": "xor_involution_residual",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "tape_restored",
+          "lower": 0.0,
+          "math_type": "boolean",
+          "name": "tape_restored",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "xor_involution_residual",
+              1.0
+            ],
+            [
+              "tape_restored",
+              1.0
+            ]
+          ],
+          "description": "a tape reporting residual XOR drift cannot simultaneously claim restoration",
+          "rhs": 1.0,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "restored_receipt",
+      "witness": {
+        "catalytic_receipt_hash": 0.5,
+        "substrate_sha256": 0.5,
+        "tape_restored": 1.0,
+        "xor_involution_residual": 0.0
+      }
+    }
+  ],
+  "parent_mechanisms": [],
+  "predeclared_test_criteria": [
+    "substrate_sha256(pre) == substrate_sha256(post) bit-for-bit",
+    "receipt schema is thought.catalytic_receipt.v1 with pure_catalytic == true"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/_lib (XOR tape) + _schemas/RECEIPT_SCHEMA.md",
+  "title": "Reversible XOR tape custody"
+}
