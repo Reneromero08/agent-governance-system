@@ -5,7 +5,7 @@
 ## 2026-12-08: Skip byte-identical R100 renames in `lab_checks.py` and sync `.criticignore` + Savant INBOX report
 
 - **Lab hook performance & rename hygiene (`CAPABILITY/TOOLS/utilities/lab_checks.py`):** Kept full `classify_paths()` scope enforcement on all staged/pushed paths (including renames), while skipping content re-parsing on `R100` byte-identical renames and non-`.py`/`.json` blobs so large `git mv` refactors inside `THOUGHT/LAB/` do not trip on pre-existing 0-byte negative-test fixtures.
-- **Governance sync (`.criticignore`, `INBOX/`):** Updated `.criticignore` waiver paths to match the `CAT_CAS` Layer-0A flattened tree and filed `INBOX/12-08-2026-00-35_CAT_CAS_SAVANT_SYNTHESIS_AND_REFACTOR_REPORT.md` (`INBOX/INBOX.md` updated).
+- **Governance sync (`.criticignore`, `INBOX/`):** Updated `.criticignore` waiver paths to match the `CAT_CAS` Layer-0A flattened tree and Wave-2 partitions (`milestones/growing_rotor_finite_field/` and `d07_pmu_carrier_tomography/official/`), and filed `INBOX/12-08-2026-00-35_CAT_CAS_SAVANT_SYNTHESIS_AND_REFACTOR_REPORT.md` (`INBOX/INBOX.md` updated).
 
 ## 2026-12-07: Add justified `.criticignore` waivers for archived deterministic CAT_CAS frontier verifiers
 

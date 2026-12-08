@@ -22,15 +22,15 @@ THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/phase6b6/acquisition/gate_a/frequen
 # Family 10h holonomy integration v1 contract/compatibility auditors
 # Read-only deterministic schema/hash validators over frozen tomography summaries;
 # they perform no statistical experiments, so M-5 null-model heuristic does not apply.
-THOUGHT/LAB/CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/family10h_holonomy_integration_v1/i1_compatibility_audit.py
-THOUGHT/LAB/CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/family10h_holonomy_integration_v1/i2d_gap_contract.py
+THOUGHT/LAB/CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_holonomy_integration_v1/i1_compatibility_audit.py
+THOUGHT/LAB/CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_holonomy_integration_v1/i2d_gap_contract.py
 
 # CAT_CAS phase frontier independent mathematical/numerical reference oracles
 # Exact algebraic / Krylov expm_multiply / labelled-wave reference verifiers
 # (non-statistical deterministic checks against production recurrences).
-THOUGHT/LAB/CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_pair_scattering_krylov_independent_oracle.py
-THOUGHT/LAB/CAT_CAS/primitives/p02_phase_algebra/milestones/necklace_offdiagonal_pair_scattering_independent_oracle.py
-THOUGHT/LAB/CAT_CAS/primitives/p02_phase_algebra/milestones/necklace_two_body_phase_interaction_independent_oracle.py
+THOUGHT/LAB/CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/growing_rotor_pair_scattering_krylov_independent_oracle.py
+THOUGHT/LAB/CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/necklace_offdiagonal_pair_scattering_independent_oracle.py
+THOUGHT/LAB/CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/necklace_two_body_phase_interaction_independent_oracle.py
 
 # Phase-QEMU V11/V12/V13 fail-closed C source patch installers
 # Deterministic QEMU source-tree installers/validators (Kconfig/Meson/device C);
