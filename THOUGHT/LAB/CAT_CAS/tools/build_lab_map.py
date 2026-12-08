@@ -35,8 +35,8 @@ ROLE_DESCRIPTIONS = {
     "dormant_gold": {
         "d02_audio_phase_lane": "audio/waveform phase experiments + SILICON_PHONONIC_TARGET.md",
         "d04_physical_phase_carrier_p0": "P0 quartz phase-carrier build-readiness packet",
-        "d07_pmu_carrier_tomography": "Family 10h tomography (official/ vs screens/ + orbit_coupling/)",
-        "d11_cross_substrate_transfer": "imported audio/CATVM verification evidence",
+        "d07_pmu_carrier_tomography": "Family 10h tomography (official/ vs screens/ + orbit_coupling/; bulk >100 KB .tsv dumps in data/family10h_dumps/)",
+        "d11_cross_substrate_transfer": "imported audio/CATVM verification evidence (140 exact dupes retired via SNAPSHOT_CANONICAL_POINTERS.json; 9 unique preserved)",
         "d12_jacobian_holonomy_bridge": "exact weighted fiber trace = #SAT (pushforward open)",
         "d13_class_b_pdn_screen": "repaired Class B PDN screen (deferred)",
         "d14_k10_voltage_tape": "K10 MSR + catalytic tape restoration",
@@ -45,7 +45,7 @@ ROLE_DESCRIPTIONS = {
     },
     "primitives": {
         "p01_catalytic_tape": "50_3 ladder + 50_3b relational_carrier",
-        "p02_phase_algebra": "milestones/ partitioned into 6 family subdirs (see milestones/INDEX.md)",
+        "p02_phase_algebra": "milestones/ partitioned into 6 family subdirs + 5 growing_rotor_finite_field topic folders (see milestones/INDEX.md)",
         "p03_holo_runtime": "holo_runtime/ (schema 1.4.0) + 50_4 eigenbasis",
         "p03_qemu_phase_devices": "compiled Phase-QEMU V0..V13 devices (V13 = highest compiled gate)",
     },
@@ -178,9 +178,12 @@ def render_lab_map(tracks_count: int, neon_count: int, audit_count: int) -> str:
         lines.append("")
 
     lines.extend([
-        "## Control, Tooling & Pinned External Contracts",
+        "## Control, Shared Libraries, Bulk Data & Pinned Contracts",
         "",
-        "- `CAT_CAS/control/` -- `MOVE_LEDGER.json`, `path_aliases.json`, `EXPERIMENT_LEDGER.md`, `claim_ledger/ROADMAP_3_VERIFIED.md`, `lessons/`, `capability_graph.json`",
+        "- `CAT_CAS/_lib/` -- shared Python (`no_smuggle_gate.py`, `holo_schema.py`, `evidence_custody.py`), C11 timing/custody/lock-in (`_lib/c/timing/`), unified dual-lane harness (`_lib/audio/`), Phase-QEMU common contract (`_lib/qemu/`), and zero-Mathlib Lean 4 package (`_lib/lean/`)",
+        "- `CAT_CAS/data/` -- separated bulk measurement dumps (`data/family10h_dumps/`, 435 MB `.tsv`, see `data/INDEX.md`)",
+        "- `CAT_CAS/docs/essays/` -- narrative essays (`MANIFESTO.md`, `THE_ALGORITHM_IS_DEAD.md`, `CAT_CAS_OS.md`)",
+        "- `CAT_CAS/control/` -- `MOVE_LEDGER.json`, `MOVE_LEDGER_TIER_A.json`, `path_aliases.json`, `EXPERIMENT_LEDGER.md`, `claim_ledger/ROADMAP_3_VERIFIED.md`, `lessons/`, `capability_graph.json`",
         "- `CAT_CAS/tools/` -- `lab_gate.py`, `moonshot_lint.py`, `frame_lint.py`, `canon_lint.py`, `build_lab_map.py`",
         "- **Pinned NO-MOVE contracts:** `CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_0.5b/` and `CAT_CAS/4_holographic/33_mera_compression/_analytic_merged.holo`",
         "",

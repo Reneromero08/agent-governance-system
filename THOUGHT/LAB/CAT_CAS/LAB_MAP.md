@@ -31,8 +31,8 @@
 
 - `CAT_CAS/dormant_gold/d02_audio_phase_lane/` (399 files) -- audio/waveform phase experiments + SILICON_PHONONIC_TARGET.md
 - `CAT_CAS/dormant_gold/d04_physical_phase_carrier_p0/` (73 files) -- P0 quartz phase-carrier build-readiness packet
-- `CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/` (1,849 files) -- Family 10h tomography (official/ vs screens/ + orbit_coupling/)
-- `CAT_CAS/dormant_gold/d11_cross_substrate_transfer/` (244 files) -- imported audio/CATVM verification evidence
+- `CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/` (1,570 files) -- Family 10h tomography (official/ vs screens/ + orbit_coupling/; bulk >100 KB .tsv dumps in data/family10h_dumps/)
+- `CAT_CAS/dormant_gold/d11_cross_substrate_transfer/` (105 files) -- imported audio/CATVM verification evidence (140 exact dupes retired via SNAPSHOT_CANONICAL_POINTERS.json; 9 unique preserved)
 - `CAT_CAS/dormant_gold/d12_jacobian_holonomy_bridge/` (17 files) -- exact weighted fiber trace = #SAT (pushforward open)
 - `CAT_CAS/dormant_gold/d13_class_b_pdn_screen/` (6 files) -- repaired Class B PDN screen (deferred)
 - `CAT_CAS/dormant_gold/d14_k10_voltage_tape/` (44 files) -- K10 MSR + catalytic tape restoration
@@ -42,7 +42,7 @@
 ## Reusable Primitives (`CAT_CAS/primitives/` & `CAT_CAS/_lib/`)
 
 - `CAT_CAS/primitives/p01_catalytic_tape/` (23 files) -- 50_3 ladder + 50_3b relational_carrier
-- `CAT_CAS/primitives/p02_phase_algebra/` (1,724 files) -- milestones/ partitioned into 6 family subdirs (see milestones/INDEX.md)
+- `CAT_CAS/primitives/p02_phase_algebra/` (1,725 files) -- milestones/ partitioned into 6 family subdirs + 5 growing_rotor_finite_field topic folders (see milestones/INDEX.md)
 - `CAT_CAS/primitives/p03_holo_runtime/` (80 files) -- holo_runtime/ (schema 1.4.0) + 50_4 eigenbasis
 - `CAT_CAS/primitives/p03_qemu_phase_devices/` (137 files) -- compiled Phase-QEMU V0..V13 devices (V13 = highest compiled gate)
 
@@ -58,9 +58,12 @@
 - `CAT_CAS/archive/a02_superseded_reports/` (9 files) -- pre-pivot specs, superseded roadmaps (see archive/SALVAGE.md)
 - `CAT_CAS/archive/a03_retired_frontiers/` (145 files) -- phase_qemu_v14, gen5_sat_and_zk_killtest, phenom_phase_network
 
-## Control, Tooling & Pinned External Contracts
+## Control, Shared Libraries, Bulk Data & Pinned Contracts
 
-- `CAT_CAS/control/` -- `MOVE_LEDGER.json`, `path_aliases.json`, `EXPERIMENT_LEDGER.md`, `claim_ledger/ROADMAP_3_VERIFIED.md`, `lessons/`, `capability_graph.json`
+- `CAT_CAS/_lib/` -- shared Python (`no_smuggle_gate.py`, `holo_schema.py`, `evidence_custody.py`), C11 timing/custody/lock-in (`_lib/c/timing/`), unified dual-lane harness (`_lib/audio/`), Phase-QEMU common contract (`_lib/qemu/`), and zero-Mathlib Lean 4 package (`_lib/lean/`)
+- `CAT_CAS/data/` -- separated bulk measurement dumps (`data/family10h_dumps/`, 435 MB `.tsv`, see `data/INDEX.md`)
+- `CAT_CAS/docs/essays/` -- narrative essays (`MANIFESTO.md`, `THE_ALGORITHM_IS_DEAD.md`, `CAT_CAS_OS.md`)
+- `CAT_CAS/control/` -- `MOVE_LEDGER.json`, `MOVE_LEDGER_TIER_A.json`, `path_aliases.json`, `EXPERIMENT_LEDGER.md`, `claim_ledger/ROADMAP_3_VERIFIED.md`, `lessons/`, `capability_graph.json`
 - `CAT_CAS/tools/` -- `lab_gate.py`, `moonshot_lint.py`, `frame_lint.py`, `canon_lint.py`, `build_lab_map.py`
 - **Pinned NO-MOVE contracts:** `CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_0.5b/` and `CAT_CAS/4_holographic/33_mera_compression/_analytic_merged.holo`
 

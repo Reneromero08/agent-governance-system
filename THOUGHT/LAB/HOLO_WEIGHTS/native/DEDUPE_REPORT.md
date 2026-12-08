@@ -1,6 +1,7 @@
-# HOLO_WEIGHTS/native Hash-Dedupe Pointer Report (`L2-20`)
+# HOLO_WEIGHTS/native Deduplication Report (Tier A Complete)
 
-- Total files scanned: `431`
-- Exact byte-identical copies of `CAT_CAS` files: `431` (`9.21 MB` reclaimable)
-- Unique / modified files (keep): `0` (`0.00 MB`)
-- Full canonical pointer table: `CANONICAL_POINTERS.json` (zero files deleted automatically).
+- **Retired byte-identical duplicates:** `431` files (`9.21 MB`)
+- **Verification:** Every retired file passed full SHA-256 equality against its live
+  canonical file inside `THOUGHT/LAB/CAT_CAS/` prior to `git rm`.
+- **Pointer manifest:** See `CANONICAL_POINTERS.json` (updated for post-Wave-4 and
+  post-Tier-A canonical paths).

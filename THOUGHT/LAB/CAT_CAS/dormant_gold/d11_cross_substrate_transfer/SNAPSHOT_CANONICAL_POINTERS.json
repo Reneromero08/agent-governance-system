@@ -1,0 +1,906 @@
+{
+  "schema": "cat_cas.snapshot_canonical_pointers.v1",
+  "scope": "dormant_gold/d11_cross_substrate_transfer/*/source_snapshot/",
+  "total_inspected": 149,
+  "retired_exact_duplicates": 140,
+  "bytes_freed": 1925513,
+  "preserved_unique_files": 9,
+  "preserved": [
+    {
+      "path": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/AUDIO_SIDE_QUEST_ROADMAP.md",
+      "bytes": 96090,
+      "sha256": "3a7107e4c819a9f14ca69f38ab522b8732eb3eec8c57ef58cf89105a9cd7d113",
+      "reason": "UNIQUE_OLDER_VERSION_PRESERVED"
+    },
+    {
+      "path": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/AUTONOMOUS_LANE_STATE.json",
+      "bytes": 171999,
+      "sha256": "9d336f15fca3ac6220c5111ab4aa1f10505d35dd2c252554769a21c4d71368c6",
+      "reason": "UNIQUE_OLDER_VERSION_PRESERVED"
+    },
+    {
+      "path": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/CLAIM_AUTHORITY_REGISTRY.json",
+      "bytes": 41154,
+      "sha256": "58bf9212b5074cca429decdd8c3582a90b57e69d0eaa3fb26252a1af94412113",
+      "reason": "UNIQUE_OLDER_VERSION_PRESERVED"
+    },
+    {
+      "path": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/EXACT_PHASE_PRECISION_RESULTS.json",
+      "bytes": 7198,
+      "sha256": "ca76e7ae2325983e5a690f83301300298e8a7ddcf3497e321fe0475fcf9878be",
+      "reason": "UNIQUE_OLDER_VERSION_PRESERVED"
+    },
+    {
+      "path": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/qualify_four_rotor_necklace_exact_phase_precision.sh",
+      "bytes": 8400,
+      "sha256": "f6a0c3e3c4b63336e663e9ab644ab281da74bcd31d5561db58b53e9fc00c9d50",
+      "reason": "UNIQUE_OLDER_VERSION_PRESERVED"
+    },
+    {
+      "path": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/AUDIO_SIDE_QUEST_ROADMAP.md",
+      "bytes": 157010,
+      "sha256": "27d9218996ac683bac5c1a976382b8c7bd1f78b0b7de7efad618b4bc8da2c7d4",
+      "reason": "UNIQUE_OLDER_VERSION_PRESERVED"
+    },
+    {
+      "path": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/AUTONOMOUS_LANE_STATE.json",
+      "bytes": 238904,
+      "sha256": "2af66f1fa431e9634cb3a0d106b8fe3cbecdc61ea4503051b1df22f68e77cc97",
+      "reason": "UNIQUE_OLDER_VERSION_PRESERVED"
+    },
+    {
+      "path": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/CLAIM_AUTHORITY_REGISTRY.json",
+      "bytes": 97392,
+      "sha256": "c87b5c647e8070285a094cb847f9fa0540aeec11d34f688570e8ab939c6f9b65",
+      "reason": "UNIQUE_OLDER_VERSION_PRESERVED"
+    },
+    {
+      "path": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/CURRENT_FINDINGS.md",
+      "bytes": 280093,
+      "sha256": "f89ac39206a10948b6430a0d32eea3758aa3d2a532d607ceccddd822710f1b1f",
+      "reason": "UNIQUE_OLDER_VERSION_PRESERVED"
+    }
+  ],
+  "retired_pointers": [
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/ALGEBRAIC_BOOLEAN_TT_SUFFIX_QUOTIENT_FORMAT.md",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/ALGEBRAIC_BOOLEAN_TT_SUFFIX_QUOTIENT_FORMAT.md",
+      "bytes": 6440,
+      "sha256": "4033fc05513e1f29ce04ca3beed5f4b7ace55dc88f040681357041fcdc0d0c55"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/ALGEBRAIC_BOOLEAN_TT_SUFFIX_QUOTIENT_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/ALGEBRAIC_BOOLEAN_TT_SUFFIX_QUOTIENT_RESULTS.json",
+      "bytes": 6642,
+      "sha256": "c98137c4a733f06e54a7c54de67d63d3b82a7843df37e1d3858d1654df75bae2"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/ALGEBRAIC_BOOLEAN_TT_SUFFIX_QUOTIENT_REVIEW.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/ALGEBRAIC_BOOLEAN_TT_SUFFIX_QUOTIENT_REVIEW.json",
+      "bytes": 3082,
+      "sha256": "fa1dfbed539eeae1ded0d739ae8668c0d9bec1ef3cd35192edb2d674e69b844d"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/CATVM_PHASE_FORMAT.md",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/CATVM_PHASE_FORMAT.md",
+      "bytes": 5614,
+      "sha256": "442f1222a7c081624135b4f3ae1157aa1a899294fcd24d02dfe27904d52e35a4"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/CATVM_PHASE_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/CATVM_PHASE_RESULTS.json",
+      "bytes": 3718,
+      "sha256": "105212549a13662bd92fde7d511b833d9228fb535fd24eaf0ba1d8fcade0646f"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/CATVM_PHASE_REVIEW.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/CATVM_PHASE_REVIEW.json",
+      "bytes": 1680,
+      "sha256": "5fd205b4a4ac2c5e90604e9eeb4fe7d13c8ff37fd2131192bc75700f725c6f38"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/CATVM_RANK2_FORMAT.md",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/CATVM_RANK2_FORMAT.md",
+      "bytes": 7359,
+      "sha256": "69a3e31253ec3d0ac9768d1362d21fd544f8ea7f56f4039e5ec51ed759f9e431"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/CATVM_RANK2_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/CATVM_RANK2_RESULTS.json",
+      "bytes": 5022,
+      "sha256": "2469542b2c01d63619a5e2134938dff472b1bcc71bde736adbcad0c20e7bb8e4"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/CATVM_RANK2_REVIEW.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/CATVM_RANK2_REVIEW.json",
+      "bytes": 4129,
+      "sha256": "ba6f18a5301aee9d72bfb315a83378dcf562307576991e454cfc85d4e006d5d9"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/SMALL_WALL_QANF_OBSTRUCTION_FORMAT.md",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/SMALL_WALL_QANF_OBSTRUCTION_FORMAT.md",
+      "bytes": 7343,
+      "sha256": "f1ec94546238b4c4643c19f3b771f0bcde5300638310b5628540851ca99ff348"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/SMALL_WALL_QANF_OBSTRUCTION_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/SMALL_WALL_QANF_OBSTRUCTION_RESULTS.json",
+      "bytes": 6587,
+      "sha256": "93fc8fd0e75f3aebb3cd8082ca9eb332f351bce53696450ca68c79702f8e16d5"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/SMALL_WALL_QANF_OBSTRUCTION_REVIEW.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/SMALL_WALL_QANF_OBSTRUCTION_REVIEW.json",
+      "bytes": 3279,
+      "sha256": "340eec5f3ea2dd12f15ee9aa70c53500fa62a1dd5d0c08645989c2e095c0db7c"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/algebraic_boolean_tt_suffix_quotient_phase.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/algebraic_boolean_tt_suffix_quotient_phase.c",
+      "bytes": 32441,
+      "sha256": "281e1d1eb455cfdd0abaa77943459d7dbb0df340025023e6ee1cb6d91f3e2520"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/algebraic_boolean_tt_suffix_quotient_reference.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/algebraic_boolean_tt_suffix_quotient_reference.c",
+      "bytes": 23575,
+      "sha256": "6343a5e02723891dfbb3f88defb175d6d7200be81bbf2d87c039fbaf835241b8"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/algebraic_series_parallel_phase.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/algebraic_series_parallel_phase.c",
+      "bytes": 40256,
+      "sha256": "11ef5938e413108e7f94cea1f77bedb295fcf97f5501dae58ec046176f2d0316"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_phase_controller.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_phase_controller.c",
+      "bytes": 28861,
+      "sha256": "c0874144330a094e5936551eb4e53ee2d7315403bc8d2c7aed95051000cf0423"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_phase_core.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_phase_core.c",
+      "bytes": 28510,
+      "sha256": "aaba3618ced1ac95fa6979bdb1ba5ec7cffb4c381d83ef8574472aba9afdd250"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_phase_core.h",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_phase_core.h",
+      "bytes": 4028,
+      "sha256": "5e0443ab4e8c542cb46e232b1fd9278f846678783a2319629ef4048820c1bf8c"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_phase_direct.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_phase_direct.c",
+      "bytes": 4572,
+      "sha256": "d25bcd6c7b464c27f7b59141497e83054141f335fee8251a66dc84b26a8d70c6"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_phase_service.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_phase_service.c",
+      "bytes": 26286,
+      "sha256": "470dfd3dad3beb59b2d8470f87fe44e0f4b487e0228970754a0c7b86dee30331"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_primary.aspr",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_primary.aspr",
+      "bytes": 199,
+      "sha256": "7e044123c6d4fcff4b0dc3c506a669ae5294bf1f398ceb63f96a23e559af3fb6"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_rank2_control_client.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_rank2_control_client.c",
+      "bytes": 6128,
+      "sha256": "f2fdd81923488a3bdb58d7604c9e979946eb8c82de270f5f5137d755a2e1589c"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_rank2_controller.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_rank2_controller.c",
+      "bytes": 17896,
+      "sha256": "e0d0e556c32de8dfa80da1ce3fe29ee6e739178d6358c76edf13eb197cdbff9b"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_rank2_service.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_rank2_service.c",
+      "bytes": 24567,
+      "sha256": "4ea405117dfc64feebcf84e32de6840cbe9a8278f1ebd8c6d1694e2a5e7aa359"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_reuse.aspr",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_reuse.aspr",
+      "bytes": 199,
+      "sha256": "ad8eb726bc5d52fe87bbc633efc28846a91ac059d3bcd928d7b45c3aea99647c"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/general_multi_dag_affine_reference.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/general_multi_dag_affine_reference.c",
+      "bytes": 6816,
+      "sha256": "867dc5678a09c06aea82ff9fd5824e8c993616e82e87a94ccf2437adf055ef9f"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/general_multi_dag_affine_topology.txt",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/general_multi_dag_affine_topology.txt",
+      "bytes": 433,
+      "sha256": "1f3afb9d0589666f82b1a896c07390ee46af2a227260e2167c52703cce760363"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/quadratic_anf_chain_affine_sham.qanf",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/quadratic_anf_chain_affine_sham.qanf",
+      "bytes": 78,
+      "sha256": "34e78818a35e4508b6adc9e66b11e3dc0386121b09dfcbe65beecc0dff0069ca"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/quadratic_anf_chain_degree2_nonaffine.qanf",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/quadratic_anf_chain_degree2_nonaffine.qanf",
+      "bytes": 78,
+      "sha256": "1d3c608be4b5f8049e7b68be17f9626a9692aa0131d9e14514db62e0662de90e"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/quadratic_anf_chain_phase.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/quadratic_anf_chain_phase.c",
+      "bytes": 27959,
+      "sha256": "f4a02d97a3002e6d2252e6853d4c80496154e13843e75bf1dd3b10217c5b10c0"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/quadratic_anf_chain_primary.qanf",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/quadratic_anf_chain_primary.qanf",
+      "bytes": 78,
+      "sha256": "7354856a07fd8897a0716ace222cb9ceb9eb8f0fcfc3d087953fe991a64c95be"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/quadratic_anf_chain_reference.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/quadratic_anf_chain_reference.c",
+      "bytes": 10631,
+      "sha256": "5abd39416ef2ae93ba893d6ae1dddbd92b4d438a3daa347a44777aaeb85432e4"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/quadratic_anf_chain_reuse.qanf",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/quadratic_anf_chain_reuse.qanf",
+      "bytes": 78,
+      "sha256": "cee1c75c2e4006a4bbfe7b17d18e7a4c6b9f3a4dcef1cf98e56da635922758fc"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/qualify_algebraic_boolean_tt_suffix_quotient.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_algebraic_boolean_tt_suffix_quotient.sh",
+      "bytes": 14651,
+      "sha256": "84cca527e8f7b1990826990a17656a66691ab6419f43af5f5c228d9e428935b7"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/qualify_catvm_boolean_tt_phase.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_catvm_boolean_tt_phase.sh",
+      "bytes": 17875,
+      "sha256": "078f487f661706050abccfacdf914985322e806a40ff7e3206f3eb15a92cac06"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/qualify_catvm_phase.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_catvm_phase.sh",
+      "bytes": 13443,
+      "sha256": "541010285f483032a3d8abc38a6ffc60a6486a4dcd737136d0d928a76f9c48b0"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/qualify_catvm_qanf_phase.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_catvm_qanf_phase.sh",
+      "bytes": 20613,
+      "sha256": "ebce381f8201d18600756c7de086787d851593c3ecdb8b5ed7507d06f9e39064"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/qualify_catvm_rank2_phase.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_catvm_rank2_phase.sh",
+      "bytes": 16343,
+      "sha256": "f800e00c327269b54dd1dd659781d6a208593705256f033d7774968694d01b5e"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/qualify_recursive_rematerializing_general_multi_dag_affine_phase.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_recursive_rematerializing_general_multi_dag_affine_phase.sh",
+      "bytes": 20925,
+      "sha256": "5e3d338d86dfad8dd5f9ace6b3623f99bc8ff5fc5d4cce81ca5fa378bb27ebe8"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/qualify_small_wall_qanf_obstruction.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_small_wall_qanf_obstruction.sh",
+      "bytes": 27014,
+      "sha256": "eb6b36ea1715d7abccd4c2c5d2d73118956b82ef1dd9344ff194c3197178d3fd"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/recursive_rematerializing_general_multi_dag_affine_phase.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/recursive_rematerializing_general_multi_dag_affine_phase.c",
+      "bytes": 89207,
+      "sha256": "46a502dd6f77c6a5f9dc71da6373a5b4a65ebe1a6261eb54cd5ab5c5b8055374"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/small_wall_qanf_controller.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/small_wall_qanf_controller.c",
+      "bytes": 13044,
+      "sha256": "96cbcdbae705559c15310dd465a0586daa2407c194e75a86b59e8db0d0fcedb8"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/small_wall_qanf_probe.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/small_wall_qanf_probe.c",
+      "bytes": 3851,
+      "sha256": "eb768c078228101d923f6f182cb5b63b91be0f97c9b6c1e7230ed71d1eb2e08c"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/small_wall_qanf_service.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/small_wall_qanf_service.c",
+      "bytes": 28047,
+      "sha256": "b0800fe77acea936553936d2d7d0543405f411dcea8f0efcd4784806ec1ebb34"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/ALGEBRAIC_BOOLEAN_TT_SUFFIX_QUOTIENT_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/ALGEBRAIC_BOOLEAN_TT_SUFFIX_QUOTIENT_RESULTS.json",
+      "bytes": 6642,
+      "sha256": "c98137c4a733f06e54a7c54de67d63d3b82a7843df37e1d3858d1654df75bae2"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/CATVM_NECKLACE_SHARED_LATENT_DEPTH_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/CATVM_NECKLACE_SHARED_LATENT_DEPTH_RESULTS.json",
+      "bytes": 11435,
+      "sha256": "ae424586979feaba4d7b0028e784e8079d2c6f72b51d75c4842b2d0c1ed97713"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/CATVM_PHASE_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/CATVM_PHASE_RESULTS.json",
+      "bytes": 3718,
+      "sha256": "105212549a13662bd92fde7d511b833d9228fb535fd24eaf0ba1d8fcade0646f"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/CATVM_RANK2_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/CATVM_RANK2_RESULTS.json",
+      "bytes": 5022,
+      "sha256": "2469542b2c01d63619a5e2134938dff472b1bcc71bde736adbcad0c20e7bb8e4"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/FOUR_ROTOR_POST_INVERSE_CANONICAL_CLOSURE_RESULTS.md",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/FOUR_ROTOR_POST_INVERSE_CANONICAL_CLOSURE_RESULTS.md",
+      "bytes": 3010,
+      "sha256": "3d6a5e6840990c21c09abeef6eccefe2d0f521ddb365337146b0807859db7ba4"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/NECKLACE_COHERENCE_TRIAD_RESULTS.md",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/NECKLACE_COHERENCE_TRIAD_RESULTS.md",
+      "bytes": 4312,
+      "sha256": "dbdb7749033649f413f8531842811ad01ea92b763c99339a99352694959f0fd7"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/NECKLACE_COHERENCE_TRIAD_REVIEW.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/NECKLACE_COHERENCE_TRIAD_REVIEW.json",
+      "bytes": 2444,
+      "sha256": "9f174a558608ccb3e355dfdbe98e10a134ee78e67f3bd405e2f159378e35bbc1"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/catvm_necklace_shared_latent_controller.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_shared_latent_controller.py",
+      "bytes": 13582,
+      "sha256": "415feb643797fc36c820ad5b12fa33fce631b66dccb0aea778a9dd1ea651c1a4"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/catvm_necklace_shared_latent_depth_accounting_repair_controller.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_shared_latent_depth_accounting_repair_controller.py",
+      "bytes": 4226,
+      "sha256": "9cac4471040a483f22f2560550632d6f7523bd5f5fde96475a451524fdd35091"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/catvm_necklace_shared_latent_depth_atomic_repair_controller.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_shared_latent_depth_atomic_repair_controller.py",
+      "bytes": 13721,
+      "sha256": "31399e756f61ccbc77d84f7ce1dd18f4700f9d95eb23d1ede10ea8d014e213ce"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/catvm_necklace_shared_latent_depth_atomic_repair_service.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_shared_latent_depth_atomic_repair_service.cpp",
+      "bytes": 4636,
+      "sha256": "0e655fed07dbae69dae546100c4ca566ce5cdf9963d8014c577405ac1d3cb7f9"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/catvm_necklace_shared_latent_depth_controller.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_shared_latent_depth_controller.py",
+      "bytes": 15658,
+      "sha256": "bec4c2f244f99f59841803160ef3795ec7de35b5c2a7290fb38a16793d7f81ce"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/catvm_necklace_shared_latent_depth_protocol.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_shared_latent_depth_protocol.py",
+      "bytes": 1675,
+      "sha256": "8eb6dd08a0592331c58c660ddae4feb23fdd3b1884d7baec8344bbf6e442367e"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/catvm_necklace_shared_latent_depth_service.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_shared_latent_depth_service.cpp",
+      "bytes": 18458,
+      "sha256": "fcd38556a70d14bad6cd603dff26b69b1926589cdd556362b8190f1155dba206"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/catvm_necklace_shared_latent_owner_repair_controller.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_shared_latent_owner_repair_controller.py",
+      "bytes": 4013,
+      "sha256": "b9017667b87f1b1225557955c09aee4a8d0930ae3ff49c71d571e413986a8263"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/catvm_necklace_shared_latent_owner_repair_service.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_shared_latent_owner_repair_service.cpp",
+      "bytes": 4793,
+      "sha256": "683f7f5732731d5f15d451964b4bdbb4508f32a11c4aeabc1c658bdb847e0bba"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/catvm_necklace_shared_latent_protocol.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_shared_latent_protocol.py",
+      "bytes": 1396,
+      "sha256": "10665fa0cc917f088b4d62774fe8e40c8e3914d1ae99832c2d397a77fc3f433d"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/catvm_necklace_shared_latent_service.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_shared_latent_service.cpp",
+      "bytes": 16788,
+      "sha256": "ab4c00478d0c5b9cd7be1a34e9729127d9f6dd64cf4b0c26b5f7fbf262733ec0"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/four_rotor_necklace_coherence_triad.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/four_rotor_necklace_coherence_triad.cpp",
+      "bytes": 16493,
+      "sha256": "e1b8afd0b65a4099199a9c9d7978eb84caf314815903840defbb5b881015184c"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/four_rotor_necklace_exact_phase_precision.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/four_rotor_necklace_exact_phase_precision.cpp",
+      "bytes": 36260,
+      "sha256": "ae461c6bb5a59a33312998ef04a64e4d6524fc2ce7ff5ec5a7352ebe9e1cadce"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/four_rotor_necklace_exact_phase_precision_oracle.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/four_rotor_necklace_exact_phase_precision_oracle.py",
+      "bytes": 12440,
+      "sha256": "a2660805741580da40731487120b88cb4c0f6f81e7da8a592d31a369a3758d87"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/four_rotor_necklace_shared_latent_depth_compiler.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/four_rotor_necklace_shared_latent_depth_compiler.cpp",
+      "bytes": 13998,
+      "sha256": "7f1315d41be53056bfd715984564205714047a27f8115c8bb5123d5d7d53aade"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/four_rotor_necklace_shared_latent_owner_repair.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/four_rotor_necklace_shared_latent_owner_repair.cpp",
+      "bytes": 5083,
+      "sha256": "9f46924eb042124049fee56642bee4de43585b5d73161a30fffabee9cb7b545c"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/four_rotor_necklace_shared_latent_phase.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/four_rotor_necklace_shared_latent_phase.cpp",
+      "bytes": 19927,
+      "sha256": "c4e2e678cf8379a04d7a00fbf3d5a142aa100ba03ce6aa9ae5573e3b47447ca2"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/qualify_catvm_necklace_shared_latent.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_catvm_necklace_shared_latent.sh",
+      "bytes": 6180,
+      "sha256": "22978f1a5461a535e145ac44879aff60e7d1a5701a8de24c507bd1d6fc8f8a84"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/qualify_catvm_necklace_shared_latent_depth.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_catvm_necklace_shared_latent_depth.sh",
+      "bytes": 4960,
+      "sha256": "e24b552102f8994a763ad78de89dafedb57272b409548f5c3c313188e50e21e3"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/qualify_catvm_necklace_shared_latent_depth_accounting_repair.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_catvm_necklace_shared_latent_depth_accounting_repair.sh",
+      "bytes": 8722,
+      "sha256": "426468cd3d1425d5ee4bc92043377f4df8b2e21f5a432d47e5becfd26e7f2edc"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/qualify_catvm_necklace_shared_latent_depth_atomic_repair.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_catvm_necklace_shared_latent_depth_atomic_repair.sh",
+      "bytes": 7518,
+      "sha256": "196cbb3fbd10f516b37781b878705e32b52d8781a4e12a6d7de9b61d0c73fb7a"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/qualify_catvm_necklace_shared_latent_owner_repair.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_catvm_necklace_shared_latent_owner_repair.sh",
+      "bytes": 3992,
+      "sha256": "218707996db7ad66fcadcdcbce76574a1d3ac81b64477e9f2f4e459e4bc9c3ed"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/qualify_four_rotor_necklace_coherence_triad.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_four_rotor_necklace_coherence_triad.sh",
+      "bytes": 4778,
+      "sha256": "dbcba12184547d97710856d2ca2bd9216de1663e7b13e88d155e170b3b7e1e41"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/qualify_four_rotor_necklace_shared_latent_depth_compiler.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_four_rotor_necklace_shared_latent_depth_compiler.sh",
+      "bytes": 4159,
+      "sha256": "6d183b7d8d7615319a9363bb66aa34fa0eb076deeb203e49d26d7164492e6a5c"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v2/source_snapshot/qualify_four_rotor_post_inverse_canonical_closure.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_four_rotor_post_inverse_canonical_closure.sh",
+      "bytes": 1745,
+      "sha256": "43161b4e8a6280303834362d90f3de122b8ae621f2842957a83553bf06e74d8b"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/CYCLOTOMIC_HT_PROJECTIVE_ORBIT_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/zeta5_cubic_cyclotomic/CYCLOTOMIC_HT_PROJECTIVE_ORBIT_RESULTS.json",
+      "bytes": 6002,
+      "sha256": "272afe25d1dd5581feabd8f39d6cce8720328ffc605ccedf388cc89d87ac295f"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_INDEPENDENT_REVIEW.md",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_INDEPENDENT_REVIEW.md",
+      "bytes": 5074,
+      "sha256": "629b996e129a25981904187de5535c589bf7ad1a65d45faba4b31c10628d268f"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_ORACLE_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_ORACLE_RESULTS.json",
+      "bytes": 3859,
+      "sha256": "4590afb996a51980feee6d408b0074b8d07d8a78351c4b9fc5e4b3561de59003"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_PROVENANCE.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_PROVENANCE.json",
+      "bytes": 1426,
+      "sha256": "f57c4e2d837e4361d4adc10635550ad50a85f9b2b3e8621980d708e32a42ee48"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_RESULTS.json",
+      "bytes": 11581,
+      "sha256": "1f315b2cc1220e9ccf49a5bbdb9187822643bf33e9d999922082001b6257d9c7"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_INDEPENDENT_REVIEW.md",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_INDEPENDENT_REVIEW.md",
+      "bytes": 4034,
+      "sha256": "42329ccff8ebd8f2ea22cad706e657287f136ea3baf8e934a891e8ec9b7bb6df"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_ORACLE_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_ORACLE_RESULTS.json",
+      "bytes": 10405,
+      "sha256": "a6064ed9223e600863590a819117eaaed0f36ebaae9e3d314a3837d6acbefacc"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_PROVENANCE.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_PROVENANCE.json",
+      "bytes": 1584,
+      "sha256": "9078c94e178cf4d78167e1ca3365d2b9a5c4a65ff905666d61a08aed5fd3bca3"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_RESULTS.json",
+      "bytes": 25356,
+      "sha256": "95983a51faf0d1e4b5cc893ba0d62fc5101785f44782eee2bfe8e3548dec9a3e"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_TRANSFER_INDEPENDENT_REVIEW.md",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_TRANSFER_INDEPENDENT_REVIEW.md",
+      "bytes": 3872,
+      "sha256": "57a236784e6c131c1bb3b75a993fe4226f9d47790f71734075c83e72fc83e241"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_TRANSFER_ORACLE_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_TRANSFER_ORACLE_RESULTS.json",
+      "bytes": 3353,
+      "sha256": "5dcfffabc3a7e2812cd87f78836162311e5e2ee9ba4fa490159a14433191d169"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_TRANSFER_PROVENANCE.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_TRANSFER_PROVENANCE.json",
+      "bytes": 1701,
+      "sha256": "64dd0e73cf134d4e170f6ce958bb71b2e6cc4d9a28f580adcf412533517709ff"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_TRANSFER_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_TRANSFER_RESULTS.json",
+      "bytes": 10722,
+      "sha256": "1d9798dd0ca931292550cd1054528476d347683b26637d0193585c60f1d81a2a"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/MULTI_PORT_TT_CLEANROOM_REVIEW.md",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/MULTI_PORT_TT_CLEANROOM_REVIEW.md",
+      "bytes": 3528,
+      "sha256": "6100a0fb865f057d104fbd3a7a13c933cbf19c61af376b2758d47160f245915f"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/MULTI_PORT_TT_DENSE_ORACLE_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/MULTI_PORT_TT_DENSE_ORACLE_RESULTS.json",
+      "bytes": 1930,
+      "sha256": "4f1e416736c62ad9c3c1950c92d5331fb663a9749c2d6670cf19ed116d4a26c4"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/MULTI_PORT_TT_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/MULTI_PORT_TT_RESULTS.json",
+      "bytes": 5126,
+      "sha256": "59b98ea266a1cbb3e8a02b12e4fe7afc6700730aa4fc1cba6ab309110672311f"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/PHASE_VM_ROOT_BISIMULATION_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/PHASE_VM_ROOT_BISIMULATION_RESULTS.json",
+      "bytes": 7743,
+      "sha256": "114bc65f9aa9eee315cd4a8b2e00f1e5b770573271837cbe76183b9bff2d5056"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/TWO_SHARED_LATENT_DESCRIPTOR_CLEANROOM_REVIEW.md",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/TWO_SHARED_LATENT_DESCRIPTOR_CLEANROOM_REVIEW.md",
+      "bytes": 2820,
+      "sha256": "8820e0ab6d4b814d33c53bc2b0196d3475c08852ce8cc93869c1e78b73b60e5d"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/TWO_SHARED_LATENT_DESCRIPTOR_PROGRAMS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/TWO_SHARED_LATENT_DESCRIPTOR_PROGRAMS.json",
+      "bytes": 2459,
+      "sha256": "346c99541a1147753eadf811780670617fe9a04b03aef0f3b9519de37549ae7f"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/TWO_SHARED_LATENT_DESCRIPTOR_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/TWO_SHARED_LATENT_DESCRIPTOR_RESULTS.json",
+      "bytes": 9407,
+      "sha256": "647e45a1fef21eeaab46647671c1b503bb7e53d153c69e41764a80e3d25ed82f"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/TWO_SHARED_LATENT_PHASE_CLEANROOM_REVIEW.md",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/TWO_SHARED_LATENT_PHASE_CLEANROOM_REVIEW.md",
+      "bytes": 3652,
+      "sha256": "d60ec9acca9dd1c43a1105fedc4cc94c30ef6a8591f7d1a495266b7818dcbc6a"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/TWO_SHARED_LATENT_PHASE_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/TWO_SHARED_LATENT_PHASE_RESULTS.json",
+      "bytes": 6666,
+      "sha256": "0cab46f920cb96223a6d05c497d32d2ddbb4114325bd2022cc6750c2fda85c49"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/WILCZEK_ZEE_NONABELIAN_PHASE_FRAME_RESULTS.json",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/WILCZEK_ZEE_NONABELIAN_PHASE_FRAME_RESULTS.json",
+      "bytes": 6564,
+      "sha256": "380e6d041af4b157cee94a0934de9f42c989c8ac6e6071e5122706263ffc18da"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/catvm_necklace_shared_latent_protocol.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_shared_latent_protocol.py",
+      "bytes": 1396,
+      "sha256": "10665fa0cc917f088b4d62774fe8e40c8e3914d1ae99832c2d397a77fc3f433d"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/catvm_necklace_two_shared_latent_controller.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_two_shared_latent_controller.py",
+      "bytes": 19255,
+      "sha256": "5e1c0f7c39740e7721b480c3112888bc95dd28ca67f8ebddd1388a43e1585dd3"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/catvm_necklace_two_shared_latent_descriptor_controller.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_two_shared_latent_descriptor_controller.py",
+      "bytes": 31398,
+      "sha256": "9c84193479f832296f128e30616ca2ff67cde035b65ddbda7ca43cd34289ea9e"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/catvm_necklace_two_shared_latent_descriptor_protocol.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_two_shared_latent_descriptor_protocol.py",
+      "bytes": 2977,
+      "sha256": "01a0764c94b3ece7d5bd89ffab44baf3c3811169360aa2ab1a8bc92b85a8291e"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/catvm_necklace_two_shared_latent_descriptor_service.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_two_shared_latent_descriptor_service.cpp",
+      "bytes": 34290,
+      "sha256": "fc6fd2a8a89ab0b816e029cf88f456a253319bca2603dbe7c6522e3a686d4723"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/catvm_necklace_two_shared_latent_service.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/catvm_necklace_two_shared_latent_service.cpp",
+      "bytes": 29255,
+      "sha256": "281ff277980ad0b6ddd3854b04fa8dbec9085c51caf730c6f77a21fe549aeb50"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/cyclotomic_ht_projective_orbit_obstruction.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/zeta5_cubic_cyclotomic/cyclotomic_ht_projective_orbit_obstruction.cpp",
+      "bytes": 20831,
+      "sha256": "fbbffe1ea227dec8bb2b6546cac7fd1f767599ad9be37fc33b44ef3c44b9d10d"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/cyclotomic_ht_projective_orbit_oracle.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/zeta5_cubic_cyclotomic/cyclotomic_ht_projective_orbit_oracle.py",
+      "bytes": 11660,
+      "sha256": "a6e0009d568f154d99eb91792703be2bdecaa87a8570d35dca22c1d88c197d0a"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_adaptive_gauge.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_adaptive_gauge.py",
+      "bytes": 44113,
+      "sha256": "083ddddab5907bb9148e00057cf4e8f33b0ba2f76db71f32fc7a3b085418d828"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_cyclotomic_module.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_cyclotomic_module.py",
+      "bytes": 32521,
+      "sha256": "9bf400adc38462796e574da4f88c2778918169245517ebd7385f6c2dc1d52033"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_executed_recurrence.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_executed_recurrence.py",
+      "bytes": 28935,
+      "sha256": "aca8e34294bbaaf345d6bce81f9bb32ce3234da8e3e55b4a7ac52e55e531a3c7"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_height_lower_bound.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_height_lower_bound.py",
+      "bytes": 19596,
+      "sha256": "defeb3df76bad9ebb0fe2fe00e75c50d4e06c6ccbded18602fb55c49dad35857"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_height_lower_bound_oracle.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_height_lower_bound_oracle.py",
+      "bytes": 21640,
+      "sha256": "43eb72bcddcbc43fa32c951ab5e66fa04de134c0a3a1c28cc053491e98caef7c"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_pi_content_recurrence.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_pi_content_recurrence.py",
+      "bytes": 41265,
+      "sha256": "870009ad4e668f81db3c30b8bf15f693232a664e93bcb7098286e58a975ab4f9"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_pi_content_recurrence_oracle.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_pi_content_recurrence_oracle.py",
+      "bytes": 29846,
+      "sha256": "c0a7617edff7faea96ed43520ab7b8de3ede7a4ad729725ead0d635121f6e634"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_unit_height_reduction.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_unit_height_reduction.py",
+      "bytes": 34623,
+      "sha256": "dde70223c7b5be234501e872ebad267b2811668ad0a5e98192ce8f7100d3ea52"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_unit_height_reduction_oracle.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_unit_height_reduction_oracle.py",
+      "bytes": 58188,
+      "sha256": "f89b775aa967035ed6e5a62330cceeb26101d5a556d2f71dd04541b3f8ba5d7d"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_transfer_closure.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_transfer_closure.py",
+      "bytes": 32936,
+      "sha256": "9efba6e98b7726d5170a2f2af09649787adc335797ba569d3341c231be50a61c"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_transfer_oracle.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_transfer_oracle.py",
+      "bytes": 12797,
+      "sha256": "e3301f1cfda37088a3be9c9318dcef3def3546fc112079d46fd157a2fddda784"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/four_rotor_bosonic_givens_phase.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/four_rotor_bosonic_givens_phase.cpp",
+      "bytes": 24493,
+      "sha256": "4685e34c9207e6a36f479ad2063ab73ef2c785aecfeb08db78bac363599db6d5"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/four_rotor_necklace_generator_phase.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/four_rotor_necklace_generator_phase.cpp",
+      "bytes": 20756,
+      "sha256": "b698112d66058d1c3cb3db6ca75be19363e2464181d6f1c5c0a564c21a31a894"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/four_rotor_necklace_multi_port_dense_oracle.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/four_rotor_necklace_multi_port_dense_oracle.py",
+      "bytes": 19413,
+      "sha256": "51b0852f8ee19fe1c2f717e944c521facffc6501f7ea3e3a1c25861f12d6691c"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/four_rotor_necklace_multi_port_tt_phase.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/four_rotor_necklace_multi_port_tt_phase.py",
+      "bytes": 41101,
+      "sha256": "1fdf374a5570cd6aa5ee6d69adeab5a718b04aa94f0621822eaccc900a14b003"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/four_rotor_necklace_orbit_phase.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/four_rotor_necklace_orbit_phase.cpp",
+      "bytes": 27303,
+      "sha256": "f65ca7693bbf4064732c6e07bcb3e26fd407b6b39c7402d39c1a32e0cb78d871"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/four_rotor_necklace_two_shared_latent_phase.cpp",
+      "canonical": "primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/four_rotor_necklace_two_shared_latent_phase.cpp",
+      "bytes": 31766,
+      "sha256": "c03f3491714d651cdb57d6b07aa0c4b3a7794cfcf24bb51a6cb4fab073a9da6b"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/phase_vm_root_bisimulation.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/phase_vm_root_bisimulation.c",
+      "bytes": 29912,
+      "sha256": "f187c29833fc85a4fb123791ba6e29c6c1eec645cd3e250e4fd4cc8c2de075ae"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/phase_vm_root_bisimulation_oracle.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/phase_vm_root_bisimulation_oracle.py",
+      "bytes": 14138,
+      "sha256": "33db32bdfafba24a9353624ae10a859612c5b07386e9d176fc1e49c9d87f5b1d"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/qualify_cyclotomic_ht_projective_orbit_obstruction.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_cyclotomic_ht_projective_orbit_obstruction.sh",
+      "bytes": 8932,
+      "sha256": "a522ec0aa7571e397c6961030028a2dbf2e8d6b181f3b311d5893b9962e00989"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/qualify_f17_cubic_chain_period17_height_lower_bound.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_height_lower_bound.sh",
+      "bytes": 7656,
+      "sha256": "78422eedb55abdb8844bd3e395a4473b4221aaad3bf59bf30839a0124446edf2"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/qualify_f17_cubic_chain_period17_pi_content_recurrence.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_pi_content_recurrence.sh",
+      "bytes": 8039,
+      "sha256": "e2da3bc39510b7204c72a9b8df1354dd96e0b6b94bc7343ada6eec246a326554"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/qualify_f17_cubic_chain_transfer.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_transfer.sh",
+      "bytes": 13907,
+      "sha256": "67df56ed411add54b70d20a7fd479bcbece53fab8c403e757bd20bbe61992620"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/qualify_four_rotor_necklace_multi_port_tt.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_four_rotor_necklace_multi_port_tt.sh",
+      "bytes": 8166,
+      "sha256": "c69453993521efbd6aaed45e30654be90acb666bc7481c7e4cdead6fd9eefce6"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/qualify_phase_vm_root_bisimulation.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_phase_vm_root_bisimulation.sh",
+      "bytes": 10390,
+      "sha256": "f81d59df18f43c3283e0f96f33692c4d074d49fbdaa74b7c7b95fab8e312ecd0"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/qualify_two_shared_latent_descriptor_catvm.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_two_shared_latent_descriptor_catvm.sh",
+      "bytes": 8225,
+      "sha256": "00fc5a74badf793197d123e18747bfeeb7451d287d907332ac95604ab2cc1b09"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/qualify_two_shared_latent_phase.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_two_shared_latent_phase.sh",
+      "bytes": 12211,
+      "sha256": "37cd877143e3757d1df1564f1aec286da4a3766dd75850479f5550ba7007b9b9"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/qualify_wilczek_zee_nonabelian_phase_frame.sh",
+      "canonical": "primitives/p02_phase_algebra/milestones/scaffolding/qualify_wilczek_zee_nonabelian_phase_frame.sh",
+      "bytes": 8600,
+      "sha256": "dd980adab575d1c7893fbc93eeb22bb2f1a78ab36d3fb1d77f4b61e2afcd4441"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/streaming_phase_vm.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/streaming_phase_vm.c",
+      "bytes": 44586,
+      "sha256": "f1f01c3e2fb42229a3291693e58a3307f5d671bf3d0531b2103795dacee73887"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/two_shared_latent_descriptor_oracle.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/two_shared_latent_descriptor_oracle.py",
+      "bytes": 6429,
+      "sha256": "f3fffc78072f63162f16e69bdb5c53d409f12eb9bc362f21e90d5ad9cfe0b21e"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/two_shared_latent_phase_oracle.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/algebraic/two_shared_latent_phase_oracle.py",
+      "bytes": 4470,
+      "sha256": "8345f84fdb72674cf251c9fb818bc9df038218c51f37382baa02f22a07f844f5"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/wilczek_zee_nonabelian_phase_frame.c",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/wilczek_zee_nonabelian_phase_frame.c",
+      "bytes": 26216,
+      "sha256": "3a79e7721724f9badddbeb6c94bda0f3e01a3dcb608e995879977eb443b81489"
+    },
+    {
+      "copy": "dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/wilczek_zee_nonabelian_phase_frame_oracle.py",
+      "canonical": "primitives/p02_phase_algebra/milestones/catvm/wilczek_zee_nonabelian_phase_frame_oracle.py",
+      "bytes": 11057,
+      "sha256": "8a198784e75f6b9aa8298c887fa4b714431e701aef3b00fdbba73da71904c4f1"
+    }
+  ]
+}

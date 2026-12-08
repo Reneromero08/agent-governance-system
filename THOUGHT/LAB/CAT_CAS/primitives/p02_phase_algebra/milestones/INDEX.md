@@ -1,12 +1,15 @@
-# Phase Algebra Milestones Index (`primitives/p02_phase_algebra/milestones/`)
+# `primitives/p02_phase_algebra/milestones/` Index
 
-Partitioned deterministically from the 1,712-file flat `cat_cas_phase_frontier` directory.
+Partitioned from 1,711 flat files into 6 family directories (with
+`growing_rotor_finite_field/` further sub-partitioned into 5 topic folders).
 
-| Family Subdirectory | Files | Sample Prefixes |
-| :--- | ---: | :--- |
-| `algebraic/` | 320 | affine, algebraic, automatic, compact, cycle, dag, general, internal |
-| `catvm/` | 273 | catvm, controlled, exact, fixed, fredkin, open, pancharatnam, parallel |
-| `continuous_kerr_stokes_su2/` | 129 | continuous, root, su2 |
-| `growing_rotor_finite_field/` | 728 | cleanroom, cubic, cyclotomic, f103, f17, four, grassmann, growing |
-| `misc_docs/` | 3 | current, direct, public |
-| `scaffolding/` | 258 | benchmark, generate, negative, qualify |
+| Family Directory | Files | Sub-structure |
+| --- | ---: | --- |
+| `algebraic/` | 320 | flat family bucket |
+| `catvm/` | 273 | flat family bucket |
+| `circuits/` | 1 | flat family bucket |
+| `continuous_kerr_stokes_su2/` | 129 | flat family bucket |
+| `growing_rotor_finite_field/` | 728 | 5 topic subdirs (see `growing_rotor_finite_field/INDEX.md`) |
+| `misc_docs/` | 3 | flat family bucket |
+| `programs/` | 9 | flat family bucket |
+| `scaffolding/` | 258 | flat family bucket |

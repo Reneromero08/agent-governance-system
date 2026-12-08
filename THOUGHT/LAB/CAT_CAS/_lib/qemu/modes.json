@@ -1,0 +1,111 @@
+{
+  "schema": "cat_cas.phase_qemu_modes.v1",
+  "highest_compiled_milestone": "phase_qemu_v13_hardware_adapter_gate",
+  "modes": [
+    {
+      "version": "v0",
+      "dir": "phase_qemu_v0",
+      "role": "COMPILED_DEVICE",
+      "compiled": true,
+      "claim_ceiling": "QEMU_10_2_4_PCI_REFERENCE_P0_BACKEND_ONLY_NO_M257_ESCAPE"
+    },
+    {
+      "version": "v1",
+      "dir": "phase_qemu_v1",
+      "role": "COMPILED_DEVICE",
+      "compiled": true,
+      "claim_ceiling": "DETERMINISTIC_EXACT_IDEAL_QEMU_4_MODE_2_BOSON_BACKEND_ONLY"
+    },
+    {
+      "version": "v2",
+      "dir": "phase_qemu_v2",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "compiled": false,
+      "claim_ceiling": "EXACT_SOFTWARE_DIAGNOSTIC_NO_QEMU_ALLOCATION_NO_ADVANTAGE"
+    },
+    {
+      "version": "v3",
+      "dir": "phase_qemu_v3",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "compiled": false,
+      "claim_ceiling": "IDEAL_DETERMINISTIC_EXACT_SOFTWARE_ISING_MTC_DIAGNOSTIC_N4_N16_ONLY"
+    },
+    {
+      "version": "v4",
+      "dir": "phase_qemu_v4",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "compiled": false,
+      "claim_ceiling": "EXACT_SOFTWARE_UMTC_CLOSED_PROBE_OBSTRUCTION_NO_GENERAL_ANYON_COMPUTER"
+    },
+    {
+      "version": "v5",
+      "dir": "phase_qemu_v5",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "compiled": false,
+      "claim_ceiling": "EXACT_DETERMINISTIC_SOFTWARE_RATIONAL_ONE_CHANNEL_BOUNDARY_MODEL_FORMAL_STATIONARY_RETURN_ONLY"
+    },
+    {
+      "version": "v6",
+      "dir": "phase_qemu_v6",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "compiled": false,
+      "claim_ceiling": "FROZEN_SOFTWARE_SCATTERING_OBSTRUCTION_NO_TARGET_RETURN_BELOW_1E_MINUS_7"
+    },
+    {
+      "version": "v7",
+      "dir": "phase_qemu_v7",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "compiled": false,
+      "claim_ceiling": "DETERMINISTIC_COMPLEX128_SOFTWARE_EMULATION_NO_PHYSICAL_SAME_MODE_CUSTODY"
+    },
+    {
+      "version": "v8",
+      "dir": "phase_qemu_v8",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "compiled": false,
+      "claim_ceiling": "DETERMINISTIC_COMPLEX128_GAUSSIAN_MOMENT_SOFTWARE_TWIN_NO_PHYSICAL_ION_CUSTODY"
+    },
+    {
+      "version": "v9",
+      "dir": "phase_qemu_v9",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "compiled": false,
+      "claim_ceiling": "FINITE_MODE_PUBLIC_FIXED_AXIS_CONDITIONAL_GAUSSIAN_THEOREM_FIXTURE_NO_PHYSICAL_CUSTODY"
+    },
+    {
+      "version": "v10",
+      "dir": "phase_qemu_v10",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "compiled": false,
+      "claim_ceiling": "DETERMINISTIC_SOFTWARE_QUTRIT_ORACLE_TWIN_STIPULATED_QUERY_INTERFACE_NO_ADVANTAGE"
+    },
+    {
+      "version": "v11",
+      "dir": "phase_qemu_v11",
+      "role": "COMPILED_DEVICE",
+      "compiled": true,
+      "claim_ceiling": "COMPILED_QEMU_10_2_4_PCI_DEVICE_IDEAL_BACKEND_TEST_ONLY_OPEN_EXTERNAL_STUBS_NO_PHYSICAL_ADVANTAGE"
+    },
+    {
+      "version": "v12",
+      "dir": "phase_qemu_v12_authenticated_adapter_stub",
+      "role": "COMPILED_DEVICE",
+      "compiled": true,
+      "claim_ceiling": "COMPILED_QEMU_10_2_4_DEVICE_HARDWARE_DISCONNECTED_TEST_ONLY_ADAPTER_NO_CRYPTO_OR_PHYSICAL_EVIDENCE"
+    },
+    {
+      "version": "v13",
+      "dir": "phase_qemu_v13_hardware_adapter_gate",
+      "role": "COMPILED_DEVICE",
+      "compiled": true,
+      "claim_ceiling": "COMPILED_QEMU_10_2_4_FIXED_OFFLINE_HARDWARE_ABSENCE_SELECTOR_GATE_NO_PHYSICAL_OUTPUT"
+    },
+    {
+      "version": "v14",
+      "dir": "phase_qemu_v14",
+      "role": "ARCHIVED_SUPERSEDED",
+      "compiled": false,
+      "claim_ceiling": "ARCHIVED_SUPERSEDED_NOT_ACTIVE_REGISTRY_CEILING"
+    }
+  ]
+}

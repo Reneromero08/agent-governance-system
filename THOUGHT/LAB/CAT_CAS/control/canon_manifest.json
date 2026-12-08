@@ -28,13 +28,13 @@
     {
       "rank": 4,
       "id": "CAT_CAS_OS",
-      "path": "CAT_CAS_OS.md",
+      "path": "docs/essays/CAT_CAS_OS.md",
       "role": "verification_and_claim_discipline"
     },
     {
       "rank": 5,
       "id": "MANIFESTO",
-      "path": "MANIFESTO.md",
+      "path": "docs/essays/MANIFESTO.md",
       "role": "mechanism_and_critic_contract"
     },
     {
