@@ -5,7 +5,7 @@ This document defines the canon version, compatibility contracts, deprecation li
 ## Canon version
 
 ```
-canon_version: 3.1.0
+canon_version: 3.2.0
 ```
 
 - **Major (`X.0.0`)** — Breaking changes (removing/renaming tokens, changing invariants, incompatible schema changes).

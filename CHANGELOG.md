@@ -2,6 +2,11 @@
 
 # Changelog
 
+## 2026-12-08: Feature/Lab branch commit autonomy & laborer role separation (`ADR-047`, Canon `v3.2.0`)
+
+- **New ADR (`LAW/CONTEXT/decisions/ADR-047-branch-commit-autonomy-and-laborer-isolation.md`) & `ADR-008` archival:** Archived superseded `ADR-008` to `LAW/CONTEXT/archive/ADR-008-composite-commit-approval.md`; removes per-commit ceremony on feature/worktree/Lab branches once checks pass, while adding explicit role separation for small/local laborer models (laborers edit in isolated worktrees/sandboxes and never touch git; lead agent or human verifies and commits).
+- **Canon, hook & contract sync (`LAW/CANON/CONSTITUTION/CONTRACT.md` Rule 8, `AGENTS.md` §10, `.githooks/pre-commit`, `LAW/CANON/GOVERNANCE/VERSIONING.md` + `canon.json` -> `3.2.0`):** Preserves strict explicit staging (no `git add .`), normal pre-commit hooks, and explicit human approval for `git push`, merges to `main`, direct `main` commits, releases, and `LAW/CANON/` or `LAW/CONTEXT/` mutations.
+
 ## 2026-12-08: Consolidate THOUGHT/ into 5-door THOUGHT/LAB/ architecture and dissolve THOUGHT/DEPRECATED/
 
 - **Complete `THOUGHT/DEPRECATED/` absorption & removal:** All 8 projects (`1,545` files, `33.45 MB`: `EIGEN_ALIGNMENT`, `CAT_CHAT`, `COMPRESSION`, `FERAL_RESIDENT`, `LIL_Q`, `MCP_EXPERIMENTAL`, `TINY_COMPRESS`, `VECTOR_ELO`) were 100% SHA-256 verified into `THOUGHT/LAB/` (ledger: `THOUGHT/LAB/_refactor/ABSORPTION_LEDGER.json`) in `af863ab8`; `THOUGHT/DEPRECATED/` is now completely removed so `THOUGHT/` contains only `THOUGHT/LAB/`.

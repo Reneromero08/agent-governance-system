@@ -54,9 +54,9 @@ if [ "$SCOPE" = "LAB_PAYLOAD" ]; then
 fi
 
 # ============================================================
-# AGENT POLICY: Main/Boundary Commit Ceremony (AGENTS.md Section 10)
+# AGENT POLICY: Main/Governance Commit Boundaries (ADR-047, AGENTS.md Section 10)
 # ============================================================
-echo "[PRE-COMMIT] Agent Policy: Verify explicit main/boundary commit approval."
+echo "[PRE-COMMIT] Agent Policy: Feature-branch commits OK; explicit approval required on main or LAW/CANON edits (ADR-047)."
 echo "[PRE-COMMIT] If unclear, see root AGENTS.md Section 10."
 
 if [ "$SCOPE" = "LAB_BOUNDARY_CONTROL" ]; then

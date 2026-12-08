@@ -1,16 +1,19 @@
 ---
 id: "ADR-008"
 title: "Commit ceremony approvals and confirmations"
-status: "Accepted"
+status: "Superseded"
+superseded_by: "ADR-047"
 date: "2025-12-21"
 confidence: "High"
 impact: "Medium"
 tags: ["governance", "commit", "release"]
 ---
 
-<!-- CONTENT_HASH: e42e238f20addc0ef9e1f5325e8d76b27dd234001f758f9d029b7fb411c216d5 -->
+<!-- CONTENT_HASH: 1bfd9e7786278f2338142313d7b4f8e1f3fe89da5939a4a46fdc412a41d30ff8 -->
 
 # ADR-008: Commit ceremony approvals and confirmations
+
+> **Archived (Superseded):** Superseded by `ADR-047` (Feature/Lab branch commit autonomy, laborer role separation, and push/main gates; Canon `v3.2.0`).
 
 ## Context
 

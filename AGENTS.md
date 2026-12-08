@@ -69,8 +69,8 @@ Before taking action, an agent MUST:
    - `POLICY/{DOCUMENT_POLICY,SECURITY}.md`
    - `META/GLOSSARY.md`
    - Root **`AGS_ROADMAP_V4.md`** (active master roadmap).
-3. Identify current `canon_version` in `LAW/CANON/GOVERNANCE/VERSIONING.md` (currently `3.1.0`) and task category (governance change, skill implementation, code fix, documentation).
-4. Review relevant active ADRs (`ADR-001`, `ADR-004`, `ADR-007`, `ADR-008`, `ADR-015`, `ADR-016`, `ADR-017`, `ADR-020`, `ADR-021`, `ADR-029`, `ADR-034`, `ADR-037`, `ADR-038`, `ADR-040`, `ADR-046`).
+3. Identify current `canon_version` in `LAW/CANON/GOVERNANCE/VERSIONING.md` (currently `3.2.0`) and task category (governance change, skill implementation, code fix, documentation).
+4. Review relevant active ADRs (`ADR-001`, `ADR-004`, `ADR-007`, `ADR-015`, `ADR-016`, `ADR-017`, `ADR-020`, `ADR-021`, `ADR-029`, `ADR-034`, `ADR-037`, `ADR-038`, `ADR-040`, `ADR-046`, `ADR-047`).
 5. Follow engineering standards in `LAW/CANON/GOVERNANCE/STEWARDSHIP.md` (no bare `except:`, atomic writes, headless execution, deterministic outputs, safety caps, parameterized SQLite, interface regression tests, amend over pollute).
 
 ### 1A. Question-First Gate (No-Write)
@@ -125,20 +125,19 @@ Default scope is the repository root only. Never access, scan, or write outside 
 - **Uncertainty & determinism:** Never guess on ambiguous intent, invariant impacts, or irreversible actions; keep outputs deterministic with no silent side effects.
 - **Verification Protocol (`LAW/CANON/GOVERNANCE/VERIFICATION_PROTOCOL_CANON.md`):** For every non-doc task, execute required tests & audits from a clean scoped state (`INV-020`), record verbatim outputs + exit codes (`INV-016`, `INV-017`), ensure all gates fail closed (`INV-018`), loop until pass or report `BLOCKED` (`INV-019`). Never claim "done/verified" unless status is **VERIFIED COMPLETE**.
 
-## 10. Commit Ceremony (CRITICAL — `ADR-008`, `CONTRACT.md` Rule 8)
+## 10. Commit, Laborer Isolation & Push Boundaries (`ADR-047`, `CONTRACT.md` Rule 8)
 
-**Every `git commit`, `git push`, and release publication requires explicit, per-instance user approval.**
-
-- **Do NOT authorize a commit:** `"proceed"`, `"continue"`, `"there you go"`, `"finish it"`, `"let's move on"`, or `"yes"` (unless directly answering a commit ceremony prompt).
-- **Do authorize:** An explicit `"commit"` directive (once checks pass and staged files are listed), explicit composite directives (`"commit and push"` authorizes each named action), or short confirmations (`"go on"`) directly after a ceremony prompt.
-- **Anti-chaining & checkpoints:** One commit approval = one commit. Default to separate checkpoints; never chain `commit` and `push` unless explicitly requested.
-- **Staging & branch hygiene:**
+- **Feature / worktree / Lab commits (no per-commit ceremony):** Once checks pass, the lead/verifying agent may commit verified checkpoints on a non-`main` feature/worktree branch (or pure `THOUGHT/LAB/` payload per `ADR-040` / `THOUGHT/LAB/LAB_CONTRACT.md`) without stopping for per-commit approval.
+- **Role separation for small/local models:** Small/local laborer models (e.g., local 7B–30B models, Flash/mini worker subagents) edit files strictly inside an isolated worktree or sandbox and **do not touch git**. The lead agent (or human) reviews diffs, runs checks, and commits.
+- **Explicit user approval STILL REQUIRED for:**
+  - `git push`, branch merges into `main`, release publications, force-pushes, or branch deletions.
+  - Direct commits on `main`.
+  - Governance mutations to `LAW/CANON/` or edits/archives of existing `LAW/CONTEXT/` records (`ADR-016`).
+  - When a ceremony block lists multiple boundary-separated commits (e.g., `LAB_PAYLOAD` + `MAIN`), one `"commit"` approves all listed commits in that block (never chain `push` unless explicitly requested).
+- **Mandatory mechanical hygiene (every commit):**
   - **Never use `git add .` or `git add -A`** — stage explicit paths only.
-  - Prefer feature branches; do not push directly to `main` unless explicitly authorized by the user.
-- **Pre-ceremony checklist:**
-  1. Run `git diff --name-only` — confirm `CHANGELOG.md` is updated for any `LAW/CANON/`, `CAPABILITY/SKILLS/`, behavior, or structural refactor change, and confirm a governing ADR exists for structural/invariant changes.
-  2. Run fast commit check: `.venv-linux/bin/python CAPABILITY/TOOLS/governance/critic.py`
-  3. List every staged file clearly and stop for explicit approval (unless already granted for this exact commit).
+  - **Never mix `THOUGHT/LAB/` payload with `MAIN` paths** in one commit (enforced by `.githooks/pre-commit`).
+  - **Never bypass hooks casually** — run normal pre-commit hooks (`critic.py` for main changes, `lab_gate.py` for `CAT_CAS` changes) and update `CHANGELOG.md` for `LAW/CANON/`, `CAPABILITY/SKILLS/`, behavior, or structural main refactors.
 
 ## 11. Fast Commit, Risk-Complete Push Gate (`ADR-034`)
 
