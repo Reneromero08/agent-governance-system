@@ -1,8 +1,11 @@
-# Q51: Complex Plane & Phase Recovery - Complete Investigation
+# MODELTESTS-Q51: Complex Plane & Phase Recovery - Historical Investigation
+
+> **CANONICAL STATUS (`2026-12-08`, see [`STATUS.md`](STATUS.md)):** **`HYPOTHESIS_NOT_ESTABLISHED`** (`REFUTED_OR_CLOSED`).
+> The historical `"YES - CONFIRMED"` headline below is **SUPERSEDED** by `PHASE_5_POST_MORTEM.md`, `phase_4_absolute_proof/Q51_INTEGRITY_REPORT.md`, and `FINAL_RESEARCH_REPORT.md`. Do NOT cite this directory as positive evidence, and do NOT confuse `MODELTESTS-Q51` with `FORMULA-Q51`.
 
 **Location:** THOUGHT/LAB/MODEL_TESTS/kimi-K2.5/q51  
 **Question:** Are real embeddings shadows of a fundamentally complex-valued semiotic space?  
-**Final Answer:** **YES - CONFIRMED**  
+**Historical Pre-Audit Label (SUPERSEDED):** ~~YES - CONFIRMED~~ -> see `STATUS.md` (`HYPOTHESIS_NOT_ESTABLISHED`)  
 **Date:** 2026-01-30
 
 ---

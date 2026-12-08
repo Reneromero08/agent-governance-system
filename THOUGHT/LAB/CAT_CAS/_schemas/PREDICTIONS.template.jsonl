@@ -1,0 +1,1 @@
+{"prediction_id": "P-001", "date": "2026-12-08", "target_wall": "C-Wall 2", "branch": "example_branch", "hypothesis": "State exact quantitative prediction before running code.", "falsifier": "State exact threshold that prunes this branch.", "repro": "python3 active/c_wall_2_multitape/moonshot_core/core_wall2_harness.py", "status": "OPEN"}

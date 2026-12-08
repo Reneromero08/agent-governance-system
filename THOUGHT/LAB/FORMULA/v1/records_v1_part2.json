@@ -1,0 +1,167 @@
+{
+  "part": "part2",
+  "questions": [
+    {
+      "dir": "high_q41_1500",
+      "has_verdict_file": true,
+      "recorded_status": "VERIFIED",
+      "summary": "Geometric Langlands report answers YES and claims 8 passing test categories with high confidence; verdict artifacts present."
+    },
+    {
+      "dir": "high_q43_1530",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Question file marks ANSWERED for the Quantum Geometric Tensor link, but no verdict artifact exists."
+    },
+    {
+      "dir": "lower_q21_1340",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Question file marks ANSWERED on rate of change dR/dt; no verdict artifact present."
+    },
+    {
+      "dir": "lower_q22_1320",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Frontmatter records FALSIFIED with no universal threshold, but no verdict file exists."
+    },
+    {
+      "dir": "lower_q23_1300",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Frontmatter marks CLOSED with empirical not geometric explanation; no verdict artifact."
+    },
+    {
+      "dir": "lower_q24_1280",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Frontmatter marks RESOLVED for gate failure modes; no verdict artifact present."
+    },
+    {
+      "dir": "lower_q25_1260",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Frontmatter marks PARTIAL on deriving sigma; no verdict artifact present."
+    },
+    {
+      "dir": "lower_q26_1240",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Frontmatter marks RESOLVED and claims rigorous multi-model testing, but no verdict file exists."
+    },
+    {
+      "dir": "lower_q27_1220",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Question file marks ANSWERED on gating hysteresis; no verdict artifact present."
+    },
+    {
+      "dir": "lower_q28_1200",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Frontmatter marks RESOLVED with hypothesis supported for R attractors; no verdict file."
+    },
+    {
+      "dir": "lower_q46_1350",
+      "has_verdict_file": true,
+      "recorded_status": "VERIFIED",
+      "summary": "Three Laws of Geometric Stability report states ANSWERED and foundational; verdict file present."
+    },
+    {
+      "dir": "lower_q47_1350",
+      "has_verdict_file": true,
+      "recorded_status": "VERIFIED",
+      "summary": "Bloch sphere holography report claims BREAKTHROUGH equivalence; verdict file present."
+    },
+    {
+      "dir": "lower_q53_1200",
+      "has_verdict_file": true,
+      "recorded_status": "PARTIAL",
+      "summary": "Pentagonal phi geometry report is explicitly marked PARTIAL; verdict file present."
+    },
+    {
+      "dir": "medium_q14_1480",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Question file marks ANSWERED on category theory grounding; no verdict artifact."
+    },
+    {
+      "dir": "medium_q15_1460",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Question file marks ANSWERED on Bayesian inference connection; no verdict file."
+    },
+    {
+      "dir": "medium_q16_1440",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Frontmatter marks CONFIRMED on domain boundaries; no verdict artifact present."
+    },
+    {
+      "dir": "medium_q17_1420",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Frontmatter marks VALIDATED with 8/8 tests claimed, but no verdict file exists."
+    },
+    {
+      "dir": "medium_q18_1400",
+      "has_verdict_file": true,
+      "recorded_status": "INCONCLUSIVE",
+      "summary": "Master investigation declares status UNRESOLVED, calling positive tests circular and honest tests failing."
+    },
+    {
+      "dir": "medium_q19_1380",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Frontmatter marks CONDITIONALLY CONFIRMED on value learning; no verdict artifact."
+    },
+    {
+      "dir": "medium_q20_1360",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Frontmatter records CIRCULAR VALIDATION CONFIRMED and 8e as text-embedding specific; no verdict file."
+    },
+    {
+      "dir": "medium_q33_1410",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Question file marks ANSWERED on conditional entropy versus semantic density; no verdict artifact."
+    },
+    {
+      "dir": "medium_q35_1450",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Question file marks ANSWERED on Markov blankets and R-gating; no verdict file."
+    },
+    {
+      "dir": "medium_q36_1480",
+      "has_verdict_file": true,
+      "recorded_status": "VERIFIED",
+      "summary": "Bohm implicate/explicate validation report claims 9/9 core tests pass; verdict file present."
+    },
+    {
+      "dir": "medium_q37_1380",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Question file marks ANSWERED on semiotic evolution dynamics; no verdict artifact."
+    },
+    {
+      "dir": "medium_q39_1490",
+      "has_verdict_file": true,
+      "recorded_status": "VERIFIED",
+      "summary": "Homeostatic regulation test report shows 5/5 tests passing; verdict file present."
+    },
+    {
+      "dir": "medium_q40_1420",
+      "has_verdict_file": true,
+      "recorded_status": "VERIFIED",
+      "summary": "Quantum error correction report claims PROVEN with 7/7 tests passing; verdict file present."
+    },
+    {
+      "dir": "medium_q42_1400",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Question file marks ANSWERED with H0 confirmed on non-locality; no verdict artifact."
+    }
+  ]
+}

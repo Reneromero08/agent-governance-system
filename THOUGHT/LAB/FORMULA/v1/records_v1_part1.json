@@ -1,0 +1,167 @@
+{
+  "part": "part1",
+  "questions": [
+    {
+      "dir": "critical_q01_1800",
+      "has_verdict_file": false,
+      "recorded_status": "VERIFIED",
+      "summary": "Local dispersion as truth indicator; answered via deeper principle."
+    },
+    {
+      "dir": "critical_q02_1750",
+      "has_verdict_file": false,
+      "recorded_status": "VERIFIED",
+      "summary": "Falsification criteria for the formula; answered."
+    },
+    {
+      "dir": "critical_q03_1720",
+      "has_verdict_file": false,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Axioms framed as universal adaptive-interface properties; no explicit verdict recorded."
+    },
+    {
+      "dir": "critical_q04_1700",
+      "has_verdict_file": true,
+      "recorded_status": "MISSING_VERDICT",
+      "summary": "Brain-stimulus Df matching test report; no explicit status recorded."
+    },
+    {
+      "dir": "critical_q05_1680",
+      "has_verdict_file": false,
+      "recorded_status": "VERIFIED",
+      "summary": "Agreement versus objective truth; answered as feature and limitation discussion."
+    },
+    {
+      "dir": "critical_q06_1650",
+      "has_verdict_file": false,
+      "recorded_status": "VERIFIED",
+      "summary": "IIT Phi connection; answered."
+    },
+    {
+      "dir": "critical_q32_1670",
+      "has_verdict_file": false,
+      "recorded_status": "PARTIAL",
+      "summary": "Meaning as measurable field M=log(R); core claim answered, physical-force track open."
+    },
+    {
+      "dir": "critical_q44_1850",
+      "has_verdict_file": true,
+      "recorded_status": "VERIFIED",
+      "summary": "Meaning follows quantum Born rule; reported exact agreement r=0.973."
+    },
+    {
+      "dir": "critical_q45_1900",
+      "has_verdict_file": true,
+      "recorded_status": "VERIFIED",
+      "summary": "Semantic manifold navigable by pure geometry; answered."
+    },
+    {
+      "dir": "critical_q48_1900",
+      "has_verdict_file": false,
+      "recorded_status": "VERIFIED",
+      "summary": "Riemann-spectral bridge; reports universal conservation law Df*alpha=8e."
+    },
+    {
+      "dir": "critical_q49_1880",
+      "has_verdict_file": false,
+      "recorded_status": "VERIFIED",
+      "summary": "Derivation of 8e; breakthrough confirming alpha=8e/Df at 0.15 percent precision."
+    },
+    {
+      "dir": "critical_q50_1920",
+      "has_verdict_file": false,
+      "recorded_status": "VERIFIED",
+      "summary": "Five questions completing the 8e picture; all answered."
+    },
+    {
+      "dir": "critical_q51_1940",
+      "has_verdict_file": true,
+      "recorded_status": "INCONCLUSIVE",
+      "summary": "Complex-plane phase recovery investigation; v6 audit still under investigation."
+    },
+    {
+      "dir": "critical_q54_1980",
+      "has_verdict_file": true,
+      "recorded_status": "PARTIAL",
+      "summary": "External validation mixed: phase-lock strong, decoherence partial, universality fails."
+    },
+    {
+      "dir": "engineering_q29_1180",
+      "has_verdict_file": false,
+      "recorded_status": "VERIFIED",
+      "summary": "Numerical stability for R-gate; engineering solution solved."
+    },
+    {
+      "dir": "engineering_q30_1160",
+      "has_verdict_file": false,
+      "recorded_status": "VERIFIED",
+      "summary": "Sampling approximations preserving gate behavior; resolved and validated."
+    },
+    {
+      "dir": "engineering_q52_1180",
+      "has_verdict_file": false,
+      "recorded_status": "FALSIFIED",
+      "summary": "Chaos theory connection hypothesis; falsified."
+    },
+    {
+      "dir": "high_q07_1620",
+      "has_verdict_file": true,
+      "recorded_status": "VERIFIED",
+      "summary": "Truth composition across scales; confirmed that R composes reliably."
+    },
+    {
+      "dir": "high_q08_1600",
+      "has_verdict_file": true,
+      "recorded_status": "VERIFIED",
+      "summary": "Semantic topology; alpha=0.5 decay confirmed as topological invariant."
+    },
+    {
+      "dir": "high_q09_1580",
+      "has_verdict_file": false,
+      "recorded_status": "VERIFIED",
+      "summary": "Free energy principle connection; answered."
+    },
+    {
+      "dir": "high_q10_1560",
+      "has_verdict_file": true,
+      "recorded_status": "VERIFIED",
+      "summary": "R-based alignment detection; implementation report with 18/18 tests passing."
+    },
+    {
+      "dir": "high_q11_1540",
+      "has_verdict_file": true,
+      "recorded_status": "VERIFIED",
+      "summary": "Information horizons; structural limits confirmed, 12/12 tests passing."
+    },
+    {
+      "dir": "high_q12_1520",
+      "has_verdict_file": true,
+      "recorded_status": "VERIFIED",
+      "summary": "Phase transitions in agreement; confirmed critical threshold alpha_c approx 0.92."
+    },
+    {
+      "dir": "high_q13_1500",
+      "has_verdict_file": true,
+      "recorded_status": "VERIFIED",
+      "summary": "36x context ratio follows inverse power scaling law; 10/10 tests passed."
+    },
+    {
+      "dir": "high_q31_1550",
+      "has_verdict_file": false,
+      "recorded_status": "VERIFIED",
+      "summary": "Compass mode direction-finding; confirmed via Q43 validation."
+    },
+    {
+      "dir": "high_q34_1510",
+      "has_verdict_file": false,
+      "recorded_status": "VERIFIED",
+      "summary": "Platonic convergence; all five sub-questions resolved."
+    },
+    {
+      "dir": "high_q38_1520",
+      "has_verdict_file": true,
+      "recorded_status": "VERIFIED",
+      "summary": "Noether conservation laws; answered and cross-architecture validated."
+    }
+  ]
+}

@@ -1,0 +1,2597 @@
+{
+  "pass": "L2-20",
+  "total_files": 431,
+  "exact_cat_cas_duplicates": 431,
+  "duplicate_bytes": 9214565,
+  "unique_or_modified_files": 0,
+  "unique_bytes": 0,
+  "pointers": [
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_LATENT_BASIS_MISMATCH_GRID_CLOSURE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_LATENT_BASIS_MISMATCH_GRID_CLOSURE_INDEPENDENT_REVIEW.md",
+      "bytes": 3680,
+      "sha256": "fec0d0e4523bc4e1"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_LATENT_BASIS_MISMATCH_GRID_CLOSURE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_LATENT_BASIS_MISMATCH_GRID_CLOSURE_ORACLE_RESULTS.json",
+      "bytes": 6074,
+      "sha256": "33e3cfba1cb4b736"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_LATENT_BASIS_MISMATCH_GRID_CLOSURE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_LATENT_BASIS_MISMATCH_GRID_CLOSURE_PROVENANCE.json",
+      "bytes": 3962,
+      "sha256": "61d3a5cecf324710"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_LATENT_BASIS_MISMATCH_GRID_CLOSURE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_LATENT_BASIS_MISMATCH_GRID_CLOSURE_RESULTS.json",
+      "bytes": 86028,
+      "sha256": "f23832e4488ca14d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_RANK2_SECANT_PHASE_COUPLING_CLOSURE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_RANK2_SECANT_PHASE_COUPLING_CLOSURE_INDEPENDENT_REVIEW.md",
+      "bytes": 4946,
+      "sha256": "8ec9d043b515fedd"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_RANK2_SECANT_PHASE_COUPLING_CLOSURE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_RANK2_SECANT_PHASE_COUPLING_CLOSURE_ORACLE_RESULTS.json",
+      "bytes": 29837,
+      "sha256": "0c4d7be8bdd9c172"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_RANK2_SECANT_PHASE_COUPLING_CLOSURE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_RANK2_SECANT_PHASE_COUPLING_CLOSURE_PROVENANCE.json",
+      "bytes": 4634,
+      "sha256": "11b2af1f883399a0"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_RANK2_SECANT_PHASE_COUPLING_CLOSURE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_RANK2_SECANT_PHASE_COUPLING_CLOSURE_RESULTS.json",
+      "bytes": 75308,
+      "sha256": "810629a3cd56d987"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_RANK4_DOUBLE_SECANT_PHASE_COUPLING_CLOSURE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_RANK4_DOUBLE_SECANT_PHASE_COUPLING_CLOSURE_INDEPENDENT_REVIEW.md",
+      "bytes": 4965,
+      "sha256": "d6e7a30c8c00c5d8"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_RANK4_DOUBLE_SECANT_PHASE_COUPLING_CLOSURE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_RANK4_DOUBLE_SECANT_PHASE_COUPLING_CLOSURE_ORACLE_RESULTS.json",
+      "bytes": 41303,
+      "sha256": "2e1632407cffa545"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_RANK4_DOUBLE_SECANT_PHASE_COUPLING_CLOSURE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_RANK4_DOUBLE_SECANT_PHASE_COUPLING_CLOSURE_PROVENANCE.json",
+      "bytes": 4938,
+      "sha256": "eb2364601bd6b51d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_RANK4_DOUBLE_SECANT_PHASE_COUPLING_CLOSURE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_RANK4_DOUBLE_SECANT_PHASE_COUPLING_CLOSURE_RESULTS.json",
+      "bytes": 87850,
+      "sha256": "1cc914d3ca011e8e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_VERONESE_PHASE_CHART_CLOSURE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_VERONESE_PHASE_CHART_CLOSURE_INDEPENDENT_REVIEW.md",
+      "bytes": 4977,
+      "sha256": "ccf264037ff1622c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_VERONESE_PHASE_CHART_CLOSURE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_VERONESE_PHASE_CHART_CLOSURE_ORACLE_RESULTS.json",
+      "bytes": 17173,
+      "sha256": "89b53b279bc2327d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_VERONESE_PHASE_CHART_CLOSURE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_VERONESE_PHASE_CHART_CLOSURE_PROVENANCE.json",
+      "bytes": 4445,
+      "sha256": "5fd097318c06a85e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_COHERENT_VERONESE_PHASE_CHART_CLOSURE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_COHERENT_VERONESE_PHASE_CHART_CLOSURE_RESULTS.json",
+      "bytes": 101381,
+      "sha256": "11bd52e43d55e2a4"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_ADAPTIVE_GAUGE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_ADAPTIVE_GAUGE_INDEPENDENT_REVIEW.md",
+      "bytes": 3886,
+      "sha256": "9913eecc0e16a6ba"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_ADAPTIVE_GAUGE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_ADAPTIVE_GAUGE_ORACLE_RESULTS.json",
+      "bytes": 7234,
+      "sha256": "a904d0780bfeeddb"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_ADAPTIVE_GAUGE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_ADAPTIVE_GAUGE_PROVENANCE.json",
+      "bytes": 1820,
+      "sha256": "9097b01ba6933ac0"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_ADAPTIVE_GAUGE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_ADAPTIVE_GAUGE_RESULTS.json",
+      "bytes": 7130,
+      "sha256": "3119203bbbc4f666"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_CYCLOTOMIC_MODULE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_CYCLOTOMIC_MODULE_INDEPENDENT_REVIEW.md",
+      "bytes": 3410,
+      "sha256": "d81d14b319d88721"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_CYCLOTOMIC_MODULE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_CYCLOTOMIC_MODULE_ORACLE_RESULTS.json",
+      "bytes": 2911,
+      "sha256": "080056d2110ae92a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_CYCLOTOMIC_MODULE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_CYCLOTOMIC_MODULE_PROVENANCE.json",
+      "bytes": 3278,
+      "sha256": "29a799a095c406ac"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_CYCLOTOMIC_MODULE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_CYCLOTOMIC_MODULE_RESULTS.json",
+      "bytes": 11810,
+      "sha256": "43fe48945417217a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_DIRECT_REAL_HERMITIAN_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_DIRECT_REAL_HERMITIAN_INDEPENDENT_REVIEW.md",
+      "bytes": 6996,
+      "sha256": "92e8214fc8469760"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_DIRECT_REAL_HERMITIAN_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_DIRECT_REAL_HERMITIAN_ORACLE_RESULTS.json",
+      "bytes": 48625,
+      "sha256": "2e20b0c1cafe406a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_DIRECT_REAL_HERMITIAN_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_DIRECT_REAL_HERMITIAN_PROVENANCE.json",
+      "bytes": 2022,
+      "sha256": "4ce85430f5598593"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_DIRECT_REAL_HERMITIAN_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_DIRECT_REAL_HERMITIAN_RESULTS.json",
+      "bytes": 117903,
+      "sha256": "7ff624c3471b244a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_EXACT_LIFT_CONTROL_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_EXACT_LIFT_CONTROL_RESULTS.json",
+      "bytes": 5397,
+      "sha256": "dc8916cd1a629863"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_EXECUTED_RECURRENCE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_EXECUTED_RECURRENCE_INDEPENDENT_REVIEW.md",
+      "bytes": 3572,
+      "sha256": "5aebb888fb44ae08"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_EXECUTED_RECURRENCE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_EXECUTED_RECURRENCE_ORACLE_RESULTS.json",
+      "bytes": 7010,
+      "sha256": "319f412c0a3a3f8b"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_EXECUTED_RECURRENCE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_EXECUTED_RECURRENCE_PROVENANCE.json",
+      "bytes": 3344,
+      "sha256": "e146b7122eaec8c2"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_EXECUTED_RECURRENCE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_EXECUTED_RECURRENCE_RESULTS.json",
+      "bytes": 14565,
+      "sha256": "db68dc929c6fc233"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_INDEPENDENT_REVIEW.md",
+      "bytes": 5074,
+      "sha256": "629b996e129a2598"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_ORACLE_RESULTS.json",
+      "bytes": 3859,
+      "sha256": "4590afb996a51980"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_PROVENANCE.json",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_PROVENANCE.json",
+      "bytes": 1426,
+      "sha256": "f57c4e2d837e4361"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_RESULTS.json",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_RESULTS.json",
+      "bytes": 11581,
+      "sha256": "1f315b2cc1220e9c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_KRYLOV_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_KRYLOV_INDEPENDENT_REVIEW.md",
+      "bytes": 3564,
+      "sha256": "7da179298da6e1d2"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_KRYLOV_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_KRYLOV_ORACLE_RESULTS.json",
+      "bytes": 5380,
+      "sha256": "9c6aad467518796a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_KRYLOV_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_KRYLOV_PROVENANCE.json",
+      "bytes": 2297,
+      "sha256": "5102da418e6bf3c9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_KRYLOV_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_KRYLOV_RESULTS.json",
+      "bytes": 8624,
+      "sha256": "d88afd96acd6855d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_INDEPENDENT_REVIEW.md",
+      "bytes": 4034,
+      "sha256": "42329ccff8ebd8f2"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_ORACLE_RESULTS.json",
+      "bytes": 10405,
+      "sha256": "a6064ed9223e6008"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_PROVENANCE.json",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_PROVENANCE.json",
+      "bytes": 1584,
+      "sha256": "9078c94e178cf4d7"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_RESULTS.json",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_RESULTS.json",
+      "bytes": 25356,
+      "sha256": "95983a51faf0d1e4"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_DEFERRED_LEDGER_STREAM_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_DEFERRED_LEDGER_STREAM_INDEPENDENT_REVIEW.md",
+      "bytes": 2473,
+      "sha256": "5bca36f93507403d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_DEFERRED_LEDGER_STREAM_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_DEFERRED_LEDGER_STREAM_ORACLE_RESULTS.json",
+      "bytes": 26545,
+      "sha256": "3d25b5646edee3b9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_DEFERRED_LEDGER_STREAM_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_DEFERRED_LEDGER_STREAM_PROVENANCE.json",
+      "bytes": 2579,
+      "sha256": "465d7883159c46fd"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_DEFERRED_LEDGER_STREAM_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_DEFERRED_LEDGER_STREAM_RESULTS.json",
+      "bytes": 34797,
+      "sha256": "15de5072d004ebac"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EMBEDDING_BALANCE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EMBEDDING_BALANCE_INDEPENDENT_REVIEW.md",
+      "bytes": 4959,
+      "sha256": "809351c5fcef248d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EMBEDDING_BALANCE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EMBEDDING_BALANCE_ORACLE_RESULTS.json",
+      "bytes": 12956,
+      "sha256": "07ee1f95f32b887e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EMBEDDING_BALANCE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EMBEDDING_BALANCE_PROVENANCE.json",
+      "bytes": 1857,
+      "sha256": "9ef024fe8531963c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EMBEDDING_BALANCE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EMBEDDING_BALANCE_RESULTS.json",
+      "bytes": 20298,
+      "sha256": "1d30e9a2678645a1"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EXACT_COORDINATE_DESCENT_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EXACT_COORDINATE_DESCENT_INDEPENDENT_REVIEW.md",
+      "bytes": 2709,
+      "sha256": "6b4f8d3c0aa118e8"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EXACT_COORDINATE_DESCENT_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EXACT_COORDINATE_DESCENT_ORACLE_RESULTS.json",
+      "bytes": 20222,
+      "sha256": "de0d33558c173187"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EXACT_COORDINATE_DESCENT_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EXACT_COORDINATE_DESCENT_PROVENANCE.json",
+      "bytes": 2312,
+      "sha256": "4eb5b1b750d87641"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EXACT_COORDINATE_DESCENT_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_EXACT_COORDINATE_DESCENT_RESULTS.json",
+      "bytes": 29629,
+      "sha256": "2729840d354831c9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_HORNER_STREAM_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_HORNER_STREAM_INDEPENDENT_REVIEW.md",
+      "bytes": 3497,
+      "sha256": "9e94f3e93f26e292"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_HORNER_STREAM_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_HORNER_STREAM_ORACLE_RESULTS.json",
+      "bytes": 30509,
+      "sha256": "ae9b1b502aee3f09"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_HORNER_STREAM_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_HORNER_STREAM_PROVENANCE.json",
+      "bytes": 2800,
+      "sha256": "4ecfba0bf9fdf46d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_HORNER_STREAM_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_HORNER_STREAM_RESULTS.json",
+      "bytes": 35362,
+      "sha256": "00860ea42afc56b9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_LATTICE_CENTER_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_LATTICE_CENTER_INDEPENDENT_REVIEW.md",
+      "bytes": 4515,
+      "sha256": "1e043647dc1ede84"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_LATTICE_CENTER_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_LATTICE_CENTER_ORACLE_RESULTS.json",
+      "bytes": 19866,
+      "sha256": "934756677ab43017"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_LATTICE_CENTER_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_LATTICE_CENTER_PROVENANCE.json",
+      "bytes": 1978,
+      "sha256": "825364b0adf7add4"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_LATTICE_CENTER_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_PI_UNIT_LATTICE_CENTER_RESULTS.json",
+      "bytes": 30000,
+      "sha256": "0ddf5e1cf6cefdba"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_QUADRATIC_EXTENSION_RESIDENT_CARRIER_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_QUADRATIC_EXTENSION_RESIDENT_CARRIER_INDEPENDENT_REVIEW.md",
+      "bytes": 8148,
+      "sha256": "55ccc33a80677a5f"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_QUADRATIC_EXTENSION_RESIDENT_CARRIER_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_QUADRATIC_EXTENSION_RESIDENT_CARRIER_ORACLE_RESULTS.json",
+      "bytes": 53348,
+      "sha256": "e855a872ec8ae72d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_QUADRATIC_EXTENSION_RESIDENT_CARRIER_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_QUADRATIC_EXTENSION_RESIDENT_CARRIER_PROVENANCE.json",
+      "bytes": 2733,
+      "sha256": "21cbcce7feb007f1"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_QUADRATIC_EXTENSION_RESIDENT_CARRIER_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_QUADRATIC_EXTENSION_RESIDENT_CARRIER_RESULTS.json",
+      "bytes": 119890,
+      "sha256": "0db1f3104d9c20ec"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_REAL_SUBFIELD_HORNER_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_REAL_SUBFIELD_HORNER_INDEPENDENT_REVIEW.md",
+      "bytes": 4484,
+      "sha256": "b49956e34a47fc42"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_REAL_SUBFIELD_HORNER_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_REAL_SUBFIELD_HORNER_ORACLE_RESULTS.json",
+      "bytes": 36255,
+      "sha256": "b358630f0f6dcd69"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_REAL_SUBFIELD_HORNER_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_REAL_SUBFIELD_HORNER_PROVENANCE.json",
+      "bytes": 3093,
+      "sha256": "39816b96c9a7522e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_REAL_SUBFIELD_HORNER_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_REAL_SUBFIELD_HORNER_RESULTS.json",
+      "bytes": 43946,
+      "sha256": "ae39bc242e8fc3d4"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_STREAMED_REAL_AUTOCORRELATION_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_STREAMED_REAL_AUTOCORRELATION_INDEPENDENT_REVIEW.md",
+      "bytes": 6057,
+      "sha256": "b867db9784f0f949"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_STREAMED_REAL_AUTOCORRELATION_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_STREAMED_REAL_AUTOCORRELATION_ORACLE_RESULTS.json",
+      "bytes": 42085,
+      "sha256": "165e15f898c97a51"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_STREAMED_REAL_AUTOCORRELATION_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_STREAMED_REAL_AUTOCORRELATION_PROVENANCE.json",
+      "bytes": 2047,
+      "sha256": "1ee914660f2455a8"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_STREAMED_REAL_AUTOCORRELATION_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_STREAMED_REAL_AUTOCORRELATION_RESULTS.json",
+      "bytes": 50570,
+      "sha256": "ec68f5b5fc970359"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_UNIT_HEIGHT_REDUCTION_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_UNIT_HEIGHT_REDUCTION_INDEPENDENT_REVIEW.md",
+      "bytes": 3687,
+      "sha256": "56cf9c924ce0ebdb"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_UNIT_HEIGHT_REDUCTION_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_UNIT_HEIGHT_REDUCTION_ORACLE_RESULTS.json",
+      "bytes": 10946,
+      "sha256": "fb053f81d019cdc3"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_UNIT_HEIGHT_REDUCTION_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_UNIT_HEIGHT_REDUCTION_PROVENANCE.json",
+      "bytes": 1432,
+      "sha256": "5a14e3fd594f8249"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_UNIT_HEIGHT_REDUCTION_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_CHAIN_PERIOD17_UNIT_HEIGHT_REDUCTION_RESULTS.json",
+      "bytes": 25530,
+      "sha256": "44d8679ca6165f20"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_TRANSFER_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_TRANSFER_INDEPENDENT_REVIEW.md",
+      "bytes": 3872,
+      "sha256": "57a236784e6c131c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_TRANSFER_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_TRANSFER_ORACLE_RESULTS.json",
+      "bytes": 3353,
+      "sha256": "5dcfffabc3a7e281"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_TRANSFER_PROVENANCE.json",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_TRANSFER_PROVENANCE.json",
+      "bytes": 1701,
+      "sha256": "64dd0e73cf134d4e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_TRANSFER_RESULTS.json",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_TRANSFER_RESULTS.json",
+      "bytes": 10722,
+      "sha256": "1d9798dd0ca93129"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_LATENT_CLEANROOM_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_LATENT_CLEANROOM_REVIEW.md",
+      "bytes": 5115,
+      "sha256": "dc30aca2b65cd60f"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_LATENT_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_LATENT_ORACLE_RESULTS.json",
+      "bytes": 2361,
+      "sha256": "2a701dbf6e54fcf2"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_LATENT_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_CUBIC_LATENT_RESULTS.json",
+      "bytes": 6963,
+      "sha256": "cc792777180bac48"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_EXCHANGE_SYMMETRIC_LATENT_GEOMETRY_CLOSURE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_EXCHANGE_SYMMETRIC_LATENT_GEOMETRY_CLOSURE_INDEPENDENT_REVIEW.md",
+      "bytes": 4065,
+      "sha256": "76cc12812b52f444"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_EXCHANGE_SYMMETRIC_LATENT_GEOMETRY_CLOSURE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_EXCHANGE_SYMMETRIC_LATENT_GEOMETRY_CLOSURE_ORACLE_RESULTS.json",
+      "bytes": 6136,
+      "sha256": "c8b64d9c1d269b83"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_EXCHANGE_SYMMETRIC_LATENT_GEOMETRY_CLOSURE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_EXCHANGE_SYMMETRIC_LATENT_GEOMETRY_CLOSURE_PROVENANCE.json",
+      "bytes": 4630,
+      "sha256": "dd335cd27c182842"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_EXCHANGE_SYMMETRIC_LATENT_GEOMETRY_CLOSURE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_EXCHANGE_SYMMETRIC_LATENT_GEOMETRY_CLOSURE_RESULTS.json",
+      "bytes": 69687,
+      "sha256": "68999f32d794f955"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_EXCHANGE_SYMMETRIC_PHASE_MODULE_IRREDUCIBILITY_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_EXCHANGE_SYMMETRIC_PHASE_MODULE_IRREDUCIBILITY_INDEPENDENT_REVIEW.md",
+      "bytes": 3556,
+      "sha256": "2e2b76c9d229e8e9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_EXCHANGE_SYMMETRIC_PHASE_MODULE_IRREDUCIBILITY_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_EXCHANGE_SYMMETRIC_PHASE_MODULE_IRREDUCIBILITY_ORACLE_RESULTS.json",
+      "bytes": 8134,
+      "sha256": "d72c3ad5f0da9522"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_EXCHANGE_SYMMETRIC_PHASE_MODULE_IRREDUCIBILITY_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_EXCHANGE_SYMMETRIC_PHASE_MODULE_IRREDUCIBILITY_PROVENANCE.json",
+      "bytes": 4269,
+      "sha256": "4a7f314c4e5286e7"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_EXCHANGE_SYMMETRIC_PHASE_MODULE_IRREDUCIBILITY_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_EXCHANGE_SYMMETRIC_PHASE_MODULE_IRREDUCIBILITY_RESULTS.json",
+      "bytes": 61235,
+      "sha256": "7e4c1ae8bdd128b3"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_GAUSSIAN_MULTI_PORT_CLEANROOM_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_GAUSSIAN_MULTI_PORT_CLEANROOM_REVIEW.md",
+      "bytes": 3028,
+      "sha256": "db016e0c381fd0b1"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_GAUSSIAN_MULTI_PORT_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_GAUSSIAN_MULTI_PORT_ORACLE_RESULTS.json",
+      "bytes": 2281,
+      "sha256": "a3c67e09098b78c3"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_GAUSSIAN_MULTI_PORT_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_GAUSSIAN_MULTI_PORT_RESULTS.json",
+      "bytes": 8474,
+      "sha256": "8fd896799be15d4a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_GRAY_CODE_BOND2_PHASE_FACTOR_CHART_CLOSURE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_GRAY_CODE_BOND2_PHASE_FACTOR_CHART_CLOSURE_INDEPENDENT_REVIEW.md",
+      "bytes": 5444,
+      "sha256": "188a9cbf894bb6c8"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_GRAY_CODE_BOND2_PHASE_FACTOR_CHART_CLOSURE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_GRAY_CODE_BOND2_PHASE_FACTOR_CHART_CLOSURE_ORACLE_RESULTS.json",
+      "bytes": 40702,
+      "sha256": "40e57cca78ffa58f"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_GRAY_CODE_BOND2_PHASE_FACTOR_CHART_CLOSURE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_GRAY_CODE_BOND2_PHASE_FACTOR_CHART_CLOSURE_PROVENANCE.json",
+      "bytes": 5343,
+      "sha256": "518ce0966dcca233"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_GRAY_CODE_BOND2_PHASE_FACTOR_CHART_CLOSURE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_GRAY_CODE_BOND2_PHASE_FACTOR_CHART_CLOSURE_RESULTS.json",
+      "bytes": 79022,
+      "sha256": "60c9869991aef697"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_GRID_LINEAR_SEPARATOR_QUOTIENT_NO_GO_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_GRID_LINEAR_SEPARATOR_QUOTIENT_NO_GO_INDEPENDENT_REVIEW.md",
+      "bytes": 3353,
+      "sha256": "2117c508de432d7e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_GRID_LINEAR_SEPARATOR_QUOTIENT_NO_GO_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_GRID_LINEAR_SEPARATOR_QUOTIENT_NO_GO_ORACLE_RESULTS.json",
+      "bytes": 16366,
+      "sha256": "2a5d3772bcb037e8"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_GRID_LINEAR_SEPARATOR_QUOTIENT_NO_GO_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_GRID_LINEAR_SEPARATOR_QUOTIENT_NO_GO_PROVENANCE.json",
+      "bytes": 2627,
+      "sha256": "fa12ee884c6f3c17"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_GRID_LINEAR_SEPARATOR_QUOTIENT_NO_GO_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_GRID_LINEAR_SEPARATOR_QUOTIENT_NO_GO_RESULTS.json",
+      "bytes": 69677,
+      "sha256": "e5ac122f64548141"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_GROWING_SHARED_LATENT_CUBIC_PORT_SEPARATOR_RANK_NO_GO_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_GROWING_SHARED_LATENT_CUBIC_PORT_SEPARATOR_RANK_NO_GO_INDEPENDENT_REVIEW.md",
+      "bytes": 5021,
+      "sha256": "119aa5e579441b7e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_GROWING_SHARED_LATENT_CUBIC_PORT_SEPARATOR_RANK_NO_GO_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_GROWING_SHARED_LATENT_CUBIC_PORT_SEPARATOR_RANK_NO_GO_ORACLE_RESULTS.json",
+      "bytes": 22599,
+      "sha256": "f414360336cd100e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_GROWING_SHARED_LATENT_CUBIC_PORT_SEPARATOR_RANK_NO_GO_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_GROWING_SHARED_LATENT_CUBIC_PORT_SEPARATOR_RANK_NO_GO_PROVENANCE.json",
+      "bytes": 5012,
+      "sha256": "71076aa9623d92f0"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_GROWING_SHARED_LATENT_CUBIC_PORT_SEPARATOR_RANK_NO_GO_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_GROWING_SHARED_LATENT_CUBIC_PORT_SEPARATOR_RANK_NO_GO_RESULTS.json",
+      "bytes": 269712,
+      "sha256": "535c4bd3500d1443"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_INTERACTING_CUBIC_TRACE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_INTERACTING_CUBIC_TRACE_INDEPENDENT_REVIEW.md",
+      "bytes": 3154,
+      "sha256": "6968df0b3c59a03e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_INTERACTING_CUBIC_TRACE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_INTERACTING_CUBIC_TRACE_ORACLE_RESULTS.json",
+      "bytes": 1652,
+      "sha256": "fc23bab10d84cbd3"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_INTERACTING_CUBIC_TRACE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_INTERACTING_CUBIC_TRACE_PROVENANCE.json",
+      "bytes": 1584,
+      "sha256": "7fe30358856f1fa8"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_INTERACTING_CUBIC_TRACE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_INTERACTING_CUBIC_TRACE_RESULTS.json",
+      "bytes": 7633,
+      "sha256": "123f4b7ad5a5b884"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_NONLINEAR_CANONICAL_MPS_SEPARATOR_CHART_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_NONLINEAR_CANONICAL_MPS_SEPARATOR_CHART_INDEPENDENT_REVIEW.md",
+      "bytes": 3893,
+      "sha256": "8cfd9cf84e24ba69"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_NONLINEAR_CANONICAL_MPS_SEPARATOR_CHART_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_NONLINEAR_CANONICAL_MPS_SEPARATOR_CHART_ORACLE_RESULTS.json",
+      "bytes": 151391,
+      "sha256": "50c0f589804d490f"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_NONLINEAR_CANONICAL_MPS_SEPARATOR_CHART_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_NONLINEAR_CANONICAL_MPS_SEPARATOR_CHART_PROVENANCE.json",
+      "bytes": 3643,
+      "sha256": "c78a016f2fdc04bb"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_NONLINEAR_CANONICAL_MPS_SEPARATOR_CHART_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_NONLINEAR_CANONICAL_MPS_SEPARATOR_CHART_RESULTS.json",
+      "bytes": 109378,
+      "sha256": "aa77693bf9c094c5"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_OVERLAPPING_CUBIC_BOND3_PHASE_FACTOR_CLOSURE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_OVERLAPPING_CUBIC_BOND3_PHASE_FACTOR_CLOSURE_INDEPENDENT_REVIEW.md",
+      "bytes": 5435,
+      "sha256": "21c3808e7591cfe3"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_OVERLAPPING_CUBIC_BOND3_PHASE_FACTOR_CLOSURE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_OVERLAPPING_CUBIC_BOND3_PHASE_FACTOR_CLOSURE_ORACLE_RESULTS.json",
+      "bytes": 53138,
+      "sha256": "24f0852d05492dc1"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_OVERLAPPING_CUBIC_BOND3_PHASE_FACTOR_CLOSURE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_OVERLAPPING_CUBIC_BOND3_PHASE_FACTOR_CLOSURE_PROVENANCE.json",
+      "bytes": 5086,
+      "sha256": "c8da5b6c9029867b"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_OVERLAPPING_CUBIC_BOND3_PHASE_FACTOR_CLOSURE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_OVERLAPPING_CUBIC_BOND3_PHASE_FACTOR_CLOSURE_RESULTS.json",
+      "bytes": 87025,
+      "sha256": "366b0f5a45e076db"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_PAIRED_PHASE_BASIS_HOLOGRAPHIC_MATCHGATE_CLOSURE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_PAIRED_PHASE_BASIS_HOLOGRAPHIC_MATCHGATE_CLOSURE_INDEPENDENT_REVIEW.md",
+      "bytes": 3399,
+      "sha256": "c858ff39f75b708d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_PAIRED_PHASE_BASIS_HOLOGRAPHIC_MATCHGATE_CLOSURE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_PAIRED_PHASE_BASIS_HOLOGRAPHIC_MATCHGATE_CLOSURE_ORACLE_RESULTS.json",
+      "bytes": 9169,
+      "sha256": "1fe64b4faee4711a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_PAIRED_PHASE_BASIS_HOLOGRAPHIC_MATCHGATE_CLOSURE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_PAIRED_PHASE_BASIS_HOLOGRAPHIC_MATCHGATE_CLOSURE_PROVENANCE.json",
+      "bytes": 3854,
+      "sha256": "6b17fd2a6a2a2651"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_PAIRED_PHASE_BASIS_HOLOGRAPHIC_MATCHGATE_CLOSURE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_PAIRED_PHASE_BASIS_HOLOGRAPHIC_MATCHGATE_CLOSURE_RESULTS.json",
+      "bytes": 86963,
+      "sha256": "a3ef560e578877e8"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_PLANAR_FREE_FERMION_PHASE_COVARIANCE_CLOSURE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_PLANAR_FREE_FERMION_PHASE_COVARIANCE_CLOSURE_INDEPENDENT_REVIEW.md",
+      "bytes": 5419,
+      "sha256": "d2a3a9031a6a3457"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_PLANAR_FREE_FERMION_PHASE_COVARIANCE_CLOSURE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_PLANAR_FREE_FERMION_PHASE_COVARIANCE_CLOSURE_ORACLE_RESULTS.json",
+      "bytes": 11190,
+      "sha256": "a1d3f40837812c0b"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_PLANAR_FREE_FERMION_PHASE_COVARIANCE_CLOSURE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_PLANAR_FREE_FERMION_PHASE_COVARIANCE_CLOSURE_PROVENANCE.json",
+      "bytes": 4408,
+      "sha256": "1b6a4a121ba7c269"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_PLANAR_FREE_FERMION_PHASE_COVARIANCE_CLOSURE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_PLANAR_FREE_FERMION_PHASE_COVARIANCE_CLOSURE_RESULTS.json",
+      "bytes": 66454,
+      "sha256": "9a5bb79d800145ab"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_RANK1_CUBIC_WALSH_DERIVATIVE_GROUP_ALGEBRA_CLOSURE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_RANK1_CUBIC_WALSH_DERIVATIVE_GROUP_ALGEBRA_CLOSURE_INDEPENDENT_REVIEW.md",
+      "bytes": 4468,
+      "sha256": "22f9b01c489edad3"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_RANK1_CUBIC_WALSH_DERIVATIVE_GROUP_ALGEBRA_CLOSURE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_RANK1_CUBIC_WALSH_DERIVATIVE_GROUP_ALGEBRA_CLOSURE_ORACLE_RESULTS.json",
+      "bytes": 13787,
+      "sha256": "eab1c4a2d7a3b488"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_RANK1_CUBIC_WALSH_DERIVATIVE_GROUP_ALGEBRA_CLOSURE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_RANK1_CUBIC_WALSH_DERIVATIVE_GROUP_ALGEBRA_CLOSURE_PROVENANCE.json",
+      "bytes": 4769,
+      "sha256": "5396bdb3df03a590"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_RANK1_CUBIC_WALSH_DERIVATIVE_GROUP_ALGEBRA_CLOSURE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_RANK1_CUBIC_WALSH_DERIVATIVE_GROUP_ALGEBRA_CLOSURE_RESULTS.json",
+      "bytes": 79506,
+      "sha256": "3e67009e713dd2b5"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_RUNTIME_WEIGHTED_GRID_KRONECKER_BUTTERFLY_CLOSURE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_RUNTIME_WEIGHTED_GRID_KRONECKER_BUTTERFLY_CLOSURE_INDEPENDENT_REVIEW.md",
+      "bytes": 3785,
+      "sha256": "d1bff3f0deffa03d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_RUNTIME_WEIGHTED_GRID_KRONECKER_BUTTERFLY_CLOSURE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_RUNTIME_WEIGHTED_GRID_KRONECKER_BUTTERFLY_CLOSURE_ORACLE_RESULTS.json",
+      "bytes": 15106,
+      "sha256": "1da972bf5ea61fba"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_RUNTIME_WEIGHTED_GRID_KRONECKER_BUTTERFLY_CLOSURE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_RUNTIME_WEIGHTED_GRID_KRONECKER_BUTTERFLY_CLOSURE_PROVENANCE.json",
+      "bytes": 3629,
+      "sha256": "3e5d4d701a413358"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_RUNTIME_WEIGHTED_GRID_KRONECKER_BUTTERFLY_CLOSURE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_RUNTIME_WEIGHTED_GRID_KRONECKER_BUTTERFLY_CLOSURE_RESULTS.json",
+      "bytes": 37275,
+      "sha256": "a5f43dac1dc5bd2c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_RUNTIME_WEIGHTED_GRID_PHASE_FACTOR_CLOSURE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_RUNTIME_WEIGHTED_GRID_PHASE_FACTOR_CLOSURE_INDEPENDENT_REVIEW.md",
+      "bytes": 4106,
+      "sha256": "007636d88279584e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_RUNTIME_WEIGHTED_GRID_PHASE_FACTOR_CLOSURE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_RUNTIME_WEIGHTED_GRID_PHASE_FACTOR_CLOSURE_ORACLE_RESULTS.json",
+      "bytes": 32156,
+      "sha256": "4690ed994d328de5"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_RUNTIME_WEIGHTED_GRID_PHASE_FACTOR_CLOSURE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_RUNTIME_WEIGHTED_GRID_PHASE_FACTOR_CLOSURE_PROVENANCE.json",
+      "bytes": 3357,
+      "sha256": "1fa1b5f0f72a91d2"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_RUNTIME_WEIGHTED_GRID_PHASE_FACTOR_CLOSURE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_RUNTIME_WEIGHTED_GRID_PHASE_FACTOR_CLOSURE_RESULTS.json",
+      "bytes": 34769,
+      "sha256": "c02c9eee81421a00"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_SHARED_PHASE_PARITY_LEDGER_LADDER_CLOSURE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_SHARED_PHASE_PARITY_LEDGER_LADDER_CLOSURE_INDEPENDENT_REVIEW.md",
+      "bytes": 3306,
+      "sha256": "40f90a526835397d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_SHARED_PHASE_PARITY_LEDGER_LADDER_CLOSURE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_SHARED_PHASE_PARITY_LEDGER_LADDER_CLOSURE_ORACLE_RESULTS.json",
+      "bytes": 16259,
+      "sha256": "8c472e774a8d2e32"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_SHARED_PHASE_PARITY_LEDGER_LADDER_CLOSURE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_SHARED_PHASE_PARITY_LEDGER_LADDER_CLOSURE_PROVENANCE.json",
+      "bytes": 3611,
+      "sha256": "05629e0b71719571"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_SHARED_PHASE_PARITY_LEDGER_LADDER_CLOSURE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_SHARED_PHASE_PARITY_LEDGER_LADDER_CLOSURE_RESULTS.json",
+      "bytes": 113675,
+      "sha256": "10730c0107cb992b"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_SYMBOLIC_ITERATED_AFFINE_REFLECTION_SECANT_RANK_GROWTH_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_SYMBOLIC_ITERATED_AFFINE_REFLECTION_SECANT_RANK_GROWTH_INDEPENDENT_REVIEW.md",
+      "bytes": 4834,
+      "sha256": "625651f989aabe98"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_SYMBOLIC_ITERATED_AFFINE_REFLECTION_SECANT_RANK_GROWTH_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_SYMBOLIC_ITERATED_AFFINE_REFLECTION_SECANT_RANK_GROWTH_ORACLE_RESULTS.json",
+      "bytes": 44848,
+      "sha256": "8c4959a7d1ec124a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_SYMBOLIC_ITERATED_AFFINE_REFLECTION_SECANT_RANK_GROWTH_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_SYMBOLIC_ITERATED_AFFINE_REFLECTION_SECANT_RANK_GROWTH_PROVENANCE.json",
+      "bytes": 5471,
+      "sha256": "47339ecbd2558581"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_SYMBOLIC_ITERATED_AFFINE_REFLECTION_SECANT_RANK_GROWTH_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_SYMBOLIC_ITERATED_AFFINE_REFLECTION_SECANT_RANK_GROWTH_RESULTS.json",
+      "bytes": 88306,
+      "sha256": "b56c05340c6ff8ac"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_THREE_SHEAR_RELATIVE_HERMITIAN_TRACE_FEEDBACK_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_THREE_SHEAR_RELATIVE_HERMITIAN_TRACE_FEEDBACK_INDEPENDENT_REVIEW.md",
+      "bytes": 5107,
+      "sha256": "2b3c115990302d38"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_THREE_SHEAR_RELATIVE_HERMITIAN_TRACE_FEEDBACK_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_THREE_SHEAR_RELATIVE_HERMITIAN_TRACE_FEEDBACK_ORACLE_RESULTS.json",
+      "bytes": 4068,
+      "sha256": "c44d5abb1cc702fc"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_THREE_SHEAR_RELATIVE_HERMITIAN_TRACE_FEEDBACK_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_THREE_SHEAR_RELATIVE_HERMITIAN_TRACE_FEEDBACK_PROVENANCE.json",
+      "bytes": 2614,
+      "sha256": "3d09472b905c69da"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_THREE_SHEAR_RELATIVE_HERMITIAN_TRACE_FEEDBACK_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_THREE_SHEAR_RELATIVE_HERMITIAN_TRACE_FEEDBACK_RESULTS.json",
+      "bytes": 7527,
+      "sha256": "7cdde540c26ac6aa"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_TWO_LATENT_CUBIC_CYCLE_RANK4_CLOSURE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_TWO_LATENT_CUBIC_CYCLE_RANK4_CLOSURE_INDEPENDENT_REVIEW.md",
+      "bytes": 5072,
+      "sha256": "b36c6b990d0cf9cd"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_TWO_LATENT_CUBIC_CYCLE_RANK4_CLOSURE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_TWO_LATENT_CUBIC_CYCLE_RANK4_CLOSURE_ORACLE_RESULTS.json",
+      "bytes": 23015,
+      "sha256": "7eaec6e5863bfced"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_TWO_LATENT_CUBIC_CYCLE_RANK4_CLOSURE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_TWO_LATENT_CUBIC_CYCLE_RANK4_CLOSURE_PROVENANCE.json",
+      "bytes": 4957,
+      "sha256": "7b46825df9119b0d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_TWO_LATENT_CUBIC_CYCLE_RANK4_CLOSURE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_TWO_LATENT_CUBIC_CYCLE_RANK4_CLOSURE_RESULTS.json",
+      "bytes": 75507,
+      "sha256": "0d9a5903cc04f20a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_TWO_SIGNATURE_CUBIC_WALSH_SEPARATION_RANK_DIAGNOSTIC_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_TWO_SIGNATURE_CUBIC_WALSH_SEPARATION_RANK_DIAGNOSTIC_ORACLE_RESULTS.json",
+      "bytes": 37399,
+      "sha256": "ab05adb3540d1a51"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_TWO_SIGNATURE_CUBIC_WALSH_SEPARATION_RANK_DIAGNOSTIC_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_TWO_SIGNATURE_CUBIC_WALSH_SEPARATION_RANK_DIAGNOSTIC_RESULTS.json",
+      "bytes": 285699,
+      "sha256": "94c6703d984dd0cd"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_VARIABLE_RANK_NONSEPARABLE_TENSOR_COUPLING_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_VARIABLE_RANK_NONSEPARABLE_TENSOR_COUPLING_INDEPENDENT_REVIEW.md",
+      "bytes": 4042,
+      "sha256": "4b29e1bfc151bf7e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_VARIABLE_RANK_NONSEPARABLE_TENSOR_COUPLING_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_VARIABLE_RANK_NONSEPARABLE_TENSOR_COUPLING_ORACLE_RESULTS.json",
+      "bytes": 3925,
+      "sha256": "572c2971e25db3ca"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_VARIABLE_RANK_NONSEPARABLE_TENSOR_COUPLING_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_VARIABLE_RANK_NONSEPARABLE_TENSOR_COUPLING_PROVENANCE.json",
+      "bytes": 3024,
+      "sha256": "b63160104d777e99"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_VARIABLE_RANK_NONSEPARABLE_TENSOR_COUPLING_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/F17_VARIABLE_RANK_NONSEPARABLE_TENSOR_COUPLING_RESULTS.json",
+      "bytes": 10110,
+      "sha256": "9f447fb13d499131"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_coherent_latent_basis_mismatch_grid_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_coherent_latent_basis_mismatch_grid_closure.py",
+      "bytes": 31178,
+      "sha256": "845a7b621b0eb6fa"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_coherent_latent_basis_mismatch_grid_closure_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_coherent_latent_basis_mismatch_grid_closure_oracle.py",
+      "bytes": 13811,
+      "sha256": "b520ad03f970378a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_coherent_rank2_secant_phase_coupling_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_coherent_rank2_secant_phase_coupling_closure.py",
+      "bytes": 37373,
+      "sha256": "884d754e1f1edf04"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_coherent_rank2_secant_phase_coupling_closure_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_coherent_rank2_secant_phase_coupling_closure_oracle.py",
+      "bytes": 22688,
+      "sha256": "85ae95efbad9377c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_coherent_rank4_double_secant_phase_coupling_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_coherent_rank4_double_secant_phase_coupling_closure.py",
+      "bytes": 42506,
+      "sha256": "52d257119ff4c483"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_coherent_rank4_double_secant_phase_coupling_closure_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_coherent_rank4_double_secant_phase_coupling_closure_oracle.py",
+      "bytes": 29167,
+      "sha256": "10ba85bf435735a2"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_coherent_veronese_phase_chart_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_coherent_veronese_phase_chart_closure.py",
+      "bytes": 41541,
+      "sha256": "d87beb7661733344"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_coherent_veronese_phase_chart_closure_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_coherent_veronese_phase_chart_closure_oracle.py",
+      "bytes": 26588,
+      "sha256": "c841ef83e23ea354"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_adaptive_gauge.py",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_adaptive_gauge.py",
+      "bytes": 44113,
+      "sha256": "083ddddab5907bb9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_adaptive_gauge_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_adaptive_gauge_oracle.py",
+      "bytes": 15692,
+      "sha256": "f7c738e5b17fa925"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_cyclotomic_module.py",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_cyclotomic_module.py",
+      "bytes": 32521,
+      "sha256": "9bf400adc3846279"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_cyclotomic_module_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_cyclotomic_module_oracle.py",
+      "bytes": 14288,
+      "sha256": "8264a6779366ec3f"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_direct_real_hermitian.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_direct_real_hermitian.py",
+      "bytes": 18889,
+      "sha256": "6d60cd4eb7853c20"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_direct_real_hermitian_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_direct_real_hermitian_oracle.py",
+      "bytes": 17909,
+      "sha256": "e1165eef8a993610"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_exact_lift.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_exact_lift.py",
+      "bytes": 15502,
+      "sha256": "53952c1153ecba91"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_executed_recurrence.py",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_executed_recurrence.py",
+      "bytes": 28935,
+      "sha256": "aca8e34294bbaaf3"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_executed_recurrence_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_executed_recurrence_oracle.py",
+      "bytes": 28045,
+      "sha256": "f6a27071ff66b27e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_height_lower_bound.py",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_height_lower_bound.py",
+      "bytes": 19596,
+      "sha256": "defeb3df76bad9eb"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_height_lower_bound_oracle.py",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_height_lower_bound_oracle.py",
+      "bytes": 21640,
+      "sha256": "43eb72bcddcbc43f"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_krylov.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_krylov.py",
+      "bytes": 25012,
+      "sha256": "928ec54aea8d6f7c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_krylov_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_krylov_oracle.py",
+      "bytes": 17260,
+      "sha256": "4662b96ae26db979"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_pi_content_recurrence.py",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_pi_content_recurrence.py",
+      "bytes": 41265,
+      "sha256": "870009ad4e668f81"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_pi_content_recurrence_oracle.py",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_pi_content_recurrence_oracle.py",
+      "bytes": 29846,
+      "sha256": "c0a7617edff7faea"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_pi_unit_deferred_ledger_stream.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_pi_unit_deferred_ledger_stream.py",
+      "bytes": 27042,
+      "sha256": "aa632b5a515b8d12"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_pi_unit_deferred_ledger_stream_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_pi_unit_deferred_ledger_stream_oracle.py",
+      "bytes": 17934,
+      "sha256": "0e3d7f7eaadc4fb6"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_pi_unit_embedding_balance.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_pi_unit_embedding_balance.py",
+      "bytes": 50255,
+      "sha256": "7dab9a3eec4d66e1"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_pi_unit_embedding_balance_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_pi_unit_embedding_balance_oracle.py",
+      "bytes": 36690,
+      "sha256": "0abe868f118e5629"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_pi_unit_exact_coordinate_descent.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_pi_unit_exact_coordinate_descent.py",
+      "bytes": 30121,
+      "sha256": "5f327162a8f313cd"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_pi_unit_exact_coordinate_descent_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_pi_unit_exact_coordinate_descent_oracle.py",
+      "bytes": 20993,
+      "sha256": "f1f1b9619892d6c8"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_pi_unit_horner_stream.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_pi_unit_horner_stream.py",
+      "bytes": 32567,
+      "sha256": "bc9d94b0b90ba62d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_pi_unit_horner_stream_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_pi_unit_horner_stream_oracle.py",
+      "bytes": 25477,
+      "sha256": "2035f73c40c52fdd"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_pi_unit_lattice_center.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_pi_unit_lattice_center.py",
+      "bytes": 61232,
+      "sha256": "184333ae7d1ae6e9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_pi_unit_lattice_center_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_pi_unit_lattice_center_oracle.py",
+      "bytes": 19679,
+      "sha256": "9efeb97ee144aa61"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_quadratic_extension_resident_carrier.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_quadratic_extension_resident_carrier.py",
+      "bytes": 37814,
+      "sha256": "1eea251c3dee2e6e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_quadratic_extension_resident_carrier_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_quadratic_extension_resident_carrier_oracle.py",
+      "bytes": 29104,
+      "sha256": "552bb44edd11ae6e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_real_subfield_horner.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_real_subfield_horner.py",
+      "bytes": 36348,
+      "sha256": "2a03970a4f40b9dd"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_real_subfield_horner_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_real_subfield_horner_oracle.py",
+      "bytes": 32851,
+      "sha256": "27b89803db94b4d9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_streamed_real_autocorrelation.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_streamed_real_autocorrelation.py",
+      "bytes": 18086,
+      "sha256": "c872e78bf42d94ab"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_streamed_real_autocorrelation_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_chain_period17_streamed_real_autocorrelation_oracle.py",
+      "bytes": 14192,
+      "sha256": "52aa4cdfb8d53dd8"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_unit_height_reduction.py",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_unit_height_reduction.py",
+      "bytes": 34623,
+      "sha256": "dde70223c7b5be23"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_unit_height_reduction_oracle.py",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_unit_height_reduction_oracle.py",
+      "bytes": 58188,
+      "sha256": "f89b775aa967035e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_transfer_closure.py",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_transfer_closure.py",
+      "bytes": 32936,
+      "sha256": "9efba6e98b7726d5"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_transfer_oracle.py",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_transfer_oracle.py",
+      "bytes": 12797,
+      "sha256": "e3301f1cfda37088"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_latent_character_sum_dense_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_latent_character_sum_dense_oracle.py",
+      "bytes": 26409,
+      "sha256": "52ed670cbab17272"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_latent_character_sum_quotient.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_cubic_latent_character_sum_quotient.py",
+      "bytes": 30041,
+      "sha256": "8e4e80d654292ca3"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_exchange_symmetric_latent_geometry_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_exchange_symmetric_latent_geometry_closure.py",
+      "bytes": 54780,
+      "sha256": "06d6e615dfe43361"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_exchange_symmetric_latent_geometry_closure_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_exchange_symmetric_latent_geometry_closure_oracle.py",
+      "bytes": 15885,
+      "sha256": "37aa1275fa7dc2a7"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_exchange_symmetric_phase_module_irreducibility.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_exchange_symmetric_phase_module_irreducibility.py",
+      "bytes": 39429,
+      "sha256": "07d37b41171fcbb3"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_exchange_symmetric_phase_module_irreducibility_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_exchange_symmetric_phase_module_irreducibility_oracle.py",
+      "bytes": 17244,
+      "sha256": "52e9f9887a0cf021"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_gaussian_multi_port_dense_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_gaussian_multi_port_dense_oracle.py",
+      "bytes": 17962,
+      "sha256": "90f91a832ff5ce75"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_gaussian_multi_port_phase_quotient.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_gaussian_multi_port_phase_quotient.py",
+      "bytes": 28723,
+      "sha256": "823f1193dfb24afe"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_global_shift_latent_ladder_convolution_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_global_shift_latent_ladder_convolution_closure.py",
+      "bytes": 34405,
+      "sha256": "8f46565cf232c382"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_gray_code_bond2_phase_factor_chart_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_gray_code_bond2_phase_factor_chart_closure.py",
+      "bytes": 33136,
+      "sha256": "b5989f4634ed0844"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_gray_code_bond2_phase_factor_chart_closure_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_gray_code_bond2_phase_factor_chart_closure_oracle.py",
+      "bytes": 21589,
+      "sha256": "df39364dbac26bf9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_grid_linear_separator_quotient_no_go.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_grid_linear_separator_quotient_no_go.py",
+      "bytes": 19007,
+      "sha256": "045362b4446ab931"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_grid_linear_separator_quotient_no_go_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_grid_linear_separator_quotient_no_go_oracle.py",
+      "bytes": 16139,
+      "sha256": "0ff9beb76095c32a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_growing_shared_latent_cubic_port_separator_rank_no_go.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_growing_shared_latent_cubic_port_separator_rank_no_go.py",
+      "bytes": 27478,
+      "sha256": "30280fff6d6637c1"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_growing_shared_latent_cubic_port_separator_rank_no_go_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_growing_shared_latent_cubic_port_separator_rank_no_go_oracle.py",
+      "bytes": 19017,
+      "sha256": "4b6f088f36c5a8d5"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_interacting_cubic_latent_trace_diagnostic.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_interacting_cubic_latent_trace_diagnostic.py",
+      "bytes": 40707,
+      "sha256": "4d8b56b8387c3444"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_interacting_cubic_latent_trace_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_interacting_cubic_latent_trace_oracle.py",
+      "bytes": 26981,
+      "sha256": "9bacd279ab9d28a4"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_nonlinear_canonical_mps_separator_chart.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_nonlinear_canonical_mps_separator_chart.py",
+      "bytes": 38462,
+      "sha256": "f5962e6af4138bf6"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_nonlinear_canonical_mps_separator_chart_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_nonlinear_canonical_mps_separator_chart_oracle.py",
+      "bytes": 20827,
+      "sha256": "cf0cbfaa1e95ef9b"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_overlapping_cubic_bond3_phase_factor_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_overlapping_cubic_bond3_phase_factor_closure.py",
+      "bytes": 29148,
+      "sha256": "c9b74d11ad71257f"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_overlapping_cubic_bond3_phase_factor_closure_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_overlapping_cubic_bond3_phase_factor_closure_oracle.py",
+      "bytes": 21920,
+      "sha256": "32dfbd06644a5436"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_paired_phase_basis_holographic_matchgate_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_paired_phase_basis_holographic_matchgate_closure.py",
+      "bytes": 33274,
+      "sha256": "32404802a5755645"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_paired_phase_basis_holographic_matchgate_closure_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_paired_phase_basis_holographic_matchgate_closure_oracle.py",
+      "bytes": 21833,
+      "sha256": "ded409f49ea9b999"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_planar_free_fermion_phase_covariance_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_planar_free_fermion_phase_covariance_closure.py",
+      "bytes": 45190,
+      "sha256": "5b3e57342b9464cb"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_planar_free_fermion_phase_covariance_closure_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_planar_free_fermion_phase_covariance_closure_oracle.py",
+      "bytes": 12966,
+      "sha256": "faa0d1fa46e29fbf"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_rank1_cubic_walsh_derivative_group_algebra_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_rank1_cubic_walsh_derivative_group_algebra_closure.py",
+      "bytes": 36080,
+      "sha256": "b5d8e712d75343c8"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_rank1_cubic_walsh_derivative_group_algebra_closure_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_rank1_cubic_walsh_derivative_group_algebra_closure_oracle.py",
+      "bytes": 18432,
+      "sha256": "81b14ed122dbb15e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_runtime_weighted_grid_kronecker_butterfly_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_runtime_weighted_grid_kronecker_butterfly_closure.py",
+      "bytes": 27479,
+      "sha256": "8691e684266d0327"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_runtime_weighted_grid_kronecker_butterfly_closure_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_runtime_weighted_grid_kronecker_butterfly_closure_oracle.py",
+      "bytes": 17519,
+      "sha256": "55da9699ac937bc1"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_runtime_weighted_grid_phase_factor_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_runtime_weighted_grid_phase_factor_closure.py",
+      "bytes": 54324,
+      "sha256": "fe145481bbd6c35c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_runtime_weighted_grid_phase_factor_closure_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_runtime_weighted_grid_phase_factor_closure_oracle.py",
+      "bytes": 22262,
+      "sha256": "e8213a80c8a5d53c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_shared_latent_cubic_hypertree_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_shared_latent_cubic_hypertree_closure.py",
+      "bytes": 29559,
+      "sha256": "c7ced5fe72d0880a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_shared_phase_parity_ledger_ladder_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_shared_phase_parity_ledger_ladder_closure.py",
+      "bytes": 27484,
+      "sha256": "2238a5cdbf859037"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_shared_phase_parity_ledger_ladder_closure_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_shared_phase_parity_ledger_ladder_closure_oracle.py",
+      "bytes": 26720,
+      "sha256": "8fe96af6b7ee3254"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_symbolic_iterated_affine_reflection_secant_rank_growth.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_symbolic_iterated_affine_reflection_secant_rank_growth.py",
+      "bytes": 37283,
+      "sha256": "c48e844af5a2895f"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_symbolic_iterated_affine_reflection_secant_rank_growth_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_symbolic_iterated_affine_reflection_secant_rank_growth_oracle.py",
+      "bytes": 27644,
+      "sha256": "71f13c1415108077"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_three_shear_relative_hermitian_trace_feedback.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_three_shear_relative_hermitian_trace_feedback.py",
+      "bytes": 35140,
+      "sha256": "71d5fa9f166cd9a9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_three_shear_relative_hermitian_trace_feedback_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_three_shear_relative_hermitian_trace_feedback_oracle.py",
+      "bytes": 16352,
+      "sha256": "496f6db6c051d7ac"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_two_latent_cubic_cycle_rank4_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_two_latent_cubic_cycle_rank4_closure.py",
+      "bytes": 34382,
+      "sha256": "0e25f0036af95872"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_two_latent_cubic_cycle_rank4_closure_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_two_latent_cubic_cycle_rank4_closure_oracle.py",
+      "bytes": 22583,
+      "sha256": "defb72e25b28c2b6"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_two_signature_cubic_walsh_separation_rank_diagnostic.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_two_signature_cubic_walsh_separation_rank_diagnostic.py",
+      "bytes": 35183,
+      "sha256": "48958bff6ae4ddeb"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_two_signature_cubic_walsh_separation_rank_diagnostic_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_two_signature_cubic_walsh_separation_rank_diagnostic_oracle.py",
+      "bytes": 18761,
+      "sha256": "3b0231528aebbc78"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_variable_rank_nonseparable_tensor_coupling.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_variable_rank_nonseparable_tensor_coupling.py",
+      "bytes": 35926,
+      "sha256": "9697bf3549e7af7c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_variable_rank_nonseparable_tensor_coupling_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17_variable_rank_nonseparable_tensor_coupling_oracle.py",
+      "bytes": 16260,
+      "sha256": "c306c4da1373a718"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_coherent_latent_basis_mismatch_grid_closure.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_coherent_latent_basis_mismatch_grid_closure.sh",
+      "bytes": 14035,
+      "sha256": "7253a8223a7b8f69"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_coherent_rank2_secant_phase_coupling_closure.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_coherent_rank2_secant_phase_coupling_closure.sh",
+      "bytes": 6938,
+      "sha256": "f63a2a67d8e76af3"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_coherent_rank4_double_secant_phase_coupling_closure.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_coherent_rank4_double_secant_phase_coupling_closure.sh",
+      "bytes": 7402,
+      "sha256": "35a7da0064ef2f5f"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_coherent_veronese_phase_chart_closure.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_coherent_veronese_phase_chart_closure.sh",
+      "bytes": 7859,
+      "sha256": "36a2455232fa3ae6"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_adaptive_gauge.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_adaptive_gauge.sh",
+      "bytes": 10892,
+      "sha256": "145d64cb8b5e2b73"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_cyclotomic_module.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_cyclotomic_module.sh",
+      "bytes": 10638,
+      "sha256": "90023b5f9e30302f"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_direct_real_hermitian.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_direct_real_hermitian.sh",
+      "bytes": 9172,
+      "sha256": "a8f56536d02721e7"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_executed_recurrence.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_executed_recurrence.sh",
+      "bytes": 12200,
+      "sha256": "3584e718e06d412b"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_height_lower_bound.sh",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/qualify_f17_cubic_chain_period17_height_lower_bound.sh",
+      "bytes": 7656,
+      "sha256": "78422eedb55abdb8"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_krylov.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_krylov.sh",
+      "bytes": 11100,
+      "sha256": "45b5d145f511df36"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_pi_content_recurrence.sh",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/qualify_f17_cubic_chain_period17_pi_content_recurrence.sh",
+      "bytes": 8039,
+      "sha256": "e2da3bc39510b720"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_pi_unit_deferred_ledger_stream.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_pi_unit_deferred_ledger_stream.sh",
+      "bytes": 8684,
+      "sha256": "0abe9a8f78cd42a0"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_pi_unit_embedding_balance.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_pi_unit_embedding_balance.sh",
+      "bytes": 8381,
+      "sha256": "3ff79e0167cb915d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_pi_unit_exact_coordinate_descent.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_pi_unit_exact_coordinate_descent.sh",
+      "bytes": 8616,
+      "sha256": "0d83b22cca64f19c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_pi_unit_horner_stream.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_pi_unit_horner_stream.sh",
+      "bytes": 7934,
+      "sha256": "2832b26759c792c9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_pi_unit_lattice_center.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_pi_unit_lattice_center.sh",
+      "bytes": 7278,
+      "sha256": "ed324d59876cdd6b"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_quadratic_extension_resident_carrier.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_quadratic_extension_resident_carrier.sh",
+      "bytes": 8166,
+      "sha256": "8cd55587c9018dc8"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_real_subfield_horner.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_real_subfield_horner.sh",
+      "bytes": 8215,
+      "sha256": "9c7fb695a35181e3"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_streamed_real_autocorrelation.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_streamed_real_autocorrelation.sh",
+      "bytes": 7055,
+      "sha256": "9c9f82961046b5cb"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_unit_height_reduction.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_unit_height_reduction.sh",
+      "bytes": 7492,
+      "sha256": "d8e5afbfac89eb1e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_transfer.sh",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/qualify_f17_cubic_chain_transfer.sh",
+      "bytes": 13907,
+      "sha256": "67df56ed411add54"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_latent_character_sum_quotient.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_latent_character_sum_quotient.sh",
+      "bytes": 16322,
+      "sha256": "a06627f3a2536573"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_exchange_symmetric_latent_geometry_closure.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_exchange_symmetric_latent_geometry_closure.sh",
+      "bytes": 14086,
+      "sha256": "d346a48b940af8b9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_exchange_symmetric_phase_module_irreducibility.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_exchange_symmetric_phase_module_irreducibility.sh",
+      "bytes": 6809,
+      "sha256": "1f9b43db14ed39cd"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_gaussian_multi_port_phase_quotient.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_gaussian_multi_port_phase_quotient.sh",
+      "bytes": 12655,
+      "sha256": "0419848ff9237183"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_gray_code_bond2_phase_factor_chart_closure.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_gray_code_bond2_phase_factor_chart_closure.sh",
+      "bytes": 7413,
+      "sha256": "70539c382c464e44"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_grid_linear_separator_quotient_no_go.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_grid_linear_separator_quotient_no_go.sh",
+      "bytes": 12211,
+      "sha256": "b54ace12f3feccaf"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_growing_shared_latent_cubic_port_separator_rank_no_go.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_growing_shared_latent_cubic_port_separator_rank_no_go.sh",
+      "bytes": 10244,
+      "sha256": "0e211b50cad019af"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_interacting_cubic_latent_trace.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_interacting_cubic_latent_trace.sh",
+      "bytes": 16128,
+      "sha256": "38ae92498ca8b75d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_nonlinear_canonical_mps_separator_chart.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_nonlinear_canonical_mps_separator_chart.sh",
+      "bytes": 8564,
+      "sha256": "e14062d13330d8d7"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_overlapping_cubic_bond3_phase_factor_closure.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_overlapping_cubic_bond3_phase_factor_closure.sh",
+      "bytes": 7496,
+      "sha256": "de7d5519e9a47768"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_paired_phase_basis_holographic_matchgate_closure.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_paired_phase_basis_holographic_matchgate_closure.sh",
+      "bytes": 12601,
+      "sha256": "f2d35ab274c3cddb"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_planar_free_fermion_phase_covariance_closure.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_planar_free_fermion_phase_covariance_closure.sh",
+      "bytes": 8711,
+      "sha256": "58c7a62079803703"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_rank1_cubic_walsh_derivative_group_algebra_closure.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_rank1_cubic_walsh_derivative_group_algebra_closure.sh",
+      "bytes": 8083,
+      "sha256": "e7831a6dc553a711"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_runtime_weighted_grid_kronecker_butterfly_closure.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_runtime_weighted_grid_kronecker_butterfly_closure.sh",
+      "bytes": 13488,
+      "sha256": "1ce98814ed89d1fe"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_runtime_weighted_grid_phase_factor_closure.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_runtime_weighted_grid_phase_factor_closure.sh",
+      "bytes": 11471,
+      "sha256": "c07b7851d22820a2"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_shared_phase_parity_ledger_ladder_closure.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_shared_phase_parity_ledger_ladder_closure.sh",
+      "bytes": 12203,
+      "sha256": "1ec781324fa1df1e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_symbolic_iterated_affine_reflection_secant_rank_growth.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_symbolic_iterated_affine_reflection_secant_rank_growth.sh",
+      "bytes": 8580,
+      "sha256": "9ef350145ec8633b"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_three_shear_relative_hermitian_trace_feedback.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_three_shear_relative_hermitian_trace_feedback.sh",
+      "bytes": 10496,
+      "sha256": "4e04cb08216eceb3"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_two_latent_cubic_cycle_rank4_closure.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_two_latent_cubic_cycle_rank4_closure.sh",
+      "bytes": 7237,
+      "sha256": "e433e80e7ae3a57a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_two_signature_cubic_walsh_separation_rank_diagnostic.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_two_signature_cubic_walsh_separation_rank_diagnostic.sh",
+      "bytes": 10468,
+      "sha256": "60758ecb33430b11"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_variable_rank_nonseparable_tensor_coupling.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_variable_rank_nonseparable_tensor_coupling.sh",
+      "bytes": 9468,
+      "sha256": "67da9be808213a05"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/affine_module_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/affine_module_reference.c",
+      "bytes": 9666,
+      "sha256": "5bb94fd57e079fa0"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_affine_module_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_affine_module_phase.c",
+      "bytes": 30898,
+      "sha256": "7c4e1a2426c01b02"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_boolean_tt_pebbled_quotient_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_boolean_tt_pebbled_quotient_phase.c",
+      "bytes": 33493,
+      "sha256": "fe51d589b6c7c2be"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_boolean_tt_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_boolean_tt_phase.c",
+      "bytes": 30849,
+      "sha256": "f8abfded8ad4f033"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_boolean_tt_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_boolean_tt_reference.c",
+      "bytes": 10697,
+      "sha256": "d6e6d83c596fea52"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_boolean_tt_suffix_quotient_phase.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/algebraic_boolean_tt_suffix_quotient_phase.c",
+      "bytes": 32441,
+      "sha256": "281e1d1eb455cfdd"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_boolean_tt_suffix_quotient_reference.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/algebraic_boolean_tt_suffix_quotient_reference.c",
+      "bytes": 23575,
+      "sha256": "6343a5e02723891d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_compact_module_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_compact_module_phase.c",
+      "bytes": 25255,
+      "sha256": "d42ef234da2ba7c5"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_cycle_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_cycle_phase.c",
+      "bytes": 25524,
+      "sha256": "001cc918762984a2"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_cycle_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_cycle_reference.c",
+      "bytes": 12405,
+      "sha256": "a45116eba5d3531a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_exact_operator_survey.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_exact_operator_survey.c",
+      "bytes": 7416,
+      "sha256": "5b09745b2c4ba7ca"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_f5_conic_relation_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_f5_conic_relation_phase.c",
+      "bytes": 18850,
+      "sha256": "0b71c9e4d53bb8f8"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_f5_conic_relation_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_f5_conic_relation_reference.c",
+      "bytes": 3179,
+      "sha256": "d50fca46581ad554"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_f5_gauss_kernel_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_f5_gauss_kernel_phase.c",
+      "bytes": 22719,
+      "sha256": "305be7020c1e9b89"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_f5_gauss_kernel_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_f5_gauss_kernel_reference.c",
+      "bytes": 5910,
+      "sha256": "a2de6a9f38cbb2e6"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_lazy_tt_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_lazy_tt_phase.c",
+      "bytes": 39613,
+      "sha256": "a408df5f1740b8ab"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_nonlinear_kerr_wave.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_nonlinear_kerr_wave.c",
+      "bytes": 18801,
+      "sha256": "b38133c4b649e5f6"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_nonlinear_kerr_wave_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_nonlinear_kerr_wave_reference.c",
+      "bytes": 5722,
+      "sha256": "9725f3e1af38617c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_nonlinear_phase_shear.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_nonlinear_phase_shear.c",
+      "bytes": 19060,
+      "sha256": "4f8812ad5daa5c13"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_nonlinear_phase_shear_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_nonlinear_phase_shear_reference.c",
+      "bytes": 4210,
+      "sha256": "4ca4357b398dacef"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_oblivious_affine_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_oblivious_affine_phase.c",
+      "bytes": 45486,
+      "sha256": "93ce61f6dfb57fb6"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_paired_phase_unitary.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_paired_phase_unitary.c",
+      "bytes": 29669,
+      "sha256": "2c06a58f9b6a024a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_paired_phase_unitary_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_paired_phase_unitary_reference.c",
+      "bytes": 6247,
+      "sha256": "d4e8916b1b790e7b"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_quotient_affine_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_quotient_affine_phase.c",
+      "bytes": 30473,
+      "sha256": "1cd8635ebb1c0802"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_relation_chain_closure_survey.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_relation_chain_closure_survey.c",
+      "bytes": 6909,
+      "sha256": "cbf39f65e80327d4"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_relation_chain_generator.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_relation_chain_generator.c",
+      "bytes": 5949,
+      "sha256": "59e42a49a8ab4c0f"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_relation_chain_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_relation_chain_phase.c",
+      "bytes": 34526,
+      "sha256": "9fda1a70f7be1fdc"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_relation_chain_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_relation_chain_reference.c",
+      "bytes": 19833,
+      "sha256": "e63b698d4f475513"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_relation_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_relation_phase.c",
+      "bytes": 30652,
+      "sha256": "44c63cdf46a2a47d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_relation_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_relation_reference.c",
+      "bytes": 15614,
+      "sha256": "eedf4678839f6e7c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_relation_star_closure_survey.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_relation_star_closure_survey.c",
+      "bytes": 7253,
+      "sha256": "a21aa27f91ed3077"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_relation_star_generator.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_relation_star_generator.c",
+      "bytes": 5731,
+      "sha256": "f30a65d5865f2b5b"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_relation_star_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_relation_star_phase.c",
+      "bytes": 36444,
+      "sha256": "8a02a0d55f130a20"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_relation_star_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_relation_star_reference.c",
+      "bytes": 19849,
+      "sha256": "9a4920af78743630"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_relation_totality_survey.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_relation_totality_survey.c",
+      "bytes": 5799,
+      "sha256": "17428aa3cb1b3745"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_relation_tree_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_relation_tree_phase.c",
+      "bytes": 44580,
+      "sha256": "0dad766f318f113b"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_relation_tree_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_relation_tree_reference.c",
+      "bytes": 19556,
+      "sha256": "07644ab40c66a141"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_relation_tree_survey.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_relation_tree_survey.c",
+      "bytes": 7989,
+      "sha256": "cd2bf283ecf3ebbb"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_series_parallel_phase.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/algebraic_series_parallel_phase.c",
+      "bytes": 40256,
+      "sha256": "11ef5938e413108e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_series_parallel_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_series_parallel_reference.c",
+      "bytes": 25320,
+      "sha256": "504a0f6acbb5e3c5"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_symplectic_lie_relation_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_symplectic_lie_relation_phase.c",
+      "bytes": 36339,
+      "sha256": "6f5250ea2d3fbf29"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_two_hub_closure_survey.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_two_hub_closure_survey.c",
+      "bytes": 9477,
+      "sha256": "66afa7b622b5ac09"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_two_hub_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_two_hub_phase.c",
+      "bytes": 35303,
+      "sha256": "0e25f46412a3c2bb"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_two_hub_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_two_hub_reference.c",
+      "bytes": 14848,
+      "sha256": "68d4377c94d1fd91"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_typed_module_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_typed_module_phase.c",
+      "bytes": 27877,
+      "sha256": "2675e87f88374409"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_wide_interface_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_wide_interface_phase.c",
+      "bytes": 22359,
+      "sha256": "2abaa2c825d0203a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/automatic_compact_general_multi_dag_affine_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/automatic_compact_general_multi_dag_affine_phase.c",
+      "bytes": 63092,
+      "sha256": "f3f4c91d53480188"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_boolean_tt_control_client.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_boolean_tt_control_client.c",
+      "bytes": 5792,
+      "sha256": "2075e5823cfe6e32"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_boolean_tt_controller.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_boolean_tt_controller.c",
+      "bytes": 18095,
+      "sha256": "deed650010b1062e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_boolean_tt_service.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_boolean_tt_service.c",
+      "bytes": 24320,
+      "sha256": "a1b3634cc7bbbd23"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_nonlinear_graph_benchmark_client.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_nonlinear_graph_benchmark_client.c",
+      "bytes": 4810,
+      "sha256": "825ffa14b963f084"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_nonlinear_graph_control_client.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_nonlinear_graph_control_client.c",
+      "bytes": 4153,
+      "sha256": "4384a745f7282410"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_nonlinear_graph_controller.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_nonlinear_graph_controller.c",
+      "bytes": 14575,
+      "sha256": "14bd119940554be9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_nonlinear_graph_service.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_nonlinear_graph_service.c",
+      "bytes": 18536,
+      "sha256": "e3ef2d4207d765eb"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_nonlinear_kerr_wave_controller.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_nonlinear_kerr_wave_controller.c",
+      "bytes": 17534,
+      "sha256": "eb3f6ce7ada5b010"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_nonlinear_kerr_wave_raw_client.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_nonlinear_kerr_wave_raw_client.c",
+      "bytes": 2602,
+      "sha256": "30b49f20a7667a31"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_nonlinear_kerr_wave_service.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_nonlinear_kerr_wave_service.c",
+      "bytes": 15389,
+      "sha256": "891492c04b71a3ce"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_phase_controller.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_phase_controller.c",
+      "bytes": 28861,
+      "sha256": "c0874144330a094e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_phase_core.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_phase_core.c",
+      "bytes": 28510,
+      "sha256": "aaba3618ced1ac95"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_phase_core.h",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_phase_core.h",
+      "bytes": 4028,
+      "sha256": "5e0443ab4e8c542c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_phase_direct.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_phase_direct.c",
+      "bytes": 4572,
+      "sha256": "d25bcd6c7b464c27"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_phase_service.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_phase_service.c",
+      "bytes": 26286,
+      "sha256": "470dfd3dad3beb59"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_qanf_control_client.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_qanf_control_client.c",
+      "bytes": 5809,
+      "sha256": "c2b9ce414927670e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_qanf_controller.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_qanf_controller.c",
+      "bytes": 18193,
+      "sha256": "1a4640b0935b4a0c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_qanf_service.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_qanf_service.c",
+      "bytes": 23227,
+      "sha256": "e5e10787db6e3a05"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_rank2_control_client.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_rank2_control_client.c",
+      "bytes": 6128,
+      "sha256": "f2fdd81923488a3b"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_rank2_controller.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_rank2_controller.c",
+      "bytes": 17896,
+      "sha256": "e0d0e556c32de8df"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_rank2_service.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_rank2_service.c",
+      "bytes": 24567,
+      "sha256": "4ea405117dfc64fe"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_wide2_controller.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_wide2_controller.c",
+      "bytes": 75,
+      "sha256": "c52f5d031e4baa31"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_wide2_core.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_wide2_core.c",
+      "bytes": 29641,
+      "sha256": "17b9bfff965ff605"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_wide2_core.h",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_wide2_core.h",
+      "bytes": 4273,
+      "sha256": "e80f93f6be0db4bc"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_wide2_direct.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_wide2_direct.c",
+      "bytes": 4592,
+      "sha256": "8e39be7278d74666"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_wide2_service.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_wide2_service.c",
+      "bytes": 61,
+      "sha256": "8eb7c77c8f438bcc"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/compact_multi_dag_affine_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/compact_multi_dag_affine_phase.c",
+      "bytes": 46174,
+      "sha256": "8209584f50edaa06"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/dag_affine_fanout_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/dag_affine_fanout_phase.c",
+      "bytes": 72882,
+      "sha256": "fcb9f155cf9f42e1"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/dag_affine_fanout_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/dag_affine_fanout_reference.c",
+      "bytes": 5347,
+      "sha256": "91bd53bd080a799d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/fixed_resident_torus.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/fixed_resident_torus.c",
+      "bytes": 11919,
+      "sha256": "8ee6823ea5032c63"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/fredkin_phase_compiler.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/fredkin_phase_compiler.c",
+      "bytes": 14120,
+      "sha256": "a73cbd78a43e6a78"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/general_multi_dag_affine_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/general_multi_dag_affine_phase.c",
+      "bytes": 20419,
+      "sha256": "48c2ace07dd072f2"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/general_multi_dag_affine_reference.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/general_multi_dag_affine_reference.c",
+      "bytes": 6816,
+      "sha256": "867dc5678a09c06a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/generate_series_parallel_capacity_fixture.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/generate_series_parallel_capacity_fixture.c",
+      "bytes": 4270,
+      "sha256": "0aa0ead6f83c5e30"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/internal_rematerializing_general_multi_dag_affine_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/internal_rematerializing_general_multi_dag_affine_phase.c",
+      "bytes": 82429,
+      "sha256": "022de81df0d9ca0d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/multi_dag_affine_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/multi_dag_affine_phase.c",
+      "bytes": 17210,
+      "sha256": "b98f3bd7d180775e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/multi_dag_affine_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/multi_dag_affine_reference.c",
+      "bytes": 6487,
+      "sha256": "1172aea84be89769"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/nonlinear_kerr_wave_warm_benchmark.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/nonlinear_kerr_wave_warm_benchmark.c",
+      "bytes": 5527,
+      "sha256": "0a74cbe26510a78b"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/nonlinear_phase_graph_warm_benchmark.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/nonlinear_phase_graph_warm_benchmark.c",
+      "bytes": 4446,
+      "sha256": "52173ac62f5b5a1f"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/oblivious_affine_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/oblivious_affine_reference.c",
+      "bytes": 12319,
+      "sha256": "a421e656db631fe0"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/open_relation_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/open_relation_phase.c",
+      "bytes": 29979,
+      "sha256": "c676fd3a31a366e7"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/open_relation_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/open_relation_reference.c",
+      "bytes": 11901,
+      "sha256": "62755e6c5b07f386"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/pancharatnam_gauge_transport_phase_memory.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/pancharatnam_gauge_transport_phase_memory.c",
+      "bytes": 21060,
+      "sha256": "a7b843bb80e0e01a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/parallel_bank_generator.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/parallel_bank_generator.c",
+      "bytes": 2068,
+      "sha256": "aac83736ad3857b9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/parallel_phase_vm.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/parallel_phase_vm.c",
+      "bytes": 22816,
+      "sha256": "4f499226a00beafa"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/phase_coupler_gauge_obstruction.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/phase_coupler_gauge_obstruction.c",
+      "bytes": 9380,
+      "sha256": "59f948b170b072ba"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/phase_program_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/phase_program_reference.c",
+      "bytes": 22006,
+      "sha256": "640fbf75dbd65acd"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/phase_vm_root_bisimulation.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/phase_vm_root_bisimulation.c",
+      "bytes": 29912,
+      "sha256": "f187c29833fc85a4"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/quadratic_anf_chain_phase.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/quadratic_anf_chain_phase.c",
+      "bytes": 27959,
+      "sha256": "f4a02d97a3002e6d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/quadratic_anf_chain_reference.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/quadratic_anf_chain_reference.c",
+      "bytes": 10631,
+      "sha256": "5abd39416ef2ae93"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/quotient_affine_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/quotient_affine_reference.c",
+      "bytes": 5533,
+      "sha256": "5228223007e5d942"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/recursive_affine_module_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/recursive_affine_module_phase.c",
+      "bytes": 48838,
+      "sha256": "e1af658816ccfc4c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/recursive_affine_module_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/recursive_affine_module_reference.c",
+      "bytes": 13989,
+      "sha256": "c147d75181198e97"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/recursive_rematerializing_general_multi_dag_affine_phase.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/recursive_rematerializing_general_multi_dag_affine_phase.c",
+      "bytes": 89207,
+      "sha256": "46a502dd6f77c6a5"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/small_wall_boolean_tt_quotient_controller.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/small_wall_boolean_tt_quotient_controller.c",
+      "bytes": 16129,
+      "sha256": "10be02d2d40f0e74"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/small_wall_boolean_tt_quotient_probe.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/small_wall_boolean_tt_quotient_probe.c",
+      "bytes": 4630,
+      "sha256": "958f1b31da644548"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/small_wall_boolean_tt_quotient_service.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/small_wall_boolean_tt_quotient_service.c",
+      "bytes": 34808,
+      "sha256": "922309b2f1b7c7e6"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/small_wall_qanf_controller.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/small_wall_qanf_controller.c",
+      "bytes": 13044,
+      "sha256": "96cbcdbae705559c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/small_wall_qanf_probe.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/small_wall_qanf_probe.c",
+      "bytes": 3851,
+      "sha256": "eb768c078228101d"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/small_wall_qanf_service.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/small_wall_qanf_service.c",
+      "bytes": 28047,
+      "sha256": "b0800fe77acea936"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/spatial_fredkin_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/spatial_fredkin_reference.c",
+      "bytes": 14380,
+      "sha256": "1013ce67d3f8b2d9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/spatial_phase_fredkin.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/spatial_phase_fredkin.c",
+      "bytes": 27461,
+      "sha256": "4d797b80f442355a"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/streaming_phase_vm.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/streaming_phase_vm.c",
+      "bytes": 44586,
+      "sha256": "f1f01c3e2fb42229"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/streaming_phase_vm_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/streaming_phase_vm_reference.c",
+      "bytes": 5712,
+      "sha256": "7e5a44a540457c5e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/topology_nonlinear_phase_graph.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/topology_nonlinear_phase_graph.c",
+      "bytes": 27950,
+      "sha256": "86ca50a87540b5cb"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/topology_nonlinear_phase_graph_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/topology_nonlinear_phase_graph_reference.c",
+      "bytes": 9772,
+      "sha256": "a7b30e0409805c0f"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/phase_frontier/wilczek_zee_nonabelian_phase_frame.c",
+      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/wilczek_zee_nonabelian_phase_frame.c",
+      "bytes": 26216,
+      "sha256": "3a79e7721724f9ba"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/ARCHITECTURE.md",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/ARCHITECTURE.md",
+      "bytes": 3612,
+      "sha256": "ca6023252315e318"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/DEVELOPMENT_REPORT.md",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/DEVELOPMENT_REPORT.md",
+      "bytes": 596,
+      "sha256": "30c6d4c2ebba6974"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/DEVELOPMENT_RESULTS.json",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/DEVELOPMENT_RESULTS.json",
+      "bytes": 13396,
+      "sha256": "37e9b502ad0e8fd3"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/EXTERNAL_VERIFICATION.json",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/EXTERNAL_VERIFICATION.json",
+      "bytes": 4215,
+      "sha256": "869f05d739916d1c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/EXTERNAL_VERIFICATION.md",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/EXTERNAL_VERIFICATION.md",
+      "bytes": 652,
+      "sha256": "cac276f108a7a373"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/FINAL_REPORT.md",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/FINAL_REPORT.md",
+      "bytes": 1269,
+      "sha256": "c5d7e9520bcae42b"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/FINAL_RESULTS.json",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/FINAL_RESULTS.json",
+      "bytes": 2971,
+      "sha256": "b473c7bdd4e9fafb"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/INDEPENDENT_BOUNDARY_REVIEW.md",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/INDEPENDENT_BOUNDARY_REVIEW.md",
+      "bytes": 697,
+      "sha256": "1ea12dbdbaa62ab9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/INVARIANT_RESULTS.json",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/INVARIANT_RESULTS.json",
+      "bytes": 3531,
+      "sha256": "777c281079554432"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/PACKAGE_MANIFEST.json",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/PACKAGE_MANIFEST.json",
+      "bytes": 5576,
+      "sha256": "479b9ebc52ee97ec"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/PERFORMANCE_REPORT.md",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/PERFORMANCE_REPORT.md",
+      "bytes": 623,
+      "sha256": "7c5842063b51e595"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/PERFORMANCE_RESULTS.json",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/PERFORMANCE_RESULTS.json",
+      "bytes": 2006,
+      "sha256": "8fc3bf0c8aad5b5b"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/PROSPECTIVE_CONTRACT.json",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/PROSPECTIVE_CONTRACT.json",
+      "bytes": 7071,
+      "sha256": "7642f951d9e4e2a1"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/PROSPECTIVE_RAW_RESULTS.json",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/PROSPECTIVE_RAW_RESULTS.json",
+      "bytes": 29923,
+      "sha256": "ce3e656e5556a123"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/development_probe.py",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/development_probe.py",
+      "bytes": 11440,
+      "sha256": "d7d8c031dfed13dd"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/external_verifier.py",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/external_verifier.py",
+      "bytes": 10300,
+      "sha256": "10b39de58b69ec3c"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/finalize_package.py",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/finalize_package.py",
+      "bytes": 10919,
+      "sha256": "dec14a641837212e"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/invariant_probe.py",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/invariant_probe.py",
+      "bytes": 4229,
+      "sha256": "7d9476205709dac9"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/performance_probe.py",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/performance_probe.py",
+      "bytes": 6046,
+      "sha256": "e438282c0c59bf60"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/phase_path_engine.py",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/phase_path_engine.py",
+      "bytes": 24283,
+      "sha256": "815dcf0eb7fb97b6"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/prospective_builder.py",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/prospective_builder.py",
+      "bytes": 4968,
+      "sha256": "9107353ad1b00f42"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/prospective_runner.py",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/prospective_runner.py",
+      "bytes": 9231,
+      "sha256": "c2349717abfd2196"
+    },
+    {
+      "copy": "HOLO_WEIGHTS/native/unbounded_compute_v1/qualify_package.py",
+      "canonical": "CAT_CAS/dormant_gold/d02_audio_phase_lane/audio_cat_cas_unbounded_compute_v1/qualify_package.py",
+      "bytes": 4802,
+      "sha256": "54593acc31101140"
+    }
+  ],
+  "unique_files": []
+}

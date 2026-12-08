@@ -1,0 +1,161 @@
+{
+  "tracks": "CAT_CAS tracks 4-6: 4_holographic, 5_topological_proofs, 6_frontier_phases",
+  "experiments": [
+    {
+      "path": "4_holographic/25_lattice_holography",
+      "status": "DORMANT_GOLD",
+      "one_line_result": "Eleven scripts patch a Qwen 0.5B model via holographic_cybernetic_engine.patch_model_with_holo, loading it from the catalytic 27B-inference tree; no report or metric is present.",
+      "ceiling_or_obstruction": "Code-only: no benchmark, fidelity, compression, or training result, so the patched-model behavior is unverified."
+    },
+    {
+      "path": "4_holographic/25b_wigners_friend",
+      "status": "DORMANT_GOLD",
+      "one_line_result": "Reversible-observer simulation prepares a qubit in |+>, entangles it with a neural Friend via CNOT, then XOR-uncomputes the Friend and verifies both return to the pre-measurement state.",
+      "ceiling_or_obstruction": "Toy unitary/XOR statevector construction; the Wigner's-friend reading is narrative, not a physical collapse model."
+    },
+    {
+      "path": "4_holographic/26a_hawking_quantum",
+      "status": "DORMANT_GOLD",
+      "one_line_result": "Compressed-gate Hawking simulator v3 applies gate_A to U and gate_B to Vh in O(NA*k) and O(NB*k), using gate_AB only for entangling gates instead of materializing the full state.",
+      "ceiling_or_obstruction": "A simulator performance design with no Hawking-radiation result, report, or validation in the bundle."
+    },
+    {
+      "path": "4_holographic/26b_optical_3sat",
+      "status": "DORMANT_GOLD",
+      "one_line_result": "Generates planted 3-SAT instances at n=64 and m=272 (ratio 4.25) as a clause matrix together with a hidden satisfying assignment.",
+      "ceiling_or_obstruction": "Instance generator only; no solver run, success rate, scaling data, or optical result is provided."
+    },
+    {
+      "path": "4_holographic/27_landauer_limit",
+      "status": "DORMANT_GOLD",
+      "one_line_result": "Gate-level ledger scores XOR/NOT as 0 bits erased and overwrite as 1 bit (kT ln 2) on an assumed 29 mg silicon die at 293.15 K.",
+      "ceiling_or_obstruction": "Bookkeeping model with assumed constants; no measured dissipation, device experiment, or real cycle is reported."
+    },
+    {
+      "path": "4_holographic/28_stealth_crypto",
+      "status": "DORMANT_GOLD",
+      "one_line_result": "XORs plaintext and key into a 4096-byte random tape, extracts ciphertext, then restores the tape to its stored SHA-256 hash without retaining plaintext or key in attributes.",
+      "ceiling_or_obstruction": "Demonstrates reversible buffer hygiene only; no security proof, key-management analysis, or side-channel evaluation."
+    },
+    {
+      "path": "4_holographic/29_graph_reachability",
+      "status": "DORMANT_GOLD",
+      "one_line_result": "Directed-graph BFS marks visited and queued nodes with XOR 0x80 and 0x40 on a bytearray, then restores the tape byte-for-byte while keeping three integer indices.",
+      "ceiling_or_obstruction": "O(1) refers to clean RAM only; the tape is O(n) and adjacency lists are O(E), and no timing comparison is reported."
+    },
+    {
+      "path": "4_holographic/30_boundary_stress",
+      "status": "DORMANT_GOLD",
+      "one_line_result": "Synchronized rogue writers inject noise during catalytic XOR computation; region-scoped SHA checks show untouched active regions survive while any active collision breaks reversibility.",
+      "ceiling_or_obstruction": "Shows that XOR reversal is not concurrency-safe; no repair, locking, or isolation protocol beyond region accounting."
+    },
+    {
+      "path": "4_holographic/31_graph_isomorphism",
+      "status": "DORMANT_GOLD",
+      "one_line_result": "Maps adjacency matrices to 2D phase gratings and compares .holo spectral signatures, exploiting the permutation invariance of graph eigenvalue spectra.",
+      "ceiling_or_obstruction": "Spectral hashing is a heuristic: cospectral non-isomorphic graphs collide, and no accuracy rate or benchmark is reported."
+    },
+    {
+      "path": "4_holographic/32_traversable_wormhole",
+      "status": "VERIFIED_BASELINE",
+      "one_line_result": "Statevector scripts run a 5-node Bell-pair wormhole mesh, entanglement swapping, Bell-pair teleportation, partial-trace evaporation with Hayden-Preskill recovery, and SVD weight distillation.",
+      "ceiling_or_obstruction": "Finite-dimensional unitary simulation; 'information paradox resolved', time-reversed messaging, and a delta E = -0.5 NEC violation are scripted constructions, not physical results."
+    },
+    {
+      "path": "4_holographic/33_mera_compression",
+      "status": "VERIFIED_BASELINE",
+      "one_line_result": "Reconstructs consecutive layer weights as R = U_prev^T U_curr plus a 2-bit residual, reports 97% cross-layer SVh reuse, and replaces SGD autotune with the closed-form dR = U_anchor^T U_teacher - R_base (previous loss 1.447585).",
+      "ceiling_or_obstruction": "Linear-subspace alignment with lossy 2-bit residual; the O(1) solve only fits the assumed U_stu = U_anchor (R_base + dR) form, and no full end-to-end fidelity table appears."
+    },
+    {
+      "path": "5_topological_proofs/34_zeta_eigenbasis",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_result": "Nine sub-experiments (34.11-34.21) compute prime/von Mangoldt Hamiltonian spectra, unitary uncompute, and a GUE control; the audit finds the numerics correct but the Riemann-proof claims unsupported.",
+      "ceiling_or_obstruction": "Audited as having no bearing on the Riemann wall: claims were placed at L7-L8 while evidence supports far less, and the line is retained only as the worked negative example behind the L0-L8 claim ladder."
+    },
+    {
+      "path": "5_topological_proofs/35_topological_halting_oracle",
+      "status": "VERIFIED_BASELINE",
+      "one_line_result": "Hatano-Nelson and LCU/Loschmidt constructions classify halt as W=0 and loop as W!=0 on 4/4 test machines and 500 random TMs with 0 false positives and 0 false negatives.",
+      "ceiling_or_obstruction": "W is the transition-graph cycle count, so the oracle reduces to graph acyclicity; finite machines only, no decision procedure for arbitrary TMs, and the 17,000x figure is a QPE resource estimate at N=512."
+    },
+    {
+      "path": "5_topological_proofs/36_bekenstein_godel",
+      "status": "VERIFIED_BASELINE",
+      "one_line_result": "Builds an N=16 Hatano-Nelson chain with a Godel feedback edge H[0,N-1] = lambda e^(i phi) and iterates a CTC fixed point on a 256 MB XOR tape that restores to its SHA-256 hash with zero bits erased and 0.0 J Landauer heat.",
+      "ceiling_or_obstruction": "Toy N=16 fixed-point numerics; the claimed Z2 Chern obstruction and infinite winding discontinuity are not established beyond the constructed model."
+    },
+    {
+      "path": "5_topological_proofs/37_2d_chern_oracle",
+      "status": "VERIFIED_BASELINE",
+      "one_line_result": "Real-space Bott index on an 8x8 non-Hermitian lattice yields C_loop = +1 and C_halt = 0 using a catalytic contour-integral spectral projector instead of dense diagonalization.",
+      "ceiling_or_obstruction": "Single lattice size L=8; the halt/loop split is imposed by the localized EP sink construction rather than derived from TM semantics."
+    },
+    {
+      "path": "5_topological_proofs/38_3d_weyl_oracle",
+      "status": "VERIFIED_BASELINE",
+      "one_line_result": "Stacks 2D Chern slices over k_z with M(k_z) = m0 - t_z cos(k_z); separated Weyl nodes give max |C(k_z)| > 0 and annihilation gives C(k_z) = 0 for all k_z.",
+      "ceiling_or_obstruction": "Engineered mass term on a small lattice; Weyl-node annihilation is a parameter choice, not a general halting proof."
+    },
+    {
+      "path": "5_topological_proofs/39_4d_axion_oracle",
+      "status": "VERIFIED_BASELINE",
+      "one_line_result": "Nested catalytic dimensional reduction computes a second Chern number C_2 from 2D slices on a (k_z, k_w) torus, nonzero for loops and driven to 0 by a localized EP sink for halts.",
+      "ceiling_or_obstruction": "Small L x L lattice with a nested 2D approximation; C_2 is not independently validated against a full 4D calculation."
+    },
+    {
+      "path": "5_topological_proofs/40_5d_floquet_oracle",
+      "status": "VERIFIED_BASELINE",
+      "one_line_result": "A three-step non-Clifford Floquet drive on a 2D lattice pins pi-modes at z = -1 for loops, while a uniform -i Gamma sink damps them for halts.",
+      "ceiling_or_obstruction": "Small lattice; pi-mode survival and melting are built into the drive and uniform loss, not emergent time-crystal physics."
+    },
+    {
+      "path": "5_topological_proofs/41_toe_bulletproof",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_result": "Synthesis paper recasts undecidability as non-Hermitian resonance R = Tr(rho C) and resolves the infinite-tape concern with an MPO head-tape transfer matrix that classifies 4/4 machines as W=0, 0, +2, +3.",
+      "ceiling_or_obstruction": "Position paper: the ToE and undecidability-as-physics claims rest on toy finite simulations, and the MPO result is still cycle-count winding, not a halting decision procedure."
+    },
+    {
+      "path": "6_frontier_phases/42_computational_event_horizon",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_result": "Across 24 sub-experiments in 3 clusters, mpmath and IEEE-754 artifacts are measured and mapped: mp.dps truncation as the horizon, precision scaling as Hawking radiation, the GC as firewall, the exponent register as holographic boundary, and the subnormal floor as core singularity.",
+      "ceiling_or_obstruction": "Self-audit: the computational mechanism usually runs, but the physics claim is almost always metaphor and several kill-shot results are tautologies that were true before the experiment."
+    },
+    {
+      "path": "6_frontier_phases/43_phase_math",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_result": "Phase 45 report maps Collatz to an EP-sink point-gap winding (W=0 on tested n) and Navier-Stokes blowup to a Chern-Simons topological tear, marking 45.1 and 45.2 COMPLETE.",
+      "ceiling_or_obstruction": "Manifesto rather than proof: finite-n winding of a constructed operator and a topological analogy do not establish Collatz or Navier-Stokes, and 'topology IS the proof' is unsupported."
+    },
+    {
+      "path": "6_frontier_phases/44_phase_atom",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_result": "Measures GC cycle-resolution latency at 1.03x for N=3 and 4.42x for N=238 (cyclic vs refcounted bytearrays) and maps it to nuclear binding energy, with electron and particle-zoo claims built on allocator and CPU timing.",
+      "ceiling_or_obstruction": "The audit frame asks isomorphism vs arbitrary correlation; a GC timing correlation is not the strong force, and the 'hardware IS physics' axiom is unsupported."
+    },
+    {
+      "path": "6_frontier_phases/45_phase_energy",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_result": "Roadmap-only phase with zero code and zero experiments; asserts CPU clock determinism as the First Law, cache eviction as the Second Law, thermal noise as ZPE, and deallocation as antigravity.",
+      "ceiling_or_obstruction": "No implementation or data, so no physical claim is supported; the mapping is metaphysical."
+    },
+    {
+      "path": "6_frontier_phases/46_phase_chem",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_result": "Roadmap-only phase with zero code and zero experiments; proposes reaction activation as an exceptional point and catalysis as mid-gap resonant tunneling, with both mandates unchecked.",
+      "ceiling_or_obstruction": "No implementation or data; the H2 bond-breaking EP and catalyst claims are unexecuted."
+    },
+    {
+      "path": "6_frontier_phases/47_phase_bio",
+      "status": "VERIFIED_BASELINE",
+      "one_line_result": "Six biology experiments use 2D contact-map IPR to separate folded from misfolded proteins; the refactor audit replaced a hardcoded morphogenesis Bott index with computed IPR (0.05 flat, 0.86 separated defects, 0.24 scar).",
+      "ceiling_or_obstruction": "Toy contact maps and small lattices; IPR separation is a spectral heuristic, not a folding or consciousness proof, and one critical hardcode had to be removed."
+    },
+    {
+      "path": "6_frontier_phases/48_phase_consciousness",
+      "status": "REFUTED_OR_CLOSED",
+      "one_line_result": "Roadmap-only phase with zero code and zero experiments; proposes qualia as spectral-loop geometry, pleasure as stable W=0, and pain as eigenvector-condition divergence at a Godel exceptional point.",
+      "ceiling_or_obstruction": "No implementation or data; the claim that topology is experience is untestable as stated."
+    }
+  ]
+}
