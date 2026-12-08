@@ -38,7 +38,7 @@ LAB_ROOT = HERE.parents[2]
 sys.path.insert(0, str(LAB_ROOT / "_lib"))
 sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
 
-import receipt as lab_receipt  # noqa: E402
+from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 from formalgen.schema import DIM_RAD, DimensionVec, FieldSpec, ObjectSpec  # noqa: E402
 from formalgen.typing_and_feasibility import match_object_interfaces  # noqa: E402
 
@@ -323,22 +323,31 @@ def main() -> int:
         "formalgen_tier_a_vs_tier_b_screen": fg_screen,
     }
 
-    canon_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    digest = lab_receipt.sha256_bytes(canon_bytes)
-    rcpt = lab_receipt.build_receipt(
-        layer="formula_evidence",
+    sealed = certify_mechanism_with_evidence(
+        HERE / "eh02_zero_puncture_functor.mechanism.json",
+        payload,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="eh02_triple_riemann_winding",
+                description="Shared pi_1 functor returns exact W=3 around first 3 Riemann zeros",
+                evaluator=lambda: float(w_3),
+                predicted=3.0,
+                rel_tol=1e-9,
+            ),
+            NumericalTestSpec(
+                test_id="eh02_catalytic_noise_survival_030",
+                description="Topological winding maintains 1.000 survival at sigma/r_min=0.30",
+                evaluator=lambda: float(noise_rows[-1]["catalytic_tape_survival"]),
+                predicted=1.0,
+                rel_tol=1e-9,
+            ),
+        ),
         operation="eh02_zero_puncture_functor",
-        pre_sha256=digest,
-        post_sha256=digest,
-        pure_catalytic=True,
-        metadata={"experiment": "EH-02", "verdict": "HARDENED_IN_LAB"},
     )
-    errs = lab_receipt.verify_receipt(rcpt)
-    assert not errs, f"Receipt error: {errs}"
-    payload["receipt"] = rcpt
+    rcpt = sealed["receipt"]
 
     out_path = HERE / "evidence_eh02.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
     print("=" * 78)
     print("EH-02  UNIFIED 0-BOUNDARY FUNCTOR pi_1(C \\ {0}) = Z  [HARDENED_IN_LAB]")

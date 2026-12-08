@@ -34,8 +34,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
-sys.path.insert(0, str(LAB_ROOT / "_lib"))
-import receipt as lab_receipt  # noqa: E402
+sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
+from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 
 
 def h2(p: float) -> float:
@@ -358,22 +358,31 @@ def main() -> int:
         },
     }
 
-    canon_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    digest = lab_receipt.sha256_bytes(canon_bytes)
-    rcpt = lab_receipt.build_receipt(
-        layer="formula_evidence",
+    sealed = certify_mechanism_with_evidence(
+        HERE / "eh01_dual_regime_entropy.mechanism.json",
+        payload,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="eh01_ar1_rho09_asymptotic_cost",
+                description="AR(1) rho=0.9 passive readout inflates effective shot cost 19.0x",
+                evaluator=lambda: float(arm_a["ar1_correlation_rows"][-1]["asymptotic_cost_multiplier"]),
+                predicted=19.0,
+                rel_tol=1e-9,
+            ),
+            NumericalTestSpec(
+                test_id="eh01_n19_c4_suppression_ratio",
+                description="Active c=4 maximally unaligned tape achieves 16.0x Bad-state suppression",
+                evaluator=lambda: float(arm_b["c=4"]["suppression_ratio_H0_vs_Hmax"]),
+                predicted=16.0,
+                rel_tol=0.05,
+            ),
+        ),
         operation="eh01_dual_regime_entropy_sweep",
-        pre_sha256=digest,
-        post_sha256=digest,
-        pure_catalytic=True,
-        metadata={"experiment": "EH-01", "verdict": "HARDENED_IN_LAB"},
     )
-    errs = lab_receipt.verify_receipt(rcpt)
-    assert not errs, f"Receipt error: {errs}"
-    payload["receipt"] = rcpt
+    rcpt = sealed["receipt"]
 
     out_path = HERE / "evidence_eh01.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
     print("=" * 78)
     print("EH-01  DUAL-REGIME ENTROPY SWEEP  [VERDICT: HARDENED_IN_LAB]")

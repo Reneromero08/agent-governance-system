@@ -69,7 +69,7 @@
           "lower": 1.0,
           "math_type": "scalar",
           "name": "bath_temp_K",
-          "required": true,
+          "required": false,
           "strict_lower": false,
           "strict_upper": false,
           "upper": 1000.0

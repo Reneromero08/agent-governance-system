@@ -157,19 +157,68 @@
     ]
   },
   "honest_scope_ceiling": "Proves exact unitary alignment of record formation with the low-entropy direction and asymptotic clean-space + multi-run Landauer cost dominance of Option #8 over Option #12 under scarce clean space or K >> 1 counterfactuals (while honestly giving K=1 infinite-clean wall-clock latency to Option #12 and keeping continuum 4D quantum gravity open).",
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_eh15_memory_and_cost_dominance",
+    "mechanism_file": "eh15_memory_arrow_and_cost_dominance.mechanism.json",
+    "accepted": true,
+    "record_sha256": "b1713babe9c7dc4c7f56afc997acf20316194036c172da163d672c20fe4e2e6b",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "2e2d8030330a5a8dff2d5660e0eaa034a97fb58baf94d00615b4fdb85ff462dd",
+    "mechanism_receipt_hash": "92315136959279b94a297dd09ca1180839cb08d8a68b9544ecffca9080d4fd13",
+    "upstream_receipt_hash": "1e3d0f595aab1db0635a2a1fdd3cc3a5b6512d09a04ddc2cec462a539588bbda",
+    "numerical_results": [
+      {
+        "test_id": "eh15_low_entropy_memory_fidelity",
+        "description": "Low-entropy ready branch records 1.0 bit of initial system state into memory",
+        "predicted": 1.0,
+        "rel_tol": 1e-09,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh15_saturated_memory_null",
+        "description": "Saturated thermal branch records 0.0 bits under identical unitary coupling",
+        "predicted": 0.0,
+        "rel_tol": 1e-09,
+        "actual": 0.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh15_v1e12_net_energy_ratio",
+        "description": "Option #8 vs #12 net free-energy ratio at V=1e12, Q=64 matches V/Q = 1.5625e10",
+        "predicted": 15625000000.0,
+        "rel_tol": 1e-06,
+        "actual": 15625000000.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
   "receipt": {
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh15_memory_arrow_and_cost_dominance",
-    "pre_sha256": "b8efdf00039958a0388ef111454f34e3b19adf315a03c67abe834db88a9c32c9",
+    "pre_sha256": "b1713babe9c7dc4c7f56afc997acf20316194036c172da163d672c20fe4e2e6b",
     "post_sha256": "b8efdf00039958a0388ef111454f34e3b19adf315a03c67abe834db88a9c32c9",
-    "pure_catalytic": true,
-    "restored": true,
-    "parent_receipt_hash": "",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "92315136959279b94a297dd09ca1180839cb08d8a68b9544ecffca9080d4fd13",
     "metadata": {
-      "experiment": "EH-15",
-      "verdict": "HARDENED_IN_LAB"
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_eh15_memory_and_cost_dominance",
+      "mechanism_file": "eh15_memory_arrow_and_cost_dominance.mechanism.json",
+      "record_sha256": "b1713babe9c7dc4c7f56afc997acf20316194036c172da163d672c20fe4e2e6b",
+      "mechanism_receipt_hash": "92315136959279b94a297dd09ca1180839cb08d8a68b9544ecffca9080d4fd13",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "2e2d8030330a5a8dff2d5660e0eaa034a97fb58baf94d00615b4fdb85ff462dd",
+      "numerical_tests_run": 3,
+      "numerical_tests_passed": 3
     },
-    "receipt_hash": "5e61db4565d5099f3b6721808dbf225099adcb615c8c8e9fd81097d62e6ba4b9"
+    "receipt_hash": "b8f0c438401ad5d643313e8186dff3ddad049b0d19ff3e62f97968da5668a8af"
   }
 }

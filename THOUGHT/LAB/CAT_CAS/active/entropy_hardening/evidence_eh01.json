@@ -289,19 +289,58 @@
     "active_catalytic_finding": "Maximally unaligned tape entropy H_min = c (I(o;C)=0) strictly outperforms pure zero-entropy tape H_min = 0 by 16x (c=4) and 64x (c=6) in worst-case Bad-state suppression, governed strictly by min-entropy H_min(rho_C).",
     "correlated_tape_caveat": "Positively correlated Markov tape priors (rho_tape=0.9) collapse H_min(rho_C) from c bits down to ~1.76 bits (c=6), degrading suppression proportionally to 2^{-H_min} -- confirming that independent min-entropy, not correlated noise, is the true catalytic workspace resource."
   },
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_eh01_dual_regime_entropy",
+    "mechanism_file": "eh01_dual_regime_entropy.mechanism.json",
+    "accepted": true,
+    "record_sha256": "8e1628cfd2e48136ba84226d3f229c56740b5ecda576393ba6df2de6fa4ff634",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "266bc7cd2626f74fb3f806dfda871a42abbc5b74197cefc3ae6201df96147549",
+    "mechanism_receipt_hash": "2ad43d9d42d06cac811d730bc5a562a3e6d067849984e7108b9ad8113b1be694",
+    "upstream_receipt_hash": "",
+    "numerical_results": [
+      {
+        "test_id": "eh01_ar1_rho09_asymptotic_cost",
+        "description": "AR(1) rho=0.9 passive readout inflates effective shot cost 19.0x",
+        "predicted": 19.0,
+        "rel_tol": 1e-09,
+        "actual": 19.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh01_n19_c4_suppression_ratio",
+        "description": "Active c=4 maximally unaligned tape achieves 16.0x Bad-state suppression",
+        "predicted": 16.0,
+        "rel_tol": 0.05,
+        "actual": 16.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
   "receipt": {
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh01_dual_regime_entropy_sweep",
-    "pre_sha256": "20c625dcf079cd15e084cb814c7a04a46c00d3fbaa33a59bf79f77bb44ba9657",
+    "pre_sha256": "8e1628cfd2e48136ba84226d3f229c56740b5ecda576393ba6df2de6fa4ff634",
     "post_sha256": "20c625dcf079cd15e084cb814c7a04a46c00d3fbaa33a59bf79f77bb44ba9657",
-    "pure_catalytic": true,
-    "restored": true,
-    "parent_receipt_hash": "",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "2ad43d9d42d06cac811d730bc5a562a3e6d067849984e7108b9ad8113b1be694",
     "metadata": {
-      "experiment": "EH-01",
-      "verdict": "HARDENED_IN_LAB"
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_eh01_dual_regime_entropy",
+      "mechanism_file": "eh01_dual_regime_entropy.mechanism.json",
+      "record_sha256": "8e1628cfd2e48136ba84226d3f229c56740b5ecda576393ba6df2de6fa4ff634",
+      "mechanism_receipt_hash": "2ad43d9d42d06cac811d730bc5a562a3e6d067849984e7108b9ad8113b1be694",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "266bc7cd2626f74fb3f806dfda871a42abbc5b74197cefc3ae6201df96147549",
+      "numerical_tests_run": 2,
+      "numerical_tests_passed": 2
     },
-    "receipt_hash": "839fcf81cec7b548d52f1451fabf0774fc51db7881f551ee4b3f5f36fcfce8ed"
+    "receipt_hash": "6576de90a8782306ac87777d720a1303f0c7b297cff694b8ce1fc4fd32016a17"
   }
 }

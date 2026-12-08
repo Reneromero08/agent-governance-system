@@ -29,8 +29,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
-sys.path.insert(0, str(LAB_ROOT / "_lib"))
-import receipt as lab_receipt  # noqa: E402
+sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
+from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 
 
 def shannon_bits(p: np.ndarray) -> float:
@@ -53,8 +53,7 @@ def partial_trace_a(rho: np.ndarray, da: int, db: int) -> np.ndarray:
 
 
 def test_classical_dirty_tapes(rng: np.random.Generator, n_trials: int = 1000) -> Dict[str, Any]:
-    min_cond = float("inf")
-    max_cond = float("-inf")
+    cond_vals: List[float] = []
     violations = 0
     for _ in range(n_trials):
         # Random joint classical distribution over 4 x 4 states (2 bits A x 2 bits B)
@@ -64,13 +63,21 @@ def test_classical_dirty_tapes(rng: np.random.Generator, n_trials: int = 1000) -
         h_ab = shannon_bits(p_ab.ravel())
         h_b = shannon_bits(p_b)
         h_a_given_b = h_ab - h_b
-        min_cond = min(min_cond, h_a_given_b)
-        max_cond = max(max_cond, h_a_given_b)
+        cond_vals.append(h_a_given_b)
         if h_a_given_b < -1e-12:
             violations += 1
+    arr = np.array(cond_vals, dtype=float)
+    min_cond = float(np.min(arr))
+    max_cond = float(np.max(arr))
+    mean_cond = float(np.mean(arr))
+    std_cond = float(np.std(arr, ddof=1))
+    ci95_half = 1.96 * std_cond / math.sqrt(n_trials)
     assert violations == 0 and min_cond >= -1e-12
     return {
         "trials": n_trials,
+        "mean_S_A_given_B_bits": round(mean_cond, 9),
+        "std_S_A_given_B_bits": round(std_cond, 9),
+        "ci95_S_A_given_B_bits": [round(mean_cond - ci95_half, 6), round(mean_cond + ci95_half, 6)],
         "min_S_A_given_B_bits": round(max(0.0, min_cond), 9),
         "max_S_A_given_B_bits": round(max_cond, 9),
         "negative_count": violations,
@@ -137,6 +144,8 @@ def test_quantum_pure_bulk_boundaries(rng: np.random.Generator) -> Dict[str, Any
             s_a_vals.append(s_a)
             cond_vals.append(-s_a)
         mean_sa = float(np.mean(s_a_vals))
+        std_sa = float(np.std(s_a_vals, ddof=1))
+        ci95_sa = 1.96 * std_sa / math.sqrt(len(s_a_vals))
         mean_cond = float(np.mean(cond_vals))
         # Page's theorem (1993): S_Page(d, d) approx k - 1 / (2 ln 2) ~ k - 0.7213 bits
         page_approx = k - 1.0 / (2.0 * math.log(2.0))
@@ -147,6 +156,8 @@ def test_quantum_pure_bulk_boundaries(rng: np.random.Generator) -> Dict[str, Any
             "trials": 25,
             "S_AB_global_bits": 0.0,
             "mean_S_A_bits": round(mean_sa, 6),
+            "std_S_A_bits": round(std_sa, 6),
+            "ci95_S_A_bits": [round(mean_sa - ci95_sa, 6), round(mean_sa + ci95_sa, 6)],
             "page_formula_bits": round(page_approx, 6),
             "mean_S_A_given_B_bits": round(mean_cond, 6),
         })
@@ -177,31 +188,48 @@ def main() -> int:
         ),
     }
 
-    canon_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    digest = lab_receipt.sha256_bytes(canon_bytes)
-    rcpt = lab_receipt.build_receipt(
-        layer="formula_evidence",
+    sealed = certify_mechanism_with_evidence(
+        HERE / "eh04_entanglement_boundary.mechanism.json",
+        payload,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="eh04_max_entangled_k4_negative_cond",
+                description="Pure |A|=4 maximally entangled bulk yields exact S(A|B)=-4.0 bits",
+                evaluator=lambda: float(quantum["maximally_entangled_rows"][-1]["S_A_given_B_pre_bits"]),
+                predicted=-4.0,
+                rel_tol=1e-9,
+            ),
+            NumericalTestSpec(
+                test_id="eh04_haar_n8_page_match",
+                description="Haar-random n=8 pure bulk matches Page negative conditional entropy",
+                evaluator=lambda: float(quantum["haar_random_pure_bulk_rows"][-1]["mean_S_A_given_B_bits"]),
+                predicted=-float(quantum["haar_random_pure_bulk_rows"][-1]["page_formula_bits"]),
+                rel_tol=0.05,
+            ),
+        ),
         operation="eh04_negative_conditional_entropy",
-        pre_sha256=digest,
-        post_sha256=digest,
-        pure_catalytic=True,
-        metadata={"experiment": "EH-04", "verdict": "HARDENED_IN_LAB"},
     )
-    errs = lab_receipt.verify_receipt(rcpt)
-    assert not errs, f"Receipt error: {errs}"
-    payload["receipt"] = rcpt
+    rcpt = sealed["receipt"]
 
     out_path = HERE / "evidence_eh04.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
     print("=" * 78)
     print("EH-04  CLASSICAL S(A|B)>=0 vs QUANTUM S(A|B)<0  [VERDICT: HARDENED_IN_LAB]")
     print("=" * 78)
-    print(f"[Classical] 1000/1000 random dirty tapes: min S(A|B)={classical['min_S_A_given_B_bits']:.6f} >= 0 (neg={classical['negative_count']})")
+    print(
+        f"[Classical] 1000/1000 dirty tapes: mean={classical['mean_S_A_given_B_bits']:.4f} "
+        f"std={classical['std_S_A_given_B_bits']:.4f} CI {classical['ci95_S_A_given_B_bits']} "
+        f"min={classical['min_S_A_given_B_bits']:.6f} >= 0 (neg={classical['negative_count']})"
+    )
     for r in quantum["maximally_entangled_rows"]:
         print(f"[Quantum |A|={r['subsystem_qubits']}] S(AB)={r['S_AB_global_bits']:.1f}, S(A)={r['S_A_boundary_bits']:.1f}, S(A|B)={r['S_A_given_B_pre_bits']:+.1f} -> post-E39={r['S_A_given_B_post_E39_bits']:+.1f} (record={r['record_bits_dumped']:.1f} bits)")
     for r in quantum["haar_random_pure_bulk_rows"]:
-        print(f"[Haar n={r['total_qubits']}] S(AB)=0.0, mean S(A)={r['mean_S_A_bits']:.4f} (Page={r['page_formula_bits']:.4f}), mean S(A|B)={r['mean_S_A_given_B_bits']:+.4f}")
+        print(
+            f"[Haar n={r['total_qubits']}] S(AB)=0.0, mean S(A)={r['mean_S_A_bits']:.4f} "
+            f"std={r['std_S_A_bits']:.4f} CI {r['ci95_S_A_bits']} (Page={r['page_formula_bits']:.4f}), "
+            f"mean S(A|B)={r['mean_S_A_given_B_bits']:+.4f}"
+        )
     print(f"\nWrote {out_path.name} (receipt_hash={rcpt['receipt_hash'][:16]}...)")
     return 0
 

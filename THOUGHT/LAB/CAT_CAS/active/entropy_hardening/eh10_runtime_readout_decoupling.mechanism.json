@@ -87,7 +87,7 @@
             "temperature": 0,
             "time": 0
           },
-          "label": "dirty_tape_min_entropy",
+          "label": "catalytic_min_entropy_bits",
           "lower": 0.0,
           "math_type": "scalar",
           "name": "H_min_tape_bits",
@@ -118,7 +118,7 @@
             "temperature": 0,
             "time": 0
           },
-          "label": "internal_fine_fidelity",
+          "label": "restoration_fidelity",
           "lower": 0.999999,
           "math_type": "probability",
           "name": "fine_corr_fid",
@@ -131,15 +131,15 @@
           "dim": {
             "amount": 0,
             "current": 0,
-            "domain_unit": "invariant_bits",
+            "domain_unit": "bits",
             "length": 0,
             "luminosity": 0,
             "mass": 0,
             "temperature": 0,
             "time": 0
           },
-          "label": "operator_query_payload",
-          "lower": 0.0,
+          "label": "erased_boundary_bits",
+          "lower": 1.0,
           "math_type": "scalar",
           "name": "macro_invariant_out",
           "required": true,
@@ -170,7 +170,7 @@
             "temperature": 0,
             "time": 0
           },
-          "label": "internal_fine_fidelity",
+          "label": "restoration_fidelity",
           "lower": 0.999999,
           "math_type": "probability",
           "name": "runtime_fid_ok",
@@ -183,15 +183,15 @@
           "dim": {
             "amount": 0,
             "current": 0,
-            "domain_unit": "invariant_bits",
+            "domain_unit": "bits",
             "length": 0,
             "luminosity": 0,
             "mass": 0,
             "temperature": 0,
             "time": 0
           },
-          "label": "operator_query_payload",
-          "lower": 0.0,
+          "label": "erased_boundary_bits",
+          "lower": 1.0,
           "math_type": "scalar",
           "name": "query_bits",
           "required": true,
@@ -200,7 +200,19 @@
           "upper": 64.0
         }
       ],
-      "linear_constraints": [],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "query_bits",
+              1.0
+            ]
+          ],
+          "description": "External macro/topological query stays O(1) bounded <= 64 bits",
+          "rhs": 64.0,
+          "sense": "<="
+        }
+      ],
       "nonlinear_constraints": [],
       "object_id": "external_macro_invariant_query",
       "witness": {

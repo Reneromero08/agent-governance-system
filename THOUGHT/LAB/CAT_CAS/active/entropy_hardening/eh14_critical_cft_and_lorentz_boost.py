@@ -38,8 +38,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
-sys.path.insert(0, str(LAB_ROOT / "_lib"))
-import receipt as lab_receipt  # noqa: E402
+sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
+from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 
 
 def build_critical_xx_corr_matrix(n_sites: int = 256) -> np.ndarray:
@@ -216,22 +216,51 @@ def main() -> int:
         ),
     }
 
-    canon_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    digest = lab_receipt.sha256_bytes(canon_bytes)
-    rcpt = lab_receipt.build_receipt(
-        layer="formula_evidence",
+    upstream = None
+    eh12_ev = HERE / "evidence_eh12.json"
+    if eh12_ev.is_file():
+        upstream = json.loads(eh12_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
+
+    sealed = certify_mechanism_with_evidence(
+        HERE / "eh14_critical_cft_and_lorentz_boost.mechanism.json",
+        payload,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="eh14_calabrese_cardy_central_charge",
+                description="Extracted L=256 Calabrese-Cardy central charge matches c=1.0 within 1%",
+                evaluator=lambda: float(res["calabrese_cardy_central_charge_c"]),
+                predicted=1.0,
+                rel_tol=0.01,
+            ),
+            NumericalTestSpec(
+                test_id="eh14_calabrese_cardy_r2",
+                description="Calabrese-Cardy AdS_2 geodesic chord fit achieves R^2 > 0.9999",
+                evaluator=lambda: float(res["calabrese_cardy_ads2_R2"]),
+                predicted=1.0,
+                rel_tol=1e-4,
+            ),
+            NumericalTestSpec(
+                test_id="eh14_bw_commutator_norm",
+                description="Bisognano-Wichmann boost operator commutes with C_A to < 1e-12",
+                evaluator=lambda: float(res["bisognano_wichmann_commutator_norm"]),
+                predicted=0.0,
+                rel_tol=1e-12,
+            ),
+            NumericalTestSpec(
+                test_id="eh14_bw_hopping_r2",
+                description="60-digit modular Hamiltonian hopping matches relativistic Lorentz boost envelope (R^2 > 0.995)",
+                evaluator=lambda: float(res["bisognano_wichmann_hopping_R2"]),
+                predicted=1.0,
+                rel_tol=0.005,
+            ),
+        ),
+        upstream_receipt_hash=upstream,
         operation="eh14_critical_cft_and_lorentz_boost",
-        pre_sha256=digest,
-        post_sha256=digest,
-        pure_catalytic=True,
-        metadata={"experiment": "EH-14", "verdict": "HARDENED_IN_LAB"},
     )
-    errs = lab_receipt.verify_receipt(rcpt)
-    assert not errs, f"Receipt error: {errs}"
-    payload["receipt"] = rcpt
+    rcpt = sealed["receipt"]
 
     out_path = HERE / "evidence_eh14.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
     print("=" * 78)
     print("EH-14  L=256 CRITICAL CFT & LORENTZ BOOST GENERATOR  [HARDENED_IN_LAB]")

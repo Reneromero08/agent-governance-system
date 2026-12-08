@@ -112,7 +112,7 @@
           "required": true,
           "strict_lower": false,
           "strict_upper": false,
-          "upper": 1e9
+          "upper": 1000000000.0
         },
         {
           "dim": {
@@ -133,6 +133,26 @@
           "strict_lower": false,
           "strict_upper": false,
           "upper": 0.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bytes",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "working_set_bytes",
+          "lower": 256.0,
+          "math_type": "scalar",
+          "name": "working_set_verified_bytes",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 50331648.0
         }
       ],
       "linear_constraints": [],
@@ -140,7 +160,8 @@
       "object_id": "hardware_tier_timing_distribution",
       "witness": {
         "median_cycles": 500.0,
-        "restore_fails": 0.0
+        "restore_fails": 0.0,
+        "working_set_verified_bytes": 4096.0
       }
     }
   ],

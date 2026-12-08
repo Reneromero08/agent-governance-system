@@ -174,6 +174,46 @@
           "dim": {
             "amount": 0,
             "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "aligned_mutual_information_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "I_ox_post",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "effective_independence_ratio",
+          "lower": 0.0,
+          "math_type": "probability",
+          "name": "n_eff_ratio_post",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
             "domain_unit": "prob",
             "length": 0,
             "luminosity": 0,
@@ -191,7 +231,23 @@
           "upper": 1.0
         }
       ],
-      "linear_constraints": [],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "I_ox_post",
+              1.0
+            ],
+            [
+              "H_min_post_bits",
+              -1.0
+            ]
+          ],
+          "description": "Aligned readout bits bounded by substrate capacity",
+          "rhs": 1.0,
+          "sense": "<="
+        }
+      ],
       "nonlinear_constraints": [
         {
           "description": "Unitary operator-norm conservation caps bad-subspace weight at 2^S * |Bad| * 2^(-H_min)",
@@ -201,7 +257,9 @@
       "object_id": "dual_regime_verified_state",
       "witness": {
         "H_min_post_bits": 6.0,
-        "bad_weight_post": 0.0625
+        "I_ox_post": 0.029049,
+        "bad_weight_post": 0.0625,
+        "n_eff_ratio_post": 1.0
       }
     }
   ],

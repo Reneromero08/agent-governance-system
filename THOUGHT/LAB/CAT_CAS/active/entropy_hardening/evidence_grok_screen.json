@@ -2,34 +2,35 @@
   "experiment": "GROK-FORMALGEN-SCREEN",
   "title": "FormalGen Typed Compositional Audit of the #8-vs-#12 Boundary Catalysis Debate",
   "verdict": "HARDENED_IN_LAB",
+  "deterministic_evaluation_note": "Exact deterministic evaluation of typed SI/domain object interfaces and cryptographic SHA-256 receipt checks (no empirical variance; std = 0.0 across all checks).",
   "verified_lab_receipts": {
     "EH-01": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash_prefix": "839fcf81cec7b548"
+      "receipt_hash_prefix": "6576de90a8782306"
     },
     "EH-02": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash_prefix": "68e049419fec7ceb"
+      "receipt_hash_prefix": "737509c73df01567"
     },
     "EH-03": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash_prefix": "4bc4bd8478287885"
+      "receipt_hash_prefix": "eeed45eeff999afc"
     },
     "EH-04": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash_prefix": "30a9603cd45138a5"
+      "receipt_hash_prefix": "b9e4c1a505e201b6"
     },
     "EH-05": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash_prefix": "ad67b50c3a4cc753"
+      "receipt_hash_prefix": "bb0f6f0c871287f9"
     },
     "EH-06": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash_prefix": "7f864d6f68d970ee"
+      "receipt_hash_prefix": "4a61bb9d4a0c83a9"
     },
     "EH-07": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash_prefix": "7b9d674d5ede71a8"
+      "receipt_hash_prefix": "50e86301d023251d"
     }
   },
   "formalgen_edge_screens": {
@@ -76,19 +77,58 @@
       "reason": "Dimensionless boundary bits (SI length=0, bits) fail strict SI typing against gravitational RT area / Lorentzian metric (SI length=2, m2)."
     }
   },
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_grok_boundary_catalysis_screen",
+    "mechanism_file": "grok_ads_catalysis_screen.mechanism.json",
+    "accepted": true,
+    "record_sha256": "9c11fd07f9d1b11f98014314592df50e647d9187a0ddfc3ee032169ba5d5160b",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "3e87b5efc43f85529391cd959c656153b3ecaf74300fab540056fbc797a5bcfb",
+    "mechanism_receipt_hash": "25183c76a876b4c05d0af10bd44875128cb9f0e57117a908731da4bd82fbd0ed",
+    "upstream_receipt_hash": "b9e4c1a505e201b61fe472de98321ca87c1cedfcba5ce559280de8d5879b0a89",
+    "numerical_results": [
+      {
+        "test_id": "grok_screen_accepted_typed_edges",
+        "description": "All 3 valid quantum-catalytic/observer/thermo edges pass 2/2 typed matching (sum=6)",
+        "predicted": 6.0,
+        "rel_tol": 1e-09,
+        "actual": 6.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "grok_screen_pruned_ads_metric_edges",
+        "description": "FormalGen prunes untyped bits->m^2 AdS/CFT gravitational metric leap (1 false edge)",
+        "predicted": 1.0,
+        "rel_tol": 1e-09,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
   "receipt": {
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "grok_ads_catalysis_screen",
-    "pre_sha256": "636e988b7152640e19fd6977c4738fc78845a380898bd27f136c1ef9be98877d",
-    "post_sha256": "636e988b7152640e19fd6977c4738fc78845a380898bd27f136c1ef9be98877d",
-    "pure_catalytic": true,
-    "restored": true,
-    "parent_receipt_hash": "",
+    "pre_sha256": "9c11fd07f9d1b11f98014314592df50e647d9187a0ddfc3ee032169ba5d5160b",
+    "post_sha256": "f7f7f0cbad50a9b53ba336bea7ccdcc41ecf55b18d7eb916cd31abc4d52d73c1",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "25183c76a876b4c05d0af10bd44875128cb9f0e57117a908731da4bd82fbd0ed",
     "metadata": {
-      "experiment": "GROK-FORMALGEN-SCREEN",
-      "verdict": "HARDENED_IN_LAB"
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_grok_boundary_catalysis_screen",
+      "mechanism_file": "grok_ads_catalysis_screen.mechanism.json",
+      "record_sha256": "9c11fd07f9d1b11f98014314592df50e647d9187a0ddfc3ee032169ba5d5160b",
+      "mechanism_receipt_hash": "25183c76a876b4c05d0af10bd44875128cb9f0e57117a908731da4bd82fbd0ed",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "3e87b5efc43f85529391cd959c656153b3ecaf74300fab540056fbc797a5bcfb",
+      "numerical_tests_run": 2,
+      "numerical_tests_passed": 2
     },
-    "receipt_hash": "550a9465f4e1c68434b97b1e1a9bb03173261c2962ad10846790e490c2335a8f"
+    "receipt_hash": "598339814c4e14dc7d15b85dbbc2c00f7c34b135a04b699fd56ac3270b0e1369"
   }
 }

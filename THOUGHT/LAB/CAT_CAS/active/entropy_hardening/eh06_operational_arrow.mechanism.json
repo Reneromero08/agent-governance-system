@@ -99,7 +99,7 @@
             "temperature": 0,
             "time": 0
           },
-          "label": "reversal_fidelity",
+          "label": "restoration_fidelity",
           "lower": 0.0,
           "math_type": "probability",
           "name": "F_restore",
@@ -119,7 +119,7 @@
             "temperature": 0,
             "time": 0
           },
-          "label": "post_reversal_system_entropy_bits",
+          "label": "boundary_entropy_bits",
           "lower": 0.0,
           "math_type": "scalar",
           "name": "S_sys_post_bits",
@@ -127,13 +127,50 @@
           "strict_lower": false,
           "strict_upper": false,
           "upper": 2.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "global_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "S_global_post_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
         }
       ],
-      "linear_constraints": [],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "S_sys_post_bits",
+              1.0
+            ],
+            [
+              "F_restore",
+              2.0
+            ]
+          ],
+          "description": "Unitary scrambling trade-off: lost fidelity forces post-reversal subsystem entropy S + 2F >= 0.5",
+          "rhs": 0.5,
+          "sense": ">="
+        }
+      ],
       "nonlinear_constraints": [],
       "object_id": "post_reversal_observer_boundary",
       "witness": {
         "F_restore": 1.0,
+        "S_global_post_bits": 0.0,
         "S_sys_post_bits": 0.0
       }
     }

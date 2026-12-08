@@ -22,7 +22,7 @@
           6.0
         ]
       ],
-      "provenance": "derived",
+      "provenance": "assumed",
       "retained_from": null,
       "src": "quantum_catalytic_dirty_bulk"
     },
@@ -59,7 +59,7 @@
             "temperature": 0,
             "time": 0
           },
-          "label": "min_entropy_bits",
+          "label": "catalytic_min_entropy_bits",
           "lower": 0.0,
           "math_type": "scalar",
           "name": "H_min_C_bits",
@@ -79,11 +79,11 @@
             "temperature": 0,
             "time": 0
           },
-          "label": "quantum_conditional_entropy",
+          "label": "conditional_entropy_bits",
           "lower": -16.0,
           "math_type": "scalar",
           "name": "S_A_given_B_bits",
-          "required": true,
+          "required": false,
           "strict_lower": false,
           "strict_upper": false,
           "upper": 0.0

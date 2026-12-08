@@ -36,8 +36,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
-sys.path.insert(0, str(LAB_ROOT / "_lib"))
-import receipt as lab_receipt  # noqa: E402
+sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
+from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 
 
 def h2(p: float) -> float:
@@ -377,22 +377,37 @@ def main() -> int:
         "cspace_dqc1_n19_separations": sep_res,
     }
 
-    canon_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    digest = lab_receipt.sha256_bytes(canon_bytes)
-    rcpt = lab_receipt.build_receipt(
-        layer="formula_evidence",
+    upstream = None
+    eh01_ev = HERE / "evidence_eh01.json"
+    if eh01_ev.is_file():
+        upstream = json.loads(eh01_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
+
+    sealed = certify_mechanism_with_evidence(
+        HERE / "eh03_catalytic_resource_theory.mechanism.json",
+        payload,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="eh03_cspace_restoration_100pct",
+                description="100/100 mid-flight scrambled GF(2^8) CSPACE cycles restore bit-exact",
+                evaluator=lambda: float(sep_res["cspace_exact_restored_and_correct"]),
+                predicted=100.0,
+                rel_tol=1e-9,
+            ),
+            NumericalTestSpec(
+                test_id="eh03_e14_noncommuting_disturbance_count",
+                description="200/200 non-commuting gates disturb the carrier",
+                evaluator=lambda: float(e14_res["noncommuting_disturbed_count"]),
+                predicted=200.0,
+                rel_tol=1e-9,
+            ),
+        ),
+        upstream_receipt_hash=upstream,
         operation="eh03_resource_theory_verifier",
-        pre_sha256=digest,
-        post_sha256=digest,
-        pure_catalytic=True,
-        metadata={"experiment": "EH-03", "verdict": "HARDENED_IN_LAB"},
     )
-    errs = lab_receipt.verify_receipt(rcpt)
-    assert not errs, f"Receipt error: {errs}"
-    payload["receipt"] = rcpt
+    rcpt = sealed["receipt"]
 
     out_path = HERE / "evidence_eh03.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
     print("=" * 78)
     print("EH-03  CAT_CAS RESOURCE THEORY & BENCHMARK  [VERDICT: HARDENED_IN_LAB]")

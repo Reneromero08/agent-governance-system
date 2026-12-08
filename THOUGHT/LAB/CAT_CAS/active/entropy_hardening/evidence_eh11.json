@@ -82,19 +82,78 @@
     "area_per_bit_m2": 7.242778067332535e-70
   },
   "honest_scope_ceiling": "Proves exact discrete Ryu-Takayanagi area law S(A) = |gamma_A| across all 30 regions of the [[5,1,3]] HaPPY perfect tensor, 10/10 exact unitary entanglement-wedge erasure recoveries, Q57 sub-extensive Feistel min-cuts (<= R vs linear 4L), and explicit 4*l_P^2 SI dimensional bridging. Does NOT derive 4D dynamical Einstein curvature G_uv = 8 pi G T_uv from scratch.",
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_eh11_holographic_rt_geometry",
+    "mechanism_file": "eh11_holographic_rt_geometry.mechanism.json",
+    "accepted": true,
+    "record_sha256": "ce73680deaff15703bf12a241ba531f0ba14a47ae70746a8aaad10c3361806f3",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "142058e4b7a1a2885c78784ff32b400cc7b13bd2a4690426253b7c98ff755845",
+    "mechanism_receipt_hash": "7f4431de352c9b1b5ddec20310516599b2740b407286a65f0a3f49b08f1e4339",
+    "upstream_receipt_hash": "bf1686d974d205e70891556a4cf11eb1837351905d9cdd299fe00d3510c59dd3",
+    "numerical_results": [
+      {
+        "test_id": "eh11_perfect_tensor_rt_err",
+        "description": "All 30 non-trivial boundary regions of [[5,1,3]] code obey exact discrete RT area law",
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "actual": 2.220446049250313e-16,
+        "relative_error": 2.220446049250313e-16,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh11_wedge_recovery_fidelity",
+        "description": "All 10 two-qubit boundary erasures recover bulk logical qubit with fidelity 1.0",
+        "predicted": 1.0,
+        "rel_tol": 1e-09,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh11_causal_shadow_mi",
+        "description": "Causal shadow mutual information I(bulk:E) vanishes identically across all 10 erasures",
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "actual": 8.881784197001252e-16,
+        "relative_error": 8.881784197001252e-16,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh11_q57_l64_compression_ratio",
+        "description": "Multi-scale Feistel achieves 32x min-cut compression over standard Feistel at L=64",
+        "predicted": 32.0,
+        "rel_tol": 1e-06,
+        "actual": 32.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
   "receipt": {
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh11_holographic_rt_geometry",
-    "pre_sha256": "33671fa78a02caca19b6e58b24ce9f52ae69fd7162e8fc4142da5196a56d0128",
+    "pre_sha256": "ce73680deaff15703bf12a241ba531f0ba14a47ae70746a8aaad10c3361806f3",
     "post_sha256": "33671fa78a02caca19b6e58b24ce9f52ae69fd7162e8fc4142da5196a56d0128",
-    "pure_catalytic": true,
-    "restored": true,
-    "parent_receipt_hash": "",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "7f4431de352c9b1b5ddec20310516599b2740b407286a65f0a3f49b08f1e4339",
     "metadata": {
-      "experiment": "EH-11",
-      "verdict": "HARDENED_IN_LAB"
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_eh11_holographic_rt_geometry",
+      "mechanism_file": "eh11_holographic_rt_geometry.mechanism.json",
+      "record_sha256": "ce73680deaff15703bf12a241ba531f0ba14a47ae70746a8aaad10c3361806f3",
+      "mechanism_receipt_hash": "7f4431de352c9b1b5ddec20310516599b2740b407286a65f0a3f49b08f1e4339",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "142058e4b7a1a2885c78784ff32b400cc7b13bd2a4690426253b7c98ff755845",
+      "numerical_tests_run": 4,
+      "numerical_tests_passed": 4
     },
-    "receipt_hash": "7b9ee2312466d79d2903a81865d63e1a3a50ca585c4d78082f284432b28f62a9"
+    "receipt_hash": "212c07e63740f8bf32e9c0f3a262945c8e3c3444c0fc6a1c1814902b72261c57"
   }
 }

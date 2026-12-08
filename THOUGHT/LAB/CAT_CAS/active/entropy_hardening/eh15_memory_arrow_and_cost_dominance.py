@@ -39,8 +39,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
-sys.path.insert(0, str(LAB_ROOT / "_lib"))
-import receipt as lab_receipt  # noqa: E402
+sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
+from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 
 K_B = 1.380649e-23
 
@@ -205,22 +205,44 @@ def main() -> int:
         ),
     }
 
-    canon_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    digest = lab_receipt.sha256_bytes(canon_bytes)
-    rcpt = lab_receipt.build_receipt(
-        layer="formula_evidence",
+    upstream = None
+    eh10_ev = HERE / "evidence_eh10.json"
+    if eh10_ev.is_file():
+        upstream = json.loads(eh10_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
+
+    sealed = certify_mechanism_with_evidence(
+        HERE / "eh15_memory_arrow_and_cost_dominance.mechanism.json",
+        payload,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="eh15_low_entropy_memory_fidelity",
+                description="Low-entropy ready branch records 1.0 bit of initial system state into memory",
+                evaluator=lambda: float(mem["low_entropy_origin_branch"]["I_memory_past_bits"]),
+                predicted=1.0,
+                rel_tol=1e-9,
+            ),
+            NumericalTestSpec(
+                test_id="eh15_saturated_memory_null",
+                description="Saturated thermal branch records 0.0 bits under identical unitary coupling",
+                evaluator=lambda: float(mem["high_entropy_saturated_branch"]["I_memory_past_bits"]),
+                predicted=0.0,
+                rel_tol=1e-9,
+            ),
+            NumericalTestSpec(
+                test_id="eh15_v1e12_net_energy_ratio",
+                description="Option #8 vs #12 net free-energy ratio at V=1e12, Q=64 matches V/Q = 1.5625e10",
+                evaluator=lambda: float(cost["peak_V1e12_net_energy_advantage"]),
+                predicted=1e12 / 64.0,
+                rel_tol=1e-6,
+            ),
+        ),
+        upstream_receipt_hash=upstream,
         operation="eh15_memory_arrow_and_cost_dominance",
-        pre_sha256=digest,
-        post_sha256=digest,
-        pure_catalytic=True,
-        metadata={"experiment": "EH-15", "verdict": "HARDENED_IN_LAB"},
     )
-    errs = lab_receipt.verify_receipt(rcpt)
-    assert not errs, f"Receipt error: {errs}"
-    payload["receipt"] = rcpt
+    rcpt = sealed["receipt"]
 
     out_path = HERE / "evidence_eh15.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
     print("=" * 78)
     print("EH-15  MEMORY-ARROW ALIGNMENT & #8-VS-#12 COST DOMINANCE  [HARDENED_IN_LAB]")

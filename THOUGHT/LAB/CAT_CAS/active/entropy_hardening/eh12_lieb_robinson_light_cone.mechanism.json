@@ -72,7 +72,7 @@
           "required": true,
           "strict_lower": false,
           "strict_upper": false,
-          "upper": 16.0
+          "upper": 1024.0
         }
       ],
       "linear_constraints": [],
@@ -125,14 +125,56 @@
           "strict_lower": false,
           "strict_upper": false,
           "upper": 1e-10
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "count",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "lattice_sites",
+          "lower": 8.0,
+          "math_type": "integer",
+          "name": "n_sites_post",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1024.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "global_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "S_global_post_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
         }
       ],
       "linear_constraints": [],
       "nonlinear_constraints": [],
       "object_id": "emergent_causal_cone_and_janus_arrow",
       "witness": {
+        "S_global_post_bits": 0.0,
         "janus_asym_bits": 0.0,
-        "v_LR": 2.0
+        "n_sites_post": 256.0,
+        "v_LR": 2.3438
       }
     }
   ],

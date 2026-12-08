@@ -28,7 +28,7 @@
           300.0
         ]
       ],
-      "provenance": "derived",
+      "provenance": "assumed",
       "retained_from": null,
       "src": "simulation_workload_and_memory_branch"
     }
@@ -49,14 +49,54 @@
             "temperature": 0,
             "time": 0
           },
+          "label": "erased_boundary_bits",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "query_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 64.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.999999,
+          "math_type": "probability",
+          "name": "runtime_fid",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
           "label": "bulk_state_bits",
           "lower": 1000.0,
           "math_type": "scalar",
           "name": "bulk_bits_V",
-          "required": true,
+          "required": false,
           "strict_lower": false,
           "strict_upper": false,
-          "upper": 1e12
+          "upper": 1000000000000.0
         },
         {
           "dim": {
@@ -73,18 +113,36 @@
           "lower": 1.0,
           "math_type": "integer",
           "name": "runs_K",
-          "required": true,
+          "required": false,
           "strict_lower": false,
           "strict_upper": false,
           "upper": 1000000.0
         }
       ],
-      "linear_constraints": [],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "bulk_bits_V",
+              1.0
+            ],
+            [
+              "query_bits",
+              -10.0
+            ]
+          ],
+          "description": "Asymptotic dominance regime requires bulk size V >= 10 * Q_query",
+          "rhs": 0.0,
+          "sense": ">="
+        }
+      ],
       "nonlinear_constraints": [],
       "object_id": "simulation_workload_and_memory_branch",
       "witness": {
-        "bulk_bits_V": 1e12,
-        "runs_K": 1000000.0
+        "bulk_bits_V": 1000000000000.0,
+        "query_bits": 64.0,
+        "runs_K": 1000000.0,
+        "runtime_fid": 1.0
       }
     },
     {
@@ -128,7 +186,7 @@
           "required": true,
           "strict_lower": false,
           "strict_upper": false,
-          "upper": 1e12
+          "upper": 1000000000000.0
         }
       ],
       "linear_constraints": [],

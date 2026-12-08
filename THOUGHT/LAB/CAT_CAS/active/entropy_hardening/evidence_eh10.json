@@ -19,43 +19,43 @@
   "verified_stage1_to_4_receipt_ledger": {
     "EH-01": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "839fcf81cec7b548"
+      "receipt_hash": "6576de90a8782306"
     },
     "EH-02": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "68e049419fec7ceb"
+      "receipt_hash": "737509c73df01567"
     },
     "EH-03": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "4bc4bd8478287885"
+      "receipt_hash": "eeed45eeff999afc"
     },
     "EH-04": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "30a9603cd45138a5"
+      "receipt_hash": "b9e4c1a505e201b6"
     },
     "EH-05": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "ad67b50c3a4cc753"
+      "receipt_hash": "bb0f6f0c871287f9"
     },
     "EH-06": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "7f864d6f68d970ee"
+      "receipt_hash": "4a61bb9d4a0c83a9"
     },
     "EH-07": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "7b9d674d5ede71a8"
+      "receipt_hash": "50e86301d023251d"
     },
     "GROK-FG": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "550a9465f4e1c684"
+      "receipt_hash": "598339814c4e14dc"
     },
     "EH-08": {
       "verdict": "SHARPENED_BOUNDARY",
-      "receipt_hash": "244b1d8c60a3178d"
+      "receipt_hash": "bd1b3b919f869baa"
     },
     "EH-09": {
       "verdict": "SHARPENED_BOUNDARY",
-      "receipt_hash": "2a0d5aedc951efb8"
+      "receipt_hash": "447a8a0d475a6a2e"
     }
   },
   "moonshot_factory_handoff": {
@@ -84,19 +84,58 @@
       }
     ]
   },
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_eh10_runtime_readout_decoupling",
+    "mechanism_file": "eh10_runtime_readout_decoupling.mechanism.json",
+    "accepted": true,
+    "record_sha256": "d2d998d176a9bf534da894fb1c5b83401377ca6f2b71ba2ea333f04552d05dc5",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "464eb3c0516f82cb1aaf527e3048f9c19802bc52acea7260cc3c9fa70aeaff2b",
+    "mechanism_receipt_hash": "4998f18d5692f060f509f36a2726699c48317c037e7ab9cd9a15495743b40c1e",
+    "upstream_receipt_hash": "eeed45eeff999afca621358af90ed577fc19a2af9ef4e0b056dc3958605b1636",
+    "numerical_results": [
+      {
+        "test_id": "eh10_buhrman_end_state_fidelity",
+        "description": "4-qubit Quantum Buhrman Catalytic Toffoli reproduces standalone fine state (fid=1.0)",
+        "predicted": 1.0,
+        "rel_tol": 1e-09,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh10_zero_harlow_hayden_decode_calls",
+        "description": "Fine-grained internal runtime invokes 0 Harlow-Hayden bulk decoding calls",
+        "predicted": 0.0,
+        "rel_tol": 1e-09,
+        "actual": 0.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
   "receipt": {
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh10_moonshot_handoff_and_decoupling",
-    "pre_sha256": "c20804f6f185e7d3456442e593047ddfa60c8c47996d542c7fc12c7f3dd2b4ff",
-    "post_sha256": "c20804f6f185e7d3456442e593047ddfa60c8c47996d542c7fc12c7f3dd2b4ff",
-    "pure_catalytic": true,
-    "restored": true,
-    "parent_receipt_hash": "",
+    "pre_sha256": "d2d998d176a9bf534da894fb1c5b83401377ca6f2b71ba2ea333f04552d05dc5",
+    "post_sha256": "115cab72c0bd6f5d5f4b93662e2f014ec4a710b411aacf02e8c66ebcd42e6226",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "4998f18d5692f060f509f36a2726699c48317c037e7ab9cd9a15495743b40c1e",
     "metadata": {
-      "experiment": "EH-10",
-      "verdict": "HARDENED_IN_LAB"
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_eh10_runtime_readout_decoupling",
+      "mechanism_file": "eh10_runtime_readout_decoupling.mechanism.json",
+      "record_sha256": "d2d998d176a9bf534da894fb1c5b83401377ca6f2b71ba2ea333f04552d05dc5",
+      "mechanism_receipt_hash": "4998f18d5692f060f509f36a2726699c48317c037e7ab9cd9a15495743b40c1e",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "464eb3c0516f82cb1aaf527e3048f9c19802bc52acea7260cc3c9fa70aeaff2b",
+      "numerical_tests_run": 2,
+      "numerical_tests_passed": 2
     },
-    "receipt_hash": "265fd638cd7b877b057494359c5f23c1de514378e1ac669158302b9a59dc562b"
+    "receipt_hash": "1e3d0f595aab1db0635a2a1fdd3cc3a5b6512d09a04ddc2cec462a539588bbda"
   }
 }

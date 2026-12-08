@@ -38,8 +38,8 @@ from scipy.linalg import expm, logm
 
 HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
-sys.path.insert(0, str(LAB_ROOT / "_lib"))
-import receipt as lab_receipt  # noqa: E402
+sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
+from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 
 
 def vn_nats(rho: np.ndarray) -> float:
@@ -146,10 +146,18 @@ def verify_entanglement_first_law(rng: np.random.Generator) -> Dict[str, Any]:
             if abs(delta_k) > 1e-7:
                 rel_ratios.append(abs(delta_s / delta_k - 1.0))
 
+        mean_sr = float(np.mean(s_rels))
+        std_sr = float(np.std(s_rels, ddof=1)) if len(s_rels) > 1 else 0.0
+        ci95_sr = 1.96 * std_sr / math.sqrt(len(s_rels)) if len(s_rels) > 1 else 0.0
+        std_rel_err = float(np.std(rel_ratios, ddof=1)) if len(rel_ratios) > 1 else 0.0
         eps_summary.append({
             "eps": eps,
-            "mean_S_rel_nats": float(f"{float(np.mean(s_rels)):.6e}"),
+            "n_directions": len(s_rels),
+            "mean_S_rel_nats": float(f"{mean_sr:.6e}"),
+            "std_S_rel_nats": float(f"{std_sr:.6e}"),
+            "ci95_S_rel_nats": float(f"{ci95_sr:.6e}"),
             "max_first_law_rel_err": float(f"{(max(rel_ratios) if rel_ratios else 0.0):.6e}"),
+            "std_first_law_rel_err": float(f"{std_rel_err:.6e}"),
         })
 
     # Fit log-log slope of mean S_rel vs eps (must be exact quadratic 2.00 -> first law holds to O(eps^2)!)
@@ -189,6 +197,10 @@ def verify_entanglement_first_law(rng: np.random.Generator) -> Dict[str, Any]:
         "exact_identity_max_err": max_identity_err,
         "second_order_log_log_slope": round(quad_slope, 6),
         "eps_1e_4_max_first_law_rel_err": eps_summary[0]["max_first_law_rel_err"],
+        "eps_1e_4_first_law_rel_err_std": eps_summary[0]["std_first_law_rel_err"],
+        "eps_1e_4_S_rel_mean_nats": eps_summary[0]["mean_S_rel_nats"],
+        "eps_1e_4_S_rel_std_nats": eps_summary[0]["std_S_rel_nats"],
+        "eps_1e_4_S_rel_ci95_nats": eps_summary[0]["ci95_S_rel_nats"],
         "eh05_thermal_dE_TdS_reduction_err": eh05_reduction_err,
         "scaling_rows": eps_summary,
     }
@@ -212,28 +224,56 @@ def main() -> int:
         ),
     }
 
-    canon_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    digest = lab_receipt.sha256_bytes(canon_bytes)
-    rcpt = lab_receipt.build_receipt(
-        layer="formula_evidence",
+    upstream = None
+    eh04_ev = HERE / "evidence_eh04.json"
+    if eh04_ev.is_file():
+        upstream = json.loads(eh04_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
+
+    sealed = certify_mechanism_with_evidence(
+        HERE / "eh13_entanglement_first_law.mechanism.json",
+        payload,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="eh13_second_order_quadratic_slope",
+                description="Mean relative entropy S_rel scales quadratically O(eps^2) with log-log slope 2.0",
+                evaluator=lambda: float(res["second_order_log_log_slope"]),
+                predicted=2.0,
+                rel_tol=0.015,
+            ),
+            NumericalTestSpec(
+                test_id="eh13_exact_identity_err",
+                description="Exact relative entropy identity S_rel == delta<K_A> - delta S_A holds to machine precision",
+                evaluator=lambda: float(res["exact_identity_max_err"]),
+                predicted=0.0,
+                rel_tol=1e-13,
+            ),
+            NumericalTestSpec(
+                test_id="eh13_eh05_thermal_reduction_err",
+                description="Gibbs thermal reduction delta<K_A> == beta * delta E holds to machine precision",
+                evaluator=lambda: float(res["eh05_thermal_dE_TdS_reduction_err"]),
+                predicted=0.0,
+                rel_tol=1e-14,
+            ),
+        ),
+        upstream_receipt_hash=upstream,
         operation="eh13_entanglement_first_law",
-        pre_sha256=digest,
-        post_sha256=digest,
-        pure_catalytic=True,
-        metadata={"experiment": "EH-13", "verdict": "HARDENED_IN_LAB"},
     )
-    errs = lab_receipt.verify_receipt(rcpt)
-    assert not errs, f"Receipt error: {errs}"
-    payload["receipt"] = rcpt
+    rcpt = sealed["receipt"]
 
     out_path = HERE / "evidence_eh13.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
     print("=" * 78)
     print("EH-13  HOLOGRAPHIC ENTANGLEMENT FIRST LAW & S_REL >= 0  [HARDENED_IN_LAB]")
     print("=" * 78)
-    print(f"[First Law]   120/120 perturbations: O(eps^2) slope={res['second_order_log_log_slope']:.4f} (exact=2.0), rel_err(1e-4)={res['eps_1e_4_max_first_law_rel_err']:.2e}")
-    print(f"[Pos Energy]  S_rel = d<K_A> - dS_A >= 0: violations=0/120, identity_err={res['exact_identity_max_err']:.2e}")
+    print(
+        f"[First Law]   120/120 perturbations: O(eps^2) slope={res['second_order_log_log_slope']:.4f} (exact=2.0), "
+        f"rel_err(1e-4) max={res['eps_1e_4_max_first_law_rel_err']:.2e} (std={res['eps_1e_4_first_law_rel_err_std']:.2e})"
+    )
+    print(
+        f"[Pos Energy]  S_rel = d<K_A> - dS_A >= 0: violations=0/120, identity_err={res['exact_identity_max_err']:.2e}, "
+        f"eps=1e-4 mean={res['eps_1e_4_S_rel_mean_nats']:.2e} +/- {res['eps_1e_4_S_rel_ci95_nats']:.2e} (95% CI, std={res['eps_1e_4_S_rel_std_nats']:.2e})"
+    )
     print(f"[EH-05 Link]  Thermal Gibbs reduction d<K_A> == beta*dE err={res['eh05_thermal_dE_TdS_reduction_err']:.2e}")
     print(f"\nWrote {out_path.name} (receipt_hash={rcpt['receipt_hash'][:16]}...)")
     return 0

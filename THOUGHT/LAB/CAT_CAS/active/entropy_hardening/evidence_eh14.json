@@ -70,19 +70,78 @@
     ]
   },
   "honest_scope_ceiling": "Proves exact continuum 1+1D CFT Calabrese-Cardy entanglement entropy (c=1.000, R^2>0.9999) matching hyperbolic AdS_2 minimal geodesics and emergent relativistic Bisognano-Wichmann Lorentz boost modular Hamiltonian (R^2>0.995) on an L=256 chain (dim ~ 10^77). Does NOT derive interacting 4D dynamical quantum gravity.",
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_eh14_critical_cft_lorentz",
+    "mechanism_file": "eh14_critical_cft_and_lorentz_boost.mechanism.json",
+    "accepted": true,
+    "record_sha256": "f8bff7f881c625e2832049d3b54a4bc815f104518278bc7ad0a8a88ed88227b1",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "6abc1950866587e10af6e56e23e64576fa4432951e21e63d2444847aec3035ba",
+    "mechanism_receipt_hash": "fc0f03eb276b1172f8ae4eb573ae945299d60d96ee66098cd0fdb79b5bd9da96",
+    "upstream_receipt_hash": "eb4780e63de8ddbdd5365e8c237a06605bd1adf5728fd16ca82c9ffd728a18a4",
+    "numerical_results": [
+      {
+        "test_id": "eh14_calabrese_cardy_central_charge",
+        "description": "Extracted L=256 Calabrese-Cardy central charge matches c=1.0 within 1%",
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "actual": 1.000931,
+        "relative_error": 0.0009310000000000151,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh14_calabrese_cardy_r2",
+        "description": "Calabrese-Cardy AdS_2 geodesic chord fit achieves R^2 > 0.9999",
+        "predicted": 1.0,
+        "rel_tol": 0.0001,
+        "actual": 0.99999933,
+        "relative_error": 6.700000000359196e-07,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh14_bw_commutator_norm",
+        "description": "Bisognano-Wichmann boost operator commutes with C_A to < 1e-12",
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "actual": 2.8387489917272437e-15,
+        "relative_error": 2.8387489917272437e-15,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh14_bw_hopping_r2",
+        "description": "60-digit modular Hamiltonian hopping matches relativistic Lorentz boost envelope (R^2 > 0.995)",
+        "predicted": 1.0,
+        "rel_tol": 0.005,
+        "actual": 0.99786,
+        "relative_error": 0.0021400000000000308,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
   "receipt": {
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh14_critical_cft_and_lorentz_boost",
-    "pre_sha256": "2da1e795a8b05d65442959a7344b93cef861e070d2a015ab0a2368638070bcaa",
+    "pre_sha256": "f8bff7f881c625e2832049d3b54a4bc815f104518278bc7ad0a8a88ed88227b1",
     "post_sha256": "2da1e795a8b05d65442959a7344b93cef861e070d2a015ab0a2368638070bcaa",
-    "pure_catalytic": true,
-    "restored": true,
-    "parent_receipt_hash": "",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "fc0f03eb276b1172f8ae4eb573ae945299d60d96ee66098cd0fdb79b5bd9da96",
     "metadata": {
-      "experiment": "EH-14",
-      "verdict": "HARDENED_IN_LAB"
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_eh14_critical_cft_lorentz",
+      "mechanism_file": "eh14_critical_cft_and_lorentz_boost.mechanism.json",
+      "record_sha256": "f8bff7f881c625e2832049d3b54a4bc815f104518278bc7ad0a8a88ed88227b1",
+      "mechanism_receipt_hash": "fc0f03eb276b1172f8ae4eb573ae945299d60d96ee66098cd0fdb79b5bd9da96",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "6abc1950866587e10af6e56e23e64576fa4432951e21e63d2444847aec3035ba",
+      "numerical_tests_run": 4,
+      "numerical_tests_passed": 4
     },
-    "receipt_hash": "34c7297a6797d38fe2903a529b8b4e20f7e08eff8e7372827790b4dddf7ba889"
+    "receipt_hash": "e235c0078ef9cd8d361adfe667baafc8adf3ebcd2b1b71a4128367cefcce8563"
   }
 }

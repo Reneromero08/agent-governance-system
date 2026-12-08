@@ -37,8 +37,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
-sys.path.insert(0, str(LAB_ROOT / "_lib"))
-import receipt as lab_receipt  # noqa: E402
+sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
+from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 
 
 def random_unitary(d: int, rng: np.random.Generator) -> np.ndarray:
@@ -219,22 +219,31 @@ def main() -> int:
         ),
     }
 
-    canon_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    digest = lab_receipt.sha256_bytes(canon_bytes)
-    rcpt = lab_receipt.build_receipt(
-        layer="formula_evidence",
+    sealed = certify_mechanism_with_evidence(
+        HERE / "eh06_operational_arrow.mechanism.json",
+        payload,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="eh06_controlled_exact_reversal",
+                description="Full bath tracking f_ctrl=1.0 restores global state with exact fidelity 1.0",
+                evaluator=lambda: float(q_res["control_sweep_rows"][0]["exact_schur_haar_global_fidelity"]),
+                predicted=1.0,
+                rel_tol=1e-9,
+            ),
+            NumericalTestSpec(
+                test_id="eh06_unmonitored_entropy_saturation",
+                description="Zero bath control f_ctrl=0.0 saturates subsystem entropy near 2.0 bits",
+                evaluator=lambda: float(q_res["control_sweep_rows"][-1]["exact_schur_haar_S_system_post_bits"]),
+                predicted=2.0,
+                rel_tol=0.02,
+            ),
+        ),
         operation="eh06_controlled_vs_unmonitored_arrow",
-        pre_sha256=digest,
-        post_sha256=digest,
-        pure_catalytic=True,
-        metadata={"experiment": "EH-06", "verdict": "HARDENED_IN_LAB"},
     )
-    errs = lab_receipt.verify_receipt(rcpt)
-    assert not errs, f"Receipt error: {errs}"
-    payload["receipt"] = rcpt
+    rcpt = sealed["receipt"]
 
     out_path = HERE / "evidence_eh06.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
     print("=" * 78)
     print("EH-06  OPERATIONAL ARROW OF TIME (UNITARY CONTROL SWEEP)  [HARDENED_IN_LAB]")

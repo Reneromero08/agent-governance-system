@@ -70,19 +70,58 @@
     ]
   },
   "honest_scope_ceiling": "Demonstrates emergent internal unitary sequence and monotonic record entropy inside a static zero-entropy global state (H_FK |Psi>> = 0) while commuting E14 catalytic loops leave external record R invariant. Does NOT derive Lorentzian spacetime metrics (ds^2 = -c^2 dt^2 + dx^2) or gravitational time dilation.",
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_eh07_catalytic_clock",
+    "mechanism_file": "eh07_catalytic_clock.mechanism.json",
+    "accepted": true,
+    "record_sha256": "b43a51117ebf7c39b60c68e891ce1e216f1b675573e3a321828fd212b0cc49bf",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "db174a8c8f3171416bfbfe84c61e355b94c6201d2e49708bcd48841c8e3018e0",
+    "mechanism_receipt_hash": "19844c8c549dadcc5e2794d99e24be06d3f363feca4379fc1d7aea1b50966e1d",
+    "upstream_receipt_hash": "4a61bb9d4a0c83a9777294cf4cd832cc709076794f78f1b5e0a70e75d0fbcd9d",
+    "numerical_results": [
+      {
+        "test_id": "eh07_page_wootters_conditional_fidelity",
+        "description": "Conditioned Page-Wootters states reproduce exact unitary evolution (fidelity=1.0)",
+        "predicted": 1.0,
+        "rel_tol": 1e-09,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh07_clock_measured_record_entropy",
+        "description": "8-tick Page-Wootters clock produces exact log2(8)=3.0 bits measured record entropy",
+        "predicted": 3.0,
+        "rel_tol": 1e-09,
+        "actual": 3.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
   "receipt": {
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh07_catalytic_page_wootters_clock",
-    "pre_sha256": "413fb65447f908cbfcdaba70d5daf40558bc00b1a99bc4b7413dbf6957630600",
+    "pre_sha256": "b43a51117ebf7c39b60c68e891ce1e216f1b675573e3a321828fd212b0cc49bf",
     "post_sha256": "413fb65447f908cbfcdaba70d5daf40558bc00b1a99bc4b7413dbf6957630600",
-    "pure_catalytic": true,
-    "restored": true,
-    "parent_receipt_hash": "",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "19844c8c549dadcc5e2794d99e24be06d3f363feca4379fc1d7aea1b50966e1d",
     "metadata": {
-      "experiment": "EH-07",
-      "verdict": "HARDENED_IN_LAB"
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_eh07_catalytic_clock",
+      "mechanism_file": "eh07_catalytic_clock.mechanism.json",
+      "record_sha256": "b43a51117ebf7c39b60c68e891ce1e216f1b675573e3a321828fd212b0cc49bf",
+      "mechanism_receipt_hash": "19844c8c549dadcc5e2794d99e24be06d3f363feca4379fc1d7aea1b50966e1d",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "db174a8c8f3171416bfbfe84c61e355b94c6201d2e49708bcd48841c8e3018e0",
+      "numerical_tests_run": 2,
+      "numerical_tests_passed": 2
     },
-    "receipt_hash": "7b9d674d5ede71a843080f4c1578d18f05e10d91961a8b78d0128dec1d3a5886"
+    "receipt_hash": "50e86301d023251d573c9d94022015556ee43df2ae2f97359aa83bcd22576902"
   }
 }

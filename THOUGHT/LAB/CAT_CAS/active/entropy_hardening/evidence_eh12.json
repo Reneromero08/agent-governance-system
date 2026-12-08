@@ -166,19 +166,68 @@
     ]
   },
   "honest_scope_ceiling": "Proves emergent finite speed limit (Lieb-Robinson causal light cone v_LR with exponential outside-cone decay), strict locality under dirty catalytic backgrounds, and symmetric bidirectional entropy growth away from a t=0 pure boundary inside time-symmetric unitary dynamics. Does NOT derive continuous Lorentz boost invariance or cosmological initial conditions.",
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_eh12_lieb_robinson_light_cone",
+    "mechanism_file": "eh12_lieb_robinson_light_cone.mechanism.json",
+    "accepted": true,
+    "record_sha256": "a98a79e6396c0f0cadcf896c1372e502f55a42f5a08ec02f261f480db7d64759",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "ea1650583efe7ce4798d10b594992e032fe2b88bed59916b20e045682c4ec0f5",
+    "mechanism_receipt_hash": "43369861bbc210b7d07c9de27e9c79f1eee14a5403bc62e7055c63b423e5848e",
+    "upstream_receipt_hash": "",
+    "numerical_results": [
+      {
+        "test_id": "eh12_light_cone_linear_r2",
+        "description": "Emergent Lieb-Robinson light-cone arrival front fits linearly with R^2 > 0.98",
+        "predicted": 1.0,
+        "rel_tol": 0.02,
+        "actual": 0.996089,
+        "relative_error": 0.003910999999999998,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh12_outside_cone_suppression",
+        "description": "Signal strictly outside light cone (t=0.4, x=7..9) is suppressed below 1e-4",
+        "predicted": 0.0,
+        "rel_tol": 0.0001,
+        "actual": 2.5888465007178446e-09,
+        "relative_error": 2.5888465007178446e-09,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh12_janus_bidirectional_symmetry",
+        "description": "Bidirectional Janus-point entropy growth obeys exact time-reversal symmetry S(-t) == S(+t)",
+        "predicted": 0.0,
+        "rel_tol": 1e-10,
+        "actual": 0.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
   "receipt": {
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh12_lieb_robinson_light_cone",
-    "pre_sha256": "ee5317d2902e6af89bc6fb89d0ad2503d2dee3b59ff4dfb024e2a482243614b3",
+    "pre_sha256": "a98a79e6396c0f0cadcf896c1372e502f55a42f5a08ec02f261f480db7d64759",
     "post_sha256": "ee5317d2902e6af89bc6fb89d0ad2503d2dee3b59ff4dfb024e2a482243614b3",
-    "pure_catalytic": true,
-    "restored": true,
-    "parent_receipt_hash": "",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "43369861bbc210b7d07c9de27e9c79f1eee14a5403bc62e7055c63b423e5848e",
     "metadata": {
-      "experiment": "EH-12",
-      "verdict": "HARDENED_IN_LAB"
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_eh12_lieb_robinson_light_cone",
+      "mechanism_file": "eh12_lieb_robinson_light_cone.mechanism.json",
+      "record_sha256": "a98a79e6396c0f0cadcf896c1372e502f55a42f5a08ec02f261f480db7d64759",
+      "mechanism_receipt_hash": "43369861bbc210b7d07c9de27e9c79f1eee14a5403bc62e7055c63b423e5848e",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "ea1650583efe7ce4798d10b594992e032fe2b88bed59916b20e045682c4ec0f5",
+      "numerical_tests_run": 3,
+      "numerical_tests_passed": 3
     },
-    "receipt_hash": "f1b2f39b8387a27482ed7003aacd0eef7cce9bd90b49bbbf1461010a6e924843"
+    "receipt_hash": "eb4780e63de8ddbdd5365e8c237a06605bd1adf5728fd16ca82c9ffd728a18a4"
   }
 }

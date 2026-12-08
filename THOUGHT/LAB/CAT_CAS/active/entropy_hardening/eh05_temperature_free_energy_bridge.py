@@ -28,8 +28,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
-sys.path.insert(0, str(LAB_ROOT / "_lib"))
-import receipt as lab_receipt  # noqa: E402
+sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
+from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 
 K_B = 1.380649e-23  # Exact SI Boltzmann constant (J / K)
 
@@ -100,6 +100,7 @@ def verify_jarzynski_and_crooks() -> Dict[str, Any]:
     n_paths = 1 << (k_steps + 1)
     jarzynski_sum = 0.0
     mean_beta_w = 0.0
+    mean_beta_w2 = 0.0
     mean_beta_q_diss = 0.0
     crooks_max_err = 0.0
     entropy_prod_vals = []
@@ -115,9 +116,6 @@ def verify_jarzynski_and_crooks() -> Dict[str, Any]:
             p_f *= t_mats[m - 1][xs[m], xs[m - 1]]
 
         # Time-reversed trajectory: y_0 = x_K, ..., y_K = x_0
-        # Reverse protocol applies work step (E_{m-1} - E_m) at y then relaxes at E_{m-1};
-        # to match micro-reversibility of step-then-relax, reverse relaxes at E_m BEFORE quench,
-        # or equivalently P_R(gamma_rev) = pi_K(x_K) * prod_{m=1}^K T_{E_m}(x_{m-1} | x_m)
         p_r = pi_k[xs[k_steps]]
         for m in range(k_steps, 0, -1):
             p_r *= t_mats[m - 1][xs[m - 1], xs[m]]
@@ -128,10 +126,12 @@ def verify_jarzynski_and_crooks() -> Dict[str, Any]:
 
         jarzynski_sum += p_f * math.exp(-beta_w)
         mean_beta_w += p_f * beta_w
+        mean_beta_w2 += p_f * (beta_w ** 2)
         mean_beta_q_diss += p_f * beta_ds_tot
         entropy_prod_vals.append(beta_ds_tot)
         crooks_log_ratios.append(log_ratio)
 
+    std_beta_w = math.sqrt(max(0.0, mean_beta_w2 - mean_beta_w ** 2))
     jarzynski_target = math.exp(-beta_delta_f)
     jarzynski_err = abs(jarzynski_sum - jarzynski_target)
 
@@ -147,8 +147,10 @@ def verify_jarzynski_and_crooks() -> Dict[str, Any]:
 
     return {
         "exact_trajectories": n_paths,
+        "deterministic_identity_note": "Exact deterministic enumeration over all 512 paths (no empirical variance).",
         "beta_delta_F": round(beta_delta_f, 9),
         "mean_beta_W": round(mean_beta_w, 9),
+        "std_beta_W": round(std_beta_w, 9),
         "mean_dissipated_entropy_kB": round(mean_beta_q_diss, 9),
         "second_law_W_ge_dF": bool(mean_beta_w >= beta_delta_f),
         "jarzynski_lhs": round(jarzynski_sum, 12),
@@ -177,22 +179,44 @@ def main() -> int:
         ),
     }
 
-    canon_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    digest = lab_receipt.sha256_bytes(canon_bytes)
-    rcpt = lab_receipt.build_receipt(
-        layer="formula_evidence",
+    upstream = None
+    eh07_ev = HERE / "evidence_eh07.json"
+    if eh07_ev.is_file():
+        upstream = json.loads(eh07_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
+
+    sealed = certify_mechanism_with_evidence(
+        HERE / "eh05_landauer_si_bridge.mechanism.json",
+        payload,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="eh05_landauer_300k_over_3k",
+                description="SI Landauer minimum 1-bit heat scales linearly 100x from 3 K to 300 K",
+                evaluator=lambda: float(landauer["ratio_300K_over_3K"]),
+                predicted=100.0,
+                rel_tol=1e-9,
+            ),
+            NumericalTestSpec(
+                test_id="eh05_crooks_exact_slope",
+                description="Exact 512-path Crooks fluctuation theorem slope equals 1.0",
+                evaluator=lambda: float(fluct["crooks_slope"]),
+                predicted=1.0,
+                rel_tol=1e-9,
+            ),
+            NumericalTestSpec(
+                test_id="eh05_jarzynski_exact_ratio",
+                description="Exact 512-path Jarzynski equality <exp(-beta W)> / exp(-beta Delta F) == 1.0",
+                evaluator=lambda: float(fluct["jarzynski_lhs"] / fluct["jarzynski_rhs"]),
+                predicted=1.0,
+                rel_tol=1e-9,
+            ),
+        ),
+        upstream_receipt_hash=upstream,
         operation="eh05_temperature_free_energy_bridge",
-        pre_sha256=digest,
-        post_sha256=digest,
-        pure_catalytic=True,
-        metadata={"experiment": "EH-05", "verdict": "HARDENED_IN_LAB"},
     )
-    errs = lab_receipt.verify_receipt(rcpt)
-    assert not errs, f"Receipt error: {errs}"
-    payload["receipt"] = rcpt
+    rcpt = sealed["receipt"]
 
     out_path = HERE / "evidence_eh05.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
     print("=" * 78)
     print("EH-05  LANDAUER SI TEMPERATURE, JARZYNSKI & CROOKS  [HARDENED_IN_LAB]")
@@ -201,7 +225,11 @@ def main() -> int:
         print(f"[SI T={r['T_kelvin']:5.1f} K] catalytic=0.0 J | 1-bit erasure min={r['landauer_1bit_min_heat_J']:.4e} J | dF={r['helmholtz_delta_F_1bit_J']:.4e} J")
     print(f"[Scaling]   300K / 3K ratio = {landauer['ratio_300K_over_3K']:.6f}x")
     print(f"[Jarzynski] <exp(-bW)>={fluct['jarzynski_lhs']:.10f} vs exp(-bdF)={fluct['jarzynski_rhs']:.10f} (err={fluct['jarzynski_abs_err']:.2e})")
-    print(f"[Crooks]    512/512 exact paths: slope={fluct['crooks_slope']:.10f}, max_err={fluct['crooks_max_abs_err']:.2e}, <bW>={fluct['mean_beta_W']:.4f} >= bdF={fluct['beta_delta_F']:.4f}")
+    print(
+        f"[Crooks]    512/512 exact paths (no empirical variance): slope={fluct['crooks_slope']:.10f}, "
+        f"max_err={fluct['crooks_max_abs_err']:.2e}, <bW>={fluct['mean_beta_W']:.4f} "
+        f"(std={fluct['std_beta_W']:.4f}) >= bdF={fluct['beta_delta_F']:.4f}"
+    )
     print(f"\nWrote {out_path.name} (receipt_hash={rcpt['receipt_hash'][:16]}...)")
     return 0
 

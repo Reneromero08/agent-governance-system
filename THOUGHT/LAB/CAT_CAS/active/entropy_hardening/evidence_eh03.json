@@ -81,19 +81,58 @@
       "exp49_7_chaos": "M ~ q^{n/2} birthday/BKW exponential collision cost"
     }
   },
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_eh03_catalytic_resource_theory",
+    "mechanism_file": "eh03_catalytic_resource_theory.mechanism.json",
+    "accepted": true,
+    "record_sha256": "7dddbbd80edc2d97fef2db63107419a2ab223bd8e25177db15a3a6096c0f569d",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "49139cded3140d3b8316330d4256552964dd49dc69612215692bf62eaeb908ee",
+    "mechanism_receipt_hash": "c6d117a0ba0b431b45e5c793e8e5c14013bb6533d7ebbd513c670e3eaa0343aa",
+    "upstream_receipt_hash": "6576de90a8782306ac87777d720a1303f0c7b297cff694b8ce1fc4fd32016a17",
+    "numerical_results": [
+      {
+        "test_id": "eh03_cspace_restoration_100pct",
+        "description": "100/100 mid-flight scrambled GF(2^8) CSPACE cycles restore bit-exact",
+        "predicted": 100.0,
+        "rel_tol": 1e-09,
+        "actual": 100.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh03_e14_noncommuting_disturbance_count",
+        "description": "200/200 non-commuting gates disturb the carrier",
+        "predicted": 200.0,
+        "rel_tol": 1e-09,
+        "actual": 200.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
   "receipt": {
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh03_resource_theory_verifier",
-    "pre_sha256": "00bd715b54d541f3b20caab9b02ba4d294668ea97f1f9c6ce9db0a8690b10092",
+    "pre_sha256": "7dddbbd80edc2d97fef2db63107419a2ab223bd8e25177db15a3a6096c0f569d",
     "post_sha256": "00bd715b54d541f3b20caab9b02ba4d294668ea97f1f9c6ce9db0a8690b10092",
-    "pure_catalytic": true,
-    "restored": true,
-    "parent_receipt_hash": "",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "c6d117a0ba0b431b45e5c793e8e5c14013bb6533d7ebbd513c670e3eaa0343aa",
     "metadata": {
-      "experiment": "EH-03",
-      "verdict": "HARDENED_IN_LAB"
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_eh03_catalytic_resource_theory",
+      "mechanism_file": "eh03_catalytic_resource_theory.mechanism.json",
+      "record_sha256": "7dddbbd80edc2d97fef2db63107419a2ab223bd8e25177db15a3a6096c0f569d",
+      "mechanism_receipt_hash": "c6d117a0ba0b431b45e5c793e8e5c14013bb6533d7ebbd513c670e3eaa0343aa",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "49139cded3140d3b8316330d4256552964dd49dc69612215692bf62eaeb908ee",
+      "numerical_tests_run": 2,
+      "numerical_tests_passed": 2
     },
-    "receipt_hash": "4bc4bd84782878859f9b3865c57fea3e1c03dfcf060122209378d9c14a155c7b"
+    "receipt_hash": "eeed45eeff999afca621358af90ed577fc19a2af9ef4e0b056dc3958605b1636"
   }
 }

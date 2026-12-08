@@ -118,19 +118,58 @@
       "horizon_area"
     ]
   },
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_eh02_zero_puncture_functor",
+    "mechanism_file": "eh02_zero_puncture_functor.mechanism.json",
+    "accepted": true,
+    "record_sha256": "0a1c6af18200b2c01d0dc1cb9c24e59212aaae8dd8644214cc651a174560ef7c",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "65e3ee548c055338d44fe1dc4b9470d0d1d8696867ddb3849f0ef8feb7b0c97e",
+    "mechanism_receipt_hash": "9b6aa14f4c007985dcec706b472200ad7fd0b6116856cd76827764abc287c822",
+    "upstream_receipt_hash": "",
+    "numerical_results": [
+      {
+        "test_id": "eh02_triple_riemann_winding",
+        "description": "Shared pi_1 functor returns exact W=3 around first 3 Riemann zeros",
+        "predicted": 3.0,
+        "rel_tol": 1e-09,
+        "actual": 3.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh02_catalytic_noise_survival_030",
+        "description": "Topological winding maintains 1.000 survival at sigma/r_min=0.30",
+        "predicted": 1.0,
+        "rel_tol": 1e-09,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
   "receipt": {
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh02_zero_puncture_functor",
-    "pre_sha256": "705122618b97df6baed7d6ca2421a3ca0d97e9a5af2ef25002d5ce0ab97109f0",
+    "pre_sha256": "0a1c6af18200b2c01d0dc1cb9c24e59212aaae8dd8644214cc651a174560ef7c",
     "post_sha256": "705122618b97df6baed7d6ca2421a3ca0d97e9a5af2ef25002d5ce0ab97109f0",
-    "pure_catalytic": true,
-    "restored": true,
-    "parent_receipt_hash": "",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "9b6aa14f4c007985dcec706b472200ad7fd0b6116856cd76827764abc287c822",
     "metadata": {
-      "experiment": "EH-02",
-      "verdict": "HARDENED_IN_LAB"
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_eh02_zero_puncture_functor",
+      "mechanism_file": "eh02_zero_puncture_functor.mechanism.json",
+      "record_sha256": "0a1c6af18200b2c01d0dc1cb9c24e59212aaae8dd8644214cc651a174560ef7c",
+      "mechanism_receipt_hash": "9b6aa14f4c007985dcec706b472200ad7fd0b6116856cd76827764abc287c822",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "65e3ee548c055338d44fe1dc4b9470d0d1d8696867ddb3849f0ef8feb7b0c97e",
+      "numerical_tests_run": 2,
+      "numerical_tests_passed": 2
     },
-    "receipt_hash": "68e049419fec7cebc617d71dc95344bc313750a82ae9b0d0b8fd774fff2f2c9a"
+    "receipt_hash": "737509c73df0156723fb2ee9a5afa64b4c34a6084edb4e114b1c0821c62ef6da"
   }
 }

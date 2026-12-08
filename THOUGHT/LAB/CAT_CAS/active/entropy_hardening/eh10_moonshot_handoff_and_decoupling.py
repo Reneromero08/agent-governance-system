@@ -44,6 +44,7 @@ sys.path.insert(0, str(LAB_ROOT / "_lib"))
 sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
 
 import receipt as lab_receipt  # noqa: E402
+from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 from formalgen.schema import DimensionVec, FieldSpec, ObjectSpec  # noqa: E402
 from formalgen.typing_and_feasibility import match_object_interfaces  # noqa: E402
 
@@ -266,22 +267,37 @@ def main() -> int:
         "moonshot_factory_handoff": moonshot_handoff,
     }
 
-    canon_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    digest = lab_receipt.sha256_bytes(canon_bytes)
-    rcpt = lab_receipt.build_receipt(
-        layer="formula_evidence",
+    upstream = None
+    eh03_ev = HERE / "evidence_eh03.json"
+    if eh03_ev.is_file():
+        upstream = json.loads(eh03_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
+
+    sealed = certify_mechanism_with_evidence(
+        HERE / "eh10_runtime_readout_decoupling.mechanism.json",
+        payload,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="eh10_buhrman_end_state_fidelity",
+                description="4-qubit Quantum Buhrman Catalytic Toffoli reproduces standalone fine state (fid=1.0)",
+                evaluator=lambda: float(decouple["end_state_fidelity"]),
+                predicted=1.0,
+                rel_tol=1e-9,
+            ),
+            NumericalTestSpec(
+                test_id="eh10_zero_harlow_hayden_decode_calls",
+                description="Fine-grained internal runtime invokes 0 Harlow-Hayden bulk decoding calls",
+                evaluator=lambda: float(decouple["harlow_hayden_decode_calls_during_runtime"]),
+                predicted=0.0,
+                rel_tol=1e-9,
+            ),
+        ),
+        upstream_receipt_hash=upstream,
         operation="eh10_moonshot_handoff_and_decoupling",
-        pre_sha256=digest,
-        post_sha256=digest,
-        pure_catalytic=True,
-        metadata={"experiment": "EH-10", "verdict": "HARDENED_IN_LAB"},
     )
-    errs = lab_receipt.verify_receipt(rcpt)
-    assert not errs, f"Receipt error: {errs}"
-    payload["receipt"] = rcpt
+    rcpt = sealed["receipt"]
 
     out_path = HERE / "evidence_eh10.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
     print("=" * 78)
     print("EH-10 (HARDENED) BUHRMAN ENTANGLING DECOUPLING & HANDOFF  [HARDENED_IN_LAB]")

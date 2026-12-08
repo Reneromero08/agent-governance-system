@@ -29,8 +29,8 @@ HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
 REPO_ROOT = LAB_ROOT.parents[1]
 TMP_DIR = REPO_ROOT / "LAW" / "CONTRACTS" / "_runs" / "_tmp"
-sys.path.insert(0, str(LAB_ROOT / "_lib"))
-import receipt as lab_receipt  # noqa: E402
+sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
+from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 
 
 def fit_ols_metrics(X: np.ndarray, y: np.ndarray) -> Dict[str, float]:
@@ -159,22 +159,31 @@ def main() -> int:
         },
     }
 
-    canon_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    digest = lab_receipt.sha256_bytes(canon_bytes)
-    rcpt = lab_receipt.build_receipt(
-        layer="formula_evidence",
+    sealed = certify_mechanism_with_evidence(
+        HERE / "eh09_silicon_cache_null.mechanism.json",
+        payload,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="eh09_ryzen_tier_null_latency_r2",
+                description="Ryzen 9 5900X cross-tier latency fits Hardware Cache-Tier Null (R^2 ~ 1.0)",
+                evaluator=lambda: float(null_r2_med),
+                predicted=1.0,
+                rel_tol=0.02,
+            ),
+            NumericalTestSpec(
+                test_id="eh09_zero_restoration_failures",
+                description="Bit-exact FNV-1a catalytic restoration achieves 0 failures across 256B..48MB",
+                evaluator=lambda: float(payload["total_restoration_failures"]),
+                predicted=0.0,
+                rel_tol=1e-9,
+            ),
+        ),
         operation="eh09_analyze_silicon_null",
-        pre_sha256=digest,
-        post_sha256=digest,
-        pure_catalytic=True,
-        metadata={"experiment": "EH-09", "verdict": verdict, "classification": classification},
     )
-    errs = lab_receipt.verify_receipt(rcpt)
-    assert not errs, f"Receipt error: {errs}"
-    payload["receipt"] = rcpt
+    rcpt = sealed["receipt"]
 
     out_path = HERE / "evidence_eh09.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
     print("=" * 78)
     print(f"EH-09 (HARDENED) RYZEN 9 5900X BATCHED SILICON KILL-TEST  [{verdict}]")

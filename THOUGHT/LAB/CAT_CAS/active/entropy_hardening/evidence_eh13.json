@@ -12,54 +12,131 @@
     "exact_identity_max_err": 3.9985376121265404e-16,
     "second_order_log_log_slope": 2.000075,
     "eps_1e_4_max_first_law_rel_err": 0.002934495,
+    "eps_1e_4_first_law_rel_err_std": 0.0006482308,
+    "eps_1e_4_S_rel_mean_nats": 3.81135e-09,
+    "eps_1e_4_S_rel_std_nats": 7.239895e-10,
+    "eps_1e_4_S_rel_ci95_nats": 3.173024e-10,
     "eh05_thermal_dE_TdS_reduction_err": 2.710505431213761e-20,
     "scaling_rows": [
       {
         "eps": 0.0001,
+        "n_directions": 20,
         "mean_S_rel_nats": 3.81135e-09,
-        "max_first_law_rel_err": 0.002934495
+        "std_S_rel_nats": 7.239895e-10,
+        "ci95_S_rel_nats": 3.173024e-10,
+        "max_first_law_rel_err": 0.002934495,
+        "std_first_law_rel_err": 0.0006482308
       },
       {
         "eps": 0.0005,
+        "n_directions": 20,
         "mean_S_rel_nats": 9.528517e-08,
-        "max_first_law_rel_err": 0.01432379
+        "std_S_rel_nats": 1.809841e-08,
+        "ci95_S_rel_nats": 7.931979e-09,
+        "max_first_law_rel_err": 0.01432379,
+        "std_first_law_rel_err": 0.003188556
       },
       {
         "eps": 0.001,
+        "n_directions": 20,
         "mean_S_rel_nats": 3.811478e-07,
-        "max_first_law_rel_err": 0.02782117
+        "std_S_rel_nats": 7.238703e-08,
+        "ci95_S_rel_nats": 3.172502e-08,
+        "max_first_law_rel_err": 0.02782117,
+        "std_first_law_rel_err": 0.006257805
       },
       {
         "eps": 0.005,
+        "n_directions": 20,
         "mean_S_rel_nats": 9.530106e-06,
-        "max_first_law_rel_err": 0.1130245
+        "std_S_rel_nats": 1.808353e-06,
+        "ci95_S_rel_nats": 7.925456e-07,
+        "max_first_law_rel_err": 0.1130245,
+        "std_first_law_rel_err": 0.0285169
       },
       {
         "eps": 0.01,
+        "n_directions": 20,
         "mean_S_rel_nats": 3.812733e-05,
-        "max_first_law_rel_err": 0.2097451
+        "std_S_rel_nats": 7.226803e-06,
+        "ci95_S_rel_nats": 3.167286e-06,
+        "max_first_law_rel_err": 0.2097451,
+        "std_first_law_rel_err": 0.0575485
       },
       {
         "eps": 0.05,
+        "n_directions": 20,
         "mean_S_rel_nats": 0.0009544126,
-        "max_first_law_rel_err": 5.456953
+        "std_S_rel_nats": 0.0001793575,
+        "ci95_S_rel_nats": 7.86069e-05,
+        "max_first_law_rel_err": 5.456953,
+        "std_first_law_rel_err": 1.639163
       }
     ]
   },
   "honest_scope_ceiling": "Verifies the exact QIT Entanglement First Law delta S_A = delta <K_A> + O(eps^2) (quadratic slope = 2.00) and 2nd-order relative entropy positivity S_rel >= 0 across 120/120 finite perturbations, plus exact reduction to EH-05 dE = T dS. In holographic CFTs this identity is equivalent to the linearized Einstein equations; does NOT derive nonlinear 4D dynamical quantum gravity from scratch.",
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_eh13_entanglement_first_law",
+    "mechanism_file": "eh13_entanglement_first_law.mechanism.json",
+    "accepted": true,
+    "record_sha256": "33401650d8ab6a05c92d69333dd6b6830833afc821e2a142e66e631b979e5914",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "0c3e502c49c6fa8d6cd65cb9755e3c94c0b44b9ee3d73393d6ab7d20218dea54",
+    "mechanism_receipt_hash": "af0df2ea49b8d6db0c5b04557e0b5c07f10344fdd483350ec2f1ef285dc035a2",
+    "upstream_receipt_hash": "b9e4c1a505e201b61fe472de98321ca87c1cedfcba5ce559280de8d5879b0a89",
+    "numerical_results": [
+      {
+        "test_id": "eh13_second_order_quadratic_slope",
+        "description": "Mean relative entropy S_rel scales quadratically O(eps^2) with log-log slope 2.0",
+        "predicted": 2.0,
+        "rel_tol": 0.015,
+        "actual": 2.000075,
+        "relative_error": 3.74999999999126e-05,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh13_exact_identity_err",
+        "description": "Exact relative entropy identity S_rel == delta<K_A> - delta S_A holds to machine precision",
+        "predicted": 0.0,
+        "rel_tol": 1e-13,
+        "actual": 3.9985376121265404e-16,
+        "relative_error": 3.9985376121265404e-16,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh13_eh05_thermal_reduction_err",
+        "description": "Gibbs thermal reduction delta<K_A> == beta * delta E holds to machine precision",
+        "predicted": 0.0,
+        "rel_tol": 1e-14,
+        "actual": 2.710505431213761e-20,
+        "relative_error": 2.710505431213761e-20,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
   "receipt": {
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh13_entanglement_first_law",
-    "pre_sha256": "b5b712c2acc747dc596ab604cf0679a3881f907f1111a2e67257ec8d861d4a25",
-    "post_sha256": "b5b712c2acc747dc596ab604cf0679a3881f907f1111a2e67257ec8d861d4a25",
-    "pure_catalytic": true,
-    "restored": true,
-    "parent_receipt_hash": "",
+    "pre_sha256": "33401650d8ab6a05c92d69333dd6b6830833afc821e2a142e66e631b979e5914",
+    "post_sha256": "5223699e5beb814bcf7f5cf6f96894870b815dc87ad51ff1a4cf1e257fc07836",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "af0df2ea49b8d6db0c5b04557e0b5c07f10344fdd483350ec2f1ef285dc035a2",
     "metadata": {
-      "experiment": "EH-13",
-      "verdict": "HARDENED_IN_LAB"
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_eh13_entanglement_first_law",
+      "mechanism_file": "eh13_entanglement_first_law.mechanism.json",
+      "record_sha256": "33401650d8ab6a05c92d69333dd6b6830833afc821e2a142e66e631b979e5914",
+      "mechanism_receipt_hash": "af0df2ea49b8d6db0c5b04557e0b5c07f10344fdd483350ec2f1ef285dc035a2",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "0c3e502c49c6fa8d6cd65cb9755e3c94c0b44b9ee3d73393d6ab7d20218dea54",
+      "numerical_tests_run": 3,
+      "numerical_tests_passed": 3
     },
-    "receipt_hash": "38b36f7dff5e01c04c30a985adcded15cbd77f0599561e957fff26f7c2fb6a7f"
+    "receipt_hash": "bf1686d974d205e70891556a4cf11eb1837351905d9cdd299fe00d3510c59dd3"
   }
 }

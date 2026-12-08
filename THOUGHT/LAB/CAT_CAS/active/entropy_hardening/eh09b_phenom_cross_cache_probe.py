@@ -37,8 +37,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
-sys.path.insert(0, str(LAB_ROOT / "_lib"))
-import receipt as lab_receipt  # noqa: E402
+sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
+from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 
 PHENOM_SSH = "root@100.94.228.48"
 
@@ -385,22 +385,37 @@ def main() -> int:
         },
     }
 
-    canon_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    digest = lab_receipt.sha256_bytes(canon_bytes)
-    rcpt = lab_receipt.build_receipt(
-        layer="formula_evidence",
+    upstream = None
+    eh09_ev = HERE / "evidence_eh09.json"
+    if eh09_ev.is_file():
+        upstream = json.loads(eh09_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
+
+    sealed = certify_mechanism_with_evidence(
+        HERE / "eh09b_phenom_cross_cache.mechanism.json",
+        payload,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="eh09b_phenom_tier_null_latency_r2",
+                description="Phenom II core 3 cross-tier latency fits Hardware Cache-Tier Null (R^2 ~ 1.0)",
+                evaluator=lambda: float(fits_all_med["phenom_cache_tier_null"]["R2"]),
+                predicted=1.0,
+                rel_tol=0.02,
+            ),
+            NumericalTestSpec(
+                test_id="eh09b_phenom_zero_restoration_failures",
+                description="Bit-exact FNV-1a catalytic restoration achieves 0 failures through 16MB DRAM",
+                evaluator=lambda: float(payload["total_restoration_failures"]),
+                predicted=0.0,
+                rel_tol=1e-9,
+            ),
+        ),
+        upstream_receipt_hash=upstream,
         operation="eh09b_phenom_cross_cache_probe",
-        pre_sha256=digest,
-        post_sha256=digest,
-        pure_catalytic=True,
-        metadata={"experiment": "EH-09b", "verdict": verdict, "classification": classification},
     )
-    errs = lab_receipt.verify_receipt(rcpt)
-    assert not errs, f"Receipt error: {errs}"
-    payload["receipt"] = rcpt
+    rcpt = sealed["receipt"]
 
     out_path = HERE / "evidence_eh09b_phenom.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
     print("=" * 78)
     print(f"EH-09b  LIVE PHENOM II X6 1090T CROSS-CACHE PROBE  [{verdict}]")

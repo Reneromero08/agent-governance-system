@@ -28,19 +28,58 @@
     "q25_sha256_feistel_sigma_2_minus_h_R2": 0.999379
   },
   "honest_ablation_finding": "Zero-circularity audit across real Kraus quantum channels, real QEC repetition decoding, and real SHA-256 Q25 Feistel rounds confirms: (1) raw bits form fails FormalGen typing, while dimensionless normalization is log-base invariant (< 1e-14); (2) sigma^Df carries genuine out-of-sample predictive power on compounding depth/distance regimes (Kraus & QEC) and exact Q25 first-principles sigma=2^{-h}; (3) the ablation E*sigma^Df vs (E/s_norm)*sigma^Df explicitly tests whether dividing by s_norm adds or subtracts accuracy on each substrate, and E10 exact binomial still dominates single-layer majority voting.",
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_eh08_dimensionless_formula",
+    "mechanism_file": "eh08_dimensionless_formula.mechanism.json",
+    "accepted": true,
+    "record_sha256": "722932423c30d9c5642ec0450037c01ca7a84373f05c8aa2a5d3f19a60f11bb1",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "80cbb7381a90ba0a7ad5b6023a80d6a2314c901a745db520770ac0cc38e6d36b",
+    "mechanism_receipt_hash": "6b3b13b40d2c9351de876bb6205557160922cbf84dc67a4654bcf51200d0a023",
+    "upstream_receipt_hash": "",
+    "numerical_results": [
+      {
+        "test_id": "eh08_q25_sha256_feistel_r2",
+        "description": "Independent Q25 SHA-256 Feistel byte survival matches sigma=2^-h (R^2 ~ 1.0)",
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "actual": 0.999379,
+        "relative_error": 0.0006209999999999827,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh08_qec_log_r_dimless_r2",
+        "description": "Independent Q40 QEC repetition decoding log R_dimless held-out R^2 ~ 0.96",
+        "predicted": 0.96,
+        "rel_tol": 0.05,
+        "actual": 0.963128,
+        "relative_error": 0.003258333333333354,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
   "receipt": {
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh08_dimensionless_formula_test",
-    "pre_sha256": "c0cf67750558be1afb840765cdf8076a7c3d957d2ed466b8b03e16e62cdeffd3",
+    "pre_sha256": "722932423c30d9c5642ec0450037c01ca7a84373f05c8aa2a5d3f19a60f11bb1",
     "post_sha256": "c0cf67750558be1afb840765cdf8076a7c3d957d2ed466b8b03e16e62cdeffd3",
-    "pure_catalytic": true,
-    "restored": true,
-    "parent_receipt_hash": "",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "6b3b13b40d2c9351de876bb6205557160922cbf84dc67a4654bcf51200d0a023",
     "metadata": {
-      "experiment": "EH-08",
-      "verdict": "SHARPENED_BOUNDARY"
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_eh08_dimensionless_formula",
+      "mechanism_file": "eh08_dimensionless_formula.mechanism.json",
+      "record_sha256": "722932423c30d9c5642ec0450037c01ca7a84373f05c8aa2a5d3f19a60f11bb1",
+      "mechanism_receipt_hash": "6b3b13b40d2c9351de876bb6205557160922cbf84dc67a4654bcf51200d0a023",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "80cbb7381a90ba0a7ad5b6023a80d6a2314c901a745db520770ac0cc38e6d36b",
+      "numerical_tests_run": 2,
+      "numerical_tests_passed": 2
     },
-    "receipt_hash": "244b1d8c60a3178d66d0fd3ead57d008242cc74d154dc7cbc91c2768a69f90e4"
+    "receipt_hash": "bd1b3b919f869baaea3b7b4d0bd5dac50f78f8f9b484a31f282c928f9b90c8b9"
   }
 }

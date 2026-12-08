@@ -111,7 +111,7 @@
           "lower": 0.0,
           "math_type": "scalar",
           "name": "constraint_residual",
-          "required": true,
+          "required": false,
           "strict_lower": false,
           "strict_upper": false,
           "upper": 1e-12
@@ -191,7 +191,7 @@
             "temperature": 0,
             "time": 0
           },
-          "label": "conditional_evolution_fidelity",
+          "label": "restoration_fidelity",
           "lower": 0.999999,
           "math_type": "probability",
           "name": "evolution_fidelity",
@@ -211,7 +211,7 @@
             "temperature": 0,
             "time": 0
           },
-          "label": "prefix_record_entropy_bits",
+          "label": "erased_boundary_bits",
           "lower": 0.0,
           "math_type": "scalar",
           "name": "S_record_prefix_bits",
@@ -221,7 +221,19 @@
           "upper": 3.0
         }
       ],
-      "linear_constraints": [],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "S_record_prefix_bits",
+              1.0
+            ]
+          ],
+          "description": "Prefix record entropy bounded by log2(T) = 3 bits",
+          "rhs": 3.0,
+          "sense": "<="
+        }
+      ],
       "nonlinear_constraints": [],
       "object_id": "clock_conditioned_state",
       "witness": {

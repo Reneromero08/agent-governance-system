@@ -110,7 +110,23 @@
           "upper": 1.0
         }
       ],
-      "linear_constraints": [],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "central_charge_c",
+              1.0
+            ],
+            [
+              "bw_boost_R2",
+              -1.0
+            ]
+          ],
+          "description": "Continuum c=1 CFT central charge bounds normalized boost R^2 <= 1",
+          "rhs": -0.02,
+          "sense": ">="
+        }
+      ],
       "nonlinear_constraints": [],
       "object_id": "continuum_cft_ads2_lorentz_data",
       "witness": {

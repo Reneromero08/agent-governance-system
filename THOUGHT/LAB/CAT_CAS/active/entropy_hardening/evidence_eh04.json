@@ -4,6 +4,12 @@
   "verdict": "HARDENED_IN_LAB",
   "classical_dirty_tapes": {
     "trials": 1000,
+    "mean_S_A_given_B_bits": 1.565227815,
+    "std_S_A_given_B_bits": 0.150625168,
+    "ci95_S_A_given_B_bits": [
+      1.555892,
+      1.574564
+    ],
     "min_S_A_given_B_bits": 1.041979129,
     "max_S_A_given_B_bits": 1.921213816,
     "negative_count": 0
@@ -50,6 +56,11 @@
         "trials": 25,
         "S_AB_global_bits": 0.0,
         "mean_S_A_bits": 2.313296,
+        "std_S_A_bits": 0.085635,
+        "ci95_S_A_bits": [
+          2.279727,
+          2.346865
+        ],
         "page_formula_bits": 2.278652,
         "mean_S_A_given_B_bits": -2.313296
       },
@@ -59,25 +70,69 @@
         "trials": 25,
         "S_AB_global_bits": 0.0,
         "mean_S_A_bits": 3.289889,
+        "std_S_A_bits": 0.049567,
+        "ci95_S_A_bits": [
+          3.270459,
+          3.309319
+        ],
         "page_formula_bits": 3.278652,
         "mean_S_A_given_B_bits": -3.289889
       }
     ]
   },
   "summary": "1000/1000 classical dirty-tape distributions satisfy S(A|B) >= 0, whereas pure zero-entropy quantum bulk states (S(AB)=0) look maximally entropic across subsystem boundaries (S(A)=|A|) with strictly negative conditional entropy S(A|B) = -|A| < 0, matching Page's law on Haar-random bulk states and collapsing to >= 0 under E39 projective measurement.",
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_eh04_entanglement_boundary",
+    "mechanism_file": "eh04_entanglement_boundary.mechanism.json",
+    "accepted": true,
+    "record_sha256": "b6b64c6dbac4a9a7d966c18f22954d258c2edc5733247a6eeb16c2fec2188d03",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "05aa730caf51736433541d2f28f69fcf5ec5f6f122226700db8d4a3883b3fcc7",
+    "mechanism_receipt_hash": "33a7db395fc3873d22d99d47e2da5aad7104f5de386167c873c39634a78f0fdd",
+    "upstream_receipt_hash": "",
+    "numerical_results": [
+      {
+        "test_id": "eh04_max_entangled_k4_negative_cond",
+        "description": "Pure |A|=4 maximally entangled bulk yields exact S(A|B)=-4.0 bits",
+        "predicted": -4.0,
+        "rel_tol": 1e-09,
+        "actual": -4.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh04_haar_n8_page_match",
+        "description": "Haar-random n=8 pure bulk matches Page negative conditional entropy",
+        "predicted": -3.278652,
+        "rel_tol": 0.05,
+        "actual": -3.289889,
+        "relative_error": 0.0034273231803802116,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
   "receipt": {
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh04_negative_conditional_entropy",
-    "pre_sha256": "541d48fc18ffa2d362fc9de6bc1de686c8461a1821e4f89e855c02b4d9eb65b0",
-    "post_sha256": "541d48fc18ffa2d362fc9de6bc1de686c8461a1821e4f89e855c02b4d9eb65b0",
-    "pure_catalytic": true,
-    "restored": true,
-    "parent_receipt_hash": "",
+    "pre_sha256": "b6b64c6dbac4a9a7d966c18f22954d258c2edc5733247a6eeb16c2fec2188d03",
+    "post_sha256": "41af65df6a341c7fcbdc667fd6118e6d8f89a1786f3bc9fc539898b58dd81932",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "33a7db395fc3873d22d99d47e2da5aad7104f5de386167c873c39634a78f0fdd",
     "metadata": {
-      "experiment": "EH-04",
-      "verdict": "HARDENED_IN_LAB"
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_eh04_entanglement_boundary",
+      "mechanism_file": "eh04_entanglement_boundary.mechanism.json",
+      "record_sha256": "b6b64c6dbac4a9a7d966c18f22954d258c2edc5733247a6eeb16c2fec2188d03",
+      "mechanism_receipt_hash": "33a7db395fc3873d22d99d47e2da5aad7104f5de386167c873c39634a78f0fdd",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "05aa730caf51736433541d2f28f69fcf5ec5f6f122226700db8d4a3883b3fcc7",
+      "numerical_tests_run": 2,
+      "numerical_tests_passed": 2
     },
-    "receipt_hash": "30a9603cd45138a5f11d652fc6bfec94f4cea8b2119cd7c1ca4b556b5b92f3b6"
+    "receipt_hash": "b9e4c1a505e201b61fe472de98321ca87c1cedfcba5ce559280de8d5879b0a89"
   }
 }

@@ -38,7 +38,7 @@ LAB_ROOT = HERE.parents[2]
 sys.path.insert(0, str(LAB_ROOT / "_lib"))
 sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
 
-import receipt as lab_receipt  # noqa: E402
+from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 from formalgen.schema import DimensionVec, FieldSpec, ObjectSpec  # noqa: E402
 from formalgen.typing_and_feasibility import match_object_interfaces  # noqa: E402
 
@@ -293,22 +293,31 @@ def main() -> int:
         ),
     }
 
-    canon_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    digest = lab_receipt.sha256_bytes(canon_bytes)
-    rcpt = lab_receipt.build_receipt(
-        layer="formula_evidence",
+    sealed = certify_mechanism_with_evidence(
+        HERE / "eh08_dimensionless_formula.mechanism.json",
+        payload,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="eh08_q25_sha256_feistel_r2",
+                description="Independent Q25 SHA-256 Feistel byte survival matches sigma=2^-h (R^2 ~ 1.0)",
+                evaluator=lambda: float(reg_c["q25_sha256_feistel_sigma_2_minus_h_R2"]),
+                predicted=1.0,
+                rel_tol=0.01,
+            ),
+            NumericalTestSpec(
+                test_id="eh08_qec_log_r_dimless_r2",
+                description="Independent Q40 QEC repetition decoding log R_dimless held-out R^2 ~ 0.96",
+                evaluator=lambda: float(reg_c["qec_repetition_held_out_R2_log_R_dimless"]),
+                predicted=0.96,
+                rel_tol=0.05,
+            ),
+        ),
         operation="eh08_dimensionless_formula_test",
-        pre_sha256=digest,
-        post_sha256=digest,
-        pure_catalytic=True,
-        metadata={"experiment": "EH-08", "verdict": verdict},
     )
-    errs = lab_receipt.verify_receipt(rcpt)
-    assert not errs, f"Receipt error: {errs}"
-    payload["receipt"] = rcpt
+    rcpt = sealed["receipt"]
 
     out_path = HERE / "evidence_eh08.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
     print("=" * 78)
     print(f"EH-08  NON-CIRCULAR DIMENSIONLESS FORMULA AUDIT  [VERDICT: {verdict}]")

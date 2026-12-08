@@ -40,8 +40,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
-sys.path.insert(0, str(LAB_ROOT / "_lib"))
-import receipt as lab_receipt  # noqa: E402
+sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
+from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 
 
 def random_unitary(d: int, rng: np.random.Generator) -> np.ndarray:
@@ -216,22 +216,37 @@ def main() -> int:
         ),
     }
 
-    canon_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    digest = lab_receipt.sha256_bytes(canon_bytes)
-    rcpt = lab_receipt.build_receipt(
-        layer="formula_evidence",
+    upstream = None
+    eh06_ev = HERE / "evidence_eh06.json"
+    if eh06_ev.is_file():
+        upstream = json.loads(eh06_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
+
+    sealed = certify_mechanism_with_evidence(
+        HERE / "eh07_catalytic_clock.mechanism.json",
+        payload,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="eh07_page_wootters_conditional_fidelity",
+                description="Conditioned Page-Wootters states reproduce exact unitary evolution (fidelity=1.0)",
+                evaluator=lambda: float(arm_b["min_conditional_evolution_fidelity"]),
+                predicted=1.0,
+                rel_tol=1e-9,
+            ),
+            NumericalTestSpec(
+                test_id="eh07_clock_measured_record_entropy",
+                description="8-tick Page-Wootters clock produces exact log2(8)=3.0 bits measured record entropy",
+                evaluator=lambda: float(arm_b["H_clock_measured_record_bits"]),
+                predicted=3.0,
+                rel_tol=1e-9,
+            ),
+        ),
+        upstream_receipt_hash=upstream,
         operation="eh07_catalytic_page_wootters_clock",
-        pre_sha256=digest,
-        post_sha256=digest,
-        pure_catalytic=True,
-        metadata={"experiment": "EH-07", "verdict": "HARDENED_IN_LAB"},
     )
-    errs = lab_receipt.verify_receipt(rcpt)
-    assert not errs, f"Receipt error: {errs}"
-    payload["receipt"] = rcpt
+    rcpt = sealed["receipt"]
 
     out_path = HERE / "evidence_eh07.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
     print("=" * 78)
     print("EH-07  E14/E39 PAGE-WOOTTERS CATALYTIC CLOCK  [VERDICT: HARDENED_IN_LAB]")

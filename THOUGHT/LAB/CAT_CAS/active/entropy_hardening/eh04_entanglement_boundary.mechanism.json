@@ -123,6 +123,26 @@
           "strict_lower": false,
           "strict_upper": false,
           "upper": 0.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "catalytic_min_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "H_min_A_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.0
         }
       ],
       "linear_constraints": [
@@ -140,11 +160,27 @@
           "description": "Pure global state implies S(A|B) + S(A) == 0",
           "rhs": 0.0,
           "sense": "=="
+        },
+        {
+          "coeffs": [
+            [
+              "H_min_A_bits",
+              1.0
+            ],
+            [
+              "S_A_bits",
+              -1.0
+            ]
+          ],
+          "description": "Quantum min-entropy never exceeds von Neumann entropy: H_min(rho_A) <= S(A)",
+          "rhs": 0.0,
+          "sense": "<="
         }
       ],
       "nonlinear_constraints": [],
       "object_id": "boundary_projection_state",
       "witness": {
+        "H_min_A_bits": 4.0,
         "S_A_bits": 4.0,
         "S_A_given_B_bits": -4.0
       }

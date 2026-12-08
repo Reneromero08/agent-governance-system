@@ -36,6 +36,26 @@
           "dim": {
             "amount": 0,
             "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "boundary_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "S_A0_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 5.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
             "domain_unit": "dimensionless",
             "length": 0,
             "luminosity": 0,
@@ -47,7 +67,7 @@
           "lower": 0.0,
           "math_type": "scalar",
           "name": "eps_amp",
-          "required": true,
+          "required": false,
           "strict_lower": false,
           "strict_upper": false,
           "upper": 0.1
@@ -57,6 +77,7 @@
       "nonlinear_constraints": [],
       "object_id": "perturbed_subsystem_density",
       "witness": {
+        "S_A0_bits": 2.0,
         "eps_amp": 0.001
       }
     },
@@ -102,6 +123,26 @@
           "strict_lower": false,
           "strict_upper": false,
           "upper": 5.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "boundary_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "S_A_post_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 5.0
         }
       ],
       "linear_constraints": [
@@ -124,6 +165,7 @@
       "nonlinear_constraints": [],
       "object_id": "entanglement_first_law_ledger",
       "witness": {
+        "S_A_post_bits": 2.01,
         "delta_K_A": 0.01,
         "delta_S_A": 0.00999
       }

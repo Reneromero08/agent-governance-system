@@ -117,19 +117,58 @@
     ]
   },
   "honest_scope_ceiling": "Demonstrates operational irreversibility emerging continuously from lost inverse tracking (f_ctrl < 1) inside strictly unitary zero-global-entropy dynamics, with zero host-GC bias. Does NOT derive cosmological initial conditions (Past Hypothesis).",
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_eh06_operational_arrow",
+    "mechanism_file": "eh06_operational_arrow.mechanism.json",
+    "accepted": true,
+    "record_sha256": "d75abd0bf53321ccd6ffa059d1e71ec8dfad57c3f498c164f6a5c1e9a57e8817",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "39183fcd97788787c77133cee00f64c174370173440ca989575cc6b13ead1bb4",
+    "mechanism_receipt_hash": "9e18e8d87eb2f0a57552b61eadd995ef57071221027475e55d9e225a6b3062f3",
+    "upstream_receipt_hash": "",
+    "numerical_results": [
+      {
+        "test_id": "eh06_controlled_exact_reversal",
+        "description": "Full bath tracking f_ctrl=1.0 restores global state with exact fidelity 1.0",
+        "predicted": 1.0,
+        "rel_tol": 1e-09,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh06_unmonitored_entropy_saturation",
+        "description": "Zero bath control f_ctrl=0.0 saturates subsystem entropy near 2.0 bits",
+        "predicted": 2.0,
+        "rel_tol": 0.02,
+        "actual": 1.999982,
+        "relative_error": 9.000000000036756e-06,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
   "receipt": {
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh06_controlled_vs_unmonitored_arrow",
-    "pre_sha256": "c1c6e0ee206680a17405094d160c124ef4365deed1bff3c9b292ff1144a893f9",
+    "pre_sha256": "d75abd0bf53321ccd6ffa059d1e71ec8dfad57c3f498c164f6a5c1e9a57e8817",
     "post_sha256": "c1c6e0ee206680a17405094d160c124ef4365deed1bff3c9b292ff1144a893f9",
-    "pure_catalytic": true,
-    "restored": true,
-    "parent_receipt_hash": "",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "9e18e8d87eb2f0a57552b61eadd995ef57071221027475e55d9e225a6b3062f3",
     "metadata": {
-      "experiment": "EH-06",
-      "verdict": "HARDENED_IN_LAB"
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_eh06_operational_arrow",
+      "mechanism_file": "eh06_operational_arrow.mechanism.json",
+      "record_sha256": "d75abd0bf53321ccd6ffa059d1e71ec8dfad57c3f498c164f6a5c1e9a57e8817",
+      "mechanism_receipt_hash": "9e18e8d87eb2f0a57552b61eadd995ef57071221027475e55d9e225a6b3062f3",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "39183fcd97788787c77133cee00f64c174370173440ca989575cc6b13ead1bb4",
+      "numerical_tests_run": 2,
+      "numerical_tests_passed": 2
     },
-    "receipt_hash": "7f864d6f68d970ee7cc2714bf05763928bcbbe4826e0cb678faa398025b562f5"
+    "receipt_hash": "4a61bb9d4a0c83a9777294cf4cd832cc709076794f78f1b5e0a70e75d0fbcd9d"
   }
 }

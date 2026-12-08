@@ -167,7 +167,23 @@
           "upper": 0.0
         }
       ],
-      "linear_constraints": [],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "I_ox_post",
+              1.0
+            ],
+            [
+              "carrier_disturbance",
+              1.0
+            ]
+          ],
+          "description": "Free commuting operation preserves carrier (dist=0) and bounds aligned readout <= 1 bit",
+          "rhs": 1.0,
+          "sense": "<="
+        }
+      ],
       "nonlinear_constraints": [],
       "object_id": "catalytic_resource_post",
       "witness": {

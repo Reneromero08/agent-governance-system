@@ -44,8 +44,8 @@ from scipy.sparse.linalg import expm_multiply
 
 HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
-sys.path.insert(0, str(LAB_ROOT / "_lib"))
-import receipt as lab_receipt  # noqa: E402
+sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
+from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 
 
 def single_site_op(op: csr_matrix, site: int, n_qubits: int) -> csr_matrix:
@@ -244,22 +244,38 @@ def main() -> int:
         ),
     }
 
-    canon_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    digest = lab_receipt.sha256_bytes(canon_bytes)
-    rcpt = lab_receipt.build_receipt(
-        layer="formula_evidence",
+    sealed = certify_mechanism_with_evidence(
+        HERE / "eh12_lieb_robinson_light_cone.mechanism.json",
+        payload,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="eh12_light_cone_linear_r2",
+                description="Emergent Lieb-Robinson light-cone arrival front fits linearly with R^2 > 0.98",
+                evaluator=lambda: float(lc["light_cone_linear_R2"]),
+                predicted=1.0,
+                rel_tol=0.02,
+            ),
+            NumericalTestSpec(
+                test_id="eh12_outside_cone_suppression",
+                description="Signal strictly outside light cone (t=0.4, x=7..9) is suppressed below 1e-4",
+                evaluator=lambda: float(lc["max_outside_cone_signal_t0_4_x7to9"]),
+                predicted=0.0,
+                rel_tol=1e-4,
+            ),
+            NumericalTestSpec(
+                test_id="eh12_janus_bidirectional_symmetry",
+                description="Bidirectional Janus-point entropy growth obeys exact time-reversal symmetry S(-t) == S(+t)",
+                evaluator=lambda: float(janus["max_bidirectional_asymmetry"]),
+                predicted=0.0,
+                rel_tol=1e-10,
+            ),
+        ),
         operation="eh12_lieb_robinson_light_cone",
-        pre_sha256=digest,
-        post_sha256=digest,
-        pure_catalytic=True,
-        metadata={"experiment": "EH-12", "verdict": "HARDENED_IN_LAB"},
     )
-    errs = lab_receipt.verify_receipt(rcpt)
-    assert not errs, f"Receipt error: {errs}"
-    payload["receipt"] = rcpt
+    rcpt = sealed["receipt"]
 
     out_path = HERE / "evidence_eh12.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
     print("=" * 78)
     print("EH-12  EMERGENT LIEB-ROBINSON LIGHT CONE & JANUS ARROW  [HARDENED_IN_LAB]")

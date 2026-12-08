@@ -24,7 +24,7 @@
           7.24276e-70
         ]
       ],
-      "provenance": "derived",
+      "provenance": "assumed",
       "retained_from": null,
       "src": "perfect_tensor_holographic_boundary"
     }
@@ -45,7 +45,7 @@
             "temperature": 0,
             "time": 0
           },
-          "label": "rt_entanglement_bits",
+          "label": "boundary_entropy_bits",
           "lower": 0.0,
           "math_type": "scalar",
           "name": "rt_mincut_bits",
@@ -53,34 +53,13 @@
           "strict_lower": false,
           "strict_upper": false,
           "upper": 5.0
-        },
-        {
-          "dim": {
-            "amount": 0,
-            "current": 0,
-            "domain_unit": "prob",
-            "length": 0,
-            "luminosity": 0,
-            "mass": 0,
-            "temperature": 0,
-            "time": 0
-          },
-          "label": "entanglement_wedge_fidelity",
-          "lower": 0.999999,
-          "math_type": "probability",
-          "name": "wedge_recovery_fid",
-          "required": true,
-          "strict_lower": false,
-          "strict_upper": false,
-          "upper": 1.0
         }
       ],
       "linear_constraints": [],
       "nonlinear_constraints": [],
       "object_id": "perfect_tensor_holographic_boundary",
       "witness": {
-        "rt_mincut_bits": 2.0,
-        "wedge_recovery_fid": 1.0
+        "rt_mincut_bits": 2.0
       }
     },
     {
@@ -105,13 +84,34 @@
           "strict_lower": false,
           "strict_upper": false,
           "upper": 1e-60
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.999999,
+          "math_type": "probability",
+          "name": "wedge_recovery_fid",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
         }
       ],
       "linear_constraints": [],
       "nonlinear_constraints": [],
       "object_id": "planck_scaled_rt_surface",
       "witness": {
-        "A_RT_m2": 1.44855e-69
+        "A_RT_m2": 1.44855e-69,
+        "wedge_recovery_fid": 1.0
       }
     }
   ],

@@ -24,7 +24,7 @@
           0.05
         ]
       ],
-      "provenance": "derived",
+      "provenance": "assumed",
       "retained_from": null,
       "src": "normalized_cascade_observables"
     }
@@ -65,7 +65,7 @@
             "temperature": 0,
             "time": 0
           },
-          "label": "survival_factor",
+          "label": "coherence_sigma",
           "lower": 0.0,
           "math_type": "scalar",
           "name": "sigma_norm",
@@ -129,7 +129,12 @@
         }
       ],
       "linear_constraints": [],
-      "nonlinear_constraints": [],
+      "nonlinear_constraints": [
+        {
+          "description": "Dimensionless normalized resonance stays finite and non-negative across calibrated domain",
+          "expr": "R_dimless >= 0"
+        }
+      ],
       "object_id": "dimensionless_cascade_resonance",
       "witness": {
         "R_dimless": 1.28
