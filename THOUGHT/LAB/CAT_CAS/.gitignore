@@ -7,6 +7,7 @@ _agent*/
 *.pyc
 *.pyo
 **/target/
+**/.lake/
 .pytest_cache/
 
 # Large data blobs (>100 MB) kept in their owning experiment, gitignored,
