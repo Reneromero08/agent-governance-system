@@ -1,0 +1,14 @@
+name = "n43_dspace_lightcone_treeeval_and_axis14_wall2"
+version = "0.1.0"
+defaultTargets = ["Wall2N43", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "Wall2N43"
+
+[[lean_lib]]
+name = "AxiomAudit"
