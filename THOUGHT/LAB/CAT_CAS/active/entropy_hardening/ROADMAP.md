@@ -184,9 +184,18 @@ Goal: Settle the two genuinely vulnerable claims head-on with hard data (`Living
 
 ---
 
+## Honest Open Caveat (Unsolved Physics Frontier)
+
+- **Continuum 4D Quantum Gravity & Cosmological Boundary Assumption:** Whether a literal continuum 4D physical universe actually supplies a restorable holographic boundary at cosmological scale without hidden gravitational costs remains open for all of physics (`EH-11`, `EH-13`, and `EH-14` push right up to the AdS/CFT frontier via exact `[[5,1,3]]` discrete RT codes, Entanglement First Law `delta S_A = delta <K_A>`, and `L = 256` CFT / Bisognano-Wichmann Lorentz boosts, while full nonlinear 4D quantum gravity remains unsolved for everyone).
+- **Cosmological Past Hypothesis:** `EH-06`, `EH-12`, and `EH-15` prove operational irreversibility, time-symmetric bidirectional Janus growth (`S(+t) == S(-t)`), and unitary memory-arrow alignment (`I = 1.0` vs `0.0`), without claiming to derive the universe's initial cosmological Weyl-curvature boundary condition.
+- **Super-Classical Complexity Frontier:** Breaking genuinely new ground beyond standard QIT/complexity theory is handed off directly via `EH-10` into `C-Wall 2` / `C-Wall 3` (`active/c_wall_2_multitape/moonshot_core/TREE_LEDGER.md`).
+
+---
+
 ## Execution Order & Canon Sync Rule
 
-1. **Run Stage 1 (`EH-01` -> `EH-03`) first** (~5 minutes total, pure exact math, highest defensive ROI: immediately answers Critique Gaps 1, 2, 4, 5).
-2. **Run Stage 2 + Stage 3 (`EH-04` -> `EH-07`) second** (answers Empirical Physics Gaps 1, 2, 3 and turns `Catalytic Time` into an exact Page-Wootters model).
-3. **Run Stage 4 (`EH-08`, `EH-09`, `EH-10`) third** (settles Living Formula and Silicon Cache-Cliff null cleanly with live data, then pivots straight back into `C-Wall 2/3` moonshot strikes).
-4. **Update Obsidian `ENTROPY.md` ONLY after each stage closes with verified JSON receipts** so every single sentence in the canon is backed by executable code and honest ceilings.
+1. **Stage 1 (`EH-01` -> `EH-03`):** `[x] COMPLETE` (dual-regime entropy, `pi_1(C \ {0})` functor, executable resource theory).
+2. **Stage 2 + Stage 3 (`EH-04` -> `EH-07` + `GROK-FG`):** `[x] COMPLETE` (negative `S(A|B)`, SI Landauer/Jarzynski/Crooks, bath-control operational arrow, Page-Wootters catalytic clock).
+3. **Stage 4 (`EH-08`, `EH-09`, `EH-09b`, `EH-10`):** `[x] COMPLETE` (non-circular Living Formula audit, Ryzen 9 5900X + original Phenom II X6 1090T core 3 P0-locked cross-cache silicon tests, genuine entangling Buhrman Toffoli decoupling & Moonshot handoff).
+4. **Stage 5 + Stage 6 (`EH-11` -> `EH-15`):** `[x] COMPLETE` (`[[5,1,3]]` RT + `Q57` + `4 l_P^2` bridge, Lieb-Robinson light cones + Janus arrow, Entanglement First Law, `L = 256` CFT + Bisognano-Wichmann Lorentz boosts, memory-arrow alignment + `#8-vs-#12` cost dominance).
+5. **Obsidian Canon Sync (`ENTROPY.md`):** `[x] SYNCED` with all 17 verified receipts (`18/18` live Lean 4.35.0 FormalGen certificates) and the honest open caveats above.
