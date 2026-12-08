@@ -32,6 +32,42 @@ def _extract_receipts(obj: Any, prefix: str = "") -> List[tuple[str, Dict[str, A
     return found
 
 
+def audit_evidence_file(evidence_path: Path) -> List[str]:
+    """Fail-closed custody check for a single evidence_*.json file in a FormalGen directory."""
+    ef = Path(evidence_path)
+    errors: List[str] = []
+    try:
+        data = json.loads(ef.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"FG-REC-001: {ef.name}: unreadable JSON ({exc})"]
+
+    receipts = _extract_receipts(data)
+    if not receipts:
+        return [
+            f"FG-REC-002: {ef.name}: missing thought.catalytic_receipt.v1. "
+            "Seal with `formalgen.certify_mechanism_with_evidence(mech_json, evidence_dict, numerical_tests=...)`."
+        ]
+
+    lab_rec = _load_receipt_module()
+    for rpath, rcpt in receipts:
+        errs = lab_rec.verify_receipt(rcpt)
+        if errs:
+            errors.append(f"FG-REC-001: {ef.name}[{rpath}]: invalid receipt ({errs})")
+            continue
+        if not str(rcpt.get("parent_receipt_hash", "")).strip():
+            errors.append(
+                f"FG-REC-003: {ef.name}[{rpath}]: empty `parent_receipt_hash` (unchained receipt). "
+                "Seal with `formalgen.certify_mechanism_with_evidence(mech_json, evidence_dict, numerical_tests=...)`."
+            )
+        meta = rcpt.get("metadata") or {}
+        if not (meta.get("mechanism_id") and meta.get("lean_lock_sha256")):
+            errors.append(
+                f"FG-REC-004: {ef.name}[{rpath}]: missing `metadata.mechanism_id` or `metadata.lean_lock_sha256`. "
+                "Seal with `formalgen.certify_mechanism_with_evidence(...)` to bind evidence to its Lean lock."
+            )
+    return errors
+
+
 def audit_theory_directory(
     directory: Path,
     mechanisms: Sequence[MechanismRecord],

@@ -50,7 +50,7 @@ from corpus.lab_mechanisms import (  # noqa: E402  (path bootstrap must come fir
     get_mechanism_by_id,
 )
 from formalgen.compositional_graph import CompositionalGraph  # noqa: E402
-from formalgen.diagnostics import audit_theory_directory  # noqa: E402
+from formalgen.diagnostics import audit_evidence_file, audit_theory_directory  # noqa: E402
 from formalgen.lean_certifier import (  # noqa: E402
     find_lean_binary,
     generate_mechanism_lean,
@@ -120,6 +120,18 @@ def is_science_path(rel_path: str) -> bool:
     if posix.endswith(MECHANISM_SUFFIX):
         return True
     return any(posix == prefix.rstrip("/") or posix.startswith(prefix) for prefix in SCIENCE_PREFIXES)
+
+
+def is_formalgen_backed_evidence(rel_path: str, root: Path) -> bool:
+    """True iff rel_path is an existing evidence_*.json inside a directory containing a *.mechanism.json."""
+    posix = rel_path.replace("\\", "/")
+    p = Path(posix)
+    if not (p.name.startswith("evidence_") and p.suffix == ".json"):
+        return False
+    abs_path = root / posix
+    if not abs_path.is_file():
+        return False
+    return any(abs_path.parent.glob(f"*{MECHANISM_SUFFIX}"))
 
 
 # --------------------------------------------------------------------------- #
@@ -416,6 +428,7 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     root = repo_root()
     staged = staged_paths(root)
     relevant = [rel for rel in staged if is_science_path(rel)]
+    staged_evidence = [rel for rel in staged if is_formalgen_backed_evidence(rel, root)]
 
     payload: Dict[str, Any] = {
         "command": "check",
@@ -423,12 +436,13 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
         "repo_root": str(root),
         "staged_file_count": len(staged),
         "relevant_paths": relevant,
+        "staged_evidence_paths": staged_evidence,
         "lean_binary": find_lean_binary(),
         "passed": True,
         "failures": [],
     }
 
-    if not relevant:
+    if not relevant and not staged_evidence:
         payload["skipped"] = True
         payload["message"] = CHANGED_SKIP_MESSAGE
         return 0, payload
@@ -439,6 +453,13 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     staged_rows = _validate_staged_mechanisms(pipeline, staged, root)
     payload["staged_mechanisms"] = staged_rows
     failures.extend(_failure_rows(staged_rows))
+
+    evidence_rows: List[Dict[str, Any]] = []
+    for rel in staged_evidence:
+        ev_errs = audit_evidence_file(root / rel)
+        evidence_rows.append({"path": rel, "passed": not ev_errs, "errors": ev_errs})
+        failures.extend(ev_errs)
+    payload["staged_evidence"] = evidence_rows
 
     if skip_corpus:
         payload["corpus_skipped"] = True

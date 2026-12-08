@@ -431,3 +431,57 @@ def test_cli_wires_json_and_text() -> None:
     for canonical in REQUIRED_CANONICAL_WIRES:
         assert canonical in text
     assert "dirty_tape_min_entropy" in text
+
+
+# --------------------------------------------------------------------------- #
+# 6. Pre-commit `--changed` blocks unchained staged evidence_*.json
+# --------------------------------------------------------------------------- #
+def test_check_changed_blocks_staged_unchained_evidence_and_allows_sealed_or_scratch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import cli as formalgen_cli
+
+    lab_receipt = _load_lab_receipt()
+
+    # Case A: FormalGen-backed dir (contains *.mechanism.json) with unchained evidence_*.json -> BLOCK
+    fg_dir = tmp_path / "THOUGHT" / "LAB" / "theory_a"
+    fg_dir.mkdir(parents=True)
+    mech_path = _write_mechanism(fg_dir, "cat_cas_xor_tape")
+
+    h0 = lab_receipt.sha256_bytes(b"pre")
+    bad_rcpt = lab_receipt.build_receipt(
+        layer="formula_evidence",
+        operation="hand_rolled",
+        pre_sha256=h0,
+        post_sha256=h0,
+        parent_receipt_hash="",
+        metadata={"experiment": "E-bad"},
+    )
+    bad_rel = "THOUGHT/LAB/theory_a/evidence_bad.json"
+    _write_json(tmp_path / bad_rel, {"receipt": bad_rcpt})
+
+    monkeypatch.setattr(formalgen_cli, "repo_root", lambda: tmp_path)
+    monkeypatch.setattr(formalgen_cli, "staged_paths", lambda root: [bad_rel])
+    code, payload = formalgen_cli.run_check([], changed=True, skip_corpus=True)
+    assert code == 1
+    assert payload["passed"] is False
+    assert _has_code(payload["failures"], "FG-REC-003")
+    assert _has_code(payload["failures"], "FG-REC-004")
+
+    # Case B: Same dir with properly sealed evidence via certify_mechanism_with_evidence -> PASS
+    sealed = certify_mechanism_with_evidence(mech_path, {"experiment": "E-ok"})
+    ok_rel = "THOUGHT/LAB/theory_a/evidence_ok.json"
+    _write_json(tmp_path / ok_rel, sealed)
+    monkeypatch.setattr(formalgen_cli, "staged_paths", lambda root: [ok_rel])
+    code_ok, payload_ok = formalgen_cli.run_check([], changed=True, skip_corpus=True)
+    assert code_ok == 0, payload_ok
+    assert payload_ok["passed"] is True
+
+    # Case C: Scratch dir with NO *.mechanism.json -> skipped fast (zero friction)
+    scratch_rel = "THOUGHT/LAB/scratch_dir/evidence_rough.json"
+    (tmp_path / scratch_rel).parent.mkdir(parents=True)
+    _write_json(tmp_path / scratch_rel, {"receipt": bad_rcpt})
+    monkeypatch.setattr(formalgen_cli, "staged_paths", lambda root: [scratch_rel])
+    code_skip, payload_skip = formalgen_cli.run_check([], changed=True, skip_corpus=True)
+    assert code_skip == 0
+    assert payload_skip.get("skipped") is True

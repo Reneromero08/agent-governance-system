@@ -17,7 +17,7 @@ from .composer import (
     validate_mechanism_diagram,
 )
 from .compositional_graph import CompositionalGraph, DirectedConnection
-from .diagnostics import audit_theory_directory
+from .diagnostics import audit_evidence_file, audit_theory_directory
 from .lean_certifier import (
     LeanCertificationResult,
     audit_lean_certificate,
@@ -89,6 +89,7 @@ __all__ = [
     "SourceReviewVerdict",
     "TypingMatchReport",
     "assemble_domain_chain_proof",
+    "audit_evidence_file",
     "audit_lean_certificate",
     "audit_theory_directory",
     "canonical_json_bytes",
