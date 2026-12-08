@@ -1,59 +1,40 @@
 # Research Index
 
-**Updated:** 2026-12-03 (originally generated 2026-11-21)
+**Updated:** 2026-12-07
 **Purpose:** one-read orientation across all active, consolidated, and archived research.
 **Authority:** navigation only. This file promotes no claim and changes no claim ceiling.
-**Source of truth:** the named state files below and `THOUGHT/LAB/CONSOLIDATION_MAP.md`, not this index.
+**Source of truth:** `THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md` (active `C-Wall 0..4`), `moonshot_core/TREE_LEDGER.md` (search tree), and `THOUGHT/LAB/CONSOLIDATION_MAP.md`.
 
 ---
 
 ## 0. TL;DR
 
-```
-The map is proved. The compiled device is proved. The evidence plumbing is proved.
-Stopped at ONE gate: physical authorization (M272).
+```text
+Active Walls:        THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md (C-Wall 0..4)
+Active Search Tree:  .../neon_catalytic_phase_frontier/moonshot_core/TREE_LEDGER.md
+Core Harness:        .../neon_catalytic_phase_frontier/moonshot_core/core_wall2_harness.py
+Historical Lineage:  THOUGHT/LAB/CAT_CAS/CHANGELOG.md
 ```
 
-There are **two active repos** (AGS + Neo3000), **four top-level AGS branches** (down from 27), **one wall**, and a single consolidation map (`THOUGHT/LAB/CONSOLIDATION_MAP.md`).
-All finished and dormant AGS research tracks are now consolidated on **`lab/consolidated`** so agents can locate any track directly by folder without hunting across old branches.
+There are **two active repos** (AGS + Neo3000), **four top-level AGS branches**, a single active wall front door (`THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md`), and a single consolidation map (`THOUGHT/LAB/CONSOLIDATION_MAP.md`).
+Live complexity moonshots run on **`neon/catalytic-phase-frontier`**; dormant/historical hardware and audio tracks are archived on **`lab/consolidated`**.
 
 ---
 
-## 1. The wall — the only thing that matters
+## 1. Active Complexity Walls (`C-Wall 0..4`)
 
-**Where the live wall state lives:**
-`THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/SMALL_WALL_STATE.md`
-(main checkout — dated 2026-07-17; see `audio_frequency_wave_substrate/` on `lab/consolidated` for the later 2026-08-09 audio/QEMU V13 state, and `neon/catalytic-phase-frontier` for active Neon work)
+All active open research lives inside `THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md` and `neon_catalytic_phase_frontier/moonshot_core/TREE_LEDGER.md`:
+- `C-Wall 0`: Dihedral HSP / Lattice (beat Kuperberg `2^{O(sqrt n)}` / Regev 1-bit-LWE)
+- `C-Wall 1`: Wigderson 1992 (`[BBRS98]` directed `STCONN` in `O(n^{1 - eps})` space & `poly(n)` time)
+- `C-Wall 2`: Multitape `DTIME(T) <= DSPACE(T^{1/2 - eps})` (break `S_cat * S_clean = T` past Williams `O(sqrt(T log T))`)
+- `C-Wall 3`: Adaptive / Non-Oblivious Catalysis (`NC^2 <= CL` & `TreeEval in L`)
+- `C-Wall 4`: Weak ETH (`2^{O(n^{1 - eps})}` SAT past `1 / sqrt(log n)`)
 
-**Current phase token:**
-```
-GAIN_COVARIANT_FINAL_CONFIRMATION_PACKAGE_RETIRED
-  __QUERY_SEPARATED_IDENTIFIABILITY_NOT_RESOLVED
-  __FAMILY10H_CARRIER_TOMOGRAPHY_PACKAGE_BLOCKED
-SMALL_WALL_CROSSED_NOT_PROMOTED
-```
-
-**The wall changed shape over time:**
-
-| Era | Wall | Fate |
-|---|---|---|
-| PMU / Family 10h | Can a fold-odd carrier be seen on the Phenom II X6? | ~12 carrier families killed; authorization withheld |
-| Identifiability | Can a relational state be distinguished from a source-authored answer cache? | Finite-query equivalence theorem says no under current access model; architecture `BLOCKED` by 5 reviewers |
-| QEMU promotion | Can a physically authenticated sample pass a compiled device boundary? | Compiled half done; physical half blocked |
-
-**The exact next gate (verbatim):**
-```
-USER_AUTHORIZED_PINNED_DEVICE_ENROLLMENT_FOLLOWED_BY_A_PREREGISTERED_BLINDED_DUAL_RAIL_DISPERSIVE_CAPTURE_CAMPAIGN_WITH_DEVICE_SIGNED_RAW_MANIFESTS_INDEPENDENT_MEASUREMENT_AND_FAMILYWISE_STATISTICAL_VALIDATION_BEHIND_THE_COMMON_PHASE_QEMU_BACKEND
-```
-
-**Ongoing guardrail — M257:**
-```
-EQUAL_ACCESS_EXACT_DETERMINISTIC_SOFTWARE_FORWARD_SHADOW_MUST_NOT_BE_COUNTED_AS_A_PHASE_RESOURCE
-```
+*(Historical physical-hardware and QEMU V13/M272 tracks are off the critical path per `THOUGHT/LAB/CAT_CAS/DIRECTION_LOCK.md` and archived on `lab/consolidated`.)*
 
 ---
 
-## 2. Physical machine plan
+## 2. Historical Physical Machine Plan (`lab/consolidated`, Off Critical Path)
 
 Three documents define the intended machine. They are now available directly on **`lab/consolidated`** (consolidated from `codex/audio-frequency-wave-substrate`):
 

@@ -6,6 +6,7 @@ the two regressions the shared critic does not:
 
   frame_lint        the bridge/readout frame
   canon_lint        the carrier, repro, and tape-native contract
+  moonshot_lint     the Wall-2 moonshot tree-search & anti-hillclimbing gate
   provenance_check  the solver/generator separation (self-test)
   ascii_check       the lab stays ASCII-clean
 
@@ -89,6 +90,7 @@ def self_test() -> int:
         path.unlink(missing_ok=True)
     ok = bool(errs)
     print(f"[lab_gate] self-test negative control: {'OK' if ok else 'FAIL'}")
+    ok &= run("moonshot_self_test", [sys.executable, str(TOOLS / "moonshot_lint.py"), "--self-test"])
     return 0 if ok else 1
 
 
@@ -102,6 +104,10 @@ def main() -> int:
     if changed:
         canon.append("--changed")
     ok &= run("canon", canon)
+    moonshot = [sys.executable, str(TOOLS / "moonshot_lint.py")]
+    if changed:
+        moonshot.append("--changed")
+    ok &= run("moonshot", moonshot)
     ok &= run("provenance", [sys.executable, str(TOOLS / "provenance_check.py"),
                              "--self-test"])
     if changed:

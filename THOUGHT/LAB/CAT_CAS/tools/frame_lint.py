@@ -30,6 +30,7 @@ from pathlib import Path
 LAB = Path(__file__).resolve().parent.parent
 AUDIT = LAB / "7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit"
 FRAMES = ("bridge", "readout", "calibration")
+FRONTIER_FRAMES = ("bridge", "readout", "calibration", "exploration")
 
 CROSSING_CLAIMS = (
     "CROSSED",
@@ -51,9 +52,57 @@ def docstring_of(path: Path) -> str:
     return m.group(1) if m else ""
 
 
-def declared_frame(doc: str):
-    m = re.search(r"FRAME:\s*(bridge|readout|calibration)", doc, re.I)
+def declared_frame(doc: str, allow_exploration: bool = False):
+    pat = r"FRAME:\s*(bridge|readout|calibration|exploration)" if allow_exploration else r"FRAME:\s*(bridge|readout|calibration)"
+    m = re.search(pat, doc, re.I)
     return m.group(1).lower() if m else None
+
+
+def check_target_paths(targets: list[Path]) -> list[str]:
+    """Scan explicit CLI target files or directories (including neon_catalytic_phase_frontier)."""
+    errs: list[str] = []
+    for raw in targets:
+        target = raw.resolve()
+        if not target.exists():
+            errs.append(f"F0 {raw}: target path does not exist")
+            continue
+        files = [target] if target.is_file() else sorted(target.rglob("*"))
+        for p in files:
+            if not p.is_file() or ".lake" in p.parts or "__pycache__" in p.parts:
+                continue
+            try:
+                rel = p.relative_to(LAB)
+            except ValueError:
+                rel = p
+            if p.suffix == ".py" and not p.name.startswith(("_", "tmp_")):
+                doc = docstring_of(p)
+                fr = declared_frame(doc, allow_exploration=True)
+                if fr is None:
+                    errs.append(
+                        f"F1 {rel}: missing 'FRAME: bridge|readout|calibration|exploration' in docstring"
+                    )
+                    continue
+                if fr == "readout" and not any(m in doc for m in WITHDRAWAL_MARKS):
+                    errs.append(f"F2 {rel}: FRAME is readout but docstring lacks OFF-FRAME/WITHDRAWN")
+                if fr == "bridge":
+                    for need in ("CONSTRUCTION INPUTS", "VERIFICATION INPUTS"):
+                        if need not in doc.upper():
+                            errs.append(f"F3 {rel}: FRAME is bridge but docstring lacks '{need}'")
+            elif p.suffix == ".md":
+                text = p.read_text(encoding="utf-8", errors="replace")
+                hit = None
+                for claim in CROSSING_CLAIMS:
+                    for m in re.finditer(re.escape(claim), text):
+                        before = text[max(0, m.start() - 6):m.start()]
+                        if re.search(r"(NOT_|NOT\s|not\s)$", before, re.I):
+                            continue
+                        hit = claim
+                        break
+                    if hit:
+                        break
+                if hit and not any(m in text for m in WITHDRAWAL_MARKS):
+                    errs.append(f"F4 {rel}: contains '{hit}' with no withdrawal in the same file")
+    return errs
 
 
 def experiment_files():
@@ -141,7 +190,10 @@ def listing() -> int:
 def main(argv: list[str]) -> int:
     if "--list" in argv:
         return listing()
+    cli_targets = [Path(a) for a in argv if not a.startswith("-")]
     errs = check()
+    if cli_targets:
+        errs.extend(check_target_paths(cli_targets))
     if not errs:
         print("[frame_lint] OK: every experiment declares a frame; no unqualified "
               "crossing claims")

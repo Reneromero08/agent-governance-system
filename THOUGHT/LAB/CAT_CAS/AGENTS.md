@@ -125,6 +125,33 @@ near_pi 0.98 (E151); the native half hidden control is NOT live (E153 0.611 / nu
 historical artifact (MSVC .pdb; likely the QEMU guest; not rerun), not a control. The
 E152 Wine run is a compatibility artifact, not a native result; it did not reproduce.
 
+## 0.4 Moonshot Tree-Search & Anti-Hillclimbing Lock (Poteto Pyramid)
+
+Push agent judgment down into deterministic code so illegal drift states are unrepresentable
+and finite token budgets stay locked on the actual Wall-2 moonshot (`S_cat * S_clean = T`),
+not special-case boundary carving. Enforced mechanically by `tools/moonshot_lint.py` (wired
+into `tools/lab_gate.py`).
+
+1. **Read the Search Tree First (~300 tokens):** Before proposing any Wall-2 experiment, read
+   `7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/audio_frequency_wave_substrate/neon_catalytic_phase_frontier/moonshot_core/TREE_LEDGER.md`.
+   Never re-walk a pruned branch.
+2. **Immutable Adversarial Core Harness (`core_wall2_harness.py`):** Every new candidate
+   (`moonshot_core/candidates/<branch>.py`, target `< 150` lines, copied from
+   `candidate_template.py`) MUST run against the fixed unrestricted core oracle
+   `moonshot_core/core_wall2_harness.py` (`balanced_s5_pingpong`, `tall_skinny_treeeval`,
+   `coupled_2tape_nonoblivious`). Do NOT invent favorable restricted test cases (`rho < 1/2`,
+   `nu < 1/2`, `Axis 16+`) to force a `PASS` unless explicitly tagged `OFF_MOONSHOT: <reason>`.
+3. **Mandatory Headers (`M1`):** Every new frontier `.py`/`.md` outside archived `n15..n44`
+   declares `MOONSHOT_BRANCH:`, `CORE_TARGET:`, and `BRANCH_STATUS: OPEN | PRUNED | CROSSED`.
+4. **Fast-Prune Loop (Honest Failure Is Success):** Run a 10-line math kill-check first, then
+   a `< 150`-line live falsifier in `< 2s` against `core_wall2_harness.py`. If dead, record a
+   3-line prune entry in `TREE_LEDGER.md` (`BRANCH_STATUS: PRUNED`) and jump immediately to
+   the next untested branch in the gap.
+5. **Verification Strictly After Crossing (`M2`):** New `lean_proofs/` directories under the
+   frontier are mechanically BLOCKED unless `BRANCH_STATUS: CROSSED` is earned on
+   `core_wall2_harness.py` or the user explicitly sets `LEAN_OVERRIDE: user_requested`.
+   Stages `n15..n44` (`2,163` Lean 4.35.0 theorems) remain grandfathered as the baseline archive.
+
 ## 1. Before building anything: the answer may already exist
 
 This is the failure mode that has cost the most time. Five closures were declared in one
@@ -167,18 +194,17 @@ If a question is answered above, quote it and stop. Do not re-measure it.
 
 ## 2. What is actually open
 
-One question, and it is the whole forward programme:
+All active open targets are indexed in `THREE_WALLS_INDEX.md` (`C-Wall 0..4`) and tracked
+in `neon_catalytic_phase_frontier/moonshot_core/TREE_LEDGER.md`:
 
-> Can the 50.14 construction be re-encoded so a phase-resolving substrate reaches the
-> quadrature channel in polynomial shots, or is the dihedral fold genuine bedrock?
+- `C-Wall 0` (Dihedral fold / HSP): re-encode `50.14` to reach the missing `sin` quadrature
+  in `poly(log N)` shots, beating Kuperberg `2^{O(sqrt n)}` (or prove `>= 2^{Omega(sqrt n)}`).
+- `C-Wall 1` (`[BBRS98]`): directed `STCONN` in `O(n^{1 - eps})` space and `poly(n)` time.
+- `C-Wall 2` (`DTIME(T) <= DSPACE(T^{1/2 - eps})`): break `S_cat * S_clean = T` past Williams.
+- `C-Wall 3` (Adaptive Catalysis): break obliviousness / linear LDCs (`NC^2 <= CL`, `TreeEval in L`).
+- `C-Wall 4` (Weak ETH): `2^{O(n^{1 - eps})}` SAT past `1 / sqrt(log n)`.
 
-```text
-success    a candidate re-encoding with poly(log N) quadrature synthesis that
-           survives the even-only perceptron control
-failure    a proof that every candidate is >= 2^Omega(sqrt n), closing the line
-```
-
-Everything else is mapped. Do not reopen it.
+Everything closed in Section 1 is mapped. Do not reopen it.
 
 ## 3. The one process rule that survives
 

@@ -1,11 +1,15 @@
 # Neon Catalytic Phase Frontier (`neon/catalytic-phase-frontier`)
 
-**Master Wall Map:** See `THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md` (plain-English separation of the Encoding Wall, Phenom II Small Wall, and Complexity Wall).
-**Verified Records Summary:** See `CATALYTIC_WORLD_RECORDS_REPORT.md` and `FRONTIER_REPORT.md`.
-**Base:** `codex/audio-frequency-wave-substrate` (`50a44aa63`, rebased onto `main` `7e333829`)
-**Mission:** Break the `M257` equal-access forward-shadow barrier, enforce clean-space catalysis inside a compiled **Phase-QEMU V14** PCI hardware device (`1234:11fe`), and push the algebraic catalytic frontier (Wall 3: Doors A and B) with Lean 4.35.0 kernel-verified witnesses.
+**Canonical Wall Map:** `THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md` (`C-Wall 0..4`)
+**Active Moonshot Factory (START HERE):**
+- `moonshot_core/TREE_LEDGER.md` -- Single source of truth for pruned methods and open moonshot strikes.
+- `moonshot_core/core_wall2_harness.py` -- Immutable unrestricted core oracle (`balanced_s5_pingpong`, `tall_skinny_treeeval`, `coupled_2tape_nonoblivious`).
+- `moonshot_core/candidate_template.py` -- Compact `< 150`-line candidate starter (copy this, not archived `n15..n44` folders).
+- **Mechanical Guard:** `THOUGHT/LAB/CAT_CAS/tools/moonshot_lint.py` (wired into `lab_gate.py`) blocks Axis 16+ special-case carving and premature `lean_proofs/` before a real crossing.
 
-## Why Previous Runs Stalled
+**Archived Baselines:** `n1..n44` and `phase_qemu_v14` (see `THOUGHT/LAB/CAT_CAS/CHANGELOG.md` for full history).
+
+## Historical Campaign Background (Stages N1-N11)
 1. **Audio M1-M256 + M257:** In unconstrained clean RAM, stripping the post-hoc inverse from a deterministic software run always yields a faster forward shadow (`M257`).
 2. **Audio M267 (V9):** Finite-mode public fixed-axis commuting Gaussian loops reduce to a direct client shadow.
 3. **DeepSeek E192 & E225-E235:** Public-table QEMU modes hit `0.50` on `{d, N-d}`, and `E225-E235` retreated into textbook FTQC QROM/CNOT costing.
