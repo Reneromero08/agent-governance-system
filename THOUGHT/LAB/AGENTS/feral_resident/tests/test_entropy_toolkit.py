@@ -19,9 +19,9 @@ import sys
 from pathlib import Path
 import warnings
 
-# Add paths - tests/ is directly inside FERAL_RESIDENT/
+# Add paths - tests/ -> feral_resident/ -> AGENTS/ -> LAB/ -> THOUGHT/ -> repo root
 FERAL_PATH = Path(__file__).resolve().parent.parent
-REPO_ROOT = FERAL_PATH.parents[2]
+REPO_ROOT = FERAL_PATH.parents[3]
 CAPABILITY_PATH = REPO_ROOT / "CAPABILITY" / "PRIMITIVES"
 
 sys.path.insert(0, str(CAPABILITY_PATH))

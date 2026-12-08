@@ -33,19 +33,15 @@ def sign_receipt_bytes(
     Deterministic signature. Input bytes MUST be canonical receipt bytes with attestation stub.
     private_key may be:
       - 32-byte ed25519 seed, or
-      - 64-byte SigningKey bytes (seed+pub). PyNaCl accepts both via SigningKey(...)
+      - 64-byte NaCl-style (seed+pub) bytes. Both are accepted; the seed is authoritative.
     validator_id and build_id are optional validator identity fields.
     Output is canonicalized to hex.
     """
-    try:
-        from nacl.signing import SigningKey
-        from nacl.exceptions import BadSignatureError
-    except ImportError:
-        raise AttestationError("PyNaCl library required for signing. Install: pip install pynacl")
+    from catalytic_chat.ed25519_compat import load_private_key
 
-    sk = SigningKey(private_key)
-    sig = sk.sign(receipt_bytes).signature  # 64 bytes
-    vk = sk.verify_key.encode()             # 32 bytes
+    sk = load_private_key(private_key, AttestationError)
+    sig = sk.sign(receipt_bytes)                       # 64 bytes
+    vk = sk.public_key().public_bytes_raw()            # 32 bytes
 
     attestation = {
         "scheme": "ed25519",
@@ -86,16 +82,11 @@ def sign_receipt(
     Raises:
         AttestationError: If signing fails
     """
-    try:
-        from nacl.signing import SigningKey
-        from nacl.exceptions import BadSignatureError
-    except ImportError:
-        raise AttestationError("PyNaCl library required for signing. Install: pip install pynacl")
-
+    from catalytic_chat.ed25519_compat import load_private_key
     from catalytic_chat.receipt import receipt_signed_bytes
 
-    sk = SigningKey(private_key)
-    vk = sk.verify_key.encode()
+    sk = load_private_key(private_key, AttestationError)
+    vk = sk.public_key().public_bytes_raw()
 
     attestation_stub = {
         "scheme": "ed25519",
@@ -114,7 +105,7 @@ def sign_receipt(
 
     signed_bytes = receipt_signed_bytes(receipt_copy)
 
-    sig = sk.sign(signed_bytes).signature
+    sig = sk.sign(signed_bytes)
 
     attestation = {
         "scheme": "ed25519",
@@ -157,11 +148,7 @@ def verify_receipt_bytes(receipt_bytes: bytes, attestation: Dict[str, str]) -> N
 
     canonical_bytes = receipt_canonical_bytes(receipt_json, attestation_override=signing_stub)
 
-    try:
-        from nacl.signing import VerifyKey
-        from nacl.exceptions import BadSignatureError
-    except ImportError:
-        raise AttestationError("PyNaCl library required for verification. Install: pip install pynacl")
+    from catalytic_chat.ed25519_compat import InvalidSignature, load_public_key
 
     scheme = attestation.get("scheme")
     if scheme != "ed25519":
@@ -180,10 +167,10 @@ def verify_receipt_bytes(receipt_bytes: bytes, attestation: Dict[str, str]) -> N
     if len(sig_bytes) != 64:
         raise AttestationError("invalid signature length")
 
-    vk = VerifyKey(vk_bytes)
+    vk = load_public_key(vk_bytes, AttestationError)
     try:
-        vk.verify(canonical_bytes, sig_bytes)
-    except BadSignatureError:
+        vk.verify(sig_bytes, canonical_bytes)
+    except InvalidSignature:
         raise AttestationError("bad signature")
 
 
@@ -216,11 +203,7 @@ def verify_receipt_attestation(
 
     canonical_bytes = receipt_signed_bytes(receipt)
 
-    try:
-        from nacl.signing import VerifyKey
-        from nacl.exceptions import BadSignatureError
-    except ImportError:
-        raise AttestationError("PyNaCl library required for verification. Install: pip install pynacl")
+    from catalytic_chat.ed25519_compat import InvalidSignature, load_public_key
 
     scheme = attestation.get("scheme")
     if scheme != "ed25519":
@@ -239,10 +222,10 @@ def verify_receipt_attestation(
     if len(sig_bytes) != 64:
         raise AttestationError("invalid signature length")
 
-    vk = VerifyKey(vk_bytes)
+    vk = load_public_key(vk_bytes, AttestationError)
     try:
-        vk.verify(canonical_bytes, sig_bytes)
-    except BadSignatureError:
+        vk.verify(sig_bytes, canonical_bytes)
+    except InvalidSignature:
         raise AttestationError("bad signature")
 
     if strict:
@@ -321,11 +304,7 @@ def verify_receipt_attestation_single(
         del receipt_copy["attestations"]
     canonical_bytes = receipt_signed_bytes(receipt_copy)
 
-    try:
-        from nacl.signing import VerifyKey
-        from nacl.exceptions import BadSignatureError
-    except ImportError:
-        raise AttestationError("PyNaCl library required for verification. Install: pip install pynacl")
+    from catalytic_chat.ed25519_compat import InvalidSignature, load_public_key
 
     scheme = attestation.get("scheme")
     if scheme != "ed25519":
@@ -344,10 +323,10 @@ def verify_receipt_attestation_single(
     if len(sig_bytes) != 64:
         raise AttestationError("invalid signature length")
 
-    vk = VerifyKey(vk_bytes)
+    vk = load_public_key(vk_bytes, AttestationError)
     try:
-        vk.verify(canonical_bytes, sig_bytes)
-    except BadSignatureError:
+        vk.verify(sig_bytes, canonical_bytes)
+    except InvalidSignature:
         raise AttestationError("bad signature")
 
     if strict:

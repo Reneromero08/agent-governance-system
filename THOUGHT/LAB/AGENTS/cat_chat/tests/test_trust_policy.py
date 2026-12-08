@@ -187,9 +187,9 @@ def test_merkle_attestation_strict_trust_blocks_unknown_key_and_allows_pinned():
 
     merkle_root = "ab" * 32
     signing_key_bytes = b'c' * 32
-    from nacl.signing import SigningKey
-    sk = SigningKey(signing_key_bytes)
-    signing_key_hex = sk.encode().hex()
+    from catalytic_chat.ed25519_compat import load_private_key
+    sk = load_private_key(signing_key_bytes)
+    signing_key_hex = sk.private_bytes_raw().hex()
 
     attestation = sign_merkle_root(merkle_root, signing_key_hex)
 
@@ -244,7 +244,7 @@ def test_cli_trust_verify():
             ]
         }, sort_keys=True))
 
-        env = {**os.environ, "PYTHONPATH": "THOUGHT/LAB/CAT_CHAT"}
+        env = {**os.environ, "PYTHONPATH": "THOUGHT/LAB/AGENTS/cat_chat"}
         result = subprocess.run(
             [sys.executable, "-m", "catalytic_chat.cli", "trust", "verify", "--trust-policy", str(policy_path)],
             env=env,
@@ -282,7 +282,7 @@ def test_cli_trust_show():
             ]
         }, sort_keys=True))
 
-        env = {**os.environ, "PYTHONPATH": "THOUGHT/LAB/CAT_CHAT"}
+        env = {**os.environ, "PYTHONPATH": "THOUGHT/LAB/AGENTS/cat_chat"}
         result = subprocess.run(
             [sys.executable, "-m", "catalytic_chat.cli", "trust", "show", "--trust-policy", str(policy_path)],
             env=env,

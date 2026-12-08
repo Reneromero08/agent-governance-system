@@ -66,13 +66,10 @@ def test_parse_build_id_not_string():
 
 def test_get_validator_identity_valid_key():
     """Test getting validator identity with valid key."""
-    try:
-        from nacl.signing import SigningKey
-    except ImportError:
-        pytest.skip("PyNaCl not installed")
+    from catalytic_chat.ed25519_compat import generate_private_key
 
-    signing_key = SigningKey.generate()
-    key_bytes = signing_key.encode()[:32]
+    signing_key = generate_private_key()
+    key_bytes = signing_key.private_bytes_raw()
 
     identity = get_validator_identity(key_bytes)
 
@@ -88,13 +85,10 @@ def test_get_validator_identity_valid_key():
 
 def test_get_validator_identity_custom_validator_id():
     """Test getting validator identity with custom validator_id."""
-    try:
-        from nacl.signing import SigningKey
-    except ImportError:
-        pytest.skip("PyNaCl not installed")
+    from catalytic_chat.ed25519_compat import generate_private_key
 
-    signing_key = SigningKey.generate()
-    key_bytes = signing_key.encode()[:32]
+    signing_key = generate_private_key()
+    key_bytes = signing_key.private_bytes_raw()
     custom_id = "my_custom_validator"
 
     identity = get_validator_identity(key_bytes, validator_id=custom_id)

@@ -45,6 +45,19 @@ from catalytic_chat.auto_context_manager import AutoContextManager
 from catalytic_chat.adaptive_budget import ModelBudgetDiscovery
 from catalytic_chat.context_partitioner import ContextItem
 
+# These critiques exercise semantic retrieval with a real embedding model.
+# sentence-transformers is an optional backend; skip cleanly when absent.
+import importlib.util
+
+SENTENCE_TRANSFORMERS_AVAILABLE = (
+    importlib.util.find_spec("sentence_transformers") is not None
+)
+
+pytestmark = pytest.mark.skipif(
+    not SENTENCE_TRANSFORMERS_AVAILABLE,
+    reason="sentence-transformers not available (optional embedding backend)",
+)
+
 # Embedding function using sentence-transformers
 _embedding_model = None
 

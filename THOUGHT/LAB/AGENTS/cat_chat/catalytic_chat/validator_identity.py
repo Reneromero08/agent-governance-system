@@ -96,10 +96,7 @@ def get_validator_identity(signing_key: bytes, repo_root: Optional[Path] = None,
     Raises:
         ValidatorIdentityError: If signing key is invalid or build ID cannot be determined
     """
-    try:
-        from nacl.signing import SigningKey
-    except ImportError:
-        raise ValidatorIdentityError("PyNaCl library required. Install: pip install pynacl")
+    from catalytic_chat.ed25519_compat import load_private_key
 
     if not isinstance(signing_key, bytes):
         raise ValidatorIdentityError("signing_key must be bytes")
@@ -107,9 +104,9 @@ def get_validator_identity(signing_key: bytes, repo_root: Optional[Path] = None,
     if len(signing_key) not in (32, 64):
         raise ValidatorIdentityError("signing_key must be 32 or 64 bytes")
 
-    sk = SigningKey(signing_key)
-    vk = sk.verify_key
-    public_key_hex = vk.encode().hex()
+    sk = load_private_key(signing_key, ValidatorIdentityError)
+    vk = sk.public_key()
+    public_key_hex = vk.public_bytes_raw().hex()
 
     build_id = get_build_id(repo_root)
 

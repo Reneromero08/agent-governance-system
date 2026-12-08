@@ -38,8 +38,16 @@ try:
 except ImportError:
     GEOMETRIC_AVAILABLE = False
 
+# GeometricReasoner loads sentence-transformers lazily in __init__, so a plain
+# import probe is not enough: check the optional backend directly.
+import importlib.util
+
+SENTENCE_TRANSFORMERS_AVAILABLE = (
+    importlib.util.find_spec("sentence_transformers") is not None
+)
+
 pytestmark = pytest.mark.skipif(
-    not GEOMETRIC_AVAILABLE,
+    not GEOMETRIC_AVAILABLE or not SENTENCE_TRANSFORMERS_AVAILABLE,
     reason="GeometricReasoner or sentence-transformers not available"
 )
 

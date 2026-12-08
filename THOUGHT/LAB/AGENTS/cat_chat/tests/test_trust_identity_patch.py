@@ -21,13 +21,10 @@ def test_receipt_attestation_identity_fields_are_signed():
 
     Any modification to these fields must break signature verification.
     """
-    try:
-        from nacl.signing import SigningKey
-    except ImportError:
-        pytest.skip("PyNaCl not installed")
+    from catalytic_chat.ed25519_compat import generate_private_key
 
-    signing_key = SigningKey.generate()
-    key_bytes = signing_key.encode()[:32]
+    signing_key = generate_private_key()
+    key_bytes = signing_key.private_bytes_raw()
 
     receipt = {
         "receipt_version": "1.0.0",
@@ -77,11 +74,11 @@ def test_receipt_attestation_identity_fields_are_signed():
         verify_receipt_attestation(mutated_receipt2, None, strict=False)
 
     mutated_receipt3 = dict(signed_receipt)
-    vk = signing_key.verify_key
-    different_key = SigningKey.generate()
-    different_vk = different_key.verify_key
+    vk = signing_key.public_key()
+    different_key = generate_private_key()
+    different_vk = different_key.public_key()
     mutated_receipt3["attestation"] = dict(attestation)
-    mutated_receipt3["attestation"]["public_key"] = different_vk.encode().hex()
+    mutated_receipt3["attestation"]["public_key"] = different_vk.public_bytes_raw().hex()
 
     with pytest.raises(AttestationError, match="bad signature"):
         verify_receipt_attestation(mutated_receipt3, None, strict=False)
@@ -97,18 +94,15 @@ def test_trust_lookup_requires_validator_id_match_when_present():
 
     Even if signature is cryptographically valid, validator_id mismatch should fail.
     """
-    try:
-        from nacl.signing import SigningKey
-    except ImportError:
-        pytest.skip("PyNaCl not installed")
+    from catalytic_chat.ed25519_compat import generate_private_key
 
-    key_A = SigningKey.generate()
-    key_B = SigningKey.generate()
+    key_A = generate_private_key()
+    key_B = generate_private_key()
 
-    vk_A = key_A.verify_key
-    vk_B = key_B.verify_key
-    pub_A_hex = vk_A.encode().hex()
-    pub_B_hex = vk_B.encode().hex()
+    vk_A = key_A.public_key()
+    vk_B = key_B.public_key()
+    pub_A_hex = vk_A.public_bytes_raw().hex()
+    pub_B_hex = vk_B.public_bytes_raw().hex()
 
     receipt = {
         "receipt_version": "1.0.0",
@@ -131,7 +125,7 @@ def test_trust_lookup_requires_validator_id_match_when_present():
 
     signed_receipt = sign_receipt(
         receipt,
-        key_A.encode()[:32],
+        key_A.private_bytes_raw(),
         validator_id="validator_B",
         build_id="git:abc1234"
     )
@@ -183,15 +177,12 @@ def test_trust_lookup_requires_validator_id_match_when_present():
 
 def test_trust_lookup_fails_on_unknown_validator_id():
     """Test: Verification fails when validator_id is not in trust policy (strict mode)."""
-    try:
-        from nacl.signing import SigningKey
-    except ImportError:
-        pytest.skip("PyNaCl not installed")
+    from catalytic_chat.ed25519_compat import generate_private_key
 
-    signing_key = SigningKey.generate()
-    key_bytes = signing_key.encode()[:32]
-    vk = signing_key.verify_key
-    pub_hex = vk.encode().hex()
+    signing_key = generate_private_key()
+    key_bytes = signing_key.private_bytes_raw()
+    vk = signing_key.public_key()
+    pub_hex = vk.public_bytes_raw().hex()
 
     receipt = {
         "receipt_version": "1.0.0",
@@ -254,15 +245,12 @@ def test_merkle_attestation_identity_is_signed():
 
     Any modification to validator_id, build_id, or public_key must break verification.
     """
-    try:
-        from nacl.signing import SigningKey
-    except ImportError:
-        pytest.skip("PyNaCl not installed")
+    from catalytic_chat.ed25519_compat import generate_private_key
 
-    signing_key = SigningKey.generate()
-    key_bytes = signing_key.encode()
-    vk = signing_key.verify_key
-    pub_hex = vk.encode().hex()
+    signing_key = generate_private_key()
+    key_bytes = signing_key.private_bytes_raw()
+    vk = signing_key.public_key()
+    pub_hex = vk.public_bytes_raw().hex()
     signing_key_hex = key_bytes.hex()
 
     merkle_root = "a" * 64
@@ -292,9 +280,9 @@ def test_merkle_attestation_identity_is_signed():
         verify_merkle_attestation_with_trust(mutated_att2, merkle_root, None, strict=False, strict_identity=False)
 
     mutated_att3 = dict(att)
-    different_key = SigningKey.generate()
-    different_vk = different_key.verify_key
-    mutated_att3["public_key"] = different_vk.encode().hex()
+    different_key = generate_private_key()
+    different_vk = different_key.public_key()
+    mutated_att3["public_key"] = different_vk.public_bytes_raw().hex()
 
     with pytest.raises(MerkleAttestationError, match="bad signature"):
         verify_merkle_attestation_with_trust(mutated_att3, merkle_root, None, strict=False, strict_identity=False)
@@ -305,15 +293,12 @@ def test_receipt_signed_bytes_includes_identity_fields():
 
     The SIGNING_STUB must contain scheme, public_key, validator_id, build_id, signature="".
     """
-    try:
-        from nacl.signing import SigningKey
-    except ImportError:
-        pytest.skip("PyNaCl not installed")
+    from catalytic_chat.ed25519_compat import generate_private_key
 
-    signing_key = SigningKey.generate()
-    key_bytes = signing_key.encode()[:32]
-    vk = signing_key.verify_key
-    pub_hex = vk.encode().hex()
+    signing_key = generate_private_key()
+    key_bytes = signing_key.private_bytes_raw()
+    vk = signing_key.public_key()
+    pub_hex = vk.public_bytes_raw().hex()
 
     receipt = {
         "receipt_version": "1.0.0",

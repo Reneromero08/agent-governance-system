@@ -9,6 +9,7 @@ from __future__ import annotations
 import ast
 import importlib
 import importlib.util
+import json
 import math
 import subprocess
 import sys
@@ -393,3 +394,37 @@ def test_eigen_holo_dedupe_and_gitignore_hygiene():
     # Zero stale THOUGHT/DEPRECATED patterns in root .gitignore
     gi_text = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
     assert "THOUGHT/DEPRECATED/" not in gi_text
+
+
+def test_stage1_golden_engines_crypto_and_receipt_bridge():
+    _ensure_lab_on_path()
+    cc_root = LAB_ROOT / "AGENTS/cat_chat"
+    if str(cc_root) not in sys.path:
+        sys.path.insert(0, str(cc_root))
+
+    # 1. cat_chat Ed25519 works via cryptography (zero pynacl dependency)
+    from catalytic_chat.attestation import sign_receipt, verify_receipt_bytes, AttestationError
+    from catalytic_chat.receipt import to_canonical_thought_receipt
+
+    seed = b"\x07" * 32
+    base_receipt = {"receipt_id": "smoke-1", "status": "OK"}
+    signed = sign_receipt(base_receipt, seed, validator_id="smoke-v")
+    att = signed["attestation"]
+    assert att["scheme"] == "ed25519"
+    assert att["validator_id"] == "smoke-v"
+    verify_receipt_bytes(json.dumps(signed).encode("utf-8"), att)
+    tampered = dict(signed, status="TAMPERED")
+    with pytest.raises(AttestationError):
+        verify_receipt_bytes(json.dumps(tampered).encode("utf-8"), att)
+
+    # 2. cat_chat canonical receipt bridge validates through THOUGHT/LAB/_lib/receipt.py
+    lab_receipt = importlib.import_module("_lib.receipt")
+    h0 = lab_receipt.sha256_bytes(b"turn-pre")
+    h1 = lab_receipt.sha256_bytes(b"turn-post")
+    canon = to_canonical_thought_receipt({"receipt_id": "smoke-1"}, h0, h1)
+    assert lab_receipt.verify_receipt(canon) == []
+    assert canon["layer"] == "conversation_bundle"
+
+    # 3. AdapterEigenProjector separated from alignment EigenProjector
+    fla_src = (LAB_ROOT / "EIGEN_HOLO/holo/weights/pipeline/03_adapter/flat_llm_adapter.py").read_text(encoding="utf-8")
+    assert "class AdapterEigenProjector" in fla_src

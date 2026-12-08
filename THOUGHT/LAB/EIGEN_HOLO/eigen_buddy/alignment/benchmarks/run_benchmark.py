@@ -20,8 +20,14 @@ import numpy as np
 from scipy.stats import spearmanr, pearsonr
 from scipy.spatial.distance import cdist
 
-# Add parent to path for imports
-sys.path.insert(0, str(Path(__file__).parent.parent))
+# Add eigen_buddy root (parent of ``lib/``) to path for ``lib.*`` imports.
+_EIGEN_BUDDY_ROOT = next(
+    p for p in Path(__file__).resolve().parents
+    if (p / "lib" / "__init__.py").is_file()
+    and (p / "_lib" / "alignment" / "__init__.py").is_file()
+)
+if str(_EIGEN_BUDDY_ROOT) not in sys.path:
+    sys.path.insert(0, str(_EIGEN_BUDDY_ROOT))
 
 from lib import mds, procrustes, protocol
 from lib.adapters import SentenceTransformersAdapter

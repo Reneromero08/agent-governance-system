@@ -136,6 +136,7 @@ def test_bundle_verify_with_relative_path():
     """Verify bundle with relative directory path."""
     tmpdir = tempfile.mkdtemp()
     bundle_dir = create_minimal_bundle(tmpdir)
+    original_cwd = os.getcwd()
 
     try:
         os.chdir(tmpdir)
@@ -145,7 +146,7 @@ def test_bundle_verify_with_relative_path():
         assert result["status"] == "success"
         assert "bundle_id" in result
     finally:
-        os.chdir("D:\\CCC 2.0\\AI\\agent-governance-system")
+        os.chdir(original_cwd)
         shutil.rmtree(tmpdir)
 
 

@@ -10,10 +10,21 @@ scalar formulas behind the shared eigenspectrum readouts:
   power_law_alpha                 slope of log(lambda) vs log(k)
 
 qgt_lib.participation_ratio is the pinned native implementation of the same
-quantity. This module reproduces its definition exactly in pure Python so that
-consumers without the qgt bindings (FORM, EIGEN_BUDDY, HOLO, FERAL analysis)
-get bit-comparable scalar results. It is a parity implementation, not a second
-definition.
+quantity. This module reproduces that formula in pure Python so consumers
+without the qgt bindings (FORM, EIGEN_BUDDY, HOLO, FERAL analysis) get the same
+scalar results. It is a parity implementation, not a second definition.
+
+Parity contract:
+  - On non-degenerate positive spectra whose eigenvalues all exceed the qgt
+    ``1e-10`` noise floor (and whose squared sum clears ``1e-20``), the two
+    agree to floating-point precision: same descending order, same
+    ``(sum lambda)^2 / sum(lambda^2)`` formula.
+  - Degenerate and sub-floor input differs by design. This module keeps every
+    finite positive eigenvalue and returns ``NaN`` for an empty or all-zero
+    spectrum. ``qgt.participation_ratio`` drops eigenvalues ``<= 1e-10`` and
+    returns ``0.0`` when none remain or ``sum(lambda^2) < 1e-20``. Callers that
+    need one sentinel must normalize ``NaN`` and ``0.0``; callers that need the
+    qgt behaviour should map ``NaN`` to ``0.0``.
 
 Conventions:
   - Eigenvalues are variances and are treated as non-negative.
@@ -59,8 +70,10 @@ def _positive_spectrum(eigenvalues) -> List[float]:
 def participation_ratio(eigenvalues) -> float:
     """Compute PR = (sum lambda)^2 / sum(lambda^2).
 
-    This is the effective number of modes carrying variance. Identical to the
-    qgt_lib.participation_ratio definition.
+    This is the effective number of modes carrying variance. It matches
+    the qgt_lib.participation_ratio formula on every non-degenerate positive
+    spectrum; the documented difference is the degenerate case: an empty or
+    all-zero spectrum returns NaN here, while qgt returns 0.0.
 
     Args:
         eigenvalues: iterable of non-negative variances.

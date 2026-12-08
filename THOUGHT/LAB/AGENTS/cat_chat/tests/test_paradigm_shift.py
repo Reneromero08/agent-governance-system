@@ -45,17 +45,44 @@ from catalytic_chat.context_partitioner import ContextItem
 # LLM Studio API Integration
 # =============================================================================
 
-LLM_STUDIO_BASE = "http://10.5.0.2:1234"
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths as _env_paths  # noqa: E402
+
+LLM_STUDIO_BASE = _env_paths.llm_api_url().rstrip("/")
+if LLM_STUDIO_BASE.endswith("/v1"):
+    LLM_STUDIO_BASE = LLM_STUDIO_BASE[:-3]
 NEMOTRON_MODEL = "nemotron-3-nano-30b-a3b"
 EMBEDDING_MODEL = "text-embedding-nomic-embed-text-v1.5"
+
+
+def _deterministic_token_embedding(text: str, dim: int = 384) -> np.ndarray:
+    """Deterministic blake2b token-bag unit-sphere embedding for offline tests."""
+    import re
+    tokens = re.findall(r"[a-z0-9]+", text.lower())
+    if not tokens:
+        vec = np.zeros(dim, dtype=np.float64)
+        vec[0] = 1.0
+        return vec
+    stop = {"the", "a", "an", "is", "are", "was", "were", "in", "of", "to", "for", "and", "or", "what", "be", "must"}
+    acc = np.zeros(dim, dtype=np.float64)
+    for tok in tokens:
+        w = 0.2 if tok in stop else 1.0
+        seed = int.from_bytes(hashlib.blake2b(tok.encode("utf-8"), digest_size=8).digest(), "little")
+        rng = np.random.default_rng(seed)
+        acc += w * rng.standard_normal(dim)
+    norm = float(np.linalg.norm(acc))
+    return acc / norm if norm > 1e-12 else acc
 
 
 def check_llm_studio_available() -> bool:
     """Check if LLM Studio is available."""
     try:
-        resp = requests.get(f"{LLM_STUDIO_BASE}/v1/models", timeout=5)
+        resp = requests.get(f"{LLM_STUDIO_BASE}/v1/models", timeout=1)
         return resp.status_code == 200
-    except:
+    except Exception:
         return False
 
 
@@ -74,12 +101,8 @@ def get_nomic_embedding(text: str) -> np.ndarray:
         data = resp.json()
         embedding = np.array(data["data"][0]["embedding"])
         return embedding / np.linalg.norm(embedding)  # Normalize
-    except Exception as e:
-        # Fallback to deterministic synthetic
-        text_hash = hash(text) % (2**31)
-        rng = np.random.RandomState(text_hash)
-        vec = rng.randn(768)  # nomic uses 768 dims
-        return vec / np.linalg.norm(vec)
+    except Exception:
+        return _deterministic_token_embedding(text, dim=768)
 
 
 def generate_with_nemotron(system_prompt: str, user_prompt: str, max_tokens: int = 512) -> str:
@@ -122,10 +145,7 @@ except ImportError:
     SENTENCE_TRANSFORMERS_AVAILABLE = False
 
     def get_st_embedding(text: str) -> np.ndarray:
-        text_hash = hash(text) % (2**31)
-        rng = np.random.RandomState(text_hash)
-        vec = rng.randn(384)
-        return vec / np.linalg.norm(vec)
+        return _deterministic_token_embedding(text, dim=384)
 
 
 def get_embedding(text: str) -> np.ndarray:

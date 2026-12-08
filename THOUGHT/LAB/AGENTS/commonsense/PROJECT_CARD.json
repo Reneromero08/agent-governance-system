@@ -16,7 +16,7 @@
     "unfinished _BETA nodes as results"
   ],
   "bridges": [
-    "canonical CODEBOOK.json owner (referenced in docs; not yet imported by cat_chat)",
+    "canonical CODEBOOK.json consumed by AGENTS/cat_chat/catalytic_chat/spc_bridge.py",
     "absorbs LIL_Q E-gated tiny-model evidence",
     "meta-logic spine intended for FERAL_RESIDENT",
     "symbol grammar shared with FORMULA SPC"

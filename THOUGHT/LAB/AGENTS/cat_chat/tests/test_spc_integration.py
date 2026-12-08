@@ -33,7 +33,7 @@ from catalytic_chat.cortex_expansion_resolver import CortexExpansionResolver
 @pytest.fixture
 def repo_root():
     """Return the project root path."""
-    return Path(__file__).resolve().parents[4]
+    return Path(__file__).resolve().parents[5]
 
 
 @pytest.fixture

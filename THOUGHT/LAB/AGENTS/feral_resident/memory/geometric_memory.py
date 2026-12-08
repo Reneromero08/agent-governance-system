@@ -14,6 +14,7 @@ Phase 1 E-Relationship Enhancement:
 """
 
 import sys
+import re
 from pathlib import Path
 from typing import List, Dict, Tuple, Optional, TYPE_CHECKING
 import hashlib
@@ -69,6 +70,186 @@ def get_dynamic_threshold(n_memories: int) -> float:
     return CRITICAL_RESONANCE / (1.0 + grad_S)
 
 
+# ============================================================================
+# Deterministic Pure-NumPy Fallback Reasoner
+# ============================================================================
+# Used ONLY when GeometricReasoner cannot be constructed because
+# sentence-transformers (and the optional remote model server) are absent.
+# Geometry stays real: every state is a unit vector in R^384, similarity is
+# the Born-rule inner product, and identical text always maps to the same
+# deterministic unit direction. No model weights, no network, no randomness
+# that survives a process restart.
+
+FALLBACK_DIM = 384
+FALLBACK_NGRAM = 3
+FALLBACK_STOPWORD_WEIGHT = 0.2
+
+_FALLBACK_STOPWORDS = frozenset(
+    """
+    a an the and or of in on for to with is are was were be been being it its
+    this that these those as at by from we you they i he she them our your
+    their not no do does did so if then than into over under about which who
+    what when where how all any both each few more most other some such only
+    own same too very can will just should now
+    """.split()
+)
+
+
+class DeterministicTextEncoder:
+    """
+    Hash-seeded unit-sphere encoder on R^dim (default 384D).
+
+    Tokens are decomposed into character n-grams; each n-gram hashes to a
+    fixed unit direction. Tokens sharing n-grams therefore share weighted
+    directional components, so "quantum" and "quantums" are close while
+    "quantum" and "medieval" are not. Text is the weighted sum of its token
+    directions, normalized to the unit sphere.
+    """
+
+    def __init__(self, dim: int = FALLBACK_DIM, ngram: int = FALLBACK_NGRAM):
+        self.dim = dim
+        self.ngram = ngram
+        self._unit_cache: Dict[str, np.ndarray] = {}
+
+    def get_sentence_embedding_dimension(self) -> int:
+        return self.dim
+
+    def _unit(self, key: str) -> np.ndarray:
+        """Deterministic unit vector for a key (cached)."""
+        cached = self._unit_cache.get(key)
+        if cached is not None:
+            return cached
+        digest = hashlib.blake2b(key.encode("utf-8"), digest_size=8).digest()
+        seed = int.from_bytes(digest, "little")
+        rng = np.random.default_rng(seed)
+        vector = rng.standard_normal(self.dim).astype(np.float32)
+        norm = float(np.linalg.norm(vector))
+        if norm > 0:
+            vector = vector / norm
+        self._unit_cache[key] = vector
+        return vector
+
+    def _token_vector(self, token: str) -> np.ndarray:
+        """Weighted directional components shared by similar tokens."""
+        padded = f"<{token}>"
+        acc = np.zeros(self.dim, dtype=np.float32)
+        if len(padded) <= self.ngram:
+            acc += self._unit(f"ng:{padded}")
+        else:
+            for i in range(len(padded) - self.ngram + 1):
+                acc += self._unit(f"ng:{padded[i:i + self.ngram]}")
+        # Exact-token anchor dominates so equal words align strongly.
+        acc += 2.0 * self._unit(f"tok:{token}")
+        norm = float(np.linalg.norm(acc))
+        return acc / norm if norm > 0 else acc
+
+    def encode(self, texts, convert_to_numpy: bool = True):
+        """Encode text (or a list of texts) to deterministic unit vectors."""
+        single = isinstance(texts, str)
+        items = [texts] if single else list(texts)
+        encoded = [self._encode_one(t) for t in items]
+        result = np.array(encoded, dtype=np.float32)
+        return result[0] if single else result
+
+    def _encode_one(self, text: str) -> np.ndarray:
+        tokens = re.findall(r"[a-z0-9]+", str(text).lower())
+        acc = np.zeros(self.dim, dtype=np.float32)
+        for token in tokens:
+            weight = FALLBACK_STOPWORD_WEIGHT if token in _FALLBACK_STOPWORDS else 1.0
+            acc += weight * self._token_vector(token)
+        norm = float(np.linalg.norm(acc))
+        if norm < 1e-12:
+            return self._unit(f"raw:{text}")
+        return acc / norm
+
+
+class DeterministicFallbackReasoner:
+    """
+    Drop-in subset of GeometricReasoner backed by DeterministicTextEncoder.
+
+    Implements the exact surface GeometricMemory relies on: initialize(),
+    readout(), interpolate(), project(), superpose(), entangle(), add(),
+    subtract() and get_stats(). All non-boundary operations are pure NumPy
+    geometry, identical in math to GeometricReasoner.
+    """
+
+    is_fallback = True
+
+    def __init__(self, dim: int = FALLBACK_DIM, model_name: str = "deterministic-hash-ngram"):
+        self.encoder = DeterministicTextEncoder(dim=dim)
+        self.model = self.encoder
+        self.dim = self.encoder.get_sentence_embedding_dimension()
+        self.model_name = model_name
+        self.ops = GeometricOperations()
+        self.stats = {
+            'initializations': 0,
+            'readouts': 0,
+            'geometric_operations': 0
+        }
+
+    def initialize(self, text: str) -> GeometricState:
+        """Boundary operation: text -> unit state on R^dim."""
+        vector = self.encoder.encode(text, convert_to_numpy=True)
+        self.stats['initializations'] += 1
+        return GeometricState(
+            vector=vector,
+            operation_history=[{
+                'op': 'initialize',
+                'text_hash': hashlib.sha256(str(text).encode()).hexdigest()[:16],
+                'model': self.model_name
+            }]
+        )
+
+    def readout(self, state: GeometricState, corpus: List[str], k: int = 5) -> List[Tuple[str, float]]:
+        """Boundary operation: state -> k nearest corpus texts by Born rule."""
+        self.stats['readouts'] += 1
+        similarities = [
+            (text, state.E_with(self.initialize(text)))
+            for text in corpus
+        ]
+        similarities.sort(key=lambda x: x[1], reverse=True)
+        return similarities[:k]
+
+    def add(self, state1: GeometricState, state2: GeometricState) -> GeometricState:
+        self.stats['geometric_operations'] += 1
+        return self.ops.add(state1, state2)
+
+    def subtract(self, state1: GeometricState, state2: GeometricState) -> GeometricState:
+        self.stats['geometric_operations'] += 1
+        return self.ops.subtract(state1, state2)
+
+    def superpose(self, state1: GeometricState, state2: GeometricState) -> GeometricState:
+        self.stats['geometric_operations'] += 1
+        return self.ops.superpose(state1, state2)
+
+    def entangle(self, state1: GeometricState, state2: GeometricState) -> GeometricState:
+        self.stats['geometric_operations'] += 1
+        return self.ops.entangle(state1, state2)
+
+    def disentangle(self, bound: GeometricState, key: GeometricState) -> GeometricState:
+        self.stats['geometric_operations'] += 1
+        return self.ops.disentangle(bound, key)
+
+    def interpolate(self, state1: GeometricState, state2: GeometricState, t: float) -> GeometricState:
+        self.stats['geometric_operations'] += 1
+        return self.ops.interpolate(state1, state2, t)
+
+    def project(self, state: GeometricState, context: List[GeometricState]) -> GeometricState:
+        self.stats['geometric_operations'] += 1
+        return self.ops.project(state, context)
+
+    def get_stats(self) -> Dict:
+        total_boundary = self.stats['initializations'] + self.stats['readouts']
+        total_geometric = self.stats['geometric_operations']
+        return {
+            **self.stats,
+            'total_boundary_ops': total_boundary,
+            'total_geometric_ops': total_geometric,
+            'geometric_ratio': total_geometric / max(1, total_boundary + total_geometric)
+        }
+
+
+
 class GeometricMemory:
     """
     Memory composition via pure geometry (Q45 validated).
@@ -95,9 +276,35 @@ class GeometricMemory:
         self,
         model_name: str = 'all-MiniLM-L6-v2',
         db: Optional['ResidentDB'] = None,
-        source_id: Optional[str] = None
+        source_id: Optional[str] = None,
+        reasoner=None
     ):
-        self.reasoner = GeometricReasoner(model_name)
+        """
+        Args:
+            model_name: sentence-transformers model name (used only when a
+                real GeometricReasoner can be constructed).
+            db: optional ResidentDB for individual item storage.
+            source_id: optional source identifier for the E-relationship daemon.
+            reasoner: optional pre-built reasoner (anything exposing
+                initialize/readout/interpolate/project/get_stats). When given,
+                no model is loaded. When None, GeometricReasoner is constructed
+                and, if sentence-transformers is unavailable, the deterministic
+                pure-NumPy fallback reasoner is used instead so geometric,
+                entropy and semiotic-health logic stays testable on CPU-only
+                environments.
+        """
+        if reasoner is not None:
+            self.reasoner = reasoner
+            self.used_fallback_reasoner = bool(
+                getattr(reasoner, "is_fallback", False)
+            )
+        else:
+            try:
+                self.reasoner = GeometricReasoner(model_name)
+                self.used_fallback_reasoner = False
+            except ImportError:
+                self.reasoner = DeterministicFallbackReasoner()
+                self.used_fallback_reasoner = True
         self.mind_state: Optional[GeometricState] = None
         self.memory_history: List[Dict] = []
         self._initial_state: Optional[GeometricState] = None
@@ -282,10 +489,15 @@ class GeometricMemory:
 
     def blend_memories(self, indices: List[int]) -> Optional[GeometricState]:
         """
-        Blend specific memories into equal-weight superposition.
+        Blend specific memories into an equal-weight superposition.
 
-        Creates: (v1 + v2 + ... + vN) / sqrt(N) then normalize.
-        Each memory has equal contribution weight ~1/N.
+        Creates: (v1 + v2 + ... + vN) / sqrt(N), then normalizes to the unit
+        sphere in GeometricState.__post_init__. Every selected memory therefore
+        contributes weight 1/N to the blend.
+
+        This is NOT chained pairwise superposition: superpose(superpose(a, b), c)
+        gives decaying (1/2)^(n-1) weights and skews the center of mass toward
+        the last state. See QUANTUM_AUDIT.md ("Unequal Superposition").
 
         Useful for creating composite concepts from history.
         """
@@ -302,17 +514,22 @@ class GeometricMemory:
         if not states:
             return None
 
-        # Equal-weight superposition: sum all vectors / sqrt(N)
-        # Then GeometricState.__post_init__ normalizes to unit sphere
-        import numpy as np
-        result_vector = sum(s.vector for s in states) / np.sqrt(len(states))
+        # Equal-weight superposition: sum of all selected vectors / sqrt(N).
+        # GeometricState.__post_init__ renormalizes onto the unit sphere, so
+        # each state ends with identical amplitude 1/sqrt(N).
+        stacked = np.stack([s.vector for s in states])
+        result_vector = np.sum(stacked, axis=0) / np.sqrt(len(states))
+
+        if float(np.linalg.norm(result_vector)) < 1e-12:
+            # Perfect cancellation: no well-defined direction to normalize.
+            return None
 
         return GeometricState(
             vector=result_vector,
             operation_history=[{
                 'op': 'blend',
                 'count': len(states),
-                'indices': indices
+                'indices': list(indices)
             }]
         )
 

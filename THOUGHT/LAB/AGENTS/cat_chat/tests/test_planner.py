@@ -10,6 +10,7 @@ from pathlib import Path
 from catalytic_chat.planner import Planner, PlannerError, post_request_and_plan, verify_plan_stored
 
 TESTS_DIR = Path(__file__).parent / "fixtures"
+CAT_CHAT_ROOT = Path(__file__).resolve().parent.parent
 
 
 def load_fixture(name: str) -> dict:
@@ -172,8 +173,9 @@ def test_plan_request_dry_run_missing_symbol_does_not_fail():
         tmp_root = Path(tmp_path)
 
         shutil.copytree(
-            Path.cwd() / "THOUGHT" / "LAB" / "CAT_CHAT",
-            tmp_root / "THOUGHT" / "LAB" / "CAT_CHAT"
+            CAT_CHAT_ROOT,
+            tmp_root / "THOUGHT" / "LAB" / "AGENTS" / "cat_chat",
+            ignore=shutil.ignore_patterns("_generated", "__pycache__", "*.pyc")
         )
 
         fixture_path = TESTS_DIR / "plan_request_missing_symbol.json"
@@ -231,8 +233,9 @@ def test_plan_request_idempotent_rerun_no_unique_constraint():
         tmp_root = Path(tmp_path)
 
         shutil.copytree(
-            Path.cwd() / "THOUGHT" / "LAB" / "CAT_CHAT",
-            tmp_root / "THOUGHT" / "LAB" / "CAT_CHAT"
+            CAT_CHAT_ROOT,
+            tmp_root / "THOUGHT" / "LAB" / "AGENTS" / "cat_chat",
+            ignore=shutil.ignore_patterns("_generated", "__pycache__", "*.pyc")
         )
 
         request = load_fixture("plan_request_no_symbols.json")

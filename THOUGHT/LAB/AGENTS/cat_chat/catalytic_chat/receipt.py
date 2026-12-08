@@ -6,7 +6,9 @@ Deterministic receipt emission from bundle execution.
 """
 
 import hashlib
+import importlib.util
 import json
+import sys
 from pathlib import Path
 from typing import Dict, Any, List, Optional
 
@@ -447,3 +449,82 @@ def find_receipt_chain(receipts_dir: Path, run_id: str) -> List[Dict[str, Any]]:
 
     sorted_receipts_with_files = sorted(receipts_with_files, key=ordering_key)
     return [receipt for receipt, _ in sorted_receipts_with_files]
+
+
+# =============================================================================
+# Canonical Thought Receipt Bridge
+# =============================================================================
+
+_CANONICAL_RECEIPT_MODULE = "thought_lab_canonical_receipt"
+
+
+def _load_canonical_receipt_module():
+    """Load ``THOUGHT/LAB/_lib/receipt.py`` under a private module name.
+
+    A private name avoids colliding with ``catalytic_chat.receipt`` (also named
+    ``receipt``) in ``sys.modules``.
+    """
+    module = sys.modules.get(_CANONICAL_RECEIPT_MODULE)
+    if module is not None:
+        return module
+
+    lab_lib = Path(__file__).resolve().parents[3] / "_lib" / "receipt.py"
+    spec = importlib.util.spec_from_file_location(_CANONICAL_RECEIPT_MODULE, str(lab_lib))
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Cannot load canonical receipt builder from {lab_lib}")
+
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[_CANONICAL_RECEIPT_MODULE] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def to_canonical_thought_receipt(
+    receipt_dict: Dict[str, Any],
+    pre_sha256: str,
+    post_sha256: str,
+    parent_receipt_hash: Optional[str] = None
+) -> Dict[str, Any]:
+    """Project a CAT Chat receipt onto the canonical Thought receipt schema.
+
+    Delegates to ``THOUGHT/LAB/_lib/receipt.py`` with
+    ``layer="conversation_bundle"``. Purely additive: the CAT Chat receipt
+    format and its own hashing/verification are untouched.
+
+    Args:
+        receipt_dict: CAT Chat receipt produced by the bundle executor
+        pre_sha256: Substrate digest before the conversation turn
+        post_sha256: Substrate digest after the conversation turn
+        parent_receipt_hash: Optional canonical parent receipt hash
+
+    Returns:
+        Canonical receipt dictionary (``thought.catalytic_receipt.v1``)
+    """
+    builder = _load_canonical_receipt_module()
+
+    receipt_dict = receipt_dict or {}
+    operation = receipt_dict.get("operation")
+    if not isinstance(operation, str) or not operation:
+        operation = "bundle_execution"
+
+    metadata = {
+        "source": "cat_chat",
+        "cat_chat_receipt_version": receipt_dict.get("receipt_version"),
+        "cat_chat_receipt_hash": receipt_dict.get("receipt_hash"),
+        "run_id": receipt_dict.get("run_id"),
+        "job_id": receipt_dict.get("job_id"),
+        "bundle_id": receipt_dict.get("bundle_id"),
+        "plan_hash": receipt_dict.get("plan_hash"),
+        "root_hash": receipt_dict.get("root_hash"),
+        "outcome": receipt_dict.get("outcome"),
+    }
+
+    return builder.build_receipt(
+        layer="conversation_bundle",
+        operation=operation,
+        pre_sha256=pre_sha256,
+        post_sha256=post_sha256,
+        parent_receipt_hash=parent_receipt_hash,
+        pure_catalytic=False,
+        metadata=metadata,
+    )

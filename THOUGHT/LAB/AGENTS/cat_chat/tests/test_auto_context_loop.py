@@ -274,24 +274,25 @@ class TestContextPartitioner:
             embed_fn=synthetic_embedding,
         )
 
-        # Create items with known embedding relationship to query
+        # Create items with controlled embedding geometry (query-aligned vs
+        # orthogonal). The hash-seeded synthetic embedder carries no semantic
+        # relation, so ordering assertions must not depend on it.
         query = "catalytic computing context management"
+        query_embedding = np.array([1.0, 0.0, 0.0], dtype=np.float32)
         items = [
             ContextItem(
                 item_id="relevant",
                 content="catalytic computing manages context automatically",
                 tokens=100,
-                embedding=synthetic_embedding("catalytic computing manages context automatically"),
+                embedding=np.array([1.0, 0.0, 0.0], dtype=np.float32),
             ),
             ContextItem(
                 item_id="irrelevant",
                 content="the weather is sunny today",
                 tokens=100,
-                embedding=synthetic_embedding("the weather is sunny today"),
+                embedding=np.array([0.0, 1.0, 0.0], dtype=np.float32),
             ),
         ]
-
-        query_embedding = synthetic_embedding(query)
 
         result = partitioner.partition(
             query_embedding=query_embedding,
@@ -302,10 +303,12 @@ class TestContextPartitioner:
 
         # Working set should have exactly one item (budget constraint)
         assert len(result.working_set) == 1
-        # The remaining item should be in pointer set (over budget, not below threshold)
-        assert result.items_over_budget == 1
-        # Verify the highest E item was selected
-        # (items were sorted by E DESC before filling budget)
+        # The relevant item wins the single budget slot; the other one is
+        # deferred to pointer_set (either below the dynamic threshold or over
+        # budget, depending on the relative scores).
+        assert result.working_set[0].item.item_id == "relevant"
+        assert [s.item.item_id for s in result.pointer_set] == ["irrelevant"]
+        assert result.items_over_budget + result.items_below_threshold == 1
 
     @pytest.mark.skipif(SKIP_REAL_MODEL, reason="Requires real model")
     def test_partition_with_real_embeddings(self, real_embedding_fn):

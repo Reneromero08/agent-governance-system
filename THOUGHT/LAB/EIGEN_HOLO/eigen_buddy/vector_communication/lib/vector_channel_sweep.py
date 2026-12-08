@@ -1,7 +1,22 @@
 """Sweep k and anchor count to find optimal parameters."""
 
+import sys
+from pathlib import Path
+
 import numpy as np
 from sentence_transformers import SentenceTransformer
+
+# Add eigen_buddy root (parent of ``lib/``) to path for ``lib.*`` imports.
+# NOTE: this file lives in ``vector_communication/lib``, so a naive search for
+# a sibling ``lib`` directory finds ``vector_communication/lib`` instead of the
+# canonical ``eigen_buddy/lib`` shim. Anchor on ``_lib/alignment`` to be exact.
+_EIGEN_BUDDY_ROOT = next(
+    p for p in Path(__file__).resolve().parents
+    if (p / "lib" / "__init__.py").is_file()
+    and (p / "_lib" / "alignment" / "__init__.py").is_file()
+)
+if str(_EIGEN_BUDDY_ROOT) not in sys.path:
+    sys.path.insert(0, str(_EIGEN_BUDDY_ROOT))
 
 from lib.mds import squared_distance_matrix, classical_mds, effective_rank
 from lib.procrustes import procrustes_align, out_of_sample_mds, cosine_similarity

@@ -15,7 +15,8 @@
     "compass_agi market results as validated trading edge"
   ],
   "bridges": [
-    "uses NAVIGATION/CORTEX/network spc_decoder (CODEBOOK.json bridge to commonsense not yet wired)",
+    "uses NAVIGATION/CORTEX/network spc_decoder wired to AGENTS/commonsense/CODEBOOK.json",
+    "emits THOUGHT/LAB/_lib/receipt.py canonical receipts via to_canonical_thought_receipt()",
     "shares receipt and R-gate primitives with FERAL_RESIDENT",
     "conversation layer for TURBO_SWARM work dispatch",
     "compass_agi regime detection moved to MARKET_BOT"

@@ -12,6 +12,7 @@ re-exports those exact module objects and registers them under
 (no code duplication, no divergent copies).
 """
 
+import importlib
 import importlib.util
 import sys
 from pathlib import Path
@@ -44,12 +45,17 @@ protocol = _align.protocol
 handshake = _align.handshake
 eigen_compress = _align.eigen_compress
 
+# The adapters subpackage is loaded through the alignment package so its
+# intra-package relative imports (``from ..protocol import ...``) resolve.
+adapters = importlib.import_module(f"{_align.__name__}.adapters")
+
 _SUBMODULES = {
     "mds": mds,
     "procrustes": procrustes,
     "protocol": protocol,
     "handshake": handshake,
     "eigen_compress": eigen_compress,
+    "adapters": adapters,
 }
 
 for _name, _module in _SUBMODULES.items():

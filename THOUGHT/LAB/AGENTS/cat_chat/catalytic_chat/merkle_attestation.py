@@ -71,17 +71,13 @@ def sign_merkle_root(
     if len(signing_key_hex) not in (64, 128):
         raise MerkleAttestationError("signing_key must be 64 or 128 hex characters (32 or 64 bytes)")
 
-    try:
-        from nacl.signing import SigningKey
-        from nacl.exceptions import BadSignatureError
-    except ImportError:
-        raise MerkleAttestationError("PyNaCl library required for signing. Install: pip install pynacl")
+    from catalytic_chat.ed25519_compat import load_private_key
 
     signing_key_bytes = _hex_to_bytes(signing_key_hex)
     merkle_root_bytes = _hex_to_bytes(merkle_root_hex)
 
-    sk = SigningKey(signing_key_bytes)
-    vk = sk.verify_key.encode()
+    sk = load_private_key(signing_key_bytes, MerkleAttestationError)
+    vk = sk.public_key().public_bytes_raw()
     public_key_bytes = vk
 
     vid_bytes = validator_id.encode('utf-8') if validator_id is not None else b""
@@ -89,7 +85,7 @@ def sign_merkle_root(
 
     msg = b"CAT_CHAT_MERKLE_V1:" + merkle_root_bytes + b"|VID:" + vid_bytes + b"|BID:" + bid_bytes + b"|PK:" + public_key_bytes
 
-    sig = sk.sign(msg).signature
+    sig = sk.sign(msg)
 
     attestation = {
         "scheme": "ed25519",
@@ -143,13 +139,9 @@ def verify_merkle_attestation(att: Dict[str, Any]) -> None:
     if len(sig_bytes) != 64:
         raise MerkleAttestationError("invalid signature length (must be 64 bytes)")
 
-    try:
-        from nacl.signing import VerifyKey
-        from nacl.exceptions import BadSignatureError
-    except ImportError:
-        raise MerkleAttestationError("PyNaCl library required for verification. Install: pip install pynacl")
+    from catalytic_chat.ed25519_compat import InvalidSignature, load_public_key
 
-    vk = VerifyKey(vk_bytes)
+    vk = load_public_key(vk_bytes, MerkleAttestationError)
 
     validator_id = att.get("validator_id")
     build_id = att.get("build_id")
@@ -161,8 +153,8 @@ def verify_merkle_attestation(att: Dict[str, Any]) -> None:
     msg = b"CAT_CHAT_MERKLE_V1:" + merkle_root_bytes + b"|VID:" + vid_bytes + b"|BID:" + bid_bytes + b"|PK:" + vk_bytes
 
     try:
-        vk.verify(msg, sig_bytes)
-    except BadSignatureError:
+        vk.verify(sig_bytes, msg)
+    except InvalidSignature:
         raise MerkleAttestationError("bad signature")
 
 
@@ -224,17 +216,13 @@ def verify_merkle_attestation_with_trust(
     merkle_root_bytes = _hex_to_bytes(merkle_root_hex)
     msg = b"CAT_CHAT_MERKLE_V1:" + merkle_root_bytes + b"|VID:" + vid_bytes + b"|BID:" + bid_bytes + b"|PK:" + vk_bytes
 
-    try:
-        from nacl.signing import VerifyKey
-        from nacl.exceptions import BadSignatureError
-    except ImportError:
-        raise MerkleAttestationError("PyNaCl library required for verification. Install: pip install pynacl")
+    from catalytic_chat.ed25519_compat import InvalidSignature, load_public_key
 
-    vk = VerifyKey(vk_bytes)
+    vk = load_public_key(vk_bytes, MerkleAttestationError)
 
     try:
-        vk.verify(msg, sig_bytes)
-    except BadSignatureError:
+        vk.verify(sig_bytes, msg)
+    except InvalidSignature:
         raise MerkleAttestationError("bad signature")
 
     if strict:

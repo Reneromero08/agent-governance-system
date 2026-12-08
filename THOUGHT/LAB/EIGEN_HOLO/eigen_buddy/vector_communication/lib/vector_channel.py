@@ -10,11 +10,26 @@ The key insight: eigenvalue spectrum is INVARIANT across models,
 so the geometric structure is universal. Only orientation differs.
 """
 
+import sys
+from pathlib import Path
+
 import numpy as np
 from typing import Tuple, List, Dict, Any
 from dataclasses import dataclass
 import hashlib
 import json
+
+# Add eigen_buddy root (parent of ``lib/``) to path for ``lib.*`` imports.
+# NOTE: this file lives in ``vector_communication/lib``, so a naive search for
+# a sibling ``lib`` directory finds ``vector_communication/lib`` instead of the
+# canonical ``eigen_buddy/lib`` shim. Anchor on ``_lib/alignment`` to be exact.
+_EIGEN_BUDDY_ROOT = next(
+    p for p in Path(__file__).resolve().parents
+    if (p / "lib" / "__init__.py").is_file()
+    and (p / "_lib" / "alignment" / "__init__.py").is_file()
+)
+if str(_EIGEN_BUDDY_ROOT) not in sys.path:
+    sys.path.insert(0, str(_EIGEN_BUDDY_ROOT))
 
 # Import from existing lib
 from lib.mds import squared_distance_matrix, classical_mds, effective_rank

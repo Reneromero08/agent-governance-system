@@ -103,8 +103,14 @@ class LowRankAdapter(nn.Module):
         return sum(p.numel() for p in self.parameters())
 
 
-class EigenProjector(nn.Module):
-    """PCA-based projector (same as in eigen_gpt2.py)."""
+class AdapterEigenProjector(nn.Module):
+    """PCA-based projector for the PyTorch adapter pipeline.
+
+    This is the torch projector used by the low-rank K/V adapters (see
+    ``eigen_gpt2.py`` for the sibling local variant). It is distinct from the
+    NumPy ``EigenProjector`` in ``eigen_buddy/_lib/alignment/eigen_compress.py``
+    which drives LLM weight compression rather than attention adapters.
+    """
 
     def __init__(self, full_dim: int, k: int):
         super().__init__()
@@ -135,6 +141,11 @@ class EigenProjector(nn.Module):
 
     def decompress(self, x: torch.Tensor) -> torch.Tensor:
         return F.linear(x, self.proj.T) + self.mean
+
+
+# Legacy alias: older 03_adapter/ and 05_validate/ scripts import the torch
+# projector as ``EigenProjector``. Keep it bound to this module's torch class.
+EigenProjector = AdapterEigenProjector
 
 
 def compute_cosine_sim(a: torch.Tensor, b: torch.Tensor) -> float:
@@ -260,8 +271,8 @@ def benchmark_layer(
     scale = 1.0 / math.sqrt(head_dim)
 
     # Init projectors from this layer's activations
-    proj_k = EigenProjector(768, k_dim).to(device)
-    proj_v = EigenProjector(768, k_dim).to(device)
+    proj_k = AdapterEigenProjector(768, k_dim).to(device)
+    proj_v = AdapterEigenProjector(768, k_dim).to(device)
     proj_k.init_from_pca(acts_per_layer[layer_idx]['k'])
     proj_v.init_from_pca(acts_per_layer[layer_idx]['v'])
 

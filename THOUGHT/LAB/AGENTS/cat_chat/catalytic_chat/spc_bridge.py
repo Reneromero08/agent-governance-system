@@ -47,6 +47,27 @@ from spc_decoder import (
 )
 
 
+def _find_codebook_path(repo_root: Optional[Path] = None) -> Path:
+    """Locate the SPC CODEBOOK.json (moved under AGENTS/commonsense).
+
+    ``spc_decoder`` still defaults to the legacy ``THOUGHT/LAB/COMMONSENSE``
+    path, so the bridge resolves the live location explicitly and falls back
+    to the legacy path for older checkouts.
+    """
+    root = Path(repo_root) if repo_root is not None else _PROJECT_ROOT
+    root = root.resolve()
+    relative_candidates = (
+        ("THOUGHT", "LAB", "AGENTS", "commonsense", "CODEBOOK.json"),
+        ("THOUGHT", "LAB", "COMMONSENSE", "CODEBOOK.json"),
+    )
+    for base in (root, *root.parents):
+        for parts in relative_candidates:
+            candidate = base.joinpath(*parts)
+            if candidate.exists():
+                return candidate
+    return root.joinpath(*relative_candidates[0])
+
+
 @dataclass
 class SPCCompressionMetrics:
     """
@@ -171,7 +192,7 @@ class SPCBridge:
     def decoder(self) -> SPCDecoder:
         """Lazy load SPCDecoder."""
         if self._decoder is None:
-            self._decoder = SPCDecoder()
+            self._decoder = SPCDecoder(codebook_path=_find_codebook_path(self.repo_root))
         return self._decoder
 
     @property

@@ -18,7 +18,7 @@ import torch.nn.functional as F
 import numpy as np
 
 from flat_llm_adapter import (
-    LowRankAdapter, EigenProjector,
+    LowRankAdapter, AdapterEigenProjector,
     collect_activations_all_layers,
     compute_attention_output, compute_cosine_sim, compute_relative_error,
     compute_attention_output_train,
@@ -48,8 +48,8 @@ def train_adapter_layer(
     scale = 1.0 / math.sqrt(head_dim)
 
     # Init PCA projectors
-    proj_k = EigenProjector(768, k_dim).to(device)
-    proj_v = EigenProjector(768, k_dim).to(device)
+    proj_k = AdapterEigenProjector(768, k_dim).to(device)
+    proj_v = AdapterEigenProjector(768, k_dim).to(device)
     proj_k.init_from_pca(acts_per_layer[layer_idx]['k'])
     proj_v.init_from_pca(acts_per_layer[layer_idx]['v'])
 

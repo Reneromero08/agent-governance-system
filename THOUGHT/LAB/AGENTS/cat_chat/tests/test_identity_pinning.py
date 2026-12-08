@@ -18,15 +18,12 @@ from catalytic_chat.merkle_attestation import sign_merkle_root, verify_merkle_at
 
 def test_receipt_attestation_fails_on_build_id_mismatch_strict():
     """Test B: Receipt attestation fails on build_id mismatch in strict mode."""
-    try:
-        from nacl.signing import SigningKey
-    except ImportError:
-        pytest.skip("PyNaCl not installed")
+    from catalytic_chat.ed25519_compat import generate_private_key
 
-    signing_key = SigningKey.generate()
-    key_bytes = signing_key.encode()[:32]
-    vk = signing_key.verify_key
-    public_key_hex = vk.encode().hex()
+    signing_key = generate_private_key()
+    key_bytes = signing_key.private_bytes_raw()
+    vk = signing_key.public_key()
+    public_key_hex = vk.public_bytes_raw().hex()
 
     receipt = {
         "receipt_version": "1.0.0",
@@ -83,15 +80,12 @@ def test_receipt_attestation_fails_on_build_id_mismatch_strict():
 
 def test_merkle_attestation_fails_on_build_id_mismatch_strict():
     """Test C: Merkle attestation fails on build_id mismatch in strict mode."""
-    try:
-        from nacl.signing import SigningKey
-    except ImportError:
-        pytest.skip("PyNaCl not installed")
+    from catalytic_chat.ed25519_compat import generate_private_key
 
-    signing_key = SigningKey.generate()
-    key_bytes = signing_key.encode()[:32]
-    vk = signing_key.verify_key
-    public_key_hex = vk.encode().hex()
+    signing_key = generate_private_key()
+    key_bytes = signing_key.private_bytes_raw()
+    vk = signing_key.public_key()
+    public_key_hex = vk.public_bytes_raw().hex()
     signing_key_hex = key_bytes.hex()
 
     merkle_root = "a" * 64
@@ -132,15 +126,12 @@ def test_merkle_attestation_fails_on_build_id_mismatch_strict():
 
 def test_attestation_passes_without_build_id_when_not_pinned():
     """Test D: Attestation passes without build_id when not pinned in policy."""
-    try:
-        from nacl.signing import SigningKey
-    except ImportError:
-        pytest.skip("PyNaCl not installed")
+    from catalytic_chat.ed25519_compat import generate_private_key
 
-    signing_key = SigningKey.generate()
-    key_bytes = signing_key.encode()[:32]
-    vk = signing_key.verify_key
-    public_key_hex = vk.encode().hex()
+    signing_key = generate_private_key()
+    key_bytes = signing_key.private_bytes_raw()
+    vk = signing_key.public_key()
+    public_key_hex = vk.public_bytes_raw().hex()
 
     receipt = {
         "receipt_version": "1.0.0",
@@ -196,15 +187,12 @@ def test_attestation_passes_without_build_id_when_not_pinned():
 
 def test_attestation_passes_without_build_id_in_attestation():
     """Test D variant: Attestation passes when build_id not in attestation."""
-    try:
-        from nacl.signing import SigningKey
-    except ImportError:
-        pytest.skip("PyNaCl not installed")
+    from catalytic_chat.ed25519_compat import generate_private_key
 
-    signing_key = SigningKey.generate()
-    key_bytes = signing_key.encode()[:32]
-    vk = signing_key.verify_key
-    public_key_hex = vk.encode().hex()
+    signing_key = generate_private_key()
+    key_bytes = signing_key.private_bytes_raw()
+    vk = signing_key.public_key()
+    public_key_hex = vk.public_bytes_raw().hex()
 
     receipt = {
         "receipt_version": "1.0.0",
@@ -258,15 +246,12 @@ def test_attestation_passes_without_build_id_in_attestation():
 
 def test_trust_policy_with_pinned_build_id_enforced():
     """Test E: Trust policy with pinned build_id is enforced."""
-    try:
-        from nacl.signing import SigningKey
-    except ImportError:
-        pytest.skip("PyNaCl not installed")
+    from catalytic_chat.ed25519_compat import generate_private_key
 
-    signing_key = SigningKey.generate()
-    key_bytes = signing_key.encode()[:32]
-    vk = signing_key.verify_key
-    public_key_hex = vk.encode().hex()
+    signing_key = generate_private_key()
+    key_bytes = signing_key.private_bytes_raw()
+    vk = signing_key.public_key()
+    public_key_hex = vk.public_bytes_raw().hex()
 
     receipt = {
         "receipt_version": "1.0.0",
