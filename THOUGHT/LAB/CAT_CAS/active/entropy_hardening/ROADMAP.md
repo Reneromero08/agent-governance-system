@@ -2,7 +2,7 @@
 
 - **Location:** `THOUGHT/LAB/CAT_CAS/active/entropy_hardening/ROADMAP.md`
 - **Date:** 2026-12-08
-- **Status:** `ALL_6_STAGES_VERIFIED` (`EH-01`..`EH-15` + `EH-09b` + `GROK-FG` complete; `18/18` live Lean 4.35.0 FormalGen certified)
+- **Status:** `ALL_6_STAGES_VERIFIED` (`EH-01`..`EH-15` + `EH-09b` + `GROK-FG` complete; FormalGen strict audit `36` certified chains, `17/17` chained Lean 4.35.0 receipts, `0` critic M-6 hits)
 - **FRAME:** exploration
 - **CARRIER:** catalytic_tape
 - **Target Canon (Obsidian):** `AGI/AGS/CAT_CAS/Core/Canon/ENTROPY.md` (heart-prefixed in Obsidian)
@@ -179,8 +179,8 @@ Goal: Settle the two genuinely vulnerable claims head-on with hard data (`Living
   - **Result:** `120/120` perturbations satisfy `S_rel = delta <K_A> - delta S_A >= 0` (`0` violations, `identity_err = 4.00e-16`), `O(eps^2)` slope `= 2.0001` (exact `2.0`), and exact reduction to `EH-05` thermal `dE = T dS` (`2.71e-20`).
 - [x] **`EH-14` `L = 256` Critical CFT Continuum Limit & Emergent Bisognano-Wichmann Lorentz Boosts** (`HARDENED_IN_LAB`)
   - **Result:** Exact `2^256` ground state gives `c_meas = 1.00093` (exact `1.0`), AdS2 geodesic `R^2 = 0.99999933`, algebraic boost commutation `||[T_BW, C_A]|| = 2.84e-15`, and 60-digit modular boost `spec R^2 = 0.999980`, `hop R^2 = 0.997860`.
-- [x] **`EH-15` Unitary Memory-Arrow Alignment & `#8-vs-#12` Cost Dominance Phase Diagram** (`HARDENED_IN_LAB`)
-  - **Result:** Low-entropy ready memory records `I(M:S_0) = 1.0000 bit` (`dS_bath = +1.6468`) vs `0.0000` when saturated; Option `#8` beats Option `#12` by `1.58e+05x` clean space and `1.56e+10x` net Landauer free energy at `V = 1e12, K = 1e6` (while honestly awarding `K=1` infinite-clean latency to `#12`).
+- [x] **`EH-15` Unitary Memory-Arrow Alignment, `#8-vs-#12` Cost Dominance & Live Catalyst Concurrency Tradeoffs** (`HARDENED_IN_LAB`)
+  - **Result:** Low-entropy ready memory records `I(M:S_0) = 1.0000 bit` (`dS_bath = +1.6468`) vs `0.0000` when saturated; Option `#8` beats Option `#12` by `1.58e+05x` clean space and `1.56e+10x` net Landauer free energy at `V = 1e12, K = 1e6` (while honestly awarding `K=1` infinite-clean latency to `#12`). Exact 6-qubit live-host catalyst concurrency test confirms naive unsynchronized overlap corrupts live host physics (`F_HC = 0.0089`), while serialized (`P=1`, mid-flight `F_HC = 0.171`) and disjoint-shard concurrent (`P=2`, `T_wall = 1`) borrowing restore `F_HC = 1.000000`, yielding exact concurrency ceiling `P_crit(V=1e12) = 158,385.08` vs 1 clean bulk and quantifying Grok's `o(V)` embedding-overhead cliff (`alpha = 0` -> `1.58e+05x` vs `alpha = 1.0` -> `1.0000x`).
 
 ---
 

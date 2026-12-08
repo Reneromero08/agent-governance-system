@@ -1,29 +1,33 @@
 #!/usr/bin/env python3
-"""EH-15: Unitary Memory-Arrow Alignment & #8-vs-#12 Asymptotic Cost Dominance Phase Diagram.
+"""EH-15: Unitary Memory-Arrow Alignment, #8-vs-#12 Cost Dominance & Catalyst Concurrency Tradeoffs.
 
 FRAME: exploration
 CARRIER: catalytic_tape
 
-Defense target (Past Hypothesis Memory-Arrow Alignment & Grok's #8 vs #12 Cost Comparison):
+Defense target (Past Hypothesis Memory-Arrow Alignment, #8 vs #12 Cost, & Grok Concurrency/Serialization):
   1. Unitary Memory-Arrow Alignment (6-qubit exact model: Memory M, System S, Bath B, dim=64):
-     - Low-entropy ready branch (|0>_M |psi_S>_S |0^4>_B): unitary record CNOT(S->M) followed by
+     - Low-entropy ready branch (|0>_M |psi_S>_S |0^3>_B): unitary record CNOT(S->M) followed by
        S-B scrambling yields exact past-record mutual info I(M : S_init) == 1.000000 bit while
        bath entropy grows S(B): 0.0 -> > 0.8 bits (memory strictly records the lower-entropy side!).
      - High-entropy saturated branch (rho_M = I_2/2 matching a saturated thermal bath): the EXACT
        SAME unitary CNOT(S->M) yields I(M_post : S_init) == 0.000000 bits (0% record fidelity!).
-     - Proves inside unitary mechanics why internal observers capable of holding records always
-       experience the low-entropy boundary direction as their psychological/memory 'past'.
   2. Exact #8 (Catalytic Boundary) vs #12 (1:1 Bulk Run) Cost Dominance Phase Diagram:
      - Compares clean low-entropy space S_clean and net SI Landauer free energy E_net(K, V) across
-       bulk size V in {10^3, 10^6, 10^9, 10^12} bits and counterfactual run count K in {1, 10, 10^3, 10^6}:
-       * Option #12 (1:1 Real Bulk): S_clean = V, E_net = K * V * k_B T ln 2, T_wall = T.
-       * Option #8  (Catalytic Boundary, Williams O(sqrt(V log V)) clean space, 0 J reversible cycle,
-                     Q_query = 64 macro-invariant bits kept per run):
-                     S_clean = sqrt(V * log2(V)), E_net = K * Q_query * k_B T ln 2.
-     - Proves two exact regimes:
-       * Regime I  (infinite free clean space & energy, K=1, latency-bound): #12 wins on wall-clock time.
-       * Regime II (scarce clean space or K >= 10 counterfactuals in an aging high-entropy universe):
-         #8 dominates #12 asymptotically by > 10^5x in clean space and > 10^10x in net free energy!
+       bulk size V in {10^3, 10^6, 10^9, 10^12} bits and counterfactual run count K in {1, 10, 10^3, 10^6}.
+  3. Live Occupied Catalyst Concurrency vs. Serialization & Embedding Overhead (Grok's Final Point):
+     - Exact 6-qubit (dim=64) live-host test: 2 live host bulk qubits (H0, H1) maximally entangled
+       with 2 occupied catalyst boundary qubits (C0, C1) (I(H:C) == 4.0 bits), borrowed by 2
+       counterfactual runs (S1, S2):
+       (a) Serialized (P=1, T_wall=2): genuinely borrows HC mid-flight (F_HC_mid < 1) and restores
+           live host to F_HC == 1.000000, I(H:C) == 4.000000, fid_1 == fid_2 == 1.000000 (0 extra clean space).
+       (b) Naive unsynchronized concurrent overlap (P=2 on shared live C, T_wall=1): non-commuting
+           interference [B1, B2] != 0 corrupts live host physics (F_HC << 1, I(H:C) < 4.0) and outputs!
+       (c) Disjoint-shard concurrent borrowing (P=2 on C0 vs C1, T_wall=1): restores live host to
+           F_HC == 1.000000 and fid_1 == fid_2 == 1.000000, paying exact P-fold clean workspace.
+     - Exact P-way space-time-energy Pareto frontier & embedding-overhead cliff alpha*V:
+       Clean workspace stays below a single clean bulk V iff P < P_crit(V) = sqrt(V / log2(V))
+       (~158,385 at V=10^12), beats matched-latency #12(P) by constant sqrt(V/log2 V) for alpha=0,
+       and loses clean-space advantage once physical embedding overhead alpha >= 1 (quantifying o(V)).
 
 Emits evidence_eh15.json and a verified thought.catalytic_receipt.v1 record.
 """
@@ -186,22 +190,239 @@ def verify_option8_vs_option12_cost_dominance() -> Dict[str, Any]:
     }
 
 
+def _embed_gate_6q(gate: np.ndarray, targets: List[int]) -> np.ndarray:
+    """Embed a k-qubit gate onto bit positions `targets` (MSB=0..LSB=5) of a 6-qubit space."""
+    n = 6
+    dim = 1 << n
+    k = len(targets)
+    out = np.zeros((dim, dim), dtype=complex)
+    for col in range(dim):
+        in_sub = 0
+        for q in targets:
+            in_sub = (in_sub << 1) | ((col >> (n - 1 - q)) & 1)
+        for out_sub in range(1 << k):
+            amp = gate[out_sub, in_sub]
+            if abs(amp) > 1e-15:
+                row = col
+                for idx_bit, q in enumerate(targets):
+                    bit_val = (out_sub >> (k - 1 - idx_bit)) & 1
+                    shift = n - 1 - q
+                    row = (row & ~(1 << shift)) | (bit_val << shift)
+                out[row, col] += amp
+    return out
+
+
+def _reduced_rho_6q(psi: np.ndarray, keep: List[int]) -> np.ndarray:
+    n = 6
+    keep_s = sorted(keep)
+    trace_s = [q for q in range(n) if q not in keep_s]
+    mat = np.transpose(psi.reshape([2] * n), keep_s + trace_s).reshape(1 << len(keep_s), 1 << len(trace_s))
+    return mat @ mat.conj().T
+
+
+def verify_live_catalyst_concurrency_vs_serialization() -> Dict[str, Any]:
+    """Exact 6-qubit live-host concurrency/serialization test + P-way Pareto & alpha-overhead frontier.
+
+    Qubits (0..5): (H0, H1, C0, C1, S1, S2).
+      - Live host bulk (H0, H1) is maximally entangled with occupied catalyst boundary (C0, C1):
+        |Phi+_{H0,C0}> x |Phi+_{H1,C1}> -> I(H:C) = 4.0 bits, F_HC = 1.0.
+      - Counterfactual runs S1 and S2 start in distinct pure superposition states |psi_1>, |psi_2>
+        and must compute exact logical gates L1 = Rz(0.73), L2 = Rz(1.19) while borrowing C.
+    """
+    # Exact single- and two-qubit gates
+    cnot = np.array([
+        [1, 0, 0, 0],
+        [0, 1, 0, 0],
+        [0, 0, 0, 1],
+        [0, 0, 1, 0],
+    ], dtype=complex)
+    had = np.array([[1, 1], [1, -1]], dtype=complex) / math.sqrt(2.0)
+
+    def ry(theta: float) -> np.ndarray:
+        return np.array([
+            [math.cos(theta / 2.0), -math.sin(theta / 2.0)],
+            [math.sin(theta / 2.0), math.cos(theta / 2.0)],
+        ], dtype=complex)
+
+    def rz(theta: float) -> np.ndarray:
+        return np.diag([np.exp(-0.5j * theta), np.exp(0.5j * theta)])
+
+    # Initial live host + occupied catalyst + two counterfactual runs
+    phi_plus = np.array([1.0, 0.0, 0.0, 1.0], dtype=complex) / math.sqrt(2.0)
+    # Reorder (H0,C0,H1,C1) -> (H0,H1,C0,C1)
+    hc_raw = np.kron(phi_plus, phi_plus).reshape(2, 2, 2, 2)
+    psi_hc_target = np.transpose(hc_raw, (0, 2, 1, 3)).reshape(16)
+    psi_s1_init = np.array([math.cos(0.47), np.exp(0.83j) * math.sin(0.47)], dtype=complex)
+    psi_s2_init = np.array([math.cos(0.91), np.exp(1.37j) * math.sin(0.91)], dtype=complex)
+    psi_0 = np.kron(np.kron(psi_hc_target, psi_s1_init), psi_s2_init)
+
+    l1_1q = rz(0.73)
+    l2_1q = rz(1.19)
+    psi_s1_target = l1_1q @ psi_s1_init
+    psi_s2_target = l2_1q @ psi_s2_init
+    l1_6q = _embed_gate_6q(l1_1q, [4])
+    l2_6q = _embed_gate_6q(l2_1q, [5])
+
+    # Shared-catalyst borrow unitaries acting across BOTH live catalyst qubits (C0=2, C1=3):
+    # B1 = CNOT(C0->C1) @ Ry(0.9, C0) @ CNOT(S1->C0)
+    # B2 = CNOT(C1->C0) @ H(C1) @ CNOT(S2->C1)
+    # Notice: [B1, L1] == 0 and [B2, L2] == 0 (exact single-run catalytic uncomputation!),
+    # while [B1, B2] != 0 on the shared live catalyst (C0, C1)!
+    b1_shared = (
+        _embed_gate_6q(cnot, [2, 3])
+        @ _embed_gate_6q(ry(0.9), [2])
+        @ _embed_gate_6q(cnot, [4, 2])
+    )
+    b2_shared = (
+        _embed_gate_6q(cnot, [3, 2])
+        @ _embed_gate_6q(had, [3])
+        @ _embed_gate_6q(cnot, [5, 3])
+    )
+
+    def measure_state(psi: np.ndarray) -> Dict[str, float]:
+        rho_hc = _reduced_rho_6q(psi, [0, 1, 2, 3])
+        rho_h = _reduced_rho_6q(psi, [0, 1])
+        rho_c = _reduced_rho_6q(psi, [2, 3])
+        rho_s1 = _reduced_rho_6q(psi, [4])
+        rho_s2 = _reduced_rho_6q(psi, [5])
+        f_hc = float(np.real(np.vdot(psi_hc_target, rho_hc @ psi_hc_target)))
+        mi_hc = vn_bits(rho_h) + vn_bits(rho_c) - vn_bits(rho_hc)
+        fid_s1 = float(np.real(np.vdot(psi_s1_target, rho_s1 @ psi_s1_target)))
+        fid_s2 = float(np.real(np.vdot(psi_s2_target, rho_s2 @ psi_s2_target)))
+        return {
+            "live_host_fidelity_F_HC": round(f_hc, 12),
+            "live_host_mutual_info_I_HC_bits": round(mi_hc, 9),
+            "run1_output_fidelity": round(fid_s1, 12),
+            "run2_output_fidelity": round(fid_s2, 12),
+        }
+
+    # Protocol A: Serialized time-multiplexed borrowing (P=1, T_wall=2, 0 extra clean space)
+    psi_mid_run1 = b1_shared @ psi_0
+    mid_run1_f_hc = float(
+        np.real(np.vdot(psi_hc_target, _reduced_rho_6q(psi_mid_run1, [0, 1, 2, 3]) @ psi_hc_target))
+    )
+    rho_s1_hc_mid = _reduced_rho_6q(psi_mid_run1, [0, 1, 2, 3, 4])
+    mi_s1_hc_mid = (
+        vn_bits(_reduced_rho_6q(psi_mid_run1, [4]))
+        + vn_bits(_reduced_rho_6q(psi_mid_run1, [0, 1, 2, 3]))
+        - vn_bits(rho_s1_hc_mid)
+    )
+    psi_after_run1 = b1_shared.conj().T @ l1_6q @ psi_mid_run1
+    psi_serial_end = b2_shared.conj().T @ l2_6q @ b2_shared @ psi_after_run1
+    serial_res = measure_state(psi_serial_end)
+    serial_res["wall_clock_units"] = 2
+    serial_res["clean_workspace_multiplier"] = 1
+    serial_res["mid_flight_live_host_fidelity_F_HC"] = round(mid_run1_f_hc, 6)
+    serial_res["mid_flight_borrowing_I_S1_HC_bits"] = round(mi_s1_hc_mid, 6)
+
+    # Protocol B: Naive concurrent unsynchronized overlap on shared live catalyst (P=2, T_wall=1)
+    # Both runs borrow before either restores -> non-commuting interference [B1, B2] != 0!
+    psi_naive_concurrent = b2_shared.conj().T @ b1_shared.conj().T @ l2_6q @ l1_6q @ b2_shared @ b1_shared @ psi_0
+    naive_res = measure_state(psi_naive_concurrent)
+    naive_res["wall_clock_units"] = 1
+    naive_res["clean_workspace_multiplier"] = 1
+    naive_res["live_host_corrupted"] = bool(naive_res["live_host_fidelity_F_HC"] < 0.9)
+
+    # Protocol C: Disjoint-shard concurrent borrowing (P=2 on C0 vs C1, T_wall=1, 2x clean workspace)
+    b1_shard = _embed_gate_6q(ry(0.9), [2]) @ _embed_gate_6q(cnot, [4, 2])
+    b2_shard = _embed_gate_6q(had, [3]) @ _embed_gate_6q(cnot, [5, 3])
+    comm_shards = float(np.linalg.norm(b1_shard @ b2_shard - b2_shard @ b1_shard, ord="fro"))
+    assert comm_shards < 1e-13
+    psi_shard_mid = b2_shard @ b1_shard @ psi_0
+    shard_mid_f_hc = float(
+        np.real(np.vdot(psi_hc_target, _reduced_rho_6q(psi_shard_mid, [0, 1, 2, 3]) @ psi_hc_target))
+    )
+    psi_shard_end = b2_shard.conj().T @ b1_shard.conj().T @ l2_6q @ l1_6q @ psi_shard_mid
+    shard_res = measure_state(psi_shard_end)
+    shard_res["wall_clock_units"] = 1
+    shard_res["clean_workspace_multiplier"] = 2
+    shard_res["mid_flight_live_host_fidelity_F_HC"] = round(shard_mid_f_hc, 6)
+    shard_res["disjoint_shard_commutator_norm"] = comm_shards
+
+    # Exact assertions on the 3 quantum protocols
+    assert mid_run1_f_hc < 0.5 and mi_s1_hc_mid > 1.0, "Serialized run did not genuinely borrow live catalyst"
+    assert abs(serial_res["live_host_fidelity_F_HC"] - 1.0) < 1e-12
+    assert abs(serial_res["live_host_mutual_info_I_HC_bits"] - 4.0) < 1e-9
+    assert abs(serial_res["run1_output_fidelity"] - 1.0) < 1e-12
+    assert abs(serial_res["run2_output_fidelity"] - 1.0) < 1e-12
+    assert naive_res["live_host_fidelity_F_HC"] < 0.75, f"Expected naive overlap corruption, got {naive_res}"
+    assert naive_res["live_host_mutual_info_I_HC_bits"] < 3.9
+    assert abs(shard_res["live_host_fidelity_F_HC"] - 1.0) < 1e-12
+    assert abs(shard_res["live_host_mutual_info_I_HC_bits"] - 4.0) < 1e-9
+    assert abs(shard_res["run1_output_fidelity"] - 1.0) < 1e-12
+    assert abs(shard_res["run2_output_fidelity"] - 1.0) < 1e-12
+
+    # Exact P-way Space-Time-Energy Pareto Frontier at V = 10^12 bits, K = 10^6 runs
+    v_ref = 1e12
+    k_ref = 1_000_000
+    s_clean_single_8 = math.sqrt(v_ref * math.log2(v_ref))
+    p_crit_single_bulk = v_ref / s_clean_single_8  # sqrt(V / log2 V) ~ 158,385.08
+
+    pareto_rows: List[Dict[str, Any]] = []
+    for p_conc in (1, 10, 100, 10_000, 158_385, 1_000_000):
+        t_wall_units = math.ceil(k_ref / p_conc)
+        s_clean_8_p = p_conc * s_clean_single_8
+        s_clean_12_matched_p = p_conc * v_ref
+        pareto_rows.append({
+            "concurrency_P": p_conc,
+            "wall_clock_batches_ceil_K_over_P": t_wall_units,
+            "option8_clean_space_bits": round(s_clean_8_p, 2),
+            "ratio_single_bulk_V_over_option8_P": round(v_ref / s_clean_8_p, 4),
+            "ratio_matched_latency_12P_over_8P": round(s_clean_12_matched_p / s_clean_8_p, 2),
+            "cheaper_than_single_clean_bulk": bool(s_clean_8_p < v_ref),
+        })
+
+    # Explicit Embedding-Overhead Cliff alpha in S_clean_8(alpha) = sqrt(V log2 V) + alpha * V
+    # Directly quantifies Grok's condition: physical embedding overhead must be o(V) (alpha << 1)!
+    alpha_rows: List[Dict[str, Any]] = []
+    for alpha in (0.0, 1e-6, 1e-3, 1e-1, 1.0):
+        s_eff_8 = s_clean_single_8 + alpha * v_ref
+        adv = v_ref / s_eff_8
+        alpha_rows.append({
+            "embedding_overhead_fraction_alpha": alpha,
+            "effective_option8_clean_space_bits": round(s_eff_8, 2),
+            "clean_space_advantage_over_12": round(adv, 4),
+            "option8_beats_12_in_space": bool(adv > 1.0),
+        })
+    assert alpha_rows[0]["option8_beats_12_in_space"]
+    assert not alpha_rows[-1]["option8_beats_12_in_space"]
+
+    return {
+        "deterministic_note": "Exact 6-qubit density-matrix evaluation (dim=64, std=0.0, no empirical variance).",
+        "quantum_live_host_6q_protocols": {
+            "protocol_A_serialized_P1": serial_res,
+            "protocol_B_naive_concurrent_overlap_P2": naive_res,
+            "protocol_C_disjoint_shard_concurrent_P2": shard_res,
+        },
+        "pareto_frontier_V1e12_K1e6": {
+            "P_crit_vs_single_clean_bulk": round(p_crit_single_bulk, 2),
+            "rows": pareto_rows,
+        },
+        "embedding_overhead_cliff_V1e12": alpha_rows,
+    }
+
+
 def main() -> int:
     rng = np.random.default_rng(1515)
     mem = verify_memory_arrow_alignment(rng)
     cost = verify_option8_vs_option12_cost_dominance()
+    conc = verify_live_catalyst_concurrency_vs_serialization()
 
     payload = {
         "experiment": "EH-15",
-        "title": "Unitary Memory-Arrow Alignment & #8-vs-#12 Asymptotic Cost Dominance Phase Diagram",
+        "title": "Unitary Memory-Arrow Alignment, #8-vs-#12 Cost Dominance & Catalyst Concurrency Tradeoffs",
         "verdict": "HARDENED_IN_LAB",
         "unitary_memory_arrow_alignment": mem,
         "option8_vs_option12_cost_dominance": cost,
+        "live_catalyst_concurrency_vs_serialization": conc,
         "honest_scope_ceiling": (
-            "Proves exact unitary alignment of record formation with the low-entropy direction and "
-            "asymptotic clean-space + multi-run Landauer cost dominance of Option #8 over Option #12 "
-            "under scarce clean space or K >> 1 counterfactuals (while honestly giving K=1 infinite-clean "
-            "wall-clock latency to Option #12 and keeping continuum 4D quantum gravity open)."
+            "Proves exact unitary alignment of record formation with the low-entropy direction, "
+            "asymptotic clean-space + multi-run Landauer dominance of Option #8 over Option #12 under "
+            "scarce clean space or K >> 1 counterfactuals, and the exact concurrency/serialization tradeoff "
+            "on a live entangled catalyst: naive unsynchronized overlap corrupts live host physics, whereas "
+            "serialized (P=1) or disjoint-shard (P < P_crit = sqrt(V/log2 V)) borrowing preserves F_HC=1.0 "
+            "whenever physical embedding overhead is o(V) (alpha << 1). Continuum 4D quantum gravity and "
+            "whether cosmological boundaries satisfy alpha = o(1) remain explicitly open."
         ),
     }
 
@@ -210,6 +431,7 @@ def main() -> int:
     if eh10_ev.is_file():
         upstream = json.loads(eh10_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
 
+    protos = conc["quantum_live_host_6q_protocols"]
     sealed = certify_mechanism_with_evidence(
         HERE / "eh15_memory_arrow_and_cost_dominance.mechanism.json",
         payload,
@@ -235,6 +457,27 @@ def main() -> int:
                 predicted=1e12 / 64.0,
                 rel_tol=1e-6,
             ),
+            NumericalTestSpec(
+                test_id="eh15_serialized_live_host_fidelity",
+                description="Serialized borrowing (P=1) restores entangled live host to exact fidelity 1.0",
+                evaluator=lambda: float(protos["protocol_A_serialized_P1"]["live_host_fidelity_F_HC"]),
+                predicted=1.0,
+                rel_tol=1e-9,
+            ),
+            NumericalTestSpec(
+                test_id="eh15_sharded_concurrent_live_host_fidelity",
+                description="Disjoint-shard concurrent borrowing (P=2) restores live host to exact fidelity 1.0",
+                evaluator=lambda: float(protos["protocol_C_disjoint_shard_concurrent_P2"]["live_host_fidelity_F_HC"]),
+                predicted=1.0,
+                rel_tol=1e-9,
+            ),
+            NumericalTestSpec(
+                test_id="eh15_p_crit_single_bulk_crossover",
+                description="Exact concurrency ceiling P_crit = sqrt(V / log2 V) at V=1e12 matches 158385.08",
+                evaluator=lambda: float(conc["pareto_frontier_V1e12_K1e6"]["P_crit_vs_single_clean_bulk"]),
+                predicted=math.sqrt(1e12 / math.log2(1e12)),
+                rel_tol=1e-4,
+            ),
         ),
         upstream_receipt_hash=upstream,
         operation="eh15_memory_arrow_and_cost_dominance",
@@ -244,11 +487,25 @@ def main() -> int:
     out_path = HERE / "evidence_eh15.json"
     out_path.write_text(json.dumps(sealed, indent=2) + "\n", encoding="utf-8")
 
+    p_a = protos["protocol_A_serialized_P1"]
+    p_b = protos["protocol_B_naive_concurrent_overlap_P2"]
+    p_c = protos["protocol_C_disjoint_shard_concurrent_P2"]
     print("=" * 78)
-    print("EH-15  MEMORY-ARROW ALIGNMENT & #8-VS-#12 COST DOMINANCE  [HARDENED_IN_LAB]")
+    print("EH-15  MEMORY-ARROW, #8-VS-#12 COST & LIVE CATALYST CONCURRENCY  [HARDENED]")
     print("=" * 78)
     print(f"[Memory Arrow] Low-entropy ready: I(M:S0)={mem['low_entropy_origin_branch']['I_memory_past_bits']:.4f} bit (dS_bath={mem['low_entropy_origin_branch']['delta_S_bath_bits']:+.4f}) | Saturated: I(M:S0)={mem['high_entropy_saturated_branch']['I_memory_past_bits']:.4f}")
     print(f"[#8 vs #12]    At V=1e12, K=1e6: Clean-Space advantage={cost['peak_V1e12_clean_space_advantage']:.2e}x | Net Free-Energy advantage={cost['peak_V1e12_net_energy_advantage']:.2e}x")
+    print(
+        f"[Concurrency]  6q live host (std=0.0, no empirical variance): "
+        f"Serial(P=1) F_HC={p_a['live_host_fidelity_F_HC']:.6f} (mid={p_a['mid_flight_live_host_fidelity_F_HC']:.3f}) | "
+        f"NaiveOverlap(P=2) F_HC={p_b['live_host_fidelity_F_HC']:.4f} (CORRUPTED={p_b['live_host_corrupted']}) | "
+        f"DisjointShard(P=2) F_HC={p_c['live_host_fidelity_F_HC']:.6f}"
+    )
+    print(
+        f"[Pareto/Alpha] P_crit(V=1e12)={conc['pareto_frontier_V1e12_K1e6']['P_crit_vs_single_clean_bulk']:.2f} concurrent runs vs 1 clean bulk | "
+        f"alpha=0 -> {conc['embedding_overhead_cliff_V1e12'][0]['clean_space_advantage_over_12']:.2e}x vs "
+        f"alpha=1.0 -> {conc['embedding_overhead_cliff_V1e12'][-1]['clean_space_advantage_over_12']:.4f}x"
+    )
     print(f"\nWrote {out_path.name} (receipt_hash={rcpt['receipt_hash'][:16]}...)")
     return 0
 

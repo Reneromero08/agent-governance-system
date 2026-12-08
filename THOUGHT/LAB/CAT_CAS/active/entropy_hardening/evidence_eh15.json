@@ -1,6 +1,6 @@
 {
   "experiment": "EH-15",
-  "title": "Unitary Memory-Arrow Alignment & #8-vs-#12 Asymptotic Cost Dominance Phase Diagram",
+  "title": "Unitary Memory-Arrow Alignment, #8-vs-#12 Cost Dominance & Catalyst Concurrency Tradeoffs",
   "verdict": "HARDENED_IN_LAB",
   "unitary_memory_arrow_alignment": {
     "low_entropy_origin_branch": {
@@ -156,15 +156,134 @@
       }
     ]
   },
-  "honest_scope_ceiling": "Proves exact unitary alignment of record formation with the low-entropy direction and asymptotic clean-space + multi-run Landauer cost dominance of Option #8 over Option #12 under scarce clean space or K >> 1 counterfactuals (while honestly giving K=1 infinite-clean wall-clock latency to Option #12 and keeping continuum 4D quantum gravity open).",
+  "live_catalyst_concurrency_vs_serialization": {
+    "deterministic_note": "Exact 6-qubit density-matrix evaluation (dim=64, std=0.0, no empirical variance).",
+    "quantum_live_host_6q_protocols": {
+      "protocol_A_serialized_P1": {
+        "live_host_fidelity_F_HC": 1.0,
+        "live_host_mutual_info_I_HC_bits": 4.0,
+        "run1_output_fidelity": 1.0,
+        "run2_output_fidelity": 1.0,
+        "wall_clock_units": 2,
+        "clean_workspace_multiplier": 1,
+        "mid_flight_live_host_fidelity_F_HC": 0.170827,
+        "mid_flight_borrowing_I_S1_HC_bits": 1.464047
+      },
+      "protocol_B_naive_concurrent_overlap_P2": {
+        "live_host_fidelity_F_HC": 0.008948688507,
+        "live_host_mutual_info_I_HC_bits": 2.312310512,
+        "run1_output_fidelity": 0.673924957235,
+        "run2_output_fidelity": 0.53041374816,
+        "wall_clock_units": 1,
+        "clean_workspace_multiplier": 1,
+        "live_host_corrupted": true
+      },
+      "protocol_C_disjoint_shard_concurrent_P2": {
+        "live_host_fidelity_F_HC": 1.0,
+        "live_host_mutual_info_I_HC_bits": 4.0,
+        "run1_output_fidelity": 1.0,
+        "run2_output_fidelity": 1.0,
+        "wall_clock_units": 1,
+        "clean_workspace_multiplier": 2,
+        "mid_flight_live_host_fidelity_F_HC": 0.200865,
+        "disjoint_shard_commutator_norm": 0.0
+      }
+    },
+    "pareto_frontier_V1e12_K1e6": {
+      "P_crit_vs_single_clean_bulk": 158385.08,
+      "rows": [
+        {
+          "concurrency_P": 1,
+          "wall_clock_batches_ceil_K_over_P": 1000000,
+          "option8_clean_space_bits": 6313726.09,
+          "ratio_single_bulk_V_over_option8_P": 158385.0781,
+          "ratio_matched_latency_12P_over_8P": 158385.08,
+          "cheaper_than_single_clean_bulk": true
+        },
+        {
+          "concurrency_P": 10,
+          "wall_clock_batches_ceil_K_over_P": 100000,
+          "option8_clean_space_bits": 63137260.9,
+          "ratio_single_bulk_V_over_option8_P": 15838.5078,
+          "ratio_matched_latency_12P_over_8P": 158385.08,
+          "cheaper_than_single_clean_bulk": true
+        },
+        {
+          "concurrency_P": 100,
+          "wall_clock_batches_ceil_K_over_P": 10000,
+          "option8_clean_space_bits": 631372608.99,
+          "ratio_single_bulk_V_over_option8_P": 1583.8508,
+          "ratio_matched_latency_12P_over_8P": 158385.08,
+          "cheaper_than_single_clean_bulk": true
+        },
+        {
+          "concurrency_P": 10000,
+          "wall_clock_batches_ceil_K_over_P": 100,
+          "option8_clean_space_bits": 63137260899.29,
+          "ratio_single_bulk_V_over_option8_P": 15.8385,
+          "ratio_matched_latency_12P_over_8P": 158385.08,
+          "cheaper_than_single_clean_bulk": true
+        },
+        {
+          "concurrency_P": 158385,
+          "wall_clock_batches_ceil_K_over_P": 7,
+          "option8_clean_space_bits": 999999506753.38,
+          "ratio_single_bulk_V_over_option8_P": 1.0,
+          "ratio_matched_latency_12P_over_8P": 158385.08,
+          "cheaper_than_single_clean_bulk": true
+        },
+        {
+          "concurrency_P": 1000000,
+          "wall_clock_batches_ceil_K_over_P": 1,
+          "option8_clean_space_bits": 6313726089928.86,
+          "ratio_single_bulk_V_over_option8_P": 0.1584,
+          "ratio_matched_latency_12P_over_8P": 158385.08,
+          "cheaper_than_single_clean_bulk": false
+        }
+      ]
+    },
+    "embedding_overhead_cliff_V1e12": [
+      {
+        "embedding_overhead_fraction_alpha": 0.0,
+        "effective_option8_clean_space_bits": 6313726.09,
+        "clean_space_advantage_over_12": 158385.0781,
+        "option8_beats_12_in_space": true
+      },
+      {
+        "embedding_overhead_fraction_alpha": 1e-06,
+        "effective_option8_clean_space_bits": 7313726.09,
+        "clean_space_advantage_over_12": 136729.2113,
+        "option8_beats_12_in_space": true
+      },
+      {
+        "embedding_overhead_fraction_alpha": 0.001,
+        "effective_option8_clean_space_bits": 1006313726.09,
+        "clean_space_advantage_over_12": 993.7259,
+        "option8_beats_12_in_space": true
+      },
+      {
+        "embedding_overhead_fraction_alpha": 0.1,
+        "effective_option8_clean_space_bits": 100006313726.09,
+        "clean_space_advantage_over_12": 9.9994,
+        "option8_beats_12_in_space": true
+      },
+      {
+        "embedding_overhead_fraction_alpha": 1.0,
+        "effective_option8_clean_space_bits": 1000006313726.09,
+        "clean_space_advantage_over_12": 1.0,
+        "option8_beats_12_in_space": false
+      }
+    ]
+  },
+  "honest_scope_ceiling": "Proves exact unitary alignment of record formation with the low-entropy direction, asymptotic clean-space + multi-run Landauer dominance of Option #8 over Option #12 under scarce clean space or K >> 1 counterfactuals, and the exact concurrency/serialization tradeoff on a live entangled catalyst: naive unsynchronized overlap corrupts live host physics, whereas serialized (P=1) or disjoint-shard (P < P_crit = sqrt(V/log2 V)) borrowing preserves F_HC=1.0 whenever physical embedding overhead is o(V) (alpha << 1). Continuum 4D quantum gravity and whether cosmological boundaries satisfy alpha = o(1) remain explicitly open.",
   "formalgen_certification": {
     "mechanism_id": "cat_cas_eh15_memory_and_cost_dominance",
     "mechanism_file": "eh15_memory_arrow_and_cost_dominance.mechanism.json",
     "accepted": true,
-    "record_sha256": "b1713babe9c7dc4c7f56afc997acf20316194036c172da163d672c20fe4e2e6b",
+    "record_sha256": "3888a84f631fd9bbf4f623e06c6697fc44c6ad40afe80274694aa96758eab428",
     "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "2e2d8030330a5a8dff2d5660e0eaa034a97fb58baf94d00615b4fdb85ff462dd",
-    "mechanism_receipt_hash": "92315136959279b94a297dd09ca1180839cb08d8a68b9544ecffca9080d4fd13",
+    "lean_lock_sha256": "8763a1257a2daa312b207f3096d05c8a3ba499bad096b8f58b04e57409126889",
+    "mechanism_receipt_hash": "c96a561062d8a2732cc0caa27b1935b8d9f0905f263c6b92b0153dcf72808a18",
     "upstream_receipt_hash": "1e3d0f595aab1db0635a2a1fdd3cc3a5b6512d09a04ddc2cec462a539588bbda",
     "numerical_results": [
       {
@@ -196,6 +315,36 @@
         "relative_error": 0.0,
         "passed": true,
         "error": null
+      },
+      {
+        "test_id": "eh15_serialized_live_host_fidelity",
+        "description": "Serialized borrowing (P=1) restores entangled live host to exact fidelity 1.0",
+        "predicted": 1.0,
+        "rel_tol": 1e-09,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh15_sharded_concurrent_live_host_fidelity",
+        "description": "Disjoint-shard concurrent borrowing (P=2) restores live host to exact fidelity 1.0",
+        "predicted": 1.0,
+        "rel_tol": 1e-09,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "eh15_p_crit_single_bulk_crossover",
+        "description": "Exact concurrency ceiling P_crit = sqrt(V / log2 V) at V=1e12 matches 158385.08",
+        "predicted": 158385.0781229041,
+        "rel_tol": 0.0001,
+        "actual": 158385.08,
+        "relative_error": 1.1851469354253576e-08,
+        "passed": true,
+        "error": null
       }
     ]
   },
@@ -203,22 +352,22 @@
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh15_memory_arrow_and_cost_dominance",
-    "pre_sha256": "b1713babe9c7dc4c7f56afc997acf20316194036c172da163d672c20fe4e2e6b",
-    "post_sha256": "b8efdf00039958a0388ef111454f34e3b19adf315a03c67abe834db88a9c32c9",
+    "pre_sha256": "3888a84f631fd9bbf4f623e06c6697fc44c6ad40afe80274694aa96758eab428",
+    "post_sha256": "09f1728a09f394711eb65c9c9c27ad93329eb6da0aaa45e17fe6a14cffdf206a",
     "pure_catalytic": false,
     "restored": false,
-    "parent_receipt_hash": "92315136959279b94a297dd09ca1180839cb08d8a68b9544ecffca9080d4fd13",
+    "parent_receipt_hash": "c96a561062d8a2732cc0caa27b1935b8d9f0905f263c6b92b0153dcf72808a18",
     "metadata": {
       "producer": "formalgen_evidence",
       "mechanism_id": "cat_cas_eh15_memory_and_cost_dominance",
       "mechanism_file": "eh15_memory_arrow_and_cost_dominance.mechanism.json",
-      "record_sha256": "b1713babe9c7dc4c7f56afc997acf20316194036c172da163d672c20fe4e2e6b",
-      "mechanism_receipt_hash": "92315136959279b94a297dd09ca1180839cb08d8a68b9544ecffca9080d4fd13",
+      "record_sha256": "3888a84f631fd9bbf4f623e06c6697fc44c6ad40afe80274694aa96758eab428",
+      "mechanism_receipt_hash": "c96a561062d8a2732cc0caa27b1935b8d9f0905f263c6b92b0153dcf72808a18",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "2e2d8030330a5a8dff2d5660e0eaa034a97fb58baf94d00615b4fdb85ff462dd",
-      "numerical_tests_run": 3,
-      "numerical_tests_passed": 3
+      "lean_lock_sha256": "8763a1257a2daa312b207f3096d05c8a3ba499bad096b8f58b04e57409126889",
+      "numerical_tests_run": 6,
+      "numerical_tests_passed": 6
     },
-    "receipt_hash": "b8f0c438401ad5d643313e8186dff3ddad049b0d19ff3e62f97968da5668a8af"
+    "receipt_hash": "89a982cb841fbdb2b2f96204327d55c8e12038e7195390ac27d60e96a231cf75"
   }
 }

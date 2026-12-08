@@ -8,12 +8,13 @@
     {
       "assumptions": [
         "Unitary record coupling CNOT(S->M) requires low-entropy ready memory |0>_M (saturated I/2 yields 0 mutual info)",
-        "Option #8 uses Williams O(sqrt(V log V)) clean space and 0 J reversible cycles plus Q_query readout bits vs Option #12 Omega(K*V)"
+        "Option #8 uses Williams O(sqrt(V log V)) clean space and 0 J reversible cycles plus Q_query readout bits vs Option #12 Omega(K*V)",
+        "Live occupied catalyst concurrency requires serialization (P=1) or disjoint sharding (P < P_crit = sqrt(V/log2 V)) with physical embedding overhead alpha = o(1)"
       ],
-      "description": "Certifies unitary alignment of observer memory formation with the low-entropy boundary direction and the two-regime #8-vs-#12 asymptotic cost dominance phase diagram.",
+      "description": "Certifies unitary alignment of observer memory formation, #8-vs-#12 cost dominance, and live-catalyst concurrency vs serialization and embedding-overhead tradeoffs.",
       "domain_proof_id": "proof_eh15_memory_arrow_and_option8_dominance",
       "dst": "memory_arrow_and_cost_phase_diagram",
-      "law_expr": "I_ready == 1; I_sat == 0; S_clean_12/S_clean_8 == sqrt(V/log V); E_12/E_8 == V/Q_query",
+      "law_expr": "I_ready == 1; I_sat == 0; S_clean_12/S_clean_8 == sqrt(V/log V); E_12/E_8 == V/Q_query; P_crit == sqrt(V/log2 V)",
       "morphism_id": "memory_and_asymptotic_cost_map",
       "nonzero_guards": [
         "bulk_bits_V > 64"
@@ -206,7 +207,8 @@
   "predeclared_test_criteria": [
     "Low-entropy ready memory records I(M:S_0) == 1.0 bit while bath entropy grows; saturated I/2 records 0.0 bits",
     "Option #8 dominates Option #12 by > 10^5x clean space and > 10^10x net Landauer free energy at V=1e12, K=1e6",
-    "Two-regime phase diagram honestly awards K=1 infinite-clean wall-clock latency to Option #12"
+    "Two-regime phase diagram honestly awards K=1 infinite-clean wall-clock latency to Option #12",
+    "Exact 6-qubit live-host catalyst proves naive concurrent overlap corrupts F_HC while serialized (P=1) and disjoint-shard (P=2) preserve F_HC==1.0, with P_crit=sqrt(V/log2 V) and alpha=o(1) cliff"
   ],
   "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh15_memory_arrow_and_cost_dominance.py",
   "title": "EH-15 Unitary Memory-Arrow Alignment & #8-vs-#12 Cost Dominance Phase Diagram"
