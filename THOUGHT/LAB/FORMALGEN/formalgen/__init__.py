@@ -17,6 +17,7 @@ from .composer import (
     validate_mechanism_diagram,
 )
 from .compositional_graph import CompositionalGraph, DirectedConnection
+from .diagnostics import audit_theory_directory
 from .lean_certifier import (
     LeanCertificationResult,
     audit_lean_certificate,
@@ -38,6 +39,7 @@ from .pipeline import (
     NumericalTestSpec,
     PipelineAcceptanceRecord,
     SourceReviewVerdict,
+    certify_mechanism_with_evidence,
     run_numerical_test,
     source_review,
 )
@@ -57,6 +59,7 @@ from .schema import (
 from .typing_and_feasibility import (
     FeasibilityResult,
     TypingMatchReport,
+    canonical_wire_vocabulary,
     check_joint_feasibility,
     field_signature,
     fields_type_compatible,
@@ -87,8 +90,11 @@ __all__ = [
     "TypingMatchReport",
     "assemble_domain_chain_proof",
     "audit_lean_certificate",
+    "audit_theory_directory",
     "canonical_json_bytes",
+    "canonical_wire_vocabulary",
     "certify_lean_source",
+    "certify_mechanism_with_evidence",
     "check_joint_feasibility",
     "compose_path",
     "diagonal_morphism",

@@ -10,10 +10,25 @@ The design is an adaptation of Marom & Buehler, `arXiv:2611.41809v1` ("FormalGen
 applied to AGS/THOUGHT/LAB and chained to the Lab's
 `thought.catalytic_receipt.v1` custody primitive.
 
-- **Status:** frontier instrument, calibrated on a 12-mechanism Lab corpus.
+- **Status:** frontier instrument, calibrated on a 12-mechanism Lab corpus + live `Lean 4.35.0` kernel auto-discovery.
 - **Door:** `FORMALGEN/` (pillar `P2_FORMULA`, shared by CAT_CAS / EIGEN_HOLO /
   FORMULA / AGENTS).
-- **Tests:** `94 passed` - `PYTHONDONTWRITEBYTECODE=1 python3 -m pytest FORMALGEN/tests/test_formalgen_core.py -v`
+- **Quick Frontier Recipe (How to use FormalGen correctly in any theory directory):**
+  1. Check shared wire labels first so mechanisms compose into zero-search chains:
+     `python3 THOUGHT/LAB/FORMALGEN/cli.py wires`
+  2. Seal every `evidence_*.json` through `certify_mechanism_with_evidence(...)` (never hand-roll unchained `build_receipt()` calls):
+     ```python
+     from formalgen import NumericalTestSpec, certify_mechanism_with_evidence
+     sealed = certify_mechanism_with_evidence(
+         HERE / "my_exp.mechanism.json",
+         evidence_dict,
+         numerical_tests=(NumericalTestSpec("check_1", "desc", lambda: measured, predicted, rel_tol=0.05),),
+         upstream_receipt_hash=prev_receipt_hash,  # optional
+     )
+     ```
+  3. Audit your theory directory before committing (strict gate verifies chains + Lean locks + chained receipts):
+     `python3 THOUGHT/LAB/FORMALGEN/cli.py audit <your_theory_dir> --strict`
+- **Tests:** `PYTHONDONTWRITEBYTECODE=1 python3 -m pytest THOUGHT/LAB/FORMALGEN/tests -v`
 
 ---
 

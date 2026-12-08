@@ -50,6 +50,7 @@ from corpus.lab_mechanisms import (  # noqa: E402  (path bootstrap must come fir
     get_mechanism_by_id,
 )
 from formalgen.compositional_graph import CompositionalGraph  # noqa: E402
+from formalgen.diagnostics import audit_theory_directory  # noqa: E402
 from formalgen.lean_certifier import (  # noqa: E402
     find_lean_binary,
     generate_mechanism_lean,
@@ -60,6 +61,7 @@ from formalgen.loader import (  # noqa: E402
 )
 from formalgen.pipeline import FormalGenPipeline  # noqa: E402
 from formalgen.schema import MechanismRecord  # noqa: E402
+from formalgen.typing_and_feasibility import canonical_wire_vocabulary  # noqa: E402
 
 SAVANT_CUSTODY_CHAIN: Tuple[str, ...] = (
     "cat_cas_xor_tape",
@@ -483,6 +485,7 @@ def _check_full(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
         failures.extend(_failure_rows(corpus_rows))
 
     discovered_rows: List[Dict[str, Any]] = []
+    discovered_by_dir: Dict[Path, List[MechanismRecord]] = {}
     seen = _registered_sha256(pipeline)
     parent: Optional[str] = None
     for path in discover_mechanism_files(LAB_ROOT):
@@ -516,6 +519,7 @@ def _check_full(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
         row.update(registered)
         row["path"] = _relative(path)
         seen[mech.mechanism_id] = mech.sha256()
+        discovered_by_dir.setdefault(path.parent, []).append(mech)
         if registered.get("receipt_hash"):
             parent = registered["receipt_hash"]
         discovered_rows.append(row)
@@ -523,6 +527,12 @@ def _check_full(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     payload["discovered"] = discovered_rows
     payload["discovered_accepted"] = sum(1 for row in discovered_rows if row.get("accepted"))
     failures.extend(_failure_rows(discovered_rows))
+
+    dir_audits: List[Dict[str, Any]] = []
+    for dpath, dmechs in sorted(discovered_by_dir.items()):
+        if len(dmechs) >= 2:
+            dir_audits.append(audit_theory_directory(dpath, dmechs))
+    payload["directory_audits"] = dir_audits
 
     mechanisms = list(pipeline.registered_mechanisms())
     payload["graph"] = _graph_payload(mechanisms)
@@ -618,6 +628,51 @@ def run_certify(target: str, emit_lean: bool) -> Tuple[int, Dict[str, Any]]:
     return (0 if accepted else 1), payload
 
 
+def run_wires() -> Tuple[int, Dict[str, Any]]:
+    vocab = canonical_wire_vocabulary()
+    payload: Dict[str, Any] = {
+        "command": "wires",
+        "passed": True,
+        "canonical_count": len(vocab),
+        "vocabulary": vocab,
+    }
+    return 0, payload
+
+
+def run_audit(directory: str, strict: bool) -> Tuple[int, Dict[str, Any]]:
+    target = Path(directory)
+    if not target.is_absolute():
+        cand = Path.cwd() / target
+        target = cand if cand.exists() else (LAB_ROOT / target)
+    target = target.resolve()
+    if not target.is_dir():
+        raise ValueError(f"{directory}: directory does not exist")
+
+    mech_files = discover_mechanism_files(target)
+    mechs: List[MechanismRecord] = []
+    load_errors: List[str] = []
+    for mf in mech_files:
+        try:
+            mechs.append(mechanism_from_json(mf))
+        except ValueError as exc:
+            load_errors.append(f"{_relative(mf)}: {exc}")
+
+    audit = audit_theory_directory(target, mechs)
+    if load_errors:
+        audit["strict_failures"] = list(load_errors) + list(audit["strict_failures"])
+        audit["strict_passed"] = False
+
+    passed = (not load_errors) and (audit["strict_passed"] if strict else True)
+    payload: Dict[str, Any] = {
+        "command": "audit",
+        "strict": bool(strict),
+        "passed": passed,
+        "load_errors": load_errors,
+        **audit,
+    }
+    return (0 if passed else 1), payload
+
+
 # --------------------------------------------------------------------------- #
 # Human-readable output
 # --------------------------------------------------------------------------- #
@@ -669,6 +724,9 @@ def _print_check(payload: Dict[str, Any]) -> None:
                 f"[formalgen] savant custody chain: {status} "
                 f"({' -> '.join(chain.get('chain') or [])})"
             )
+    for audit in payload.get("directory_audits", []):
+        for adv in audit.get("advisories", []):
+            print(f"[formalgen] advisory: {adv}")
     for failure in payload.get("failures", []):
         print(f"[formalgen] FAIL: {failure}")
     lean_bin = payload.get("lean_binary")
@@ -721,11 +779,55 @@ def _print_certify(payload: Dict[str, Any], emit_lean: bool) -> None:
     for issue in payload["source_review"]["issues"]:
         print(f"[formalgen] source review: {issue}")
     print(f"[formalgen] receipt_hash: {payload.get('receipt_hash')}")
+    for audit in payload.get("directory_audits", []):
+        for adv in audit.get("advisories", []):
+            print(f"[formalgen] advisory: {adv}")
     for failure in payload.get("failures", []):
         print(f"[formalgen] FAIL: {failure}")
     print(f"[formalgen] {'PASS' if payload['passed'] else 'FAIL'}")
     if emit_lean and payload.get("lean_source"):
         print(payload["lean_source"])
+
+
+def _print_wires(payload: Dict[str, Any]) -> None:
+    print(f"[formalgen] canonical wire vocabulary ({payload['canonical_count']} labels):")
+    for canon, aliases in payload["vocabulary"].items():
+        alias_str = ", ".join(a for a in aliases if a != canon) or "(canonical only)"
+        print(f"  {canon:32s} <- {alias_str}")
+
+
+def _print_audit(payload: Dict[str, Any]) -> None:
+    print(f"[formalgen] audit directory: {payload['directory']}")
+    print(
+        f"[formalgen] mechanisms={payload['mechanism_count']} "
+        f"chained={payload['chained_mechanism_count']} "
+        f"isolated={payload['isolated_mechanism_count']} "
+        f"chains={payload['certified_chain_count']} "
+        f"by_length={payload['chains_by_length']}"
+    )
+    print(f"[formalgen] provenance: {payload['provenance_counts']}")
+    ev = payload["evidence_custody"]
+    print(
+        f"[formalgen] evidence: files={ev['files_scanned']} valid={ev['valid_receipts']} "
+        f"invalid={len(ev['invalid_receipts'])} unchained={len(ev['unchained_receipts'])} "
+        f"unlinked={len(ev['unlinked_evidence'])}"
+    )
+    if payload["sample_chains"]:
+        print("[formalgen] certified chains in directory:")
+        for ch in payload["sample_chains"][:8]:
+            print(f"  chain[{ch['length']}]: {ch['chain_id']}")
+    if payload["near_misses"]:
+        print("[formalgen] top near-miss wires (fix these to unlock zero-search chains):")
+        for nm in payload["near_misses"][:8]:
+            tag = "EXIT->ENTRY" if nm["is_exit_to_entry"] else "internal"
+            print(f"  [{tag}] {nm['donor']} -> {nm['recipient']} ({nm['reason']})")
+    for adv in payload.get("advisories", []):
+        print(f"[formalgen] advisory: {adv}")
+    for err in payload.get("load_errors", []):
+        print(f"[formalgen] LOAD ERROR: {err}")
+    verdict = "PASS" if payload["passed"] else "FAIL"
+    mode_tag = "strict" if payload["strict"] else "advisory"
+    print(f"[formalgen] {verdict} ({mode_tag})")
 
 
 # --------------------------------------------------------------------------- #
@@ -760,6 +862,16 @@ def build_parser() -> argparse.ArgumentParser:
     certify.add_argument("--json", dest="json_output", action="store_true", help="strict JSON output")
     certify.add_argument("--emit-lean", action="store_true", help="emit the generated Lean source")
 
+    wires = subparsers.add_parser("wires", help="list canonical wire labels and aliases")
+    wires.add_argument("--json", dest="json_output", action="store_true", help="strict JSON output")
+
+    audit = subparsers.add_parser(
+        "audit", help="audit compositional chaining, provenance, and evidence receipt custody"
+    )
+    audit.add_argument("directory", help="theory directory containing *.mechanism.json files")
+    audit.add_argument("--strict", action="store_true", help="fail closed on isolated islands or unchained receipts")
+    audit.add_argument("--json", dest="json_output", action="store_true", help="strict JSON output")
+
     return parser
 
 
@@ -786,6 +898,20 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 emit_json(payload)
             else:
                 _print_certify(payload, args.emit_lean)
+            return code
+        if args.command == "wires":
+            code, payload = run_wires()
+            if args.json_output:
+                emit_json(payload)
+            else:
+                _print_wires(payload)
+            return code
+        if args.command == "audit":
+            code, payload = run_audit(args.directory, args.strict)
+            if args.json_output:
+                emit_json(payload)
+            else:
+                _print_audit(payload)
             return code
     except (KeyError, ValueError, RuntimeError, OSError, subprocess.SubprocessError) as exc:
         print(f"[formalgen] ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)

@@ -495,6 +495,87 @@ class FormalGenPipeline:
         }
 
 
+def certify_mechanism_with_evidence(
+    mechanism_json_path: str | Path,
+    evidence_payload: Dict[str, Any],
+    *,
+    numerical_tests: Sequence[NumericalTestSpec] = (),
+    upstream_receipt_hash: Optional[str] = None,
+    operation: Optional[str] = None,
+    fail_on_reject: bool = True,
+) -> Dict[str, Any]:
+    """One-call Frontier helper: Lean-certify a .mechanism.json and seal a chained evidence receipt.
+
+    Binds ``evidence_payload`` -> ``mechanism_receipt`` (Lean 4.35 kernel + numerical checks)
+    -> optional ``upstream_receipt_hash`` under ``thought.catalytic_receipt.v1`` so frontier
+    scripts never emit unchained or mechanism-detached evidence receipts.
+    """
+    if __package__:
+        from .loader import mechanism_from_json
+    else:
+        from formalgen.loader import mechanism_from_json  # type: ignore[no-redef]
+
+    mech_path = Path(mechanism_json_path).resolve()
+    mech = mechanism_from_json(mech_path)
+    pipe = FormalGenPipeline()
+    rec = pipe.register_mechanism(
+        mech,
+        numerical_tests=numerical_tests,
+        parent_receipt_hash=upstream_receipt_hash,
+    )
+    if fail_on_reject and not rec.accepted:
+        raise RuntimeError(
+            f"FormalGen certification rejected {mech.mechanism_id!r}: "
+            f"source_review={rec.source_review.issues}, "
+            f"lean={rec.lean_certification.get('status')}, "
+            f"failed_tests={[r['test_id'] for r in rec.numerical_results if not r['passed']]}"
+        )
+
+    lab_rec = _load_receipt_module()
+    clean_payload = {
+        k: v for k, v in evidence_payload.items() if k not in ("receipt", "formalgen_certification")
+    }
+    evidence_sha = sha256_record(clean_payload)
+    mech_receipt_hash = rec.canonical_receipt["receipt_hash"]
+    ev_receipt = lab_rec.build_receipt(
+        layer=RECEIPT_LAYER,
+        operation=operation or f"evidence_{mech.mechanism_id}",
+        pre_sha256=rec.record_sha256,
+        post_sha256=evidence_sha,
+        parent_receipt_hash=mech_receipt_hash,
+        pure_catalytic=False,
+        metadata={
+            "producer": "formalgen_evidence",
+            "mechanism_id": mech.mechanism_id,
+            "mechanism_file": mech_path.name,
+            "record_sha256": rec.record_sha256,
+            "mechanism_receipt_hash": mech_receipt_hash,
+            "lean_status": rec.lean_certification.get("status"),
+            "lean_lock_sha256": rec.lean_certification.get("lock_sha256"),
+            "numerical_tests_run": len(rec.numerical_results),
+            "numerical_tests_passed": sum(1 for r in rec.numerical_results if r["passed"]),
+        },
+    )
+    ev_errs = lab_rec.verify_receipt(ev_receipt)
+    if ev_errs:
+        raise RuntimeError(f"Canonical evidence receipt verification failed: {ev_errs}")
+
+    sealed = dict(clean_payload)
+    sealed["formalgen_certification"] = {
+        "mechanism_id": mech.mechanism_id,
+        "mechanism_file": mech_path.name,
+        "accepted": rec.accepted,
+        "record_sha256": rec.record_sha256,
+        "lean_status": rec.lean_certification.get("status"),
+        "lean_lock_sha256": rec.lean_certification.get("lock_sha256"),
+        "mechanism_receipt_hash": mech_receipt_hash,
+        "upstream_receipt_hash": upstream_receipt_hash or "",
+        "numerical_results": list(rec.numerical_results),
+    }
+    sealed["receipt"] = ev_receipt
+    return sealed
+
+
 # ------------------------------------------------------------------- self-test
 def _self_test() -> int:
     if __package__:

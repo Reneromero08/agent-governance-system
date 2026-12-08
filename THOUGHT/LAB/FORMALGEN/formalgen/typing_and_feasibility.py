@@ -62,9 +62,38 @@ DEFAULT_LABEL_ALIASES: Dict[str, str] = {
     "bend_angle": "bend_angle_rad",
     "youngs_modulus": "radial_modulus_profile",
     "modulus_profile": "radial_modulus_profile",
+    # Canonical entropy, quantum information, and catalytic tape wire aliases
+    "catalytic_min_entropy_bits": "catalytic_min_entropy_bits",
+    "dirty_tape_min_entropy": "catalytic_min_entropy_bits",
+    "min_entropy_bits": "catalytic_min_entropy_bits",
+    "global_entropy_bits": "global_entropy_bits",
+    "global_bulk_entropy_bits": "global_entropy_bits",
+    "conditional_entropy_bits": "conditional_entropy_bits",
+    "quantum_conditional_entropy": "conditional_entropy_bits",
+    "wall_conditional_entropy_bits": "conditional_entropy_bits",
+    "dissipated_heat_j": "dissipated_heat_j",
+    "cycle_dissipation_j": "dissipated_heat_j",
+    "boundary_entropy_bits": "boundary_entropy_bits",
+    "rt_entanglement_bits": "boundary_entropy_bits",
+    "reversal_fidelity": "restoration_fidelity",
+    "conditional_evolution_fidelity": "restoration_fidelity",
+    "internal_fine_fidelity": "restoration_fidelity",
 }
 
 FieldSignature = Tuple[str, Tuple[int, int, int, int, int, int, int, str], str]
+
+
+def canonical_wire_vocabulary(
+    aliases: Optional[Mapping[str, str]] = None,
+) -> Dict[str, List[str]]:
+    """Return sorted map of canonical wire label -> sorted list of accepted aliases."""
+    table = DEFAULT_LABEL_ALIASES if aliases is None else aliases
+    grouped: Dict[str, List[str]] = {}
+    for alias, canon in table.items():
+        grouped.setdefault(canon, [])
+        if alias not in grouped[canon]:
+            grouped[canon].append(alias)
+    return {k: sorted(v) for k, v in sorted(grouped.items())}
 
 
 def normalize_label(label: str, aliases: Optional[Mapping[str, str]] = None) -> str:
