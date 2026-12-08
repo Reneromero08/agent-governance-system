@@ -12,7 +12,7 @@ LAW/CONTRACTS/_runs/_tmp/
 CAPABILITY/CAS/storage/
 
 # Swarm provenance database (runtime artifact)
-THOUGHT/LAB/TURBO_SWARM/provenance.db
+THOUGHT/LAB/AGENTS/turbo_swarm/provenance.db
 
 # Runtime-generated files (modified by tests, rebuilt on demand)
 CAPABILITY/RUNS/RUN_ROOTS.json
@@ -22,11 +22,8 @@ ERROR_RECEIPT.json
 NAVIGATION/CORTEX/_generated/cortex.json
 NAVIGATION/CORTEX/_generated/cortex.db
 
-# TINY_COMPRESS models and outputs (too large for git)
-THOUGHT/LAB/TINY_COMPRESS/models/
-THOUGHT/LAB/TINY_COMPRESS/outputs/
-THOUGHT/DEPRECATED/TINY_COMPRESS/models/
-THOUGHT/DEPRECATED/TINY_COMPRESS/outputs/
+# EIGEN_HOLO compression models and outputs (too large for git)
+THOUGHT/LAB/EIGEN_HOLO/holo/compression/outputs/
 NAVIGATION/CORTEX/_generated/*.sqlite
 NAVIGATION/CORTEX/_generated/SECTION_INDEX.json
 NAVIGATION/CORTEX/_generated/SUMMARY_INDEX.json
@@ -49,20 +46,18 @@ NAVIGATION/CORTEX/cassettes/
 NAVIGATION/CORTEX/db/_migration_backup/
 
 # CAT_CHAT databases (runtime artifacts)
-THOUGHT/LAB/CAT_CHAT/**/*.db
+THOUGHT/LAB/AGENTS/cat_chat/**/*.db
+THOUGHT/LAB/AGENTS/cat_chat/**/*.db-shm
+THOUGHT/LAB/AGENTS/cat_chat/**/*.db-wal
 
 # qgt_lib - third-party library (MIT license, not part of AGS)
 # Keep library locally for experiments, but only track OUR tests (python/)
-THOUGHT/LAB/EIGEN_ALIGNMENT/qgt_lib/*
-!THOUGHT/LAB/EIGEN_ALIGNMENT/qgt_lib/python/
-THOUGHT/LAB/CAT_CHAT/**/*.db-shm
-THOUGHT/LAB/CAT_CHAT/**/*.db-wal
+THOUGHT/LAB/_lib/qgt_lib/*
+!THOUGHT/LAB/_lib/qgt_lib/python/
 
-# LIL_Q chat logs (personal conversations)
-THOUGHT/LAB/LIL_Q/chat_logs/*.txt
-
-# LIL_Q test sandbox (generated artifacts)
-THOUGHT/LAB/LIL_Q/test_sandbox/*.db
+# LIL_Q chat logs and sandbox artifacts (absorbed under AGENTS/commonsense/evidence/lil_q)
+THOUGHT/LAB/AGENTS/commonsense/evidence/lil_q/chat_logs/*.txt
+THOUGHT/LAB/AGENTS/commonsense/evidence/lil_q/test_sandbox/*.db
 
 # Generated Proof Artifacts (dispersed)
 NAVIGATION/PROOFS/GREEN_STATE.json
@@ -103,7 +98,7 @@ __pycache__/
 .venv/
 env/
 venv/
-THOUGHT/LAB/CAT_CHAT/nul
+THOUGHT/LAB/AGENTS/cat_chat/nul
 
 # Misplaced Root Artifacts (Legacy paths, should be in LAW/ or NAVIGATION/)
 /CONTRACTS/
@@ -134,7 +129,7 @@ THOUGHT/LAB/FORMULA/experiments/open_questions/q32/physdata/
 # Q37 histwords data (large .npy files exceed GitHub 100MB limit)
 THOUGHT/LAB/FORMULA/experiments/open_questions/q37/data/histwords_data/
 THOUGHT/LAB/FORMULA/questions/**/histwords_data/
-THOUGHT/LAB/FORMULA/v1/questions/medium_q37_1380/tests/data/histwords_data/
+THOUGHT/LAB/FORMULA/baselines/v1/questions/medium_q37_1380/tests/data/histwords_data/
 
 # Q32 physdata (large .mat files exceed GitHub 100MB limit)
 THOUGHT/LAB/FORMULA/questions/**/physdata/
@@ -145,48 +140,40 @@ THOUGHT/LAB/FORMULA/questions/**/physdata/
 
 # Q18 real data cache (downloaded biological datasets - too large for git)
 THOUGHT/LAB/FORMULA/experiments/open_questions/q18/real_data/cache/
-THOUGHT/LAB/FORMULA/v1/questions/medium_q18_1400/tests/real_data/cache/
-THOUGHT/LAB/FORMULA/v1/questions/medium_q18_1400/tests/**/results/
-THOUGHT/LAB/FORMULA/v1/questions/medium_q18_1400/tests/real_data/*_results.json
+THOUGHT/LAB/FORMULA/baselines/v1/questions/medium_q18_1400/tests/real_data/cache/
+THOUGHT/LAB/FORMULA/baselines/v1/questions/medium_q18_1400/tests/**/results/
+THOUGHT/LAB/FORMULA/baselines/v1/questions/medium_q18_1400/tests/real_data/*_results.json
 
 # Q54 raw experimental data (external payloads and duplicate archive)
-THOUGHT/LAB/FORMULA/v1/questions/critical_q54_1980/data/
+THOUGHT/LAB/FORMULA/baselines/v1/questions/critical_q54_1980/data/
 
 # Formula lab runtime caches
 THOUGHT/LAB/FORMULA/**/.cache/
 
 # Feral Resident papers (raw PDFs and converted markdown too large for git)
-THOUGHT/LAB/FERAL_RESIDENT/research/papers/raw/
-THOUGHT/LAB/FERAL_RESIDENT/research/papers/markdown/
-THOUGHT/LAB/FERAL_RESIDENT/research/papers/god_tier/
-THOUGHT/LAB/FERAL_RESIDENT/research/papers/pipeline_results.json
-THOUGHT/LAB/FERAL_RESIDENT/perception/research/papers/raw/
-THOUGHT/LAB/FERAL_RESIDENT/perception/research/papers/markdown/
-THOUGHT/LAB/FERAL_RESIDENT/perception/research/papers/god_tier/
-THOUGHT/DEPRECATED/FERAL_RESIDENT/perception/research/papers/raw/
-THOUGHT/DEPRECATED/FERAL_RESIDENT/perception/research/papers/markdown/
-THOUGHT/DEPRECATED/FERAL_RESIDENT/perception/research/papers/god_tier/
+THOUGHT/LAB/AGENTS/feral_resident/perception/research/papers/raw/
+THOUGHT/LAB/AGENTS/feral_resident/perception/research/papers/markdown/
+THOUGHT/LAB/AGENTS/feral_resident/perception/research/papers/god_tier/
+THOUGHT/LAB/AGENTS/feral_resident/perception/research/papers/pipeline_results.json
 
-# Feral Resident & NEO3000 databases (runtime artifacts)
-THOUGHT/LAB/FERAL_RESIDENT/*.db
-THOUGHT/LAB/FERAL_RESIDENT/data/
-!THOUGHT/LAB/FERAL_RESIDENT/data/.gitkeep
-THOUGHT/DEPRECATED/FERAL_RESIDENT/data/
-!THOUGHT/DEPRECATED/FERAL_RESIDENT/data/.gitkeep
-THOUGHT/LAB/NEO3000/data/
-!THOUGHT/LAB/NEO3000/data/.gitkeep
-THOUGHT/LAB/FERAL_RESIDENT/backups_to_delete/
+# Feral Resident databases and runtime data (runtime artifacts)
+THOUGHT/LAB/AGENTS/feral_resident/**/*.db
+THOUGHT/LAB/AGENTS/feral_resident/**/*.db-shm
+THOUGHT/LAB/AGENTS/feral_resident/**/*.db-wal
+THOUGHT/LAB/AGENTS/feral_resident/data/
+!THOUGHT/LAB/AGENTS/feral_resident/data/.gitkeep
+THOUGHT/LAB/AGENTS/feral_resident/backups_to_delete/
 CAPABILITY/TESTBENCH/cassette_network/success_metrics_results.json
 NAVIGATION/CORTEX/_generated/session_audit.jsonl
 NAVIGATION/CORTEX/_generated/search_log.jsonl
 THOUGHT/LAB/FORMULA/questions/critical_q51_1940/try3/results/dataset/questions-words.txt
 
 # EEG validation data (large files, downloaded from OpenNeuro/PhysioNet)
-THOUGHT/LAB/FORMULA/v4/eeg/data/
-THOUGHT/LAB/FORMULA/v4/eeg/task2_ds003766/
+THOUGHT/LAB/FORMULA/baselines/v4/eeg/data/
+THOUGHT/LAB/FORMULA/baselines/v4/eeg/task2_ds003766/
 
 # Chronoflux reference papers (external, large PDFs)
-THOUGHT/LAB/FORMULA/v4/FORMALIZATION/REFERENCES/
+THOUGHT/LAB/FORMULA/baselines/v4/FORMALIZATION/REFERENCES/
 
 # CAT_CAS massive dirty tape storage
 THOUGHT/LAB/CAT_CAS/storage/
@@ -198,7 +185,7 @@ THOUGHT/LAB/CAT_CAS/**/slot1_conflict/csv_cp23/
 *.holo
 *.holo.npz
 *.holo.json
-THOUGHT/LAB/EIGEN_BUDDY/distill/distilled/
+THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/distill/distilled/
 *.pyd
 
 *.pt
