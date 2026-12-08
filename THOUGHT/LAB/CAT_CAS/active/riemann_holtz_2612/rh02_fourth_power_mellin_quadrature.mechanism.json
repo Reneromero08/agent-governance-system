@@ -1,0 +1,185 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "fourth_power_quadrature_input",
+  "exit_object": "mellin_pole_preserved_state",
+  "mechanism_id": "cat_cas_rh02_fourth_power_mellin_quadrature",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Centered weighted prime sum R_d(y) has bounded variation O_d(1) and right derivative O_d(Y^-1) on [Y, 16Y]",
+        "Dyadic block errors sum as O(J^(2 - 4*Re(s))), converging locally uniformly for Re(s) > 1/2"
+      ],
+      "description": "Holtz Lemma 2.1: M(s) - sum_{j>=1} 4*j^(3-4s)*R_d(j^4) extends holomorphically to Re(s) > 1/2, preserving every off-line Mellin pole.",
+      "domain_proof_id": "proof_rh02_holtz_lemma21_quadrature",
+      "dst": "mellin_pole_preserved_state",
+      "law_expr": "M(s) - sum 4*j^(3-4s)*R_d(j^4) holomorphic in Re(s) > 1/2; pole_ratio == 1",
+      "morphism_id": "fourth_power_mellin_quadrature",
+      "nonzero_guards": [
+        "quadrature_abscissa >= 0.5"
+      ],
+      "parameters": [
+        [
+          "critical_abscissa",
+          0.5
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "fourth_power_quadrature_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "One-sided fourth-power bound and two-cutoff residual entering Mellin quadrature.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "mellin_one_sided_exponent",
+          "lower": 0.5001,
+          "math_type": "scalar",
+          "name": "theta_exp",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.6
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "two_cutoff_residual",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "cutoff_err",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.01
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "fourth_power_quadrature_input",
+      "witness": {
+        "cutoff_err": 1e-06,
+        "theta_exp": 0.51
+      }
+    },
+    {
+      "description": "Mellin transform state with all Re(s) > 1/2 poles preserved by j^4 discrete quadrature.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "mellin_one_sided_exponent",
+          "lower": 0.5001,
+          "math_type": "scalar",
+          "name": "theta_exp",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.55
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "mellin_pole_preservation_ratio",
+          "lower": 0.99,
+          "math_type": "scalar",
+          "name": "pole_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.01
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "quadrature_holomorphic_abscissa",
+          "lower": 0.5,
+          "math_type": "scalar",
+          "name": "quadrature_abscissa",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.55
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "theta_exp",
+              1.0
+            ],
+            [
+              "quadrature_abscissa",
+              -1.0
+            ]
+          ],
+          "description": "One-sided bound exponent exceeds quadrature holomorphy abscissa 1/2",
+          "rhs": 0.0,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "mellin_pole_preserved_state",
+      "witness": {
+        "pole_ratio": 1.0,
+        "quadrature_abscissa": 0.5,
+        "theta_exp": 0.51
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_rh01_theta_volume_and_cutoffs"
+  ],
+  "predeclared_test_criteria": [
+    "Continuous Mellin integral minus discrete j^4 quadrature converges for all tested Re(s) > 1/2 with dyadic tail decay matching J^(2-4*sigma)",
+    "Synthetic off-line pole y^(beta-1) at beta=0.75 preserves exact pole residue ratio 1.000 within 1% under j^4 sampling"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/riemann_holtz_2612/rh02_fourth_power_mellin_quadrature.py",
+  "title": "RH-02 Holtz Lemma 2.1 Fourth-Power Mellin Quadrature & Pole Preservation"
+}

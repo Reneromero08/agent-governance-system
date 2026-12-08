@@ -1,0 +1,259 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "theta_column_subspace_input",
+  "exit_object": "fourth_power_bound_input",
+  "mechanism_id": "cat_cas_rh01_theta_volume_and_cutoffs",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Admissible prime d == 9239 (mod 18480) ensures every prime divisor of Q=18480 splits in Q(sqrt(-d))",
+        "Product formula over number field K makes adelic height H(W) invariant under Y -> Y C for all C in GL_n(K)"
+      ],
+      "description": "Holtz Lemma 4.1 (two-cutoff excess removal) and Proposition 5.1 (basis-invariant adelic volume comparison G(W) <= H(W)/n + K_inf).",
+      "domain_proof_id": "proof_rh01_holtz_lemma41_prop51",
+      "dst": "adelic_volume_bound_state",
+      "law_expr": "u_x == R_Q(x) - R_Q(X) + (A0/B0)*R_1(X); H(W*C) == H(W); G(W) <= H(W)/n + K_inf",
+      "morphism_id": "adelic_volume_comparison",
+      "nonzero_guards": [
+        "column_rank_n >= 1",
+        "modulus_Q == 18480"
+      ],
+      "parameters": [
+        [
+          "modulus_Q",
+          18480.0
+        ],
+        [
+          "phi_Q",
+          3840.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "theta_column_subspace_input"
+    },
+    {
+      "assumptions": [
+        "External signed finite-place arithmetic estimate (A) on iterated theta lifts holds (Holtz Cor. 5.2; proven externally in Alpoge 2026 / Sernau grh-lean commit 72fead1, NOT re-derived inside this local Lab script)"
+      ],
+      "description": "Holtz Corollary 5.2: imports the external signed finite-place estimate (A) to yield the one-sided fourth-power average bound exponent theta = (2 + eps)/4.",
+      "domain_proof_id": "proof_rh01_external_finite_place_estimate_A",
+      "dst": "fourth_power_bound_input",
+      "law_expr": "sum_{j<=T} 4*j^3*R_d(j^4) <= C*T^(4*theta) with theta = 0.5 + 5*alpha",
+      "morphism_id": "finite_place_theta_estimate_A",
+      "nonzero_guards": [
+        "alpha_scale > 0"
+      ],
+      "parameters": [
+        [
+          "external_lean_commit",
+          72.0
+        ]
+      ],
+      "provenance": "assumed",
+      "retained_from": null,
+      "src": "adelic_volume_bound_state"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Rank-n algebraic column subspace and two-cutoff prime sum configuration for Q=18480 and admissible prime d.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "count",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "subspace_rank",
+          "lower": 1.0,
+          "math_type": "integer",
+          "name": "column_rank_n",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 64.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "cutoff_exponent_alpha",
+          "lower": 0.0001,
+          "math_type": "scalar",
+          "name": "alpha_scale",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.01
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "theta_column_subspace_input",
+      "witness": {
+        "alpha_scale": 0.002,
+        "column_rank_n": 3.0
+      }
+    },
+    {
+      "description": "Verified basis-invariant adelic volume bound G(W) <= H(W)/n + K_inf and exact two-cutoff residual.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "adelic_volume_margin",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "volume_margin",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1000.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "cutoff_exponent_alpha",
+          "lower": 0.0001,
+          "math_type": "scalar",
+          "name": "alpha_scale",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.01
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "adelic_volume_bound_state",
+      "witness": {
+        "alpha_scale": 0.002,
+        "volume_margin": 1.25
+      }
+    },
+    {
+      "description": "One-sided fourth-power average bound input feeding Mellin quadrature (Holtz Theorem 1.1 / Cor 5.2).",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "mellin_one_sided_exponent",
+          "lower": 0.5001,
+          "math_type": "scalar",
+          "name": "theta_exp",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.55
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "two_cutoff_residual",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "cutoff_err",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.001
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "adelic_height_basis_err",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "basis_inv_err",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1e-10
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "theta_exp",
+              1.0
+            ]
+          ],
+          "description": "One-sided exponent stays strictly above 1/2 (>= 0.5001)",
+          "rhs": 0.5001,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "fourth_power_bound_input",
+      "witness": {
+        "basis_inv_err": 0.0,
+        "cutoff_err": 1e-06,
+        "theta_exp": 0.51
+      }
+    }
+  ],
+  "parent_mechanisms": [],
+  "predeclared_test_criteria": [
+    "Holtz Lemma 4.1 two-cutoff algebraic identity holds at Q=18480, d=9239 to < 1e-12",
+    "Holtz Proposition 5.1 adelic height H(W) is invariant under 20 random GL_n(Q) basis changes to < 1e-12",
+    "Holtz Proposition 5.1 volume comparison G(W) <= H(W)/n + K_inf holds across 20/20 twisted algebraic pairings with 0 violations"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/riemann_holtz_2612/rh01_theta_volume_and_cutoffs.py",
+  "title": "RH-01 Holtz Lemma 4.1 Two-Cutoff Removal, Prop 5.1 Adelic Volume Comparison & External Estimate (A)"
+}

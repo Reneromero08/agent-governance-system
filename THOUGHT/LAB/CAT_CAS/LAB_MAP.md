@@ -26,6 +26,7 @@
 - `CAT_CAS/active/entropy_hardening/` (53 files) -- 
 - `CAT_CAS/active/external_frontiers/` (70 files) -- Exp 51 Poseidon, 61-63 live bounty lanes
 - `CAT_CAS/active/p_vs_np_constraint_trace/` (103 files) -- constraint_relational_trace_v1 (public 3-CNF phase carrier)
+- `CAT_CAS/active/riemann_holtz_2612/` (14 files) -- 
 - `CAT_CAS/active/small_wall_phase6/` (902 files) -- Phase 6B.6 (SOFTWARE_ENTERED_ONLY / FAILED_CLOSED_PRECONDITION_TEMP_FREQ)
 
 ## Dormant Gold (`CAT_CAS/dormant_gold/` -- First-Class Peer, Do NOT Delete)

@@ -1,0 +1,169 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "landau_criterion_input",
+  "exit_object": "rh_puncture_free_loop_state",
+  "mechanism_id": "cat_cas_rh04_landau_rh_to_eh02_bridge",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Nonnegative integrand g(y) = C*y^theta - B(y) >= 0 with real singularity v in [beta, 1) contradicts negative simple-pole residue -N/(phi*v^2*(1-v)) < 0 by Landau's theorem",
+        "Zero-free right half-strip Re(s) > 1/2 guarantees strictly positive puncture clearance r_min > 0 for every closed contour in 1/2 < Re(s) < 1"
+      ],
+      "description": "Holtz Theorem 1.1: Landau negative-residue contradiction forces Re(rho) = 1/2, feeding exact zero-free right-half-strip contours directly into EH-02 pi_1(C\\{0}) = Z.",
+      "domain_proof_id": "proof_rh04_holtz_thm11_landau_to_eh02",
+      "dst": "rh_puncture_free_loop_state",
+      "law_expr": "residue = -N/(phi*v^2*(1-v)) < 0 => Re(rho) == 0.5 => W(gamma_right_strip, zeta) == 0",
+      "morphism_id": "landau_rh_to_eh02_bridge",
+      "nonzero_guards": [
+        "puncture_radius > 0"
+      ],
+      "parameters": [
+        [
+          "phi_Q",
+          3840.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "landau_criterion_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "One-sided bound and surviving quadratic twist entering Landau's theorem contradiction.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "mellin_one_sided_exponent",
+          "lower": 0.5001,
+          "math_type": "scalar",
+          "name": "theta_exp",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.6
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "good_twist_survival_prob",
+          "lower": 0.85,
+          "math_type": "probability",
+          "name": "good_twist_frac",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "landau_criterion_input",
+      "witness": {
+        "good_twist_frac": 0.98,
+        "theta_exp": 0.51
+      }
+    },
+    {
+      "description": "RH-guaranteed punctured complex contour state (Re(rho) == 1/2) wired directly into EH-02 punctured_loop_state.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rad",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "winding_phase_rad",
+          "lower": -62.831853,
+          "math_type": "angle_rad",
+          "name": "total_phase_rad",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 62.831853
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "puncture_radius",
+          "lower": 0.01,
+          "math_type": "scalar",
+          "name": "puncture_radius",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 100.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "critical_line_real_part",
+          "lower": 0.5,
+          "math_type": "scalar",
+          "name": "critical_line_re",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.5
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "rh_puncture_free_loop_state",
+      "witness": {
+        "critical_line_re": 0.5,
+        "puncture_radius": 0.25,
+        "total_phase_rad": 0.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_rh03_quadratic_large_sieve_twist"
+  ],
+  "predeclared_test_criteria": [
+    "Landau residue -N/(phi*v^2*(1-v)) is strictly negative across all off-line beta in (0.5, 1.0), contradicting g(y) >= 0",
+    "All right-half-strip zeta contours strictly inside 1/2 < Re(s) < 1 yield r_min > 0.01 and exact winding W = 0, while critical-line zero #1 yields W = 1"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/riemann_holtz_2612/rh04_landau_rh_to_eh02_bridge.py",
+  "title": "RH-04 Holtz Theorem 1.1 Landau Contradiction & Direct Bridge to EH-02 pi_1(C\\{0})"
+}

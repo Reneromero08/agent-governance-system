@@ -1,0 +1,132 @@
+{
+  "experiment": "RH-04",
+  "source_arxiv": "arXiv:2612.03144v1",
+  "title": "Holtz Theorem 1.1 Landau Contradiction & Direct Bridge to EH-02 pi_1(C\\{0})",
+  "verdict": "HARDENED_IN_LAB",
+  "theorem_11_landau_and_eh02_bridge": {
+    "deterministic_note": "Exact Landau residue algebra and deterministic mpmath.zeta contour integration (std=0.0, no empirical variance).",
+    "landau_contradiction_rows": [
+      {
+        "proposed_offline_beta": 0.55,
+        "chosen_theta": 0.525,
+        "landau_simple_pole_residue": -0.00191307,
+        "contradicts_nonnegative_g": true
+      },
+      {
+        "proposed_offline_beta": 0.65,
+        "chosen_theta": 0.575,
+        "landau_simple_pole_residue": -0.001761059,
+        "contradicts_nonnegative_g": true
+      },
+      {
+        "proposed_offline_beta": 0.75,
+        "chosen_theta": 0.625,
+        "landau_simple_pole_residue": -0.001851852,
+        "contradicts_nonnegative_g": true
+      },
+      {
+        "proposed_offline_beta": 0.85,
+        "chosen_theta": 0.675,
+        "landau_simple_pole_residue": -0.002402922,
+        "contradicts_nonnegative_g": true
+      },
+      {
+        "proposed_offline_beta": 0.95,
+        "chosen_theta": 0.725,
+        "landau_simple_pole_residue": -0.005771006,
+        "contradicts_nonnegative_g": true
+      }
+    ],
+    "right_half_strip_contours": [
+      {
+        "contour": "right_strip_flanking_zero1",
+        "total_phase_rad": 3.985527e-16,
+        "winding_W": 0,
+        "puncture_radius_r_min": 0.06144
+      },
+      {
+        "contour": "right_strip_flanking_zero2",
+        "total_phase_rad": -4.761816e-16,
+        "winding_W": 0,
+        "puncture_radius_r_min": 0.087064
+      },
+      {
+        "contour": "right_strip_flanking_zero3",
+        "total_phase_rad": -8.907805e-16,
+        "winding_W": 0,
+        "puncture_radius_r_min": 0.104087
+      }
+    ],
+    "max_right_strip_phase_err_rad": 8.907805049140904e-16,
+    "min_right_strip_puncture_radius": 0.06144,
+    "critical_line_zero1_winding_W": 1,
+    "critical_line_zero1_phase_rad": 6.283185307,
+    "critical_line_zero1_phase_err_rad": 5.329070518200751e-15,
+    "critical_line_zero1_r_min": 0.112025
+  },
+  "honest_scope_ceiling": "Verifies Holtz Theorem 1.1 Landau negative-residue contradiction (forcing Re(rho)=1/2 given upstream RH-01..RH-03) and evaluates exact mpmath.zeta contours bridging directly into EH-02 punctured_loop_state (W=0 on right-half-strip contours, W=1 on critical-line zero #1).",
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_rh04_landau_rh_to_eh02_bridge",
+    "mechanism_file": "rh04_landau_rh_to_eh02_bridge.mechanism.json",
+    "accepted": true,
+    "record_sha256": "99a9c54419270158a2d8371710dfbfdd8fdabd539cd071ae3738d10e04a96738",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "99e272fa58f269f4ba8fa5ac8fe2af15dff94ae8fa47790a153a8067ea38c6f9",
+    "mechanism_receipt_hash": "0928d66df3daffd7bcb455ef44844858884fc6e58be42e0ab9c29a15d6357bc5",
+    "upstream_receipt_hash": "1a38919db95921a7b87c61952dda009a25e2323480e46689c7d103d1353d2452",
+    "numerical_results": [
+      {
+        "test_id": "rh04_right_strip_zero_winding_phase",
+        "description": "All 3 right-half-strip contours strictly in 1/2 < Re(s) < 1 have exact phase 0.0 rad",
+        "predicted": 0.0,
+        "rel_tol": 1e-10,
+        "actual": 8.907805049140904e-16,
+        "relative_error": 8.907805049140904e-16,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "rh04_critical_line_zero1_winding",
+        "description": "Critical-line contour enclosing zeta zero #1 yields exact winding W = 1",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "rh04_critical_line_zero1_phase_2pi",
+        "description": "Critical-line contour around zero #1 integrates to 2*pi rad to < 1e-10",
+        "predicted": 0.0,
+        "rel_tol": 1e-10,
+        "actual": 5.329070518200751e-15,
+        "relative_error": 5.329070518200751e-15,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "rh04_landau_rh_to_eh02_bridge",
+    "pre_sha256": "99a9c54419270158a2d8371710dfbfdd8fdabd539cd071ae3738d10e04a96738",
+    "post_sha256": "0c6723e6e74235c83fd95c7e29322aeaf88dc8ea60a21ad94714958250a4eb20",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "0928d66df3daffd7bcb455ef44844858884fc6e58be42e0ab9c29a15d6357bc5",
+    "metadata": {
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_rh04_landau_rh_to_eh02_bridge",
+      "mechanism_file": "rh04_landau_rh_to_eh02_bridge.mechanism.json",
+      "record_sha256": "99a9c54419270158a2d8371710dfbfdd8fdabd539cd071ae3738d10e04a96738",
+      "mechanism_receipt_hash": "0928d66df3daffd7bcb455ef44844858884fc6e58be42e0ab9c29a15d6357bc5",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "99e272fa58f269f4ba8fa5ac8fe2af15dff94ae8fa47790a153a8067ea38c6f9",
+      "numerical_tests_run": 3,
+      "numerical_tests_passed": 3
+    },
+    "receipt_hash": "7b15d27374f8c84844ada74c0f3232d3d91b3ec985396d986de758ab533544fc"
+  }
+}

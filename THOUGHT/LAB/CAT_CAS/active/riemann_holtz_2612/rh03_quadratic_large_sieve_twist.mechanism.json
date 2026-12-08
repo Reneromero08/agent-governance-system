@@ -1,0 +1,169 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "large_sieve_twist_input",
+  "exit_object": "surviving_pole_twist_state",
+  "mechanism_id": "cat_cas_rh03_quadratic_large_sieve_twist",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Mobius mollifier cancels Dirichlet polynomial coefficients through U identically",
+        "Heath-Brown (1995) quadratic large sieve bounds the L2 moment of P_d(s) over primes d in (Z, 2Z] as O(Z^(1+eps)*U^-eta)"
+      ],
+      "description": "Holtz Lemma 3.1: supplies an admissible quadratic twist d for which every twisted L(s, psi*chi_d) is nonzero on {rho} U [beta, 1], keeping the proposed zeta pole uncancelled.",
+      "domain_proof_id": "proof_rh03_holtz_lemma31_large_sieve",
+      "dst": "surviving_pole_twist_state",
+      "law_expr": "coeff(P_d, n <= U) == 0; good_twist_frac >= 1 - O(Z^-delta)",
+      "morphism_id": "heath_brown_quadratic_twist",
+      "nonzero_guards": [
+        "good_twist_frac > 0.5"
+      ],
+      "parameters": [
+        [
+          "test_beta",
+          0.75
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "large_sieve_twist_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Pole-preserved Mellin transform entering Heath-Brown quadratic large-sieve twist selection.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "mellin_one_sided_exponent",
+          "lower": 0.5001,
+          "math_type": "scalar",
+          "name": "theta_exp",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.6
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "mellin_pole_preservation_ratio",
+          "lower": 0.98,
+          "math_type": "scalar",
+          "name": "pole_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.02
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "large_sieve_twist_input",
+      "witness": {
+        "pole_ratio": 1.0,
+        "theta_exp": 0.51
+      }
+    },
+    {
+      "description": "Selected quadratic twist preserving proposed untwisted zeta pole without twisted cancellation.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "mellin_one_sided_exponent",
+          "lower": 0.5001,
+          "math_type": "scalar",
+          "name": "theta_exp",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.55
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "good_twist_survival_prob",
+          "lower": 0.9,
+          "math_type": "probability",
+          "name": "good_twist_frac",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "mobius_mollifier_err",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "mobius_cancel_err",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1e-12
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "surviving_pole_twist_state",
+      "witness": {
+        "good_twist_frac": 0.98,
+        "mobius_cancel_err": 0.0,
+        "theta_exp": 0.51
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_rh02_fourth_power_mellin_quadrature"
+  ],
+  "predeclared_test_criteria": [
+    "Mobius mollifier cancels all Dirichlet coefficients for 1 <= n <= U identically (err < 1e-14)",
+    "Mean-square |P_d(s)|^2 over prime twists shrinks strictly with U and yields > 95% nonvanishing twist survival with reported std and 95% CI"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/riemann_holtz_2612/rh03_quadratic_large_sieve_twist.py",
+  "title": "RH-03 Holtz Lemma 3.1 Heath-Brown Quadratic Large-Sieve Twist Selection"
+}
