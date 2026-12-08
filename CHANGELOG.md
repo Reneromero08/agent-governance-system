@@ -2,6 +2,11 @@
 
 # Changelog
 
+## 2026-12-08: Skip byte-identical R100 renames in `lab_checks.py` and sync `.criticignore` + Savant INBOX report
+
+- **Lab hook performance & rename hygiene (`CAPABILITY/TOOLS/utilities/lab_checks.py`):** Kept full `classify_paths()` scope enforcement on all staged/pushed paths (including renames), while skipping content re-parsing on `R100` byte-identical renames and non-`.py`/`.json` blobs so large `git mv` refactors inside `THOUGHT/LAB/` do not trip on pre-existing 0-byte negative-test fixtures.
+- **Governance sync (`.criticignore`, `INBOX/`):** Updated `.criticignore` waiver paths to match the `CAT_CAS` Layer-0A flattened tree and filed `INBOX/12-08-2026-00-35_CAT_CAS_SAVANT_SYNTHESIS_AND_REFACTOR_REPORT.md` (`INBOX/INBOX.md` updated).
+
 ## 2026-12-07: Add justified `.criticignore` waivers for archived deterministic CAT_CAS frontier verifiers
 
 - Added 9 per-file `.criticignore` waivers (matching the 2026-12-04 deterministic-validator precedent) for archived Stages N10-N26 exact SAT/algebraic/TM verifier scripts (`n10_t0_sat_calibration`, `n11_door_a_treeeval_cal`, `n12_door_a_z6_matching_vectors`, `n12_door_b_star_algebra`, `n18_multitape_factored_replay`, `n26_asymmetric_reversal_multitape`) so `critic.py` and `ci_local_gate.py --full` pass cleanly on `main` following the linear integration of `neon/catalytic-phase-frontier` (`c2b437af`).

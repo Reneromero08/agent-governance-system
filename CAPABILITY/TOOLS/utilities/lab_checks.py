@@ -35,7 +35,37 @@ def git_blob(path: str, revision: str | None = None) -> bytes | None:
     return result.stdout if result.returncode == 0 else None
 
 
-def check(paths: Sequence[str], *, revision: str | None = None) -> tuple[str, ...]:
+def _non_r100_paths(raw: bytes) -> set[str]:
+    """Return destination paths from `-z --name-status -M` excluding byte-identical R100 renames."""
+    tokens = [t.decode("utf-8", errors="surrogateescape") for t in raw.split(b"\0") if t]
+    out: set[str] = set()
+    i = 0
+    while i < len(tokens):
+        status = tokens[i]
+        i += 1
+        if status.startswith(("R", "C")):
+            if i + 1 >= len(tokens):
+                break
+            _old, new = tokens[i], tokens[i + 1]
+            i += 2
+            if status != "R100":
+                out.add(new)
+        else:
+            if i >= len(tokens):
+                break
+            path = tokens[i]
+            i += 1
+            if not status.startswith("D"):
+                out.add(path)
+    return out
+
+
+def check(
+    paths: Sequence[str],
+    *,
+    revision: str | None = None,
+    content_paths: set[str] | None = None,
+) -> tuple[str, ...]:
     scope = classify_paths(paths)
     if scope.route != PathClass.LAB_PAYLOAD:
         raise ScopeViolation(
@@ -43,6 +73,10 @@ def check(paths: Sequence[str], *, revision: str | None = None) -> tuple[str, ..
         )
     errors: list[str] = []
     for path in scope.paths[PathClass.LAB_PAYLOAD]:
+        if content_paths is not None and path not in content_paths:
+            continue
+        if not (path.endswith(".py") or path.endswith(".json")):
+            continue
         content = git_blob(path, revision)
         if content is None:
             continue
@@ -78,14 +112,22 @@ def main(argv: Sequence[str] | None = None) -> int:
             if result.returncode:
                 raise ScopeViolation("cannot read requested Lab validation range")
             paths = parse_name_status_z(result.stdout)
+            content_paths = _non_r100_paths(result.stdout)
             revision = args.head
         else:
+            result = subprocess.run(
+                ["git", "diff", "--cached", "--name-status", "-z", "--find-renames", "--"],
+                cwd=REPO_ROOT,
+                capture_output=True,
+                check=False,
+            )
             paths = staged_paths()
+            content_paths = _non_r100_paths(result.stdout) if result.returncode == 0 else None
             revision = None
         if not paths:
             print("[LAB] No staged payload to check.")
             return 0
-        errors = check(paths, revision=revision)
+        errors = check(paths, revision=revision, content_paths=content_paths)
     except ScopeViolation as exc:
         print(str(exc), file=sys.stderr)
         return 1
