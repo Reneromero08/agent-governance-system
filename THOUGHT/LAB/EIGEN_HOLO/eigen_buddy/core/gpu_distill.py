@@ -9,13 +9,22 @@ Reference: SYSTEM DIRECTIVE ITEM 3, ROADMAP_2_3 Track C
 """
 import torch, time, math, sys, sqlite3, struct, hashlib
 from pathlib import Path
+
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
+
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from training.thermo import (ThermodynamicDaemon, compute_phase_diversity,
                               compute_participation_ratio)
 
-QWEN_27B = r"F:\LLM_Models\lmstudio-models\Qwen3.6-27B\Qwen3.6-27B-F16-mtp.gguf"
-LIQUID_1B = r"D:\Reneshizzle\Apps\LM Studio\lmstudio-community\LFM2.5-1.2B-Instruct-GGUF\LFM2.5-1.2B-Instruct-Q8_0.gguf"
-FERAL_DB = r"THOUGHT\LAB\FERAL_RESIDENT\data\db\feral_eternal.db"
+QWEN_27B = str(env_paths.models_dir() / "Qwen3.6-27B" / "Qwen3.6-27B-F16-mtp.gguf")
+LIQUID_1B = str(env_paths.models_dir() / "LFM2.5-1.2B-Instruct-GGUF"
+                / "LFM2.5-1.2B-Instruct-Q8_0.gguf")
+FERAL_DB = str(env_paths.resolve_path(
+    "THOUGHT/LAB/AGENTS/feral_resident/data/db/feral_eternal.db"))
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 HALF_PI = 1.0 / (2.0 * math.pi)  # 0.159 — Feral Resident empirical threshold
 

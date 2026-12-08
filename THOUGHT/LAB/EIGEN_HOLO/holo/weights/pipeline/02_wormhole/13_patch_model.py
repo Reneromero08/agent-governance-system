@@ -21,6 +21,8 @@ class WormholeLinear(nn.Module):
     
     def __init__(self, U, SVh, bias=None):
         super().__init__()
+        if U.ndim != 2 or SVh.ndim != 2 or U.shape[1] != SVh.shape[0]:
+            raise ValueError(f"Invalid HoloLinear factor shapes: U={tuple(U.shape)}, SVh={tuple(SVh.shape)}")
         self.U = nn.Parameter(U, requires_grad=False)
         self.SVh = nn.Parameter(SVh, requires_grad=False)
         if bias is not None:
@@ -29,11 +31,15 @@ class WormholeLinear(nn.Module):
             self.register_parameter('bias', None)
     
     def forward(self, x):
-        # HoloLinear: x @ SVh^T @ U^T (2 matmuls, no full weight materialized)
+        # Canonical HoloLinear: U(out, k), SVh(k, in) -> x @ SVh.T @ U.T
+        if x.shape[-1] != self.SVh.shape[1]:
+            raise ValueError(
+                f"HoloLinear input dim mismatch: x.shape[-1]={x.shape[-1]} != SVh.shape[1]={self.SVh.shape[1]}"
+            )
         out = torch.matmul(x, self.SVh.t())
         out = torch.matmul(out, self.U.t())
         if self.bias is not None:
-            out += self.bias
+            out = out + self.bias
         return out
     
     @staticmethod

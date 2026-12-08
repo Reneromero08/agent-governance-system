@@ -8,10 +8,16 @@ import sys, time, numpy as np, torch
 from pathlib import Path
 from typing import List, Dict, Tuple
 
-EIGEN_PATH = Path(__file__).parent.parent
-FERAL_PATH = Path(r'THOUGHT/LAB/FERAL_RESIDENT')
-for p in [str(FERAL_PATH.parent.parent.parent / "CAPABILITY" / "PRIMITIVES"),
-          str(FERAL_PATH), str(EIGEN_PATH)]:
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
+
+EIGEN_PATH = Path(__file__).resolve().parent.parent
+FERAL_PATH = _REPO_ROOT / "THOUGHT" / "LAB" / "AGENTS" / "feral_resident"
+CAPABILITY_PRIMITIVES = _REPO_ROOT / "CAPABILITY" / "PRIMITIVES"
+for p in [str(CAPABILITY_PRIMITIVES), str(FERAL_PATH), str(EIGEN_PATH)]:
     if p not in sys.path: sys.path.insert(0, p)
 
 from geometric_reasoner import GeometricState
@@ -28,8 +34,8 @@ class NativeEigenReasoner:
         self.d = d; self.heads = heads; self.layers = layers; self.cycles = cycles
         self.D_emb = 384; self.D = self.D_emb // 2
         self._core = None
-        self._weights_path = weights_path or str(
-            Path(__file__).parent.parent / "weights" / "feral.pt")
+        self._weights_path = (weights_path
+                              or str(env_paths.models_dir() / "eigen_buddy" / "feral.pt"))
         self.op_count = {'initialize': 0, 'readout': 0, 'navigate': 0,
                         'entangle': 0, 'superpose': 0, 'project': 0, 'interpolate': 0}
 

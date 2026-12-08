@@ -1,6 +1,5 @@
 """Hybrid Core — BD attention (no causal mask) + catalytic rounds. Self-contained."""
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time
-torch.manual_seed(42); random.seed(42)
 
 class BA(nn.Module):
     def __init__(self,d=32,H=4):
@@ -110,8 +109,10 @@ def test_set():
         acc=((m(x_t)*8).round()==y_t).float().mean().item()
     print(f"  S13 sets: acc={acc:.1%} P={P:>6,}")
 
-print("="*60)
-print("HYBRID CORE: BD attention + catalytic rounds")
-print("="*60)
-test_sys()
-test_set()
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
+    print("="*60)
+    print("HYBRID CORE: BD attention + catalytic rounds")
+    print("="*60)
+    test_sys()
+    test_set()

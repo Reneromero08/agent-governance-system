@@ -31,6 +31,15 @@ from catalytic_chat.context_assembler import ContextExpansion
 from catalytic_chat.mcp_integration import ChatToolExecutor, McpAccessError
 
 
+def _find_repo_root(start: Optional[Path] = None) -> Path:
+    """Walk upward to the repository root (the directory containing .git)."""
+    anchor = (start or Path(__file__)).resolve()
+    for p in (anchor, *anchor.parents):
+        if (p / ".git").exists():
+            return p
+    return Path(__file__).resolve().parents[5]
+
+
 # Forward references for type hints - actual imports are lazy
 CassetteClient = None
 CASResolver = None
@@ -100,7 +109,7 @@ class CortexExpansionResolver:
             session_id: Session ID for ELO tracking
         """
         if repo_root is None:
-            repo_root = Path(__file__).resolve().parents[4]
+            repo_root = _find_repo_root()
         self.repo_root = repo_root
 
         self._tool_executor = tool_executor

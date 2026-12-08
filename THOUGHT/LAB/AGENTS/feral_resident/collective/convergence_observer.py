@@ -20,8 +20,16 @@ from dataclasses import dataclass, asdict, field
 import sys
 
 # Add parent for imports
+def _find_repo_root(start: Path) -> Path:
+    for p in start.resolve().parents:
+        if (p / ".git").exists():
+            return p
+    raise RuntimeError("Repository root (.git) not found")
+
+
 FERAL_PATH = Path(__file__).parent.parent  # collective/ -> FERAL_RESIDENT/
-sys.path.insert(0, str(FERAL_PATH.parent.parent.parent / "CAPABILITY" / "PRIMITIVES"))
+REPO_ROOT = _find_repo_root(Path(__file__))
+sys.path.insert(0, str(REPO_ROOT / "CAPABILITY" / "PRIMITIVES"))
 if str(FERAL_PATH) not in sys.path:
     sys.path.insert(0, str(FERAL_PATH))
 

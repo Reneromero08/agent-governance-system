@@ -9,6 +9,14 @@ Then open http://localhost:8000
 
 import os
 import sys
+from pathlib import Path
+
+# Shared lab path resolver (THOUGHT/LAB/_lib/env_paths.py)
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
 
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
@@ -19,7 +27,7 @@ from fastapi.staticfiles import StaticFiles
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FRONTEND_DIR = os.path.join(HERE, "frontend")
-CAT_CAS_DIR = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
+CAT_CAS_DIR = os.path.normpath(str(env_paths.lab_root() / "CAT_CAS"))
 
 # Make CAT_CAS importable so engine/ can `from 35_topological_halting_oracle...`
 sys.path.insert(0, CAT_CAS_DIR)

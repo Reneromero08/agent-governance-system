@@ -8,7 +8,6 @@ The si matrix IS the catalytic tape — borrowed, modified, restored each pass.
 Phase is never consumed, only rotated. Multi-step without degradation.
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time
-torch.manual_seed(42); random.seed(42)
 from math import pi
 
 class CatalyticFeistel(nn.Module):
@@ -125,14 +124,16 @@ class CatalyticGCD(nn.Module):
         z,si=self.catalytic(z)  # Feistel rounds on phase substrate
         return self.out(z.mean(1).real)
 
-# Data
-data=[]
-for _ in range(8000):
-    a=random.randint(1,30);b=random.randint(1,30)
-    data.append(([a,b],math.gcd(a,b)))
-random.shuffle(data);tr,te=data[:6400],data[6400:]
-
 if __name__ == '__main__':
+    torch.manual_seed(42); random.seed(42)
+
+    # Data
+    data=[]
+    for _ in range(8000):
+        a=random.randint(1,30);b=random.randint(1,30)
+        data.append(([a,b],math.gcd(a,b)))
+    random.shuffle(data);tr,te=data[:6400],data[6400:]
+
     for H,rounds in [(8,2),(8,4)]:
         m=CatalyticGCD(50,64,H,rounds)
         opt=torch.optim.AdamW(m.parameters(),lr=5e-3)

@@ -71,7 +71,7 @@ class DocsIndex:
         "LAW/CONTEXT/**/*.md",
         "SKILLS/**/*.md",
         "TOOLS/**/*.md",
-        "THOUGHT/LAB/CAT_CHAT/docs/*.md",
+        "THOUGHT/LAB/AGENTS/cat_chat/docs/*.md",
         "*.md",  # Root level markdown
     ]
 

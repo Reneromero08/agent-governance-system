@@ -11,7 +11,9 @@ Usage:
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -19,13 +21,27 @@ from typing import Any, Dict, List, Optional
 
 LAB_ROOT = Path(__file__).resolve().parent.parent
 CAT_CAS_ROOT = LAB_ROOT / "CAT_CAS"
-if str(CAT_CAS_ROOT) not in sys.path:
-    sys.path.insert(0, str(CAT_CAS_ROOT))
+_CUSTODY_PATH = CAT_CAS_ROOT / "_lib" / "evidence_custody.py"
 
-from _lib import evidence_custody as _cat_custody  # noqa: E402
+
+def _load_cat_custody():
+    mod_name = "cat_cas_evidence_custody"
+    if mod_name in sys.modules:
+        return sys.modules[mod_name]
+    spec = importlib.util.spec_from_file_location(mod_name, str(_CUSTODY_PATH))
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Cannot load CAT_CAS custody module from {_CUSTODY_PATH}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_cat_custody = _load_cat_custody()
 
 SCHEMA_ID = "thought.catalytic_receipt.v1"
 VALID_LAYERS = ("tape", "holo_weights", "formula_evidence", "conversation_bundle")
+_SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -65,12 +81,21 @@ def verify_receipt(receipt: Dict[str, Any]) -> List[str]:
         errs.append(f"R0: unexpected schema {receipt.get('schema')!r}")
     if receipt.get("layer") not in VALID_LAYERS:
         errs.append(f"R1: invalid layer {receipt.get('layer')!r}")
+    pre = receipt.get("pre_sha256")
+    post = receipt.get("post_sha256")
+    if not isinstance(pre, str) or not _SHA256_RE.match(pre):
+        errs.append(f"R4: invalid pre_sha256 format {pre!r}")
+    if not isinstance(post, str) or not _SHA256_RE.match(post):
+        errs.append(f"R5: invalid post_sha256 format {post!r}")
+    if isinstance(pre, str) and isinstance(post, str):
+        if receipt.get("restored") != (pre == post):
+            errs.append("R6: restored flag inconsistent with pre_sha256 == post_sha256")
     stored = receipt.get("receipt_hash", "")
     payload = {k: v for k, v in receipt.items() if k != "receipt_hash"}
     expected = sha256_bytes(json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8"))
     if stored != expected:
         errs.append("R2: receipt_hash mismatch")
-    if receipt.get("pure_catalytic") and receipt.get("pre_sha256") != receipt.get("post_sha256"):
+    if receipt.get("pure_catalytic") and pre != post:
         errs.append("R3: pure_catalytic receipt failed restoration (pre_sha256 != post_sha256)")
     return errs
 

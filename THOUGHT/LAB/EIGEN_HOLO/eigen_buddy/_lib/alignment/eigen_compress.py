@@ -181,11 +181,12 @@ class EigenCompressor:
         return cls(config)
 
     @classmethod
-    def from_model(cls, model: Any) -> 'EigenCompressor':
+    def from_model(cls, model: Any, seed: int = 0) -> 'EigenCompressor':
         """Create compressor by analyzing model weights.
 
         Args:
             model: PyTorch/HuggingFace model
+            seed: Seed for the deterministic subsampling RNG (default 0)
 
         Returns:
             EigenCompressor configured for this model's spectrum
@@ -215,10 +216,11 @@ class EigenCompressor:
         # Concatenate weights of same dimension
         all_weights = np.vstack(weights)
 
-        # Sample if too large
+        # Sample if too large (deterministic local RNG, no global state touched)
         max_samples = 10000
         if len(all_weights) > max_samples:
-            idx = np.random.choice(len(all_weights), max_samples, replace=False)
+            rng = np.random.default_rng(seed)
+            idx = rng.choice(len(all_weights), max_samples, replace=False)
             all_weights = all_weights[idx]
 
         config = SpectrumConfig.from_embeddings(all_weights)
@@ -333,7 +335,12 @@ class EigenCompressor:
 
     @classmethod
     def load(cls, path: Path) -> Tuple['EigenCompressor', Dict]:
-        """Load compressed model."""
+        """Load compressed model.
+
+        SECURITY: this uses pickle, which can execute arbitrary code on load.
+        Only load artifacts produced by a trusted local run of save(); never
+        load a .eigen/pickle file received from an untrusted source.
+        """
         import pickle
 
         with open(path, 'rb') as f:
@@ -379,7 +386,11 @@ class EigenLLM:
 
     @classmethod
     def load(cls, path: Path, tokenizer: Any = None) -> 'EigenLLM':
-        """Load eigen-compressed model for inference."""
+        """Load eigen-compressed model for inference.
+
+        SECURITY: delegates to EigenCompressor.load (pickle). Only load
+        artifacts from trusted local sources.
+        """
         compressor, weights = EigenCompressor.load(path)
         return cls(compressor, weights, tokenizer)
 
@@ -451,7 +462,10 @@ class EigenLLM:
         # Attention in compressed space - THIS IS THE MAGIC
         # O(seq² × 22) instead of O(seq² × 4096)
         scores = q_eigen @ k_eigen.T / np.sqrt(q_eigen.shape[-1])
-        attn = np.softmax(scores, axis=-1)
+        # Numerically stable softmax (NumPy has no np.softmax)
+        shifted = scores - np.max(scores, axis=-1, keepdims=True)
+        exp_scores = np.exp(shifted)
+        attn = exp_scores / np.sum(exp_scores, axis=-1, keepdims=True)
         out_eigen = attn @ v_eigen
 
         # Reconstruct to original space

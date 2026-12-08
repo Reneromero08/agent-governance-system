@@ -79,16 +79,28 @@ def _load_aliases() -> List[Tuple[str, str]]:
     return _ALIAS_CACHE
 
 
-def resolve_path(rel_path: str | Path, base: Optional[Path] = None) -> Path:
-    """Resolve a repo-relative or THOUGHT/LAB-relative legacy path via _refactor/path_aliases.json."""
+def resolve_path(rel_path: str | Path, base: Optional[Path] = None, must_exist: bool = False) -> Path:
+    """Resolve a repo-relative or THOUGHT/LAB-relative legacy path via _refactor/path_aliases.json.
+
+    When `must_exist` is False (default), returns the last rewritten alias target
+    even if the file or directory has not been created yet (safe for writers).
+    Absolute paths are returned as-is without stripping their leading separator.
+    """
+    p_in = Path(rel_path)
+    if p_in.is_absolute() or str(rel_path).startswith("/"):
+        return p_in
+
     root = base if base is not None else repo_root()
-    raw = str(rel_path).replace("\\", "/").lstrip("./")
+    raw = str(rel_path).replace("\\", "/")
+    while raw.startswith("./"):
+        raw = raw[2:]
     direct = root / raw
     if direct.exists():
         return direct
 
     cur = raw
     seen = {cur}
+    last_rewritten: Optional[Path] = None
     for _ in range(4):
         rewritten = None
         for old_p, new_p in _load_aliases():
@@ -102,9 +114,12 @@ def resolve_path(rel_path: str | Path, base: Optional[Path] = None) -> Path:
             break
         seen.add(rewritten)
         cand = root / rewritten
+        last_rewritten = cand
         if cand.exists():
             return cand
         cur = rewritten
+    if not must_exist and last_rewritten is not None:
+        return last_rewritten
     return direct
 
 

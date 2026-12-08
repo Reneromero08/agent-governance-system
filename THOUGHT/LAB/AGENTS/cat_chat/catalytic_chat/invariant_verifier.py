@@ -33,6 +33,15 @@ from catalytic_chat.session_capsule import (
 )
 
 
+def _find_repo_root(start: Optional[Path] = None) -> Path:
+    """Walk upward to the repository root (the directory containing .git)."""
+    anchor = (start or Path(__file__)).resolve()
+    for p in (anchor, *anchor.parents):
+        if (p / ".git").exists():
+            return p
+    return Path(__file__).resolve().parents[5]
+
+
 # =============================================================================
 # Data Classes
 # =============================================================================
@@ -179,7 +188,7 @@ class InvariantVerifier:
             db_path: Path to cat_chat.db (default: auto-detect)
         """
         if repo_root is None:
-            repo_root = Path(__file__).resolve().parents[4]
+            repo_root = _find_repo_root()
         self.repo_root = repo_root
 
         if db_path is None:

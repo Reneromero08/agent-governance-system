@@ -13,9 +13,17 @@ import hashlib
 import json
 from dataclasses import dataclass, field
 
+
+def _find_repo_root(start: Path) -> Path:
+    for p in start.resolve().parents:
+        if (p / ".git").exists():
+            return p
+    raise RuntimeError("Repository root (.git) not found")
+
+
 # Add imports path
 FERAL_PATH = Path(__file__).parent.parent  # cognition/ -> FERAL_RESIDENT/
-CAPABILITY_PATH = FERAL_PATH.parent.parent.parent / "CAPABILITY" / "PRIMITIVES"
+CAPABILITY_PATH = _find_repo_root(Path(__file__)) / "CAPABILITY" / "PRIMITIVES"
 
 if str(CAPABILITY_PATH) not in sys.path:
     sys.path.insert(0, str(CAPABILITY_PATH))

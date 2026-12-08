@@ -15,9 +15,23 @@ Note: This is NOT Kahneman's "System 2" (slow thinking).
 import sqlite3
 import hashlib
 import json
+import sys
 import time
 from pathlib import Path
 from typing import List, Dict, Optional, Any
+
+
+def _find_repo_root(start: Path) -> Path:
+    for p in start.resolve().parents:
+        if (p / ".git").exists():
+            return p
+    raise RuntimeError("Repository root (.git) not found")
+
+
+REPO_ROOT = _find_repo_root(Path(__file__))
+SWARM_ROOT_REL = "THOUGHT/LAB/AGENTS/turbo_swarm"
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 # Add GuardedWriter for write firewall enforcement
 try:
@@ -38,17 +52,16 @@ class ProvenanceLedger:
         self.writer = writer
         if self.writer is None:
              # Lazy init default writer if we are running in an env that supports it
-            repo_root = Path(__file__).resolve().parents[3]
             self.writer = GuardedWriter(
-                project_root=repo_root,
+                project_root=REPO_ROOT,
                 durable_roots=[
                     "LAW/CONTRACTS/_runs",
-                    "THOUGHT/LAB/TURBO_SWARM"
+                    SWARM_ROOT_REL
                 ]
             )
             self.writer.open_commit_gate()
 
-        self.writer.mkdir_durable("THOUGHT/LAB/TURBO_SWARM")
+        self.writer.mkdir_durable(SWARM_ROOT_REL)
         self.conn = sqlite3.connect(str(db_path))
         self.conn.row_factory = sqlite3.Row
         self._init_schema()
@@ -147,12 +160,12 @@ class ProvenanceLedger:
 
 def main():
     """Demo: Provenance ledger usage."""
-    repo_root = Path(__file__).resolve().parents[3]
+    repo_root = REPO_ROOT
     writer = GuardedWriter(
         project_root=repo_root,
         durable_roots=[
             "LAW/CONTRACTS/_runs",
-            "THOUGHT/LAB/TURBO_SWARM"
+            SWARM_ROOT_REL
         ]
     )
     writer.open_commit_gate()

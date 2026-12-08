@@ -21,7 +21,14 @@ except ImportError:
     sys.path.append(os.path.dirname(os.path.abspath(__file__)))
     from event_logger import emit_event
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+def _find_repo_root(start: Path) -> Path:
+    for p in start.resolve().parents:
+        if (p / ".git").exists():
+            return p
+    raise RuntimeError("Repository root (.git) not found")
+
+
+REPO_ROOT = _find_repo_root(Path(__file__))
 INBOX_ROOT = REPO_ROOT / "INBOX" / "agents" / "Local Models"
 LEDGER_PATH = INBOX_ROOT / "DISPATCH_LEDGER.json"
 

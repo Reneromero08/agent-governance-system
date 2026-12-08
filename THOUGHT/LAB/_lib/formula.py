@@ -84,15 +84,16 @@ def r_simple(E, grad_s, sigma=1.0, df=0.0) -> float:
         df: unused, present so signatures line up with r_full().
 
     Returns:
-        float: E / grad_S, or NaN when an input is non-finite, grad_S is below
-        the floor, or sigma/df were supplied but are non-finite.
+        float: E / grad_S, or NaN when E or grad_S is non-finite or grad_S is
+        below the floor. Ignored sigma/df arguments never poison the result.
     """
-    E, grad_s, sigma, df = _components((E, grad_s, sigma, df))
-    if math.isnan(E) or math.isnan(grad_s):
+    if not _is_finite_number(E) or not _is_finite_number(grad_s):
         return NAN
-    if grad_s < GRAD_S_FLOOR:
+    e_f = float(E)
+    g_f = float(grad_s)
+    if g_f < GRAD_S_FLOOR:
         return NAN
-    return E / grad_s
+    return e_f / g_f
 
 
 def r_full(E, grad_s, sigma, df) -> float:
@@ -173,6 +174,7 @@ def _self_test() -> int:
     # r_simple: pure unscaled ratio, sigma/df ignored by contract.
     check("r_simple.basic", _approx(r_simple(2.0, 0.5), 4.0))
     check("r_simple.ignores_sigma", _approx(r_simple(2.0, 0.5, 0.25, 3.0), 4.0))
+    check("r_simple.ignores_none_sigma_df", _approx(r_simple(2.0, 0.5, None, None), 4.0))
     check("r_simple.one_arg_sigma", _approx(r_simple(1.0, 1.0), 1.0))
     check("r_simple.zero_grad", math.isnan(r_simple(1.0, 0.0)))
     check("r_simple.floor_grad", math.isnan(r_simple(1.0, GRAD_S_FLOOR * 0.5)))

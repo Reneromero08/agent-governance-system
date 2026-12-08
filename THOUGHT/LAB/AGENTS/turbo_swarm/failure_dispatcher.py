@@ -38,13 +38,21 @@ if sys.platform == "win32":
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8')
 # ------------------------------
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-SWARM_ROOT = REPO_ROOT / "THOUGHT" / "LAB" / "TURBO_SWARM"
+
+def _find_repo_root(start: Path) -> Path:
+    for p in start.resolve().parents:
+        if (p / ".git").exists():
+            return p
+    raise RuntimeError("Repository root (.git) not found")
+
+
+REPO_ROOT = _find_repo_root(Path(__file__))
+SWARM_ROOT = REPO_ROOT / "THOUGHT" / "LAB" / "AGENTS" / "turbo_swarm"
 INBOX_ROOT = REPO_ROOT / "INBOX" / "agents" / "Local Models"
 LEDGER_PATH = INBOX_ROOT / "DISPATCH_LEDGER.json"
 PROTOCOL_PATH = REPO_ROOT / "CAPABILITY" / "TESTBENCH" / "SYSTEM_FAILURE_PROTOCOL_CONSOLIDATED.md"
 MANIFEST_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "SWARM_MANIFEST.json"
-REPORT_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "TURBO_SWARM" / "SWARM_REPORT.json"
+REPORT_PATH = SWARM_ROOT / "SWARM_REPORT.json"
 
 # Tasks live in INBOX for agents to pick up
 PENDING_DIR = INBOX_ROOT / "PENDING_TASKS"

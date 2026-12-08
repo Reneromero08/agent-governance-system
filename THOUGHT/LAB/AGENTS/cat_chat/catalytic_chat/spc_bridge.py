@@ -20,8 +20,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Any
 
+
+def _find_repo_root(start: Optional[Path] = None) -> Path:
+    """Walk upward to the repository root (the directory containing .git)."""
+    anchor = (start or Path(__file__)).resolve()
+    for p in (anchor, *anchor.parents):
+        if (p / ".git").exists():
+            return p
+    return Path(__file__).resolve().parents[5]
+
+
 # Add NAVIGATION/CORTEX/network to path for SPCDecoder import
-_PROJECT_ROOT = Path(__file__).resolve().parents[4]
+_PROJECT_ROOT = _find_repo_root()
 _SPC_PATH = _PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "network"
 if str(_SPC_PATH) not in sys.path:
     sys.path.insert(0, str(_SPC_PATH))
@@ -143,7 +153,7 @@ class SPCBridge:
             repo_root: Repository root path (default: auto-detect)
         """
         if repo_root is None:
-            repo_root = Path(__file__).resolve().parents[4]
+            repo_root = _find_repo_root()
         self.repo_root = repo_root
 
         # Lazy-loaded decoder

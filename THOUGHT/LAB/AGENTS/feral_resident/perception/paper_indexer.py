@@ -25,13 +25,22 @@ from typing import List, Dict, Optional, Tuple
 from dataclasses import dataclass, field, asdict
 from datetime import datetime
 
+
+def _find_repo_root(start: Path) -> Path:
+    for p in start.resolve().parents:
+        if (p / ".git").exists():
+            return p
+    raise RuntimeError("Repository root (.git) not found")
+
+
 # Add parent path for imports
 FERAL_PATH = Path(__file__).parent
 if str(FERAL_PATH) not in sys.path:
     sys.path.insert(0, str(FERAL_PATH))
 
 # Add CAPABILITY path for geometric_reasoner
-CAPABILITY_PATH = FERAL_PATH.parent.parent.parent / "CAPABILITY" / "PRIMITIVES"
+REPO_ROOT = _find_repo_root(Path(__file__))
+CAPABILITY_PATH = REPO_ROOT / "CAPABILITY" / "PRIMITIVES"
 if str(CAPABILITY_PATH) not in sys.path:
     sys.path.insert(0, str(CAPABILITY_PATH))
 

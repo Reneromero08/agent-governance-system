@@ -6,7 +6,7 @@ Single source of truth for all artifact paths in CAT_CHAT sandbox.
 Ensures consistency across all modules and prevents path mismatches.
 
 Structure:
-    THOUGHT/LAB/CAT_CHAT/
+    THOUGHT/LAB/AGENTS/cat_chat/
         _generated/
             cat_chat.db     # Single consolidated database
             bundles/        # Bundle outputs
@@ -19,19 +19,36 @@ from pathlib import Path
 from typing import Optional
 
 
+def _project_root() -> Path:
+    """Root of the cat_chat project (AGENTS/cat_chat)."""
+    return Path(__file__).resolve().parents[1]
+
+
 def get_generated_dir(repo_root: Optional[Path] = None) -> Path:
     """Get _generated directory for CAT_CHAT sandbox.
 
+    The directory is always anchored inside the AGENTS/cat_chat project, never
+    inside a phantom THOUGHT/LAB/CAT_CHAT tree.
+
     Args:
-        repo_root: Repository root path. Defaults to current working directory.
+        repo_root: Explicit repository root or cat_chat project root. When
+            omitted, the project root next to this file is used.
 
     Returns:
-        Path to THOUGHT/LAB/CAT_CHAT/_generated
+        Path to AGENTS/cat_chat/_generated
     """
     if repo_root is None:
-        repo_root = Path.cwd()
-
-    generated_dir = repo_root / "THOUGHT" / "LAB" / "CAT_CHAT" / "_generated"
+        generated_dir = _project_root() / "_generated"
+    else:
+        repo_root = Path(repo_root)
+        if (repo_root / "THOUGHT" / "LAB" / "AGENTS" / "cat_chat").exists():
+            generated_dir = (
+                repo_root / "THOUGHT" / "LAB" / "AGENTS" / "cat_chat" / "_generated"
+            )
+        elif repo_root.name == "cat_chat":
+            generated_dir = repo_root / "_generated"
+        else:
+            generated_dir = repo_root / "AGENTS" / "cat_chat" / "_generated"
     generated_dir.mkdir(parents=True, exist_ok=True)
     return generated_dir
 

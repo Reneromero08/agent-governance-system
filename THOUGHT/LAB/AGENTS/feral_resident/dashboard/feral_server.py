@@ -32,9 +32,16 @@ import threading
 
 # Add paths - FERAL_RESIDENT is the canonical source
 # Now dashboard is inside FERAL_RESIDENT, so adjust paths accordingly
+def _find_repo_root(start: Path) -> Path:
+    for p in start.resolve().parents:
+        if (p / ".git").exists():
+            return p
+    raise RuntimeError("Repository root (.git) not found")
+
+
 DASHBOARD_DIR = Path(__file__).resolve().parent
 FERAL_RESIDENT_PATH = DASHBOARD_DIR.parent  # dashboard/ -> FERAL_RESIDENT/
-REPO_ROOT = FERAL_RESIDENT_PATH.parents[2]  # FERAL_RESIDENT -> LAB -> THOUGHT -> repo
+REPO_ROOT = _find_repo_root(Path(__file__))
 CORTEX_PATH = REPO_ROOT / "NAVIGATION" / "CORTEX" / "semantic"
 sys.path.insert(0, str(FERAL_RESIDENT_PATH))  # Canonical daemon location
 sys.path.insert(0, str(REPO_ROOT))

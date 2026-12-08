@@ -24,9 +24,17 @@ if TYPE_CHECKING:
     from .resident_db import ResidentDB
 
 # Add CAPABILITY to path for imports
-# memory/ -> FERAL_RESIDENT/ -> LAB/ -> THOUGHT/ -> repo/
+# memory/ -> FERAL_RESIDENT/; repo root resolved by upward .git lookup
+def _find_repo_root(start: Path) -> Path:
+    for p in start.resolve().parents:
+        if (p / ".git").exists():
+            return p
+    raise RuntimeError("Repository root (.git) not found")
+
+
 FERAL_PATH = Path(__file__).parent.parent
-CAPABILITY_PATH = FERAL_PATH.parent.parent.parent / "CAPABILITY" / "PRIMITIVES"
+REPO_ROOT = _find_repo_root(Path(__file__))
+CAPABILITY_PATH = REPO_ROOT / "CAPABILITY" / "PRIMITIVES"
 if str(CAPABILITY_PATH) not in sys.path:
     sys.path.insert(0, str(CAPABILITY_PATH))
 

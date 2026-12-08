@@ -65,6 +65,16 @@ def walk_project_files(proj_dir: Path) -> List[Path]:
     return out
 
 
+def count_projects() -> int:
+    """Count walkable project dirs under THOUGHT/LAB and THOUGHT/DEPRECATED."""
+    total = 0
+    for root_name in ("LAB", "DEPRECATED"):
+        root = THOUGHT / root_name
+        if root.is_dir():
+            total += sum(1 for d in root.iterdir() if d.is_dir() and not d.name.startswith("."))
+    return total
+
+
 def build_atlas_section() -> str:
     lines = [
         "# SECTION 1: COMPLETE 19-PROJECT THOUGHT/ DIRECTORY & SIZE ATLAS",
@@ -77,6 +87,8 @@ def build_atlas_section() -> str:
     ]
     for root_name in ("LAB", "DEPRECATED"):
         root = THOUGHT / root_name
+        if not root.is_dir():
+            continue
         for sub in sorted(root.iterdir()):
             if not sub.is_dir() or sub.name.startswith("."):
                 continue
@@ -90,6 +102,8 @@ def build_atlas_section() -> str:
     lines.append("")
     # Add sub-level tree of FORMULA and EIGEN_ALIGNMENT for clarity
     for label, pdir in [("LAB/FORMULA", LAB / "FORMULA"), ("DEPRECATED/EIGEN_ALIGNMENT", THOUGHT / "DEPRECATED/EIGEN_ALIGNMENT")]:
+        if not pdir.is_dir():
+            continue
         lines.append(f"## Subdirectory Breakdown: `THOUGHT/{label}`")
         for sub in sorted(pdir.iterdir()):
             if sub.is_dir() and sub.name not in IGNORE_DIRS:
@@ -143,24 +157,27 @@ def main() -> int:
                 blocks.append((f"S3_LAB_{sub.name}", f"\n===== FILE: THOUGHT/{rel} ({p.stat().st_size:,} B) =====\n{read_capped_md(p).rstrip()}\n"))
                 s3_count += 1
 
-    # Section 4: ALL .md docs in all 8 THOUGHT/DEPRECATED/ projects
+    # Section 4: ALL .md docs in all 8 THOUGHT/DEPRECATED/ projects (if present)
     s4_count = 0
     blocks.append(("S4_HEADER", "\n# SECTION 4: ALL MARKDOWN DOCS IN THOUGHT/DEPRECATED/ (8 FIRST-CLASS PEER PROJECTS)\n"))
     dep_root = THOUGHT / "DEPRECATED"
-    for sub in sorted(dep_root.iterdir()):
-        if not sub.is_dir() or sub.name.startswith("."):
-            continue
-        for p in walk_project_files(sub):
-            if p.suffix.lower() == ".md":
-                rel = p.relative_to(THOUGHT).as_posix()
-                blocks.append((f"S4_DEP_{sub.name}", f"\n===== FILE: THOUGHT/{rel} ({p.stat().st_size:,} B) =====\n{read_capped_md(p).rstrip()}\n"))
-                s4_count += 1
+    if dep_root.is_dir():
+        for sub in sorted(dep_root.iterdir()):
+            if not sub.is_dir() or sub.name.startswith("."):
+                continue
+            for p in walk_project_files(sub):
+                if p.suffix.lower() == ".md":
+                    rel = p.relative_to(THOUGHT).as_posix()
+                    blocks.append((f"S4_DEP_{sub.name}", f"\n===== FILE: THOUGHT/{rel} ({p.stat().st_size:,} B) =====\n{read_capped_md(p).rstrip()}\n"))
+                    s4_count += 1
 
     # Section 5: 25-line headers/docstrings of ALL code files across all 18 non-CAT_CAS projects
     s5_count = 0
     blocks.append(("S5_HEADER", "\n# SECTION 5: 25-LINE CODE HEADERS & DOCSTRINGS ACROSS ALL 18 NON-CAT_CAS PROJECTS\n"))
     for root_name, exclude in (("LAB", {"CAT_CAS"}), ("DEPRECATED", set())):
         root = THOUGHT / root_name
+        if not root.is_dir():
+            continue
         for sub in sorted(root.iterdir()):
             if not sub.is_dir() or sub.name.startswith(".") or sub.name in exclude:
                 continue
@@ -204,7 +221,7 @@ def main() -> int:
     est_savant = int(total_o200k * SAVANT_TOKEN_RATIO)
     est_in_usd = (est_savant / 1e6) * PRICE_IN_PER_M
     manifest = {
-        "projects_covered": 19,
+        "projects_covered": count_projects(),
         "cat_cas_master_docs": len([p for p in cc_docs if p.is_file()]),
         "non_cat_cas_lab_md_files": s3_count,
         "deprecated_md_files": s4_count,

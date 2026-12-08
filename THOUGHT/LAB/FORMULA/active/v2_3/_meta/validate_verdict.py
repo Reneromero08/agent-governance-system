@@ -148,6 +148,11 @@ def load_catalog(root):
             continue
         qid = str(entry["id"])
         slug = str(entry["slug"])
+        tier_val = entry["tier"]
+        if isinstance(tier_val, bool) or not isinstance(tier_val, int) or not (0 <= tier_val <= 5):
+            errors.append(("E_CATALOG",
+                           "catalog entry %s has invalid tier %s (expected int 0..5)"
+                           % (qid, ascii(tier_val))))
         if qid in seen_ids:
             errors.append(("E_CATALOG", "duplicate question id %s" % qid))
         if slug in seen_slugs:
@@ -179,9 +184,10 @@ def _manifest_path_problem(qdir, rel):
     if rel.startswith(("/", "\\")) or DRIVE_RE.match(rel) \
             or Path(rel).is_absolute():
         return "absolute path not allowed"
-    if ".." in Path(rel).parts:
+    norm_rel = rel.replace("\\", "/")
+    if ".." in norm_rel.split("/") or ".." in Path(rel).parts:
         return "path escapes the question dir"
-    target = Path(qdir) / rel
+    target = Path(qdir) / norm_rel
     try:
         target.resolve().relative_to(Path(qdir).resolve())
     except ValueError:
@@ -189,6 +195,15 @@ def _manifest_path_problem(qdir, rel):
     if not target.is_file():
         return "file not found on disk"
     return None
+
+
+def _key_result_present(results_text, needle):
+    """Return True if needle appears verbatim in results_text without numeric/token prefix/suffix spoofing."""
+    if not needle:
+        return False
+    left = r"(?<![A-Za-z0-9_.])" if (needle[0].isalnum() or needle[0] in "_.") else ""
+    right = r"(?!(?:[A-Za-z0-9_]|\.\d))" if (needle[-1].isalnum() or needle[-1] in "_.") else ""
+    return re.search(left + re.escape(needle) + right, results_text) is not None
 
 
 def validate(verdict_path, root=None):
@@ -392,6 +407,7 @@ def validate(verdict_path, root=None):
     claim_statuses = []
     all_claim_statuses_valid = True
     parsed_claims = []
+    seen_claim_ids = set()
     if claims_ok:
         for i, claim in enumerate(claims):
             if not isinstance(claim, dict):
@@ -416,6 +432,11 @@ def validate(verdict_path, root=None):
                                   or not CLAIM_ID_RE.match(cid_val)):
                 errors.append(("E_SCHEMA",
                                "%s: claim id must be C<N>" % label))
+            elif isinstance(cid_val, str) and CLAIM_ID_RE.match(cid_val):
+                if cid_val in seen_claim_ids:
+                    errors.append(("E_SCHEMA",
+                                   "%s: duplicate claim id" % cid_val))
+                seen_claim_ids.add(cid_val)
             text_val = claim.get("text")
             if "text" in claim and (not isinstance(text_val, str)
                                     or not text_val.strip()):
@@ -566,7 +587,7 @@ def validate(verdict_path, root=None):
         results_text = "\n".join(body_lines[r_start + 1:r_end])
         for label, kr_list in parsed_claims:
             for s in kr_list:
-                if s not in results_text:
+                if not _key_result_present(results_text, s):
                     errors.append(("E_KEYNUM",
                                    "%s: key result not found verbatim in "
                                    "## Results: %s" % (label, ascii(s))))

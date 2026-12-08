@@ -25,13 +25,23 @@ from typing import List, Dict, Optional, Callable, Tuple
 from dataclasses import dataclass, field, asdict
 from datetime import datetime, timezone
 
+
+def _find_repo_root(start: Optional[Path] = None) -> Path:
+    """Walk upward to the repository root (the directory containing .git)."""
+    anchor = (start or Path(__file__)).resolve()
+    for p in (anchor, *anchor.parents):
+        if (p / ".git").exists():
+            return p
+    return Path(__file__).resolve().parents[5]
+
+
 # Add CAPABILITY to path for imports
-CAPABILITY_PATH = Path(__file__).parent.parent.parent.parent / "CAPABILITY" / "PRIMITIVES"
+CAPABILITY_PATH = _find_repo_root() / "CAPABILITY" / "PRIMITIVES"
 if str(CAPABILITY_PATH) not in sys.path:
     sys.path.insert(0, str(CAPABILITY_PATH))
 
 # Add NAVIGATION/CORTEX for cassette network
-CORTEX_PATH = Path(__file__).parent.parent.parent.parent / "NAVIGATION" / "CORTEX" / "network"
+CORTEX_PATH = _find_repo_root() / "NAVIGATION" / "CORTEX" / "network"
 if str(CORTEX_PATH) not in sys.path:
     sys.path.insert(0, str(CORTEX_PATH))
 

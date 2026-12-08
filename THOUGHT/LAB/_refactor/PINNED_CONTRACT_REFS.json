@@ -384,7 +384,7 @@
     },
     {
       "file": "THOUGHT/LAB/ORACLE/visualizer/server.py",
-      "line": 24,
+      "line": 32,
       "needle": "35_topological_halting_oracle"
     },
     {

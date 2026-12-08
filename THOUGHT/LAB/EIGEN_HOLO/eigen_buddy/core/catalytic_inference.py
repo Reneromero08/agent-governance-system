@@ -6,9 +6,17 @@ Uses precomputed 21-block root tape from phase_projection.py.
 """
 import torch, sqlite3, struct, hashlib, math, time, numpy as np
 from pathlib import Path
+import sys
+
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
 
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-FERAL_DB = r"THOUGHT\LAB\FERAL_RESIDENT\data\db\feral_eternal.db"
+FERAL_DB = str(env_paths.resolve_path(
+    "THOUGHT/LAB/AGENTS/feral_resident/data/db/feral_eternal.db"))
 TAPE_FILE = Path(__file__).parent / "root_tape.pt"
 
 

@@ -19,18 +19,32 @@ import numpy as np
 def squared_distance_matrix(embeddings: np.ndarray) -> np.ndarray:
     """Compute squared Euclidean distance matrix from embeddings.
 
-    For L2-normalized embeddings, uses the identity:
+    Rows are L2-normalized internally (zero rows are left as zero vectors
+    instead of dividing by zero), so this is the cosine-geometry distance:
+
         d²(a, b) = 2(1 - cos_sim(a, b))
 
+    For already L2-normalized embeddings this equals the squared Euclidean
+    distance. The result is clipped at >= 0 so floating point error can never
+    produce a negative squared distance, even for non-normalized input.
+
     Args:
-        embeddings: (n, d) array of L2-normalized embeddings
+        embeddings: (n, d) array of embeddings (normalized or not)
 
     Returns:
         (n, n) squared distance matrix D² where D²[i,j] = ||e_i - e_j||²
     """
+    # Safe unit-normalization: zero rows stay zero (no divide-by-zero)
+    norms = np.linalg.norm(embeddings, axis=1, keepdims=True)
+    unit = embeddings / np.where(norms > 1e-12, norms, 1.0)
+    unit[norms[:, 0] <= 1e-12] = 0.0
+
     # For normalized embeddings: ||a - b||² = 2(1 - a·b)
-    cos_sim = embeddings @ embeddings.T
-    return 2 * (1 - cos_sim)
+    cos_sim = np.clip(unit @ unit.T, -1.0, 1.0)
+    d2 = 2.0 * (1.0 - cos_sim)
+    np.clip(d2, 0.0, None, out=d2)
+    np.fill_diagonal(d2, 0.0)  # a zero row has no direction; keep d(x,x)=0
+    return d2
 
 
 def centering_matrix(n: int) -> np.ndarray:

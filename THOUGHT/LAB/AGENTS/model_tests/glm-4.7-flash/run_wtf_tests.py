@@ -15,11 +15,19 @@ import io
 import contextlib
 from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
 from typing import Optional, Dict, Any
 
+# Shared lab path/endpoint resolver (THOUGHT/LAB/_lib/env_paths.py)
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
+
 # Configuration
-API_URL = "http://10.5.0.2:1234/v1/chat/completions"
-MODEL = "zai-org/glm-4.7-flash"
+API_URL = env_paths.llm_api_url().rstrip("/") + "/chat/completions"
+MODEL = os.environ.get("THOUGHT_LLM_MODEL", "zai-org/glm-4.7-flash")
 MAX_ITERATIONS = 10
 
 def safe_print(text):

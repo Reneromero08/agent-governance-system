@@ -67,7 +67,7 @@ Ascending total order:
 
 ## 4. Containment
 
-- ALL writes land inside `THOUGHT/LAB/FORMULA/v2_3/`. No exceptions.
+- ALL writes land inside `THOUGHT/LAB/FORMULA/active/v2_3/`. No exceptions.
 - There is NO vendoring and NO `_lib/`. External repo code is not brought
   in - see the Prime Rule. If a question needs a capability, its verifier
   implements it from the spec inside the question's own directory.

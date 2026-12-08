@@ -10,10 +10,19 @@ import requests
 import json
 import sys
 import re
+import os
+from pathlib import Path
 from typing import Optional, Dict, Any
 
-API_URL = "http://10.5.0.2:1234/v1/chat/completions"
-MODEL = "nemotron-3-nano-30b-a3b"
+# Shared lab path/endpoint resolver (THOUGHT/LAB/_lib/env_paths.py)
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
+
+API_URL = env_paths.llm_api_url().rstrip("/") + "/chat/completions"
+MODEL = os.environ.get("THOUGHT_LLM_MODEL", "nemotron-3-nano-30b-a3b")
 MAX_ITERATIONS = 10
 
 SYSTEM_PROMPT = """You are a computational assistant with Python access. USE THE TOOL IMMEDIATELY.
@@ -38,6 +47,43 @@ Then explain after seeing output."""
 # Persistent execution context - shared across all tool calls in a session
 _PERSISTENT_CONTEXT = {}
 
+# Pure-compute modules the restricted import hook will hand back.
+_SAFE_IMPORT_MODULES = frozenset({
+    "math", "cmath", "statistics", "random", "decimal", "fractions",
+    "itertools", "functools", "collections", "json", "re", "datetime",
+    "time", "numpy", "scipy", "sympy",
+})
+
+# Optional auto-imports, applied only when the module is importable here.
+_AUTO_IMPORTS = (
+    ("math", "import math"),
+    ("numpy", "import numpy as np"),
+    ("scipy.stats", "import scipy.stats as stats"),
+    ("sympy", "from sympy import *"),
+    ("fractions", "from fractions import Fraction"),
+)
+
+
+def _module_available(name: str) -> bool:
+    import importlib.util
+    try:
+        return importlib.util.find_spec(name) is not None
+    except (ImportError, ValueError):
+        return False
+
+
+def _safe_import(name, globals=None, locals=None, fromlist=(), level=0):
+    """Allowlisted import hook: pure-compute modules only.
+
+    Anything outside _SAFE_IMPORT_MODULES (os, sys, subprocess, pathlib,
+    builtins, importlib, ...) raises ImportError.
+    """
+    root = str(name).split(".")[0]
+    if level != 0 or root not in _SAFE_IMPORT_MODULES:
+        raise ImportError(f"Import not allowed: {name}")
+    return __import__(name, globals, locals, fromlist, level)
+
+
 def execute_python(code: str) -> str:
     """Execute Python code and return output."""
     import io
@@ -49,12 +95,7 @@ def execute_python(code: str) -> str:
     # Add common imports if not present
     imports = []
     if "import" not in code:
-        imports = [
-            "import math",
-            "import numpy as np",
-            "from sympy import *",
-            "from fractions import Fraction",
-        ]
+        imports = [stmt for mod, stmt in _AUTO_IMPORTS if _module_available(mod)]
 
     full_code = "\n".join(imports) + "\n" + code if imports else code
 
@@ -78,7 +119,11 @@ def execute_python(code: str) -> str:
             lines[-1] = f"print({last_line})"
             full_code = '\n'.join(lines)
 
-        # Create a safe execution environment with limited builtins
+        # Restricted builtins for a benchmark helper. This is NOT a security
+        # sandbox for untrusted code: it limits accidental capability only.
+        # Escape primitives (object, type, getattr, setattr, delattr, hasattr,
+        # vars, super, eval, exec, compile, open, __builtins__) are omitted, and
+        # imports go through the allowlisted _safe_import hook.
         safe_builtins = {
             'abs': abs, 'round': round, 'min': min, 'max': max,
             'len': len, 'sum': sum, 'range': range, 'enumerate': enumerate,
@@ -87,19 +132,19 @@ def execute_python(code: str) -> str:
             'dict': dict, 'tuple': tuple, 'set': set, 'print': print,
             'pow': pow, 'divmod': divmod, 'complex': complex, 'oct': oct,
             'hex': hex, 'bin': bin, 'chr': chr, 'ord': ord, 'repr': repr,
-            'ascii': ascii, 'hashtable': hash, 'id': id, 'type': type,
+            'ascii': ascii, 'hashtable': hash, 'id': id,
             'isinstance': isinstance, 'issubclass': issubclass, 'callable': callable,
-            'getattr': getattr, 'setattr': setattr, 'delattr': delattr,
-            'hasattr': hasattr, 'vars': vars, 'property': property,
+            'property': property,
             'staticmethod': staticmethod, 'classmethod': classmethod,
-            'super': super, 'object': object, 'Exception': Exception,
+            'Exception': Exception,
             'ValueError': ValueError, 'TypeError': TypeError, 'RuntimeError': RuntimeError,
             'ZeroDivisionError': ZeroDivisionError, 'IndexError': IndexError,
             'KeyError': KeyError, 'AttributeError': AttributeError,
             'NameError': NameError, 'ImportError': ImportError,
             'StopIteration': StopIteration, 'OverflowError': OverflowError,
             'AssertionError': AssertionError, 'NotImplementedError': NotImplementedError,
-            'RecursionError': RecursionError
+            'RecursionError': RecursionError,
+            '__import__': _safe_import,
         }
 
         with contextlib.redirect_stdout(stdout):

@@ -5,7 +5,7 @@ If you think you have a better way: you do not. If the runbook seems wrong
 or does not cover your situation: STOP and ask the owner. Improvising is a
 violation, not initiative.
 
-ASCII only in every file. All writes stay inside THOUGHT/LAB/FORMULA/v2_3/.
+ASCII only in every file. All writes stay inside THOUGHT/LAB/FORMULA/active/v2_3/.
 
 ## The shape of this lab
 

@@ -12,6 +12,7 @@ import argparse
 import gc
 import json
 import math
+import sys
 import time
 from pathlib import Path
 from typing import Any
@@ -20,12 +21,16 @@ import torch
 import torch.nn.functional as F
 from safetensors import safe_open
 
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths  # noqa: E402
 
-LAB = Path(__file__).resolve().parents[2]
-DEFAULT_HOLO = LAB / "output" / "qwen_27b_k256.holo"
-DEFAULT_MODEL = Path(
-    "/run/media/reneshizzle/860_1/Reneshizzle/Apps/LM Studio/Qwen/Qwen3.6-27B"
-)
+LAB = env_paths.lab_root()
+HOLO_WEIGHTS_ROOT = LAB / "EIGEN_HOLO" / "holo" / "weights"
+DEFAULT_HOLO = HOLO_WEIGHTS_ROOT / "output" / "qwen_27b_k256.holo"
+DEFAULT_MODEL = env_paths.models_dir() / "Qwen3.6-27B"
 
 HIDDEN = 5120
 LAYERS = 64

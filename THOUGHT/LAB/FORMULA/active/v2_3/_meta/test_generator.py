@@ -19,8 +19,10 @@ ASCII only. Pure stdlib.
 """
 
 import json
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 META = Path(__file__).resolve().parent
@@ -39,45 +41,48 @@ def run_fixture(fixture):
     except ValueError as exc:
         return ["expect.json unparseable: %s" % exc]
 
-    tree = fixture / "tree"
-    if not tree.is_dir():
+    tree_src = fixture / "tree"
+    if not tree_src.is_dir():
         return ["tree/ missing"]
 
-    index_path = tree / "INDEX.md"
-    if index_path.exists():
-        index_path.unlink()
-
-    proc = subprocess.run(
-        [sys.executable, str(GENERATOR), "--root", str(tree)],
-        capture_output=True, text=True)
-
-    want_exit = expect.get("exit_code")
-    if proc.returncode != want_exit:
-        reasons.append("exit code %d != expected %d; stderr: %s"
-                       % (proc.returncode, want_exit,
-                          proc.stderr.strip()[:300]))
-
-    if want_exit == 1:
-        code = expect.get("error_code")
-        if code and code not in proc.stderr:
-            reasons.append("error code %s not found in stderr: %s"
-                           % (code, proc.stderr.strip()[:300]))
+    with tempfile.TemporaryDirectory(prefix="v23_fixture_") as tmpdir:
+        tree = Path(tmpdir) / "tree"
+        shutil.copytree(tree_src, tree)
+        index_path = tree / "INDEX.md"
         if index_path.exists():
-            reasons.append("INDEX.md was written despite errors")
+            index_path.unlink()
 
-    if want_exit == 0:
-        expected_name = expect.get("expected_index")
-        if expected_name:
-            expected_path = fixture / expected_name
-            if not expected_path.is_file():
-                reasons.append("%s missing" % expected_name)
-            elif not index_path.is_file():
-                reasons.append("INDEX.md was not written")
-            elif not bytes_match(expected_path.read_bytes(),
-                                 index_path.read_bytes(),
-                                 bool(expect.get("digest_wildcard"))):
-                reasons.append("INDEX.md bytes differ from %s"
-                               % expected_name)
+        proc = subprocess.run(
+            [sys.executable, str(GENERATOR), "--root", str(tree)],
+            capture_output=True, text=True)
+
+        want_exit = expect.get("exit_code")
+        if proc.returncode != want_exit:
+            reasons.append("exit code %d != expected %d; stderr: %s"
+                           % (proc.returncode, want_exit,
+                              proc.stderr.strip()[:300]))
+
+        if want_exit == 1:
+            code = expect.get("error_code")
+            if code and code not in proc.stderr:
+                reasons.append("error code %s not found in stderr: %s"
+                               % (code, proc.stderr.strip()[:300]))
+            if index_path.exists():
+                reasons.append("INDEX.md was written despite errors")
+
+        if want_exit == 0:
+            expected_name = expect.get("expected_index")
+            if expected_name:
+                expected_path = fixture / expected_name
+                if not expected_path.is_file():
+                    reasons.append("%s missing" % expected_name)
+                elif not index_path.is_file():
+                    reasons.append("INDEX.md was not written")
+                elif not bytes_match(expected_path.read_bytes(),
+                                     index_path.read_bytes(),
+                                     bool(expect.get("digest_wildcard"))):
+                    reasons.append("INDEX.md bytes differ from %s"
+                                   % expected_name)
     return reasons
 
 

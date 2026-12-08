@@ -4,17 +4,23 @@ MTP Wormhole Inference — Qwen 3.6 27B with K=128 compression
 Loads Qwen 3.5 config, builds model, replaces Linear with WormholeLinear
 using MTP K=128 wormhole. Loads only non-linear params from safetensors.
 
-Fix: HoloLinear forward uses x @ U (input→K) then h @ SVh (K→output).
-The existing convention stored U(in,K) and SVh(K,out) but computed in wrong order.
+Canonical HoloLinear convention: U is (out_dim, K), SVh is (K, in_dim),
+W ~= U @ SVh, and forward computes x @ SVh.T @ U.T.
 """
 import torch, torch.nn as nn, json, sys, os, gc, re, time
 from pathlib import Path
 from collections import defaultdict
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths  # noqa: E402
+
 # Config
-MODEL_DIR = r'F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B'
-WORMHOLE_PATH = Path(r'THOUGHT/LAB/HOLO/_models/qwen_27b_mtp_wormhole_k128.holo')
+MODEL_DIR = str(env_paths.models_dir() / "Qwen3.6-27B")
+WORMHOLE_PATH = env_paths.resolve_path("THOUGHT/LAB/EIGEN_HOLO/holo/_models/qwen_27b_mtp_wormhole_k128.holo")
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 MAX_NEW_TOKENS = 50
 
@@ -65,12 +71,13 @@ def parse_wormhole(path):
 # ============================================================================
 class MTPWormholeLinear(nn.Module):
     """
-    Fixed HoloLinear: U maps from input to K, SVh maps from K to output.
-    Forward: x @ U (input→K) then h @ SVh (K→output).
-    The original HoloLinear computed the transpose, which was wrong for real models.
+    Canonical HoloLinear: U is (out_dim, K), SVh is (K, in_dim) so W ~= U @ SVh.
+    Forward: x @ SVh.T (in_dim -> K) then h @ U.T (K -> out_dim).
     """
     def __init__(self, U, SVh, bias=None):
         super().__init__()
+        if U.ndim != 2 or SVh.ndim != 2 or U.shape[1] != SVh.shape[0]:
+            raise ValueError(f"Invalid HoloLinear factor shapes: U={tuple(U.shape)}, SVh={tuple(SVh.shape)}")
         self.U = nn.Parameter(U, requires_grad=False)
         self.SVh = nn.Parameter(SVh, requires_grad=False)
         if bias is not None:
@@ -79,10 +86,14 @@ class MTPWormholeLinear(nn.Module):
             self.register_parameter('bias', None)
 
     def forward(self, x):
-        # U: (in_dim, K)    x: (B, S, in_dim)    -> h: (B, S, K)
-        h = torch.matmul(x, self.U)
-        # SVh: (K, out_dim)                       -> out: (B, S, out_dim)
-        out = torch.matmul(h, self.SVh)
+        if x.shape[-1] != self.SVh.shape[1]:
+            raise ValueError(
+                f"HoloLinear input dim mismatch: x.shape[-1]={x.shape[-1]} != SVh.shape[1]={self.SVh.shape[1]} "
+                f"(U={tuple(self.U.shape)}, SVh={tuple(self.SVh.shape)})"
+            )
+        # SVh: (K, in_dim), U: (out_dim, K) -> x @ SVh.T @ U.T
+        h = torch.matmul(x, self.SVh.t())
+        out = torch.matmul(h, self.U.t())
         if self.bias is not None:
             out = out + self.bias
         return out

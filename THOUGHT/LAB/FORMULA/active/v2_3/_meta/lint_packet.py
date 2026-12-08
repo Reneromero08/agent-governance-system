@@ -18,15 +18,23 @@ from pathlib import Path
 
 FORBIDDEN = (
     "/v4/",
+    "v2_2",
+    "v1/",
     "INDEX.md",
     "AGENT_HANDOFF",
     "VERDICT",
     "DISCOVERY_REPORT",
     "RECONCILIATION",
     "VERIFIED",
+    "PARTIALLY_VERIFIED",
     "FALSIFIED",
     "CONFIRMED",
     "UNSUPPORTED",
+    "HYPOTHESIS_NOT_ESTABLISHED",
+    "REFUTED",
+    "INVALID",
+    "OPEN",
+    "P-00",
     "Tier ",
 )
 

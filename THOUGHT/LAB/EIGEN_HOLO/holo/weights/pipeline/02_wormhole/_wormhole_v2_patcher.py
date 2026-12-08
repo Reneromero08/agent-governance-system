@@ -22,12 +22,18 @@ MODEL_DIR = r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B"
 class HoloLinear(nn.Module):
     def __init__(self, U, SVh, bias=None):
         super().__init__()
+        if U.ndim != 2 or SVh.ndim != 2 or U.shape[1] != SVh.shape[0]:
+            raise ValueError(f"Invalid HoloLinear factor shapes: U={tuple(U.shape)}, SVh={tuple(SVh.shape)}")
         self.U = nn.Parameter(U, requires_grad=False)
         self.SVh = nn.Parameter(SVh, requires_grad=False)
         self.bias = nn.Parameter(bias, requires_grad=False) if bias is not None else None
     def forward(self, x):
+        if x.shape[-1] != self.SVh.shape[1]:
+            raise ValueError(
+                f"HoloLinear input dim mismatch: x.shape[-1]={x.shape[-1]} != SVh.shape[1]={self.SVh.shape[1]}"
+            )
         out = x @ self.SVh.t() @ self.U.t()
-        if self.bias is not None: out += self.bias
+        if self.bias is not None: out = out + self.bias
         return out
 
 print("Loading V2 wormhole...", flush=True)

@@ -37,7 +37,16 @@ from catalytic_chat.context_assembler import (
 )
 
 # Add CAPABILITY to path for imports
-CAPABILITY_PATH = Path(__file__).parent.parent.parent.parent / "CAPABILITY" / "PRIMITIVES"
+def _find_repo_root(start: Optional[Path] = None) -> Path:
+    """Walk upward to the repository root (the directory containing .git)."""
+    anchor = (start or Path(__file__)).resolve()
+    for p in (anchor, *anchor.parents):
+        if (p / ".git").exists():
+            return p
+    return Path(__file__).resolve().parents[5]
+
+
+CAPABILITY_PATH = _find_repo_root() / "CAPABILITY" / "PRIMITIVES"
 if str(CAPABILITY_PATH) not in sys.path:
     sys.path.insert(0, str(CAPABILITY_PATH))
 

@@ -26,19 +26,15 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import List, Dict, Any, Optional, Tuple, Callable, Set
 
-# Import E-score computation from Q44
-import sys
-from pathlib import Path
-
-# Add Q44 path for import
-Q44_PATH = Path(__file__).parent.parent.parent / "FORMULA" / "experiments" / "open_questions" / "q44"
-if str(Q44_PATH) not in sys.path:
-    sys.path.insert(0, str(Q44_PATH))
-
+# E-score computation.
+# NOTE: The former Q44 sys.path insertion pointed at a dead
+# FORMULA/experiments/open_questions/q44 location and was removed. If q44_core
+# is installed elsewhere on sys.path it is still preferred; otherwise the local
+# E-score heuristic below is used.
 try:
     from q44_core import compute_E_linear, normalize
 except ImportError:
-    # Fallback implementation if q44_core not available
+    # Local E-score heuristic: mean cosine overlap between query and contexts.
     def normalize(vec: np.ndarray) -> np.ndarray:
         norm = np.linalg.norm(vec)
         return vec / max(norm, 1e-10)

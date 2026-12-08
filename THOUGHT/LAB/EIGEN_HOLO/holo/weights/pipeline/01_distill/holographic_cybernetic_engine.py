@@ -11,13 +11,21 @@ It implements the Cybernetic Truth control loop:
 """
 
 import os
+import sys
 import math
+from pathlib import Path
 import torch
 import torch.nn as nn
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
-MODEL_DIR = r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B"
-HOLO_PATH = r"d:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\EIGEN_BUDDY\cybernetic_truth\qwen_27b_catalytic_k256.holo"
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths  # noqa: E402
+
+MODEL_DIR = str(env_paths.models_dir() / "Qwen3.6-27B")
+HOLO_PATH = str(env_paths.resolve_path("THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth/qwen_27b_catalytic_k256.holo"))
 
 def quantum_hadamard_transform_1d(h, d):
     """Applies the Walsh-Hadamard Transform to a 1D state vector."""
@@ -41,8 +49,9 @@ class HoloLinear(nn.Module):
     """
     def __init__(self, U: torch.Tensor, SVh: torch.Tensor, bias: torch.Tensor = None):
         super().__init__()
-        # U is [out_features, k]
-        # SVh is [k, in_features]
+        # Canonical convention: U is [out_features, k], SVh is [k, in_features], W ~= U @ SVh
+        if U.ndim != 2 or SVh.ndim != 2 or U.shape[1] != SVh.shape[0]:
+            raise ValueError(f"Invalid HoloLinear factor shapes: U={tuple(U.shape)}, SVh={tuple(SVh.shape)}")
         self.U = nn.Parameter(U, requires_grad=False)
         self.SVh = nn.Parameter(SVh, requires_grad=False)
         if bias is not None:
@@ -51,21 +60,15 @@ class HoloLinear(nn.Module):
             self.register_parameter('bias', None)
             
     def forward(self, x):
-        try:
-            if self.U.size(0) == x.size(-1):
-                out = torch.matmul(x, self.U)
-                out = torch.matmul(out, self.SVh)
-            elif self.SVh.size(1) == x.size(-1):
-                out = torch.matmul(x, self.SVh.t())
-                out = torch.matmul(out, self.U.t())
-            else:
-                raise RuntimeError(f"Shape mismatch: U={self.U.shape}, SVh={self.SVh.shape}, x={x.shape}")
-        except Exception as e:
-            print(f"CRASH in HoloLinear: U={self.U.shape}, SVh={self.SVh.shape}, x={x.shape}")
-            raise e
-            
+        if x.shape[-1] != self.SVh.shape[1]:
+            raise ValueError(
+                f"HoloLinear input dim mismatch: x.shape[-1]={x.shape[-1]} != SVh.shape[1]={self.SVh.shape[1]} "
+                f"(U={tuple(self.U.shape)}, SVh={tuple(self.SVh.shape)})"
+            )
+        out = torch.matmul(x, self.SVh.t())
+        out = torch.matmul(out, self.U.t())
         if self.bias is not None:
-            out += self.bias
+            out = out + self.bias
         return out
 
 def patch_model_with_holo(model: nn.Module, holo_dict: dict):

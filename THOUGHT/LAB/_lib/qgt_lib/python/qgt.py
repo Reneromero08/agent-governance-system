@@ -29,24 +29,8 @@ from typing import Tuple, List, Optional, Union
 from pathlib import Path
 import warnings
 
-# Try to load C library for acceleration
+# Pure Python/NumPy implementation (optional native C build not bundled in LAB).
 _lib = None
-_LIB_PATH = Path(__file__).parent.parent / "build" / "lib" / "libquantum_geometric.so"
-
-def _try_load_lib():
-    """Attempt to load the C library via ctypes."""
-    global _lib
-    if _lib is not None:
-        return _lib
-
-    try:
-        import ctypes
-        if _LIB_PATH.exists():
-            _lib = ctypes.CDLL(str(_LIB_PATH))
-            return _lib
-    except Exception as e:
-        warnings.warn(f"Could not load C library: {e}. Using pure Python.")
-    return None
 
 
 # =============================================================================
@@ -373,14 +357,15 @@ def holonomy(path: np.ndarray, vector: np.ndarray) -> np.ndarray:
     return v
 
 
-def holonomy_angle(path: np.ndarray, vector: np.ndarray = None) -> float:
+def holonomy_angle(path: np.ndarray, vector: np.ndarray = None, seed: int = 0) -> float:
     """
     Compute the rotation angle from holonomy around a loop.
 
     Args:
         path: (n_points, dim) embeddings forming a closed loop
         vector: (dim,) tangent vector to transport. If None, generates a
-                random tangent vector at path[0].
+                deterministic seeded tangent vector at path[0].
+        seed: PRNG seed used when generating a default tangent vector.
 
     Returns:
         Rotation angle in radians
@@ -389,9 +374,10 @@ def holonomy_angle(path: np.ndarray, vector: np.ndarray = None) -> float:
 
     # Generate a default tangent vector if none provided
     if vector is None:
-        # Create a random vector and project to tangent space at path[0]
+        # Create a seeded vector and project to tangent space at path[0]
         dim = path.shape[1]
-        vector = np.random.randn(dim)
+        rng = np.random.default_rng(seed)
+        vector = rng.standard_normal(dim)
         vector = vector - np.dot(vector, path[0]) * path[0]
         norm = np.linalg.norm(vector)
         if norm > 1e-10:
@@ -599,7 +585,7 @@ def chern_number_estimate(
         stacklevel=2
     )
 
-    np.random.seed(seed)
+    rng = np.random.default_rng(seed)
     embeddings = normalize_embeddings(embeddings)
     n_points = len(embeddings)
 
@@ -607,7 +593,7 @@ def chern_number_estimate(
 
     for _ in range(n_samples):
         # Sample random triangle
-        idx = np.random.choice(n_points, size=3, replace=False)
+        idx = rng.choice(n_points, size=3, replace=False)
         triangle = embeddings[idx]
 
         # Compute winding angle around triangle (NOT Berry phase)
@@ -659,7 +645,10 @@ def analyze_qgt_structure(
 
     # Top eigenvalues
     results['top_22_eigenvalues'] = eigenvalues[:22]
-    results['eigenvalue_ratio'] = eigenvalues[0] / eigenvalues[21] if eigenvalues[21] > 0 else np.inf
+    if len(eigenvalues) > 21 and eigenvalues[21] > 0:
+        results['eigenvalue_ratio'] = eigenvalues[0] / eigenvalues[21]
+    else:
+        results['eigenvalue_ratio'] = np.inf
 
     # Chern estimate
     chern = chern_number_estimate(embeddings)

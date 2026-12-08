@@ -13,15 +13,24 @@ for SHA-256 integrity match.
 
 Reference: ROADMAP_2_3 Track A, MTP Update.md
 """
-import mmap, os, hashlib, time, math, struct
+import mmap, os, hashlib, time, math, struct, sys
 from pathlib import Path
 from gguf import GGUFReader
 
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
+
 MODELS = {
-    "1.2B": r"D:\Reneshizzle\Apps\LM Studio\lmstudio-community\LFM2.5-1.2B-Instruct-GGUF\LFM2.5-1.2B-Instruct-Q8_0.gguf",
-    "4B":  r"D:\Reneshizzle\Apps\LM Studio\lmstudio-community\gemma-4-E4B-it-GGUF\gemma-4-E4B-it-Q4_K_M.gguf",
-    "4B-oblit": r"D:\Reneshizzle\Apps\LM Studio\OBLITERATUS\gemma-4-E4B-it-OBLITERATED\gemma-4-E4B-it-OBLITERATED-Q8_0.gguf",
-    "27B": r"F:\LLM_Models\lmstudio-models\Qwen3.6-27B\Qwen3.6-27B-F16-mtp.gguf",
+    "1.2B": str(env_paths.models_dir() / "LFM2.5-1.2B-Instruct-GGUF"
+                / "LFM2.5-1.2B-Instruct-Q8_0.gguf"),
+    "4B": str(env_paths.models_dir() / "gemma-4-E4B-it-GGUF"
+              / "gemma-4-E4B-it-Q4_K_M.gguf"),
+    "4B-oblit": str(env_paths.models_dir() / "gemma-4-E4B-it-OBLITERATED"
+                    / "gemma-4-E4B-it-OBLITERATED-Q8_0.gguf"),
+    "27B": str(env_paths.models_dir() / "Qwen3.6-27B" / "Qwen3.6-27B-F16-mtp.gguf"),
 }
 
 

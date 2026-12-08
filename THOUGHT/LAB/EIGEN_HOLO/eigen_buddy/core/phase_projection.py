@@ -14,9 +14,17 @@ import torch, torch.nn as nn, torch.nn.functional as F
 import numpy as np, mmap, os, struct, hashlib, time, math, sqlite3, threading, queue
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import sys
+
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
+
 from gguf import GGUFReader
 sys_path = str(Path(__file__).parent.parent)
-import sys; sys.path.insert(0, sys_path)
+sys.path.insert(0, sys_path)
 from core.engine import NativeEigenCore
 from core.catalytic import CatalyticFeistel
 
@@ -32,8 +40,9 @@ except ImportError:
     _HAS_RUST = False
     catalytic_ffi = None
 
-QWEN_27B = r"F:\LLM_Models\lmstudio-models\Qwen3.6-27B\Qwen3.6-27B-F16-mtp.gguf"
-FERAL_DB = r"THOUGHT\LAB\FERAL_RESIDENT\data\db\feral_eternal.db"
+QWEN_27B = str(env_paths.models_dir() / "Qwen3.6-27B" / "Qwen3.6-27B-F16-mtp.gguf")
+FERAL_DB = str(env_paths.resolve_path(
+    "THOUGHT/LAB/AGENTS/feral_resident/data/db/feral_eternal.db"))
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 

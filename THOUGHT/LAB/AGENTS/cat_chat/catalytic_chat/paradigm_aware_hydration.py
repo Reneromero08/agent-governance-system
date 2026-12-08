@@ -46,7 +46,7 @@ except ImportError:
 
 # Import paradigm detector (add compass_agi to path)
 import sys
-COMPASS_PATH = Path(__file__).parent.parent / "compass_agi"
+COMPASS_PATH = Path(__file__).resolve().parents[2] / "market_bot" / "compass_agi"
 if str(COMPASS_PATH) not in sys.path:
     sys.path.insert(0, str(COMPASS_PATH))
 

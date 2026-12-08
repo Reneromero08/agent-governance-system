@@ -144,7 +144,14 @@ def _render(root):
 
     for entry in entries:
         slug = str(entry["slug"])
-        tier = int(entry["tier"])
+        raw_tier = entry["tier"]
+        if isinstance(raw_tier, bool) or not isinstance(raw_tier, int) or raw_tier not in rows_by_tier:
+            raise ValidationFailure([
+                ("E_CATALOG", str(root / "_meta" / "questions.yaml"),
+                 "invalid tier %s for %s (expected int 0..5)"
+                 % (ascii(raw_tier), entry.get("id")))
+            ])
+        tier = raw_tier
         vpath = root / slug / "VERDICT.md"
         if vpath.is_file():
             fm = _load_frontmatter(vpath)

@@ -19,6 +19,7 @@ import json
 import math
 import os
 import re
+import sys
 import time
 from collections import defaultdict
 from pathlib import Path
@@ -28,13 +29,17 @@ import torch
 import torch.nn.functional as F
 from safetensors import safe_open
 
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths  # noqa: E402
 
-LAB_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_INPUT = LAB_ROOT / "output" / "qwen_27b_k256.holo"
-DEFAULT_OUTPUT = LAB_ROOT / "output" / "qwen_27b_wormhole.holo"
-DEFAULT_MODEL = Path(
-    "/run/media/reneshizzle/Seagate/Reneshizzle SG/Models/Qwen/Qwen3.6-27B"
-)
+HOLO_ROOT = env_paths.lab_root() / "EIGEN_HOLO" / "holo" / "weights"
+LAB_ROOT = env_paths.lab_root()
+DEFAULT_INPUT = HOLO_ROOT / "output" / "qwen_27b_k256.holo"
+DEFAULT_OUTPUT = HOLO_ROOT / "output" / "qwen_27b_wormhole.holo"
+DEFAULT_MODEL = env_paths.models_dir() / "Qwen3.6-27B"
 
 LAYER_FACTOR_RE = re.compile(
     r"^(?P<prefix>.+\.layers\.)(?P<layer>\d+)\."

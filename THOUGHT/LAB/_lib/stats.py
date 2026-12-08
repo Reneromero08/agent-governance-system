@@ -98,9 +98,15 @@ def bootstrap_ci(values, n_boot: int = 500, alpha: float = 0.05, seed: int = 0) 
         ValueError: n_boot < 1 or alpha outside (0, 1).
     """
     vals = _clean_values(values)
-    if int(n_boot) < 1:
+    if isinstance(n_boot, bool) or int(n_boot) < 1:
         raise ValueError("n_boot must be >= 1, got %r" % (n_boot,))
-    if not (0.0 < float(alpha) < 1.0):
+    if isinstance(alpha, bool):
+        raise ValueError("alpha must be in (0, 1), got %r" % (alpha,))
+    try:
+        alpha_f = float(alpha)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("alpha must be in (0, 1), got %r" % (alpha,)) from exc
+    if not (math.isfinite(alpha_f) and 0.0 < alpha_f < 1.0):
         raise ValueError("alpha must be in (0, 1), got %r" % (alpha,))
     n = len(vals)
     if n == 0:
@@ -116,7 +122,7 @@ def bootstrap_ci(values, n_boot: int = 500, alpha: float = 0.05, seed: int = 0) 
             total += vals[_uniform_index(rng, n)]
         means.append(total / n)
     means.sort()
-    return (_percentile(means, alpha / 2.0), _percentile(means, 1.0 - alpha / 2.0))
+    return (_percentile(means, alpha_f / 2.0), _percentile(means, 1.0 - alpha_f / 2.0))
 
 
 def permutation_pvalue(a, b, n_perm: int = 500, seed: int = 0) -> float:
@@ -191,10 +197,26 @@ def spearman_corr(x, y) -> float:
     Raises:
         ValueError: the two samples have different lengths.
     """
-    xs = _clean_values(x)
-    ys = _clean_values(y)
-    if len(xs) != len(ys):
-        raise ValueError("samples must have equal length, got %d and %d" % (len(xs), len(ys)))
+    if x is None or y is None:
+        return NAN
+    raw_x = list(x)
+    raw_y = list(y)
+    if len(raw_x) != len(raw_y):
+        raise ValueError("samples must have equal length, got %d and %d" % (len(raw_x), len(raw_y)))
+    xs: List[float] = []
+    ys: List[float] = []
+    for vx, vy in zip(raw_x, raw_y):
+        if vx is None or vy is None:
+            continue
+        if isinstance(vx, bool) or not isinstance(vx, numbers.Real):
+            raise TypeError("values must be real numbers, got %r" % (vx,))
+        if isinstance(vy, bool) or not isinstance(vy, numbers.Real):
+            raise TypeError("values must be real numbers, got %r" % (vy,))
+        fx = float(vx)
+        fy = float(vy)
+        if math.isfinite(fx) and math.isfinite(fy):
+            xs.append(fx)
+            ys.append(fy)
     n = len(xs)
     if n < 2:
         return NAN
@@ -226,12 +248,24 @@ def benjamini_hochberg(pvals, alpha: float = 0.05) -> List[Dict[str, object]]:
     Raises:
         ValueError: alpha outside (0, 1), or a p-value outside [0, 1] / non-finite.
     """
-    if not (0.0 < float(alpha) < 1.0):
+    if isinstance(alpha, bool):
         raise ValueError("alpha must be in (0, 1), got %r" % (alpha,))
-    raw = _clean_values(pvals)
-    for p in raw:
-        if p < 0.0 or p > 1.0:
-            raise ValueError("p-values must be in [0, 1], got %r" % (p,))
+    try:
+        alpha_f = float(alpha)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("alpha must be in (0, 1), got %r" % (alpha,)) from exc
+    if not (math.isfinite(alpha_f) and 0.0 < alpha_f < 1.0):
+        raise ValueError("alpha must be in (0, 1), got %r" % (alpha,))
+    if pvals is None:
+        return []
+    raw: List[float] = []
+    for v in pvals:
+        if v is None or isinstance(v, bool) or not isinstance(v, numbers.Real):
+            raise ValueError("p-values must be finite numbers in [0, 1], got %r" % (v,))
+        p = float(v)
+        if not math.isfinite(p) or p < 0.0 or p > 1.0:
+            raise ValueError("p-values must be finite numbers in [0, 1], got %r" % (v,))
+        raw.append(p)
     m = len(raw)
     if m == 0:
         return []
@@ -244,7 +278,7 @@ def benjamini_hochberg(pvals, alpha: float = 0.05) -> List[Dict[str, object]]:
                 "index": idx,
                 "p": raw[idx],
                 "rank": rank,
-                "critical": float(alpha) * rank / m,
+                "critical": alpha_f * rank / m,
                 "adjusted": 1.0,
                 "reject": False,
             }
@@ -257,7 +291,7 @@ def benjamini_hochberg(pvals, alpha: float = 0.05) -> List[Dict[str, object]]:
         rec["adjusted"] = min(1.0, running)
 
     for rec in records:
-        rec["reject"] = rec["adjusted"] <= float(alpha)
+        rec["reject"] = rec["adjusted"] <= alpha_f
     return records
 
 

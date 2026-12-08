@@ -3,7 +3,7 @@ FORMULA EXECUTOR
 ================
 
 Executes R = (E / grad_S) * sigma^Df on market signals.
-Adapts q44_core for market signal vectors.
+Adapts q44 math primitives for market signal vectors.
 
 This is the mathematical heart of Psychohistory trading.
 No LLM reasoning - pure deterministic computation.
@@ -18,32 +18,12 @@ Key formulas from FORMULA research:
 import numpy as np
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
-from pathlib import Path
-import sys
 
-# Add FORMULA path for q44_core imports
-# From core/ -> MARKET_BOT/ -> LAB/ -> FORMULA/
-FORMULA_PATH = Path(__file__).parent.parent.parent / "FORMULA" / "experiments" / "open_questions" / "q44"
-sys.path.insert(0, str(FORMULA_PATH))
 
-try:
-    from q44_core import (
-        normalize,
-        compute_E_linear,
-        compute_E_variants,
-        compute_grad_S,
-        compute_sigma,
-        compute_Df_from_context,
-        compute_born_probability,
-        pearson_correlation,
-    )
-    Q44_AVAILABLE = True
-except ImportError:
-    Q44_AVAILABLE = False
-    # Fallback implementations if q44_core not available
-    def normalize(vec: np.ndarray) -> np.ndarray:
-        norm = np.linalg.norm(vec)
-        return vec / max(norm, 1e-10)
+def normalize(vec: np.ndarray) -> np.ndarray:
+    """Unit-normalize a vector (deterministic; no external dependency)."""
+    norm = np.linalg.norm(vec)
+    return vec / max(norm, 1e-10)
 
 
 # =============================================================================
@@ -110,12 +90,6 @@ class MarketFormulaExecutor:
 
     def __init__(self):
         """Initialize formula executor."""
-        self._check_q44_available()
-
-    def _check_q44_available(self):
-        """Check if q44_core functions are available."""
-        if not Q44_AVAILABLE:
-            print("WARNING: q44_core not available, using fallback implementations")
 
     # =========================================================================
     # CORE R COMPUTATION

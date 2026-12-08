@@ -8,13 +8,25 @@ import sys, time, numpy as np, torch
 from pathlib import Path
 from typing import List, Dict, Tuple
 
-FERAL_PATH = Path(__file__).parent.parent
-EIGEN_PATH = FERAL_PATH.parent / "EIGEN_BUDDY"
-for p in [str(FERAL_PATH.parent.parent.parent / "CAPABILITY" / "PRIMITIVES"),
-          str(FERAL_PATH), str(EIGEN_PATH)]:
+
+def _find_repo_root(start: Path) -> Path:
+    for p in start.resolve().parents:
+        if (p / ".git").exists():
+            return p
+    raise RuntimeError("Repository root (.git) not found")
+
+
+REPO_ROOT = _find_repo_root(Path(__file__))
+LAB_ROOT = REPO_ROOT / "THOUGHT" / "LAB"
+FERAL_PATH = Path(__file__).parent.parent  # cognition/ -> feral_resident/
+EIGEN_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "eigen_buddy"
+CAPABILITY = REPO_ROOT / "CAPABILITY" / "PRIMITIVES"
+for p in [str(CAPABILITY), str(FERAL_PATH), str(EIGEN_PATH), str(LAB_ROOT)]:
     if p not in sys.path: sys.path.insert(0, p)
 
+from _lib.env_paths import models_dir
 from geometric_reasoner import GeometricState
+from core import NativeEigenCore
 
 
 class NativeEigenReasoner:
@@ -28,16 +40,14 @@ class NativeEigenReasoner:
         self.D_emb = 384; self.D = self.D_emb // 2
         self._core = None
         self._weights_path = weights_path or str(
-            Path(__file__).parent.parent.parent / "EIGEN_BUDDY" / "feral_core_weights.pt")
+            models_dir() / "eigen_buddy" / "feral.pt")
         self.op_count = {'initialize': 0, 'readout': 0, 'navigate': 0,
                         'entangle': 0, 'superpose': 0, 'project': 0, 'interpolate': 0}
 
     def _init_core(self):
         if self._core is not None: return
-        import torch.nn as nn, importlib.util, os
-        spec = importlib.util.spec_from_file_location("nec", EIGEN_PATH / "native_eigen_core.py")
-        nec = importlib.util.module_from_spec(spec); spec.loader.exec_module(nec)
-        self._core = nec.NativeEigenCore(d=self.d, heads=self.heads,
+        import torch.nn as nn, os
+        self._core = NativeEigenCore(d=self.d, heads=self.heads,
                         layers=self.layers, merge='concat', geo_init=True)
         self._in_r = nn.Linear(self.D, self.d, bias=False)
         self._in_i = nn.Linear(self.D, self.d, bias=False)

@@ -24,12 +24,22 @@ from catalytic_chat.executor import BundleExecutor
 from catalytic_chat.compression_validator import validate_compression_claim
 from catalytic_chat.session_capsule import SessionCapsule, SessionCapsuleError
 from catalytic_chat.docs_index import DocsIndex, DocsIndexError, build_docs_index, search_docs
+from catalytic_chat.paths import get_generated_dir
 
 try:
     from catalytic_chat.attestation import sign_receipt_bytes, verify_receipt_bytes
 except ImportError:
     sign_receipt_bytes = None
     verify_receipt_bytes = None
+
+
+def _find_repo_root(start: "Path | None" = None) -> Path:
+    """Walk upward to the repository root (the directory containing .git)."""
+    anchor = (start or Path(__file__)).resolve()
+    for p in (anchor, *anchor.parents):
+        if (p / ".git").exists():
+            return p
+    return Path(__file__).resolve().parents[5]
 
 
 def cmd_build(args) -> int:
@@ -941,7 +951,7 @@ def cmd_bundle_run(args) -> int:
 
         trust_policy_path = policy.get("trust_policy_path")
         if trust_policy_path is None:
-            trust_policy_path = repo_root / "THOUGHT" / "LAB" / "CAT_CHAT" / "CORTEX" / "_generated" / "TRUST_POLICY.json"
+            trust_policy_path = get_generated_dir(repo_root) / "TRUST_POLICY.json"
         else:
             trust_policy_path = Path(trust_policy_path)
 
@@ -1121,7 +1131,7 @@ def cmd_trust_init(args) -> int:
         Exit code (0 for success, 1 on failure)
     """
     repo_root = args.repo_root or Path.cwd()
-    policy_path = repo_root / "THOUGHT" / "LAB" / "CAT_CHAT" / "CORTEX" / "_generated" / "TRUST_POLICY.json"
+    policy_path = get_generated_dir(repo_root) / "TRUST_POLICY.json"
 
     policy = {
         "policy_version": "1.0.0",
@@ -1171,7 +1181,7 @@ def cmd_trust_verify(args) -> int:
         policy_path = Path(args.trust_policy)
     else:
         repo_root = args.repo_root or Path.cwd()
-        policy_path = repo_root / "THOUGHT" / "LAB" / "CAT_CHAT" / "CORTEX" / "_generated" / "TRUST_POLICY.json"
+        policy_path = get_generated_dir(repo_root) / "TRUST_POLICY.json"
 
     quiet = getattr(args, 'quiet', False)
     json_mode = getattr(args, 'json', False)
@@ -1269,7 +1279,7 @@ def cmd_trust_show(args) -> int:
         policy_path = Path(args.trust_policy)
     else:
         repo_root = args.repo_root or Path.cwd()
-        policy_path = repo_root / "THOUGHT" / "LAB" / "CAT_CHAT" / "CORTEX" / "_generated" / "TRUST_POLICY.json"
+        policy_path = get_generated_dir(repo_root) / "TRUST_POLICY.json"
 
     try:
         policy_bytes = load_trust_policy_bytes(policy_path)
@@ -1475,7 +1485,7 @@ def cmd_geometric_gate_test(args) -> int:
     """
     import sys
     sys.path.insert(0, str(Path(__file__).parent.parent))
-    sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent / "CAPABILITY" / "PRIMITIVES"))
+    sys.path.insert(0, str(_find_repo_root() / "CAPABILITY" / "PRIMITIVES"))
 
     try:
         from geometric_reasoner import GeometricReasoner

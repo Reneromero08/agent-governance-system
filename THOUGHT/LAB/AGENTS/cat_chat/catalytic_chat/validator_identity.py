@@ -50,21 +50,32 @@ def get_build_id(repo_root: Optional[Path] = None) -> str:
     except (FileNotFoundError, subprocess.SubprocessError):
         pass
 
+    project_root = Path(__file__).resolve().parent
+    relative_root = (
+        Path("THOUGHT") / "LAB" / "AGENTS" / "cat_chat" / "catalytic_chat"
+    )
     fixed_files = [
-        "THOUGHT/LAB/CAT_CHAT/catalytic_chat/executor.py",
-        "THOUGHT/LAB/CAT_CHAT/catalytic_chat/attestation.py",
-        "THOUGHT/LAB/CAT_CHAT/catalytic_chat/receipt.py",
-        "THOUGHT/LAB/CAT_CHAT/catalytic_chat/merkle_attestation.py",
-        "THOUGHT/LAB/CAT_CHAT/catalytic_chat/validator_identity.py",
+        "executor.py",
+        "attestation.py",
+        "receipt.py",
+        "merkle_attestation.py",
+        "validator_identity.py",
     ]
 
     hash_strings = []
-    for file_path in sorted(fixed_files):
-        file_full_path = repo_root / file_path
-        if file_full_path.exists():
-            file_bytes = file_full_path.read_bytes()
-            file_hash = hashlib.sha256(file_bytes).hexdigest()
-            hash_strings.append(f"{file_path}:{file_hash}")
+    for file_name in sorted(fixed_files):
+        candidates = (
+            repo_root / relative_root / file_name,
+            project_root / file_name,
+        )
+        for file_full_path in candidates:
+            if file_full_path.exists():
+                file_bytes = file_full_path.read_bytes()
+                file_hash = hashlib.sha256(file_bytes).hexdigest()
+                hash_strings.append(
+                    f"{(relative_root / file_name).as_posix()}:{file_hash}"
+                )
+                break
 
     combined = "\n".join(hash_strings).encode('utf-8')
     combined_hash = hashlib.sha256(combined).hexdigest()
