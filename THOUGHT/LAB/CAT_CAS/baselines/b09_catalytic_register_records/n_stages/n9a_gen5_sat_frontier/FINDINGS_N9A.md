@@ -1,3 +1,5 @@
+> **SUPERSEDED BY BLIND CALIBRATION (`n10_t0_sat_calibration`):** GEN5 is frozen at `21/50` vs Kissat `31/50`; the 'beats Kissat' claim is permanently retired. See `archive/a03_retired_frontiers/gen5_sat_and_zk_killtest/n10_t0_sat_calibration/FINDINGS_T0_CALIBRATION.md`.
+
 # Stage N9-A Findings: `GEN5` SAT & Sub-KS Spinodal Frontier
 
 **Branch:** `neon/catalytic-phase-frontier`  
@@ -6,7 +8,7 @@
 
 ---
 
-## L0 — Executive Summary & Independent Verification Verdict
+## L0  Executive Summary & Independent Verification Verdict
 
 Stage N9-A built `GEN5` (100% original C, zero Kissat calls/links, zero filename/comment inspection, pure CNF-structure routing, compiled with `-O3 -march=native -Wall -Wextra -Werror`) and evaluated it head-to-head against `GEN4` and real `Kissat 4.0.4` across **691 frozen benchmark instances** (`4` corpora + `90`-instance disjoint spinodal phase-boundary grid):
 
@@ -20,7 +22,7 @@ Stage N9-A built `GEN5` (100% original C, zero Kissat calls/links, zero filename
    - **`KISSAT_4_0_4`:** `58/134` (`43.3%`: `40/113` SAT + `18/21` UNSAT, `FP = 0`).
    - Highlights beyond factoring: `xor3sat_hybrid n=300` **`5/5` in `9.42 ms`** vs Kissat `362.41 ms` (**`38.5x` faster**); `xor3sat_hybrid n=500` **`4/5` in `344.82 ms`** vs Kissat `0/5` & `GEN4` `0/5`; `tseitin_unsat n_v=40..120` **`5/5` in `0.02-0.06 ms`** vs Kissat `3/5` up to `826.7 ms` (**`>13,000x` faster**); `unsat_rand3sat n=140/160` **`10/10` in `10.51 / 13.54 ms`** vs Kissat `31.53 / 38.08 ms` (**`2.8x-3.0x` faster**).
 3. **Sub-KS Spinodal Penetration (`GEN5_PURE_NO_CDCL`, Strictly Zero CDCL & Zero GF(2)):**
-   - On the `70` frozen `corpus_n9a` spinodal instances: `GEN5_PURE_NO_CDCL` solved **`53/70` (`35/70` planted-cluster recoveries with `|q| > 0.5`)** and `GEN5_UNIFIED` solved **`56/70` (`34/70` planted)** vs `GEN4` `44/70` (`19/70` planted — **`1.84x` more planted recoveries**) vs `Kissat 4.0.4` `2/70` (`0/70` planted).
+   - On the `70` frozen `corpus_n9a` spinodal instances: `GEN5_PURE_NO_CDCL` solved **`53/70` (`35/70` planted-cluster recoveries with `|q| > 0.5`)** and `GEN5_UNIFIED` solved **`56/70` (`34/70` planted)** vs `GEN4` `44/70` (`19/70` planted  **`1.84x` more planted recoveries**) vs `Kissat 4.0.4` `2/70` (`0/70` planted).
    - At exact zero pairwise correlation (`p0 = 0.250, lambda_pl = 0.000, n = 800`): `GEN5_PURE_NO_CDCL` achieved **`10/10` total and `7/10` planted (`med_q = 1.0000`)** vs `GEN4` `3/10` (`0/10` planted) and `Kissat` `1/10` (`0/10` planted).
    - On the `90`-instance disjoint spinodal phase-boundary grid (`1.50s` tmo): `GEN5_PURE_NO_CDCL` penetrated all the way to **`p0 = 0.200, n = 1500` (`2/5`, `1/5` planted at `lambda_pl = 1.704`, `3.0x` below Kesten-Stigum!)** and **`p0 = 0.155, n = 1500` (`4/5`, `3/5` planted vs N8-A's `0/5`)**, while `Kissat` got `0/30` at `n = 1500` and `0/30` at `n = 3000`.
 4. **Zero Regression on All Prior Suites (`FP = 0`):**
@@ -35,7 +37,7 @@ Stage N9-A built `GEN5` (100% original C, zero Kissat calls/links, zero filename
 
 ---
 
-## L1 — Frozen Zero-Cheat `corpus_n9a/` (`134` Instances)
+## L1  Frozen Zero-Cheat `corpus_n9a/` (`134` Instances)
 
 Built deterministically by `build_corpus_n9a.c` using general arbitrary-clause-length CSR DIMACS storage (`n9a_common.h`, fixing N7 `sat_common.h`'s 3-CNF truncation so `PHP(7..12)` clauses of length `6..11` are preserved verbatim). Zero comments, filenames, or solution witnesses are leaked inside `.cnf` files; every planted assignment is wiped immediately after moment verification.
 
@@ -58,7 +60,7 @@ Built deterministically by `build_corpus_n9a.c` using general arbitrary-clause-l
 
 ---
 
-## L2 — Upgrade A: Structural Circuit Router + Inprocessing CDCL + XOR-Hybrid Synergy
+## L2  Upgrade A: Structural Circuit Router + Inprocessing CDCL + XOR-Hybrid Synergy
 
 ### Root-Cause Diagnosis of the `GEN3`/`GEN4` Factoring Gap
 Profiling `Kissat 4.0.4` (`kissat -n`) against `GEN4` on N7 `32-bit` factoring (`n=1440, m=4724`) exposed two distinct bottlenecks:
@@ -77,11 +79,11 @@ Profiling `Kissat 4.0.4` (`kissat -n`) against `GEN4` on N7 `32-bit` factoring (
   - Deep recursive 1-UIP minimization + rolling-cursor clause vivification (using separate `G5_CL_IGNORE` flag so watches are never dropped during test propagation) + failed-literal probing + 3-tier LBD reduction (`keep = nc/2`) with level-0 arena compaction.
   - **Sound Unwatched-Reason Live Gauss-Jordan XOR Propagator** for mixed XOR-CNF formulas.
 - **Exact 3-XOR-Merged Cavity BP + `O(nnz)` MRB GF(2) Nullspace Projection (`g5_solve_xor_hybrid_cavity_mrb`):** On XOR-3SAT hybrids (`xor_cl_ratio >= 0.25, bin_ratio < 0.05, n > 180`), merges each 4-clause 3-XOR block into a single exact parity factor `m_{c->0} = rhs_sgn * m1 * m2` (eliminating 4-clause loop overcounting) coupled to AVX2 ZB-BP on the non-XOR 3-clauses; when residual errors drop below `55`, computes Most-Reliable-Basis (MRB) GF(2) RREF sorted by ascending `|H[v]|` and runs `O(nnz)` incremental coordinate descent over ALL free GF(2) basis columns (preserving 100% of XOR equations), falling back to Live Gauss-Jordan CDCL seeded with the best assignment if needed.
-- **Strict Pure Physics Ablation (`GEN5_PURE_NO_CDCL`):** Contains strictly **zero CDCL and zero GF(2)** — only level-0 unit simplification + the pure statistical-physics cavity/SLS engine (`g5_solve_physics_engine`).
+- **Strict Pure Physics Ablation (`GEN5_PURE_NO_CDCL`):** Contains strictly **zero CDCL and zero GF(2)**  only level-0 unit simplification + the pure statistical-physics cavity/SLS engine (`g5_solve_physics_engine`).
 
 ---
 
-## L3 — Upgrade B: Attacking the Sub-KS Spinodal Cliff
+## L3  Upgrade B: Attacking the Sub-KS Spinodal Cliff
 
 ### Physical Mechanism & Disjoint-Seed (`0x9B`) Ablation
 Below Kesten-Stigum (`p0 > 0.10165` at `alpha = 4.26`), the paramagnetic fixed point `m = 0` is linearly stable (`lambda_pl < r_bulk = 5.056`). Plain Bethe `AR-ZB-BP` (`GEN4`) fails at `p0 >= 0.155, n = 1500` and stalls at `p0 = 0.250, n = 800` due to two effects: (i) abundant 4-cycles (pairs of 3-clauses sharing 2 variables) cause Bethe cavity messages to oscillate/double-count, and (ii) fixed high amplitude floors (`a_floor >= 0.65`) freeze lanes into glassy traps.
@@ -94,13 +96,13 @@ In `GEN5`'s 8-lane AVX2 `g5_kik_ar_zb_round`, we introduced four genuine cavity 
 
 **Disjoint `0x9B` Ablation Receipt (`35` instances, `tmo = 1.50s`):**
 - `V0_BASE_N8A` (plain Bethe `AR-ZB-BP`): `17/35` (`n=1500`: `p140=4/5 460ms, p155=2/5, p170=0/5, p185=0/5`; `n=800`: `p170=5/5 115ms, p200=4/5 240ms, p250=2/5 1497ms`).
-- `V1_KIK_LOWAMP` (Kikuchi + Low-Amp): **`27/35` (`100%` planted!)** — `n=1500`: `p140=5/5 111ms (4.1x), p155=4/5, p170=1/5 127ms, p185=2/5 661ms`; `n=800`: `p170=5/5 52.7ms, p200=5/5 33.8ms, p250=5/5 551ms`.
-- `V5_KIK_BREATHE` (Kikuchi + Floquet Breathing): **`25/35` (`100%` planted!)** — `n=1500`: `p155=4/5 215ms`; `n=800`: `p200=5/5 25.4ms (9.5x), p250=5/5 23.3ms (64.3x faster at exact lam_pl = 0!)`.
+- `V1_KIK_LOWAMP` (Kikuchi + Low-Amp): **`27/35` (`100%` planted!)**  `n=1500`: `p140=5/5 111ms (4.1x), p155=4/5, p170=1/5 127ms, p185=2/5 661ms`; `n=800`: `p170=5/5 52.7ms, p200=5/5 33.8ms, p250=5/5 551ms`.
+- `V5_KIK_BREATHE` (Kikuchi + Floquet Breathing): **`25/35` (`100%` planted!)**  `n=1500`: `p155=4/5 215ms`; `n=800`: `p200=5/5 25.4ms (9.5x), p250=5/5 23.3ms (64.3x faster at exact lam_pl = 0!)`.
 - `V3_KIK_LE8` (Kikuchi + Coupled-Replica LE): `n=800 p250: 5/5 (5p) 119.5ms (12.5x)`.
 
 ---
 
-## L4 — Honest Mathematical Obstructions & Remaining Walls
+## L4  Honest Mathematical Obstructions & Remaining Walls
 
 Scientific honesty requires characterizing every remaining wall explicitly:
 
@@ -115,9 +117,9 @@ Scientific honesty requires characterizing every remaining wall explicitly:
 
 ---
 
-## L5 — Complete Head-to-Head Benchmark Tables
+## L5  Complete Head-to-Head Benchmark Tables
 
-### Suite 3: Frozen `corpus_n9a/` (`134` Instances — `2.0s` Standard / `5.0s` for `36-bit` Factoring)
+### Suite 3: Frozen `corpus_n9a/` (`134` Instances  `2.0s` Standard / `5.0s` for `36-bit` Factoring)
 
 *Note: `GEN4_SUB_KS_SOLVER` uses N7's 3-CNF-only parser (`sat_common.h`), so `php_unsat` (`max_cl_len = 6..11`) is honestly marked `N/A` rather than running on truncated clauses; all 128 3-CNF instances used strictly identical timeouts (`2.0s` / `5.0s` for 36-bit).*
 
@@ -171,7 +173,7 @@ Format: `tot/5 (planted/5) med_all_ms`.
 | `0.250` | `0.000` | `800` | `4/5 (3p)  136.4 ms` | **`5/5 (2p)   92.9 ms`** | `1/5 (0p) 1217.4 ms` |
 | `0.250` | `0.000` | `1500` | `0/5 (0p)      ---` | `0/5 (0p)      ---` | `0/5 (0p)      ---` |
 | `0.250` | `0.000` | `3000` | `0/5 (0p)      ---` | `0/5 (0p)      ---` | `0/5 (0p)      ---` |
-| **TOTAL** | — | **90** | `35/90 (33p)` | **`41/90 (28p)`** | `3/90 (0p)` |
+| **TOTAL** |  | **90** | `35/90 (33p)` | **`41/90 (28p)`** | `3/90 (0p)` |
 
 ### Suites 1 & 2: Zero-Regression & Speedup Verification on Prior Corpora (`N7` + `N8-A`)
 
@@ -191,7 +193,7 @@ Key head-to-head highlights on N7 `corpus_extreme/` & N8-A `corpus_n8a/`:
 
 ---
 
-## L6 — Verbatim Pure-Python Independent Verification Receipt
+## L6  Verbatim Pure-Python Independent Verification Receipt
 
 Executed via `python3 verify_n9a.py` (zero C imports; raw arbitrary-length DIMACS parsing + exact integer `p * q == N` + pure-Python SplitMix64 Barthel regeneration for all `79` spinodal grid witnesses + zero false positives / zero false UNSAT claims):
 
@@ -224,7 +226,7 @@ GRAND TOTAL: CHECKED=1288 | PASS=1288 | FAIL=0 | FACTORING_p*q==N=159 | JSON_FP=
 
 ---
 
-## L7 — Reproducibility Commands
+## L7  Reproducibility Commands
 
 ```bash
 gcc -O3 -march=native -Wall -Wextra -Werror -I/tmp/opencode/kissat-build/src build_corpus_n9a.c /tmp/opencode/kissat-build/build/libkissat.a -lm -o build_corpus_n9a
@@ -244,15 +246,15 @@ python3 verify_n9a.py
 
 ---
 
-## L8 — Deliverable Manifest (`n9a_gen5_sat_frontier/`)
+## L8  Deliverable Manifest (`n9a_gen5_sat_frontier/`)
 
-- `n9a_common.h` — Arbitrary-clause-length CSR CNF engine, DIMACS I/O, zero-cheat generators, benchmark harness.
-- `gen5_cdcl.h` — `<1 ms` structural router, Stage 0A/0B algebraic & gate congruence closure, flat-arena inprocessing CDCL + Live Gauss-Jordan XOR propagator.
-- `gen5_solver.c` — Complete `GEN5_PURE_NO_CDCL` (0 CDCL, 0 GF(2)) & `GEN5_UNIFIED` solvers (zero Kissat dependency).
+- `n9a_common.h`  Arbitrary-clause-length CSR CNF engine, DIMACS I/O, zero-cheat generators, benchmark harness.
+- `gen5_cdcl.h`  `<1 ms` structural router, Stage 0A/0B algebraic & gate congruence closure, flat-arena inprocessing CDCL + Live Gauss-Jordan XOR propagator.
+- `gen5_solver.c`  Complete `GEN5_PURE_NO_CDCL` (0 CDCL, 0 GF(2)) & `GEN5_UNIFIED` solvers (zero Kissat dependency).
 - `build_corpus_n9a.c` + `corpus_n9a/` (`manifest.csv` + `134` frozen `.cnf` files).
-- `kissat_runner_n9a.c` — External real `Kissat 4.0.4` control runner using `n9a_common.h`.
-- `sub_ks_spinodal_n9a.c` — Honest `(p0, n)` spinodal phase-boundary benchmark (`GEN4_AR_ZB_BP` vs `GEN5_PURE_NO_CDCL` vs `Kissat 4.0.4`).
-- `verify_n9a.py` — Independent pure-Python witness verifier and `evidence_n9a.json` compiler.
-- `evidence_n9a.json` — Complete structured metrics, planted-overlap receipts, phase-boundary grid, and verification receipts.
-- `FINDINGS_N9A.md` — This report.
-- `.gitignore` — Ignores compiled binaries, raw `.cnf` payloads, and `logs/` while tracking source, manifests, reports, and JSON evidence.
+- `kissat_runner_n9a.c`  External real `Kissat 4.0.4` control runner using `n9a_common.h`.
+- `sub_ks_spinodal_n9a.c`  Honest `(p0, n)` spinodal phase-boundary benchmark (`GEN4_AR_ZB_BP` vs `GEN5_PURE_NO_CDCL` vs `Kissat 4.0.4`).
+- `verify_n9a.py`  Independent pure-Python witness verifier and `evidence_n9a.json` compiler.
+- `evidence_n9a.json`  Complete structured metrics, planted-overlap receipts, phase-boundary grid, and verification receipts.
+- `FINDINGS_N9A.md`  This report.
+- `.gitignore`  Ignores compiled binaries, raw `.cnf` payloads, and `logs/` while tracking source, manifests, reports, and JSON evidence.

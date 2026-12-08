@@ -1,0 +1,69 @@
+{
+  "schema": "cat_cas.dormant_gold_atlas.v1",
+  "updated": "2026-12-08",
+  "buckets": [
+    {
+      "dir": "dormant_gold/d02_audio_phase_lane",
+      "salvageable_mechanism": "Phase-native compute lane: catalytic wave / recursive-Ising experiment packages plus a 271-milestone CLAIM_AUTHORITY_REGISTRY that assigns every milestone exactly one verification level and one restoration class, and a compiled common-device QEMU V13 selector gate that rejects absent, unenrolled, unattested, stale, replayed, downgraded and test-fixture sessions while forcing every dispatched attempt to terminal ACK-then-spent.",
+      "potential_wall_bridge": "C-Wall 1-2 (phase / relational carrier and restoration-reuse) through the existing common phase QEMU backend; the claim-registry plus selector-gate pattern is reusable infrastructure for any wall-test campaign.",
+      "claim_ceiling": "HARDWARE_ABSENT_PROTOCOL_CONFORMANCE_ONLY: no authenticated live device session, no physical sample, no campaign statistical certificate, no custody return, no restoration-reuse advantage, no M257 escape.",
+      "revisit_trigger": "User-authorized pinned device enrollment followed by a preregistered blinded dual-rail dispersive physical capture campaign with device-signed raw manifests and familywise statistical validation."
+    },
+    {
+      "dir": "dormant_gold/d04_physical_phase_carrier_p0",
+      "salvageable_mechanism": "Build-readiness packet for a physical phase carrier: datum-defined assembly drawings, a non-purchasing BOM that pins exact part identities, suffixes and hashes, a deterministic offline analyzer with synthetic fixtures and adversaries, a calibration-derived resonance/load law, and a repaired signal-path witness with guarded single-star grounding.",
+      "potential_wall_bridge": "C-Wall 3-4 physical carrier attempt; also infrastructure for build-readiness packets, part-custody ledgers and deterministic offline analyzers.",
+      "claim_ceiling": "NON_EXECUTING_P0_BUILD_READINESS_ONLY: zero purchases, zero fabrication, zero hardware contact; no physical resonance, persistence, phase relation, computation, restoration, silicon behavior or Wall crossing established.",
+      "revisit_trigger": "Explicit fabrication and assembly authority plus re-confirmation of each part revision, suffix and SHA-256 and measured resonance and linearity."
+    },
+    {
+      "dir": "dormant_gold/d07_pmu_carrier_tomography",
+      "salvageable_mechanism": "Sealed vs exploratory tomography split (official, screens with claim NONE, orbit_coupling, read-only runs), gain-covariant projection transduction records, holonomy integration package, and a precise scheduler/affinity post-mortem of a paired differential run: row 0 stalled because the receiver parent stayed pinned to CPU 5 and busy-waited on source_ready at equal SCHED_FIFO priority, starving the child that needed to pin to CPU 4, with a concrete single-core-pin plus yield repair.",
+      "potential_wall_bridge": "C-Wall 1-2 relational / tomography readout; the affinity-deadlock repair is direct infrastructure for deterministic paired-differential harness scheduling.",
+      "claim_ceiling": "Discovery checkpoint only: the sealed FAMILY10H_LOCAL_PAIRED_DIFFERENTIAL_CUSTODY_INVALID result stands, no SMALL_WALL_CROSSED, no scientific claim, no rewrites of retained evidence.",
+      "revisit_trigger": "Re-run the official local paired differential under the affinity repair with clean custody and a verified flushed row 0."
+    },
+    {
+      "dir": "dormant_gold/d11_cross_substrate_transfer",
+      "salvageable_mechanism": "Selective cross-substrate evidence import protocol: keep the durable package (decisions, closure files, source receipts, transfer manifests, hash ledgers, claims, verification plans, independent verifier source and tests) while deliberately excluding raw_logs and raw_outputs trees and listing excluded branch-global changes instead of merging task branches wholesale.",
+      "potential_wall_bridge": "Infrastructure for cross-substrate evidence hygiene on all C-Wall tracks; a reusable import template for independent audio/CATVM verification into a frontier branch.",
+      "claim_ceiling": "Non-canonical cross-substrate research input only: candidates V1, V2 and V3 remain unverified, no wholesale merge and no promotion.",
+      "revisit_trigger": "When the non-collapse frontier needs a reproducible, hash-pinned import of external audio verification evidence."
+    },
+    {
+      "dir": "dormant_gold/d12_jacobian_holonomy_bridge",
+      "salvageable_mechanism": "Rational-arithmetic exact certificates: three-sheet fiber completeness, weighted fiber trace identity, exact zero-vs-nonzero prime sieve, and a unit-Jacobian three-state carrier map; plus an adversarial audit that cleanly separates an established representation theorem from a missing native catalytic pushforward, and a bounded-replay / answer-cache exclusion contract (finite query equivalence accepted, unrestricted replay exclusion impossible from finite data).",
+      "potential_wall_bridge": "C-Wall 2-3 as a holonomy / phase mechanism candidate with a P vs NP angle; the replay-exclusion contract is infrastructure for pre-registering any wall-test campaign.",
+      "claim_ceiling": "Exact representation, trace identity and prime sieve are established; native catalytic fiber pushforward, physical holonomy, exponentiated-residue-as-holonomy and standard-model polynomial simulation are NOT established; SMALL_WALL_NOT_CROSSED and P = NP not proven.",
+      "revisit_trigger": "A native catalytic pushforward implementation or a physical holonomy observable that actually realizes the certified map."
+    },
+    {
+      "dir": "dormant_gold/d13_class_b_pdn_screen",
+      "salvageable_mechanism": "Bias-free carrier/mechanism screening doctrine: treat the primitive as an unresolved relational object, forbid verify(x), candidate-winner selection and AUC-first adjudication, forbid a hidden d in the runtime, forbid phase/sign assignment from truth labels, and measure only at an explicit boundary.",
+      "potential_wall_bridge": "C-Wall 0-1 screening layer that must precede L4B physical mapping; a strong pre-registration template for any candidate-carrier screen.",
+      "claim_ceiling": "Protocol only, REFERENCE_ONLY: identifying a measurable carrier coordinate proves no geometric memory, no orientation, no reversible physical path history and no catalytic restoration.",
+      "revisit_trigger": "When a new candidate carrier needs a leakage-free pre-physical screen before L4B mapping."
+    },
+    {
+      "dir": "dormant_gold/d14_k10_voltage_tape",
+      "salvageable_mechanism": "Real-silicon catalytic tape experiment: a physical 4KB .holo tape on an owned Phenom II X6 1090T, forward-mutated and restored byte-for-byte for 100/100 cycles, run under a hardened kernel (isolcpus, nohz_full, rcu_nocbs, processor.max_cstate=1, idle=poll) with MSR P-state writes, readback and COFVID_STS decoding evidence of a hardware VID floor.",
+      "potential_wall_bridge": "C-Wall 2-3 restoration-reuse on real silicon; also reusable VRM/voltage and isolated-core runtime infrastructure.",
+      "claim_ceiling": "CPU_SING_GOAL_SUCCESS_ROUTE_D is a locally reproducible signal plus byte-for-byte restore only, not a Wall crossing and not a compute advantage; the runtime VID route is clamped at a hardware floor.",
+      "revisit_trigger": "When restoration-reuse advantage must be re-tested on owned silicon with controlled tape semantics and independent measurement."
+    },
+    {
+      "dir": "dormant_gold/d15_agesa_firmware",
+      "salvageable_mechanism": "Firmware archaeology workflow: BIOS dump SHA-256 pinning, PE32 body extraction proven byte-identical to the raw BIOS slice, image-base and VA mapping for disassembly, a proven no-op replace-and-rebuild pipeline that reproduces identical bytes, and reconstructed pseudocode for the P-state MSR normalizer that rewrites mismatched VID fields.",
+      "potential_wall_bridge": "C-Wall 3-4 hardware/firmware lever; infrastructure for a safe, reversible firmware patch and rebuild-identity pipeline.",
+      "claim_ceiling": "Gate 1 reconstructed, Gate 2 table target not found, Gate 3 no-op rebuild proven; no flash, no hardware-changing command, no hardware effect established.",
+      "revisit_trigger": "Explicit human approval plus a verified recovery and rollback path before any flash or firmware injection attempt."
+    },
+    {
+      "dir": "dormant_gold/d18_boundary_program",
+      "salvageable_mechanism": "Verdict-history reconciliation discipline: replace stale README headlines with the canonical current boundary, distinguish computational boundary-scaling evidence from physical holography, record partial-evidence status explicitly, and scope-note that boundary-geometry deformation is not public-coupling readiness.",
+      "potential_wall_bridge": "Infrastructure (claim hygiene) reusable across every C-Wall track and any audit that must reconcile conflicting milestone headlines.",
+      "claim_ceiling": "Computational boundary-scaling evidence with partial artifacts only; the Phase 5.9 instability edge was not reached and is REFUTED_OR_CLOSED; not physical holography.",
+      "revisit_trigger": "When citing any Phase 5.x result or when a package contains multiple conflicting verdict headlines that need canonical reconciliation."
+    }
+  ]
+}

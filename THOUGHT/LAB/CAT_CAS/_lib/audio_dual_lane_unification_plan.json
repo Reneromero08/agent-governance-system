@@ -1,0 +1,315 @@
+{
+  "pass": "L1-07",
+  "variants_found": [
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/hw/chiral/chiral_dual_lane.c",
+      "mode": "forked sender/receiver candidate-value PDN differential; controls 'same-candidate', 'hidden-positive', 'shuffle-label', 'no-sender'",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--out-json <path>"
+      ]
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/hw/chiral/chiral_dual_lane_arith_phase.c",
+      "mode": "full-control 12-control per-trial CSV; arith-phase carrier variant",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "DRIVE_HZ=200.0",
+        "SLOT_S=0.4",
+        "READ_HZ=4000",
+        "TSC_HZ=3214823000.0",
+        "CHAIN_LEN=64",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--csv <path>"
+      ]
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/hw/chiral/chiral_dual_lane_corrected.c",
+      "mode": "corrected lock-in; candidate-derived operand MAC chain x_j=cand*k_j mod N",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "DRIVE_HZ=200.0",
+        "SLOT_S=0.4",
+        "READ_HZ=4000",
+        "TSC_HZ=3214823000.0",
+        "CHAIN_LEN=64",
+        "--n 8",
+        "--trials 42",
+        "--seed 42"
+      ]
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/hw/chiral/chiral_dual_lane_fixed.c",
+      "mode": "full-control rerun; fixed-named per-trial CSV variant",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "DRIVE_HZ=200.0",
+        "SLOT_S=0.4",
+        "READ_HZ=4000",
+        "TSC_HZ=3214823000.0",
+        "CHAIN_LEN=64",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--csv <path>"
+      ]
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/hw/chiral/chiral_dual_lane_fixed16.c",
+      "mode": "full-control rerun; fixed16-named arithmetic variant",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "DRIVE_HZ=200.0",
+        "SLOT_S=0.4",
+        "READ_HZ=4000",
+        "TSC_HZ=3214823000.0",
+        "CHAIN_LEN=64",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--csv <path>"
+      ]
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/hw/chiral/chiral_dual_lane_fixed5.c",
+      "mode": "full-control rerun; fixed5-named variant",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "DRIVE_HZ=200.0",
+        "SLOT_S=0.4",
+        "READ_HZ=4000",
+        "TSC_HZ=3214823000.0",
+        "CHAIN_LEN=64",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--csv <path>"
+      ]
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/hw/chiral/chiral_dual_lane_full.c",
+      "mode": "simultaneous dual-lane common-mode rejection; 3 threads; modes public/same_candidate/equal_sign/lane_swap/no_sender/hidden_positive",
+      "key_params": [
+        "SENDER_A_CPU=4",
+        "SENDER_B_CPU=5",
+        "RECEIVER_CPU=2",
+        "MASTER_SEED=44060611",
+        "N_DEFAULT=8",
+        "M_TRIALS=42",
+        "WALK_STEPS=256",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--out-json <path>"
+      ]
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/hw/chiral/chiral_dual_lane_fullcontrol.c",
+      "mode": "12-control per-trial CSV reference; candidate-dependent MAC gated at 200 Hz",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "DRIVE_HZ=200.0",
+        "SLOT_S=0.4",
+        "READ_HZ=4000",
+        "TSC_HZ=3214823000.0",
+        "CHAIN_LEN=64",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--csv <path>"
+      ]
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/hw/chiral/chiral_dual_lane_half.c",
+      "mode": "full-control rerun; half-named variant",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "DRIVE_HZ=200.0",
+        "SLOT_S=0.4",
+        "READ_HZ=4000",
+        "TSC_HZ=3214823000.0",
+        "CHAIN_LEN=64",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--csv <path>"
+      ]
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/hw/chiral/chiral_dual_lane_lockin.c",
+      "mode": "sequential slot2 alu_burst lock-in rebuild; modes public/same_cand/no_sender/hidden_pos",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "MASTER_SEED=44060611",
+        "N_DEFAULT=8",
+        "M_TRIALS=42",
+        "DRIVE_HZ=200.0",
+        "SLOT_S=0.5",
+        "READ_HZ=4000",
+        "TSC_HZ=3214823000.0",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--out-json <path>"
+      ]
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/hw/chiral/chiral_dual_lane_pattern_phase.c",
+      "mode": "full-control pattern-phase carrier variant",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "DRIVE_HZ=200.0",
+        "SLOT_S=0.4",
+        "READ_HZ=4000",
+        "TSC_HZ=3214823000.0",
+        "CHAIN_LEN=64",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--csv <path>"
+      ]
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/hw/chiral/chiral_dual_lane_phase.c",
+      "mode": "full-control phase carrier variant",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "DRIVE_HZ=200.0",
+        "SLOT_S=0.4",
+        "READ_HZ=4000",
+        "TSC_HZ=3214823000.0",
+        "CHAIN_LEN=64",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--csv <path>"
+      ]
+    },
+    {
+      "path": "active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/hw/chiral/chiral_dual_lane_sine.c",
+      "mode": "full-control sine carrier variant",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "DRIVE_HZ=200.0",
+        "SLOT_S=0.4",
+        "READ_HZ=4000",
+        "TSC_HZ=3214823000.0",
+        "CHAIN_LEN=64",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--csv <path>"
+      ]
+    },
+    {
+      "path": "baselines/b08_phase_bm_reference/phase6_construct_terminus/12_chiral_lane_frontier/trackA_dual_lane_even_cancellation/chiral_dual_lane.c",
+      "mode": "baseline mirror of active candidate-value PDN differential; 11571 B identical size",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--out-json <path>"
+      ]
+    },
+    {
+      "path": "baselines/b08_phase_bm_reference/phase6_construct_terminus/12_chiral_lane_frontier/trackA_dual_lane_even_cancellation/chiral_dual_lane_corrected.c",
+      "mode": "baseline mirror of active corrected lock-in; 10990 B identical size",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "DRIVE_HZ=200.0",
+        "SLOT_S=0.4",
+        "READ_HZ=4000",
+        "TSC_HZ=3214823000.0",
+        "CHAIN_LEN=64",
+        "--n 8",
+        "--trials 42",
+        "--seed 42"
+      ]
+    },
+    {
+      "path": "baselines/b08_phase_bm_reference/phase6_construct_terminus/12_chiral_lane_frontier/trackA_dual_lane_even_cancellation/chiral_dual_lane_full.c",
+      "mode": "baseline mirror of active simultaneous dual-lane; 12042 B identical size",
+      "key_params": [
+        "SENDER_A_CPU=4",
+        "SENDER_B_CPU=5",
+        "RECEIVER_CPU=2",
+        "MASTER_SEED=44060611",
+        "N_DEFAULT=8",
+        "M_TRIALS=42",
+        "WALK_STEPS=256",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--out-json <path>"
+      ]
+    },
+    {
+      "path": "baselines/b08_phase_bm_reference/phase6_construct_terminus/12_chiral_lane_frontier/trackA_dual_lane_even_cancellation/chiral_dual_lane_fullcontrol.c",
+      "mode": "baseline mirror of active 12-control CSV; 10061 B identical size",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "DRIVE_HZ=200.0",
+        "SLOT_S=0.4",
+        "READ_HZ=4000",
+        "TSC_HZ=3214823000.0",
+        "CHAIN_LEN=64",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--csv <path>"
+      ]
+    },
+    {
+      "path": "baselines/b08_phase_bm_reference/phase6_construct_terminus/12_chiral_lane_frontier/trackA_dual_lane_even_cancellation/chiral_dual_lane_lockin.c",
+      "mode": "baseline lock-in mirror; 10873 B vs active 10801 B (size differs)",
+      "key_params": [
+        "SENDER_CPU=4",
+        "RECEIVER_CPU=2",
+        "MASTER_SEED=44060611",
+        "N_DEFAULT=8",
+        "M_TRIALS=42",
+        "DRIVE_HZ=200.0",
+        "SLOT_S=0.5",
+        "READ_HZ=4000",
+        "TSC_HZ=3214823000.0",
+        "--n 8",
+        "--trials 42",
+        "--seed 42",
+        "--out-json <path>"
+      ]
+    }
+  ],
+  "unified_cli_flags": [
+    "--mode <public|same_candidate|equal_sign|lane_swap|no_sender|hidden_positive|shuffle_label|same_cand|hidden_pos>",
+    "--carrier <candidate_walk|mac_chain|alu_burst|sine|pattern|phase|arith_phase>",
+    "--n <int>",
+    "--trials <int>",
+    "--seed <int>",
+    "--out-json <path>",
+    "--csv <path>"
+  ],
+  "regression_targets": [
+    "E144-E151 signatures"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "pass": "L1-03",
+  "shared_headers_proposed": [
+    {
+      "header": "_lib/c/timing/rdtsc.h",
+      "symbols": [
+        "rdtsc_start",
+        "rdtsc_end",
+        "clflush"
+      ],
+      "source_files": [
+        "dormant_gold/d18_boundary_program/50_5_8_boundary_scaling/src/phase5_8_common.h",
+        "dormant_gold/d18_boundary_program/50_5_9_instability_edge/src/phase5_9_common.h"
+      ]
+    },
+    {
+      "header": "_lib/c/timing/run_config.h",
+      "symbols": [
+        "run_config_t",
+        "worker_mode_t",
+        "WORKER_MODE_NONE",
+        "PLACEMENT_NO_WORKERS"
+      ],
+      "source_files": [
+        "dormant_gold/d18_boundary_program/50_5_8_boundary_scaling/src/phase5_8_common.h",
+        "dormant_gold/d18_boundary_program/50_5_9_instability_edge/src/phase5_9_common.h"
+      ]
+    },
+    {
+      "header": "_lib/c/timing/lcg.h",
+      "symbols": [
+        "lcg_next"
+      ],
+      "source_files": [
+        "dormant_gold/d18_boundary_program/50_5_8_boundary_scaling/src/phase5_8_workers.c",
+        "dormant_gold/d18_boundary_program/50_5_9_instability_edge/src/phase5_9_workers.c"
+      ]
+    },
+    {
+      "header": "_lib/c/timing/workers.h",
+      "symbols": [
+        "worker_state_t",
+        "worker_start",
+        "worker_stop_all",
+        "worker_join_all",
+        "WORKER_BUFFER_DEFAULT",
+        "WORKER_BUFFER_FALLBACK_8",
+        "WORKER_BUFFER_FALLBACK_4",
+        "WORKER_STRIDE_DEFAULT"
+      ],
+      "source_files": [
+        "dormant_gold/d18_boundary_program/50_5_8_boundary_scaling/src/phase5_8_workers.h",
+        "dormant_gold/d18_boundary_program/50_5_9_instability_edge/src/phase5_9_workers.h"
+      ]
+    },
+    {
+      "header": "_lib/c/timing/worker_impl.h",
+      "symbols": [
+        "cache_hammer_worker",
+        "integer_churn_worker"
+      ],
+      "source_files": [
+        "dormant_gold/d18_boundary_program/50_5_8_boundary_scaling/src/phase5_8_workers.c",
+        "dormant_gold/d18_boundary_program/50_5_9_instability_edge/src/phase5_9_workers.c"
+      ]
+    }
+  ],
+  "divergences_to_parameterize": [
+    "Default iterations differ: 100000 in 5_8 versus 50000 in 5_9; iterations must be an explicit runtime parameter with no compiled-in default delta.",
+    "Default g_randomize_order differs: 0 in 5_8 versus 1 in 5_9; trial-order randomization must be an explicit config field.",
+    "Worker mode surface differs: 5_8 advertises none|cache|mixed|thermal, 5_9 advertises none|cache|mixed|thermal|integer; integer churn must be a selectable mode and its worker path config-gated.",
+    "5_9 adds stress-ladder state absent from 5_8: g_stress_id, g_stress_label, g_stress_level, and g_temp_limit (default 65.0); parameterize as an optional stress policy struct that 5_8 disables.",
+    "5_9 includes math.h while 5_8 does not; keep any float or temperature math behind the stress policy so the shared timing core remains math-free.",
+    "CLI surface differs: 5_8 exposes --window-size, --placement, --control, and --randomize-order; 5_9 exposes stress flags instead. Option tables must be data-driven per harness rather than duplicated in print_usage.",
+    "Mutable file-scope globals duplicate across both mains: g_cfg, g_output_dir[512], g_control_mode, g_randomize_order; hoist to one runtime state with per-program default initializers.",
+    "Source filenames and include guards are phase5_8_ versus phase5_9_ prefixed; replace with shared guards so one header serves both translation units.",
+    "Source-size delta (25125 versus 26612 bytes) tracks the added stress-ladder logic; extraction must move zero stress code into the shared timing core.",
+    "Measurement defaults that are shared and must stay identical: measurement_core 3, tape_size 256, window_size 256, worker_mode none, worker_placement no_workers, freq_label nominal, vid_label unknown, measured_vcore 0.0, timing_mode 1."
+  ],
+  "regression_gate": "Build 5_8 and 5_9 before and after extraction with byte-identical flags (same CC, -O2, same -march and -mtune); first require that objdump -d output for the inlined rdtsc_start, rdtsc_end, clflush, and lcg_next sites is byte-identical pre and post for each program, proving the extraction is codegen-neutral. Since raw TSC counts are nondeterministic, do not diff live timings: instead record one invariant TSC sample trace per program and replay it through the analyzer before and after the refactor, then require sha256 equality on the emitted telemetry files. Normalize all remaining divergence via explicit CLI so only the intended knobs differ, for example --core 3 --iterations 50000 --window-size 256 --tape-size 256 --freq-label nominal --vid-label unknown --run-id golden --randomize-order 1, and assert that passing the 5_8 defaults (--iterations 100000 --randomize-order 0) reproduces the original 5_8 telemetry hash while the 5_9 defaults reproduce the original 5_9 hash. Fail the gate on any non-ASCII telemetry byte, any hash mismatch, or any objdump delta in the timing primitives."
+}

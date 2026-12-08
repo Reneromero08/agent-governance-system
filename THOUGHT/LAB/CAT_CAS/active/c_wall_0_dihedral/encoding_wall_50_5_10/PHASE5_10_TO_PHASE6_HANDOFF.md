@@ -1,3 +1,5 @@
+> **HISTORICAL PRE-PIVOT HANDOFF (SUPERSEDED):** Both the legacy 5.10C hard gate and the pre-pivot `SPEC.md` reference below are superseded by `active/small_wall_phase6/frontier_core/COURSE_CORRECTION.md` and `active/small_wall_phase6/PHASE6_AUTHORITY.json`.
+
 # EXP50 PHASE 5.10 -> PHASE 6 HANDOFF
 
 **Parent:** `PHASE5_10_BOUNDARY_STATE_PREPARATION.md`
