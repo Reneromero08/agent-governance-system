@@ -236,11 +236,41 @@ def commit_paths(commit: str) -> tuple[str, ...]:
     return parse_name_status_z(output)
 
 
+def classify_commits(commits: Sequence[str]) -> ScopeResult:
+    """Validate each commit individually and return the strictest governance route.
+
+    Per ADR-040, no single commit may mix LAB_PAYLOAD with MAIN or
+    LAB_BOUNDARY_CONTROL. Multi-commit pushes or ranges that contain separate,
+    individually pure commits route conservatively to the strictest class so
+    MAIN or LAB_BOUNDARY_CONTROL governance is never downgraded to the Lab
+    fast-path.
+    """
+    grouped: dict[PathClass, list[str]] = {kind: [] for kind in PathClass}
+    routes: set[PathClass] = set()
+    for commit in commits:
+        try:
+            commit_result = classify_paths(commit_paths(commit))
+        except ScopeViolation as exc:
+            raise ScopeViolation(f"{exc}\n  offending_commit: {commit}") from exc
+        if commit_result.route is not None:
+            routes.add(commit_result.route)
+        for kind in PathClass:
+            grouped[kind].extend(commit_result.paths[kind])
+
+    frozen = {kind: tuple(sorted(set(values))) for kind, values in grouped.items()}
+    if not routes:
+        route: PathClass | None = None
+    elif routes == {PathClass.LAB_PAYLOAD}:
+        route = PathClass.LAB_PAYLOAD
+    elif PathClass.LAB_BOUNDARY_CONTROL in routes:
+        route = PathClass.LAB_BOUNDARY_CONTROL
+    else:
+        route = PathClass.MAIN
+    return ScopeResult(route, frozen)
+
+
 def classify_push(refs: Sequence[PushRef], remote_name: str) -> ScopeResult:
-    paths: list[str] = []
-    for commit in introduced_commits(refs, remote_name):
-        paths.extend(commit_paths(commit))
-    return classify_paths(paths)
+    return classify_commits(introduced_commits(refs, remote_name))
 
 
 def classify_range(base: str, head: str, remote_name: str = "origin") -> ScopeResult:
@@ -254,10 +284,7 @@ def classify_range(base: str, head: str, remote_name: str = "origin") -> ScopeRe
         args = ["rev-list", "--reverse", f"{base}..{head}"]
     output = _git(args, text=True)
     assert isinstance(output, str)
-    paths: list[str] = []
-    for commit in output.splitlines():
-        paths.extend(commit_paths(commit))
-    return classify_paths(paths)
+    return classify_commits(tuple(line for line in output.splitlines() if line))
 
 
 def canonical_runtime_path(path: Path, *, beneath: Path) -> Path:

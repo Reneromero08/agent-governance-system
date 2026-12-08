@@ -2,6 +2,11 @@
 
 # Changelog
 
+## 2026-12-08: Per-commit Lab scope validation for multi-commit pushes and CI ranges (`lab_scope.py`)
+
+- **Per-commit push/range classification (`CAPABILITY/TOOLS/utilities/lab_scope.py`):** Added `classify_commits()` and routed both `classify_push()` (`.githooks/pre-push`) and `classify_range()` (`.github/workflows/contracts.yml`) through per-commit `classify_paths()` checks instead of flattening paths across commits. Any single commit mixing `LAB_PAYLOAD` with `MAIN` or `LAB_BOUNDARY_CONTROL` still fails closed with `ScopeViolation` naming the offending commit, while multi-commit batches of individually pure `LAB_PAYLOAD` and `MAIN`/`LAB_BOUNDARY_CONTROL` commits route conservatively to the strictest governance class (`LAB_BOUNDARY_CONTROL` > `MAIN` > `LAB_PAYLOAD`).
+- **Regression coverage (`CAPABILITY/TESTBENCH/01_core/test_lab_scope.py`):** Added unit tests verifying separate `LAB_PAYLOAD` + `MAIN`/`LAB_BOUNDARY_CONTROL` commits route strictly and mixed single commits inside a multi-commit range fail closed.
+
 ## 2026-12-08: Adopt Lauren Tan deterministic guardrails, opt-in hardening skills, and shared Feature Map
 
 - **Deterministic architecture & diagnostic guardrails (`CAPABILITY/TOOLS/governance/deterministic_guardrails.py`):** Pure-stdlib AST linter enforcing layer import boundaries (`ARCH-001`), bare-except ban (`ARCH-002`), heavy-ML ban in core/MCP/TESTBENCH (`ARCH-003`), skill raw-write ban (`ARCH-004`), anti-workaround comment check (`ARCH-005`), and opt-in skill frontmatter telemetry (`ARCH-006`), with diagnostic error messages naming exact replacement APIs and built-in `--self-test` negative proofs.

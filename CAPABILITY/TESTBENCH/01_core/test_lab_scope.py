@@ -161,3 +161,45 @@ def test_opencode_does_not_choke_normal_lab_shell_mutations(command: str):
     permission = opencode_inline_policy()["permission"]["bash"]
     assert permission["*"] == "allow"
     assert set(permission) == {"*", "git *--no-verify*", "git -c core.hooksPath=*"}
+
+
+def test_classify_commits_allows_separate_lab_and_main_commits_and_routes_strictest(monkeypatch):
+    c_lab = "1" * 40
+    c_main = "2" * 40
+    c_boundary = "3" * 40
+    mapping = {
+        c_lab: ("THOUGHT/LAB/CAT_CAS/active/exp.py",),
+        c_main: ("CHANGELOG.md", "CAPABILITY/TOOLS/utilities/lab_scope.py"),
+        c_boundary: ("THOUGHT/LAB/LAB_CONTRACT.md",),
+    }
+    monkeypatch.setattr(lab_scope, "commit_paths", lambda sha: mapping[sha])
+
+    pure_lab = lab_scope.classify_commits((c_lab,))
+    assert pure_lab.route == PathClass.LAB_PAYLOAD
+
+    lab_plus_main = lab_scope.classify_commits((c_lab, c_main))
+    assert lab_plus_main.route == PathClass.MAIN
+    assert lab_plus_main.paths[PathClass.LAB_PAYLOAD] == ("THOUGHT/LAB/CAT_CAS/active/exp.py",)
+    assert "CHANGELOG.md" in lab_plus_main.paths[PathClass.MAIN]
+
+    lab_plus_boundary = lab_scope.classify_commits((c_lab, c_boundary))
+    assert lab_plus_boundary.route == PathClass.LAB_BOUNDARY_CONTROL
+
+    all_three = lab_scope.classify_commits((c_lab, c_main, c_boundary))
+    assert all_three.route == PathClass.LAB_BOUNDARY_CONTROL
+
+    empty = lab_scope.classify_commits(())
+    assert empty.route is None
+
+
+def test_classify_commits_still_rejects_single_mixed_commit_fail_closed(monkeypatch):
+    c_clean = "1" * 40
+    c_mixed = "4" * 40
+    mapping = {
+        c_clean: ("THOUGHT/LAB/CAT_CAS/active/exp.py",),
+        c_mixed: ("THOUGHT/LAB/CAT_CAS/active/exp.py", "CHANGELOG.md"),
+    }
+    monkeypatch.setattr(lab_scope, "commit_paths", lambda sha: mapping[sha])
+
+    with pytest.raises(ScopeViolation, match=f"offending_commit: {c_mixed}"):
+        lab_scope.classify_commits((c_clean, c_mixed))
