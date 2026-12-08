@@ -22,7 +22,7 @@ This roadmap tracks **only unfinished work**. Completed milestones are summarize
 |-------|------|--------|-------|
 | 1.1–1.7 | Integrity Gates & Repo Safety | COMPLETE | `critic.py`, `runner.py`, pre-commit/pre-push hooks |
 | 2.1–2.4 | CAS, Write Firewall & Git Hygiene | COMPLETE | `GuardedWriter`, `ADR-034`, `ADR-045` |
-| 3 | CAT Chat (Deterministic Chat) | CORE COMPLETE | Archived/moved to `THOUGHT/DEPRECATED/CAT_CHAT` |
+| 3 | CAT Chat (Deterministic Chat) | CORE COMPLETE | Consolidated under `THOUGHT/LAB/AGENTS/cat_chat` |
 | 4.1–4.6 | Catalytic Architecture (`CMP-01`, `SPECTRUM-02..06`) | COMPLETE | Active Canon & verified in CI |
 | 5 | Vector / Symbol Integration (`SPC`, `GOV-IR`, `Codebook Sync`) | COMPLETE | Protocol docs in `NAVIGATION/CORTEX/docs/`, code in `CAPABILITY/TOOLS/spc/` & `NAVIGATION/CORTEX/network/` |
 | 6 | Cassette Network (`resident.db`) | COMPLETE | Local simplification per §3.11.9 |
@@ -83,10 +83,10 @@ Every task must produce:
 - [ ] 3.3.3 Provenance graph visualization & ZK-proofs research
 - [ ] 3.3.5 Holographic Torus Visualizer (LOW)
 
-## 3.4 CAT Chat Graduation *(deprecated archive at `THOUGHT/DEPRECATED/CAT_CHAT`)*
-- [ ] 3.4.1 Re-evaluate E-score vs response quality correlation and PCA clustering (`Df=22`) if CAT Chat is revived from `THOUGHT/DEPRECATED/`
+## 3.4 CAT Chat Graduation *(consolidated under `THOUGHT/LAB/AGENTS/cat_chat`)*
+- [ ] 3.4.1 Re-evaluate E-score vs response quality correlation and PCA clustering (`Df=22`) if CAT Chat is graduated from `THOUGHT/LAB/AGENTS/cat_chat/`
 
-## 3.5 ESAP — Eigenvalue Spectrum Alignment Protocol *(archive at `THOUGHT/DEPRECATED/EIGEN_ALIGNMENT/`)*
+## 3.5 ESAP — Eigenvalue Spectrum Alignment Protocol *(consolidated under `THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/alignment/`)*
 - [ ] 3.5.1–3.5.6 Implement full ESAP (`ANCHOR_SET`, `SPECTRUM_SIGNATURE`, `ALIGNMENT_MAP`), benchmark vs `vec2vec` (`arXiv:2505.12540`), integrate as cassette handshake artifact, and test `Df × α = 8e ≈ 21.746` telemetry
 
 ## 3.6 ELO Monitoring (from Phase 7)

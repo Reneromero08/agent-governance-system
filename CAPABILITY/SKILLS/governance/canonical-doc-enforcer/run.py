@@ -48,7 +48,6 @@ EXEMPTIONS = [
     "MEMORY/ARCHIVE",
     "INBOX/prompts",
     "THOUGHT/LAB",
-    "THOUGHT/DEPRECATED",
     "THOUGHT/research",
     "DIRECTION",
     "docs",

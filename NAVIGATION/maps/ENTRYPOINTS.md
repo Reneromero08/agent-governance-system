@@ -27,7 +27,7 @@ Where to make changes for each task type across the 6-bucket AGS layout (`INV-00
 
 ## 5. THOUGHT (Experimental Sandbox — `ADR-040`)
 - **Active Lab experiments:** `THOUGHT/LAB/` (isolated via `THOUGHT/LAB/.agent-root` & `THOUGHT/LAB/LAB_CONTRACT.md`; exempt from main governance ceremony).
-- **Retired prototypes:** `THOUGHT/DEPRECATED/`.
+- **Five Research Doors:** `CAT_CAS/` (P1 catalytic/topological anchor), `ORACLE/` (P1 visualizer), `FORMULA/` (P2 Living Formula `active/v2_3`, `baselines/`, `archive/`, `data/`), `EIGEN_HOLO/` (P3 `eigen_buddy/` + `holo/`), `AGENTS/` (P4 `cat_chat/`, `commonsense/`, `feral_resident/`, `market_bot/`, `model_tests/`, `turbo_swarm/`), plus shared `_lib/`, `_schemas/`, and `_archive/` (former `THOUGHT/DEPRECATED/` absorbed 100% and retired).
 
 ## 6. INBOX (Human-Facing Review Gate)
 - **Signed implementation & audit reports:** `INBOX/MM-DD-YYYY-HH-MM_DESCRIPTIVE_TITLE.md` (indexed in `INBOX/INBOX.md`, validated by `canonical-doc-enforcer` & `check_inbox_policy.py` per `DOCUMENT_POLICY.md`).

@@ -5,7 +5,7 @@
 ## 2026-12-08: Consolidate THOUGHT/ into 5-door THOUGHT/LAB/ architecture and dissolve THOUGHT/DEPRECATED/
 
 - **Complete `THOUGHT/DEPRECATED/` absorption & removal:** All 8 projects (`1,545` files, `33.45 MB`: `EIGEN_ALIGNMENT`, `CAT_CHAT`, `COMPRESSION`, `FERAL_RESIDENT`, `LIL_Q`, `MCP_EXPERIMENTAL`, `TINY_COMPRESS`, `VECTOR_ELO`) were 100% SHA-256 verified into `THOUGHT/LAB/` (ledger: `THOUGHT/LAB/_refactor/ABSORPTION_LEDGER.json`) in `af863ab8`; `THOUGHT/DEPRECATED/` is now completely removed so `THOUGHT/` contains only `THOUGHT/LAB/`.
-- **Submodule sync (`.gitmodules`):** Updated `tripartite_discord` submodule path from `THOUGHT/LAB/FORMULA/v1/...` to `THOUGHT/LAB/FORMULA/baselines/v1/...` matching the chronological `FORMULA/` layout.
+- **Submodule, ignore & navigation sync (`.gitmodules`, `.gitignore`, `NAVIGATION/maps/ENTRYPOINTS.md`, `AGS_ROADMAP_V4.md`, `CAPABILITY/SKILLS/governance/canonical-doc-enforcer/run.py`):** Updated `tripartite_discord` submodule path to `THOUGHT/LAB/FORMULA/baselines/v1/...`, replaced all stale `THOUGHT/DEPRECATED/` and pre-merge `THOUGHT/LAB/` ignore/doc/enforcer paths with the live 5-door layout.
 
 ## 2026-12-08: Skip byte-identical R100 renames in `lab_checks.py` and sync `.criticignore` + Savant INBOX report
 
