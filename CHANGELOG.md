@@ -2,6 +2,12 @@
 
 # Changelog
 
+## 2026-12-08: Adopt Lauren Tan deterministic guardrails, opt-in hardening skills, and shared Feature Map
+
+- **Deterministic architecture & diagnostic guardrails (`CAPABILITY/TOOLS/governance/deterministic_guardrails.py`):** Pure-stdlib AST linter enforcing layer import boundaries (`ARCH-001`), bare-except ban (`ARCH-002`), heavy-ML ban in core/MCP/TESTBENCH (`ARCH-003`), skill raw-write ban (`ARCH-004`), anti-workaround comment check (`ARCH-005`), and opt-in skill frontmatter telemetry (`ARCH-006`), with diagnostic error messages naming exact replacement APIs and built-in `--self-test` negative proofs.
+- **Opt-in engineering & hardening skills (`CAPABILITY/SKILLS/governance/{correct-escalate,interrogate-diff,prose-ablation}/`):** Added three `disable-model-invocation: true`, `GuardedWriter`-enforced skills with contract fixtures implementing the 5-rung mistake escalation ladder (`/correct`), proof-only cross-family diff interrogation (`/interrogate`), and blinded 3-arm prose ablation planning/scoring (`/no-prose`), verified by `CAPABILITY/TESTBENCH/01_core/test_tan_deterministic_harness.py`.
+- **Shared Feature Map (`NAVIGATION/maps/FEATURE_MAP.md`) & `.gitignore`:** Added single surface-to-verification map covering AGS core gates, opt-in skills, and all `THOUGHT/LAB/` doors (including `FORMALGEN/`); ignored local `.licenses/` skill receipts.
+
 ## 2026-12-08: Feature/Lab branch commit autonomy & laborer role separation (`ADR-047`, Canon `v3.2.0`)
 
 - **New ADR (`LAW/CONTEXT/decisions/ADR-047-branch-commit-autonomy-and-laborer-isolation.md`) & `ADR-008` archival:** Archived superseded `ADR-008` to `LAW/CONTEXT/archive/ADR-008-composite-commit-approval.md`; removes per-commit ceremony on feature/worktree/Lab branches once checks pass, while adding explicit role separation for small/local laborer models (laborers edit in isolated worktrees/sandboxes and never touch git; lead agent or human verifies and commits).

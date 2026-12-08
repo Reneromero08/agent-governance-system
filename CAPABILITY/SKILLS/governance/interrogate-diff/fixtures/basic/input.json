@@ -1,0 +1,24 @@
+{
+    "target_ref": "feature/parser-hardening@abc1234",
+    "reviewer_model_family": "gemini",
+    "author_model_family": "claude",
+    "execute_commands": false,
+    "findings": [
+        {
+            "id": "F-001",
+            "title": "Parser accepts empty token and returns None",
+            "severity": "high",
+            "repro_cmd": "python3 -c 'import sys; sys.exit(1)'",
+            "repro_exit_code": 1,
+            "repro_evidence": "AssertionError: parse('') returned None instead of raising"
+        },
+        {
+            "id": "F-002",
+            "title": "This might be slow under load",
+            "severity": "low",
+            "repro_cmd": "",
+            "repro_exit_code": null,
+            "repro_evidence": ""
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+{
+    "accepted": true,
+    "author_family": "claude",
+    "blind_schedule": {
+        "blind_A": "arm_domain_only",
+        "blind_B": "arm_full",
+        "blind_C": "arm_minimal_root"
+    },
+    "cross_family_judge": true,
+    "judge_family": "gemini",
+    "judge_valid": true,
+    "mode": "plan",
+    "prose_inventory": [
+        {
+            "accessible": true,
+            "bytes": 1383,
+            "exists": true,
+            "lines": 56,
+            "path": "CAPABILITY/SKILLS/governance/critic-run/SKILL.md"
+        }
+    ],
+    "rejection_reasons": [],
+    "seed": 42,
+    "threshold_lift": 0.05
+}

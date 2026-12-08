@@ -120,6 +120,7 @@ THOUGHT/LAB/AGENTS/cat_chat/nul
 .DS_Store
 Thumbs.db
 Desktop.ini
+.licenses/
 THOUGHT/LAB/FORMULA/experiments/open_questions/q4/things_eeg_data/
 
 # Q32 artifacts (receipts, logs, EEG data)

@@ -1,0 +1,30 @@
+{
+    "artifact_sha256": "042d2740be8a7e93cd2988738dc629d0c63b87ffa6b60f1bf8cdb04a4ef9e90b",
+    "author_model_family": "claude",
+    "cross_family_verified": true,
+    "discarded_count": 1,
+    "discarded_speculation": [
+        {
+            "discard_reason": "NO_REPRO_COMMAND: finding lacks a concrete reproduction command",
+            "id": "F-002",
+            "proof_exit_code": null,
+            "repro_cmd": "",
+            "severity": "low",
+            "title": "This might be slow under load"
+        }
+    ],
+    "execute_commands": false,
+    "reviewer_model_family": "gemini",
+    "survived_count": 1,
+    "survived_findings": [
+        {
+            "id": "F-001",
+            "proof_exit_code": 1,
+            "repro_cmd": "python3 -c 'import sys; sys.exit(1)'",
+            "repro_evidence": "AssertionError: parse('') returned None instead of raising",
+            "severity": "high",
+            "title": "Parser accepts empty token and returns None"
+        }
+    ],
+    "target_ref": "feature/parser-hardening@abc1234"
+}

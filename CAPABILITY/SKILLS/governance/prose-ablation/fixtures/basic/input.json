@@ -1,0 +1,10 @@
+{
+    "mode": "plan",
+    "author_family": "claude",
+    "judge_family": "gemini",
+    "seed": 42,
+    "threshold_lift": 0.05,
+    "prose_targets": [
+        "CAPABILITY/SKILLS/governance/critic-run/SKILL.md"
+    ]
+}

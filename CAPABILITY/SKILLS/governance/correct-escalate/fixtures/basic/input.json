@@ -1,0 +1,13 @@
+{
+    "mistake_id": "MISTAKE-2025-11-RAW-OPEN",
+    "symptom": "A skill wrote output with raw open(..., 'w') and bypassed the write firewall.",
+    "root_cause": "The output layer was declared as a free-form string instead of a typed writer handle.",
+    "proposed_layer": "types",
+    "lower_layers_infeasible_reason": "",
+    "caught_historical_bug": true,
+    "guardrail_ref": "ARCH-004 deterministic_guardrails.py",
+    "obsolete_prose_refs": [
+        "docs/guides/manual-write-firewall-checklist.md",
+        "docs/notes/remember-to-use-guarded-writer.md"
+    ]
+}

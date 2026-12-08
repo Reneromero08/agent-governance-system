@@ -1,0 +1,14 @@
+{
+    "accepted": true,
+    "caught_historical_bug": true,
+    "escalation_verdict": "APPROVED_DETERMINISTIC",
+    "guardrail_ref": "ARCH-004 deterministic_guardrails.py",
+    "ladder_rank": 2,
+    "mistake_id": "MISTAKE-2025-11-RAW-OPEN",
+    "proposed_layer": "types",
+    "prune_prose_candidates": [
+        "docs/guides/manual-write-firewall-checklist.md",
+        "docs/notes/remember-to-use-guarded-writer.md"
+    ],
+    "rejection_reasons": []
+}
