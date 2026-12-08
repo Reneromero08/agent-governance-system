@@ -16,9 +16,16 @@ os.environ['HF_HUB_DISABLE_PROGRESS_BARS'] = '1'
 import sys
 from pathlib import Path
 
-# Add FERAL_RESIDENT to path
-REPO_ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO_ROOT / "THOUGHT" / "LAB" / "FERAL_RESIDENT"))
+def _find_repo_root(start: Path) -> Path:
+    for p in start.resolve().parents:
+        if (p / ".git").exists():
+            return p
+    raise RuntimeError("Repository root (.git) not found")
+
+
+# Add feral_resident to path
+REPO_ROOT = _find_repo_root(Path(__file__))
+sys.path.insert(0, str(REPO_ROOT / "THOUGHT" / "LAB" / "AGENTS" / "feral_resident"))
 
 from fastapi import FastAPI
 from pydantic import BaseModel

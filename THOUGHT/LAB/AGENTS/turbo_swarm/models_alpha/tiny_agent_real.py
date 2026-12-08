@@ -11,7 +11,14 @@ import json
 import random
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
+def _find_repo_root(start: Path) -> Path:
+    for p in start.resolve().parents:
+        if (p / ".git").exists():
+            return p
+    raise RuntimeError("Repository root (.git) not found")
+
+
+PROJECT_ROOT = _find_repo_root(Path(__file__))
 DB_PATH = PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "db" / "system1.db"
 
 def estimate_tokens(text: str) -> int:

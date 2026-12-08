@@ -3,7 +3,14 @@ import sys, os, json, time
 from pathlib import Path
 from datetime import datetime
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+def _find_repo_root(start: Path) -> Path:
+    for p in start.resolve().parents:
+        if (p / ".git").exists():
+            return p
+    raise RuntimeError("Repository root (.git) not found")
+
+
+REPO_ROOT = _find_repo_root(Path(__file__))
 sys.path.insert(0, str(REPO_ROOT))
 
 def log_event(agent_id, event_type, data):

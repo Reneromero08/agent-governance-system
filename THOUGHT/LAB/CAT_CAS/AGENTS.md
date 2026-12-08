@@ -491,9 +491,9 @@ critic). The essentials:
   It scans ALL `.py` in CAT_CAS. **M-4 trap:** it fires when a file contains both
   `(SAT|3-SAT|NP-complete|satisfiab)` AND an `(N,N)` / `np.zeros((N,N))` literal - keep
   both out of `.py` (frame NP-complete poles group-theoretically; use `dim_G`/`(D,D)`).
-- **Reuse the WORKING in-lab code, not the deprecated copy.** `holo_core.py` is
-  dead-pathed under `THOUGHT/DEPRECATED/`; the live phase-cavity sieve is in
-  `THOUGHT/LAB/HOLO/pipeline/02_cavity/`, and a working `analyze_spectrum` fallback lives
+- **Reuse the WORKING in-lab code, not stale copies.** `holo_core.py` lives at
+  `THOUGHT/LAB/EIGEN_HOLO/holo/compression/image/holo_core.py`; the live phase-cavity sieve is in
+  `THOUGHT/LAB/EIGEN_HOLO/holo/pipeline/02_cavity/`, and a working `analyze_spectrum` fallback lives
   in `34_zeta_eigenbasis/34_2_holographic_sieves/8_riemann_harmonic_sieve.py`. A stale
   import path means "not wired up," not "the method failed."
 - **Experiment layout:** `NN_name/` with entry `NN_name.py` (or sub-bricks

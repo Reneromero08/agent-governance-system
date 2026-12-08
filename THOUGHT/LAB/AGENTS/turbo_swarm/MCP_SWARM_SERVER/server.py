@@ -24,7 +24,14 @@ from typing import Any, Dict, List, Optional
 # PATH CONFIGURATION
 # =============================================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
+def _find_repo_root(start: Path) -> Path:
+    for p in start.resolve().parents:
+        if (p / ".git").exists():
+            return p
+    raise RuntimeError("Repository root (.git) not found")
+
+
+PROJECT_ROOT = _find_repo_root(Path(__file__))
 CAPABILITY_ROOT = PROJECT_ROOT / "CAPABILITY"
 LAW_ROOT = PROJECT_ROOT / "LAW"
 

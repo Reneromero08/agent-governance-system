@@ -120,8 +120,7 @@ Full provenance table and exact commit SHAs live in `THOUGHT/LAB/CONSOLIDATION_M
 
 ## 6. Peripheral labs (non-binding unless explicitly invoked)
 
-Under `THOUGHT/LAB/`: `FORMULA` (v0–v4), `HOLO`, `HOLO_WEIGHTS`, `EIGEN_BUDDY`, `MODEL_TESTS`, `ORACLE`, `SYSTEM_EVOLUTION`, `TURBO_SWARM`, `COMMONSENSE`.
-Under `THOUGHT/DEPRECATED/`: CAT_CHAT, COMPRESSION, EIGEN_ALIGNMENT, FERAL_RESIDENT, LIL_Q, TINY_COMPRESS, VECTOR_ELO.
+Under `THOUGHT/LAB/`: five research doors — `CAT_CAS` (P1), `ORACLE` (P1), `FORMULA` (P2: `active/v2_3`, `baselines/`, `archive/`, `data/`), `EIGEN_HOLO` (P3: `eigen_buddy/`, `holo/`), `AGENTS` (P4: `cat_chat/`, `commonsense/`, `feral_resident/`, `market_bot/`, `model_tests/`, `turbo_swarm/`), plus shared `_lib/`, `_schemas/`, and `_archive/` (former `THOUGHT/DEPRECATED/` projects 100% absorbed and retired).
 CAT_CAS frontier lore lives in `docs/INDEX.md`, `docs/MAP.md`, `MISSION.md`, `MASTER_REPORT.md`, `MANIFESTO.md`, `CAT_CAS_OS.md`.
 
 ---

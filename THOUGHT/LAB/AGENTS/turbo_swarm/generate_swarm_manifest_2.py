@@ -2,7 +2,14 @@ import json
 import re
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+def _find_repo_root(start: Path) -> Path:
+    for p in start.resolve().parents:
+        if (p / ".git").exists():
+            return p
+    raise RuntimeError("Repository root (.git) not found")
+
+
+REPO_ROOT = _find_repo_root(Path(__file__))
 FAILED_FILE = REPO_ROOT / "test_failures_v11.txt"
 OUTPUT_FILE = REPO_ROOT / "THOUGHT" / "LAB" / "SWARM_MANIFEST.json"
 
