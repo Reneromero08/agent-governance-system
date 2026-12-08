@@ -122,10 +122,19 @@ def load_track_records() -> List[Dict[str, str]]:
 
 
 def render_lab_map(tracks_count: int, neon_count: int, audit_count: int) -> str:
-    siblings = sorted(
-        d.name for d in LAB.iterdir()
-        if d.is_dir() and not d.name.startswith(".") and not d.name.startswith("_") and d.name != "CAT_CAS"
-    )
+    sib_json = LAB / "SIBLING_PROJECTS_INDEX.json"
+    if sib_json.is_file():
+        projects = json.loads(sib_json.read_text(encoding="utf-8")).get("projects", [])
+        siblings = sorted({
+            p["name"].split("/", 1)[0]
+            for p in projects
+            if isinstance(p.get("name"), str) and p["name"]
+        } - {"CAT_CAS"})
+    else:
+        siblings = sorted(
+            d.name for d in LAB.iterdir()
+            if d.is_dir() and not d.name.startswith(".") and not d.name.startswith("_") and d.name != "CAT_CAS"
+        )
     p6_auth = CC / "active/small_wall_phase6/PHASE6_AUTHORITY.json"
     p6_state = "software-entered (hardware Gate A blocked)"
     if p6_auth.is_file():
