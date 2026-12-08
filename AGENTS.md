@@ -137,7 +137,8 @@ Default scope is the repository root only. Never access, scan, or write outside 
 - **Mandatory mechanical hygiene (every commit):**
   - **Never use `git add .` or `git add -A`** — stage explicit paths only.
   - **Never mix `THOUGHT/LAB/` payload with `MAIN` paths** in one commit (enforced by `.githooks/pre-commit`).
-  - **Never bypass hooks casually** — run normal pre-commit hooks (`critic.py` for main changes, `lab_gate.py` for `CAT_CAS` changes) and update `CHANGELOG.md` for `LAW/CANON/`, `CAPABILITY/SKILLS/`, behavior, or structural main refactors.
+  - **Never bypass hooks casually** — run normal pre-commit hooks (`critic.py` + `deterministic_guardrails.py` for main changes, `lab_gate.py` + path-triggered `FORMALGEN/cli.py check` for Lab/science changes) and update `CHANGELOG.md` for `LAW/CANON/`, `CAPABILITY/SKILLS/`, behavior, or structural main refactors.
+  - **Shared surface map & opt-in verification:** See `NAVIGATION/maps/FEATURE_MAP.md` for exact verification commands across all gates, Lab doors, and opt-in skills (`correct-escalate`, `interrogate-diff`, `prose-ablation`, `agents/formalgen-verify`).
 
 ## 11. Fast Commit, Risk-Complete Push Gate (`ADR-034`)
 

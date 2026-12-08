@@ -127,6 +127,18 @@ def _ensure_clean_tree(phase: str) -> bool:
     return False
 
 
+def _has_science_changes(paths: Sequence[str]) -> bool:
+    for raw in paths:
+        norm = raw.replace("\\", "/")
+        if (
+            norm.startswith("THOUGHT/LAB/FORMALGEN/")
+            or norm.startswith("THOUGHT/LAB/FORMULA/active/v2_3/")
+            or norm.endswith(".mechanism.json")
+        ):
+            return True
+    return False
+
+
 def _run_stage(name: str, args: Sequence[str], *, env: dict[str, str] | None = None) -> int:
     merged_env = os.environ.copy()
     if env:
@@ -272,6 +284,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             [repo_python(), "-u", "LAW/CONTRACTS/runner.py"],
             env={"CI": "true"},
         )
+        formalgen_cli = PROJECT_ROOT / "THOUGHT" / "LAB" / "FORMALGEN" / "cli.py"
+        if rc == 0 and _has_science_changes(paths) and formalgen_cli.is_file():
+            rc = _run_stage(
+                "formalgen-science",
+                [repo_python(), "THOUGHT/LAB/FORMALGEN/cli.py", "check"],
+            )
         if rc == 0:
             previous_env = os.environ.copy()
             os.environ.update(test_env)

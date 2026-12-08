@@ -144,3 +144,36 @@ def test_full_mode_runs_canon_governance_and_critic_with_frozen_range(monkeypatc
     assert [s[0] for s in stages] == ["canon-governance", "critic", "mcp-governance", "contracts"]
     assert stages[0][2] == {"CANON_GOVERNANCE_DIFF_RANGE": f"{base}..{head}"}
     assert stages[1][2] == {"CRITIC_DIFF_RANGE": f"{base}..{head}"}
+
+
+def test_full_mode_runs_formalgen_science_stage_on_science_changes(monkeypatch):
+    head = "a" * 40
+    base = "b" * 40
+    stages = []
+
+    monkeypatch.setattr(ci_local_gate, "_git_stdout", lambda args, required=False: head)
+    monkeypatch.setattr(ci_local_gate, "_ensure_clean_tree", lambda phase: True)
+    monkeypatch.setattr(ci_local_gate, "_ensure_head_unchanged", lambda expected: True)
+    monkeypatch.setattr(ci_local_gate, "_restore_generated_indexes", lambda: None)
+    monkeypatch.setattr(ci_local_gate, "_freeze_base", lambda explicit=None: ("origin/main", base, base))
+    monkeypatch.setattr(
+        ci_local_gate,
+        "changed_paths",
+        lambda frozen: (["THOUGHT/LAB/FORMALGEN/corpus/examples/cat_cas_xor_tape.mechanism.json"], False, False),
+    )
+    monkeypatch.setattr(
+        ci_local_gate,
+        "plan_payload",
+        lambda paths, **kwargs: {
+            "mode": "full",
+            "plan_hash": "c" * 64,
+            "risk_groups": [],
+            "suites": [{"name": "core", "paths": ["CAPABILITY/TESTBENCH"]}],
+        },
+    )
+    monkeypatch.setattr(ci_local_gate, "run_plan", lambda payload: 0)
+    monkeypatch.setattr(ci_local_gate, "_run_stage", lambda name, args, *, env=None: (stages.append(name), 0)[1])
+
+    rc = ci_local_gate.main(["--full", "--no-token"])
+    assert rc == 0
+    assert "formalgen-science" in stages

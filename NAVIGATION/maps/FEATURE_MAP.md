@@ -25,13 +25,14 @@ All three Tan-pattern skills declare `disable-model-invocation: true` so ambient
 | **`correct-escalate`** | 5-rung Mistake Escalation Ladder (`Architecture -> Types -> Lint -> Test -> Prose`) with historical-bug proof check | `python3 CAPABILITY/SKILLS/governance/correct-escalate/run.py <in.json> <out.json>` |
 | **`interrogate-diff`** | Proof-only adversarial review: drops speculative critiques; only bugs proven by a failing command survive | `python3 CAPABILITY/SKILLS/governance/interrogate-diff/run.py <in.json> <out.json>` |
 | **`prose-ablation`** | Blinded 3-arm prose ablation planner & cross-family judge scorer (`full` vs `domain_only` vs `minimal_root`) | `python3 CAPABILITY/SKILLS/governance/prose-ablation/run.py <in.json> <out.json>` |
+| **`agents/formalgen-verify`** | Opt-in subprocess wrapper over `THOUGHT/LAB/FORMALGEN/cli.py` (`check` / `graph` / `certify` with Lean 4.35.0 kernel) | `python3 CAPABILITY/SKILLS/agents/formalgen-verify/run.py <in.json> <out.json>` |
 
 ## 3. `THOUGHT/LAB/` Doors (Exempt Research Sandbox — `LAB_CONTRACT.md`)
 
 | Lab Door | Core Role | Primary Verification Command |
 | :--- | :--- | :--- |
 | **`CAT_CAS/`** | Catalytic tape, holonomy proofs, Lean 4.35 library, Lab gates | `python3 THOUGHT/LAB/CAT_CAS/tools/lab_gate.py` |
-| **`FORMALGEN/`** | Compositional category-theoretic formalization, genetic mutators, Lean 4 locked-statement certifier, & `formula_evidence` receipts | `python3 -m pytest THOUGHT/LAB/FORMALGEN/tests -v` |
+| **`FORMALGEN/`** | Compositional category-theoretic formalization, `*.mechanism.json` CLI, genetic mutators, Lean 4.35.0 locked-statement certifier, & `formula_evidence` receipts | `python3 THOUGHT/LAB/FORMALGEN/cli.py check` (auto-runs in `lab_gate` & `ci_local_gate --full` on science changes) |
 | **`FORMULA/`** | Formula & physics discovery (`active/v2_3` strict verdict schema + fixtures) | `python3 THOUGHT/LAB/FORMULA/active/v2_3/_meta/test_generator.py` |
 | **`EIGEN_HOLO/`** | Spectral alignment (`eigen_buddy`) + `.holo` borrow/return weights & `holo_weights` receipts | `env -u PYTHONPATH python3 -m pytest THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/alignment/tests THOUGHT/LAB/EIGEN_HOLO/holo/tests -q` |
 | **`AGENTS/`** | `cat_chat` (Ed25519 via `cryptography`), `feral_resident` (unit-sphere memory), `turbo_swarm` (provenance ledger), `commonsense`, `market_bot`, `model_tests` | `python3 -m pytest THOUGHT/LAB/AGENTS/feral_resident/tests THOUGHT/LAB/AGENTS/turbo_swarm/tests -q` |

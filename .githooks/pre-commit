@@ -80,4 +80,13 @@ if ! $PYTHON_CMD CAPABILITY/TOOLS/governance/critic.py; then
     exit 1
 fi
 
+if [ -f CAPABILITY/TOOLS/governance/deterministic_guardrails.py ]; then
+    echo "[PRE-COMMIT] Running deterministic architecture guardrails..."
+    if ! $PYTHON_CMD CAPABILITY/TOOLS/governance/deterministic_guardrails.py; then
+        echo ""
+        echo "[PRE-COMMIT] Deterministic guardrails failed. Commit blocked."
+        exit 1
+    fi
+fi
+
 echo "[PRE-COMMIT] OK"

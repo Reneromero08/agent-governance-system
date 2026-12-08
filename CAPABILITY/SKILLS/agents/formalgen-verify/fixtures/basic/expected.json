@@ -1,0 +1,6 @@
+{
+  "action": "certify",
+  "target": "cat_cas_xor_tape",
+  "passed": true,
+  "exit_code": 0
+}
