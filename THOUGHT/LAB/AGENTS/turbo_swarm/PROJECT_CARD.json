@@ -17,7 +17,9 @@
   "bridges": [
     "carries the MCP_EXPERIMENTAL deferred task-queue backlog",
     "dispatch layer over MODEL_TESTS evaluation runs",
-    "receipt and provenance conventions shared with CAT_CHAT"
+    "receipt and provenance conventions shared with CAT_CHAT",
+    "provenance_ledger.py emits canonical thought.catalytic_receipt.v1 receipts through the shared _lib/receipt.py bridge",
+    "feral_resident bridge is deferred (unwired)"
   ],
   "path": "AGENTS/turbo_swarm"
 }

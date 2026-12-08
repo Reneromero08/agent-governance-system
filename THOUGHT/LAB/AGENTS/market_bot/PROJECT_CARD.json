@@ -17,6 +17,7 @@
   ],
   "bridges": [
     "absorbs CAT_CHAT/compass_agi regime detection (imported by cat_chat/catalytic_chat/paradigm_aware_hydration.py)",
+    "market_bot <-> cat_chat keeps the compass_agi import only (trading bundle receipt wiring deferred)",
     "applied test of FORMULA semiotic claims"
   ],
   "path": "AGENTS/market_bot"

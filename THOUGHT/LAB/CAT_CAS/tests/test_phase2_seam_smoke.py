@@ -428,3 +428,102 @@ def test_stage1_golden_engines_crypto_and_receipt_bridge():
     # 3. AdapterEigenProjector separated from alignment EigenProjector
     fla_src = (LAB_ROOT / "EIGEN_HOLO/holo/weights/pipeline/03_adapter/flat_llm_adapter.py").read_text(encoding="utf-8")
     assert "class AdapterEigenProjector" in fla_src
+
+
+def test_bridge3_three_layer_receipt_chain_and_bridge1_harness(tmp_path):
+    """End-to-end Savant Bridge 3 (5 producers, 1 schema) + Bridge 1 smoke."""
+    _ensure_lab_on_path()
+    lab_receipt = importlib.import_module("_lib.receipt")
+
+    # Layer 1: CAT_CAS tape receipt + custody manifest
+    tape_state = b"catalytic-tape-state-v1"
+    h_tape = lab_receipt.sha256_bytes(tape_state)
+    r_tape = lab_receipt.build_receipt("tape", "xor_roundtrip", h_tape, h_tape)
+    assert lab_receipt.verify_receipt(r_tape) == []
+
+    # Layer 2: EIGEN_HOLO/holo borrow-compute-return session chaining Layer 1
+    holo_mod = _load_module_from_path(
+        "holo_receipt_bridge3_smoke",
+        LAB_ROOT / "EIGEN_HOLO/holo/weights/lib/holo_receipt.py",
+    )
+    weights = {"layer0.U": np.arange(16, dtype=np.uint8).reshape(4, 4)}
+    with holo_mod.HoloBorrowSession(
+        weights,
+        operation="borrow_compute_return",
+        parent_receipt_hash=r_tape["receipt_hash"],
+    ) as sess:
+        weights["layer0.U"] ^= 0x5A
+        weights["layer0.U"] ^= 0x5A
+    r_holo = sess.receipt
+    assert r_holo["layer"] == "holo_weights"
+    assert r_holo["parent_receipt_hash"] == r_tape["receipt_hash"]
+    assert lab_receipt.verify_receipt(r_holo) == []
+
+    # Layer 3a: AGENTS/cat_chat conversation bundle chaining Layer 2
+    cc_root = LAB_ROOT / "AGENTS/cat_chat"
+    if str(cc_root) not in sys.path:
+        sys.path.insert(0, str(cc_root))
+    from catalytic_chat.receipt import to_canonical_thought_receipt
+
+    h_chat_pre = lab_receipt.sha256_bytes(b"chat-pre")
+    h_chat_post = lab_receipt.sha256_bytes(b"chat-post")
+    r_chat = to_canonical_thought_receipt(
+        {"receipt_id": "b3-chat"},
+        h_chat_pre,
+        h_chat_post,
+        parent_receipt_hash=r_holo["receipt_hash"],
+    )
+    assert r_chat["parent_receipt_hash"] == r_holo["receipt_hash"]
+    assert lab_receipt.verify_receipt(r_chat) == []
+
+    # Layer 3b: AGENTS/feral_resident Receipt chaining Layer 3a
+    feral_cc = _load_module_from_path(
+        "feral_cc_bridge3_smoke",
+        LAB_ROOT / "AGENTS/feral_resident/agency/catalytic_closure.py",
+    )
+    f_rec = feral_cc.Receipt(
+        operation="superpose_step",
+        timestamp="2026-12-08T00:00:00Z",
+        receipt_hash="a" * 64,
+    )
+    r_feral = f_rec.to_canonical_thought_receipt(
+        pre_sha256=h_chat_post,
+        post_sha256=h_chat_post,
+        parent_receipt_hash=r_chat["receipt_hash"],
+        pure_catalytic=True,
+    )
+    assert r_feral["parent_receipt_hash"] == r_chat["receipt_hash"]
+    assert lab_receipt.verify_receipt(r_feral) == []
+
+    # Layer 3c: AGENTS/turbo_swarm ProvenanceLedger chaining Layer 3b
+    swarm_mod = _load_module_from_path(
+        "turbo_swarm_ledger_bridge3_smoke",
+        LAB_ROOT / "AGENTS/turbo_swarm/provenance_ledger.py",
+    )
+    ledger = swarm_mod.ProvenanceLedger(db_path=tmp_path / "prov.db")
+    try:
+        ledger.log_run("run-b3", "agent-b3", "bridge3 prompt")
+        ledger.log_task("task-1", "run-b3", "verify chain")
+        ledger.update_task_result("task-1", "verified")
+        r_swarm = ledger.emit_canonical_receipt(
+            "run-b3",
+            parent_receipt_hash=r_feral["receipt_hash"],
+        )
+    finally:
+        ledger.close()
+    assert r_swarm["parent_receipt_hash"] == r_feral["receipt_hash"]
+    assert r_swarm["metadata"]["producer"] == "turbo_swarm"
+    assert lab_receipt.verify_receipt(r_swarm) == []
+
+    # Bridge 1: C(k) vs 8e pure-NumPy harness smoke
+    b1 = _load_module_from_path(
+        "bridge1_smoke",
+        LAB_ROOT / "_lib/bridges/bridge1_spectrum_vs_8e.py",
+    )
+    models = b1.generate_synthetic_benchmark(n_anchors=64, seed=42)
+    report = b1.evaluate_bridge1(models, train_frac=0.6, seed=42)
+    assert report["c_k_spearman_min"] > 0.95
+    assert report["retrieval_k95_mean"] >= 0.9
+    assert report["bridge1_prediction_supported"] is True
+    # Must be strict JSON (no NaN)
+    json.dumps(report, allow_nan=False)

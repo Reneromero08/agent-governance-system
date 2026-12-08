@@ -21,6 +21,7 @@ Design Principles:
 import sys
 import json
 import hashlib
+import importlib.util
 import numpy as np
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Any, Callable
@@ -48,6 +49,28 @@ if str(FERAL_PATH) not in sys.path:
 from geometric_reasoner import GeometricReasoner, GeometricState, GeometricOperations
 
 
+def _load_lab_receipt():
+    """
+    Load THOUGHT/LAB/_lib/receipt.py without relying on the `_lib` namespace.
+
+    Importing by path with a private module name avoids collisions with the
+    many sibling `_lib` packages in the lab tree.
+    """
+    mod_name = "lab_canonical_receipt"
+    if mod_name in sys.modules:
+        return sys.modules[mod_name]
+
+    receipt_path = REPO_ROOT / "THOUGHT" / "LAB" / "_lib" / "receipt.py"
+    spec = importlib.util.spec_from_file_location(mod_name, str(receipt_path))
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Cannot load lab receipt module from {receipt_path}")
+
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
 # =============================================================================
 # Data Classes
 # =============================================================================
@@ -62,6 +85,49 @@ class Receipt:
 
     def to_dict(self) -> Dict:
         return asdict(self)
+
+    def to_canonical_thought_receipt(
+        self,
+        pre_sha256: str,
+        post_sha256: str,
+        parent_receipt_hash: Optional[str] = None,
+        pure_catalytic: bool = False,
+    ) -> Dict[str, Any]:
+        """
+        Emit a canonical `thought.catalytic_receipt.v1` receipt for this local receipt.
+
+        The canonical receipt lives in THOUGHT/LAB/_lib/receipt.py; the local
+        receipt hash stays in metadata so both chains remain inspectable.
+        """
+        receipt_mod = _load_lab_receipt()
+
+        metadata: Dict[str, Any] = {
+            "producer": "feral_resident",
+            "local_receipt_hash": self.receipt_hash,
+            "timestamp": self.timestamp,
+        }
+        op_type = getattr(self, "op_type", None)
+        if op_type:
+            metadata["op_type"] = op_type
+        for attr in ("Df_before", "Df_after"):
+            value = getattr(self, attr, None)
+            if value is not None:
+                metadata[attr] = value
+
+        return receipt_mod.build_receipt(
+            layer="conversation_bundle",
+            operation=self.operation,
+            pre_sha256=pre_sha256,
+            post_sha256=post_sha256,
+            parent_receipt_hash=parent_receipt_hash,
+            pure_catalytic=pure_catalytic,
+            metadata=metadata,
+        )
+
+
+def verify_canonical_thought_receipt(receipt: Dict[str, Any]) -> List[str]:
+    """Verify a canonical thought receipt built by `_lib/receipt.py`."""
+    return _load_lab_receipt().verify_receipt(receipt)
 
 
 @dataclass

@@ -14,6 +14,7 @@ Note: This is NOT Kahneman's "System 2" (slow thinking).
 
 import sqlite3
 import hashlib
+import importlib.util
 import json
 import sys
 import time
@@ -33,6 +34,23 @@ SWARM_ROOT_REL = "THOUGHT/LAB/AGENTS/turbo_swarm"
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+
+def _load_lab_receipt():
+    """Load THOUGHT/LAB/_lib/receipt.py by path (no `_lib` namespace reliance)."""
+    mod_name = "lab_canonical_receipt"
+    if mod_name in sys.modules:
+        return sys.modules[mod_name]
+
+    receipt_path = REPO_ROOT / "THOUGHT" / "LAB" / "_lib" / "receipt.py"
+    spec = importlib.util.spec_from_file_location(mod_name, str(receipt_path))
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Cannot load lab receipt module from {receipt_path}")
+
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
 # Add GuardedWriter for write firewall enforcement
 try:
     from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter
@@ -47,10 +65,10 @@ DB_PATH = Path(__file__).resolve().parent / "provenance.db"
 class ProvenanceLedger:
     """Immutable ledger for governance and provenance."""
     
-    def __init__(self, db_path: Path = DB_PATH, writer: Optional[GuardedWriter] = None):
-        self.db_path = db_path
+    def __init__(self, db_path: Path = DB_PATH, writer: Optional["GuardedWriter"] = None):
+        self.db_path = Path(db_path)
         self.writer = writer
-        if self.writer is None:
+        if self.writer is None and GuardedWriter is not None and self.db_path == DB_PATH:
              # Lazy init default writer if we are running in an env that supports it
             self.writer = GuardedWriter(
                 project_root=REPO_ROOT,
@@ -61,8 +79,12 @@ class ProvenanceLedger:
             )
             self.writer.open_commit_gate()
 
-        self.writer.mkdir_durable(SWARM_ROOT_REL)
-        self.conn = sqlite3.connect(str(db_path))
+        if self.writer is not None and self.db_path == DB_PATH:
+            self.writer.mkdir_durable(SWARM_ROOT_REL)
+        else:
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
+
+        self.conn = sqlite3.connect(str(self.db_path))
         self.conn.row_factory = sqlite3.Row
         self._init_schema()
         
@@ -153,6 +175,55 @@ class ProvenanceLedger:
             )
             
         return merkle_root
+
+    def emit_canonical_receipt(
+        self,
+        run_id: str,
+        parent_receipt_hash: Optional[str] = None,
+        pure_catalytic: bool = False,
+    ) -> Dict[str, Any]:
+        """
+        Emit a canonical `thought.catalytic_receipt.v1` receipt for a swarm run.
+
+        pre_sha256 is the run's prompt hash; post_sha256 is the run's Merkle
+        root (falling back to the prompt hash when no task has completed).
+        """
+        row = self.conn.execute(
+            "SELECT agent_id, prompt_hash, merkle_root FROM runs WHERE run_id = ?",
+            (run_id,)
+        ).fetchone()
+        if row is None:
+            raise ValueError(f"Unknown run_id: {run_id!r}")
+
+        agent_id = row["agent_id"]
+        prompt_hash = row["prompt_hash"]
+        merkle_root = row["merkle_root"]
+
+        count_row = self.conn.execute(
+            "SELECT COUNT(*) FROM tasks WHERE run_id = ?",
+            (run_id,)
+        ).fetchone()
+        task_count = int(count_row[0]) if count_row is not None else 0
+
+        if not merkle_root:
+            merkle_root = self.compute_merkle_root(run_id)
+        post_sha256 = merkle_root or prompt_hash
+
+        receipt_mod = _load_lab_receipt()
+        return receipt_mod.build_receipt(
+            layer="conversation_bundle",
+            operation="swarm_run",
+            pre_sha256=prompt_hash,
+            post_sha256=post_sha256,
+            parent_receipt_hash=parent_receipt_hash,
+            pure_catalytic=pure_catalytic,
+            metadata={
+                "producer": "turbo_swarm",
+                "run_id": run_id,
+                "agent_id": agent_id,
+                "task_count": task_count,
+            },
+        )
 
     def close(self):
         """Close database connection."""
