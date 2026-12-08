@@ -1,0 +1,109 @@
+{
+  "pass": "L1-02",
+  "modules": [
+    {
+      "module_name": "AxiomAudit",
+      "instances": [
+        "baselines/b09_catalytic_register_records/n_stages/n10_t1_tame_catalysis/tame_discovery/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n10_t1_tame_catalysis/theory_and_bridge/lean_theory/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n11_door_b_noncommutative/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n11_door_b_universal_comm/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n12_door_a_nested_fm_catalysis/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n12_door_a_z6_matching_vectors/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n12_door_b_star_algebra/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n13_catalytic_matrix_powering/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n13_catalytic_stconn/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n14_eth_disproof_crossover/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n14_sublinear_and_sparse_stconn/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n15_wall2_twotape_phase_transitions/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n16_wall2_part2_catalytic_amplification/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n17_qcspace_amplification_and_obstructions/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n18_multitape_factored_replay/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n19_chunked_replay_and_entropic_dqc/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n20_wormhole_residual_and_phased_dqc/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n21_route_b_dqc1_and_dag_hyperbola/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n22_hierarchical_replay_and_height_folding/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n23_compact_dag_bqspace_and_lower_bounds/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n26_asymmetric_reversal_multitape/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n29_unified_five_axis_reversal_engine/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n31_shear_components_logrank_wall2/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n33_bpspace_sketch_and_gfp_crt_wall2/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n35_dadapt_crossprime_and_gapdisj_wall2/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n37_dspace_exact_disj_ac0p_and_smolensky_wall2/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n39_dspace_tc0_mbp_and_twelve_axis_wall2/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n41_dspace_s5_catalysis_2tape_depth_and_axis13_wall2/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n43_dspace_lightcone_treeeval_and_axis14_wall2/lean_proofs/AxiomAudit.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n9b_lean_kernel_and_r5_ladder/lean_proofs/AxiomAudit.lean"
+      ],
+      "identical_groups": 0,
+      "extraction_recommendation": "Do not hand-dedupe: generate each stage AxiomAudit.lean from a shared _lib/lean/audit_template.py driven by a per-stage theorem manifest, leaving only a thin import plus generated print-axioms stub."
+    },
+    {
+      "module_name": "CommRing",
+      "instances": [
+        "baselines/b09_catalytic_register_records/n_stages/n10_t1_tame_catalysis/tame_discovery/lean_proofs/CatalyticT1/CommRing.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n10_t1_tame_catalysis/theory_and_bridge/lean_theory/TheoryBridge/CommRing.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n11_door_b_universal_comm/lean_proofs/CatalyticN11/CommRing.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n9b_lean_kernel_and_r5_ladder/lean_proofs/CatalyticN9B/CommRing.lean"
+      ],
+      "identical_groups": 0,
+      "extraction_recommendation": "Consolidate to one canonical _lib/lean/CommRing.lean under a neutral namespace (AGS.CommRing), preferring the TheoryBridge variant that already carries Int and ModP non-vacuity instances; stage modules import and alias it."
+    },
+    {
+      "module_name": "Ring",
+      "instances": [
+        "baselines/b09_catalytic_register_records/n_stages/n11_door_b_noncommutative/lean_proofs/CatalyticNC/Ring.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n12_door_b_star_algebra/lean_proofs/CatalyticN12/Ring.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n13_catalytic_matrix_powering/lean_proofs/CatalyticPower/Ring.lean"
+      ],
+      "identical_groups": 0,
+      "extraction_recommendation": "Use the N13 CatalyticPower.Ring superset as _lib/lean/Ring.lean (CRing plus NRing plus KAlg plus ModP plus Mat plus non-commutativity witnesses) and delete the N11 and N12 near-copies."
+    },
+    {
+      "module_name": "Mat",
+      "instances": [
+        "baselines/b09_catalytic_register_records/n_stages/n11_door_b_noncommutative/lean_proofs/CatalyticNC/Mat.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n12_door_b_star_algebra/lean_proofs/CatalyticN12/Mat.lean"
+      ],
+      "identical_groups": 0,
+      "extraction_recommendation": "Extract a single _lib/lean/Mat.lean (InCut, IsUpper, HasScalarDiag, truncMat, jordanShift) from the N12 copy; N11 differs only by namespace and should re-import it."
+    },
+    {
+      "module_name": "Poly3",
+      "instances": [
+        "baselines/b09_catalytic_register_records/n_stages/n10_t1_tame_catalysis/tame_discovery/lean_proofs/CatalyticT1/Poly3.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n9b_lean_kernel_and_r5_ladder/lean_proofs/CatalyticN9B/Poly3.lean"
+      ],
+      "identical_groups": 0,
+      "extraction_recommendation": "One _lib/lean/Poly3.lean suffices: the two files differ by 4 bytes of namespace only, so N9B and N10 both re-export the shared Pass3InstrR and loopStep definitions."
+    },
+    {
+      "module_name": "Poly4",
+      "instances": [
+        "baselines/b09_catalytic_register_records/n_stages/n10_t1_tame_catalysis/tame_discovery/lean_proofs/CatalyticT1/Poly4.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n9b_lean_kernel_and_r5_ladder/lean_proofs/CatalyticN9B/Poly4.lean"
+      ],
+      "identical_groups": 0,
+      "extraction_recommendation": "Take the larger N10 Poly4 as canonical _lib/lean/Poly4.lean (it is a 663 B superset of N9B) and make N9B import it instead of keeping a divergent copy."
+    },
+    {
+      "module_name": "Poly5",
+      "instances": [
+        "baselines/b09_catalytic_register_records/n_stages/n10_t1_tame_catalysis/tame_discovery/lean_proofs/CatalyticT1/Poly5.lean",
+        "baselines/b09_catalytic_register_records/n_stages/n9b_lean_kernel_and_r5_ladder/lean_proofs/CatalyticN9B/Poly5.lean"
+      ],
+      "identical_groups": 0,
+      "extraction_recommendation": "Not a pure duplicate: factor the shared passive-output and triangular-shear core into _lib/lean/Poly5Core.lean and keep stage-specific kernel-reflection theorems local (N10 is about 9.5 KB larger)."
+    }
+  ],
+  "notes": [
+    "No two files are byte-identical; all 45 SHAs are unique, so identical_groups is 0 in every family and the duplication is namespace drift plus superset divergence.",
+    "45 module instances across 7 families: 30 AxiomAudit, 4 CommRing, 3 Ring, 2 each of Mat, Poly3, Poly4, Poly5.",
+    "Near-identical pairs differ chiefly by namespace token (CatalyticT1 vs CatalyticN9B, CatalyticNC vs CatalyticN12), so a single shared module plus open/alias is mechanically viable.",
+    "AxiomAudit files share one skeleton (import, doc comment, print-axioms list) and differ only in theorem inventories, so code generation is safer than module sharing.",
+    "Two CommRing generations exist: 12.6-12.8 KB Donahue-verbatim copies and a 7.4 KB TheoryBridge copy adding Int and ModP zero-not-one witnesses.",
+    "N13 CatalyticPower/Ring.lean already merges CommRing, Ring, ModP and matrix concerns and is the strongest base for a shared algebra library.",
+    "The two n10 AxiomAudit files are both 1321 B but target different modules (CatalyticT1 vs TheoryBridge), so equal size does not imply equal content.",
+    "Largest win is removing 29 AxiomAudit copies and 3 CommRing copies through _lib/lean/ plus a generator; Poly4 and Poly5 need real refactoring rather than simple moves."
+  ]
+}

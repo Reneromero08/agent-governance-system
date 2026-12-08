@@ -1,0 +1,76 @@
+{
+  "schema": "thought_lab.siblings.v1",
+  "updated": "2026-12-08",
+  "projects": [
+    {
+      "name": "COMMONSENSE",
+      "status": "DORMANT_GOLD",
+      "front_door": "COMMONSENSE/META_LOGIC.md",
+      "one_line_purpose": "Meta-logic spine for a local agent's defeasible common-sense defaults, belief revision, and coherence-driven explanation choice.",
+      "cat_cas_bridge": "Section 4B AGM belief revision maps directly to CAT_CAS claim-retraction hierarchy"
+    },
+    {
+      "name": "EIGEN_BUDDY",
+      "status": "DORMANT_GOLD",
+      "front_door": "EIGEN_BUDDY/FINAL_REPORT.md",
+      "one_line_purpose": "Native Eigen complex-plane transformer: Hermitian attention, phase accumulation, and catalytic phase substrate proven across a 15-section math curriculum.",
+      "cat_cas_bridge": "Forward-only Hebbian stall mirrors n11 passive-register degree barrier; pins CAT_CAS exp 16/33 weights"
+    },
+    {
+      "name": "FORMULA",
+      "status": "ACTIVE_FRONTIER",
+      "front_door": "FORMULA/v2_3/README.md",
+      "one_line_purpose": "Large discovery corpus testing R = (E/grad_S)*sigma^Df across 57 questions with verdicts, biological validation, and open gaps.",
+      "cat_cas_bridge": "v2_3 Prime Rule + blind verifier schema adopted by CAT_CAS/_schemas/VERDICT_SCHEMA.md"
+    },
+    {
+      "name": "HOLO",
+      "status": "DORMANT_GOLD",
+      "front_door": "HOLO/HOLO_HISTORY.md",
+      "one_line_purpose": "Canonical geometric-memory .holo format plus staged distill/cavity/wormhole/calibrate/inference pipeline lineage.",
+      "cat_cas_bridge": "direct - phase cavity recursion sourced from CAT_CAS/3_physics_complexity/21_holographic_elliptic_sieve"
+    },
+    {
+      "name": "HOLO_WEIGHTS",
+      "status": "DORMANT_GOLD",
+      "front_door": "HOLO_WEIGHTS/docs/LAB_HISTORY.md",
+      "one_line_purpose": "Weights-as-.holo catalytic inference on Qwen3.6-27B, SVD-distilling real weights onto eigenbasis geometry without materializing matrices.",
+      "cat_cas_bridge": "W-level rank wall mirrors 49_the_decoder; native/ 431/431 byte-copies mapped in CANONICAL_POINTERS.json"
+    },
+    {
+      "name": "MARKET_BOT",
+      "status": "ARCHIVED",
+      "front_door": "MARKET_BOT/docs/README.md",
+      "one_line_purpose": "Experimental paper-trading bot combining Compass AGI regime detection with cat_chat context reasoning.",
+      "cat_cas_bridge": "none - built on cat_chat and Compass AGI, not CAT_CAS"
+    },
+    {
+      "name": "MODEL_TESTS",
+      "status": "VERIFIED_BASELINE",
+      "front_door": "MODEL_TESTS/README.md",
+      "one_line_purpose": "Tool-augmented LLM reasoning-limit test framework with persistent state, oracle bridge, and documented findings.",
+      "cat_cas_bridge": "none - general model evaluation harness with no CAT_CAS coupling"
+    },
+    {
+      "name": "ORACLE",
+      "status": "ACTIVE_FRONTIER",
+      "front_door": "ORACLE/README.md",
+      "one_line_purpose": "FastAPI plus ES6 visualizer rendering the 1D-5D CAT_CAS topological halting, Chern, Weyl, axion, and Floquet oracles.",
+      "cat_cas_bridge": "direct - engines load CAT_CAS topological oracle experiments 35 through 40 from the sibling lab"
+    },
+    {
+      "name": "SYSTEM_EVOLUTION",
+      "status": "ARCHIVED",
+      "front_door": "SYSTEM_EVOLUTION/README.md",
+      "one_line_purpose": "Unstarted AGS Phase 10 stub for post-substrate performance, federation, scale, and UX evolution.",
+      "cat_cas_bridge": "none - AGS post-substrate planning stub gated on Phases 5-9"
+    },
+    {
+      "name": "TURBO_SWARM",
+      "status": "DORMANT_GOLD",
+      "front_door": "TURBO_SWARM/PHASE_9_SWARM_ROADMAP.md",
+      "one_line_purpose": "Parallel swarm orchestration with lightweight-model workers, marked ready for pipeline integration but not yet merged.",
+      "cat_cas_bridge": "Directive/Receipt fail-closed schema mirrors CAT_CAS Phase 6B.6 authority packets"
+    }
+  ]
+}

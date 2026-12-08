@@ -1,0 +1,85 @@
+{
+  "schema": "cat_cas.bounty_status.v1",
+  "audited_date": "2026-12-08",
+  "policy": "Never quote historical prize dollar amounts from memory; verify official URL before claiming.",
+  "frontiers": [
+    {
+      "dir": "51_poseidon_cryptanalysis",
+      "status": "PAUSED_OR_UNKNOWN",
+      "claim_ceiling": "E2 local engine and fixed-point target; no C5 advantage, no official witness",
+      "summary": "Poseidon Zero-Test engine is operational locally, but the EF collision bounty is reported paused/redirected; re-verify funding before compute."
+    },
+    {
+      "dir": "52_proximity_prize",
+      "status": "ROADMAP_ONLY",
+      "claim_ceiling": "No engine and no claim ledger; Class D theorem frontier only",
+      "summary": "Reed-Solomon proximity/agreement incidence-geometry theorem frontier with roadmap only."
+    },
+    {
+      "dir": "53_vesuvius_challenge",
+      "status": "ROADMAP_ONLY",
+      "claim_ceiling": "No artifact; Class C reconstruction frontier on roadmap only",
+      "summary": "Vesuvius scroll non-collapse geometry and ink reconstruction frontier, roadmap only."
+    },
+    {
+      "dir": "54_arc_prize",
+      "status": "ROADMAP_ONLY",
+      "claim_ceiling": "No artifact; Class B hidden-benchmark plan only",
+      "summary": "ARC Prize non-collapse reasoning and world-model benchmark, roadmap only."
+    },
+    {
+      "dir": "55_hutter_prize",
+      "status": "ROADMAP_ONLY",
+      "claim_ceiling": "No artifact; Class A exact-decompression plan only",
+      "summary": "Hutter Prize exact corpus decompression and byte-perfect restoration frontier, roadmap only."
+    },
+    {
+      "dir": "56_aimo_prize",
+      "status": "ROADMAP_ONLY",
+      "claim_ceiling": "No artifact; Class B/D competition and proof plan only",
+      "summary": "AIMO mathematical reasoning and proof-orbit competition frontier, roadmap only."
+    },
+    {
+      "dir": "57_erdos_bounties",
+      "status": "ROADMAP_ONLY",
+      "claim_ceiling": "Selector scaffold only; no proof or counterexample engine artifact",
+      "summary": "Erdos bounty selector over finite extremal problems, roadmap only."
+    },
+    {
+      "dir": "58_ecdsa_fail",
+      "status": "ROADMAP_ONLY",
+      "claim_ceiling": "No circuit artifact; Class A verification plan only",
+      "summary": "ECDSA.fail reversible elliptic-curve circuit optimization frontier, roadmap only."
+    },
+    {
+      "dir": "59_neutral_atom_qday",
+      "status": "ROADMAP_ONLY",
+      "claim_ceiling": "No resource audit; Class C/D analysis plan only",
+      "summary": "Neutral-atom qday logical-to-physical resource audit frontier, roadmap only."
+    },
+    {
+      "dir": "60_catalytic_crypto_bootstrap",
+      "status": "ROADMAP_ONLY",
+      "claim_ceiling": "All claims E0/T0 internal proposals; nothing measured",
+      "summary": "Holographic/catalytic crypto bootstrap architecture with every claim unproven."
+    },
+    {
+      "dir": "61_zk_circuit_soundness_bounties",
+      "status": "ROADMAP_ONLY",
+      "claim_ceiling": "No engine artifact yet; targets need Gate 0 scope and payout check",
+      "summary": "Live production ZK-circuit soundness bounty hunting with highest engine fit, but plan only."
+    },
+    {
+      "dir": "62_formal_verification_lean_bounties",
+      "status": "ROADMAP_ONLY",
+      "claim_ceiling": "No engine artifact yet; bounty list and payout terms unverified",
+      "summary": "Lean 4 and Rust formal-verification bounties reusing the proof pipeline, plan only."
+    },
+    {
+      "dir": "63_zk_hash_algebraic_bounties",
+      "status": "ROADMAP_ONLY",
+      "claim_ceiling": "No engine artifact yet; target payout status unverified",
+      "summary": "Algebraic ZK-hash and cryptanalysis bounties generalizing the Poseidon engine, plan only."
+    }
+  ]
+}

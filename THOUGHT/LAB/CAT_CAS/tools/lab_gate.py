@@ -101,6 +101,10 @@ def self_test() -> int:
     ok = bool(errs)
     print(f"[lab_gate] self-test negative control: {'OK' if ok else 'FAIL'}")
     ok &= run("moonshot_self_test", [sys.executable, str(TOOLS / "moonshot_lint.py"), "--self-test"])
+    for mod in ("no_smuggle_gate.py", "holo_schema.py", "evidence_custody.py"):
+        mod_path = LAB / "_lib" / mod
+        if mod_path.is_file():
+            ok &= run(f"lib_{mod[:-3]}", [sys.executable, str(mod_path), "--self-test"])
     return 0 if ok else 1
 
 

@@ -23,13 +23,13 @@
 
 - `CAT_CAS/active/c_wall_0_dihedral/` (1,241 files) -- 50.14 fold, encoding wall (50_5_10), wall_and_dynamics_audit (E1-E235)
 - `CAT_CAS/active/c_wall_2_multitape/` (3 files) -- moonshot_core/ C-Wall 0..4 search tree & immutable harness
-- `CAT_CAS/active/external_frontiers/` (69 files) -- Exp 51 Poseidon, 61-63 live bounty lanes
+- `CAT_CAS/active/external_frontiers/` (70 files) -- Exp 51 Poseidon, 61-63 live bounty lanes
 - `CAT_CAS/active/p_vs_np_constraint_trace/` (103 files) -- constraint_relational_trace_v1 (public 3-CNF phase carrier)
 - `CAT_CAS/active/small_wall_phase6/` (902 files) -- Phase 6B.6 (SOFTWARE_ENTERED_ONLY / FAILED_CLOSED_PRECONDITION_TEMP_FREQ)
 
 ## Dormant Gold (`CAT_CAS/dormant_gold/` -- First-Class Peer, Do NOT Delete)
 
-- `CAT_CAS/dormant_gold/d02_audio_phase_lane/` (398 files) -- audio/waveform phase experiments + SILICON_PHONONIC_TARGET.md
+- `CAT_CAS/dormant_gold/d02_audio_phase_lane/` (399 files) -- audio/waveform phase experiments + SILICON_PHONONIC_TARGET.md
 - `CAT_CAS/dormant_gold/d04_physical_phase_carrier_p0/` (73 files) -- P0 quartz phase-carrier build-readiness packet
 - `CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/` (1,848 files) -- Family 10h tomography (official/ vs screens/ + orbit_coupling/)
 - `CAT_CAS/dormant_gold/d11_cross_substrate_transfer/` (244 files) -- imported audio/CATVM verification evidence
@@ -44,7 +44,7 @@
 - `CAT_CAS/primitives/p01_catalytic_tape/` (23 files) -- 50_3 ladder + 50_3b relational_carrier
 - `CAT_CAS/primitives/p02_phase_algebra/` (1,724 files) -- milestones/ partitioned into 6 family subdirs (see milestones/INDEX.md)
 - `CAT_CAS/primitives/p03_holo_runtime/` (80 files) -- holo_runtime/ (schema 1.4.0) + 50_4 eigenbasis
-- `CAT_CAS/primitives/p03_qemu_phase_devices/` (136 files) -- compiled Phase-QEMU V0..V13 devices (V13 = highest compiled gate)
+- `CAT_CAS/primitives/p03_qemu_phase_devices/` (137 files) -- compiled Phase-QEMU V0..V13 devices (V13 = highest compiled gate)
 
 ## Trusted Baselines (`CAT_CAS/baselines/` & Shallow Tracks `1..6`)
 

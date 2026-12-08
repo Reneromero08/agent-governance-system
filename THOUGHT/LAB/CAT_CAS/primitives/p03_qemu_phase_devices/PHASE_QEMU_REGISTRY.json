@@ -1,0 +1,126 @@
+{
+  "schema": "cat_cas.phase_qemu_registry.v1",
+  "highest_compiled_milestone": "phase_qemu_v13_hardware_adapter_gate",
+  "devices": [
+    {
+      "version": "v0",
+      "dir": "phase_qemu_v0",
+      "path": "primitives/p03_qemu_phase_devices/phase_qemu_v0",
+      "role": "COMPILED_DEVICE",
+      "claim_ceiling": "QEMU_10_2_4_PCI_REFERENCE_P0_BACKEND_ONLY_NO_M257_ESCAPE",
+      "summary": "First virtual-hardware calibration substrate running the frozen P0 quartz process geometry on a real QEMU PCI device with hidden source and boundary state."
+    },
+    {
+      "version": "v1",
+      "dir": "phase_qemu_v1",
+      "path": "primitives/p03_qemu_phase_devices/phase_qemu_v1",
+      "role": "COMPILED_DEVICE",
+      "claim_ceiling": "DETERMINISTIC_EXACT_IDEAL_QEMU_4_MODE_2_BOSON_BACKEND_ONLY",
+      "summary": "Exact ideal four-mode two-boson cross-Kerr QND parity pointer backend with public adjoint restoration run on a QEMU 10.2.4 PCI device."
+    },
+    {
+      "version": "v2",
+      "dir": "phase_qemu_v2",
+      "path": "primitives/p03_qemu_phase_devices/phase_qemu_v2",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "claim_ceiling": "EXACT_SOFTWARE_DIAGNOSTIC_NO_QEMU_ALLOCATION_NO_ADVANTAGE",
+      "summary": "Exact-arithmetic growing even-mode QND and bond-growth diagnostic at n=4,6,8 where parity factorization fails at n=6,8 and no deterministic boundary selector exists."
+    },
+    {
+      "version": "v3",
+      "dir": "phase_qemu_v3",
+      "path": "primitives/p03_qemu_phase_devices/phase_qemu_v3",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "claim_ceiling": "IDEAL_DETERMINISTIC_EXACT_SOFTWARE_ISING_MTC_DIAGNOSTIC_N4_N16_ONLY",
+      "summary": "Ideal exact software Ising MTC controlled Majorana-pair holonomy diagnostic with final-only boundary restoration and reuse at n=4,8,12,16."
+    },
+    {
+      "version": "v4",
+      "dir": "phase_qemu_v4",
+      "path": "primitives/p03_qemu_phase_devices/phase_qemu_v4",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "claim_ceiling": "EXACT_SOFTWARE_UMTC_CLOSED_PROBE_OBSTRUCTION_NO_GENERAL_ANYON_COMPUTER",
+      "summary": "Exact closed-probe obstruction showing a single boundary-parallel Wilson loop in a fixed finite UMTC sees only total simple charge and cannot expose growing fusion multiplicity."
+    },
+    {
+      "version": "v5",
+      "dir": "phase_qemu_v5",
+      "path": "primitives/p03_qemu_phase_devices/phase_qemu_v5",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "claim_ceiling": "EXACT_DETERMINISTIC_SOFTWARE_RATIONAL_ONE_CHANNEL_BOUNDARY_MODEL_FORMAL_STATIONARY_RETURN_ONLY",
+      "summary": "Exact rational single-channel subgap Cayley resolvent model with a stipulated unit-modulus boundary law, growing Krylov rank, and descriptor reuse."
+    },
+    {
+      "version": "v6",
+      "dir": "phase_qemu_v6",
+      "path": "primitives/p03_qemu_phase_devices/phase_qemu_v6",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "claim_ceiling": "FROZEN_SOFTWARE_SCATTERING_OBSTRUCTION_NO_TARGET_RETURN_BELOW_1E_MINUS_7",
+      "summary": "Near-threshold time-domain scattering with transient borrow, drain, and returned-density handoff that strictly fails the predeclared 1e-7 matched-free return gates."
+    },
+    {
+      "version": "v7",
+      "dir": "phase_qemu_v7",
+      "path": "primitives/p03_qemu_phase_devices/phase_qemu_v7",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "claim_ceiling": "DETERMINISTIC_COMPLEX128_SOFTWARE_EMULATION_NO_PHYSICAL_SAME_MODE_CUSTODY",
+      "summary": "Ideal infinite-CCR Weyl commutator bus calibration showing logical resident array custody and a negative computational-resource result."
+    },
+    {
+      "version": "v8",
+      "dir": "phase_qemu_v8",
+      "path": "primitives/p03_qemu_phase_devices/phase_qemu_v8",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "claim_ceiling": "DETERMINISTIC_COMPLEX128_GAUSSIAN_MOMENT_SOFTWARE_TWIN_NO_PHYSICAL_ION_CUSTODY",
+      "summary": "Three-ion three-mode trapped-ion state-dependent-force software twin whose declared Markovian heating breaks exact initial mode-state return."
+    },
+    {
+      "version": "v9",
+      "dir": "phase_qemu_v9",
+      "path": "primitives/p03_qemu_phase_devices/phase_qemu_v9",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "claim_ceiling": "FINITE_MODE_PUBLIC_FIXED_AXIS_CONDITIONAL_GAUSSIAN_THEOREM_FIXTURE_NO_PHYSICAL_CUSTODY",
+      "summary": "Exact formal theorem fixture closing the finite-mode public fixed-axis conditional-Gaussian closed-loop family via CP-divisible Markov diffusion preclusion."
+    },
+    {
+      "version": "v10",
+      "dir": "phase_qemu_v10",
+      "path": "primitives/p03_qemu_phase_devices/phase_qemu_v10",
+      "role": "MECHANISM_SEARCH_TWIN",
+      "claim_ceiling": "DETERMINISTIC_SOFTWARE_QUTRIT_ORACLE_TWIN_STIPULATED_QUERY_INTERFACE_NO_ADVANTAGE",
+      "summary": "Finite-qudit phase-eigenstate kickback oracle twin returning the secret-independent character carrier exactly for two coherent queries on one software allocation."
+    },
+    {
+      "version": "v11",
+      "dir": "phase_qemu_v11",
+      "path": "primitives/p03_qemu_phase_devices/phase_qemu_v11",
+      "role": "COMPILED_DEVICE",
+      "claim_ceiling": "COMPILED_QEMU_10_2_4_PCI_DEVICE_IDEAL_BACKEND_TEST_ONLY_OPEN_EXTERNAL_STUBS_NO_PHYSICAL_ADVANTAGE",
+      "summary": "Reintegration gate: common guest-visible QEMU PCI device with swappable ideal, private-provider, and analytic-open external backends releasing receipts only after exact complete return."
+    },
+    {
+      "version": "v12",
+      "dir": "phase_qemu_v12_authenticated_adapter_stub",
+      "path": "primitives/p03_qemu_phase_devices/phase_qemu_v12_authenticated_adapter_stub",
+      "role": "COMPILED_DEVICE",
+      "claim_ceiling": "COMPILED_QEMU_10_2_4_DEVICE_HARDWARE_DISCONNECTED_TEST_ONLY_ADAPTER_NO_CRYPTO_OR_PHYSICAL_EVIDENCE",
+      "summary": "Common PCI device exercising a hardware-disconnected test-only 21-bit integrity two-slot asynchronous external adapter over all nine internal omega pairs with fail-closed reset, migration, and service defaults."
+    },
+    {
+      "version": "v13",
+      "dir": "phase_qemu_v13_hardware_adapter_gate",
+      "path": "primitives/p03_qemu_phase_devices/phase_qemu_v13_hardware_adapter_gate",
+      "role": "COMPILED_DEVICE",
+      "claim_ceiling": "COMPILED_QEMU_10_2_4_FIXED_OFFLINE_HARDWARE_ABSENCE_SELECTOR_GATE_NO_PHYSICAL_OUTPUT",
+      "summary": "Highest compiled gate: fixed symbolic-selector model of the hardware-absence half of the adapter boundary that fails closed on absent, unenrolled, unattested, stale, replayed, and downgraded sessions without publishing physical output."
+    },
+    {
+      "version": "v14",
+      "dir": "phase_qemu_v14",
+      "path": "archive/a03_retired_frontiers/phase_qemu_v14",
+      "role": "ARCHIVED_SUPERSEDED",
+      "claim_ceiling": "ARCHIVED_SUPERSEDED_NOT_ACTIVE_REGISTRY_CEILING",
+      "summary": "Retired frontier describing a hardware-enforced clean-space catalytic phase PCI device with hidden resident dirty tapes; archived and superseded, not part of the active compiled registry."
+    }
+  ]
+}
