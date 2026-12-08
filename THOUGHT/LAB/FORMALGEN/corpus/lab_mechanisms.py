@@ -1,0 +1,1512 @@
+"""Curated FormalGen mechanism corpus: 12 typed Lab mechanisms plus 3 negative controls.
+
+Every record is a hand-typed categorical string diagram ``(X, D_X) -> (Y, D_Y)``
+drawn from a mechanism that actually exists in ``THOUGHT/LAB`` (or from a FORMULA
+question that is explicitly registered as a *negative control*).  Nothing here is
+generated: the corpus is the ground truth the FormalGen screen is calibrated on.
+
+Design contract
+---------------
+* Every object records a **finite bounds box** (``FieldSpec.lower``/``upper``)
+  and therefore satisfies ``ObjectSpec.has_recorded_domain()``.
+* Where a relation is genuinely linear it is recorded as an explicit
+  ``LinearConstraint`` (e.g. ``coherence_sigma - 0.1 * entropy_gradient >= 0``,
+  ``participation_ratio >= 1``, ``critical_coupling_kc <= head_count_h``).
+  Nonlinear identities (``Df = (sum lambda)^2 / sum lambda^2``) stay in
+  ``law_expr`` / ``NonlinearConstraint`` and are *deliberately* excluded from the
+  linear feasibility screen.
+* Every feasible object carries a ``witness`` tuple that satisfies its own bounds
+  and linear constraints.  Objects marked ``NEGATIVE CONTROL`` may carry
+  ``witness=None`` precisely because no witness exists (that is the trap).
+* Hash-valued wires (``catalytic_receipt_hash``, ``substrate_sha256``,
+  ``bundle_receipt``) are carried as their normalised scalar coordinate
+  ``u(h) = int(h) / 2**256 in [0, 1]`` so that a finite box exists for a
+  256-bit value.  This is a representation choice, not a physical unit claim.
+
+Cross-lab bridges (all pass interface typing ``s(x) = s(y)`` *and* exact
+rational joint feasibility -- see ``BRIDGE_PAIRS``)::
+
+    cat_cas_xor_tape            -> holo_borrow_return
+    holo_borrow_return          -> cat_chat_bundle_attest
+    eigen_mds_spectrum          -> eigen_procrustes_align
+    eigen_mds_spectrum          -> formula_df_alpha_screen
+    cat_chat_phase_selector     -> holo_phase_cavity
+    formula_kuramoto_threshold  -> agents_lilq_context_rescue
+    formula_meaning_wave_speed  -> agents_market_shift_regime
+
+Negative controls (``NEGATIVE_CONTROL_OBJECTS``) exist so the typing and
+joint-feasibility screens have something measurable to prune:
+
+* ``phase_error_signal_probe`` -- label ``phase_error`` but
+  ``math_type='signal_time'`` in seconds, not ``angle_rad`` in radians.
+* ``wave_speed_units_trap`` -- label ``semiotic_wave_speed`` but SI dimension
+  ``m/s`` instead of the dimensionless Lab field.
+* ``df_alpha_joint_trap`` -- every single bound overlaps the donor, yet the joint
+  linear constraint ``alpha - Df >= 7.5`` is unsatisfiable inside them.
+
+Public API::
+
+    build_lab_mechanism_corpus() -> list[MechanismRecord]
+    get_mechanism_by_id(mech_id)  -> MechanismRecord
+"""
+from __future__ import annotations
+
+import math
+from typing import Dict, List, Mapping, Optional, Sequence, Tuple
+
+from formalgen.schema import (
+    CommutativityClaim,
+    DimensionVec,
+    FieldSpec,
+    LinearConstraint,
+    MechanismRecord,
+    MorphismSpec,
+    NonlinearConstraint,
+    ObjectSpec,
+)
+
+__all__ = [
+    "BRIDGE_PAIRS",
+    "LAB_DOORS",
+    "MECHANISM_IDS",
+    "NEGATIVE_CONTROL_OBJECTS",
+    "REFERENCE_PAIR_MECHANISM",
+    "SUNFLOWER_BAMBOO_REFERENCE",
+    "build_lab_mechanism_corpus",
+    "build_lab_mechanism_corpus_with_reference",
+    "build_reference_pair",
+    "get_mechanism_by_id",
+]
+
+# --------------------------------------------------------------------------- #
+# Dimension vocabulary
+# --------------------------------------------------------------------------- #
+
+D_DIMENSIONLESS = DimensionVec(domain_unit="dimensionless")
+D_BITS = DimensionVec(domain_unit="bits")
+D_RAD = DimensionVec(domain_unit="rad")
+D_PROB = DimensionVec(domain_unit="prob")
+D_RANK = DimensionVec(domain_unit="rank")
+D_HASH = DimensionVec(domain_unit="hash256")
+D_SPECTRAL = DimensionVec(domain_unit="spectral_ratio")
+D_SECONDS = DimensionVec(time=1, domain_unit="s")
+D_GIB = DimensionVec(domain_unit="GiB")
+
+PI = math.pi
+
+LAB_DOORS: Tuple[str, ...] = ("CAT_CAS", "EIGEN_HOLO", "FORMULA", "AGENTS")
+
+MECHANISM_IDS: Tuple[str, ...] = (
+    "cat_cas_xor_tape",
+    "holo_borrow_return",
+    "cat_chat_bundle_attest",
+    "eigen_mds_spectrum",
+    "eigen_procrustes_align",
+    "formula_df_alpha_screen",
+    "cat_chat_phase_selector",
+    "holo_phase_cavity",
+    "formula_kuramoto_threshold",
+    "agents_lilq_context_rescue",
+    "formula_meaning_wave_speed",
+    "agents_market_shift_regime",
+)
+
+BRIDGE_PAIRS: Tuple[Tuple[str, str], ...] = (
+    ("cat_cas_xor_tape", "holo_borrow_return"),
+    ("holo_borrow_return", "cat_chat_bundle_attest"),
+    ("eigen_mds_spectrum", "eigen_procrustes_align"),
+    ("eigen_mds_spectrum", "formula_df_alpha_screen"),
+    ("cat_chat_phase_selector", "holo_phase_cavity"),
+    ("formula_kuramoto_threshold", "agents_lilq_context_rescue"),
+    ("formula_meaning_wave_speed", "agents_market_shift_regime"),
+)
+
+NEGATIVE_CONTROL_OBJECTS: Tuple[str, ...] = (
+    "phase_error_signal_probe",
+    "wave_speed_units_trap",
+    "df_alpha_joint_trap",
+)
+
+# --------------------------------------------------------------------------- #
+# Small constructors (keep the mechanism bodies readable and typo-proof)
+# --------------------------------------------------------------------------- #
+
+
+def _f(
+    name: str,
+    dim: DimensionVec,
+    math_type: str,
+    lower: Optional[float] = None,
+    upper: Optional[float] = None,
+    *,
+    label: Optional[str] = None,
+    strict_lower: bool = False,
+    strict_upper: bool = False,
+    required: bool = True,
+) -> FieldSpec:
+    return FieldSpec(
+        name=name,
+        label=label if label is not None else name,
+        dim=dim,
+        math_type=math_type,
+        lower=lower,
+        upper=upper,
+        strict_lower=strict_lower,
+        strict_upper=strict_upper,
+        required=required,
+    )
+
+
+def _lc(
+    coeffs: Sequence[Tuple[str, float]],
+    sense: str,
+    rhs: float,
+    description: str,
+) -> LinearConstraint:
+    return LinearConstraint(coeffs=tuple(coeffs), sense=sense, rhs=rhs, description=description)
+
+
+def _o(
+    object_id: str,
+    fields: Sequence[FieldSpec],
+    *,
+    witness: Optional[Mapping[str, float]] = None,
+    linear: Sequence[LinearConstraint] = (),
+    nonlinear: Sequence[Tuple[str, str]] = (),
+    description: str = "",
+) -> ObjectSpec:
+    """Build an object and materialise its witness in declared field order."""
+    if witness is not None:
+        names = {f.name for f in fields}
+        missing = [f.name for f in fields if f.name not in witness]
+        extra = sorted(set(witness) - names)
+        if missing or extra:
+            raise ValueError(
+                f"witness for {object_id!r} does not match fields "
+                f"(missing={missing}, extra={extra})"
+            )
+        witness_tuple: Optional[Tuple[Tuple[str, float], ...]] = tuple(
+            (f.name, float(witness[f.name])) for f in fields
+        )
+    else:
+        witness_tuple = None
+    return ObjectSpec(
+        object_id=object_id,
+        fields=tuple(fields),
+        linear_constraints=tuple(linear),
+        nonlinear_constraints=tuple(
+            NonlinearConstraint(expr=expr, description=desc) for expr, desc in nonlinear
+        ),
+        witness=witness_tuple,
+        description=description,
+    )
+
+
+def _m(
+    morphism_id: str,
+    src: str,
+    dst: str,
+    law_expr: str,
+    provenance: str,
+    domain_proof_id: str,
+    *,
+    assumptions: Sequence[str] = (),
+    parameters: Sequence[Tuple[str, float]] = (),
+    nonzero_guards: Sequence[str] = (),
+    description: str = "",
+) -> MorphismSpec:
+    return MorphismSpec(
+        morphism_id=morphism_id,
+        src=src,
+        dst=dst,
+        law_expr=law_expr,
+        provenance=provenance,
+        domain_proof_id=domain_proof_id,
+        assumptions=tuple(assumptions),
+        parameters=tuple(parameters),
+        nonzero_guards=tuple(nonzero_guards),
+        description=description,
+    )
+
+
+def _cc(
+    claim_id: str,
+    src: str,
+    dst: str,
+    path_a: Sequence[str],
+    path_b: Sequence[str],
+    description: str,
+) -> CommutativityClaim:
+    return CommutativityClaim(
+        claim_id=claim_id,
+        src=src,
+        dst=dst,
+        path_a=tuple(path_a),
+        path_b=tuple(path_b),
+        description=description,
+    )
+
+
+# --------------------------------------------------------------------------- #
+# 1. CAT_CAS -- reversible XOR tape custody
+# --------------------------------------------------------------------------- #
+
+
+def _cat_cas_xor_tape() -> MechanismRecord:
+    tape_state = _o(
+        "tape_state",
+        [
+            _f("tape_occupancy", D_PROB, "probability", 0.0, 1.0),
+            _f("xor_entropy_bits", D_BITS, "scalar", 0.0, 16.0),
+        ],
+        witness={"tape_occupancy": 0.5, "xor_entropy_bits": 4.0},
+        linear=[
+            _lc(
+                [("xor_entropy_bits", 1.0), ("tape_occupancy", -16.0)],
+                "<=",
+                0.0,
+                "live XOR key entropy cannot exceed 16 bits times tape occupancy",
+            )
+        ],
+        description="Pre-state of a fixed-width reversible XOR custody tape.",
+    )
+    restored_receipt = _o(
+        "restored_receipt",
+        [
+            _f("catalytic_receipt_hash", D_HASH, "receipt_hash", 0.0, 1.0),
+            _f("substrate_sha256", D_HASH, "receipt_hash", 0.0, 1.0),
+            _f("xor_involution_residual", D_PROB, "probability", 0.0, 1.0),
+            _f("tape_restored", D_DIMENSIONLESS, "boolean", 0.0, 1.0),
+        ],
+        witness={
+            "catalytic_receipt_hash": 0.5,
+            "substrate_sha256": 0.5,
+            "xor_involution_residual": 0.0,
+            "tape_restored": 1.0,
+        },
+        linear=[
+            _lc(
+                [("xor_involution_residual", 1.0), ("tape_restored", 1.0)],
+                "<=",
+                1.0,
+                "a tape reporting residual XOR drift cannot simultaneously claim restoration",
+            )
+        ],
+        description=(
+            "Post-state custody receipt: XOR(XOR(tape, key), key) is the identity, so the "
+            "substrate digest is preserved and the catalytic receipt is engraved."
+        ),
+    )
+    return MechanismRecord(
+        mechanism_id="cat_cas_xor_tape",
+        title="Reversible XOR tape custody",
+        door="CAT_CAS",
+        source_ref="THOUGHT/LAB/CAT_CAS/_lib (XOR tape) + _schemas/RECEIPT_SCHEMA.md",
+        objects=(tape_state, restored_receipt),
+        morphisms=(
+            _m(
+                "xor_tape_involution",
+                "tape_state",
+                "restored_receipt",
+                "restored = XOR(XOR(tape, key), key); substrate_sha256(post) == substrate_sha256(pre)",
+                "source",
+                "proof_cat_cas_xor_involution",
+                assumptions=("XOR is an involution on fixed-width words",),
+                parameters=(("word_width_bits", 64.0),),
+                description="Pure catalytic restore: the tape substrate is bit-identical after the round trip.",
+            ),
+        ),
+        entry_object="tape_state",
+        exit_object="restored_receipt",
+        predeclared_test_criteria=(
+            "substrate_sha256(pre) == substrate_sha256(post) bit-for-bit",
+            "receipt schema is thought.catalytic_receipt.v1 with pure_catalytic == true",
+        ),
+    )
+
+
+# --------------------------------------------------------------------------- #
+# 2. EIGEN_HOLO -- .holo weight borrow / compute / return session
+# --------------------------------------------------------------------------- #
+
+
+def _holo_borrow_return() -> MechanismRecord:
+    session_request = _o(
+        "holo_session_request",
+        [
+            _f("catalytic_receipt_hash", D_HASH, "receipt_hash", 0.0, 1.0),
+            _f("substrate_sha256", D_HASH, "receipt_hash", 0.0, 1.0),
+            _f("borrow_fraction", D_PROB, "probability", 0.0, 1.0, required=False),
+        ],
+        witness={
+            "catalytic_receipt_hash": 0.5,
+            "substrate_sha256": 0.5,
+            "borrow_fraction": 0.25,
+        },
+        description=(
+            "Parent custody receipt (from CAT_CAS) plus the requested fraction of .holo weights "
+            "to borrow for a bounded compute window."
+        ),
+    )
+    borrowed_state = _o(
+        "holo_borrowed_state",
+        [
+            _f("catalytic_receipt_hash", D_HASH, "receipt_hash", 0.0, 1.0),
+            _f("weight_fingerprint", D_HASH, "receipt_hash", 0.0, 1.0),
+            _f("borrowed_gib", D_GIB, "scalar", 0.0, 512.0),
+        ],
+        witness={
+            "catalytic_receipt_hash": 0.5,
+            "weight_fingerprint": 0.5,
+            "borrowed_gib": 64.0,
+        },
+        description="Live borrowed weight slice with its own fingerprint; the parent receipt stays engraved.",
+    )
+    holo_receipt = _o(
+        "holo_receipt",
+        [
+            _f("catalytic_receipt_hash", D_HASH, "receipt_hash", 0.0, 1.0),
+            _f("weight_return_fidelity", D_PROB, "probability", 0.0, 1.0),
+            _f("borrow_window_s", D_SECONDS, "scalar", 0.0, 3600.0),
+            _f("weights_bit_identical", D_DIMENSIONLESS, "boolean", 0.0, 1.0),
+        ],
+        witness={
+            "catalytic_receipt_hash": 0.5,
+            "weight_return_fidelity": 1.0,
+            "borrow_window_s": 120.0,
+            "weights_bit_identical": 1.0,
+        },
+        linear=[
+            _lc(
+                [("weight_return_fidelity", 1.0), ("weights_bit_identical", -1.0)],
+                ">=",
+                0.0,
+                "a bit-identical return forces unit return fidelity",
+            ),
+            _lc(
+                [("borrow_window_s", 1.0)],
+                "<=",
+                3600.0,
+                "the borrow window is capped at one hour",
+            ),
+        ],
+        description=(
+            ".holo return receipt: weights are returned and the child receipt carries the parent "
+            "catalytic_receipt_hash (Savant Bridge 3 custody chain)."
+        ),
+    )
+    return MechanismRecord(
+        mechanism_id="holo_borrow_return",
+        title=".holo weight borrow-compute-return session",
+        door="EIGEN_HOLO",
+        source_ref="THOUGHT/LAB/EIGEN_HOLO/holo/holo_receipt.py + _lib/receipt.py",
+        objects=(session_request, borrowed_state, holo_receipt),
+        morphisms=(
+            _m(
+                "holo_borrow_weights",
+                "holo_session_request",
+                "holo_borrowed_state",
+                "W_borrowed = borrow(W, frac); fingerprint = sha256(W_borrowed)",
+                "source",
+                "proof_holo_borrow_weights",
+                parameters=(("max_borrow_gib", 512.0),),
+            ),
+            _m(
+                "holo_return_weights",
+                "holo_borrowed_state",
+                "holo_receipt",
+                "W_returned = return(W_borrowed); receipt = custody(pre=W, post=W_returned)",
+                "source",
+                "proof_holo_return_weights",
+                assumptions=("the compute step never mutates the borrowed slice in place",),
+            ),
+            _m(
+                "holo_borrow_compute_return",
+                "holo_session_request",
+                "holo_receipt",
+                "fused borrow >> compute >> return, emitting one child custody receipt",
+                "derived",
+                "proof_holo_fused_session",
+                assumptions=("the compute step never mutates the borrowed slice in place",),
+                description="Fused session used when the compute payload is atomic.",
+            ),
+        ),
+        entry_object="holo_session_request",
+        exit_object="holo_receipt",
+        commutativity_claims=(
+            _cc(
+                "holo_fused_equals_staged",
+                "holo_session_request",
+                "holo_receipt",
+                ("holo_borrow_compute_return",),
+                ("holo_borrow_weights", "holo_return_weights"),
+                "borrow >> compute >> return commutes with the fused session operator",
+            ),
+        ),
+        predeclared_test_criteria=(
+            "child receipt parent hash equals the CAT_CAS catalytic_receipt_hash",
+            "borrowed weight bytes are restored bit-identically",
+        ),
+    )
+
+
+# --------------------------------------------------------------------------- #
+# 3. AGENTS/cat_chat -- Ed25519 attested conversation bundle
+# --------------------------------------------------------------------------- #
+
+
+def _cat_chat_bundle_attest() -> MechanismRecord:
+    bundle_manifest = _o(
+        "bundle_manifest",
+        [
+            _f("catalytic_receipt_hash", D_HASH, "receipt_hash", 0.0, 1.0),
+            _f("message_count", D_DIMENSIONLESS, "integer", 0.0, 100000.0, required=False),
+        ],
+        witness={"catalytic_receipt_hash": 0.5, "message_count": 42.0},
+        linear=[
+            _lc(
+                [("message_count", 1.0)],
+                ">=",
+                1.0,
+                "an attested bundle must contain at least one message",
+            )
+        ],
+        description="Manifest of a frozen Section/Symbol/Message bundle, chained to the parent receipt.",
+    )
+    attested_bundle = _o(
+        "attested_bundle",
+        [
+            _f("bundle_receipt", D_HASH, "receipt_hash", 0.0, 1.0),
+            _f("ed25519_signature_valid", D_DIMENSIONLESS, "boolean", 0.0, 1.0),
+            _f("nonce_reuse_count", D_DIMENSIONLESS, "integer", 0.0, 1.0),
+        ],
+        witness={
+            "bundle_receipt": 0.7,
+            "ed25519_signature_valid": 1.0,
+            "nonce_reuse_count": 0.0,
+        },
+        linear=[
+            _lc(
+                [("nonce_reuse_count", 1.0), ("ed25519_signature_valid", -1.0)],
+                "<=",
+                0.0,
+                "a bundle with a reused nonce cannot be signature-valid",
+            )
+        ],
+        description=(
+            "Attested conversation bundle: canonical JSON sealed with an Ed25519 device key. "
+            "The bundle receipt is the terminal wire of the tape -> holo -> conversation chain."
+        ),
+    )
+    return MechanismRecord(
+        mechanism_id="cat_chat_bundle_attest",
+        title="Ed25519 attested conversation bundle",
+        door="AGENTS",
+        source_ref="THOUGHT/LAB/AGENTS/cat_chat (bundle + trust spec) + _lib/receipt.py",
+        objects=(bundle_manifest, attested_bundle),
+        morphisms=(
+            _m(
+                "attest_conversation_bundle",
+                "bundle_manifest",
+                "attested_bundle",
+                "bundle -> canonical JSON -> Ed25519.sign(device_key) -> bundle_receipt",
+                "source",
+                "proof_cat_chat_attest_bundle",
+                assumptions=("the signer key is bound to the local device identity",),
+                parameters=(("signature_scheme_ed25519", 1.0),),
+            ),
+        ),
+        entry_object="bundle_manifest",
+        exit_object="attested_bundle",
+        predeclared_test_criteria=(
+            "Ed25519 signature verifies against the device public key",
+            "bundle_receipt seals the parent catalytic_receipt_hash",
+        ),
+        parent_mechanisms=("holo_borrow_return",),
+    )
+
+
+# --------------------------------------------------------------------------- #
+# 4. EIGEN_HOLO -- double-centred Gram MDS spectrum
+# --------------------------------------------------------------------------- #
+
+
+def _eigen_mds_spectrum() -> MechanismRecord:
+    gram_matrix = _o(
+        "gram_matrix",
+        [
+            _f("matrix_dimension_n", D_DIMENSIONLESS, "integer", 2.0, 4096.0),
+            _f("double_centering_residual", D_PROB, "probability", 0.0, 0.001),
+        ],
+        witness={"matrix_dimension_n": 64.0, "double_centering_residual": 0.0},
+        linear=[
+            _lc(
+                [("matrix_dimension_n", 1.0)],
+                ">=",
+                2.0,
+                "double centring needs at least a 2x2 Gram matrix",
+            )
+        ],
+        description="Raw Gram matrix of anchor embeddings before double centring.",
+    )
+    row_centered_gram = _o(
+        "row_centered_gram",
+        [
+            _f("row_centering_residual", D_PROB, "probability", 0.0, 0.001),
+            _f("matrix_dimension_n", D_DIMENSIONLESS, "integer", 2.0, 4096.0),
+        ],
+        witness={"row_centering_residual": 0.0, "matrix_dimension_n": 64.0},
+        description="Intermediate state after subtracting the row means only.",
+    )
+    centered_spectrum = _o(
+        "centered_spectrum",
+        [
+            _f("cumulative_variance_spectrum", D_SPECTRAL, "eigen_spectrum", 0.0, 1.0),
+            _f("participation_ratio", D_RANK, "scalar", 1.0, 4096.0),
+            _f("power_law_alpha", D_DIMENSIONLESS, "scalar", 0.0, 8.0, strict_lower=True),
+            _f("spectrum_dimension_n", D_DIMENSIONLESS, "integer", 2.0, 4096.0),
+        ],
+        witness={
+            "cumulative_variance_spectrum": 0.85,
+            "participation_ratio": 12.0,
+            "power_law_alpha": 1.5,
+            "spectrum_dimension_n": 64.0,
+        },
+        linear=[
+            _lc(
+                [("participation_ratio", 1.0), ("spectrum_dimension_n", -1.0)],
+                "<=",
+                0.0,
+                "Df = (sum lambda)^2 / sum lambda^2 is bounded above by the mode count N",
+            )
+        ],
+        nonlinear=[
+            (
+                "participation_ratio == (sum_i lambda_i)**2 / sum_i lambda_i**2",
+                "exact participation ratio; excluded from the linear screen on purpose",
+            ),
+            (
+                "power_law_alpha == -d log(lambda_k) / d log(k)",
+                "log-log spectral slope fitted on the leading modes",
+            ),
+        ],
+        description=(
+            "Double-centred Gram MDS spectrum: C(k) cumulative variance, Df participation ratio "
+            "and alpha power-law slope (definitions pinned in _lib/spectral.py)."
+        ),
+    )
+    df_alpha_joint_trap = _o(
+        "df_alpha_joint_trap",
+        [
+            _f("participation_ratio", D_RANK, "scalar", 1.0, 2.0),
+            _f("power_law_alpha", D_DIMENSIONLESS, "scalar", 0.0, 8.0, strict_lower=True),
+        ],
+        linear=[
+            _lc(
+                [("power_law_alpha", 1.0), ("participation_ratio", -1.0)],
+                ">=",
+                7.5,
+                "INTENTIONAL TRAP: needs alpha >= Df + 7.5, but alpha <= 8 and Df >= 1",
+            )
+        ],
+        witness=None,
+        description=(
+            "NEGATIVE CONTROL: every individual bound overlaps the donor spectrum object "
+            "(Df in [1, 2], alpha in (0, 8]), yet the joint linear constraint is unsatisfiable. "
+            "A label-only screen accepts this edge; exact joint feasibility must reject it."
+        ),
+    )
+    return MechanismRecord(
+        mechanism_id="eigen_mds_spectrum",
+        title="Double-centred Gram MDS spectrum",
+        door="EIGEN_HOLO",
+        source_ref="THOUGHT/LAB/EIGEN_HOLO/eigen_buddy + _lib/spectral.py",
+        objects=(gram_matrix, row_centered_gram, centered_spectrum, df_alpha_joint_trap),
+        morphisms=(
+            _m(
+                "mds_double_centered_gram",
+                "gram_matrix",
+                "centered_spectrum",
+                "B = -0.5 * J G J; lambda, V = eigh(B); C(k) = cumsum(lambda)/sum(lambda)",
+                "standard",
+                "proof_mds_double_centering",
+                assumptions=("G is symmetric positive semi-definite",),
+            ),
+            _m(
+                "mds_row_center",
+                "gram_matrix",
+                "row_centered_gram",
+                "G -> G - rowmean(G)",
+                "standard",
+                "proof_mds_row_center",
+            ),
+            _m(
+                "mds_column_center_spectrum",
+                "row_centered_gram",
+                "centered_spectrum",
+                "row-centred G -> subtract column means -> eigh -> C(k), Df, alpha",
+                "standard",
+                "proof_mds_column_center",
+            ),
+        ),
+        entry_object="gram_matrix",
+        exit_object="centered_spectrum",
+        commutativity_claims=(
+            _cc(
+                "mds_double_centering_commutes",
+                "gram_matrix",
+                "centered_spectrum",
+                ("mds_double_centered_gram",),
+                ("mds_row_center", "mds_column_center_spectrum"),
+                "J G J is row-then-column centring, so the fused and staged routes agree",
+            ),
+        ),
+        predeclared_test_criteria=(
+            "C(k) is non-decreasing with C(N) == 1 within 1e-9",
+            "Df and alpha reproduce _lib/spectral.py on the same spectrum",
+        ),
+    )
+
+
+# --------------------------------------------------------------------------- #
+# 5. EIGEN_HOLO -- cross-model Procrustes alignment
+# --------------------------------------------------------------------------- #
+
+
+def _eigen_procrustes_align() -> MechanismRecord:
+    source_spectrum = _o(
+        "alignment_source_spectrum",
+        [
+            _f("cumulative_variance_spectrum", D_SPECTRAL, "eigen_spectrum", 0.0, 1.0),
+            _f("participation_ratio", D_RANK, "scalar", 1.0, 4096.0),
+        ],
+        witness={"cumulative_variance_spectrum": 0.85, "participation_ratio": 12.0},
+        linear=[
+            _lc(
+                [("participation_ratio", 1.0)],
+                ">=",
+                1.0,
+                "Df >= 1 is exact for (sum lambda)^2 / sum lambda^2 and must not be relaxed",
+            ),
+            _lc(
+                [("cumulative_variance_spectrum", 1.0)],
+                "<=",
+                1.0,
+                "cumulative explained variance cannot exceed one",
+            ),
+        ],
+        description="Retained spectrum of the source model, handed over from MDS decomposition.",
+    )
+    aligned_frame = _o(
+        "aligned_frame",
+        [
+            _f("alignment_retrieval_accuracy", D_PROB, "probability", 0.0, 1.0),
+            _f("orthogonality_residual", D_PROB, "probability", 0.0, 0.01),
+            _f("rotation_det_sign", D_DIMENSIONLESS, "integer", -1.0, 1.0),
+        ],
+        witness={
+            "alignment_retrieval_accuracy": 0.9,
+            "orthogonality_residual": 0.001,
+            "rotation_det_sign": 1.0,
+        },
+        linear=[
+            _lc(
+                [("alignment_retrieval_accuracy", 1.0), ("orthogonality_residual", -1.0)],
+                ">=",
+                0.0,
+                "an orthogonal frame cannot be less accurate than its own residual bound",
+            )
+        ],
+        description="Aligned frame plus downstream retrieval accuracy on shared anchors.",
+    )
+    return MechanismRecord(
+        mechanism_id="eigen_procrustes_align",
+        title="Cross-model Procrustes alignment",
+        door="EIGEN_HOLO",
+        source_ref="THOUGHT/LAB/EIGEN_HOLO/eigen_buddy + _lib/bridges/bridge1_spectrum_vs_8e.py",
+        objects=(source_spectrum, aligned_frame),
+        morphisms=(
+            _m(
+                "procrustes_orthogonal_alignment",
+                "alignment_source_spectrum",
+                "aligned_frame",
+                "R* = argmin_{R^T R = I} ||X R - Y||_F ; accuracy = 1 - ||X R* - Y||_F / ||Y||_F",
+                "standard",
+                "proof_procrustes_orthogonal",
+                assumptions=("shared anchor set X, Y has matched cardinality",),
+                nonzero_guards=("||Y||_F",),
+            ),
+        ),
+        entry_object="alignment_source_spectrum",
+        exit_object="aligned_frame",
+        predeclared_test_criteria=(
+            "R* is orthogonal to 1e-6 and det(R*) is +/-1",
+            "accuracy is reported against held-out anchors, never the fit set",
+        ),
+        parent_mechanisms=("eigen_mds_spectrum",),
+    )
+
+
+# --------------------------------------------------------------------------- #
+# 6. FORMULA -- Df * alpha negative-control screen (Q49)
+# --------------------------------------------------------------------------- #
+
+
+def _formula_df_alpha_screen() -> MechanismRecord:
+    observation = _o(
+        "df_alpha_observation",
+        [
+            _f("participation_ratio", D_RANK, "scalar", 1.0, 4096.0),
+            _f("power_law_alpha", D_DIMENSIONLESS, "scalar", 0.0, 8.0, strict_lower=True),
+        ],
+        witness={"participation_ratio": 12.0, "power_law_alpha": 1.5},
+        linear=[
+            _lc(
+                [("participation_ratio", 1.0)],
+                ">=",
+                1.0,
+                "Df >= 1 exact identity bound",
+            )
+        ],
+        description="Measured (Df, alpha) pair for one embedding vocabulary size N.",
+    )
+    verdict = _o(
+        "df_alpha_verdict",
+        [
+            _f("df_alpha_product", D_DIMENSIONLESS, "scalar", 0.0, 32768.0),
+            _f("sample_size_n", D_DIMENSIONLESS, "integer", 2.0, 4096.0),
+            _f("n_dependence_slope", D_DIMENSIONLESS, "scalar", 0.0, 1.0),
+            _f("universal_constant_rejected", D_DIMENSIONLESS, "boolean", 0.0, 1.0),
+        ],
+        witness={
+            "df_alpha_product": 18.0,
+            "sample_size_n": 64.0,
+            "n_dependence_slope": 0.26,
+            "universal_constant_rejected": 1.0,
+        },
+        linear=[
+            _lc(
+                [("df_alpha_product", 1.0), ("sample_size_n", -0.26)],
+                ">=",
+                0.0,
+                "v2_2 regression Df*alpha = 0.26 N + C with C >= 0; 8e is the N=75 artifact",
+            ),
+            _lc(
+                [("df_alpha_product", 1.0), ("n_dependence_slope", -32768.0)],
+                "<=",
+                0.0,
+                "product stays inside Df_max * alpha_max",
+            ),
+        ],
+        nonlinear=[
+            (
+                "df_alpha_product == participation_ratio * power_law_alpha",
+                "product law; Df and alpha are carried on separate wires",
+            )
+        ],
+        description=(
+            "Verdict of the Q49 negative-control law. v1 reported Df*alpha = 8e at a single "
+            "vocabulary N=75; v2_2 varied N and found Df*alpha = 0.26 N + C. 8e is therefore an "
+            "N=75 artefact, NOT a universal constant: if the protocol re-confirms it, the "
+            "instrument is broken."
+        ),
+    )
+    return MechanismRecord(
+        mechanism_id="formula_df_alpha_screen",
+        title="Df * alpha negative-control screen (FORMULA Q49)",
+        door="FORMULA",
+        source_ref="THOUGHT/LAB/FORMULA/active/v2_3 (Q49 pre-registered negative control, P-002)",
+        objects=(observation, verdict),
+        morphisms=(
+            _m(
+                "df_alpha_negative_control",
+                "df_alpha_observation",
+                "df_alpha_verdict",
+                "p(N) = Df(N) * alpha(N); reject p(N) == 8e for all N; slope(N) != 0 records N-dependence",
+                "derived",
+                "proof_df_alpha_negative_control",
+                assumptions=("N is varied across at least two vocabulary sizes",),
+                description="The 8e relation is a falsified sample-size artefact and is kept only as a control.",
+            ),
+        ),
+        entry_object="df_alpha_observation",
+        exit_object="df_alpha_verdict",
+        predeclared_test_criteria=(
+            "re-confirming Df*alpha == 8e at a new N must FAIL (instrument-broken signal)",
+            "slope estimate is reported with its N range",
+        ),
+        parent_mechanisms=("eigen_mds_spectrum",),
+    )
+
+
+# --------------------------------------------------------------------------- #
+# 7. AGENTS/cat_chat -- contextual relation-axis selector
+# --------------------------------------------------------------------------- #
+
+
+def _cat_chat_phase_selector() -> MechanismRecord:
+    embedding = _o(
+        "phase_context_embedding",
+        [
+            _f("embedding_mean_norm", D_DIMENSIONLESS, "scalar", 0.0, 1.0),
+            _f("relation_axis_count", D_DIMENSIONLESS, "integer", 1.0, 128.0),
+        ],
+        witness={"embedding_mean_norm": 0.62, "relation_axis_count": 8.0},
+        linear=[
+            _lc(
+                [("embedding_mean_norm", 1.0)],
+                "<=",
+                1.0,
+                "mean of unit-sphere embeddings has norm at most one",
+            ),
+            _lc(
+                [("relation_axis_count", 1.0)],
+                ">=",
+                1.0,
+                "at least one relation axis must be available",
+            ),
+        ],
+        description="Phase-averaged context embedding before relation-axis selection.",
+    )
+    selection = _o(
+        "phase_selection",
+        [
+            _f("phase_error_rad", D_RAD, "angle_rad", 0.0, PI),
+            _f("retained_eigenmode_axis", D_RANK, "integer", 0.0, 127.0),
+            _f("axis_retention_gain", D_PROB, "probability", 0.0, 1.0),
+        ],
+        witness={
+            "phase_error_rad": 0.35,
+            "retained_eigenmode_axis": 3.0,
+            "axis_retention_gain": 0.18,
+        },
+        linear=[
+            _lc(
+                [("phase_error_rad", 1.0)],
+                "<=",
+                PI,
+                "a wrapped phase error lies in [0, pi]",
+            ),
+            _lc(
+                [("retained_eigenmode_axis", 1.0)],
+                "<=",
+                127.0,
+                "retained mode index is inside the declared axis budget",
+            ),
+        ],
+        description="Selected relation axis, its phase error and the gain over the uncontextualised baseline.",
+    )
+    phase_error_signal_probe = _o(
+        "phase_error_signal_probe",
+        [
+            _f(
+                "phase_error_time_series",
+                D_SECONDS,
+                "signal_time",
+                0.0,
+                3.5,
+                label="phase_error",
+            )
+        ],
+        witness={"phase_error_time_series": 0.0},
+        description=(
+            "NEGATIVE CONTROL: the label normalises to phase_error_rad, so a label-only screen "
+            "proposes the edge, but the wire is a time-domain signal (signal_time, seconds), not "
+            "an angle_rad quantity. Typing must prune it."
+        ),
+    )
+    return MechanismRecord(
+        mechanism_id="cat_chat_phase_selector",
+        title="Contextual relation-axis phase selector",
+        door="AGENTS",
+        source_ref="THOUGHT/LAB/AGENTS/cat_chat (context selector) + ROADMAP Savant Bridge 2",
+        objects=(embedding, selection, phase_error_signal_probe),
+        morphisms=(
+            _m(
+                "select_contextual_relation_axis",
+                "phase_context_embedding",
+                "phase_selection",
+                "phase-averaged embedding -> best relational axis j* = argmax_j |<psi, e_j>|",
+                "source",
+                "proof_cat_chat_phase_selector",
+                assumptions=("the relation-axis basis is orthonormal",),
+            ),
+        ),
+        entry_object="phase_context_embedding",
+        exit_object="phase_selection",
+        predeclared_test_criteria=(
+            "retained axis overlap with the phase cavity is measured with/without context",
+            "phase_error_rad is reported in radians after wrapping to [0, pi]",
+        ),
+    )
+
+
+# --------------------------------------------------------------------------- #
+# 8. EIGEN_HOLO -- phase cavity eigenmode sieve
+# --------------------------------------------------------------------------- #
+
+
+def _holo_phase_cavity() -> MechanismRecord:
+    cavity_input = _o(
+        "cavity_eigenmode_input",
+        [
+            _f("phase_error_rad", D_RAD, "angle_rad", 0.0, PI),
+            _f("retained_eigenmode_axis", D_RANK, "integer", 0.0, 127.0),
+        ],
+        witness={"phase_error_rad": 0.35, "retained_eigenmode_axis": 3.0},
+        linear=[
+            _lc([("phase_error_rad", 1.0)], "<=", PI, "wrapped phase error in [0, pi]"),
+            _lc(
+                [("retained_eigenmode_axis", 1.0)],
+                "<=",
+                127.0,
+                "mode index inside the declared axis budget",
+            ),
+        ],
+        description="Cavity input mode with its phase error, handed over from the cat_chat selector.",
+    )
+    routing = _o(
+        "cavity_routing",
+        [
+            _f("sieved_routing_fidelity", D_PROB, "probability", 0.0, 1.0),
+            _f("cavity_q_factor", D_DIMENSIONLESS, "scalar", 1.0, 100000.0),
+            _f("mode_leakage", D_PROB, "probability", 0.0, 1.0),
+        ],
+        witness={
+            "sieved_routing_fidelity": 0.92,
+            "cavity_q_factor": 250.0,
+            "mode_leakage": 0.05,
+        },
+        linear=[
+            _lc(
+                [("sieved_routing_fidelity", 1.0), ("mode_leakage", 1.0)],
+                "<=",
+                1.0,
+                "routed plus leaked power cannot exceed unit cavity energy",
+            )
+        ],
+        description="Sieved routing fidelity and leakage after the phase cavity rejects off-mode content.",
+    )
+    return MechanismRecord(
+        mechanism_id="holo_phase_cavity",
+        title="Phase cavity eigenmode sieve",
+        door="EIGEN_HOLO",
+        source_ref="THOUGHT/LAB/EIGEN_HOLO/holo (phase cavity) + ROADMAP Savant Bridge 2",
+        objects=(cavity_input, routing),
+        morphisms=(
+            _m(
+                "cavity_eigenmode_sieve",
+                "cavity_eigenmode_input",
+                "cavity_routing",
+                "fidelity = |<psi | phi_retained>|^2 * exp(-phase_error_rad^2 / 2)",
+                "standard",
+                "proof_holo_phase_cavity_sieve",
+                assumptions=("cavity modes are orthogonal and lossless apart from leakage",),
+            ),
+        ),
+        entry_object="cavity_eigenmode_input",
+        exit_object="cavity_routing",
+        predeclared_test_criteria=(
+            "fidelity falls monotonically with phase_error_rad",
+            "fidelity + mode_leakage <= 1",
+        ),
+        parent_mechanisms=("cat_chat_phase_selector",),
+    )
+
+
+# --------------------------------------------------------------------------- #
+# 9. FORMULA -- Kuramoto head phase-coherence threshold (Q55/Q56)
+# --------------------------------------------------------------------------- #
+
+
+def _formula_kuramoto_threshold() -> MechanismRecord:
+    field = _o(
+        "kuramoto_field",
+        [
+            _f("entropy_gradient", D_DIMENSIONLESS, "scalar", 0.0, 8.0),
+            _f("coherence_sigma", D_DIMENSIONLESS, "scalar", 0.0, 4.0),
+        ],
+        witness={"entropy_gradient": 2.0, "coherence_sigma": 0.8},
+        linear=[
+            _lc(
+                [("coherence_sigma", 1.0), ("entropy_gradient", -0.1)],
+                ">=",
+                0.0,
+                "observed dispersion floor sigma >= 0.1 * |nabla_S|",
+            )
+        ],
+        description="Mean-field oscillator field: entropy gradient drives dispersion sigma.",
+    )
+    criticality = _o(
+        "kuramoto_criticality",
+        [
+            _f("critical_coupling_kc", D_DIMENSIONLESS, "scalar", 0.0, 16.0),
+            _f("kuramoto_order_r", D_PROB, "probability", 0.0, 1.0),
+            _f("head_count_h", D_DIMENSIONLESS, "integer", 1.0, 16.0),
+            _f("phase_coherence_slope", D_DIMENSIONLESS, "scalar", -8.0, 8.0),
+        ],
+        witness={
+            "critical_coupling_kc": 1.28,
+            "kuramoto_order_r": 0.75,
+            "head_count_h": 8.0,
+            "phase_coherence_slope": 2.0,
+        },
+        linear=[
+            _lc(
+                [("critical_coupling_kc", 1.0), ("head_count_h", -1.0)],
+                "<=",
+                0.0,
+                "Kc saturates at the head count h (Q55 saturation at h=16)",
+            ),
+            _lc([("kuramoto_order_r", 1.0)], "<=", 1.0, "order parameter r is a modulus"),
+        ],
+        nonlinear=[
+            (
+                "critical_coupling_kc == 2 / (pi * g(0))",
+                "mean-field Kuramoto threshold; g(0) is the natural-frequency density at zero",
+            )
+        ],
+        description=(
+            "Critical coupling and order parameter of the Q55/Q56 Kuramoto head experiment; "
+            "Df = h is confirmed and the coherence gap peaks at h=8."
+        ),
+    )
+    return MechanismRecord(
+        mechanism_id="formula_kuramoto_threshold",
+        title="Q55/Q56 Kuramoto head phase-coherence threshold",
+        door="FORMULA",
+        source_ref="THOUGHT/LAB/FORMULA/active/v2_3 (Q55, Q56) + ROADMAP Savant Bridge 4",
+        objects=(field, criticality),
+        morphisms=(
+            _m(
+                "kuramoto_mean_field",
+                "kuramoto_field",
+                "kuramoto_criticality",
+                "Kc = 2 / (pi g(0)), sigma = dispersion of natural frequencies, r = |<exp(i theta)>|",
+                "derived",
+                "proof_kuramoto_mean_field",
+                assumptions=("thermodynamic limit of N coupled phase oscillators",),
+                nonzero_guards=("g(0)",),
+            ),
+        ),
+        entry_object="kuramoto_field",
+        exit_object="kuramoto_criticality",
+        predeclared_test_criteria=(
+            "order parameter r rises sharply above Kc",
+            "coherence gap peaks at h=8 and saturates at h=16",
+        ),
+    )
+
+
+# --------------------------------------------------------------------------- #
+# 10. AGENTS -- LIL_Q context-fragment rescue transition
+# --------------------------------------------------------------------------- #
+
+
+def _agents_lilq_context_rescue() -> MechanismRecord:
+    state = _o(
+        "lilq_rescue_state",
+        [
+            _f("critical_coupling_kc", D_DIMENSIONLESS, "scalar", 0.0, 16.0),
+            _f("kuramoto_order_r", D_PROB, "probability", 0.0, 1.0),
+        ],
+        witness={"critical_coupling_kc": 1.28, "kuramoto_order_r": 0.75},
+        linear=[
+            _lc([("critical_coupling_kc", 1.0)], "<=", 16.0, "Kc saturates at h=16"),
+            _lc([("kuramoto_order_r", 1.0)], "<=", 1.0, "order parameter r is a modulus"),
+        ],
+        description="Coupling regime handed over from the Kuramoto threshold mechanism.",
+    )
+    outcome = _o(
+        "rescue_outcome",
+        [
+            _f("rescue_accuracy", D_PROB, "probability", 0.0, 1.0),
+            _f("fragments_recovered", D_DIMENSIONLESS, "integer", 0.0, 256.0),
+            _f("fragment_count_n", D_DIMENSIONLESS, "integer", 1.0, 16.0),
+        ],
+        witness={
+            "rescue_accuracy": 0.75,
+            "fragments_recovered": 3.0,
+            "fragment_count_n": 4.0,
+        },
+        linear=[
+            _lc(
+                [("fragments_recovered", 1.0), ("fragment_count_n", -1.0)],
+                "<=",
+                0.0,
+                "a rescue cannot recover more fragments than the tested budget N",
+            ),
+            _lc([("fragment_count_n", 1.0)], ">=", 1.0, "at least one fragment is tested"),
+        ],
+        description=(
+            "Rescue outcome over a fragment budget N in [1, 16]; Bridge 4 looks for a sharp N_c "
+            "jump aligned with the Kuramoto critical coupling."
+        ),
+    )
+    return MechanismRecord(
+        mechanism_id="agents_lilq_context_rescue",
+        title="LIL_Q context-fragment rescue transition",
+        door="AGENTS",
+        source_ref="THOUGHT/LAB/AGENTS/commonsense (LIL_Q) + ROADMAP Savant Bridge 4",
+        objects=(state, outcome),
+        morphisms=(
+            _m(
+                "lilq_context_rescue_transition",
+                "lilq_rescue_state",
+                "rescue_outcome",
+                "rescue_accuracy(N) = P(deterministic rescue | K_eff(N) >= critical_coupling_kc)",
+                "source",
+                "proof_lilq_context_rescue",
+                assumptions=("rescue verdicts are deterministic given the fragment set",),
+            ),
+        ),
+        entry_object="lilq_rescue_state",
+        exit_object="rescue_outcome",
+        predeclared_test_criteria=(
+            "accuracy jumps at a single N_c instead of drifting smoothly",
+            "no fragment is recovered twice",
+        ),
+        parent_mechanisms=("formula_kuramoto_threshold",),
+    )
+
+
+# --------------------------------------------------------------------------- #
+# 11. FORMULA -- Q32 meaning-field wave speed
+# --------------------------------------------------------------------------- #
+
+
+def _formula_meaning_wave_speed() -> MechanismRecord:
+    meaning_field = _o(
+        "meaning_field",
+        [
+            _f("entropy_gradient", D_DIMENSIONLESS, "scalar", 0.0, 8.0),
+            _f("coherence_sigma", D_DIMENSIONLESS, "scalar", 0.0, 4.0),
+        ],
+        witness={"entropy_gradient": 2.0, "coherence_sigma": 0.8},
+        linear=[
+            _lc(
+                [("coherence_sigma", 1.0), ("entropy_gradient", -0.1)],
+                ">=",
+                0.0,
+                "dispersion floor sigma >= 0.1 * |nabla_S|",
+            )
+        ],
+        description="Meaning field with nabla_S acting as semiotic mass and sigma as dispersion.",
+    )
+    wave_state = _o(
+        "meaning_wave_state",
+        [
+            _f("semiotic_wave_speed", D_DIMENSIONLESS, "scalar", 0.0, 4.0),
+            _f("entropy_gradient", D_DIMENSIONLESS, "scalar", 0.0, 8.0),
+            _f("wave_front_coherence", D_PROB, "probability", 0.0, 1.0),
+        ],
+        witness={
+            "semiotic_wave_speed": 1.58,
+            "entropy_gradient": 2.0,
+            "wave_front_coherence": 0.9,
+        },
+        linear=[
+            _lc([("wave_front_coherence", 1.0)], "<=", 1.0, "coherence is a probability"),
+            _lc(
+                [("semiotic_wave_speed", 1.0)],
+                "<=",
+                4.0,
+                "the Lab field is dimensionless and normalised to [0, 4]",
+            ),
+        ],
+        nonlinear=[
+            (
+                "semiotic_wave_speed ** 2 * coherence_sigma == entropy_gradient",
+                "Q32 c_sem = sqrt(nabla_S / sigma); sigma is consumed, not re-emitted",
+            )
+        ],
+        description=(
+            "Semiotic wave speed c_sem of the Q32 meaning field: nabla_S is the semiotic mass and "
+            "the field propagates as a wave through the dispersion sigma."
+        ),
+    )
+    units_trap = _o(
+        "wave_speed_units_trap",
+        [
+            _f(
+                "semiotic_wave_speed_m_s",
+                DimensionVec(length=1, time=-1, domain_unit="m_s"),
+                "scalar",
+                0.0,
+                300000000.0,
+                label="semiotic_wave_speed",
+            )
+        ],
+        witness={"semiotic_wave_speed_m_s": 343.0},
+        description=(
+            "NEGATIVE CONTROL: label and math_type match the real wire, but the SI dimension is "
+            "m/s while the Lab field is dimensionless. Dimension matching must prune it."
+        ),
+    )
+    return MechanismRecord(
+        mechanism_id="formula_meaning_wave_speed",
+        title="Q32 meaning-field wave speed",
+        door="FORMULA",
+        source_ref="THOUGHT/LAB/FORMULA/active/v2_3 (Q32 meaning field) + ROADMAP Savant Bridge 5",
+        objects=(meaning_field, wave_state, units_trap),
+        morphisms=(
+            _m(
+                "semiotic_dispersion_law",
+                "meaning_field",
+                "meaning_wave_state",
+                "c_sem = sqrt(nabla_S / sigma); wave_front_coherence = exp(-sigma)",
+                "derived",
+                "proof_semiotic_dispersion",
+                assumptions=("the meaning field is locally linear and isotropic",),
+                nonzero_guards=("coherence_sigma",),
+            ),
+        ),
+        entry_object="meaning_field",
+        exit_object="meaning_wave_state",
+        predeclared_test_criteria=(
+            "c_sem is dimensionless and bounded by the declared [0, 4] box",
+            "AUROC of the field against the held-out label stays in the reported range",
+        ),
+    )
+
+
+# --------------------------------------------------------------------------- #
+# 12. AGENTS/market_bot -- paradigm SHIFT / market regime detector
+# --------------------------------------------------------------------------- #
+
+
+def _agents_market_shift_regime() -> MechanismRecord:
+    observation = _o(
+        "market_regime_observation",
+        [
+            _f("semiotic_wave_speed", D_DIMENSIONLESS, "scalar", 0.0, 4.0),
+            _f("entropy_gradient", D_DIMENSIONLESS, "scalar", 0.0, 8.0),
+        ],
+        witness={"semiotic_wave_speed": 1.58, "entropy_gradient": 2.0},
+        linear=[
+            _lc([("semiotic_wave_speed", 1.0)], "<=", 4.0, "normalised c_sem box"),
+            _lc([("entropy_gradient", 1.0)], "<=", 8.0, "normalised nabla_S box"),
+        ],
+        description="Historical headline window summarised by wave speed and entropy gradient.",
+    )
+    verdict = _o(
+        "market_regime_verdict",
+        [
+            _f("paradigm_shift_score", D_PROB, "probability", 0.0, 1.0),
+            _f("regime_hysteresis", D_DIMENSIONLESS, "scalar", 0.0, 2.0),
+            _f("regime_label", D_DIMENSIONLESS, "boolean", 0.0, 1.0),
+        ],
+        witness={
+            "paradigm_shift_score": 0.73,
+            "regime_hysteresis": 0.9,
+            "regime_label": 1.0,
+        },
+        linear=[
+            _lc(
+                [("paradigm_shift_score", 1.0), ("regime_hysteresis", 1.0)],
+                "<=",
+                2.0,
+                "score plus hysteresis stays inside the declared regime box",
+            ),
+            _lc([("regime_hysteresis", 1.0)], "<=", 2.0, "hysteresis band is at most 2 units"),
+        ],
+        description="SHIFT/STABLE regime verdict with hysteresis so a single window cannot flip the label.",
+    )
+    return MechanismRecord(
+        mechanism_id="agents_market_shift_regime",
+        title="Paradigm SHIFT / market regime detector",
+        door="AGENTS",
+        source_ref="THOUGHT/LAB/AGENTS/market_bot (Compass AGI regime detection) + Savant Bridge 5",
+        objects=(observation, verdict),
+        morphisms=(
+            _m(
+                "paradigm_shift_detector",
+                "market_regime_observation",
+                "market_regime_verdict",
+                "shift_score = sigmoid(w1 * c_sem + w2 * nabla_S - b); label = 1 iff score > 0.5 + hysteresis",
+                "source",
+                "proof_market_shift_detector",
+                assumptions=("headline windows are non-overlapping and timestamped before the trade",),
+            ),
+        ),
+        entry_object="market_regime_observation",
+        exit_object="market_regime_verdict",
+        predeclared_test_criteria=(
+            "SHIFT leads realised volatility out of sample",
+            "the hysteresis band suppresses single-window flips",
+        ),
+        parent_mechanisms=("formula_meaning_wave_speed",),
+    )
+
+
+# --------------------------------------------------------------------------- #
+# Registry and public API
+# --------------------------------------------------------------------------- #
+
+_BUILDERS = (
+    _cat_cas_xor_tape,
+    _holo_borrow_return,
+    _cat_chat_bundle_attest,
+    _eigen_mds_spectrum,
+    _eigen_procrustes_align,
+    _formula_df_alpha_screen,
+    _cat_chat_phase_selector,
+    _holo_phase_cavity,
+    _formula_kuramoto_threshold,
+    _agents_lilq_context_rescue,
+    _formula_meaning_wave_speed,
+    _agents_market_shift_regime,
+)
+
+_REGISTRY: Tuple[MechanismRecord, ...] = tuple(_build() for _build in _BUILDERS)
+
+if tuple(m.mechanism_id for m in _REGISTRY) != MECHANISM_IDS:  # pragma: no cover - import guard
+    raise RuntimeError("Lab mechanism corpus registry does not match MECHANISM_IDS")
+
+_BY_ID: Dict[str, MechanismRecord] = {m.mechanism_id: m for m in _REGISTRY}
+
+
+def build_lab_mechanism_corpus() -> List[MechanismRecord]:
+    """Return the 12 curated Lab mechanisms in deterministic registry order."""
+    return list(_REGISTRY)
+
+
+def get_mechanism_by_id(mech_id: str) -> MechanismRecord:
+    """Look up one mechanism by id; raise ``KeyError`` with the known ids."""
+    try:
+        return _BY_ID[mech_id]
+    except KeyError:
+        raise KeyError(
+            f"Unknown Lab mechanism {mech_id!r}; known ids: {', '.join(MECHANISM_IDS)}"
+        ) from None
+
+
+# --------------------------------------------------------------------------- #
+# Classic reference pair -- sunflower / bamboo coupling mechanics
+# --------------------------------------------------------------------------- #
+#
+# The 12 mechanisms above are the Lab corpus.  This 13th record keeps the
+# materials-science coupling example from arXiv:2611.41809v1 so the corpus
+# exercises both the Lab bridges and the paper's own mechanics semantics.  It is
+# deliberately *not* part of ``build_lab_mechanism_corpus()``: the Lab corpus
+# count stays at 12, while callers that want the paper anchor use
+# ``build_reference_pair()`` or ``build_lab_mechanism_corpus_with_reference()``.
+
+D_FLEXURAL = DimensionVec(length=3, mass=1, time=-2, domain_unit="N_m2")
+D_MODULUS = DimensionVec(length=-1, mass=1, time=-2, domain_unit="Pa")
+D_LENGTH = DimensionVec(length=1, domain_unit="m")
+
+_SUNFLOWER_STEM = _o(
+    "sunflower_stem",
+    [
+        _f("flexural_rigidity", D_FLEXURAL, "scalar", 0.0, 1000.0),
+        _f("fiber_orientation_rad", D_RAD, "angle_rad", 0.0, PI / 2.0, label="fiber_angle"),
+        _f("stem_radius", D_LENGTH, "scalar", 0.001, 0.2),
+    ],
+    witness={"flexural_rigidity": 12.0, "fiber_orientation_rad": 0.35, "stem_radius": 0.02},
+    linear=(
+        _lc([("flexural_rigidity", 1.0)], ">=", 0.0, "bending rigidity is non-negative"),
+    ),
+    description="Sunflower stem: fiber orientation and bending rigidity.",
+)
+
+_BAMBOO_CULM = _o(
+    "bamboo_culm",
+    [
+        _f("radial_modulus_profile", D_MODULUS, "scalar", 1.0e6, 1.0e11, label="youngs_modulus"),
+        _f("flexural_rigidity", D_FLEXURAL, "scalar", 0.0, 1000.0),
+        _f("bend_angle_rad", D_RAD, "angle_rad", 0.0, PI / 2.0, label="bend_angle"),
+    ],
+    witness={
+        "radial_modulus_profile": 2.0e10,
+        "flexural_rigidity": 15.0,
+        "bend_angle_rad": 0.1,
+    },
+    linear=(
+        _lc(
+            [("flexural_rigidity", 1.0), ("radial_modulus_profile", -1.0e-9)],
+            "<=",
+            100.0,
+            "scaled rigidity stays under the coupling cap",
+        ),
+    ),
+    description="Bamboo culm: radial modulus profile and bending response.",
+)
+
+_CLASSIC_COUPLING_STATE = _o(
+    "classic_coupling_state",
+    [
+        _f("flexural_rigidity", D_FLEXURAL, "scalar", 0.0, 1000.0),
+        _f("fiber_orientation_rad", D_RAD, "angle_rad", 0.0, PI / 2.0, label="fiber_angle"),
+        _f("bend_angle_rad", D_RAD, "angle_rad", 0.0, PI / 2.0, label="bend_angle"),
+    ],
+    witness={"flexural_rigidity": 13.5, "fiber_orientation_rad": 0.35, "bend_angle_rad": 0.1},
+    description="Shared coupling state of the classical material pair.",
+)
+
+_CLASSIC_COUPLING_WIRE = _o(
+    "classic_coupling_wire",
+    [
+        _f("flexural_rigidity", D_FLEXURAL, "scalar", 0.0, 1000.0),
+        _f("fiber_orientation_rad", D_RAD, "angle_rad", 0.0, PI / 2.0, label="fiber_angle"),
+        _f("bend_angle_rad", D_RAD, "angle_rad", 0.0, PI / 2.0, label="bend_angle"),
+    ],
+    witness={"flexural_rigidity": 13.5, "fiber_orientation_rad": 0.35, "bend_angle_rad": 0.1},
+    description="Reported coupling wire for the reference pair.",
+)
+
+REFERENCE_PAIR_MECHANISM: MechanismRecord = MechanismRecord(
+    mechanism_id="reference_sunflower_bamboo_pair",
+    title="Classic sunflower/bamboo coupling mechanics (arXiv reference pair)",
+    door="REFERENCE",
+    source_ref="arXiv:2611.41809v1",
+    objects=(_SUNFLOWER_STEM, _BAMBOO_CULM, _CLASSIC_COUPLING_STATE, _CLASSIC_COUPLING_WIRE),
+    morphisms=(
+        _m(
+            "sunflower_into_coupling",
+            "sunflower_stem",
+            "classic_coupling_state",
+            "EI_s, phi_s -> coupling state",
+            "standard",
+            "proof_reference_sunflower",
+            description="Lift the sunflower stem into the shared coupling state.",
+        ),
+        _m(
+            "bamboo_into_coupling",
+            "bamboo_culm",
+            "classic_coupling_state",
+            "E_b, EI_b, theta_b -> coupling state",
+            "standard",
+            "proof_reference_bamboo",
+            description="Lift the bamboo culm into the shared coupling state.",
+        ),
+        _m(
+            "equilibrate_pair",
+            "classic_coupling_state",
+            "classic_coupling_wire",
+            "EI_eff = harmonic_mean(EI_s, EI_b); phi = mean(fiber angles)",
+            "derived",
+            "proof_reference_equilibrate",
+            description="Report the equilibrated coupling of the two materials.",
+        ),
+    ),
+    entry_object="sunflower_stem",
+    exit_object="classic_coupling_wire",
+    predeclared_test_criteria=(
+        "EI_eff lies between the two component rigidities",
+        "coupling wire preserves SI dimensions",
+    ),
+)
+
+# Backwards-friendly alias for callers that ask for the paper anchor by name.
+SUNFLOWER_BAMBOO_REFERENCE = REFERENCE_PAIR_MECHANISM
+
+
+def build_reference_pair() -> List[MechanismRecord]:
+    """Return the single classical sunflower/bamboo reference mechanism."""
+    return [REFERENCE_PAIR_MECHANISM]
+
+
+def build_lab_mechanism_corpus_with_reference() -> List[MechanismRecord]:
+    """Return the 12 Lab mechanisms followed by the classical reference pair."""
+    return list(_REGISTRY) + [REFERENCE_PAIR_MECHANISM]

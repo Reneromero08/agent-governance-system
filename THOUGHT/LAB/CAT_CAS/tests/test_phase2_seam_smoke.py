@@ -527,3 +527,37 @@ def test_bridge3_three_layer_receipt_chain_and_bridge1_harness(tmp_path):
     assert report["bridge1_prediction_supported"] is True
     # Must be strict JSON (no NaN)
     json.dumps(report, allow_nan=False)
+
+
+def test_formalgen_and_all_four_receipt_layers_smoke():
+    """Verify FormalGen Lab door closes the 4th receipt layer (formula_evidence)."""
+    _ensure_lab_on_path()
+    fg_root = LAB_ROOT / "FORMALGEN"
+    if str(fg_root) not in sys.path:
+        sys.path.insert(0, str(fg_root))
+
+    from corpus.lab_mechanisms import build_lab_mechanism_corpus
+    from formalgen import CompositionalGraph, FormalGenPipeline
+
+    lab_receipt = importlib.import_module("_lib.receipt")
+    corpus = build_lab_mechanism_corpus()
+    assert len(corpus) == 12
+
+    graph = CompositionalGraph(corpus)
+    bench = graph.benchmark_pruning()
+    assert bench["compositional_pruning_fraction"] > 0.5
+    chains = graph.enumerate_certified_chains(max_length=3, max_chains=50)
+    assert chains["total_certified_chains"] >= 7
+
+    pipe = FormalGenPipeline()
+    for m in corpus[:3]:
+        rec = pipe.register_mechanism(m)
+        assert rec.accepted
+        assert rec.canonical_receipt["layer"] == "formula_evidence"
+        assert lab_receipt.verify_receipt(rec.canonical_receipt) == []
+
+    chain_res = pipe.certify_chain(
+        ["cat_cas_xor_tape", "holo_borrow_return", "cat_chat_bundle_attest"]
+    )
+    assert chain_res["certified"] is True
+    assert lab_receipt.verify_receipt(chain_res["canonical_receipt"]) == []

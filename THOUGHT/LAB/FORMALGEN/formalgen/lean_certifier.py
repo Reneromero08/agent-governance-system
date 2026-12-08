@@ -1,0 +1,313 @@
+"""Lean 4.35 certificate generator, locked-statement repair guard, and axiom auditor.
+
+Implements FormalGen's core anti-cheating verification contract:
+  1. Emits Lean 4 definitions, domain predicates, morphism signatures, and
+     domain-preservation / chain-reuse theorems aligned with
+     THOUGHT/LAB/CAT_CAS/_lib/lean/lakefile.toml (`set_option autoImplicit false`).
+  2. SHA-256 Locked-Statement Repair Guard: separates immutable definitions,
+     assumptions, and theorem statements from editable `-- BEGIN_PROOF:<id>` ...
+     `-- END_PROOF:<id>` tactic blocks. If a proof-repair agent edits a single
+     token outside tactic blocks, verification FAILS CLOSED.
+  3. Certificate Auditor: strictly rejects unfinished proofs (`sorry`, `admit`)
+     and undeclared escapes (`axiom`, `opaque`, `unsafe`, `implemented_by`).
+  4. Optional live `lean` binary execution when Lean 4 is installed on PATH,
+     honestly distinguishing `lean_kernel_verified` from `audited_skeleton_only`.
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+import shutil
+import subprocess
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Dict, List, Optional, Sequence, Tuple
+
+from .composer import CertifiedChainProof
+from .schema import MechanismRecord, MorphismSpec, ObjectSpec
+
+_PROOF_BLOCK_RE = re.compile(
+    r"(-- BEGIN_PROOF:([A-Za-z0-9_]+)\n)(.*?)(\n[ \t]*-- END_PROOF:\2)",
+    re.DOTALL,
+)
+
+_FORBIDDEN_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
+    ("sorry", re.compile(r"\bsorry\b")),
+    ("admit", re.compile(r"\badmit\b")),
+    ("axiom", re.compile(r"(?m)^\s*axiom\b")),
+    ("opaque", re.compile(r"(?m)^\s*opaque\b")),
+    ("unsafe", re.compile(r"(?m)^\s*unsafe\b")),
+    ("implemented_by", re.compile(r"@\[.*implemented_by.*\]")),
+)
+
+_IDENT_RE = re.compile(r"[^A-Za-z0-9_]")
+
+
+def _lean_ident(raw: str) -> str:
+    cleaned = _IDENT_RE.sub("_", raw).strip("_")
+    if not cleaned or cleaned[0].isdigit():
+        cleaned = f"id_{cleaned}"
+    return cleaned
+
+
+def _strip_line_comments(code: str) -> str:
+    """Remove `-- ...` single-line comments while preserving block delimiters."""
+    out_lines: List[str] = []
+    for line in code.splitlines():
+        if line.lstrip().startswith("-- BEGIN_PROOF:") or line.lstrip().startswith("-- END_PROOF:"):
+            out_lines.append(line)
+        else:
+            out_lines.append(line.split("--", 1)[0])
+    return "\n".join(out_lines)
+
+
+def extract_locked_skeleton(lean_source: str) -> Tuple[str, str]:
+    """Replace editable proof bodies with canonical placeholders and return (skeleton, sha256)."""
+    skeleton = _PROOF_BLOCK_RE.sub(r"\1  <PROOF_SLOT:\2>\4", lean_source)
+    norm = "\n".join(ln.rstrip() for ln in skeleton.strip().splitlines())
+    digest = hashlib.sha256(norm.encode("utf-8")).hexdigest()
+    return norm, digest
+
+
+def verify_repair_preserves_lock(original_lean: str, repaired_lean: str) -> Tuple[bool, str]:
+    """Fail closed if a proof-repair candidate touched ANY definition, assumption, or theorem statement."""
+    _, orig_hash = extract_locked_skeleton(original_lean)
+    _, rep_hash = extract_locked_skeleton(repaired_lean)
+    if orig_hash != rep_hash:
+        return (
+            False,
+            f"LOCK_VIOLATION: repair mutated locked definitions/assumptions/theorem statement "
+            f"(expected={orig_hash[:16]}, got={rep_hash[:16]})",
+        )
+    return True, orig_hash
+
+
+def audit_lean_certificate(lean_source: str) -> List[str]:
+    """Reject unfinished proofs (`sorry`/`admit`) or extra axioms/unsafe escapes."""
+    errors: List[str] = []
+    stripped = _strip_line_comments(lean_source)
+    for label, pat in _FORBIDDEN_PATTERNS:
+        if pat.search(stripped):
+            errors.append(f"LEAN_AUDIT_FAIL: forbidden construct `{label}` detected in certificate")
+    if "set_option autoImplicit false" not in lean_source:
+        errors.append("LEAN_AUDIT_FAIL: missing `set_option autoImplicit false` header")
+    return errors
+
+
+def _emit_object_lean(obj: ObjectSpec) -> str:
+    oid = _lean_ident(obj.object_id)
+    lines = [f"structure Obj_{oid} where"]
+    for f in obj.fields:
+        fid = _lean_ident(f.name)
+        lines.append(f"  {fid} : Float")
+    lines.append("")
+    preds: List[str] = []
+    for f in obj.fields:
+        fid = _lean_ident(f.name)
+        if f.lower is not None:
+            op = "<" if f.strict_lower else "<="
+            preds.append(f"({f.lower!r} {op} s.{fid})")
+        if f.upper is not None:
+            op = "<" if f.strict_upper else "<="
+            preds.append(f"(s.{fid} {op} {f.upper!r})")
+    body = " /\\ ".join(preds) if preds else "True"
+    lines.append(f"def Domain_{oid} (s : Obj_{oid}) : Prop :=")
+    lines.append(f"  {body}")
+    return "\n".join(lines)
+
+
+def _emit_morphism_lean(m: MorphismSpec) -> str:
+    mid = _lean_ident(m.morphism_id)
+    src = _lean_ident(m.src)
+    dst = _lean_ident(m.dst)
+    lines = [
+        f"-- Law `{m.morphism_id}` (provenance: {m.provenance}; expr: {m.law_expr})",
+        f"structure Law_{mid} where",
+        f"  run : Obj_{src} -> Obj_{dst}",
+        f"  domain_ok : forall x : Obj_{src}, Domain_{src} x -> Domain_{dst} (run x)",
+        "",
+        f"theorem {mid}_domain_preserved (f : Law_{mid}) (x : Obj_{src}) (hx : Domain_{src} x) :",
+        f"    Domain_{dst} (f.run x) := by",
+        f"-- BEGIN_PROOF:{mid}_domain_preserved",
+        f"  exact f.domain_ok x hx",
+        f"-- END_PROOF:{mid}_domain_preserved",
+    ]
+    return "\n".join(lines)
+
+
+def generate_mechanism_lean(mech: MechanismRecord) -> Tuple[str, str]:
+    """Generate Lean 4.35 certificate source + locked skeleton SHA-256 for a mechanism."""
+    ns = _lean_ident(mech.mechanism_id)
+    parts: List[str] = [
+        f"-- FormalGen Lean 4 Certificate for `{mech.mechanism_id}` ({mech.title})",
+        f"-- Source: {mech.source_ref} | Record SHA-256: {mech.sha256()}",
+        "set_option autoImplicit false",
+        "",
+        f"namespace FormalGen.{ns}",
+        "",
+    ]
+
+    for obj in mech.objects:
+        parts.append(_emit_object_lean(obj))
+        parts.append("")
+
+    for m in mech.morphisms:
+        parts.append(_emit_morphism_lean(m))
+        parts.append("")
+
+    # Emit mechanical 2-step composition lemma if consecutive morphisms exist
+    mmap = mech.morphism_map()
+    if len(mech.morphisms) >= 2:
+        m0 = mech.morphisms[0]
+        next_ms = [m for m in mech.morphisms if m.src == m0.dst]
+        if next_ms:
+            m1 = next_ms[0]
+            id0, id1 = _lean_ident(m0.morphism_id), _lean_ident(m1.morphism_id)
+            s0, d1 = _lean_ident(m0.src), _lean_ident(m1.dst)
+            parts.extend(
+                [
+                    f"theorem compose_{id0}_{id1}_domain_preserved",
+                    f"    (f : Law_{id0}) (g : Law_{id1})",
+                    f"    (x : Obj_{s0}) (hx : Domain_{s0} x) :",
+                    f"    Domain_{d1} (g.run (f.run x)) := by",
+                    f"-- BEGIN_PROOF:compose_{id0}_{id1}",
+                    f"  exact g.domain_ok (f.run x) (f.domain_ok x hx)",
+                    f"-- END_PROOF:compose_{id0}_{id1}",
+                    "",
+                ]
+            )
+
+    parts.append(f"end FormalGen.{ns}")
+    lean_code = "\n".join(parts) + "\n"
+    _, lock_sha = extract_locked_skeleton(lean_code)
+    return lean_code, lock_sha
+
+
+def generate_chain_reuse_lean(chain: CertifiedChainProof) -> Tuple[str, str]:
+    """Emit zero-search domain-preservation Lean 4 theorem assembling a multi-mechanism chain."""
+    cid = _lean_ident("_".join(chain.mechanisms))
+    steps = list(chain.morphism_steps)
+    n = len(steps)
+    lines = [
+        f"-- FormalGen Proof-Reuse Chain Certificate: {chain.chain_id}",
+        f"-- Chain SHA-256: {chain.certificate_sha256}",
+        "set_option autoImplicit false",
+        "",
+        f"namespace FormalGen.Chain_{cid}",
+        "",
+        "theorem chain_domain_preserved",
+    ]
+    # Generic polymorphic chain composition theorem matching exact step count
+    type_params = " ".join(f"(X{i} : Type)" for i in range(n + 1))
+    dom_params = " ".join(f"(D{i} : X{i} -> Prop)" for i in range(n + 1))
+    fn_params = " ".join(f"(f{i} : X{i} -> X{i + 1})" for i in range(n))
+    pf_params = " ".join(
+        f"(h{i} : forall x : X{i}, D{i} x -> D{i + 1} (f{i} x))" for i in range(n)
+    )
+    nested_apply = "x0"
+    for i in range(n):
+        nested_apply = f"f{i} ({nested_apply})"
+    nested_proof = "hx0"
+    for i in range(n):
+        nested_proof = f"h{i} _ ({nested_proof})"
+
+    lines.extend(
+        [
+            f"    {type_params}",
+            f"    {dom_params}",
+            f"    {fn_params}",
+            f"    {pf_params}",
+            "    (x0 : X0) (hx0 : D0 x0) :",
+            f"    D{n} ({nested_apply}) := by",
+            f"-- BEGIN_PROOF:chain_{cid}",
+            f"  exact {nested_proof}",
+            f"-- END_PROOF:chain_{cid}",
+            "",
+            f"end FormalGen.Chain_{cid}",
+            "",
+        ]
+    )
+    code = "\n".join(lines)
+    _, lock_sha = extract_locked_skeleton(code)
+    return code, lock_sha
+
+
+@dataclass(frozen=True)
+class LeanCertificationResult:
+    passed: bool
+    status: str  # "lean_kernel_verified" | "audited_no_lean_binary" | "failed"
+    lean_binary_available: bool
+    lock_sha256: str
+    certificate_sha256: str
+    audit_errors: Tuple[str, ...]
+    compiler_output: str
+
+
+def certify_lean_source(
+    lean_source: str,
+    original_locked_source: Optional[str] = None,
+    timeout_seconds: int = 30,
+) -> LeanCertificationResult:
+    """Audit (and kernel-check if `lean` is installed) a FormalGen Lean 4 certificate."""
+    audit_errs = list(audit_lean_certificate(lean_source))
+    _, lock_sha = extract_locked_skeleton(lean_source)
+    cert_sha = hashlib.sha256(lean_source.encode("utf-8")).hexdigest()
+
+    if original_locked_source is not None:
+        ok_lock, msg = verify_repair_preserves_lock(original_locked_source, lean_source)
+        if not ok_lock:
+            audit_errs.append(msg)
+
+    if audit_errs:
+        return LeanCertificationResult(
+            passed=False,
+            status="failed",
+            lean_binary_available=shutil.which("lean") is not None,
+            lock_sha256=lock_sha,
+            certificate_sha256=cert_sha,
+            audit_errors=tuple(audit_errs),
+            compiler_output="",
+        )
+
+    lean_bin = shutil.which("lean")
+    if lean_bin is None:
+        return LeanCertificationResult(
+            passed=True,
+            status="audited_no_lean_binary",
+            lean_binary_available=False,
+            lock_sha256=lock_sha,
+            certificate_sha256=cert_sha,
+            audit_errors=(),
+            compiler_output="lean binary not on PATH; static lock + axiom audit passed",
+        )
+
+    with tempfile.TemporaryDirectory(prefix="formalgen_lean_") as td:
+        fp = Path(td) / "Certificate.lean"
+        fp.write_text(lean_source, encoding="utf-8")
+        proc = subprocess.run(
+            [lean_bin, str(fp)],
+            capture_output=True,
+            text=True,
+            timeout=timeout_seconds,
+        )
+        out = (proc.stdout + "\n" + proc.stderr).strip()
+        if proc.returncode != 0:
+            return LeanCertificationResult(
+                passed=False,
+                status="failed",
+                lean_binary_available=True,
+                lock_sha256=lock_sha,
+                certificate_sha256=cert_sha,
+                audit_errors=(f"LEAN_KERNEL_ERROR: exit={proc.returncode}",),
+                compiler_output=out,
+            )
+        return LeanCertificationResult(
+            passed=True,
+            status="lean_kernel_verified",
+            lean_binary_available=True,
+            lock_sha256=lock_sha,
+            certificate_sha256=cert_sha,
+            audit_errors=(),
+            compiler_output=out,
+        )

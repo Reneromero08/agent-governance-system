@@ -1,0 +1,804 @@
+"""Four-stage FormalGen pipeline: Corpus -> Compose -> Discover -> Test & Verify.
+
+Wires the categorical core (``schema``/``composer``/``lean_certifier``), the
+compositional graph, and the genetic mutators into one custody-bearing flow.
+Every accepted mechanism and every certified chain emits a canonical
+``thought.catalytic_receipt.v1`` receipt on the ``formula_evidence`` layer,
+loaded from ``THOUGHT/LAB/_lib/receipt.py`` under a private module name so it
+can never collide with another lab's ``_lib`` package.
+
+Run the miniature end-to-end check with:
+
+    PYTHONDONTWRITEBYTECODE=1 python3 FORMALGEN/formalgen/pipeline.py --self-test
+"""
+from __future__ import annotations
+
+import importlib.util
+import math
+import re
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+
+if __package__:
+    from .composer import CertifiedChainProof, assemble_domain_chain_proof, validate_mechanism_diagram
+    from .lean_certifier import (
+        LeanCertificationResult,
+        certify_lean_source,
+        generate_chain_reuse_lean,
+        generate_mechanism_lean,
+    )
+    from .schema import (
+        DIM_DIMENSIONLESS,
+        DIM_SPECTRAL,
+        PROVENANCE_TAGS,
+        FieldSpec,
+        MechanismRecord,
+        MorphismSpec,
+        ObjectSpec,
+        sha256_record,
+    )
+else:  # executed directly as a script
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from formalgen.composer import (  # type: ignore[no-redef]
+        CertifiedChainProof,
+        assemble_domain_chain_proof,
+        validate_mechanism_diagram,
+    )
+    from formalgen.lean_certifier import (  # type: ignore[no-redef]
+        LeanCertificationResult,
+        certify_lean_source,
+        generate_chain_reuse_lean,
+        generate_mechanism_lean,
+    )
+    from formalgen.schema import (  # type: ignore[no-redef]
+        DIM_DIMENSIONLESS,
+        DIM_SPECTRAL,
+        PROVENANCE_TAGS,
+        FieldSpec,
+        MechanismRecord,
+        MorphismSpec,
+        ObjectSpec,
+        sha256_record,
+    )
+
+RECEIPT_LAYER = "formula_evidence"
+RECEIPT_SCHEMA = "thought.catalytic_receipt.v1"
+_RECEIPT_MODULE_NAME = "formalgen_lab_receipt_v1"
+_SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+_EMPTY_CORPUS_SHA = sha256_record({"formalgen": "corpus", "state": "empty"})
+_COMPILER_OUTPUT_LIMIT = 2000
+
+
+# --------------------------------------------------------------------- receipt
+def _find_receipt_path() -> Path:
+    direct = Path(__file__).resolve().parents[2] / "_lib" / "receipt.py"
+    if direct.is_file():
+        return direct
+    for parent in Path(__file__).resolve().parents:
+        candidate = parent / "_lib" / "receipt.py"
+        if candidate.is_file():
+            return candidate
+    raise ImportError("Cannot locate THOUGHT/LAB/_lib/receipt.py for the FORMALGEN pipeline")
+
+
+def _load_receipt_module() -> Any:
+    """Load the Lab receipt shim under a private name (no ``_lib`` collisions)."""
+    loaded = sys.modules.get(_RECEIPT_MODULE_NAME)
+    if loaded is not None:
+        return loaded
+    path = _find_receipt_path()
+    spec = importlib.util.spec_from_file_location(_RECEIPT_MODULE_NAME, str(path))
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Cannot create module spec for receipt shim at {path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[_RECEIPT_MODULE_NAME] = module
+    spec.loader.exec_module(module)
+    if getattr(module, "SCHEMA_ID", None) != RECEIPT_SCHEMA:
+        raise ImportError(
+            f"Unexpected receipt schema {getattr(module, 'SCHEMA_ID', None)!r}; expected {RECEIPT_SCHEMA!r}"
+        )
+    return module
+
+
+def _checked_parent_hash(parent_receipt_hash: Optional[str]) -> Optional[str]:
+    if parent_receipt_hash is None:
+        return None
+    if not _SHA256_RE.match(parent_receipt_hash):
+        raise ValueError(f"parent_receipt_hash {parent_receipt_hash!r} is not a 64-hex SHA-256 digest")
+    return parent_receipt_hash
+
+
+# --------------------------------------------------------------- source review
+@dataclass(frozen=True)
+class SourceReviewVerdict:
+    passed: bool
+    issues: Tuple[str, ...]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"passed": self.passed, "issues": list(self.issues)}
+
+
+def source_review(mech: MechanismRecord) -> SourceReviewVerdict:
+    """Corpus-stage fail-closed review of a candidate mechanism record."""
+    issues: List[str] = []
+
+    if not mech.source_ref or not mech.source_ref.strip():
+        issues.append("S0: source_ref is empty")
+
+    object_map = mech.object_map()
+    for role, object_id in (("entry", mech.entry_object), ("exit", mech.exit_object)):
+        obj = object_map.get(object_id)
+        if obj is None:
+            continue  # C0/C1 diagram errors report the missing object
+        if not obj.has_recorded_domain():
+            issues.append(f"S1: {role} object {object_id!r} has no recorded domain condition")
+
+    for morphism in mech.morphisms:
+        if morphism.provenance not in PROVENANCE_TAGS:
+            issues.append(
+                f"S2: morphism {morphism.morphism_id!r} has invalid provenance {morphism.provenance!r}"
+            )
+
+    issues.extend(validate_mechanism_diagram(mech))
+
+    has_witness = any(obj.witness is not None for obj in mech.objects)
+    if not mech.predeclared_test_criteria and not has_witness:
+        issues.append("S3: no predeclared test criterion and no recorded witness state")
+
+    return SourceReviewVerdict(passed=not issues, issues=tuple(issues))
+
+
+# ------------------------------------------------------------ numerical testing
+@dataclass(frozen=True)
+class NumericalTestSpec:
+    test_id: str
+    description: str
+    evaluator: Callable[[], float]
+    predicted: float
+    rel_tol: float = 0.05
+
+
+def run_numerical_test(spec: NumericalTestSpec) -> Dict[str, Any]:
+    """Evaluate a predeclared numerical prediction against its measured value."""
+    result: Dict[str, Any] = {
+        "test_id": spec.test_id,
+        "description": spec.description,
+        "predicted": float(spec.predicted),
+        "rel_tol": float(spec.rel_tol),
+        "actual": None,
+        "relative_error": None,
+        "passed": False,
+        "error": None,
+    }
+    if not math.isfinite(spec.predicted):
+        result["error"] = "predicted value is not finite"
+        return result
+    if not math.isfinite(spec.rel_tol) or spec.rel_tol < 0.0:
+        result["error"] = "rel_tol must be a finite non-negative number"
+        return result
+
+    try:
+        actual = float(spec.evaluator())
+    except Exception as exc:  # noqa: BLE001 - measurement failures must fail closed, not crash
+        result["error"] = f"{type(exc).__name__}: {exc}"
+        return result
+    if not math.isfinite(actual):
+        result["error"] = "evaluator returned a non-finite value"
+        return result
+
+    denominator = abs(spec.predicted) if spec.predicted != 0.0 else 1.0
+    relative_error = abs(actual - spec.predicted) / denominator
+    result["actual"] = actual
+    result["relative_error"] = relative_error
+    result["passed"] = relative_error <= spec.rel_tol
+    return result
+
+
+# --------------------------------------------------------------- acceptance
+@dataclass(frozen=True)
+class PipelineAcceptanceRecord:
+    mechanism_id: str
+    record_sha256: str
+    source_review: SourceReviewVerdict
+    lean_certification: Dict[str, Any]
+    numerical_results: Tuple[Dict[str, Any], ...]
+    canonical_receipt: Dict[str, Any]
+    accepted: bool
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "mechanism_id": self.mechanism_id,
+            "record_sha256": self.record_sha256,
+            "source_review": self.source_review.to_dict(),
+            "lean_certification": dict(self.lean_certification),
+            "numerical_results": [dict(r) for r in self.numerical_results],
+            "canonical_receipt": dict(self.canonical_receipt),
+            "accepted": self.accepted,
+        }
+
+
+def _lean_result_dict(result: LeanCertificationResult) -> Dict[str, Any]:
+    output = result.compiler_output or ""
+    if len(output) > _COMPILER_OUTPUT_LIMIT:
+        output = output[:_COMPILER_OUTPUT_LIMIT] + "...[truncated]"
+    return {
+        "passed": result.passed,
+        "status": result.status,
+        "lean_binary_available": result.lean_binary_available,
+        "lock_sha256": result.lock_sha256,
+        "certificate_sha256": result.certificate_sha256,
+        "audit_errors": list(result.audit_errors),
+        "compiler_output": output,
+    }
+
+
+# ------------------------------------------------------------------- pipeline
+class FormalGenPipeline:
+    """Corpus -> Compose -> Discover -> Test & Verify, with custody at each step."""
+
+    def __init__(self) -> None:
+        self._receipt = _load_receipt_module()
+        self._mechanisms: Dict[str, MechanismRecord] = {}
+        self._records: Dict[str, PipelineAcceptanceRecord] = {}
+        self._registration_order: List[str] = []
+        self._chain_results: List[Dict[str, Any]] = []
+        self._last_receipt_hash: Optional[str] = None
+
+    # ------------------------------------------------------------- accessors
+    @property
+    def receipt_module(self) -> Any:
+        return self._receipt
+
+    @property
+    def last_receipt_hash(self) -> Optional[str]:
+        return self._last_receipt_hash
+
+    def registered_mechanisms(self) -> Tuple[MechanismRecord, ...]:
+        return tuple(self._mechanisms[mid] for mid in self._registration_order)
+
+    def acceptance_record(self, mechanism_id: str) -> PipelineAcceptanceRecord:
+        try:
+            return self._records[mechanism_id]
+        except KeyError:
+            raise KeyError(f"Mechanism {mechanism_id!r} is not registered in this pipeline") from None
+
+    # ------------------------------------------------------- stage 1+4: corpus
+    def register_mechanism(
+        self,
+        mech: MechanismRecord,
+        numerical_tests: Sequence[NumericalTestSpec] = (),
+        parent_receipt_hash: Optional[str] = None,
+    ) -> PipelineAcceptanceRecord:
+        """Run source review, Lean certification, and numerical tests; emit a receipt."""
+        if mech.mechanism_id in self._records:
+            raise ValueError(f"Mechanism {mech.mechanism_id!r} is already registered")
+        parent_hash = _checked_parent_hash(parent_receipt_hash)
+
+        review = source_review(mech)
+        record_sha256 = mech.sha256()
+
+        lean_code, _lock_sha = generate_mechanism_lean(mech)
+        lean_result = certify_lean_source(lean_code)
+        lean_info = _lean_result_dict(lean_result)
+
+        numerical_results = tuple(run_numerical_test(spec) for spec in numerical_tests)
+        numerics_ok = all(result["passed"] for result in numerical_results)
+
+        acceptance_payload = {
+            "mechanism_id": mech.mechanism_id,
+            "record_sha256": record_sha256,
+            "source_review": review.to_dict(),
+            "lean_status": lean_info["status"],
+            "lean_lock_sha256": lean_info["lock_sha256"],
+            "numerical_results": [dict(r) for r in numerical_results],
+        }
+        pre_sha256 = parent_hash or _EMPTY_CORPUS_SHA
+        post_sha256 = sha256_record(acceptance_payload)
+
+        receipt = self._receipt.build_receipt(
+            layer=RECEIPT_LAYER,
+            operation="formalgen_register_mechanism",
+            pre_sha256=pre_sha256,
+            post_sha256=post_sha256,
+            parent_receipt_hash=parent_hash,
+            pure_catalytic=(pre_sha256 == post_sha256),
+            metadata={
+                "pipeline": "formalgen",
+                "stage": "test_and_verify",
+                "mechanism_id": mech.mechanism_id,
+                "door": mech.door,
+                "source_ref": mech.source_ref,
+                "record_sha256": record_sha256,
+                "mutation_operator": mech.mutation_operator,
+                "parent_mechanisms": list(mech.parent_mechanisms),
+                "source_review_passed": review.passed,
+                "source_review_issues": list(review.issues),
+                "lean_status": lean_info["status"],
+                "lean_lock_sha256": lean_info["lock_sha256"],
+                "numerical_tests_run": len(numerical_results),
+                "numerical_tests_passed": sum(1 for r in numerical_results if r["passed"]),
+            },
+        )
+        receipt_errors = tuple(self._receipt.verify_receipt(receipt))
+
+        accepted = review.passed and lean_result.passed and numerics_ok and not receipt_errors
+        record = PipelineAcceptanceRecord(
+            mechanism_id=mech.mechanism_id,
+            record_sha256=record_sha256,
+            source_review=review,
+            lean_certification=lean_info,
+            numerical_results=numerical_results,
+            canonical_receipt=receipt,
+            accepted=accepted,
+        )
+
+        self._mechanisms[mech.mechanism_id] = mech
+        self._records[mech.mechanism_id] = record
+        self._registration_order.append(mech.mechanism_id)
+        self._last_receipt_hash = receipt["receipt_hash"]
+        return record
+
+    # ---------------------------------------------------- stage 2+3: chain
+    def certify_chain(
+        self,
+        mechanism_ids: Sequence[str],
+        parent_receipt_hash: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Assemble, Lean-certify, and receipt a zero-search compositional chain."""
+        ids = tuple(mechanism_ids)
+        result: Dict[str, Any] = {
+            "chain_id": " -> ".join(ids),
+            "mechanisms": list(ids),
+            "certified": False,
+            "reason": None,
+            "chain_certificate_sha256": None,
+            "chain_proof": None,
+            "lean": None,
+            "canonical_receipt": None,
+            "receipt_errors": [],
+        }
+
+        def _fail(reason: str) -> Dict[str, Any]:
+            result["reason"] = reason
+            self._chain_results.append(dict(result))
+            return result
+
+        if len(ids) < 2:
+            return _fail("a certified chain requires at least two mechanisms")
+        if len(set(ids)) != len(ids):
+            return _fail("chain mechanisms must be distinct")
+        missing = [mid for mid in ids if mid not in self._records]
+        if missing:
+            return _fail(f"unregistered mechanisms: {missing}")
+        rejected = [mid for mid in ids if not self._records[mid].accepted]
+        if rejected:
+            return _fail(f"mechanisms failed registration acceptance: {rejected}")
+
+        chain_parent_hash: Optional[str]
+        try:
+            chain_parent_hash = _checked_parent_hash(parent_receipt_hash)
+        except ValueError as exc:
+            return _fail(str(exc))
+
+        try:
+            proof: CertifiedChainProof = assemble_domain_chain_proof([self._mechanisms[mid] for mid in ids])
+        except (KeyError, ValueError) as exc:
+            return _fail(f"chain proof assembly failed: {exc}")
+
+        lean_code, _lock_sha = generate_chain_reuse_lean(proof)
+        lean_result = certify_lean_source(lean_code)
+        lean_info = _lean_result_dict(lean_result)
+
+        registration_hashes = [self._records[mid].canonical_receipt["receipt_hash"] for mid in ids]
+        pre_sha256 = chain_parent_hash or sha256_record(
+            {"chain_inputs": registration_hashes, "mechanisms": list(ids)}
+        )
+        post_sha256 = sha256_record(
+            {
+                "chain_id": proof.chain_id,
+                "mechanisms": list(proof.mechanisms),
+                "chain_certificate_sha256": proof.certificate_sha256,
+                "lean_lock_sha256": lean_info["lock_sha256"],
+                "lean_status": lean_info["status"],
+            }
+        )
+        receipt = self._receipt.build_receipt(
+            layer=RECEIPT_LAYER,
+            operation="formalgen_certify_chain",
+            pre_sha256=pre_sha256,
+            post_sha256=post_sha256,
+            parent_receipt_hash=chain_parent_hash or registration_hashes[-1],
+            pure_catalytic=(pre_sha256 == post_sha256),
+            metadata={
+                "pipeline": "formalgen",
+                "stage": "compose_discover",
+                "chain_id": proof.chain_id,
+                "mechanisms": list(proof.mechanisms),
+                "chain_certificate_sha256": proof.certificate_sha256,
+                "chain_parent_receipt_hashes": registration_hashes,
+                "lean_status": lean_info["status"],
+                "lean_lock_sha256": lean_info["lock_sha256"],
+                "zero_search_assembled": proof.zero_search_assembled,
+                "reused_proof_count": len(proof.reused_proof_ids),
+                "combined_assumptions": list(proof.combined_assumptions),
+            },
+        )
+        receipt_errors = list(self._receipt.verify_receipt(receipt))
+        certification_ok = lean_result.passed and not receipt_errors
+
+        result.update(
+            {
+                "certified": bool(certification_ok),
+                "reason": None if certification_ok else "chain certification failed",
+                "chain_certificate_sha256": proof.certificate_sha256,
+                "chain_proof": {
+                    "morphism_steps": list(proof.morphism_steps),
+                    "reused_proof_ids": list(proof.reused_proof_ids),
+                    "transfer_witnesses": [dict(w) for w in proof.transfer_witnesses],
+                    "combined_assumptions": list(proof.combined_assumptions),
+                    "final_object": proof.final_object,
+                    "zero_search_assembled": proof.zero_search_assembled,
+                },
+                "lean": lean_info,
+                "canonical_receipt": receipt,
+                "receipt_errors": receipt_errors,
+            }
+        )
+        self._last_receipt_hash = receipt["receipt_hash"]
+        self._chain_results.append(dict(result))
+        return result
+
+    # -------------------------------------------------------------- reporting
+    def summary(self) -> Dict[str, Any]:
+        accepted = [mid for mid in self._registration_order if self._records[mid].accepted]
+        rejected = {
+            mid: {
+                "source_review_issues": list(self._records[mid].source_review.issues),
+                "lean_passed": bool(self._records[mid].lean_certification.get("passed")),
+                "failed_numerical_tests": [
+                    result["test_id"]
+                    for result in self._records[mid].numerical_results
+                    if not result["passed"]
+                ],
+            }
+            for mid in self._registration_order
+            if not self._records[mid].accepted
+        }
+        operator_counts: Dict[str, int] = {}
+        lean_status_counts: Dict[str, int] = {}
+        tests_run = 0
+        tests_passed = 0
+        for mid in self._registration_order:
+            record = self._records[mid]
+            operator = self._mechanisms[mid].mutation_operator or "none"
+            operator_counts[operator] = operator_counts.get(operator, 0) + 1
+            status = str(record.lean_certification.get("status"))
+            lean_status_counts[status] = lean_status_counts.get(status, 0) + 1
+            tests_run += len(record.numerical_results)
+            tests_passed += sum(1 for r in record.numerical_results if r["passed"])
+
+        certified_chains = [c for c in self._chain_results if c["certified"]]
+        return {
+            "registered_mechanisms": len(self._registration_order),
+            "accepted_mechanisms": len(accepted),
+            "accepted_mechanism_ids": accepted,
+            "rejected_mechanisms": rejected,
+            "mutation_operator_counts": operator_counts,
+            "lean_status_counts": lean_status_counts,
+            "numerical_tests": {"run": tests_run, "passed": tests_passed},
+            "certified_chains": len(certified_chains),
+            "failed_chains": len(self._chain_results) - len(certified_chains),
+            "chain_ids": [c["chain_id"] for c in certified_chains],
+            "last_receipt_hash": self._last_receipt_hash,
+        }
+
+
+# ------------------------------------------------------------------- self-test
+def _self_test() -> int:
+    if __package__:
+        from .compositional_graph import CompositionalGraph
+        from .mutators import (
+            fault_check_mutation,
+            mutate_addition,
+            mutate_crossover,
+            mutate_substitution,
+        )
+    else:
+        from formalgen.compositional_graph import CompositionalGraph  # type: ignore[no-redef]
+        from formalgen.mutators import (  # type: ignore[no-redef]
+            fault_check_mutation,
+            mutate_addition,
+            mutate_crossover,
+            mutate_substitution,
+        )
+
+    def spectrum_field(name: str, label: str) -> FieldSpec:
+        return FieldSpec(
+            name=name,
+            label=label,
+            dim=DIM_SPECTRAL,
+            math_type="eigen_spectrum",
+            lower=0.05,
+            upper=0.5,
+        )
+
+    probe = MechanismRecord(
+        mechanism_id="m1_spectral_probe",
+        title="Spectral probe",
+        door="FORMALGEN",
+        source_ref="self-test://formalgen/spectral_probe",
+        objects=(
+            ObjectSpec(
+                object_id="probe_spec",
+                fields=(
+                    FieldSpec(
+                        name="participation_ratio",
+                        label="participation_ratio",
+                        dim=DIM_DIMENSIONLESS,
+                        math_type="scalar",
+                        lower=0.1,
+                        upper=0.6,
+                    ),
+                ),
+            ),
+            ObjectSpec(
+                object_id="probe_spectrum",
+                fields=(
+                    spectrum_field("spectrum_profile", "cumulative_variance_spectrum"),
+                    FieldSpec(
+                        name="spectral_entropy",
+                        label="entropy_gradient",
+                        dim=DIM_DIMENSIONLESS,
+                        math_type="scalar",
+                        lower=0.0,
+                        upper=1.0,
+                    ),
+                ),
+            ),
+        ),
+        morphisms=(
+            MorphismSpec(
+                morphism_id="m1_spectral_map",
+                src="probe_spec",
+                dst="probe_spectrum",
+                law_expr="spectrum(x)",
+                provenance="source",
+                domain_proof_id="proof_m1_spectral_map",
+                assumptions=("linear_response_regime",),
+            ),
+        ),
+        entry_object="probe_spec",
+        exit_object="probe_spectrum",
+        predeclared_test_criteria=("participation ratio within [0.1, 0.6]",),
+    )
+
+    fit = MechanismRecord(
+        mechanism_id="m2_spectral_decay_fit",
+        title="Spectral decay fit",
+        door="FORMALGEN",
+        source_ref="self-test://formalgen/spectral_decay_fit",
+        objects=(
+            ObjectSpec(
+                object_id="spectrum_in",
+                fields=(
+                    FieldSpec(
+                        name="spectrum",
+                        label="cumulative_variance_spectrum",
+                        dim=DIM_SPECTRAL,
+                        math_type="eigen_spectrum",
+                        lower=0.01,
+                        upper=0.8,
+                    ),
+                ),
+            ),
+            ObjectSpec(
+                object_id="decay_report",
+                fields=(
+                    FieldSpec(
+                        name="alpha",
+                        label="power_law_alpha",
+                        dim=DIM_DIMENSIONLESS,
+                        math_type="scalar",
+                        lower=1.0,
+                        upper=3.0,
+                    ),
+                ),
+            ),
+        ),
+        morphisms=(
+            MorphismSpec(
+                morphism_id="m2_decay_fit",
+                src="spectrum_in",
+                dst="decay_report",
+                law_expr="fit_alpha(x)",
+                provenance="derived",
+                domain_proof_id="proof_m2_decay_fit",
+            ),
+        ),
+        entry_object="spectrum_in",
+        exit_object="decay_report",
+        predeclared_test_criteria=("fitted decay exponent in [1.0, 3.0]",),
+    )
+
+    pipeline = FormalGenPipeline()
+
+    probe_record = pipeline.register_mechanism(
+        probe,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="probe_participation_ratio",
+                description="Participation ratio reproduces the reported 0.30",
+                evaluator=lambda: 0.302,
+                predicted=0.30,
+            ),
+        ),
+    )
+    assert probe_record.accepted, f"probe registration rejected: {probe_record.source_review.issues}"
+    assert pipeline.receipt_module.verify_receipt(probe_record.canonical_receipt) == []
+
+    fit_record = pipeline.register_mechanism(
+        fit,
+        numerical_tests=(
+            NumericalTestSpec(
+                test_id="fit_decay_exponent",
+                description="Decay exponent reproduces the reported -1.50",
+                evaluator=lambda: -1.55,
+                predicted=-1.50,
+            ),
+        ),
+        parent_receipt_hash=probe_record.canonical_receipt["receipt_hash"],
+    )
+    assert fit_record.accepted, f"fit registration rejected: {fit_record.source_review.issues}"
+    assert (
+        fit_record.canonical_receipt["parent_receipt_hash"]
+        == probe_record.canonical_receipt["receipt_hash"]
+    )
+
+    # Discover: Fig. 5 tiering and zero-search chain enumeration. The reverse
+    # pair (M2.entry -> M1.exit) is a typed edge whose required entropy input is
+    # unfilled, so only the forward boundary survives into the compositional tier.
+    graph = CompositionalGraph([probe, fit])
+    benchmark = graph.benchmark_pruning()
+    assert benchmark["total_directed_object_pairs"] == 8, benchmark
+    assert benchmark["kg_edge_count"] == 2, benchmark
+    assert benchmark["typed_edge_count"] == 2, benchmark
+    assert benchmark["compositional_edge_count"] == 1, benchmark
+    assert abs(benchmark["typing_pruning_fraction"] - 0.75) < 1e-12, benchmark
+    assert abs(benchmark["compositional_pruning_fraction"] - 0.875) < 1e-12, benchmark
+    assert benchmark["kg_precision"] == 0.5 and benchmark["typed_precision"] == 0.5, benchmark
+    assert benchmark["compositional_precision"] == 1.0, benchmark
+
+    chains = graph.enumerate_certified_chains(max_length=3, max_chains=50)
+    assert chains["total_certified_chains"] == 1, chains
+    assert chains["chains_by_length"]["2"] == 1, chains
+    assert chains["chains_by_length"]["3"] == 0, chains
+    assert chains["sample_chains"][0]["chain_id"] == "m1_spectral_probe -> m2_spectral_decay_fit"
+
+    chain_result = pipeline.certify_chain(("m1_spectral_probe", "m2_spectral_decay_fit"))
+    assert chain_result["certified"], chain_result["reason"]
+    assert chain_result["receipt_errors"] == []
+    assert pipeline.receipt_module.verify_receipt(chain_result["canonical_receipt"]) == []
+
+    # Mutation stage: addition, substitution, crossover, and the fault audit.
+    tapped = mutate_addition(
+        probe,
+        "m1_tapped",
+        added_morphism=MorphismSpec(
+            morphism_id="m1_entropy_tap",
+            src="probe_spectrum",
+            dst="entropy_readout",
+            law_expr="entropy_spectrum(x)",
+            provenance="derived",
+            domain_proof_id="proof_m1_entropy_tap",
+        ),
+        extra_objects=(
+            ObjectSpec(
+                object_id="entropy_readout",
+                fields=(
+                    FieldSpec(
+                        name="entropy_gradient",
+                        label="entropy_gradient",
+                        dim=DIM_DIMENSIONLESS,
+                        math_type="scalar",
+                        lower=-1.0,
+                        upper=1.0,
+                    ),
+                ),
+            ),
+        ),
+    )
+    assert tapped.mutation_operator == "addition"
+    assert tapped.parent_mechanisms == (probe.mechanism_id,)
+    assert tapped.exit_object == probe.exit_object
+    assert tapped.morphism_map()["m1_spectral_map"].retained_from == probe.mechanism_id
+    assert fault_check_mutation(tapped) == [], fault_check_mutation(tapped)
+
+    tapped_record = pipeline.register_mechanism(
+        tapped, parent_receipt_hash=probe_record.canonical_receipt["receipt_hash"]
+    )
+    assert tapped_record.accepted, tapped_record.source_review.issues
+
+    alternative = mutate_substitution(
+        probe,
+        "m1_alternative",
+        "m1_spectral_map",
+        MorphismSpec(
+            morphism_id="m1_spectral_map",
+            src="probe_spec",
+            dst="probe_spectrum",
+            law_expr="spectrum_alt(x)",
+            provenance="standard",
+            domain_proof_id="proof_m1_spectral_map_alt",
+        ),
+    )
+    assert alternative.mutation_operator == "substitution"
+    assert fault_check_mutation(alternative) == [], fault_check_mutation(alternative)
+    boundary_violation = False
+    try:
+        mutate_substitution(
+            probe,
+            "m1_invalid",
+            "m1_spectral_map",
+            MorphismSpec(
+                morphism_id="m1_wrong_exit",
+                src="probe_spec",
+                dst="spectrum_in",
+                law_expr="x",
+                provenance="derived",
+                domain_proof_id="proof_m1_wrong_exit",
+            ),
+        )
+    except ValueError:
+        boundary_violation = True
+    assert boundary_violation, "substitution must reject a changed input/output boundary"
+
+    crossed = mutate_crossover(
+        recipient=fit,
+        donor=tapped,
+        new_mechanism_id="m2_with_entropy_tap",
+        donor_morphism_ids=("m1_entropy_tap",),
+        entry_map=MorphismSpec(
+            morphism_id="x_entry",
+            src="decay_report",
+            dst="probe_spectrum",
+            law_expr="x",
+            provenance="derived",
+            domain_proof_id="proof_x_entry",
+        ),
+        exit_map=MorphismSpec(
+            morphism_id="x_exit",
+            src="entropy_readout",
+            dst="decay_report",
+            law_expr="x",
+            provenance="derived",
+            domain_proof_id="proof_x_exit",
+        ),
+    )
+    assert crossed.mutation_operator == "crossover"
+    assert crossed.parent_mechanisms == (fit.mechanism_id, tapped.mechanism_id)
+    assert fault_check_mutation(crossed) == [], fault_check_mutation(crossed)
+    crossed_ids = {m.morphism_id for m in crossed.morphisms}
+    assert crossed_ids >= {"m2_decay_fit", "m1_entropy_tap", "x_entry", "x_exit"}
+
+    for mechanism_id in ("m1_spectral_probe", "m2_spectral_decay_fit", "m1_tapped"):
+        record = pipeline.acceptance_record(mechanism_id)
+        assert pipeline.receipt_module.verify_receipt(record.canonical_receipt) == []
+
+    tally = pipeline.summary()
+    assert tally["registered_mechanisms"] == 3, tally
+    assert tally["accepted_mechanisms"] == 3, tally
+    assert tally["certified_chains"] == 1, tally
+    assert tally["numerical_tests"] == {"run": 2, "passed": 2}, tally
+
+    print(f"pruning={benchmark['typing_pruning_fraction']:.3f} chains={chains['total_certified_chains']}")
+    print(f"summary={tally['registered_mechanisms']} accepted, {tally['certified_chains']} chain certified")
+    print("FORMALGEN_PIPELINE_SELF_TEST_PASS")
+    return 0
+
+
+if __name__ == "__main__":
+    if "--self-test" in sys.argv:
+        raise SystemExit(_self_test())
+    print("Run with --self-test to verify the FormalGen pipeline end to end.")

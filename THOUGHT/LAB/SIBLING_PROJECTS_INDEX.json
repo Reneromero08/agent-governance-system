@@ -108,6 +108,17 @@
       "cat_cas_bridge": "absorbs COMPRESSION SPC and eigenvalue-alignment proofs; imports _lib/qgt_lib shared with EIGEN_HOLO"
     },
     {
+      "name": "FORMALGEN",
+      "pillar": "P2_FORMULA",
+      "status": "ACTIVE_FRONTIER",
+      "front_door": "FORMALGEN/README.md",
+      "absorbed_from": [
+        "arXiv:2611.41809v1"
+      ],
+      "one_line_purpose": "Compositional category-theoretic formalization engine: interface typing s(x), exact rational joint feasibility, genetic mutators, Lean 4 locked-statement certifier, and formula_evidence receipts.",
+      "cat_cas_bridge": "closes the 4th thought.catalytic_receipt.v1 layer (formula_evidence); encodes Savant 5 cross-lab bridges as zero-search certified chains"
+    },
+    {
       "name": "ORACLE",
       "pillar": "P1_CATALYTIC",
       "status": "FUNCTIONAL_PROTOTYPE",

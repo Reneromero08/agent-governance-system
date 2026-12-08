@@ -1,0 +1,27 @@
+{
+  "id": "formalgen",
+  "pillar": "P2_FORMULA",
+  "status": "ACTIVE_FRONTIER",
+  "front_door": "README.md",
+  "absorbed_from": [
+    "arXiv:2611.41809v1"
+  ],
+  "one_line_purpose": "Category-theoretic mechanism algebra for THOUGHT/LAB: exact field-signature typing, rational joint feasibility, zero-search chain certificates, and Lean 4 certificates protected by a locked-statement repair guard.",
+  "honest_limitations": "A 12-mechanism Lab corpus with 3 negative controls, not the 2,225-paper materials benchmark of the source paper. Lean kernel execution requires a local `lean` binary on PATH; without it certification stops at static lock + axiom audit (`audited_no_lean_binary`) and is never claimed as verified. The feasibility screen is linear plus exact rational witness verification, so nonlinear identities (Df, Kc, c_sem) are reported as omitted constraints. Object witnesses are declared and re-checked, not physically correct. A certified chain proves diagram and rational-domain consistency, never that the underlying law is true.",
+  "do_not_cite": [
+    "the 12-mechanism corpus as a reproduction of the 2,225-paper materials benchmark",
+    "Lean kernel verification when no `lean` binary is on PATH",
+    "Df * alpha = 8e as a conserved constant (kept only as the Q49 negative control)",
+    "a zero-search chain certificate as proof of the underlying physics law"
+  ],
+  "bridges": [
+    "Savant Bridge 3 custody chain: cat_cas_xor_tape -> holo_borrow_return -> cat_chat_bundle_attest via thought.catalytic_receipt.v1",
+    "Savant Bridge 1 spectra chain: eigen_mds_spectrum -> eigen_procrustes_align and eigen_mds_spectrum -> formula_df_alpha_screen",
+    "Savant Bridge 2 phase chain: cat_chat_phase_selector -> holo_phase_cavity",
+    "Savant Bridge 4 coherence chain: formula_kuramoto_threshold -> agents_lilq_context_rescue",
+    "Savant Bridge 5 regime chain: formula_meaning_wave_speed -> agents_market_shift_regime",
+    "shares _lib/spectral.py definitions of participation ratio and power-law alpha with EIGEN_HOLO and FORMULA",
+    "pins Lean toolchain leanprover/lean4:v4.35.0 from CAT_CAS/_lib/lean/lakefile.toml"
+  ],
+  "path": "FORMALGEN"
+}

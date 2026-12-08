@@ -17,6 +17,7 @@ Single top-level navigation door across the **5 research doors** (`CAT_CAS/`, `O
 | Pillar | Project Path | Status | Front Door | Absorbed From | Purpose |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `P1_CATALYTIC` | `ORACLE/` | `FUNCTIONAL_PROTOTYPE` | `ORACLE/README.md` | -- | Standalone FastAPI plus ES6 visualizer that renders the CAT_CAS 1D-5D topological halting, Chern, Weyl, axion and Floquet oracles. |
+| `P2_FORMULA` | `FORMALGEN/` | `ACTIVE_FRONTIER` | `FORMALGEN/README.md` | arXiv:2611.41809v1 | Compositional category-theoretic formalization engine: interface typing s(x), exact rational joint feasibility, genetic mutators, Lean 4 loc |
 | `P2_FORMULA` | `FORMULA/` | `ACTIVE_FRONTIER` | `FORMULA/FORMULA_MAP.md` | COMPRESSION | Formula and physics-discovery lab: eight internal versions, its own verdict schema, a Prime Rule and a validator for E-score, Born-rule and  |
 | `P3_EIGEN_HOLO` | `EIGEN_HOLO/eigen_buddy/` | `ACTIVE_FRONTIER` | `EIGEN_HOLO/eigen_buddy/FINAL_REPORT.md` | EIGEN_BUDDY, EIGEN_ALIGNMENT, VECTOR_ELO | Complex-plane native eigen architecture: phase-native attention, a 15-section curriculum, spectral alignment and invariant search across mod |
 | `P3_EIGEN_HOLO` | `EIGEN_HOLO/holo/` | `VERIFIED_BASELINE` | `EIGEN_HOLO/holo/HOLO_HISTORY.md` | HOLO, HOLO_WEIGHTS, TINY_COMPRESS | Canonical .holo geometric-memory format, wormhole compression pipeline and single home for holographic image and LLM spectral codecs. |
