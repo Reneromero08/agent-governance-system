@@ -1,0 +1,217 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "dual_regime_boundary_state",
+  "exit_object": "dual_regime_verified_state",
+  "mechanism_id": "cat_cas_eh01_dual_regime_entropy",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Passive binary readout obeys Shannon identity I(o;x) + H(x|o) = H(x)",
+        "Active catalytic boundary evolves unitarily so operator norm 2^{-H_min} is conserved"
+      ],
+      "description": "Dual-regime entropy accounting: passive unaligned H(x|o) bounds readout opacity while active unaligned min-entropy H_min(rho_C) sets the unitary operator-norm bad-mass floor.",
+      "domain_proof_id": "proof_eh01_shannon_and_unitary_opnorm",
+      "dst": "dual_regime_verified_state",
+      "law_expr": "I_ox + H_x_given_o == H_x; H_min_post == H_min_tape; opnorm_post == 2^(-H_min_tape)",
+      "morphism_id": "dual_regime_entropy_law",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "clean_qubits_S",
+          2.0
+        ],
+        [
+          "dirty_qubits_c",
+          6.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "dual_regime_boundary_state"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Pre-evolution dual-regime state: passive readout channel capacity H_x = I_ox + H_x_given_o alongside active dirty-tape min-entropy H_min_tape.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "boundary_bandwidth_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "H_x_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "aligned_mutual_information_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "I_ox_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "wall_conditional_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "H_x_given_o_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "catalytic_min_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "H_min_tape_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 6.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "I_ox_bits",
+              1.0
+            ],
+            [
+              "H_x_given_o_bits",
+              1.0
+            ],
+            [
+              "H_x_bits",
+              -1.0
+            ]
+          ],
+          "description": "Exact Shannon partition I(o;x) + H(x|o) = H(x)",
+          "rhs": 0.0,
+          "sense": "=="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "dual_regime_boundary_state",
+      "witness": {
+        "H_min_tape_bits": 6.0,
+        "H_x_bits": 1.0,
+        "H_x_given_o_bits": 0.970951,
+        "I_ox_bits": 0.029049
+      }
+    },
+    {
+      "description": "Post-evolution verified state preserving catalytic min-entropy and bounded bad-subspace weight.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "catalytic_min_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "H_min_post_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 6.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "bad_subspace_weight_ceiling",
+          "lower": 0.0,
+          "math_type": "probability",
+          "name": "bad_weight_post",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [
+        {
+          "description": "Unitary operator-norm conservation caps bad-subspace weight at 2^S * |Bad| * 2^(-H_min)",
+          "expr": "bad_weight_post <= 4 * 2^(-H_min_post_bits)"
+        }
+      ],
+      "object_id": "dual_regime_verified_state",
+      "witness": {
+        "H_min_post_bits": 6.0,
+        "bad_weight_post": 0.0625
+      }
+    }
+  ],
+  "parent_mechanisms": [],
+  "predeclared_test_criteria": [
+    "Shannon identity |I(o;x) + H(x|o) - H(x)| < 1e-15 across eps in [0, 0.8]",
+    "AR(1) rho=0.9 inflates shot cost 19x (verified by exact formula and MC)",
+    "Unitary evolution conserves ||rho_t||_infty = 2^{-H_min} within 1e-12",
+    "Maximally unaligned tape H_min=c suppresses Bad mass by 2^c relative to pure H_min=0"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh01_dual_regime_entropy_sweep.py",
+  "title": "EH-01 Dual-Regime Entropy: Passive Readout Opacity vs. Active Catalytic Min-Entropy Leverage"
+}

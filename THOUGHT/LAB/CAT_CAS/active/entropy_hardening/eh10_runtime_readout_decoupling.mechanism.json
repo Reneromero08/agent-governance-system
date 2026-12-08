@@ -1,0 +1,226 @@
+{
+  "commutativity_claims": [
+    {
+      "claim_id": "fine_runtime_catalytic_vs_standalone",
+      "description": "Internal fine-grained observables produced by catalytic dirty-tape borrowing equal standalone bulk fine evolution identically, with zero Harlow-Hayden bulk decoding required during runtime.",
+      "dst": "external_macro_invariant_query",
+      "path_a": [
+        "standalone_fine_bulk_evolution"
+      ],
+      "path_b": [
+        "catalytic_dirty_tape_fine_runtime",
+        "macro_invariant_boundary_query"
+      ],
+      "src": "initial_fine_and_dirty_state"
+    }
+  ],
+  "door": "CAT_CAS",
+  "entry_object": "initial_fine_and_dirty_state",
+  "exit_object": "external_macro_invariant_query",
+  "mechanism_id": "cat_cas_eh10_runtime_readout_decoupling",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Standalone unitary evolution produces exact internal fine-grained correlators"
+      ],
+      "description": "Reference un-borrowed fine-grained evolution feeding an external macro-invariant query.",
+      "domain_proof_id": "proof_eh10_standalone_fine_evolution",
+      "dst": "external_macro_invariant_query",
+      "law_expr": "fine_corr_err == 0; query_bits == O(1)",
+      "morphism_id": "standalone_fine_bulk_evolution",
+      "nonzero_guards": [],
+      "parameters": [],
+      "provenance": "standard",
+      "retained_from": null,
+      "src": "initial_fine_and_dirty_state"
+    },
+    {
+      "assumptions": [
+        "Dirty catalytic tape carries H_min(rho_C) = 4 bits and uncomputes bit-exact (dist < 1e-13)",
+        "Zero external Harlow-Hayden bulk microstate decoding occurs during fine-grained internal execution"
+      ],
+      "description": "Catalytic fine-grained runtime executes full internal physics while borrowing dirty substrate and restoring it cleanly.",
+      "domain_proof_id": "proof_eh10_catalytic_fine_runtime",
+      "dst": "restored_catalytic_fine_state",
+      "law_expr": "fine_corr_err < 1e-13; tape_restore_dist < 1e-13; hh_decode_calls == 0",
+      "morphism_id": "catalytic_dirty_tape_fine_runtime",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "dirty_tape_qubits",
+          4.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "initial_fine_and_dirty_state"
+    },
+    {
+      "assumptions": [
+        "External operator queries a low-complexity coarse or topological invariant rather than exponential microstate tomography"
+      ],
+      "description": "Decoupled external invariant readout extracts O(1) macro/topological bits without invoking Harlow-Hayden decoding.",
+      "domain_proof_id": "proof_eh10_macro_invariant_query",
+      "dst": "external_macro_invariant_query",
+      "law_expr": "query_payload_dim == invariant_bits (strictly distinct from amplitudes_exp_n)",
+      "morphism_id": "macro_invariant_boundary_query",
+      "nonzero_guards": [],
+      "parameters": [],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "restored_catalytic_fine_state"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Initial fine-structure system state paired with maximally mixed dirty catalytic tape.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "dirty_tape_min_entropy",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "H_min_tape_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "initial_fine_and_dirty_state",
+      "witness": {
+        "H_min_tape_bits": 4.0
+      }
+    },
+    {
+      "description": "Post-cycle state after fine-grained catalytic execution with exact dirty-tape restoration.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "internal_fine_fidelity",
+          "lower": 0.999999,
+          "math_type": "probability",
+          "name": "fine_corr_fid",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "invariant_bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "operator_query_payload",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "macro_invariant_out",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 64.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "restored_catalytic_fine_state",
+      "witness": {
+        "fine_corr_fid": 1.0,
+        "macro_invariant_out": 1.0
+      }
+    },
+    {
+      "description": "External operator macro-invariant readout decoupled from exponential Harlow-Hayden microstate decoding.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "internal_fine_fidelity",
+          "lower": 0.999999,
+          "math_type": "probability",
+          "name": "runtime_fid_ok",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "invariant_bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "operator_query_payload",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "query_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 64.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "external_macro_invariant_query",
+      "witness": {
+        "query_bits": 1.0,
+        "runtime_fid_ok": 1.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_eh01_dual_regime_entropy",
+    "cat_cas_eh03_catalytic_resource_theory",
+    "cat_cas_eh07_catalytic_clock",
+    "cat_cas_grok_boundary_catalysis_screen"
+  ],
+  "predeclared_test_criteria": [
+    "Internal fine-grained correlators (<Z0Z1>, <X0X1>) match standalone bulk evolution (< 1e-13) with 0 Harlow-Hayden decoding calls",
+    "Dirty catalytic tape restores bit-exact (trace_dist < 1e-13)",
+    "FormalGen accepts runtime -> macro_invariant_query and prunes conflating macro_invariant_query with exponential microstate tomography",
+    "All 10 prior receipts (EH-01..EH-09 + GROK-FG) verify cryptographically before Moonshot Factory handoff"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh10_moonshot_handoff_and_decoupling.py",
+  "title": "EH-10 Runtime-vs-Readout Decoupling & C-Wall 2/3 Moonshot Handoff"
+}

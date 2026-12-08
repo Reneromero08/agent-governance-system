@@ -1,0 +1,147 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "normalized_cascade_observables",
+  "exit_object": "dimensionless_cascade_resonance",
+  "mechanism_id": "cat_cas_eh08_dimensionless_formula",
+  "morphisms": [
+    {
+      "assumptions": [
+        "All inputs are normalized to strict dimensionless ratios (s_norm = H/log(d), sigma_norm = I/H) invariant under log base change",
+        "Restricted strictly to multi-round compounding cascades; does NOT replace E10 exact binomial majority law"
+      ],
+      "description": "Dimensionless normalized resonance map R_dimless = (E / (s_norm + eps_floor)) * sigma_norm^Df; raw bits-typed form is rejected by FormalGen.",
+      "domain_proof_id": "proof_eh08_dimensionless_cascade_normalization",
+      "dst": "dimensionless_cascade_resonance",
+      "law_expr": "R_dimless = (E_norm / (s_norm + 0.05)) * sigma_norm^Df",
+      "morphism_id": "dimensionless_cascade_map",
+      "nonzero_guards": [
+        "s_norm > 0"
+      ],
+      "parameters": [
+        [
+          "eps_floor",
+          0.05
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "normalized_cascade_observables"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Strictly dimensionless normalized cascade observables (E_norm, s_norm, sigma_norm, Df).",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "entropy_gradient",
+          "lower": 0.01,
+          "math_type": "scalar",
+          "name": "s_norm",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "survival_factor",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "sigma_norm",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "signal_coherence",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "E_norm",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "normalized_cascade_observables",
+      "witness": {
+        "E_norm": 0.8,
+        "s_norm": 0.4,
+        "sigma_norm": 0.85
+      }
+    },
+    {
+      "description": "Dimensionless predicted cascade invariant survival score.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "dimensionless_resonance",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "R_dimless",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 20.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "dimensionless_cascade_resonance",
+      "witness": {
+        "R_dimless": 1.28
+      }
+    }
+  ],
+  "parent_mechanisms": [],
+  "predeclared_test_criteria": [
+    "Raw bits-typed formula fails FormalGen dimensionless composition (2 label-only edges pruned)",
+    "Normalized dimensionless form passes FormalGen and is log2/ln/log10 base invariant (< 1e-14)",
+    "Out-of-sample kill-test honestly reports held-out R^2 on both E10 majority channel and multi-round phase cascade"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh08_dimensionless_formula_test.py",
+  "title": "EH-08 Dimensionless Living Formula Dimensional Audit & Out-of-Sample Scope"
+}

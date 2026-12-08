@@ -1,0 +1,163 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "informational_bath_boundary",
+  "exit_object": "physical_energy_ledger",
+  "mechanism_id": "cat_cas_eh05_landauer_si_bridge",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Boundary couples to an equilibrium thermal reservoir at temperature T > 0 K",
+        "Exact micro-reversibility satisfies Jarzynski <exp(-beta W)> = exp(-beta Delta F) and Crooks symmetry"
+      ],
+      "description": "SI Landauer coupling converts erased boundary bits into physical Joules via Q_diss >= k_B T ln(2) * delta_bits_erased, vanishing identically for closed catalytic uncomputation.",
+      "domain_proof_id": "proof_eh05_landauer_si_coupling",
+      "dst": "physical_energy_ledger",
+      "law_expr": "Q_diss_J >= 1.380649e-23 * ln(2) * bath_temp_K * erased_bits",
+      "morphism_id": "si_landauer_energy_bridge",
+      "nonzero_guards": [
+        "bath_temp_K > 0"
+      ],
+      "parameters": [
+        [
+          "k_B_ln2_J_per_K_bit",
+          9.5699296e-24
+        ]
+      ],
+      "provenance": "standard",
+      "retained_from": null,
+      "src": "informational_bath_boundary"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Boundary erasure count in bits paired with physical reservoir temperature in Kelvin (SI temperature=1).",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "erased_boundary_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "erased_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1000.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "K",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 1,
+            "time": 0
+          },
+          "label": "reservoir_temperature_K",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "bath_temp_K",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1000.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "informational_bath_boundary",
+      "witness": {
+        "bath_temp_K": 300.0,
+        "erased_bits": 1.0
+      }
+    },
+    {
+      "description": "Physical energy ledger in exact SI Joules (kg m^2 s^-2) obeying Second Law Q_diss >= Delta F_erasure.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "J",
+            "length": 2,
+            "luminosity": 0,
+            "mass": 1,
+            "temperature": 0,
+            "time": -2
+          },
+          "label": "dissipated_heat_J",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "Q_diss_J",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1e-12
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "J",
+            "length": 2,
+            "luminosity": 0,
+            "mass": 1,
+            "temperature": 0,
+            "time": -2
+          },
+          "label": "helmholtz_free_energy_J",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "delta_F_J",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1e-12
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "delta_F_J",
+              1.0
+            ],
+            [
+              "Q_diss_J",
+              -1.0
+            ]
+          ],
+          "description": "Second Law / Landauer bound: dissipated heat/work >= Helmholtz free energy change",
+          "rhs": 0.0,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "physical_energy_ledger",
+      "witness": {
+        "Q_diss_J": 2.8709789e-21,
+        "delta_F_J": 2.8709789e-21
+      }
+    }
+  ],
+  "parent_mechanisms": [],
+  "predeclared_test_criteria": [
+    "Closed catalytic uncomputation dissipates 0.0 J across T in {3 K, 77 K, 300 K}",
+    "1-bit erasure minimum heat scales exactly 100x from 3 K to 300 K",
+    "Exact 512-path enumeration satisfies Jarzynski equality (< 1e-13) and Crooks slope = 1.0 (< 1e-13)"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh05_temperature_free_energy_bridge.py",
+  "title": "EH-05 SI Landauer Temperature Coupling, Free Energy, Jarzynski and Crooks Bridge"
+}

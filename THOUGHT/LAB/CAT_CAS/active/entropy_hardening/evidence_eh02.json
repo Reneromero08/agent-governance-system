@@ -1,0 +1,136 @@
+{
+  "experiment": "EH-02",
+  "title": "Unified 0-Boundary Topological Functor pi_1(C \\ {0}) = Z",
+  "verdict": "HARDENED_IN_LAB",
+  "domain1_riemann_zeta": {
+    "single_zeros": [
+      {
+        "zero_index": 1,
+        "im_s": 14.1347251417,
+        "W": 1,
+        "raw_W": 1.0,
+        "r_min": 0.179192
+      },
+      {
+        "zero_index": 2,
+        "im_s": 21.0220396388,
+        "W": 1,
+        "raw_W": 1.0,
+        "r_min": 0.245232
+      },
+      {
+        "zero_index": 3,
+        "im_s": 25.0108575801,
+        "W": 1,
+        "raw_W": 1.0,
+        "r_min": 0.289104
+      }
+    ],
+    "triple_zero_contour": {
+      "W": 3,
+      "raw_W": 3.0,
+      "r_min": 0.163619
+    },
+    "zero_free_null": {
+      "W": 0,
+      "raw_W": 0.0,
+      "r_min": 2.035463
+    }
+  },
+  "domain2_quantum_nodal_vortices": {
+    "charge1_vortex": {
+      "W": 1,
+      "raw_W": 1.0,
+      "r_min": 1.0
+    },
+    "charge2_vortex": {
+      "W": 2,
+      "raw_W": 2.0,
+      "r_min": 1.0
+    },
+    "node_free_null": {
+      "W": 0,
+      "raw_W": 0.0,
+      "r_min": 2.0
+    }
+  },
+  "domain3_catalytic_tape_e23": {
+    "dirty_tapes_tested": 100,
+    "restored_bit_exact": 100,
+    "mid_flight_mutated": 100,
+    "distinct_windings_observed": [
+      7
+    ]
+  },
+  "universal_noise_survival": [
+    {
+      "sigma_over_r_min": 0.05,
+      "riemann_survival": 1.0,
+      "quantum_vortex_survival": 1.0,
+      "catalytic_tape_survival": 1.0
+    },
+    {
+      "sigma_over_r_min": 0.15,
+      "riemann_survival": 1.0,
+      "quantum_vortex_survival": 1.0,
+      "catalytic_tape_survival": 1.0
+    },
+    {
+      "sigma_over_r_min": 0.3,
+      "riemann_survival": 1.0,
+      "quantum_vortex_survival": 1.0,
+      "catalytic_tape_survival": 1.0
+    }
+  ],
+  "residue_vs_winding_scaling": [
+    {
+      "N": 16,
+      "residue_shots_5sigma": 2,
+      "winding_shots_per_step_5sigma": 1,
+      "ratio_residue_over_winding": 2.0
+    },
+    {
+      "N": 64,
+      "residue_shots_5sigma": 26,
+      "winding_shots_per_step_5sigma": 1,
+      "ratio_residue_over_winding": 26.0
+    },
+    {
+      "N": 256,
+      "residue_shots_5sigma": 416,
+      "winding_shots_per_step_5sigma": 1,
+      "ratio_residue_over_winding": 416.0
+    },
+    {
+      "N": 1024,
+      "residue_shots_5sigma": 6641,
+      "winding_shots_per_step_5sigma": 1,
+      "ratio_residue_over_winding": 6641.0
+    }
+  ],
+  "formalgen_tier_a_vs_tier_b_screen": {
+    "pi1_winding_compose_typed_ok": true,
+    "pi1_typed_matches": 1,
+    "bh_si_area_compose_typed_ok": false,
+    "bh_typed_matches": 0,
+    "bh_label_only_false_edges_pruned": 1,
+    "bh_unfilled_required": [
+      "horizon_area"
+    ]
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "eh02_zero_puncture_functor",
+    "pre_sha256": "705122618b97df6baed7d6ca2421a3ca0d97e9a5af2ef25002d5ce0ab97109f0",
+    "post_sha256": "705122618b97df6baed7d6ca2421a3ca0d97e9a5af2ef25002d5ce0ab97109f0",
+    "pure_catalytic": true,
+    "restored": true,
+    "parent_receipt_hash": "",
+    "metadata": {
+      "experiment": "EH-02",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "receipt_hash": "68e049419fec7cebc617d71dc95344bc313750a82ae9b0d0b8fd774fff2f2c9a"
+  }
+}

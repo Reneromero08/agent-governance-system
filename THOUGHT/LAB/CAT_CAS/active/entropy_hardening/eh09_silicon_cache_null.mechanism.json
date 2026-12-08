@@ -1,0 +1,155 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "silicon_catalytic_workload",
+  "exit_object": "hardware_tier_timing_distribution",
+  "mechanism_id": "cat_cas_eh09_silicon_cache_null",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Reversible catalytic XOR forward+reverse sweep runs on pinned x86 core with serialized CPUID+RDTSCP",
+        "Memory working set crosses L1D (32 KB), L2 (512 KB), L3 (32 MB), and DRAM tiers"
+      ],
+      "description": "Hardware memory-hierarchy model maps catalytic working-set size (bytes) across L1/L2/L3/DRAM cliffs into serialized cycle timing and variance, separating CPU microarchitecture from holographic gravity claims.",
+      "domain_proof_id": "proof_eh09_silicon_cache_tier_null",
+      "dst": "hardware_tier_timing_distribution",
+      "law_expr": "cycles(N) = c0 + c1*lines + c2*max(0,lines-L1) + c3*max(0,lines-L2) + c4*max(0,lines-L3)",
+      "morphism_id": "cache_tier_clt_timing_map",
+      "nonzero_guards": [
+        "working_set_bytes > 0"
+      ],
+      "parameters": [
+        [
+          "l1d_bytes",
+          32768.0
+        ],
+        [
+          "l2_bytes",
+          524288.0
+        ],
+        [
+          "l3_bytes",
+          33554432.0
+        ]
+      ],
+      "provenance": "standard",
+      "retained_from": null,
+      "src": "silicon_catalytic_workload"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Catalytic XOR tape workload sized across 256 B to 48 MB with zero logical bits erased.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bytes",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "working_set_bytes",
+          "lower": 256.0,
+          "math_type": "scalar",
+          "name": "working_set_bytes",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 50331648.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "logical_bits_erased",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "logical_bits_erased",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "silicon_catalytic_workload",
+      "witness": {
+        "logical_bits_erased": 0.0,
+        "working_set_bytes": 4096.0
+      }
+    },
+    {
+      "description": "Measured serialized RDTSCP cycle latency and restoration integrity across CPU cache hierarchy tiers.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "cycles",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "median_cycles",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "median_cycles",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1e9
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "count",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_failures",
+          "lower": 0.0,
+          "math_type": "integer",
+          "name": "restore_fails",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "hardware_tier_timing_distribution",
+      "witness": {
+        "median_cycles": 500.0,
+        "restore_fails": 0.0
+      }
+    }
+  ],
+  "parent_mechanisms": [],
+  "predeclared_test_criteria": [
+    "0 restoration failures across all 14 tape sizes (256 B .. 48 MB) verified by 64-bit FNV-1a",
+    "Hardware cache-tier null compared directly against Volume, Area (N^2/3), and Log fits across L1/L2/L3/DRAM cliffs",
+    "Honest attribution emitted strictly from live Ryzen 9 5900X RDTSCP data"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh09_analyze_silicon_null.py",
+  "title": "EH-09 Live Ryzen 9 5900X Cross-Cache Silicon Null-Model Kill-Test"
+}

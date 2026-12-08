@@ -1,0 +1,192 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "catalytic_resource_pre",
+  "exit_object": "catalytic_resource_post",
+  "mechanism_id": "cat_cas_eh03_catalytic_resource_theory",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Free operations consist of E14 commuting reads, E23 winding reads, and globally uncomputed reversible cycles",
+        "Data Processing Inequality forbids increasing aligned mutual information I(o;x) under free operations",
+        "Unitary dynamics conserve min-entropy H_min(rho) = -log2 ||rho||_infty"
+      ],
+      "description": "Free catalytic transformation preserving substrate min-entropy and non-increasing aligned mutual information and effective independent sample capacity.",
+      "domain_proof_id": "proof_eh03_resource_monotones",
+      "dst": "catalytic_resource_post",
+      "law_expr": "I_ox_post <= I_ox_pre; n_eff_ratio_post <= n_eff_ratio_pre; H_min_post == H_min_pre; carrier_disturbance == 0",
+      "morphism_id": "free_catalytic_operation",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "carrier_bits_c",
+          6.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "catalytic_resource_pre"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Pre-operation CAT_CAS resource state tracking aligned mutual information, effective correlation factor, and substrate min-entropy.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "aligned_mutual_information_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "I_ox_pre",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "effective_independence_ratio",
+          "lower": 0.0,
+          "math_type": "probability",
+          "name": "n_eff_ratio_pre",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "catalytic_min_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "H_min_pre",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 6.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "catalytic_resource_pre",
+      "witness": {
+        "H_min_pre": 6.0,
+        "I_ox_pre": 0.029049,
+        "n_eff_ratio_pre": 1.0
+      }
+    },
+    {
+      "description": "Post-operation CAT_CAS resource state obeying monotone non-increase and zero carrier disturbance under free operations.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "aligned_mutual_information_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "I_ox_post",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "catalytic_min_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "H_min_post",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 6.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "carrier_trace_disturbance",
+          "lower": 0.0,
+          "math_type": "probability",
+          "name": "carrier_disturbance",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "catalytic_resource_post",
+      "witness": {
+        "H_min_post": 6.0,
+        "I_ox_post": 0.029049,
+        "carrier_disturbance": 0.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_eh01_dual_regime_entropy"
+  ],
+  "predeclared_test_criteria": [
+    "200/200 commuting gates restore carrier within 1e-13 and obey I(o;L) <= I(o;Z_C)",
+    "200/200 non-commuting gates disturb carrier (> 1e-4) and extract strictly less than capacity",
+    "QPE projective read transfers log2(r) bits to record and destroys I(c;w)",
+    "H_min conserved within 1e-12 across 200 Haar unitaries; 31x same-carrier repeat gain == 0",
+    "CSPACE mid-flight scrambled GF(2^8) tape restores 100/100; N19 decisive vs indecisive H leak 0.0 vs 0.5"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh03_resource_theory_verifier.py",
+  "title": "EH-03 CAT_CAS Formal Resource Theory and CSPACE/DQC1/N19 Benchmark"
+}

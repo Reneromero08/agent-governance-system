@@ -1,0 +1,56 @@
+{
+  "experiment": "EH-05",
+  "title": "Landauer SI Temperature Coupling (dQ = T dS), Free Energy, Jarzynski & Crooks",
+  "verdict": "HARDENED_IN_LAB",
+  "landauer_temperature_bridge": {
+    "temperature_rows": [
+      {
+        "T_kelvin": 3.0,
+        "catalytic_uncompute_heat_J": 0.0,
+        "landauer_1bit_min_heat_J": 2.870978885078724e-23,
+        "helmholtz_delta_F_1bit_J": 2.870978885078724e-23
+      },
+      {
+        "T_kelvin": 77.0,
+        "catalytic_uncompute_heat_J": 0.0,
+        "landauer_1bit_min_heat_J": 7.368845805035391e-22,
+        "helmholtz_delta_F_1bit_J": 7.368845805035391e-22
+      },
+      {
+        "T_kelvin": 300.0,
+        "catalytic_uncompute_heat_J": 0.0,
+        "landauer_1bit_min_heat_J": 2.870978885078724e-21,
+        "helmholtz_delta_F_1bit_J": 2.870978885078724e-21
+      }
+    ],
+    "ratio_300K_over_3K": 100.0
+  },
+  "exact_fluctuation_theorems": {
+    "exact_trajectories": 512,
+    "beta_delta_F": 0.644559829,
+    "mean_beta_W": 0.815506539,
+    "mean_dissipated_entropy_kB": 0.17094671,
+    "second_law_W_ge_dF": true,
+    "jarzynski_lhs": 0.524893534184,
+    "jarzynski_rhs": 0.524893534184,
+    "jarzynski_abs_err": 1.6653345369377348e-15,
+    "crooks_max_abs_err": 8.881784197001252e-16,
+    "crooks_slope": 1.0
+  },
+  "summary": "Dimensionless boundary entropy (bits) couples linearly via k_B T ln 2 to SI Joules (exact 100x scaling from 3 K to 300 K; 0.0 J for closed catalytic uncompute). Exact enumeration over all 512 micro-reversible trajectories verifies Jarzynski (err < 1e-13), Crooks slope = 1.000000000000 (max err < 1e-13), and Second Law <W> >= Delta F.",
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "eh05_temperature_free_energy_bridge",
+    "pre_sha256": "6d4bf7c12a513f0c4e6a5ca68359defb1a326475d232f95eeed7c113df3ad19c",
+    "post_sha256": "6d4bf7c12a513f0c4e6a5ca68359defb1a326475d232f95eeed7c113df3ad19c",
+    "pure_catalytic": true,
+    "restored": true,
+    "parent_receipt_hash": "",
+    "metadata": {
+      "experiment": "EH-05",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "receipt_hash": "ad67b50c3a4cc753dc7fbec586bc8de460157b9f49ad91b2653ce2846f848782"
+  }
+}

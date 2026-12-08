@@ -1,0 +1,99 @@
+{
+  "experiment": "EH-03",
+  "title": "CAT_CAS Executable Resource Theory & CSPACE/DQC1/N19 Benchmark",
+  "verdict": "HARDENED_IN_LAB",
+  "resource_theory": {
+    "free_states": "Unaligned / maximally mixed dirty substrates (rho_C = I_C / 2^c, I(o;x) = 0)",
+    "free_operations": [
+      "E14 commuting carrier readouts ([U, O_C x I_L] = 0)",
+      "E23 discrete topological winding reads (Delta = 2*pi)",
+      "Globally reversible uncomputed cycles (Exp 4, CSPACE, N19 decisive W)"
+    ],
+    "costly_operations": [
+      "Non-commuting carrier interactions (E14 negative half, disturbance > 0)",
+      "Projective measurements (E39, log2(order) entropy transfer to record)",
+      "Irreversible bit erasures (Exp 4, >= k_B T ln 2 per bit)"
+    ],
+    "strict_monotones": [
+      "Aligned mutual information I(o; x)",
+      "Effective independent sample capacity n_eff = m(1-rho)/(1+rho)",
+      "Min-entropy floor H_min(rho) = -log2 ||rho||_infty (unitarily conserved)"
+    ]
+  },
+  "e14_free_vs_costly": {
+    "commuting_trials": 200,
+    "max_commuting_trace_disturbance": 4.996003610813204e-16,
+    "max_commuting_entropy_drift": 4.440892098500626e-16,
+    "max_commuting_mi_bits": 0.027907276,
+    "carrier_capacity_bits": 0.029049406,
+    "noncommuting_trials": 200,
+    "noncommuting_disturbed_count": 200,
+    "max_noncommuting_mi_bits": 0.028952463
+  },
+  "e39_projective_cost": {
+    "qpe_rows": [
+      {
+        "N": 15,
+        "a": 2,
+        "order": 4,
+        "S_control_bits": 2.0,
+        "S_work_bits": 2.0,
+        "I_cw_before_bits": 4.0,
+        "record_entropy_dumped_bits": 2.0,
+        "I_cw_after_measurement_bits": 0.0
+      },
+      {
+        "N": 21,
+        "a": 2,
+        "order": 6,
+        "S_control_bits": 2.584963,
+        "S_work_bits": 2.584963,
+        "I_cw_before_bits": 5.169925,
+        "record_entropy_dumped_bits": 2.584963,
+        "I_cw_after_measurement_bits": 0.0
+      }
+    ]
+  },
+  "monotone_verification": {
+    "hmin_unitary_trials": 200,
+    "hmin_initial_bits": 2.0,
+    "max_hmin_unitary_drift": 1.9984014443252818e-15,
+    "mi_single_read_bits": 0.029049406,
+    "mi_31_repeats_same_carrier_gain": 0.0,
+    "mi_31_independent_carriers_bits": 0.447016695,
+    "neff_strictly_monotone_decreasing": true,
+    "landauer_joules_per_bit_293K": 2.8054248672027593e-21
+  },
+  "cspace_dqc1_n19_separations": {
+    "cspace_mid_flight_scrambled_trials": 100,
+    "cspace_exact_restored_and_correct": 100,
+    "n19_decisive_bad_work_leakage": 0.0,
+    "n19_indecisive_hadamard_bad_work_leakage": 0.5,
+    "n19_conditional_witness": {
+      "a": 0.2,
+      "c": 0.6,
+      "space_exp": 0.428571,
+      "evades_qcspace_thm9_c_gt_a": true,
+      "conditional_note": "Strictly conditional on constructing a DQC block simulator with a<1/2 and a+c<1"
+    },
+    "honest_ceilings": {
+      "exp14_416x": "time-multiplexed reversible buffer cycling throughput, not space compression",
+      "exp49_7_chaos": "M ~ q^{n/2} birthday/BKW exponential collision cost"
+    }
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "eh03_resource_theory_verifier",
+    "pre_sha256": "00bd715b54d541f3b20caab9b02ba4d294668ea97f1f9c6ce9db0a8690b10092",
+    "post_sha256": "00bd715b54d541f3b20caab9b02ba4d294668ea97f1f9c6ce9db0a8690b10092",
+    "pure_catalytic": true,
+    "restored": true,
+    "parent_receipt_hash": "",
+    "metadata": {
+      "experiment": "EH-03",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "receipt_hash": "4bc4bd84782878859f9b3865c57fea3e1c03dfcf060122209378d9c14a155c7b"
+  }
+}

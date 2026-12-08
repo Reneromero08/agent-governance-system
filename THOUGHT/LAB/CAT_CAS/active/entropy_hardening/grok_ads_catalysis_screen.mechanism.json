@@ -1,0 +1,219 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "quantum_catalytic_dirty_bulk",
+  "exit_object": "thermodynamic_observer_readout",
+  "mechanism_id": "cat_cas_grok_boundary_catalysis_screen",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Quantum dirty tape carries H_min(rho_C) = c bits and pure bulk has S(A|B) < 0 (non-classical)",
+        "Global evolution is unitary (S_global == 0) with internal Page-Wootters record R and bath control f_ctrl"
+      ],
+      "description": "Quantum catalytic boundary dynamics support internal observers and bath-control decoherence strictly inside global zero-entropy unitarity (refuting classical-TM-only and decoherence-breaks-unitarity objections).",
+      "domain_proof_id": "proof_grok_quantum_observer_unitarity",
+      "dst": "internal_observer_boundary",
+      "law_expr": "S_global == 0; S_A_given_B < 0; f_ctrl in [0, 1]; H_FK |Psi>> == 0",
+      "morphism_id": "quantum_catalytic_observer_embedding",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "catalytic_tape_qubits_c",
+          6.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "quantum_catalytic_dirty_bulk"
+    },
+    {
+      "assumptions": [
+        "Closed catalytic cycles erase zero bits (Q_diss == 0 J) while projective erasure obeys Q_diss >= k_B T ln 2",
+        "Global pi_1(C\\{0}) winding invariants read in O(L) shots without decoding exponential bulk microstates"
+      ],
+      "description": "Boundary readout separates zero-Joule unitary cycles and O(L) topological invariants from k_B T ln 2 erasure while pruning untyped leaps to gravitational AdS/CFT metrics (length=2, m2).",
+      "domain_proof_id": "proof_grok_readout_thermo_boundary",
+      "dst": "thermodynamic_observer_readout",
+      "law_expr": "Q_unitary_J == 0; Q_erase_J >= k_B T ln 2; pi_1_survival == 1.0",
+      "morphism_id": "boundary_readout_thermo_split",
+      "nonzero_guards": [],
+      "parameters": [],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "internal_observer_boundary"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Non-classical quantum catalytic bulk with dirty tape min-entropy and negative conditional entropy S(A|B) < 0.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "min_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "H_min_C_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "quantum_conditional_entropy",
+          "lower": -16.0,
+          "math_type": "scalar",
+          "name": "S_A_given_B_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "quantum_catalytic_dirty_bulk",
+      "witness": {
+        "H_min_C_bits": 6.0,
+        "S_A_given_B_bits": -4.0
+      }
+    },
+    {
+      "description": "Internal Page-Wootters observer and bath-control decoherence interface embedded inside S_global == 0.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "global_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "S_global_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "bath_control_fraction",
+          "lower": 0.0,
+          "math_type": "probability",
+          "name": "f_ctrl",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "internal_observer_boundary",
+      "witness": {
+        "S_global_bits": 0.0,
+        "f_ctrl": 0.5
+      }
+    },
+    {
+      "description": "SI-typed thermodynamic and topological readout ledger (pruning untyped leaps to gravitational m2 metrics).",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "J",
+            "length": 2,
+            "luminosity": 0,
+            "mass": 1,
+            "temperature": 0,
+            "time": -2
+          },
+          "label": "cycle_dissipation_J",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "Q_unitary_J",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1e-12
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "topological_survival_prob",
+          "lower": 0.0,
+          "math_type": "probability",
+          "name": "winding_survival_prob",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "thermodynamic_observer_readout",
+      "witness": {
+        "Q_unitary_J": 0.0,
+        "winding_survival_prob": 1.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_eh01_dual_regime_entropy",
+    "cat_cas_eh04_entanglement_boundary",
+    "cat_cas_eh05_landauer_si_bridge",
+    "cat_cas_eh06_operational_arrow",
+    "cat_cas_eh07_catalytic_clock"
+  ],
+  "predeclared_test_criteria": [
+    "All 7 Lab receipts EH-01..EH-07 verify cryptographically with verdict HARDENED_IN_LAB",
+    "FormalGen accepts quantum dirty-tape catalysis, internal Page-Wootters observers/decoherence, and SI thermo/winding split",
+    "FormalGen mechanically prunes untyped composition from dimensionless boundary bits to gravitational AdS/CFT RT area (SI length=2, m2)"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/grok_ads_catalysis_screen.py",
+  "title": "FormalGen Typed Compositional Audit of the #8-vs-#12 Boundary Catalysis Debate"
+}

@@ -1,0 +1,94 @@
+{
+  "experiment": "GROK-FORMALGEN-SCREEN",
+  "title": "FormalGen Typed Compositional Audit of the #8-vs-#12 Boundary Catalysis Debate",
+  "verdict": "HARDENED_IN_LAB",
+  "verified_lab_receipts": {
+    "EH-01": {
+      "verdict": "HARDENED_IN_LAB",
+      "receipt_hash_prefix": "839fcf81cec7b548"
+    },
+    "EH-02": {
+      "verdict": "HARDENED_IN_LAB",
+      "receipt_hash_prefix": "68e049419fec7ceb"
+    },
+    "EH-03": {
+      "verdict": "HARDENED_IN_LAB",
+      "receipt_hash_prefix": "4bc4bd8478287885"
+    },
+    "EH-04": {
+      "verdict": "HARDENED_IN_LAB",
+      "receipt_hash_prefix": "30a9603cd45138a5"
+    },
+    "EH-05": {
+      "verdict": "HARDENED_IN_LAB",
+      "receipt_hash_prefix": "ad67b50c3a4cc753"
+    },
+    "EH-06": {
+      "verdict": "HARDENED_IN_LAB",
+      "receipt_hash_prefix": "7f864d6f68d970ee"
+    },
+    "EH-07": {
+      "verdict": "HARDENED_IN_LAB",
+      "receipt_hash_prefix": "7b9d674d5ede71a8"
+    }
+  },
+  "formalgen_edge_screens": {
+    "edge1_quantum_vs_classical_tm_only": {
+      "grok_claim": "Catalysis applies only to classical space-bounded TMs",
+      "lab_verdict": "REFUTED_IN_LAB",
+      "formalgen_accepted": true,
+      "typed_matches": 2,
+      "anchors": [
+        "EH-01 (61.77x quantum unitary suppression)",
+        "EH-03 (N19/QCSPACE)",
+        "EH-04 (S(A|B) = -4.0 < 0)"
+      ]
+    },
+    "edge2_observers_and_decoherence_inside_unitarity": {
+      "grok_claim": "Observers and decoherence break reversible catalytic dynamics",
+      "lab_verdict": "REFUTED_IN_LAB",
+      "formalgen_accepted": true,
+      "typed_matches": 2,
+      "anchors": [
+        "EH-06 (f_ctrl bath-tracking arrow, S_global=0)",
+        "EH-07 (Page-Wootters H_FK|Psi>>=0 clock)"
+      ]
+    },
+    "edge3_unitary_copy_and_topological_vs_landauer_erasure": {
+      "grok_claim": "Unitary copy avoids Landauer; global invariants cheaper than Harlow-Hayden microstates",
+      "lab_verdict": "CONFIRMED_SPLIT",
+      "formalgen_accepted": true,
+      "typed_matches": 2,
+      "anchors": [
+        "EH-02 (O(L) pi_1 winding = 1.000 vs 6641 residue shots)",
+        "EH-05 (0.0 J catalytic vs k_B T ln 2 erasure)"
+      ]
+    },
+    "edge4_ads_cft_gravitational_metric_emergence": {
+      "grok_claim": "Complexity catalysis alone does not prove AdS/CFT gravitational spacetime emergence",
+      "lab_verdict": "HONESTLY_PRUNED_BY_FORMALGEN",
+      "formalgen_accepted": false,
+      "typed_matches": 0,
+      "label_only_false_edges_pruned": 1,
+      "unfilled_required": [
+        "rt_extremal_area_m2"
+      ],
+      "reason": "Dimensionless boundary bits (SI length=0, bits) fail strict SI typing against gravitational RT area / Lorentzian metric (SI length=2, m2)."
+    }
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "grok_ads_catalysis_screen",
+    "pre_sha256": "636e988b7152640e19fd6977c4738fc78845a380898bd27f136c1ef9be98877d",
+    "post_sha256": "636e988b7152640e19fd6977c4738fc78845a380898bd27f136c1ef9be98877d",
+    "pure_catalytic": true,
+    "restored": true,
+    "parent_receipt_hash": "",
+    "metadata": {
+      "experiment": "GROK-FORMALGEN-SCREEN",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "receipt_hash": "550a9465f4e1c68434b97b1e1a9bb03173261c2962ad10846790e490c2335a8f"
+  }
+}

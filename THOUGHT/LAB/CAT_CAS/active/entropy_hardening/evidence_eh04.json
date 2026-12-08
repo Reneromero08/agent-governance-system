@@ -1,0 +1,83 @@
+{
+  "experiment": "EH-04",
+  "title": "Classical Dirty-Tape Ignorance (S(A|B) >= 0) vs. Quantum Entanglement Boundary (S(A|B) < 0)",
+  "verdict": "HARDENED_IN_LAB",
+  "classical_dirty_tapes": {
+    "trials": 1000,
+    "min_S_A_given_B_bits": 1.041979129,
+    "max_S_A_given_B_bits": 1.921213816,
+    "negative_count": 0
+  },
+  "quantum_pure_bulk_boundaries": {
+    "maximally_entangled_rows": [
+      {
+        "subsystem_qubits": 1,
+        "S_AB_global_bits": 0.0,
+        "S_A_boundary_bits": 1.0,
+        "S_A_given_B_pre_bits": -1.0,
+        "S_A_given_B_post_E39_bits": 0.0,
+        "record_bits_dumped": 1.0
+      },
+      {
+        "subsystem_qubits": 2,
+        "S_AB_global_bits": -0.0,
+        "S_A_boundary_bits": 2.0,
+        "S_A_given_B_pre_bits": -2.0,
+        "S_A_given_B_post_E39_bits": 0.0,
+        "record_bits_dumped": 2.0
+      },
+      {
+        "subsystem_qubits": 3,
+        "S_AB_global_bits": 0.0,
+        "S_A_boundary_bits": 3.0,
+        "S_A_given_B_pre_bits": -3.0,
+        "S_A_given_B_post_E39_bits": 0.0,
+        "record_bits_dumped": 3.0
+      },
+      {
+        "subsystem_qubits": 4,
+        "S_AB_global_bits": 0.0,
+        "S_A_boundary_bits": 4.0,
+        "S_A_given_B_pre_bits": -4.0,
+        "S_A_given_B_post_E39_bits": 0.0,
+        "record_bits_dumped": 4.0
+      }
+    ],
+    "haar_random_pure_bulk_rows": [
+      {
+        "total_qubits": 6,
+        "boundary_qubits": 3,
+        "trials": 25,
+        "S_AB_global_bits": 0.0,
+        "mean_S_A_bits": 2.313296,
+        "page_formula_bits": 2.278652,
+        "mean_S_A_given_B_bits": -2.313296
+      },
+      {
+        "total_qubits": 8,
+        "boundary_qubits": 4,
+        "trials": 25,
+        "S_AB_global_bits": 0.0,
+        "mean_S_A_bits": 3.289889,
+        "page_formula_bits": 3.278652,
+        "mean_S_A_given_B_bits": -3.289889
+      }
+    ]
+  },
+  "summary": "1000/1000 classical dirty-tape distributions satisfy S(A|B) >= 0, whereas pure zero-entropy quantum bulk states (S(AB)=0) look maximally entropic across subsystem boundaries (S(A)=|A|) with strictly negative conditional entropy S(A|B) = -|A| < 0, matching Page's law on Haar-random bulk states and collapsing to >= 0 under E39 projective measurement.",
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "eh04_negative_conditional_entropy",
+    "pre_sha256": "541d48fc18ffa2d362fc9de6bc1de686c8461a1821e4f89e855c02b4d9eb65b0",
+    "post_sha256": "541d48fc18ffa2d362fc9de6bc1de686c8461a1821e4f89e855c02b4d9eb65b0",
+    "pure_catalytic": true,
+    "restored": true,
+    "parent_receipt_hash": "",
+    "metadata": {
+      "experiment": "EH-04",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "receipt_hash": "30a9603cd45138a5f11d652fc6bfec94f4cea8b2119cd7c1ca4b556b5b92f3b6"
+  }
+}

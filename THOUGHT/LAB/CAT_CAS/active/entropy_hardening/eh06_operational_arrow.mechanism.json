@@ -1,0 +1,152 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "unitary_scrambled_system_bath",
+  "exit_object": "post_reversal_observer_boundary",
+  "mechanism_id": "cat_cas_eh06_operational_arrow",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Global system+bath evolution is strictly unitary so S_global == 0 at every step",
+        "Observer holds phase/inverse control over fraction f_ctrl in [0, 1] of bath modes"
+      ],
+      "description": "Partial inverse U_fwd^dag after unknown local mismatch V_lost on unmonitored bath modes maps unitary zero-entropy dynamics continuously from exact catalytic reversal (f_ctrl=1) to operational one-way thermalization (f_ctrl=0).",
+      "domain_proof_id": "proof_eh06_unitary_control_arrow",
+      "dst": "post_reversal_observer_boundary",
+      "law_expr": "f_ctrl == 1 => F_restore == 1, S_sys_post == 0; f_ctrl == 0 => F_restore ~ 1/d_S, S_global == 0",
+      "morphism_id": "partial_inverse_bath_control",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "n_system_qubits",
+          2.0
+        ],
+        [
+          "n_bath_qubits",
+          6.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "unitary_scrambled_system_bath"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Globally pure scrambled system+bath state paired with observer bath-control fraction f_ctrl.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "global_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "S_global_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "bath_control_fraction",
+          "lower": 0.0,
+          "math_type": "probability",
+          "name": "f_ctrl",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "unitary_scrambled_system_bath",
+      "witness": {
+        "S_global_bits": 0.0,
+        "f_ctrl": 1.0
+      }
+    },
+    {
+      "description": "Post-reversal observer boundary showing reversal fidelity and subsystem entropy while S_global remains 0.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "reversal_fidelity",
+          "lower": 0.0,
+          "math_type": "probability",
+          "name": "F_restore",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "post_reversal_system_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "S_sys_post_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 2.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "post_reversal_observer_boundary",
+      "witness": {
+        "F_restore": 1.0,
+        "S_sys_post_bits": 0.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_eh04_entanglement_boundary"
+  ],
+  "predeclared_test_criteria": [
+    "Global state stays strictly pure (S_global == 0.0) across all control fractions f_ctrl in [0, 1]",
+    "Controlled catalytic tape (f_ctrl = 1.0) achieves exact reversal F_restore = 1.0 and S(S_post) = 0.0",
+    "Unmonitored bath (f_ctrl = 0.0) collapses reversal fidelity near 1/d_S = 0.25 with S(S_post) > 1.75 bits",
+    "Classical reversible 16-bit Feistel bath matches 2^{-n_lost} reversal decay with zero gc.collect bias"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh06_controlled_vs_unmonitored_arrow.py",
+  "title": "EH-06 Operational Arrow of Time via Unitary Bath-Control Sweep"
+}

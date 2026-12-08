@@ -1,0 +1,244 @@
+{
+  "commutativity_claims": [
+    {
+      "claim_id": "page_wootters_timeless_vs_sequential",
+      "description": "Conditioning the static zero-entropy Page-Wootters history state on clock tick |t>_R yields the exact same evolved state as sequential unitary application after a commuting E14 timeless catalytic sub-loop.",
+      "dst": "clock_conditioned_state",
+      "path_a": [
+        "page_wootters_clock_projection"
+      ],
+      "path_b": [
+        "commuting_e14_timeless_loop",
+        "noncommuting_record_tick"
+      ],
+      "src": "timeless_global_history"
+    }
+  ],
+  "door": "CAT_CAS",
+  "entry_object": "timeless_global_history",
+  "exit_object": "clock_conditioned_state",
+  "mechanism_id": "cat_cas_eh07_catalytic_clock",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Global history state satisfies Wheeler-DeWitt / Feynman-Kitaev constraint H_FK |Psi>> = 0",
+        "Global von Neumann entropy S_global == 0"
+      ],
+      "description": "Direct Page-Wootters conditioning <t|_R |Psi>> extracts sequential state |psi_t> from a static timeless eigenstate.",
+      "domain_proof_id": "proof_eh07_page_wootters_conditioning",
+      "dst": "clock_conditioned_state",
+      "law_expr": "|psi_t> = <t|_R |Psi>> / sqrt(p_t); fidelity == 1.0",
+      "morphism_id": "page_wootters_clock_projection",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "clock_ticks_T",
+          8.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "timeless_global_history"
+    },
+    {
+      "assumptions": [
+        "Internal catalytic gate commutes with readout observable [U, O_C x I_S] == 0 and leaves R untouched"
+      ],
+      "description": "Commuting E14 catalytic loop performs internal reversible work while leaving external record rho_R invariant (zero elapsed external clock ticks).",
+      "domain_proof_id": "proof_eh07_timeless_e14_loop",
+      "dst": "post_timeless_catalytic_state",
+      "law_expr": "trace_dist(rho_R_post, rho_R_pre) == 0; delta_record_bits == 0",
+      "morphism_id": "commuting_e14_timeless_loop",
+      "nonzero_guards": [],
+      "parameters": [],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "timeless_global_history"
+    },
+    {
+      "assumptions": [
+        "Non-commuting update writes an orthogonal record tick into R"
+      ],
+      "description": "Irreducible non-commuting record write advances the internal clock and increments prefix record entropy log2(t+1).",
+      "domain_proof_id": "proof_eh07_noncommuting_record_tick",
+      "dst": "clock_conditioned_state",
+      "law_expr": "S_record_prefix = log2(clock_tick + 1)",
+      "morphism_id": "noncommuting_record_tick",
+      "nonzero_guards": [],
+      "parameters": [],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "post_timeless_catalytic_state"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Static zero-entropy global Feynman-Kitaev / Page-Wootters eigenstate H_FK |Psi>> = 0.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "global_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "S_global_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "wheeler_dewitt_residual",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "constraint_residual",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1e-12
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "timeless_global_history",
+      "witness": {
+        "S_global_bits": 0.0,
+        "constraint_residual": 0.0
+      }
+    },
+    {
+      "description": "Intermediate state after a commuting E14 catalytic loop with zero disturbance to external clock record R.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "record_trace_disturbance",
+          "lower": 0.0,
+          "math_type": "probability",
+          "name": "record_disturbance",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "record_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "S_record_pre_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "post_timeless_catalytic_state",
+      "witness": {
+        "S_record_pre_bits": 0.0,
+        "record_disturbance": 0.0
+      }
+    },
+    {
+      "description": "Clock-conditioned internal state with exact unitary fidelity and monotonic record entropy.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "conditional_evolution_fidelity",
+          "lower": 0.999999,
+          "math_type": "probability",
+          "name": "evolution_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "prefix_record_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "S_record_prefix_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 3.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "clock_conditioned_state",
+      "witness": {
+        "S_record_prefix_bits": 3.0,
+        "evolution_fidelity": 1.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_eh03_catalytic_resource_theory"
+  ],
+  "predeclared_test_criteria": [
+    "Commuting E14 loop leaves external record rho_R invariant (< 1e-13) and S(R) == 0",
+    "Page-Wootters history state satisfies ||H_FK |Psi>>|| < 1e-13 and S_global == 0",
+    "Clock-conditioned state matches exact unitary evolution U_t...U_1|psi_0> (fidelity > 1 - 1e-13) across all 8 ticks",
+    "Prefix record entropy S(R_{0..t}) = log2(t+1) grows strictly monotonically from 0 to 3 bits"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh07_catalytic_page_wootters_clock.py",
+  "title": "EH-07 Internal E14/E39 Page-Wootters Catalytic Clock"
+}

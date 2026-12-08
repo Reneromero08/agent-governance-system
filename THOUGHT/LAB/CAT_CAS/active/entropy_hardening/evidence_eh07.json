@@ -1,0 +1,88 @@
+{
+  "experiment": "EH-07",
+  "title": "Internal E14/E39 Page-Wootters Catalytic Clock inside Timeless Global State",
+  "verdict": "HARDENED_IN_LAB",
+  "arm_a_timeless_e14_commuting_loop": {
+    "steps": 8,
+    "max_record_trace_dist": 3.3306690738754696e-16,
+    "max_carrier_trace_dist": 3.3306690738754696e-16,
+    "final_record_entropy_bits": 9.61027951144475e-16,
+    "external_clock_ticks": 0
+  },
+  "arm_b_page_wootters_clock": {
+    "clock_ticks_T": 8,
+    "dim_total": 64,
+    "wheeler_dewitt_residual_norm": 5.5338579545847e-16,
+    "S_global_bits": -0.0,
+    "S_clock_entanglement_bits": 2.269033,
+    "S_clock_given_CS_bits": -2.269033,
+    "H_clock_measured_record_bits": 3.0,
+    "min_conditional_evolution_fidelity": 1.0,
+    "step_rows": [
+      {
+        "clock_tick_t": 0,
+        "prob_t": 0.125,
+        "conditional_evolution_fidelity": 1.0,
+        "prefix_record_entropy_bits": 0.0
+      },
+      {
+        "clock_tick_t": 1,
+        "prob_t": 0.125,
+        "conditional_evolution_fidelity": 1.0,
+        "prefix_record_entropy_bits": 1.0
+      },
+      {
+        "clock_tick_t": 2,
+        "prob_t": 0.125,
+        "conditional_evolution_fidelity": 1.0,
+        "prefix_record_entropy_bits": 1.584963
+      },
+      {
+        "clock_tick_t": 3,
+        "prob_t": 0.125,
+        "conditional_evolution_fidelity": 1.0,
+        "prefix_record_entropy_bits": 2.0
+      },
+      {
+        "clock_tick_t": 4,
+        "prob_t": 0.125,
+        "conditional_evolution_fidelity": 1.0,
+        "prefix_record_entropy_bits": 2.321928
+      },
+      {
+        "clock_tick_t": 5,
+        "prob_t": 0.125,
+        "conditional_evolution_fidelity": 1.0,
+        "prefix_record_entropy_bits": 2.584963
+      },
+      {
+        "clock_tick_t": 6,
+        "prob_t": 0.125,
+        "conditional_evolution_fidelity": 1.0,
+        "prefix_record_entropy_bits": 2.807355
+      },
+      {
+        "clock_tick_t": 7,
+        "prob_t": 0.125,
+        "conditional_evolution_fidelity": 1.0,
+        "prefix_record_entropy_bits": 3.0
+      }
+    ]
+  },
+  "honest_scope_ceiling": "Demonstrates emergent internal unitary sequence and monotonic record entropy inside a static zero-entropy global state (H_FK |Psi>> = 0) while commuting E14 catalytic loops leave external record R invariant. Does NOT derive Lorentzian spacetime metrics (ds^2 = -c^2 dt^2 + dx^2) or gravitational time dilation.",
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "eh07_catalytic_page_wootters_clock",
+    "pre_sha256": "413fb65447f908cbfcdaba70d5daf40558bc00b1a99bc4b7413dbf6957630600",
+    "post_sha256": "413fb65447f908cbfcdaba70d5daf40558bc00b1a99bc4b7413dbf6957630600",
+    "pure_catalytic": true,
+    "restored": true,
+    "parent_receipt_hash": "",
+    "metadata": {
+      "experiment": "EH-07",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "receipt_hash": "7b9d674d5ede71a843080f4c1578d18f05e10d91961a8b78d0128dec1d3a5886"
+  }
+}

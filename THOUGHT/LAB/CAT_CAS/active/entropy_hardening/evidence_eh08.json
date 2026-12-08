@@ -1,0 +1,46 @@
+{
+  "experiment": "EH-08",
+  "title": "Non-Circular Dimensionless Living Formula Audit (Kraus Qubit, QEC, Q25 Feistel)",
+  "verdict": "SHARPENED_BOUNDARY",
+  "formalgen_dimensional_screen": {
+    "raw_bits_rejected_by_formalgen": true,
+    "raw_bits_label_only_pruned": 2,
+    "normalized_dimless_accepted_by_formalgen": true,
+    "normalized_typed_matches": 2,
+    "log_base_invariance_max_rel_err": 2.161087914547653e-16
+  },
+  "regime_a_e10_majority_channel": {
+    "held_out_R2_plain_SNR": 0.592,
+    "held_out_R2_R_dimless": 0.070353,
+    "held_out_R2_E10_exact_binomial": 0.991366
+  },
+  "regime_b_noncircular_kraus_depolarizing": {
+    "held_out_R2_plain_SNR": 0.40804,
+    "held_out_R2_ablation_E_sigma_Df": 0.952213,
+    "held_out_R2_R_dimless": 0.770484,
+    "delta_Rdim_minus_SNR": 0.362444,
+    "delta_Rdim_minus_pure_mult": -0.181729
+  },
+  "regime_c_formula_qec_and_q25_feistel": {
+    "qec_repetition_held_out_R2_plain_SNR": 0.4003,
+    "qec_repetition_held_out_R2_ablation_sigma_Df": 0.938369,
+    "qec_repetition_held_out_R2_log_R_dimless": 0.963128,
+    "q25_sha256_feistel_sigma_2_minus_h_R2": 0.999379
+  },
+  "honest_ablation_finding": "Zero-circularity audit across real Kraus quantum channels, real QEC repetition decoding, and real SHA-256 Q25 Feistel rounds confirms: (1) raw bits form fails FormalGen typing, while dimensionless normalization is log-base invariant (< 1e-14); (2) sigma^Df carries genuine out-of-sample predictive power on compounding depth/distance regimes (Kraus & QEC) and exact Q25 first-principles sigma=2^{-h}; (3) the ablation E*sigma^Df vs (E/s_norm)*sigma^Df explicitly tests whether dividing by s_norm adds or subtracts accuracy on each substrate, and E10 exact binomial still dominates single-layer majority voting.",
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "eh08_dimensionless_formula_test",
+    "pre_sha256": "c0cf67750558be1afb840765cdf8076a7c3d957d2ed466b8b03e16e62cdeffd3",
+    "post_sha256": "c0cf67750558be1afb840765cdf8076a7c3d957d2ed466b8b03e16e62cdeffd3",
+    "pure_catalytic": true,
+    "restored": true,
+    "parent_receipt_hash": "",
+    "metadata": {
+      "experiment": "EH-08",
+      "verdict": "SHARPENED_BOUNDARY"
+    },
+    "receipt_hash": "244b1d8c60a3178d66d0fd3ead57d008242cc74d154dc7cbc91c2768a69f90e4"
+  }
+}

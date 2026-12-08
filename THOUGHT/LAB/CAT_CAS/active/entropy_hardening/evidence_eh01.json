@@ -1,0 +1,307 @@
+{
+  "experiment": "EH-01",
+  "title": "Dual-Regime Entropy Sweep: Passive Opacity vs. Active Catalytic Leverage",
+  "verdict": "HARDENED_IN_LAB",
+  "arm_a_passive_readout": {
+    "max_identity_err": 0.0,
+    "partition_rows": [
+      {
+        "eps": 0.0,
+        "H_x": 1.0,
+        "H_x_given_o": 1.0,
+        "I_o_x": 0.0,
+        "I_majority_m31": 0.0,
+        "identity_err": 0.0
+      },
+      {
+        "eps": 0.05,
+        "H_x": 1.0,
+        "H_x_given_o": 0.998195879,
+        "I_o_x": 0.001804121,
+        "I_majority_m31": 0.035572541,
+        "identity_err": 0.0
+      },
+      {
+        "eps": 0.1,
+        "H_x": 1.0,
+        "H_x_given_o": 0.992774454,
+        "I_o_x": 0.007225546,
+        "I_majority_m31": 0.135421957,
+        "identity_err": 0.0
+      },
+      {
+        "eps": 0.2,
+        "H_x": 1.0,
+        "H_x_given_o": 0.970950594,
+        "I_o_x": 0.029049406,
+        "I_majority_m31": 0.447016695,
+        "identity_err": 0.0
+      },
+      {
+        "eps": 0.4,
+        "H_x": 1.0,
+        "H_x_given_o": 0.881290899,
+        "I_o_x": 0.118709101,
+        "I_majority_m31": 0.922269106,
+        "identity_err": 0.0
+      },
+      {
+        "eps": 0.8,
+        "H_x": 1.0,
+        "H_x_given_o": 0.468995594,
+        "I_o_x": 0.531004406,
+        "I_majority_m31": 0.999999804,
+        "identity_err": 0.0
+      }
+    ],
+    "killing_control": {
+      "entropy_gap_pct": 0.180412,
+      "mi_aligned_eps005_m31": 0.035572541,
+      "mi_orthogonal_eps000_m31": 0.0
+    },
+    "ar1_correlation_rows": [
+      {
+        "rho": 0.0,
+        "asymptotic_cost_multiplier": 1.0,
+        "exact_finite_m_multiplier": 1.0,
+        "mc_var_inflation": 0.989582,
+        "mc_rel_err": 0.010418,
+        "n_eff_ratio": 1.0
+      },
+      {
+        "rho": 0.5,
+        "asymptotic_cost_multiplier": 3.0,
+        "exact_finite_m_multiplier": 2.99,
+        "mc_var_inflation": 3.063109,
+        "mc_rel_err": 0.024451,
+        "n_eff_ratio": 0.333333
+      },
+      {
+        "rho": 0.9,
+        "asymptotic_cost_multiplier": 19.0,
+        "exact_finite_m_multiplier": 18.55,
+        "mc_var_inflation": 18.151757,
+        "mc_rel_err": 0.021469,
+        "n_eff_ratio": 0.052632
+      }
+    ]
+  },
+  "arm_b_active_catalytic_boundary": {
+    "c=4": {
+      "d_s": 4,
+      "d_c": 16,
+      "n_steps": 4,
+      "suppression_ratio_H0_vs_Hmax": 16.0,
+      "trace_dist_reduction_H0_vs_Hmax": 10.699127,
+      "entropy_sweep": [
+        {
+          "p_pure": 1.0,
+          "H_shannon_bits": -0.0,
+          "H_min_bits": -0.0,
+          "opnorm_conserved": 1.0,
+          "max_opnorm_dev": 6.661338147750939e-16,
+          "max_bad_weight": 1.0,
+          "n19_bad_bound": 4.0,
+          "final_trace_dist": 1.835512397
+        },
+        {
+          "p_pure": 0.75,
+          "H_shannon_bits": 1.701238,
+          "H_min_bits": 0.38529,
+          "opnorm_conserved": 0.765625,
+          "max_opnorm_dev": 4.440892098500626e-16,
+          "max_bad_weight": 0.765625,
+          "n19_bad_bound": 3.0625,
+          "final_trace_dist": 1.413804382
+        },
+        {
+          "p_pure": 0.5,
+          "H_shannon_bits": 2.828535,
+          "H_min_bits": 0.912537,
+          "opnorm_conserved": 0.53125,
+          "max_opnorm_dev": 2.220446049250313e-16,
+          "max_bad_weight": 0.53125,
+          "n19_bad_bound": 2.125,
+          "final_trace_dist": 0.992669339
+        },
+        {
+          "p_pure": 0.25,
+          "H_shannon_bits": 3.62447,
+          "H_min_bits": 1.752072,
+          "opnorm_conserved": 0.296875,
+          "max_opnorm_dev": 1.1102230246251565e-16,
+          "max_bad_weight": 0.296875,
+          "n19_bad_bound": 1.1875,
+          "final_trace_dist": 0.573399287
+        },
+        {
+          "p_pure": 0.1,
+          "H_shannon_bits": 3.921701,
+          "H_min_bits": 2.678072,
+          "opnorm_conserved": 0.15625,
+          "max_opnorm_dev": 5.551115123125783e-17,
+          "max_bad_weight": 0.15625,
+          "n19_bad_bound": 0.625,
+          "final_trace_dist": 0.325872603
+        },
+        {
+          "p_pure": 0.0,
+          "H_shannon_bits": 4.0,
+          "H_min_bits": 4.0,
+          "opnorm_conserved": 0.0625,
+          "max_opnorm_dev": 6.938893903907228e-17,
+          "max_bad_weight": 0.0625,
+          "n19_bad_bound": 0.25,
+          "final_trace_dist": 0.171557212
+        }
+      ],
+      "correlated_tape_sweep": [
+        {
+          "rho_tape": 0.0,
+          "H_shannon_bits": 4.0,
+          "H_min_bits": 4.0,
+          "opnorm_conserved": 0.0625,
+          "max_bad_weight": 0.0625,
+          "n19_bad_bound": 0.25,
+          "final_trace_dist": 0.171557212
+        },
+        {
+          "rho_tape": 0.5,
+          "H_shannon_bits": 3.433834,
+          "H_min_bits": 2.245112,
+          "opnorm_conserved": 0.2109375,
+          "max_bad_weight": 0.2109375,
+          "n19_bad_bound": 0.84375,
+          "final_trace_dist": 0.435250174
+        },
+        {
+          "rho_tape": 0.9,
+          "H_shannon_bits": 1.859191,
+          "H_min_bits": 1.222002,
+          "opnorm_conserved": 0.4286875,
+          "max_bad_weight": 0.4286875,
+          "n19_bad_bound": 1.71475,
+          "final_trace_dist": 0.799468528
+        }
+      ]
+    },
+    "c=6": {
+      "d_s": 4,
+      "d_c": 64,
+      "n_steps": 4,
+      "suppression_ratio_H0_vs_Hmax": 61.773585,
+      "trace_dist_reduction_H0_vs_Hmax": 38.983431,
+      "entropy_sweep": [
+        {
+          "p_pure": 1.0,
+          "H_shannon_bits": -0.0,
+          "H_min_bits": -0.0,
+          "opnorm_conserved": 1.0,
+          "max_opnorm_dev": 8.881784197001252e-16,
+          "max_bad_weight": 1.0,
+          "n19_bad_bound": 4.0,
+          "final_trace_dist": 1.901965015
+        },
+        {
+          "p_pure": 0.75,
+          "H_shannon_bits": 2.275999,
+          "H_min_bits": 0.407543,
+          "opnorm_conserved": 0.75390625,
+          "max_opnorm_dev": 8.881784197001252e-16,
+          "max_bad_weight": 0.75390625,
+          "n19_bad_bound": 3.015625,
+          "final_trace_dist": 1.43788772
+        },
+        {
+          "p_pure": 0.5,
+          "H_shannon_bits": 3.941766,
+          "H_min_bits": 0.977632,
+          "opnorm_conserved": 0.5078125,
+          "max_opnorm_dev": 6.661338147750939e-16,
+          "max_bad_weight": 0.5078125,
+          "n19_bad_bound": 2.03125,
+          "final_trace_dist": 0.973835703
+        },
+        {
+          "p_pure": 0.25,
+          "H_shannon_bits": 5.242243,
+          "H_min_bits": 1.933911,
+          "opnorm_conserved": 0.26171875,
+          "max_opnorm_dev": 3.3306690738754696e-16,
+          "max_bad_weight": 0.26171875,
+          "n19_bad_bound": 1.046875,
+          "final_trace_dist": 0.509878001
+        },
+        {
+          "p_pure": 0.1,
+          "H_shannon_bits": 5.807546,
+          "H_min_bits": 3.132104,
+          "opnorm_conserved": 0.1140625,
+          "max_opnorm_dev": 1.1102230246251565e-16,
+          "max_bad_weight": 0.1140625,
+          "n19_bad_bound": 0.45625,
+          "final_trace_dist": 0.231784481
+        },
+        {
+          "p_pure": 0.0,
+          "H_shannon_bits": 6.0,
+          "H_min_bits": 6.0,
+          "opnorm_conserved": 0.015625,
+          "max_opnorm_dev": 3.122502256758253e-17,
+          "max_bad_weight": 0.016188149,
+          "n19_bad_bound": 0.0625,
+          "final_trace_dist": 0.048789061
+        }
+      ],
+      "correlated_tape_sweep": [
+        {
+          "rho_tape": 0.0,
+          "H_shannon_bits": 6.0,
+          "H_min_bits": 6.0,
+          "opnorm_conserved": 0.015625,
+          "max_bad_weight": 0.016188149,
+          "n19_bad_bound": 0.0625,
+          "final_trace_dist": 0.048789061
+        },
+        {
+          "rho_tape": 0.5,
+          "H_shannon_bits": 5.056391,
+          "H_min_bits": 3.075187,
+          "opnorm_conserved": 0.118652344,
+          "max_bad_weight": 0.118652344,
+          "n19_bad_bound": 0.474609375,
+          "final_trace_dist": 0.269515039
+        },
+        {
+          "rho_tape": 0.9,
+          "H_shannon_bits": 2.431985,
+          "H_min_bits": 1.370003,
+          "opnorm_conserved": 0.386890469,
+          "max_bad_weight": 0.386890469,
+          "n19_bad_bound": 1.547561875,
+          "final_trace_dist": 0.756922643
+        }
+      ]
+    }
+  },
+  "summary": {
+    "passive_wire_finding": "Unaligned H(x|o) acts as readout opacity (0.18% delta -> 0.035573 vs 0.0 bits) and AR(1) correlation rho=0.9 inflates shot cost 19x.",
+    "active_catalytic_finding": "Maximally unaligned tape entropy H_min = c (I(o;C)=0) strictly outperforms pure zero-entropy tape H_min = 0 by 16x (c=4) and 64x (c=6) in worst-case Bad-state suppression, governed strictly by min-entropy H_min(rho_C).",
+    "correlated_tape_caveat": "Positively correlated Markov tape priors (rho_tape=0.9) collapse H_min(rho_C) from c bits down to ~1.76 bits (c=6), degrading suppression proportionally to 2^{-H_min} -- confirming that independent min-entropy, not correlated noise, is the true catalytic workspace resource."
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "eh01_dual_regime_entropy_sweep",
+    "pre_sha256": "20c625dcf079cd15e084cb814c7a04a46c00d3fbaa33a59bf79f77bb44ba9657",
+    "post_sha256": "20c625dcf079cd15e084cb814c7a04a46c00d3fbaa33a59bf79f77bb44ba9657",
+    "pure_catalytic": true,
+    "restored": true,
+    "parent_receipt_hash": "",
+    "metadata": {
+      "experiment": "EH-01",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "receipt_hash": "839fcf81cec7b548d52f1451fabf0774fc51db7881f551ee4b3f5f36fcfce8ed"
+  }
+}

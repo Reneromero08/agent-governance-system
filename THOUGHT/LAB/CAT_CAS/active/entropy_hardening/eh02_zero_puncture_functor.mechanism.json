@@ -1,0 +1,231 @@
+{
+  "commutativity_claims": [
+    {
+      "claim_id": "zero_puncture_homotopy_invariance",
+      "description": "Direct winding readout on punctured C\\{0} equals noisy-perturbed winding whenever noise stays below the puncture radius r_min.",
+      "dst": "discrete_winding_invariant",
+      "path_a": [
+        "punctured_winding_map"
+      ],
+      "path_b": [
+        "bounded_noise_perturbation",
+        "perturbed_winding_map"
+      ],
+      "src": "punctured_loop_state"
+    }
+  ],
+  "door": "CAT_CAS",
+  "entry_object": "punctured_loop_state",
+  "exit_object": "discrete_winding_invariant",
+  "mechanism_id": "cat_cas_eh02_zero_puncture_functor",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Closed contour stays strictly bounded away from f(z)=0 with r_min > 0"
+      ],
+      "description": "Direct first-cohomology winding homomorphism W(gamma, f) = (1/2pi) oint d arg f in pi_1(C\\{0}) = Z.",
+      "domain_proof_id": "proof_eh02_pi1_winding_homomorphism",
+      "dst": "discrete_winding_invariant",
+      "law_expr": "winding_int = round(total_phase_rad / (2*pi))",
+      "morphism_id": "punctured_winding_map",
+      "nonzero_guards": [
+        "puncture_radius > 0"
+      ],
+      "parameters": [
+        [
+          "gap_rad",
+          6.283185307179586
+        ]
+      ],
+      "provenance": "standard",
+      "retained_from": null,
+      "src": "punctured_loop_state"
+    },
+    {
+      "assumptions": [
+        "Perturbation amplitude satisfies noise_ratio < 0.5"
+      ],
+      "description": "Sub-threshold complex phase perturbation keeping the loop inside C\\{0}.",
+      "domain_proof_id": "proof_eh02_subthreshold_homotopy",
+      "dst": "perturbed_loop_state",
+      "law_expr": "z_noisy = z + delta, |delta| < 0.5 * r_min",
+      "morphism_id": "bounded_noise_perturbation",
+      "nonzero_guards": [
+        "puncture_radius > 0"
+      ],
+      "parameters": [
+        [
+          "max_noise_ratio",
+          0.3
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "punctured_loop_state"
+    },
+    {
+      "assumptions": [
+        "Homotopic loops in C\\{0} carry identical integer winding"
+      ],
+      "description": "Winding evaluation after bounded perturbation preserves the exact integer invariant.",
+      "domain_proof_id": "proof_eh02_homotopy_invariance",
+      "dst": "discrete_winding_invariant",
+      "law_expr": "winding_int(z_noisy) == winding_int(z)",
+      "morphism_id": "perturbed_winding_map",
+      "nonzero_guards": [
+        "puncture_radius_post > 0"
+      ],
+      "parameters": [],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "perturbed_loop_state"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Closed loop in punctured complex plane C\\{0} (Riemann zeta, quantum nodal vortex, or E23 catalytic phase loop).",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rad",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "winding_phase_rad",
+          "lower": -62.831853,
+          "math_type": "angle_rad",
+          "name": "total_phase_rad",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 62.831853
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "puncture_radius",
+          "lower": 0.01,
+          "math_type": "scalar",
+          "name": "puncture_radius",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 100.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "punctured_loop_state",
+      "witness": {
+        "puncture_radius": 0.25,
+        "total_phase_rad": 6.2831853
+      }
+    },
+    {
+      "description": "Perturbed loop in C\\{0} remaining strictly outside the 0-puncture.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rad",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "winding_phase_rad",
+          "lower": -62.831853,
+          "math_type": "angle_rad",
+          "name": "perturbed_phase_rad",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 62.831853
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "puncture_radius_post",
+          "lower": 0.005,
+          "math_type": "scalar",
+          "name": "puncture_radius_post",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 100.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "perturbed_loop_state",
+      "witness": {
+        "perturbed_phase_rad": 6.2831853,
+        "puncture_radius_post": 0.2
+      }
+    },
+    {
+      "description": "Discrete integer winding invariant surviving across the noisy boundary.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "topological_winding_number",
+          "lower": -10.0,
+          "math_type": "integer",
+          "name": "winding_int",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 10.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "discrete_winding_invariant",
+      "witness": {
+        "winding_int": 1.0
+      }
+    }
+  ],
+  "parent_mechanisms": [],
+  "predeclared_test_criteria": [
+    "Single shared winding_pi1 functor yields exact W=1 on Riemann zeros 1..3, W=3 on triple box, W=0 on zero-free null",
+    "Same functor yields W=1, W=2 on quantum vortices and W=0 on node-free null",
+    "Same functor yields W=7 across 100/100 dirty catalytic tapes with 100% SHA-256 restoration",
+    "FormalGen rejects Bekenstein-Hawking SI area (length=2, m2) composition as a typed false edge"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh02_zero_puncture_functor.py",
+  "title": "EH-02 Unified 0-Boundary Topological Functor pi_1(C\\{0}) = Z"
+}

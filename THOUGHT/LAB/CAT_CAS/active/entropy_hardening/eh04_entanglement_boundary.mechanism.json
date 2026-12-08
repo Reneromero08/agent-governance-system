@@ -1,0 +1,162 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "pure_bulk_entangled_state",
+  "exit_object": "boundary_projection_state",
+  "mechanism_id": "cat_cas_eh04_entanglement_boundary",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Global state rho_AB is pure so S(AB) == 0",
+        "Partial trace over complement B produces reduced boundary state rho_A with S(A) == S(B)"
+      ],
+      "description": "Subsystem boundary trace maps a zero-entropy pure bulk state to a maximally entropic boundary with strictly negative conditional entropy S(A|B) = S(AB) - S(B) = -S(A).",
+      "domain_proof_id": "proof_eh04_pure_bulk_negative_conditional_entropy",
+      "dst": "boundary_projection_state",
+      "law_expr": "S_A_given_B == S_AB - S_B; S_AB == 0 => S_A_given_B == -S_A < 0",
+      "morphism_id": "partial_trace_boundary_projection",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "boundary_qubits_k",
+          4.0
+        ]
+      ],
+      "provenance": "standard",
+      "retained_from": null,
+      "src": "pure_bulk_entangled_state"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Globally pure zero-entropy quantum bulk state on A x B.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "global_bulk_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "S_AB_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "complement_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "S_B_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "pure_bulk_entangled_state",
+      "witness": {
+        "S_AB_bits": 0.0,
+        "S_B_bits": 4.0
+      }
+    },
+    {
+      "description": "Reduced subsystem boundary A exhibiting positive local entropy and strictly negative conditional entropy S(A|B) = -S(A).",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "boundary_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "S_A_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "conditional_entropy_bits",
+          "lower": -4.0,
+          "math_type": "scalar",
+          "name": "S_A_given_B_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "S_A_bits",
+              1.0
+            ],
+            [
+              "S_A_given_B_bits",
+              1.0
+            ]
+          ],
+          "description": "Pure global state implies S(A|B) + S(A) == 0",
+          "rhs": 0.0,
+          "sense": "=="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "boundary_projection_state",
+      "witness": {
+        "S_A_bits": 4.0,
+        "S_A_given_B_bits": -4.0
+      }
+    }
+  ],
+  "parent_mechanisms": [],
+  "predeclared_test_criteria": [
+    "1000/1000 classical dirty-tape distributions satisfy S(A|B) >= 0",
+    "Maximally entangled pure bulk states |A|=1..4 satisfy S(AB)=0, S(A)=|A|, S(A|B)=-|A|",
+    "Haar-random pure bulk states (n=6, 8) match Page entropy with S(A|B) < 0",
+    "E39 projective measurement on A collapses S(A|B) from -|A| to 0 while dumping |A| record bits"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh04_negative_conditional_entropy.py",
+  "title": "EH-04 Quantum Pure-Bulk Boundary Entanglement (Negative Conditional Entropy)"
+}

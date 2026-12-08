@@ -1,0 +1,102 @@
+{
+  "experiment": "EH-10",
+  "title": "Hardened Buhrman Entangling Catalytic Runtime/Readout Decoupling & Moonshot Handoff",
+  "verdict": "HARDENED_IN_LAB",
+  "runtime_vs_readout_decoupling": {
+    "circuit": "4-qubit Quantum Buhrman Catalytic Toffoli (3 fine qubits + 1 dirty catalyst qubit)",
+    "mid_flight_mutual_info_I_S_C_bits": 1.810262,
+    "mid_flight_non_product_trace_dist": 0.700889,
+    "end_mutual_info_I_S_C_bits": 0.0,
+    "max_fine_correlator_err": 4.163336342344337e-17,
+    "end_state_fidelity": 1.0,
+    "dirty_tape_restore_trace_dist": 1.1102230246251565e-16,
+    "universal_pure_dirty_0_1_max_err": 0.0,
+    "harlow_hayden_decode_calls_during_runtime": 0,
+    "formalgen_runtime_to_macro_query_accepted": true,
+    "formalgen_runtime_to_micro_decode_pruned": true,
+    "formalgen_micro_decode_false_edges_pruned": 1
+  },
+  "verified_stage1_to_4_receipt_ledger": {
+    "EH-01": {
+      "verdict": "HARDENED_IN_LAB",
+      "receipt_hash": "839fcf81cec7b548"
+    },
+    "EH-02": {
+      "verdict": "HARDENED_IN_LAB",
+      "receipt_hash": "68e049419fec7ceb"
+    },
+    "EH-03": {
+      "verdict": "HARDENED_IN_LAB",
+      "receipt_hash": "4bc4bd8478287885"
+    },
+    "EH-04": {
+      "verdict": "HARDENED_IN_LAB",
+      "receipt_hash": "30a9603cd45138a5"
+    },
+    "EH-05": {
+      "verdict": "HARDENED_IN_LAB",
+      "receipt_hash": "ad67b50c3a4cc753"
+    },
+    "EH-06": {
+      "verdict": "HARDENED_IN_LAB",
+      "receipt_hash": "7f864d6f68d970ee"
+    },
+    "EH-07": {
+      "verdict": "HARDENED_IN_LAB",
+      "receipt_hash": "7b9d674d5ede71a8"
+    },
+    "GROK-FG": {
+      "verdict": "HARDENED_IN_LAB",
+      "receipt_hash": "550a9465f4e1c684"
+    },
+    "EH-08": {
+      "verdict": "SHARPENED_BOUNDARY",
+      "receipt_hash": "244b1d8c60a3178d"
+    },
+    "EH-09": {
+      "verdict": "SHARPENED_BOUNDARY",
+      "receipt_hash": "2a0d5aedc951efb8"
+    }
+  },
+  "moonshot_factory_handoff": {
+    "target_ledger": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/moonshot_core/TREE_LEDGER.md",
+    "branch_status": "OPEN",
+    "formula_index_bridges": [
+      "THOUGHT/LAB/FORMULA/baselines/v2_2/q57_mera_holography/test_mera_rt.py (multi-scale Feistel RT min-cut <= R vs linear 4L)",
+      "THOUGHT/LAB/FORMULA/baselines/v2_2/q25_sigma/verify_q25.py (first-principles Feistel hash sigma = 2^{-h})",
+      "THOUGHT/LAB/FORMULA/baselines/v4/FORMALIZATION/HARDENING_RESULTS.md (QEC sequential holdout & honest GR structural scope)"
+    ],
+    "weapons_handed_off": [
+      {
+        "from_track": "EH-01",
+        "tool": "Max-entropy dirty-tape operator-norm conservation (||rho_t||_infty <= 2^{-H_min}, 61.77x Bad suppression)",
+        "moonshot_target": "Branch 1 (tall_skinny_treeeval) & Branch 2 (nonlinear catalytic LDCs)"
+      },
+      {
+        "from_track": "EH-03",
+        "tool": "Mid-flight scrambled CSPACE / N19 non-restoring Bad telescoping & QCSPACE Thm 9 evasion",
+        "moonshot_target": "Branch 1 (catalytic call-stack compression H * log b -> o(H))"
+      },
+      {
+        "from_track": "EH-07",
+        "tool": "Commuting E14 zero-tick internal loops vs non-commuting record writes",
+        "moonshot_target": "Branch 2 (adaptive reversible uncomputed queries on dirty residues)"
+      }
+    ]
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "eh10_moonshot_handoff_and_decoupling",
+    "pre_sha256": "c20804f6f185e7d3456442e593047ddfa60c8c47996d542c7fc12c7f3dd2b4ff",
+    "post_sha256": "c20804f6f185e7d3456442e593047ddfa60c8c47996d542c7fc12c7f3dd2b4ff",
+    "pure_catalytic": true,
+    "restored": true,
+    "parent_receipt_hash": "",
+    "metadata": {
+      "experiment": "EH-10",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "receipt_hash": "265fd638cd7b877b057494359c5f23c1de514378e1ac669158302b9a59dc562b"
+  }
+}
