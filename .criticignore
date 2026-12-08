@@ -28,9 +28,9 @@ THOUGHT/LAB/CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_h
 # CAT_CAS phase frontier independent mathematical/numerical reference oracles
 # Exact algebraic / Krylov expm_multiply / labelled-wave reference verifiers
 # (non-statistical deterministic checks against production recurrences).
-THOUGHT/LAB/CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/growing_rotor_pair_scattering_krylov_independent_oracle.py
-THOUGHT/LAB/CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/necklace_offdiagonal_pair_scattering_independent_oracle.py
-THOUGHT/LAB/CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/necklace_two_body_phase_interaction_independent_oracle.py
+THOUGHT/LAB/CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/growing_rotor/growing_rotor_pair_scattering_krylov_independent_oracle.py
+THOUGHT/LAB/CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/necklace_offdiagonal_pair_scattering_independent_oracle.py
+THOUGHT/LAB/CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/four_rotor_necklace/necklace_two_body_phase_interaction_independent_oracle.py
 
 # Phase-QEMU V11/V12/V13 fail-closed C source patch installers
 # Deterministic QEMU source-tree installers/validators (Kconfig/Meson/device C);
