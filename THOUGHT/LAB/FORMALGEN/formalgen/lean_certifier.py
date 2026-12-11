@@ -35,11 +35,34 @@ _PROOF_BLOCK_RE = re.compile(
 
 _FORBIDDEN_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
     ("sorry", re.compile(r"\bsorry\b")),
+    ("sorryAx", re.compile(r"\bsorryAx\b")),
     ("admit", re.compile(r"\badmit\b")),
-    ("axiom", re.compile(r"(?m)^\s*axiom\b")),
-    ("opaque", re.compile(r"(?m)^\s*opaque\b")),
-    ("unsafe", re.compile(r"(?m)^\s*unsafe\b")),
-    ("implemented_by", re.compile(r"@\[.*implemented_by.*\]")),
+    ("axiom", re.compile(r"\baxiom\b")),
+    ("native_decide", re.compile(r"\bnative_decide\b")),
+    ("+native", re.compile(r"\+native\b")),
+    ("ofReduceBool", re.compile(r"\bofReduceBool\b")),
+    ("ofReduceNat", re.compile(r"\bofReduceNat\b")),
+    ("trustCompiler", re.compile(r"\btrustCompiler\b")),
+    ("reduceBool", re.compile(r"\breduceBool\b")),
+    ("reduceNat", re.compile(r"\breduceNat\b")),
+    ("implemented_by", re.compile(r"\bimplemented_by\b")),
+    ("extern", re.compile(r"\bextern\b")),
+    ("unsafe", re.compile(r"\bunsafe\b")),
+    ("opaque", re.compile(r"\bopaque\b")),
+    ("partial_def", re.compile(r"\bpartial\s+def\b")),
+    ("debug", re.compile(r"\bdebug\.")),
+    ("skipKernelTC", re.compile(r"\bskipKernelTC\b")),
+    ("allowUnsafeReducibility", re.compile(r"\ballowUnsafeReducibility\b")),
+    ("bootstrap", re.compile(r"\bbootstrap\.")),
+    ("run_cmd", re.compile(r"\brun_cmd\b")),
+    ("run_elab", re.compile(r"\brun_elab\b")),
+    ("run_meta", re.compile(r"\brun_meta\b")),
+    ("addDecl", re.compile(r"\baddDecl\b")),
+    ("addAndCompile", re.compile(r"\baddAndCompile\b")),
+    ("modifyEnv", re.compile(r"\bmodifyEnv\b")),
+    ("setEnv", re.compile(r"\bsetEnv\b")),
+    ("csimp", re.compile(r"\bcsimp\b")),
+    ("unsafeCast", re.compile(r"\bunsafeCast\b")),
 )
 
 _IDENT_RE = re.compile(r"[^A-Za-z0-9_]")
@@ -52,15 +75,70 @@ def _lean_ident(raw: str) -> str:
     return cleaned
 
 
+def _strip_comments_and_strings(code: str) -> str:
+    """Strip Lean `--` line comments, nested `/- ... -/` block comments, and literals.
+
+    Preserves newlines and `-- BEGIN_PROOF:` / `-- END_PROOF:` lock delimiters.
+    Adapted from google-research/symmetric-q-stability-lean (scripts/scan_forbidden.py, Apache-2.0).
+    """
+    out: List[str] = []
+    i = 0
+    n = len(code)
+    depth = 0
+    while i < n:
+        c = code[i]
+        if depth > 0:
+            if code.startswith("/-", i):
+                depth += 1
+                out.append("  ")
+                i += 2
+                continue
+            if code.startswith("-/", i):
+                depth -= 1
+                out.append("  ")
+                i += 2
+                continue
+            out.append("\n" if c == "\n" else " ")
+            i += 1
+            continue
+        if code.startswith("/-", i):
+            depth = 1
+            out.append("  ")
+            i += 2
+            continue
+        if code.startswith("--", i):
+            j = code.find("\n", i)
+            j = n if j < 0 else j
+            seg = code[i:j]
+            if seg.startswith("-- BEGIN_PROOF:") or seg.startswith("-- END_PROOF:"):
+                out.append(seg)
+            else:
+                out.append(" " * (j - i))
+            i = j
+            continue
+        if c == '"':
+            j = i + 1
+            while j < n and code[j] != '"':
+                j += 2 if code[j] == "\\" else 1
+            seg = code[i : min(j + 1, n)]
+            out.append("".join("\n" if ch == "\n" else " " for ch in seg))
+            i = j + 1
+            continue
+        if c == "'" and i + 2 < n and (
+            code[i + 2] == "'" or (code[i + 1] == "\\" and i + 3 < n and code[i + 3] == "'")
+        ):
+            j = i + (3 if code[i + 2] == "'" else 4)
+            out.append(" " * (j - i))
+            i = j
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
 def _strip_line_comments(code: str) -> str:
-    """Remove `-- ...` single-line comments while preserving block delimiters."""
-    out_lines: List[str] = []
-    for line in code.splitlines():
-        if line.lstrip().startswith("-- BEGIN_PROOF:") or line.lstrip().startswith("-- END_PROOF:"):
-            out_lines.append(line)
-        else:
-            out_lines.append(line.split("--", 1)[0])
-    return "\n".join(out_lines)
+    """Backward-compatible alias for `_strip_comments_and_strings`."""
+    return _strip_comments_and_strings(code)
 
 
 def extract_locked_skeleton(lean_source: str) -> Tuple[str, str]:

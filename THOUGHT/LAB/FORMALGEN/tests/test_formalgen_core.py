@@ -705,6 +705,9 @@ def test_chain_lean_certificate_encodes_all_chain_steps() -> None:
         ("\naxiom formalgen_cheat : False", "axiom"),
         ("\nopaque formalgen_cheat : Nat", "opaque"),
         ("\nunsafe def formalgen_cheat : Nat := 0", "unsafe"),
+        ("  native_decide", "native_decide"),
+        ("  exact Lean.ofReduceBool", "ofReduceBool"),
+        ("  exact unsafeCast x", "unsafeCast"),
     ],
 )
 def test_certifier_rejects_unfinished_proofs_and_escapes(payload, forbidden) -> None:
@@ -807,3 +810,38 @@ def test_classical_sunflower_bamboo_reference_pair_is_valid_and_optional() -> No
     with_reference = build_lab_mechanism_corpus_with_reference()
     assert len(with_reference) == 13
     assert with_reference[-1] is ref
+
+
+def test_audit_handles_nested_block_comments_and_string_literals() -> None:
+    code, _ = generate_mechanism_lean(get_mechanism_by_id("cat_cas_xor_tape"))
+    assert SORRY_BODY in code
+    benign = code.replace(
+        SORRY_BODY,
+        '  /- outer /- nested sorry native_decide axiom -/ still comment -/\n'
+        '  let _msg := "sorry native_decide axiom"\n'
+        + SORRY_BODY,
+        1,
+    )
+    assert audit_lean_certificate(benign) == []
+
+    sneaky = code.replace(
+        SORRY_BODY,
+        "  /- outer /- nested -/ closed -/ native_decide",
+        1,
+    )
+    errors = audit_lean_certificate(sneaky)
+    assert any("native_decide" in err for err in errors), errors
+
+
+def test_audit_rejects_kernel_and_metaprogramming_escapes() -> None:
+    code, _ = generate_mechanism_lean(get_mechanism_by_id("cat_cas_xor_tape"))
+    for payload, expected in (
+        ("  set_option debug.skipKernelTC true", "skipKernelTC"),
+        ("  run_elab pure ()", "run_elab"),
+        ("  @[extern \"c_cheat\"] def f := 0", "extern"),
+        ("  exact sorryAx _ false", "sorryAx"),
+        ("  exact Lean.trustCompiler", "trustCompiler"),
+    ):
+        tampered = code.replace(SORRY_BODY, payload, 1)
+        errors = audit_lean_certificate(tampered)
+        assert any(expected in err for err in errors), (payload, errors)
