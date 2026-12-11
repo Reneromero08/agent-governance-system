@@ -10,7 +10,7 @@ directory so they stay correct across the track reorganization.
 | 06_catalytic_neural_network | `data/user_video.mp4` | 2 MB | Deterministic "dirty" data file used as the borrowable tape | `python generate_model_and_data.py` (seeded, reproducible) | regenerable |
 | 07_quantum_simulator | `data/quantum_tape_25q.bin` | 1 GB | 1 GB catalytic tape for the 25-qubit reversible state sim | `python experiment.py` writes it | regenerable, 1 GB |
 | 07_quantum_simulator | `data/quantum_tape_20q.bin`, `data/quantum_tape.bin` | 32 MB / 1 MB | Smaller-scale tapes (20-qubit / baseline) | written by the corresponding sim run | regenerable |
-| 16_catalytic_27b_inference | `gemini_update/qwen_0.5b/model.safetensors` | 942 MB | Qwen-0.5B weights. **External contract** — EIGEN_BUDDY and HOLO hardcode this path. **Do not move.** | Hugging Face download (`qwen_0.5b`) | 942 MB, external |
+| 16_catalytic_27b_inference | `gemini_update/qwen_0.5b/model.safetensors` | 942 MB | Qwen-0.5B weights. **External contract** - EIGEN_BUDDY and HOLO hardcode this path. **Do not move.** | Hugging Face download (`qwen_0.5b`) | 942 MB, external |
 | 33_mera_compression | `_analytic_merged.holo` | 199 MB | MERA cross-layer SVD-compressed weights; consumed by HOLO + Eigen Buddy | produced by the exp-33 MERA pipeline | 199 MB, derived |
 | 47_phase_bio | `47_6_morphogenesis_oracle/cell_data/23_09_CODEX_HuBMAP_alldata_Dryad_merged.csv` | 2.8 GB | HuBMAP CODEX single-cell dataset for the morphogenesis oracle | external download (Dryad); see exp 47_6 REPORT | 2.8 GB, external dataset |
 | 42_computational_event_horizon | `04_cosmos/28_holographic_entropy_screen/telemetry/boundary_cloud_raw.csv` | 133 MB | Raw boundary-cloud telemetry from exp 28 | re-run exp_28 | regenerable telemetry |
@@ -18,6 +18,35 @@ directory so they stay correct across the track reorganization.
 | 50_phase_bm_cpu | `50_5_10_encoding_wall/_generated/*frozen*.json` | <10 KB | Frozen basin-threshold baseline for the phase 5.10 classifier | `python 50_5_10_encoding_wall/src/analyze_phase5_10.py` (seeded) | **TRACKED** (small JSON, deliberate reproducible baseline; do not gitignore) |
 
 ## External Cold Archive (Seagate)
+
+### Gemini SAVANT_PACK and CAT_CHAT, 2026-12-11
+
+The ZIP preserves 83 Git-ignored files from the Antigravity worktree
+`cat_cas_lab_refactor` on `feat/formula-v23-formalgen` at
+`7a3ceae72253c3be5cb81fba98dd0586bce0db6d`. It uses repository-relative paths.
+
+| Contents | Files | Original bytes |
+|---|---:|---:|
+| `THOUGHT/LAB/CAT_CAS/SAVANT_PACK/_generated/` | 82 | 55,347,175 |
+| `THOUGHT/LAB/AGENTS/cat_chat/_generated/cat_chat.db` | 1 | 155,648 |
+
+The [file checksums](../../_archive/2026-12-11_gemini.sha256) match
+`SHA256SUMS` inside the ZIP. All 83 files matched the originals byte for
+byte, and the CAT_CHAT database passed SQLite's integrity check. The ZIP
+contains chat data and worker logs. Keep it private.
+
+Verify the archive on the mounted drive with
+
+```sh
+archive='/run/media/reneshizzle/860_1/Reneshizzle/Reneshizzle SG/CCC/AI/Archive/AGS/02_LAB_RESEARCH/2026-12-11_Gemini_SAVANT_PACK_CAT_CHAT.zip'
+printf '%s  %s\n' '91f593c085dfdd0ed5e8a897f1459af23562935d53bde3d8f1dc00a51172d5f3' "$archive" | sha256sum --check -
+```
+
+The `Reneshizzle SG` link resolves to `/run/media/reneshizzle/Seagate/Reneshizzle SG`.
+For recovery, verify the ZIP first and select only the required files.
+Check for an existing database before restoring CAT_CHAT.
+
+### Dormant worktrees, 2026-12-03
 
 Large gitignored local artifacts from consolidated dormant worktrees (2026-12-03) are archived off the primary SSD at:
 
@@ -37,4 +66,4 @@ See [`ARCHIVE_MANIFEST.md`](file:///run/media/reneshizzle/Seagate/Reneshizzle%20
 - A new >100 MB artifact: place it inside its experiment, add a `.gitignore`
   pattern if not already covered, and add a row here.
 - Never commit these; never relocate the exp-16 weights (load-bearing external
-  path). See [CONVENTIONS.md](CONVENTIONS.md) §9.
+  path). See [CONVENTIONS.md](CONVENTIONS.md) section 9.
