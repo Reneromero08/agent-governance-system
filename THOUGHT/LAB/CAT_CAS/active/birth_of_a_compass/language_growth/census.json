@@ -1,0 +1,68 @@
+{
+  "example": {
+    "chart_packets": [
+      69,
+      65
+    ],
+    "completions": 12870,
+    "degree": 5,
+    "ones_per_position": [
+      6435,
+      6435,
+      6435,
+      6435,
+      6435,
+      6435,
+      6435,
+      6435,
+      6435,
+      6435,
+      6435,
+      6435,
+      6435,
+      6435,
+      6435,
+      6435
+    ],
+    "places": [
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44,
+      46,
+      48,
+      50,
+      52,
+      54,
+      56,
+      58,
+      60,
+      62
+    ],
+    "swap": [
+      34,
+      32
+    ]
+  },
+  "journal": "89cb61427f3f8cf3ac028d6fc135304bc88c5c727f71b60dbb8d7c712c5ebbce",
+  "sha256": "5521c343475ce53817e5d9463e302f38261d83a73eff7b8eb93cf290190a5380",
+  "totals": {
+    "archive_masks": 11,
+    "balanced_alternatives": 669,
+    "early_correct": 188,
+    "early_order": 590,
+    "forecast_hits": 62187,
+    "forecast_pairs": 85888,
+    "inferred": 4002,
+    "native_ambiguous_five": 75,
+    "positions": 43008,
+    "right": 671,
+    "same_order_swaps": 220,
+    "sealed_held": 96,
+    "stable": 672,
+    "witnesses": 13645
+  }
+}

@@ -135,6 +135,13 @@ task. Another 96 devices matched every fitting observation but needed
 different repairs. Independent checks stopped all 96. Using pilot
 votes directly tied the best score at lower cost in this run.
 
+[Language growth](language_growth/README.md) returns to the deceptive
+twins. On 75 of 96 it proved that fifth-order interactions were needed
+after 48 observations of distinct positions. None of its provisional
+formulas got all 16 remaining positions right. Measuring every position
+enabled all 96 transfers. The report counts the alternatives and shows
+what a known sign balance contributes.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

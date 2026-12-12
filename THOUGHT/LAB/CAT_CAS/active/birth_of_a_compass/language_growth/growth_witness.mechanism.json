@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "growth_witness",
+  "title": "Extend a feature language only on a parity contradiction",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/language_growth/Growth.lean",
+  "entry_object": "language",
+  "exit_object": "observed",
+  "objects": [
+    {
+      "object_id": "language",
+      "description": "Starting Boolean products of degree at most two.",
+      "fields": [
+        {
+          "name": "features",
+          "label": "features",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "feature_count"
+          },
+          "lower": 22,
+          "upper": 22
+        }
+      ],
+      "witness": {
+        "features": 22
+      }
+    },
+    {
+      "object_id": "observed",
+      "description": "Positions in the partial record before later purchases.",
+      "fields": [
+        {
+          "name": "observed",
+          "label": "observed",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "packet_count"
+          },
+          "lower": 48,
+          "upper": 48
+        }
+      ],
+      "witness": {
+        "observed": 48
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "growth_witness",
+      "src": "language",
+      "dst": "observed",
+      "law_expr": "No XOR combination of features with even parity on a subset can explain an odd target on that subset.",
+      "provenance": "derived",
+      "domain_proof_id": "Growth.obstruction",
+      "assumptions": [
+        "Observed mismatch votes are correct",
+        "The starting language has 22 products on six variables",
+        "The learner can generate products via binary AND"
+      ]
+    }
+  ]
+}

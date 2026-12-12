@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "growth_ambiguity",
+  "title": "Count the balanced completions of an observed degree-five obstruction",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/language_growth/Growth.lean",
+  "entry_object": "observed",
+  "exit_object": "alternatives",
+  "objects": [
+    {
+      "object_id": "observed",
+      "description": "Positions in the partial record before later purchases.",
+      "fields": [
+        {
+          "name": "observed",
+          "label": "observed",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "packet_count"
+          },
+          "lower": 48,
+          "upper": 48
+        }
+      ],
+      "witness": {
+        "observed": 48
+      }
+    },
+    {
+      "object_id": "alternatives",
+      "description": "Balanced degree-five completions of setup zero.",
+      "fields": [
+        {
+          "name": "alternatives",
+          "label": "alternatives",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "completion_count"
+          },
+          "lower": 12870,
+          "upper": 12870
+        }
+      ],
+      "witness": {
+        "alternatives": 12870
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "growth_ambiguity",
+      "src": "observed",
+      "dst": "alternatives",
+      "law_expr": "Choosing eight ones among sixteen remaining sites leaves 12870 balanced completions.",
+      "provenance": "derived",
+      "domain_proof_id": "Growth.balanced_count",
+      "assumptions": [
+        "Exactly 32 positive readings in the hidden region",
+        "After 48 positions the observed signs have 24 ones",
+        "A fifth-order lower bound and even total mismatch parity force degree five"
+      ]
+    }
+  ]
+}
