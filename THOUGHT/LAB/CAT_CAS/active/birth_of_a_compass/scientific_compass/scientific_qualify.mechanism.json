@@ -1,0 +1,166 @@
+{
+  "mechanism_id": "scientific_qualify",
+  "title": "Evaluate both requirements on the six-port witness",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/scientific_compass/Scientific.lean",
+  "entry_object": "pilot",
+  "exit_object": "qualified",
+  "objects": [
+    {
+      "object_id": "pilot",
+      "description": "Six ports on a uniform sign cube, asking about ports 1 and 4.",
+      "fields": [
+        {
+          "name": "sign_vectors",
+          "label": "sign_vectors",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "sign_count"
+          },
+          "lower": 64,
+          "upper": 64
+        },
+        {
+          "name": "port_i",
+          "label": "port_i",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "port_id"
+          },
+          "lower": 1,
+          "upper": 1
+        },
+        {
+          "name": "port_j",
+          "label": "port_j",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "port_id"
+          },
+          "lower": 4,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "sign_vectors": 64,
+        "port_i": 1,
+        "port_j": 4
+      }
+    },
+    {
+      "object_id": "qualified",
+      "description": "Number of sign vectors meeting each requirement for the two plans.",
+      "fields": [
+        {
+          "name": "usable_ab",
+          "label": "usable_ab",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "accepted_signs"
+          },
+          "lower": 32,
+          "upper": 32
+        },
+        {
+          "name": "usable_ac",
+          "label": "usable_ac",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "accepted_signs"
+          },
+          "lower": 64,
+          "upper": 64
+        },
+        {
+          "name": "certain_ab",
+          "label": "certain_ab",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "accepted_signs"
+          },
+          "lower": 32,
+          "upper": 32
+        },
+        {
+          "name": "certain_ac",
+          "label": "certain_ac",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "accepted_signs"
+          },
+          "lower": 16,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "usable_ab": 32,
+        "usable_ac": 64,
+        "certain_ab": 32,
+        "certain_ac": 16
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "qualify_plan",
+      "src": "pilot",
+      "dst": "qualified",
+      "law_expr": "Count outcomes whose compatible-vote majority reaches 2/3 or 1.",
+      "provenance": "derived",
+      "domain_proof_id": "Scientific.Pilot.reversal",
+      "assumptions": [
+        "A, B and C have the exact wirings in Scientific.Pilot.",
+        "All signed translations are admissible and have equal prior weight."
+      ]
+    }
+  ]
+}

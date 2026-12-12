@@ -1,0 +1,170 @@
+{
+  "bridge": {
+    "chain_sha256": "38583d69299f155254ddd60a335b6734d95caa684aaf194efbf06dec032d9b8f",
+    "exact_rational": true,
+    "kernel": "lean_kernel_verified",
+    "lean_lock_sha256": "bff0360e963b31c6578d10decb0347536b854849cbd49da5774faef2a65e6cad",
+    "proof_ids": [
+      "scientific_qualify:Scientific.Pilot.reversal",
+      "scientific_switch:Scientific.switch_value"
+    ],
+    "witness": [
+      {
+        "d:certain_ab": 32.0,
+        "d:certain_ac": 16.0,
+        "d:usable_ab": 32.0,
+        "d:usable_ac": 64.0
+      }
+    ]
+  },
+  "census_sha256": "4e0f33eccd7a17385c821474c989e68ccb948413ef910e89066c827223ea8bb5",
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "9fce493be7acf773e56b49060b0b67c4b3dae8eb5dd9b57d2fde4b7c539f6881",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "scientific_switch.mechanism.json",
+    "mechanism_id": "scientific_switch",
+    "mechanism_receipt_hash": "dd5d7d8f9e7b1536361c1867f82c37a71b88c661ffef46f5f530ed93fb0a650a",
+    "numerical_results": [
+      {
+        "actual": 80.0,
+        "description": "Exact replay of fixed_best",
+        "error": null,
+        "passed": true,
+        "predicted": 80.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fixed_best"
+      },
+      {
+        "actual": 96.0,
+        "description": "Exact replay of adaptive_best",
+        "error": null,
+        "passed": true,
+        "predicted": 96.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "adaptive_best"
+      },
+      {
+        "actual": 16.0,
+        "description": "Exact replay of increment",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "increment"
+      },
+      {
+        "actual": 384.0,
+        "description": "Exact replay of matching",
+        "error": null,
+        "passed": true,
+        "predicted": 384.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "matching"
+      },
+      {
+        "actual": 128.0,
+        "description": "Exact replay of free",
+        "error": null,
+        "passed": true,
+        "predicted": 128.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "free"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of sampled_reversals",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sampled_reversals"
+      },
+      {
+        "actual": 38102085.0,
+        "description": "Exact replay of census_menus",
+        "error": null,
+        "passed": true,
+        "predicted": 38102085.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "census_menus"
+      },
+      {
+        "actual": 1217952.0,
+        "description": "Exact replay of census_reversals",
+        "error": null,
+        "passed": true,
+        "predicted": 1217952.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "census_reversals"
+      },
+      {
+        "actual": 64.0,
+        "description": "Exact replay of full_budget_wins",
+        "error": null,
+        "passed": true,
+        "predicted": 64.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "full_budget_wins"
+      },
+      {
+        "actual": 1536000.0,
+        "description": "Exact replay of restored",
+        "error": null,
+        "passed": true,
+        "predicted": 1536000.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "restored"
+      }
+    ],
+    "record_sha256": "b14033bb5f5b133523ea4b1e4d9e9140dca3a24725a054cd57606cbd58dd20b5",
+    "upstream_receipt_hash": "8de13474de873924457383025a40f966ea28c64ac6fdfe60471ac7547d103504"
+  },
+  "metrics": {
+    "adaptive_best": 96,
+    "census_menus": 38102085,
+    "census_reversals": 1217952,
+    "fixed_best": 80,
+    "free": 128,
+    "full_budget_wins": 64,
+    "increment": 16,
+    "matching": 384,
+    "restored": 1536000,
+    "sampled_reversals": 0
+  },
+  "proof_sha256": "af886f92673a8708fd31ba623139f5c0c985fe5233687c5afb7d61c65694ce12",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "9fce493be7acf773e56b49060b0b67c4b3dae8eb5dd9b57d2fde4b7c539f6881",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "scientific_switch.mechanism.json",
+      "mechanism_id": "scientific_switch",
+      "mechanism_receipt_hash": "dd5d7d8f9e7b1536361c1867f82c37a71b88c661ffef46f5f530ed93fb0a650a",
+      "numerical_tests_passed": 10,
+      "numerical_tests_run": 10,
+      "producer": "formalgen_evidence",
+      "record_sha256": "b14033bb5f5b133523ea4b1e4d9e9140dca3a24725a054cd57606cbd58dd20b5"
+    },
+    "operation": "evidence_scientific_switch",
+    "parent_receipt_hash": "dd5d7d8f9e7b1536361c1867f82c37a71b88c661ffef46f5f530ed93fb0a650a",
+    "post_sha256": "d1af650c469926a8a3ddacea02a64dd853ead487fb522dcfcbbeea6665f3c89d",
+    "pre_sha256": "b14033bb5f5b133523ea4b1e4d9e9140dca3a24725a054cd57606cbd58dd20b5",
+    "pure_catalytic": false,
+    "receipt_hash": "4a175baa7a88d93f6751fa53f1e17420f12b809f38867300de2dc14131141808",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "report_sha256": "d67b1262c9420303b2fec2600c899806f066af6a0e1ad7718287731cf955327b",
+  "verifier_sha256": "40b19a4a58b2b9931c8cb5d2b90cf633bbdc71fd197866324720b404a788de9b"
+}

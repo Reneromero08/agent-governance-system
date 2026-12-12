@@ -1,0 +1,166 @@
+{
+  "mechanism_id": "scientific_switch",
+  "title": "Compute the value of an announced requirement",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/scientific_compass/Scientific.lean",
+  "entry_object": "qualified",
+  "exit_object": "decision",
+  "objects": [
+    {
+      "object_id": "qualified",
+      "description": "Number of sign vectors meeting each requirement for the two plans.",
+      "fields": [
+        {
+          "name": "usable_ab",
+          "label": "usable_ab",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "accepted_signs"
+          },
+          "lower": 32,
+          "upper": 32
+        },
+        {
+          "name": "usable_ac",
+          "label": "usable_ac",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "accepted_signs"
+          },
+          "lower": 64,
+          "upper": 64
+        },
+        {
+          "name": "certain_ab",
+          "label": "certain_ab",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "accepted_signs"
+          },
+          "lower": 32,
+          "upper": 32
+        },
+        {
+          "name": "certain_ac",
+          "label": "certain_ac",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "accepted_signs"
+          },
+          "lower": 16,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "usable_ab": 32,
+        "usable_ac": 64,
+        "certain_ab": 32,
+        "certain_ac": 16
+      }
+    },
+    {
+      "object_id": "decision",
+      "description": "Coverage counts over 128 equally weighted sign and requirement combinations.",
+      "fields": [
+        {
+          "name": "fixed_best",
+          "label": "fixed_best",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "qualified_outcomes"
+          },
+          "lower": 80,
+          "upper": 80
+        },
+        {
+          "name": "adaptive_best",
+          "label": "adaptive_best",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "qualified_outcomes"
+          },
+          "lower": 96,
+          "upper": 96
+        },
+        {
+          "name": "increment",
+          "label": "increment",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "qualified_outcomes"
+          },
+          "lower": 16,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "fixed_best": 80,
+        "adaptive_best": 96,
+        "increment": 16
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "switch_plan",
+      "src": "qualified",
+      "dst": "decision",
+      "law_expr": "The sum of the separate maxima equals the maximum fixed sum plus the smaller loss on a strict reversal.",
+      "provenance": "derived",
+      "domain_proof_id": "Scientific.switch_value",
+      "assumptions": [
+        "The same public menu is used under both equally weighted requirements.",
+        "The observer can select a plan after learning the requirement."
+      ]
+    }
+  ]
+}

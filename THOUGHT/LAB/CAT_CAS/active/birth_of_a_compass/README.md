@@ -19,6 +19,12 @@ of settling a question to any finite number of signed ports. A separate
 observer learned a pair measurement from interactions. Lean proves when
 its repeated-button estimate is exact and why it can be too optimistic.
 
+[The Scientific Compass](scientific_compass/README.md) asks whether a
+different standard of evidence changes the best experiment. None of 512
+fresh menus strictly reversed the choice. An exhaustive follow-up found
+opposite preferences on 3.20% of equally weighted ordinary ten-port
+matching menus. The report separates those cases from the overall gain.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

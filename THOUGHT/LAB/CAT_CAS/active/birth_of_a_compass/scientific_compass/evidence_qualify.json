@@ -1,0 +1,240 @@
+{
+  "direct": {
+    "dependencies": {
+      "Scientific.Pilot.equal_signal": [
+        "propext"
+      ],
+      "Scientific.Pilot.permutations_checked": [
+        "propext"
+      ],
+      "Scientific.Pilot.reversal": [
+        "propext"
+      ],
+      "Scientific.Pilot.signs_checked": [
+        "propext"
+      ],
+      "Scientific.alternative_budget": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Scientific.formula_prefers_ac": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Scientific.strict_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Scientific.switch_value": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "12abaa9eee2ff3c8208ae48660885cdae401c407e96277ca81c120627d0ea740",
+    "sha256": "af886f92673a8708fd31ba623139f5c0c985fe5233687c5afb7d61c65694ce12",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "8cceff7fcac2fadd782e36856d854b92b945bf6ad02c88ded624b9e852d4b2b5",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "scientific_qualify.mechanism.json",
+    "mechanism_id": "scientific_qualify",
+    "mechanism_receipt_hash": "21e069bb796e1f60dcaed4bb8b1125f73db8e87e70dfcfa479d6317395d98e65",
+    "numerical_results": [
+      {
+        "actual": 32.0,
+        "description": "Exact replay of usable_ab",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "usable_ab"
+      },
+      {
+        "actual": 64.0,
+        "description": "Exact replay of usable_ac",
+        "error": null,
+        "passed": true,
+        "predicted": 64.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "usable_ac"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of certain_ab",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "certain_ab"
+      },
+      {
+        "actual": 16.0,
+        "description": "Exact replay of certain_ac",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "certain_ac"
+      }
+    ],
+    "record_sha256": "0c70198dddb10bbec10e264daf4d0669a47d0c8c885ecc9e8fd2082869faaaa3",
+    "upstream_receipt_hash": ""
+  },
+  "partition_counts": {
+    "4": 120,
+    "5": 40,
+    "6": 10
+  },
+  "pilot": {
+    "frames": 46080,
+    "pair": [
+      0,
+      3
+    ],
+    "reports": [
+      {
+        "Df": 1,
+        "arm": "A",
+        "bins": {
+          "192:192": 120
+        },
+        "certain": "0",
+        "usable": "0",
+        "weights": {
+          "1/2": 46080
+        }
+      },
+      {
+        "Df": 1,
+        "arm": "B",
+        "bins": {
+          "768:768": 30
+        },
+        "certain": "0",
+        "usable": "0",
+        "weights": {
+          "1/2": 46080
+        }
+      },
+      {
+        "Df": 1,
+        "arm": "C",
+        "bins": {
+          "192:192": 120
+        },
+        "certain": "0",
+        "usable": "0",
+        "weights": {
+          "1/2": 46080
+        }
+      },
+      {
+        "Df": 5,
+        "arm": "AB",
+        "bins": {
+          "16:0": 1440,
+          "8:8": 1440
+        },
+        "certain": "1/2",
+        "scores": {
+          "Df": 5,
+          "E": 0.5,
+          "R": 0.0014348907,
+          "coupling": 0.321928094887,
+          "excess": 0.5,
+          "information": 0.5,
+          "negative_dissent": -0.25,
+          "ratio": 1.0,
+          "variance": 0.25
+        },
+        "usable": "1/2",
+        "weights": {
+          "1": 23040,
+          "1/2": 23040
+        }
+      },
+      {
+        "Df": 4,
+        "arm": "AC",
+        "bins": {
+          "12:0": 960,
+          "8:4": 2880
+        },
+        "certain": "1/4",
+        "scores": {
+          "Df": 4,
+          "E": 0.5,
+          "R": 0.009204828132,
+          "coupling": 1.906890595609,
+          "excess": 0.311278124459,
+          "information": 0.311278124459,
+          "negative_dissent": -0.333333333333,
+          "ratio": 1.732050807569,
+          "variance": 0.083333333333
+        },
+        "usable": "1",
+        "weights": {
+          "1": 11520,
+          "2/3": 34560
+        }
+      }
+    ],
+    "routes": [
+      [
+        2,
+        1,
+        4,
+        3,
+        6,
+        5
+      ],
+      [
+        1,
+        4,
+        3,
+        2,
+        5,
+        6
+      ],
+      [
+        6,
+        3,
+        2,
+        5,
+        4,
+        1
+      ]
+    ]
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "8cceff7fcac2fadd782e36856d854b92b945bf6ad02c88ded624b9e852d4b2b5",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "scientific_qualify.mechanism.json",
+      "mechanism_id": "scientific_qualify",
+      "mechanism_receipt_hash": "21e069bb796e1f60dcaed4bb8b1125f73db8e87e70dfcfa479d6317395d98e65",
+      "numerical_tests_passed": 4,
+      "numerical_tests_run": 4,
+      "producer": "formalgen_evidence",
+      "record_sha256": "0c70198dddb10bbec10e264daf4d0669a47d0c8c885ecc9e8fd2082869faaaa3"
+    },
+    "operation": "evidence_scientific_qualify",
+    "parent_receipt_hash": "21e069bb796e1f60dcaed4bb8b1125f73db8e87e70dfcfa479d6317395d98e65",
+    "post_sha256": "d5d77cbca5a816939a68aeda4964312efba7de9d46c243b26a9e1296b4db439a",
+    "pre_sha256": "0c70198dddb10bbec10e264daf4d0669a47d0c8c885ecc9e8fd2082869faaaa3",
+    "pure_catalytic": false,
+    "receipt_hash": "8de13474de873924457383025a40f966ea28c64ac6fdfe60471ac7547d103504",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}
