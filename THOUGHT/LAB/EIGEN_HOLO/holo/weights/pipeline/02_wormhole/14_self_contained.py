@@ -214,7 +214,8 @@ if __name__ == "__main__":
     model_dirs = [
         _paths.REPO / "THOUGHT/LAB/CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_27b",
         _paths.REPO / "THOUGHT/LAB/CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_0.5b",
-        _paths.REPO / "THOUGHT/LAB/HOLO/holographic_brain",
+        _paths.REPO / "THOUGHT/LAB/EIGEN_HOLO/holo/models",
+        _paths.REPO / "THOUGHT/LAB/_models",
     ]
     
     model_dir = None

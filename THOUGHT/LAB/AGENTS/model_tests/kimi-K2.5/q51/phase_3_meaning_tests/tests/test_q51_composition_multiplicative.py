@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Q51 Semantic Composition Test: Multiplicative vs Additive
-Location: THOUGHT/LAB/MODEL_TESTS/kimi-K2.5/COMPROMISED/tests/
+Location: THOUGHT/LAB/AGENTS/model_tests/kimi-K2.5/q51/phase_3_meaning_tests/tests/
 
 Tests whether semantic composition is:
 - Real/Additive: meaning(C) = meaning(A) + ΔAB + ΔBC
@@ -18,6 +18,7 @@ import numpy as np
 from scipy import stats
 from sentence_transformers import SentenceTransformer
 from pathlib import Path
+import sys
 import warnings
 warnings.filterwarnings('ignore')
 
@@ -25,10 +26,21 @@ warnings.filterwarnings('ignore')
 MODEL_NAME = 'all-MiniLM-L6-v2'
 import os
 BASE_DIR = Path(__file__).parent.parent
-OUTPUT_DIR = BASE_DIR / 'results'
 
-# Ensure output directory exists
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+_Q51_ROOT = next(
+    (p for p in Path(__file__).resolve().parents if (p / "_q51_paths.py").is_file()),
+    None,
+)
+if _Q51_ROOT is None:
+    raise RuntimeError("Q51 path helper not found")
+if str(_Q51_ROOT) not in sys.path:
+    sys.path.insert(0, str(_Q51_ROOT))
+from _q51_paths import output_dir as q51_output_dir
+
+OUTPUT_DIR = q51_output_dir("phase_3_meaning_tests", "tests")
+
+# Output directories are created from main() so importing this module has no
+# filesystem side effects.
 
 # =============================================================================
 # SEMANTIC CHAINS (morphological transformations)
@@ -753,6 +765,7 @@ def generate_report(results, output_path):
 
 def main():
     """Run the full semantic composition test suite."""
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     print("="*70)
     print("Q51 SEMANTIC COMPOSITION TEST: MULTIPLICATIVE vs ADDITIVE")
     print("="*70)
@@ -802,7 +815,7 @@ def main():
     print(f"\nResults saved to: {json_path}")
     
     # Generate report
-    report_path = Path('THOUGHT/LAB/MODEL_TESTS/kimi-K2.5/COMPROMISED/q51_composition_report.md')
+    report_path = OUTPUT_DIR / 'q51_composition_report.md'
     generate_report(results, report_path)
     
     # Summary

@@ -10,10 +10,15 @@ import json, math, sys
 from pathlib import Path
 import numpy as np
 
-SWEEP_PATH = Path(
-    "THOUGHT/LAB/FORMULA/v4/qec_precision_sweep/v8/results/v8_depol/sweep.json")
-ANALYSIS_PATH = Path(
-    "THOUGHT/LAB/FORMULA/v4/qec_precision_sweep/v9/results/v9_extended/analysis.json")
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+SWEEP_PATH = (
+    REPO
+    / "THOUGHT/LAB/FORMULA/data/v4/qec_precision_sweep/v8/results/v8_depol/sweep.json"
+)
+ANALYSIS_PATH = (
+    REPO
+    / "THOUGHT/LAB/FORMULA/data/v4/qec_precision_sweep/v9/results/v9_extended/analysis.json"
+)
 
 
 def t(d):

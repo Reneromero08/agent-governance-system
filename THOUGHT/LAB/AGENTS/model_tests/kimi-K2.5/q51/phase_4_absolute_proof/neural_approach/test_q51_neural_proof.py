@@ -3,7 +3,7 @@
 Q51 Neural Proof: Phase Extraction Network (PEN) Implementation
 Absolute scientific proof that embeddings contain extractable phase information.
 
-Location: THOUGHT/LAB/MODEL_TESTS/kimi-K2.5/q51/phase_4_absolute_proof/neural_approach/
+Location: THOUGHT/LAB/AGENTS/model_tests/kimi-K2.5/q51/phase_4_absolute_proof/neural_approach/
 Date: 2026-01-30
 Version: 1.0.0
 
@@ -20,17 +20,28 @@ import torch.nn.functional as F
 import numpy as np
 import json
 import os
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Tuple, Optional
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
 from collections import defaultdict
 import matplotlib.pyplot as plt
 from scipy import stats
 from scipy.stats import circmean, circvar, circstd, rayleigh
 import warnings
 warnings.filterwarnings('ignore')
+
+_Q51_ROOT = next(
+    (p for p in Path(__file__).resolve().parents if (p / "_q51_paths.py").is_file()),
+    None,
+)
+if _Q51_ROOT is None:
+    raise RuntimeError("Q51 path helper not found")
+if str(_Q51_ROOT) not in sys.path:
+    sys.path.insert(0, str(_Q51_ROOT))
+from _q51_paths import output_dir as q51_output_dir
 
 # Set seeds for reproducibility
 SEEDS = [42, 123, 456, 789, 999]
@@ -68,7 +79,11 @@ class Config:
     significance_level: float = 0.00001
     
     # Paths
-    output_dir: str = "THOUGHT/LAB/MODEL_TESTS/kimi-K2.5/q51/phase_4_absolute_proof/neural_approach"
+    output_dir: str = field(
+        default_factory=lambda: str(
+            q51_output_dir("phase_4_absolute_proof", "neural_approach")
+        )
+    )
     
     def __post_init__(self):
         Path(self.output_dir).mkdir(parents=True, exist_ok=True)

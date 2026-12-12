@@ -1,15 +1,18 @@
 """Q28: Attractor structure — import architecture cleanly, run attractor tests."""
 import sys, math, random
+from pathlib import Path
 import torch, torch.nn as nn, torch.nn.functional as F
 import numpy as np
 from scipy import stats
 from scipy.optimize import curve_fit
 
 # Import architecture from native_eigen.py without running main
-sys.path.insert(0, "THOUGHT/LAB/EIGEN_BUDDY")
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+EIGEN_BUDDY = REPO / "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy"
+sys.path.insert(0, str(EIGEN_BUDDY))
 import importlib.util
 spec = importlib.util.spec_from_file_location(
-    "ne", "THOUGHT/LAB/EIGEN_BUDDY/native_eigen.py")
+    "ne", str(EIGEN_BUDDY / "native_eigen.py"))
 ne = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ne)
 

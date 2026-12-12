@@ -1,9 +1,12 @@
 """Q28: Dropout recovery test — focused."""
 import sys,math,random,torch,torch.nn as nn,torch.nn.functional as F
 import numpy as np
-sys.path.insert(0,"THOUGHT/LAB/EIGEN_BUDDY")
+from pathlib import Path
+REPO=next(p for p in Path(__file__).resolve().parents if (p/".git").exists())
+EIGEN_BUDDY=REPO/"THOUGHT/LAB/EIGEN_HOLO/eigen_buddy"
+sys.path.insert(0,str(EIGEN_BUDDY))
 import importlib.util
-spec=importlib.util.spec_from_file_location("ne","THOUGHT/LAB/EIGEN_BUDDY/native_eigen.py")
+spec=importlib.util.spec_from_file_location("ne",str(EIGEN_BUDDY/"native_eigen.py"))
 ne=importlib.util.module_from_spec(spec);spec.loader.exec_module(ne)
 NativeEigen,load=ne.NativeEigen,ne.load
 D="cuda" if torch.cuda.is_available() else "cpu";torch.manual_seed(0)

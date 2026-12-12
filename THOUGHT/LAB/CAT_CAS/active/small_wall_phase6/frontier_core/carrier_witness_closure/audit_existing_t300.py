@@ -102,13 +102,13 @@ def thermal_inventory() -> list[dict[str, Any]]:
 
 def build_audit(repo_root: Path, host_root: Path) -> dict[str, Any]:
     compact_root = repo_root / (
-        "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/"
-        "50_6_fixed_point_substrate/12_chiral_lane_frontier/"
+        "THOUGHT/LAB/CAT_CAS/baselines/b08_phase_bm_reference/"
+        "phase6_construct_terminus/12_chiral_lane_frontier/"
         "pdn_slot2_t300/results"
     )
     historical_source = repo_root / (
-        "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/"
-        "50_6_fixed_point_substrate/10_cross_core_wormhole/slot2_pdn"
+        "THOUGHT/LAB/CAT_CAS/baselines/b08_phase_bm_reference/"
+        "phase6_construct_terminus/10_cross_core_wormhole/slot2_pdn"
     )
 
     host_files = discover_files(host_root)

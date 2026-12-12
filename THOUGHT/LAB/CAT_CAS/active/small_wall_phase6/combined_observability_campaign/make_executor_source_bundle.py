@@ -15,11 +15,10 @@ from typing import Any
 
 COMMIT_RE = re.compile(r"[0-9a-f]{40}")
 PACKAGE_REL = Path(
-    "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/"
-    "50_6_fixed_point_substrate/14_noncollapse_frontier"
+    "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6"
 )
 CAMPAIGN_REL = PACKAGE_REL / "combined_observability_campaign"
-RUNTIME_REL = PACKAGE_REL / "holo_runtime"
+RUNTIME_REL = Path("THOUGHT/LAB/CAT_CAS/primitives/p03_holo_runtime/holo_runtime")
 GATE_REL = PACKAGE_REL / "gate_r"
 SOURCE_PATHS = (
     RUNTIME_REL / "combined_pdn_hardware.h",

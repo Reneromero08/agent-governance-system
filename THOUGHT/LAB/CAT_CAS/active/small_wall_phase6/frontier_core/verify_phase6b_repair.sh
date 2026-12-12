@@ -2,11 +2,11 @@
 set -Eeuo pipefail
 
 ROOT="$(git rev-parse --show-toplevel)"
-P6="$ROOT/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate"
-L4B="$P6/14_noncollapse_frontier/l4b_orbitstate"
-CLASS_B="$P6/14_noncollapse_frontier/l4a_mechanism_screen/class_b"
+P6="$ROOT/THOUGHT/LAB/CAT_CAS/baselines/b08_phase_bm_reference/phase6_construct_terminus"
+L4B="$ROOT/THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/frontier_core/l4b_orbitstate"
+CLASS_B="$ROOT/THOUGHT/LAB/CAT_CAS/dormant_gold/d13_class_b_pdn_screen/class_b"
 SUBSTRATE="$P6/13_substrate_frontier"
-OUT="$P6/14_noncollapse_frontier/repair_verification"
+OUT="$ROOT/THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/frontier_core/repair_verification"
 RUN_CLASS_B=0
 
 if [[ "${1:-}" == "--run-class-b" ]]; then

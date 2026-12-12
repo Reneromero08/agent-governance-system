@@ -1,5 +1,5 @@
 """
-MERA Cross-Layer Compression — Holographic Model Squeeze
+MERA Cross-Layer Compression \u2014 Holographic Model Squeeze
 ==========================================================
 Instead of per-layer SVD, build a MERA tensor network across ALL
 layers simultaneously. The gapped topological phase (Q57: constant
@@ -18,8 +18,8 @@ from pathlib import Path
 from collections import defaultdict
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-HOLO_27B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_BUDDY" / "cybernetic_truth" / "qwen_27b_catalytic_k256.holo")
-HOLO_05B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_BUDDY" / "cybernetic_truth" / "qwen_0_5b_k128.holo")
+HOLO_27B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO/eigen_buddy" / "cybernetic_truth" / "qwen_27b_catalytic_k256.holo")
+HOLO_05B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO/eigen_buddy" / "cybernetic_truth" / "qwen_0_5b_k128.holo")
 
 def group_by_type(holo_dict):
     """Group .holo keys by weight type (mlp.down_proj, etc)."""
@@ -54,7 +54,7 @@ def mera_compress_group(tensors_dict, cross_layer_k=8):
     sorted_layers = sorted(tensors_dict.keys())
     shapes = set(t.shape for t in tensors_dict.values())
     if len(shapes) > 1:
-        # Different shapes — can't stack directly
+        # Different shapes - can't stack directly
         # Use the most common shape
         from collections import Counter
         most_common = Counter(t.shape for t in tensors_dict.values()).most_common(1)[0][0]

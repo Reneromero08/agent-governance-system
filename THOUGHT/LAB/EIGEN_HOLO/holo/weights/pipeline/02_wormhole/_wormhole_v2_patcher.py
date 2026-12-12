@@ -17,7 +17,9 @@ from pathlib import Path
 from transformers import AutoConfig, AutoModelForCausalLM
 
 WH_PATH = str(Path(__file__).resolve().parent / "qwen_27b_wormhole_v2.holo")
-MODEL_DIR = r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B"
+MODEL_DIR = os.environ.get(
+    "THOUGHT_GGUF_MODEL_DIR", r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B"
+)
 
 class HoloLinear(nn.Module):
     def __init__(self, U, SVh, bias=None):

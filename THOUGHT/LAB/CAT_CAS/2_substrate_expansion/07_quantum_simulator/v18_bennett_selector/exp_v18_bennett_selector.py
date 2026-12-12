@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Experiment V18 — the Bennett-tape catalytic phase selector.
+Experiment V18 \u2014 the Bennett-tape catalytic phase selector.
 
 The cotangent lift in V17 restores the primal state but grows the momentum.
 The 42 lab's real catalytic discipline is different: a Bennett history tape
@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-PKG_PARENT = REPO / "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+PKG_PARENT = REPO / "THOUGHT/LAB/CAT_CAS/active/p_vs_np_constraint_trace"
 sys.path.insert(0, str(PKG_PARENT))
 
 from constraint_relational_trace_v1.constraint_holo import (  # noqa: E402
@@ -194,7 +194,7 @@ def formula_four():
 
 def main():
     print("=" * 104)
-    print("EXPERIMENT V18 — BENNETT-TAPE CATALYTIC PHASE SELECTOR")
+    print("EXPERIMENT V18 \u2014 BENNETT-TAPE CATALYTIC PHASE SELECTOR")
     print("=" * 104)
     out = []
     formulas = (

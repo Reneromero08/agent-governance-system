@@ -1,6 +1,9 @@
 """Curvature residual analysis."""
 import json, math, numpy as np
 from collections import defaultdict
+from pathlib import Path
+
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 
 def t(d): return (d-1)//2
 def pool(rows):
@@ -9,8 +12,8 @@ def pool(rows):
     return [{"p":p,"d":d,"logR":float(np.mean([r["log_suppression"] for r in grp])),
              "syn":float(np.mean([r["syndrome_density"] for r in grp]))} for (p,d),grp in g.items()]
 
-for nm, src in [("DEPOL","THOUGHT/LAB/FORMULA/v4/qec_precision_sweep/v8/results/v8_depol/sweep.json"),
-                 ("MEAS","THOUGHT/LAB/FORMULA/v4/qec_precision_sweep/v8/results/v8_meas/sweep.json")]:
+for nm, src in [("DEPOL",str(REPO / "THOUGHT/LAB/FORMULA/data/v4/qec_precision_sweep/v8/results/v8_depol/sweep.json")),
+                 ("MEAS",str(REPO / "THOUGHT/LAB/FORMULA/data/v4/qec_precision_sweep/v8/results/v8_meas/sweep.json"))]:
     data=json.load(open(src)); rows=[r for r in pool(data["conditions"]) if r["p"]!=0.0005]
     train={3,5,7}; eps=1e-60
 

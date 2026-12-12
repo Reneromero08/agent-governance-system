@@ -1,9 +1,9 @@
 """
-Wormhole Alignment Key — Bridge Two Semantic Manifolds
+Wormhole Alignment Key \u2014 Bridge Two Semantic Manifolds
 ========================================================
 Creates AlignmentKeys from wormhole eigenbasis projections.
 Procrustes alignment between wormhole and cassette vector spaces
-yields the cross-model rotation R — the same mathematical operation
+yields the cross-model rotation R \u2014 the same mathematical operation
 as our wormhole compression across layers.
 
 Architecture:
@@ -19,6 +19,8 @@ import torch, numpy as np, sys, time, json
 from pathlib import Path
 from collections import defaultdict
 
+import _paths
+
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 sys.path.insert(0, str(REPO / "CAPABILITY"))
 
@@ -31,7 +33,7 @@ class WormholeEmbedFn:
     Wraps a wormhole model's eigenbasis projection as an embedding function.
     
     For each text input, simulates what the wormhole model would produce:
-      1. Tokenize (placeholder — uses random projection for demo)
+      1. Tokenize (placeholder \u2014 uses random projection for demo)
       2. Forward through HoloLinear
       3. Project to eigenbasis: h = x @ SVh^T
       4. Return h as the embedding vector
@@ -121,7 +123,7 @@ def create_wormhole_keypair(wormhole_path, weight_type='ffn_gate.weight'):
     import re
     
     print("=" * 65)
-    print("WORMHOLE ALIGNMENT KEY — Cross-Model Wormhole Generation")
+    print("WORMHOLE ALIGNMENT KEY \u2014 Cross-Model Wormhole Generation")
     print("=" * 65)
     
     # 1. Load wormhole
@@ -180,7 +182,7 @@ def create_wormhole_keypair(wormhole_path, weight_type='ffn_gate.weight'):
     print(f"  Eigenvalue spectrum (first 5): {cassette_key.eigenvalues[:5].round(4)}")
     
     # 5. Align: Procrustes finds the rotation between the two manifolds
-    print(f"\n[5] Procrustes alignment — finding the cross-model wormhole...")
+    print(f"\n[5] Procrustes alignment \u2014 finding the cross-model wormhole...")
     t0 = time.time()
     pair = wormhole_key.align_with(cassette_key)
     dt = time.time() - t0
@@ -252,7 +254,7 @@ def test_keypair_routing(pair, wormhole_key, cassette_key, embed_wormhole, embed
 
 
 if __name__ == "__main__":
-    MODEL_PATH = "THOUGHT/LAB/HOLO/_models/qwen_27b_mtp_wormhole_k128.holo"
+    MODEL_PATH = str(_paths.MTP_WORMHOLE)
     
     pair, wormhole_key, cassette_key, stats, embed_wormhole, embed_cassette = create_wormhole_keypair(MODEL_PATH, 'ffn_down.weight')
     

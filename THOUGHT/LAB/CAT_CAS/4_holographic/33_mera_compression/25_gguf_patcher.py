@@ -1,5 +1,5 @@
 """
-GGUF-Native Wormhole Patcher — No HF Dependency
+GGUF-Native Wormhole Patcher \u2014 No HF Dependency
 =================================================
 Reads config + tokenizer from GGUF metadata, builds model architecture
 from scratch, patches with wormhole weights. Zero external downloads.
@@ -14,8 +14,13 @@ import torch, numpy as np, re, json, struct, sys, os
 from pathlib import Path
 from collections import defaultdict
 
-GGUF_PATH = r"F:\LLM_Models\lmstudio-models\Qwen3.6-27B\Qwen3.6-27B-F16-mtp.gguf"
-WORMHOLE_PATH = "THOUGHT/LAB/HOLO/_models/qwen_27b_mtp_wormhole_k128.holo"
+import _paths
+
+GGUF_PATH = os.environ.get(
+    "THOUGHT_GGUF_PATH",
+    r"F:\LLM_Models\lmstudio-models\Qwen3.6-27B\Qwen3.6-27B-F16-mtp.gguf",
+)
+WORMHOLE_PATH = str(_paths.MTP_WORMHOLE)
 
 def extract_gguf_config(gguf_path):
     """Extract model architecture config from GGUF metadata."""

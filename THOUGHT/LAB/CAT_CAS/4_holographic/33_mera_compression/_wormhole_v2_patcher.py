@@ -1,11 +1,11 @@
-"""V2 Wormhole Patcher — reconstructs full .holo from rotations + SVh.
+"""V2 Wormhole Patcher \u2014 reconstructs full .holo from rotations + SVh.
 
 Format:
-  {wt}.weight.SVh — shared SVh per weight type
-  {wt}.weight.L0.U — first layer's U
-  {wt}.weight.L{n}.R — rotation R = U_prev^T @ U_curr (k×k)
-  {wt}.weight.L{n}.res_idx — 2-bit residual indices
-  {wt}.weight.L{n}.res_max — residual max
+  {wt}.weight.SVh \u2014 shared SVh per weight type
+  {wt}.weight.L0.U \u2014 first layer's U
+  {wt}.weight.L{n}.R \u2014 rotation R = U_prev^T @ U_curr (k\xd7k)
+  {wt}.weight.L{n}.res_idx \u2014 2-bit residual indices
+  {wt}.weight.L{n}.res_max \u2014 residual max
   
 Reconstructs: U_curr = U_prev @ R + dequantize(residual)
 Creates HoloLinear from U + SVh, patches 27B model.
@@ -17,7 +17,9 @@ from pathlib import Path
 from transformers import AutoConfig, AutoModelForCausalLM
 
 WH_PATH = str(Path(__file__).resolve().parent / "qwen_27b_wormhole_v2.holo")
-MODEL_DIR = r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B"
+MODEL_DIR = os.environ.get(
+    "THOUGHT_GGUF_MODEL_DIR", r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B"
+)
 
 class HoloLinear(nn.Module):
     def __init__(self, U, SVh, bias=None):

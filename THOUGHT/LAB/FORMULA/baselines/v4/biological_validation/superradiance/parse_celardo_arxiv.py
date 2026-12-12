@@ -1,5 +1,14 @@
 """Parse Celardo Table A1 from arXiv PDF (each number on own line)."""
-import fitz, re, json
+import fitz, re, json, sys
+from pathlib import Path
+
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+LAB = REPO / "THOUGHT/LAB"
+if str(LAB) not in sys.path:
+    sys.path.insert(0, str(LAB))
+from _lib.env_paths import outputs_dir
+
+OUTPUT_PATH = outputs_dir("formula/superradiance") / "celardo_dipoles.json"
 
 doc = fitz.open("/tmp/celardo_arxiv.pdf")
 
@@ -40,6 +49,7 @@ for i in range(min(5, len(dipoles))):
     x,y,z,mx,my,mz = dipoles[i]
     print(f"  [{i}]: ({x:.3f},{y:.3f},{z:.3f}) -> ({mx:.5f},{my:.5f},{mz:.5f})")
 
-out = "/mnt/d/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/FORMULA/v4/biological_validation/superradiance/celardo_dipoles.json"
+out = str(OUTPUT_PATH)
+OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
 json.dump(dipoles, open(out, "w"))
 print(f"\nSaved {len(dipoles)} dipoles")

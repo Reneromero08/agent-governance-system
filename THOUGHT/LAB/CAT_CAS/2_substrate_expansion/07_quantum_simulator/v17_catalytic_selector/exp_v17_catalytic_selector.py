@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Experiment V17 — make the phase selector catalytic.
+Experiment V17 \u2014 make the phase selector catalytic.
 
 The phase selector is the `2n + 11m` S^1 carrier in
 `constraint_relational_trace_v1`. It is a public deterministic flow from a
@@ -39,7 +39,7 @@ import numpy as np
 from scipy.linalg import solve
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-PKG_PARENT = REPO / "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+PKG_PARENT = REPO / "THOUGHT/LAB/CAT_CAS/active/p_vs_np_constraint_trace"
 sys.path.insert(0, str(PKG_PARENT))
 
 from constraint_relational_trace_v1.constraint_holo import (  # noqa: E402
@@ -146,7 +146,7 @@ def sat_formula():
 
 def main():
     print("=" * 104)
-    print("EXPERIMENT V17 — CATALYTIC PHASE SELECTOR")
+    print("EXPERIMENT V17 \u2014 CATALYTIC PHASE SELECTOR")
     print("=" * 104)
     holo = sat_formula()
     n = len(holo.variables)

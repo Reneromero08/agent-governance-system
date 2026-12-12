@@ -485,7 +485,7 @@ def write_verdict_report(path: Path, payload: dict[str, Any]) -> None:
         "## Preregistration",
         "",
         "The pass/fail criteria applied here are defined in:",
-        "`THOUGHT/LAB/FORMULA/v4/qec_precision_sweep/PREREGISTRATION_v2.md`",
+        "`THOUGHT/LAB/FORMULA/baselines/v4/qec_precision_sweep/v2/PREREGISTRATION.md`",
         "",
         "No post-hoc remapping occurred. The frozen p_th = 0.007071067811865475",
         "was fixed before any v2 sweep ran.",

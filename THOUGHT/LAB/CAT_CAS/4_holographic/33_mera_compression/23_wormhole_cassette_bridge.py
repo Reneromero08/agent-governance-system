@@ -1,5 +1,5 @@
 """
-Wormhole Cortex Bridge — FULL Wiring
+Wormhole Cortex Bridge \u2014 FULL Wiring
 =======================================
 Connects wormhole model to the 9-cassette SemanticNetworkHub via SVTP.
 No shortcuts. Uses the actual cassette protocol, hub routing,
@@ -18,6 +18,8 @@ Cassettes: canon, governance, capability, navigation, direction,
 import torch, numpy as np, json, time, sys, os
 from pathlib import Path
 from collections import defaultdict
+
+import _paths
 
 # ---- Project paths ----
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
@@ -111,7 +113,7 @@ class WormholeCassetteAdapter:
         return padded  # raw numpy fallback
     
     def query(self, h_eigen, top_k=5):
-        """Query the cassette network — SVTP bridge preferred, direct hub fallback."""
+        """Query the cassette network \u2014 SVTP bridge preferred, direct hub fallback."""
         if self.hub is None:
             return [], None
         
@@ -242,10 +244,10 @@ def wire_full_system(wormhole_path):
 
 
 if __name__ == "__main__":
-    MODEL_PATH = "THOUGHT/LAB/HOLO/_models/qwen_27b_mtp_wormhole_k128.holo"
+    MODEL_PATH = str(_paths.MTP_WORMHOLE)
     
     print("=" * 70)
-    print("WORMHOLE CORTEX BRIDGE — Full 9-Cassette Wiring")
+    print("WORMHOLE CORTEX BRIDGE \u2014 Full 9-Cassette Wiring")
     print("=" * 70)
     
     t0 = time.time()

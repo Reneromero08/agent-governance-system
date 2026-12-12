@@ -6,7 +6,7 @@ using Topological Data Analysis (TDA) with persistent homology.
 Author: kimi-K2.5
 Date: 2026-01-30
 Session: 3983882f-ec08-4374-83f6-70aff28072e1
-Location: THOUGHT/LAB/MODEL_TESTS/kimi-K2.5/q51/phase_4_absolute_proof/topological_approach/
+Location: THOUGHT/LAB/AGENTS/model_tests/kimi-K2.5/q51/phase_4_absolute_proof/topological_approach/
 """
 
 import numpy as np
@@ -14,9 +14,20 @@ import json
 import os
 import sys
 from datetime import datetime
+from pathlib import Path
 from typing import Dict, List, Tuple, Any
 import warnings
 warnings.filterwarnings('ignore')
+
+_Q51_ROOT = next(
+    (p for p in Path(__file__).resolve().parents if (p / "_q51_paths.py").is_file()),
+    None,
+)
+if _Q51_ROOT is None:
+    raise RuntimeError("Q51 path helper not found")
+if str(_Q51_ROOT) not in sys.path:
+    sys.path.insert(0, str(_Q51_ROOT))
+from _q51_paths import output_dir as q51_output_dir
 
 # Try to import required libraries
 try:
@@ -1267,7 +1278,7 @@ def main():
         print(f"  Range: [{results['euler_analysis']['min_euler']}, {results['euler_analysis']['max_euler']}]")
     
     # Save results
-    output_dir = "THOUGHT/LAB/MODEL_TESTS/kimi-K2.5/q51/phase_4_absolute_proof/topological_approach/results"
+    output_dir = q51_output_dir("phase_4_absolute_proof", "topological_approach", "results")
     os.makedirs(output_dir, exist_ok=True)
     os.makedirs(f"{output_dir}/persistence_diagrams", exist_ok=True)
     

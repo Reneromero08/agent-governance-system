@@ -18,6 +18,16 @@ from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from math import erfc, sqrt
 
+_Q51_ROOT = next(
+    (p for p in Path(__file__).resolve().parents if (p / "_q51_paths.py").is_file()),
+    None,
+)
+if _Q51_ROOT is None:
+    raise RuntimeError("Q51 path helper not found")
+if str(_Q51_ROOT) not in sys.path:
+    sys.path.insert(0, str(_Q51_ROOT))
+from _q51_paths import output_dir as q51_output_dir
+
 # Qiskit imports
 from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, transpile
 from qiskit_aer import AerSimulator
@@ -851,7 +861,7 @@ Based on the four quantum simulation experiments:
 def main():
     """Main execution function"""
     # Create output directories
-    base_dir = Path("THOUGHT/LAB/MODEL_TESTS/kimi-K2.5/q51/phase_4_absolute_proof/quantum_approach")
+    base_dir = q51_output_dir("phase_4_absolute_proof", "quantum_approach")
     results_dir = base_dir / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
     

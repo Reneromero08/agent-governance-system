@@ -1,9 +1,10 @@
 """Verify wormhole U reconstruction fidelity."""
 import torch, re
 from collections import defaultdict
+import _paths
 
-worm = torch.load('THOUGHT/LAB/CAT_CAS/4_holographic/33_mera_compression/qwen_27b_wormhole.holo', map_location='cpu', weights_only=True)
-cat = torch.load('THOUGHT/LAB/EIGEN_BUDDY/cybernetic_truth/qwen_27b_catalytic_k256.holo', map_location='cpu', weights_only=True)
+worm = torch.load(_paths.WORMHOLE_27B, map_location='cpu', weights_only=True)
+cat = torch.load(_paths.CATALYTIC_27B, map_location='cpu', weights_only=True)
 
 pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
 groups = defaultdict(lambda: dict(first_U=None, first_l=-1, rots={}, res={}))

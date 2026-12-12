@@ -2,9 +2,9 @@
 set -euo pipefail
 
 ROOT="$(git rev-parse --show-toplevel)"
-DIR="$ROOT/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/audio_frequency_wave_substrate/cat_cas_phase_frontier"
+DIR="$ROOT/THOUGHT/LAB/CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f103"
 PYTHON="$ROOT/.venv/bin/python"
-RUN_DIR="$(mktemp -d /dev/shm/ags-audio-m154-qualifier-XXXXXX)"
+RUN_DIR="$(mktemp -d "${THOUGHT_SCRATCH_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}}/ags-audio-m154-qualifier-XXXXXX")"
 PRODUCTION="$DIR/f103_c17_rank_adaptive_open_relation_chart_no_go.py"
 ORACLE="$DIR/f103_c17_rank_adaptive_open_relation_chart_no_go_oracle.py"
 SEALED_PRODUCTION="$DIR/F103_C17_RANK_ADAPTIVE_OPEN_RELATION_CHART_NO_GO_RESULTS.json"

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Experiment V19 — factoring SAT through the catalytic phase selector.
+Experiment V19 \u2014 factoring SAT through the catalytic phase selector.
 
 Encode N = p*q as a 3-CNF multiplier circuit, then run the public
 `2n + 11m` phase selector with a Bennett tape. Measure steps, witness,
@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-PKG_PARENT = REPO / "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+PKG_PARENT = REPO / "THOUGHT/LAB/CAT_CAS/active/p_vs_np_constraint_trace"
 sys.path.insert(0, str(PKG_PARENT))
 
 from constraint_relational_trace_v1.constraint_holo import (  # noqa: E402
@@ -193,7 +193,7 @@ def factor_cnf(N):
 
 def main():
     print("=" * 104)
-    print("EXPERIMENT V19 — FACTORING SAT THROUGH THE PHASE SELECTOR")
+    print("EXPERIMENT V19 \u2014 FACTORING SAT THROUGH THE PHASE SELECTOR")
     print("=" * 104)
     cases = [(15, 3, 5), (21, 3, 7), (35, 5, 7), (55, 5, 11),
              (77, 7, 11), (91, 7, 13), (143, 11, 13)]

@@ -1,13 +1,16 @@
 """Q28 Push: multi-angle attractor hardening."""
 import sys, math, random, json
+from pathlib import Path
 import torch, torch.nn as nn, torch.nn.functional as F
 import numpy as np
 from scipy.optimize import curve_fit
 from scipy import stats
 
-sys.path.insert(0, "THOUGHT/LAB/EIGEN_BUDDY")
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+EIGEN_BUDDY = REPO / "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy"
+sys.path.insert(0, str(EIGEN_BUDDY))
 import importlib.util
-spec = importlib.util.spec_from_file_location("ne", "THOUGHT/LAB/EIGEN_BUDDY/native_eigen.py")
+spec = importlib.util.spec_from_file_location("ne", str(EIGEN_BUDDY / "native_eigen.py"))
 ne = importlib.util.module_from_spec(spec); spec.loader.exec_module(ne)
 NativeEigen, load = ne.NativeEigen, ne.load
 torch.manual_seed(42)

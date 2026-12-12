@@ -1,12 +1,24 @@
 """MTP Wormhole Correction Tape — K=128 student vs K=256 catalytic teacher."""
+import os
 import torch, re, math
 from collections import defaultdict
 from pathlib import Path
 
-HOLO = Path(r'THOUGHT/LAB/HOLO/_models')
-CATALYTIC = Path(r'THOUGHT/LAB/EIGEN_BUDDY/cybernetic_truth/qwen_27b_catalytic_k256.holo')
-MTP = HOLO / 'qwen_27b_mtp_wormhole_k128.holo'
-OUT = HOLO / 'qwen_27b_mtp_correction_tape.pt'
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_MODELS_OVERRIDE = os.environ.get("THOUGHT_MODELS_DIR")
+HOLO = (
+    Path(_MODELS_OVERRIDE)
+    if _MODELS_OVERRIDE
+    else REPO / "THOUGHT/LAB/EIGEN_HOLO/holo/_models"
+)
+_TRUTH = (
+    Path(_MODELS_OVERRIDE)
+    if _MODELS_OVERRIDE
+    else REPO / "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth"
+)
+CATALYTIC = _TRUTH / "qwen_27b_catalytic_k256.holo"
+MTP = HOLO / "qwen_27b_mtp_wormhole_k128.holo"
+OUT = HOLO / "qwen_27b_mtp_correction_tape.pt"
 
 # Qwen 3.5 -> Qwen 2.5 weight name mapping
 NAME_MAP = {
@@ -138,6 +150,7 @@ for wt_25, g in sorted(s_groups.items()):
     if matched: mapped += 1
     else: unmapped += 1
 
+OUT.parent.mkdir(parents=True, exist_ok=True)
 torch.save(tape, OUT)
 print(f'\n  Mapped: {mapped}, Unmapped: {unmapped}')
 print(f'  Tape entries: {total_entries} layers')

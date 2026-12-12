@@ -1,5 +1,6 @@
 import torch
-cat = torch.load("THOUGHT/LAB/EIGEN_BUDDY/cybernetic_truth/qwen_27b_catalytic_k256.holo", map_location="cpu", weights_only=True)
+import _paths
+cat = torch.load(_paths.CATALYTIC_27B, map_location="cpu", weights_only=True)
 svh = [k for k in cat if k.endswith(".SVh")]
 
 types = {}

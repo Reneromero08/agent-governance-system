@@ -1223,7 +1223,7 @@ fn write_microstep_csv(path: &str, rows: &[MicrostepRow]) -> std::io::Result<()>
 fn main() -> std::io::Result<()> {
     let args: Vec<String> = env::args().collect();
     let out_dir = args.get(1).cloned().unwrap_or_else(|| {
-        "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/chiral_phase_kickback/rust_baremetal/results".to_string()
+        "THOUGHT/LAB/CAT_CAS/baselines/b08_phase_bm_reference/phase6_construct_terminus/08_chiral_phase_kickback/rust_baremetal/results".to_string()
     });
     let microstep_only = args.get(2).map(|s| s == "microstep-only").unwrap_or(false);
     let half_only = args.get(2).map(|s| s == "half-only").unwrap_or(false);

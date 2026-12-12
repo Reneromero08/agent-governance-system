@@ -6,8 +6,9 @@ Inference loads only current layer, never the full 11 GB.
 import torch, os, time
 from pathlib import Path
 from collections import defaultdict
+import _paths
 
-INPUT = Path(r"THOUGHT\LAB\HOLO\_models\deepseek_v4_flash_experts_k128.holo")
+INPUT = _paths.HOLO_MODELS / "deepseek_v4_flash_experts_k128.holo"
 OUTDIR = INPUT.parent / "experts_shards"
 OUTDIR.mkdir(exist_ok=True)
 

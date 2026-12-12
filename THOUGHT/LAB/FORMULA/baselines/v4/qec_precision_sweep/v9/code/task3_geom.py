@@ -1,6 +1,12 @@
 """Task 3: same t=1, rotated vs unrotated surface code."""
-import stim, pymatching, numpy as np, math, json, hashlib
+import stim, pymatching, numpy as np, math, json, hashlib, sys
 from pathlib import Path
+
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+LAB = REPO / "THOUGHT/LAB"
+if str(LAB) not in sys.path:
+    sys.path.insert(0, str(LAB))
+from _lib.env_paths import outputs_dir
 
 def run(geom, b, d, p, shots, seed):
     task = f"surface_code:{geom}_memory_{b}"
@@ -28,7 +34,7 @@ for geom in ["rotated","unrotated"]:
             print(f"{geom:10s} {b} d={r['d']} t=1 p={r['p']:.4f} logR={r['log_suppression']:.4f} syn={r['syndrome_density']:.4f} n={r['n_err']} nQ={r['num_qubits']} nD={r['num_detectors']}")
             results.append(r)
 
-out = Path("THOUGHT/LAB/FORMULA/v4/qec_precision_sweep/v9/results/task3_geom/sweep.json")
+out = outputs_dir("formula/qec_precision_sweep/v9/task3_geom") / "sweep.json"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps({"conditions":results},indent=2))
 print(f"\nWrote {out}")

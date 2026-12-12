@@ -19,6 +19,8 @@ import torch, numpy as np, sys, time, json
 from pathlib import Path
 from collections import defaultdict
 
+import _paths
+
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 sys.path.insert(0, str(REPO / "CAPABILITY"))
 
@@ -252,7 +254,7 @@ def test_keypair_routing(pair, wormhole_key, cassette_key, embed_wormhole, embed
 
 
 if __name__ == "__main__":
-    MODEL_PATH = "THOUGHT/LAB/HOLO/_models/qwen_27b_mtp_wormhole_k128.holo"
+    MODEL_PATH = str(_paths.MTP_WORMHOLE)
     
     pair, wormhole_key, cassette_key, stats, embed_wormhole, embed_cassette = create_wormhole_keypair(MODEL_PATH, 'ffn_down.weight')
     

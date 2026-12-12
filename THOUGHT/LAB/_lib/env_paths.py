@@ -58,6 +58,28 @@ def models_dir() -> Path:
     return lab_root() / "_models"
 
 
+def outputs_dir(namespace: str = "") -> Path:
+    """Return a disk-backed root for generated experiment artifacts.
+
+    Precedence: ``THOUGHT_OUTPUT_DIR``, optional ``outputs_dir`` entry in
+    ``.env.paths.json``, launcher-provided disk Scratch (``AGS_LAB_SCRATCH``
+    or ``THOUGHT_SCRATCH_DIR``), then ``XDG_CACHE_HOME/ags`` (or
+    ``~/.cache/ags``). The directory is not created here; callers create only
+    what they emit.
+    """
+    val = os.environ.get("THOUGHT_OUTPUT_DIR") or _load_env_cfg().get("outputs_dir")
+    if val:
+        root = Path(val)
+    else:
+        scratch = os.environ.get("AGS_LAB_SCRATCH") or os.environ.get("THOUGHT_SCRATCH_DIR")
+        if scratch:
+            root = Path(scratch) / "outputs"
+        else:
+            cache_home = os.environ.get("XDG_CACHE_HOME")
+            root = (Path(cache_home) if cache_home else Path.home() / ".cache") / "ags"
+    return root / namespace if namespace else root
+
+
 def llm_api_url(default: str = "http://127.0.0.1:1234/v1") -> str:
     """Return local OpenAI-compatible LLM endpoint without hardcoding LAN IPs."""
     return os.environ.get("THOUGHT_LLM_API_URL") or _load_env_cfg().get("llm_api_url") or default

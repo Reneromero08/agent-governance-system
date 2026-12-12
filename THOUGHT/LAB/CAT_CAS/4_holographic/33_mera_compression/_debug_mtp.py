@@ -1,12 +1,14 @@
 import torch, importlib, sys
 from collections import defaultdict
-sys.path.insert(0, 'THOUGHT/LAB/CAT_CAS/4_holographic/33_mera_compression')
+from pathlib import Path
+import _paths
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 mod = importlib.import_module('7_modular_compress')
 
 cfg = mod.MODULES['llm']
 print('LLM config:', cfg)
 
-h = torch.load('THOUGHT/LAB/EIGEN_BUDDY/cybernetic_truth/qwen_27b_mtp_k128.holo', map_location='cpu', weights_only=True)
+h = torch.load(_paths.MTP_27B, map_location='cpu', weights_only=True)
 
 # Test matching logic on one key
 import random

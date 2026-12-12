@@ -1,13 +1,13 @@
 """
-MERA v3: Phase Encoding — Differential Compression on S^1
+MERA v3: Phase Encoding \u2014 Differential Compression on S^1
 ===========================================================
 Maps U_k columns to complex phases on the unit circle.
-Adjacent layers differ by a phase rotation — store k angles
+Adjacent layers differ by a phase rotation \u2014 store k angles
 per layer instead of m*k floats. This is Moire decomposition
 applied to weight matrices.
 
 Layer 0: full phase-encoded U_k (m, k) complex
-Layer i>0: phase rotation angles (k,) — the difference from prev
+Layer i>0: phase rotation angles (k,) \u2014 the difference from prev
 
 Compression: (m*k*2) vs (k*1) per rotation layer = 2m:1 ratio.
 For MLP with m=5120: 10,240x compression per rotation layer!
@@ -17,8 +17,8 @@ from pathlib import Path
 from collections import defaultdict
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-HOLO_05B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_BUDDY" / "cybernetic_truth" / "qwen_0_5b_k128.holo")
-HOLO_27B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_BUDDY" / "cybernetic_truth" / "qwen_27b_catalytic_k256.holo")
+HOLO_05B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO/eigen_buddy" / "cybernetic_truth" / "qwen_0_5b_k128.holo")
+HOLO_27B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO/eigen_buddy" / "cybernetic_truth" / "qwen_27b_catalytic_k256.holo")
 
 def matrix_to_phase(U):
     """Map U (m, k) to complex phases on unit circle.
@@ -126,7 +126,7 @@ def compress_phase_differential(tensors_dict):
 
 
 print("=" * 78)
-print("MERA v3: PHASE ENCODING — Differential Compression on S^1")
+print("MERA v3: PHASE ENCODING \u2014 Differential Compression on S^1")
 print("=" * 78)
 
 for holo_path, label in [(HOLO_05B, "0.5B k128")]:

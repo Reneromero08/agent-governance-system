@@ -1,14 +1,14 @@
 """
 Self-Contained .holo Builder
 =============================
-Makes wormhole files truly standalone — no HF cache, no model directory,
+Makes wormhole files truly standalone \u2014 no HF cache, no model directory,
 no config download. Everything the loader needs is embedded in the .holo.
 
 Adds:
-  _config     — model config as JSON bytes (arch, vocab, hidden dim, etc.)
-  embed       — token embedding weight (from safetensors)
-  norm        — layer norm weights (from safetensors)
-  bias        — Linear layer biases (from safetensors, optional)
+  _config     \u2014 model config as JSON bytes (arch, vocab, hidden dim, etc.)
+  embed       \u2014 token embedding weight (from safetensors)
+  norm        \u2014 layer norm weights (from safetensors)
+  bias        \u2014 Linear layer biases (from safetensors, optional)
 
 Reads these from the original safetensors ONCE, then they're in the .holo forever.
 
@@ -88,7 +88,7 @@ def embed_embed_norm(holo_dict, safetensors_path, config=None):
     Read embed_tokens + norm weights from safetensors and embed into .holo.
     Keys stored as: _embed.weight, _norm.{name}.weight
     
-    Only loads these specific tensors — NOT the full model.
+    Only loads these specific tensors \u2014 NOT the full model.
     """
     header = read_safetensors_metadata(safetensors_path)
     all_keys = list(header.keys())
@@ -214,7 +214,8 @@ if __name__ == "__main__":
     model_dirs = [
         _paths.REPO / "THOUGHT/LAB/CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_27b",
         _paths.REPO / "THOUGHT/LAB/CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_0.5b",
-        _paths.REPO / "THOUGHT/LAB/HOLO/holographic_brain",
+        _paths.REPO / "THOUGHT/LAB/EIGEN_HOLO/holo/models",
+        _paths.REPO / "THOUGHT/LAB/_models",
     ]
     
     model_dir = None

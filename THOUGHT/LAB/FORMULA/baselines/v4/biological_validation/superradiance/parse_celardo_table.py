@@ -1,5 +1,14 @@
 """Parse Celardo et al. (2019) Table A1 dipole data from PDF."""
-import fitz, re, json
+import fitz, re, json, sys
+from pathlib import Path
+
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+LAB = REPO / "THOUGHT/LAB"
+if str(LAB) not in sys.path:
+    sys.path.insert(0, str(LAB))
+from _lib.env_paths import outputs_dir
+
+OUTPUT_PATH = outputs_dir("formula/superradiance") / "celardo_dipoles.json"
 
 doc = fitz.open("/tmp/celardo2019.pdf")
 all_nums = []
@@ -85,6 +94,6 @@ for i in range(min(5, len(dipoles))):
     print(f"  Trp {i}: pos=({x:.3f},{y:.3f},{z:.3f}) dir=({mx:.6f},{my:.6f},{mz:.6f}) |m|={mag:.3f}")
 
 if len(dipoles) > 0:
-    out = "/mnt/d/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/FORMULA/v4/biological_validation/superradiance/celardo_dipoles.json"
-    json.dump(dipoles, open(out, "w"))
-    print(f"Saved {len(dipoles)} dipoles to celardo_dipoles.json")
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    json.dump(dipoles, open(OUTPUT_PATH, "w"))
+    print(f"Saved {len(dipoles)} dipoles to {OUTPUT_PATH}")

@@ -19,6 +19,8 @@ import torch, numpy as np, json, time, sys, os
 from pathlib import Path
 from collections import defaultdict
 
+import _paths
+
 # ---- Project paths ----
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 sys.path.insert(0, str(REPO / "NAVIGATION/CORTEX/network"))
@@ -242,7 +244,7 @@ def wire_full_system(wormhole_path):
 
 
 if __name__ == "__main__":
-    MODEL_PATH = "THOUGHT/LAB/HOLO/_models/qwen_27b_mtp_wormhole_k128.holo"
+    MODEL_PATH = str(_paths.MTP_WORMHOLE)
     
     print("=" * 70)
     print("WORMHOLE CORTEX BRIDGE — Full 9-Cassette Wiring")

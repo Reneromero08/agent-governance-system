@@ -1,6 +1,12 @@
 """Color code sweep with ignore_decomposition_failures."""
-import stim, pymatching, numpy as np, math, json, hashlib, time
+import stim, pymatching, numpy as np, math, json, hashlib, time, sys
 from pathlib import Path
+
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+LAB = REPO / "THOUGHT/LAB"
+if str(LAB) not in sys.path:
+    sys.path.insert(0, str(LAB))
+from _lib.env_paths import outputs_dir
 
 def t(d): return (d-1)//2
 def run(b,d,p,shots,seed):
@@ -27,7 +33,7 @@ for d in [3,5,7]:
             r=run(b,d,p,shots,20260513); results.append(r)
             print(f'cc d={r["d"]} t={r["t"]} {r["basis"]} p={r["p"]:.4f} logR={r["logR"]:+.4f} n_err={r["n_err"]} nQ={r["nQ"]} nD={r["nD"]}')
 
-out=Path('THOUGHT/LAB/FORMULA/v4/qec_precision_sweep/v9/results/color_code/sweep.json')
+out = outputs_dir("formula/qec_precision_sweep/v9/color_code") / "sweep.json"
 out.parent.mkdir(parents=True,exist_ok=True)
 out.write_text(json.dumps({'config':{'code':'color_code','distances':[3,5,7],'bases':['x','y','z']},'conditions':results},indent=2))
 print(f'Wrote {out} ({len(results)} conditions)')

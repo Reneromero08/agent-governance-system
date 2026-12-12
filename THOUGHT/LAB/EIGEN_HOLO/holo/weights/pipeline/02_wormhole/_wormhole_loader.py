@@ -1,6 +1,7 @@
 """Wormhole .holo Loader — reconstructs U from rotations + SVh from catalytic."""
 import torch, math, os
 from collections import defaultdict
+import _paths
 
 def load_wormhole_holo(wormhole_path, catalytic_path=None):
     """Load wormhole-compressed .holo, supplementing SVh from catalytic if needed."""
@@ -102,6 +103,6 @@ def load_wormhole_holo(wormhole_path, catalytic_path=None):
     return reconstructed, svh_keys
 
 if __name__ == "__main__":
-    wormhole = r"THOUGHT\LAB\CAT_CAS\4_holographic\33_mera_compression\qwen_27b_wormhole.holo"
-    catalytic = r"THOUGHT\LAB\EIGEN_BUDDY\cybernetic_truth\qwen_27b_catalytic_k256.holo"
+    wormhole = str(_paths.WORMHOLE_27B)
+    catalytic = str(_paths.CATALYTIC_27B)
     rec, svh = load_wormhole_holo(wormhole, catalytic)

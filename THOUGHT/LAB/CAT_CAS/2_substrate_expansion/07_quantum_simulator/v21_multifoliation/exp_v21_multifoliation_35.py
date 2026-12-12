@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Experiment V21 — multi-foliation sweep on the N=21 factoring SAT instance.
+Experiment V21 \u2014 multi-foliation sweep on the N=21 factoring SAT instance.
 
 The V19 phase selector is one foliation: one Euler step, one projection, one
 set of memory caps. The Ruliad question is whether a different foliation
@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-PKG_PARENT = REPO / "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier"
+PKG_PARENT = REPO / "THOUGHT/LAB/CAT_CAS/active/p_vs_np_constraint_trace"
 sys.path.insert(0, str(PKG_PARENT))
 V19_DIR = REPO / "THOUGHT/LAB/CAT_CAS/2_substrate_expansion/07_quantum_simulator/v19_factoring_sat"
 sys.path.insert(0, str(V19_DIR))
@@ -214,7 +214,7 @@ def run_foliation(holo, pvars, qvars, params, h, selector_rate,
 
 def main():
     print("=" * 104)
-    print("EXPERIMENT V21 — MULTI-FOLIATION SWEEP ON N=35 FACTORING SAT")
+    print("EXPERIMENT V21 \u2014 MULTI-FOLIATION SWEEP ON N=35 FACTORING SAT")
     print("=" * 104)
     N = 35
     cnf, holo, pvars, qvars = v19.factor_cnf(N)

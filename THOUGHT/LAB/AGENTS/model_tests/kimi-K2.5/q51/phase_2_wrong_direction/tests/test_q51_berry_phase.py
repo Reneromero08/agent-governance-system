@@ -15,6 +15,16 @@ from pathlib import Path
 from datetime import datetime
 from typing import List, Tuple, Dict, Any
 
+_Q51_ROOT = next(
+    (p for p in Path(__file__).resolve().parents if (p / "_q51_paths.py").is_file()),
+    None,
+)
+if _Q51_ROOT is None:
+    raise RuntimeError("Q51 path helper not found")
+if str(_Q51_ROOT) not in sys.path:
+    sys.path.insert(0, str(_Q51_ROOT))
+from _q51_paths import output_dir as q51_output_dir
+
 # Try to import sentence-transformers
 try:
     from sentence_transformers import SentenceTransformer
@@ -587,17 +597,18 @@ def main():
     parser.add_argument('--seed', type=int, default=42,
                        help='Random seed (default: 42)')
     parser.add_argument('--output-dir', type=str,
-                       default='THOUGHT/LAB/MODEL_TESTS/kimi-K2.5/q51/results',
-                       help='Output directory for results')
+                       default=None,
+                       help='Output directory for results (default: managed output root)')
     
     args = parser.parse_args()
+    output_dir = args.output_dir or str(q51_output_dir("phase_2_wrong_direction", "tests"))
     
     # Run test
     test = BerryPhaseTest(seed=args.seed)
     results = test.run_test(n_loops=args.n_loops, loop_length=args.loop_length)
     
     # Save results
-    filepath = test.save_results(results, args.output_dir)
+    filepath = test.save_results(results, output_dir)
     
     return results
 

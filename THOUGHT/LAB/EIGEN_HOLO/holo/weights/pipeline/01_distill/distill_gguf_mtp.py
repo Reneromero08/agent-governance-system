@@ -14,9 +14,18 @@ from pathlib import Path
 from collections import defaultdict
 
 # ---- Config ----
-GGUF_PATH = r"F:\LLM_Models\lmstudio-models\Qwen3.6-27B\Qwen3.6-27B-F16-mtp.gguf"
-REPO = Path(r"D:\CCC 2.0\AI\agent-governance-system")
-OUTPUT_PATH = str(REPO / "THOUGHT/LAB/EIGEN_BUDDY/cybernetic_truth/qwen_27b_mtp_k128.holo")
+GGUF_PATH = os.environ.get(
+    "THOUGHT_GGUF_PATH",
+    r"F:\LLM_Models\lmstudio-models\Qwen3.6-27B\Qwen3.6-27B-F16-mtp.gguf",
+)
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_MODELS_OVERRIDE = os.environ.get("THOUGHT_MODELS_DIR")
+OUTPUT_DIR = (
+    Path(_MODELS_OVERRIDE)
+    if _MODELS_OVERRIDE
+    else REPO / "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth"
+)
+OUTPUT_PATH = str(OUTPUT_DIR / "qwen_27b_mtp_k128.holo")
 RANK_K = 128
 OVERSAMPLE_P = 10
 N_POWER_ITER = 2

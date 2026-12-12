@@ -12,7 +12,7 @@ from pathlib import Path
 from collections import defaultdict
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-HOLO_05B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_BUDDY" / "cybernetic_truth" / "qwen_0_5b_k128.holo")
+HOLO_05B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO/eigen_buddy" / "cybernetic_truth" / "qwen_0_5b_k128.holo")
 
 def wormhole_compress(tensors_dict):
     """Pair layers: store first U + rotation matrices R for the rest."""

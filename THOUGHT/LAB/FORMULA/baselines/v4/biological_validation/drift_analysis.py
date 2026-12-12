@@ -37,11 +37,11 @@ from scipy.stats import pearsonr
 
 SOURCES = {
     "light_cone": "SEMIOTIC_LIGHT_CONE_1_1/ (8 documents)",
-    "domain_mappings": "THOUGHT/LAB/FORMULA/v4/DOMAIN_MAPPINGS.md",
-    "differentiation": "THOUGHT/LAB/FORMULA/v4/FORMALIZATION/DIFFERENTIATION.md",
-    "validation_roadmap": "THOUGHT/LAB/FORMULA/v4/VALIDATION_ROADMAP.md",
-    "kuramoto_py": "THOUGHT/LAB/FORMULA/v4/phase5/synthetic/kuramoto.py",
-    "eeg_report": "THOUGHT/LAB/FORMULA/v4/eeg/REPORT.md",
+    "domain_mappings": "THOUGHT/LAB/FORMULA/baselines/v4/DOMAIN_MAPPINGS.md",
+    "differentiation": "THOUGHT/LAB/FORMULA/baselines/v4/FORMALIZATION/DIFFERENTIATION.md",
+    "validation_roadmap": "THOUGHT/LAB/FORMULA/baselines/v4/VALIDATION_ROADMAP.md",
+    "kuramoto_py": "THOUGHT/LAB/FORMULA/baselines/v4/phase5/synthetic/kuramoto.py",
+    "eeg_report": "THOUGHT/LAB/FORMULA/baselines/v4/eeg/REPORT.md",
 }
 
 

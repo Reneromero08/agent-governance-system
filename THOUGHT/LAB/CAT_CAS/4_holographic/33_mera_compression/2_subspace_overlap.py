@@ -1,5 +1,5 @@
 """
-MERA Compression v2 — Subspace Overlap + Differential Encoding
+MERA Compression v2 \u2014 Subspace Overlap + Differential Encoding
 ===============================================================
 Instead of stacking + SVD (which fails because layers are independent),
 measure subspace overlap between adjacent layers. If U_k(L) and U_k(L+1)
@@ -13,8 +13,8 @@ from pathlib import Path
 from collections import defaultdict
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-HOLO_05B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_BUDDY" / "cybernetic_truth" / "qwen_0_5b_k128.holo")
-HOLO_27B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_BUDDY" / "cybernetic_truth" / "qwen_27b_catalytic_k256.holo")
+HOLO_05B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO/eigen_buddy" / "cybernetic_truth" / "qwen_0_5b_k128.holo")
+HOLO_27B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO/eigen_buddy" / "cybernetic_truth" / "qwen_27b_catalytic_k256.holo")
 
 def subspace_overlap(U1, U2):
     """Measure overlap between subspaces spanned by U1 and U2 columns.

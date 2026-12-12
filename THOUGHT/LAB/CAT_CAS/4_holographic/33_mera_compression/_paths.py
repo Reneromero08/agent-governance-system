@@ -1,12 +1,30 @@
-"""Central .holo paths — single source of truth."""
+"""Central .holo paths \u2014 single source of truth.
+
+Weights are external data. By default they live under the current EIGEN_HOLO
+roots; set ``THOUGHT_MODELS_DIR`` to point at an alternate disk-backed model
+store. No path here creates or downloads a missing artifact.
+"""
+import os
 from pathlib import Path
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-HOLO_MODELS = REPO / "THOUGHT/LAB/HOLO/_models"
+_MODELS_OVERRIDE = os.environ.get("THOUGHT_MODELS_DIR")
+
+HOLO_MODELS = (
+    Path(_MODELS_OVERRIDE)
+    if _MODELS_OVERRIDE
+    else REPO / "THOUGHT/LAB/EIGEN_HOLO/holo/_models"
+)
+_TRUTH_DIR = (
+    Path(_MODELS_OVERRIDE)
+    if _MODELS_OVERRIDE
+    else REPO / "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth"
+)
 
 # Catalytic input (from distiller)
-CATALYTIC_27B = REPO / "THOUGHT/LAB/EIGEN_BUDDY/cybernetic_truth/qwen_27b_catalytic_k256.holo"
-CATALYTIC_05B = REPO / "THOUGHT/LAB/EIGEN_BUDDY/cybernetic_truth/qwen_0_5b_k128.holo"
+CATALYTIC_27B = _TRUTH_DIR / "qwen_27b_catalytic_k256.holo"
+CATALYTIC_05B = _TRUTH_DIR / "qwen_0_5b_k128.holo"
+MTP_27B = _TRUTH_DIR / "qwen_27b_mtp_k128.holo"
 
 # Cavity sieved
 CAVITATED_27B = HOLO_MODELS / "qwen_27b_cavitated.holo"
@@ -15,6 +33,8 @@ CAVITATED_27B = HOLO_MODELS / "qwen_27b_cavitated.holo"
 LLM_WORMHOLE = HOLO_MODELS / "qwen_27b_llm_cavity_wormhole.holo"
 VISUAL_WORMHOLE = HOLO_MODELS / "qwen_27b_visual_cavity_wormhole.holo"
 AUX_WORMHOLE = HOLO_MODELS / "qwen_27b_aux_cavity_wormhole.holo"
+MTP_WORMHOLE = HOLO_MODELS / "qwen_27b_mtp_wormhole_k128.holo"
+WORMHOLE_27B = HOLO_MODELS / "qwen_27b_wormhole.holo"
 
 # Legacy (pre-cavity)
 LLM_WORMHOLE_LEGACY = HOLO_MODELS / "qwen_27b_llm_wormhole.holo"
