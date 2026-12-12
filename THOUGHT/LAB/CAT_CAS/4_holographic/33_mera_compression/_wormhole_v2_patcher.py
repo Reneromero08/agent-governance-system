@@ -17,8 +17,7 @@ MODEL_DIR = _impl.MODEL_DIR
 load_v2 = _impl.load_v2
 
 
-def main(path=WH_PATH, model_dir=MODEL_DIR):
-    return _impl.main(path, model_dir)
+main = _impl.main
 
 
 if __name__ == "__main__":

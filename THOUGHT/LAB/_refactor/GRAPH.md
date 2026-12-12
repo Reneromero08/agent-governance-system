@@ -53,10 +53,11 @@ hashes match. Its symbols and the file graph overlap. Do not add their counts.
 ## Benchmark and next repairs · 2026-12-11
 
 The original live query missed seven file-based loads of `13_patch_model.py`.
-The new query recovered seven, including two test scripts and a deprecated
-copy. It found both `8_modular_decoder.py` loads. The shared catalytic graph
-loader has four sibling importers. The benchmark checks these sets by exact
-path. It does not run the experiments.
+The new query recovered all seven, including two test scripts and a deprecated
+copy. Three callers now load the patcher directly and four reach it through
+the shared evaluation runner. The benchmark checks both hops, both
+`8_modular_decoder.py` loads and the four sibling importers of the catalytic
+graph loader by exact path. It does not run the experiments.
 
 The repository index identified 43 schedule consumers from the historical
 repair, the independent writer and two tests. The import scan also found the
@@ -175,8 +176,10 @@ matrix. Unmarked gaps stay gaps. Random access starts at the closest preceding
 anchor. The patcher fills missing model storage without replacing decoded
 parameters.
 
-The graph checks 23 direct imports across compression, decoding, tuning,
-calibration, inference and diagnostics. The [regression tests](../EIGEN_HOLO/holo/tests/test_wormhole_reconstruction.py)
+The graph checks 22 direct imports across compression, decoding, tuning,
+calibration, inference and diagnostics. It also follows V2 through the
+evaluation runner and MERA patcher to the same reader.
+The [regression tests](../EIGEN_HOLO/holo/tests/test_wormhole_reconstruction.py)
 compare synthetic CPU reconstructions against independent matrix products.
 Calibration checks both layer inventories before merging and checks the
 written artifact again. A missing, incompatible or nonfinite layer blocks
@@ -232,6 +235,44 @@ A mismatch releases the slot, leaves caller data intact and fails the forward
 pass. The [CPU tests](../EIGEN_HOLO/holo/tests/test_memory_hierarchy.py)
 distinguish released bytes from verified bytes. A failed, unchecked or
 outstanding borrow prevents the tape from reporting verified restoration.
+
+### Four-way inference comparison · 2026-12-12
+
+From the Lab directory, give the [runner](../EIGEN_HOLO/holo/analysis/bench_compare.py)
+a local model directory, three separate LLM cassettes and a new report path.
+It runs one model at a time on CPU by default.
+
+```sh
+python3 -B EIGEN_HOLO/holo/analysis/bench_compare.py \
+  --model-dir "$MODEL" --compressed "$COMPRESSED" --calibrated "$TEMPORAL" \
+  --autotuned "$AUTOTUNED" --max-new-tokens 12 --repeats 3 --report "$REPORT"
+```
+
+The [loader](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/13_patch_model.py)
+checks each cassette against the model's projection names and layer numbers
+before loading the remaining dense tensors. For a deliberately partial
+cassette, repeat `--weight-type` for each included projection, such as
+`mlp.down_proj.weight`. Each selected projection must cover every matching
+layer. The report lists the installed layers, hashes the files used and
+hashes the deployed parameters and buffers. Equal states are flagged.
+
+Six fixed evaluation texts are checked for duplicate or prefix overlap with
+the autotuner's prompts in text and token form. Lower token-weighted negative
+log likelihood (NLL) is better. Greedy throughput includes prompt processing
+and counts actual tokens emitted after warmup. Memory counts distinct model
+tensor storage once. Process RSS, when available, includes allocator overhead.
+
+Two offline CPU runs of the [three-layer Qwen2 fixture](../EIGEN_HOLO/holo/tests/test_inference_benchmark.py)
+with seed 42 produced identical state hashes, evaluation scores and
+generated tokens. Each compressed variant covered 21 of 21 projections.
+These 358 next-token predictions validate the measurement code only.
+
+| Variant | NLL | Top prediction agrees with original | Tensor bytes |
+| --- | ---: | ---: | ---: |
+| Original | 4.14280 | 100% | 39,968 |
+| Compressed | 4.14741 | 63.97% | 13,728 |
+| Temporal | 4.14948 | 63.69% | 13,728 |
+| Autotuned | 4.14517 | 69.27% | 13,728 |
 
 ### Review queue
 

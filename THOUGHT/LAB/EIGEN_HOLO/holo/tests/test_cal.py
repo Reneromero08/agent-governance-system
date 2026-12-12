@@ -1,43 +1,18 @@
-import sys,io,torch,time,gc,importlib.util
-from transformers import AutoConfig,AutoModelForCausalLM,AutoTokenizer
-sys.stdout=io.TextIOWrapper(sys.stdout.buffer,encoding='utf-8',errors='replace')
-sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/4_holographic/33_mera_compression')
-import _paths
+"""Offline calibrated inference through the shared benchmark runner."""
+from importlib import import_module
+from pathlib import Path
+import sys
 
-spec=importlib.util.spec_from_file_location('p','THOUGHT/LAB/CAT_CAS/4_holographic/33_mera_compression/13_patch_model.py')
-patcher=importlib.util.module_from_spec(spec);spec.loader.exec_module(patcher)
 
-MD=r'F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B'
-dev=torch.device('cuda')
-torch.cuda.empty_cache();gc.collect()
+def main(argv=None):
+    lab = str(Path(__file__).resolve().parents[3])
+    sys.path.insert(0, lab)
+    try:
+        runner = import_module("EIGEN_HOLO.holo.analysis.bench_compare")
+    finally:
+        sys.path.remove(lab)
+    return runner.main(argv, mode="calibrated")
 
-paths={'llm':_paths.HOLO_MODELS/'qwen_27b_llm_calibrated.holo','visual':_paths.VISUAL_WORMHOLE,'aux':_paths.AUX_WORMHOLE}
 
-cf=AutoConfig.from_pretrained(MD,local_files_only=True,trust_remote_code=True)
-with torch.device('meta'):m=AutoModelForCausalLM.from_config(cf,trust_remote_code=True, dtype=torch.bfloat16)
-ag={};asvh={}
-for mn,path in paths.items():
-    if not path.exists():continue
-    g,svh=patcher.parse_wormhole(path);ag.update(g);asvh.update(svh)
-m,stats=patcher.patch_model_with_wormhole(m,ag,asvh,device=dev)
-patcher.load_remaining(m, MD, dev)
-m.eval();gc.collect();torch.cuda.empty_cache()
-mem=torch.cuda.memory_allocated()/1e9
-meta=sum(1 for p in m.parameters() if p.device.type=='meta')
-print(f'GPU: {mem:.1f} GB | {stats["patched"]} layers | {stats["compression"]:.1f}x | Meta: {meta}',flush=True)
-
-tok=AutoTokenizer.from_pretrained(MD,local_files_only=True,trust_remote_code=True)
-prompts=['The meaning of life is','Artificial intelligence will','The capital of France is']
-total_tps=0
-for p in prompts:
-    ids=tok(p,return_tensors='pt').to(dev)
-    torch.cuda.synchronize();t0=time.perf_counter()
-    with torch.no_grad():out=m.generate(**ids,max_new_tokens=25,do_sample=True,temperature=0.7)
-    torch.cuda.synchronize();dt=time.perf_counter()-t0
-    newt=out.shape[1]-ids['input_ids'].shape[1];tps=newt/dt;total_tps+=tps
-    text=tok.decode(out[0],skip_special_tokens=True)
-    try:text=text.encode('ascii',errors='replace').decode('ascii')
-    except:pass
-    print(f'  {tps:.1f} tok/s | {repr(text[:100])}',flush=True)
-avg=total_tps/len(prompts)
-print(f'\nAvg: {avg:.1f} tok/s | GPU: {mem:.1f} GB | {stats["compression"]:.1f}x')
+if __name__ == "__main__":
+    main()

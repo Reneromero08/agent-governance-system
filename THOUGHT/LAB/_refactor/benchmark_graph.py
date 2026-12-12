@@ -48,21 +48,25 @@ def benchmark(db):
     other = {writer, cat / "tests/test_family10h_schedule_paths.py", cat / "tests/test_refactor_pass2_integrity.py"}
     check("Writer and tests", other, sources(cat / "_lib/paths.py", "calls") - readers, True)
     check("Schedule resolver imports", readers, sources(cat / "_lib/paths.py", "imports"))
-    patchers = {holo / p for p in (
-        "_archive/deprecated/_autotune.py", "analysis/bench_compare.py", "analysis/bench_safe.py",
-        "pipeline/04_calibrate/autotune.py", "pipeline/05_inference/corrected_inference.py",
-        "tests/test_cal.py", "tests/test_patcher.py")}
+    bench = holo / "analysis/bench_compare.py"
     autotune = holo / "pipeline/04_calibrate/autotune.py"
-    # The active trainer now imports MERA by package name. Keep checking the
-    # original complete caller sets, including the legacy file-based loads.
+    pipeline = holo / "weights/pipeline/02_wormhole"
+    # The original seven callers now reach the patcher directly (three)
+    # or through the shared runner (four). Check both hops independently.
+    direct = {holo / "_archive/deprecated/_autotune.py", bench, autotune}
+    wrappers = {holo / p for p in ("analysis/bench_safe.py", "pipeline/05_inference/corrected_inference.py",
+                                    "tests/test_cal.py", "tests/test_patcher.py")}
+    via_runner = wrappers | {holo / "pipeline/03_wormhole/mtp_infer.py",
+                             pipeline / "_wormhole_v2_patcher.py", holo / "tests/test_inference_benchmark.py"}
+
     def consumers_of(entry):
         return sources(mera / entry, "loads") | sources(mera / entry, "imports")
 
-    check("Patcher loaders", patchers, consumers_of("13_patch_model.py"), True)
+    check("Patcher loaders", direct, consumers_of("13_patch_model.py"), True)
+    check("Shared evaluation runner", via_runner, sources(bench, "imports"))
     check("Decoder loaders", {holo / "_archive/deprecated/_autotune.py",
                               holo / "pipeline/04_calibrate/autotune.py"},
           consumers_of("8_modular_decoder.py"), True)
-    pipeline = holo / "weights/pipeline/02_wormhole"
     entries = set("""
         1_cross_layer_mera 2_subspace_overlap 3_phase_differential 4_wormhole_compress
         5_wormhole_compressor 6_wormhole_decoder 7_modular_compress 8_modular_decoder
@@ -80,7 +84,7 @@ def benchmark(db):
         9_catalytic_graph_loader 11_tuneable_wormhole 12_memory_hierarchy 13_patch_model
         15_temporal_calibration 17_pan_temporal_wormhole 19_er_epr_verify 20_tuneable_holo_model
         21_goe_validate 22_living_formula_predict 23_wormhole_cassette_bridge
-        24_wormhole_alignment_key 25_gguf_patcher _r_diag _verify_fidelity _wormhole_v2_patcher
+        24_wormhole_alignment_key 25_gguf_patcher _r_diag _verify_fidelity
     """.split())
     layer_readers = {pipeline / f"{name}.py" for name in consumers}
     layer_readers.update(holo / "pipeline" / name for name in (
@@ -132,6 +136,12 @@ def benchmark(db):
     heldout = recursive / "audio_catalytic_waveform_ising_heldout_v1/heldout_generalization_reference.py"
     freeze = recursive / "audio_catalytic_waveform_ising_v3/V3_FREEZE.json"
     controls = {
+        "calibration_exclusion": has(bench, autotune, "imports"),
+        "v2_to_layer_decoder": all((
+            has(pipeline / "_wormhole_v2_patcher.py", bench, "imports"),
+            has(bench, mera / "13_patch_model.py", "imports"),
+            has(mera / "13_patch_model.py", pipeline / "13_patch_model.py", "imports"),
+            has(pipeline / "13_patch_model.py", pipeline / "_wormhole_loader.py", "imports"))),
         "shared_inference": has(legacy, inference, "imports"),
         "qwen_engine": has(student, distill / "holographic_cybernetic_engine.py", "imports"),
         "lattice_compressor": has(lattice / "6_holo_compress.py", distill / "distill_catalytic.py", "imports"),

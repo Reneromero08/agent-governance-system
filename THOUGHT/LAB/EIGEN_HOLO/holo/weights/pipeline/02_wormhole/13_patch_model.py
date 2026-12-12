@@ -1,14 +1,5 @@
-"""
-Wormhole Model Patcher — GPU-Safe Loading
-==========================================
-Loads Qwen 27B without OOM: model architecture on meta device,
-patch HoloLinear BEFORE materialization, only allocate compressed weights.
-
-Fixes: "to_empty allocates full 53 GB on CUDA, OOM before patching happens"
-
-Usage:
-  python 13_patch_model.py --model qwen --module llm
-"""
+"""Load explicit local checkpoints, patch on meta, and verify the selected layers."""
+import hashlib
 import json
 
 import torch
@@ -16,9 +7,8 @@ import torch.nn as nn
 from pathlib import Path
 from collections import defaultdict
 if __package__:
-    from . import _paths, _wormhole_loader as _layers
+    from . import _wormhole_loader as _layers
 else:
-    import _paths
     import _wormhole_loader as _layers
 
 
@@ -48,8 +38,8 @@ class WormholeLinear(nn.Module):
             out = out + self.bias
         return out
     
-    @staticmethod
-    def from_wormhole_rotations(wt_name, layer_idx, groups, shared_svh, device='cpu'):
+    @classmethod
+    def from_wormhole_rotations(cls, wt_name, layer_idx, groups, shared_svh, device='cpu'):
         """
         Reconstruct one layer's U from wormhole rotations + shared SVh.
         Returns: WormholeLinear or None
@@ -64,20 +54,20 @@ class WormholeLinear(nn.Module):
         if SVh is None:
             return None
         
-        return WormholeLinear(
+        return cls(
             U.to(device=device, dtype=torch.bfloat16),
             SVh.to(device=device, dtype=torch.bfloat16),
         )
 
 
-def parse_wormhole(wormhole_path):
+def parse_wormhole(wormhole_path, *, module=None):
     """
     Parse a wormhole cassette into groups + shared SVh.
     Lightweight parse — takes ~1 second, no GPU allocation.
     """
     worm = torch.load(str(wormhole_path), map_location="cpu", weights_only=True)
     groups, svh = _layers.parse_groups(worm)
-    if "visual" in Path(wormhole_path).stem.split("_"):
+    if module == "visual" or (module is None and "visual" in Path(wormhole_path).stem.split("_")):
         # Qualify legacy groups before a caller combines the per-module dictionaries.
         for wt in list(groups):
             key = _layers._qualified_type(wt, "visual")
@@ -119,7 +109,8 @@ def map_wt_to_hf(wormhole_wt, config):
 
 
 def patch_model_with_wormhole(model, wormhole_groups, shared_svh, device='cuda', *,
-                              resolve=None, corrections=None, dtype=torch.bfloat16):
+                              resolve=None, corrections=None, dtype=torch.bfloat16,
+                              strict=False, weight_types=None):
     """Walk each weight type once, even when model modules are interleaved."""
     targets = defaultdict(dict)
     aliases = {_layers._qualified_type(key): key for key in wormhole_groups}
@@ -138,11 +129,39 @@ def patch_model_with_wormhole(model, wormhole_groups, shared_svh, device='cuda',
             raise ValueError(f"Ambiguous model target for {wt}.L{layer}")
         targets[wt][layer] = (name, module)
 
+    if strict:
+        # Derive the required IDs from the model, independently of the file.
+        # A projection missing at every layer must be detected too.
+        if weight_types is None:
+            required = set(targets)
+        else:
+            required = set(weight_types)
+        absent = required - targets.keys()
+        if not required or absent:
+            raise ValueError(f"Invalid model projection selection: {sorted(absent)}")
+        wanted = {(wt, i) for wt in required for i in targets[wt]}
+        supplied = {(wt, i) for wt, g in wormhole_groups.items() for i in _layers.layer_ids(g)}
+        if not supplied or wanted != supplied:
+            raise ValueError(f"Incomplete patch coverage: missing {sorted(wanted-supplied)}, "
+                             f"unexpected {sorted(supplied-wanted)}")
+        missing = required - shared_svh.keys()
+        if missing:
+            raise ValueError(f"Missing SVh for {sorted(missing)}")
+        if corrections is not None:
+            keys = {f"{wt}.L{i}" for wt, i in wanted}
+            if not isinstance(corrections, dict):
+                raise ValueError("Invalid correction tape")
+            if corrections.keys() != keys:
+                raise ValueError(f"Correction coverage mismatch: missing {sorted(keys-corrections.keys())}, "
+                                 f"unexpected {sorted(corrections.keys()-keys)}")
+
     patched = total_params_orig = total_params_comp = 0
     for wt, locations in targets.items():
         if wt not in wormhole_groups or wt not in shared_svh:
             continue
         svh = nn.Parameter(shared_svh[wt].to(device=device, dtype=dtype), requires_grad=False)
+        if strict and (svh.ndim != 2 or not torch.isfinite(svh).all()):
+            raise ValueError(f"Invalid projection for {wt}")
         first = True
         for layer, u in _layers.iter_layers(wormhole_groups[wt]):
             if layer not in locations:
@@ -152,12 +171,17 @@ def patch_model_with_wormhole(model, wormhole_groups, shared_svh, device='cuda',
                 raise ValueError(f"Compressed weight shape mismatch for {name}")
             if corrections is not None:
                 correction = corrections.get(f"{wt}.L{layer}")
+                if strict and (not isinstance(correction, dict) or
+                               not all(torch.is_tensor(correction.get(k)) for k in ("u", "v"))):
+                    raise ValueError(f"Invalid correction for {wt}.L{layer}")
                 if correction is not None:
                     # The writer splits sqrt(s) between u and v. Never apply s twice.
                     delta = torch.outer(correction["u"].float(), correction["v"].float())
                     if delta.shape != u.shape:
                         raise ValueError(f"Correction shape mismatch for {name}")
                     u = u + delta
+            if strict and not torch.isfinite(u.to(dtype=dtype)).all():
+                raise ValueError(f"Nonfinite reconstruction for {name}")
             bias = module.bias
             if bias is not None and not bias.is_meta:
                 bias = bias.to(device=device, dtype=dtype)
@@ -197,7 +221,7 @@ def _restore_rotary_buffers(model, device):
             setattr(module, name, value.to(device=device, dtype=buf.dtype))
 
 
-def load_remaining(model, model_dir, device):
+def load_remaining(model, model_dir, device, *, record_file=None):
     """Load only meta tensors from indexed shards. Preserve decoded parameters."""
     from safetensors import safe_open
 
@@ -205,10 +229,14 @@ def load_remaining(model, model_dir, device):
     root = Path(model_dir)
     index_path = root / "model.safetensors.index.json"
     if index_path.is_file():
+        if record_file:
+            record_file(index_path, "index")
         with index_path.open() as stream:
             index = json.load(stream)["weight_map"]
     else:
         shard = "model.safetensors"
+        if record_file:
+            record_file(root / shard, "weights")
         with safe_open(str(root / shard), framework="pt", device="cpu") as reader:
             index = dict.fromkeys(reader.keys(), shard)
     shards = defaultdict(list)
@@ -230,6 +258,8 @@ def load_remaining(model, model_dir, device):
     if missing:
         raise ValueError(f"Missing {len(missing)} unmaterialized model tensors: {missing[:5]}")
     for shard, entries in shards.items():
+        if record_file and index_path.is_file():
+            record_file(root / shard, "weights")
         with safe_open(str(root / shard), framework="pt", device="cpu") as reader:
             for key, original, names in entries:
                 value = reader.get_tensor(key)
@@ -244,102 +274,117 @@ def load_remaining(model, model_dir, device):
     return len(aliases)
 
 
-def load_model_patched(wormhole_paths, model_id="Qwen/Qwen2.5-7B", device='cuda'):
-    """
-    Load a model with wormhole-patched layers. GPU-safe.
-    
-    1. Load config + build architecture on meta device (0 GPU memory)
-    2. Parse wormhole cassettes (CPU, ~1 second)  
-    3. Patch Linear -> WormholeLinear on meta device
-    4. Load remaining parameters without reallocating the decoded layers.
-    """
-    from transformers import AutoConfig, AutoModelForCausalLM
-    print(f"Loading config: {model_id}")
-    config = AutoConfig.from_pretrained(model_id, trust_remote_code=True)
-    
-    # Step 1: Build architecture on meta (0 GPU memory)
-    print("Building model architecture on meta device...")
-    with torch.device('meta'):
-        model = AutoModelForCausalLM.from_config(config, trust_remote_code=True, dtype=torch.bfloat16)
-    
-    # Step 2: Parse all wormhole cassettes
-    all_groups = {}
-    all_svh = {}
-    for mod_name, path in wormhole_paths.items():
-        path = Path(path)
-        if not path.exists():
-            print(f"  WARNING: {mod_name} not found at {path}")
-            continue
-        groups, svh = parse_wormhole(path)
-        all_groups.update(groups)
-        all_svh.update(svh)
-        print(f"  {mod_name}: {len(groups)} weight types, {len(svh)} shared SVh")
-    
-    # Step 3: Patch Linear layers with WormholeLinear
-    print(f"Patching model with wormhole layers...")
-    model, stats = patch_model_with_wormhole(model, all_groups, all_svh, device=device)
-    print(f"  Patched: {stats['patched']} layers")
-    print(f"  Compression: {stats['compression']:.1f}x ({stats['params_orig']/1e6:.0f}M -> {stats['params_comp']/1e6:.0f}M params)")
-    
-    # Never run to_empty on a model that already contains decoded U and SVh.
-    if any((Path(model_id) / name).is_file() for name in ("model.safetensors.index.json", "model.safetensors")):
-        load_remaining(model, model_id, device)
-    else:
-        ref_model = AutoModelForCausalLM.from_pretrained(
-            model_id, trust_remote_code=True, torch_dtype=torch.bfloat16,
-            device_map="cpu", low_cpu_mem_usage=True,
-        )
-        for name, target in list(model.named_parameters(remove_duplicate=False)):
-            if target.is_meta:
-                owner, _, field = name.rpartition(".")
-                source = ref_model.get_parameter(name)
-                value = source.detach().to(device=device, dtype=target.dtype)
-                setattr(model.get_submodule(owner), field, nn.Parameter(value, target.requires_grad))
-        for name, target in list(model.named_buffers(remove_duplicate=False)):
-            if target.is_meta:
-                owner, _, field = name.rpartition(".")
-                setattr(model.get_submodule(owner), field, ref_model.get_buffer(name).to(device))
-        del ref_model
+class _Inputs:
+    """Hash the exact files opened for this run and detect mid-load replacements."""
 
-    model.eval()
-    return model, stats
+    def __init__(self):
+        self.files = []
+        self.stamps = {}
+
+    @staticmethod
+    def _stamp(path):
+        s = path.stat()
+        return s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns
+
+    def record(self, path, role):
+        path = Path(path).absolute()
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing {role}: {path}")
+        self.stamps[path] = self._stamp(path)
+        with path.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        self.files.append(dict(role=role, path=str(path), sha256=digest, bytes=self.stamps[path][2]))
+
+    def verify(self):
+        for path, stamp in self.stamps.items():
+            if self._stamp(path) != stamp:
+                raise RuntimeError(f"Model input changed during loading: {path}")
+
+
+def load_local_model(model_dir, *, variant, wormhole_paths=None, correction_path=None,
+                     weight_types=None, device="cpu", dtype=None, resolve=None):
+    """Load one local model. Only an explicit original can have zero patches."""
+    from transformers import AutoConfig, AutoModelForCausalLM
+
+    if variant not in {"original", "compressed", "calibrated", "autotuned", "corrected", "mtp", "v2"}:
+        raise ValueError(f"Unknown model variant {variant}")
+    paths = dict(wormhole_paths or {})
+    if variant == "original":
+        if paths or correction_path is not None or weight_types is not None:
+            raise ValueError("The original model cannot have cassette inputs")
+    elif not paths:
+        raise ValueError(f"A cassette is required for {variant}")
+    if (variant == "corrected") != (correction_path is not None):
+        raise ValueError("A correction tape is required only for corrected inference")
+
+    root = Path(model_dir)
+    inputs = _Inputs()
+    groups, shared = {}, {}
+    for name, path in paths.items():
+        if path is None:
+            raise ValueError(f"No cassette path for {name}")
+        inputs.record(path, f"{variant}/{name}")
+        parsed, svh = parse_wormhole(path, module=name)
+        if not parsed:
+            raise ValueError(f"No numbered layers in {path}")
+        overlaps = parsed.keys() & groups.keys()
+        if overlaps:
+            raise ValueError(f"Duplicate projection groups {sorted(overlaps)}")
+        groups.update(parsed)
+        shared.update({wt: svh[wt] for wt in parsed if wt in svh})
+    corrections = None
+    if correction_path is not None:
+        inputs.record(correction_path, "corrections")
+        corrections = torch.load(correction_path, map_location="cpu", weights_only=True)
+        if not isinstance(corrections, dict) or not corrections:
+            raise ValueError("Missing or invalid correction tape")
+
+    inputs.record(root / "config.json", "config")
+    config = AutoConfig.from_pretrained(root, local_files_only=True)
+    device = torch.device(device)
+    dtype = dtype or (torch.float32 if device.type == "cpu" else torch.bfloat16)
+    with torch.device("meta"):
+        model = AutoModelForCausalLM.from_config(config, dtype=dtype)
+    if paths:
+        # The legacy V2 function explicitly selects all types declared in the
+        # cassette. The CLI validates all model projections unless narrowed.
+        if variant == "v2" and weight_types == "declared":
+            weight_types = set(groups)
+        model, stats = patch_model_with_wormhole(
+            model, groups, shared, device, dtype=dtype, corrections=corrections, resolve=resolve,
+            strict=True, weight_types=weight_types)
+    else:
+        stats = dict(patched=0, skipped=0, params_orig=0, params_comp=0, compression=1.0)
+    load_remaining(model, root, device, record_file=inputs.record)
+    inputs.verify()
+    if any(t.is_meta for t in (*model.parameters(), *model.buffers())):
+        raise ValueError("Model contains uninitialized tensors")
+    patched = sorted(f"{wt}.L{i}" for m in model.modules() if isinstance(m, WormholeLinear)
+                     for wt, i in [m.wormhole_key])
+    if paths and (not patched or len(patched) != stats["patched"]):
+        raise ValueError("No verified projections installed")
+    stats.update(variant=variant, patched_keys=patched, files=inputs.files, dtype=str(dtype))
+    return model.eval(), stats
+
+
+def load_model_patched(wormhole_paths, model_id, device="cpu", *, weight_types=None):
+    """Compatibility entry for callers supplying explicit local model and module paths."""
+    return load_local_model(model_id, variant="compressed", device=device,
+                            wormhole_paths=wormhole_paths, weight_types=weight_types)
 
 
 def main():
-    from transformers import AutoTokenizer
-    wormhole_paths = _paths.MODULE_PATHS
-    
-    MODEL_ID = "Qwen/Qwen2.5-7B"  # Architecture template
-    DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-    
-    print("=" * 70)
-    print("WORWHOLE MODEL PATCHER — GPU-Safe")
-    print("=" * 70)
-    
-    model, stats = load_model_patched(wormhole_paths, model_id=MODEL_ID, device=DEVICE)
-    
-    # VRAM report
-    if DEVICE == 'cuda':
-        print(f"\n  GPU VRAM allocated: {torch.cuda.memory_allocated() / 1024**3:.2f} GB")
-        print(f"  GPU VRAM reserved:  {torch.cuda.memory_reserved() / 1024**3:.2f} GB")
-    
-    # Quick inference test
-    print("\n[Inference Test]")
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, trust_remote_code=True)
-    prompt = "The meaning of life is"
-    inputs = tokenizer(prompt, return_tensors="pt").to(DEVICE)
-    
-    with torch.no_grad():
-        outputs = model.generate(
-            **inputs,
-            max_new_tokens=10,
-            do_sample=True,
-            temperature=0.7,
-        )
-    
-    text = tokenizer.decode(outputs[0], skip_special_tokens=True)
-    print(f"  Prompt: {prompt}")
-    print(f"  Output: {text}")
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--compressed", type=Path, required=True)
+    parser.add_argument("--weight-type", action="append")
+    parser.add_argument("--device", default="cpu")
+    args = parser.parse_args()
+    _, stats = load_model_patched({"llm": args.compressed}, args.model_dir, args.device,
+                                  weight_types=args.weight_type)
+    print(json.dumps(stats, indent=2))
 
 
 if __name__ == "__main__":
