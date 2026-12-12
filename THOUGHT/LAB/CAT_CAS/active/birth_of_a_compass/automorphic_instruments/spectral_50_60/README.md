@@ -1,6 +1,8 @@
-# Eight primes on the 50 to 60 Maass band
+# Eight and nine primes on the 50 to 60 Maass band
 
 **Eight primes got 35 of 38 states end to end at .03.** Every accepted identity passed the independent fourth-root check. Three correct candidates were outside the matching tolerance.
+
+The [nine-prime follow-up](#nine-prime-follow-up) got **37/38 end to end** at the same cutoff.
 
 FRAME: calibration
 CARRIER: catalytic_tape
@@ -30,6 +32,17 @@ The three intended pairs below missed the match threshold. Their arithmetic fing
 
 Among correctly identified states, the median fourth error was .00509220 and the maximum was .02440886. [Per-state scores](results.json)
 
+## Nine-prime follow-up
+
+Add the weight at prime 23. Reuse the 38 wave observations, the .03 matching rule and the independent Mellin references. The correct identity ranked first on all 38 queries at both budgets.
+
+| Prime weights | Correct identities | Wrong pairs accepted (of 1,406) | Correct identity and fourth | Fourth at true label |
+|---:|---:|---:|---:|---:|
+| 8 | 35/38 | 0 | 35/38 | 37/38 |
+| 9 | 37/38 | 0 | 37/38 | 38/38 |
+
+Nine weights recovered states 124, 144 and 163. State 170 passed with eight weights at .029308607 and missed the cutoff with nine at .031071415. Its three-root gap against the independent reference was .031049265. Its fourth error at the true identity was .00812824. State 124 had the largest fourth error with nine weights, .02989382. The nine-prime replay reproduced all 1,444 first-three distances and the fourth-root decisions. [Nine-prime predictions and per-state scores](nine_prime.json)
+
 ## Independent reference and verification
 
 The two [Mellin reference schedules](../five_prime_validation/MELLIN_PROTOCOL.md) agreed on all 38 rows and reproduced the 16 old published benchmark ordinates within `4.7e-14`. The largest wave discrepancies against those references in the new band were .00092923 for the first three roots and .00083435 for the fourth. The largest held-out collocation residual was .00062735. The references use rounded catalogue data and independently bracketed numerical crossings. [Reference estimates](references.json) · [Published benchmark](https://arxiv.org/abs/1703.08863)
@@ -45,6 +58,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python3 -B transfer.py predict --check
 python3 -B transfer.py reference --check
 python3 -B transfer.py evaluate --check
+python3 -B nine_prime.py --check
 ```
 
 carrier: catalytic_tape
