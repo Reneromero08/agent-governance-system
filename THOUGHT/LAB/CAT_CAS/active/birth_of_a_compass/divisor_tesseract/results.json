@@ -1,0 +1,489 @@
+{
+  "antipodal_pairs": 8,
+  "correct": 64,
+  "counts": {
+    "edge_gaps": 16,
+    "embeddings": 384,
+    "signs_only": {
+      "1": 8,
+      "2": 4,
+      "3": 2,
+      "4": 1
+    },
+    "star": 2,
+    "star_and_sign": 1,
+    "two_step": {
+      "1": {
+        "8": 6
+      },
+      "2": {
+        "4": 15
+      },
+      "3": {
+        "2": 16,
+        "4": 4
+      }
+    }
+  },
+  "edges": 32,
+  "energy_swaps_rejected": 64,
+  "records": [
+    {
+      "anchor": 35,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "c8bbbcd9b5c0d7874cf02a169b7c594035e65414dc9149d21a3b005193baded1",
+      "seed": 0
+    },
+    {
+      "anchor": 105,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "010e1a68a7f62e2cd97f56782e8fe7362143fe01307aabeb6ea13567cabb4198",
+      "seed": 0
+    },
+    {
+      "anchor": 2,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "847c121a45b220c92b1c1f29808482ae6e786f1a705e5ee80adcdbfdb799a1c1",
+      "seed": 1
+    },
+    {
+      "anchor": 2,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "314fd9f042956ac86190ec05db00cde07d65b38ada59cf7bebc1c83c3c35496e",
+      "seed": 1
+    },
+    {
+      "anchor": 14,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "bbe2046ec36c76aa3ef95be0141200b191486a2bf54cabeb4b0a8286d4321997",
+      "seed": 2
+    },
+    {
+      "anchor": 70,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "0057b3a363a148870485b701213404189cca7d5eddb5db15549fed1fcfee0534",
+      "seed": 2
+    },
+    {
+      "anchor": 3,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "b0bc3b665f71510407e881b4499e7f7523212c9b63e6bdbc663ea18d26133498",
+      "seed": 3
+    },
+    {
+      "anchor": 105,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "c9c64f1488ca0181cace77ad25f8ecba013d6e23b8bef32aa525eda11fe83f68",
+      "seed": 3
+    },
+    {
+      "anchor": 21,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "3d839aa509c6c5ad637504d9e5bf88280bec7438a2fb67b5ab36b9de8a43cfd9",
+      "seed": 4
+    },
+    {
+      "anchor": 105,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "b52545e2a1d00676b76fd32a4e3963deefeea9157fd2216f600cb1d353779415",
+      "seed": 4
+    },
+    {
+      "anchor": 10,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "150261a5cd81ae42ae2c35cf50fa921f3ceeba55dcccb72a6d32ab93c307387c",
+      "seed": 5
+    },
+    {
+      "anchor": 1,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "16fcd5079761742a3b1ac4be726297b456b14dec58ddeec43de8d55b2499d7e4",
+      "seed": 5
+    },
+    {
+      "anchor": 2,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "b62e95acf5d70d9b47cdd14f3f1bebed81a96c6491134780a2f3fc65b26c284d",
+      "seed": 6
+    },
+    {
+      "anchor": 42,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "2f983165cf9d38b35add94e390244db234f15aa68213938a3d69769a405e41e3",
+      "seed": 6
+    },
+    {
+      "anchor": 30,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "55b06651f44d3a5baa7a5efccf37b89dd8493df8b51bfc1f18d69c3152291a16",
+      "seed": 7
+    },
+    {
+      "anchor": 42,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "a1be8782542448b16cde92a6e33eca4c83abe30b7536fd35d9978ed279d73095",
+      "seed": 7
+    },
+    {
+      "anchor": 42,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "01f62b81222c92a7e38802872e29661e0bb9fde3fe4a2f106a2add17926e59e4",
+      "seed": 8
+    },
+    {
+      "anchor": 42,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "19fb946febcde896a8b8e39c1dc1d257109c5ea0c02fe6ad69ae3f9c68c28402",
+      "seed": 8
+    },
+    {
+      "anchor": 21,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "b93fdb1da26f1232808d3609cf1b3c726b53e9cfc3692f9ad24a3fef16865e5c",
+      "seed": 9
+    },
+    {
+      "anchor": 10,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "b4e7530e566a429cc2b2d35dabb474555d3905f336050113b36597db0d01cf3a",
+      "seed": 9
+    },
+    {
+      "anchor": 5,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "efb59133cd58d54907c7e236d25c334325facc2ad43a89d722ca87de9a6bf38e",
+      "seed": 10
+    },
+    {
+      "anchor": 6,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "5bcdb84d463be06bd18a0540281ae97cd839dfc665e2698acd9ba77df42e616b",
+      "seed": 10
+    },
+    {
+      "anchor": 210,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "a920fcc7512af5d3f896c6df2de0b2000480bf27cd561094416d12ddea74c497",
+      "seed": 11
+    },
+    {
+      "anchor": 30,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "d8b28c50623557d0b5d8bcc0c5e0fbfef79bc821eb725c6575ed99df8fdb038f",
+      "seed": 11
+    },
+    {
+      "anchor": 210,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "75658b95a06074b13b171c7659eccb0f69d0e483b79db2d7c428ec72c0c1679c",
+      "seed": 12
+    },
+    {
+      "anchor": 5,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "c70055fbaba11bdd7b4f9d3bd1e32eba738e69e8810a6f8d1e6622242b7c310b",
+      "seed": 12
+    },
+    {
+      "anchor": 1,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "657fc964ff705b8663ff75058c927456eafe905f0fa4b0d50cb1e98b8c184f45",
+      "seed": 13
+    },
+    {
+      "anchor": 70,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "621cf4fde36e898d473028e1a8f574b20f7fa52df6587a29f9190768d55b2a57",
+      "seed": 13
+    },
+    {
+      "anchor": 10,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "bf14e4cbb28375eea8dd9a750c4b3848e386cefb0f4b1e4ea294e4dbb1546f50",
+      "seed": 14
+    },
+    {
+      "anchor": 3,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "1f35f7e5033049801e971a5636937f0b7f65bb704cc752e1f7da1ec40f991110",
+      "seed": 14
+    },
+    {
+      "anchor": 1,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "fe9d834dad3da12c0b63fa968b8ac3ca9d0513064ce5f8da41555def3accacae",
+      "seed": 15
+    },
+    {
+      "anchor": 14,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "5ba3d361527d1e54a422ff51089ed4d22414d3eee00c5636c25f9d99f48cdc10",
+      "seed": 15
+    },
+    {
+      "anchor": 30,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "58a48cc7eed97c2ce34c92b45554a2faa60c8b999669e1573393fdf11fae5c7c",
+      "seed": 16
+    },
+    {
+      "anchor": 5,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "a3b2331948782d74c95c3f1debf365d007015badad301d9016fef40f32d76f55",
+      "seed": 16
+    },
+    {
+      "anchor": 15,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "19730ebdbd1d1c73b77f6486b5c0ba2f1f20cae2c11362b8a3350096a0eb1e12",
+      "seed": 17
+    },
+    {
+      "anchor": 14,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "a93127a3733c74f2576bee37c0e2d2a4b2d44d4c04b32cb03216cfa6c22176e4",
+      "seed": 17
+    },
+    {
+      "anchor": 7,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "3713f5a9da997211ccbf31b303268a683ab7a8122561a5b5d6ad626f7e76f5c4",
+      "seed": 18
+    },
+    {
+      "anchor": 210,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "0846e3e53d17a60d927d4270ee485bf17797fac1deeebb322aaaf0807be25504",
+      "seed": 18
+    },
+    {
+      "anchor": 30,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "7ed6f38a428543a26d20078ab4bc153ca52dc09053b3765d972b7d5a902fd9bb",
+      "seed": 19
+    },
+    {
+      "anchor": 21,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "4576d5659379fde0f97da9df72fccc315029378136f7879e5d4a6ac2bdf189cf",
+      "seed": 19
+    },
+    {
+      "anchor": 5,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "20a9b7e10936bf52b6f0e28758bc12b7a9ed7554ccf1cb2437d6a1e296d6f964",
+      "seed": 20
+    },
+    {
+      "anchor": 15,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "8595cd470ac1dda90073dcbcbda8a6c1f03433ecc1afcf1d81cbf28032cc0d91",
+      "seed": 20
+    },
+    {
+      "anchor": 1,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "b0c55b622ee31e226619bb77b41b133c1b94feca977ff942d7df49d2d0ebd81c",
+      "seed": 21
+    },
+    {
+      "anchor": 210,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "870d87d7c5c80cdba341485e0d62427b225f9c4ec6e555481dc473d4efa2cb00",
+      "seed": 21
+    },
+    {
+      "anchor": 7,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "36e32930033e90248daf87752cd02f109642b5ded83a255fc5bc40aca3761942",
+      "seed": 22
+    },
+    {
+      "anchor": 14,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "61020a8b3437bbdc7c16b71ade7a7ad371ed445307cb726906980121960b2719",
+      "seed": 22
+    },
+    {
+      "anchor": 6,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "3716312563bbbc5842658197f4e3c75674e131f4ab508b42e8d9a86c4c8a8ad1",
+      "seed": 23
+    },
+    {
+      "anchor": 21,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "a4ee6e960b4cfa05375f31023c10c732d5d53fbbc417b5b8e696b6ac92ec3ae3",
+      "seed": 23
+    },
+    {
+      "anchor": 105,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "386e35090414b1a52f01ebbd86a00f19e5153f36114e59f45e2026a535677c37",
+      "seed": 24
+    },
+    {
+      "anchor": 35,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "a0a358790f7db475e231e8b1fe2b05eda050acbecf3eaa1bf27a36d5c163be8c",
+      "seed": 24
+    },
+    {
+      "anchor": 3,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "6b625bafe1aa4fc6f674119800a98768fb2b8ee53e2ee1e94883a99dcec9ac24",
+      "seed": 25
+    },
+    {
+      "anchor": 14,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "5a9431a8ed68b7006f4850578135d06914acbd335e3608ca912053e94262ff09",
+      "seed": 25
+    },
+    {
+      "anchor": 210,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "20d46e9cced90a365fdcefcabfd9672b84334b62f4a0e157a4063a24cd0a14c6",
+      "seed": 26
+    },
+    {
+      "anchor": 70,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "ab69b1907ed464aee6e1af9a18e971f7d4bc6ed3fc8164446a6da13f79fe2bf2",
+      "seed": 26
+    },
+    {
+      "anchor": 2,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "e1e12c4c285cbd738e3312f8fe9da6287b6132f54900fc7b0a76da73a9ff0303",
+      "seed": 27
+    },
+    {
+      "anchor": 14,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "2547f3c9102e0d0774a6a23f5c93714a7a222d0a912a3c4962fc59dc74f37081",
+      "seed": 27
+    },
+    {
+      "anchor": 6,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "3bc5fd47817a84444070ab97ce515231547a9f619385f9d9e8c18ab035200083",
+      "seed": 28
+    },
+    {
+      "anchor": 7,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "259ff0fe3e0ccb7d8576bd772b4c2170c9d06de82990211f19d773cfc1fb421c",
+      "seed": 28
+    },
+    {
+      "anchor": 105,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "4885ab763a308e0b7651ae26bbc378709c40f6eedcefa744b1040df1fc752752",
+      "seed": 29
+    },
+    {
+      "anchor": 14,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "86e03a58b920d1e829687d37cdb1346f456c949b19e077c5d1ebcd7c4add83fb",
+      "seed": 29
+    },
+    {
+      "anchor": 14,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "6b402a0ab068c7557b8c261d3df169462654be3944350028ffe83c7c43aec1e1",
+      "seed": 30
+    },
+    {
+      "anchor": 15,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "ebd1432e4c16638ce946bceb1a18d4fb8d792664397ddcbcf622d30cc43755ad",
+      "seed": 30
+    },
+    {
+      "anchor": 35,
+      "loans": 76,
+      "method": "A",
+      "receipts_sha256": "ead60bac63ea43a04a44f25f79eeafc7674fd63b8e2be2072b587e853560f865",
+      "seed": 31
+    },
+    {
+      "anchor": 2,
+      "loans": 76,
+      "method": "B",
+      "receipts_sha256": "76f1e21a09354d1b652d721adf449ab13fe752e34775c1f00280e085e1eb2eaa",
+      "seed": 31
+    }
+  ],
+  "rewired_rejected": 64,
+  "sources": {
+    "PROTOCOL.md": "ffafb9449330709724345e76d17592e61eda467b967e8080f54579d84ec8bed0",
+    "apparatus.py": "b419201c6f717ee7080466319902387b368985f826d60af43cc27ff2168ae955",
+    "blind.py": "9d64ff42d211745d7bae15fb1850bca83eec60934044ca7ca666a2e4a1f99d3b",
+    "divisor.py": "22e4437f71323a0969ecea4e347cc961dfc3dca2a4ce2fd6c94b77571458100a"
+  },
+  "trials": 64,
+  "vertices": 16
+}
