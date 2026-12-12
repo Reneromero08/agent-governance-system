@@ -1,0 +1,258 @@
+{
+  "case47": {
+    "conflicting_maps": {
+      "6": [
+        49,
+        62
+      ],
+      "7": [
+        49,
+        62
+      ],
+      "8": [
+        49,
+        62
+      ],
+      "9": [
+        49,
+        62
+      ]
+    },
+    "index": 47,
+    "learned_choices": {
+      "1": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "2": [
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    "licensed_answers": {
+      "1": [
+        [
+          -1,
+          -1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "2": [
+        [
+          -1,
+          -1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          -1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    "measured": [
+      330,
+      11,
+      345,
+      259
+    ],
+    "routes": [
+      204,
+      14,
+      234,
+      117
+    ],
+    "secret_for_verification": 62,
+    "state": 3,
+    "synergy": [
+      2,
+      4,
+      5
+    ],
+    "zero_information_synergy": [
+      2,
+      4,
+      5
+    ]
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "35b6b75ed55a66225b992853b79e4cfd1d7d844c9f82c26d0e8abc60bf7819f9",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "compass_restrict.mechanism.json",
+    "mechanism_id": "compass_restrict",
+    "mechanism_receipt_hash": "c00da9079ab8d6553d0f3ed917f868231f10b97c32d71a45fd097d05d5ebaca0",
+    "numerical_results": [
+      {
+        "actual": 2.0,
+        "description": "Exact replay of surviving_maps",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "surviving_maps"
+      }
+    ],
+    "record_sha256": "9c6538ff55b0d723df2524bea3653c076ce047b708ab9dc4f203813a2ed9b449",
+    "upstream_receipt_hash": ""
+  },
+  "index": 47,
+  "proof": {
+    "dependencies": {
+      "Compass.Case47.joint_answer": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Compass.Case47.other_pairs": [],
+      "Compass.Case47.pair_exhaustive": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Compass.Case47.single_balance": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Compass.Case47.survivors": [],
+      "Compass.global_obstruction": [
+        "propext"
+      ],
+      "Compass.reverse_answer": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Compass.undo_left": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "lean_lock_sha256": "781bf75bd78267de949b673501d02a9975a4785a56f64f84c21186d0eac7c613",
+    "sha256": "e05611cb55234d9c23295399d56c2c42ace4a5742171ec149256bf5426bc7672",
+    "status": "lean_kernel_verified"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "35b6b75ed55a66225b992853b79e4cfd1d7d844c9f82c26d0e8abc60bf7819f9",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "compass_restrict.mechanism.json",
+      "mechanism_id": "compass_restrict",
+      "mechanism_receipt_hash": "c00da9079ab8d6553d0f3ed917f868231f10b97c32d71a45fd097d05d5ebaca0",
+      "numerical_tests_passed": 1,
+      "numerical_tests_run": 1,
+      "producer": "formalgen_evidence",
+      "record_sha256": "9c6538ff55b0d723df2524bea3653c076ce047b708ab9dc4f203813a2ed9b449"
+    },
+    "operation": "evidence_compass_restrict",
+    "parent_receipt_hash": "c00da9079ab8d6553d0f3ed917f868231f10b97c32d71a45fd097d05d5ebaca0",
+    "post_sha256": "cee47cc8c1675593e6598f9650d6255c10b0f06958c86903d9281a6b5fff2f8b",
+    "pre_sha256": "9c6538ff55b0d723df2524bea3653c076ce047b708ab9dc4f203813a2ed9b449",
+    "pure_catalytic": false,
+    "receipt_hash": "00aa6079bed379c14e6e6701a50ca26d84320d05edd7206cdfdbfeeea9d28de0",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "records_sha256": "e3b025864593001dbb6e335a8506cc8d292bda595e305f49ae99a62d39f5a8aa",
+  "surviving_maps": [
+    49,
+    62
+  ],
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

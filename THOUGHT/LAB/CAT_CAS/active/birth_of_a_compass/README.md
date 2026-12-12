@@ -10,6 +10,10 @@ The strongest result is choosing according to the question. Two purchases
 made this task easy for several methods. The original resonance formula
 under the definitions tested here did not outperform cosine. Q31 stays open.
 
+The [Lean and FormalGen verification](verification/README.md) proves the
+case below, recomputes the main training counts and checks the finite
+decision, transfer and restricted-access scores.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

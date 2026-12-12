@@ -1,0 +1,184 @@
+{
+  "mechanism_id": "compass_restrict",
+  "title": "Intersect observations 1 and 4",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/verification/Compass.lean",
+  "entry_object": "observations",
+  "exit_object": "survivors",
+  "objects": [
+    {
+      "object_id": "observations",
+      "description": "Menu 47. All indices use the fixed lexicographic order in the experiment.",
+      "fields": [
+        {
+          "name": "route_one",
+          "label": "route_one",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "signed_route_id"
+          },
+          "lower": 204,
+          "upper": 204
+        },
+        {
+          "name": "reply_one",
+          "label": "reply_one",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "signed_route_id"
+          },
+          "lower": 330,
+          "upper": 330
+        },
+        {
+          "name": "route_four",
+          "label": "route_four",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "signed_route_id"
+          },
+          "lower": 117,
+          "upper": 117
+        },
+        {
+          "name": "reply_four",
+          "label": "reply_four",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "signed_route_id"
+          },
+          "lower": 259,
+          "upper": 259
+        },
+        {
+          "name": "compass_state",
+          "label": "compass_state",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "relative_sign_input"
+          },
+          "lower": 3,
+          "upper": 3
+        }
+      ],
+      "witness": {
+        "route_one": 204,
+        "reply_one": 330,
+        "route_four": 117,
+        "reply_four": 259,
+        "compass_state": 3
+      }
+    },
+    {
+      "object_id": "survivors",
+      "description": "All compatible signed frames, ordered by ID, plus the query state.",
+      "fields": [
+        {
+          "name": "compass_map_lo",
+          "label": "compass_map_lo",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "signed_frame_id"
+          },
+          "lower": 49,
+          "upper": 49
+        },
+        {
+          "name": "compass_map_hi",
+          "label": "compass_map_hi",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "signed_frame_id"
+          },
+          "lower": 62,
+          "upper": 62
+        },
+        {
+          "name": "compass_state",
+          "label": "compass_state",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "relative_sign_input"
+          },
+          "lower": 3,
+          "upper": 3
+        }
+      ],
+      "witness": {
+        "compass_map_lo": 49,
+        "compass_map_hi": 62,
+        "compass_state": 3
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "retain_frames",
+      "src": "observations",
+      "dst": "survivors",
+      "law_expr": "retain exactly frames m satisfying a_i m = m b_i for i in {1,4}",
+      "provenance": "derived",
+      "domain_proof_id": "Compass.Case47.pair_exhaustive",
+      "assumptions": [
+        "Signed routes use the fixed four-port coordinate convention.",
+        "The two calibrated observations are those of menu 47."
+      ]
+    }
+  ]
+}

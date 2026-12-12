@@ -1,0 +1,189 @@
+{
+  "access_records_sha256": "2b25472a12eb1a36b4eaf7739a10643b2d89cf5c586bac5901562a2e13a81cef",
+  "access_report_sha256": "49dab5df684bccf00b82da9be26bb8910b20e45848bd9c5a8fc1afd69fced9dc",
+  "bridge": {
+    "chain_sha256": "cb52224ff578ee98abf4d9689997a878957f71953c2de641305c9426a0a9e442",
+    "exact_rational": true,
+    "lean_lock_sha256": "0d0708f909ba5a0ffd8400d84646a0976d34a7a482673e9ffa809725e84c9974",
+    "proof_ids": [
+      "compass_restrict:Compass.Case47.pair_exhaustive",
+      "compass_certify:Compass.Case47.joint_answer"
+    ],
+    "status": "lean_kernel_verified",
+    "witness": [
+      {
+        "d:compass_map_hi": 62.0,
+        "d:compass_map_lo": 49.0,
+        "d:compass_state": 3.0
+      }
+    ]
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "3580f9a0ef15ba9f6f68b2094a01e4eedca7ee45fd8cf29435ac572159323114",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "compass_certify.mechanism.json",
+    "mechanism_id": "compass_certify",
+    "mechanism_receipt_hash": "f2f28ef35e5be36700b53e4bce5538831647795e2298eb01bed8fb15ded623e5",
+    "numerical_results": [
+      {
+        "actual": 0.0,
+        "description": "Exact replay of be_agreement_votes",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "be_agreement_votes"
+      },
+      {
+        "actual": 190.0,
+        "description": "Exact replay of balanced",
+        "error": null,
+        "passed": true,
+        "predicted": 190.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "balanced"
+      },
+      {
+        "actual": 181.0,
+        "description": "Exact replay of balanced_solvable",
+        "error": null,
+        "passed": true,
+        "predicted": 181.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "balanced_solvable"
+      },
+      {
+        "actual": 10800.0,
+        "description": "Exact replay of balanced_credit60",
+        "error": null,
+        "passed": true,
+        "predicted": 10800.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "balanced_credit60"
+      },
+      {
+        "actual": 29960.0,
+        "description": "Exact replay of credit60_1",
+        "error": null,
+        "passed": true,
+        "predicted": 29960.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "credit60_1"
+      },
+      {
+        "actual": 91440.0,
+        "description": "Exact replay of credit60_2",
+        "error": null,
+        "passed": true,
+        "predicted": 91440.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "credit60_2"
+      },
+      {
+        "actual": 718.0,
+        "description": "Exact replay of random_hits_1",
+        "error": null,
+        "passed": true,
+        "predicted": 718.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "random_hits_1"
+      },
+      {
+        "actual": 7411.0,
+        "description": "Exact replay of random_hits_2",
+        "error": null,
+        "passed": true,
+        "predicted": 7411.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "random_hits_2"
+      },
+      {
+        "actual": 591.0,
+        "description": "Exact replay of balanced_random_hits",
+        "error": null,
+        "passed": true,
+        "predicted": 591.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "balanced_random_hits"
+      }
+    ],
+    "record_sha256": "27b32aead359c44f36c97e2e644f33ff1f5a2c13460698cd128b731b2314e8c8",
+    "upstream_receipt_hash": "00aa6079bed379c14e6e6701a50ca26d84320d05edd7206cdfdbfeeea9d28de0"
+  },
+  "proof": {
+    "dependencies": {
+      "CompassSweep.beats_uniform": [
+        "propext"
+      ],
+      "CompassSweep.columns_checked": [
+        "propext"
+      ],
+      "CompassSweep.logged_results": [
+        "propext"
+      ],
+      "CompassSweep.paired_access": [
+        "propext"
+      ],
+      "CompassSweep.shifted_access": [
+        "propext"
+      ],
+      "CompassSweep.training_counts": [
+        "propext"
+      ],
+      "CompassSweep.transfer_results": [
+        "propext"
+      ],
+      "CompassSweep.unsigned_count": []
+    },
+    "lean_lock_sha256": "844ce2e68404339f11c1e4bdea7417eaf3b5f6ef578a55288d0b7a88dafff007",
+    "sha256": "3cadef74a2f6b68a90a32737e23e6ca23a22a278f1a8d27223445b36b12cc369",
+    "status": "lean_kernel_verified"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "3580f9a0ef15ba9f6f68b2094a01e4eedca7ee45fd8cf29435ac572159323114",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "compass_certify.mechanism.json",
+      "mechanism_id": "compass_certify",
+      "mechanism_receipt_hash": "f2f28ef35e5be36700b53e4bce5538831647795e2298eb01bed8fb15ded623e5",
+      "numerical_tests_passed": 9,
+      "numerical_tests_run": 9,
+      "producer": "formalgen_evidence",
+      "record_sha256": "27b32aead359c44f36c97e2e644f33ff1f5a2c13460698cd128b731b2314e8c8"
+    },
+    "operation": "evidence_compass_certify",
+    "parent_receipt_hash": "f2f28ef35e5be36700b53e4bce5538831647795e2298eb01bed8fb15ded623e5",
+    "post_sha256": "eb8d8e6e204a90880f5daeb6d00782b4117a78c1584e89fc82a3700c7d7ff6f3",
+    "pre_sha256": "27b32aead359c44f36c97e2e644f33ff1f5a2c13460698cd128b731b2314e8c8",
+    "pure_catalytic": false,
+    "receipt_hash": "4420896e186270d9a3bc230431bbfd0aa2dd31848245d211b8c69dc42e93f6f4",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "records_sha256": "e3b025864593001dbb6e335a8506cc8d292bda595e305f49ae99a62d39f5a8aa",
+  "replay": {
+    "balanced": 190,
+    "balanced_credit60": 10800,
+    "balanced_random_hits": 591,
+    "balanced_solvable": 181,
+    "be_agreement_votes": 0,
+    "credit60_1": 29960,
+    "credit60_2": 91440,
+    "random_hits_1": 718,
+    "random_hits_2": 7411,
+    "surviving_maps": 2
+  },
+  "report_sha256": "1353e5ff95ee9a73ba7175b6e7cf2c2a59d3eeec1acb2c425ea12c3e079b0198",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

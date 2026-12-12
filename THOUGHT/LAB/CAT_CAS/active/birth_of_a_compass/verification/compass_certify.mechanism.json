@@ -1,0 +1,130 @@
+{
+  "mechanism_id": "compass_certify",
+  "title": "Certify agreement on a relation",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/verification/Compass.lean",
+  "entry_object": "family",
+  "exit_object": "verdict",
+  "objects": [
+    {
+      "object_id": "family",
+      "description": "Complete family from the joint measurement in case 47.",
+      "fields": [
+        {
+          "name": "compass_map_lo",
+          "label": "compass_map_lo",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "signed_frame_id"
+          },
+          "lower": 49,
+          "upper": 49
+        },
+        {
+          "name": "compass_map_hi",
+          "label": "compass_map_hi",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "signed_frame_id"
+          },
+          "lower": 62,
+          "upper": 62
+        },
+        {
+          "name": "compass_state",
+          "label": "compass_state",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "relative_sign_input"
+          },
+          "lower": 3,
+          "upper": 3
+        }
+      ],
+      "witness": {
+        "compass_map_lo": 49,
+        "compass_map_hi": 62,
+        "compass_state": 3
+      }
+    },
+    {
+      "object_id": "verdict",
+      "description": "Both maps imply B differs from E and disagree on A versus B.",
+      "fields": [
+        {
+          "name": "compass_be_same",
+          "label": "compass_be_same",
+          "math_type": "boolean",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "flag"
+          },
+          "lower": 0,
+          "upper": 0
+        },
+        {
+          "name": "compass_a_b_settled",
+          "label": "compass_a_b_settled",
+          "math_type": "boolean",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "flag"
+          },
+          "lower": 0,
+          "upper": 0
+        }
+      ],
+      "witness": {
+        "compass_be_same": 0,
+        "compass_a_b_settled": 0
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "check_signs",
+      "src": "family",
+      "dst": "verdict",
+      "law_expr": "return a relation only if all surviving frames give the same product",
+      "provenance": "derived",
+      "domain_proof_id": "Compass.Case47.joint_answer",
+      "assumptions": [
+        "Frame indices refer to the complete pair of survivors established by the first step.",
+        "State index 3 denotes the signs (+,+,-,-) relative to A."
+      ]
+    }
+  ]
+}
