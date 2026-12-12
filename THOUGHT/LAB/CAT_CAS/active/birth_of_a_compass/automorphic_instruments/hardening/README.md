@@ -45,6 +45,8 @@ The supported Compass claim is that a short arithmetic observation and a separat
 
 Use the first three roots for identification and keep the fourth as an out-of-sample ordinate prediction on each identified pair. Freeze a new panel with different spectral bands, score complete and incomplete fingerprints separately, and compare against an independently published analytic zero census where available. The five-weight result supplies a concrete starting observation budget for that panel.
 
+The [five-prime transfer run](../five_prime_validation/README.md) applied this design to 22 new states. It ranked all intended pairs first. Six missed the fixed identification tolerance, and 15 passed both identification and the fourth-ordinate comparison with the separately computed reference.
+
 ## Reproduce
 
 Run from this directory using the numerical and Lean versions pinned in the [original report](../README.md). The fixture and recorded results are local.
