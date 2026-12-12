@@ -7,28 +7,23 @@ We inject the raw prime scattering phases into the Qwen 0.5B Hologram.
 The holographic cavity decouples the topological winding numbers naturally, 
 yielding the Riemann Zeros as the decoupled orthogonal phases.
 """
-from pathlib import Path
-
-_LAB = Path(__file__).resolve().parents[4]
-
-import os
-import sys
 import math
+from pathlib import Path
+import sys
+
+import numpy as np
 import torch
 import torch.nn as nn
-import numpy as np
-
-# Need to append paths for CAT_CAS tools
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.append(str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "eigen_buddy" / "cybernetic_truth"))
-sys.path.append(str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "eigen_buddy"))
-
-from holographic_cybernetic_engine import patch_model_with_holo
-from eigen_buddy_tokenizer import MultiHeadComplexAttention
 from transformers import AutoModelForCausalLM
 
-MODEL_DIR = str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS") / "3_physics_complexity" / "16_catalytic_27b_inference" / "gemini_update" / "qwen_0_5b")
-HOLO_PATH = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/eigen_buddy/cybernetic_truth") / "qwen_0_5b_k128.holo")
+_lab = str(Path(__file__).resolve().parents[4])
+sys.path.insert(0, _lab)
+try:
+    from EIGEN_HOLO.holo.pipeline.qwen_05b import HOLO_PATH, MODEL_DIR, patch_model_with_holo
+    from EIGEN_HOLO.eigen_buddy.eigen_buddy_tokenizer import MultiHeadComplexAttention
+finally:
+    sys.path.remove(_lab)
+
 
 def zeta_zeros(N):
     try:

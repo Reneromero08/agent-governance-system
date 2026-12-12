@@ -24,15 +24,17 @@ RANK_K = 256
 
 # ---- Rust Hadamard (26-qubit core) ----
 _RUST = None
-try:
-    for d in [
-        str(Path(__file__).parent / "rust_hadamard" / "target" / "release"),
-        str(Path(__file__).parent),
-    ]:
-        sys.path.insert(0, d)
-        try: _RUST = __import__("rust_hadamard"); break
-        except: pass
-except: pass
+for d in (str(Path(__file__).parent / "rust_hadamard/target/release"), str(Path(__file__).parent)):
+    sys.path.insert(0, d)
+    try:
+        import rust_hadamard
+        if hasattr(rust_hadamard, "hadamard_transform"):
+            _RUST = rust_hadamard
+            break
+    except (ImportError, OSError):
+        pass
+    finally:
+        sys.path.remove(d)
 
 # Pre-computed Hadamard perms
 _HC = {}
@@ -77,17 +79,19 @@ def wt(k):
 cache = {}
 import threading; _l = threading.Lock()
 
-def compress(tensor, k, tp):
+def compress(tensor, k, tp, *, basis_cache=None):
+    """Share bases across distillation layers unless a caller supplies its own cache."""
+    bases = cache if basis_cache is None else basis_cache
     if tensor.ndim != 2: return tensor
     odt = tensor.dtype; t = tensor.float()
     k = min(k, t.size(1), t.size(0))
-    has = tp in cache
-    if has and cache[tp][0].shape[0] != t.size(1): has = False
+    has = tp in bases
+    if has and bases[tp][0].shape[0] != t.size(1): has = False
     
     try:
         if has:
             # CATALYTIC CACHE HIT: pure projection, zero SVD
-            with _l: Vc = cache[tp][0].float()
+            with _l: Vc = bases[tp][0].float()
             # U = orth(W @ V_cached)
             U = torch.matmul(t, Vc)  # (m, n) @ (n, k) = (m, k)
             U, _ = torch.linalg.qr(U)  # re-orthonormalize
@@ -105,7 +109,7 @@ def compress(tensor, k, tp):
             V = Vh[:k,:].t()
             Sd = torch.diag(Sv[:k])
         
-        with _l: cache[tp] = (V.detach().clone(), U.detach().clone())
+        with _l: bases[tp] = (V.detach().clone(), U.detach().clone())
         SVh = (Sd @ V.T).to(odt); U = U.to(odt)
         return U, SVh
     except Exception as e:

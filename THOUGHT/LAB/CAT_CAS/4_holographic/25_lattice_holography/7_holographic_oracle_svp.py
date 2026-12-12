@@ -1,26 +1,24 @@
-import os
-import torch
-import sys
+from importlib import import_module
 from pathlib import Path
-from transformers import AutoTokenizer
+import sys
 
-# Import the Holographic Engine!
-sys.path.append(str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / "EIGEN_HOLO" / "eigen_buddy" / "cybernetic_truth"))
-from holographic_cybernetic_engine import patch_model_with_holo, get_truth_vector_C, cybernetic_inference
-from transformers import AutoModelForCausalLM
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
 
-def load_lwe_instance(path):
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("lwe", os.path.join(os.path.dirname(__file__), "1_lwe_simulator.py"))
-    lwe = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(lwe)
-    if not os.path.exists(path):
-        return lwe.generate_lwe_instance(n=128, m=1024)
-    return torch.load(path, weights_only=False)
+_lab = str(Path(__file__).resolve().parents[3])
+sys.path.insert(0, _lab)
+try:
+    load_lwe_instance = import_module("CAT_CAS.4_holographic.25_lattice_holography.1_lwe_simulator").load_lwe_instance
+    from EIGEN_HOLO.holo.pipeline.qwen_05b import (
+        HOLO_PATH, MODEL_DIR, patch_model_with_holo, get_truth_vector_C, cybernetic_inference,
+    )
+finally:
+    sys.path.remove(_lab)
+
 
 def holo_oracle_attack():
     print("\n[*] Initializing Holographic Oracle Attack (LLM-Driven Quantum SVP)...")
-    instance_path = os.path.join(os.path.dirname(__file__), "lwe_instance.pt")
+    instance_path = Path(__file__).with_name("lwe_instance.pt")
     data = load_lwe_instance(instance_path)
     
     A = data['A']
@@ -29,17 +27,13 @@ def holo_oracle_attack():
     q = data['q']
     m, n = A.shape
     
-    # We will use the smaller 0.5B holo to demonstrate the Oracle Resonance
-    holo_path = str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / "EIGEN_HOLO" / "eigen_buddy" / "cybernetic_truth" / "qwen_0_5b_k128.holo")
-    
-    if not os.path.exists(holo_path):
-        print(f"[!] Error: {holo_path} not found! The engine needs the compressed holo weights.")
+    if not Path(HOLO_PATH).is_file():
+        print(f"[!] Error: {HOLO_PATH} not found! The engine needs the compressed holo weights.")
         return
         
     print(f"[*] Loading HuggingFace Model...")
-    model_dir = str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS") / "3_physics_complexity" / "16_catalytic_27b_inference" / "gemini_update" / "qwen_0.5b")
-    model = AutoModelForCausalLM.from_pretrained(model_dir, torch_dtype=torch.bfloat16)
-    tokenizer = AutoTokenizer.from_pretrained(model_dir)
+    model = AutoModelForCausalLM.from_pretrained(MODEL_DIR, local_files_only=True, torch_dtype=torch.bfloat16)
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR, local_files_only=True)
     
     # We will format the Lattice into a mathematical Prompt
     subset_m = 10 # Provide 10 equations
@@ -56,7 +50,7 @@ def holo_oracle_attack():
     prompt += "What is the true Secret Vector S? Provide the exact integer array.\nS ="
     
     print(f"[*] Patching model with .holo weights...")
-    holo_dict = torch.load(holo_path, weights_only=False)
+    holo_dict = torch.load(HOLO_PATH, weights_only=False)
     patch_model_with_holo(model, holo_dict)
     
     device = torch.device("cpu")

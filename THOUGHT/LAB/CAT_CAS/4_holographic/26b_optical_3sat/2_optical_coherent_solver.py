@@ -1,25 +1,18 @@
 from pathlib import Path
-
-_LAB = Path(__file__).resolve().parents[3]
-
-import os
 import sys
-import math
+
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
-import numpy as np
 from transformers import AutoModelForCausalLM
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.append(str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "eigen_buddy" / "cybernetic_truth"))
-sys.path.append(str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "eigen_buddy"))
+_lab = str(Path(__file__).resolve().parents[3])
+sys.path.insert(0, _lab)
+try:
+    from EIGEN_HOLO.holo.pipeline.qwen_05b import HOLO_PATH, MODEL_DIR, patch_model_with_holo
+    from EIGEN_HOLO.eigen_buddy.eigen_buddy_tokenizer import MultiHeadComplexAttention
+finally:
+    sys.path.remove(_lab)
 
-from holographic_cybernetic_engine import patch_model_with_holo
-from eigen_buddy_tokenizer import MultiHeadComplexAttention
-
-MODEL_DIR = str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS") / "3_physics_complexity" / "16_catalytic_27b_inference" / "gemini_update" / "qwen_0.5b")
-HOLO_PATH = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/eigen_buddy/cybernetic_truth") / "qwen_0_5b_k128.holo")
 
 class SpinEncoder(nn.Module):
     def __init__(self, n_dim=64, hidden_size=896):
@@ -106,7 +99,7 @@ def main():
     patch_model_with_holo(student, holo_dict)
     student.eval()
     
-    instance_path = os.path.join(os.path.dirname(__file__), "3sat_instance.pt")
+    instance_path = Path(__file__).with_name("3sat_instance.pt")
     data = torch.load(instance_path, weights_only=False)
     C = data['C'].to(device)
     solution = data['solution'].to(device)

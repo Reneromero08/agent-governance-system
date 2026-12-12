@@ -1,19 +1,21 @@
-import os
+from importlib import import_module
 import math
+from pathlib import Path
+import sys
+
 import torch
 
-def load_lwe_instance(path):
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("lwe", os.path.join(os.path.dirname(__file__), "1_lwe_simulator.py"))
-    lwe = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(lwe)
-    if not os.path.exists(path):
-        return lwe.generate_lwe_instance()
-    return torch.load(path, weights_only=False)
+_lab = str(Path(__file__).resolve().parents[3])
+sys.path.insert(0, _lab)
+try:
+    load_lwe_instance = import_module("CAT_CAS.4_holographic.25_lattice_holography.1_lwe_simulator").load_lwe_instance
+finally:
+    sys.path.remove(_lab)
+
 
 def complex_pseudo_inverse_attack():
     print("\n[*] Initializing Complex Torus Pseudo-Inverse Attack...")
-    instance_path = os.path.join(os.path.dirname(__file__), "lwe_instance.pt")
+    instance_path = Path(__file__).with_name("lwe_instance.pt")
     data = load_lwe_instance(instance_path)
     
     A = data['A'].to(torch.float64) # [1024, 128]

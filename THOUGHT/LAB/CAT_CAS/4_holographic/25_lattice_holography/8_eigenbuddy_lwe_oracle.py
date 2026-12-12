@@ -1,33 +1,21 @@
+from importlib import import_module
 from pathlib import Path
-
-_LAB = Path(__file__).resolve().parents[3]
-
-import os
 import sys
-import torch
-import torch.nn as nn
-import torch.nn.functional as F
+
 import numpy as np
+import torch
+import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.append(str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "eigen_buddy" / "cybernetic_truth"))
-sys.path.append(str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "eigen_buddy"))
+_lab = str(Path(__file__).resolve().parents[3])
+sys.path.insert(0, _lab)
+try:
+    load_lwe_instance = import_module("CAT_CAS.4_holographic.25_lattice_holography.1_lwe_simulator").load_lwe_instance
+    from EIGEN_HOLO.holo.pipeline.qwen_05b import HOLO_PATH, MODEL_DIR, patch_model_with_holo
+    from EIGEN_HOLO.eigen_buddy.eigen_buddy_tokenizer import EigenBuddyTokenizer
+finally:
+    sys.path.remove(_lab)
 
-from holographic_cybernetic_engine import patch_model_with_holo, get_truth_vector_C, cybernetic_inference
-from eigen_buddy_tokenizer import EigenBuddyTokenizer
-
-MODEL_DIR = str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS") / "3_physics_complexity" / "16_catalytic_27b_inference" / "gemini_update" / "qwen_0.5b")
-HOLO_PATH = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/eigen_buddy/cybernetic_truth") / "qwen_0_5b_k128.holo")
-
-def load_lwe_instance(path):
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("lwe", os.path.join(os.path.dirname(__file__), "1_lwe_simulator.py"))
-    lwe = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(lwe)
-    if not os.path.exists(path):
-        return lwe.generate_lwe_instance(n=128, m=1024)
-    return torch.load(path, weights_only=False)
 
 def eigenbuddy_decode(hidden, model_eb, V_mat, z_mean, tok_map, device):
     """Map hidden state through EigenBuddy to token ID."""
@@ -146,7 +134,7 @@ def main():
     # Feed LWE into the Holo-Student and Decode with EigenBuddy
     # ---------------------------------------------------------
     print("\n[*] Initializing Holographic Oracle Attack on LWE...", flush=True)
-    instance_path = os.path.join(os.path.dirname(__file__), "lwe_instance.pt")
+    instance_path = Path(__file__).with_name("lwe_instance.pt")
     data = load_lwe_instance(instance_path)
     A = data['A']; B = data['B']; S_true = data['S_true']; q = data['q']
     m, n = A.shape

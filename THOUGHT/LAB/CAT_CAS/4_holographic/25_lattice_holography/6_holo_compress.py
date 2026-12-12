@@ -1,25 +1,22 @@
-import os
+from importlib import import_module
 import math
-import torch
-import sys
 from pathlib import Path
+import sys
 
-# Add path to distill_catalytic
-sys.path.append(str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / "EIGEN_HOLO" / "eigen_buddy" / "cybernetic_truth"))
-from distill_catalytic import compress_catalytic
+import torch
 
-def load_lwe_instance(path):
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("lwe", os.path.join(os.path.dirname(__file__), "1_lwe_simulator.py"))
-    lwe = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(lwe)
-    if not os.path.exists(path):
-        return lwe.generate_lwe_instance()
-    return torch.load(path, weights_only=False)
+_lab = str(Path(__file__).resolve().parents[3])
+sys.path.insert(0, _lab)
+try:
+    load_lwe_instance = import_module("CAT_CAS.4_holographic.25_lattice_holography.1_lwe_simulator").load_lwe_instance
+    compress = import_module("EIGEN_HOLO.holo.weights.pipeline.01_distill.distill_catalytic").compress
+finally:
+    sys.path.remove(_lab)
+
 
 def holo_compress_lattice():
     print("\n[*] Initializing Holographic Lattice Compression...")
-    instance_path = os.path.join(os.path.dirname(__file__), "lwe_instance.pt")
+    instance_path = Path(__file__).with_name("lwe_instance.pt")
     data = load_lwe_instance(instance_path)
     
     A = data['A'].to(torch.float32) # [1024, 128]
@@ -35,7 +32,7 @@ def holo_compress_lattice():
     # Shape: [m, n+1]
     Lattice = torch.cat([A, B], dim=1)
     
-    # Map to Torus Space (Complex but we can do Real/Imag to keep it real for compress_catalytic)
+    # Map to Torus Space (Complex but we can do Real/Imag to keep it real for compression)
     # The true period/phase will be isolated by the Quantum FJLT!
     Lattice_cos = torch.cos(2 * math.pi * Lattice / q)
     Lattice_sin = torch.sin(2 * math.pi * Lattice / q)
@@ -44,8 +41,7 @@ def holo_compress_lattice():
     Lattice_holo = torch.cat([Lattice_cos, Lattice_sin], dim=1)
     
     # Compress the lattice to rank 16 using Quantum FJLT
-    cache = {}
-    U, SVh = compress_catalytic(Lattice_holo, k=16, cache=cache, weight_type="lattice")
+    U, SVh = compress(Lattice_holo, k=16, tp="lattice", basis_cache={})
     
     print(f"[*] Compressed Lattice into Rank 16 Manifold.")
     print(f"[*] U shape: {U.shape}, SVh shape: {SVh.shape}")

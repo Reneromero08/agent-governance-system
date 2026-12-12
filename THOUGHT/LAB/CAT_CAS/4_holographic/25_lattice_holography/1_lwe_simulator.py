@@ -1,7 +1,10 @@
 import os
+from pathlib import Path
+
 import torch
 
-def generate_lwe_instance(n=128, m=1024, q=3329, noise_std=2.0):
+
+def make_lwe_instance(n=128, m=1024, q=3329, noise_std=2.0):
     """
     Generates a Learning With Errors (LWE) cryptosystem instance.
     N: lattice dimension (secret size)
@@ -23,11 +26,7 @@ def generate_lwe_instance(n=128, m=1024, q=3329, noise_std=2.0):
     # 4. Compute Public Key B = A*S + E (mod Q)
     B = (torch.matmul(A, S) + E) % q
     
-    # Save the instance
-    os.makedirs(os.path.dirname(__file__), exist_ok=True)
-    out_path = os.path.join(os.path.dirname(__file__), "lwe_instance.pt")
-    
-    torch.save({
+    return {
         'n': n,
         'm': m,
         'q': q,
@@ -35,15 +34,36 @@ def generate_lwe_instance(n=128, m=1024, q=3329, noise_std=2.0):
         'B': B,
         'S_true': S,  # Secret!
         'E_true': E   # Secret!
-    }, out_path)
-    
+    }
+
+
+def load_lwe_instance(path):
+    """Return tensors for both saved and absent inputs. Never write on a read."""
+    path = Path(path)
+    try:
+        path.lstat()
+    except FileNotFoundError:
+        return make_lwe_instance()
+    data = torch.load(path, map_location="cpu", weights_only=True)
+    if (not isinstance(data, dict) or "q" not in data
+            or not all(torch.is_tensor(data.get(key)) for key in ("A", "B", "S_true"))):
+        raise ValueError(f"Invalid lattice dataset: {path}")
+    return data
+
+
+def generate_lwe_instance(n=128, m=1024, q=3329, noise_std=2.0, *, output_path=None):
+    """Explicit export. Keep the original filename return value for file-based callers."""
+    data = make_lwe_instance(n, m, q, noise_std)
+    out_path = os.fspath(output_path if output_path is not None else Path(__file__).with_name("lwe_instance.pt"))
+    torch.save(data, out_path)
+
     print(f"[*] LWE Instance saved to {out_path}")
-    print(f"    Secret S shape: {S.shape}")
-    print(f"    Public A shape: {A.shape}")
-    print(f"    Public B shape: {B.shape}")
-    print(f"    Error E max magnitude: {torch.max(torch.abs(E)).item()}")
-    
+    print(f"    Secret S shape: {data['S_true'].shape}")
+    print(f"    Public A shape: {data['A'].shape}")
+    print(f"    Public B shape: {data['B'].shape}")
+    print(f"    Error E max magnitude: {data['E_true'].abs().max().item()}")
     return out_path
+
 
 if __name__ == "__main__":
     generate_lwe_instance(n=128, m=1024, q=3329)

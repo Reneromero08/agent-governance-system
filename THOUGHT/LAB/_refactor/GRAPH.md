@@ -121,16 +121,35 @@ held-out and batch also fail exact replay. The operator passed 78/78 with
 NumPy 1.26.4 and failed recomputation with 2.5.1. Keep the original checks
 and evidence intact.
 
+### Lattice and inference · 2026-12-12
+
+The [CAT_CAS entry point](../CAT_CAS/4_holographic/25_lattice_holography/10_catalytic_eigen_shor.py)
+delegates to [catalytic_27b.py](../EIGEN_HOLO/holo/pipeline/05_inference/catalytic_27b.py).
+Each still reads its own adjacent `lwe_instance.pt`. Follow `imports` to the
+[simulator](../CAT_CAS/4_holographic/25_lattice_holography/1_lwe_simulator.py)
+or through [Qwen settings](../EIGEN_HOLO/holo/pipeline/qwen_05b.py) to the
+[distillation engine](../EIGEN_HOLO/holo/weights/pipeline/01_distill/holographic_cybernetic_engine.py).
+The graph benchmark checks ten dataset readers and eight engine consumers.
+
+`load_lwe_instance(path)` returns a dictionary. Missing inputs produce a
+fresh random sample in memory on each call. For repeatable comparisons,
+use the same saved dataset. The explicit `generate_lwe_instance` exporter
+continues to return a filename. The student stays at the pinned
+`gemini_update/qwen_0.5b` path. `THOUGHT_MODELS_DIR` overrides the directory
+for `qwen_0_5b_k128.holo`. The [CPU tests](../CAT_CAS/tests/test_lattice_inputs.py)
+use synthetic tensors and a tiny model, without restoring archived assets.
+
+All 15 pre-existing experiment and pipeline scripts changed here have
+matching historical SHA-256 records at `af863ab8830f53c1a7fd341d5829f0bc89e3433e`
+using today's repository paths. The snapshot lists the inference script
+under `HOLO` and both distillation files under `EIGEN_BUDDY/cybernetic_truth`.
+
 ### Ranked review queue
 
-1. **Inference.** The loader in
-   [catalytic_27b.py](../EIGEN_HOLO/holo/pipeline/05_inference/catalytic_27b.py)
-   expects a sibling simulator. Check compatibility with the existing file
-   in the lattice experiment before making any change.
-2. **CORTEX.** Python rejects a null byte at line 86 of
-   `NAVIGATION/CORTEX/semantic/indexer.py`. This is outside Lab scope.
-   Check whether the indexer is still used before repairing it.
-3. **Consolidation.** Sixteen byte-identical same-name Python pairs remain
+1. **Consolidation.** Sixteen byte-identical same-name Python pairs remain
    in MERA and EIGEN_HOLO after sharing the loader.
    Compare the public API and module-specific path resolution first.
    Identical content does not make either entry point disposable.
+2. **CORTEX.** Python rejects a null byte at line 86 of
+   `NAVIGATION/CORTEX/semantic/indexer.py`. This is outside Lab scope.
+   Check whether the indexer is still used before repairing it.

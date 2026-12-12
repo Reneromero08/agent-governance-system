@@ -18,14 +18,18 @@ import torch
 import torch.nn as nn
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
-_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
-if str(_LAB_ROOT) not in sys.path:
-    sys.path.insert(0, str(_LAB_ROOT))
-from _lib import env_paths  # noqa: E402
+_LAB_ROOT = Path(__file__).resolve().parents[5]
+sys.path.insert(0, str(_LAB_ROOT))
+try:
+    from _lib import env_paths
+finally:
+    sys.path.remove(str(_LAB_ROOT))
 
 MODEL_DIR = str(env_paths.models_dir() / "Qwen3.6-27B")
-HOLO_PATH = str(env_paths.resolve_path("THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth/qwen_27b_catalytic_k256.holo"))
+HOLO_PATH = str(env_paths.resolve_path(
+    "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth/qwen_27b_catalytic_k256.holo",
+    base=_LAB_ROOT.parents[1],
+))
 
 def quantum_hadamard_transform_1d(h, d):
     """Applies the Walsh-Hadamard Transform to a 1D state vector."""

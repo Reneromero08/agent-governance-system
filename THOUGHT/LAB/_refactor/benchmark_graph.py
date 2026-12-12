@@ -65,6 +65,30 @@ def benchmark(db):
     def has(src, dst, kind):
         return Path(src) in sources(dst, kind)
 
+    lattice = cat / "4_holographic/25_lattice_holography"
+    inference = holo / "pipeline/05_inference/catalytic_27b.py"
+    legacy = lattice / "10_catalytic_eigen_shor.py"
+    inputs = lattice / "1_lwe_simulator.py"
+    student = holo / "pipeline/qwen_05b.py"
+    distill = holo / "weights/pipeline/01_distill"
+    lattice_readers = {lattice / name for name in (
+        "3_test_sieve.py", "4_holographic_borrowing_svp.py", "5_complex_pseudo_inverse.py",
+        "6_holo_compress.py", "7_holographic_oracle_svp.py", "8_eigenbuddy_lwe_oracle.py",
+        "9_recursive_qubit_oracle.py", "11_native_eigen_shor.py")} | {inference}
+    engine_users = {inference, lattice / "7_holographic_oracle_svp.py", lattice / "8_eigenbuddy_lwe_oracle.py",
+                    lattice / "9_recursive_qubit_oracle.py", lattice / "11_native_eigen_shor.py",
+                    cat / "4_holographic/26b_optical_3sat/2_optical_coherent_solver.py",
+                    cat / "5_topological_proofs/34_zeta_eigenbasis/34_2_holographic_sieves/7_holo_riemann_oracle.py"}
+
+    def consumers(module):
+        direct = sources(module, "imports")
+        if inference in direct and has(legacy, inference, "imports"):
+            direct.add(legacy)
+        return direct
+
+    check("Lattice readers", lattice_readers | {legacy}, consumers(inputs))
+    check("Qwen engine users", engine_users | {legacy}, consumers(student))
+
     experiment = cat / "2_substrate_expansion/12_structured_tape_acceleration/eigenmode_caching.py"
     adapter = mera / "9_catalytic_graph_loader.py"
     shared = holo / "weights/pipeline/02_wormhole/9_catalytic_graph_loader.py"
@@ -78,6 +102,10 @@ def benchmark(db):
     heldout = recursive / "audio_catalytic_waveform_ising_heldout_v1/heldout_generalization_reference.py"
     freeze = recursive / "audio_catalytic_waveform_ising_v3/V3_FREEZE.json"
     controls = {
+        "shared_inference": has(legacy, inference, "imports"),
+        "qwen_engine": has(student, distill / "holographic_cybernetic_engine.py", "imports"),
+        "lattice_compressor": has(lattice / "6_holo_compress.py", distill / "distill_catalytic.py", "imports"),
+        "file_generator": has(lattice / "2_holographic_svp.py", inputs, "loads"),
         "audio_freeze": has(freeze, integrated, "frozen_input"),
         "audio_chain": all(has(src, dst, "audio_input") for src, dst in
                            ((heldout, integrated), (integrated, ising), (ising, loop), (loop, operator))),
