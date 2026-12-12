@@ -22,6 +22,7 @@ PAIRS = """
 24_wormhole_alignment_key 25_gguf_patcher _check_svh _debug_mtp _k_sweep
 _paths _r_diag _shard_experts _test_keys _verify_fidelity _wormhole_loader
 _infinity_engine _tape_engine _unified
+_catalytic_offload _ds_integrated _ds_wormhole _extract_aux _pre_extract_ffn
 """.split()
 WEIGHT = "mlp.down_proj.weight"
 

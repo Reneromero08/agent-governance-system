@@ -1,41 +1,55 @@
-"""Pre-extract shared expert FFN weights (w1,w2,w3) for all 43 layers.
-Replaces 257 MB shard loads with 50 MB per layer. 5x speedup."""
+"""Reconstruct shared DeepSeek FFN projections from one expert shard at a time."""
+import argparse
+from importlib import import_module
 from pathlib import Path
+import sys
 
-_LAB = Path(__file__).resolve().parents[5]
+_lab = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _lab)
+try:
+    _weights = import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._deepseek_weights")
+finally:
+    sys.path.remove(_lab)
 
-import torch, os, time, numpy as np
 
-HOLO = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models")
-SHARDS = HOLO / "experts_shards"
-OUT = HOLO / "ds_shared_ffn.holo"
+def __getattr__(name):
+    if name == "OUT":
+        return _weights.model_dir() / "ds_shared_ffn.holo"
+    return _weights.legacy_setting(name)
 
-print("Loading SVh...")
-svh_data = torch.load(str(SHARDS / "svh_shared.holo"), weights_only=False, map_location="cpu")
-svh = {wt: (info["data"].float() * info["scale"]) for wt, info in svh_data.items()}
 
-ffn = {}
-t0 = time.perf_counter()
+def extract_ffn(model_dir, output, *, layers=None):
+    root, output = Path(model_dir), Path(output)
+    _weights.check_outputs(output)
+    shards = root / "experts_shards"
+    manifest = shards / "manifest.holo"
+    if layers is None:
+        layers = _weights.load(manifest)["num_layers"] if manifest.is_file() else 43
+    if layers < 1:
+        raise ValueError("Expected at least one layer")
+    svh = _weights.load_shared_svh(root, "cpu")
+    ffn = {}
+    for layer in range(layers):
+        shard = _weights.load(shards / f"experts_layer_{layer:02d}.holo")
+        for name in ("w1", "w2", "w3"):
+            key = f"layers.{layer}.ffn.shared_experts.{name}.weight"
+            default = f"layers.ffn.shared_experts.{name}.weight"
+            ref = shard.get("_svh_ref", {}).get(key + ".U", default).replace(".weight.weight", ".weight")
+            left = shard[key + ".U"].float() * shard.get(key + ".scale", 1.0)
+            ffn[key] = (left @ svh[ref]).half()
+        del shard
+    _weights.save_new(ffn, output)
 
-for layer in range(43):
-    path = SHARDS / f"experts_layer_{layer:02d}.holo"
-    d = torch.load(str(path), weights_only=False, map_location="cpu")
-    
-    for wt_suffix in ['w1', 'w2', 'w3']:
-        ukey = f"layers.{layer}.ffn.shared_experts.{wt_suffix}.weight.U"
-        skey = ukey.replace('.U', '.scale')
-        svh_wt = f"layers.ffn.shared_experts.{wt_suffix}.weight"
-        if ukey in d and svh_wt in svh:
-            U = d[ukey].float() * d.get(skey, 1.0)
-            W = U @ svh[svh_wt]
-            ffn[f"layers.{layer}.ffn.shared_experts.{wt_suffix}.weight"] = W.half()
-    
-    del d
 
-torch.save(ffn, str(OUT))
-mb = os.path.getsize(OUT) / 1024**2
-print(f"Saved: {OUT.name} ({mb:.0f} MB, {len(ffn)} weights, {time.perf_counter()-t0:.0f}s)")
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model-dir", type=Path, help="Store containing experts_shards (THOUGHT_MODELS_DIR)")
+    parser.add_argument("--layers", type=int, help="Layer count (defaults to manifest, otherwise 43)")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args(argv)
+    root = _weights.model_dir(args.model_dir)
+    extract_ffn(root, args.output or root / "ds_shared_ffn.holo", layers=args.layers)
 
-# Per-layer estimate
-per_layer_mb = mb / 43
-print(f"Per layer: {per_layer_mb:.0f} MB (was 257 MB — {257/per_layer_mb:.0f}x reduction)")
+
+if __name__ == "__main__":
+    main()

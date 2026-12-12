@@ -1,158 +1,125 @@
-"""
-Extract expert-0 U matrices for wormhole without loading 36 GB.
-Uses pickle streaming to avoid full-file load.
-"""
+"""Extract expert zero and encode its layer rotations from a local Holo archive."""
+import argparse
+from importlib import import_module
 from pathlib import Path
+import sys
 
-_LAB = Path(__file__).resolve().parents[5]
+import torch
 
-import torch, pickle, io, os, time
 
-INPUT = r"E:\Reneshizzle SG\Models\deepseek-ai\_holo\deepseek_v4_flash_experts_k128.holo"
-_MODELS_DIR = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models")
-OUTPUT_SLIM = str(_MODELS_DIR / "ds_experts_slim.holo")
-OUTPUT_WORMHOLE = str(_MODELS_DIR / "ds_experts_wormhole.holo")
+_lab = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _lab)
+try:
+    _weights = import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._deepseek_weights")
+finally:
+    sys.path.remove(_lab)
+
 
 K = 128
 LORA = 16
-GB = 1024**3
+_NAMES = {
+    "INPUT": "deepseek_v4_flash_experts_k128.holo",
+    "OUTPUT_SLIM": "ds_experts_slim.holo",
+    "OUTPUT_WORMHOLE": "ds_experts_wormhole.holo",
+}
 
-size_gb = os.path.getsize(INPUT) / GB
-print(f"Streaming {size_gb:.1f} GB pickle, extracting expert-0 U tensors only...")
 
-t0 = time.perf_counter()
+def __getattr__(name):
+    if name in _NAMES:
+        return str(_weights.model_dir() / _NAMES[name])
+    raise AttributeError(name)
 
-# Stream read the pickle
-with open(INPUT, 'rb') as f:
-    # PyTorch saves as ZIP archive containing pickle
-    import zipfile
-    zf = zipfile.ZipFile(f)
-    # Find the data.pkl inside the zip
-    names = zf.namelist()
-    data_file = [n for n in names if 'data.pkl' in n or 'archive/data.pkl' in n]
-    if not data_file:
-        # Try reading raw
-        print("Not a zip, trying raw pickle load with streaming...")
-        # Can't stream pickle - must load full
-        print("Must load full file. Moving to local SSD first...")
-        f.close()
 
-# Alternative: copy to local SSD then load
-local_path = str(_MODELS_DIR / "deepseek_v4_flash_experts_k128.holo")
-if not os.path.exists(local_path):
-    import shutil
-    print(f"Copying {size_gb:.1f} GB to local SSD...")
-    shutil.copy2(INPUT, local_path)
-    print(f"Copied in {time.perf_counter()-t0:.0f}s")
-else:
-    print("Local copy exists, loading...")
-
-print("Loading from local SSD...")
-t1 = time.perf_counter()
-holo = torch.load(local_path, weights_only=False, map_location='cpu')
-print(f"Loaded in {time.perf_counter()-t1:.0f}s, {len(holo)} keys")
-
-# Extract expert-0 U tensors
-slim = {}
-for key, val in holo.items():
-    if '.U' not in key or val.ndim != 2:
-        continue
-    parts = key.split('.')
-    expert = None
-    for i, p in enumerate(parts):
-        if p == 'experts' and i+1 < len(parts):
-            try: expert = int(parts[i+1])
-            except Exception: pass
-            break
-    if expert == 0:
-        slim[key] = val.half() if val.dtype != torch.float16 else val
-
-print(f"Extracted {len(slim)} expert-0 U tensors ({sum(v.numel()*2 for v in slim.values())/1024**2:.0f} MB)")
-
-torch.save(slim, OUTPUT_SLIM)
-print(f"Saved slim: {OUTPUT_SLIM} ({os.path.getsize(OUTPUT_SLIM)/1024**2:.0f} MB)")
-
-# Now wormhole compress the slim file
-import numpy as np
-groups = {}
-for key, val in slim.items():
-    parts = key.split('.')
-    layer = None; wt = None
-    for i, p in enumerate(parts):
-        if p == 'layers' and i+1 < len(parts):
-            try: layer = int(parts[i+1])
-            except Exception: pass
-        if p == 'experts' and i+1 < len(parts):
-            for j in range(i+3, len(parts)-1):
-                if parts[j] in ('w1', 'w2', 'w3'):
-                    wt = f"{parts[i]}.{parts[i+1]}.{parts[j]}"
-                    break
-    if layer is not None and wt is not None:
-        groups.setdefault(wt, {})[layer] = val
-
-print(f"\nWormhole compressing {len(groups)} weight types...")
-compressed = {}
-all_fid = []
-total_orig = 0
-total_comp = 0
-
-for wt, ld in sorted(groups.items()):
-    layers = sorted(ld.keys())
-    L = len(layers)
-    prev = ld[layers[0]].float()
-    m, k = prev.shape
-    compressed[f"{wt}.L{layers[0]}.U"] = prev.half()
-    orig_mb = L * m * k * 2 / 1024**2
-    comp_mb = m * k * 2 / 1024**2
-    fids = []
-    
-    for li in range(1, L):
-        lyr = layers[li]
-        curr = ld[lyr].float()
-        R = prev.T @ curr
-        fid = torch.nn.functional.cosine_similarity(
-            curr.flatten(), (prev @ R).flatten(), dim=0
-        ).item()
-        fids.append(fid)
-        
-        residual = curr - prev @ R
-        res_max = residual.abs().max().item()
-        
-        if res_max > 1e-8:
-            levels = torch.tensor([-3.0, -1.0, 1.0, 3.0]) * (res_max / 3.0)
-            idx = torch.argmin(torch.abs(residual.flatten().unsqueeze(1) - levels.unsqueeze(0)), dim=1)
+def extract_slim(path):
+    """Map the archive on CPU and materialize only expert-zero U factors."""
+    data = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+    slim = {}
+    for key, value in data.items():
+        if not key.endswith(".U") or not _weights.expert_key(key[:-2]):
+            continue
+        if value.ndim != 2:
+            raise ValueError(f"Expected a matrix for {key}")
+        scale = data.get(key[:-2] + ".scale")
+        if scale is None and not value.is_floating_point():
+            raise ValueError(f"Missing quantization scale for {key}")
+        # A view can share storage with unrelated experts in the original archive.
+        if scale is None:
+            slim[key] = value.to(dtype=torch.float16, copy=True)
         else:
-            idx = torch.zeros(residual.numel(), dtype=torch.long)
-            levels = torch.zeros(4)
-        
-        if LORA > 0 and LORA < k:
-            Ur, Sr, Vhr = torch.linalg.svd(R.float(), full_matrices=False)
-            A = (Ur[:, :LORA] * Sr[:LORA].sqrt().unsqueeze(0)).half()
-            B = (Sr[:LORA].sqrt().unsqueeze(1) * Vhr[:LORA, :]).half()
-            compressed[f"{wt}.L{lyr}.R_A"] = A
-            compressed[f"{wt}.L{lyr}.R_B"] = B
-            comp_mb += LORA * k * 4 / 1024**2
-        else:
-            compressed[f"{wt}.L{lyr}.R"] = R.half()
-            comp_mb += k * k * 2 / 1024**2
-        
-        compressed[f"{wt}.L{lyr}.res_idx"] = idx.to(torch.int8)
-        compressed[f"{wt}.L{lyr}.res_max"] = torch.tensor(res_max)
-        comp_mb += m * k * 2 / 1024**2
-        
-        prev = curr
-    
-    ratio = orig_mb / comp_mb if comp_mb > 0 else 1.0
-    total_orig += orig_mb
-    total_comp += comp_mb
-    all_fid.extend(fids)
-    mean_f = np.mean(fids) if fids else 0
-    print(f"  {wt:<30} L={L:>2} fid={mean_f:.3f} ratio={ratio:.1f}x ({orig_mb:.0f}->{comp_mb:.0f} MB)")
+            slim[key] = (value.float() * scale).half()
+    if not slim:
+        raise ValueError("No expert-zero U factors found")
+    return slim
 
-overall = total_orig / total_comp if total_comp > 0 else 1.0
-mean_fid = np.mean(all_fid) if all_fid else 0
-print(f"\nOVERALL: {total_orig:.0f}MB -> {total_comp:.0f}MB ({overall:.1f}x), fid={mean_fid:.3f}")
-print(f"Total time: {time.perf_counter()-t0:.0f}s")
 
-torch.save(compressed, OUTPUT_WORMHOLE)
-print(f"Saved: {OUTPUT_WORMHOLE} ({os.path.getsize(OUTPUT_WORMHOLE)/1024**2:.0f} MB)")
+def compress_slim(slim, *, lora=LORA):
+    if lora < 0:
+        raise ValueError("Expected a nonnegative rotation rank")
+    groups = {}
+    for key, tensor in slim.items():
+        parsed = _weights.expert_key(key.removesuffix(".U"))
+        if not parsed:
+            raise ValueError(f"Unrecognized expert-zero factor {key}")
+        weight, layer = parsed
+        group = groups.setdefault(f"experts.0.{weight}", {})
+        if layer in group:
+            raise ValueError(f"Duplicate {weight} projection at layer {layer}")
+        group[layer] = tensor
+
+    compressed = {}
+    for name, group in sorted(groups.items()):
+        layers = sorted(group)
+        prev = group[layers[0]].float()
+        compressed[f"{name}.L{layers[0]}.U"] = prev.half()
+        for layer in layers[1:]:
+            prefix = f"{name}.L{layer}"
+            curr = group[layer].float()
+            if curr.shape != prev.shape:
+                raise ValueError(f"Changed factor shape at {prefix}")
+            rotation = prev.T @ curr
+            residual = curr - prev @ rotation
+            scale = residual.abs().max().item()
+            # Legacy flattened codes use exact thirds, unlike the matrix codec.
+            if scale > 1e-8:
+                levels = residual.new_tensor([-3, -1, 1, 3]) * (scale / 3)
+                codes = (residual.reshape(-1, 1) - levels).abs().argmin(dim=1)
+            else:
+                codes = torch.zeros(residual.numel(), dtype=torch.int8)
+            if 0 < lora < rotation.size(0):
+                u, s, vh = torch.linalg.svd(rotation, full_matrices=False)
+                roots = s[:lora].sqrt()
+                compressed[prefix + ".R_A"] = (u[:, :lora] * roots).half()
+                compressed[prefix + ".R_B"] = (roots[:, None] * vh[:lora]).half()
+            else:
+                compressed[prefix + ".R"] = rotation.half()
+            compressed[prefix + ".res_idx"] = codes.to(torch.int8)
+            compressed[prefix + ".res_max"] = torch.tensor(scale)
+            prev = curr
+    return compressed
+
+
+def build_wormhole(source, slim_output, output, *, lora=LORA):
+    slim_output, output = Path(slim_output), Path(output)
+    _weights.check_outputs(slim_output, output)
+    slim = extract_slim(source)
+    compressed = compress_slim(slim, lora=lora)
+    _weights.save_new(slim, slim_output)
+    _weights.save_new(compressed, output)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model-dir", type=Path, help="Local model store (THOUGHT_MODELS_DIR)")
+    parser.add_argument("--input", type=Path)
+    parser.add_argument("--slim-output", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--lora", type=int, default=LORA, help="Rotation rank (0 stores full rotations)")
+    args = parser.parse_args(argv)
+    root = _weights.model_dir(args.model_dir)
+    build_wormhole(args.input or root / _NAMES["INPUT"],
+                   args.slim_output or root / _NAMES["OUTPUT_SLIM"],
+                   args.output or root / _NAMES["OUTPUT_WORMHOLE"], lora=args.lora)
+
+
+if __name__ == "__main__":
+    main()

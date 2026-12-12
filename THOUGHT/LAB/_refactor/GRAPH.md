@@ -170,9 +170,9 @@ Python syntax trees. Git's line-ending normalization made three of those 13
 byte-identical in history too. All 29 now share the
 [pipeline implementations](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/).
 The [MERA scripts](../CAT_CAS/4_holographic/33_mera_compression/) retain
-their filenames and command entry points. The graph now checks 39 imports,
-including the two model patchers, the expert residual writer and three
-DeepSeek engines.
+their filenames and command entry points. The graph now checks all 44
+MERA imports, including the two model patchers, the expert residual writer,
+three DeepSeek engines and five DeepSeek processing commands.
 
 Autotune imports MERA's `8_modular_decoder.py`, which delegates to the pipeline.
 In a specified module directory it prefers cavity files and falls back to
@@ -444,20 +444,43 @@ Unified fell from 1.10392 to zero for both formats. The regression test
 also covers five tokens with a zero vector in the middle. The comparison
 ends at attention because the engines use different residual gates.
 
+#### DeepSeek preprocessing
+
+At `3f593ec2` these five pairs matched by Python syntax tree after adjusting
+the Lab root depth. The MERA commands now call the EIGEN_HOLO implementations.
+Importing either path leaves model files and devices alone.
+
+Set `--model-dir` or `THOUGHT_MODELS_DIR` to the local store. For indexed
+safetensors, `--source-dir` overrides its `deepseek-ai/DeepSeek-V4-Flash`
+subdirectory. Writers refuse existing files. To repeat a run, choose a
+fresh `--output` and, for the two-output command, a fresh `--slim-output`.
+
+| Command | Inputs and behavior | Default output in the store |
+| --- | --- | --- |
+| [`_extract_aux.py`](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_extract_aux.py) | Indexed embeddings, head and norms converted to float32 | `ds_aux_weights.holo` |
+| [`_pre_extract_ffn.py`](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_pre_extract_ffn.py) | Shared expert factors in `experts_shards`. Uses the manifest layer count, otherwise 43, or explicit `--layers` | `ds_shared_ffn.holo` |
+| [`_ds_wormhole.py`](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_ds_wormhole.py) | Memory maps `deepseek_v4_flash_experts_k128.holo` or `--input`, extracts expert zero and encodes rotations with flattened residuals | `ds_experts_slim.holo` and `ds_experts_wormhole.holo` |
+| [`_ds_integrated.py`](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_ds_integrated.py) | Indexed int8 matrices, SVD and QR, one rotation per transition. Retains its separate `.anchor` and `.r` format | `ds_experts_wormhole_cavity.holo` |
+| [`_catalytic_offload.py`](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_catalytic_offload.py) | k128 attention and expert shards. Transfers up to five layers by default and probes the layer-zero query | Console measurements only |
+
+Use `--device cpu` on the integrated and offload commands to skip CUDA
+discovery. The [offline tests](../EIGEN_HOLO/holo/tests/test_deepseek_preprocessing.py)
+cover both command layouts. They check the standard `experts.0.w1` key
+that the old grouping loop skipped, scale integer factors before saving,
+and exercise unequal transition counts and the full-rank threshold case.
+For compatible synthetic inputs, all 214 tensors in five outputs and the
+seeded offload probe matched the earlier scripts exactly on CPU. The
+comparison redirected the old source paths and CUDA calls to local CPU
+fixtures. No trained checkpoint was used.
+
 ### Review queue
 
-1. **DeepSeek processing scripts.** Five matching MERA and EIGEN_HOLO
-   pairs perform I/O during import. Three define helpers
-   (`_catalytic_offload.py`, `_ds_integrated.py` and `_extract_aux.py`).
-   Two run entirely at module level (`_ds_wormhole.py` and
-   `_pre_extract_ffn.py`). Isolate these entry points before sharing them.
-
-2. **Older Qwen experiments.** A separate search found 30 direct references
+1. **Older Qwen experiments.** A separate search found 30 direct references
    to the pinned student outside this reader group. Of these, 22 scripts
    have no main guard. Check import-time training, FFI setup and file writes
    before routing those experiments to a live model store. Two paths are
    misrooted in `eigen_buddy_tokenizer.py` and `training/auto_feedback.py`.
 
-3. **CORTEX.** Python rejects a null byte at line 86 of
+2. **CORTEX.** Python rejects a null byte at line 86 of
    `NAVIGATION/CORTEX/semantic/indexer.py`. This is outside Lab scope.
    Check whether the indexer is still used before repairing it.

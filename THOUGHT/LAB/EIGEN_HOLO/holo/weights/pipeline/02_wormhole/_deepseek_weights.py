@@ -1,16 +1,62 @@
-"""Shared local tensor readers for the three DeepSeek V4 Flash experiments."""
+"""Local tensor I/O for DeepSeek V4 Flash preprocessing and inference."""
 import argparse
+import json
 from pathlib import Path
+import re
 
 import torch
 
-from . import _paths
+
+_EXPERT = re.compile(r"(?:.*\.)?layers\.(\d+)\.(?:\w+\.)*experts\.(\d+)\.(?:\w+\.)*(w[123])\.weight")
+
+
+def expert_key(key, expert=0):
+    """Return the projection and layer, ignoring shared experts and other IDs."""
+    match = _EXPERT.fullmatch(key)
+    if match and int(match[2]) == expert:
+        return match[3], int(match[1])
+    return None
 
 
 def model_dir(root=None):
     if root is None:
+        from . import _paths
+
         root = _paths.current_model_paths()["HOLO_MODELS"]
     return Path(root).expanduser().absolute()
+
+
+def source_dir(source=None, root=None):
+    if source is not None:
+        return Path(source).expanduser().absolute()
+    return model_dir(root) / "deepseek-ai/DeepSeek-V4-Flash"
+
+
+def index(source):
+    return json.loads((source / "model.safetensors.index.json").read_text(encoding="utf-8"))
+
+
+def read_tensor(source, shard, key):
+    from safetensors import safe_open
+
+    with safe_open(str(source / shard), framework="pt", device="cpu") as reader:
+        return reader.get_tensor(key)
+
+
+def check_outputs(*paths):
+    if len({p.resolve() for p in paths}) != len(paths):
+        raise ValueError("Expected distinct output paths")
+    for path in paths:
+        if path.exists() or path.is_symlink():
+            raise FileExistsError(path)
+
+
+def save_new(data, path):
+    """Only create a new artifact, including when another writer raced the preflight."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("xb") as stream:
+        torch.save(data, stream)
+    print(f"Saved {len(data)} tensors to {path} ({path.stat().st_size / 1024**2:.2f} MiB)")
 
 
 def device_for(device=None):
@@ -71,9 +117,9 @@ def load_aux(root, device):
     return data["embed.weight"].float(), data["head.weight"].float(), norms
 
 
-def load_attention(root):
+def load_attention(root, *, rank=256):
     """Reconstruct flat or shared int8 factors in FP32 on CPU."""
-    path = root / "deepseek_v4_flash_attention_k256.holo"
+    path = root / f"deepseek_v4_flash_attention_k{rank}.holo"
     data = load(path)
     shared = None
     if "_svh" in data:

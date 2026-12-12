@@ -1,51 +1,58 @@
-"""Extract norm weights, embed, and lm_head from safetensors to local .holo."""
+"""Extract embeddings, output head and norms from a local DeepSeek checkpoint."""
+import argparse
+from importlib import import_module
 from pathlib import Path
+import re
+import sys
 
-_LAB = Path(__file__).resolve().parents[5]
 
-import torch, os, json, struct, numpy as np
+_lab = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _lab)
+try:
+    _weights = import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._deepseek_weights")
+finally:
+    sys.path.remove(_lab)
 
-MODEL_DIR = r"E:\Reneshizzle SG\Models\deepseek-ai\DeepSeek-V4-Flash"
-OUT = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models") / "ds_aux_weights.holo")
 
-with open(os.path.join(MODEL_DIR, "model.safetensors.index.json")) as f:
-    idx = json.load(f)
+_NORM = re.compile(r"layers\.\d+\.(?:attn_norm|ffn_norm|attn\.q_norm|attn\.kv_norm)\.weight")
 
-def load(key):
-    shard = idx["weight_map"][key]
-    path = os.path.join(MODEL_DIR, shard)
-    with open(path, 'rb') as f:
-        hl = struct.unpack('<Q', f.read(8))[0]
-        hdr = json.loads(f.read(hl))
-        s, e = hdr[key]['data_offsets']
-        f.seek(8 + hl + s)
-        data = f.read(e - s)
-    dtype = hdr[key]['dtype']
-    if 'F32' in dtype:
-        arr = np.frombuffer(data, dtype=np.float32).copy()
-    else:
-        arr = np.frombuffer(data, dtype=np.float16).astype(np.float32).copy()
-    return torch.from_numpy(arr).reshape(hdr[key]['shape'])
 
-out = {}
+def __getattr__(name):
+    if name == "MODEL_DIR":
+        return str(_weights.source_dir())
+    if name == "OUT":
+        return str(_weights.model_dir() / "ds_aux_weights.holo")
+    if name == "idx":
+        return _weights.index(_weights.source_dir())
+    raise AttributeError(name)
 
-# Embed and lm_head
-out['embed.weight'] = load('embed.weight')
-out['head.weight'] = load('head.weight')
-print(f"Embed: {list(out['embed.weight'].shape)}")
-print(f"Head:  {list(out['head.weight'].shape)}")
 
-# Norm weights for all layers
-for layer in range(43):
-    for nt in ['attn_norm', 'ffn_norm', 'attn.q_norm', 'attn.kv_norm']:
-        key = f"layers.{layer}.{nt}.weight"
-        if key in idx["weight_map"]:
-            out[key] = load(key)
+def load(key, *, source_dir=None, index=None):
+    source = _weights.source_dir(source_dir)
+    if index is None:
+        index = _weights.index(source)
+    return _weights.read_tensor(source, index["weight_map"][key], key).float()
 
-# Output norm
-if 'norm.weight' in idx["weight_map"]:
-    out['norm.weight'] = load('norm.weight')
 
-torch.save(out, OUT)
-mb = os.path.getsize(OUT) / 1024**2
-print(f"\nSaved: {OUT} ({mb:.0f} MB, {len(out)} tensors)")
+def extract_aux(source_dir, output):
+    source, output = Path(source_dir), Path(output)
+    _weights.check_outputs(output)
+    index = _weights.index(source)
+    keys = ["embed.weight", "head.weight"]
+    keys.extend(k for k in index["weight_map"] if k == "norm.weight" or _NORM.fullmatch(k))
+    tensors = {k: load(k, source_dir=source, index=index) for k in keys}
+    _weights.save_new(tensors, output)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model-dir", type=Path, help="Local model store (THOUGHT_MODELS_DIR)")
+    parser.add_argument("--source-dir", type=Path, help="Directory containing model.safetensors.index.json")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args(argv)
+    root = _weights.model_dir(args.model_dir)
+    extract_aux(_weights.source_dir(args.source_dir, root), args.output or root / "ds_aux_weights.holo")
+
+
+if __name__ == "__main__":
+    main()
