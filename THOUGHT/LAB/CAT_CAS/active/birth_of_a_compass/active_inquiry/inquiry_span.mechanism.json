@@ -1,0 +1,94 @@
+{
+  "mechanism_id": "inquiry_span",
+  "title": "Recover the even half from six points",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/active_inquiry/Inquiry.lean",
+  "entry_object": "training",
+  "exit_object": "geometry",
+  "objects": [
+    {
+      "object_id": "training",
+      "description": "Six starts left after dropping an opposite pair from the even half.",
+      "fields": [
+        {
+          "name": "observed",
+          "label": "observed",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "observed_count"
+          },
+          "lower": 6,
+          "upper": 6
+        }
+      ],
+      "witness": {
+        "observed": 6
+      }
+    },
+    {
+      "object_id": "geometry",
+      "description": "Even starts generated and odd starts outside the affine span.",
+      "fields": [
+        {
+          "name": "inside",
+          "label": "inside",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "inside_count"
+          },
+          "lower": 8,
+          "upper": 8
+        },
+        {
+          "name": "outside",
+          "label": "outside",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "outside_count"
+          },
+          "lower": 8,
+          "upper": 8
+        }
+      ],
+      "witness": {
+        "inside": 8,
+        "outside": 8
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "inquiry_span",
+      "src": "training",
+      "dst": "geometry",
+      "law_expr": "Each even point is the sum of three retained points. An odd point has no such representation.",
+      "provenance": "derived",
+      "domain_proof_id": "Inquiry.span",
+      "assumptions": [
+        "Start with the even half of four binary coordinates.",
+        "Omit one opposite pair."
+      ]
+    }
+  ]
+}

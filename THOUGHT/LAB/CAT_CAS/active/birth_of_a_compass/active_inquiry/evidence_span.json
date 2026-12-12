@@ -1,0 +1,116 @@
+{
+  "direct": {
+    "dependencies": {
+      "Inquiry.choose": [
+        "propext"
+      ],
+      "Inquiry.linear": [],
+      "Inquiry.no_certainty": [],
+      "Inquiry.repair": [
+        "propext"
+      ],
+      "Inquiry.separates": [
+        "propext"
+      ],
+      "Inquiry.span": [
+        "propext"
+      ],
+      "Inquiry.twins": []
+    },
+    "lock_sha256": "537c737516449f725c90f237bb76ee9bcc73b83f9041ae166e80668796871406",
+    "sha256": "b3e0d0bba58515670d7ce86a7f2bc887dd09c307c8bd003add388b45545b003a",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "b5881fee4b189ce9f8153fb68c9962d1950feedb0147e2e1845cf4a0d99d1168",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "inquiry_span.mechanism.json",
+    "mechanism_id": "inquiry_span",
+    "mechanism_receipt_hash": "85c473eb5e28e054ea97699392dfe023551a95c3ca730f495effd1775f134eb5",
+    "numerical_results": [
+      {
+        "actual": 6.0,
+        "description": "Exact replay of observed",
+        "error": null,
+        "passed": true,
+        "predicted": 6.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "observed"
+      },
+      {
+        "actual": 8.0,
+        "description": "Exact replay of inside",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "inside"
+      },
+      {
+        "actual": 8.0,
+        "description": "Exact replay of outside",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "outside"
+      },
+      {
+        "actual": 128.0,
+        "description": "Exact replay of menus",
+        "error": null,
+        "passed": true,
+        "predicted": 128.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "menus"
+      },
+      {
+        "actual": 7.0,
+        "description": "Exact replay of aliases",
+        "error": null,
+        "passed": true,
+        "predicted": 7.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "aliases"
+      }
+    ],
+    "record_sha256": "7de8977352c1bd6d95f325542b1a980b21d86d6ce1f27d52e1cb94f9ba16436c",
+    "upstream_receipt_hash": ""
+  },
+  "metrics": {
+    "aliases": 7,
+    "inside": 8,
+    "menus": 128,
+    "observed": 6,
+    "outside": 8
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "b5881fee4b189ce9f8153fb68c9962d1950feedb0147e2e1845cf4a0d99d1168",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "inquiry_span.mechanism.json",
+      "mechanism_id": "inquiry_span",
+      "mechanism_receipt_hash": "85c473eb5e28e054ea97699392dfe023551a95c3ca730f495effd1775f134eb5",
+      "numerical_tests_passed": 5,
+      "numerical_tests_run": 5,
+      "producer": "formalgen_evidence",
+      "record_sha256": "7de8977352c1bd6d95f325542b1a980b21d86d6ce1f27d52e1cb94f9ba16436c"
+    },
+    "operation": "evidence_inquiry_span",
+    "parent_receipt_hash": "85c473eb5e28e054ea97699392dfe023551a95c3ca730f495effd1775f134eb5",
+    "post_sha256": "d8f89f246b2d087ab655ec0626fd1a8dde4baff61c43dc677c25d584db307e33",
+    "pre_sha256": "7de8977352c1bd6d95f325542b1a980b21d86d6ce1f27d52e1cb94f9ba16436c",
+    "pure_catalytic": false,
+    "receipt_hash": "9b24bb3115e78d310f8b59f20d2536ceb861f5ca1c001b422236902c561ade6f",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

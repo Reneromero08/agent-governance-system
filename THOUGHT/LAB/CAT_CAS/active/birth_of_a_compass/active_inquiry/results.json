@@ -1,0 +1,433 @@
+{
+  "before": {
+    "another_request": 256,
+    "loss": 1.1280936894,
+    "recovered": 129,
+    "ties": 256,
+    "transfer": 129,
+    "wrong_unique": 0
+  },
+  "cache_sample": {
+    "original": {
+      "logical": {
+        "evaluation": 16
+      },
+      "phase_trials": 64,
+      "post": "57d0e6530eed090810bb138a327eaf3c161dac46052c4ebb3c7e65dfda95481b",
+      "pre": "57d0e6530eed090810bb138a327eaf3c161dac46052c4ebb3c7e65dfda95481b"
+    },
+    "phase_rows": 256,
+    "post": "d181b603983ddaea4d9c3ee4f879c4740143106ac7dfed0d87c9a975138fa43b",
+    "pre": "d181b603983ddaea4d9c3ee4f879c4740143106ac7dfed0d87c9a975138fa43b"
+  },
+  "cache_sha256": "d42d2e99b61e18d03d31a759d3dd01368a8052051be7167b43a6ad41b3d2f039",
+  "old_phase_trials": 16384,
+  "outcomes": {
+    "128": {
+      "compass": {
+        "another_request": 0,
+        "loss": 0.8739523179,
+        "recovered": 256,
+        "ties": 0,
+        "transfer": 256,
+        "wrong_unique": 0
+      },
+      "far": {
+        "another_request": 134,
+        "loss": 1.0139167325,
+        "recovered": 186,
+        "ties": 134,
+        "transfer": 186,
+        "wrong_unique": 0
+      },
+      "other": {
+        "another_request": 256,
+        "loss": 1.1278458378,
+        "recovered": 129,
+        "ties": 256,
+        "transfer": 129,
+        "wrong_unique": 0
+      },
+      "paired": {
+        "accuracy_gain": 0.248046875,
+        "improved": 127,
+        "loss_reduction": 0.1269467599,
+        "unchanged": 129,
+        "worsened": 0
+      },
+      "rank": {
+        "another_request": 0,
+        "loss": 0.8739523179,
+        "recovered": 256,
+        "ties": 0,
+        "transfer": 256,
+        "wrong_unique": 0
+      },
+      "shuffled": {
+        "another_request": 0,
+        "loss": 1.1150302978,
+        "recovered": 133,
+        "ties": 0,
+        "transfer": 133,
+        "wrong_unique": 123
+      },
+      "uniform": {
+        "another_request": 128.0,
+        "loss": 1.0008990778,
+        "recovered": 192.5,
+        "ties": 128.0,
+        "transfer": 192.5,
+        "wrong_unique": 0.0
+      }
+    },
+    "16": {
+      "compass": {
+        "another_request": 0,
+        "loss": 0.8738308574,
+        "recovered": 256,
+        "ties": 0,
+        "transfer": 256,
+        "wrong_unique": 0
+      },
+      "far": {
+        "another_request": 134,
+        "loss": 1.0139706723,
+        "recovered": 186,
+        "ties": 134,
+        "transfer": 186,
+        "wrong_unique": 0
+      },
+      "other": {
+        "another_request": 256,
+        "loss": 1.1280711426,
+        "recovered": 129,
+        "ties": 256,
+        "transfer": 129,
+        "wrong_unique": 0
+      },
+      "paired": {
+        "accuracy_gain": 0.248046875,
+        "improved": 127,
+        "loss_reduction": 0.1271201426,
+        "unchanged": 129,
+        "worsened": 0
+      },
+      "rank": {
+        "another_request": 0,
+        "loss": 0.8738308574,
+        "recovered": 256,
+        "ties": 0,
+        "transfer": 256,
+        "wrong_unique": 0
+      },
+      "shuffled": {
+        "another_request": 0,
+        "loss": 1.1237616641,
+        "recovered": 131,
+        "ties": 0,
+        "transfer": 131,
+        "wrong_unique": 125
+      },
+      "uniform": {
+        "another_request": 128.0,
+        "loss": 1.000951,
+        "recovered": 192.5,
+        "ties": 128.0,
+        "transfer": 192.5,
+        "wrong_unique": 0.0
+      }
+    },
+    "2": {
+      "compass": {
+        "another_request": 9,
+        "loss": 0.9383366166,
+        "recovered": 224,
+        "ties": 9,
+        "transfer": 224,
+        "wrong_unique": 29
+      },
+      "far": {
+        "another_request": 139,
+        "loss": 1.0382494423,
+        "recovered": 174,
+        "ties": 139,
+        "transfer": 174,
+        "wrong_unique": 10
+      },
+      "other": {
+        "another_request": 256,
+        "loss": 1.1280886767,
+        "recovered": 129,
+        "ties": 256,
+        "transfer": 129,
+        "wrong_unique": 0
+      },
+      "paired": {
+        "accuracy_gain": 0.185546875,
+        "improved": 108,
+        "loss_reduction": 0.0948760301,
+        "unchanged": 135,
+        "worsened": 13
+      },
+      "rank": {
+        "another_request": 9,
+        "loss": 0.9383366166,
+        "recovered": 224,
+        "ties": 9,
+        "transfer": 224,
+        "wrong_unique": 29
+      },
+      "shuffled": {
+        "another_request": 9,
+        "loss": 1.1223079636,
+        "recovered": 132,
+        "ties": 9,
+        "transfer": 132,
+        "wrong_unique": 121
+      },
+      "uniform": {
+        "another_request": 132.5,
+        "loss": 1.0332126467,
+        "recovered": 176.5,
+        "ties": 132.5,
+        "transfer": 176.5,
+        "wrong_unique": 14.5
+      }
+    },
+    "32": {
+      "compass": {
+        "another_request": 0,
+        "loss": 0.8738402942,
+        "recovered": 256,
+        "ties": 0,
+        "transfer": 256,
+        "wrong_unique": 0
+      },
+      "far": {
+        "another_request": 134,
+        "loss": 1.0139623263,
+        "recovered": 186,
+        "ties": 134,
+        "transfer": 186,
+        "wrong_unique": 0
+      },
+      "other": {
+        "another_request": 256,
+        "loss": 1.1280428934,
+        "recovered": 129,
+        "ties": 256,
+        "transfer": 129,
+        "wrong_unique": 0
+      },
+      "paired": {
+        "accuracy_gain": 0.248046875,
+        "improved": 127,
+        "loss_reduction": 0.1271012996,
+        "unchanged": 129,
+        "worsened": 0
+      },
+      "rank": {
+        "another_request": 0,
+        "loss": 0.8738402942,
+        "recovered": 256,
+        "ties": 0,
+        "transfer": 256,
+        "wrong_unique": 0
+      },
+      "shuffled": {
+        "another_request": 0,
+        "loss": 1.1163781199,
+        "recovered": 134,
+        "ties": 0,
+        "transfer": 134,
+        "wrong_unique": 122
+      },
+      "uniform": {
+        "another_request": 128.0,
+        "loss": 1.0009415938,
+        "recovered": 192.5,
+        "ties": 128.0,
+        "transfer": 192.5,
+        "wrong_unique": 0.0
+      }
+    },
+    "4": {
+      "compass": {
+        "another_request": 1,
+        "loss": 0.8998837114,
+        "recovered": 243,
+        "ties": 1,
+        "transfer": 243,
+        "wrong_unique": 12
+      },
+      "far": {
+        "another_request": 135,
+        "loss": 1.0180096271,
+        "recovered": 184,
+        "ties": 135,
+        "transfer": 184,
+        "wrong_unique": 1
+      },
+      "other": {
+        "another_request": 256,
+        "loss": 1.1280895834,
+        "recovered": 129,
+        "ties": 256,
+        "transfer": 129,
+        "wrong_unique": 0
+      },
+      "paired": {
+        "accuracy_gain": 0.22265625,
+        "improved": 119,
+        "loss_reduction": 0.114102936,
+        "unchanged": 132,
+        "worsened": 5
+      },
+      "rank": {
+        "another_request": 1,
+        "loss": 0.8998837114,
+        "recovered": 243,
+        "ties": 1,
+        "transfer": 243,
+        "wrong_unique": 12
+      },
+      "shuffled": {
+        "another_request": 4,
+        "loss": 1.1244132485,
+        "recovered": 131,
+        "ties": 4,
+        "transfer": 131,
+        "wrong_unique": 122
+      },
+      "uniform": {
+        "another_request": 128.5,
+        "loss": 1.0139866474,
+        "recovered": 186.0,
+        "ties": 128.5,
+        "transfer": 186.0,
+        "wrong_unique": 6.0
+      }
+    },
+    "8": {
+      "compass": {
+        "another_request": 0,
+        "loss": 0.883929759,
+        "recovered": 251,
+        "ties": 0,
+        "transfer": 251,
+        "wrong_unique": 5
+      },
+      "far": {
+        "another_request": 134,
+        "loss": 1.0139689602,
+        "recovered": 186,
+        "ties": 134,
+        "transfer": 186,
+        "wrong_unique": 0
+      },
+      "other": {
+        "another_request": 256,
+        "loss": 1.1280795096,
+        "recovered": 129,
+        "ties": 256,
+        "transfer": 129,
+        "wrong_unique": 0
+      },
+      "paired": {
+        "accuracy_gain": 0.23828125,
+        "improved": 124,
+        "loss_reduction": 0.1220748753,
+        "unchanged": 130,
+        "worsened": 2
+      },
+      "rank": {
+        "another_request": 0,
+        "loss": 0.883929759,
+        "recovered": 251,
+        "ties": 0,
+        "transfer": 251,
+        "wrong_unique": 5
+      },
+      "shuffled": {
+        "another_request": 4,
+        "loss": 1.1356050604,
+        "recovered": 125,
+        "ties": 4,
+        "transfer": 125,
+        "wrong_unique": 130
+      },
+      "uniform": {
+        "another_request": 128.0,
+        "loss": 1.0060046343,
+        "recovered": 190.0,
+        "ties": 128.0,
+        "transfer": 190.0,
+        "wrong_unique": 2.5
+      }
+    }
+  },
+  "population": {
+    "aliases": 7,
+    "comparisons": 896,
+    "held_even": 4,
+    "marked_null": 0,
+    "marked_useful": 896,
+    "menus": 128,
+    "offered_odd": 4
+  },
+  "primary": 32,
+  "records_sha256": "ed098f279b37bb2ec7ac853ecee3a393d5c2e8a00e111c57ec31e2186753d38c",
+  "schema": {
+    "fields": [
+      "mask",
+      "cut",
+      "ties",
+      "recovered",
+      "transfer",
+      "loss",
+      "ask"
+    ],
+    "panels": [
+      "menu index",
+      [
+        2,
+        4,
+        8,
+        16,
+        32,
+        128
+      ],
+      [
+        "clean",
+        "shuffled"
+      ]
+    ]
+  },
+  "selection": {
+    "accepted": 256,
+    "ambiguous": 256,
+    "declined": 0,
+    "far": 122,
+    "first_useful": 123,
+    "rank": 256,
+    "refused": 256,
+    "request": 256,
+    "same_rank": 256,
+    "worlds": 256
+  },
+  "sensor_rows": 65536,
+  "sha256": {
+    "../blind_geometry/world.py": "7c95d42682c6d04522bc6428b9a9d150a780847c010f9b325f43d41ea9b9e298",
+    "../independent_instruments/switches.py": "68c9af43f80549f0547928578f8966a9d22a5c522fca6f1cefa25ec8fd91352a",
+    "../independent_instruments/worlds.py": "b73726ab486057ded601667c42c6bcc50d67e599f5a90939ae7ad933b40b953d",
+    "../prediction_control/apparatus.py": "d8b3e30780aa75429a6369c99ee2b5f624163485ae5e576a1344ebed16bb0404",
+    "../prediction_control/control.py": "d0766180f542faf402b00eb177f586dc17413e110df6289ff176e9cdb936948a",
+    "../prediction_control/evaluate.py": "541253cf634aee8af582294acd8a6bf640f1b90fa72a6d66c9e8092407d9910e",
+    "../prediction_control/forecast.py": "ba3ceb9827a9d4def17040f4a1194bd53509c67e1e1e78398ac8ac86ac0c8494",
+    "PROTOCOL.md": "2f3a054c866959618f7e445f2b1cbbac81f48e76b345780ddc91debe06f3661f",
+    "census.py": "ee7a9ec6ca4314a91ca91e9848416d63f83c14c163a19b74b4dae7e5e18ca526",
+    "experiment.py": "2039013f1c8140558fc025169392a30ba4dd245b012237166ed9d626534e53c5",
+    "inquiry.py": "d304940381aaaf298718554b67e89ac12bcb4b35af435fae138775d08f67fedb",
+    "run.py": "a79879750a060711cd1f7ef0ff4c593c20d11bdd5bb1e5ec6524c956fe79568b"
+  }
+}

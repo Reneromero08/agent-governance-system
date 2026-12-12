@@ -1,0 +1,261 @@
+{
+  "bridge": {
+    "chain_sha256": "e156f0c87a35aea295665c8a62cdd03c06b7e423e4074f38a02ac9e43dc80f4c",
+    "exact_rational": true,
+    "kernel": "lean_kernel_verified",
+    "lean_lock_sha256": "86069dc217a41ad2c789829bd5d1fc82468e73cf9883457466d8d53859a0f830",
+    "proof_ids": [
+      "inquiry_span:Inquiry.span",
+      "inquiry_separates:Inquiry.separates"
+    ],
+    "witness": [
+      {
+        "d:inside": 8.0,
+        "d:outside": 8.0
+      }
+    ]
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "4278c95a4a5f95caa82b1dc8e33b118749c92c3484189456061e6dadfee9dc51",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "inquiry_separates.mechanism.json",
+    "mechanism_id": "inquiry_separates",
+    "mechanism_receipt_hash": "f7fd4bc7ae4c5adb8f6fcb3b561b1a352cac37b6ed844df89ae5d69fa470d907",
+    "numerical_results": [
+      {
+        "actual": 896.0,
+        "description": "Exact replay of marked_useful",
+        "error": null,
+        "passed": true,
+        "predicted": 896.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "marked_useful"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of marked_null",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "marked_null"
+      },
+      {
+        "actual": 256.0,
+        "description": "Exact replay of worlds",
+        "error": null,
+        "passed": true,
+        "predicted": 256.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "worlds"
+      },
+      {
+        "actual": 256.0,
+        "description": "Exact replay of request",
+        "error": null,
+        "passed": true,
+        "predicted": 256.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "request"
+      },
+      {
+        "actual": 256.0,
+        "description": "Exact replay of accepted",
+        "error": null,
+        "passed": true,
+        "predicted": 256.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "accepted"
+      },
+      {
+        "actual": 256.0,
+        "description": "Exact replay of refused",
+        "error": null,
+        "passed": true,
+        "predicted": 256.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "refused"
+      },
+      {
+        "actual": 256.0,
+        "description": "Exact replay of same_rank",
+        "error": null,
+        "passed": true,
+        "predicted": 256.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "same_rank"
+      },
+      {
+        "actual": 122.0,
+        "description": "Exact replay of far",
+        "error": null,
+        "passed": true,
+        "predicted": 122.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "far"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of primary",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "primary"
+      },
+      {
+        "actual": 256.0,
+        "description": "Exact replay of correct",
+        "error": null,
+        "passed": true,
+        "predicted": 256.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "correct"
+      },
+      {
+        "actual": 385.0,
+        "description": "Exact replay of random_twice",
+        "error": null,
+        "passed": true,
+        "predicted": 385.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "random_twice"
+      },
+      {
+        "actual": 134.0,
+        "description": "Exact replay of shuffled",
+        "error": null,
+        "passed": true,
+        "predicted": 134.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "shuffled"
+      },
+      {
+        "actual": 256.0,
+        "description": "Exact replay of transfer",
+        "error": null,
+        "passed": true,
+        "predicted": 256.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfer"
+      },
+      {
+        "actual": 29.0,
+        "description": "Exact replay of unique_errors",
+        "error": null,
+        "passed": true,
+        "predicted": 29.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "unique_errors"
+      },
+      {
+        "actual": 1344.0,
+        "description": "Exact replay of maps",
+        "error": null,
+        "passed": true,
+        "predicted": 1344.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "maps"
+      },
+      {
+        "actual": 672.0,
+        "description": "Exact replay of pairs",
+        "error": null,
+        "passed": true,
+        "predicted": 672.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "pairs"
+      },
+      {
+        "actual": 65536.0,
+        "description": "Exact replay of sensor_rows",
+        "error": null,
+        "passed": true,
+        "predicted": 65536.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sensor_rows"
+      },
+      {
+        "actual": 16384.0,
+        "description": "Exact replay of old_phase_trials",
+        "error": null,
+        "passed": true,
+        "predicted": 16384.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "old_phase_trials"
+      }
+    ],
+    "record_sha256": "8812bee560cf04d6ab354cd9d67713de2c9711ee79d2b8e605cde286d34d76af",
+    "upstream_receipt_hash": "9b24bb3115e78d310f8b59f20d2536ceb861f5ca1c001b422236902c561ade6f"
+  },
+  "journal_sha256": "ed098f279b37bb2ec7ac853ecee3a393d5c2e8a00e111c57ec31e2186753d38c",
+  "metrics": {
+    "accepted": 256,
+    "ambiguous": 256,
+    "correct": 256,
+    "declined": 0,
+    "far": 122,
+    "first_useful": 123,
+    "maps": 1344,
+    "marked_null": 0,
+    "marked_useful": 896,
+    "old_phase_trials": 16384,
+    "pairs": 672,
+    "primary": 32,
+    "random_twice": 385.0,
+    "rank": 256,
+    "refused": 256,
+    "request": 256,
+    "same_rank": 256,
+    "sensor_rows": 65536,
+    "shuffled": 134,
+    "transfer": 256,
+    "unique_errors": 29,
+    "worlds": 256
+  },
+  "posthoc_sha256": "a487dbc27931bf151f01dd7a88842bec3f6e038ff184c37d23a8b744f8cd8340",
+  "proof_sha256": "b3e0d0bba58515670d7ce86a7f2bc887dd09c307c8bd003add388b45545b003a",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "4278c95a4a5f95caa82b1dc8e33b118749c92c3484189456061e6dadfee9dc51",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "inquiry_separates.mechanism.json",
+      "mechanism_id": "inquiry_separates",
+      "mechanism_receipt_hash": "f7fd4bc7ae4c5adb8f6fcb3b561b1a352cac37b6ed844df89ae5d69fa470d907",
+      "numerical_tests_passed": 18,
+      "numerical_tests_run": 18,
+      "producer": "formalgen_evidence",
+      "record_sha256": "8812bee560cf04d6ab354cd9d67713de2c9711ee79d2b8e605cde286d34d76af"
+    },
+    "operation": "evidence_inquiry_separates",
+    "parent_receipt_hash": "f7fd4bc7ae4c5adb8f6fcb3b561b1a352cac37b6ed844df89ae5d69fa470d907",
+    "post_sha256": "4059eaa0bceb8cb6c31966cb64f3fc38901554d46fd7346ca410ddf5ee4654e2",
+    "pre_sha256": "8812bee560cf04d6ab354cd9d67713de2c9711ee79d2b8e605cde286d34d76af",
+    "pure_catalytic": false,
+    "receipt_hash": "0bef24e103e4f54b65828ce6eec629c6e98f02a084f78d8d93e1c3332a34aae0",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "report_sha256": "b038fdd91afc7ee28a40547a5e50be5a94d8a2ca81d174af11ef4dd728ccdb45",
+  "verifier_sha256": "424d786f9065259dc31639c54b02b125e4992211011938c74bea75810d9ee25f"
+}
