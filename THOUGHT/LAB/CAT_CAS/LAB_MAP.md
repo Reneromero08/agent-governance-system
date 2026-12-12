@@ -21,7 +21,7 @@
 
 ## Active Campaigns (`CAT_CAS/active/`)
 
-- `CAT_CAS/active/birth_of_a_compass/` (428 files) -- [The Birth of a Compass](active/birth_of_a_compass/README.md) - choosing reversible probes for a question across coordinate frames
+- `CAT_CAS/active/birth_of_a_compass/` (436 files) -- [The Birth of a Compass](active/birth_of_a_compass/README.md) - choosing reversible probes for a question across coordinate frames
 - `CAT_CAS/active/birth_of_a_distinction/` (9 files) -- [The Birth of a Distinction](active/birth_of_a_distinction/README.md) - learning and reusing reversible phase measurements
 - `CAT_CAS/active/c_wall_0_dihedral/` (1,241 files) -- 50.14 fold, encoding wall (50_5_10), wall_and_dynamics_audit (E1-E235)
 - `CAT_CAS/active/c_wall_2_multitape/` (3 files) -- moonshot_core/ C-Wall 0..4 search tree & immutable harness
