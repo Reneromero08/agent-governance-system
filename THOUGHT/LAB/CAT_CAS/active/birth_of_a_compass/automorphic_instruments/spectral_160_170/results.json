@@ -1,0 +1,1065 @@
+{
+  "calibration": {
+    "failures": [],
+    "mesh_max": "1.771898614536866033843548626E-17",
+    "published_max": "4.693179461916184980953261795E-14",
+    "valid": true,
+    "wave_max": "0.000001355145400162910975124093390",
+    "wave_pass": 126
+  },
+  "cost": {
+    "adaptive_fits": 717,
+    "adaptive_stops": {
+      "6": 63,
+      "8": 63
+    },
+    "adaptive_triple_scans": 483,
+    "fixed_fits": {
+      "10": 252,
+      "11": 252,
+      "13": 126,
+      "16": 126,
+      "9": 252
+    },
+    "selective_fits": 266
+  },
+  "lost_after_more": [],
+  "matches_sha256": "c5792e9276db91123c9c9e3b8ed5cf236c1613942ec38785076947b5fef1a980",
+  "reference_sha256": "33b2eaf76a57a46e3e7c2ef7af5bac7ced658f846a79f365bb3d939fa4948a07",
+  "registered": {
+    "improvement": false,
+    "primary": true,
+    "selective": false
+  },
+  "rescued_by_more": [
+    1727,
+    1814,
+    1847,
+    1871,
+    1883,
+    1885,
+    1901
+  ],
+  "scorer": "47cb17fe12c54ad65e63828f9be3be99099065581ead41dfd2375382dba872e3",
+  "selective_rounds": [
+    {
+      "advances": [
+        [
+          1727,
+          11
+        ],
+        [
+          1814,
+          11
+        ],
+        [
+          1847,
+          11
+        ],
+        [
+          1871,
+          11
+        ],
+        [
+          1883,
+          11
+        ],
+        [
+          1885,
+          11
+        ],
+        [
+          1901,
+          11
+        ]
+      ],
+      "correct": 119,
+      "cost": 1260,
+      "end_to_end": 116,
+      "failed": [
+        1683,
+        1693,
+        1727,
+        1814,
+        1834,
+        1847,
+        1871,
+        1883,
+        1885,
+        1901
+      ],
+      "unpaired": 7,
+      "unpaired_ids": [
+        1727,
+        1814,
+        1847,
+        1871,
+        1883,
+        1885,
+        1901
+      ],
+      "wrong": 0
+    },
+    {
+      "advances": [],
+      "correct": 126,
+      "cost": 1267,
+      "end_to_end": 123,
+      "failed": [
+        1683,
+        1693,
+        1834
+      ],
+      "unpaired": 0,
+      "unpaired_ids": [],
+      "wrong": 0
+    }
+  ],
+  "shuffled": {
+    "at_least_selected": 0,
+    "histogram": {
+      "116": 1071,
+      "117": 747,
+      "118": 163,
+      "119": 16,
+      "120": 3
+    },
+    "mean": 116.5665,
+    "perfect": 0,
+    "seed": 538071,
+    "trials": 2000
+  },
+  "states": 126,
+  "summaries": {
+    "10": {
+      "coefficients": 1260,
+      "extra_edges": [
+        [
+          1901,
+          1787,
+          28509134
+        ],
+        [
+          1788,
+          1858,
+          27449164
+        ],
+        [
+          1736,
+          1842,
+          29937743
+        ]
+      ],
+      "failures": [
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1814,
+          "prefix": 10
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1847,
+          "prefix": 10
+        },
+        {
+          "assigned": null,
+          "fourth_error": "0.04324900463248142679320665407",
+          "index": 1727,
+          "prefix": 10
+        },
+        {
+          "assigned": 1834,
+          "fourth_error": "0.03421982101091468118450648128",
+          "index": 1834,
+          "prefix": 10
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1871,
+          "prefix": 10
+        },
+        {
+          "assigned": 1683,
+          "fourth_error": "0.03794265578304594279615435846",
+          "index": 1683,
+          "prefix": 10
+        },
+        {
+          "assigned": null,
+          "fourth_error": "5.482865524843272804843514479",
+          "index": 1885,
+          "prefix": 10
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1901,
+          "prefix": 10
+        },
+        {
+          "assigned": null,
+          "fourth_error": "0.03456112145025665264754139117",
+          "index": 1883,
+          "prefix": 10
+        },
+        {
+          "assigned": 1693,
+          "fourth_error": "0.03866592938426038315949272510",
+          "index": 1693,
+          "prefix": 10
+        }
+      ],
+      "histogram": {
+        "10": 126
+      },
+      "lost_by_rule": [],
+      "max_fourth_error": "5.482865524843272804843514479",
+      "mean": 10.0,
+      "reciprocal": {
+        "correct": 119,
+        "end_to_end": 116,
+        "unpaired": 7,
+        "wrong": 0
+      },
+      "rescued_by_rule": [
+        1736,
+        1787,
+        1788,
+        1842,
+        1858
+      ],
+      "strict": {
+        "correct": 114,
+        "end_to_end": 111,
+        "unpaired": 12,
+        "wrong": 0
+      },
+      "strict_failed": [
+        1683,
+        1693,
+        1727,
+        1736,
+        1787,
+        1788,
+        1814,
+        1834,
+        1842,
+        1847,
+        1858,
+        1871,
+        1883,
+        1885,
+        1901
+      ],
+      "true_label_fourth": 116
+    },
+    "11": {
+      "coefficients": 1386,
+      "extra_edges": [],
+      "failures": [],
+      "histogram": {
+        "11": 126
+      },
+      "lost_by_rule": [],
+      "max_fourth_error": "0.01048654245025665264754139117",
+      "mean": 11.0,
+      "reciprocal": {
+        "correct": 126,
+        "end_to_end": 126,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "rescued_by_rule": [],
+      "strict": {
+        "correct": 126,
+        "end_to_end": 126,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "strict_failed": [],
+      "true_label_fourth": 126
+    },
+    "13": {
+      "coefficients": 1638,
+      "extra_edges": [],
+      "failures": [],
+      "histogram": {
+        "13": 126
+      },
+      "lost_by_rule": [],
+      "max_fourth_error": "0.001205617385771532649456282683",
+      "mean": 13.0,
+      "reciprocal": {
+        "correct": 126,
+        "end_to_end": 126,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "rescued_by_rule": [],
+      "strict": {
+        "correct": 126,
+        "end_to_end": 126,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "strict_failed": [],
+      "true_label_fourth": 126
+    },
+    "16": {
+      "coefficients": 2016,
+      "extra_edges": [],
+      "failures": [],
+      "histogram": {
+        "16": 126
+      },
+      "lost_by_rule": [],
+      "max_fourth_error": "0.000001131448136821063438394065382",
+      "mean": 16.0,
+      "reciprocal": {
+        "correct": 126,
+        "end_to_end": 126,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "rescued_by_rule": [],
+      "strict": {
+        "correct": 126,
+        "end_to_end": 126,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "strict_failed": [],
+      "true_label_fourth": 126
+    },
+    "9": {
+      "coefficients": 1134,
+      "extra_edges": [
+        [
+          1736,
+          1842,
+          28794427
+        ]
+      ],
+      "failures": [
+        {
+          "assigned": null,
+          "fourth_error": "4.757100635522458436447047238",
+          "index": 1839,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1894,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1774,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1765,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "5.403095942828417041392759745",
+          "index": 1820,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "5.320205161842046112262775263",
+          "index": 1770,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1887,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1846,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1867,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "5.649490173435069230178989491",
+          "index": 1796,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "4.339574373453715276763155450",
+          "index": 1681,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1814,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1847,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "0.04610378563248142679320665407",
+          "index": 1727,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "3.035217413647219586641041146",
+          "index": 1736,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1669,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1840,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1834,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1892,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "6.108824701341463360920760197",
+          "index": 1824,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1799,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1871,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "2.925462846956969241619611228",
+          "index": 1844,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1873,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1753,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1826,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "5.976550332021219443557980061",
+          "index": 1797,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1714,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1828,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "5.573154984226378108384998392",
+          "index": 1705,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1728,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1729,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "5.482865524843272804843514479",
+          "index": 1885,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1788,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1857,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "3.782461023161927477833873180",
+          "index": 1880,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1832,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1901,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1710,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1754,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "5.910883289705136356020339170",
+          "index": 1855,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1893,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "5.451288870980923351114871088",
+          "index": 1717,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1762,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "1.770967894581179257816043850",
+          "index": 1742,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "7.932808277145859204568491113",
+          "index": 1749,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1858,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1692,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1898,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "2.077844526659472086233516803",
+          "index": 1850,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1738,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1689,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1784,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1806,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1836,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "0.03917738183544658320540253837",
+          "index": 1670,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1791,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1787,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1818,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1768,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1902,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1860,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1878,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "4.212333667549743347352458609",
+          "index": 1883,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1802,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1743,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1741,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1766,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1866,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "6.717812691866054680322779838",
+          "index": 1861,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": "0.04998110261422846735054371732",
+          "index": 1778,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1700,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1822,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1881,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1830,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1859,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1760,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1756,
+          "prefix": 9
+        },
+        {
+          "assigned": null,
+          "fourth_error": null,
+          "index": 1884,
+          "prefix": 9
+        }
+      ],
+      "histogram": {
+        "9": 126
+      },
+      "lost_by_rule": [],
+      "max_fourth_error": "7.932808277145859204568491113",
+      "mean": 9.0,
+      "reciprocal": {
+        "correct": 47,
+        "end_to_end": 47,
+        "unpaired": 79,
+        "wrong": 0
+      },
+      "rescued_by_rule": [
+        1842
+      ],
+      "strict": {
+        "correct": 46,
+        "end_to_end": 46,
+        "unpaired": 80,
+        "wrong": 0
+      },
+      "strict_failed": [
+        1669,
+        1670,
+        1681,
+        1689,
+        1692,
+        1700,
+        1705,
+        1710,
+        1714,
+        1717,
+        1727,
+        1728,
+        1729,
+        1736,
+        1738,
+        1741,
+        1742,
+        1743,
+        1749,
+        1753,
+        1754,
+        1756,
+        1760,
+        1762,
+        1765,
+        1766,
+        1768,
+        1770,
+        1774,
+        1778,
+        1784,
+        1787,
+        1788,
+        1791,
+        1796,
+        1797,
+        1799,
+        1802,
+        1806,
+        1814,
+        1818,
+        1820,
+        1822,
+        1824,
+        1826,
+        1828,
+        1830,
+        1832,
+        1834,
+        1836,
+        1839,
+        1840,
+        1842,
+        1844,
+        1846,
+        1847,
+        1850,
+        1855,
+        1857,
+        1858,
+        1859,
+        1860,
+        1861,
+        1866,
+        1867,
+        1871,
+        1873,
+        1878,
+        1880,
+        1881,
+        1883,
+        1884,
+        1885,
+        1887,
+        1892,
+        1893,
+        1894,
+        1898,
+        1901,
+        1902
+      ],
+      "true_label_fourth": 47
+    },
+    "adaptive": {
+      "coefficients": 1425,
+      "extra_edges": [],
+      "failures": [],
+      "histogram": {
+        "10": 38,
+        "11": 54,
+        "13": 31,
+        "16": 3
+      },
+      "lost_by_rule": [],
+      "max_fourth_error": "0.01820152134466713772515392726",
+      "mean": 11.30952380952381,
+      "reciprocal": {
+        "correct": 126,
+        "end_to_end": 126,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "rescued_by_rule": [],
+      "strict": {
+        "correct": 126,
+        "end_to_end": 126,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "strict_failed": [],
+      "true_label_fourth": 126
+    },
+    "same_budget_8": {
+      "coefficients": 1425,
+      "extra_edges": [],
+      "failures": [],
+      "histogram": {
+        "10": 38,
+        "11": 54,
+        "13": 31,
+        "16": 3
+      },
+      "lost_by_rule": [],
+      "max_fourth_error": "0.01169188534466713772515392726",
+      "mean": 11.30952380952381,
+      "reciprocal": {
+        "correct": 126,
+        "end_to_end": 126,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "rescued_by_rule": [],
+      "strict": {
+        "correct": 126,
+        "end_to_end": 126,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "strict_failed": [],
+      "true_label_fourth": 126
+    },
+    "selective": {
+      "coefficients": 1267,
+      "extra_edges": [
+        [
+          1901,
+          1787,
+          28509134
+        ],
+        [
+          1788,
+          1858,
+          27449164
+        ],
+        [
+          1736,
+          1842,
+          29937743
+        ]
+      ],
+      "failures": [
+        {
+          "assigned": 1834,
+          "fourth_error": "0.03421982101091468118450648128",
+          "index": 1834,
+          "prefix": 10
+        },
+        {
+          "assigned": 1683,
+          "fourth_error": "0.03794265578304594279615435846",
+          "index": 1683,
+          "prefix": 10
+        },
+        {
+          "assigned": 1693,
+          "fourth_error": "0.03866592938426038315949272510",
+          "index": 1693,
+          "prefix": 10
+        }
+      ],
+      "histogram": {
+        "10": 119,
+        "11": 7
+      },
+      "lost_by_rule": [],
+      "max_fourth_error": "0.03866592938426038315949272510",
+      "mean": 10.055555555555555,
+      "reciprocal": {
+        "correct": 126,
+        "end_to_end": 123,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "rescued_by_rule": [
+        1736,
+        1787,
+        1788,
+        1842,
+        1858,
+        1901
+      ],
+      "strict": {
+        "correct": 120,
+        "end_to_end": 117,
+        "unpaired": 6,
+        "wrong": 0
+      },
+      "strict_failed": [
+        1683,
+        1693,
+        1736,
+        1787,
+        1788,
+        1834,
+        1842,
+        1858,
+        1901
+      ],
+      "true_label_fourth": 123
+    }
+  }
+}
