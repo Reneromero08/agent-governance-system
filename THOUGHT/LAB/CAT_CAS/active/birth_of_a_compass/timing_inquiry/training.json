@@ -1,0 +1,92 @@
+{
+  "coin": [
+    2299,
+    12440
+  ],
+  "commitment": "593e6c7de18422d04265aaf63311b6c1c6148b3585a33ef776137d75c0bd4579",
+  "hashes": {
+    "../adaptive_memory/policy.json": "6535e5daedee9b6ec0fcb32a924d67ac4d29beb973e23f8cbe1ff548d4ffe067",
+    "../adaptive_memory/retention.py": "0d08659e664294270741f8531e99023a6f288dac92b79a239567f55c42a86cf0",
+    "../challenge_memory/acquire.py": "89315cb6bdaf2c37c08069592e65a5f6667e697e487538154008574a0881f42e",
+    "../challenge_memory/observations.jsonl": "3be9537ab32e6ee07e0ec83dc2ba9accd3588cb18901ce15a97709386bfc3a29",
+    "../challenge_memory/questions.py": "f0266015d9707840bd15d82e6c3f14b2dc5d2dab0a3b6ba08e36e4fc0c83ebc4",
+    "../challenge_memory/records.jsonl": "3eb28b9e0e9ee182c6685e235fd464a811caf99f0cb16b060745a08aeb66f1f7",
+    "../challenge_memory/results.json": "97767af5c54296dcd990bacdbd4873418da6027f3217da655ef13056d214400c",
+    "../challenge_memory/tape.json": "2fbe7e368c294bddea3d33561c274708268fda0829b6a66b10b3dfc5ce572789",
+    "../online_map/shrinkage.py": "d578d606a80d2ecf72da6ad6f65983d11cc9d444978ce5f82caa71b35c17645c",
+    "../rule_recall/slot.py": "4151abac3fcfd2f9eacd27001789ce8a8ec6c76856351648fffeefd8f18a7e4b",
+    "PROTOCOL.md": "b3e23f4d9f5e0bcd9d92c08d34180d8e15c6c1e265cdc9937dae77d591511883",
+    "sensors.py": "104d0feeecf1abba60f3cfe5af65296c49d18d21fee24ec9a7737a5f9b929860",
+    "timing.py": "28aaf28091879887f488bf81434661ad3554030fc6d606991f12818872afe065",
+    "train_timing.py": "93502fc798b6e5181efef87e982f3553f800aad9126559d1db72e494035dff32"
+  },
+  "registration": "20453f6c",
+  "scale": 1099511627776000000000000000000,
+  "threshold": 3,
+  "totals": [
+    {
+      "active": 1870,
+      "challenge": 12440,
+      "misses": 102,
+      "n": 20480,
+      "plain": 3778041555581852258256404699478166,
+      "standby": 12440,
+      "weighted": 3890191741615004258256404699478166
+    },
+    {
+      "active": 1865,
+      "challenge": 6661,
+      "misses": 101,
+      "n": 20480,
+      "plain": 3719172384088778320633048646250652,
+      "standby": 12440,
+      "weighted": 3830223058494154320633048646250652
+    },
+    {
+      "active": 1919,
+      "challenge": 4247,
+      "misses": 113,
+      "n": 20480,
+      "plain": 3689709704342628143365002786609602,
+      "standby": 12440,
+      "weighted": 3813954518281316143365002786609602
+    },
+    {
+      "active": 1841,
+      "challenge": 2893,
+      "misses": 100,
+      "n": 20480,
+      "plain": 3695143092517316652735996932369408,
+      "standby": 12440,
+      "weighted": 3805094255294916652735996932369408
+    },
+    {
+      "active": 1897,
+      "challenge": 2299,
+      "misses": 114,
+      "n": 20480,
+      "plain": 3710237590571412196077951295212285,
+      "standby": 12440,
+      "weighted": 3835581916137876196077951295212285
+    },
+    {
+      "active": 1990,
+      "challenge": 1990,
+      "misses": 145,
+      "n": 20480,
+      "plain": 3747855343463288575758211424428009,
+      "standby": 12440,
+      "weighted": 3907284529490808575758211424428009
+    },
+    {
+      "active": 2056,
+      "challenge": 0,
+      "misses": 170,
+      "n": 20480,
+      "plain": 3750299606553011897062588853273748,
+      "standby": 12440,
+      "weighted": 3937216583274931897062588853273748
+    }
+  ],
+  "unweighted": 2
+}
