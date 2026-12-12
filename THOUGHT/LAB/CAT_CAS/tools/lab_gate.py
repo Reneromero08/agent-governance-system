@@ -8,7 +8,7 @@ the two regressions the shared critic does not:
   canon_lint        the carrier, repro, and tape-native contract
   moonshot_lint     the Wall-2 moonshot tree-search & anti-hillclimbing gate
   provenance_check  the solver/generator separation (self-test)
-  ascii_check       the lab stays ASCII-clean
+  ascii_check       UTF-8 Markdown and ASCII source checks on staged blobs
 
 The strict `THOUGHT/LAB/LAB_CONTRACT.md` scope layer lives on `main` (commit
 4be1eafce). This branch predates it; the gate is the equivalent local entry point.
@@ -23,6 +23,7 @@ Usage
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -30,7 +31,8 @@ from pathlib import Path
 LAB = Path(__file__).resolve().parent.parent
 ROOT = LAB.parents[2]
 TOOLS = LAB / "tools"
-TEXT_SUFFIXES = {".py", ".md", ".json", ".txt", ".sh"}
+ASCII_SUFFIXES = {".py", ".json", ".txt", ".sh"}
+MARKDOWN_SUFFIXES = {".md", ".markdown"}
 
 
 def run(name: str, cmd: list[str]) -> bool:
@@ -43,25 +45,19 @@ def run(name: str, cmd: list[str]) -> bool:
 
 
 def staged_lab_files() -> list[Path]:
-    try:
-        out = subprocess.run(
-            ["git", "-C", str(ROOT), "diff", "--cached", "--name-status", "-M",
-             "--diff-filter=ACMR"],
-            capture_output=True, text=True, check=True,
-        ).stdout
-    except Exception:
-        return []
-    prefix = "THOUGHT/LAB/CAT_CAS/"
+    out = subprocess.check_output([
+        "git", "-C", str(ROOT), "diff", "--cached", "--name-status", "-z",
+        "-M", "--diff-filter=ACMR",
+    ])
+    fields = iter(out.split(b"\0")[:-1])
     paths: list[Path] = []
-    for line in out.splitlines():
-        parts = line.split("\t")
-        if not parts:
+    for status in fields:
+        if status.startswith((b"R", b"C")):
+            next(fields)  # old name
+        rel = os.fsdecode(next(fields))
+        if status == b"R100":
             continue
-        status = parts[0]
-        if status == "R100":
-            continue
-        rel = parts[-1]
-        if rel.startswith(prefix) and (ROOT / rel).exists():
+        if rel.startswith("THOUGHT/LAB/CAT_CAS/"):
             paths.append(ROOT / rel)
     return paths
 
@@ -69,19 +65,24 @@ def staged_lab_files() -> list[Path]:
 def ascii_check() -> bool:
     bad: list[str] = []
     for path in staged_lab_files():
-        if path.suffix not in TEXT_SUFFIXES:
+        suffix = path.suffix.lower()
+        if suffix not in ASCII_SUFFIXES and suffix not in MARKDOWN_SUFFIXES:
             continue
-        text = path.read_text(encoding="utf-8", errors="replace")
-        for lineno, line in enumerate(text.splitlines(), 1):
-            if any(ord(ch) > 127 for ch in line):
-                bad.append(f"{path.relative_to(ROOT)}:{lineno}")
-                break
+        # A concurrent edit or a partially staged file can differ from the index.
+        rel = path.relative_to(ROOT).as_posix()
+        content = subprocess.check_output(["git", "-C", str(ROOT), "cat-file", "blob", ":" + rel])
+        encoding = "utf-8" if suffix in MARKDOWN_SUFFIXES else "ascii"
+        try:
+            content.decode(encoding)
+        except UnicodeDecodeError as exc:
+            lineno = content.count(b"\n", 0, exc.start) + 1
+            bad.append(f"{rel}:{lineno} (expected {encoding.upper()})")
     if bad:
-        print("[lab_gate] FAIL ascii")
+        print("[lab_gate] FAIL encoding")
         for item in bad:
-            print(f"  non-ASCII: {item}")
+            print(f"  {item}")
         return False
-    print("[lab_gate] ascii")
+    print("[lab_gate] encoding")
     return True
 
 

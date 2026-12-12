@@ -49,7 +49,7 @@ DO       if a device is genuinely required, prove the channel is absent from the
 
 Every experiment, prereg, and report carries the fields checked by
 `tools/canon_lint.py`. The single lab gate is `tools/lab_gate.py`; it runs the
-frame lint, the canon lint, the provenance self-test, and the ASCII scan. The
+frame lint, the canon lint, the provenance self-test, and the encoding check. The
 next-step contract is:
 
 ```text
@@ -228,7 +228,7 @@ it if it teaches something. Keep two checks because they catch real errors:
 
 ```text
 python CAPABILITY/TOOLS/governance/critic.py     the manifesto critic
-non-ASCII scan                                   the lab is ASCII-clean
+staged encoding check                           UTF-8 for Markdown, ASCII for .py, .sh, .json and .txt
 ```
 
 Skip everything else.
