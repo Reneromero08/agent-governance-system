@@ -1,0 +1,112 @@
+{
+  "mechanism_id": "automorphic_separate",
+  "title": "Reject mismatched state fingerprints",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/Fingerprint.lean",
+  "entry_object": "pair_comparisons",
+  "exit_object": "scored",
+  "objects": [
+    {
+      "object_id": "pair_comparisons",
+      "description": "All ordered cross-view comparisons at the declared threshold.",
+      "fields": [
+        {
+          "name": "pairs",
+          "label": "pairs",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "comparison_count"
+          },
+          "lower": 49,
+          "upper": 49
+        },
+        {
+          "name": "tolerance",
+          "label": "tolerance",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "milliordinate_count"
+          },
+          "lower": 30,
+          "upper": 30
+        }
+      ],
+      "witness": {
+        "pairs": 49,
+        "tolerance": 30
+      }
+    },
+    {
+      "object_id": "scored",
+      "description": "Agreement and wrong-pair counts in the follow-up at the same threshold.",
+      "fields": [
+        {
+          "name": "true",
+          "label": "true",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "comparison_count"
+          },
+          "lower": 7,
+          "upper": 7
+        },
+        {
+          "name": "false",
+          "label": "false",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "comparison_count"
+          },
+          "lower": 0,
+          "upper": 0
+        }
+      ],
+      "witness": {
+        "true": 7,
+        "false": 0
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "separate",
+      "src": "pair_comparisons",
+      "dst": "scored",
+      "law_expr": "If a target coordinate differs by more than the matching threshold plus twice the error, reported coordinates cannot agree at that threshold.",
+      "provenance": "derived",
+      "domain_proof_id": "Fingerprint.reject_wrong",
+      "assumptions": [
+        "The compared observables use the same coordinate order.",
+        "The separation claim is about the observed finite population with the recorded numerical inputs."
+      ]
+    }
+  ]
+}

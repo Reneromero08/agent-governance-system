@@ -1,0 +1,95 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "97b7e269b198d0a3bceadd4b5370964c6e030bce3e191975b1e96d474a50336d",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "automorphic_same.mechanism.json",
+    "mechanism_id": "automorphic_same",
+    "mechanism_receipt_hash": "f6c0154c0c161dd4f13131d2cc768c7aae099aa278d0a7ab38e257cbbc2d425e",
+    "numerical_results": [
+      {
+        "actual": 7.0,
+        "description": "Exact replay of states",
+        "error": null,
+        "passed": true,
+        "predicted": 7.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "states"
+      },
+      {
+        "actual": 3.0,
+        "description": "Exact replay of roots",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "roots"
+      },
+      {
+        "actual": 49.0,
+        "description": "Exact replay of pairs",
+        "error": null,
+        "passed": true,
+        "predicted": 49.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "pairs"
+      },
+      {
+        "actual": 30.0,
+        "description": "Exact replay of tolerance",
+        "error": null,
+        "passed": true,
+        "predicted": 30.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "tolerance"
+      }
+    ],
+    "record_sha256": "2029ba658661f33633ef214ea2de3f10d708bec0206a90ad7f3294c3885a19e1",
+    "upstream_receipt_hash": ""
+  },
+  "proof": {
+    "dependencies": {
+      "Fingerprint.census": [],
+      "Fingerprint.reject_wrong": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Fingerprint.restore": [],
+      "Fingerprint.same_state": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "8c241b04869877e9cc013eef312096d6b6cd949cbb6000d3fbc863342b53ebc7",
+    "sha256": "16d53eb1abdb024da123609beded261d7996ef21495be1f7a725da6984134efc",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "97b7e269b198d0a3bceadd4b5370964c6e030bce3e191975b1e96d474a50336d",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "automorphic_same.mechanism.json",
+      "mechanism_id": "automorphic_same",
+      "mechanism_receipt_hash": "f6c0154c0c161dd4f13131d2cc768c7aae099aa278d0a7ab38e257cbbc2d425e",
+      "numerical_tests_passed": 4,
+      "numerical_tests_run": 4,
+      "producer": "formalgen_evidence",
+      "record_sha256": "2029ba658661f33633ef214ea2de3f10d708bec0206a90ad7f3294c3885a19e1"
+    },
+    "operation": "evidence_automorphic_same",
+    "parent_receipt_hash": "f6c0154c0c161dd4f13131d2cc768c7aae099aa278d0a7ab38e257cbbc2d425e",
+    "post_sha256": "7773aac5494f00db71956d352033510022dd3c52c4e8d8ba6ba9e203780d9801",
+    "pre_sha256": "2029ba658661f33633ef214ea2de3f10d708bec0206a90ad7f3294c3885a19e1",
+    "pure_catalytic": false,
+    "receipt_hash": "0c01cc3f74ba0d91be1daa5059768a51f19cb1b20fcdb6069f48970445fb1ff3",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "report": "04bf11b44fbce7346d2b4bf965fe7ef07aea2564c77114b639e70900cfd69eff"
+}

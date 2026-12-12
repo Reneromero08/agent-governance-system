@@ -1,0 +1,181 @@
+# Can two instruments identify the same Maass state?
+
+**The registered blind fit matched 5 of 7 states. A separate fit using
+modular reflection matched all 7, including a withheld fourth zero.**
+Both runs rejected all 42 genuine wrong pairings. The first result
+fell short of the registered target of at least 6 matches. The second
+used the same states and was designed in response to that failure.
+
+FRAME: calibration
+CARRIER: catalytic_tape
+REPRO: python3 -B run.py --check
+MOONSHOT_BRANCH: birth_of_a_compass
+CORE_TARGET: Q34 state identification across automorphic representations
+BRANCH_STATUS: OPEN
+OFF_MOONSHOT: numerical comparison on a finite set of published odd Maass forms
+
+## The connection to the Canon
+
+The Compass asks whether observers with different readings can
+construct measurements that agree on a state-specific distinction.
+Hartnoll and Yang's semiclassical model of a spacelike singularity
+gives us a concrete target. An odd level-one Maass state has a
+completed automorphic L-function. Its critical-line zeros are nodes
+in the dilatation-basis wavefunction. Its real-axis L-function has
+a prime-gas partition-function interpretation. The states use
+the same prime-energy labels and different Euler coefficients.
+[Conformal primon gas](https://arxiv.org/html/2502.02661v2)
+
+This run uses published numerical Maass eigenfunctions from the
+same modular billiard. It tests cross-representation prediction
+within the model. The geometry and functional equations are supplied.
+A physical singularity's compression to prime generators remains a
+separate hypothesis about gravity.
+
+## Inputs and scoring
+
+- The wave instrument sees 257 normalized real samples of the odd
+  radial profile on the positive half of a log-coordinate grid. The
+  apparatus independently permutes the seven states and applies a
+  random signed scale to each profile. The learner receives the grid,
+  the samples and the odd parity. It applies a sine quadrature.
+- The prime instrument sees 15 labeled coefficients per state,
+  from p=2 through p=47. Its Hecke recurrence builds a finite
+  Dirichlet expansion. A smoothed contour calculation uses the odd
+  functional equation to evaluate the completed function. In both
+  blind fits the arithmetic instrument estimates its own spectral
+  parameter r from the coefficients. The r-given control supplies it
+  explicitly. The parameter is never an input to the match scorer.
+- The evaluator waits for both sets of predictions. It compares the
+  first three positive sign-change roots, in order, with a fixed
+  tolerance of .03 in their ordinates. The central zero is shared
+  by symmetry and excluded. All 7 same-state and 42 wrong-state
+  pairings are scored. They form one finite census.
+
+The first [protocol](PROTOCOL.md) was committed at 7e7dbfa2. The
+[numerical input excerpt](inputs.json) contains the first 47
+wave coefficients from the Booker, Strombergsson and Venkatesh
+archive, 15 coefficients per form from the LMFDB release, and source
+hashes. Their coefficients agree within half a unit at the LMFDB's
+sixth decimal place across all 47 checked indices per state. The
+Uppsala host's certificate chain could not be verified locally.
+The public Uppsala data were cross-checked against the authenticated
+Zenodo release, and the wave calculation was checked against published
+zeros after fitting. The two releases may share underlying numerical
+work. The wave readings were generated in software.
+[Uppsala archive](https://www2.math.uu.se/~ast10761/emaass/emaass.html) ·
+[LMFDB release](https://doi.org/10.5281/zenodo.15490636) ·
+[Booker and Then, Table 1](https://arxiv.org/abs/1703.08863)
+
+## Registered measurements
+
+| Prime-side input or method | True pairs accepted | Wrong pairs accepted | Correct nearest candidate |
+|---|---:|---:|---:|
+| 15 weights, blind real-axis fit | 5/7 | 0/42 | 7/7 |
+| 15 weights and supplied r | 7/7 | 0/42 | 7/7 |
+| Supplied r, only the n=1 term | 0/7 | 0/42 | 7/7 |
+| Supplied r, shuffled weights | 0/7 | 0/42 | 7/7 |
+| 15 shuffled weights, blind fit | 0/7 | 0/42 | 0/7 |
+| 3 weights, blind fit | 1/7 | 0/42 | 3/7 |
+| 1 weight, blind fit | 0/7 | 0/42 | 1/7 |
+
+Nearest-candidate accuracy is a weaker test. A code using the
+spectral parameter and the n=1 term already gets all seven nearest
+matches in this panel. Its absolute predictions miss all seven
+thresholds. The arithmetic weights matter for predicting the
+ordinates, which is the substantive convergence test here.
+
+Reducing the wave view to 129 or 65 nested samples leaves the
+primary counts unchanged. Doubling the quadrature leaves both misses
+in place. They were .095607421 for state 4 and .048423837 for state
+10. The wave matched the published roots on 4/4 benchmark states.
+The registered prime fit matched 3/4. [Results](results.json)
+
+## Follow-up using modular reflection
+
+The original result and the [follow-up design](FOLLOWUP.md) were
+frozen in 084d0e15. The prime instrument now chooses r by asking
+how nearly odd its inverse Mellin profile is, using fixed points
+near the inversion boundary. It uses the same 15 coefficients.
+This estimates r to within 1.77e-7 in all seven cases, compared
+with a maximum error of .143 in the first fit.
+
+| Prime coefficients | First three roots agree | Fourth root agrees | Wrong pairs accepted |
+|---|---:|---:|---:|
+| 1 | 0/7 | 0/7 | 0/42 on either test |
+| 3 | 5/7 | 4/7 | 0/42 on either test |
+| 15 | 7/7 | 7/7 | 0/42 on either test |
+
+With 15 primes, the largest same-state gap in the first three
+ordinates is .000020654. The nearest wrong fingerprint differs
+by at least 1.405482690 in one ordinate. The largest same-state
+fourth-root gap is .000838724. The two instruments also match
+the published fourth ordinate on all four benchmark states.
+
+The fourth root was held out as a target. This follow-up reused the
+same seven states. It supports the particular reflection-based
+instrument and leaves generalization to a fresh population open.
+[Follow-up results](extension.json)
+
+## Why the two computations meet
+
+For the odd modular waveform, let y=exp(u) and put H(u)
+proportional to y times the x derivative of the wave at x=0.
+Modular inversion gives H(-u)=-H(u). The Mellin integral of
+the Bessel expansion identifies the completed L-function with
+the bilateral Laplace integral of H, up to a nonzero constant.
+On Re(s)=1/2 this integral reduces to the sine transform of
+H on u>=0.
+
+The [prime instrument](prime_observer.py) uses the standard
+Gamma factors and a smoothed approximate functional equation.
+For real Dirichlet coefficients and odd root number, the two
+contour terms on the critical line combine as twice the imaginary
+part of the forward integral. The first fit checks that continuation
+against direct Dirichlet values on the real axis. The
+[reflection fit](reflection.py) instead checks modular oddness
+by a numerical inverse Mellin integral. Each fitter receives only
+its own samples. The state pairing enters at evaluation.
+
+## Reproduction and scope
+
+The numerical experiment checks 14 reversible sample acquisitions,
+with byte equality and matching SHA-256 on 16,072 borrowed bytes.
+This covers the simulated readout. Special-function evaluation and
+fitting use ordinary software. The shifted Bessel quadrature agrees
+with direct mpmath evaluations to 3.2e-15 on the checked points.
+Root estimates depend on the sampling grid and working precision.
+
+[Lean](Fingerprint.lean) proves the threshold and restoration
+identities and checks the complete census on fingerprints rounded
+to thousandths. The independent verifier also checks the decisions
+using the reported decimals exactly. [FormalGen](verify.py) links
+the two evidence receipts. These checks certify the numerical
+report and its matching rules. Root isolation over whole complex
+domains is outside their scope.
+
+Use Python 3.14, NumPy 2.3.5, SciPy 1.16.3, mpmath 1.3.0,
+the Lab Lean 4.35.0 pin and managed disk scratch. Replay uses the
+committed input excerpt. Network fetches are unnecessary.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B -m unittest -v test_automorphic
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B run.py --check
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B followup.py --check
+lean Fingerprint.lean
+python3 -B verify.py
+python3 -B ../../../../FORMALGEN/cli.py audit . --strict
+```
+
+## Next step
+
+Freeze the reflection fit for a fresh population of odd Maass
+forms. Measure which prime observations reduce uncertainty in the
+zero pattern and whether the chosen measurements transfer between
+observers at a common cost.
+
+carrier: catalytic_tape
+geometry: common critical zeros and cross-view state correspondence
+tape-native loop: borrow, sense, copy, uncompute, verify and compare
+repro: python3 -B verify.py
+hardware dependency: none

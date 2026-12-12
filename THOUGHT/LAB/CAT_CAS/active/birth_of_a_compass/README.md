@@ -62,6 +62,11 @@ shared training objective. With full control the two optimal bits
 coincide from step two onward. Hiding half the starting states reveals
 how perfect training agreement can reverse on every test state.
 
+[Automorphic instruments](automorphic_instruments/README.md) compares
+finite wave samples and prime coefficients of seven odd Maass states.
+The primary fit missed two matches. A modular-reflection follow-up
+matched all seven and predicted a withheld fourth zero.
+
 [Active inquiry](active_inquiry/README.md) lets the forecaster choose
 between two unseen pairs. Its disagreement rule matches affine rank
 on these menus. Noisy observations can still produce a unique wrong

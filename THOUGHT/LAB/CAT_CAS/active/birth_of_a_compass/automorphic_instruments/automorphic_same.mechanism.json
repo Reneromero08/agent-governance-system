@@ -1,0 +1,112 @@
+{
+  "mechanism_id": "automorphic_same",
+  "title": "Compare independent root predictions",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/Fingerprint.lean",
+  "entry_object": "local_roots",
+  "exit_object": "pair_comparisons",
+  "objects": [
+    {
+      "object_id": "local_roots",
+      "description": "Independent estimates of three critical ordinates for each form.",
+      "fields": [
+        {
+          "name": "states",
+          "label": "states",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "state_count"
+          },
+          "lower": 7,
+          "upper": 7
+        },
+        {
+          "name": "roots",
+          "label": "roots",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "ordinate_count"
+          },
+          "lower": 3,
+          "upper": 3
+        }
+      ],
+      "witness": {
+        "states": 7,
+        "roots": 3
+      }
+    },
+    {
+      "object_id": "pair_comparisons",
+      "description": "All ordered cross-view comparisons at the declared threshold.",
+      "fields": [
+        {
+          "name": "pairs",
+          "label": "pairs",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "comparison_count"
+          },
+          "lower": 49,
+          "upper": 49
+        },
+        {
+          "name": "tolerance",
+          "label": "tolerance",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "milliordinate_count"
+          },
+          "lower": 30,
+          "upper": 30
+        }
+      ],
+      "witness": {
+        "pairs": 49,
+        "tolerance": 30
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "same",
+      "src": "local_roots",
+      "dst": "pair_comparisons",
+      "law_expr": "If both readings are within a given error of a common target, they agree within twice that error.",
+      "provenance": "derived",
+      "domain_proof_id": "Fingerprint.same_state",
+      "assumptions": [
+        "Use a common target observable with fixed numerical units.",
+        "Check every coordinate of each fingerprint."
+      ]
+    }
+  ]
+}
