@@ -1,0 +1,20 @@
+{
+  "code": "38db782653f585e83c99f3ddd601d934259eb515a4bd66d59fe1446a693b7c07",
+  "data": "a414ab5a3b365f67e6499c2704da6033f9fa67047c30882070c91949bce69400",
+  "dependencies": {
+    "five_counts": [],
+    "four_counts": [],
+    "obstruction": [],
+    "repair_count": [],
+    "rows_valid": [],
+    "twins": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "extra_queries": 2,
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "d9ae0b37deae647950a6052e2a07eef0287a7e3f31ed4a283a213c689f1c2a71",
+  "status": "lean_kernel_verified",
+  "verifier": "b63411264e9358a2f454c3a182d56642bdc0a79661e8dfa9a2d5f3b11fe7145c"
+}
