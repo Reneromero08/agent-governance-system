@@ -1,0 +1,37 @@
+{
+  "code_sha256": "a1e6e1841212e3c6993bcc838f0f74daa8fe4e315705fd45bc9c678fc3c37722",
+  "primary_sha256": "2731e9392ca064d292b3e19d5cd6370df30251b522b5fa6a99a27e6056f6edb1",
+  "registered_flat_break_even": 0.26048163438670174,
+  "reuse": {
+    "far": {
+      "adaptive": 58381096,
+      "fallback": 40464704,
+      "narrow": 25165824,
+      "wide": 40464704
+    },
+    "flat": {
+      "adaptive": 42860544,
+      "fallback": 75497472,
+      "narrow": 25165824,
+      "wide": 75497472
+    },
+    "middle": {
+      "adaptive": 52772680,
+      "fallback": 31577476,
+      "narrow": 25165824,
+      "wide": 31577476
+    },
+    "near": {
+      "adaptive": 10318518,
+      "fallback": 10459309,
+      "narrow": 10289718,
+      "wide": 27794526
+    }
+  },
+  "totals": {
+    "adaptive": 164332838,
+    "fallback": 157998961,
+    "narrow": 85787190,
+    "wide": 175334178
+  }
+}

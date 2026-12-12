@@ -1,0 +1,1963 @@
+{
+  "records_sha256": "81a50dc3cb6cac4dca25f8090f240b37ef51c3503f874dbe0074e913037cbf7e",
+  "restoration": {
+    "digest": "aab77b1a797f59e4a413b6e091575bed1f30a9153452709de1f5972c3aaa30cd",
+    "reads": 13408582,
+    "rows": 262144,
+    "sample": {
+      "after": "64438742737e1e48aa2842c2fff50c2cd6250c424bf22c50a96335522323c65f",
+      "before": "64438742737e1e48aa2842c2fff50c2cd6250c424bf22c50a96335522323c65f",
+      "events": "2d5d758d512e209a917a4ce18652e6c51cb27c83e6abe7eb9310709a486eec82",
+      "offsets": [
+        100,
+        101,
+        102,
+        110,
+        111,
+        112,
+        120,
+        121,
+        122,
+        130,
+        131,
+        132,
+        200,
+        201,
+        202,
+        210,
+        211,
+        212,
+        220,
+        221,
+        222,
+        10000000,
+        10000001,
+        10000002,
+        10023072,
+        10023073,
+        10023074,
+        10046144,
+        10046145,
+        10046146
+      ],
+      "reads": 12306,
+      "sensor": {
+        "original": {
+          "logical": {
+            "evaluation": 16
+          },
+          "phase_trials": 64,
+          "post": "57d0e6530eed090810bb138a327eaf3c161dac46052c4ebb3c7e65dfda95481b",
+          "pre": "57d0e6530eed090810bb138a327eaf3c161dac46052c4ebb3c7e65dfda95481b"
+        },
+        "phase_rows": 256,
+        "post": "d181b603983ddaea4d9c3ee4f879c4740143106ac7dfed0d87c9a975138fa43b",
+        "pre": "d181b603983ddaea4d9c3ee4f879c4740143106ac7dfed0d87c9a975138fa43b"
+      },
+      "toggles": 18471
+    },
+    "toggles": 20112866
+  },
+  "roles": 1024,
+  "setups": 1024,
+  "sha256": {
+    "../active_inquiry/experiment.py": "2039013f1c8140558fc025169392a30ba4dd245b012237166ed9d626534e53c5",
+    "../active_inquiry/inquiry.py": "d304940381aaaf298718554b67e89ac12bcb4b35af435fae138775d08f67fedb",
+    "../blind_geometry/world.py": "7c95d42682c6d04522bc6428b9a9d150a780847c010f9b325f43d41ea9b9e298",
+    "../checking_the_instrument/audit_policy.py": "91514a5ff2abdd3adc29cf65ff240679c1a3e5ace8396a5d60b154d950c46ad5",
+    "../checking_the_instrument/bench.py": "9bfd04cf7d9196aa4b87752818baa4d1729191ae155990639681752a726658e4",
+    "../checking_the_instrument/prefix.py": "1cf4b5ee7da6174c647f25d641e6300b7aa9cec8e94c5ae07f18a856602b5ee3",
+    "../checking_the_instrument/run.py": "62b89c4d8c78758d52163d8865ec0fd61fbe51dfd84ae19a09b2c23347f63759",
+    "../fresh_outcomes/fresh.py": "8d39e409dd945a8d50719d7847a088c25dbffd4d052d7ce8c496b87748168e6c",
+    "../fresh_outcomes/fresh_world.py": "1f51f1764853f0dae90df1cf1e952e7ed8f39170e7be3ce093e81fcd730fb41b",
+    "../fresh_outcomes/observer_fresh.py": "cb84c8a1704167a2ff3ed8638da4b7e1ca2532f0af4153611e7847f8b9b139c5",
+    "../hidden_groups/laboratory.py": "773e1d94801532db071da79c01b0d332c9485b2fcabe0a380749729c9afb9ee8",
+    "../hidden_groups/observer.py": "9d8b232fe181e1b7c286368ff1bfd8aa19e1dd99916b8ea6e885d241ca789e4b",
+    "../hidden_timescale/observer_time.py": "6ced966c613472c00848a9f544de3ce49ddfea879ff3abb46c95c2f6499aff3d",
+    "../hidden_timescale/time_world.py": "b4cd4b4131bd19f2d8ed80bba7266d4e46c4a7d0a8c14a7999fcb7677baf42d5",
+    "../hidden_timescale/timescale.py": "15b71057906170d96974ce42ee373237bc34a8e70bcfc251ac552c352cb94391",
+    "../independent_instruments/switches.py": "68c9af43f80549f0547928578f8966a9d22a5c522fca6f1cefa25ec8fd91352a",
+    "../independent_instruments/worlds.py": "b73726ab486057ded601667c42c6bcc50d67e599f5a90939ae7ad933b40b953d",
+    "../independent_routes/apparatus_routes.py": "0786037507b9f8d391fb788d808316c19977ce0adceb608081a26848f2b37895",
+    "../independent_routes/evaluate_routes.py": "00cb007046560364e588a6ca922745333361a5e6cad3a8ab29fd6a2029ac6946",
+    "../independent_routes/routes.py": "6e7cff6bdb372d62d2eeef152d4bd03482acb96331c5dc8933212a2600b79d6a",
+    "../independent_routes/routing.py": "9ed8e00c9df6e42ae7462c3f71d195990db59ce3b5ca9a554b57de407533b5c8",
+    "../prediction_control/apparatus.py": "d8b3e30780aa75429a6369c99ee2b5f624163485ae5e576a1344ebed16bb0404",
+    "../prediction_control/control.py": "d0766180f542faf402b00eb177f586dc17413e110df6289ff176e9cdb936948a",
+    "../prediction_control/evaluate.py": "541253cf634aee8af582294acd8a6bf640f1b90fa72a6d66c9e8092407d9910e",
+    "../prediction_control/forecast.py": "ba3ceb9827a9d4def17040f4a1194bd53509c67e1e1e78398ac8ac86ac0c8494",
+    "../self_calibration/calibration.py": "0b57486b9cc4f13ec9e45e68aa398f1f171da7c5c681bf5e135589cf8840d6de",
+    "../self_calibration/groups.py": "e658ccb0d1155876e2073db480ce5afbd010f707a09f8cbc6e1101278610f53d",
+    "../when_to_stop/exact_paths.py": "eade29897788511d5a42a40c563b9aa6719a596f4f29aae5b05c8f2774a1cf3e",
+    "../when_to_stop/stopping.py": "362b7d4f6046c4b6255123b4f3631d252a89897ae2498bed3d123963e1c7a085",
+    "../when_to_stop/trials.py": "910b8cc296b5bbd5efe50ef6c05daa28c728e22b6affea1852fb760fdf69c7a8",
+    "PROTOCOL.md": "639bc3c2aa3369dd6a3560424bf5326fad61edc34608425425aff2e013abf4fb",
+    "expand.py": "3a0fccd683f0f956586f2de4d617de52cde8ebb99eef7c6591ac5eee60089566",
+    "range_policy.py": "e39525aa480ca6346ee30666a64f1b5fc805e436dcde915f6bda6aa402c08fd4",
+    "range_world.py": "379b6c6afe6548f965eff99d3e21434e6439676d8c72a30cf2ac3c80601c8ffd"
+  },
+  "summary": {
+    "all": {
+      "adaptive": {
+        "available": 2998,
+        "bad_first": 50,
+        "bad_wiring": 0,
+        "challenged": 3006,
+        "corrected": 42,
+        "empty": 375,
+        "expanded": 1982,
+        "expanded_at": [
+          248,
+          1453,
+          281
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 1946,
+        "held": 1099,
+        "issued_at": [
+          1246,
+          1447,
+          304
+        ],
+        "mean": {
+          "audit_reads": 1305.0478515625,
+          "audit_words": 4179.63427734375,
+          "discovery": 1043.625,
+          "exact": 37138.0,
+          "extra_bands": 0.535400390625,
+          "grouped": 18129.8125,
+          "read_cost": 5872.255615234375,
+          "readings": 2348.6728515625,
+          "word_passes": 59447.44677734375
+        },
+        "refusals": 51,
+        "retried": 42,
+        "right": 2997,
+        "total": {
+          "audit_reads": 5345476,
+          "audit_words": 17119782,
+          "discovery": 4274688,
+          "exact": 152117248,
+          "extra_bands": 2193,
+          "grouped": 74259712,
+          "read_cost": 24052759,
+          "readings": 9620164,
+          "word_passes": 243496742
+        },
+        "worlds": 4096,
+        "wrong": 0
+      },
+      "fallback": {
+        "available": 3072,
+        "bad_first": 23,
+        "bad_wiring": 0,
+        "challenged": 3072,
+        "corrected": 23,
+        "empty": 384,
+        "expanded": 3077,
+        "expanded_at": [
+          3077,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 2048,
+        "held": 1025,
+        "issued_at": [
+          2807,
+          264,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1325.4755859375,
+          "audit_words": 4253.965087890625,
+          "discovery": 801.25,
+          "exact": 54290.0,
+          "extra_bands": 1.50244140625,
+          "grouped": 0.0,
+          "read_cost": 5317.410888671875,
+          "readings": 2126.7255859375,
+          "word_passes": 58543.965087890625
+        },
+        "refusals": 24,
+        "retried": 23,
+        "right": 3071,
+        "total": {
+          "audit_reads": 5429148,
+          "audit_words": 17424241,
+          "discovery": 3281920,
+          "exact": 222371840,
+          "extra_bands": 6154,
+          "grouped": 0,
+          "read_cost": 21780115,
+          "readings": 8711068,
+          "word_passes": 239796081
+        },
+        "worlds": 4096,
+        "wrong": 0
+      },
+      "narrow": {
+        "available": 1024,
+        "bad_first": 16,
+        "bad_wiring": 0,
+        "challenged": 1024,
+        "corrected": 16,
+        "empty": 128,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 3072,
+        "issued_at": [
+          1003,
+          21,
+          0
+        ],
+        "mean": {
+          "audit_reads": 406.0283203125,
+          "audit_words": 422.13818359375,
+          "discovery": 1282.625,
+          "exact": 38996.0,
+          "extra_bands": 0.0,
+          "grouped": 0.0,
+          "read_cost": 4222.791748046875,
+          "readings": 1688.6533203125,
+          "word_passes": 39418.13818359375
+        },
+        "refusals": 16,
+        "retried": 16,
+        "right": 1024,
+        "total": {
+          "audit_reads": 1663092,
+          "audit_words": 1729078,
+          "discovery": 5253632,
+          "exact": 159727616,
+          "extra_bands": 0,
+          "grouped": 0,
+          "read_cost": 17296555,
+          "readings": 6916724,
+          "word_passes": 161456694
+        },
+        "worlds": 4096,
+        "wrong": 0
+      },
+      "wide": {
+        "available": 3072,
+        "bad_first": 36,
+        "bad_wiring": 0,
+        "challenged": 3072,
+        "corrected": 36,
+        "empty": 384,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 1025,
+        "issued_at": [
+          2794,
+          277,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1330.7021484375,
+          "audit_words": 4268.19580078125,
+          "discovery": 802.875,
+          "exact": 58650.0,
+          "extra_bands": 2.0,
+          "grouped": 0.0,
+          "read_cost": 5334.54345703125,
+          "readings": 2133.5771484375,
+          "word_passes": 62918.19580078125
+        },
+        "refusals": 37,
+        "retried": 36,
+        "right": 3071,
+        "total": {
+          "audit_reads": 5450556,
+          "audit_words": 17482530,
+          "discovery": 3288576,
+          "exact": 240230400,
+          "extra_bands": 8192,
+          "grouped": 0,
+          "read_cost": 21850290,
+          "readings": 8739132,
+          "word_passes": 257712930
+        },
+        "worlds": 4096,
+        "wrong": 0
+      }
+    },
+    "far": {
+      "adaptive": {
+        "available": 987,
+        "bad_first": 0,
+        "bad_wiring": 0,
+        "challenged": 987,
+        "corrected": 0,
+        "empty": 124,
+        "expanded": 987,
+        "expanded_at": [
+          31,
+          777,
+          179
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 985,
+        "held": 38,
+        "issued_at": [
+          29,
+          778,
+          179
+        ],
+        "mean": {
+          "audit_reads": 1847.9296875,
+          "audit_words": 9523.3515625,
+          "discovery": 1118.0,
+          "exact": 46384.0,
+          "extra_bands": 0.9658203125,
+          "grouped": 20596.8125,
+          "read_cost": 7415.53515625,
+          "readings": 2965.9296875,
+          "word_passes": 76504.1640625
+        },
+        "refusals": 1,
+        "retried": 0,
+        "right": 986,
+        "total": {
+          "audit_reads": 1892280,
+          "audit_words": 9751912,
+          "discovery": 1144832,
+          "exact": 47497216,
+          "extra_bands": 989,
+          "grouped": 21091136,
+          "read_cost": 7593508,
+          "readings": 3037112,
+          "word_passes": 78340264
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "fallback": {
+        "available": 1024,
+        "bad_first": 0,
+        "bad_wiring": 0,
+        "challenged": 1024,
+        "corrected": 0,
+        "empty": 128,
+        "expanded": 1024,
+        "expanded_at": [
+          1024,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 1024,
+        "held": 1,
+        "issued_at": [
+          814,
+          209,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1917.0,
+          "audit_words": 9876.3125,
+          "discovery": 617.5,
+          "exact": 34728.0,
+          "extra_bands": 2.0,
+          "grouped": 0.0,
+          "read_cost": 6336.4287109375,
+          "readings": 2534.5,
+          "word_passes": 44604.3125
+        },
+        "refusals": 1,
+        "retried": 0,
+        "right": 1023,
+        "total": {
+          "audit_reads": 1963008,
+          "audit_words": 10113344,
+          "discovery": 632320,
+          "exact": 35561472,
+          "extra_bands": 2048,
+          "grouped": 0,
+          "read_cost": 6488503,
+          "readings": 2595328,
+          "word_passes": 45674816
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "narrow": {
+        "available": 0,
+        "bad_first": 0,
+        "bad_wiring": 0,
+        "challenged": 0,
+        "corrected": 0,
+        "empty": 0,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 1024,
+        "issued_at": [
+          0,
+          0,
+          0
+        ],
+        "mean": {
+          "audit_reads": 0.0,
+          "audit_words": 0.0,
+          "discovery": 1536.0,
+          "exact": 49152.0,
+          "extra_bands": 0.0,
+          "grouped": 0.0,
+          "read_cost": 3841.7998046875,
+          "readings": 1536.0,
+          "word_passes": 49152.0
+        },
+        "refusals": 0,
+        "retried": 0,
+        "right": 0,
+        "total": {
+          "audit_reads": 0,
+          "audit_words": 0,
+          "discovery": 1572864,
+          "exact": 50331648,
+          "extra_bands": 0,
+          "grouped": 0,
+          "read_cost": 3934003,
+          "readings": 1572864,
+          "word_passes": 50331648
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "wide": {
+        "available": 1024,
+        "bad_first": 0,
+        "bad_wiring": 0,
+        "challenged": 1024,
+        "corrected": 0,
+        "empty": 128,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 1,
+        "issued_at": [
+          814,
+          209,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1917.0,
+          "audit_words": 9876.3125,
+          "discovery": 617.5,
+          "exact": 34728.0,
+          "extra_bands": 2.0,
+          "grouped": 0.0,
+          "read_cost": 6336.4287109375,
+          "readings": 2534.5,
+          "word_passes": 44604.3125
+        },
+        "refusals": 1,
+        "retried": 0,
+        "right": 1023,
+        "total": {
+          "audit_reads": 1963008,
+          "audit_words": 10113344,
+          "discovery": 632320,
+          "exact": 35561472,
+          "extra_bands": 2048,
+          "grouped": 0,
+          "read_cost": 6488503,
+          "readings": 2595328,
+          "word_passes": 45674816
+        },
+        "worlds": 1024,
+        "wrong": 0
+      }
+    },
+    "flat": {
+      "adaptive": {
+        "available": 0,
+        "bad_first": 0,
+        "bad_wiring": 0,
+        "challenged": 0,
+        "corrected": 0,
+        "empty": 0,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 1024,
+        "issued_at": [
+          0,
+          0,
+          0
+        ],
+        "mean": {
+          "audit_reads": 0.0,
+          "audit_words": 0.0,
+          "discovery": 1536.0,
+          "exact": 49152.0,
+          "extra_bands": 0.0,
+          "grouped": 34560.0,
+          "read_cost": 3840.583984375,
+          "readings": 1536.0,
+          "word_passes": 83712.0
+        },
+        "refusals": 0,
+        "retried": 0,
+        "right": 0,
+        "total": {
+          "audit_reads": 0,
+          "audit_words": 0,
+          "discovery": 1572864,
+          "exact": 50331648,
+          "extra_bands": 0,
+          "grouped": 35389440,
+          "read_cost": 3932758,
+          "readings": 1572864,
+          "word_passes": 85721088
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "fallback": {
+        "available": 0,
+        "bad_first": 0,
+        "bad_wiring": 0,
+        "challenged": 0,
+        "corrected": 0,
+        "empty": 0,
+        "expanded": 1024,
+        "expanded_at": [
+          1024,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 1024,
+        "issued_at": [
+          0,
+          0,
+          0
+        ],
+        "mean": {
+          "audit_reads": 0.0,
+          "audit_words": 0.0,
+          "discovery": 1536.0,
+          "exact": 147456.0,
+          "extra_bands": 2.0,
+          "grouped": 0.0,
+          "read_cost": 3840.583984375,
+          "readings": 1536.0,
+          "word_passes": 147456.0
+        },
+        "refusals": 0,
+        "retried": 0,
+        "right": 0,
+        "total": {
+          "audit_reads": 0,
+          "audit_words": 0,
+          "discovery": 1572864,
+          "exact": 150994944,
+          "extra_bands": 2048,
+          "grouped": 0,
+          "read_cost": 3932758,
+          "readings": 1572864,
+          "word_passes": 150994944
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "narrow": {
+        "available": 0,
+        "bad_first": 0,
+        "bad_wiring": 0,
+        "challenged": 0,
+        "corrected": 0,
+        "empty": 0,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 1024,
+        "issued_at": [
+          0,
+          0,
+          0
+        ],
+        "mean": {
+          "audit_reads": 0.0,
+          "audit_words": 0.0,
+          "discovery": 1536.0,
+          "exact": 49152.0,
+          "extra_bands": 0.0,
+          "grouped": 0.0,
+          "read_cost": 3840.583984375,
+          "readings": 1536.0,
+          "word_passes": 49152.0
+        },
+        "refusals": 0,
+        "retried": 0,
+        "right": 0,
+        "total": {
+          "audit_reads": 0,
+          "audit_words": 0,
+          "discovery": 1572864,
+          "exact": 50331648,
+          "extra_bands": 0,
+          "grouped": 0,
+          "read_cost": 3932758,
+          "readings": 1572864,
+          "word_passes": 50331648
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "wide": {
+        "available": 0,
+        "bad_first": 0,
+        "bad_wiring": 0,
+        "challenged": 0,
+        "corrected": 0,
+        "empty": 0,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 1024,
+        "issued_at": [
+          0,
+          0,
+          0
+        ],
+        "mean": {
+          "audit_reads": 0.0,
+          "audit_words": 0.0,
+          "discovery": 1536.0,
+          "exact": 147456.0,
+          "extra_bands": 2.0,
+          "grouped": 0.0,
+          "read_cost": 3840.583984375,
+          "readings": 1536.0,
+          "word_passes": 147456.0
+        },
+        "refusals": 0,
+        "retried": 0,
+        "right": 0,
+        "total": {
+          "audit_reads": 0,
+          "audit_words": 0,
+          "discovery": 1572864,
+          "exact": 150994944,
+          "extra_bands": 2048,
+          "grouped": 0,
+          "read_cost": 3932758,
+          "readings": 1572864,
+          "word_passes": 150994944
+        },
+        "worlds": 1024,
+        "wrong": 0
+      }
+    },
+    "long": {
+      "adaptive": {
+        "available": 1974,
+        "bad_first": 34,
+        "bad_wiring": 0,
+        "challenged": 1982,
+        "corrected": 26,
+        "empty": 247,
+        "expanded": 1982,
+        "expanded_at": [
+          248,
+          1453,
+          281
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 1946,
+        "held": 75,
+        "issued_at": [
+          243,
+          1426,
+          304
+        ],
+        "mean": {
+          "audit_reads": 1798.0390625,
+          "audit_words": 7514.9921875,
+          "discovery": 1058.0,
+          "exact": 45436.0,
+          "extra_bands": 1.07080078125,
+          "grouped": 18965.5625,
+          "read_cost": 7139.79638671875,
+          "readings": 2856.0390625,
+          "word_passes": 71916.5546875
+        },
+        "refusals": 35,
+        "retried": 26,
+        "right": 1973,
+        "total": {
+          "audit_reads": 3682384,
+          "audit_words": 15390704,
+          "discovery": 2166784,
+          "exact": 93052928,
+          "extra_bands": 2193,
+          "grouped": 38841472,
+          "read_cost": 14622303,
+          "readings": 5849168,
+          "word_passes": 147285104
+        },
+        "worlds": 2048,
+        "wrong": 0
+      },
+      "fallback": {
+        "available": 2048,
+        "bad_first": 6,
+        "bad_wiring": 0,
+        "challenged": 2048,
+        "corrected": 6,
+        "empty": 256,
+        "expanded": 2048,
+        "expanded_at": [
+          2048,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 2048,
+        "held": 1,
+        "issued_at": [
+          1804,
+          243,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1838.0625,
+          "audit_words": 7660.845703125,
+          "discovery": 573.25,
+          "exact": 30468.0,
+          "extra_bands": 2.0,
+          "grouped": 0.0,
+          "read_cost": 6028.0263671875,
+          "readings": 2411.3125,
+          "word_passes": 38128.845703125
+        },
+        "refusals": 7,
+        "retried": 6,
+        "right": 2047,
+        "total": {
+          "audit_reads": 3764352,
+          "audit_words": 15689412,
+          "discovery": 1174016,
+          "exact": 62398464,
+          "extra_bands": 4096,
+          "grouped": 0,
+          "read_cost": 12345398,
+          "readings": 4938368,
+          "word_passes": 78087876
+        },
+        "worlds": 2048,
+        "wrong": 0
+      },
+      "narrow": {
+        "available": 0,
+        "bad_first": 0,
+        "bad_wiring": 0,
+        "challenged": 0,
+        "corrected": 0,
+        "empty": 0,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 2048,
+        "issued_at": [
+          0,
+          0,
+          0
+        ],
+        "mean": {
+          "audit_reads": 0.0,
+          "audit_words": 0.0,
+          "discovery": 1536.0,
+          "exact": 49152.0,
+          "extra_bands": 0.0,
+          "grouped": 0.0,
+          "read_cost": 3840.86865234375,
+          "readings": 1536.0,
+          "word_passes": 49152.0
+        },
+        "refusals": 0,
+        "retried": 0,
+        "right": 0,
+        "total": {
+          "audit_reads": 0,
+          "audit_words": 0,
+          "discovery": 3145728,
+          "exact": 100663296,
+          "extra_bands": 0,
+          "grouped": 0,
+          "read_cost": 7866099,
+          "readings": 3145728,
+          "word_passes": 100663296
+        },
+        "worlds": 2048,
+        "wrong": 0
+      },
+      "wide": {
+        "available": 2048,
+        "bad_first": 6,
+        "bad_wiring": 0,
+        "challenged": 2048,
+        "corrected": 6,
+        "empty": 256,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 1,
+        "issued_at": [
+          1804,
+          243,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1838.0625,
+          "audit_words": 7660.845703125,
+          "discovery": 573.25,
+          "exact": 30468.0,
+          "extra_bands": 2.0,
+          "grouped": 0.0,
+          "read_cost": 6028.0263671875,
+          "readings": 2411.3125,
+          "word_passes": 38128.845703125
+        },
+        "refusals": 7,
+        "retried": 6,
+        "right": 2047,
+        "total": {
+          "audit_reads": 3764352,
+          "audit_words": 15689412,
+          "discovery": 1174016,
+          "exact": 62398464,
+          "extra_bands": 4096,
+          "grouped": 0,
+          "read_cost": 12345398,
+          "readings": 4938368,
+          "word_passes": 78087876
+        },
+        "worlds": 2048,
+        "wrong": 0
+      }
+    },
+    "long_changing": {
+      "adaptive": {
+        "available": 991,
+        "bad_first": 17,
+        "bad_wiring": 0,
+        "challenged": 995,
+        "corrected": 13,
+        "empty": 129,
+        "expanded": 995,
+        "expanded_at": [
+          128,
+          727,
+          140
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 978,
+        "held": 33,
+        "issued_at": [
+          128,
+          710,
+          153
+        ],
+        "mean": {
+          "audit_reads": 1797.0234375,
+          "audit_words": 7446.921875,
+          "discovery": 1053.0,
+          "exact": 45432.0,
+          "extra_bands": 1.0849609375,
+          "grouped": 18841.6875,
+          "read_cost": 7123.7880859375,
+          "readings": 2850.0234375,
+          "word_passes": 71720.609375
+        },
+        "refusals": 17,
+        "retried": 13,
+        "right": 991,
+        "total": {
+          "audit_reads": 1840152,
+          "audit_words": 7625648,
+          "discovery": 1078272,
+          "exact": 46522368,
+          "extra_bands": 1111,
+          "grouped": 19293888,
+          "read_cost": 7294759,
+          "readings": 2918424,
+          "word_passes": 73441904
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "fallback": {
+        "available": 1024,
+        "bad_first": 3,
+        "bad_wiring": 0,
+        "challenged": 1024,
+        "corrected": 3,
+        "empty": 132,
+        "expanded": 1024,
+        "expanded_at": [
+          1024,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 1024,
+        "held": 0,
+        "issued_at": [
+          906,
+          118,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1829.306640625,
+          "audit_words": 7555.2060546875,
+          "discovery": 571.0,
+          "exact": 30240.0,
+          "extra_bands": 2.0,
+          "grouped": 0.0,
+          "read_cost": 5999.6689453125,
+          "readings": 2400.306640625,
+          "word_passes": 37795.2060546875
+        },
+        "refusals": 3,
+        "retried": 3,
+        "right": 1024,
+        "total": {
+          "audit_reads": 1873210,
+          "audit_words": 7736531,
+          "discovery": 584704,
+          "exact": 30965760,
+          "extra_bands": 2048,
+          "grouped": 0,
+          "read_cost": 6143661,
+          "readings": 2457914,
+          "word_passes": 38702291
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "narrow": {
+        "available": 0,
+        "bad_first": 0,
+        "bad_wiring": 0,
+        "challenged": 0,
+        "corrected": 0,
+        "empty": 0,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 1024,
+        "issued_at": [
+          0,
+          0,
+          0
+        ],
+        "mean": {
+          "audit_reads": 0.0,
+          "audit_words": 0.0,
+          "discovery": 1536.0,
+          "exact": 49152.0,
+          "extra_bands": 0.0,
+          "grouped": 0.0,
+          "read_cost": 3840.0517578125,
+          "readings": 1536.0,
+          "word_passes": 49152.0
+        },
+        "refusals": 0,
+        "retried": 0,
+        "right": 0,
+        "total": {
+          "audit_reads": 0,
+          "audit_words": 0,
+          "discovery": 1572864,
+          "exact": 50331648,
+          "extra_bands": 0,
+          "grouped": 0,
+          "read_cost": 3932213,
+          "readings": 1572864,
+          "word_passes": 50331648
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "wide": {
+        "available": 1024,
+        "bad_first": 3,
+        "bad_wiring": 0,
+        "challenged": 1024,
+        "corrected": 3,
+        "empty": 132,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 0,
+        "issued_at": [
+          906,
+          118,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1829.306640625,
+          "audit_words": 7555.2060546875,
+          "discovery": 571.0,
+          "exact": 30240.0,
+          "extra_bands": 2.0,
+          "grouped": 0.0,
+          "read_cost": 5999.6689453125,
+          "readings": 2400.306640625,
+          "word_passes": 37795.2060546875
+        },
+        "refusals": 3,
+        "retried": 3,
+        "right": 1024,
+        "total": {
+          "audit_reads": 1873210,
+          "audit_words": 7736531,
+          "discovery": 584704,
+          "exact": 30965760,
+          "extra_bands": 2048,
+          "grouped": 0,
+          "read_cost": 6143661,
+          "readings": 2457914,
+          "word_passes": 38702291
+        },
+        "worlds": 1024,
+        "wrong": 0
+      }
+    },
+    "long_steady": {
+      "adaptive": {
+        "available": 983,
+        "bad_first": 17,
+        "bad_wiring": 0,
+        "challenged": 987,
+        "corrected": 13,
+        "empty": 118,
+        "expanded": 987,
+        "expanded_at": [
+          120,
+          726,
+          141
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 968,
+        "held": 42,
+        "issued_at": [
+          115,
+          716,
+          151
+        ],
+        "mean": {
+          "audit_reads": 1799.0546875,
+          "audit_words": 7583.0625,
+          "discovery": 1063.0,
+          "exact": 45440.0,
+          "extra_bands": 1.056640625,
+          "grouped": 19089.4375,
+          "read_cost": 7155.8046875,
+          "readings": 2862.0546875,
+          "word_passes": 72112.5
+        },
+        "refusals": 18,
+        "retried": 13,
+        "right": 982,
+        "total": {
+          "audit_reads": 1842232,
+          "audit_words": 7765056,
+          "discovery": 1088512,
+          "exact": 46530560,
+          "extra_bands": 1082,
+          "grouped": 19547584,
+          "read_cost": 7327544,
+          "readings": 2930744,
+          "word_passes": 73843200
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "fallback": {
+        "available": 1024,
+        "bad_first": 3,
+        "bad_wiring": 0,
+        "challenged": 1024,
+        "corrected": 3,
+        "empty": 124,
+        "expanded": 1024,
+        "expanded_at": [
+          1024,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 1024,
+        "held": 1,
+        "issued_at": [
+          898,
+          125,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1846.818359375,
+          "audit_words": 7766.4853515625,
+          "discovery": 575.5,
+          "exact": 30696.0,
+          "extra_bands": 2.0,
+          "grouped": 0.0,
+          "read_cost": 6056.3837890625,
+          "readings": 2422.318359375,
+          "word_passes": 38462.4853515625
+        },
+        "refusals": 4,
+        "retried": 3,
+        "right": 1023,
+        "total": {
+          "audit_reads": 1891142,
+          "audit_words": 7952881,
+          "discovery": 589312,
+          "exact": 31432704,
+          "extra_bands": 2048,
+          "grouped": 0,
+          "read_cost": 6201737,
+          "readings": 2480454,
+          "word_passes": 39385585
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "narrow": {
+        "available": 0,
+        "bad_first": 0,
+        "bad_wiring": 0,
+        "challenged": 0,
+        "corrected": 0,
+        "empty": 0,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 1024,
+        "issued_at": [
+          0,
+          0,
+          0
+        ],
+        "mean": {
+          "audit_reads": 0.0,
+          "audit_words": 0.0,
+          "discovery": 1536.0,
+          "exact": 49152.0,
+          "extra_bands": 0.0,
+          "grouped": 0.0,
+          "read_cost": 3841.685546875,
+          "readings": 1536.0,
+          "word_passes": 49152.0
+        },
+        "refusals": 0,
+        "retried": 0,
+        "right": 0,
+        "total": {
+          "audit_reads": 0,
+          "audit_words": 0,
+          "discovery": 1572864,
+          "exact": 50331648,
+          "extra_bands": 0,
+          "grouped": 0,
+          "read_cost": 3933886,
+          "readings": 1572864,
+          "word_passes": 50331648
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "wide": {
+        "available": 1024,
+        "bad_first": 3,
+        "bad_wiring": 0,
+        "challenged": 1024,
+        "corrected": 3,
+        "empty": 124,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 1,
+        "issued_at": [
+          898,
+          125,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1846.818359375,
+          "audit_words": 7766.4853515625,
+          "discovery": 575.5,
+          "exact": 30696.0,
+          "extra_bands": 2.0,
+          "grouped": 0.0,
+          "read_cost": 6056.3837890625,
+          "readings": 2422.318359375,
+          "word_passes": 38462.4853515625
+        },
+        "refusals": 4,
+        "retried": 3,
+        "right": 1023,
+        "total": {
+          "audit_reads": 1891142,
+          "audit_words": 7952881,
+          "discovery": 589312,
+          "exact": 31432704,
+          "extra_bands": 2048,
+          "grouped": 0,
+          "read_cost": 6201737,
+          "readings": 2480454,
+          "word_passes": 39385585
+        },
+        "worlds": 1024,
+        "wrong": 0
+      }
+    },
+    "middle": {
+      "adaptive": {
+        "available": 987,
+        "bad_first": 34,
+        "bad_wiring": 0,
+        "challenged": 995,
+        "corrected": 26,
+        "empty": 123,
+        "expanded": 995,
+        "expanded_at": [
+          217,
+          676,
+          102
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 961,
+        "held": 37,
+        "issued_at": [
+          214,
+          648,
+          125
+        ],
+        "mean": {
+          "audit_reads": 1748.1484375,
+          "audit_words": 5506.6328125,
+          "discovery": 998.0,
+          "exact": 44488.0,
+          "extra_bands": 1.17578125,
+          "grouped": 17334.3125,
+          "read_cost": 6864.0576171875,
+          "readings": 2746.1484375,
+          "word_passes": 67328.9453125
+        },
+        "refusals": 34,
+        "retried": 26,
+        "right": 987,
+        "total": {
+          "audit_reads": 1790104,
+          "audit_words": 5638792,
+          "discovery": 1021952,
+          "exact": 45555712,
+          "extra_bands": 1204,
+          "grouped": 17750336,
+          "read_cost": 7028795,
+          "readings": 2812056,
+          "word_passes": 68944840
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "fallback": {
+        "available": 1024,
+        "bad_first": 6,
+        "bad_wiring": 0,
+        "challenged": 1024,
+        "corrected": 6,
+        "empty": 128,
+        "expanded": 1024,
+        "expanded_at": [
+          1024,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 1024,
+        "held": 0,
+        "issued_at": [
+          990,
+          34,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1759.125,
+          "audit_words": 5445.37890625,
+          "discovery": 529.0,
+          "exact": 26208.0,
+          "extra_bands": 2.0,
+          "grouped": 0.0,
+          "read_cost": 5719.6240234375,
+          "readings": 2288.125,
+          "word_passes": 31653.37890625
+        },
+        "refusals": 6,
+        "retried": 6,
+        "right": 1024,
+        "total": {
+          "audit_reads": 1801344,
+          "audit_words": 5576068,
+          "discovery": 541696,
+          "exact": 26836992,
+          "extra_bands": 2048,
+          "grouped": 0,
+          "read_cost": 5856895,
+          "readings": 2343040,
+          "word_passes": 32413060
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "narrow": {
+        "available": 0,
+        "bad_first": 0,
+        "bad_wiring": 0,
+        "challenged": 0,
+        "corrected": 0,
+        "empty": 0,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 1024,
+        "issued_at": [
+          0,
+          0,
+          0
+        ],
+        "mean": {
+          "audit_reads": 0.0,
+          "audit_words": 0.0,
+          "discovery": 1536.0,
+          "exact": 49152.0,
+          "extra_bands": 0.0,
+          "grouped": 0.0,
+          "read_cost": 3839.9375,
+          "readings": 1536.0,
+          "word_passes": 49152.0
+        },
+        "refusals": 0,
+        "retried": 0,
+        "right": 0,
+        "total": {
+          "audit_reads": 0,
+          "audit_words": 0,
+          "discovery": 1572864,
+          "exact": 50331648,
+          "extra_bands": 0,
+          "grouped": 0,
+          "read_cost": 3932096,
+          "readings": 1572864,
+          "word_passes": 50331648
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "wide": {
+        "available": 1024,
+        "bad_first": 6,
+        "bad_wiring": 0,
+        "challenged": 1024,
+        "corrected": 6,
+        "empty": 128,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 0,
+        "issued_at": [
+          990,
+          34,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1759.125,
+          "audit_words": 5445.37890625,
+          "discovery": 529.0,
+          "exact": 26208.0,
+          "extra_bands": 2.0,
+          "grouped": 0.0,
+          "read_cost": 5719.6240234375,
+          "readings": 2288.125,
+          "word_passes": 31653.37890625
+        },
+        "refusals": 6,
+        "retried": 6,
+        "right": 1024,
+        "total": {
+          "audit_reads": 1801344,
+          "audit_words": 5576068,
+          "discovery": 541696,
+          "exact": 26836992,
+          "extra_bands": 2048,
+          "grouped": 0,
+          "read_cost": 5856895,
+          "readings": 2343040,
+          "word_passes": 32413060
+        },
+        "worlds": 1024,
+        "wrong": 0
+      }
+    },
+    "near": {
+      "adaptive": {
+        "available": 1024,
+        "bad_first": 16,
+        "bad_wiring": 0,
+        "challenged": 1024,
+        "corrected": 16,
+        "empty": 128,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 0,
+        "issued_at": [
+          1003,
+          21,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1624.11328125,
+          "audit_words": 1688.552734375,
+          "discovery": 522.5,
+          "exact": 8528.0,
+          "extra_bands": 0.0,
+          "grouped": 28.125,
+          "read_cost": 5368.845703125,
+          "readings": 2146.61328125,
+          "word_passes": 10244.677734375
+        },
+        "refusals": 16,
+        "retried": 16,
+        "right": 1024,
+        "total": {
+          "audit_reads": 1663092,
+          "audit_words": 1729078,
+          "discovery": 535040,
+          "exact": 8732672,
+          "extra_bands": 0,
+          "grouped": 28800,
+          "read_cost": 5497698,
+          "readings": 2198132,
+          "word_passes": 10490550
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "fallback": {
+        "available": 1024,
+        "bad_first": 17,
+        "bad_wiring": 0,
+        "challenged": 1024,
+        "corrected": 17,
+        "empty": 128,
+        "expanded": 5,
+        "expanded_at": [
+          5,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 0,
+        "issued_at": [
+          1003,
+          21,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1625.77734375,
+          "audit_words": 1694.1689453125,
+          "discovery": 522.5,
+          "exact": 8768.0,
+          "extra_bands": 0.009765625,
+          "grouped": 0.0,
+          "read_cost": 5373.0068359375,
+          "readings": 2148.27734375,
+          "word_passes": 10462.1689453125
+        },
+        "refusals": 17,
+        "retried": 17,
+        "right": 1024,
+        "total": {
+          "audit_reads": 1664796,
+          "audit_words": 1734829,
+          "discovery": 535040,
+          "exact": 8978432,
+          "extra_bands": 10,
+          "grouped": 0,
+          "read_cost": 5501959,
+          "readings": 2199836,
+          "word_passes": 10713261
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "narrow": {
+        "available": 1024,
+        "bad_first": 16,
+        "bad_wiring": 0,
+        "challenged": 1024,
+        "corrected": 16,
+        "empty": 128,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 0,
+        "issued_at": [
+          1003,
+          21,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1624.11328125,
+          "audit_words": 1688.552734375,
+          "discovery": 522.5,
+          "exact": 8528.0,
+          "extra_bands": 0.0,
+          "grouped": 0.0,
+          "read_cost": 5368.845703125,
+          "readings": 2146.61328125,
+          "word_passes": 10216.552734375
+        },
+        "refusals": 16,
+        "retried": 16,
+        "right": 1024,
+        "total": {
+          "audit_reads": 1663092,
+          "audit_words": 1729078,
+          "discovery": 535040,
+          "exact": 8732672,
+          "extra_bands": 0,
+          "grouped": 0,
+          "read_cost": 5497698,
+          "readings": 2198132,
+          "word_passes": 10461750
+        },
+        "worlds": 1024,
+        "wrong": 0
+      },
+      "wide": {
+        "available": 1024,
+        "bad_first": 30,
+        "bad_wiring": 0,
+        "challenged": 1024,
+        "corrected": 30,
+        "empty": 128,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 0,
+        "issued_at": [
+          990,
+          34,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1646.68359375,
+          "audit_words": 1751.091796875,
+          "discovery": 529.0,
+          "exact": 26208.0,
+          "extra_bands": 2.0,
+          "grouped": 0.0,
+          "read_cost": 5441.537109375,
+          "readings": 2175.68359375,
+          "word_passes": 27959.091796875
+        },
+        "refusals": 30,
+        "retried": 30,
+        "right": 1024,
+        "total": {
+          "audit_reads": 1686204,
+          "audit_words": 1793118,
+          "discovery": 541696,
+          "exact": 26836992,
+          "extra_bands": 2048,
+          "grouped": 0,
+          "read_cost": 5572134,
+          "readings": 2227900,
+          "word_passes": 28630110
+        },
+        "worlds": 1024,
+        "wrong": 0
+      }
+    },
+    "structured": {
+      "adaptive": {
+        "available": 2998,
+        "bad_first": 50,
+        "bad_wiring": 0,
+        "challenged": 3006,
+        "corrected": 42,
+        "empty": 375,
+        "expanded": 1982,
+        "expanded_at": [
+          248,
+          1453,
+          281
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 1946,
+        "held": 75,
+        "issued_at": [
+          1246,
+          1447,
+          304
+        ],
+        "mean": {
+          "audit_reads": 1740.0638020833333,
+          "audit_words": 5572.845703125,
+          "discovery": 879.5,
+          "exact": 33133.333333333336,
+          "extra_bands": 0.7138671875,
+          "grouped": 12653.083333333334,
+          "read_cost": 6549.4794921875,
+          "readings": 2619.5638020833335,
+          "word_passes": 51359.262369791664
+        },
+        "refusals": 51,
+        "retried": 42,
+        "right": 2997,
+        "total": {
+          "audit_reads": 5345476,
+          "audit_words": 17119782,
+          "discovery": 2701824,
+          "exact": 101785600,
+          "extra_bands": 2193,
+          "grouped": 38870272,
+          "read_cost": 20120001,
+          "readings": 8047300,
+          "word_passes": 157775654
+        },
+        "worlds": 3072,
+        "wrong": 0
+      },
+      "fallback": {
+        "available": 3072,
+        "bad_first": 23,
+        "bad_wiring": 0,
+        "challenged": 3072,
+        "corrected": 23,
+        "empty": 384,
+        "expanded": 2053,
+        "expanded_at": [
+          2053,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 2048,
+        "held": 1,
+        "issued_at": [
+          2807,
+          264,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1767.30078125,
+          "audit_words": 5671.953450520833,
+          "discovery": 556.3333333333334,
+          "exact": 23234.666666666668,
+          "extra_bands": 1.3365885416666667,
+          "grouped": 0.0,
+          "read_cost": 5809.6865234375,
+          "readings": 2323.6341145833335,
+          "word_passes": 28906.6201171875
+        },
+        "refusals": 24,
+        "retried": 23,
+        "right": 3071,
+        "total": {
+          "audit_reads": 5429148,
+          "audit_words": 17424241,
+          "discovery": 1709056,
+          "exact": 71376896,
+          "extra_bands": 4106,
+          "grouped": 0,
+          "read_cost": 17847357,
+          "readings": 7138204,
+          "word_passes": 88801137
+        },
+        "worlds": 3072,
+        "wrong": 0
+      },
+      "narrow": {
+        "available": 1024,
+        "bad_first": 16,
+        "bad_wiring": 0,
+        "challenged": 1024,
+        "corrected": 16,
+        "empty": 128,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 2048,
+        "issued_at": [
+          1003,
+          21,
+          0
+        ],
+        "mean": {
+          "audit_reads": 541.37109375,
+          "audit_words": 562.8509114583334,
+          "discovery": 1198.1666666666667,
+          "exact": 35610.666666666664,
+          "extra_bands": 0.0,
+          "grouped": 0.0,
+          "read_cost": 4350.1943359375,
+          "readings": 1739.5377604166667,
+          "word_passes": 36173.517578125
+        },
+        "refusals": 16,
+        "retried": 16,
+        "right": 1024,
+        "total": {
+          "audit_reads": 1663092,
+          "audit_words": 1729078,
+          "discovery": 3680768,
+          "exact": 109395968,
+          "extra_bands": 0,
+          "grouped": 0,
+          "read_cost": 13363797,
+          "readings": 5343860,
+          "word_passes": 111125046
+        },
+        "worlds": 3072,
+        "wrong": 0
+      },
+      "wide": {
+        "available": 3072,
+        "bad_first": 36,
+        "bad_wiring": 0,
+        "challenged": 3072,
+        "corrected": 36,
+        "empty": 384,
+        "expanded": 0,
+        "expanded_at": [
+          0,
+          0,
+          0
+        ],
+        "failed_setup": 0,
+        "first_contains_truth": 0,
+        "held": 1,
+        "issued_at": [
+          2794,
+          277,
+          0
+        ],
+        "mean": {
+          "audit_reads": 1774.26953125,
+          "audit_words": 5690.927734375,
+          "discovery": 558.5,
+          "exact": 29048.0,
+          "extra_bands": 2.0,
+          "grouped": 0.0,
+          "read_cost": 5832.529947916667,
+          "readings": 2332.76953125,
+          "word_passes": 34738.927734375
+        },
+        "refusals": 37,
+        "retried": 36,
+        "right": 3071,
+        "total": {
+          "audit_reads": 5450556,
+          "audit_words": 17482530,
+          "discovery": 1715712,
+          "exact": 89235456,
+          "extra_bands": 6144,
+          "grouped": 0,
+          "read_cost": 17917532,
+          "readings": 7166268,
+          "word_passes": 106717986
+        },
+        "worlds": 3072,
+        "wrong": 0
+      }
+    }
+  },
+  "thresholds": [
+    137600,
+    409600,
+    400
+  ],
+  "valid": 1024,
+  "validation": {
+    "all": {
+      "accuracy": 0.7243467425759093,
+      "adjacent": 0.5013059934934935,
+      "chosen": 277871,
+      "cost": 3834109,
+      "one": 192309,
+      "pairs": 383616,
+      "selected": 2997
+    },
+    "far": {
+      "accuracy": 0.7232505070993914,
+      "adjacent": 0.5018699290060852,
+      "chosen": 91280,
+      "cost": 1261884,
+      "one": 63340,
+      "pairs": 126208,
+      "selected": 986
+    },
+    "long": {
+      "accuracy": 0.724154998732894,
+      "adjacent": 0.501670995945261,
+      "chosen": 182881,
+      "cost": 2524735,
+      "one": 126694,
+      "pairs": 252544,
+      "selected": 1973
+    },
+    "long_changing": {
+      "accuracy": 0.7243393668012109,
+      "adjacent": 0.5012298183652876,
+      "chosen": 91881,
+      "cost": 1268845,
+      "one": 63580,
+      "pairs": 126848,
+      "selected": 991
+    },
+    "long_steady": {
+      "accuracy": 0.7239689409368636,
+      "adjacent": 0.502116216904277,
+      "chosen": 91000,
+      "cost": 1255890,
+      "one": 63114,
+      "pairs": 125696,
+      "selected": 982
+    },
+    "middle": {
+      "accuracy": 0.7250585739614995,
+      "adjacent": 0.50147226443769,
+      "chosen": 91601,
+      "cost": 1262851,
+      "one": 63354,
+      "pairs": 126336,
+      "selected": 987
+    },
+    "near": {
+      "accuracy": 0.7247161865234375,
+      "adjacent": 0.5006027221679688,
+      "chosen": 94990,
+      "cost": 1309374,
+      "one": 65615,
+      "pairs": 131072,
+      "selected": 1024
+    },
+    "structured": {
+      "accuracy": 0.7243467425759093,
+      "adjacent": 0.5013059934934935,
+      "chosen": 277871,
+      "cost": 3834109,
+      "one": 192309,
+      "pairs": 383616,
+      "selected": 2997
+    }
+  }
+}

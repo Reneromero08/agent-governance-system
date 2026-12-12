@@ -1,0 +1,175 @@
+{
+  "direct": {
+    "dependencies": {
+      "Expansion.event_counts": [],
+      "Expansion.fair_bound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Expansion.fair_xor": [],
+      "Expansion.fresh_root": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Expansion.gate_bound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Expansion.limit": [
+        "propext"
+      ],
+      "Expansion.pool": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Expansion.random_mask": [],
+      "Expansion.repeat_floor": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Expansion.root_bound": [
+        "propext"
+      ],
+      "Expansion.shared_budget": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Expansion.shorter_bound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Expansion.weighted": [
+        "propext"
+      ]
+    },
+    "lock_sha256": "ca78b8bd82e05c08a0a618d202c43ef246d950256b9361f73aa5a06bde87bc00",
+    "sha256": "fa19f69bc33382e99ee76b5d3f1ffd6e9abc25fe761d02eedb67247244044fd1",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "ca52b9aac8eb50165b3d3571da6a9463a160d5d0929388b9e8ab98f112d99a33",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "expansion_gate.mechanism.json",
+    "mechanism_id": "expansion_gate",
+    "mechanism_receipt_hash": "2ac977d3b6407053ed8d7be54d7db2b17c1a1105f239f82b72eba20887587606",
+    "numerical_results": [
+      {
+        "actual": 688.0,
+        "description": "Exact replay of predictors",
+        "error": null,
+        "passed": true,
+        "predicted": 688.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "predictors"
+      },
+      {
+        "actual": 137600.0,
+        "description": "Exact replay of gate",
+        "error": null,
+        "passed": true,
+        "predicted": 137600.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "gate"
+      },
+      {
+        "actual": 1024.0,
+        "description": "Exact replay of setups",
+        "error": null,
+        "passed": true,
+        "predicted": 1024.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "setups"
+      },
+      {
+        "actual": 1024.0,
+        "description": "Exact replay of valid",
+        "error": null,
+        "passed": true,
+        "predicted": 1024.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "valid"
+      },
+      {
+        "actual": 1024.0,
+        "description": "Exact replay of correct_roles",
+        "error": null,
+        "passed": true,
+        "predicted": 1024.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "correct_roles"
+      },
+      {
+        "actual": 13408582.0,
+        "description": "Exact replay of reads",
+        "error": null,
+        "passed": true,
+        "predicted": 13408582.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reads"
+      },
+      {
+        "actual": 20112866.0,
+        "description": "Exact replay of toggles",
+        "error": null,
+        "passed": true,
+        "predicted": 20112866.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "toggles"
+      },
+      {
+        "actual": 262144.0,
+        "description": "Exact replay of sensor_rows",
+        "error": null,
+        "passed": true,
+        "predicted": 262144.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sensor_rows"
+      }
+    ],
+    "record_sha256": "5f295dc70ab3b28b8052bda92bb9d7d2773c1c7d47a09200686df3ee23457282",
+    "upstream_receipt_hash": ""
+  },
+  "journal_sha256": "81a50dc3cb6cac4dca25f8090f240b37ef51c3503f874dbe0074e913037cbf7e",
+  "metrics": {
+    "correct_roles": 1024,
+    "gate": 137600,
+    "predictors": 688,
+    "reads": 13408582,
+    "sensor_rows": 262144,
+    "setups": 1024,
+    "toggles": 20112866,
+    "valid": 1024
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "ca52b9aac8eb50165b3d3571da6a9463a160d5d0929388b9e8ab98f112d99a33",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "expansion_gate.mechanism.json",
+      "mechanism_id": "expansion_gate",
+      "mechanism_receipt_hash": "2ac977d3b6407053ed8d7be54d7db2b17c1a1105f239f82b72eba20887587606",
+      "numerical_tests_passed": 8,
+      "numerical_tests_run": 8,
+      "producer": "formalgen_evidence",
+      "record_sha256": "5f295dc70ab3b28b8052bda92bb9d7d2773c1c7d47a09200686df3ee23457282"
+    },
+    "operation": "evidence_expansion_gate",
+    "parent_receipt_hash": "2ac977d3b6407053ed8d7be54d7db2b17c1a1105f239f82b72eba20887587606",
+    "post_sha256": "43d222d239ce717d7d2647433b75dd0ea82ca20fa834eb9bbd63aa882136dfc4",
+    "pre_sha256": "5f295dc70ab3b28b8052bda92bb9d7d2773c1c7d47a09200686df3ee23457282",
+    "pure_catalytic": false,
+    "receipt_hash": "4e1428ef68da8484afc676843523c3b223083b9b95c5744a48b49eb9b476b236",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

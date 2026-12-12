@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "expansion_challenge",
+  "title": "Combine expansion and fresh challenge errors",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/autonomous_expansion/Expansion.lean",
+  "entry_object": "cutoff",
+  "exit_object": "challenge",
+  "objects": [
+    {
+      "object_id": "cutoff",
+      "description": "Evidence threshold per group predictor.",
+      "fields": [
+        {
+          "name": "gate",
+          "label": "gate",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "evidence_ratio"
+          },
+          "lower": 137600,
+          "upper": 137600
+        }
+      ],
+      "witness": {
+        "gate": 137600
+      }
+    },
+    {
+      "object_id": "challenge",
+      "description": "Minimum evidence for each independent challenge condition.",
+      "fields": [
+        {
+          "name": "verify",
+          "label": "verify",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "challenge_threshold"
+          },
+          "lower": 400,
+          "upper": 400
+        }
+      ],
+      "witness": {
+        "verify": 400
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "expansion_challenge",
+      "src": "cutoff",
+      "dst": "challenge",
+      "law_expr": "The sum of the 688 group bounds and the two conditional challenge bounds is at most one percent.",
+      "provenance": "derived",
+      "domain_proof_id": "Expansion.shared_budget",
+      "assumptions": [
+        "Each challenge uses fresh independent blocks after choosing a proposal.",
+        "A wrong wiring or longer true lag gives fair tested differences. A true shorter lag repeats with conditional probability at least seven tenths on disjoint visits.",
+        "Conditional bounds are averaged under the design and expressed with a common denominator."
+      ]
+    }
+  ]
+}

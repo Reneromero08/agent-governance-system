@@ -115,6 +115,12 @@ For delayed worlds where it answered by 256, forecasting changes
 on new data improved from 50.31% one tick apart to 72.32% at the
 chosen separation. The search range and noise model were supplied.
 
+[Autonomous expansion](autonomous_expansion/README.md) lets the
+Compass pay to open longer delay ranges. It expanded on 1,982 of
+2,048 longer streams and on none of the 2,048 short or random streams.
+Fresh challenges helped it correct 42 proposals. Opening both ranges
+whenever stuck recovered 74 more answers at lower average cost here.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

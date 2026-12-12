@@ -1,0 +1,277 @@
+{
+  "bridge": {
+    "chain_sha256": "219b81a59665ec900429272d779f3af18ad3138545c04050b7d4faba7cca3d3e",
+    "exact_rational": true,
+    "kernel": "lean_kernel_verified",
+    "lean_lock_sha256": "7d1136f99662e077ee45a899c0d03be361d3b9caeb4852e01747da4dd37493a9",
+    "proof_ids": [
+      "expansion_gate:Expansion.gate_bound",
+      "expansion_challenge:Expansion.shared_budget"
+    ],
+    "witness": [
+      {
+        "d:gate": 137600.0
+      }
+    ]
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "4bc8831332e7700c5ef47e6667c0b68a446ea163f6248ba3c6241bb6831772e7",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "expansion_challenge.mechanism.json",
+    "mechanism_id": "expansion_challenge",
+    "mechanism_receipt_hash": "399340b086ed31ff9bdbfd35a77e7a626a82c6f4cc8d7dc2d183345e9b57246b",
+    "numerical_results": [
+      {
+        "actual": 400.0,
+        "description": "Exact replay of verify",
+        "error": null,
+        "passed": true,
+        "predicted": 400.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "verify"
+      },
+      {
+        "actual": 409600.0,
+        "description": "Exact replay of screen",
+        "error": null,
+        "passed": true,
+        "predicted": 409600.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "screen"
+      },
+      {
+        "actual": 1973.0,
+        "description": "Exact replay of recovered",
+        "error": null,
+        "passed": true,
+        "predicted": 1973.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "recovered"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of wrong",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "wrong"
+      },
+      {
+        "actual": 1982.0,
+        "description": "Exact replay of opened",
+        "error": null,
+        "passed": true,
+        "predicted": 1982.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "opened"
+      },
+      {
+        "actual": 75.0,
+        "description": "Exact replay of held",
+        "error": null,
+        "passed": true,
+        "predicted": 75.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "held"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of near",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "near"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of flat",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "flat"
+      },
+      {
+        "actual": 991.0,
+        "description": "Exact replay of changing",
+        "error": null,
+        "passed": true,
+        "predicted": 991.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "changing"
+      },
+      {
+        "actual": 1946.0,
+        "description": "Exact replay of first",
+        "error": null,
+        "passed": true,
+        "predicted": 1946.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "first"
+      },
+      {
+        "actual": 2047.0,
+        "description": "Exact replay of fixed",
+        "error": null,
+        "passed": true,
+        "predicted": 2047.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fixed"
+      },
+      {
+        "actual": 2047.0,
+        "description": "Exact replay of fallback",
+        "error": null,
+        "passed": true,
+        "predicted": 2047.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fallback"
+      },
+      {
+        "actual": 42.0,
+        "description": "Exact replay of corrected",
+        "error": null,
+        "passed": true,
+        "predicted": 42.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "corrected"
+      },
+      {
+        "actual": 1973.0,
+        "description": "Exact replay of selected",
+        "error": null,
+        "passed": true,
+        "predicted": 1973.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "selected"
+      },
+      {
+        "actual": 182881.0,
+        "description": "Exact replay of chosen",
+        "error": null,
+        "passed": true,
+        "predicted": 182881.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "chosen"
+      },
+      {
+        "actual": 126694.0,
+        "description": "Exact replay of one",
+        "error": null,
+        "passed": true,
+        "predicted": 126694.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "one"
+      },
+      {
+        "actual": 252544.0,
+        "description": "Exact replay of pairs",
+        "error": null,
+        "passed": true,
+        "predicted": 252544.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "pairs"
+      },
+      {
+        "actual": 9620164.0,
+        "description": "Exact replay of readings",
+        "error": null,
+        "passed": true,
+        "predicted": 9620164.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "readings"
+      },
+      {
+        "actual": 243496742.0,
+        "description": "Exact replay of work",
+        "error": null,
+        "passed": true,
+        "predicted": 243496742.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "work"
+      },
+      {
+        "actual": 164332838.0,
+        "description": "Exact replay of reuse",
+        "error": null,
+        "passed": true,
+        "predicted": 164332838.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reuse"
+      }
+    ],
+    "record_sha256": "edb407b82527141953c7a6ff3d1ae9dd592093f4a5a90390d91ee6c5896a1d97",
+    "upstream_receipt_hash": "4e1428ef68da8484afc676843523c3b223083b9b95c5744a48b49eb9b476b236"
+  },
+  "metrics": {
+    "changing": 991,
+    "chosen": 182881,
+    "corrected": 42,
+    "fallback": 2047,
+    "first": 1946,
+    "fixed": 2047,
+    "flat": 0,
+    "held": 75,
+    "near": 0,
+    "one": 126694,
+    "opened": 1982,
+    "pairs": 252544,
+    "readings": 9620164,
+    "recovered": 1973,
+    "reuse": 164332838,
+    "screen": 409600,
+    "selected": 1973,
+    "verify": 400,
+    "work": 243496742,
+    "wrong": 0
+  },
+  "proof_sha256": "fa19f69bc33382e99ee76b5d3f1ffd6e9abc25fe761d02eedb67247244044fd1",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "4bc8831332e7700c5ef47e6667c0b68a446ea163f6248ba3c6241bb6831772e7",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "expansion_challenge.mechanism.json",
+      "mechanism_id": "expansion_challenge",
+      "mechanism_receipt_hash": "399340b086ed31ff9bdbfd35a77e7a626a82c6f4cc8d7dc2d183345e9b57246b",
+      "numerical_tests_passed": 20,
+      "numerical_tests_run": 20,
+      "producer": "formalgen_evidence",
+      "record_sha256": "edb407b82527141953c7a6ff3d1ae9dd592093f4a5a90390d91ee6c5896a1d97"
+    },
+    "operation": "evidence_expansion_challenge",
+    "parent_receipt_hash": "399340b086ed31ff9bdbfd35a77e7a626a82c6f4cc8d7dc2d183345e9b57246b",
+    "post_sha256": "dd5cc94e76a7f6b5111317b2ef471c096b6a014daa82cb32cd26d840c010d9e8",
+    "pre_sha256": "edb407b82527141953c7a6ff3d1ae9dd592093f4a5a90390d91ee6c5896a1d97",
+    "pure_catalytic": false,
+    "receipt_hash": "6a5e16c6400f2c5cf3c56ccdc52544e701077facf077eea9930707d6980995d9",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "report_sha256": "2731e9392ca064d292b3e19d5cd6370df30251b522b5fa6a99a27e6056f6edb1",
+  "verifier_sha256": "70959c59d23cceb6c86825331946c16c4e4ed67b6ec56170a8b0818c103a0213",
+  "work_sha256": "8f32b439920b665a9adba327f554408acbe8096ebef8c4b717fe14c36ed2d613"
+}
