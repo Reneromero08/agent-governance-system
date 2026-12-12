@@ -1,0 +1,78 @@
+{
+  "mechanism_id": "memory_rebuild",
+  "title": "Rebuild positive evidence after a reset",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/adaptive_memory/Retention.lean",
+  "entry_object": "table",
+  "exit_object": "rate",
+  "objects": [
+    {
+      "object_id": "table",
+      "description": "Number of bins used by the selected retention table.",
+      "fields": [
+        {
+          "name": "bins",
+          "label": "bins",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "bin_count"
+          },
+          "lower": 4,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "bins": 4
+      }
+    },
+    {
+      "object_id": "rate",
+      "description": "Denominator for the fraction of evidence retained.",
+      "fields": [
+        {
+          "name": "units",
+          "label": "units",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "retention_units"
+          },
+          "lower": 16,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "units": 16
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "memory_rebuild",
+      "src": "table",
+      "dst": "rate",
+      "law_expr": "A nonnegative run under the selected policy crosses from a negative gain total to a positive one exactly when its gains sum to more than the initial deficit.",
+      "provenance": "derived",
+      "domain_proof_id": "Retention.rebuild",
+      "assumptions": [
+        "The scale of squared errors is positive",
+        "Each gain in the stated run is nonnegative",
+        "All terms have common units",
+        "The result concerns gain before rounding the map weight"
+      ]
+    }
+  ]
+}

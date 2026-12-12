@@ -167,6 +167,13 @@ changes, the Compass beat the full map on probability error in all 32
 paired streams. The advantage depended on persistence. When a fresh
 coin chose the pattern at each step, a fixed half blend did better.
 
+[Learning when to forget](adaptive_memory/README.md) changes how much
+evidence the Compass keeps after a surprise. It lost trust faster when
+locations were shuffled and regained it more slowly when the rule
+returned. Average error improved slightly. Over the first four
+forecasts after a change, the learned policy beat the old one in
+16 of 32 paired streams, short of the 20 required for recovery.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

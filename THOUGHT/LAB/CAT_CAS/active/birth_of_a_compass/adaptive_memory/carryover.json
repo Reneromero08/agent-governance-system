@@ -1,0 +1,79 @@
+{
+  "code": "44455c72717959f7fcfe5eac0f704c8cbbed3047a7874514aba367f0105bd7a1",
+  "inputs": "e0459f3ea780770b02228fbf905b5c6208c079c27768213349d090120f044579",
+  "report": {
+    "pooled": {
+      "brier": {
+        "learned_learned": 0.2787710369,
+        "learned_parent": 0.2813150981,
+        "parent_learned": 0.2803626799,
+        "parent_parent": 0.2804936643
+      },
+      "comparisons": {
+        "learned": {
+          "delta": -0.0025440612,
+          "ties": 0,
+          "wins": 23
+        },
+        "parent": {
+          "delta": -0.0001309844,
+          "ties": 0,
+          "wins": 15
+        }
+      },
+      "difference": -0.0017226274,
+      "incoming": -0.0003851046,
+      "n": 384,
+      "reaction": -0.0013375228
+    },
+    "to_rule": {
+      "brier": {
+        "learned_learned": 0.2518800412,
+        "learned_parent": 0.2526381711,
+        "parent_learned": 0.2552756692,
+        "parent_parent": 0.255164646
+      },
+      "comparisons": {
+        "learned": {
+          "delta": -0.0007581299,
+          "ties": 5,
+          "wins": 17
+        },
+        "parent": {
+          "delta": 0.0001110232,
+          "ties": 1,
+          "wins": 18
+        }
+      },
+      "difference": -0.0032846048,
+      "incoming": -0.0029610514,
+      "n": 192,
+      "reaction": -0.0003235534
+    },
+    "to_shuffle": {
+      "brier": {
+        "learned_learned": 0.3056620326,
+        "learned_parent": 0.309992025,
+        "parent_learned": 0.3054496905,
+        "parent_parent": 0.3058226825
+      },
+      "comparisons": {
+        "learned": {
+          "delta": -0.0043299924,
+          "ties": 1,
+          "wins": 22
+        },
+        "parent": {
+          "delta": -0.000372992,
+          "ties": 0,
+          "wins": 15
+        }
+      },
+      "difference": -0.0001606499,
+      "incoming": 0.0021908423,
+      "n": 192,
+      "reaction": -0.0023514922
+    }
+  },
+  "status": "exploratory"
+}

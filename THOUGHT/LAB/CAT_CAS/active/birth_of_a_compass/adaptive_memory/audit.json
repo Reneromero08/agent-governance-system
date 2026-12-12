@@ -1,0 +1,21 @@
+{
+  "code": {
+    "../online_map/inspect_online.py": "4ca33f3af61924e56d65372eedbefb7c0abda1346f4eeb0c4860b2fe6400c7ec",
+    "../partial_trust/inspect_trust.py": "36a8056a7fe723df575dcfcb02b9feac7b0ec492e314b267c48c1e133f33cd7b",
+    "../prior_revision/crosscheck.py": "5026dc25b2747d5463a3c2a7f83d9305e600138e3c667c5301ed63c2549db4a9",
+    "audit_memory.py": "3110ef608de3e6c72c27f303ade6c6fcd0ffa376fa702b87ff3de42f1626c1a4",
+    "independent.py": "4784bb95d3d5f008290a67d132eb561a1eeab20ce91469d9c86d1ff6e2a24f8a"
+  },
+  "data": "e0459f3ea780770b02228fbf905b5c6208c079c27768213349d090120f044579",
+  "faces": 12800,
+  "forecasts": 281600,
+  "gates": {
+    "recovery": false,
+    "stability": true,
+    "timing": true
+  },
+  "prefixes": 64,
+  "score_rows": 726,
+  "tested": 32,
+  "trained": 32
+}

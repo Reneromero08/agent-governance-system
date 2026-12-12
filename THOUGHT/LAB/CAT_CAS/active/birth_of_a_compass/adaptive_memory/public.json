@@ -1,0 +1,32 @@
+{
+  "actions": "8a3c860ac70de3e3a1685b808d557af900e45e9bdbd8e77e5a3deaf011ecc985",
+  "commitment": "e2415590c0c9957c1e497c10166fc6350da1f562fa9a7ee4d5dd6a72221f99e0",
+  "driver": "5dd9f95eb4c07518140993da4c3ed6f95385ca922191316d4efc779f8c3ae281",
+  "faces": 12800,
+  "input": "6ab87f4fdd6e353d7da7a270126d739e35a1d6dde8ca8c6726600b0a7b7f9faf",
+  "methods": [
+    "learned",
+    "delayed",
+    "r0",
+    "r1",
+    "r2",
+    "r3",
+    "r4",
+    "r5",
+    "r6",
+    "r7",
+    "r8",
+    "r9",
+    "r10",
+    "r11",
+    "r12",
+    "r13",
+    "r14",
+    "r15",
+    "r16",
+    "flat",
+    "half",
+    "full"
+  ],
+  "model": "6535e5daedee9b6ec0fcb32a924d67ac4d29beb973e23f8cbe1ff548d4ffe067"
+}

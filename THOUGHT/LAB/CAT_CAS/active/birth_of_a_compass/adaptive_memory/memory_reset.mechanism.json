@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "memory_reset",
+  "title": "Reset old evidence on a severe loss",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/adaptive_memory/Retention.lean",
+  "entry_object": "comparison",
+  "exit_object": "table",
+  "objects": [
+    {
+      "object_id": "comparison",
+      "description": "One comparison purchased per sensor before the next update.",
+      "fields": [
+        {
+          "name": "budget",
+          "label": "budget",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "probe_count"
+          },
+          "lower": 1,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "budget": 1
+      }
+    },
+    {
+      "object_id": "table",
+      "description": "Number of bins used by the selected retention table.",
+      "fields": [
+        {
+          "name": "bins",
+          "label": "bins",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "bin_count"
+          },
+          "lower": 4,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "bins": 4
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "memory_reset",
+      "src": "comparison",
+      "dst": "table",
+      "law_expr": "A sampled gain below minus one quarter erases the previous evidence in both totals, regardless of the previous scale.",
+      "provenance": "derived",
+      "domain_proof_id": "Retention.reset",
+      "assumptions": [
+        "Each history uses positive common denominators",
+        "The compared paths receive the same fresh evidence",
+        "Retention is given by the fitted four-bin table"
+      ]
+    }
+  ]
+}
