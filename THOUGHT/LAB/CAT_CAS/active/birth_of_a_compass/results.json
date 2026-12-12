@@ -1,0 +1,955 @@
+{
+  "seeds": {
+    "source": 31001,
+    "recipient": 31002,
+    "test": 31003,
+    "frames": 31004,
+    "shuffle": 31005,
+    "bootstrap": 31006
+  },
+  "menus_per_split": 256,
+  "unique_menus": 768,
+  "questions_per_budget": 1536,
+  "question_order": [
+    "BC",
+    "BD",
+    "BE",
+    "CD",
+    "CE",
+    "DE"
+  ],
+  "choices": {
+    "1": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "2": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "world_24": {
+    "none": {
+      "maps": 384,
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prior_successes_of_384": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "1": {
+      "maps": 32,
+      "answers": [
+        0,
+        -1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "prior_successes_of_384": [
+        0,
+        192,
+        0,
+        0,
+        192,
+        0
+      ]
+    },
+    "2": {
+      "maps": 12,
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prior_successes_of_384": [
+        96,
+        0,
+        96,
+        0,
+        96,
+        0
+      ]
+    },
+    "12": {
+      "maps": 2,
+      "answers": [
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        1
+      ],
+      "prior_successes_of_384": [
+        384,
+        384,
+        384,
+        384,
+        384,
+        384
+      ]
+    }
+  },
+  "sha256": {
+    "CAT_CAS/active/birth_of_a_compass/PROTOCOL.md": "3793b41e4375bf2244d8f7756281e39c82f398909e1e4f27e82dcd4f994ff35f",
+    "CAT_CAS/active/birth_of_a_compass/run.py": "aa045b4c574b7181078c81f66c725f18b1b648281e854e6107ae15ca4b954b9d",
+    "CAT_CAS/active/birth_of_a_compass/compass_world.py": "f075d5f822aab1a9e0b166b1f023dfd4a61b2d9c51c474f73e3cd0e3b2477c05",
+    "CAT_CAS/active/birth_of_a_compass/compass_policy.py": "9fe3f2976f6799fceb8764b9cb8ce6ef93a2a540f026325f071e1008ced13afa",
+    "CAT_CAS/active/birth_of_a_compass/compass_eval.py": "a08e6152fb634263f2f082d9b02a2240d7da1075e62883a6746a0c1a8870c02a",
+    "CAT_CAS/active/birth_of_a_distinction/world.py": "e25317f7580c41d72736bce8455abe6596fc59ec4fcbca860c00d3deffad5f86",
+    "_lib/formula.py": "b270f267c935441c379b9c12ae4bd6ca22f9c31ab49d6c1fa792a067cb632fc4"
+  },
+  "records_sha256": "e3b025864593001dbb6e335a8506cc8d292bda595e305f49ae99a62d39f5a8aa",
+  "source_counts": [
+    [
+      1,
+      8,
+      240,
+      1506
+    ],
+    [
+      1,
+      8,
+      2,
+      2,
+      124,
+      240
+    ],
+    [
+      1,
+      8,
+      2,
+      4,
+      0,
+      262
+    ],
+    [
+      1,
+      8,
+      4,
+      4,
+      116,
+      1004
+    ],
+    [
+      1,
+      12,
+      246,
+      2076
+    ],
+    [
+      1,
+      12,
+      3,
+      3,
+      246,
+      1038
+    ],
+    [
+      1,
+      12,
+      3,
+      6,
+      0,
+      1038
+    ],
+    [
+      1,
+      16,
+      128,
+      1122
+    ],
+    [
+      1,
+      16,
+      1,
+      1,
+      128,
+      128
+    ],
+    [
+      1,
+      16,
+      1,
+      2,
+      0,
+      246
+    ],
+    [
+      1,
+      16,
+      2,
+      4,
+      0,
+      548
+    ],
+    [
+      1,
+      16,
+      4,
+      8,
+      0,
+      200
+    ],
+    [
+      1,
+      32,
+      111,
+      1182
+    ],
+    [
+      1,
+      32,
+      1,
+      1,
+      67,
+      67
+    ],
+    [
+      1,
+      32,
+      1,
+      2,
+      0,
+      189
+    ],
+    [
+      1,
+      32,
+      2,
+      2,
+      44,
+      70
+    ],
+    [
+      1,
+      32,
+      2,
+      4,
+      0,
+      68
+    ],
+    [
+      1,
+      32,
+      4,
+      8,
+      0,
+      788
+    ],
+    [
+      1,
+      64,
+      0,
+      84
+    ],
+    [
+      1,
+      64,
+      1,
+      2,
+      0,
+      28
+    ],
+    [
+      1,
+      64,
+      4,
+      8,
+      0,
+      56
+    ],
+    [
+      1,
+      96,
+      0,
+      144
+    ],
+    [
+      1,
+      96,
+      3,
+      6,
+      0,
+      144
+    ],
+    [
+      1,
+      384,
+      0,
+      30
+    ],
+    [
+      1,
+      384,
+      6,
+      12,
+      0,
+      30
+    ],
+    [
+      2,
+      2,
+      6252,
+      6252
+    ],
+    [
+      2,
+      2,
+      1,
+      1,
+      6252,
+      6252
+    ],
+    [
+      2,
+      4,
+      1051,
+      2118
+    ],
+    [
+      2,
+      4,
+      1,
+      1,
+      911,
+      911
+    ],
+    [
+      2,
+      4,
+      1,
+      2,
+      0,
+      947
+    ],
+    [
+      2,
+      4,
+      2,
+      2,
+      140,
+      260
+    ],
+    [
+      2,
+      8,
+      87,
+      450
+    ],
+    [
+      2,
+      8,
+      1,
+      1,
+      75,
+      75
+    ],
+    [
+      2,
+      8,
+      1,
+      2,
+      0,
+      107
+    ],
+    [
+      2,
+      8,
+      2,
+      2,
+      12,
+      20
+    ],
+    [
+      2,
+      8,
+      2,
+      4,
+      0,
+      192
+    ],
+    [
+      2,
+      8,
+      4,
+      4,
+      0,
+      56
+    ],
+    [
+      2,
+      12,
+      6,
+      108
+    ],
+    [
+      2,
+      12,
+      3,
+      3,
+      6,
+      54
+    ],
+    [
+      2,
+      12,
+      3,
+      6,
+      0,
+      54
+    ],
+    [
+      2,
+      16,
+      34,
+      258
+    ],
+    [
+      2,
+      16,
+      1,
+      1,
+      34,
+      34
+    ],
+    [
+      2,
+      16,
+      1,
+      2,
+      0,
+      52
+    ],
+    [
+      2,
+      16,
+      2,
+      4,
+      0,
+      92
+    ],
+    [
+      2,
+      16,
+      4,
+      8,
+      0,
+      80
+    ],
+    [
+      2,
+      32,
+      1,
+      30
+    ],
+    [
+      2,
+      32,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      32,
+      1,
+      2,
+      0,
+      9
+    ],
+    [
+      2,
+      32,
+      2,
+      4,
+      0,
+      12
+    ],
+    [
+      2,
+      32,
+      4,
+      8,
+      0,
+      8
+    ]
+  ],
+  "test": {
+    "1": {
+      "rates": {
+        "random": 0.11686198,
+        "map_information": 0.16124132,
+        "question_information": 0.32790799,
+        "cosine": 0.32411024,
+        "eigenalignment": 0.32411024,
+        "resonance": 0.26388889,
+        "simple_ratio": 0.26388889,
+        "planner": 0.3289388,
+        "learned": 0.32508681,
+        "shuffled": 0.20551215,
+        "recipient_8": 0.31304253,
+        "recipient": 0.32313368,
+        "blind": 0.16124132,
+        "small_orbit": 0.27539062,
+        "wrong_question": 0.1266276
+      },
+      "learned_minus": {
+        "random": {
+          "delta": 0.20822483,
+          "interval": [
+            0.18863797,
+            0.22786594
+          ],
+          "wins_ties_losses": [
+            214,
+            42,
+            0
+          ]
+        },
+        "blind": {
+          "delta": 0.16384549,
+          "interval": [
+            0.13703885,
+            0.18988715
+          ],
+          "wins_ties_losses": [
+            182,
+            60,
+            14
+          ]
+        },
+        "small_orbit": {
+          "delta": 0.04969618,
+          "interval": [
+            0.0374349,
+            0.0625
+          ],
+          "wins_ties_losses": [
+            66,
+            190,
+            0
+          ]
+        },
+        "recipient_8": {
+          "delta": 0.01204427,
+          "interval": [
+            0.00531684,
+            0.01996528
+          ],
+          "wins_ties_losses": [
+            16,
+            239,
+            1
+          ]
+        },
+        "wrong_question": {
+          "delta": 0.1984592,
+          "interval": [
+            0.17773438,
+            0.21972656
+          ],
+          "wins_ties_losses": [
+            190,
+            66,
+            0
+          ]
+        },
+        "planner": {
+          "delta": -0.003852,
+          "interval": [
+            -0.01318359,
+            0.00482992
+          ],
+          "wins_ties_losses": [
+            24,
+            209,
+            23
+          ]
+        },
+        "question_information": {
+          "delta": -0.00282118,
+          "interval": [
+            -0.00640191,
+            0.00032552
+          ],
+          "wins_ties_losses": [
+            2,
+            246,
+            8
+          ]
+        }
+      }
+    },
+    "2": {
+      "rates": {
+        "random": 0.80414497,
+        "map_information": 0.98984375,
+        "question_information": 0.99251302,
+        "cosine": 0.99251302,
+        "eigenalignment": 0.99251302,
+        "resonance": 0.95334201,
+        "simple_ratio": 0.99251302,
+        "planner": 0.99251302,
+        "learned": 0.9921875,
+        "shuffled": 0.98958333,
+        "recipient_8": 0.99251302,
+        "recipient": 0.99283854,
+        "blind": 0.98984375,
+        "small_orbit": 0.99238281,
+        "wrong_question": 0.98567708,
+        "adaptive_information": 0.98071289
+      },
+      "learned_minus": {
+        "random": {
+          "delta": 0.18804253,
+          "interval": [
+            0.16992188,
+            0.20703125
+          ],
+          "wins_ties_losses": [
+            208,
+            48,
+            0
+          ]
+        },
+        "blind": {
+          "delta": 0.00234375,
+          "interval": [
+            0.0,
+            0.00638021
+          ],
+          "wins_ties_losses": [
+            2,
+            254,
+            0
+          ]
+        },
+        "small_orbit": {
+          "delta": -0.00019531,
+          "interval": [
+            -0.00058594,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            255,
+            1
+          ]
+        },
+        "recipient_8": {
+          "delta": -0.00032552,
+          "interval": [
+            -0.00097656,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            255,
+            1
+          ]
+        },
+        "wrong_question": {
+          "delta": 0.00651042,
+          "interval": [
+            0.00130208,
+            0.01302083
+          ],
+          "wins_ties_losses": [
+            5,
+            251,
+            0
+          ]
+        },
+        "planner": {
+          "delta": -0.00032552,
+          "interval": [
+            -0.00097656,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            255,
+            1
+          ]
+        },
+        "question_information": {
+          "delta": -0.00032552,
+          "interval": [
+            -0.00097656,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            255,
+            1
+          ]
+        }
+      },
+      "synergy": {
+        "count": 915,
+        "rates": {
+          "random": 0.75428051,
+          "map_information": 0.99300546,
+          "question_information": 0.99726776,
+          "cosine": 0.99726776,
+          "eigenalignment": 0.99726776,
+          "resonance": 0.95336976,
+          "simple_ratio": 0.99726776,
+          "planner": 0.99726776,
+          "learned": 0.99672131,
+          "shuffled": 0.99344262,
+          "recipient_8": 0.99726776,
+          "recipient": 0.99781421,
+          "blind": 0.99300546,
+          "small_orbit": 0.99704918,
+          "wrong_question": 0.98606557,
+          "adaptive_information": 0.97745902
+        }
+      },
+      "zero_information_synergy": {
+        "count": 181,
+        "rates": {
+          "random": 0.5441989,
+          "map_information": 0.98121547,
+          "question_information": 0.99447514,
+          "cosine": 0.99447514,
+          "eigenalignment": 0.99447514,
+          "resonance": 0.99631676,
+          "simple_ratio": 0.99447514,
+          "planner": 0.99447514,
+          "learned": 0.99447514,
+          "shuffled": 0.98342541,
+          "recipient_8": 0.99447514,
+          "recipient": 0.99447514,
+          "blind": 0.98121547,
+          "small_orbit": 0.99337017,
+          "wrong_question": 0.97375691,
+          "adaptive_information": 0.89709945
+        }
+      },
+      "zero_information_all": {
+        "count": 190,
+        "rates": {
+          "random": 0.51842105,
+          "map_information": 0.93473684,
+          "question_information": 0.94736842,
+          "cosine": 0.94736842,
+          "eigenalignment": 0.94736842,
+          "resonance": 0.94912281,
+          "simple_ratio": 0.94736842,
+          "planner": 0.94736842,
+          "learned": 0.94736842,
+          "shuffled": 0.93684211,
+          "recipient_8": 0.94736842,
+          "recipient": 0.94736842,
+          "blind": 0.93473684,
+          "small_orbit": 0.94631579,
+          "wrong_question": 0.92763158,
+          "adaptive_information": 0.85460526
+        }
+      }
+    }
+  },
+  "supplementary_uniform_prior": {
+    "1": {
+      "random": 0.1180013,
+      "map_information": 0.15700955,
+      "question_information": 0.33186849,
+      "cosine": 0.32779948,
+      "eigenalignment": 0.32779948,
+      "resonance": 0.27164714,
+      "simple_ratio": 0.27164714,
+      "planner": 0.33186849,
+      "learned": 0.32779948,
+      "shuffled": 0.20174154,
+      "recipient_8": 0.31776259,
+      "recipient": 0.32779948,
+      "blind": 0.15700955,
+      "small_orbit": 0.27615017,
+      "wrong_question": 0.12754991
+    },
+    "2": {
+      "random": 0.80566406,
+      "map_information": 0.98984375,
+      "question_information": 0.99283854,
+      "cosine": 0.99283854,
+      "eigenalignment": 0.99283854,
+      "resonance": 0.95279948,
+      "simple_ratio": 0.99283854,
+      "planner": 0.99283854,
+      "learned": 0.99283854,
+      "shuffled": 0.98958333,
+      "recipient_8": 0.99283854,
+      "recipient": 0.99283854,
+      "blind": 0.98984375,
+      "small_orbit": 0.99270833,
+      "wrong_question": 0.98673503
+    }
+  },
+  "diagnostics": {
+    "1": {
+      "grad_floor": 4362,
+      "scores": 6144,
+      "projector_violations_1e-10": 0,
+      "cosine_eigen_choice_differences": 0,
+      "learned_tied": 314,
+      "planner_tied": 670
+    },
+    "2": {
+      "grad_floor": 8886,
+      "scores": 9216,
+      "projector_violations_1e-10": 0,
+      "cosine_eigen_choice_differences": 0,
+      "learned_tied": 1463,
+      "planner_tied": 1513
+    }
+  },
+  "transfer": {
+    "changed_choice_distributions": {
+      "1": {
+        "random": 0,
+        "map_information": 0,
+        "question_information": 0,
+        "cosine": 0,
+        "eigenalignment": 0,
+        "resonance": 0,
+        "simple_ratio": 0,
+        "planner": 0,
+        "learned": 0,
+        "shuffled": 0,
+        "recipient_8": 0,
+        "recipient": 0,
+        "blind": 0,
+        "small_orbit": 0
+      },
+      "2": {
+        "random": 0,
+        "map_information": 0,
+        "question_information": 0,
+        "cosine": 0,
+        "eigenalignment": 0,
+        "resonance": 0,
+        "simple_ratio": 0,
+        "planner": 0,
+        "learned": 0,
+        "shuffled": 0,
+        "recipient_8": 0,
+        "recipient": 0,
+        "blind": 0,
+        "small_orbit": 0
+      }
+    },
+    "recipient_frame_rates": {
+      "1": {
+        "learned": 0.32508681,
+        "recipient": 0.32313368,
+        "recipient_8": 0.31304253
+      },
+      "2": {
+        "learned": 0.9921875,
+        "recipient": 0.99283854,
+        "recipient_8": 0.99251302
+      }
+    }
+  },
+  "boundary": {
+    "pairs": {
+      "total": 1536,
+      "before": 1527,
+      "unresolved": 9,
+      "new_planned": 9.0,
+      "new_random": 9.0,
+      "new_replay": 0,
+      "new_possible": 9
+    },
+    "reference": {
+      "total": 1024,
+      "before": 0,
+      "unresolved": 1024,
+      "new_planned": 1024.0,
+      "new_random": 1024.0,
+      "new_replay": 0,
+      "new_possible": 1024
+    }
+  },
+  "tape": {
+    "training": {
+      "calls": 139264,
+      "disturbed": 139264,
+      "moves_including_inverse": 1392640,
+      "pre": "c4383946db0ef9644ef098a7c394dde0be89cb2993c11934e2d5592ced9c5d69",
+      "post": "c4383946db0ef9644ef098a7c394dde0be89cb2993c11934e2d5592ced9c5d69"
+    },
+    "test": {
+      "calls": 69632,
+      "disturbed": 69632,
+      "moves_including_inverse": 696320,
+      "pre": "e84f7f0f5e67aa804bba873828f586f622d4b3b28f7637123df5072d770d0511",
+      "post": "e84f7f0f5e67aa804bba873828f586f622d4b3b28f7637123df5072d770d0511"
+    },
+    "recoded": {
+      "calls": 69632,
+      "disturbed": 69632,
+      "moves_including_inverse": 696320,
+      "pre": "a37ec1a7d2a9625068aa763b2fd4a11494af7cc96e3ae4aa40d61d6dba779e70",
+      "post": "a37ec1a7d2a9625068aa763b2fd4a11494af7cc96e3ae4aa40d61d6dba779e70"
+    },
+    "boundary": {
+      "calls": 32768,
+      "disturbed": 32768,
+      "moves_including_inverse": 327680,
+      "pre": "92c0cc82506c6b3fd9583d1039339a36eed0c029fcb71bc74ce5dc19a2a206a5",
+      "post": "92c0cc82506c6b3fd9583d1039339a36eed0c029fcb71bc74ce5dc19a2a206a5"
+    }
+  }
+}

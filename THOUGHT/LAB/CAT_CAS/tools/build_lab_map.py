@@ -26,6 +26,10 @@ IGNORE_WALK = {".lake", "__pycache__", ".git", "_generated", "target"}
 
 ROLE_DESCRIPTIONS = {
     "active": {
+        "birth_of_a_compass": (
+            "[The Birth of a Compass](active/birth_of_a_compass/README.md)"
+            " - choosing reversible probes for a question across coordinate frames"
+        ),
         "birth_of_a_distinction": (
             "[The Birth of a Distinction](active/birth_of_a_distinction/README.md)"
             " - learning and reusing reversible phase measurements"

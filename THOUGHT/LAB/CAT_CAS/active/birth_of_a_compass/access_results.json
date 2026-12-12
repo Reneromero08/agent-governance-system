@@ -1,0 +1,241 @@
+{
+  "training_seed": 31101,
+  "training_tape": {
+    "calls": 36864,
+    "disturbed": 36864,
+    "moves_including_inverse": 368640,
+    "pre": "48c86c46a6f29876196a77e07a7c5a940d74361567191cbbd59c3fdee60fc9af",
+    "post": "48c86c46a6f29876196a77e07a7c5a940d74361567191cbbd59c3fdee60fc9af"
+  },
+  "training_counts": [
+    [
+      0,
+      0,
+      1056
+    ],
+    [
+      1,
+      96,
+      108
+    ],
+    [
+      2,
+      184,
+      202
+    ],
+    [
+      3,
+      128,
+      132
+    ],
+    [
+      4,
+      34,
+      38
+    ]
+  ],
+  "sha256": {
+    "CAT_CAS/active/birth_of_a_compass/PROTOCOL.md": "3793b41e4375bf2244d8f7756281e39c82f398909e1e4f27e82dcd4f994ff35f",
+    "CAT_CAS/active/birth_of_a_compass/run.py": "aa045b4c574b7181078c81f66c725f18b1b648281e854e6107ae15ca4b954b9d",
+    "CAT_CAS/active/birth_of_a_compass/compass_world.py": "f075d5f822aab1a9e0b166b1f023dfd4a61b2d9c51c474f73e3cd0e3b2477c05",
+    "CAT_CAS/active/birth_of_a_compass/compass_policy.py": "9fe3f2976f6799fceb8764b9cb8ce6ef93a2a540f026325f071e1008ced13afa",
+    "CAT_CAS/active/birth_of_a_compass/compass_eval.py": "a08e6152fb634263f2f082d9b02a2240d7da1075e62883a6746a0c1a8870c02a",
+    "CAT_CAS/active/birth_of_a_distinction/world.py": "e25317f7580c41d72736bce8455abe6596fc59ec4fcbca860c00d3deffad5f86",
+    "_lib/formula.py": "b270f267c935441c379b9c12ae4bd6ca22f9c31ab49d6c1fa792a067cb632fc4",
+    "FOLLOWUP.md": "90085f13d0b848a3e4a8fcf6df1b7466bf2a0a149413b3aed50a1f9e991aa2fe",
+    "access.py": "a350742ccbde19f4a7889f009eba0e0c18183a822e6c7a247c11d33e61234498"
+  },
+  "two_plus_two": {
+    "all": {
+      "questions": 1024,
+      "rates": {
+        "learned": 0.90820312,
+        "random": 0.30273437,
+        "max_links": 0.90820312,
+        "same_component": 0.90820312,
+        "planner": 0.90820312,
+        "any_single": 0.90820312,
+        "all_three": 0.90820312
+      }
+    },
+    "isolated": {
+      "questions": 32,
+      "rates": {
+        "learned": 0.0,
+        "random": 0.0,
+        "max_links": 0.0,
+        "same_component": 0.0,
+        "planner": 0.0,
+        "any_single": 0.0,
+        "all_three": 0.0
+      }
+    },
+    "connected_to_another": {
+      "questions": 992,
+      "rates": {
+        "learned": 0.9375,
+        "random": 0.3125,
+        "max_links": 0.9375,
+        "same_component": 0.9375,
+        "planner": 0.9375,
+        "any_single": 0.9375,
+        "all_three": 0.9375
+      }
+    },
+    "learned_minus": {
+      "random": {
+        "delta": 0.60546875,
+        "interval": [
+          0.58854167,
+          0.62109375
+        ],
+        "wins_ties_losses": [
+          254,
+          2,
+          0
+        ]
+      },
+      "max_links": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          256,
+          0
+        ]
+      },
+      "same_component": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          256,
+          0
+        ]
+      },
+      "planner": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          256,
+          0
+        ]
+      }
+    },
+    "seed": 31102,
+    "tape": {
+      "calls": 73728,
+      "disturbed": 73728,
+      "moves_including_inverse": 737280,
+      "pre": "61fb8c60e883e103781b5f4f1cd5d706a4021f5f51722dd972b1fba169532dea",
+      "post": "61fb8c60e883e103781b5f4f1cd5d706a4021f5f51722dd972b1fba169532dea"
+    }
+  },
+  "one_plus_three": {
+    "all": {
+      "questions": 1024,
+      "rates": {
+        "learned": 0.74316406,
+        "random": 0.49088542,
+        "max_links": 0.74316406,
+        "same_component": 0.74316406,
+        "planner": 0.74316406,
+        "any_single": 0.74316406,
+        "all_three": 0.74316406
+      }
+    },
+    "isolated": {
+      "questions": 263,
+      "rates": {
+        "learned": 0.0,
+        "random": 0.0,
+        "max_links": 0.0,
+        "same_component": 0.0,
+        "planner": 0.0,
+        "any_single": 0.0,
+        "all_three": 0.0
+      }
+    },
+    "connected_to_another": {
+      "questions": 761,
+      "rates": {
+        "learned": 1.0,
+        "random": 0.66053438,
+        "max_links": 1.0,
+        "same_component": 1.0,
+        "planner": 1.0,
+        "any_single": 1.0,
+        "all_three": 1.0
+      }
+    },
+    "learned_minus": {
+      "random": {
+        "delta": 0.25227865,
+        "interval": [
+          0.25065104,
+          0.25390625
+        ],
+        "wins_ties_losses": [
+          256,
+          0,
+          0
+        ]
+      },
+      "max_links": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          256,
+          0
+        ]
+      },
+      "same_component": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          256,
+          0
+        ]
+      },
+      "planner": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          256,
+          0
+        ]
+      }
+    },
+    "seed": 31103,
+    "tape": {
+      "calls": 73728,
+      "disturbed": 73728,
+      "moves_including_inverse": 737280,
+      "pre": "114a839b2f9331eca53b4f36d83eb9c683151348f69b6d408330be5b601d33b2",
+      "post": "114a839b2f9331eca53b4f36d83eb9c683151348f69b6d408330be5b601d33b2"
+    }
+  },
+  "trace_sha256": "2b25472a12eb1a36b4eaf7739a10643b2d89cf5c586bac5901562a2e13a81cef"
+}

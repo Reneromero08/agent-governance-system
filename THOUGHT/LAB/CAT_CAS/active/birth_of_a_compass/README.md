@@ -1,0 +1,224 @@
+# The Birth of a Compass
+
+**Can an observer learn which experiment to do next?** In these five-rotor
+worlds, yes. Given four options and one purchase, a learned table settled
+**32.51%** of questions. A table blind to the question settled **16.12%**.
+Random choice settled **11.69%**. A planner that knows all 384 possible
+translations and works out the chance of a conclusive result scored 32.89%.
+
+The strongest result is choosing according to the question. Two purchases
+made this task easy for several methods. The original resonance formula
+under the definitions tested here did not outperform cosine. Q31 stays open.
+
+FRAME: calibration
+CARRIER: catalytic_tape
+MOONSHOT_BRANCH: birth_of_a_compass
+CORE_TARGET: Q31 probe choice and Q34 portability
+BRANCH_STATUS: OPEN
+OFF_MOONSHOT: exact enumeration on a small admissible family
+
+## One case you can check by hand
+
+Test menu 47 asks whether B and E agree. A map tells how to translate the
+second observer's four signed readings into the first observer's coordinates.
+All four individual probes leave the odds exactly even, whatever they reveal.
+These are the surviving maps in the [recorded case](records.jsonl#L48).
+
+| Probe numbers | Predict same | Predict different | Decision |
+|---|---:|---:|---|
+| None | 192 | 192 | Open |
+| 1 | 6 | 6 | Open |
+| 2 | 48 | 48 | Open |
+| 3 | 16 | 16 | Open |
+| 4 | 16 | 16 | Open |
+| **1 and 4** | **0** | **2** | **Different** |
+
+The learned rule picked 1 and 4 before seeing either response. The other
+five pairs left the question open. Maps 49 and 62 both survive. One reads
+B,C,D,E as (+,-,-,-) relative to A and the other reads (-,+,+,+). They
+disagree about every sign measured against A and agree that B differs from E.
+The observer can answer the question without knowing which map is right.
+
+## What the observers actually learned
+
+[The Birth of a Distinction](../birth_of_a_distinction/README.md) searched
+for reusable measurements. Here we supply calibrated experiments, ask a
+particular question, and let the observer select what to measure. Each
+experiment reveals the second observer's implementation of one signed route.
+The calibration and question are public. The correct translation is private.
+
+A symmetry of a route is a change of coordinates that leaves the route
+unchanged. For each proposed probe or pair, count its shared symmetries and
+how many different ways they can rewrite the requested pair with and without
+sign. The observer learns how often those counts predicted a conclusive
+measurement in training. It gets no answer labels from test. We designed
+these features, the family of possible maps, the exact consistency check and
+the menu. The observer learns to rank choices within those constraints.
+
+[Protocol](PROTOCOL.md) records the training and scoring design. Two observers
+learned on separate sets of 256 menus. An additional 256 unseen menus supplied
+1,536 questions per budget. The splits exclude entire menus equivalent under
+coordinate changes and button reorderings. Individual routes can repeat.
+Every method can buy the same number of measurements. A certificate requires
+unanimity over the surviving maps. All certificates matched hidden truth.
+
+## What worked
+
+| Choice rule | One probe | Two probes |
+|---|---:|---:|
+| Uniform random | 11.69% | 80.41% |
+| Information about the whole map | 16.12% | 98.98% |
+| Learned without the question | 16.12% | 98.98% |
+| Learned on shuffled rewards | 20.55% | 98.96% |
+| Learned for the wrong question | 12.66% | 98.57% |
+| Fewest signed images of the pair | 27.54% | 99.24% |
+| Living Formula R | 26.39% | 95.33% |
+| E / grad_S alone | 26.39% | 99.25% |
+| Cosine | 32.41% | 99.25% |
+| Principal eigenspace alignment | 32.41% | 99.25% |
+| Information about the question | 32.79% | 99.25% |
+| Exact prior chance of certification | 32.89% | 99.25% |
+| **Learned for this question** | **32.51%** | **99.22%** |
+| Adaptive greedy question information | - | 98.07% |
+
+Except for the last row the two-probe choice is made jointly up front.
+Scores average evenly over tied choices. The learned rule tied on 314 of
+1,536 one-probe decisions and 1,463 two-probe decisions. The exact planner
+optimizes expectation under the prior. A sampled score can exceed its score.
+
+- One purchase gained **20.82 percentage points** over random (paired 95%
+  menu bootstrap interval 18.86 to 22.79) and **16.38** over ignoring the
+  question (13.70 to 18.99). Its difference from the exact planner was
+  -0.39 points (-1.32 to +0.48).
+- Two purchases gained 18.80 points over random (16.99 to 20.70) and only
+  0.23 points over ignoring the question (0.00 to 0.64). The latter
+  comparison tied on 254 of the 256 menus. Choosing a complementary pair
+  often benefits most questions at once.
+- As a supplementary check we averaged each fixed choice over all 384
+  possible translations for every test menu and input. The one-probe
+  rates were 32.78% learned, 33.19% exact planner and 11.80% random.
+  These are model expectations on the same menus, not new trials.
+
+### Foresight
+
+In 915 questions no single purchase certified the answer in the actual
+world and at least one pair did. The learned pair resolved 99.67% of this
+subset versus 75.43% at random.
+
+For **190** questions every possible single response was exactly balanced
+on the requested relation. That is stronger than failure to get a definite
+answer. On 181 a conclusive pair existed. For nine even all four ordinary
+routes were insufficient. The learned rule earned 180 of 190 in expectation
+(94.74%), versus 51.84% at random, 85.46% for adaptive greedy information
+and 93.47% for the blind table. In 179 cases all tied best pairs worked,
+in two only some did, and in nine none could. The [saved results](results.json)
+include the full denominator and the predeclared solvable subset separately.
+
+### Inheritance
+
+The 50 rows of training counts, including the blind controls, transferred
+without any test feedback. We independently signed and permuted both frames,
+reordered the buttons, and measured again. Once translated back, **zero of
+3,072 learned choice distributions changed**. Eight recipient training menus
+alone reached 31.30% at one probe, and 256 reached 32.31%. The imported table
+reached 32.51% with no local training. The gain over eight local menus was
+1.20 points (0.53 to 2.00). The independent recipient scored 99.28% for pairs.
+
+Both observers already know how to calculate the same invariant features.
+This tests portability under those frame changes. It does not establish that
+two systems independently discover the features or learn arbitrary languages.
+
+### Boundary awareness
+
+After exhausting all four routes the observer settled 1,527 of 1,536
+hidden-pair questions. It abstained on all 1,024 questions relative to A.
+If m explains all route observations then -m does too. Any composition of
+those routes preserves the ambiguity. A new **shared reference** can break it.
+
+A full reference chosen at random settled all 1,033 remaining questions, the
+same as deliberate selection. Replaying old evidence settled zero. That
+result motivated a [separate follow-up](FOLLOWUP.md). We restricted the
+instrument to one scalar reading at another port, excluded the question
+input and its opposite, and trained a fresh table on 128 two-block menus.
+It learned how the number of public connections between two ports predicted
+success. We froze it before testing both types of unseen routing.
+
+| Port grouping | Learned | Random | Same component | Exact planner |
+|---|---:|---:|---:|---:|
+| Two plus two | 930/1,024 (90.82%) | 30.27% | 90.82% | 90.82% |
+| One plus three | 761/1,024 (74.32%) | 49.09% | 74.32% | 74.32% |
+
+Picking the most connected alternative also tied the learner. Even buying
+all three allowed readings together could not settle the remaining 357
+questions. Each has a recorded pair of incompatible translations with
+identical permitted readings. These results favor a simple connectivity
+explanation. The experimenter supplied the new access. The system selected
+among the offered instruments.
+
+## What the formula comparison means
+
+[Policy code](compass_policy.py) uses the [shared scalar](../../../_lib/formula.py)
+with the task-specific inputs in the protocol. The dispersion floor applied
+to 4,362/6,144 single scores and 8,886/9,216 pair scores. R depends heavily
+on that convention here. The dimensional penalty reduced its two-probe
+performance. The simpler ratio matched the planner's rounded two-probe rate.
+
+For this group, averaging signed pair products over a response class averages
+over the symmetries preserving those actions. This average is an orthogonal
+projector P because the group is closed under composition and inversion.
+The six products are orthonormal under the uniform sign prior, so the
+conditional mean second moment is P I P = P. The cosine score and projection
+onto the leading eigenspace coincide. The run checked idempotence to 1e-10
+and found zero choice differences. These are two views of one signal here.
+
+During development floating-point summation split equal scores near 384
+in the simple ratio under 264 two-probe recodings. The final implementation
+accumulates integer class sums before dividing. Replaying the same frozen
+design removed all those changes without changing the rounded success rates.
+
+## Reproduce
+
+From this directory with Python 3.11+ and NumPy. Tested with Python 3.14.4
+and NumPy 2.3.5. The demo reproduces the earlier, separate World 24 fixture.
+
+```sh
+python3 -B run.py --demo
+python3 -B run.py --check
+python3 -B access.py --check
+python3 -B -m unittest -v test_compass
+```
+
+The two checks rebuild the reports and per-menu evidence in memory and
+require byte equality. Only `--write` regenerates files. Source hashes, seeds,
+bootstrap intervals and restoration receipts live in [results.json](results.json)
+and [access_results.json](access_results.json). [Tests](test_compass.py)
+independently evaluate the relation a m = m b, reproduce the learned credit,
+check all 384 routes on the tape and validate the ambiguity witnesses.
+
+The main sweep used 311,296 scalar trials including training, held-out panels,
+frame changes and calibration. The follow-up used 184,320. Each of the
+**495,616** trials disturbed its borrowed cell, undid every move and restored
+the full tape byte for byte with matching SHA-256. The evaluator measures a
+complete panel once to compare choices fairly. Each primary decision gets
+16 initial trials plus 64 per purchased route. Computing features, checking
+384 translations and fitting the tables are outside that measurement budget.
+No computational or physical efficiency advantage is claimed.
+
+[Records](records.jsonl) use zero-based route, state, question and choice
+indices in the orders defined in [compass_world.py](compass_world.py) and
+[results.json](results.json). Answers are +1 for same, -1 for different,
+0 for open. Probe numbers in the example start at 1. [Access records](access_records.jsonl)
+contain split, route indices, state, reference, verification-only map and
+conflicting map pairs for each unresolved port.
+
+## Next step
+
+Remove the hand-supplied symmetry counts. Train a selector using only the
+public response histories of previously measured worlds. Test on a larger
+unseen family against the same measurement budget and a connectivity rule.
+
+carrier: catalytic_tape
+geometry: signed coordinate frames on a finite four-phase sensor
+tape-native loop: borrow, route, sense, invert, verify, select a new probe
+repro: python3 -B run.py --check
+hardware dependency: none
