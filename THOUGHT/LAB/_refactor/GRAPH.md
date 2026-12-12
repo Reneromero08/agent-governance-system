@@ -86,6 +86,7 @@ python3 -B _refactor/replay_audit.py inspect "$bands/spectral_160_170/evaluate_b
 | spectral_150_160 | 27 | 6 | `60adbe7b` |
 | spectral_160_170 | 32 | 6 | `f9506363` |
 | strategy_audit | 55 | 13 | `557a52e5` |
+| partial_trust | 52 | 0 | `4bfc93e7` |
 
 The two spectral cases share the same six supplemental files. The strategy
 case follows the shared verifier through FormalGen and its receipt loader.
@@ -99,6 +100,41 @@ support files and reviewed checks in `CASES`. Run `snapshot CASE` to print
 a candidate manifest after Git verification. Save a reviewed new baseline
 under `_refactor/replay_manifests/` and run `audit`. Preserve earlier baselines
 when an experiment changes.
+
+### Partial Trust replay · 2026-12-12
+
+The original [scorer](../CAT_CAS/active/birth_of_a_compass/partial_trust/trust.py)
+imports `surfaces.py`, which imports the previous experiment's generator.
+The chain also makes bare imports such as `beliefs` depend on startup order.
+The [independent command](../CAT_CAS/tools/replay_partial_trust.py) reads
+the locked source list from `tape.json` and imports only the experiment's
+pure scoring functions. The 52 historical Python dependencies stay pinned.
+Changes to the shared implementation select a comparison with that baseline.
+
+```sh
+python3 -B -m CAT_CAS.tools.replay_partial_trust
+python3 -B _refactor/replay_audit.py audit partial_trust
+python3 -B -m pytest -p no:cacheprovider -q CAT_CAS/tests/test_compass_replay.py
+```
+
+Three runs of each scorer in fresh Python processes with one BLAS thread
+gave the following local medians. Elapsed time includes imports, scoring
+and output comparisons. Lab file counts come from loaded Python modules.
+
+| Scorer | Loaded Lab files | Directories | Elapsed | CPU |
+|---|---:|---:|---:|---:|
+| Original `trust.replay(write=False)` | 52 | 18 | 11.077 s | 10.794 s |
+| Isolated `replay_partial_trust.check()` | 6 | 3 | 7.867 s | 7.755 s |
+
+The isolated replay left the module search path unchanged. Its 2,560
+forecast rows (1,396,524 bytes) and report (144,271 bytes) matched the
+committed files byte for byte. Timing varies with host load.
+
+The [tests](../CAT_CAS/tests/test_compass_replay.py) also replay 20,480 paid
+decisions from the earlier Prior Revision journal. They reuse recorded inputs
+and truth labels, reconstruct purchases and posterior summaries, and compare
+the serialized journal with the original. Regenerating physical measurements
+remains a separate experiment operation.
 
 ### Tracing individual links
 

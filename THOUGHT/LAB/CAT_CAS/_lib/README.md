@@ -14,6 +14,48 @@ Local `catalytic_tape.py` and `reversible_cpu.py` files inside Tracks 1-6 and
 - `holo_schema.py` -- strict `.holo` v1.4.0 validator + tamper/smuggle detector (`--self-test`, `L1-08`)
 - `evidence_custody.py` -- fail-closed SHA-256 manifest + quorum replay verifier (`--self-test`, `L1-05`)
 
+## Replaying Compass measurements
+
+Run from `THOUGHT/LAB` with the Lab Python environment and NumPy.
+
+```sh
+python3 -B -m CAT_CAS.tools.replay_partial_trust
+python3 -B _refactor/replay_audit.py impact CAT_CAS/_lib/compass_beliefs.py
+```
+
+The [Partial Trust replay](../tools/replay_partial_trust.py) checks the
+recorded journal at `4bfc93e7`. It recomputes forecasts and scores in
+memory, then compares both files byte for byte. The original experiment
+still owns measurement generation and Lean verification.
+
+For new experiments, import [compass_beliefs](compass_beliefs.py) and
+[compass_replay](compass_replay.py) by package name. The following example
+shows a single forecast after warmup. Freeze every arm's predictions before
+revealing the first paid observation.
+
+```python
+from CAT_CAS._lib.compass_beliefs import initialize, reference, vote
+from CAT_CAS._lib.compass_replay import buyer, public_rules
+
+ref = reference(warm)
+weights = initialize("partial", warm)
+rules = public_rules(row["zero"], row["public"])
+decision = rules.forecast("partial", weights, ref)
+answer = vote(buyer(row["zero"], truth)(site))
+weights = rules.update(decision.weights, site, answer, mode="partial", ref=ref)
+```
+
+During warmup use `BASE` followed by `rules.update(weights, site, answer)`.
+The forecaster uses exact integer weights. The evaluator owns the truth,
+purchase budget and timing. Each buyer permits a single valid site.
+
+Use `source_hashes(home, names, inherit=(parent, parent_hashes))` when
+extending a sibling's verified input list. On replay, anchor an
+`Evidence(home)` instance with `read(name, expected_sha256)`, check its
+source maps with `sources(hashes)`, and call `verify()` again after scoring.
+The hash checks read historical files without importing their generators.
+Keep each new implementation's own source hashes in its own records.
+
 ## Verifying a new two-mechanism Compass experiment
 
 Put `THOUGHT/LAB` on the Python import path. Keep the experiment's replay,

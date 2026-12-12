@@ -87,6 +87,16 @@ python3 -B ../other.py --check"""
         self.assertEqual(list(replay.replay_commands(text)), [
             ("a.py", "python3 -B a.py match --check"), ("a.py", "python3 -B a.py score --check")])
 
+    def test_shared_replay_selects_historical_parity_without_rewriting_evidence(self):
+        case = replay.CASES["partial_trust"]
+        manifest = replay.read_manifest("partial_trust")
+        self.assertNotIn(case.alternative, replay.frozen_files(manifest))
+        library = Path("CAT_CAS/_lib/compass_beliefs.py")
+        self.g.edge(case.alternative, library, "imports")
+        group, = replay.effects(self.g, [library], {"partial_trust": manifest})
+        self.assertEqual(group["directory"], str(case.entry.parent))
+        self.assertEqual(group["commands"], list(case.checks))
+
     def test_binary_json_fixture_does_not_block_other_experiments(self):
         bad = self.home / "padded.json"
         data = {replay.LAB / bad: b'{"x": 1}\x98', replay.LAB / self.record: b"{}",

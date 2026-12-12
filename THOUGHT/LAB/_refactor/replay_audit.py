@@ -35,6 +35,9 @@ class Case:
     records: tuple
     checks: tuple
     support: tuple = ()
+    # A later implementation can trigger parity checks without being
+    # misrepresented as part of the historical evidence.
+    alternative: Path | None = None
 
 
 # Result-producing commits. Checks are reviewed commands, relative to the
@@ -54,6 +57,14 @@ CASES = {
         ("python3 -B test_validation.py", "python3 -B evaluate_band.py match --check",
          "python3 -B evaluate_band.py score --check", "python3 -B independent.py"),
         ("test_validation.py", "independent.py")),
+    "partial_trust": Case(
+        COMPASS / "partial_trust/trust.py",
+        "4bfc93e7c1af6ff36a08c1f785afea82f8078f75",
+        ("results.json",),
+        ("python3 -B -m unittest -v test_trust", "python3 -B trust.py --check",
+         "(cd ../../../.. && python3 -B -m CAT_CAS.tools.replay_partial_trust)"),
+        ("test_trust.py", "diagnostic.py"),
+        alternative=Path("CAT_CAS/tools/replay_partial_trust.py")),
     "strategy_audit": Case(
         COMPASS / "strategy_audit/verify.py",
         "557a52e5e2d077a431edbbe3b0d6c04bdfe8463c",
@@ -138,6 +149,7 @@ def live(scope=COMPASS):
                or p.is_relative_to(LAB / "CAT_CAS/tests")}
     pending.update(LAB / Path(os.path.normpath(case.entry.parent / name))
                    for case in CASES.values() for name in case.support)
+    pending.update(LAB / case.alternative for case in CASES.values() if case.alternative)
     info = Dependencies()
     db = sqlite3.connect(":memory:")
     try:
@@ -292,7 +304,7 @@ def effects(info, targets, saved, scope=COMPASS):
     for name, manifest in saved.items():
         case = CASES[name]
         hits = affected.intersection(frozen_files(manifest))
-        if hits or case.entry in affected:
+        if hits or case.entry in affected or case.alternative in affected:
             plans[case.entry.parent] = (name, case.checks)
             by_dir.setdefault(case.entry.parent, [])  # Include deleted inputs outside Compass.
     groups = []
@@ -312,7 +324,9 @@ def report(groups):
         root = Path(group["directory"])
         short = "./" + str(root.relative_to(COMPASS)) if root.is_relative_to(COMPASS) else str(root)
         checks = ", ".join(group["tests"])
-        print(f"{short} ({len(group['affected'])} affected)" + (f"  {checks}" if checks else ""))
+        count = len(group["affected"])
+        reason = f"{count} affected" if count else "replay comparison"
+        print(f"{short} ({reason})" + (f"  {checks}" if checks else ""))
         for cmd in group["commands"]:
             print("    " + cmd)
 
