@@ -210,10 +210,11 @@ def test_h7_zero_trace_communication(swarm_tape_module="18_swarm_tape_comm"):
     print("H7: ZERO-TRACE COMMUNICATION")
     print("=" * 70)
     
-    if __package__ and swarm_tape_module == "18_swarm_tape_comm":
-        swarm_tape_module = f"{__package__}.{swarm_tape_module}"
     try:
-        mod = importlib.import_module(swarm_tape_module)
+        if __package__ and swarm_tape_module == "18_swarm_tape_comm":
+            mod = importlib.import_module(".18_swarm_tape_comm", __package__)
+        else:
+            mod = importlib.import_module(swarm_tape_module)
     except Exception:
         print("  Swarm tape module not available. Skipping.")
         return None
