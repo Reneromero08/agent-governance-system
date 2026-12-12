@@ -1,0 +1,51 @@
+{
+  "collisions": [
+    {
+      "answer": 0,
+      "seed": 1645000,
+      "solvable": true,
+      "true_link": true
+    },
+    {
+      "answer": 1,
+      "seed": 1688500,
+      "solvable": false,
+      "true_link": false
+    }
+  ],
+  "negatives": 119,
+  "no_link_by_tick": {
+    "2": 18,
+    "3": 22,
+    "4": 27,
+    "5": 28,
+    "6": 10,
+    "7": 6,
+    "8": 5,
+    "10": 1,
+    "11": 2
+  },
+  "records_sha256": "8346ac2968e9868a5c2544c2789c38ad1f98a1e6590ea4274986c371e8f34ab5",
+  "risk": {
+    "12": {
+      "codes": 2048,
+      "expected_exact": 0.9979428074437964,
+      "expected_false_mixed_if_pure": 0.0018051154560623812,
+      "union_bound": 0.00732421875
+    },
+    "4": {
+      "codes": 8,
+      "expected_exact": 0.5763582877924877,
+      "expected_false_mixed_if_pure": 0.3737213134765625,
+      "union_bound": 1
+    },
+    "8": {
+      "codes": 128,
+      "expected_exact": 0.9675059575654034,
+      "expected_false_mixed_if_pure": 0.02851852291787509,
+      "union_bound": 0.1171875
+    }
+  },
+  "saved": 5424,
+  "source_sha256": "0d69dc8fc388d8cb44ef063ef7862d2491a1972a0612fe70aabbf0616b139b98"
+}

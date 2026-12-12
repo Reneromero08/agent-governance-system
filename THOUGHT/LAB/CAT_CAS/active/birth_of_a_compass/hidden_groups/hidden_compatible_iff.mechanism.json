@@ -1,0 +1,94 @@
+{
+  "mechanism_id": "hidden_compatible_iff",
+  "title": "Characterize all compatible groupings",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/hidden_groups/Hidden.lean",
+  "entry_object": "experiments",
+  "exit_object": "families",
+  "objects": [
+    {
+      "object_id": "experiments",
+      "description": "Four fresh trials per unlabelled partition of six handles.",
+      "fields": [
+        {
+          "name": "worlds",
+          "label": "worlds",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "worlds_count"
+          },
+          "lower": 812,
+          "upper": 812
+        }
+      ],
+      "witness": {
+        "worlds": 812
+      }
+    },
+    {
+      "object_id": "families",
+      "description": "Clean pulse panels retaining the truth and panels with a possible mixed link.",
+      "fields": [
+        {
+          "name": "admitted",
+          "label": "admitted",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "admitted_count"
+          },
+          "lower": 812,
+          "upper": 812
+        },
+        {
+          "name": "linked",
+          "label": "linked",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "linked_count"
+          },
+          "lower": 693,
+          "upper": 693
+        }
+      ],
+      "witness": {
+        "admitted": 812,
+        "linked": 693
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "hidden_compatible_iff",
+      "src": "experiments",
+      "dst": "families",
+      "law_expr": "A grouping fits some fixed private offsets and shared pulses exactly when it refines the partition by normalized histories.",
+      "provenance": "derived",
+      "domain_proof_id": "Hidden.compatible_iff",
+      "assumptions": [
+        "At least one synchronized pulse is observed.",
+        "Pulses are binary and a fixed offset can vary by handle."
+      ]
+    }
+  ]
+}

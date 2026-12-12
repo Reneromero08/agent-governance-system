@@ -82,6 +82,12 @@ rejected offer as a reference. Two forecasts are distinguishable
 under unknown groupwise reversals exactly when one group contains
 both an agreement and a disagreement.
 
+[Hidden groups](hidden_groups/README.md) removes the group labels.
+With a paid shared pulse the Compass recovers 810 of 812 maps and
+proves that 119 comparisons are impossible on the available menu.
+Matching histories remain fallible. One false link gave a correct
+forecast by chance.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

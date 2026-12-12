@@ -1,0 +1,572 @@
+{
+  "cache_sha256": "30488d0b091d8fd6c0271fbf0a6a8502a84331163e028c85a48a7414a7675606",
+  "classified": 812,
+  "old_phase_trials": 51968,
+  "pulse_cells": 116928,
+  "records_sha256": "8346ac2968e9868a5c2544c2789c38ad1f98a1e6590ea4274986c371e8f34ab5",
+  "sample": [
+    {
+      "original": {
+        "logical": {
+          "evaluation": 16
+        },
+        "phase_trials": 64,
+        "post": "57d0e6530eed090810bb138a327eaf3c161dac46052c4ebb3c7e65dfda95481b",
+        "pre": "57d0e6530eed090810bb138a327eaf3c161dac46052c4ebb3c7e65dfda95481b"
+      },
+      "phase_rows": 256,
+      "post": "d181b603983ddaea4d9c3ee4f879c4740143106ac7dfed0d87c9a975138fa43b",
+      "pre": "d181b603983ddaea4d9c3ee4f879c4740143106ac7dfed0d87c9a975138fa43b"
+    },
+    {
+      "cells": 144,
+      "post": "dec3aafc89ca32d9be3f7c79b6cf24e730b86f0a4e66e8a85444db5b6b8509e8",
+      "pre": "dec3aafc89ca32d9be3f7c79b6cf24e730b86f0a4e66e8a85444db5b6b8509e8"
+    }
+  ],
+  "sensor_rows": 207872,
+  "sha256": {
+    "../active_inquiry/experiment.py": "2039013f1c8140558fc025169392a30ba4dd245b012237166ed9d626534e53c5",
+    "../active_inquiry/inquiry.py": "d304940381aaaf298718554b67e89ac12bcb4b35af435fae138775d08f67fedb",
+    "../blind_geometry/world.py": "7c95d42682c6d04522bc6428b9a9d150a780847c010f9b325f43d41ea9b9e298",
+    "../independent_instruments/switches.py": "68c9af43f80549f0547928578f8966a9d22a5c522fca6f1cefa25ec8fd91352a",
+    "../independent_instruments/worlds.py": "b73726ab486057ded601667c42c6bcc50d67e599f5a90939ae7ad933b40b953d",
+    "../prediction_control/apparatus.py": "d8b3e30780aa75429a6369c99ee2b5f624163485ae5e576a1344ebed16bb0404",
+    "../prediction_control/control.py": "d0766180f542faf402b00eb177f586dc17413e110df6289ff176e9cdb936948a",
+    "../prediction_control/evaluate.py": "541253cf634aee8af582294acd8a6bf640f1b90fa72a6d66c9e8092407d9910e",
+    "../prediction_control/forecast.py": "ba3ceb9827a9d4def17040f4a1194bd53509c67e1e1e78398ac8ac86ac0c8494",
+    "../self_calibration/calibration.py": "0b57486b9cc4f13ec9e45e68aa398f1f171da7c5c681bf5e135589cf8840d6de",
+    "../self_calibration/groups.py": "e658ccb0d1155876e2073db480ce5afbd010f707a09f8cbc6e1101278610f53d",
+    "../when_to_stop/exact_paths.py": "eade29897788511d5a42a40c563b9aa6719a596f4f29aae5b05c8f2774a1cf3e",
+    "../when_to_stop/stopping.py": "362b7d4f6046c4b6255123b4f3631d252a89897ae2498bed3d123963e1c7a085",
+    "../when_to_stop/trials.py": "910b8cc296b5bbd5efe50ef6c05daa28c728e22b6affea1852fb760fdf69c7a8",
+    "PROTOCOL.md": "f763365fde6502d314011f1a81cbb24e4c481c2937e572fe2aa1c736fe1dfd5b",
+    "laboratory.py": "773e1d94801532db071da79c01b0d332c9485b2fcabe0a380749729c9afb9ee8",
+    "observer.py": "9d8b232fe181e1b7c286368ff1bfd8aa19e1dd99916b8ea6e885d241ca789e4b",
+    "run.py": "7d6cd5836325cfca27a07b434a9e948a2bff0968f404338d0e7df0a1fae498d3"
+  },
+  "static": {
+    "ambiguous": 64,
+    "mixed": 173,
+    "partitions": 203,
+    "possible": [
+      64,
+      64
+    ],
+    "pure": 30
+  },
+  "summary": {
+    "all": {
+      "assume": {
+        "classification": 692,
+        "conditional_error": 0.37807881773399016,
+        "conditional_loss": 1.0674062668,
+        "correct": 505,
+        "exact": 4,
+        "linked": 812,
+        "loss": 1.0674062668,
+        "mean_cost": 44.34113300492611,
+        "mean_family": 203.0,
+        "n": 812,
+        "reasons": {
+          "answer": 812
+        },
+        "transfer": 505,
+        "true_in_family": 812,
+        "true_links": 210,
+        "withheld": 0,
+        "wrong": 307
+      },
+      "independent": {
+        "classification": 124,
+        "conditional_error": 0.0,
+        "conditional_loss": 0.8785895722,
+        "correct": 2,
+        "exact": 4,
+        "linked": 4,
+        "loss": 0.9997009595,
+        "mean_cost": 72.24753694581281,
+        "mean_family": 1.0061576354679802,
+        "n": 812,
+        "reasons": {
+          "answer": 2,
+          "cap": 2,
+          "no_link": 808
+        },
+        "transfer": 2,
+        "true_in_family": 4,
+        "true_links": 1,
+        "withheld": 810,
+        "wrong": 0
+      },
+      "noisy": {
+        "classification": 655,
+        "conditional_error": 0.0,
+        "conditional_loss": 0.8734936426,
+        "correct": 471,
+        "exact": 277,
+        "linked": 537,
+        "loss": 0.9266200809,
+        "mean_cost": 100.9064039408867,
+        "mean_family": 5.674876847290641,
+        "n": 812,
+        "reasons": {
+          "answer": 471,
+          "cap": 66,
+          "no_link": 275
+        },
+        "transfer": 471,
+        "true_in_family": 278,
+        "true_links": 536,
+        "withheld": 341,
+        "wrong": 0
+      },
+      "oracle": {
+        "classification": 812,
+        "conditional_error": 0.0,
+        "conditional_loss": 0.8734789083,
+        "correct": 692,
+        "exact": 812,
+        "linked": 692,
+        "loss": 0.8921766066,
+        "mean_cost": 38.1256157635468,
+        "mean_family": 1.0,
+        "n": 812,
+        "reasons": {
+          "answer": 692,
+          "no_link": 120
+        },
+        "transfer": 692,
+        "true_in_family": 812,
+        "true_links": 692,
+        "withheld": 120,
+        "wrong": 0
+      },
+      "permuted": {
+        "classification": 628,
+        "conditional_error": 0.3648424543946932,
+        "conditional_loss": 1.0601057867,
+        "correct": 383,
+        "exact": 40,
+        "linked": 690,
+        "loss": 1.0446352086,
+        "mean_cost": 108.98891625615764,
+        "mean_family": 12.200738916256158,
+        "n": 812,
+        "reasons": {
+          "answer": 603,
+          "cap": 87,
+          "no_link": 122
+        },
+        "transfer": 383,
+        "true_in_family": 40,
+        "true_links": 194,
+        "withheld": 209,
+        "wrong": 220
+      },
+      "pulse12": {
+        "classification": 811,
+        "conditional_error": 0.0,
+        "conditional_loss": 0.8734341933,
+        "correct": 607,
+        "exact": 810,
+        "linked": 693,
+        "loss": 0.9053873834,
+        "mean_cost": 109.33990147783251,
+        "mean_family": 12.200738916256158,
+        "n": 812,
+        "reasons": {
+          "answer": 607,
+          "cap": 86,
+          "no_link": 119
+        },
+        "transfer": 607,
+        "true_in_family": 812,
+        "true_links": 692,
+        "withheld": 205,
+        "wrong": 0
+      },
+      "pulse4": {
+        "classification": 759,
+        "conditional_error": 0.10067114093959731,
+        "conditional_loss": 0.9247952591,
+        "correct": 670,
+        "exact": 469,
+        "linked": 745,
+        "loss": 0.9310005764,
+        "mean_cost": 65.03694581280789,
+        "mean_family": 22.213054187192117,
+        "n": 812,
+        "reasons": {
+          "answer": 745,
+          "no_link": 67
+        },
+        "transfer": 670,
+        "true_in_family": 812,
+        "true_links": 583,
+        "withheld": 67,
+        "wrong": 75
+      },
+      "pulse8": {
+        "classification": 808,
+        "conditional_error": 0.004341534008683068,
+        "conditional_loss": 0.875685067,
+        "correct": 688,
+        "exact": 786,
+        "linked": 696,
+        "loss": 0.8942098292,
+        "mean_cost": 86.33990147783251,
+        "mean_family": 12.810344827586206,
+        "n": 812,
+        "reasons": {
+          "answer": 691,
+          "cap": 5,
+          "no_link": 116
+        },
+        "transfer": 688,
+        "true_in_family": 812,
+        "true_links": 688,
+        "withheld": 121,
+        "wrong": 3
+      }
+    },
+    "mixed": {
+      "assume": {
+        "classification": 692,
+        "conditional_error": 0.3540462427745665,
+        "conditional_loss": 1.0552926494,
+        "correct": 447,
+        "exact": 4,
+        "linked": 692,
+        "loss": 1.0552926494,
+        "mean_cost": 44.671965317919074,
+        "mean_family": 203.0,
+        "n": 692,
+        "reasons": {
+          "answer": 692
+        },
+        "transfer": 447,
+        "true_in_family": 692,
+        "true_links": 210,
+        "withheld": 0,
+        "wrong": 245
+      },
+      "independent": {
+        "classification": 4,
+        "conditional_error": 0.0,
+        "conditional_loss": 0.8785895722,
+        "correct": 2,
+        "exact": 0,
+        "linked": 4,
+        "loss": 0.9996491028,
+        "mean_cost": 72.29046242774567,
+        "mean_family": 1.0072254335260116,
+        "n": 692,
+        "reasons": {
+          "answer": 2,
+          "cap": 2,
+          "no_link": 688
+        },
+        "transfer": 2,
+        "true_in_family": 0,
+        "true_links": 1,
+        "withheld": 690,
+        "wrong": 0
+      },
+      "noisy": {
+        "classification": 536,
+        "conditional_error": 0.0,
+        "conditional_loss": 0.8734733201,
+        "correct": 470,
+        "exact": 228,
+        "linked": 536,
+        "loss": 0.9140642492,
+        "mean_cost": 105.86849710982659,
+        "mean_family": 6.066473988439307,
+        "n": 692,
+        "reasons": {
+          "answer": 470,
+          "cap": 66,
+          "no_link": 156
+        },
+        "transfer": 470,
+        "true_in_family": 228,
+        "true_links": 536,
+        "withheld": 222,
+        "wrong": 0
+      },
+      "oracle": {
+        "classification": 692,
+        "conditional_error": 0.0,
+        "conditional_loss": 0.8734789083,
+        "correct": 692,
+        "exact": 692,
+        "linked": 692,
+        "loss": 0.8734789083,
+        "mean_cost": 44.73699421965318,
+        "mean_family": 1.0,
+        "n": 692,
+        "reasons": {
+          "answer": 692
+        },
+        "transfer": 692,
+        "true_in_family": 692,
+        "true_links": 692,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "permuted": {
+        "classification": 599,
+        "conditional_error": 0.32755298651252407,
+        "conditional_loss": 1.0411389066,
+        "correct": 349,
+        "exact": 33,
+        "linked": 599,
+        "loss": 1.03085418,
+        "mean_cost": 109.78179190751445,
+        "mean_family": 13.271676300578035,
+        "n": 692,
+        "reasons": {
+          "answer": 519,
+          "cap": 80,
+          "no_link": 93
+        },
+        "transfer": 349,
+        "true_in_family": 33,
+        "true_links": 194,
+        "withheld": 173,
+        "wrong": 170
+      },
+      "pulse12": {
+        "classification": 692,
+        "conditional_error": 0.0,
+        "conditional_loss": 0.8734183335,
+        "correct": 606,
+        "exact": 691,
+        "linked": 692,
+        "loss": 0.8891495811,
+        "mean_cost": 115.76445086705202,
+        "mean_family": 13.271676300578035,
+        "n": 692,
+        "reasons": {
+          "answer": 606,
+          "cap": 86
+        },
+        "transfer": 606,
+        "true_in_family": 692,
+        "true_links": 692,
+        "withheld": 86,
+        "wrong": 0
+      },
+      "pulse4": {
+        "classification": 692,
+        "conditional_error": 0.07369942196531792,
+        "conditional_loss": 0.9109944342,
+        "correct": 641,
+        "exact": 427,
+        "linked": 692,
+        "loss": 0.9109944342,
+        "mean_cost": 68.90317919075144,
+        "mean_family": 23.03757225433526,
+        "n": 692,
+        "reasons": {
+          "answer": 692
+        },
+        "transfer": 641,
+        "true_in_family": 692,
+        "true_links": 583,
+        "withheld": 0,
+        "wrong": 51
+      },
+      "pulse8": {
+        "classification": 692,
+        "conditional_error": 0.001455604075691412,
+        "conditional_loss": 0.8742296599,
+        "correct": 686,
+        "exact": 672,
+        "linked": 692,
+        "loss": 0.8751384052,
+        "mean_cost": 92.7485549132948,
+        "mean_family": 13.855491329479769,
+        "n": 692,
+        "reasons": {
+          "answer": 687,
+          "cap": 5
+        },
+        "transfer": 686,
+        "true_in_family": 692,
+        "true_links": 688,
+        "withheld": 5,
+        "wrong": 1
+      }
+    },
+    "pure": {
+      "assume": {
+        "classification": 0,
+        "conditional_error": 0.5166666666666667,
+        "conditional_loss": 1.1372614609,
+        "correct": 58,
+        "exact": 0,
+        "linked": 120,
+        "loss": 1.1372614609,
+        "mean_cost": 42.43333333333333,
+        "mean_family": 203.0,
+        "n": 120,
+        "reasons": {
+          "answer": 120
+        },
+        "transfer": 58,
+        "true_in_family": 120,
+        "true_links": 0,
+        "withheld": 0,
+        "wrong": 62
+      },
+      "independent": {
+        "classification": 120,
+        "conditional_error": null,
+        "conditional_loss": null,
+        "correct": 0,
+        "exact": 4,
+        "linked": 0,
+        "loss": 1.0,
+        "mean_cost": 72.0,
+        "mean_family": 1.0,
+        "n": 120,
+        "reasons": {
+          "no_link": 120
+        },
+        "transfer": 0,
+        "true_in_family": 4,
+        "true_links": 0,
+        "withheld": 120,
+        "wrong": 0
+      },
+      "noisy": {
+        "classification": 119,
+        "conditional_error": 0.0,
+        "conditional_loss": 0.883045239,
+        "correct": 1,
+        "exact": 49,
+        "linked": 1,
+        "loss": 0.999025377,
+        "mean_cost": 72.29166666666667,
+        "mean_family": 3.4166666666666665,
+        "n": 120,
+        "reasons": {
+          "answer": 1,
+          "no_link": 119
+        },
+        "transfer": 1,
+        "true_in_family": 50,
+        "true_links": 0,
+        "withheld": 119,
+        "wrong": 0
+      },
+      "oracle": {
+        "classification": 120,
+        "conditional_error": null,
+        "conditional_loss": null,
+        "correct": 0,
+        "exact": 120,
+        "linked": 0,
+        "loss": 1.0,
+        "mean_cost": 0.0,
+        "mean_family": 1.0,
+        "n": 120,
+        "reasons": {
+          "no_link": 120
+        },
+        "transfer": 0,
+        "true_in_family": 120,
+        "true_links": 0,
+        "withheld": 120,
+        "wrong": 0
+      },
+      "permuted": {
+        "classification": 29,
+        "conditional_error": 0.5952380952380952,
+        "conditional_loss": 1.1772940097,
+        "correct": 34,
+        "exact": 7,
+        "linked": 91,
+        "loss": 1.1241058068,
+        "mean_cost": 104.41666666666667,
+        "mean_family": 6.025,
+        "n": 120,
+        "reasons": {
+          "answer": 84,
+          "cap": 7,
+          "no_link": 29
+        },
+        "transfer": 34,
+        "true_in_family": 7,
+        "true_links": 0,
+        "withheld": 36,
+        "wrong": 50
+      },
+      "pulse12": {
+        "classification": 119,
+        "conditional_error": 0.0,
+        "conditional_loss": 0.883045239,
+        "correct": 1,
+        "exact": 119,
+        "linked": 1,
+        "loss": 0.999025377,
+        "mean_cost": 72.29166666666667,
+        "mean_family": 6.025,
+        "n": 120,
+        "reasons": {
+          "answer": 1,
+          "no_link": 119
+        },
+        "transfer": 1,
+        "true_in_family": 120,
+        "true_links": 0,
+        "withheld": 119,
+        "wrong": 0
+      },
+      "pulse4": {
+        "classification": 67,
+        "conditional_error": 0.4528301886792453,
+        "conditional_loss": 1.1049871617,
+        "correct": 29,
+        "exact": 42,
+        "linked": 53,
+        "loss": 1.0463693298,
+        "mean_cost": 42.74166666666667,
+        "mean_family": 17.458333333333332,
+        "n": 120,
+        "reasons": {
+          "answer": 53,
+          "no_link": 67
+        },
+        "transfer": 29,
+        "true_in_family": 120,
+        "true_links": 0,
+        "withheld": 67,
+        "wrong": 24
+      },
+      "pulse8": {
+        "classification": 116,
+        "conditional_error": 0.5,
+        "conditional_loss": 1.1256512231,
+        "correct": 2,
+        "exact": 114,
+        "linked": 4,
+        "loss": 1.0041883741,
+        "mean_cost": 49.38333333333333,
+        "mean_family": 6.783333333333333,
+        "n": 120,
+        "reasons": {
+          "answer": 4,
+          "no_link": 116
+        },
+        "transfer": 2,
+        "true_in_family": 120,
+        "true_links": 0,
+        "withheld": 116,
+        "wrong": 2
+      }
+    }
+  }
+}

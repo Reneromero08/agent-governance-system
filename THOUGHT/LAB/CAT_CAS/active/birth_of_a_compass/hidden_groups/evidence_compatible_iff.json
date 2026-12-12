@@ -1,0 +1,174 @@
+{
+  "direct": {
+    "dependencies": {
+      "Hidden.cancel": [],
+      "Hidden.cannot_separate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Hidden.compatible_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Hidden.correct": [],
+      "Hidden.matched": [
+        "Quot.sound"
+      ],
+      "Hidden.negative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Hidden.normalized": [
+        "Quot.sound"
+      ],
+      "Hidden.singleton": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "33ee38f3b3d22fc67cd059ebe22ee171db3f385dbf2871b7427543595aea1378",
+    "sha256": "d96ab4d2c152361738856f2d948f84369c3206325d63b216cf8f79da93508c92",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "4b6902c035305e8de0dcab9549b06ebda1a307566372d88aab6244c67151430f",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "hidden_compatible_iff.mechanism.json",
+    "mechanism_id": "hidden_compatible_iff",
+    "mechanism_receipt_hash": "c18e152a80e7b9e69178e4d2d246be83f35ad33ad3d52b43cd52d7da05d1157d",
+    "numerical_results": [
+      {
+        "actual": 812.0,
+        "description": "Exact replay of worlds",
+        "error": null,
+        "passed": true,
+        "predicted": 812.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "worlds"
+      },
+      {
+        "actual": 812.0,
+        "description": "Exact replay of admitted",
+        "error": null,
+        "passed": true,
+        "predicted": 812.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "admitted"
+      },
+      {
+        "actual": 693.0,
+        "description": "Exact replay of linked",
+        "error": null,
+        "passed": true,
+        "predicted": 693.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "linked"
+      },
+      {
+        "actual": 812.0,
+        "description": "Exact replay of fits",
+        "error": null,
+        "passed": true,
+        "predicted": 812.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fits"
+      },
+      {
+        "actual": 203.0,
+        "description": "Exact replay of partitions",
+        "error": null,
+        "passed": true,
+        "predicted": 203.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "partitions"
+      },
+      {
+        "actual": 64.0,
+        "description": "Exact replay of static_ambiguity",
+        "error": null,
+        "passed": true,
+        "predicted": 64.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "static_ambiguity"
+      },
+      {
+        "actual": 810.0,
+        "description": "Exact replay of exact",
+        "error": null,
+        "passed": true,
+        "predicted": 810.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "exact"
+      },
+      {
+        "actual": 2.0,
+        "description": "Exact replay of collisions",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "collisions"
+      },
+      {
+        "actual": 116928.0,
+        "description": "Exact replay of cells",
+        "error": null,
+        "passed": true,
+        "predicted": 116928.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "cells"
+      }
+    ],
+    "record_sha256": "e304349e851443716289f4ad936fb3f630d30dbe262ec546ffda4dc50fadf014",
+    "upstream_receipt_hash": ""
+  },
+  "metrics": {
+    "admitted": 812,
+    "cells": 116928,
+    "collisions": 2,
+    "exact": 810,
+    "fits": 812,
+    "linked": 693,
+    "partitions": 203,
+    "static_ambiguity": 64,
+    "worlds": 812
+  },
+  "posthoc_sha256": "283c500bfe5c5492039301f0d157624e0c76165514453dc21e28afd6387d882b",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "4b6902c035305e8de0dcab9549b06ebda1a307566372d88aab6244c67151430f",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "hidden_compatible_iff.mechanism.json",
+      "mechanism_id": "hidden_compatible_iff",
+      "mechanism_receipt_hash": "c18e152a80e7b9e69178e4d2d246be83f35ad33ad3d52b43cd52d7da05d1157d",
+      "numerical_tests_passed": 9,
+      "numerical_tests_run": 9,
+      "producer": "formalgen_evidence",
+      "record_sha256": "e304349e851443716289f4ad936fb3f630d30dbe262ec546ffda4dc50fadf014"
+    },
+    "operation": "evidence_hidden_compatible_iff",
+    "parent_receipt_hash": "c18e152a80e7b9e69178e4d2d246be83f35ad33ad3d52b43cd52d7da05d1157d",
+    "post_sha256": "55b50ddd0dc488647574f8cc9b460036b532838a780faf9ddd9c5acc90d7f140",
+    "pre_sha256": "e304349e851443716289f4ad936fb3f630d30dbe262ec546ffda4dc50fadf014",
+    "pure_catalytic": false,
+    "receipt_hash": "51c0374b46f1c39bcf577ceb9cf606027d48ad0f3a1eb35496e7c9674ee70ca9",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}
