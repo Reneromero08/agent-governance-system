@@ -1,4 +1,4 @@
-"""Exercise the three DeepSeek readers offline with one synthetic layer."""
+"""Exercise the DeepSeek engines offline with one synthetic layer."""
 import importlib
 from pathlib import Path
 import runpy
@@ -90,6 +90,45 @@ def test_shared_class_forward_and_store_selection(name, cpu, monkeypatch):
     if name == "_tape_engine":
         assert first.global_phase == second.global_phase == adapter.GLOBAL_PHASE != 0
         assert not first.ffn
+
+
+@pytest.fixture(params=[False, True], ids=["flat", "shared-int8"])
+def brain_model(cpu, monkeypatch, request):
+    x = write_model(cpu, request.param)
+    # This script selects its device and model directory at import time.
+    script = LAB / "EIGEN_HOLO/holo/pipeline/05_inference/holographic_engine.py"
+    with monkeypatch.context() as setup:
+        setup.setenv("THOUGHT_MODELS_DIR", str(cpu))
+        setup.setattr(torch.cuda, "is_available", lambda: False)
+        brain = runpy.run_path(str(script))["HolographicBrain"]()
+    cls = importlib.import_module(f"{PIPELINE}._unified").UnifiedEngine
+    return brain, cls(model_dir=cpu, device="cpu"), x
+
+
+def test_brain_factorized_projections_match_dense_weights(brain_model):
+    brain, reference, x = brain_model
+    dense = reference.attn_layers[0]
+
+    def project(name, inputs):
+        key = f"layers.0.attn.{name}.weight"
+        projection = brain.attn[0][key]
+        actual = projection.forward(inputs)
+        torch.testing.assert_close(actual, inputs @ dense[key].T)
+        assert projection.W is None
+        return actual
+
+    project("wq_b", project("wq_a", x))
+    project("wkv", x)
+    torch.testing.assert_close(brain._wo_a[0], dense["layers.0.attn.wo_a.weight"].half())
+
+
+def test_brain_attention_matches_unified(brain_model):
+    brain, reference, x = brain_model
+    mixed = torch.cat((x, torch.zeros_like(x[:, :1]), x.flip(1)), dim=1)
+    for tokens in (x, mixed):
+        actual = brain._attention(tokens, 0)
+        expected = reference._attention(tokens, 0)
+        torch.testing.assert_close(actual, expected)
 
 
 @pytest.fixture(params=[False, True], ids=["flat", "shared-int8"])

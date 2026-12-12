@@ -123,8 +123,10 @@ class HolographicBrain:
             r[...,0::2]=e*cr-o*sr; r[...,1::2]=e*sr+o*cr; return r
         q_rope=rope(q_rope); k_rope=rope(k_rope)
         
-        q_nope=F.normalize(q_nope,-1); q_rope=F.normalize(q_rope,-1)
-        k_nope=F.normalize(k_nope,-1); k_rope=F.normalize(k_rope,-1)
+        q_nope = F.normalize(q_nope, p=2, dim=-1)
+        q_rope = F.normalize(q_rope, p=2, dim=-1)
+        k_nope = F.normalize(k_nope, p=2, dim=-1)
+        k_rope = F.normalize(k_rope, p=2, dim=-1)
         
         qf=torch.cat([q_nope,q_rope],-1); kf=torch.cat([k_nope,k_rope],-1)
         sc=torch.einsum('bshd,bthd->bhst',qf,kf)/math.sqrt(c)

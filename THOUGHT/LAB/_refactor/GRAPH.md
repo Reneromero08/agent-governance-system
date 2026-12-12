@@ -429,26 +429,35 @@ commands changed from seven ones to `[0, 1, 0, 1, 0, 1, 0]`. Standard
 attention matched Unified. The complex path matched an independent
 complex128 calculation with distinct channels and a zero token.
 
+#### HolographicBrain attention normalization
+
+[HolographicBrain](../EIGEN_HOLO/holo/pipeline/05_inference/holographic_engine.py)
+keeps its query and key/value projections factorized. The
+[CPU tests](../EIGEN_HOLO/holo/tests/test_deepseek_engines.py) check
+`wq_a`, `wq_b` and `wkv` against dense projections and check the stored
+half-precision output projection separately. All four matched on flat
+and shared int8 weights before the attention fix.
+
+The rotary and non-rotary query and key vectors now use `p=2, dim=-1`.
+On the two-token fixture the maximum absolute attention difference from
+Unified fell from 1.10392 to zero for both formats. The regression test
+also covers five tokens with a zero vector in the middle. The comparison
+ends at attention because the engines use different residual gates.
+
 ### Review queue
 
-1. **HolographicBrain.** Its separate [attention path](../EIGEN_HOLO/holo/pipeline/05_inference/holographic_engine.py)
-   has four positional `F.normalize(x, -1)` calls. On the same fixture,
-   the maximum difference from Unified was 1.10392 at two tokens and
-   zero with an in-memory change to feature-wise L2 normalization. Test
-   the factorized projections separately before changing this engine.
-
-2. **DeepSeek processing scripts.** Five matching MERA and EIGEN_HOLO
+1. **DeepSeek processing scripts.** Five matching MERA and EIGEN_HOLO
    pairs perform I/O during import. Three define helpers
    (`_catalytic_offload.py`, `_ds_integrated.py` and `_extract_aux.py`).
    Two run entirely at module level (`_ds_wormhole.py` and
    `_pre_extract_ffn.py`). Isolate these entry points before sharing them.
 
-3. **Older Qwen experiments.** A separate search found 30 direct references
+2. **Older Qwen experiments.** A separate search found 30 direct references
    to the pinned student outside this reader group. Of these, 22 scripts
    have no main guard. Check import-time training, FFI setup and file writes
    before routing those experiments to a live model store. Two paths are
    misrooted in `eigen_buddy_tokenizer.py` and `training/auto_feedback.py`.
 
-4. **CORTEX.** Python rejects a null byte at line 86 of
+3. **CORTEX.** Python rejects a null byte at line 86 of
    `NAVIGATION/CORTEX/semantic/indexer.py`. This is outside Lab scope.
    Check whether the indexer is still used before repairing it.
