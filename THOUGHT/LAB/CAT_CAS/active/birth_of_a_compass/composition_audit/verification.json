@@ -1,0 +1,119 @@
+{
+  "code": "341dffd9ae5c8ccc370edeb8537182a0afe01bbc2fdd83527083034ea112894a",
+  "dependencies": {
+    "add": [
+      "propext"
+    ],
+    "cancel": [
+      "propext",
+      "Quot.sound"
+    ],
+    "contacts": [
+      "propext",
+      "Quot.sound"
+    ],
+    "doubled": [
+      "propext"
+    ],
+    "evenStep": [
+      "propext"
+    ],
+    "filterLevel": [
+      "propext"
+    ],
+    "fiveNeeded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "fiveSuffice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "halfStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "hiddenHalf": [
+      "propext",
+      "Quot.sound"
+    ],
+    "invisible": [
+      "propext",
+      "Quot.sound"
+    ],
+    "minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "multiple": [
+      "propext",
+      "Quot.sound"
+    ],
+    "oddOrigin": [
+      "propext",
+      "Quot.sound"
+    ],
+    "oddStep": [
+      "propext",
+      "Quot.sound"
+    ],
+    "peer": [
+      "propext",
+      "Quot.sound"
+    ],
+    "physical": [
+      "propext",
+      "Quot.sound"
+    ],
+    "preserve": [
+      "propext",
+      "Quot.sound"
+    ],
+    "radiusSixteen": [],
+    "realize": [
+      "propext",
+      "Quot.sound"
+    ],
+    "recover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "required": [
+      "propext"
+    ],
+    "sameHit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "transported": [
+      "propext"
+    ],
+    "virtual": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "b4c1ef5cb35c3da202e6bc5d455f71f841807cef902894a48c921e0258792be0",
+  "sources": {
+    "Composition.lean": "341dffd9ae5c8ccc370edeb8537182a0afe01bbc2fdd83527083034ea112894a",
+    "drift.json": "48a66cebfaf14bdad6f3aadd5994e64788198cd42a7535636bd69adfe0d0a875",
+    "verify.py": "10708bca35909ad0ac6da18afe80864715dc8bd5f8dfb59da5fd5b50e1ddaa2f"
+  },
+  "status": "lean_kernel_verified"
+}
