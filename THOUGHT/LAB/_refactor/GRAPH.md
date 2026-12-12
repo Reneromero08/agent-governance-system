@@ -390,13 +390,15 @@ wide, so those two single-projection controls retain full possible rank.
 ### Review queue
 
 1. **DeepSeek engine pairs.** Under MERA and EIGEN_HOLO's
-   `02_wormhole`, six file pairs match by Python syntax tree after excluding
-   their directory-depth assignment. Start with `_infinity_engine.py`,
+   `02_wormhole`, eight file pairs match by Python syntax tree after verifying
+   both `_LAB` assignments reach this Lab and normalizing their depth.
+   Start with `_infinity_engine.py`,
    `_tape_engine.py` and `_unified.py`. They duplicate 717 lines across
    three classes. Preserve each command and defer device discovery when
-   importing. The other three (`_catalytic_offload.py`, `_ds_integrated.py`
-   and `_extract_aux.py`) perform I/O during import. Isolate those entry
-   points before sharing them.
+   importing. Five pairs perform I/O during import. Three define helpers
+   (`_catalytic_offload.py`, `_ds_integrated.py` and `_extract_aux.py`).
+   Two run entirely at module level (`_ds_wormhole.py` and
+   `_pre_extract_ffn.py`). Isolate these entry points before sharing them.
 
 2. **Older Qwen experiments.** A separate search found 30 direct references
    to the pinned student outside this reader group. Of these, 22 scripts
