@@ -1,0 +1,87 @@
+{
+  "code": "29a522fd8aa2454eace4311bd3b26f943df0dee8610c9f2050eeaf57e03ae0c8",
+  "dependencies": {
+    "additive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "allWords": [
+      "propext",
+      "Quot.sound"
+    ],
+    "cancelMod": [
+      "propext",
+      "Quot.sound"
+    ],
+    "collision": [],
+    "complementary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "damaged": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "decodeOdd": [
+      "propext",
+      "Quot.sound"
+    ],
+    "enough": [
+      "propext",
+      "Quot.sound"
+    ],
+    "generator": [
+      "propext",
+      "Quot.sound"
+    ],
+    "lastLevel": [
+      "propext",
+      "Quot.sound"
+    ],
+    "level": [
+      "propext",
+      "Quot.sound"
+    ],
+    "offsetControl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "quorum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scaleWords": [
+      "propext"
+    ],
+    "separation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sumProbe": [
+      "propext",
+      "Quot.sound"
+    ],
+    "tieBreak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unitScale": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "47368532831f1d14d8fe49d4806576c0ff13f89494b56dcbafad689dc1e77528",
+  "sources": {
+    "Reference.lean": "29a522fd8aa2454eace4311bd3b26f943df0dee8610c9f2050eeaf57e03ae0c8",
+    "boundary.json": "10b98041c70f6f79fd0cee5512cdec08c70220befb80d109d83ea55ed5063dbb",
+    "verify.py": "bfd09bf87a2db3d3d3ca37d77ea544c0c9575f711168153036fe87708dba0c8d"
+  },
+  "status": "lean_kernel_verified"
+}
