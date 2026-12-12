@@ -1,0 +1,98 @@
+{
+  "counts": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "direct": {
+    "dependencies": {
+      "Blind.antipodes": [],
+      "Blind.exposed": [],
+      "Blind.flipped": [],
+      "Blind.invisible": [
+        "propext"
+      ],
+      "Blind.no_decoder": [
+        "propext"
+      ],
+      "Blind.one_bit": [],
+      "Blind.reversible": [],
+      "Blind.same_step": [],
+      "Blind.separates": [],
+      "Blind.twins": []
+    },
+    "lock_sha256": "7289906c038b64b39aaa2c881e7da90e10bb69add1e228415d0c6a73a47175cc",
+    "sha256": "e13d945a7c812cb624970ffe5302e9ce6439d00b2e018c1590489d961b77d775",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "96d000f08eb261b926d20b0e564d040f584104cba6f020b282227b9cc089db49",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "blind_fold.mechanism.json",
+    "mechanism_id": "blind_fold",
+    "mechanism_receipt_hash": "dfedcb006f3aa073f3f70f125433e79ee17c293cd9f7fb812bbe5a864470d753",
+    "numerical_results": [
+      {
+        "actual": 16.0,
+        "description": "Exact replay of states",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "states"
+      },
+      {
+        "actual": 8.0,
+        "description": "Exact replay of classes",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "classes"
+      },
+      {
+        "actual": 2.0,
+        "description": "Exact replay of fiber_size",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fiber_size"
+      }
+    ],
+    "record_sha256": "c3743501ee81f2cd8e5eebf85fa6b94d378e3b5fea7948fa365a0eceaf1a3589",
+    "upstream_receipt_hash": ""
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "96d000f08eb261b926d20b0e564d040f584104cba6f020b282227b9cc089db49",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "blind_fold.mechanism.json",
+      "mechanism_id": "blind_fold",
+      "mechanism_receipt_hash": "dfedcb006f3aa073f3f70f125433e79ee17c293cd9f7fb812bbe5a864470d753",
+      "numerical_tests_passed": 3,
+      "numerical_tests_run": 3,
+      "producer": "formalgen_evidence",
+      "record_sha256": "c3743501ee81f2cd8e5eebf85fa6b94d378e3b5fea7948fa365a0eceaf1a3589"
+    },
+    "operation": "evidence_blind_fold",
+    "parent_receipt_hash": "dfedcb006f3aa073f3f70f125433e79ee17c293cd9f7fb812bbe5a864470d753",
+    "post_sha256": "5551003d0997ebc03452af4486dbcb9039794bb6cf4b201c74ff6d2c075cc284",
+    "pre_sha256": "c3743501ee81f2cd8e5eebf85fa6b94d378e3b5fea7948fa365a0eceaf1a3589",
+    "pure_catalytic": false,
+    "receipt_hash": "f8cb65eae54a10fd0b4314b3bba79546e389ccae976305e0b6295cf5b2b2188f",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

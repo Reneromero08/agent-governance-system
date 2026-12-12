@@ -37,6 +37,11 @@ actions. Separate logs can be identical while the same program gives
 certainty in one world and a tie in the other. The report also derives
 the two regular tetrahedra in the six pair readings of a tesseract.
 
+[Blind geometry](blind_geometry/README.md) hides port and direction
+labels. Two observers independently recover all four cube coordinates
+and reject controls with identical old readings. Lean proves why old
+actions cannot separate opposite states and why one new bit suffices.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

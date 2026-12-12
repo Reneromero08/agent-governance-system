@@ -1,0 +1,130 @@
+{
+  "mechanism_id": "blind_resolve",
+  "title": "Recover the missing distinction with one additional bit",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/blind_geometry/Blind.lean",
+  "entry_object": "quotient",
+  "exit_object": "separated",
+  "objects": [
+    {
+      "object_id": "quotient",
+      "description": "Maximum distinguishable states under the old actions.",
+      "fields": [
+        {
+          "name": "states",
+          "label": "states",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "corner_count"
+          },
+          "lower": 16,
+          "upper": 16
+        },
+        {
+          "name": "classes",
+          "label": "classes",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "class_count"
+          },
+          "lower": 8,
+          "upper": 8
+        },
+        {
+          "name": "fiber_size",
+          "label": "fiber_size",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "corner_count"
+          },
+          "lower": 2,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "states": 16,
+        "classes": 8,
+        "fiber_size": 2
+      }
+    },
+    {
+      "object_id": "separated",
+      "description": "One extra relation after the gate separates every antipodal pair.",
+      "fields": [
+        {
+          "name": "recovered",
+          "label": "recovered",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "corner_count"
+          },
+          "lower": 16,
+          "upper": 16
+        },
+        {
+          "name": "extra_bits",
+          "label": "extra_bits",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "bit_count"
+          },
+          "lower": 1,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "recovered": 16,
+        "extra_bits": 1
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "resolve_cube",
+      "src": "quotient",
+      "dst": "separated",
+      "law_expr": "The first pair after the gate supplies the missing global sign. Combine it with the old reading.",
+      "provenance": "derived",
+      "domain_proof_id": "Blind.one_bit",
+      "assumptions": [
+        "The operation changes the first sign to the product of the first two signs.",
+        "The two readings refer to the same preparation."
+      ]
+    }
+  ]
+}

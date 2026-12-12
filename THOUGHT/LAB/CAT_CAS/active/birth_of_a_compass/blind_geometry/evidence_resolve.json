@@ -1,0 +1,179 @@
+{
+  "bridge": {
+    "chain_sha256": "a25ec61021ffa5c92b8c3d80f010dd75e11b6942a1b6fcd4bbbec374d3caaff1",
+    "exact_rational": true,
+    "kernel": "lean_kernel_verified",
+    "lean_lock_sha256": "090988ea2744be4ae03030578f3893a81594328fe7b3909c995146ccc543f1ad",
+    "proof_ids": [
+      "blind_fold:Blind.invisible",
+      "blind_resolve:Blind.one_bit"
+    ],
+    "witness": [
+      {
+        "d:classes": 8.0,
+        "d:fiber_size": 2.0,
+        "d:states": 16.0
+      }
+    ]
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "a7569a80eefc6433a7a383d90f8f1705fc2eca70be41385f8426fbd55f16f673",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "blind_resolve.mechanism.json",
+    "mechanism_id": "blind_resolve",
+    "mechanism_receipt_hash": "31fad920f84d7a5f67af9297728b3a53c2c896a6748133c8e93c9e6859c34662",
+    "numerical_results": [
+      {
+        "actual": 16.0,
+        "description": "Exact replay of recovered",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "recovered"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact replay of extra_bits",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "extra_bits"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of agreement",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "agreement"
+      },
+      {
+        "actual": 6.0,
+        "description": "Exact replay of cubes",
+        "error": null,
+        "passed": true,
+        "predicted": 6.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "cubes"
+      },
+      {
+        "actual": 505.0,
+        "description": "Exact replay of other",
+        "error": null,
+        "passed": true,
+        "predicted": 505.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "other"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of disagreements",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "disagreements"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of teach",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "teach"
+      },
+      {
+        "actual": 64.0,
+        "description": "Exact replay of recovered_cubes",
+        "error": null,
+        "passed": true,
+        "predicted": 64.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "recovered_cubes"
+      },
+      {
+        "actual": 64.0,
+        "description": "Exact replay of rejected_twins",
+        "error": null,
+        "passed": true,
+        "predicted": 64.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "rejected_twins"
+      },
+      {
+        "actual": 64.0,
+        "description": "Exact replay of selected",
+        "error": null,
+        "passed": true,
+        "predicted": 64.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "selected"
+      },
+      {
+        "actual": 120856.0,
+        "description": "Exact replay of restored",
+        "error": null,
+        "passed": true,
+        "predicted": 120856.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "restored"
+      }
+    ],
+    "record_sha256": "5073e9e3381a9e1160f61248e0eb7ec416dcd467eca3b65d71e11e7d8978d3ef",
+    "upstream_receipt_hash": "f8cb65eae54a10fd0b4314b3bba79546e389ccae976305e0b6295cf5b2b2188f"
+  },
+  "metrics": {
+    "agreement": 32,
+    "cubes": 6,
+    "disagreements": 0,
+    "extra_bits": 1,
+    "other": 505,
+    "recovered": 16,
+    "recovered_cubes": 64,
+    "rejected_twins": 64,
+    "restored": 120856,
+    "selected": 64,
+    "teach": 32
+  },
+  "proof_sha256": "e13d945a7c812cb624970ffe5302e9ce6439d00b2e018c1590489d961b77d775",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "a7569a80eefc6433a7a383d90f8f1705fc2eca70be41385f8426fbd55f16f673",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "blind_resolve.mechanism.json",
+      "mechanism_id": "blind_resolve",
+      "mechanism_receipt_hash": "31fad920f84d7a5f67af9297728b3a53c2c896a6748133c8e93c9e6859c34662",
+      "numerical_tests_passed": 11,
+      "numerical_tests_run": 11,
+      "producer": "formalgen_evidence",
+      "record_sha256": "5073e9e3381a9e1160f61248e0eb7ec416dcd467eca3b65d71e11e7d8978d3ef"
+    },
+    "operation": "evidence_blind_resolve",
+    "parent_receipt_hash": "31fad920f84d7a5f67af9297728b3a53c2c896a6748133c8e93c9e6859c34662",
+    "post_sha256": "e8bcfc2e694de9c29f42a49cd9d7aa15298012f162a43fab65e123c7c516304e",
+    "pre_sha256": "5073e9e3381a9e1160f61248e0eb7ec416dcd467eca3b65d71e11e7d8978d3ef",
+    "pure_catalytic": false,
+    "receipt_hash": "7de7fb02f1cb1d013d261c529528ad1a55af41016e4185ace21e5fb757b76828",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "report_sha256": "8021ed32f20a6880ee8ed7bf3a3816c04fadd7e5b9e182b1eaf877feefe2237c",
+  "verifier_sha256": "c81489a55cff4cafaed73e439904475a7bdbab66f28974dcb9f7b9f9ac3955b4"
+}
