@@ -2,7 +2,7 @@
   "modules": [
     {
       "name": "llm",
-      "path": "THOUGHT\\LAB\\CAT_CAS\\33_mera_compression\\qwen_27b_llm_wormhole.holo",
+      "path": "THOUGHT/LAB/EIGEN_HOLO/holo/_models/qwen_27b_llm_wormhole.holo",
       "weight_types": [
         "linear_attn.in_proj_a.weight",
         "linear_attn.in_proj_b.weight",
@@ -21,7 +21,7 @@
     },
     {
       "name": "visual",
-      "path": "THOUGHT\\LAB\\CAT_CAS\\33_mera_compression\\qwen_27b_visual_wormhole.holo",
+      "path": "THOUGHT/LAB/EIGEN_HOLO/holo/_models/qwen_27b_visual_wormhole.holo",
       "weight_types": [
         "attn.proj.weight",
         "attn.qkv.weight",

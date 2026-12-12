@@ -15,7 +15,11 @@ import torch, json, re
 from collections import defaultdict
 from pathlib import Path
 from dataclasses import dataclass, field
-import _paths
+
+if __package__:
+    from . import _paths
+else:
+    import _paths
 
 # ---- Data Structures ----
 
@@ -23,11 +27,12 @@ import _paths
 class ModuleNode:
     """A node in the catalytic module graph."""
     name: str
-    path: Path
+    path: Path | None
     weight_types: list  # e.g. ['mlp.down_proj.weight', ...]
     rotation_fidelity: dict  # per-weight-type fidelity
     file_size_mb: float
     svh_shared: dict  # {wt: tensor} -- shared SVh per weight type
+    tensors: dict | None = field(default=None, repr=False)
 
 @dataclass  
 class CatalyticGraph:
@@ -67,7 +72,9 @@ class CatalyticSession:
     def borrow(self, module_name):
         """Catalytic load: borrow workspace, load module."""
         node = self.graph.nodes[module_name]
-        worm = torch.load(str(node.path), map_location='cpu', weights_only=True)
+        worm = node.tensors
+        if worm is None:
+            worm = torch.load(node.path, map_location='cpu', weights_only=True)
         # Parse wormhole groups
         pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
         groups = defaultdict(lambda: dict(first_U=None, first_l=-1, rots={}, res={}))
@@ -158,80 +165,65 @@ class CatalyticSession:
         self._phase_cache.clear()
 
 
-# ---- Manifest Builder ----
+# ---- Manifest and graph loading ----
+
+_MODEL_ROOT = Path("THOUGHT/LAB/EIGEN_HOLO/holo/_models")
+
+
+def manifest_files(manifest_path):
+    """Resolve the portable model directory, or a custom manifest's own paths."""
+    manifest_path = Path(manifest_path).resolve()
+    modules = json.loads(manifest_path.read_text(encoding="utf-8"))["modules"]
+    files = {}
+    for module in modules:
+        path = Path(module["path"])
+        if path.parent == _MODEL_ROOT:
+            path = _paths.HOLO_MODELS / path.name
+        elif not path.is_absolute():
+            path = manifest_path.parent / path
+        files[module["name"]] = path
+    return files
+
 
 def build_manifest(module_files, output_path=None):
-    """
-    Scan wormhole module files and build a CatalyticGraph manifest.
-    
-    module_files: dict {name: path}
-    """
-    nodes = {}
-    wt_index = {}
-
-    for name, path in module_files.items():
-        path = Path(path)
-        if not path.exists():
-            continue
-        
-        worm = torch.load(str(path), map_location='cpu', weights_only=True)
-        weight_types = []
-        rotation_fidelity = {}
-        svh_shared = {}
-        
-        # Extract weight types from wormhole L-format keys
-        pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-        seen_wt = set()
-        for key, val in worm.items():
-            m = pattern.match(key)
-            if m:
-                wt = m.group(1)
-                seen_wt.add(wt)
-        
-        weight_types = sorted(seen_wt)
-        
-        # Extract shared SVh
-        for key, val in worm.items():
-            if '.L' not in key and key.endswith('.SVh'):
-                wt = key.replace('.SVh', '')
-                if wt in seen_wt:
-                    svh_shared[wt] = val
-        
-        node = ModuleNode(
-            name=name,
-            path=path,
-            weight_types=weight_types,
-            rotation_fidelity=rotation_fidelity,  # compute on-demand
-            file_size_mb=path.stat().st_size / 1024 / 1024,
-            svh_shared=svh_shared,
-        )
-        nodes[name] = node
-        for wt in weight_types:
-            wt_index[wt] = name
-    
-    manifest = {
-        'modules': [{'name': n.name, 'path': str(n.path), 'weight_types': n.weight_types,
-                      'file_size_mb': n.file_size_mb} for n in nodes.values()],
-        'wt_index': wt_index,
-    }
-    
-    if output_path:
-        with open(output_path, 'w') as f:
-            json.dump(manifest, f, indent=2)
-    
+    """Inspect existing modules. Only write a manifest on an explicit request."""
+    graph = _graph_from_files(module_files)
+    modules = []
+    for node in graph.nodes.values():
+        path = node.path.resolve()
+        if path.parent == _paths.HOLO_MODELS.resolve():
+            path = _MODEL_ROOT / path.name
+        modules.append(dict(name=node.name, path=path.as_posix(),
+                            weight_types=node.weight_types, file_size_mb=node.file_size_mb))
+    manifest = {"modules": modules, "wt_index": graph.wt_index}
+    if output_path is not None:
+        Path(output_path).write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return manifest
 
 
 def load_graph(manifest_path_or_files):
-    """Load a CatalyticGraph from a manifest JSON or file paths dict."""
+    """Accept a manifest or the original mapping of module names to files."""
     if isinstance(manifest_path_or_files, (str, Path)):
-        with open(manifest_path_or_files) as f:
-            manifest = json.load(f)
-        files = {m['name']: m['path'] for m in manifest['modules']}
-    else:
-        files = manifest_path_or_files
-    
-    return _graph_from_files(files)
+        path = Path(manifest_path_or_files).resolve()
+        graph = _graph_from_files(manifest_files(path))
+        graph.manifest_path = path
+        return graph
+    return _graph_from_files(manifest_path_or_files)
+
+
+def _module(name, worm, path=None):
+    pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
+    types = sorted({m[1] for key in worm if (m := pattern.match(key))})
+    svh = {wt: worm[wt + ".SVh"] for wt in types if wt + ".SVh" in worm}
+    return ModuleNode(name=name, path=path, weight_types=types, rotation_fidelity={},
+                      file_size_mb=path.stat().st_size / 1024**2 if path else 0,
+                      svh_shared=svh, tensors=worm if path is None else None)
+
+
+def graph_from_tensors(name, tensors):
+    """Build a single in-memory module for a demo without a model file."""
+    node = _module(name, tensors)
+    return CatalyticGraph({name: node}, {wt: name for wt in node.weight_types}, Path())
 
 
 def _graph_from_files(module_files):
@@ -239,66 +231,56 @@ def _graph_from_files(module_files):
     wt_index = {}
     for name, path in module_files.items():
         path = Path(path)
-        if not path.exists(): continue
-        worm = torch.load(str(path), map_location='cpu', weights_only=True)
-        pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-        seen_wt = set()
-        for key in worm:
-            m = pattern.match(key)
-            if m: seen_wt.add(m.group(1))
-        svh_shared = {}
-        for key, val in worm.items():
-            if '.L' not in key and key.endswith('.SVh'):
-                wt = key.replace('.SVh', '')
-                if wt in seen_wt: svh_shared[wt] = val
-        node = ModuleNode(name=name, path=path, weight_types=sorted(seen_wt),
-                         rotation_fidelity={}, file_size_mb=path.stat().st_size/1024/1024,
-                         svh_shared=svh_shared)
-        nodes[name] = node
-        for wt in node.weight_types:
+        if not path.is_file():
+            continue
+        nodes[name] = _module(name, torch.load(path, map_location="cpu", weights_only=True), path)
+        for wt in nodes[name].weight_types:
             wt_index[wt] = name
-    return CatalyticGraph(nodes=nodes, wt_index=wt_index, manifest_path=Path())
+    return CatalyticGraph(nodes, wt_index, Path())
 
 
 # ---- CLI ----
 
-if __name__ == "__main__":
-    import sys
+def main():
     files = _paths.MODULE_PATHS
-    
-    print("Building catalytic manifest...")
-    manifest = build_manifest(files, output_path=str(_paths.CATALYTIC_MANIFEST))
-    print(f"  Modules: {len(manifest['modules'])}")
-    for m in manifest['modules']:
-        print(f"    {m['name']}: {len(m['weight_types'])} types, {m['file_size_mb']:.0f} MB")
+    if not files["llm"].is_file():
+        print("No cavity LLM weights configured. No manifest written.")
+        return
 
-    print("\nLoading catalytic graph...")
+    print("Loading catalytic graph...")
     graph = load_graph(files)
+    print(f"  Modules: {len(graph.nodes)}")
+    for node in graph.nodes.values():
+        print(f"    {node.name}: {len(node.weight_types)} types, {node.file_size_mb:.0f} MB")
     print(f"  Total weight types: {len(graph.wt_index)}")
 
     # Demo: catalytic session
     print("\nDemo: Catalytic Session")
     session = CatalyticSession(graph=graph)
-    
+
     # Borrow LLM module
     session.borrow("llm")
     print(f"  Borrowed 'llm': {len(session.workspace['llm']['groups'])} weight groups")
-    
+
     # Reconstruct one layer
     U = session.reconstruct("mlp.down_proj.weight", 0)
     if U is not None:
         print(f"  Reconstructed mlp.down_proj.weight.L0: shape={list(U.shape)}")
-    
+
     SVh = session.get_svh("mlp.down_proj.weight")
     if SVh is not None:
         print(f"  SVh shared: shape={list(SVh.shape)}")
-    
-    # Test forward pass: gate_proj takes hidden=5120 input, outputs 17408
-    x = torch.randn(1, 8, 5120).float()
-    out = session.forward_linear(x, "mlp.gate_proj.weight", 0)
-    if out is not None:
-        print(f"  Forward pass: {list(x.shape)} -> {list(out.shape)}")
-    
+
+    gate = session.get_svh("mlp.gate_proj.weight")
+    if gate is not None:
+        x = torch.randn(1, 8, gate.shape[-1])
+        out = session.forward_linear(x, "mlp.gate_proj.weight", 0)
+        if out is not None:
+            print(f"  Forward pass: {list(x.shape)} -> {list(out.shape)}")
+
     session.close()
     print("  Workspace restored. Session closed.")
-    print("  Zero bits erased (catalytic).")
+
+
+if __name__ == "__main__":
+    main()

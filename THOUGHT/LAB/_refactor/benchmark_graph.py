@@ -65,7 +65,11 @@ def benchmark(db):
     def has(src, dst, kind):
         return Path(src) in sources(dst, kind)
 
+    experiment = cat / "2_substrate_expansion/12_structured_tape_acceleration/eigenmode_caching.py"
+    adapter = mera / "9_catalytic_graph_loader.py"
+    shared = holo / "weights/pipeline/02_wormhole/9_catalytic_graph_loader.py"
     controls = {
+        "eigenmode_to_loader": has(experiment, adapter, "imports") and has(adapter, shared, "imports"),
         "law": has("README.md", "LAW/CANON/CONSTITUTION/CONTRACT.md", "links"),
         "navigation": has("README.md", "NAVIGATION/PROOFS/COMPRESSION/COMPRESSION_PROOF_REPORT.md", "mentions"),
         "capability": has("CAPABILITY/TESTBENCH/01_core/test_contract_runner.py", "LAW/CONTRACTS/runner.py", "calls"),

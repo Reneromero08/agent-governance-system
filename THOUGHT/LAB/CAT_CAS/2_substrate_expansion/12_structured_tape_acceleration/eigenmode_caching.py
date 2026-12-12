@@ -1,6 +1,10 @@
 """
 CAT_CAS Experiment 12: Eigenmode Tape Caching (MAXIMUM EXPLOIT)
 =================================================================
+FRAME: calibration
+CARRIER: cache_residency
+REPRO: python3 -B eigenmode_caching.py
+
 Pushes Tape Acceleration to the extreme limits by caching reconstructed
 U matrices in a simulated multi-agent Swarm environment.
 
@@ -11,6 +15,7 @@ Exploits demonstrated:
 4. Zero-Copy Pointer Toggling (Raw tensor views)
 """
 
+from importlib import import_module
 import sys
 import time
 import torch
@@ -19,19 +24,13 @@ from pathlib import Path
 import threading
 import queue
 
-CAT_CAS_DIR = next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS")
-sys.path.insert(0, str(CAT_CAS_DIR / "4_holographic" / "33_mera_compression"))
-
-import importlib.util
-
-# Dynamically load 9_catalytic_graph_loader.py since it starts with a number
-spec = importlib.util.spec_from_file_location(
-    "catalytic_graph_loader", 
-    str(CAT_CAS_DIR / "33_mera_compression/9_catalytic_graph_loader.py")
-)
-cgl = importlib.util.module_from_spec(spec)
-sys.modules["catalytic_graph_loader"] = cgl
-spec.loader.exec_module(cgl)
+_lab = str(Path(__file__).resolve().parents[3])
+sys.path.insert(0, _lab)
+try:
+    cgl = import_module("CAT_CAS.4_holographic.33_mera_compression.9_catalytic_graph_loader")
+    paths = import_module("CAT_CAS.4_holographic.33_mera_compression._paths")
+finally:
+    sys.path.remove(_lab)
 
 CatalyticSession = cgl.CatalyticSession
 load_graph = cgl.load_graph
@@ -114,7 +113,7 @@ class CachedCatalyticSession(CatalyticSession):
         anchor_cs = self.anchor_checksums[weight_type]
         
         # EXPLOIT 2: Cross-Layer Aliasing (Skip-R identity aliasing)
-        # If the absolute Wormhole rotation R is near-identity, U_layer ≈ U_anchor.
+        # If the absolute Wormhole rotation R is near-identity, U_layer ~ U_anchor.
         # We can intentionally alias the checksum and reuse the anchor's cache slot!
         ws = self.workspace[self.graph.route(weight_type)]
         rots = ws['groups'][weight_type]['rots']
@@ -189,7 +188,6 @@ def exploit_1_swarm_sharing(graph, tape_cache):
     print(f"[Agent 3 - Warm Tape]: Time {time3:.2f}ms | FLOPS Saved: {saved3} | Cache Hits: {tape_cache.hits - hits_before}")
     
     print(f"\nSpeedup from Cold to Warm: {time1/max(time2, 0.001):.1f}x")
-    print("100 parallel agents would run completely free off Agent 1's computation.")
 
 
 def exploit_2_cross_layer_aliasing(graph, tape_cache):
@@ -197,8 +195,6 @@ def exploit_2_cross_layer_aliasing(graph, tape_cache):
     print("EXPLOIT 2: CROSS-LAYER ALIASING (Skip-R)")
     print("=" * 78)
     
-    # We will manually inject a near-identity rotation into the graph to demonstrate
-    # how the tape cache mathematically skips reconstruction for similar layers.
     s = CachedCatalyticSession(graph, tape_cache)
     s.borrow("llm")
     
@@ -209,19 +205,19 @@ def exploit_2_cross_layer_aliasing(graph, tape_cache):
     U_anchor = s.reconstruct(wt, 0)
     time_anchor = (time.perf_counter() - t0) * 1000
     
-    # Now, try to reconstruct L1. If L1's R is near-identity, it will alias to L0!
-    # (Our dummy graph naturally has R = I + noise for L1..L19, so it should alias)
+    # A warm hit can reuse L1 itself. Check the pointer before attributing it to L0.
     hits_before = tape_cache.hits
     t0 = time.perf_counter()
     U_L1 = s.reconstruct(wt, 1)
     time_L1 = (time.perf_counter() - t0) * 1000
     
     print(f"Layer 0 (Anchor) Recon Time: {time_anchor:.2f}ms")
-    print(f"Layer 1 (Near-Identity) Recon Time: {time_L1:.2f}ms")
+    print(f"Layer 1 Recon Time: {time_L1:.2f}ms")
     print(f"Cache Hits generated: {tape_cache.hits - hits_before}")
-    print(f"FLOPS Saved via Skip-R Aliasing: {s.flops_saved}")
+    print(f"FLOPS Saved via Cache: {s.flops_saved}")
     
-    # Verify mathematical identity (Zero-Copy points to exact same memory as the cache)
+    if U_anchor is None or U_L1 is None:
+        raise ValueError(f"Cache demo requires {wt} at layers 0 and 1")
     cached_L0 = tape_cache.try_read(wt, 0, s.anchor_checksums[wt])
     print(f"U_L1 is identical to Cached U_Anchor in memory: {U_L1.data_ptr() == cached_L0.data_ptr()}")
     s.return_workspace("llm")
@@ -256,27 +252,23 @@ def exploit_3_temporal_prefetch(graph, tape_cache):
     tape_cache.hits = 0
     t0 = time.perf_counter()
     
-    for l in range(10, 20):
-        # Command prefetcher to fetch NEXT layer while we compute CURRENT layer
-        prefetch_queue.put(l + 1)
-        
-        # Simulate active forward pass computation time (e.g. 5ms)
-        time.sleep(0.005)
-        
-        # Main engine requests CURRENT layer. 
-        # By the time it asks, the prefetcher should have warmed it!
-        U = s_main.reconstruct(wt, l)
-        
-    total_time = (time.perf_counter() - t0) * 1000
-    
-    # Cleanup
-    prefetch_queue.put(None)
-    t.join()
+    try:
+        for layer in range(10, 20):
+            if layer < 19:
+                prefetch_queue.put(layer + 1)
+            time.sleep(0.005)
+            s_main.reconstruct(wt, layer)
+        total_time = (time.perf_counter() - t0) * 1000
+    finally:
+        prefetch_queue.put(None)
+        t.join()
+        s_main.close()
+        s_prefetch.close()
     
     print(f"Traversed 10 layers with Temporal Prefetching.")
     print(f"Total Time: {total_time:.2f}ms")
     print(f"Main Thread FLOPS Saved: {s_main.flops_saved}")
-    print(f"Tape Cache Hits: {tape_cache.hits} (Main thread successfully surfed the wave!)")
+    print(f"Tape Cache Hits: {tape_cache.hits}")
 
 
 def exploit_4_graph_isomorphism(graph, tape_cache):
@@ -312,41 +304,42 @@ def exploit_4_graph_isomorphism(graph, tape_cache):
     s.return_workspace("llm")
 
 
-if __name__ == "__main__":
-    manifest_path = CAT_CAS_DIR / "33_mera_compression/catalytic_manifest.json"
-    dummy_path = CAT_CAS_DIR / "12_structured_tape_acceleration/dummy_llm.holo"
-    
-    # If the real manifest doesn't exist or files are missing, build a dummy one to prove the math
-    if not manifest_path.exists() or not Path("THOUGHT/LAB/CAT_CAS/4_holographic/33_mera_compression/qwen_27b_llm_wormhole.holo").exists():
-        print("Real wormhole files missing. Generating a dummy 10-layer Wormhole .holo to prove the exploits...")
-        dummy_holo = {}
-        # We need an anchor U (m=1024, k=64) and some rotations (64x64)
-        m, k = 1024, 64
-        dummy_holo["mlp.down_proj.weight.L0.U"] = torch.randn(m, k)
-        dummy_holo["mlp.down_proj.weight.SVh"] = torch.randn(k, 1024)
-        dummy_holo["mlp.up_proj.weight.L0.U"] = torch.randn(m, k)
-        dummy_holo["mlp.up_proj.weight.SVh"] = torch.randn(k, 1024)
-        for l in range(1, 20):
-            dummy_holo[f"mlp.down_proj.weight.L{l}.R"] = torch.eye(k) + torch.randn(k, k) * 0.01
-            dummy_holo[f"mlp.up_proj.weight.L{l}.R"] = torch.eye(k) + torch.randn(k, k) * 0.01
-        
-        torch.save(dummy_holo, dummy_path)
-        
-        graph = cgl._graph_from_files({"llm": dummy_path})
+def demo_graph():
+    """Use the manifest's original weights first, then the current cavity model."""
+    manifest = paths.CATALYTIC_MANIFEST
+    if manifest.is_file():
+        model = cgl.manifest_files(manifest).get("llm")
     else:
-        graph = load_graph(manifest_path)
-        
+        model = paths.LLM_WORMHOLE_LEGACY
+    if model is None or not model.is_file():
+        model = paths.LLM_WORMHOLE
+    if model.is_file():
+        print(f"Using LLM weights: {model}")
+        return load_graph({"llm": model})
+
+    print("LLM weights absent. Using synthetic tensors in memory (20 layers).")
+    tensors = {}
+    m, k = 1024, 64
+    generator = torch.Generator(device="cpu").manual_seed(12)
+    for wt in ("mlp.down_proj.weight", "mlp.up_proj.weight"):
+        tensors[f"{wt}.L0.U"] = torch.randn(m, k, generator=generator)
+        tensors[f"{wt}.SVh"] = torch.randn(k, m, generator=generator)
+        for layer in range(1, 20):
+            tensors[f"{wt}.L{layer}.R"] = torch.eye(k) + torch.randn(k, k, generator=generator) * 0.01
+    return cgl.graph_from_tensors("llm", tensors)
+
+
+def main():
+    graph = demo_graph()
     if "llm" not in graph.nodes:
-        print("Failed to load 'llm' module into graph. Exiting.")
-        sys.exit(1)
-        
+        raise RuntimeError("The configured LLM could not be loaded")
     tape_cache = EigenmodeTapeCache(max_entries=1000)
-    
     exploit_1_swarm_sharing(graph, tape_cache)
     exploit_2_cross_layer_aliasing(graph, tape_cache)
     exploit_3_temporal_prefetch(graph, tape_cache)
     exploit_4_graph_isomorphism(graph, tape_cache)
-    
-    print("\nAll Maximum Exploits (Including Skip-R & Isomorphism) mathematically proven.")
-    if dummy_path.exists():
-        dummy_path.unlink()
+    print("Completed four cache demonstrations.")
+
+
+if __name__ == "__main__":
+    main()

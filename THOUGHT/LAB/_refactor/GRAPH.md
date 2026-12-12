@@ -65,27 +65,40 @@ does not identify a reader. Receipt checks matched 36 logical schedules to
 six retained datasets. The Compass controls include a test → atlas → shared
 formula path and an evidence → mechanism → Lean declaration path.
 
+### MERA loading chain · 2026-12-12
+
+[Eigenmode caching](../CAT_CAS/2_substrate_expansion/12_structured_tape_acceleration/eigenmode_caching.py)
+now imports the [MERA entry point](../CAT_CAS/4_holographic/33_mera_compression/9_catalytic_graph_loader.py),
+which exposes the [shared implementation](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/9_catalytic_graph_loader.py).
+The experiment looks for the manifest's pre-cavity LLM first, then the
+cavity LLM, under `EIGEN_HOLO/holo/_models` in Lab or `THOUGHT_MODELS_DIR`.
+With neither present, it builds a synthetic example in memory. The two
+loader CLIs preview available cavity modules. Use `build_manifest(files,
+output_path=...)` for an explicit export to a separate destination.
+
+The [historical SHA-256 list](../CAT_CAS/active/small_wall_phase6/combined_observability_campaign/v2/evidence/exact_head_500f7dfc/snapshot/phase6_v2_500f7dfc.files.sha256)
+records the experiment, MERA loader and adjacent `catalytic_manifest.json`.
+All three pre-repair blobs matched those hashes at
+`89c73cc9c30f9484c2442bd61ed1637c25680336`. Use `git show <commit>:<repo-relative-path>`
+to inspect those versions. The historical commit named in the snapshot
+was unavailable locally. The new manifest keeps the original model metadata
+and changes the two path fields. The checks used small CPU fixtures and
+did not revalidate the archived weights or historical research claims.
+
 ### Ranked review queue
 
-1. **Eigenmode caching.** In
-   [eigenmode_caching.py](../CAT_CAS/2_substrate_expansion/12_structured_tape_acceleration/eigenmode_caching.py)
-   the dynamic loader and manifest still use the old MERA root. The fallback
-   writes into an old experiment directory and unconditionally removes the
-   dummy if present. Test imports and synthetic data in isolation before
-   changing the two loader copies. Preserve archived weights.
-2. **Audio references.** The
+1. **Audio references.** The
    [wave loop](../CAT_CAS/dormant_gold/d02_audio_phase_lane/waveform_refs/audio_catalytic_wave_loop_v1/catalytic_wave_loop_reference.py)
    looks under `waveform_refs` for a module now under `recursive_ising_refs`.
    Check consumers in both directories and preserve recorded research outputs.
-3. **Inference.** The loader in
+2. **Inference.** The loader in
    [catalytic_27b.py](../EIGEN_HOLO/holo/pipeline/05_inference/catalytic_27b.py)
    expects a sibling simulator. Check compatibility with the existing file
    in the lattice experiment before making any change.
-4. **CORTEX.** Python rejects a null byte at line 86 of
+3. **CORTEX.** Python rejects a null byte at line 86 of
    `NAVIGATION/CORTEX/semantic/indexer.py`. This is outside Lab scope.
    Check whether the indexer is still used before repairing it.
-5. **Consolidation.** Seventeen same-name Python pairs in MERA and EIGEN_HOLO
-   were byte-identical on this scan. Start with the two
-   `9_catalytic_graph_loader.py` copies after repairing the external caller.
+4. **Consolidation.** Sixteen byte-identical same-name Python pairs remain
+   in MERA and EIGEN_HOLO after sharing the loader.
    Compare the public API and module-specific path resolution first.
    Identical content does not make either entry point disposable.
