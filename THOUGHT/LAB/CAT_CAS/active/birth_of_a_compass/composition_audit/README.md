@@ -205,8 +205,9 @@ peer has the indistinguishable transformation above.
 Three distinct copies per class suffice. [The corrected rule](resilient.py)
 asks two first. On disagreement, the third is sound, and all later
 pivots are unaffected since the one faulty peer has already been used.
-This gives an **upper bound** of eleven replies. The minimum depth
-with one faulty peer remains open.
+This gives an **upper bound** of eleven replies. The follow-up
+[exact depth experiment](../fault_depth/README.md) proves that
+nine replies are necessary and sufficient with one faulty peer.
 
 * The 93 registrations used 20 archive equations and 73 new ones.
   Screening and training took 17,354 pulses.
