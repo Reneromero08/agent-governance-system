@@ -42,6 +42,8 @@ Add the weight at prime 37. Keep both stabilized wave views, the ±144 inverse M
 
 State 275, the sole eleven-prime miss, moved from a first-three gap of .030086154 to .016286749 on the primary grid. Its fourth error was .012814556. The largest intended first-three gap was .021537485 for state 349, and the largest fourth error was .024013719 for state 288. Bytewise replay and independent decimal scoring reproduced all the match and fourth-root decisions. [Twelve-prime predictions and scores](twelve_prime.json)
 
+The [80 to 90 transfer run](../spectral_80_90/README.md) carried over both improved wave grids and the ±144 arithmetic integration window. Twelve primes got 59/62 end to end at the same .03 cutoff.
+
 ## Independent reference and wave accuracy
 
 Both [continuous Mellin schedules](../five_prime_validation/MELLIN_PROTOCOL.md) returned usable estimates for all 52 rows. They reproduced the 16 old published benchmark ordinates within `4.7e-14`. The two stabilized wave grids agreed on the first four roots within `3.6e-8` across the panel. The primary wave's largest first-three difference against the independent reference was `1.40e-6`. These checks put the observed threshold misses on the arithmetic side. [Independent reference roots](references.json) · [Published benchmark](https://arxiv.org/abs/1703.08863)
