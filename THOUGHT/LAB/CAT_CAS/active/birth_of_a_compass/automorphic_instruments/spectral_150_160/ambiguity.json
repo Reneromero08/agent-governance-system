@@ -1,0 +1,134 @@
+{
+  "post_hoc": true,
+  "reciprocal_nearest": {
+    "10": {
+      "complete_assignments_capped_at_two": 0,
+      "correct": 121,
+      "passed": 121,
+      "wrong": 0
+    },
+    "11": {
+      "complete_assignments_capped_at_two": 1,
+      "correct": 122,
+      "passed": 122,
+      "wrong": 0
+    },
+    "13": {
+      "complete_assignments_capped_at_two": 2,
+      "correct": 122,
+      "passed": 122,
+      "wrong": 0
+    },
+    "16": {
+      "complete_assignments_capped_at_two": 2,
+      "correct": 122,
+      "passed": 122,
+      "wrong": 0
+    },
+    "9": {
+      "complete_assignments_capped_at_two": 0,
+      "correct": 109,
+      "passed": 105,
+      "wrong": 0
+    },
+    "adaptive": {
+      "complete_assignments_capped_at_two": 1,
+      "correct": 122,
+      "passed": 122,
+      "wrong": 0
+    },
+    "same_budget_8": {
+      "complete_assignments_capped_at_two": 1,
+      "correct": 122,
+      "passed": 122,
+      "wrong": 0
+    }
+  },
+  "reference_pairs_within_cutoff": [
+    {
+      "gaps_in_billionths": {
+        "10": [
+          [
+            999589,
+            57884439
+          ],
+          [
+            30734242,
+            28071810
+          ]
+        ],
+        "11": [
+          [
+            200698,
+            32691311
+          ],
+          [
+            29984610,
+            2919632
+          ]
+        ],
+        "13": [
+          [
+            246235,
+            29956733
+          ],
+          [
+            29583195,
+            153926
+          ]
+        ],
+        "16": [
+          [
+            10127,
+            29811423
+          ],
+          [
+            29802502,
+            4165
+          ]
+        ],
+        "9": [
+          [
+            4233183,
+            43628512
+          ],
+          [
+            33779166,
+            13851667
+          ]
+        ],
+        "adaptive": [
+          [
+            4233183,
+            29956733
+          ],
+          [
+            33779166,
+            153926
+          ]
+        ],
+        "same_budget_8": [
+          [
+            4233183,
+            29956733
+          ],
+          [
+            33779166,
+            153926
+          ]
+        ]
+      },
+      "labels": [
+        1555,
+        1590
+      ],
+      "reference_gaps": [
+        "0.01700109212873971551839993664",
+        "0.01665301497948000064017579191",
+        "0.02980156094962467912367734052",
+        "0.6396093443181647054264239004"
+      ]
+    }
+  ],
+  "registered_sha256": "89c5bb464f83182b79ed2231354a5937aa9e1d806193654e84f5de0253466356"
+}
