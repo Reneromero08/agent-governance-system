@@ -1,5 +1,7 @@
 # Ten primes on the 60 to 70 Maass band
 
+**The [extended-window follow-up](#extended-window-wave-reconstruction) reached 47/47 end to end** with the same ten-prime predictions and .03 cutoff.
+
 **The frozen run got 31 of 47 states end to end at .03.** Reconstructing the wave view at higher numerical resolution raised the result to **44 of 47** with the same ten-prime predictions. On the true labels, all 47 ten-prime fingerprints passed against the independent references on both the first three roots and the fourth.
 
 FRAME: calibration
@@ -31,6 +33,20 @@ The remaining threshold misses with the refined view were states 270, 271 and 27
 | 271 | .03710024 | .01294921 | .02468982 |
 | 274 | .04360566 | .04424895 | .00391346 |
 
+## Extended-window wave reconstruction
+
+The [follow-up protocol](WAVE_ACCURACY.md) stabilized the Bessel quadrature, changed the collocation heights and extended the log-radius sampling window from 2.5 to 3.75. The primary grid used 385 points with the original spacing. A second fit at different heights used 769 points. Both wave stages used the published spectral seeds and modular constraints. The original prime predictions and references stayed fixed.
+
+| Wave view | Correct identities | Correct identity and fourth | Wrong pairs accepted (of 2,162) |
+|---|---:|---:|---:|
+| Stabilized wave cropped to the original window | 44/47 | 44/47 | 0 |
+| Stabilized wave on the extended window | 47/47 | 47/47 | 0 |
+| Second fit on the finer extended grid | 47/47 | 47/47 | 0 |
+
+Cropping the same reconstruction reproduced the three misses at states 270, 271 and 274. Their wave amplitudes at the old endpoint were still 5.0%, 7.8% and 5.7% of peak, respectively. For state 274, the estimated first root moved from .500564354 on the cropped view to .544921495 on the extended view. The independent reference is .544921774.
+
+The two extended grids agreed on the first four roots within `7e-9` across the panel. The primary fit's largest held-out residual was `1.68e-10`, and its first three roots agreed with the independent estimates within `1.03e-6`. A separate check of 60 scaled Bessel evaluations across both contours agreed with direct 192-bit PARI values within `1.12e-13` absolute. The largest ten-prime matching gap was .024689518 and the largest independent fourth-root error was .016190689. Both grids restored all their borrowed bytes. [Wave observations](accurate_wave_observations.json) · [Per-state scores](accurate_wave_results.json)
+
 ## Independent reference and replay
 
 Both [Mellin schedules](../five_prime_validation/MELLIN_PROTOCOL.md) agreed for all 47 states. The reference also reproduced the 16 published benchmark roots within `4.7e-14`. Numerical crossings are checked on both meshes at the published rounded catalogue inputs. [Reference estimates](references.json) · [Published benchmark](https://arxiv.org/abs/1703.08863)
@@ -46,6 +62,8 @@ python3 -B transfer.py reference --check
 python3 -B transfer.py evaluate --check
 python3 -B resolution_check.py wave --check
 python3 -B resolution_check.py evaluate --check
+python3 -B accurate_wave.py wave --check
+python3 -B accurate_wave.py evaluate --check
 ```
 
 carrier: catalytic_tape
