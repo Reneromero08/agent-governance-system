@@ -1,4 +1,8 @@
 """Q48: Word-level phase recovery + Hilbert + combined complexification."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
 import sys,json,time
 import numpy as np
 from scipy import stats
@@ -6,7 +10,7 @@ from scipy.interpolate import UnivariateSpline
 from scipy.signal import hilbert
 from scipy.linalg import eigh
 from sentence_transformers import SentenceTransformer
-sys.path.insert(0,"THOUGHT/LAB/EIGEN_ALIGNMENT/vector-communication/lib")
+sys.path.insert(0,str(_LAB / "EIGEN_HOLO/eigen_buddy/vector_communication/lib"))
 from large_anchor_generator import ANCHOR_1024
 WORDS=list(ANCHOR_1024)
 
@@ -30,7 +34,7 @@ def word_phases_from_gram(G):
     coords=evecs[:,idx[:2]]*np.sqrt(np.maximum(evals[idx[:2]],0))
     return np.arctan2(coords[:,1],coords[:,0])
 
-rz=np.array(json.load(open("THOUGHT/LAB/FORMULA/v2_2/q48_riemann/zeros_500.json")))
+rz=np.array(json.load(open(Path(__file__).resolve().with_name("zeros_500.json"))))
 rz_sp=np.diff(rz)/(2*np.pi);rz_sp/=rz_sp.mean()
 
 for mid,name in [("all-MiniLM-L6-v2","MiniLM"),("all-mpnet-base-v2","MPNet")]:

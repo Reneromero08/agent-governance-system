@@ -1,17 +1,19 @@
 """
-INFINITY — Holographic Torus Engine for DeepSeek V4 Flash
+INFINITY \u2014 Holographic Torus Engine for DeepSeek V4 Flash
 ===========================================================
-Torus mapping: W -> exp(i*2pi*W/vmax) — discrete weights to continuous phases.
+Torus mapping: W -> exp(i*2pi*W/vmax) \u2014 discrete weights to continuous phases.
 Phase cavity per layer: FFT hidden states, zero high frequencies, inverse FFT.
 Geometric sigma gating: sigma = S[0]/S[1] from hidden state eigenvalue spectrum.
-Pattern: borrow→compute→return, Delta S = 0.
+Pattern: borrow\u2192compute\u2192return, Delta S = 0.
 """
-import torch, torch.nn.functional as F, os, time, json, math, numpy as np
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
+import torch, torch.nn.functional as F, os, time, json, math, numpy as np
 from collections import defaultdict
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-HOLO = REPO / "THOUGHT" / "LAB" / "HOLO" / "_models"
+HOLO = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models")
 SHARDS = HOLO / "experts_shards"
 AUX_PATH = HOLO / "ds_aux_weights.holo"
 TOKENIZER_PATH = HOLO  # tokenizer files stored alongside holos
@@ -20,10 +22,10 @@ K, HIDDEN, HEADS = 256, 4096, 64
 
 class InfinityEngine:
     def __init__(self):
-        print(f"INFINITY ENGINE — Device: {DEVICE}")
+        print(f"INFINITY ENGINE \u2014 Device: {DEVICE}")
         t0 = time.perf_counter()
         
-        # Shared SVh (stays on GPU — catalytic cache)
+        # Shared SVh (stays on GPU - catalytic cache)
         svh_data = torch.load(str(SHARDS / "svh_shared.holo"), weights_only=False)
         self.svh = {}
         for wt, info in svh_data.items():
@@ -57,7 +59,7 @@ class InfinityEngine:
         print(f"  Embed: {list(self.embed.shape)}, Head: {list(self.lm_head.shape)}")
         print(f"  Norm weights: {len(self.norm_weights)} layers loaded")
         # Quantum phase accumulator (Infinity Quantum: mean-field holography)
-        # Replace N×N coupling matrix with single global phase
+        # Replace NxN coupling matrix with single global phase
         self.global_phase = 0.0  # cumulative rotation phase across layers
         
         print(f"  Init: {time.perf_counter()-t0:.0f}s")
@@ -134,7 +136,7 @@ class InfinityEngine:
         return dict(layers)
     
     def _load_experts(self, layer_idx, expert_indices=None):
-        """Load expert weights for a layer. expert_indices=None → all experts."""
+        """Load expert weights for a layer. expert_indices=None \u2192 all experts."""
         path = SHARDS / f"experts_layer_{layer_idx:02d}.holo"
         d = torch.load(str(path), weights_only=False, map_location="cpu")
         
@@ -280,7 +282,7 @@ class InfinityEngine:
             x = x.float() * math.cos(phi) + x.float() * math.sin(phi)
             # NOTE: This is x*(cos+sin), not a proper 2D rotation. Scaling, not unitary.
             
-            # FFN: skip (gate weight not in holo, needs 4096→2048 projection)
+            # FFN: skip (gate weight not in holo, needs 4096->2048 projection)
             ffn_norm_w = self.norm_weights.get(layer, {}).get('ffn_norm')
             if ffn_norm_w is not None:
                 x_norm2 = self._rms_norm(x, ffn_norm_w)

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 # Add path to distill_catalytic
-sys.path.append(str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / "EIGEN_BUDDY" / "cybernetic_truth"))
+sys.path.append(str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / "EIGEN_HOLO" / "eigen_buddy" / "cybernetic_truth"))
 from distill_catalytic import compress_catalytic
 
 def load_lwe_instance(path):

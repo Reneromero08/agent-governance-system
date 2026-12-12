@@ -1,12 +1,15 @@
 """Re-analyze with statistical resolution filter. Exclude points with <10 observed errors."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[6]
+
 import json, math
 from collections import defaultdict
-from pathlib import Path
 from datetime import datetime, timezone
 import numpy as np
 from sklearn.metrics import mean_absolute_error, r2_score
 
-ROOT = Path(r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v4\qec_precision_sweep")
+ROOT = _LAB / "FORMULA/data/v4/qec_precision_sweep"
 V8_SWEEP = ROOT / "v8" / "results" / "v8_depol" / "sweep.json"
 HIGH_D_SWEEP = ROOT / "v9" / "results" / "20260517T214104Z" / "sweep.json"
 OUT_DIR = ROOT / "v9" / "results" / "v9_extended"

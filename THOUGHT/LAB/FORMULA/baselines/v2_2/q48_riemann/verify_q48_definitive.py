@@ -1,5 +1,9 @@
 """Q48 definitive: direct comparison to actual Riemann zeros and true GUE."""
-import sys; sys.path.insert(0, "THOUGHT/LAB/EIGEN_ALIGNMENT/vector-communication/lib")
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
+import sys; sys.path.insert(0, str(_LAB / "EIGEN_HOLO/eigen_buddy/vector_communication/lib"))
 import numpy as np
 from scipy import stats
 from scipy.interpolate import UnivariateSpline

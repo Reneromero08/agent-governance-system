@@ -1,9 +1,12 @@
 # Task 2: Phase Dispersion Early-Warning
-import json, math, sys
 from pathlib import Path
 
+_LAB = Path(__file__).resolve().parents[6]
+
+import json, math, sys
+
 OUT_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(OUT_DIR.parent.parent / "extensions" / "03_flat_llm"))
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter"))
 import torch, torch.nn.functional as F, numpy as np
 from scipy.signal import hilbert
 from flat_llm_adapter import (

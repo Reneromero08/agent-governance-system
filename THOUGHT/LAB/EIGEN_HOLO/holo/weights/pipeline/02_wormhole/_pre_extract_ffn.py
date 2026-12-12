@@ -1,10 +1,12 @@
 """Pre-extract shared expert FFN weights (w1,w2,w3) for all 43 layers.
 Replaces 257 MB shard loads with 50 MB per layer. 5x speedup."""
-import torch, os, time, numpy as np
 from pathlib import Path
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-HOLO = REPO / "THOUGHT" / "LAB" / "HOLO" / "_models"
+_LAB = Path(__file__).resolve().parents[5]
+
+import torch, os, time, numpy as np
+
+HOLO = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models")
 SHARDS = HOLO / "experts_shards"
 OUT = HOLO / "ds_shared_ffn.holo"
 

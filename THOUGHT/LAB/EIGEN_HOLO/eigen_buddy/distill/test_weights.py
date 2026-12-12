@@ -1,9 +1,13 @@
 """Test: load distilled .holo, verify structure, check Eigen Buddy compatibility."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
 import sys, json, numpy as np, torch
-sys.path.insert(0, r'D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\EIGEN_BUDDY')
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/eigen_buddy"))
 from core.attention import MultiHeadComplexAttention
 
-meta = json.load(open(r'D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\EIGEN_BUDDY\distill\distilled\eigenbuddy_qwen27b.json'))
+meta = json.load(open(str(_LAB / "EIGEN_HOLO/eigen_buddy/distill/distilled/eigenbuddy_qwen27b.json")))
 print(f"Loaded {len(meta)} weight matrices from .holo")
 
 # Show top entries

@@ -1,20 +1,23 @@
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
 import os
 import sys
 import math
 import torch
 import torch.nn as nn
 import numpy as np
-from pathlib import Path
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-REPO = Path(r'd:\CCC 2.0\AI\agent-governance-system')
-sys.path.append(str(REPO / "THOUGHT" / "LAB" / "EIGEN_BUDDY" / "cybernetic_truth"))
-sys.path.append(str(REPO / "THOUGHT" / "LAB" / "EIGEN_BUDDY"))
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+sys.path.append(str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "eigen_buddy" / "cybernetic_truth"))
+sys.path.append(str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "eigen_buddy"))
 
 from holographic_cybernetic_engine import patch_model_with_holo
 
-MODEL_DIR = r"d:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\CAT_CAS\3_physics_complexity\16_catalytic_27b_inference\gemini_update\qwen_0.5b"
-HOLO_PATH = r"d:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\EIGEN_BUDDY\cybernetic_truth\qwen_0_5b_k128.holo"
+MODEL_DIR = str(_LAB / "CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_0.5b")
+HOLO_PATH = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/eigen_buddy/cybernetic_truth") / "qwen_0_5b_k128.holo")
 
 def load_lwe_instance(path):
     import importlib.util

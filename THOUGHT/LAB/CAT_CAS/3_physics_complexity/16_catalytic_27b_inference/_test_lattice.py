@@ -16,8 +16,8 @@ from collections import Counter
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 CAT_CAS = Path(__file__).resolve().parent
-EIGEN = next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / 'EIGEN_BUDDY'
-sys.path.insert(0, str(REPO / 'THOUGHT' / 'LAB' / 'TINY_COMPRESS' / 'holographic-image'))
+EIGEN = next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / 'EIGEN_HOLO' / 'eigen_buddy'
+sys.path.insert(0, str(REPO / 'THOUGHT' / 'LAB' / 'EIGEN_HOLO' / 'holo' / 'compression' / 'image'))
 from holo_core import analyze_spectrum, project, choose_k
 sys.path.insert(0, str(EIGEN / 'core' / 'rust_ffi' / 'target' / 'release'))
 os.chdir(str(EIGEN / 'core' / 'rust_ffi' / 'target' / 'release'))
@@ -33,13 +33,13 @@ sr[~np.isfinite(sr)] = 0; si[~np.isfinite(si)] = 0
 N = len(targets)
 print(f'Loaded {N} samples, {len(set(targets))} unique gold tokens')
 
-# ── Step 1: Build complex observation matrix (per-sample normalized) ──
+# \u2500\u2500 Step 1: Build complex observation matrix (per-sample normalized) \u2500\u2500
 Z = (sr + 1j * si).astype(np.complex128)
 norms = np.sqrt((Z.conj() * Z).real.sum(axis=1))
 norms = np.maximum(norms, 1e-15)
 Z_norm = Z / norms[:, np.newaxis]
 
-# ── Step 2: .holo manifold projection ──
+# \u2500\u2500 Step 2: .holo manifold projection \u2500\u2500
 # Use neighbor windows: each row = 4 consecutive hidden states
 window_size = min(4, N - 1)
 if window_size >= 2:
@@ -62,7 +62,7 @@ proj = project(obs, policy="fixed", fixed_k=k)
 coords = proj.coordinates  # (n, k) latent positions
 print(f'D_pr={spec.participation_dimension:.1f}, K={k}, Coords: {coords.shape}')
 
-# ── Step 3: Latent k-NN prediction ──
+# \u2500\u2500 Step 3: Latent k-NN prediction \u2500\u2500
 # Train on first 80%, test on last 20%
 split = int(actual_N * 0.8)
 if split < 1: split = 1
@@ -107,7 +107,7 @@ for i, (test_pt, true_tok) in enumerate(zip(test_coords, test_targets)):
 print(f'\nTop-1: {correct}/{len(test_targets)} ({correct/max(len(test_targets),1)*100:.1f}%)')
 print(f'Top-5: {top5_correct}/{len(test_targets)} ({top5_correct/max(len(test_targets),1)*100:.1f}%)')
 
-# ── Step 4: Compare with raw complex (baseline) ──
+# \u2500\u2500 Step 4: Compare with raw complex (baseline) \u2500\u2500
 print(f'\n--- Baseline: Raw Complex k-NN ---')
 raw_obs = np.hstack([Z_norm.real.astype(np.float64), Z_norm.imag.astype(np.float64)])
 raw_train = raw_obs[:split]; raw_test = raw_obs[split:]

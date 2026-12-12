@@ -10,7 +10,7 @@ Lenstra's ECM into Optical Wave Resonance.
 
 We use Montgomery Projective Coordinates to allow the sequence to warp 
 through infinity without algebraically crashing, forcing the 
-factoring to happen purely through topological Moiré decomposition.
+factoring to happen purely through topological Moir\xe9 decomposition.
 """
 
 import sys, time, math, random
@@ -20,7 +20,7 @@ import torch
 
 # Load the user's .holo spectral engine
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "holographic-image"))
+sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "holo" / "compression" / "image"))
 from holo_core import analyze_spectrum, project, choose_k
 
 def is_prime(n, k=5):
@@ -124,7 +124,7 @@ def generate_elliptic_grating(N, M):
 def main():
     print("=" * 78)
     print("EXPERIMENT 21.1: ELLIPTIC PHASE RESONANCE")
-    print("  The Tunable Torus — Moiré Decomposition of Elliptic Curves")
+    print("  The Tunable Torus \u2014 Moir\xe9 Decomposition of Elliptic Curves")
     print("=" * 78)
     print()
 
@@ -153,7 +153,7 @@ def main():
         for i in range(n): obs_c[i] = grating[i * stride : i * stride + L].numpy()
         obs = np.hstack([obs_c.real.astype(np.float64), obs_c.imag.astype(np.float64)])
         
-        print("  Running .holo Moiré Decomposition...")
+        print("  Running .holo Moir\xe9 Decomposition...")
         spectrum = analyze_spectrum(obs)
         proj = project(obs, policy="fixed", fixed_k=10)
         basis = proj.basis

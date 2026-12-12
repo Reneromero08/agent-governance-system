@@ -4,26 +4,31 @@ Q02 v2: Falsification Criteria for R = (E / grad_S) * sigma^Df
 Rigorous test: component-level falsification on STS-B,
 modus tollens on held-out data, adversarial robustness.
 
-Uses shared formula from THOUGHT/LAB/FORMULA/v2/shared/formula.py
+Uses shared formula from THOUGHT/LAB/FORMULA/baselines/v2/shared/formula.py
 No retrofitting. Pre-registered criteria evaluated honestly.
 """
 
+from pathlib import Path
 import sys
+
+_LAB = Path(__file__).resolve().parents[5]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import outputs_dir
+
 import os
 import json
 import time
 import numpy as np
-from pathlib import Path
 from scipy import stats
 
 # ---------------------------------------------------------------------------
 # Setup paths
 # ---------------------------------------------------------------------------
-REPO_ROOT = Path(__file__).resolve().parents[6]  # up to agent-governance-system
 
 # Direct import of shared formula module via importlib
 import importlib.util
-_formula_path = REPO_ROOT / "THOUGHT" / "LAB" / "FORMULA" / "v2" / "shared" / "formula.py"
+_formula_path = _LAB / "FORMULA/baselines/v2/shared" / "formula.py"
 _spec = importlib.util.spec_from_file_location("formula", str(_formula_path))
 _formula = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_formula)
@@ -36,7 +41,7 @@ compute_R_simple = _formula.compute_R_simple
 compute_R_full = _formula.compute_R_full
 compute_all = _formula.compute_all
 
-RESULTS_DIR = REPO_ROOT / "THOUGHT" / "LAB" / "FORMULA" / "v2" / "q02_falsification" / "results"
+RESULTS_DIR = outputs_dir("formula/v2/q02_falsification/results")
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 SEED = 42

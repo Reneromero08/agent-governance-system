@@ -2,8 +2,15 @@
 Q44 Deep Verification: Beyond the v2 README tests.
 Tests: (A) Random-vector null, (B) Individual Born rule, (C) Phase modulation.
 """
-import json, math, time
 from pathlib import Path
+import sys
+
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import output_file
+
+import json, math, time
 import numpy as np
 from scipy import stats
 from scipy.linalg import eigh
@@ -189,7 +196,7 @@ for model_id, name in [("all-MiniLM-L6-v2", "MiniLM"), ("all-mpnet-base-v2", "MP
         print(f"    dims={d_sub:4d} ({frac:.0%}): r(E,P_born) = {sub_r:.4f}")
 
     # Save
-    out = Path(f"THOUGHT/LAB/FORMULA/v2_2/q44_born_rule/verification_deep_{name}.json")
+    out = output_file(f"formula/v2_2/q44_born_rule/verification_deep_{name}.json")
     json.dump({
         "model": name,
         "testA": {"real_r": float(real_r), "rand_mean_r": float(rand_rs.mean()),

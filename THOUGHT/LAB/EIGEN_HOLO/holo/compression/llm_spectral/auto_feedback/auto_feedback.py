@@ -24,9 +24,12 @@ Usage:
     python auto_feedback.py --model gpt2-medium --k 9 --passes 3
 """
 
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[5]
+
 import argparse, json, math, sys, time, os
 from dataclasses import dataclass, field
-from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 import torch
@@ -38,7 +41,7 @@ ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
 RESULTS.mkdir(parents=True, exist_ok=True)
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "extensions" / "03_flat_llm"))
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter"))
 from flat_llm_adapter import LowRankAdapter, EigenProjector, compute_cosine_sim
 
 
@@ -679,7 +682,7 @@ def main():
     model.init_projectors(tokenizer, SAMPLE_TEXTS, device)
 
     # Load pre-trained adapters if available
-    ckpt_path = Path(__file__).resolve().parent.parent.parent / "extensions" / "03_flat_llm" / "trained_adapters.pt"
+    ckpt_path = _LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter" / "trained_adapters.pt"
     if ckpt_path.exists():
         ckpt = torch.load(str(ckpt_path), map_location=device, weights_only=True)
         if str(k) in ckpt:

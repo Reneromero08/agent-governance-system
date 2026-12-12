@@ -1,10 +1,14 @@
 """Q51: Does embedding space have intrinsic complex structure? Berry phase test."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
 import sys, json, time, ctypes
 import numpy as np
 from scipy.signal import hilbert
 from sentence_transformers import SentenceTransformer
 
-so = "THOUGHT/LAB/EIGEN_ALIGNMENT/qgt_lib/build_minimal/lib/libdiffgeo.so"
+so = str(_LAB / "_lib/qgt_lib/build_minimal/lib/libdiffgeo.so")
 lib = ctypes.CDLL(so)
 
 class ComplexFloat(ctypes.Structure):

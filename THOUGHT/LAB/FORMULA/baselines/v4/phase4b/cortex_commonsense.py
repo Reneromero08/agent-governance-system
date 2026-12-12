@@ -8,11 +8,14 @@ Architecture:
     2. Check each fact against facts cassette
     3. Conflict → hard_fail. Agreement → pass. Unknown → soft_fail.
 """
-import sys, os, json, re
 from pathlib import Path
 
-sys.path.insert(0, r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\TINY_COMPRESS\llm-spectral\auto_feedback")
-sys.path.insert(0, r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\COMMONSENSE\bridge")
+_LAB = Path(__file__).resolve().parents[4]
+
+import sys, os, json, re
+
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/compression/llm_spectral/auto_feedback"))
+sys.path.insert(0, str(_LAB / "AGENTS/commonsense/bridge"))
 
 from facts_cassette import FactsCassette
 from phase4b_fragments import FragmentResult

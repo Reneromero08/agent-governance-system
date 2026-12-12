@@ -24,8 +24,15 @@ Ground truth: cluster purity (fraction of dominant category).
 NO synthetic data. NO reward-maxing. Just truth.
 """
 
-import importlib.util
+from pathlib import Path
 import sys
+
+_LAB = Path(__file__).resolve().parents[5]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import output_file
+
+import importlib.util
 import os
 import json
 import time
@@ -44,7 +51,7 @@ def P(msg=""):
 # Import formula module
 spec = importlib.util.spec_from_file_location(
     "formula",
-    r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v2\shared\formula.py"
+    str(_LAB / "FORMULA/baselines/v2/shared/formula.py")
 )
 formula = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(formula)
@@ -1129,9 +1136,7 @@ if __name__ == '__main__':
     P(f"\nTotal time: {elapsed:.1f}s")
 
     out_path = (
-        r"D:\CCC 2.0\AI\agent-governance-system"
-        r"\THOUGHT\LAB\FORMULA\v2\q20_tautology\results"
-        r"\test_v3_q20_results.json"
+        str(output_file("formula/v2/q20_tautology/results/test_v3_q20_results.json"))
     )
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, 'w') as f:

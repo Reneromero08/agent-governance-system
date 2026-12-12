@@ -3,8 +3,11 @@
 
 from pathlib import Path
 
-md_dir = Path(r'd:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FERAL_RESIDENT\perception\research\papers\markdown')
-god_dir = Path(r'd:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FERAL_RESIDENT\perception\research\papers\god_tier')
+_LAB = Path(__file__).resolve().parents[4]
+
+
+md_dir = _LAB / "AGENTS/feral_resident/perception/research/papers/markdown"
+god_dir = _LAB / "AGENTS/feral_resident/perception/research/papers/god_tier"
 
 papers = {
     '2406.17639.md': [

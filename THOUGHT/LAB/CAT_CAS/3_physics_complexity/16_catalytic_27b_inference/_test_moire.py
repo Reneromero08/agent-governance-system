@@ -7,8 +7,8 @@ the SIGNAL MODE, not the raw interference pattern.
 
 Pipeline:
   1. Complex observation matrix: stack hidden states as rows
-  2. .holo SVD → signal eigenvectors
-  3. Project hidden states → compressed signal representation
+  2. .holo SVD \u2192 signal eigenvectors
+  3. Project hidden states \u2192 compressed signal representation
   4. Train EigenBuddy on projected representations
   5. Evaluate token prediction accuracy
 """
@@ -17,9 +17,9 @@ from pathlib import Path
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 CAT_CAS = Path(__file__).resolve().parent
-EIGEN = REPO / 'THOUGHT' / 'LAB' / 'EIGEN_BUDDY'
+EIGEN = REPO / 'THOUGHT' / 'LAB' / 'EIGEN_HOLO' / 'eigen_buddy'
 
-sys.path.insert(0, str(REPO / 'THOUGHT' / 'LAB' / 'TINY_COMPRESS' / 'holographic-image'))
+sys.path.insert(0, str(REPO / 'THOUGHT' / 'LAB' / 'EIGEN_HOLO' / 'holo' / 'compression' / 'image'))
 sys.path.insert(0, str(EIGEN))
 
 from holo_core import analyze_spectrum, project, choose_k
@@ -30,7 +30,7 @@ from eigen_buddy_tokenizer import (
 
 GOLD_DIR = CAT_CAS / 'gold_training_data'
 
-# ── Load gold pairs ──
+# \u2500\u2500 Load gold pairs \u2500\u2500
 data_path = GOLD_DIR / 'gold_pairs_quick.pt'
 data = torch.load(data_path, weights_only=True)
 states_real = data['states_real'].numpy()  # (27, 896)
@@ -47,7 +47,7 @@ states_imag[~np.isfinite(states_imag)] = 0.0
 print(f'Loaded {len(targets)} pairs, {len(set(targets.tolist()))} unique gold tokens')
 print(f'Inf in real: {np.isinf(states_real).sum()}, Inf in imag: {np.isinf(states_imag).sum()}')
 
-# ── Step 1: Build complex observation matrix (S^1, not R^2 flat) ──
+# \u2500\u2500 Step 1: Build complex observation matrix (S^1, not R^2 flat) \u2500\u2500
 Z = states_real + 1j * states_imag  # complex64 (float32) -> overflow risk!
 
 # Cast to complex128 (float64) to avoid overflow when squaring 3.4e38 values
@@ -66,7 +66,7 @@ obs = np.hstack([Z_norm.real.astype(np.float64), Z_norm.imag.astype(np.float64)]
 print(f'Observation matrix: {obs.shape}')
 print(f'  Range (normalized): [{obs.min():.4f}, {obs.max():.4f}]')
 
-# ── Step 2: .holo spectral analysis ──
+# \u2500\u2500 Step 2: .holo spectral analysis \u2500\u2500
 spectrum = analyze_spectrum(obs)
 print(f'\n.holo spectrum:')
 print(f'  D_pr (participation): {spectrum.participation_dimension:.1f}')
@@ -77,20 +77,20 @@ k_95 = choose_k(spectrum, policy="variance", variance_target=0.95)
 print(f'  K (participation):    {k_pr}')
 print(f'  K (95% variance):     {k_95}')
 
-# ── Step 3: Project to compressed representation ──
+# \u2500\u2500 Step 3: Project to compressed representation \u2500\u2500
 k = max(4, min(max(k_pr, k_95), obs.shape[0] - 2, obs.shape[1] - 1))
 proj = project(obs, policy="fixed", fixed_k=k)
-basis = proj.basis  # (k, 1792) — signal-carrying eigenvectors
+basis = proj.basis  # (k, 1792) - signal-carrying eigenvectors
 print(f'\nProjected to K={k}. Basis shape: {basis.shape}')
 
-# ── Step 4: Analyze eigenvectors — find signal modes ──
+# \u2500\u2500 Step 4: Analyze eigenvectors - find signal modes \u2500\u2500
 print('\n--- Eigenvector Analysis (Moire Decomposition) ---')
 # Get eigenvalue info from spectrum
 evals = spectrum.eigenvalues[:min(10, len(spectrum.eigenvalues))]
 print(f'  Top-10 eigenvalues: {[f"{e:.4f}" for e in evals]}')
 for i in range(min(min(5, basis.shape[0]), k)):
     evec_c = basis[i, :D] + 1j * basis[i, D:]  # complex eigenvector
-    # Autocorrelation of eigenvector — reveals periodic structure
+    # Autocorrelation of eigenvector - reveals periodic structure
     evec_t = torch.tensor(evec_c.astype(np.complex64))
     ac = torch.fft.ifft(torch.abs(torch.fft.fft(evec_t))**2).real
     ac = ac / (ac[0] + 1e-15)
@@ -101,18 +101,18 @@ for i in range(min(min(5, basis.shape[0]), k)):
         print(f'  evec[{i}]: eigenvalue={evals[i]:.4f} '
           f'peaks={peaks[:3]}')
 
-# ── Step 5: Project hidden states onto signal eigenvectors ──
+# \u2500\u2500 Step 5: Project hidden states onto signal eigenvectors \u2500\u2500
 # Z_proj = Z_centered @ V where V is the complex signal subspace
 Z_mean = Z.mean(axis=0, keepdims=True)
 Z_centered = Z - Z_mean
 
 # .holo projections: proj.projected is (N, k) real
-projected = proj.coordinates  # (27, k) — the SIGNAL representation!
+projected = proj.coordinates  # (27, k) - the SIGNAL representation!
 print(f'\nProjected hidden states: {projected.shape}')
 print(f'  Range: [{projected.min():.4f}, {projected.max():.4f}]')
 print(f'  Mean: {projected.mean():.4f}, Std: {projected.std():.4f}')
 
-# ── Step 6: Train EigenBuddy on SIGNAL representation ──
+# \u2500\u2500 Step 6: Train EigenBuddy on SIGNAL representation \u2500\u2500
 # Map projected real values to complex (real, 0i) for EigenBuddy input
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 
@@ -171,7 +171,7 @@ print(f'  Top-5 accuracy:  {results["top5_acc"]:.4f}')
 print(f'  Final loss:      {history["loss"][-1]:.4f}')
 print(f'  Final train acc: {history["acc"][-1]:.4f}')
 
-# ── Step 7: Baseline comparison (raw complex, no decomposition) ──
+# \u2500\u2500 Step 7: Baseline comparison (raw complex, no decomposition) \u2500\u2500
 print(f'\n{"="*70}')
 print(f'BASELINE: Raw Complex (no decomposition)')
 print(f'{"="*70}')

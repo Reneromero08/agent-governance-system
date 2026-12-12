@@ -22,7 +22,14 @@ Pre-registered criteria (from README.md, refined in prompt):
   INCONCLUSIVE: otherwise.
 """
 
+from pathlib import Path
 import sys
+
+_LAB = Path(__file__).resolve().parents[5]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import outputs_dir
+
 import os
 import json
 import time
@@ -41,7 +48,7 @@ warnings.filterwarnings("ignore")
 # ---- Import formula module ----
 spec = importlib.util.spec_from_file_location(
     "formula",
-    r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v2\shared\formula.py"
+    str(_LAB / "FORMULA/baselines/v2/shared/formula.py")
 )
 formula = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(formula)
@@ -55,8 +62,8 @@ compute_R_full = formula.compute_R_full
 compute_all = formula.compute_all
 
 CODE_DIR = os.path.dirname(os.path.abspath(__file__))
-RESULTS_DIR = os.path.join(CODE_DIR, "..", "results")
-CACHE_DIR = os.path.join(CODE_DIR, "..", "cache")
+RESULTS_DIR = str(outputs_dir("formula/v2/q15_bayesian/results"))
+CACHE_DIR = str(outputs_dir("formula/v2/q15_bayesian/cache"))
 os.makedirs(RESULTS_DIR, exist_ok=True)
 os.makedirs(CACHE_DIR, exist_ok=True)
 

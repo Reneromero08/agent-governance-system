@@ -6,12 +6,14 @@ Phase cavity per layer: FFT hidden states, zero high frequencies, inverse FFT.
 Geometric sigma gating: sigma = S[0]/S[1] from hidden state eigenvalue spectrum.
 Pattern: borrow→compute→return, Delta S = 0.
 """
-import torch, torch.nn.functional as F, os, time, json, math, numpy as np
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[5]
+
+import torch, torch.nn.functional as F, os, time, json, math, numpy as np
 from collections import defaultdict
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-HOLO = REPO / "THOUGHT" / "LAB" / "HOLO" / "_models"
+HOLO = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models")
 SHARDS = HOLO / "experts_shards"
 AUX_PATH = HOLO / "ds_aux_weights.holo"
 TOKENIZER_PATH = HOLO  # tokenizer files stored alongside holos

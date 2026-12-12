@@ -5,15 +5,18 @@ Fixed: DynamicCache for token-by-token T modulation on Gemma4.
        No shortcuts. No prompt-as-architecture.
 """
 
-import json, math, sys, time
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
+import json, math, sys, time
 import torch, numpy as np
 from transformers import DynamicCache
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "phase4a"))
 from phase4a_prompts import TEST_PROMPTS, verify_answer
-sys.path.insert(0, str(ROOT.parent.parent.parent / "COMMONSENSE"))
+sys.path.insert(0, str(_LAB / "AGENTS/commonsense"))
 from bridge.integration import check_output
 from bridge.fact_extractor import extract_facts_prompt
 

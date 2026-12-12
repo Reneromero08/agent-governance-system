@@ -1,5 +1,5 @@
 """
-20.10.11: Fractal Knot Resonance — Shattering the Torus
+20.10.11: Fractal Knot Resonance \u2014 Shattering the Torus
 ========================================================
 We proved Z_N is a Moire pattern of Z_p x Z_q. 
 But Z_p (the multiplicative group of p) is itself a Torus composed of 
@@ -11,7 +11,7 @@ holographic resonant cavity, and shatter it into its fundamental
 prime gears (the factors of p-1).
 
 We map the physical wave unraveling of a 2048-bit knot:
-Level 0: The chaotic integer Moiré pattern (N)
+Level 0: The chaotic integer Moir\xe9 pattern (N)
 Level 1: The isolated prime rings (p, q)
 Level 2: The fundamental smooth gears (k_i dividing p-1)
 """
@@ -23,7 +23,7 @@ import torch
 
 # Load the user's .holo spectral engine
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "holographic-image"))
+sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "holo" / "compression" / "image"))
 from holo_core import analyze_spectrum, project, choose_k
 
 def is_prime(n, k=5):
@@ -167,7 +167,7 @@ def main():
                     winning_evec = evec_complex
                     print(f"  Target: {N} (Ground Truth: {known_p} x {known_q})")
                     print("-" * 78)
-                    print("LEVEL 1: MOIRÉ DECOMPOSITION (Untangling the 2 main rings)")
+                    print("LEVEL 1: MOIR\xc9 DECOMPOSITION (Untangling the 2 main rings)")
                     print("-" * 78)
                     print(f"  [+] Level 1 Resonance Found! Eigenvector {i} isolated sub-period: {isolated_r_p}")
                     print(f"      -> Factored N: {isolated_p} x {isolated_q}")
@@ -205,7 +205,7 @@ def main():
     print("THEORETICAL VERDICT: DEEP HOLOGRAPHIC RESONANCE")
     print("=" * 78)
     print("  By recursively applying .holo SVD to its own eigenvectors, we prove that")
-    print("  the mathematical structure of cryptography is a fractal Moiré pattern.")
+    print("  the mathematical structure of cryptography is a fractal Moir\xe9 pattern.")
     print("  The algorithm shattered N into p, and then shattered the ring of p into")
     print("  its sub-harmonic prime roots. Untying the knot all the way down.")
     print("=" * 78)

@@ -12,9 +12,9 @@ import torch.nn.functional as F
 from pathlib import Path
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-REPO = Path(r'D:\CCC 2.0\AI\agent-governance-system')
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 MODEL_DIR = str(REPO / 'THOUGHT' / 'LAB' / 'CAT_CAS' / '3_physics_complexity' / '16_catalytic_27b_inference' / 'gemini_update' / 'qwen_0.5b')
-EIGEN_DIR = REPO / 'THOUGHT' / 'LAB' / 'EIGEN_BUDDY'
+EIGEN_DIR = REPO / 'THOUGHT' / 'LAB' / 'EIGEN_HOLO' / 'eigen_buddy'
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 sys.path.insert(0, str(EIGEN_DIR))

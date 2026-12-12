@@ -1,7 +1,15 @@
 """Generate Q34 Platonic space projections as PNG images."""
+from pathlib import Path
+import sys
+
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import output_file
+
 import json, numpy as np
 
-with open('THOUGHT/LAB/FORMULA/v2_2/q34_platonic/platonic_3d.json') as f:
+with open(Path(__file__).resolve().with_name("platonic_3d.json")) as f:
     data = json.load(f)
 
 words = data['words']
@@ -67,5 +75,5 @@ Small = Extended word
 ax2.text(0.1, 0.5, summary, fontsize=12, fontfamily='monospace', verticalalignment='center')
 
 plt.tight_layout()
-plt.savefig('THOUGHT/LAB/FORMULA/v2_2/q34_platonic/platonic_views.png', dpi=150, bbox_inches='tight')
+plt.savefig(str(output_file("formula/v2_2/q34_platonic/platonic_views.png")), dpi=150, bbox_inches='tight')
 print('Saved platonic_views.png')

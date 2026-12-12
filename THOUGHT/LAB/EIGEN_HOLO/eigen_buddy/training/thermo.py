@@ -8,10 +8,14 @@ Prevents semiotic heat death (all vectors collapsing to same phase angle).
 Track D (ROADMAP_2_2): Feral daemon loop integration.
 Success: D_f (participation ratio) stable within 10% after 100 autonomous cycles.
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
 import torch, torch.nn.functional as F, math, random, time, numpy as np
 torch.manual_seed(42); random.seed(42)
 import sys
-sys.path.insert(0, r'THOUGHT/LAB/EIGEN_BUDDY')
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/eigen_buddy"))
 from core.engine import NativeEigenCore
 
 def compute_phase_diversity(vectors):

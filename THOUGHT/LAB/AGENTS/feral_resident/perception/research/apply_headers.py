@@ -3,7 +3,10 @@
 
 from pathlib import Path
 
-base = Path(r'd:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FERAL_RESIDENT\perception\research\papers')
+_LAB = Path(__file__).resolve().parents[4]
+
+
+base = _LAB / "AGENTS/feral_resident/perception/research/papers"
 md_dir = base / 'markdown'
 god_dir = base / 'god_tier'
 

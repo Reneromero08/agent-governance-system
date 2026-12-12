@@ -4,7 +4,7 @@ Test Iso-Temporal Protocol on FERAL_RESIDENT data.
 Tests the hypothesis: Does tracking "rotation signature" (processing context)
 improve retrieval over pure E-score?
 
-Data source: FERAL_RESIDENT/data/feral_eternal.db
+Data source: AGENTS/feral_resident/data/db/feral_eternal.db
 - 849 paper sections from 23 arxiv papers
 - Each paper's sections were processed sequentially
 - "Context" = centroid of neighboring sections from same paper
@@ -13,13 +13,16 @@ Key insight: Papers have semantic structure. Sections near each other share cont
 If you're asking about "weight sharing", and that section was processed right after
 "quantization", then the context vector captures that relationship.
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
 import sys
 import sqlite3
 import json
 import re
 import random
 import numpy as np
-from pathlib import Path
 from typing import List, Dict, Tuple, Optional
 from dataclasses import dataclass, field
 import requests
@@ -30,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 # Config
 LLM_STUDIO_BASE = "http://10.5.0.2:1234"
 EMBEDDING_MODEL = "text-embedding-nomic-embed-text-v1.5"
-DB_PATH = Path(__file__).parent.parent.parent / "FERAL_RESIDENT" / "data" / "db" / "feral_eternal.db"
+DB_PATH = _LAB / "AGENTS/feral_resident/data/db/feral_eternal.db"
 
 
 # =============================================================================
@@ -73,7 +76,7 @@ def get_embedding(text: str) -> np.ndarray:
 
 def load_feral_data() -> Tuple[List[PaperSection], Dict[str, List[PaperSection]]]:
     """Load vectors and content from feral_eternal.db using temporal links."""
-    conn = sqlite3.connect(str(DB_PATH))
+    conn = sqlite3.connect(DB_PATH.as_uri() + "?mode=ro", uri=True)
     cursor = conn.cursor()
 
     # Use temporal links if available, otherwise fall back to receipts

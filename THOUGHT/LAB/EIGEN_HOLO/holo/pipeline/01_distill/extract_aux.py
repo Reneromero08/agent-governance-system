@@ -1,8 +1,12 @@
 """Extract norm weights, embed, and lm_head from safetensors to local .holo."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
 import torch, os, json, struct, numpy as np
 
 MODEL_DIR = r"E:\Reneshizzle SG\Models\deepseek-ai\DeepSeek-V4-Flash"
-OUT = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\HOLO\_models\ds_aux_weights.holo"
+OUT = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models") / "ds_aux_weights.holo")
 
 with open(os.path.join(MODEL_DIR, "model.safetensors.index.json")) as f:
     idx = json.load(f)

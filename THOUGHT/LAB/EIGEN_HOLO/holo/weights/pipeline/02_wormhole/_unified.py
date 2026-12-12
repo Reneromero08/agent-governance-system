@@ -7,12 +7,14 @@ Catalytic:        Borrow→compute→return, tape CLEAN, delta S = 0
 Complex plane:    Q·K† Hermitian, Born rule = |attn|²
 DeepSeek V4 CSA:  64-head MQA, shared KV, W_DQ/W_UQ/W_KV, partial RoPE
 """
-import torch, torch.nn.functional as F, os, time, json, math, numpy as np
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[5]
+
+import torch, torch.nn.functional as F, os, time, json, math, numpy as np
 from collections import defaultdict
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-HOLO = REPO / "THOUGHT" / "LAB" / "HOLO" / "_models"
+HOLO = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models")
 SHARDS = HOLO / "experts_shards"
 AUX_PATH = HOLO / "ds_aux_weights.holo"
 TOKENIZER_PATH = HOLO

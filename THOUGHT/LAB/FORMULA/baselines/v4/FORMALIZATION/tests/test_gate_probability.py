@@ -6,16 +6,19 @@ Tests:
 3. Phase 4a constitution data -> should produce intermediate Q (Regime II, boundary)
 4. Verify coherence and purity thresholds correctly classify domains
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[5]
+
 import json, math, sys
 from collections import defaultdict
-from pathlib import Path
 import numpy as np
 
-QGT_PATH = Path(r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\EIGEN_ALIGNMENT\qgt_lib\python")
+QGT_PATH = _LAB / "_lib/qgt_lib/python"
 sys.path.insert(0, str(QGT_PATH))
 from qgt import participation_ratio, fubini_study_metric, normalize_embeddings
 
-ROOT = Path(r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA")
+ROOT = _LAB / "FORMULA"
 
 print("=" * 65)
 print("GATE-TO-PROBABILITY BOUNDARY CONDITIONS: TEST")
@@ -23,7 +26,7 @@ print("=" * 65)
 
 # ---- Test 1: Q44 MiniLM data (should be REGIME III) ----
 print("\n--- Test 1: Q44 Born Rule (MiniLM embeddings) ---")
-v2_path = ROOT.parent.parent / "THOUGHT" / "LAB" / "FORMULA" / "v2_2" / "q44_born_rule"
+v2_path = ROOT / "baselines/v2_2/q44_born_rule"
 # Check if raw data exists
 data_files = list(v2_path.glob("**/*.json")) + list(v2_path.glob("**/*.csv")) + list(v2_path.glob("**/*.npy"))
 print(f"  Data files found: {len(data_files)}")
@@ -102,7 +105,7 @@ print(f"    Test 2: {'PASS' if Q_qec > 0.01 else 'FAIL'} (boundary correctly pre
 
 # ---- Test 3: Compute actual rho from constitution data ----
 print("\n--- Test 3: Constitution Hidden States ---")
-phase4a_results = ROOT / "v4" / "phase4a_final" / "results"
+phase4a_results = ROOT / "data" / "v4" / "phase4a_final" / "results"
 if phase4a_results.exists():
     result_files = list(phase4a_results.glob("*.json"))
     print(f"  Data files: {len(result_files)}")
@@ -155,7 +158,7 @@ print(f"  Regime test: {'PASS' if all_correct == len(domains) else 'PARTIAL'}")
 # ---- Test 5: Compute Q from actual QEC data ----
 print("\n--- Test 5: Q from QEC density matrices ---")
 # Load syndrome detection matrices from geometric sigma v3 run
-qec_data_path = ROOT / "v4" / "qec_precision_sweep" / "v9" / "results" / "v9_extended"
+qec_data_path = ROOT / "data" / "v4" / "qec_precision_sweep" / "v9" / "results" / "v9_extended"
 if qec_data_path.exists():
     analysis_file = qec_data_path / "analysis.json"
     if analysis_file.exists():

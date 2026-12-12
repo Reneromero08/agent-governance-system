@@ -1,7 +1,7 @@
 """Quick holo_core API check + hidden state normalization test."""
 import numpy as np, torch, sys
 from pathlib import Path
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / ".git").exists()) / 'THOUGHT' / 'LAB' / 'TINY_COMPRESS' / 'holographic-image'))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / ".git").exists()) / 'THOUGHT' / 'LAB' / 'EIGEN_HOLO' / 'holo' / 'compression' / 'image'))
 from holo_core import project, analyze_spectrum
 
 data = torch.load(

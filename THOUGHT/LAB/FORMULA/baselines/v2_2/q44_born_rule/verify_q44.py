@@ -2,8 +2,15 @@
 Q44 Fresh Verification: Does E follow Born rule statistics, or is it a tautology?
 Tests 1 & 2 from v2 README.
 """
-import json, math, time
 from pathlib import Path
+import sys
+
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import output_file
+
+import json, math, time
 import numpy as np
 from scipy import stats
 from sentence_transformers import SentenceTransformer
@@ -173,7 +180,7 @@ for model_id, name in [("all-MiniLM-L6-v2", "MiniLM"), ("all-mpnet-base-v2", "MP
     print(f"    Verdict: {'INTERFERENCE DETECTED' if p_val < 0.05 else 'NO INTERFERENCE (classical)'}")
 
     # Save results
-    out = Path(f"THOUGHT/LAB/FORMULA/v2_2/q44_born_rule/verification_{name}.json")
+    out = output_file(f"formula/v2_2/q44_born_rule/verification_{name}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     json.dump({
         "model": name,

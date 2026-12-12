@@ -1,9 +1,13 @@
 """Phase 4b Real Model Runner — launches experiment with TraDo-4B."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
 import sys, time, json, os
 os.environ["PYTHONIOENCODING"] = "utf-8"
 
-sys.path.insert(0, r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v4\phase4b")
-sys.path.insert(0, r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\COMMONSENSE")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(_LAB / "AGENTS/commonsense"))
 
 from phase4b_runner import run_full_experiment
 from model import get_model, RealTraDoGenerator

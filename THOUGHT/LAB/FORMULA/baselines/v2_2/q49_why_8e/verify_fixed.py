@@ -2,8 +2,15 @@
 Q49 Fixed Verification: Normalize by matched random baseline at each N.
 This removes the N-dependent artifact and isolates semantic structure.
 """
-import json, math, time
 from pathlib import Path
+import sys
+
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import output_file
+
+import json, math, time
 import numpy as np
 from scipy.linalg import eigh
 from sentence_transformers import SentenceTransformer
@@ -162,6 +169,6 @@ for name in results:
         print(f"    delta: mean={d_mean:.4f}  std={d_std:.4f}  CV={d_cv:.1f}%")
         print(f"    ratio: mean={np.mean(large_ratios):.4f}  std={np.std(large_ratios):.4f}")
 
-out = Path("THOUGHT/LAB/FORMULA/v2_2/q49_why_8e/verification_fixed.json")
+out = output_file("formula/v2_2/q49_why_8e/verification_fixed.json")
 json.dump({"timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"), "results": results}, open(out, "w"), indent=2)
 print(f"\nSaved: {out}")

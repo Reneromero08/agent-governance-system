@@ -1,9 +1,8 @@
 #!/bin/bash
 set -e
-SRC="/mnt/d/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/EIGEN_ALIGNMENT/qgt_lib"
-BUILD="/tmp/qgt_build"
-rm -rf "$BUILD"
-mkdir -p "$BUILD"
+SRC="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+SCRATCH="${AGS_LAB_SCRATCH:-${THOUGHT_SCRATCH_DIR:?Set AGS_LAB_SCRATCH or THOUGHT_SCRATCH_DIR to managed disk Scratch}}"
+BUILD="$(mktemp -d "$SCRATCH/qgt_build.XXXXXXXX")"
 cd "$BUILD"
 cmake "$SRC" -DCMAKE_BUILD_TYPE=Release
 make -j4 2>&1 | tail -10

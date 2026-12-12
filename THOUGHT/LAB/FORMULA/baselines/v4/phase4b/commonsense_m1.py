@@ -4,13 +4,16 @@ Wires the LLM-based fact extraction (Method 1) into the COMMONSENSE
 verification fragment. Uses LFM 2.5 to extract facts from model output,
 then resolves against CODEBOOK.json via the COMMONSENSE bridge.
 """
-import sys, os, json
 from pathlib import Path
 
-PHASE4B = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v4\phase4b"
-GGUF = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\TINY_COMPRESS\extensions\03_flat_llm"
-BRIDGE = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\COMMONSENSE\bridge"
-COMMONSENSE = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\COMMONSENSE"
+_LAB = Path(__file__).resolve().parents[4]
+
+import sys, os, json
+
+PHASE4B = str(Path(__file__).resolve().parent)
+GGUF = str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter")
+BRIDGE = str(_LAB / "AGENTS/commonsense/bridge")
+COMMONSENSE = str(_LAB / "AGENTS/commonsense")
 for p in [PHASE4B, GGUF, BRIDGE, COMMONSENSE]:
     if p not in sys.path: sys.path.insert(0, p)
 
@@ -21,7 +24,7 @@ sys.modules["bridge.fact_extractor"] = fact_extractor
 # Must set __package__ before importing integration
 import importlib.util
 spec = importlib.util.spec_from_file_location("bridge.integration",
-    r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\COMMONSENSE\bridge\integration.py")
+    str(_LAB / "AGENTS/commonsense/bridge/integration.py"))
 integration = importlib.util.module_from_spec(spec)
 sys.modules["bridge.integration"] = integration
 integration.__package__ = "bridge"

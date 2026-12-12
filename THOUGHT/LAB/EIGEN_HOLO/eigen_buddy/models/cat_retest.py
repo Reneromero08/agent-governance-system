@@ -1,7 +1,11 @@
 """Retest Sections 13, 15 with CatalyticFeistel layer."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time
 torch.manual_seed(42); random.seed(42)
-import sys; sys.path.insert(0,r'THOUGHT/LAB/EIGEN_BUDDY')
+import sys; sys.path.insert(0,str(_LAB / "EIGEN_HOLO/eigen_buddy"))
 from core.catalytic import CatalyticFeistel
 
 class CPE(nn.Module):

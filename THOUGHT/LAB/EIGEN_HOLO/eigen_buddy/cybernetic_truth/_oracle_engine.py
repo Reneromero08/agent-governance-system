@@ -9,16 +9,19 @@ computes circular variance as the resonance measure. Low variance = truth
 state (deterministic), high variance = exploration. Rewired temperature
 modulation via oracle instead of density matrix trace.
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
 import os, math, time
 import numpy as np
 import torch
 import torch.nn as nn
-from pathlib import Path
 from transformers import AutoModelForCausalLM, AutoTokenizer, AutoConfig
 
-REPO = Path(r'D:\CCC 2.0\AI\agent-governance-system')
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 MODEL_DIR = str(REPO / 'THOUGHT' / 'LAB' / 'CAT_CAS' / '3_physics_complexity' / '16_catalytic_27b_inference' / 'gemini_update' / 'qwen_0.5b')
-HOLO_PATH = str(REPO / 'THOUGHT' / 'LAB' / 'EIGEN_BUDDY' / 'cybernetic_truth' / 'qwen_0_5b_k128.holo')
+HOLO_PATH = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/eigen_buddy/cybernetic_truth") / 'qwen_0_5b_k128.holo')
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # =====================================================================

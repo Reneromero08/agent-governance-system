@@ -1,11 +1,11 @@
-"""20.10.13: Level 1 Scale Push — fixed k, larger L, brute-force eigenvector scan"""
+"""20.10.13: Level 1 Scale Push \u2014 fixed k, larger L, brute-force eigenvector scan"""
 import sys, time, math, random
 from pathlib import Path
 import numpy as np
 import torch
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "holographic-image"))
+sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "holo" / "compression" / "image"))
 from holo_core import analyze_spectrum, project, choose_k
 
 def is_prime(n, k=5):

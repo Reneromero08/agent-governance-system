@@ -4,7 +4,7 @@ from pathlib import Path
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 CAT_CAS = Path(__file__).resolve().parent
-EIGEN = next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / 'EIGEN_BUDDY'
+EIGEN = next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / 'EIGEN_HOLO' / 'eigen_buddy'
 MODEL_DIR = CAT_CAS / 'gemini_update' / 'qwen_0.5b'
 
 sys.path.insert(0, str(CAT_CAS))
@@ -87,4 +87,4 @@ torch.save({
     'gold_text': gold_text,
 }, save_path)
 print(f'Saved to {save_path}')
-print(f'\nNext: .venv\\Scripts\\python.exe THOUGHT\\LAB\\EIGEN_BUDDY\\eigen_buddy_tokenizer.py --data {save_path}')
+print(f'\nNext: .venv\\Scripts\\python.exe THOUGHT\\LAB\\EIGEN_HOLO\\eigen_buddy\\eigen_buddy_tokenizer.py --data {save_path}')

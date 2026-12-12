@@ -24,7 +24,14 @@ from pathlib import Path
 from scipy.spatial.distance import cdist
 import json
 
-OUTPUT_DIR = Path("d:/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/TINY_COMPRESS/things_eeg_data")
+import sys
+
+_LAB = Path(__file__).resolve().parents[6]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import output_file
+
+DATA_DIR = Path(__file__).resolve().parent / "things_eeg_data"
 
 
 def participation_ratio(data: np.ndarray) -> float:
@@ -53,8 +60,8 @@ def participation_ratio(data: np.ndarray) -> float:
 
 def load_data():
     """Load EEG and ViT features."""
-    eeg_path = OUTPUT_DIR / "Preprocessed_data_250Hz_whiten" / "sub-01" / "test.pt"
-    vit_path = OUTPUT_DIR / "Preprocessed_data_250Hz_whiten" / "ViT-B-32_features_test.pt"
+    eeg_path = DATA_DIR / "Preprocessed_data_250Hz_whiten" / "sub-01" / "test.pt"
+    vit_path = DATA_DIR / "Preprocessed_data_250Hz_whiten" / "ViT-B-32_features_test.pt"
 
     eeg_data = torch.load(str(eeg_path), map_location='cpu', weights_only=False)
     vit_data = torch.load(str(vit_path), map_location='cpu', weights_only=False)
@@ -319,10 +326,11 @@ This doesn't disprove the formula. Possible reasons:
         'n_concepts': len(concepts)
     }
 
-    with open(OUTPUT_DIR / "windowed_brain_test_results.json", "w") as f:
+    out = output_file("formula/v1/critical_q04_1700/windowed_brain_test_results.json")
+    with out.open("w") as f:
         json.dump(results, f, indent=2)
 
-    print(f"\nResults saved to {OUTPUT_DIR / 'windowed_brain_test_results.json'}")
+    print(f"\nResults saved to {out}")
 
 
 if __name__ == "__main__":

@@ -1,11 +1,11 @@
-"""20.10.10: Scale Test — push Moire decomposition to its limit."""
+"""20.10.10: Scale Test \u2014 push Moire decomposition to its limit."""
 import sys, time, math, random
 from pathlib import Path
 import numpy as np
 import torch
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "holographic-image"))
+sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "holo" / "compression" / "image"))
 from holo_core import analyze_spectrum, project, choose_k
 
 def is_prime(n, k=5):
@@ -85,7 +85,7 @@ def moire_factor(grating, M, a, N, L):
 
 def main():
     print("=" * 78)
-    print("20.10.10: MOIRE DECOMPOSITION — SCALE TEST")
+    print("20.10.10: MOIRE DECOMPOSITION \u2014 SCALE TEST")
     print("=" * 78)
 
     M = 2**23

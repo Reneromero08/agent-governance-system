@@ -1,7 +1,12 @@
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
 import sqlite3
 import json
 
-db = sqlite3.connect('THOUGHT/LAB/CAT_CHAT/examples/test_chats/cipher_marathon_1768949450.db')
+db_path = _LAB / "AGENTS/cat_chat/examples/test_chats/cipher_marathon_1768949450.db"
+db = sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True)
 cursor = db.cursor()
 
 # Build map of turn_id -> summary

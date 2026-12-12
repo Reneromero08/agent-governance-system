@@ -8,18 +8,21 @@ If PR ≈ d (full rank), sigma → 1.0 (no compression beyond physical limits).
 Formula: sigma_geo = exp(Df_coord / max(PR, 1))
 This captures the geometric compression ratio of the error space.
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[6]
+
 import hashlib, json, math, sys, time
 from collections import defaultdict
 from dataclasses import asdict, dataclass
-from pathlib import Path
 import numpy as np
 import pymatching, stim
 
-QGT_PATH = Path(r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\EIGEN_ALIGNMENT\qgt_lib\python")
+QGT_PATH = _LAB / "_lib/qgt_lib/python"
 sys.path.insert(0, str(QGT_PATH))
 from qgt import participation_ratio
 
-ROOT = Path(r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v4\qec_precision_sweep")
+ROOT = _LAB / "FORMULA/data/v4/qec_precision_sweep"
 RESULTS = ROOT / "v9" / "results"
 
 def t(d): return (d - 1) // 2

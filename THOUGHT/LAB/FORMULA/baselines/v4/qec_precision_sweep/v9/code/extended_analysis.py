@@ -1,16 +1,22 @@
 """Combine v8 data with new d=13,15 sweep and re-analyze."""
-import json, math, sys
-from collections import defaultdict
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[6]
+
+import json, math, sys
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import outputs_dir
+from collections import defaultdict
 from datetime import datetime, timezone
 import numpy as np
 from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.utils import resample
 
-ROOT = Path(r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v4\qec_precision_sweep")
+ROOT = _LAB / "FORMULA/data/v4/qec_precision_sweep"
 V8_SWEEP = ROOT / "v8" / "results" / "v8_depol" / "sweep.json"
 HIGH_D_SWEEP = ROOT / "v9" / "results" / "20260517T214104Z" / "sweep.json"
-OUT_DIR = ROOT / "v9" / "results" / "v9_extended"
+OUT_DIR = outputs_dir("formula/qec_precision_sweep/v9/v9_extended")
 
 def t(d): return (d - 1) // 2
 

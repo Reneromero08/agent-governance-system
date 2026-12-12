@@ -1,18 +1,20 @@
 """
-UNIFIED ENGINE — Holographic, HD Computing, Catalytic, Complex-Plane, Torus-mapped.
+UNIFIED ENGINE \u2014 Holographic, HD Computing, Catalytic, Complex-Plane, Torus-mapped.
 =====================================================================================
 Kanerva HD:       SVh = seed codebook, U@SVh = binding, residual = bundling
-Torus:            W → exp(i*2pi*W/vmax), FFT cavity, geometric sigma
-Catalytic:        Borrow→compute→return, tape CLEAN, delta S = 0
-Complex plane:    Q·K† Hermitian, Born rule = |attn|²
+Torus:            W \u2192 exp(i*2pi*W/vmax), FFT cavity, geometric sigma
+Catalytic:        Borrow\u2192compute\u2192return, tape CLEAN, delta S = 0
+Complex plane:    Q\xb7K\u2020 Hermitian, Born rule = |attn|\xb2
 DeepSeek V4 CSA:  64-head MQA, shared KV, W_DQ/W_UQ/W_KV, partial RoPE
 """
-import torch, torch.nn.functional as F, os, time, json, math, numpy as np
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
+import torch, torch.nn.functional as F, os, time, json, math, numpy as np
 from collections import defaultdict
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-HOLO = REPO / "THOUGHT" / "LAB" / "HOLO" / "_models"
+HOLO = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models")
 SHARDS = HOLO / "experts_shards"
 AUX_PATH = HOLO / "ds_aux_weights.holo"
 TOKENIZER_PATH = HOLO
@@ -22,7 +24,7 @@ class UnifiedEngine:
     """One engine. All principles. No compromises."""
     
     def __init__(self):
-        print(f"UNIFIED ENGINE — {DEVICE}")
+        print(f"UNIFIED ENGINE \u2014 {DEVICE}")
         t0 = time.perf_counter()
         
         # ==== HD COMPUTING: Seed codebook (shared SVh) ====
@@ -126,13 +128,13 @@ class UnifiedEngine:
         B, S, D = x.shape
         H, c, rope_dim = 64, 512, 64
         
-        # Q: W_DQ ↓ → W_UQ ↑ → 64 heads × 512
+        # Q: W_DQ \u2193 -> W_UQ \u2191 -> 64 heads x 512
         wq_a = w[f"layers.{layer_idx}.attn.wq_a.weight"]
         wq_b = w[f"layers.{layer_idx}.attn.wq_b.weight"]
         q = (x @ wq_a.T) @ wq_b.T
         q = q.view(B, S, H, c)
         
-        # KV: shared MQA — one KV for all 64 heads
+        # KV: shared MQA - one KV for all 64 heads
         wkv = w[f"layers.{layer_idx}.attn.wkv.weight"]
         kv = x @ wkv.T  # [B,S,512]
         
@@ -158,7 +160,7 @@ class UnifiedEngine:
         q_rope = rope(q_rope)
         k_rope = rope(k_rope)
         
-        # Q/K RMSNorm (V4 §2.3.3) — prevents exploding logits
+        # Q/K RMSNorm (V4 \xa72.3.3) - prevents exploding logits
         q_nope = F.normalize(q_nope, dim=-1)
         q_rope = F.normalize(q_rope, dim=-1)
         k_nope = F.normalize(k_nope, dim=-1)
@@ -180,7 +182,7 @@ class UnifiedEngine:
         out_flat = attn_out.reshape(B, S, H * c)  # [B,S,32768]
         wo_a = w[f"layers.{layer_idx}.attn.wo_a.weight"]  # [8192, 4096]
         # Project each group's portion
-        out = out_flat[..., :8192] @ wo_a  # first 8192 dims → 4096
+        out = out_flat[..., :8192] @ wo_a  # first 8192 dims -> 4096
         
         del w, q, kv, scores, probs, attn_out
         return out.float().nan_to_num(0)
@@ -198,7 +200,7 @@ class UnifiedEngine:
             # HD: RMSNorm (bundling prep)
             x_n = self._norm(x.to(DEVICE), layer)
             
-            # TORUS: Map hidden → complex unit circle
+            # TORUS: Map hidden -> complex unit circle
             z = self._to_torus(x_n)
             
             # PHASE CAVITY: FFT sieve

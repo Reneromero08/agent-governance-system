@@ -1,7 +1,11 @@
 """Debug script: test real model pipeline step by step."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
 import sys, time
-sys.path.insert(0, r'D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v4\phase4b')
-sys.path.insert(0, r'D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\COMMONSENSE')
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(_LAB / "AGENTS/commonsense"))
 
 from model import get_model, RealTraDoGenerator
 from phase4b_fragments import CommonsenseFragment, FactualFragment, SelfConsistencyFragment

@@ -24,20 +24,9 @@ from pathlib import Path
 import json
 from datetime import datetime
 
-# Add paths - navigate from questions/27/ to repo root
-# q27 -> open_questions -> experiments -> FORMULA -> LAB -> THOUGHT -> repo_root
-REPO_ROOT = Path(__file__).parent.parent.parent.parent.parent.parent
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 CAPABILITY_PATH = REPO_ROOT / "CAPABILITY" / "PRIMITIVES"
-FERAL_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "FERAL_RESIDENT"
-
-# Verify paths exist before adding
-if not CAPABILITY_PATH.exists():
-    # Try alternative path calculation
-    REPO_ROOT = Path(__file__).resolve().parent
-    while REPO_ROOT.name != "agent-governance-system" and REPO_ROOT.parent != REPO_ROOT:
-        REPO_ROOT = REPO_ROOT.parent
-    CAPABILITY_PATH = REPO_ROOT / "CAPABILITY" / "PRIMITIVES"
-    FERAL_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "FERAL_RESIDENT"
+FERAL_PATH = REPO_ROOT / "THOUGHT/LAB/AGENTS/feral_resident"
 
 sys.path.insert(0, str(CAPABILITY_PATH))
 sys.path.insert(0, str(FERAL_PATH))

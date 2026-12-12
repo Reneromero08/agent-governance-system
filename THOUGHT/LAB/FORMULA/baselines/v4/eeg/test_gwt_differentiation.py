@@ -5,8 +5,11 @@ GWT: all conscious content has equal broadcast latency.
 Test: Is PLV onset faster for archetypal symbols (cross, fire, skull)
 than for neutral objects (stapler, faucet, broom)?
 """
-import os, sys, csv, json
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
+import os, sys, csv, json
 from datetime import datetime, timezone
 import numpy as np
 from scipy import signal as sp_signal
@@ -18,7 +21,7 @@ sys.path.insert(0, str(_sys_root))
 from utils import compute_plv, cohens_d, write_json
 
 SFREQ = 250  # downsampled
-THINGS_DIR = Path(r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v4\eeg\data\ds003825")
+THINGS_DIR = _LAB / "FORMULA/data/v4/eeg/data/ds003825"
 SUBJECT = "sub-01"
 ALPHA = (8, 12)
 THETA = (4, 7)

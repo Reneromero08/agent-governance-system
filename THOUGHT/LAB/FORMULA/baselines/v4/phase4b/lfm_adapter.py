@@ -6,10 +6,13 @@ Bridges GgufBackend into the Phase 4b run_lattice_condition interface:
 Correction path uses create_chat_completion with system prompt for
 proper role handling. System prompt primes model to trust retrieved context.
 """
-import sys, numpy as np
 from pathlib import Path
 
-_src = Path(__file__).resolve().parents[4] / "LAB" / "TINY_COMPRESS" / "extensions" / "03_flat_llm"
+_LAB = Path(__file__).resolve().parents[4]
+
+import sys, numpy as np
+
+_src = _LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter"
 if str(_src) not in sys.path:
     sys.path.insert(0, str(_src))
 

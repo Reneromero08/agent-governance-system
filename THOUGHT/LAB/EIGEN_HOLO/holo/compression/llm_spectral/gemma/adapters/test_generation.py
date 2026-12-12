@@ -1,13 +1,16 @@
 """Test compressed generation with trained Gemma adapters."""
-import json, torch, time, sys, math
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[6]
+
+import json, torch, time, sys, math
 import numpy as np
 
 OUT_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(OUT_DIR.parent.parent.parent / "extensions" / "03_flat_llm"))
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter"))
 from flat_llm_adapter import LowRankAdapter, EigenProjector
 
-sys.path.insert(0, str(OUT_DIR.parent.parent.parent.parent / "FORMULA" / "v4" / "phase4a"))
+sys.path.insert(0, str(_LAB / "FORMULA/baselines/v4/phase4a"))
 from phase4a_prompts import TEST_PROMPTS, verify_answer
 
 def load_gemma():

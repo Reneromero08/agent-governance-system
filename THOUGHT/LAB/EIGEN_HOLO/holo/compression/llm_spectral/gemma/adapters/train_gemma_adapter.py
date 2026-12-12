@@ -1,12 +1,15 @@
 """Train Gemma 4B KV cache adapters. Ported from GPT-2 Phase 3.5 blueprint."""
-import json, math, sys, time
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[6]
+
+import json, math, sys, time
 import torch, torch.nn as nn, torch.nn.functional as F, numpy as np
 
 OUT_DIR = Path(__file__).resolve().parent
 
 # Import adapter classes from GPT-2
-sys.path.insert(0, str(OUT_DIR.parent.parent.parent / "extensions" / "03_flat_llm"))
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter"))
 from flat_llm_adapter import LowRankAdapter, EigenProjector, compute_attention_output, compute_cosine_sim, compute_attention_output_train
 
 

@@ -225,3 +225,83 @@ def test_executor_bundle_keeps_original_runtime() -> None:
     assert repo / bundle.RUNTIME_REL == runtime
     assert bundle.RUNTIME_REL / "combined_pdn_runner.c" in bundle.SOURCE_PATHS
     assert all((repo / source).is_file() for source in bundle.SOURCE_PATHS)
+
+
+@pytest.mark.parametrize(
+    ("source", "relative"),
+    [
+        *[
+            (f"EIGEN_HOLO/eigen_buddy/retrieval/{name}.py",
+             "AGENTS/feral_resident/data/db/feral_eternal.db")
+            for name in ("feral_search", "hop", "retrieve", "talk")
+        ],
+        ("AGENTS/cat_chat/examples/stress_tests/test_isotemporal_feral.py",
+         "AGENTS/feral_resident/data/db/feral_eternal.db"),
+        ("AGENTS/cat_chat/examples/utils/check_db.py",
+         "AGENTS/cat_chat/examples/test_chats/cipher_marathon_1768949450.db"),
+    ],
+)
+def test_archived_database_readers(source: str, relative: str, tmp_path: Path) -> None:
+    """Check the real path expressions without opening the user's databases."""
+    import ast
+    import sqlite3
+
+    script = LAB / source
+    tree = ast.parse(script.read_text(encoding="utf-8"))
+    values = {
+        target.id: stmt.value
+        for stmt in tree.body if isinstance(stmt, ast.Assign)
+        for target in stmt.targets if isinstance(target, ast.Name)
+    }
+    root = values["_LAB"]
+    assert ast.unparse(root).startswith("Path(__file__).resolve().parents[")
+    assert script.resolve().parents[ast.literal_eval(root.slice)] == LAB
+    calls = [
+        node for node in ast.walk(tree) if isinstance(node, ast.Call)
+        and ast.unparse(node.func) == "sqlite3.connect"
+    ]
+    assert calls
+    for call in calls:
+        uri = call.args[0]
+        assert isinstance(uri, ast.BinOp) and isinstance(uri.op, ast.Add)
+        name = uri.left.func.value.id
+        assert ast.unparse(uri.left) == f"{name}.as_uri()"
+        assert ast.unparse(values[name]) == f"_LAB / {relative!r}"
+        assert any(kw.arg == "uri" and ast.literal_eval(kw.value) for kw in call.keywords)
+        missing = tmp_path / "archived database.db"
+        with pytest.raises(sqlite3.OperationalError):
+            sqlite3.connect(missing.as_uri() + ast.literal_eval(uri.right), uri=True)
+        assert not missing.exists()
+
+
+def test_formula_inputs_and_generated_results(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    paths = _load(LAB / "_lib/env_paths.py", "formula_env_paths")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("THOUGHT_OUTPUT_DIR", str(tmp_path / "output"))
+    dest = paths.output_file("formula/v2_2/q48_riemann/angles_sample.json")
+    assert dest == tmp_path / "output/formula/v2_2/q48_riemann/angles_sample.json"
+    assert dest.parent.is_dir() and not dest.exists()
+    with pytest.raises(ValueError):
+        paths.output_file("../outside/result.json")
+    assert not (tmp_path / "outside").exists()
+    assert not (tmp_path / "THOUGHT").exists()
+    assert (FORMULA / "baselines/v2/shared/formula.py").is_file()
+    assert (FORMULA / "baselines/v2_2/q48_riemann/zeros_500.json").is_file()
+    assert (FORMULA / "data/v4/qec_precision_sweep/v8/results/v8_depol/sweep.json").is_file()
+
+
+def test_relocated_import_targets() -> None:
+    pipeline = LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter"
+    for module in ("gguf_backend", "flat_llm_adapter"):
+        assert (pipeline / f"{module}.py").is_file()
+    scripts = [
+        FORMULA / "baselines/v4/phase4b/lfm_adapter.py",
+        LAB / "EIGEN_HOLO/holo/compression/llm_spectral/auto_feedback/auto_feedback.py",
+    ]
+    for script in scripts:
+        assert pipeline.relative_to(LAB).as_posix() in script.read_text(encoding="utf-8")
+    vector_lib = LAB / "EIGEN_HOLO/eigen_buddy/vector_communication/lib"
+    assert (vector_lib / "large_anchor_generator.py").is_file()
+    for script in (FORMULA / "baselines/v2_2").rglob("verify*.py"):
+        source = script.read_text(encoding="utf-8")
+        assert "EIGEN_ALIGNMENT/vector-communication/lib" not in source

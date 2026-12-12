@@ -8,14 +8,22 @@ The full architecture in one run:
     5. Hard gate -> cassette retrieves -> chat API corrects -> regenerate
     6. Log per-step results
 """
-import sys, os, time, json
+from pathlib import Path
+import sys
+
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import output_file
+
+import os, time, json
 sys.stdout.reconfigure(encoding='utf-8')
 os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
 os.environ["PYTHONIOENCODING"] = "utf-8"
 
-PHASE4B = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v4\phase4b"
-GGUF = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\TINY_COMPRESS\extensions\03_flat_llm"
-AUTO_FB = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\TINY_COMPRESS\llm-spectral\auto_feedback"
+PHASE4B = str(Path(__file__).resolve().parent)
+GGUF = str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter")
+AUTO_FB = str(_LAB / "EIGEN_HOLO/holo/compression/llm_spectral/auto_feedback")
 for p in [PHASE4B, GGUF, AUTO_FB]:
     if p not in sys.path: sys.path.insert(0, p)
 
@@ -184,6 +192,6 @@ results = {
     "recovery_rate": round(recovered/max(hard_gates,1), 3),
     "n_prompts": len(PROMPTS),
 }
-out_path = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v4\phase4b\results\combined_loop.json"
+out_path = str(output_file("formula/v4/phase4b/results/combined_loop.json"))
 json.dump(results, open(out_path, "w"), indent=2)
 print("\nSaved to {}".format(out_path))

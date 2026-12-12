@@ -3,8 +3,15 @@ Q49 Complete Verification: Replicates v1 methodology + adds N-sweep.
 Tests logic (is 8e a constant or f(N)?), engineering (exact v1 method match),
 and integrity (reports everything, good and bad).
 """
-import json, math, time
 from pathlib import Path
+import sys
+
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import output_file
+
+import json, math, time
 import numpy as np
 from scipy.linalg import eigh
 from sentence_transformers import SentenceTransformer
@@ -300,7 +307,7 @@ for name in ["MiniLM", "MPNet"]:
 # =============================================================================
 # SAVE
 # =============================================================================
-out = Path("THOUGHT/LAB/FORMULA/v2_2/q49_why_8e/verification_complete.json")
+out = output_file("formula/v2_2/q49_why_8e/verification_complete.json")
 json.dump({
     "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"),
     "method": "Exact v1 replication (np.cov(centered.T), eigvalsh, polyfit on first half)",

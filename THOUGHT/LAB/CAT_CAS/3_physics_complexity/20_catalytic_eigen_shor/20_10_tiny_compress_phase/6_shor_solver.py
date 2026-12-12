@@ -12,7 +12,7 @@ import numpy as np
 import torch
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "holographic-image"))
+sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "holo" / "compression" / "image"))
 from holo_core import analyze_spectrum, project, choose_k
 
 

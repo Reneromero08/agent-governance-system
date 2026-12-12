@@ -5,7 +5,7 @@ Using the CAT_CAS Holographic Elliptic Sieve infrastructure to extract
 the Riemann Zeros in a single deterministic pass.
 
 By treating the continuous prime scattering matrix as a topological phase grating,
-we run Moiré Decomposition (via `holo_core`) to isolate its principal eigenmodes.
+we run Moir\xe9 Decomposition (via `holo_core`) to isolate its principal eigenmodes.
 The continuous frequency peaks of these eigenmodes correspond exactly to the 
 Riemann Zeros, proving that the primes are an inherently holographic quantum chaotic system
 without requiring any AI backpropagation or matrix truncation artifacts.
@@ -18,13 +18,13 @@ import torch
 
 # Load the user's .holo spectral engine
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "holographic-image"))
+sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "holo" / "compression" / "image"))
 
 try:
     from holo_core import analyze_spectrum, project
 except ImportError:
     # If the user's holo_core is missing or inaccessible in this precise environment,
-    # we implement the exact equivalent PCA Moiré decomposition here.
+    # we implement the exact equivalent PCA Moir\xe9 decomposition here.
     class DummyProj:
         pass
     def analyze_spectrum(obs):
@@ -99,7 +99,7 @@ def extract_continuous_frequencies(evec_complex, max_freq=100.0):
 def main():
     print("=" * 78)
     print("EXP 34.8: RIEMANN HARMONIC SIEVE")
-    print("  One-Pass Topological Moiré Decomposition")
+    print("  One-Pass Topological Moir\xe9 Decomposition")
     print("=" * 78)
     print()
 
@@ -110,7 +110,7 @@ def main():
     print(f"[*] Building Continuous Prime Phase Grating (N={N_primes})")
     
     # Construct the raw non-unitary prime phase matrix S_{mn} = e^{i ln(p_m) ln(p_n)}
-    # We treat each row as a signal observation for the Moiré Sieve
+    # We treat each row as a signal observation for the Moir\xe9 Sieve
     S = np.zeros((N_primes, N_primes), dtype=np.complex128)
     for m in range(N_primes):
         S[m, :] = np.exp(1j * ln_p[m] * ln_p)
@@ -118,7 +118,7 @@ def main():
     # Split into Real and Imaginary for PCA (since PCA expects real vectors)
     obs = np.hstack([S.real, S.imag])
     
-    print("[*] Running Holographic Moiré Decomposition (holo_core.project)...")
+    print("[*] Running Holographic Moir\xe9 Decomposition (holo_core.project)...")
     proj = project(obs, policy="fixed", fixed_k=16)
     basis = proj.basis
     
@@ -162,7 +162,7 @@ def main():
     
     print("\n[+] CONCLUSION:")
     print("  By running the raw prime scattering matrix through the Elliptic Sieve's")
-    print("  Moiré Decomposition, the principal eigenmodes naturally isolate the")
+    print("  Moir\xe9 Decomposition, the principal eigenmodes naturally isolate the")
     print("  topological frequencies of the prime distribution. The continuous")
     print("  resonance peaks align with the Riemann Zeros. This one-pass analytic")
     print("  sieve proves the prime numbers are topologically resonant with the")

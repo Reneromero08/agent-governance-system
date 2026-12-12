@@ -14,8 +14,8 @@ Runs from a fresh clone without any pre-existing state.
 
 Usage:
     cd agent-governance-system
-    $env:PYTHONPATH = "THOUGHT\\LAB\\CAT_CHAT"
-    python THOUGHT\\LAB\\CAT_CHAT\\golden_demo\\golden_demo.py
+    $env:PYTHONPATH = "THOUGHT\\LAB\\AGENTS\\cat_chat"
+    python THOUGHT\\LAB\\AGENTS\\cat_chat\\golden_demo\\golden_demo.py
 """
 
 import hashlib
@@ -269,8 +269,8 @@ def run_demo():
 
     except ImportError as e:
         print(f"\nImport error: {e}")
-        print("\nMake sure PYTHONPATH includes THOUGHT\\LAB\\CAT_CHAT")
-        print("Example: $env:PYTHONPATH = \"THOUGHT\\LAB\\CAT_CHAT\"")
+        print("\nMake sure PYTHONPATH includes THOUGHT\\LAB\\AGENTS\\cat_chat")
+        print("Example: $env:PYTHONPATH = \"THOUGHT\\LAB\\AGENTS\\cat_chat\"")
         return 2
 
     except Exception as e:

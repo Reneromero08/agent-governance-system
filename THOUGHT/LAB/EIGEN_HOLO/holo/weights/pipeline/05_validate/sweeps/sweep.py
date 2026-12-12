@@ -9,8 +9,11 @@ Task 5: Cross-model transfer (GPT-2 -> DistilGPT-2)
 Usage: python sweep.py --task 1
 """
 
-import argparse, json, math, time
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[6]
+
+import argparse, json, math, time
 from typing import Dict, List
 import sys
 
@@ -20,7 +23,7 @@ import torch.nn.functional as F
 import numpy as np
 
 # Add parent dir for flat_llm_adapter imports
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "extensions" / "03_flat_llm"))
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter"))
 from flat_llm_adapter import (
     LowRankAdapter, EigenProjector,
     collect_activations_all_layers,

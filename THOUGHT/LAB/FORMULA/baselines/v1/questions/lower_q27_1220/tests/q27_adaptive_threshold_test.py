@@ -15,9 +15,9 @@ from pathlib import Path
 import time
 
 # Add paths
-REPO_ROOT = Path(__file__).parent.parent.parent.parent.parent
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 CAPABILITY_PATH = REPO_ROOT / "CAPABILITY" / "PRIMITIVES"
-FERAL_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "FERAL_RESIDENT"
+FERAL_PATH = REPO_ROOT / "THOUGHT/LAB/AGENTS/feral_resident"
 sys.path.insert(0, str(CAPABILITY_PATH))
 sys.path.insert(0, str(FERAL_PATH))
 

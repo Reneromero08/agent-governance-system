@@ -1,10 +1,13 @@
 """Native PCA integration test: return new tensors from hooks instead of in-place copy."""
-import json, math, sys, time
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[6]
+
+import json, math, sys, time
 import torch, numpy as np
 
 OUT_DIR = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(OUT_DIR.parent.parent.parent / "FORMULA" / "v4" / "phase4a"))
+sys.path.insert(0, str(_LAB / "FORMULA/baselines/v4/phase4a"))
 from phase4a_prompts import TEST_PROMPTS, verify_answer
 
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig

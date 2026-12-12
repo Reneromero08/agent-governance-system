@@ -5,6 +5,10 @@ Distills a quantized GGUF model directly via randomized subspace iteration,
 using Cross-Depth Transfer to drop the execution time exponentially.
 """
 
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[5]
+
 import os
 import time
 import torch
@@ -17,7 +21,7 @@ except ImportError:
     GGUFReader = None
 
 GGUF_PATH = r"D:/Reneshizzle/Apps/LM Studio/OBLITERATUS/gemma-4-E4B-it-OBLITERATED/gemma-4-E4B-it-OBLITERATED-Q8_0.gguf"
-OUTPUT_PATH = r"d:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\EIGEN_BUDDY\cybernetic_truth\gemma_4_catalytic_k256.holo"
+OUTPUT_PATH = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/eigen_buddy/cybernetic_truth") / "gemma_4_catalytic_k256.holo")
 RANK_K = 256
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 

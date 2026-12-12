@@ -25,15 +25,14 @@ IMPORTANT: This is a 7B parameter model. You'll need:
 The compression step will reduce it to 24 MB!
 """
 
-import sys
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[5]
+
+import sys
 from typing import List
 
-# Add eigen-alignment to path (parent of lib/ so from lib.eigen_compress works)
-try:
-    sys.path.insert(0, str(Path(__file__).parent.parent / "EIGEN_ALIGNMENT"))
-except ImportError:
-    pass
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/eigen_buddy/_lib"))
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -75,10 +74,10 @@ def compress_model(model_path: str):
 
     # Import compression code
     try:
-        from lib.eigen_compress import EigenCompressor
+        from alignment.eigen_compress import EigenCompressor
     except ImportError:
         print("ERROR: eigen_compress module not found")
-        print("Make sure eigen-alignment/lib/eigen_compress.py exists")
+        print("Make sure EIGEN_HOLO/eigen_buddy/_lib/alignment/eigen_compress.py exists")
         return None
 
     print("Loading full GLM-4-9B model...")

@@ -1,10 +1,10 @@
-"""Latent Phase Cavity — injects latent space into engine's warm cache.
+"""Latent Phase Cavity \u2014 injects latent space into engine's warm cache.
 
 Core insight: pre-populate the ENGINE's warm cache with simulated hidden states
 (substrate XOR embedding). Then latent k-NN predicts candidates, Phase Cavity
 (the engine's built-in warm cache lookup) verifies them at inference speed.
 
-No separate Python cache — everything lives on the tape.
+No separate Python cache \u2014 everything lives on the tape.
 """
 import sys, os, time, struct, numpy as np, torch
 from pathlib import Path
@@ -12,10 +12,10 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 CAT_CAS = Path(__file__).resolve().parent
-EIGEN = REPO / 'THOUGHT' / 'LAB' / 'EIGEN_BUDDY'
+EIGEN = REPO / 'THOUGHT' / 'LAB' / 'EIGEN_HOLO' / 'eigen_buddy'
 MODEL_DIR = CAT_CAS / 'gemini_update' / 'qwen_0.5b'
 
-sys.path.insert(0, str(REPO / 'THOUGHT' / 'LAB' / 'TINY_COMPRESS' / 'holographic-image'))
+sys.path.insert(0, str(REPO / 'THOUGHT' / 'LAB' / 'EIGEN_HOLO' / 'holo' / 'compression' / 'image'))
 from holo_core import analyze_spectrum, project, choose_k
 sys.path.insert(0, str(EIGEN / 'core' / 'rust_ffi' / 'target' / 'release'))
 os.chdir(str(EIGEN / 'core' / 'rust_ffi' / 'target' / 'release'))

@@ -1,16 +1,24 @@
 """Q48: Three creative angles — phase-from-covariance, Berry curvature, octant mapping."""
-import sys, json, time
+from pathlib import Path
+import sys
+
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import output_file
+
+import json, time
 import numpy as np
 from scipy import stats
 from scipy.interpolate import UnivariateSpline
 from scipy.linalg import eigh
 from sentence_transformers import SentenceTransformer
 
-sys.path.insert(0, "THOUGHT/LAB/EIGEN_ALIGNMENT/vector-communication/lib")
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/eigen_buddy/vector_communication/lib"))
 from large_anchor_generator import ANCHOR_1024
 
 WORDS = list(ANCHOR_1024)
-rz = np.array(json.load(open("THOUGHT/LAB/FORMULA/v2_2/q48_riemann/zeros_500.json")))
+rz = np.array(json.load(open(Path(__file__).resolve().with_name("zeros_500.json"))))
 rz_sp = np.diff(rz) / (2 * np.pi); rz_sp /= rz_sp.mean()
 
 def unfold(eigenvalues):
@@ -261,7 +269,7 @@ for model_id, name in [("all-MiniLM-L6-v2", "MiniLM"), ("all-mpnet-base-v2", "MP
         "angle3_2d_phase_ks_p": float(ks_z.pvalue),
         "angle3_2d_phase_ps3": float(ps3_z),
     }
-    json.dump(out, open(f"THOUGHT/LAB/FORMULA/v2_2/q48_riemann/angles_{name}.json", "w"), indent=2)
+    json.dump(out, open(str(output_file(f"formula/v2_2/q48_riemann/angles_{name}.json")), "w"), indent=2)
 
 print(f"\nTime: {time.time() - t0:.1f}s")
 print("\nEXPECTED:")

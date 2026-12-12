@@ -1,5 +1,9 @@
 """Q48 angle 2: Spectral zeta function — zeros on the critical line?"""
-import sys; sys.path.insert(0, "THOUGHT/LAB/EIGEN_ALIGNMENT/vector-communication/lib")
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
+import sys; sys.path.insert(0, str(_LAB / "EIGEN_HOLO/eigen_buddy/vector_communication/lib"))
 import numpy as np
 from sentence_transformers import SentenceTransformer
 from large_anchor_generator import ANCHOR_1024

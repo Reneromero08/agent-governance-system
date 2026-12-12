@@ -4,13 +4,16 @@
 Rapid prototyping script to test the holographic engine on the 0.5B model.
 """
 
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[5]
+
 import os
 import torch
 from safetensors import safe_open
-from pathlib import Path
 
-MODEL_FILE = r"d:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\CAT_CAS\3_physics_complexity\16_catalytic_27b_inference\gemini_update\qwen_0.5b\model.safetensors"
-OUTPUT_PATH = r"d:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\EIGEN_BUDDY\cybernetic_truth\qwen_0_5b_k128.holo"
+MODEL_FILE = str(_LAB / "CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_0.5b/model.safetensors")
+OUTPUT_PATH = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/eigen_buddy/cybernetic_truth") / "qwen_0_5b_k128.holo")
 
 RANK_K = 128  # Even smaller rank for 0.5B
 

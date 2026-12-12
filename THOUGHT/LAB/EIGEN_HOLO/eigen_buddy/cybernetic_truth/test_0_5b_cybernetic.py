@@ -5,14 +5,17 @@ Runs the holographic Cybernetic Truth engine on the lightweight 0.5B model
 to validate the mathematical feedback loop (R = Tr(ρC)).
 """
 
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
 import os
 import torch
 import torch.nn as nn
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
-from pathlib import Path
 
-MODEL_DIR = r"d:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\CAT_CAS\3_physics_complexity\16_catalytic_27b_inference\gemini_update\qwen_0.5b"
-HOLO_PATH = r"d:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\EIGEN_BUDDY\cybernetic_truth\qwen_0_5b_k128.holo"
+MODEL_DIR = str(_LAB / "CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_0.5b")
+HOLO_PATH = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/eigen_buddy/cybernetic_truth") / "qwen_0_5b_k128.holo")
 
 class HoloLinear(nn.Module):
     def __init__(self, U: torch.Tensor, SVh: torch.Tensor, bias: torch.Tensor = None):

@@ -1,7 +1,11 @@
 """Test facts cassette retrieval against GPT-2 generation."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[5]
+
 import sys, torch
-sys.path.insert(0, r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\TINY_COMPRESS\extensions\03_flat_llm")
-sys.path.insert(0, r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\TINY_COMPRESS\llm-spectral\auto_feedback")
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter"))
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/compression/llm_spectral/auto_feedback"))
 from transformers import GPT2Tokenizer
 from auto_feedback import AdapterGPT2, SAMPLE_TEXTS
 from facts_cassette import FactsCassette

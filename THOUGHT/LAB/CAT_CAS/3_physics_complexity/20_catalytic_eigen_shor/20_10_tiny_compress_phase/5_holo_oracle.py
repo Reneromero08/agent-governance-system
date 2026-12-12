@@ -1,5 +1,5 @@
 """
-Experiment 20.10.5: Unified Holo Oracle — All Five Breakthroughs Combined
+Experiment 20.10.5: Unified Holo Oracle \u2014 All Five Breakthroughs Combined
 ==========================================================================
 1. MANDELBROT: catalytic recursion (cepstrum depth amplification)
 2. COMPLEX: native complex Hermitian representation (S^1, not R^2)
@@ -27,7 +27,7 @@ import numpy as np
 import torch
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "holographic-image"))
+sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "holo" / "compression" / "image"))
 
 from holo_core import analyze_spectrum, project, render, verify, choose_k
 

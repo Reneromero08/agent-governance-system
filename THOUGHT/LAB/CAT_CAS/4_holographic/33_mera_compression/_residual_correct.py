@@ -3,12 +3,15 @@ Residual Correction: Compress W_orig - W_holo to rank-4 per weight.
 Stores alongside holo. Inference: W = U@SVh + decompress(residual).
 Boosts fidelity from 0.46 to ~0.65-0.75 without re-distillation.
 """
-import torch, os, json, struct, numpy as np, time
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
+import torch, os, json, struct, numpy as np, time
 from collections import defaultdict
 
 MODEL_DIR = r"E:\Reneshizzle SG\Models\deepseek-ai\DeepSeek-V4-Flash"
-HOLO_PATH = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists()) / "THOUGHT" / "LAB" / "HOLO" / "_models"
+HOLO_PATH = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models")
 OUT_PATH = HOLO_PATH / "ds_experts_residual_r4.holo"
 R = 4  # residual rank
 

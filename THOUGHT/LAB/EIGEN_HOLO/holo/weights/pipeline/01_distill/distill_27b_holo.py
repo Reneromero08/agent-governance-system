@@ -7,15 +7,18 @@ tiny resulting eigenvectors to a `.holo` file.
 This guarantees minimal RAM usage.
 """
 
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[5]
+
 import os
 import json
 import torch
 from safetensors import safe_open
-from pathlib import Path
 
 MODEL_DIR = r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B"
 INDEX_PATH = os.path.join(MODEL_DIR, "model.safetensors.index.json")
-OUTPUT_PATH = r"d:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\EIGEN_BUDDY\cybernetic_truth\qwen_27b_k256.holo"
+OUTPUT_PATH = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/eigen_buddy/cybernetic_truth") / "qwen_27b_k256.holo")
 
 RANK_K = 256  # Massive rank drop to fit in 2GB-4GB total
 

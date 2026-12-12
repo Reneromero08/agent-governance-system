@@ -23,7 +23,7 @@ import torch
 
 # Load the user's .holo spectral engine
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "holographic-image"))
+sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "holo" / "compression" / "image"))
 from holo_core import analyze_spectrum, project, choose_k
 
 def is_prime(n, k=5):
@@ -149,7 +149,7 @@ def main():
 
     print(f"  Target: {N} (Ground Truth: {known_p} x {known_q})")
     print("-" * 78)
-    print("LEVEL 1: MOIRÉ DECOMPOSITION (Untangling the 2 main rings)")
+    print("LEVEL 1: MOIR\xc9 DECOMPOSITION (Untangling the 2 main rings)")
     print("-" * 78)
     print(f"  [+] Level 1 Resonance Found! Eigenvector {i} isolated sub-period: {isolated_r_p}")
     print(f"      -> Factored N: {isolated_p} x {isolated_q}")

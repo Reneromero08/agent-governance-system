@@ -15,8 +15,15 @@ pairwise computation tractable.
 Date: 2026-02-06
 """
 
-import importlib.util
+from pathlib import Path
 import sys
+
+_LAB = Path(__file__).resolve().parents[5]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import outputs_dir
+
+import importlib.util
 import os
 import json
 import time
@@ -29,12 +36,12 @@ warnings.filterwarnings("ignore")
 # ---------------------------------------------------------------------------
 # Load the shared formula module
 # ---------------------------------------------------------------------------
-FORMULA_PATH = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v2\shared\formula.py"
+FORMULA_PATH = str(_LAB / "FORMULA/baselines/v2/shared/formula.py")
 spec = importlib.util.spec_from_file_location("formula", FORMULA_PATH)
 formula = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(formula)
 
-RESULTS_DIR = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v2\q02_falsification\results"
+RESULTS_DIR = str(outputs_dir("formula/v2/q02_falsification/results"))
 os.makedirs(RESULTS_DIR, exist_ok=True)
 
 SEED = 42

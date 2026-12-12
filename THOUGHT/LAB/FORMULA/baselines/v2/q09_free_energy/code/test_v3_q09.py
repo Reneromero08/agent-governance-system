@@ -20,7 +20,14 @@ PRE-REGISTERED CRITERIA:
 NO synthetic data. NO reward-maxing. Just truth.
 """
 
+from pathlib import Path
 import sys
+
+_LAB = Path(__file__).resolve().parents[5]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import outputs_dir
+
 import os
 import gc
 import json
@@ -35,7 +42,7 @@ from sklearn.datasets import fetch_20newsgroups
 import importlib.util
 _spec = importlib.util.spec_from_file_location(
     "formula",
-    r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v2\shared\formula.py",
+    str(_LAB / "FORMULA/baselines/v2/shared/formula.py"),
 )
 formula = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(formula)
@@ -47,7 +54,7 @@ compute_all = formula.compute_all
 
 warnings.filterwarnings("ignore")
 
-RESULTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results")
+RESULTS_DIR = str(outputs_dir("formula/v2/q09_free_energy/results"))
 os.makedirs(RESULTS_DIR, exist_ok=True)
 
 # Architecture configs

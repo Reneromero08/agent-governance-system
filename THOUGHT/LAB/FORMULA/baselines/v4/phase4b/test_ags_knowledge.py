@@ -1,10 +1,14 @@
 """Test: LFM 2.5 vs CORTEX-COMMONSENSE on AGS-specific questions."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
 import sys, os, time
 os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
 os.environ["PYTHONIOENCODING"] = "utf-8"
 
-PHASE4B = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v4\phase4b"
-GGUF = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\TINY_COMPRESS\extensions\03_flat_llm"
+PHASE4B = str(Path(__file__).resolve().parent)
+GGUF = str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter")
 for p in [PHASE4B, GGUF]:
     if p not in sys.path: sys.path.insert(0, p)
 

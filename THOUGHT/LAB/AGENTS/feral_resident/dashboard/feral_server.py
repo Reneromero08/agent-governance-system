@@ -14,6 +14,8 @@ Open: http://localhost:8420
 """
 
 # Suppress transformers/tokenizers output BEFORE any imports
+from pathlib import Path
+
 import os
 os.environ['TRANSFORMERS_VERBOSITY'] = 'error'
 os.environ['TOKENIZERS_PARALLELISM'] = 'false'
@@ -24,7 +26,6 @@ import asyncio
 import json
 import sys
 import time
-from pathlib import Path
 from typing import Optional, List, Dict, Any
 from contextlib import asynccontextmanager
 from datetime import datetime
@@ -1909,7 +1910,7 @@ def make_tui(state: TUIState):
     info_table.add_column("Value", style="green")
     info_table.add_row("Dashboard", "http://localhost:8420")
     info_table.add_row("Static Dir", str(STATIC_DIR.relative_to(REPO_ROOT)))
-    info_table.add_row("Database", "FERAL_RESIDENT/data/db/feral_eternal.db")
+    info_table.add_row("Database", "AGENTS/feral_resident/data/db/feral_eternal.db")
     info_table.add_row("Hot Reload", "Enabled")
     info_table.add_row("Status", state.server_status)
     info_table.add_row("Events", str(state.event_count))

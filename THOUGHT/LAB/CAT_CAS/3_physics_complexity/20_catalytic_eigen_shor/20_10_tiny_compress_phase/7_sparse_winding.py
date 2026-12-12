@@ -27,7 +27,7 @@ import torch
 from fractions import Fraction
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "holographic-image"))
+sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "holo" / "compression" / "image"))
 from holo_core import analyze_spectrum, project, choose_k
 
 
@@ -208,7 +208,7 @@ def torus_winding_from_samples(phase_values, a, N, num_angle_bins=10000):
 def eigenbuddy_sparse_attention(samples, a, N):
     """
     EIGEN_BUDDY-style attention on exponentially-spaced samples.
-    Q·K^+ between all sample pairs computes phase resonance.
+    Q\xb7K^+ between all sample pairs computes phase resonance.
     The attention matrix reveals period structure via eigenvalue analysis.
     """
     S = len(samples)

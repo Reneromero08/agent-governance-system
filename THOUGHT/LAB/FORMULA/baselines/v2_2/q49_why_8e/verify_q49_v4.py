@@ -2,8 +2,15 @@
 Q49 Fresh Verification v4 - Correct methodology: DxD covariance matrix.
 Matches v1 approach: np.cov(centered.T), eigvalsh, polyfit on first half.
 """
-import json, math, time
 from pathlib import Path
+import sys
+
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import output_file
+
+import json, math, time
 import numpy as np
 from scipy.linalg import eigh
 from sentence_transformers import SentenceTransformer
@@ -234,7 +241,7 @@ print(f"  Mean: {mp:.4f}  Std: {sp:.4f}  CV: {cv:.1f}%")
 print(f"  vs 8e:  |{mp-TARGET:.4f}| ({abs(mp-TARGET)/TARGET*100:.1f}%)")
 print(f"  Time: {time.time()-t0:.1f}s")
 
-out = Path("THOUGHT/LAB/FORMULA/v2_2/q49_why_8e/verification_v4.json")
+out = output_file("formula/v2_2/q49_why_8e/verification_v4.json")
 out.parent.mkdir(parents=True, exist_ok=True)
 json.dump({"timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"), "results": results}, open(out, "w"), indent=2)
 print(f"  Saved: {out}")

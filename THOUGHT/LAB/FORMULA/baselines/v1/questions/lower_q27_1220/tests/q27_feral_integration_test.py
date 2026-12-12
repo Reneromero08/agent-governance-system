@@ -20,11 +20,9 @@ from datetime import datetime
 from typing import List, Dict, Tuple
 
 # Find repo root
-REPO_ROOT = Path(__file__).resolve().parent
-while REPO_ROOT.name != "agent-governance-system" and REPO_ROOT.parent != REPO_ROOT:
-    REPO_ROOT = REPO_ROOT.parent
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 
-FERAL_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "FERAL_RESIDENT"
+FERAL_PATH = REPO_ROOT / "THOUGHT/LAB/AGENTS/feral_resident"
 CAPABILITY_PATH = REPO_ROOT / "CAPABILITY" / "PRIMITIVES"
 sys.path.insert(0, str(FERAL_PATH))
 sys.path.insert(0, str(CAPABILITY_PATH))

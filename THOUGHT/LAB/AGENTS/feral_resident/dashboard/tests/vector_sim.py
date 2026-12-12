@@ -6,9 +6,8 @@ from pathlib import Path
 import random
 
 # Setup paths
-NEO3000_DIR = Path(__file__).resolve().parent
-REPO_ROOT = NEO3000_DIR.parents[2]
-FERAL_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "FERAL_RESIDENT"
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+FERAL_PATH = REPO_ROOT / "THOUGHT/LAB/AGENTS/feral_resident"
 CAPABILITY_PATH = REPO_ROOT / "CAPABILITY" / "PRIMITIVES"
 
 sys.path.insert(0, str(FERAL_PATH))

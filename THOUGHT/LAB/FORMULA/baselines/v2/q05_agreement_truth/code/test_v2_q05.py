@@ -17,22 +17,27 @@ Pre-registered criteria:
 Seed: 42
 """
 
+from pathlib import Path
 import sys
+
+_LAB = Path(__file__).resolve().parents[5]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import outputs_dir
+
 import os
 import json
 import time
 import warnings
 import numpy as np
-from pathlib import Path
 from scipy import stats
 
 warnings.filterwarnings("ignore", category=FutureWarning)
 warnings.filterwarnings("ignore", category=UserWarning)
 
 # ---------- Setup paths ----------
-REPO_ROOT = Path(r"D:\CCC 2.0\AI\agent-governance-system")
-sys.path.insert(0, str(REPO_ROOT / "THOUGHT" / "LAB" / "FORMULA" / "v2" / "shared"))
-RESULTS_DIR = REPO_ROOT / "THOUGHT" / "LAB" / "FORMULA" / "v2" / "q05_agreement_truth" / "results"
+sys.path.insert(0, str(_LAB / "FORMULA/baselines/v2/shared"))
+RESULTS_DIR = outputs_dir("formula/v2/q05_agreement_truth/results")
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 from formula import compute_E, compute_grad_S, compute_R_simple, compute_R_full, compute_all

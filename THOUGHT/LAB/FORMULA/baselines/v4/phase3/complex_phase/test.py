@@ -3,12 +3,15 @@ Phase 3 Complex-Phase KV Cache Compression Validation Script
 Runs head multiplexing (12 heads -> 1 complex head) on GPT-2 with MLP adapters.
 """
 
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[5]
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import numpy as np
 import math
-from pathlib import Path
 
 # Set reproducibility seeds
 torch.manual_seed(42)
@@ -105,7 +108,7 @@ def run_validation():
     
     from transformers import GPT2LMHeadModel, GPT2Tokenizer
     # GPT2 path relative to the root
-    local_path = str(Path(__file__).parent.parent.parent.parent.parent / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "models" / "gpt2")
+    local_path = str(_LAB / "EIGEN_HOLO/holo/compression/models/gpt2")
     model = GPT2LMHeadModel.from_pretrained(local_path).to(device)
     tokenizer = GPT2Tokenizer.from_pretrained(local_path)
     model.eval()

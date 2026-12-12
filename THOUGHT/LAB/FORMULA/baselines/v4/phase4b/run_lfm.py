@@ -1,10 +1,14 @@
 """Phase 4b on LFM 2.5: CONTROL + EPISTEMIC_LATTICE + facts cassette."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
 import sys, os, time, json, math
 os.environ["PYTHONIOENCODING"] = "utf-8"
 
-PHASE4B = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v4\phase4b"
-AUTO_FB = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\TINY_COMPRESS\llm-spectral\auto_feedback"
-GGUF = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\TINY_COMPRESS\extensions\03_flat_llm"
+PHASE4B = str(Path(__file__).resolve().parent)
+AUTO_FB = str(_LAB / "EIGEN_HOLO/holo/compression/llm_spectral/auto_feedback")
+GGUF = str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter")
 for p in [PHASE4B, AUTO_FB, GGUF]:
     if p not in sys.path: sys.path.insert(0, p)
 

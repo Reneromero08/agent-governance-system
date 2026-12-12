@@ -24,7 +24,14 @@ IMPORTANT NAMING NOTE:
   for the formula comparison tests, and reports both clearly.
 """
 
+from pathlib import Path
 import sys
+
+_LAB = Path(__file__).resolve().parents[5]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import outputs_dir
+
 import os
 import json
 import time
@@ -39,8 +46,8 @@ warnings.filterwarnings("ignore")
 
 # ---------- path setup ----------
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-REPO_ROOT = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "..", "..", "..", ".."))
-V2_DIR = os.path.join(REPO_ROOT, "THOUGHT", "LAB", "FORMULA", "v2")
+REPO_ROOT = str(_LAB.parents[1])
+V2_DIR = str(_LAB / "FORMULA/baselines/v2")
 if V2_DIR not in sys.path:
     sys.path.insert(0, V2_DIR)
 if REPO_ROOT not in sys.path:
@@ -51,7 +58,7 @@ from shared.formula import (
     compute_R_simple, compute_R_full, compute_all,
 )
 
-RESULTS_DIR = os.path.join(REPO_ROOT, "THOUGHT", "LAB", "FORMULA", "v2", "q20_tautology", "results")
+RESULTS_DIR = str(outputs_dir("formula/v2/q20_tautology/results"))
 os.makedirs(RESULTS_DIR, exist_ok=True)
 
 # =============================================================================

@@ -1,4 +1,8 @@
 """Q48: Berry curvature via compiled QGT library on complexified embeddings."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
 import sys, json, time, ctypes
 import numpy as np
 from scipy import stats
@@ -6,13 +10,13 @@ from scipy.interpolate import UnivariateSpline
 from scipy.signal import hilbert
 from sentence_transformers import SentenceTransformer
 
-sys.path.insert(0, "THOUGHT/LAB/EIGEN_ALIGNMENT/vector-communication/lib")
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/eigen_buddy/vector_communication/lib"))
 from large_anchor_generator import ANCHOR_1024
 
 WORDS = list(ANCHOR_1024)
 
 # Load shared library
-so_path = "THOUGHT/LAB/EIGEN_ALIGNMENT/qgt_lib/build_minimal/lib/libdiffgeo.so"
+so_path = str(_LAB / "_lib/qgt_lib/build_minimal/lib/libdiffgeo.so")
 lib = ctypes.CDLL(so_path)
 
 # Struct types
@@ -84,7 +88,7 @@ def unfold(eigenvalues):
 
 
 # Load Riemann reference
-rz = np.array(json.load(open("THOUGHT/LAB/FORMULA/v2_2/q48_riemann/zeros_500.json")))
+rz = np.array(json.load(open(Path(__file__).resolve().with_name("zeros_500.json"))))
 rz_sp = np.diff(rz) / (2 * np.pi); rz_sp /= rz_sp.mean()
 
 t0 = time.time()

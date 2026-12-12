@@ -2,11 +2,18 @@
 Q49 Fresh Verification: Df * alpha = 8e
 Tests the conservation law across embedding models with Monte Carlo null.
 """
+from pathlib import Path
+import sys
+
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import output_file
+
 import json
 import math
 import time
 import warnings
-from pathlib import Path
 import numpy as np
 from scipy import stats
 from scipy.sparse.linalg import eigsh
@@ -276,7 +283,7 @@ def run_verification():
     print(f"\n  Total time: {elapsed:.1f}s")
 
     # ---- Save results ----
-    out_path = Path("THOUGHT/LAB/FORMULA/v2_2/q49_why_8e/verification_results.json")
+    out_path = output_file("formula/v2_2/q49_why_8e/verification_results.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w") as f:
         json.dump({

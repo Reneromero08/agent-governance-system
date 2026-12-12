@@ -1,9 +1,11 @@
-"""QUANTUM CATALYTIC TAPE — Stealth borrowing. Complex hidden states, Hermitian attention, CX protocol."""
-import torch, torch.nn.functional as F, os, time, json, math, numpy as np
+"""QUANTUM CATALYTIC TAPE \u2014 Stealth borrowing. Complex hidden states, Hermitian attention, CX protocol."""
 from pathlib import Path
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-HOLO = REPO / "THOUGHT" / "LAB" / "HOLO" / "_models"
+_LAB = Path(__file__).resolve().parents[3]
+
+import torch, torch.nn.functional as F, os, time, json, math, numpy as np
+
+HOLO = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models")
 SHARDS = HOLO / "experts_shards"
 AUX_PATH = HOLO / "ds_aux_weights.holo"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
@@ -15,7 +17,7 @@ GLOBAL_PHASE = 0.0  # mean-field phase accumulator
 
 class CatalyticEngine:
     def __init__(self):
-        print(f"CATALYTIC ENGINE — {DEVICE}")
+        print(f"CATALYTIC ENGINE \u2014 {DEVICE}")
         t0 = time.perf_counter()
         
         d = torch.load(str(HOLO / "deepseek_v4_flash_attention_k256.holo"), weights_only=False, map_location="cpu")

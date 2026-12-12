@@ -5,7 +5,7 @@ from pathlib import Path
 from transformers import AutoTokenizer
 
 # Import the Holographic Engine!
-sys.path.append(str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / "EIGEN_BUDDY" / "cybernetic_truth"))
+sys.path.append(str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / "EIGEN_HOLO" / "eigen_buddy" / "cybernetic_truth"))
 from holographic_cybernetic_engine import patch_model_with_holo, get_truth_vector_C, cybernetic_inference
 from transformers import AutoModelForCausalLM
 
@@ -30,7 +30,7 @@ def holo_oracle_attack():
     m, n = A.shape
     
     # We will use the smaller 0.5B holo to demonstrate the Oracle Resonance
-    holo_path = str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / "EIGEN_BUDDY" / "cybernetic_truth" / "qwen_0_5b_k128.holo")
+    holo_path = str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / "EIGEN_HOLO" / "eigen_buddy" / "cybernetic_truth" / "qwen_0_5b_k128.holo")
     
     if not os.path.exists(holo_path):
         print(f"[!] Error: {holo_path} not found! The engine needs the compressed holo weights.")

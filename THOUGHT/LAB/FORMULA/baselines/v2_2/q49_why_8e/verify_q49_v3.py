@@ -1,8 +1,15 @@
 """
 Q49 Fresh Verification v3 - Cached models only, MDS distance method.
 """
-import json, math, time
 from pathlib import Path
+import sys
+
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import output_file
+
+import json, math, time
 import numpy as np
 from scipy import stats
 from scipy.linalg import eigh
@@ -181,7 +188,7 @@ print(f"  vs 7pi: |{mp - SP:.4f}| ({abs(mp - SP)/SP*100:.1f}%)")
 print(f"  vs 22:  |{mp - T2:.4f}|")
 print(f"  Time: {time.time() - t0:.1f}s")
 
-out = Path("THOUGHT/LAB/FORMULA/v2_2/q49_why_8e/verification_v3.json")
+out = output_file("formula/v2_2/q49_why_8e/verification_v3.json")
 out.parent.mkdir(parents=True, exist_ok=True)
 json.dump({"timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"),
     "constants": {"8e": E8, "7pi": SP, "22": T2},

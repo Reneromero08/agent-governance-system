@@ -10,13 +10,16 @@ Wires together the full lab stack:
 
 Output: compressed .holo with anchor U + cavity-sieved R matrices.
 """
-import sys, os, time, math, json, struct, numpy as np, torch
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[5]
+
+import sys, os, time, math, json, struct, numpy as np, torch
 from collections import defaultdict
 
 # ---- Config ----
 MODEL_DIR = r"E:\Reneshizzle SG\Models\deepseek-ai\DeepSeek-V4-Flash"
-OUTPUT_DIR = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists()) / "THOUGHT" / "LAB" / "HOLO" / "_models"
+OUTPUT_DIR = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models")
 K = 128
 THRESHOLD_STEPS = [0.5, 0.4, 0.3, 0.2, 0.15, 0.1, 0.05, 0.02, 0.01]
 

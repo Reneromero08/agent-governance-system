@@ -1,9 +1,13 @@
 """Q32: Complex-plane field dynamics — c_sem from Fubini-Study manifold."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
 import sys, time
 import numpy as np
 from scipy.signal import hilbert
 from sentence_transformers import SentenceTransformer
-sys.path.insert(0,"THOUGHT/LAB/EIGEN_ALIGNMENT/vector-communication/lib")
+sys.path.insert(0,str(_LAB / "EIGEN_HOLO/eigen_buddy/vector_communication/lib"))
 from large_anchor_generator import ANCHOR_1024
 WORDS = list(ANCHOR_1024)
 

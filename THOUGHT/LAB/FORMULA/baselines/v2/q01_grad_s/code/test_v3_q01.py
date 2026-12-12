@@ -13,8 +13,15 @@ Addresses ALL audit findings from AUDIT.md:
 NO synthetic data. NO reward-maxing. Report what the data says.
 """
 
-import importlib.util
+from pathlib import Path
 import sys
+
+_LAB = Path(__file__).resolve().parents[5]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import outputs_dir
+
+import importlib.util
 import os
 import json
 import time
@@ -27,7 +34,7 @@ warnings.filterwarnings("ignore")
 sys.stdout.reconfigure(line_buffering=True)
 
 # ---- Load shared formula module ----
-FORMULA_PATH = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v2\shared\formula.py"
+FORMULA_PATH = str(_LAB / "FORMULA/baselines/v2/shared/formula.py")
 spec = importlib.util.spec_from_file_location("formula", FORMULA_PATH)
 formula = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(formula)
@@ -53,7 +60,7 @@ BOOTSTRAP_N = 5000
 CV_FOLDS = 5
 RANDOM_SEED = 42
 
-RESULTS_PATH = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v2\q01_grad_s\results\test_v3_q01_results.json"
+RESULTS_PATH = str(outputs_dir("formula/v2/q01_grad_s/results/test_v3_q01_results.json"))
 
 # ---- Pre-registered criteria ----
 # Stated BEFORE running any analysis:

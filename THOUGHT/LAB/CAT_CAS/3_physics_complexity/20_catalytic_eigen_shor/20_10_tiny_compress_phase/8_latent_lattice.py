@@ -30,7 +30,7 @@ import torch
 from fractions import Fraction
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "holographic-image"))
+sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "holo" / "compression" / "image"))
 from holo_core import analyze_spectrum, project, choose_k
 
 
@@ -123,7 +123,7 @@ def holo_manifold_project(probes, L=64):
 
 
 # =====================================================================
-# STEP 3: Lattice Geometry — extract generator from latent manifold
+# STEP 3: Lattice Geometry - extract generator from latent manifold
 # =====================================================================
 
 def latent_lattice_period(proj, a, N):

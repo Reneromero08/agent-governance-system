@@ -5,12 +5,14 @@ Exp 16 pattern: borrow layer weights to GPU, compute, return to CPU.
 Loads per-layer shards from experts_shards/ + attention v2 holo.
 One layer at a time in GPU. O(1 layer) VRAM.
 """
-import torch, os, time, json
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[5]
+
+import torch, os, time, json
 from collections import defaultdict
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-HOLO = REPO / "THOUGHT" / "LAB" / "HOLO" / "_models"
+HOLO = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models")
 EXPERT_SHARDS = HOLO / "experts_shards"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 K = 128

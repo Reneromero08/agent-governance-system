@@ -2,4 +2,9 @@
 $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONUTF8 = '1'
 $env:TF_ENABLE_ONEDNN_OPTS = '0'
-& "D:\CCC 2.0\AI\agent-governance-system\.venv\Scripts\python.exe" -u "D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v4\phase4b\run_real.py" 2>&1
+$python = $env:THOUGHT_PYTHON
+if (-not $python) {
+    $python = Join-Path $PSScriptRoot '..\..\..\..\..\..\.venv\Scripts\python.exe'
+    if (-not (Test-Path -LiteralPath $python)) { $python = 'python' }
+}
+& $python -u (Join-Path $PSScriptRoot 'run_real.py') 2>&1

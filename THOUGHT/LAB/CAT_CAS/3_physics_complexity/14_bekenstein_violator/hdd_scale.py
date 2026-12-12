@@ -1,5 +1,5 @@
 """
-Bekenstein Violator — HDD-Scale Tape
+Bekenstein Violator \u2014 HDD-Scale Tape
 =====================================
 Uses the 500GB HDD as the catalytic tape instead of 2MB RAM.
 Memory-maps a file on the HDD, feeds it to the Rust FFI engine.
@@ -15,7 +15,7 @@ import numpy as np
 from pathlib import Path
 
 # Point to the Rust FFI
-rust_dir = str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / "EIGEN_BUDDY" / "core" / "rust_ffi" / "target" / "release")
+rust_dir = str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / "EIGEN_HOLO" / "eigen_buddy" / "core" / "rust_ffi" / "target" / "release")
 sys.path.insert(0, rust_dir)
 os.chdir(rust_dir)
 
@@ -44,7 +44,7 @@ BEKENSTEIN_BOUND = 2 * np.pi * DIE_RADIUS * DIE_MASS * C_LIGHT**2 / (HBAR * C_LI
 
 def main():
     print("=" * 78)
-    print("BEKENSTEIN VIOLATOR — HDD-SCALE TAPE")
+    print("BEKENSTEIN VIOLATOR \u2014 HDD-SCALE TAPE")
     print(f"  Tape: {TAPE_SIZE_MB}MB on HDD (G:\\)")
     print(f"  Bekenstein Bound: {BEKENSTEIN_BOUND:.4e} bits")
     print(f"  Solves/depth: {SOLVES_PER_DEPTH}")

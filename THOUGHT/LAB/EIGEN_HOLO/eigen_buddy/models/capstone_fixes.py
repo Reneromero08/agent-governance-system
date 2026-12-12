@@ -1,4 +1,8 @@
 """Capstone fixes: sharpen S7 logits, separate S15 node embed, bucketize sin."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time, sys
 torch.manual_seed(42); random.seed(42)
 
@@ -51,7 +55,7 @@ def focal_loss(logits,target,gamma=2.0):
 
 print("FIX 1: Section 7 — focal loss")
 mv=6;d1=gen_sys(30000,mv);random.shuffle(d1);n=len(d1)*4//5;tr1,te1=d1[:n],d1[n:]
-sys.path.insert(0,r'THOUGHT/LAB/EIGEN_BUDDY')
+sys.path.insert(0,str(_LAB / "EIGEN_HOLO/eigen_buddy"))
 from models.push_s7 import StructSys,make_cramer_bias,StructAttention
 m1=StructSys(150,64,8,4,7)
 m1.layers=nn.ModuleList([StructAttention(64,8,make_cramer_bias(8,6)) for _ in range(4)])

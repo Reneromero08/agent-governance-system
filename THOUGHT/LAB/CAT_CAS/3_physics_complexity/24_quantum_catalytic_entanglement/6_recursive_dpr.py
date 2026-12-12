@@ -1,11 +1,11 @@
-"""24.6: Recursive Catalytic Shor — D_pr measurement + Phase Cavity verification"""
+"""24.6: Recursive Catalytic Shor \u2014 D_pr measurement + Phase Cavity verification"""
 import torch, math, time, sys
 from pathlib import Path
 from fractions import Fraction
 import numpy as np
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "holographic-image"))
+sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "holo" / "compression" / "image"))
 from holo_core import analyze_spectrum, choose_k
 
 # ---- Gate functions (from 5_pushed_shor) ----
@@ -104,7 +104,7 @@ def measure_dpr(psi, n):
 
 def main():
     print("=" * 78)
-    print("24.6: RECURSIVE CATALYTIC SHOR — D_pr + Phase Cavity")
+    print("24.6: RECURSIVE CATALYTIC SHOR \u2014 D_pr + Phase Cavity")
     print("=" * 78)
     
     for N, a, n_p, n_n in [(15, 2, 4, 4), (21, 2, 5, 5), (35, 2, 6, 6)]:
@@ -168,7 +168,7 @@ def main():
         print(f"  Time: {dt:.3f}s")
     
     print(f"\n  Recursive insight: D_pr of Shor state << 2^n.")
-    print(f"  The quantum state IS compressible — the .holo engine proves it.")
+    print(f"  The quantum state IS compressible \u2014 the .holo engine proves it.")
     print(f"  Phase Cavity verifies exact sub-periods from found factors.")
     print("=" * 78)
 

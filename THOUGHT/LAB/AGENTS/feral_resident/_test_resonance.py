@@ -1,12 +1,17 @@
 """Test daemon Core resonance vs cosine similarity."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[2]
+
 import os, sys, numpy as np, time
 os.environ['FERAL_EIGEN'] = '1'
-sys.path.insert(0, r'THOUGHT/LAB/FERAL_RESIDENT')
+sys.path.insert(0, str(_LAB / "AGENTS/feral_resident"))
 from cognition.native_eigen_reasoner import NativeEigenReasoner
 
 eigen = NativeEigenReasoner(d=64, heads=4, layers=4, cycles=4)
 eigen._init_core()
 
+sys.path.insert(0, str(_LAB.parents[1] / "CAPABILITY/PRIMITIVES"))
 from geometric_reasoner import GeometricState
 
 # Compare cosine vs Core resonance

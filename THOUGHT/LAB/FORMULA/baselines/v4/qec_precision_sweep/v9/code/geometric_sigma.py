@@ -7,20 +7,23 @@ curve. The slope d(logR)/d(Df) = ln(sigma). In extrinsic coordinates, this slope
 is alpha * Df_coord. In intrinsic coordinates (using G^{-1}), the slope should be
 exactly Df_intrinsic, meaning alpha_intrinsic = 1.0.
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[6]
+
 import json, math, sys
 from collections import defaultdict
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any
 import numpy as np
 from sklearn.metrics import mean_absolute_error, r2_score
 
 # Add qgt_lib to path
-QGT_PATH = Path(r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\EIGEN_ALIGNMENT\qgt_lib\python")
+QGT_PATH = _LAB / "_lib/qgt_lib/python"
 sys.path.insert(0, str(QGT_PATH))
 from qgt import fubini_study_metric, participation_ratio, metric_eigenspectrum, normalize_embeddings
 
-ROOT = Path(r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v4\qec_precision_sweep")
+ROOT = _LAB / "FORMULA/data/v4/qec_precision_sweep"
 V8_SWEEP = ROOT / "v8" / "results" / "v8_depol" / "sweep.json"
 HIGH_D_SWEEP = ROOT / "v9" / "results" / "20260517T214104Z" / "sweep.json"
 

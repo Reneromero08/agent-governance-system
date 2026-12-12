@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Optional
 
 # Rust FFI path
-RUST_DIR = str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / "EIGEN_BUDDY" / "core" / "rust_ffi" / "target" / "release")
+RUST_DIR = str(next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / "EIGEN_HOLO" / "eigen_buddy" / "core" / "rust_ffi" / "target" / "release")
 sys.path.insert(0, RUST_DIR)
 os.chdir(RUST_DIR)
 import catalytic_ffi
@@ -36,7 +36,7 @@ TOKENIZER_PATH = str(Path(__file__).parent / "gemini_update" / "qwen_0.5b" / "to
 HIDDEN_DIM = 896  # Qwen 0.5B hidden dimension
 F32_BYTES = 4
 COMPLEX_CH = 2
-COMPLEX_DIM = HIDDEN_DIM * F32_BYTES * COMPLEX_CH  # 7168 bytes — must match Rust
+COMPLEX_DIM = HIDDEN_DIM * F32_BYTES * COMPLEX_CH  # 7168 bytes - must match Rust
 F32_DIM = HIDDEN_DIM * F32_BYTES  # 3584
 WEIGHT_Q_OFFSET = 0
 WEIGHT_K_OFFSET = 1 * F32_DIM

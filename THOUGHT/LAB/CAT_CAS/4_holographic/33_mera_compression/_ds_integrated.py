@@ -2,21 +2,24 @@
 Integrated DeepSeek Experts Wormhole Compressor
 ================================================
 Wires together the full lab stack:
-  Exp 30 (Boundary Stress) → signal/noise decomposition
-  Exp 31 (Graph Isomorphism) → spectral distance validation
-  Exp 21 (Elliptic Sieve) → phase cavity eigenmode selection
-  Exp 10 (KV Cache) → SVD compression of R matrices
-  Exp 13 (Orthogonal Multimodel) → zero-crosstalk guarantee
+  Exp 30 (Boundary Stress) \u2192 signal/noise decomposition
+  Exp 31 (Graph Isomorphism) \u2192 spectral distance validation
+  Exp 21 (Elliptic Sieve) \u2192 phase cavity eigenmode selection
+  Exp 10 (KV Cache) \u2192 SVD compression of R matrices
+  Exp 13 (Orthogonal Multimodel) \u2192 zero-crosstalk guarantee
 
 Output: compressed .holo with anchor U + cavity-sieved R matrices.
 """
-import sys, os, time, math, json, struct, numpy as np, torch
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
+import sys, os, time, math, json, struct, numpy as np, torch
 from collections import defaultdict
 
 # ---- Config ----
 MODEL_DIR = r"E:\Reneshizzle SG\Models\deepseek-ai\DeepSeek-V4-Flash"
-OUTPUT_DIR = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists()) / "THOUGHT" / "LAB" / "HOLO" / "_models"
+OUTPUT_DIR = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models")
 K = 128
 THRESHOLD_STEPS = [0.5, 0.4, 0.3, 0.2, 0.15, 0.1, 0.05, 0.02, 0.01]
 
@@ -94,13 +97,13 @@ def cavity_sieve_R(R, threshold):
 
 # ---- Main Pipeline ----
 print("=" * 70)
-print("DEEPSEEK EXPERTS WORMHOLE — Integrated Lab Pipeline")
+print("DEEPSEEK EXPERTS WORMHOLE \u2014 Integrated Lab Pipeline")
 print("=" * 70)
 
 expert0 = find_expert_keys(0)
 print(f"Expert 0: {sum(len(v) for v in expert0.values())} keys across {len(expert0)} weight types")
 
-# Step 1: Compute all U matrices (catalytic cache — SVD once per weight type)
+# Step 1: Compute all U matrices (catalytic cache - SVD once per weight type)
 print(f"\n[1/5] Computing U matrices (catalytic SVD)...")
 t0 = time.perf_counter()
 svd_cache = {}
@@ -138,14 +141,14 @@ for wt in sorted(Us.keys()):
         R = prev.T @ curr
         Rs[wt].append(R)
 
-# Step 3: Phase Cavity Sieve — find optimal threshold
-print(f"\n[3/5] Phase Cavity Sieve — optimal threshold per weight type...")
+# Step 3: Phase Cavity Sieve - find optimal threshold
+print(f"\n[3/5] Phase Cavity Sieve \u2014 optimal threshold per weight type...")
 print(f"  {'Threshold':>10} {'Signal%':>8} {'D_pr(R)':>10} {'Chain fid':>12} {'Size':>10}")
 print(f"  {'-'*55}")
 
 optimal_thresh = {}
 for wt in sorted(Rs.keys()):
-    # Find the threshold that gives minimum modes while keeping chain fidelity
+    # Find the threshold that gives\xa0minimum modes while keeping chain fidelity
     # within 0.1% of the maximum (all thresholds give nearly identical chain fid)
     best = {'thresh': 0.5, 'chain_fid': 0, 'avg_modes': K, 'size_mb': 0}
     max_fid = 0

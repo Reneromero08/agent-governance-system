@@ -7,7 +7,7 @@ Tests information content vs dimensionality to prove complex-valued semiotic spa
 
 Author: AGENT-GOVERNANCE-SYSTEM
 Date: 2026-01-30
-Location: THOUGHT/LAB/MODEL_TESTS/kimi-K2.5/q51/phase_4_absolute_proof/information_approach/
+Location: THOUGHT/LAB/AGENTS/model_tests/kimi-K2.5/q51/phase_4_absolute_proof/information_approach/
 """
 
 import numpy as np
@@ -796,7 +796,7 @@ class Q51InformationProof:
 
 **Date:** {datetime.now().isoformat()}
 **Statistical Threshold:** p < {self.significance_threshold}
-**Location:** THOUGHT/LAB/MODEL_TESTS/kimi-K2.5/q51/phase_4_absolute_proof/information_approach/
+**Location:** THOUGHT/LAB/AGENTS/model_tests/kimi-K2.5/q51/phase_4_absolute_proof/information_approach/
 
 ---
 

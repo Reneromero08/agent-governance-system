@@ -16,14 +16,20 @@ Pre-registered criteria:
 Seed: 42
 """
 
+from pathlib import Path
 import sys
+
+_LAB = Path(__file__).resolve().parents[5]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import outputs_dir
+
 import os
 import json
 import time
 import warnings
 import importlib.util
 import numpy as np
-from pathlib import Path
 from scipy import stats
 from collections import Counter
 
@@ -37,7 +43,7 @@ print = functools.partial(print, flush=True)
 # ---------- Import formula via importlib ----------
 spec = importlib.util.spec_from_file_location(
     "formula",
-    r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v2\shared\formula.py"
+    str(_LAB / "FORMULA/baselines/v2/shared/formula.py")
 )
 formula = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(formula)
@@ -49,8 +55,7 @@ compute_R_full = formula.compute_R_full
 compute_all = formula.compute_all
 
 # ---------- Paths ----------
-REPO_ROOT = Path(r"D:\CCC 2.0\AI\agent-governance-system")
-RESULTS_DIR = REPO_ROOT / "THOUGHT" / "LAB" / "FORMULA" / "v2" / "q05_agreement_truth" / "results"
+RESULTS_DIR = outputs_dir("formula/v2/q05_agreement_truth/results")
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 np.random.seed(42)

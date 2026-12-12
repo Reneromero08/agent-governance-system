@@ -7,13 +7,16 @@ Tests:
 4. Einstein trace equation: R_scalar vs T^(sem)
 5. Null energy condition for semiotic stress-energy
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[5]
+
 import json, math
 from collections import defaultdict
-from pathlib import Path
 import numpy as np
 from scipy.stats import linregress
 
-ROOT = Path(r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v4\qec_precision_sweep")
+ROOT = _LAB / "FORMULA/data/v4/qec_precision_sweep"
 
 def t(d): return (d - 1) // 2
 

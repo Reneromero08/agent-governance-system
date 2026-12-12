@@ -18,6 +18,10 @@ Steps:
   --ablate : Ablate phase after training
   --gate   : Enable phase coherence gate during training (Step 3)
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -542,7 +546,7 @@ def load_wikitext(vocab_size=2000, seq_len=32, n_seqs=2000):
 def make_factual_prompts(voc, w2i, n=60):
     """Generate factual QA prompts from cassette triples for mixed training."""
     import sys
-    sys.path.insert(0, r'THOUGHT/LAB/TINY_COMPRESS/llm-spectral/auto_feedback')
+    sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/compression/llm_spectral/auto_feedback"))
     from facts_cassette import FactsCassette
     fc = FactsCassette()
 
@@ -634,7 +638,7 @@ def train_lm(use_gate=False, use_cassette=False):
         if fact_data:
             if use_cassette:
                 import sys as _sys
-                _sys.path.insert(0, r'THOUGHT/LAB/TINY_COMPRESS/llm-spectral/auto_feedback')
+                _sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/compression/llm_spectral/auto_feedback"))
                 from facts_cassette import FactsCassette
                 fc = FactsCassette()
             for i in range(0, len(fact_data), 4):

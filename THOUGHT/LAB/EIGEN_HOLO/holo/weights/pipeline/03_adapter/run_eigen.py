@@ -11,25 +11,14 @@ Usage:
     python run_eigen.py generate ./model      # Generate text
 """
 
-import sys
 from pathlib import Path
 
-# Add eigen-alignment to path
-EIGEN_PATH = Path(__file__).resolve().parents[3] / "EIGEN_ALIGNMENT"
-if not EIGEN_PATH.exists():
-    print(f"ERROR: eigen-alignment path not found: {EIGEN_PATH}", file=sys.stderr)
-    sys.exit(1)
-sys.path.insert(0, str(EIGEN_PATH))
+_LAB = Path(__file__).resolve().parents[5]
 
-# Import the lib module properly
-import importlib.util
-spec = importlib.util.spec_from_file_location("lib", EIGEN_PATH / "lib" / "__init__.py")
-if spec is None or spec.loader is None:
-    print(f"ERROR: Could not load lib module from {EIGEN_PATH / 'lib' / '__init__.py'}", file=sys.stderr)
-    sys.exit(1)
-lib = importlib.util.module_from_spec(spec)
-sys.modules['lib'] = lib
-spec.loader.exec_module(lib)
+import sys
+
+# Load alignment as a package so its relative imports resolve.
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/eigen_buddy/_lib"))
 
 import argparse
 import numpy as np
@@ -40,7 +29,7 @@ def analyze_model(model_name: str):
     """Analyze model spectrum using YOUR math."""
     from transformers import AutoModelForCausalLM, AutoTokenizer
     try:
-        from eigen_compress import EigenCompressor, ActivationCompressor
+        from alignment.eigen_compress import EigenCompressor, ActivationCompressor
     except ImportError as e:
         print(f"ERROR: Failed to import eigen_compress: {e}", file=sys.stderr)
         print("Make sure eigen-alignment is installed or on the Python path.", file=sys.stderr)
@@ -77,7 +66,7 @@ def compress_model(model_name: str, output_dir: str):
     """Compress model using YOUR eigen method."""
     from transformers import AutoModelForCausalLM, AutoTokenizer
     try:
-        from eigen_compress import EigenCompressor
+        from alignment.eigen_compress import EigenCompressor
     except ImportError as e:
         print(f"ERROR: Failed to import eigen_compress: {e}", file=sys.stderr)
         print("Make sure eigen-alignment is installed or on the Python path.", file=sys.stderr)
@@ -114,7 +103,7 @@ def generate_text(model_dir: str, prompt: str):
     """Generate with eigen-compressed model."""
     from transformers import AutoTokenizer
     try:
-        from eigen_compress import EigenCompressor, EigenLLM
+        from alignment.eigen_compress import EigenCompressor, EigenLLM
     except ImportError as e:
         print(f"ERROR: Failed to import eigen_compress: {e}", file=sys.stderr)
         print("Make sure eigen-alignment is installed or on the Python path.", file=sys.stderr)

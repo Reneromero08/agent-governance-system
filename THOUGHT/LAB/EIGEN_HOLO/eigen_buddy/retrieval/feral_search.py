@@ -4,16 +4,20 @@ Feral DB: 8904 vectors (384-dim), 4381 semantic edges, paper sequences.
 Each paper paragraph chain is a geodesic through semantic space.
 The Core learns to follow these geodesics — predict next vector in sequence.
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time, struct
 import numpy as np, sqlite3
-import sys; from pathlib import Path
+import sys
 torch.manual_seed(42); random.seed(42)
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from core import NativeEigenCore
 
 # ---- Load Feral DB ----
-DB = r'THOUGHT/LAB/FERAL_RESIDENT/data/db/feral_eternal.db'
-conn = sqlite3.connect(DB)
+DB = _LAB / "AGENTS/feral_resident/data/db/feral_eternal.db"
+conn = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)
 
 # Load vectors as sequences
 seqs = conn.execute("""

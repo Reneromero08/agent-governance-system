@@ -1,9 +1,10 @@
 """Test QGT C library from WSL with complex vectors."""
+from pathlib import Path
+
 import sys, os, ctypes
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'THOUGHT', 'LAB', 'EIGEN_ALIGNMENT', 'qgt_lib', 'python'))
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'THOUGHT', 'LAB', 'EIGEN_ALIGNMENT', 'qgt_lib', 'python'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from qgt import fubini_study_metric, participation_ratio
 
@@ -11,7 +12,7 @@ from qgt import fubini_study_metric, participation_ratio
 lib_loaded = False
 try:
     import ctypes
-    lib_path = os.path.join(os.path.dirname(__file__), '..', '..', 'THOUGHT', 'LAB', 'EIGEN_ALIGNMENT', 'qgt_lib', 'build', 'lib', 'libquantum_geometric.so')
+    lib_path = str(Path(__file__).resolve().parents[1] / "build/lib/libquantum_geometric.so")
     if os.path.exists(lib_path):
         lib = ctypes.CDLL(lib_path)
         lib_loaded = True

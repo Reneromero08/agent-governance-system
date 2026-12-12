@@ -80,6 +80,16 @@ def outputs_dir(namespace: str = "") -> Path:
     return root / namespace if namespace else root
 
 
+def output_file(relative: str) -> Path:
+    """Prepare a generated result under the configured experiment output root."""
+    name = Path(relative)
+    if name.is_absolute() or ".." in name.parts:
+        raise ValueError("Expected a path relative to the experiment output root")
+    path = outputs_dir() / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
 def llm_api_url(default: str = "http://127.0.0.1:1234/v1") -> str:
     """Return local OpenAI-compatible LLM endpoint without hardcoding LAN IPs."""
     return os.environ.get("THOUGHT_LLM_API_URL") or _load_env_cfg().get("llm_api_url") or default

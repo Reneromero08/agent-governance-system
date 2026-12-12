@@ -4,9 +4,13 @@ Operations encoded as phase shifts on unit circle. Core sees the operation
 in the input geometry itself — learns faster with less data.
 Tests: unseen operands, unseen moduli (generalization).
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time
 torch.manual_seed(42); random.seed(42)
-import sys; sys.path.insert(0,r'THOUGHT/LAB/EIGEN_BUDDY')
+import sys; sys.path.insert(0,str(_LAB / "EIGEN_HOLO/eigen_buddy"))
 from core.engine import NativeEigenCore
 
 OPS = {'+': 0.0, '-': math.pi, '*': math.pi/2, '/': -math.pi/2}

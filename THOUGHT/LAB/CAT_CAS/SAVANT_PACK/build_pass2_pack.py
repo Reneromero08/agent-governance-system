@@ -93,7 +93,7 @@ def main() -> int:
         LAB / "FORMULA/v1/V1_AUDIT_LEDGER.md",
         LAB / "FORMULA/v2_3/README.md",
         LAB / "HOLO_WEIGHTS/native/DEDUPE_REPORT.md",
-        LAB / "MODEL_TESTS/kimi-K2.5/q51/STATUS.md",
+        LAB / "AGENTS/model_tests/kimi-K2.5/q51/STATUS.md",
     ]
     sections.append(("SECTION 1: POST-REFACTOR MAPS, LEDGERS, ATLASES & SCHEMAS", [p for p in sec1_candidates if p.is_file()]))
 

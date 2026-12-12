@@ -7,15 +7,19 @@ Bridge: each paper vector has a context_vec_blob matching concept vectors.
 
 Test: can phase survive the hop across these structural boundaries?
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time
 import numpy as np, sqlite3
-import sys; from pathlib import Path
+import sys
 torch.manual_seed(42); random.seed(42)
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from core import NativeEigenCore
 
-DB = r'THOUGHT/LAB/FERAL_RESIDENT/data/db/feral_eternal.db'
-conn = sqlite3.connect(DB)
+DB = _LAB / "AGENTS/feral_resident/data/db/feral_eternal.db"
+conn = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)
 D_emb = 384; D = D_emb // 2
 
 # ---- Build concept walks via e_edges ----

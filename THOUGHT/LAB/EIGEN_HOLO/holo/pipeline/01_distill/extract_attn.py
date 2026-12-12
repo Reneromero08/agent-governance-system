@@ -1,9 +1,12 @@
 """Extract original attention weights from safetensors (bypass holo for inference)."""
-import torch, os, json, struct, numpy as np
 from pathlib import Path
 
+_LAB = Path(__file__).resolve().parents[4]
+
+import torch, os, json, struct, numpy as np
+
 MODEL_DIR = r"E:\Reneshizzle SG\Models\deepseek-ai\DeepSeek-V4-Flash"
-OUT = Path(r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\HOLO\_models\ds_attn_original.pt")
+OUT = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models") / "ds_attn_original.pt"
 
 with open(os.path.join(MODEL_DIR, "model.safetensors.index.json")) as f:
     idx = json.load(f)

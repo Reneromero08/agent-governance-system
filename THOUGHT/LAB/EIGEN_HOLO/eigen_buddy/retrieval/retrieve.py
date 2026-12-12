@@ -4,17 +4,21 @@ The Feral DB stores 99 AI papers as paragraph vectors.
 Query -> Core navigates vector space -> returns geodesically relevant text.
 No vocab, no token generation — pure retrieval through phase-rich navigation.
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
 import torch, numpy as np, time, sys, sqlite3, math
 torch.manual_seed(42)
 
-sys.path.insert(0, r'THOUGHT/LAB/FERAL_RESIDENT')
-from native_eigen_reasoner import NativeEigenReasoner
+sys.path.insert(0, str(_LAB / "AGENTS/feral_resident"))
+from cognition.native_eigen_reasoner import NativeEigenReasoner
 
-DB_PATH = r'THOUGHT/LAB/FERAL_RESIDENT/data/db/feral_eternal.db'
+DB_PATH = _LAB / "AGENTS/feral_resident/data/db/feral_eternal.db"
 
 # ---- Load paper knowledge from Feral DB ----
 print("Loading Feral knowledge base...")
-conn = sqlite3.connect(DB_PATH)
+conn = sqlite3.connect(DB_PATH.as_uri() + "?mode=ro", uri=True)
 
 # Get all paper paragraph vectors with their text
 rows = conn.execute("""

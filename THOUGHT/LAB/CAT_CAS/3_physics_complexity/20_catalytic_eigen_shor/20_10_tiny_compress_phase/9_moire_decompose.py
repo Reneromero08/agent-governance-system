@@ -1,12 +1,12 @@
 """
-20.10.9: Moire Decomposition — Factor via Sub-Period Extraction
+20.10.9: Moire Decomposition \u2014 Factor via Sub-Period Extraction
 =================================================================
 Paradigm shift: by CRT, Z_N = Z_p x Z_q. The sequence a^x mod N
 is the product of TWO smooth, independent rotations on circles
 of size r_p (mod p) and r_q (mod q). The "chaos" is Moire interference.
 
 We don't need r = lcm(r_p, r_q). We need just r_p (or r_q).
-  r_p <= p-1 <= sqrt(N)  — exponentially smaller than r.
+  r_p <= p-1 <= sqrt(N)  \u2014 exponentially smaller than r.
   a^{r_p} = 1 mod p  =>  gcd(a^{r_p} - 1, N) = p.
 
 .holo eigendecomposition isolates the two fundamental modes.
@@ -20,7 +20,7 @@ import numpy as np
 import torch
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "holographic-image"))
+sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "holo" / "compression" / "image"))
 from holo_core import analyze_spectrum, project, choose_k
 
 
@@ -128,7 +128,7 @@ def moire_decompose(grating, M, a, N, L=2048):
 
 def main():
     print("=" * 78)
-    print("20.10.9: MOIRE DECOMPOSITION — Sub-Period Factoring")
+    print("20.10.9: MOIRE DECOMPOSITION \u2014 Sub-Period Factoring")
     print("  CRT: Z_N = Z_p x Z_q. Find r_p, not r = lcm(r_p, r_q).")
     print("=" * 78)
     print()

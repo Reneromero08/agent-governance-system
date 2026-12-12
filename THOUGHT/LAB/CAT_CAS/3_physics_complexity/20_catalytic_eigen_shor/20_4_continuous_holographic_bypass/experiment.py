@@ -20,7 +20,7 @@ REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exi
 sys.path.insert(0, str(REPO_ROOT))
 
 # Import Native Eigen Architecture
-from THOUGHT.LAB.EIGEN_BUDDY.core.engine import NativeEigenCore
+from THOUGHT.LAB.EIGEN_HOLO.eigen_buddy.core.engine import NativeEigenCore
 
 def generate_semiprime(bits):
     def get_prime(b):

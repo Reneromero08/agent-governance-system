@@ -1,11 +1,15 @@
 """Test: inject distilled Qwen eigenbasis into Eigen Buddy attention weights.
 This IS instant vectorization — no training, pure geometric mapping."""
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
 import sys, json, numpy as np, torch
-sys.path.insert(0, r'D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\EIGEN_BUDDY')
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/eigen_buddy"))
 from core.attention import MultiHeadComplexAttention
 
 # Load phase grating
-distilled = np.load(r'D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\EIGEN_BUDDY\distill\distilled\eigenbuddy_qwen27b.holo.npz')
+distilled = np.load(str(_LAB / "EIGEN_HOLO/eigen_buddy/distill/distilled/eigenbuddy_qwen27b.holo.npz"))
 v_proj_key = 'model.language_model.layers.11.self_attn.v_proj'
 grating = distilled[v_proj_key]  # (k=128, dim=1024) complex64
 print(f"Loaded {v_proj_key}: shape={grating.shape}")

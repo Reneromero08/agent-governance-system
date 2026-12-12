@@ -4,14 +4,18 @@ Pipeline:
   query -> Core navigates vector space -> finds geodesically relevant text -> returns it.
   Cosine for initial ranking, Core for geodesic refinement of the query vector.
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[3]
+
 import torch, numpy as np, time, sys, sqlite3, math, random
 torch.manual_seed(42)
 
-sys.path.insert(0, r'THOUGHT/LAB/FERAL_RESIDENT')
-from native_eigen_reasoner import NativeEigenReasoner
+sys.path.insert(0, str(_LAB / "AGENTS/feral_resident"))
+from cognition.native_eigen_reasoner import NativeEigenReasoner
 from sentence_transformers import SentenceTransformer
 
-DB = r'THOUGHT/LAB/FERAL_RESIDENT/data/db/feral_eternal.db'
+DB = _LAB / "AGENTS/feral_resident/data/db/feral_eternal.db"
 D_emb = 384; D = D_emb // 2
 
 print("Loading Core...")
@@ -19,7 +23,7 @@ eigen = NativeEigenReasoner(d=64, heads=4, layers=4, cycles=4)
 eigen._init_core()
 
 print("Loading Feral DB knowledge...")
-conn = sqlite3.connect(DB)
+conn = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)
 rows = conn.execute("""
     SELECT v.vec_blob, m.text, v.sequence_id
     FROM vectors v JOIN memories m ON m.text IS NOT NULL
@@ -53,7 +57,7 @@ conn.close()
 # Also try direct memories table
 if len(knowledge) == 0:
     print("Trying memories table directly...")
-    conn = sqlite3.connect(DB)
+    conn = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)
     mems = conn.execute("SELECT text FROM memories WHERE text NOT LIKE '%error%' LIMIT 2000").fetchall()
     knowledge = []
     for (text,) in mems:

@@ -11,8 +11,15 @@ Methodology improvements over v1:
 NO synthetic data. NO reward-maxing. Just truth.
 """
 
-import importlib.util
+from pathlib import Path
 import sys
+
+_LAB = Path(__file__).resolve().parents[5]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import outputs_dir
+
+import importlib.util
 import os
 import json
 import time
@@ -26,7 +33,7 @@ warnings.filterwarnings("ignore")
 sys.stdout.reconfigure(line_buffering=True)
 
 # ---- Load formula module ----
-FORMULA_PATH = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v2\shared\formula.py"
+FORMULA_PATH = str(_LAB / "FORMULA/baselines/v2/shared/formula.py")
 spec = importlib.util.spec_from_file_location("formula", FORMULA_PATH)
 formula = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(formula)
@@ -48,7 +55,7 @@ SILHOUETTE_SAMPLE_TARGET = 100     # docs from target cluster for silhouette
 SILHOUETTE_SAMPLE_OTHER = 1900     # docs from other clusters for silhouette
 BOOTSTRAP_N = 10000
 RANDOM_SEED = 42
-RESULTS_PATH = r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v2\q01_grad_s\results\test_v2_q01_fixed_results.json"
+RESULTS_PATH = str(outputs_dir("formula/v2/q01_grad_s/results/test_v2_q01_fixed_results.json"))
 
 
 def log(msg):

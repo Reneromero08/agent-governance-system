@@ -1,11 +1,14 @@
 """Step 3: PCA-compressed generation on Gemma 4B."""
-import json, math, sys, time
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[6]
+
+import json, math, sys, time
 import torch, numpy as np
 
 OUT_DIR = Path(__file__).resolve().parent
 # gemma/llm-spectral/TINY_COMPRESS/LAB/FORMULA/v4/phase4a = 5 parents up
-sys.path.insert(0, str(OUT_DIR.parent.parent.parent / "FORMULA" / "v4" / "phase4a"))
+sys.path.insert(0, str(_LAB / "FORMULA/baselines/v4/phase4a"))
 from phase4a_prompts import TEST_PROMPTS, verify_answer
 
 def load_model(device="cuda"):

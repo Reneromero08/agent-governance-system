@@ -1,11 +1,14 @@
 """Tasks 3-5: Phase-Aware Adapter Training, Budget, and Monitor."""
-import json, math, sys, time, argparse
 from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[6]
+
+import json, math, sys, time, argparse
 import torch, torch.nn.functional as F, numpy as np
 from scipy.signal import hilbert
 
 OUT_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(OUT_DIR.parent.parent / "extensions" / "03_flat_llm"))
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter"))
 from flat_llm_adapter import (
     LowRankAdapter, EigenProjector, collect_activations_all_layers,
     compute_attention_output, compute_cosine_sim, compute_attention_output_train)

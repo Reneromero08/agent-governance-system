@@ -16,13 +16,16 @@ Method: Subspace Alignment Distillation
 Student: 24 layers, hidden_dim=896, rank=128
 Teacher: 64 layers, hidden_dim=5120, rank=256
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
 import os, math, re, torch
 import torch.nn as nn
 import torch.nn.functional as F
-from pathlib import Path
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-REPO = Path(r'd:\CCC 2.0\AI\agent-governance-system')
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 HD = 896     # Qwen 0.5B hidden dim
 T_HD = 5120  # Qwen 27B hidden dim
@@ -31,7 +34,7 @@ N_S = 24     # student layers
 N_T = 64     # teacher layers
 
 MODEL_DIR = str(REPO / "THOUGHT" / "LAB" / "CAT_CAS" / "3_physics_complexity" / "16_catalytic_27b_inference" / "gemini_update" / "qwen_0.5b")
-HOLO_27B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_BUDDY" / "cybernetic_truth" / "qwen_27b_catalytic_k256.holo")
+HOLO_27B = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/eigen_buddy/cybernetic_truth") / "qwen_27b_catalytic_k256.holo")
 
 def s_to_t(s_layer):
     return int(round(s_layer * N_T / N_S))
@@ -152,7 +155,9 @@ def main():
     print(f"  Output: {tokenizer.decode(ids[0].tolist())}", flush=True)
 
     # --- Save distilled student ---
-    save_path = str(REPO / "THOUGHT" / "LAB" / "HOLO" / "4_holographic_brain" / "student_distilled.pt")
+    model_dir = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models")
+    model_dir.mkdir(parents=True, exist_ok=True)
+    save_path = str(model_dir / "student_distilled.pt")
     torch.save(student.state_dict(), save_path)
     print(f"\n[+] Distilled student saved to {save_path}", flush=True)
 

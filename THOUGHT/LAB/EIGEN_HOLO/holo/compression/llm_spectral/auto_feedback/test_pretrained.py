@@ -1,8 +1,11 @@
 """Test pre-trained k=50 adapters through feedback loop."""
-import sys, math, torch
 from pathlib import Path
-sys.path.insert(0, r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\TINY_COMPRESS\extensions\03_flat_llm")
-sys.path.insert(0, r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\TINY_COMPRESS\llm-spectral\auto_feedback")
+
+_LAB = Path(__file__).resolve().parents[5]
+
+import sys, math, torch
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter"))
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/compression/llm_spectral/auto_feedback"))
 from transformers import GPT2Tokenizer
 from auto_feedback import AutoFeedbackLoop, AdapterGPT2, SAMPLE_TEXTS, TRAIN_PROMPTS, TEST_PROMPTS
 from facts_cassette import FactsCassette
@@ -15,7 +18,7 @@ model, original = AdapterGPT2.from_pretrained("gpt2", k=50)
 model.init_projectors(tokenizer, SAMPLE_TEXTS, "cpu")
 
 # Load pre-trained k=50 adapters
-ckpt_path = Path(__file__).resolve().parent.parent.parent / "extensions" / "03_flat_llm" / "trained_adapters.pt"
+ckpt_path = _LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter" / "trained_adapters.pt"
 if ckpt_path.exists():
     ckpt = torch.load(str(ckpt_path), map_location="cpu", weights_only=True)
     loaded = 0

@@ -10,11 +10,14 @@ Two modes:
 Nemotron endpoint: http://10.5.0.2:1234 (OpenAI-compatible)
 """
 
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
 import json
 import re
 import sys
 import time
-from pathlib import Path
 from typing import Optional
 import requests
 
@@ -225,8 +228,8 @@ def process_all_papers(input_dir: Path, output_dir: Path):
 
 
 if __name__ == "__main__":
-    input_dir = Path(r"d:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FERAL_RESIDENT\perception\research\papers\markdown")
-    output_dir = Path(r"d:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FERAL_RESIDENT\perception\research\papers\god_tier")
+    input_dir = _LAB / "AGENTS/feral_resident/perception/research/papers/markdown"
+    output_dir = _LAB / "AGENTS/feral_resident/perception/research/papers/god_tier"
 
     if len(sys.argv) > 1 and sys.argv[1] == "--full":
         # Full run

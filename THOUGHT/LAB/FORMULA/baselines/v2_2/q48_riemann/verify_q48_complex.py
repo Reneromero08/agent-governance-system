@@ -1,5 +1,13 @@
 """Q48 complex-plane test: Hilbert-complexified embeddings, Hermitian Gram, eigenvalue analysis."""
-import sys, json, math, time
+from pathlib import Path
+import sys
+
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.env_paths import output_file
+
+import json, math, time
 import numpy as np
 from scipy import stats
 from scipy.interpolate import UnivariateSpline
@@ -7,7 +15,7 @@ from scipy.signal import hilbert
 from sentence_transformers import SentenceTransformer
 
 # Path setup
-sys.path.insert(0, "THOUGHT/LAB/EIGEN_ALIGNMENT/vector-communication/lib")
+sys.path.insert(0, str(_LAB / "EIGEN_HOLO/eigen_buddy/vector_communication/lib"))
 from large_anchor_generator import ANCHOR_1024
 
 WORDS = list(ANCHOR_1024)
@@ -76,7 +84,7 @@ def complex_eigenvalue_stats(z_embs):
 
 
 # Load Riemann reference
-rz = np.array(json.load(open("THOUGHT/LAB/FORMULA/v2_2/q48_riemann/zeros_500.json")))
+rz = np.array(json.load(open(Path(__file__).resolve().with_name("zeros_500.json"))))
 rz_sp = np.diff(rz) / (2 * np.pi)
 rz_sp = rz_sp / rz_sp.mean()
 
@@ -139,7 +147,7 @@ for model_id, name in [("all-MiniLM-L6-v2", "MiniLM"), ("all-mpnet-base-v2", "MP
         "near_critical_frac": float(near_critical.mean()),
         "near_real_line_frac": float(near_real_line.mean()),
     }
-    json.dump(out, open(f"THOUGHT/LAB/FORMULA/v2_2/q48_riemann/complex_plane_{name}.json", "w"), indent=2)
+    json.dump(out, open(str(output_file(f"formula/v2_2/q48_riemann/complex_plane_{name}.json")), "w"), indent=2)
 
 print(f"\nTime: {time.time() - t0:.1f}s")
 print("\nRiemann reference: P(s<0.3) = 0.018, 500 zeros")

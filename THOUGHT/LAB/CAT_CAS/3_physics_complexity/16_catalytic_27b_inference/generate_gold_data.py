@@ -6,9 +6,9 @@ hidden states. Output: (catalytic_hidden_state, qwen_gold_next_token) pairs for
 EigenBuddy oracle training.
 
 Architecture (20.2 oracle+verifier pattern):
-  Qwen(torch) → gold_tokens (fast, oracle)
-  Catalytic engine → hidden_states (slow, verifier)
-  EigenBuddy learns: catalytic_XOR'd_state → qwen_gold_token
+  Qwen(torch) \u2192 gold_tokens (fast, oracle)
+  Catalytic engine \u2192 hidden_states (slow, verifier)
+  EigenBuddy learns: catalytic_XOR'd_state \u2192 qwen_gold_token
 """
 import sys
 import os
@@ -23,7 +23,7 @@ from pathlib import Path
 from collections import defaultdict
 
 CAT_CAS_DIR = Path(__file__).parent
-EIGEN_DIR = next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / "EIGEN_BUDDY"
+EIGEN_DIR = next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / "EIGEN_HOLO" / "eigen_buddy"
 sys.path.insert(0, str(CAT_CAS_DIR))
 sys.path.insert(0, str(EIGEN_DIR / "core" / "rust_ffi" / "target" / "release"))
 os.chdir(str(EIGEN_DIR / "core" / "rust_ffi" / "target" / "release"))

@@ -46,7 +46,7 @@ if _rust_dir.exists():
     sys.path.insert(0, str(_rust_dir))
 
 # .holo engine for Moire decomposition (SVD-based, not complex Hermitian)
-_holo_path = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists()) / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "holographic-image"
+_holo_path = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists()) / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "holo" / "compression" / "image"
 sys.path.insert(0, str(_holo_path))
 try:
     import catalytic_grating_ffi as cg
@@ -104,8 +104,8 @@ def phase_cavity_strip(a, candidate_tau, N):
     
     If candidate_tau is a multiple of the true sub-period r_p,
     recursively divide by prime factors. When a^(tau/q) != 1,
-    tau/q is below the true period — keep tau.
-    When a^(tau/q) = 1, tau/q is still a multiple — strip it.
+    tau/q is below the true period \u2014 keep tau.
+    When a^(tau/q) = 1, tau/q is still a multiple \u2014 strip it.
     
     Returns the stripped sub-period and (p, q) if factored, else (stripped, None).
     """
@@ -125,10 +125,10 @@ def phase_cavity_strip(a, candidate_tau, N):
             
             # Check if candidate is a period for N (global period)
             if pow(a, candidate, N) == 1:
-                # Still a multiple — strip it
+                # Still a multiple - strip it
                 tau = candidate
                 break
-            # Else: candidate is below true period — keep current tau
+            # Else: candidate is below true period - keep current tau
     
     # Try gcd on the stripped tau
     g = gcd(pow(a, tau, N) - 1, N)
@@ -182,7 +182,7 @@ def eigenvector_subperiod(evec, a, N, n_peaks=10):
         if factors:
             results.append((stripped, factors))
             continue
-        # Try multiples — wider range
+        # Try multiples - wider range
         for m in [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 20, 24, 32, 48, 64]:
             tm = tau_raw * m
             if tm >= sr: break
@@ -195,7 +195,7 @@ def eigenvector_subperiod(evec, a, N, n_peaks=10):
 
 
 # ========================================================================
-# .holo ENGINE MOIRE (from 20.10.9 — SVD-based, not complex Hermitian)
+# .holo ENGINE MOIRE (from 20.10.9 - SVD-based, not complex Hermitian)
 # ========================================================================
 
 try:

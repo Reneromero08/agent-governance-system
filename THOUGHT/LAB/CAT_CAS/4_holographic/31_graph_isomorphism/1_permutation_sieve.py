@@ -1,5 +1,5 @@
 """
-Phase 3: Holographic Graph Isomorphism — Permutation Sieve
+Phase 3: Holographic Graph Isomorphism \u2014 Permutation Sieve
 ============================================================
 Maps adjacency matrices to 2D phase gratings. Isomorphic graphs
 produce identical .holo spectral signatures regardless of vertex
@@ -7,14 +7,14 @@ permutation. Non-isomorphic graphs produce different spectra.
 
 Uses the .holo engine from TINY_COMPRESS for spectral analysis.
 The permutation invariance emerges from the spectrum being a
-graph invariant — two isomorphic graphs have identical eigenvalue
+graph invariant \u2014 two isomorphic graphs have identical eigenvalue
 spectra and thus identical .holo signatures.
 """
 import sys, time, math, random, numpy as np
 from pathlib import Path
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "holographic-image"))
+sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "holo" / "compression" / "image"))
 from holo_core import analyze_spectrum
 
 def random_graph(n, p=0.3):
@@ -43,7 +43,7 @@ def apply_permutation(adj, perm):
 
 def graph_to_grating(adj):
     """Map adjacency matrix to 2D phase grating."""
-    # Map binary {0,1} to phases {0, pi} — edge = phase flip
+    # Map binary {0,1} to phases {0, pi} - edge = phase flip
     return np.exp(1j * np.pi * adj)
 
 def holo_signature(grating):
@@ -84,7 +84,7 @@ def spectral_distance(sig1, sig2):
 
 
 print("=" * 78)
-print("PHASE 3: HOLOGRAPHIC GRAPH ISOMORPHISM — Permutation Sieve")
+print("PHASE 3: HOLOGRAPHIC GRAPH ISOMORPHISM \u2014 Permutation Sieve")
 print("=" * 78)
 
 for n in [10, 20, 30, 50]:

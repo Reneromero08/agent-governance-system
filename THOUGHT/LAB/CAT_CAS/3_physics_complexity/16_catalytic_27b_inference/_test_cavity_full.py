@@ -1,4 +1,4 @@
-"""Latent Phase Cavity — Full Scale.
+"""Latent Phase Cavity \u2014 Full Scale.
 
 Generates 100 gold tokens from Qwen on CUDA (KV cache, 22 tok/s),
 pre-populates engine warm cache with simulated hidden states,
@@ -11,7 +11,7 @@ from collections import defaultdict
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 CAT_CAS = Path(__file__).resolve().parent
-EIGEN = REPO / 'THOUGHT' / 'LAB' / 'EIGEN_BUDDY'
+EIGEN = REPO / 'THOUGHT' / 'LAB' / 'EIGEN_HOLO' / 'eigen_buddy'
 MODEL_DIR = CAT_CAS / 'gemini_update' / 'qwen_0.5b'
 
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -53,7 +53,7 @@ print(f'  Unique tokens: {len(set(gold_tokens))}')
 # STEP 2: Init catalytic runtime, run prompt tokens FIRST
 # =====================================================================
 print('\n=== Step 2: Init Runtime + Run Prompt (no injections yet) ===', flush=True)
-sys.path.insert(0, str(REPO / 'THOUGHT' / 'LAB' / 'TINY_COMPRESS' / 'holographic-image'))
+sys.path.insert(0, str(REPO / 'THOUGHT' / 'LAB' / 'EIGEN_HOLO' / 'holo' / 'compression' / 'image'))
 from holo_core import analyze_spectrum, project, choose_k
 sys.path.insert(0, str(EIGEN / 'core' / 'rust_ffi' / 'target' / 'release'))
 os.chdir(str(EIGEN / 'core' / 'rust_ffi' / 'target' / 'release'))

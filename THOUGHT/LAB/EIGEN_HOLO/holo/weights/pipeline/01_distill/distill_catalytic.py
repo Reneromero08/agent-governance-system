@@ -9,14 +9,17 @@ All subsequent layers: PURE PROJECTION (cache hit).
 This IS the catalytic lab: cross-depth active cache,
 borrowed eigenbasis, zero recomputation.
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[5]
+
 import os, sys, math, time, json
 import torch, torch.nn.functional as F
 from safetensors import safe_open
-from pathlib import Path
 
 MODEL_DIR = r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B"
 INDEX_PATH = os.path.join(MODEL_DIR, "model.safetensors.index.json")
-OUTPUT_PATH = r"d:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\EIGEN_BUDDY\cybernetic_truth\qwen_27b_catalytic_k256.holo"
+OUTPUT_PATH = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/eigen_buddy/cybernetic_truth") / "qwen_27b_catalytic_k256.holo")
 RANK_K = 256
 
 # ---- Rust Hadamard (26-qubit core) ----

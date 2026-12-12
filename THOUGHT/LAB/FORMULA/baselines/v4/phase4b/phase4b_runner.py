@@ -11,9 +11,12 @@ Each condition runs on the same 26 test prompts after calibration on 12
 separate calibration prompts.
 """
 
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[4]
+
 import argparse, json, math, sys, time
 from dataclasses import dataclass, field, asdict
-from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import numpy as np
@@ -26,7 +29,7 @@ RESULTS.mkdir(parents=True, exist_ok=True)
 # Try importing facts cassette for hard gate recovery
 try:
     import sys as _sys
-    _cassette_path = str(Path(__file__).resolve().parents[5] / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "llm-spectral" / "auto_feedback")
+    _cassette_path = str(_LAB / "EIGEN_HOLO/holo/compression/llm_spectral/auto_feedback")
     if _cassette_path not in _sys.path:
         _sys.path.insert(0, _cassette_path)
     from facts_cassette import FactsCassette

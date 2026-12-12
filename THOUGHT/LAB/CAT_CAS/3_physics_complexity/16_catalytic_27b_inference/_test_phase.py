@@ -9,7 +9,7 @@ import sys, os, time, numpy as np, torch
 from pathlib import Path
 
 CAT_CAS = Path(__file__).resolve().parent
-EIGEN = next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / 'EIGEN_BUDDY'
+EIGEN = next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / 'EIGEN_HOLO' / 'eigen_buddy'
 sys.path.insert(0, str(EIGEN))
 from eigen_buddy_tokenizer import (
     EigenBuddyTokenizer, train_eigen_buddy, evaluate_platonic_convergence,
@@ -56,7 +56,7 @@ print('\n=== COMPLEX DIFFERENTIAL (XOR analog) ===')
 # H_A XOR H_B = f32_to_bytes(A) XOR f32_to_bytes(B) = for complex: (Ax^Bx, Ay^By)
 # But we can't XOR in numpy. Instead: angle difference between tokens
 Z = states_real.numpy() + 1j * states_imag.numpy()
-Z_diff = Z[1:] * Z[:-1].conj()  # complex ratio: z2/z1 = |z2|/|z1| * exp(i*(θ2-θ1))
+Z_diff = Z[1:] * Z[:-1].conj()  # complex ratio: z2/z1 = |z2|/|z1| * exp(i*(\u03b82-\u03b81))
 phase_diff_complex = np.angle(Z_diff)  # (26, 896) angle difference
 
 # SVD on complex differential

@@ -8,12 +8,15 @@ Tests:
 5. Phase transition at sigma=1: sign of m_eff^2 flips
 6. Geodesic curvature: d2R/d(Df)2 should be negative (convergence)
 """
+from pathlib import Path
+
+_LAB = Path(__file__).resolve().parents[5]
+
 import json, math
 from collections import defaultdict
-from pathlib import Path
 import numpy as np
 
-ROOT = Path(r"D:\CCC 2.0\AI\agent-governance-system\THOUGHT\LAB\FORMULA\v4\qec_precision_sweep")
+ROOT = _LAB / "FORMULA/data/v4/qec_precision_sweep"
 
 def t(d): return (d - 1) // 2
 

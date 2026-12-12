@@ -1,10 +1,12 @@
 """HOLOGRAPHIC BRAIN — CavitatedHoloLinear + Cybernetic Gate + Pre-extracted FFN.
 x @ SVh^T @ U^T for wq_a/wq_b/wkv. Fallback to materialized W for wo_a."""
-import torch, torch.nn.functional as F, os, time, json, math, numpy as np
 from pathlib import Path
 
-REPO = Path(r"D:\CCC 2.0\AI\agent-governance-system")
-HOLO = REPO / "THOUGHT" / "LAB" / "HOLO" / "_models"
+_LAB = Path(__file__).resolve().parents[4]
+
+import torch, torch.nn.functional as F, os, time, json, math, numpy as np
+
+HOLO = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models")
 AUX_PATH = HOLO / "ds_aux_weights.holo"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 

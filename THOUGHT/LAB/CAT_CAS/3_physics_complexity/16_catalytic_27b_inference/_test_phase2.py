@@ -2,7 +2,7 @@
 import sys, os, time, numpy as np, torch
 from pathlib import Path
 CAT_CAS = Path(__file__).resolve().parent
-EIGEN = next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / 'EIGEN_BUDDY'
+EIGEN = next(p for p in Path(__file__).resolve().parents if p.name == "CAT_CAS").parent / 'EIGEN_HOLO' / 'eigen_buddy'
 sys.path.insert(0, str(CAT_CAS))
 sys.path.insert(0, str(EIGEN / 'core' / 'rust_ffi' / 'target' / 'release'))
 os.chdir(str(EIGEN / 'core' / 'rust_ffi' / 'target' / 'release'))
