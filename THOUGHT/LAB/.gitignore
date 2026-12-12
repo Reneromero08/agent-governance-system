@@ -1,1 +1,7 @@
 HOLO_WEIGHTS/output/
+
+# Experiment 10 contains source files despite the repository-wide *_cache/ rule.
+!/CAT_CAS/2_substrate_expansion/10_catalytic_kv_cache/
+/CAT_CAS/2_substrate_expansion/10_catalytic_kv_cache/*
+!/CAT_CAS/2_substrate_expansion/10_catalytic_kv_cache/*.py
+!/CAT_CAS/2_substrate_expansion/10_catalytic_kv_cache/*.md
