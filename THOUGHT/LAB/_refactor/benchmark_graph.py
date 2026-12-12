@@ -56,7 +56,10 @@ def benchmark(db):
     direct = {holo / "_archive/deprecated/_autotune.py", bench, autotune}
     wrappers = {holo / p for p in ("analysis/bench_safe.py", "pipeline/05_inference/corrected_inference.py",
                                     "tests/test_cal.py", "tests/test_patcher.py")}
-    via_runner = wrappers | {holo / "pipeline/03_wormhole/mtp_infer.py",
+    ranks = holo / "analysis/bench_ranks.py"
+    mtp = holo / "pipeline/03_wormhole/mtp_correction.py"
+    infer = holo / "pipeline/03_wormhole/mtp_infer.py"
+    via_runner = wrappers | {ranks, infer,
                              pipeline / "_wormhole_v2_patcher.py", holo / "tests/test_inference_benchmark.py"}
 
     def consumers_of(entry):
@@ -75,7 +78,7 @@ def benchmark(db):
         18_swarm_tape_comm 19_er_epr_verify 20_tuneable_holo_model 21_goe_validate
         22_living_formula_predict 23_wormhole_cassette_bridge 24_wormhole_alignment_key
         25_gguf_patcher _check_svh _debug_mtp _k_sweep _paths _r_diag _shard_experts
-        _test_keys _verify_fidelity _wormhole_loader _wormhole_v2_patcher
+        _test_keys _verify_fidelity _wormhole_loader _wormhole_v2_patcher _residual_correct
     """.split())
     check("Shared MERA entry points", entries, {
         name for name in entries if mera / f"{name}.py" in sources(pipeline / f"{name}.py", "imports")})
@@ -136,6 +139,12 @@ def benchmark(db):
     heldout = recursive / "audio_catalytic_waveform_ising_heldout_v1/heldout_generalization_reference.py"
     freeze = recursive / "audio_catalytic_waveform_ising_v3/V3_FREEZE.json"
     controls = {
+        "shared_encoder": has(pipeline / "5_wormhole_compressor.py", pipeline / "7_modular_compress.py", "imports"),
+        "rank_comparison": all(has(ranks, dep, "imports") for dep in (
+            mera / "7_modular_compress.py", mera / "15_temporal_calibration.py", autotune, bench, mtp)),
+        "mtp_correction": has(infer, mtp, "imports") and has(infer, bench, "imports"),
+        "expert_residuals": has(holo / "pipeline/04_calibrate/residual_correct.py",
+                                pipeline / "_residual_correct.py", "imports"),
         "calibration_exclusion": has(bench, autotune, "imports"),
         "v2_to_layer_decoder": all((
             has(pipeline / "_wormhole_v2_patcher.py", bench, "imports"),

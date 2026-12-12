@@ -134,7 +134,10 @@ def test_calibration_reports_loss_and_checks_post_merge(tmp_path, capsys):
     assert capsys.readouterr().out.count("Calibration coverage: 3/3") == 3
     result = torch.load(output, weights_only=True)
     assert result.keys() == encoded.keys()
-    assert not torch.equal(result[f"{WT}.SVh"], encoded[f"{WT}.SVh"])
+    # A shared scale would also shrink the already exact anchor.
+    torch.testing.assert_close(result, encoded)
+    assert info["weights"][0]["error_sq"] == 0
+    assert info["weights"][2]["actual_sq"] > 0
 
 
 @pytest.mark.parametrize("missing", ["student", "teacher", "whole_type", "shape"])
@@ -374,3 +377,127 @@ def test_mtp_mapping_requires_complete_layer_sets(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="missing student.*2"):
         mtp.main()
     assert mtp.OUT.read_bytes() == original
+
+
+def test_rank_one_chain_never_loses_the_third_projection():
+    # Reproduce the previously stored two identical rank-one rotations.
+    # Each local teacher rotation is exact before truncation, but A @ B is
+    # nilpotent, so using it twice used to erase the whole third layer.
+    a, b = I[:, 1:], I[:1]
+    old = {f"{WT}.L0.U": I, f"{WT}.SVh": I}
+    for i in (1, 2):
+        old.update({f"{WT}.L{i}.R_A": a, f"{WT}.L{i}.R_B": b})
+    reader = module("_wormhole_loader")
+    matrices = {0: I, 1: Q, 2: -I}
+    reference = teacher(matrices)
+
+    def check(encoded):
+        groups, shared = reader.parse_groups(encoded)
+        return reader.projection_summary(reader.compare_layers(reference, groups, shared=shared))
+
+    before = check(old)
+    assert before["collapsed"] == [f"{WT}.L2"]
+    encoded, _ = encode(matrices, lora_rank=1)
+    after = check(encoded)
+    assert after["collapsed"] == []
+    assert after["relative_error"] < before["relative_error"]
+    # A stricter fidelity floor must cause a residual or an anchor.
+    stronger, stats = encode(matrices, lora_rank=1, rotation_threshold=.95)
+    assert check(stronger)["relative_error"] < after["relative_error"]
+    assert stats["groups"][WT]["anchors"] > 1 or stats["groups"][WT]["residuals"]
+
+
+def test_full_weight_collapse_can_hide_in_nonzero_u():
+    writer = module("7_modular_compress")
+    reader = module("_wormhole_loader")
+    source = teacher({0: I, 1: Q})
+    # A possible rank-one approximation loses the only active row of SVh.
+    # Check both row choices so the test is independent of the SVD tie break.
+    for row in (0, 1):
+        for i in (0, 1):
+            source[f"model.language_model.layers.{i}.{WT}.SVh"] = I[:, row:row+1]
+        encoded, _ = writer.compress_holo_modular(source, {"llm": writer.MODULES["llm"]}, lora_rank=1)
+        groups, shared = reader.parse_groups(encoded)
+        assert (reader.reconstruct(groups[WT], 1) @ shared[WT]).norm() > 0
+
+
+def test_full_weight_error_matches_dense_and_selects_better_scale(tmp_path):
+    reader = module("_wormhole_loader")
+    a, b = torch.cat([Q, I]), torch.cat([I, Q], dim=1)
+    c, d = a[:, :1], b[:1, :] * 2.5
+    metric = reader.projection_error(a, b, c, d)
+    assert metric["error_sq"] == pytest.approx(((a @ b - c @ d)**2).sum().item())
+    assert metric["target_sq"] == pytest.approx(((a @ b)**2).sum().item())
+    calibration = module("15_temporal_calibration")
+    matrices = {0: I, 1: Q}
+    source, student, result = (tmp_path / x for x in ("teacher", "student", "result"))
+    torch.save(teacher(matrices), source)
+    worm, _ = encode(matrices)
+    worm[WT + ".SVh"] *= 1.25
+    torch.save(worm, student)
+    before = calibration.compute_calibration(source, student)
+    assert before[WT]["mean"] == pytest.approx(1.)
+    assert reader.projection_summary(before)["relative_error"] == pytest.approx(.25)
+    calibration.calibrate_and_merge(source, student, result)
+    after = calibration.compute_calibration(source, result)
+    assert reader.projection_summary(after)["relative_error"] < .25
+    with pytest.raises(FileExistsError):
+        calibration.calibrate_and_merge(source, student, result)
+
+
+@pytest.mark.parametrize("bad", ["missing_teacher", "missing_student", "nonfinite", "collapsed"])
+def test_temporal_merge_blocks_invalid_projections(tmp_path, bad):
+    matrices = {0: I, 1: Q}
+    source = teacher(matrices)
+    worm, _ = encode(matrices)
+    if bad == "missing_teacher":
+        source.pop(f"model.language_model.layers.0.{WT}.SVh")
+    elif bad == "missing_student":
+        worm.pop(WT + ".SVh")
+    elif bad == "nonfinite":
+        worm[WT + ".SVh"][0, 0] = float("nan")
+    else:
+        worm[WT + ".SVh"].zero_()
+    torch.save(source, tmp_path / "original")
+    torch.save(worm, tmp_path / "student")
+    with pytest.raises(ValueError, match="Incomplete|Collapsed"):
+        module("15_temporal_calibration").calibrate_and_merge(
+            tmp_path / "original", tmp_path / "student", tmp_path / "result")
+    assert not (tmp_path / "result").exists()
+
+
+def test_expert_residual_entry_points_reconstruct_without_cropping(tmp_path):
+    save = pytest.importorskip("safetensors.torch").save_file
+    canonical = module("_residual_correct")
+    alias = importlib.import_module("EIGEN_HOLO.holo.pipeline.04_calibrate.residual_correct")
+    assert alias.main is canonical.main is module("_residual_correct", MERA).main
+    key = "layers.3.ffn.experts.7.w2.weight"
+    wt = "layers.ffn.experts.w2.weight"
+    save({key: (I + Q).contiguous()}, tmp_path / "base.safetensors")
+    (tmp_path / "model.safetensors.index.json").write_text(
+        json.dumps({"weight_map": {key: "base.safetensors"}}))
+    torch.save({wt: {"data": I, "scale": 1.0}}, tmp_path / "svh_shared.holo")
+    layer = tmp_path / "experts_layer_03.holo"
+    torch.save({key + ".U": (I * 2).char(), key + ".scale": .5}, layer)
+    out = tmp_path / "rank4"
+    assert alias.build_residuals(tmp_path, tmp_path, out) == 1
+    entry = torch.load(out, weights_only=True)[key]
+    torch.testing.assert_close(I + entry["Ur"].float() @ entry["Vhr"].float(), I + Q)
+    with pytest.raises(FileExistsError):
+        canonical.build_residuals(tmp_path, tmp_path, out)
+    torch.save({key + ".U": torch.ones(3, 2)}, tmp_path / "experts_layer_03.holo")
+    with pytest.raises(ValueError, match="shape"):
+        alias.build_residuals(tmp_path, tmp_path, tmp_path / "bad")
+    assert not (tmp_path / "bad").exists()
+
+
+def test_mtp_unequal_ranks_match_dense_optimum():
+    mtp = importlib.import_module("EIGEN_HOLO.holo.pipeline.03_wormhole.mtp_correction")
+    rng = torch.Generator().manual_seed(101)
+    a, b, c, d = [torch.randn(shape, generator=rng) for shape in ((12, 3), (3, 8), (12, 2), (2, 8))]
+    result = mtp._rank_one(a, b.T, c, d)
+    delta = a @ b - c @ d
+    sigma = torch.linalg.svdvals(delta)
+    assert result["s"] == pytest.approx(sigma[0].item(), rel=1e-5)
+    after = delta - torch.outer(result["u"].float(), result["v"].float())
+    assert after.norm().item() == pytest.approx(sigma[1:].norm().item(), rel=1e-5)

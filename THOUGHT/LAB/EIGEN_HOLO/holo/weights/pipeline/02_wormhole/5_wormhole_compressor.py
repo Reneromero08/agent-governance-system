@@ -5,7 +5,7 @@ Compresses .holo U_k matrices using:
   1. Wormhole rotation: R = U_prev^T @ U_curr (k x k, small)
   2. 2-bit quantized residual: preserves layer individuality
   
-Compression: 3.4-5.4x at 0.81-0.88 fidelity.
+Uses the modular writer's decoded state and residual checks.
 Usage: python 5_wormhole_compressor.py <input.holo> <output.holo>
 """
 if __package__:
@@ -13,6 +13,7 @@ if __package__:
 else:
     import _wormhole_loader as _layers
 
+import importlib
 import torch, numpy as np, os, sys, re
 from collections import defaultdict
 if __package__:
@@ -28,6 +29,7 @@ def compress_holo(holo_dict, rotation_threshold=0.5, quant_bits=2):
     """
     # Group U matrices by weight type (LLM: mlp, self_attn, linear_attn)
     u_groups = defaultdict(dict)
+    projections = defaultdict(dict)
     for key, val in holo_dict.items():
         if not key.endswith('.U') or val.ndim != 2: continue
         parts = key.split('.')
@@ -41,65 +43,23 @@ def compress_holo(holo_dict, rotation_threshold=0.5, quant_bits=2):
                 wt = '.'.join(parts[i:-1])
         if layer_idx is not None and wt is not None:
             u_groups[wt][layer_idx] = val.float()
+    for key, val in holo_dict.items():
+        if not key.endswith(".SVh") or ".layers." not in "." + key:
+            continue
+        parts = key.split(".")
+        pos = parts.index("layers")
+        if parts[pos + 1].isdigit():
+            projections[".".join(parts[pos+2:-1])][int(parts[pos + 1])] = val
     
     compressed = {}
     stats = {'groups': {}, 'total_orig_MB': 0, 'total_comp_MB': 0, 'fidelities': {}}
     
-    # Process each group
+    writer = (importlib.import_module(".7_modular_compress", __package__)
+              if __package__ else importlib.import_module("7_modular_compress"))
     for wt, tensors in sorted(u_groups.items()):
-        sorted_l = sorted(tensors.keys())
-        if len(sorted_l) < 2:
-            # Single layer — store as-is
-            for l in sorted_l:
-                compressed[f"{wt}.L{l}.U"] = tensors[l]
-            continue
-        
-        first = tensors[sorted_l[0]]
-        m, k = first.shape
-        L = len(sorted_l)
-        
-        # Store first layer fully
-        compressed[f"{wt}.L{sorted_l[0]}.U"] = first.half()
-        
-        prev = first
-        fids_rot = []
-        orig_bits = L * m * k * 16
-        comp_bits = m * k * 16  # first layer
-        
-        for i in range(1, L):
-            l = sorted_l[i]
-            curr = tensors[l]
-            
-            # Rotation
-            R = prev.T @ curr  # (k, k)
-            recon_rot = prev @ R
-            fid_rot = torch.nn.functional.cosine_similarity(
-                curr.flatten().unsqueeze(0), recon_rot.flatten().unsqueeze(0)
-            ).item()
-            
-            compressed[f"{wt}.L{l}.R"] = R.half()
-            comp_bits += k * k * 16
-            if fid_rot <= rotation_threshold:
-                idx, scale = _layers.quantize_residual(curr - recon_rot)
-                compressed[f"{wt}.L{l}.res_idx"] = idx
-                compressed[f"{wt}.L{l}.res_max"] = scale
-                comp_bits += m * k * quant_bits + 16
+        writer._encode_group(wt, tensors, compressed, stats, rotation_threshold,
+                             quant_bits, skip_threshold=0, projections=projections[wt])
 
-            fids_rot.append(fid_rot)
-            prev = curr
-        
-        ratio = orig_bits / comp_bits if comp_bits > 0 else 1.0
-        fid_rot_avg = np.mean(fids_rot)
-        
-        stats['groups'][wt] = {
-            'L': L, 'm': m, 'k': k, 'ratio': ratio,
-            'fid_rot': fid_rot_avg,
-            'orig_MB': orig_bits / 8 / 1024**2,
-            'comp_MB': comp_bits / 8 / 1024**2,
-        }
-        stats['total_orig_MB'] += orig_bits / 8 / 1024**2
-        stats['total_comp_MB'] += comp_bits / 8 / 1024**2
-    
     # Fallthrough: copy non-compressed entries
     # 1. For wormhole groups: store ONE shared SVh (97% cross-layer V reuse verified by catalytic cache)
     # 2. For non-compressed groups (linear_attn, visual): keep per-layer U + SVh as-is  
@@ -170,12 +130,12 @@ def main():
         return
     
     print(f"Loading {input_path}...")
-    holo = torch.load(input_path, weights_only=False)
+    holo = torch.load(input_path, weights_only=True, map_location="cpu")
     
     print(f"Compressing...")
     compressed, stats = compress_holo(holo)
     
-    print(f"\n  {'Group':<30} {'L':>4} {'local_R':>8} {'decoded':>8} {'ratio':>6}")
+    print(f"\n  {'Group':<30} {'L':>4} {'stored_R':>8} {'decoded':>8} {'ratio':>6}")
     print(f"  {'-'*60}")
     for wt, s in sorted(stats['groups'].items()):
         print(f"  {wt:<30} {s['L']:>4} {s['fid_rot']:>8.3f} {s['fid_quant']:>8.3f} {s['ratio']:>5.1f}x")
@@ -184,7 +144,8 @@ def main():
     print(f"  Mean decoded U fidelity: {np.mean([np.mean(f) for f in stats['fidelities'].values()]):.3f}")
     
     os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
-    torch.save(compressed, output_path)
+    with open(output_path, "xb") as stream:
+        torch.save(compressed, stream)
     out_size = os.path.getsize(output_path) / 1024**2
     print(f"\n  Saved: {output_path} ({out_size:.1f} MB)")
 

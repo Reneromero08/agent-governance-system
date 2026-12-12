@@ -1,42 +1,42 @@
 """MTP Wormhole Correction Tape — K=128 student vs K=256 catalytic teacher."""
-import os
-import torch, math
+import argparse
+import hashlib
 import importlib
-import sys
+import math
 from pathlib import Path
+import sys
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-_MODELS_OVERRIDE = os.environ.get("THOUGHT_MODELS_DIR")
-HOLO = (
-    Path(_MODELS_OVERRIDE)
-    if _MODELS_OVERRIDE
-    else REPO / "THOUGHT/LAB/EIGEN_HOLO/holo/_models"
-)
-_TRUTH = (
-    Path(_MODELS_OVERRIDE)
-    if _MODELS_OVERRIDE
-    else REPO / "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth"
-)
-CATALYTIC = _TRUTH / "qwen_27b_catalytic_k256.holo"
-MTP = HOLO / "qwen_27b_mtp_wormhole_k128.holo"
-OUT = HOLO / "qwen_27b_mtp_correction_tape.pt"
+import torch
 
-# Qwen 3.5 -> Qwen 2.5 weight name mapping
-NAME_MAP = {
-    'mlp.down_proj': 'ffn_down',
-    'mlp.gate_proj': 'ffn_gate', 
-    'mlp.up_proj':   'ffn_up',
-    'self_attn.q_proj': 'attn_q',
-    'self_attn.k_proj': 'attn_k',
-    'self_attn.v_proj': 'attn_v',
-    'self_attn.o_proj': 'attn_output',
-    'linear_attn.in_proj_qkv': 'attn_qkv',
-    'linear_attn.out_proj':   'ssm_out',
-    'linear_attn.in_proj_a':  'ssm_alpha',
-    'linear_attn.in_proj_b':  'ssm_beta',
-    'linear_attn.in_proj_z':  'attn_gate',
-    'linear_attn.conv1d.weight': 'ssm_conv1d',
+lab = str(Path(__file__).resolve().parents[4])
+sys.path.insert(0, lab)
+try:
+    paths = importlib.import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._paths")
+    layers = importlib.import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._wormhole_loader")
+finally:
+    sys.path.remove(lab)
+
+CATALYTIC = paths.CATALYTIC_27B
+MTP = paths.MTP_WORMHOLE
+OUT = paths.HOLO_MODELS / "qwen_27b_mtp_correction_tape.pt"
+
+GGUF_TO_HF = {
+    'ffn_gate.weight':     ('mlp', 'gate_proj'),
+    'ffn_up.weight':       ('mlp', 'up_proj'),
+    'ffn_down.weight':     ('mlp', 'down_proj'),
+    'attn_qkv.weight':     ('linear_attn', 'in_proj_qkv'),
+    'attn_gate.weight':    ('linear_attn', 'in_proj_z'),
+    'ssm_alpha.weight':    ('linear_attn', 'in_proj_a'),
+    'ssm_beta.weight':     ('linear_attn', 'in_proj_b'),
+    'ssm_out.weight':      ('linear_attn', 'out_proj'),
+    'attn_q.weight':       ('self_attn', 'q_proj'),
+    'attn_k.weight':       ('self_attn', 'k_proj'),
+    'attn_v.weight':       ('self_attn', 'v_proj'),
+    'attn_output.weight':  ('self_attn', 'o_proj'),
+    'nextn.eh_proj.weight': ('nextn', 'eh_proj'),
 }
+NAME_MAP = {".".join(path): key for key, path in GGUF_TO_HF.items()}
+
 
 def full_weight(u, svh):
     """Accept canonical k x input and legacy transposed SVh."""
@@ -46,26 +46,50 @@ def full_weight(u, svh):
     return u @ svh
 
 
-def main():
-    lab = str(Path(__file__).resolve().parents[4])
-    sys.path.insert(0, lab)
-    try:
-        layers = importlib.import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._wormhole_loader")
-    finally:
-        sys.path.remove(lab)
-    print(f'Loading teacher: {CATALYTIC}')
-    teacher = torch.load(CATALYTIC, map_location='cpu', weights_only=True)
-    print(f'Loading student: {MTP}')
-    student = torch.load(MTP, map_location='cpu', weights_only=True)
-    print(f'  Teacher: {len(teacher)} keys')
-    print(f'  Student: {len(student)} keys')
+def _rank_one(t_u, t_svh, s_u, s_svh):
+    """Factor the difference through a small core for large low-rank weights."""
+    def orient(u, svh):
+        if svh.shape[0] != u.shape[1]:
+            svh = svh.T
+        if svh.shape[0] != u.shape[1]:
+            raise ValueError("Incompatible MTP factors")
+        return svh.float()
 
+    t_svh, s_svh = orient(t_u, t_svh), orient(s_u, s_svh)
+    if t_u.shape[0] != s_u.shape[0] or t_svh.shape[1] != s_svh.shape[1]:
+        raise ValueError("MTP correction shape mismatch")
+    rank = t_u.shape[1] + s_u.shape[1]
+    if rank < min(t_u.shape[0], t_svh.shape[1]):
+        # delta = [T, -S] @ [T_svh; S_svh]. Keep the two orthogonal bases
+        # outside the SVD, so the largest decomposed matrix is rank by rank.
+        q_left, left = torch.linalg.qr(torch.cat((t_u, -s_u), dim=1).double())
+        q_right, right = torch.linalg.qr(torch.cat((t_svh, s_svh)).T.double())
+        a, values, b = torch.linalg.svd(left @ right.T, full_matrices=False)
+        u, v = q_left @ a[:, 0], q_right @ b[0]
+    else:
+        delta = full_weight(t_u, t_svh) - full_weight(s_u, s_svh)
+        a, values, b = torch.linalg.svd(delta, full_matrices=False)
+        u, v = a[:, 0], b[0]
+    scale = math.sqrt(values[0].item())
+    left, right = (u * scale).half(), (v * scale).half()
+    if not torch.isfinite(left).all() or not torch.isfinite(right).all():
+        raise ValueError("Unrepresentable MTP correction")
+    return {"u": left, "v": right, "s": values[0].item()}
+
+
+def build_tape(teacher_path, student_path, output_path):
+    """Bind full-weight rank-one updates to the exact compressed input."""
+    teacher = torch.load(teacher_path, map_location="cpu", weights_only=True)
+    with Path(student_path).open("rb") as stream:
+        student_sha = hashlib.file_digest(stream, "sha256").hexdigest()
+        stream.seek(0)
+        student = torch.load(stream, map_location="cpu", weights_only=True)
     s_groups, s_svh = layers.parse_groups(student)
 
     expected = layers.teacher_layers(teacher)
     mapped = {}
     for wt, targets in expected.items():
-        tag = NAME_MAP.get(wt.removesuffix(".weight"), wt.removesuffix(".weight"))
+        tag = NAME_MAP.get(wt.removesuffix(".weight"), wt).removesuffix(".weight")
         match = next((key for key in (wt, f"{tag}.weight", tag) if key in s_groups), None)
         if match is None:
             raise ValueError(f"Incomplete MTP correction coverage: missing student {wt} {sorted(targets)}")
@@ -88,32 +112,27 @@ def main():
             t_svh = teacher.get(f"model.language_model.layers.{l}.{wt}.SVh")
             if t_svh is None or s_svh_mat is None:
                 raise ValueError(f"Missing SVh for {wt_25}.L{l}")
-            # Ranks can differ. Both products must recover the same dimensions.
-            W_t = full_weight(targets[l].float(), t_svh)
-            W_s = full_weight(s_U, s_svh_mat)
-            if W_t.shape != W_s.shape:
-                raise ValueError(f"Correction shape mismatch for {wt_25}.L{l}: {W_t.shape} vs {W_s.shape}")
-            u, s, vh = torch.linalg.svd(W_t - W_s, full_matrices=False)
-            scale = math.sqrt(s[0].item())
             tape[f"{wt_25}.L{l}"] = {
-                "u": (u[:, 0] * scale).half(), "v": (vh[0, :] * scale).half(), "s": s[0].item()
+                "space": "weight", "student_sha256": student_sha,
+                **_rank_one(targets[l].float(), t_svh, s_U, s_svh_mat),
             }
 
     total_entries = len(tape)
     count = sum(map(len, expected.values()))
     print(f"MTP correction coverage: {total_entries}/{count} teacher layers")
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    torch.save(tape, OUT)
-    print(f"  Mapped: {len(mapped)} weight types")
-    print(f'  Tape entries: {total_entries} layers')
-    print(f'  File: {OUT} ({Path(OUT).stat().st_size/1024:.0f} KB)')
+    with Path(output_path).open("xb") as stream:
+        torch.save(tape, stream)
+    return tape
 
-    # Show signal strength
-    svals = [v['s'] for v in tape.values()]
-    if svals:
-        print(f'  Signal: min={min(svals):.2f} max={max(svals):.2f} mean={sum(svals)/len(svals):.2f}')
-        print(f'  Strong signal (>1.0): {sum(1 for s in svals if s>1.0)}/{len(svals)} layers')
+
+def main(argv=()):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--teacher", type=Path, default=CATALYTIC)
+    parser.add_argument("--mtp", type=Path, default=MTP)
+    parser.add_argument("--output", type=Path, default=OUT)
+    args = parser.parse_args(argv)
+    build_tape(args.teacher, args.mtp, args.output)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

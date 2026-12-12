@@ -4,14 +4,12 @@ import importlib
 import json
 import math
 from pathlib import Path
-import string
 import sys
 
 import pytest
 
 torch = pytest.importorskip("torch")
 LAB = Path(__file__).resolve().parents[3]
-MERA = "CAT_CAS.4_holographic.33_mera_compression."
 WT = "mlp.down_proj.weight"
 
 
@@ -25,60 +23,15 @@ def runner():
     return importlib.import_module("EIGEN_HOLO.holo.analysis.bench_compare")
 
 
-def build_fixture(root):
-    """Write a complete tiny checkpoint. The rank-one student deliberately loses information."""
-    hf = pytest.importorskip("transformers")
-    save_file = pytest.importorskip("safetensors.torch").save_file
-    config = hf.Qwen2Config(vocab_size=64, hidden_size=16, num_attention_heads=2,
-                            num_key_value_heads=2, num_hidden_layers=3, intermediate_size=32,
-                            eos_token_id=0, pad_token_id=0, bos_token_id=0)
-    config.save_pretrained(root)
-    vocab = {t: i for i, t in enumerate(["<|endoftext|>", *string.ascii_letters, "Ġ", ".", ","])}
-    tokenizer = hf.Qwen2Tokenizer(vocab=vocab, merges=[])
-    tokenizer.save_pretrained(root)
-    teacher = {}
-    with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(42)
-        model = hf.AutoModelForCausalLM.from_config(config)
-        for name, module in model.model.layers[0].named_modules():
-            if not isinstance(module, torch.nn.Linear):
-                continue
-            wt = name + ".weight"
-            u = torch.eye(module.out_features, 2)
-            svh = (torch.randn(2, module.in_features) * 0.12).half()
-            for i, matrix in enumerate((u, u @ torch.tensor([[0., -1.], [1., 0.]]), -u)):
-                prefix = f"model.language_model.layers.{i}.{wt}"
-                teacher[prefix + ".U"] = matrix.half()
-                teacher[prefix + ".SVh"] = svh
-                layer = model.model.layers[i].get_submodule(name)
-                layer.weight.data.copy_(matrix @ svh.float())
-    # Split patched and unpatched weights to distinguish opened and unused shards.
-    index = {}
-    for patchable, filename in [(True, "projections.safetensors"), (False, "base.safetensors")]:
-        state = {k: v.contiguous() for k, v in model.state_dict().items()
-                 if (k.replace("model.", "model.language_model.", 1) + ".U" in teacher) == patchable}
-        save_file(state, root / filename)
-        index.update(dict.fromkeys(state, filename))
-    (root / "model.safetensors.index.json").write_text(json.dumps({"weight_map": index}))
-    writer = importlib.import_module(MERA + "7_modular_compress")
-    compressed, _ = writer.compress_holo_modular(teacher, {"llm": writer.MODULES["llm"]}, lora_rank=1)
-    torch.save(teacher, root / "teacher.holo")
-    torch.save(compressed, root / "compressed.holo")
-    temporal = importlib.import_module(MERA + "15_temporal_calibration")
-    temporal.calibrate_and_merge(root / "teacher.holo", root / "compressed.holo", root / "calibrated.holo")
-    cal = importlib.import_module("EIGEN_HOLO.holo.pipeline.04_calibrate.autotune")
-    tokens = tokenizer(cal.TEXTS, return_tensors="pt", padding=True, truncation=True, max_length=48)
-    cal.calibrate(root, root / "teacher.holo", root / "compressed.holo", root / "autotuned.holo",
-                  tokens, epochs=3, lr=0.01)
-    return {name: root / (name + ".holo") for name in ("compressed", "calibrated", "autotuned")}
-
-
 @pytest.fixture(scope="module")
 def checkpoint(tmp_path_factory):
     root = tmp_path_factory.mktemp("qwen")
     sys.path.insert(0, str(LAB))
     try:
-        return root, build_fixture(root)
+        pytest.importorskip("transformers")
+        pytest.importorskip("safetensors")
+        ranks = importlib.import_module("EIGEN_HOLO.holo.analysis.bench_ranks")
+        return root, ranks.build_fixture(root)
     finally:
         sys.path.remove(str(LAB))
 
@@ -249,3 +202,78 @@ def test_entries_require_explicit_inputs(entry, monkeypatch):
     with pytest.raises(SystemExit) as error:
         module.main([])
     assert error.value.code == 2
+
+
+def test_mtp_weight_corrections_round_trip_gguf_names(checkpoint, runner, tmp_path):
+    root, paths = checkpoint
+    writer = importlib.import_module("EIGEN_HOLO.holo.pipeline.03_wormhole.mtp_correction")
+    infer = importlib.import_module("EIGEN_HOLO.holo.pipeline.03_wormhole.mtp_infer")
+    original = torch.load(paths["compressed"], weights_only=True)
+    student = tmp_path / "mtp.holo"
+    tape = tmp_path / "corrections.pt"
+    report = tmp_path / "run.json"
+    gguf = {}
+    for key, value in original.items():
+        base, suffix = key.split(".weight.")
+        gguf[writer.NAME_MAP[base] + "." + suffix] = value
+    torch.save(gguf, student)
+    teacher = root / "teacher.holo"
+    writer.main(["--teacher", str(teacher), "--mtp", str(student), "--output", str(tape)])
+    args = ["--model-dir", str(root), "--mtp", str(student), "--teacher", str(teacher),
+            "--max-new-tokens", "1", "--report", str(report)]
+    infer.main(args + ["--corrections", str(tape)])
+    corrected = json.loads(report.read_text())["variants"]["mtp"]
+    assert corrected["correction_space"] == "weight"
+    assert corrected["patched"] == len(corrected["fidelity"]["projections"]) == 21
+    assert corrected["fidelity"]["collapsed"] == []
+    assert corrected["fidelity"]["relative_error"] < .001
+    assert hashlib.sha256(tape.read_bytes()).hexdigest() in {v["sha256"] for v in corrected["files"]}
+    load = runner.patcher.load_local_model
+    kwargs = dict(variant="mtp", wormhole_paths={"llm": student}, resolve=infer.find_wt_name)
+    base, _ = load(root, **kwargs)
+    patched, _ = load(root, **kwargs, correction_path=tape)
+    layer = patched.model.layers[1].mlp.down_proj
+    delta = torch.load(tape, weights_only=True)["ffn_down.weight.L1"]
+    assert delta["s"] > 0
+    # Direct dense reference including bias. The scale is already in the vectors.
+    dense = layer.U @ layer.SVh + torch.outer(delta["u"].float(), delta["v"].float())
+    x = torch.arange(64, dtype=torch.float32).reshape(1, 2, 32) / 64
+    torch.testing.assert_close(layer(x), torch.nn.functional.linear(x, dense, layer.bias))
+    assert not torch.equal(layer(x), base.model.layers[1].mlp.down_proj(x))
+    assert runner._weights(patched)[1] > runner._weights(base)[1]
+    with pytest.raises(ValueError, match="bound"):
+        load(root, **(kwargs | {"wormhole_paths": {"llm": paths["compressed"]}}), correction_path=tape)
+
+    for problem in ("space", "shape", "nonfinite", "coverage"):
+        broken = torch.load(tape, weights_only=True)
+        entry = broken["ffn_down.weight.L1"]
+        if problem == "space":
+            entry["space"] = "U"
+        elif problem == "shape":
+            entry["v"] = torch.ones(2)
+        elif problem == "nonfinite":
+            entry["u"][0] = float("nan")
+        else:
+            broken.pop("ffn_down.weight.L1")
+        torch.save(broken, tmp_path / problem)
+        with pytest.raises(ValueError, match="space|shape|Nonfinite|coverage"):
+            load(root, **kwargs, correction_path=tmp_path / problem)
+
+
+def test_rank_sweep_checks_inputs_and_repeatability(tmp_path):
+    pytest.importorskip("transformers")
+    pytest.importorskip("safetensors")
+    ranks = importlib.import_module("EIGEN_HOLO.holo.analysis.bench_ranks")
+    dest = tmp_path / "sweep"
+    with pytest.raises(ValueError):
+        ranks.sweep(dest, width=2, ranks=(1, 3))
+    assert not dest.exists()
+    summary = ranks.sweep(dest, repeats=1, max_new_tokens=1)
+    low, high = (summary["ranks"][i]["variants"] for i in (1, 2))
+    assert low["compressed"]["relative_error"] > low["mtp"]["relative_error"]
+    assert low["calibrated"]["relative_error"] <= low["compressed"]["relative_error"]
+    assert high["compressed"]["relative_error"] == 0
+    assert low["original"]["nll"] == high["original"]["nll"]
+    assert all(item["collapsed"] == 0 for item in low.values())
+    with pytest.raises(FileExistsError):
+        ranks.sweep(dest)

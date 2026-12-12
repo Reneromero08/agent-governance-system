@@ -167,7 +167,44 @@ def teacher_layers(teacher, prefix="model.language_model.layers"):
     return dict(by_type)
 
 
-def compare_layers(teacher, groups, prefix="model.language_model.layers"):
+def projection_error(target_u, target_svh, u, svh):
+    """Squared Frobenius errors via small Gram matrices, without expanding W."""
+    factors = (target_u, target_svh, u, svh)
+    if not all(torch.is_tensor(x) and x.ndim == 2 and x.numel() for x in factors):
+        raise ValueError("Missing or invalid projection factor")
+    if (target_u.shape[1] != target_svh.shape[0] or u.shape[1] != svh.shape[0]
+            or target_u.shape[0] != u.shape[0] or target_svh.shape[1] != svh.shape[1]):
+        raise ValueError("Incompatible projection factors")
+    a, b, c, d = (x.double() for x in factors)
+
+    def inner(left, right, other_left, other_right):
+        return ((left.T @ other_left) * (right @ other_right.T)).sum().item()
+
+    target = inner(a, b, a, b)
+    actual = inner(c, d, c, d)
+    error = target + actual - 2 * inner(a, b, c, d)
+    if not all(math.isfinite(v) for v in (target, actual, error)):
+        raise ValueError("Nonfinite projection")
+    return dict(target_sq=max(target, 0.), actual_sq=max(actual, 0.), error_sq=max(error, 0.))
+
+
+def projection_summary(report):
+    """Aggregate by squared weight norm. Preserve IDs of lost projections."""
+    require_complete(report)
+    target = error = 0.
+    collapsed = []
+    for wt, info in report.items():
+        for layer, item in info["weights"].items():
+            target += item["target_sq"]
+            error += item["error_sq"]
+            if item["target_sq"] > 0 and item["actual_sq"] == 0:
+                collapsed.append(f"{wt}.L{layer}")
+    return dict(relative_error=math.sqrt(error / target) if target else None,
+                error_sq=error, target_sq=target, collapsed=collapsed,
+                count=sum(info["n"] for info in report.values()))
+
+
+def compare_layers(teacher, groups, prefix="model.language_model.layers", *, shared=None):
     """Report both sides of the match. Never score an incomplete type as complete."""
     expected = teacher_layers(teacher, prefix)
     if not expected:
@@ -178,7 +215,7 @@ def compare_layers(teacher, groups, prefix="model.language_model.layers"):
         present = set(layer_ids(groups[wt])) if wt in groups else set()
         missing_student = sorted(targets.keys() - present)
         missing_teacher = sorted(present - targets.keys())
-        scores, invalid = {}, []
+        scores, invalid, weights = {}, [], {}
         if wt in groups:
             for layer, u in iter_layers(groups[wt]):
                 if layer not in targets:
@@ -187,6 +224,13 @@ def compare_layers(teacher, groups, prefix="model.language_model.layers"):
                 if target.shape != u.shape:
                     invalid.append(layer)
                     continue
+                if shared is not None:
+                    try:
+                        weights[layer] = projection_error(
+                            target, teacher.get(f"{prefix}.{layer}.{wt}.SVh"), u, shared.get(wt))
+                    except ValueError:
+                        invalid.append(layer)
+                        continue
                 score = torch.nn.functional.cosine_similarity(target.flatten(), u.flatten(), dim=0)
                 if torch.isfinite(score):
                     scores[layer] = score.item()
@@ -197,7 +241,7 @@ def compare_layers(teacher, groups, prefix="model.language_model.layers"):
         report[wt] = {
             "n": len(scores), "expected": len(targets), "complete": complete,
             "missing_student": missing_student, "missing_teacher": missing_teacher,
-            "invalid": invalid, "scores": scores,
+            "invalid": invalid, "scores": scores, "weights": weights,
             "mean": values.mean().item() if complete else None,
             "std": values.std(correction=0).item() if complete else None,
             "min": values.min().item() if complete else None,

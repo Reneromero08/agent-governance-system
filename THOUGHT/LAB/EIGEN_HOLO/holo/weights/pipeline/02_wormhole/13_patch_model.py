@@ -19,6 +19,8 @@ class WormholeLinear(nn.Module):
         super().__init__()
         if U.ndim != 2 or SVh.ndim != 2 or U.shape[1] != SVh.shape[0]:
             raise ValueError(f"Invalid HoloLinear factor shapes: U={tuple(U.shape)}, SVh={tuple(SVh.shape)}")
+        self.register_buffer("correction_u", None)
+        self.register_buffer("correction_v", None)
         self.U = nn.Parameter(U, requires_grad=False)
         self.SVh = SVh if isinstance(SVh, nn.Parameter) else nn.Parameter(SVh, requires_grad=False)
         if bias is not None:
@@ -34,6 +36,8 @@ class WormholeLinear(nn.Module):
             )
         out = torch.matmul(x, self.SVh.t())
         out = torch.matmul(out, self.U.t())
+        if self.correction_u is not None:
+            out = out + (x @ self.correction_v).unsqueeze(-1) * self.correction_u
         if self.bias is not None:
             out = out + self.bias
         return out
@@ -110,7 +114,7 @@ def map_wt_to_hf(wormhole_wt, config):
 
 def patch_model_with_wormhole(model, wormhole_groups, shared_svh, device='cuda', *,
                               resolve=None, corrections=None, dtype=torch.bfloat16,
-                              strict=False, weight_types=None):
+                              strict=False, weight_types=None, correction_space="U"):
     """Walk each weight type once, even when model modules are interleaved."""
     targets = defaultdict(dict)
     aliases = {_layers._qualified_type(key): key for key in wormhole_groups}
@@ -120,7 +124,11 @@ def patch_model_with_wormhole(model, wormhole_groups, shared_svh, device='cuda',
             continue
         wt, layer = target
         if resolve is not None:
-            wt = resolve(name, layer)
+            mapped = resolve(name, layer)
+            if wt not in wormhole_groups:
+                wt = mapped
+                if wt and wt not in wormhole_groups and wt.removesuffix(".weight") in wormhole_groups:
+                    wt = wt.removesuffix(".weight")
         elif wt not in wormhole_groups and wt.startswith(_layers._VISION):
             wt = aliases.get(wt, wt)
         if wt is None:
@@ -169,23 +177,35 @@ def patch_model_with_wormhole(model, wormhole_groups, shared_svh, device='cuda',
             name, module = locations[layer]
             if (u.shape[0], svh.shape[-1]) != tuple(module.weight.shape):
                 raise ValueError(f"Compressed weight shape mismatch for {name}")
+            update = None
             if corrections is not None:
                 correction = corrections.get(f"{wt}.L{layer}")
                 if strict and (not isinstance(correction, dict) or
                                not all(torch.is_tensor(correction.get(k)) for k in ("u", "v"))):
                     raise ValueError(f"Invalid correction for {wt}.L{layer}")
                 if correction is not None:
-                    # The writer splits sqrt(s) between u and v. Never apply s twice.
-                    delta = torch.outer(correction["u"].float(), correction["v"].float())
-                    if delta.shape != u.shape:
+                    if correction.get("space", "U") != correction_space:
+                        raise ValueError(f"Correction space mismatch for {name}")
+                    # Both writers already split sqrt(s) between the two vectors.
+                    left, right = correction["u"], correction["v"]
+                    shape = module.weight.shape if correction_space == "weight" else u.shape
+                    if left.shape != (shape[0],) or right.shape != (shape[1],):
                         raise ValueError(f"Correction shape mismatch for {name}")
-                    u = u + delta
+                    if correction_space == "weight":
+                        update = (left.to(device=device, dtype=dtype), right.to(device=device, dtype=dtype))
+                        if not all(torch.isfinite(t).all() for t in update):
+                            raise ValueError(f"Nonfinite correction for {name}")
+                    else:
+                        u = u + torch.outer(left.float(), right.float())
             if strict and not torch.isfinite(u.to(dtype=dtype)).all():
                 raise ValueError(f"Nonfinite reconstruction for {name}")
             bias = module.bias
             if bias is not None and not bias.is_meta:
                 bias = bias.to(device=device, dtype=dtype)
             wl = WormholeLinear(u.to(device=device, dtype=dtype), svh, bias)
+            if update is not None:
+                wl.correction_u, wl.correction_v = update
+                total_params_comp += sum(t.numel() for t in update)
             wl.wormhole_key = (wt, layer)
             parent, _, field = name.rpartition(".")
             setattr(model.get_submodule(parent), field, wl)
@@ -314,8 +334,11 @@ def load_local_model(model_dir, *, variant, wormhole_paths=None, correction_path
             raise ValueError("The original model cannot have cassette inputs")
     elif not paths:
         raise ValueError(f"A cassette is required for {variant}")
-    if (variant == "corrected") != (correction_path is not None):
-        raise ValueError("A correction tape is required only for corrected inference")
+    if variant == "corrected" and correction_path is None:
+        raise ValueError("A correction tape is required for corrected inference")
+    if correction_path is not None and variant not in {"corrected", "mtp"}:
+        raise ValueError("A correction tape requires corrected or MTP inference")
+    space = "weight" if variant == "mtp" else "U"
 
     root = Path(model_dir)
     inputs = _Inputs()
@@ -338,6 +361,12 @@ def load_local_model(model_dir, *, variant, wormhole_paths=None, correction_path
         corrections = torch.load(correction_path, map_location="cpu", weights_only=True)
         if not isinstance(corrections, dict) or not corrections:
             raise ValueError("Missing or invalid correction tape")
+        if variant == "mtp":
+            if len(paths) != 1 or any(
+                not isinstance(entry, dict) or entry.get("student_sha256") != inputs.files[0]["sha256"]
+                for entry in corrections.values()
+            ):
+                raise ValueError("MTP correction tape is not bound to this student")
 
     inputs.record(root / "config.json", "config")
     config = AutoConfig.from_pretrained(root, local_files_only=True)
@@ -352,7 +381,7 @@ def load_local_model(model_dir, *, variant, wormhole_paths=None, correction_path
             weight_types = set(groups)
         model, stats = patch_model_with_wormhole(
             model, groups, shared, device, dtype=dtype, corrections=corrections, resolve=resolve,
-            strict=True, weight_types=weight_types)
+            strict=True, weight_types=weight_types, correction_space=space)
     else:
         stats = dict(patched=0, skipped=0, params_orig=0, params_comp=0, compression=1.0)
     load_remaining(model, root, device, record_file=inputs.record)
@@ -363,7 +392,7 @@ def load_local_model(model_dir, *, variant, wormhole_paths=None, correction_path
                      for wt, i in [m.wormhole_key])
     if paths and (not patched or len(patched) != stats["patched"]):
         raise ValueError("No verified projections installed")
-    stats.update(variant=variant, patched_keys=patched, files=inputs.files, dtype=str(dtype))
+    stats.update(correction_space=space if corrections else None, variant=variant, patched_keys=patched, files=inputs.files, dtype=str(dtype))
     return model.eval(), stats
 
 

@@ -152,8 +152,8 @@ Python syntax trees. Git's line-ending normalization made three of those 13
 byte-identical in history too. All 29 now share the
 [pipeline implementations](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/).
 The [MERA scripts](../CAT_CAS/4_holographic/33_mera_compression/) retain
-their filenames and command entry points. The graph checks all 35 imports,
-including four earlier repairs and both model patchers.
+their filenames and command entry points. The graph checks 36 imports,
+including the two model patchers and the expert residual writer.
 
 Autotune imports MERA's `8_modular_decoder.py`, which delegates to the pipeline.
 In a specified module directory it prefers cavity files and falls back to
@@ -262,7 +262,7 @@ log likelihood (NLL) is better. Greedy throughput includes prompt processing
 and counts actual tokens emitted after warmup. Memory counts distinct model
 tensor storage once. Process RSS, when available, includes allocator overhead.
 
-Two offline CPU runs of the [three-layer Qwen2 fixture](../EIGEN_HOLO/holo/tests/test_inference_benchmark.py)
+At `00a4205f`, two offline CPU runs of the [three-layer Qwen2 fixture](../EIGEN_HOLO/holo/tests/test_inference_benchmark.py)
 with seed 42 produced identical state hashes, evaluation scores and
 generated tokens. Each compressed variant covered 21 of 21 projections.
 These 358 next-token predictions validate the measurement code only.
@@ -273,6 +273,69 @@ These 358 next-token predictions validate the measurement code only.
 | Compressed | 4.14741 | 63.97% | 13,728 |
 | Temporal | 4.14948 | 63.69% | 13,728 |
 | Autotuned | 4.14517 | 69.27% | 13,728 |
+
+### Rotation rank and decoded weight error · 2026-12-12
+
+The earlier rank-one run installed 21 projections, but its third layer had
+seven zero weight matrices. The [shared encoder](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/7_modular_compress.py)
+now carries the actual reconstruction forward. It evaluates stored factors
+after rounding and truncation, checks skips and tries a two-bit residual
+or a fresh anchor when a transition fails. An anchor stores the full U for
+that layer. The report records how often the requested rank was used.
+
+[Temporal calibration](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/15_temporal_calibration.py)
+measures the whole linear map `W = U @ SVh`. A shared update that increases
+any layer's squared weight error leaves the original group in place.
+The loader checks the exported file again. Autotuning optimizes hidden
+states separately and can change weight error in either direction.
+
+Run the [rank comparison](../EIGEN_HOLO/holo/analysis/bench_ranks.py)
+with two new output directories under a managed disk Scratch payload.
+
+```sh
+../../.venv-linux/bin/python -B EIGEN_HOLO/holo/analysis/bench_ranks.py \
+  --output "$PAYLOAD/width2" --width 2 --ranks 1 2
+../../.venv-linux/bin/python -B EIGEN_HOLO/holo/analysis/bench_ranks.py \
+  --output "$PAYLOAD/width8" --width 8 --ranks 1 2 4 8
+```
+
+Width is the number of columns in U. Within each width the dense checkpoint
+and evaluation tokens are fixed. Each row uses seed 42, six held-out texts,
+three greedy repetitions and up to 12 new tokens per text. Relative error is
+the Frobenius norm of the difference divided by the teacher norm, accumulated
+over 21 projections. Zero collapsed projections were observed in all six runs.
+These are synthetic CPU checks. Timing varies by run.
+
+| Width | Requested rank | Full anchors | Compressed error | With MTP correction | Compressed NLL | With MTP correction | Compressed tokens/s | Compressed tensor bytes |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 1 | 7 | 57.735% | 0.017% | 4.15156 | 4.14281 | 858 | 13,728 |
+| 2 | 2 | 7 | 0% | 0% | 4.14280 | 4.14280 | 809 | 13,728 |
+| 8 | 1 | 21 | 0% | 0% | 4.15504 | 4.15504 | 949 | 27,168 |
+| 8 | 2 | 21 | 0% | 0% | 4.15504 | 4.15504 | 967 | 27,168 |
+| 8 | 4 | 7 | 58.905% | 44.975% | 4.18083 | 4.17134 | 944 | 27,168 |
+| 8 | 8 | 7 | 0% | 0% | 4.15504 | 4.15504 | 909 | 27,168 |
+
+The width-eight runs at ranks one and two stored every layer as an anchor.
+Their zero error gives no evidence of successful low-rank transport.
+Rotation rank changes the encoding on disk. The runtime reconstructs U at
+its full width. Dense tensors used 39,968 bytes. MTP updates added 3,264
+bytes to each compressed model. In the width-two rank-one case, temporal
+calibration retained the student and autotuning reached 4.14067 NLL with
+59.604% weight error. The original model scored 4.14280 NLL.
+
+For an existing local model, pass `--teacher` to the comparison for the
+per-layer error report. Generate a new tape with [mtp_correction.py](../EIGEN_HOLO/holo/pipeline/03_wormhole/mtp_correction.py)
+using `--teacher`, `--mtp` and `--output`. Supply it as `--mtp-corrections` to
+the comparison or `--corrections` to [mtp_infer.py](../EIGEN_HOLO/holo/pipeline/03_wormhole/mtp_infer.py).
+The tape carries the student file's SHA-256 and applies a rank-one update to
+the full weight. Regenerate older unbound MTP tapes at a new path. Ordinary
+correction tapes still update U.
+
+The three [expert residual entry points](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_residual_correct.py)
+share a separate local writer. Use `--model-dir`, `--shards-dir`, a new
+`--output` path and optionally `--rank` (default 4). This writer compares
+the numeric safetensors entries with the scaled expert factors. It rejects
+missing factors and shape mismatches. Its output uses the expert Ur/Vhr format.
 
 ### Review queue
 

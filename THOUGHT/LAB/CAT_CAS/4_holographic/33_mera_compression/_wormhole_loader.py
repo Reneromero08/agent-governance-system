@@ -13,6 +13,8 @@ finally:
 
 teacher_layers = _impl.teacher_layers
 compare_layers = _impl.compare_layers
+projection_error = _impl.projection_error
+projection_summary = _impl.projection_summary
 require_complete = _impl.require_complete
 parse_groups = _impl.parse_groups
 layer_ids = _impl.layer_ids

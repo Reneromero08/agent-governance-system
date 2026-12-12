@@ -13,11 +13,17 @@ from pathlib import Path
 
 
 def compute_calibration(catalytic_path, wormhole_path, device='cpu'):
-    """Measure U cosine fidelity only after accounting for every teacher layer."""
+    """Report U cosine similarity and the error of deployed U @ SVh."""
     cat = torch.load(catalytic_path, map_location="cpu", weights_only=True)
     worm = torch.load(wormhole_path, map_location="cpu", weights_only=True)
-    groups, _ = _layers.parse_groups(worm)
-    report = _layers.compare_layers(cat, groups)
+    return _measure(cat, worm)
+
+
+def _measure(cat, worm, *, verbose=True):
+    groups, shared = _layers.parse_groups(worm)
+    report = _layers.compare_layers(cat, groups, shared=shared)
+    if not verbose:
+        return report
     count = sum(info["n"] for info in report.values())
     expected = sum(info["expected"] for info in report.values())
     print(f"Calibration coverage: {count}/{expected} teacher layers")
@@ -30,7 +36,9 @@ def compute_calibration(catalytic_path, wormhole_path, device='cpu'):
         print(f"  {wt}: {info['n']}/{info['expected']} {detail}")
     if all(info["complete"] for info in report.values()):
         mean = sum(sum(info["scores"].values()) for info in report.values()) / count
+        summary = _layers.projection_summary(report)
         print(f"  Global U fidelity: {mean:.4f}")
+        print(f"  Relative weight error: {summary['relative_error']}, collapsed: {summary['collapsed']}")
     return report
 
 
@@ -45,7 +53,10 @@ def apply_calibration(tuner, calibration):
         if wt not in tuner._wt_map: continue
         tw = tuner._tw(wt)
         
-        fid = info['mean']
+        weights = info["weights"].values()
+        target = sum(x["target_sq"] for x in weights)
+        error = sum(x["error_sq"] for x in weights)
+        fid = 1.0 - (error / target) ** 0.5 if target else 1.0
         # Ramp from full suppression at 0.7 to pass-through at 0.9.
         gate_strength = max(0.0, min(1.0, (fid - 0.7) / 0.2))  # ramp 0.7->0.9
         
@@ -63,37 +74,63 @@ def apply_calibration(tuner, calibration):
     return applied
 
 
-def calibrate_and_merge(catalytic_path, wormhole_llm_path, output_path):
-    """
-    Full pipeline: compute calibration, apply to tuneable, merge into wormhole.
-    Returns calibrated wormhole file.
-    """
-    import importlib
-    
-    calibration = compute_calibration(catalytic_path, wormhole_llm_path)
-    
-    _layers.require_complete(calibration)
+def _regressed(before, after):
+    """A shared projection is eligible only if every layer is at least as good."""
+    if before.keys() != after.keys():
+        raise ValueError("Calibration changed projection coverage")
+    for layer, item in before.items():
+        new = after[layer]
+        if new["target_sq"] and not new["actual_sq"]:
+            return True
+        if new["error_sq"] > item["error_sq"] + 1e-12 * item["target_sq"]:
+            return True
+    return False
 
-    # Load wormhole into tuneable session
+
+def calibrate_and_merge(catalytic_path, wormhole_llm_path, output_path):
+    """Score the stored candidate, then export only non-regressing weight types."""
+    import importlib
+
+    teacher = torch.load(catalytic_path, map_location="cpu", weights_only=True)
+    original = torch.load(wormhole_llm_path, map_location="cpu", weights_only=True)
+    calibration = _measure(teacher, original)
+    _layers.require_complete(calibration)
+    if _layers.projection_summary(calibration)["collapsed"]:
+        raise ValueError("Collapsed input projection. Recompress the student first.")
     graph_mod = (importlib.import_module(".9_catalytic_graph_loader", __package__)
                  if __package__ else importlib.import_module("9_catalytic_graph_loader"))
     tuneable_mod = (importlib.import_module(".11_tuneable_wormhole", __package__)
                     if __package__ else importlib.import_module("11_tuneable_wormhole"))
-    
-    print(f"\nLoading wormhole into catalytic session...")
-    graph = graph_mod.load_graph({"llm": wormhole_llm_path})
+    graph = graph_mod.graph_from_tensors("llm", original)
     session = graph_mod.CatalyticSession(graph=graph)
     try:
         session.borrow("llm")
         tuner = tuneable_mod.TuneableWormhole(session, "llm", lora_rank=8)
         if apply_calibration(tuner, calibration) != len(calibration):
             raise ValueError("Missing tuneable weight types")
-        tuner.merge_to_wormhole(output_path)
+        candidate = tuner.merged_state()
     finally:
         session.close()
 
-    print("Post-merge verification")
-    _layers.require_complete(compute_calibration(catalytic_path, output_path))
+    trial = _measure(teacher, candidate, verbose=False)
+    _layers.require_complete(trial)
+    for wt, before in calibration.items():
+        if _regressed(before["weights"], trial[wt]["weights"]):
+            print(f"Keeping original {wt} because calibration increased projection error")
+            for key in set(candidate) | set(original):
+                if key == wt + ".SVh" or key.startswith(wt + ".L"):
+                    if key in original:
+                        candidate[key] = original[key]
+                    else:
+                        candidate.pop(key)
+    with Path(output_path).open("xb") as stream:
+        torch.save(candidate, stream)
+    del candidate
+    restored = _measure(teacher, torch.load(output_path, map_location="cpu", weights_only=True))
+    _layers.require_complete(restored)
+    for wt, before in calibration.items():
+        if _regressed(before["weights"], restored[wt]["weights"]):
+            raise ValueError(f"Reloaded projection regressed for {wt}")
     return output_path
 
 
