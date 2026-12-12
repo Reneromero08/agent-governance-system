@@ -116,6 +116,20 @@ python3 -B ../other.py --check"""
             "(cd ../.. && python3 -B -m CAT_CAS.tools.check_compass_generation)"])
         self.assertIsNone(group["case"])
 
+    def test_query_audit_selects_both_experiments_without_changing_their_pins(self):
+        names = ("challenge_memory", "timing_inquiry")
+        saved = {name: replay.read_manifest(name) for name in names}
+        entry = replay.CASES[names[0]].alternative
+        core = Path("CAT_CAS/_lib/compass_query_audit.py")
+        self.g.edge(entry, core, "imports")
+        groups = replay.effects(self.g, [core], saved)
+        self.assertEqual({group["case"] for group in groups}, set(names))
+        for group in groups:
+            name = group["case"]
+            self.assertEqual(replay.CASES[name].alternative, entry)
+            self.assertTrue({entry, core}.isdisjoint(replay.frozen_files(saved[name])))
+            self.assertTrue(any(f"audit_compass_queries {name})" in cmd for cmd in group["commands"]))
+
     def test_binary_json_fixture_does_not_block_other_experiments(self):
         bad = self.home / "padded.json"
         data = {replay.LAB / bad: b'{"x": 1}\x98', replay.LAB / self.record: b"{}",

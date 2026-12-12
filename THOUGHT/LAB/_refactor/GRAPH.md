@@ -91,6 +91,8 @@ python3 -B _refactor/replay_audit.py inspect "$bands/spectral_160_170/evaluate_b
 | online_map | 61 | 17 | `13629755` |
 | adaptive_memory | 67 | 19 | `94ee5372` |
 | rule_recall | 68 | 19 | `050c51f4` |
+| challenge_memory | 71 | 20 | `e385ff17` |
+| timing_inquiry | 75 | 20 | `5a18eea5` |
 
 The two spectral cases share the same six supplemental files. The strategy
 case follows the shared verifier through FormalGen and its receipt loader.
@@ -254,6 +256,39 @@ filters compatible rules after each purchase and recomputes all 109 score
 groups. Actions and the report match byte for byte. Strict early recall
 succeeded in 58 of 64 streams. On shuffled panels, false recall occurred
 on 90 of 1,922 forecasts across 42 of 64 streams.
+
+### Active question audits
+
+The [independent query audit](../CAT_CAS/tools/audit_compass_queries.py)
+reconstructs decisions from public panels and previously purchased answers.
+It checks two 16-site probability vectors per decision, the recall forecast
+and the live forecast. It then checks the raw measurements and reproduces
+both experiments' score reports and audit receipts byte for byte.
+
+| Frozen experiment | Decisions | Probability vectors | Score groups | Files checked against Git |
+|---|---:|---:|---:|---:|
+| [Challenge Memory](replay_manifests/challenge_memory.json) | 81,920 | 163,840 | 52 | 147 |
+| [Timing Inquiry](replay_manifests/timing_inquiry.json) | 163,840 | 327,680 | 48 | 162 |
+
+Both historical audits import seven names from Rule Recall's `reconstruct.py`.
+That import accounts for the same 62 reachable Python files in each audit.
+The shared path has three explicit Python files. Fresh imports load five
+Lab files including package initialization, across two directories. The
+original audits load 74 and 77 Lab files across 23 and 24 directories.
+The historical verifiers and Lean checks remain separate.
+
+```sh
+python3 -B -m CAT_CAS.tools.audit_compass_queries
+python3 -B _refactor/replay_audit.py impact CAT_CAS/_lib/compass_query_audit.py
+python3 -B _refactor/replay_audit.py audit challenge_memory
+python3 -B _refactor/replay_audit.py audit timing_inquiry
+python3 -B -m pytest -p no:cacheprovider -q CAT_CAS/tests/test_compass_query_audit.py
+```
+
+The Timing Inquiry audit checks threshold selection and the control coin
+against the frozen training totals. To reproduce the fit from the earlier
+streams, run `python3 -B train_timing.py` in
+[Timing Inquiry](../CAT_CAS/active/birth_of_a_compass/timing_inquiry).
 
 ### Compass measurement generation · 2026-12-12
 

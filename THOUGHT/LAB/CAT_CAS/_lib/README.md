@@ -81,6 +81,26 @@ the [schedule and hidden faces](compass_recall_panels.py) with the evaluator.
 To check the generation and restoration of only those panels, run
 `python3 -B -m CAT_CAS.tools.check_compass_generation rule_recall`.
 
+## Independently checking active questions
+
+Run `python3 -B -m CAT_CAS.tools.audit_compass_queries` from `THOUGHT/LAB`.
+Pass `challenge_memory` or `timing_inquiry` to select one frozen experiment.
+
+The [query verifier](compass_query_audit.py) independently reconstructs the
+96 signed translations, the active and dormant states and the candidates
+compatible with the last five purchases. It chooses the next question for
+every reader before applying any answers. Readers share immutable state
+only while their purchase histories agree.
+
+The [driver](../tools/audit_compass_queries.py) checks the action and forecast
+hashes before opening the raw panels. The [scoring pass](compass_query_scores.py)
+checks each purchased bit against its hidden world and recomputes losses,
+events and decision criteria. Keep these modules independent of the live
+predictor when adding policies. The recorded dependency lists, test commands
+and scope of each audit are in the [graph guide](../../_refactor/GRAPH.md#active-question-audits).
+
+## Recording Compass inputs
+
 For a single journal, call `report, raw = inputs.journal(home, report_sha)`
 on a new `Measurements()` instance. Use a Lab-relative experiment directory
 and a trusted report digest. For split experiments, open the report with
