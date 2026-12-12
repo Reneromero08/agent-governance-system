@@ -1,0 +1,60 @@
+{
+  "code": "f5f17ecd10434fe4f7b9717ebf7f789ba2824e3313c61691f7f7ab5176e8db78",
+  "dependencies": {
+    "allMatch": [
+      "propext",
+      "Quot.sound"
+    ],
+    "compareRoot": [
+      "propext",
+      "Quot.sound"
+    ],
+    "dark": [
+      "propext",
+      "Quot.sound"
+    ],
+    "firstPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "invisible": [
+      "propext"
+    ],
+    "leastNew": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "liveAlternative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "necessaryTest": [
+      "propext"
+    ],
+    "oneLevel": [
+      "propext",
+      "Quot.sound"
+    ],
+    "periodPositive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pipeline": [
+      "propext"
+    ],
+    "stopAtZero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "strictProgress": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "4cb133ca6eefafc1ec287ef0e89400e34f848612773a11d746503d062c2d8995",
+  "status": "lean_kernel_verified",
+  "verifier": "cd99ec217c312355fd7466273b7df44dd346db3e814f46ec8c83b4a8873e55ca"
+}

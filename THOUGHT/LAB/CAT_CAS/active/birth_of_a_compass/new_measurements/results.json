@@ -1,0 +1,2775 @@
+{
+  "checks": {
+    "cascade_splits_next_hidden": true,
+    "cascade_splits_product": true,
+    "open_constructs_59": true,
+    "open_resolves_all": true
+  },
+  "decisions_sha256": "60de585ce2cac3485e147dbfead913ac297b08b693f1a574756cb1dde657d8c8",
+  "first_row": {
+    "bounded": {
+      "Next": {
+        "final_period": 6899316550553351234310,
+        "pulses": [
+          14072,
+          15289
+        ],
+        "roots": [
+          [
+            31,
+            31
+          ],
+          [
+            25,
+            25
+          ]
+        ],
+        "steps": [
+          [
+            1917009322187649690,
+            [
+              59
+            ],
+            "match"
+          ],
+          [
+            113103550009071331710,
+            [
+              61
+            ],
+            "match"
+          ]
+        ],
+        "verdict": "bounded_zero"
+      },
+      "Open": {
+        "final_period": 9661726983825754437600,
+        "pulses": [
+          41,
+          263,
+          363,
+          1075,
+          2596,
+          3038,
+          4203,
+          9834
+        ],
+        "roots": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            28,
+            28
+          ]
+        ],
+        "steps": [
+          [
+            1917009322187649690,
+            [
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            3834018644375299380,
+            [
+              2,
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            7668037288750598760,
+            [
+              3,
+              3
+            ],
+            "match"
+          ],
+          [
+            23004111866251796280,
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            46008223732503592560,
+            [
+              5,
+              5
+            ],
+            "match"
+          ],
+          [
+            230041118662517962800,
+            [
+              3,
+              3,
+              3
+            ],
+            "match"
+          ],
+          [
+            690123355987553888400,
+            [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            1380246711975107776800,
+            [
+              7,
+              7
+            ],
+            "match"
+          ]
+        ],
+        "verdict": "bounded_zero"
+      }
+    },
+    "dense": {
+      "Next": {
+        "final_period": 1917009322187649690,
+        "pulses": [
+          13999
+        ],
+        "roots": [
+          [
+            31,
+            10
+          ]
+        ],
+        "steps": [
+          [
+            1917009322187649690,
+            [
+              59
+            ],
+            "differ"
+          ]
+        ],
+        "verdict": "differ"
+      },
+      "Open": {
+        "final_period": 9661726983825754437600,
+        "pulses": [
+          41,
+          263,
+          363,
+          1075,
+          2596,
+          3038,
+          4203,
+          9834,
+          13999
+        ],
+        "roots": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            28,
+            28
+          ],
+          [
+            31,
+            10
+          ]
+        ],
+        "steps": [
+          [
+            1917009322187649690,
+            [
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            3834018644375299380,
+            [
+              2,
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            7668037288750598760,
+            [
+              3,
+              3
+            ],
+            "match"
+          ],
+          [
+            23004111866251796280,
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            46008223732503592560,
+            [
+              5,
+              5
+            ],
+            "match"
+          ],
+          [
+            230041118662517962800,
+            [
+              3,
+              3,
+              3
+            ],
+            "match"
+          ],
+          [
+            690123355987553888400,
+            [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            1380246711975107776800,
+            [
+              7,
+              7
+            ],
+            "match"
+          ],
+          [
+            9661726983825754437600,
+            [
+              59
+            ],
+            "differ"
+          ]
+        ],
+        "verdict": "differ"
+      }
+    },
+    "equal": {
+      "Next": {
+        "final_period": 135621644937971672044300126313632710,
+        "pulses": [
+          14072,
+          15289,
+          18354,
+          20333,
+          21533,
+          25194,
+          28108,
+          32092,
+          37912
+        ],
+        "roots": [
+          [
+            31,
+            31
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            65,
+            65
+          ],
+          [
+            66,
+            66
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "steps": [
+          [
+            1917009322187649690,
+            [
+              59
+            ],
+            "match"
+          ],
+          [
+            113103550009071331710,
+            [
+              61
+            ],
+            "match"
+          ],
+          [
+            6899316550553351234310,
+            [
+              67
+            ],
+            "match"
+          ],
+          [
+            462254208887074532698770,
+            [
+              71
+            ],
+            "match"
+          ],
+          [
+            32820048830982291821612670,
+            [
+              73
+            ],
+            "match"
+          ],
+          [
+            2395863564661707302977724910,
+            [
+              79
+            ],
+            "match"
+          ],
+          [
+            189273221608274876935240267890,
+            [
+              83
+            ],
+            "match"
+          ],
+          [
+            15709677393486814785624942234870,
+            [
+              89
+            ],
+            "match"
+          ],
+          [
+            1398161288020326515920619858903430,
+            [
+              97
+            ],
+            "match"
+          ]
+        ],
+        "verdict": "unresolved"
+      },
+      "Open": {
+        "final_period": 4101198542924263362619635819724253150400,
+        "pulses": [
+          41,
+          263,
+          363,
+          1075,
+          2596,
+          3038,
+          4203,
+          9834,
+          14072,
+          15289,
+          16595,
+          18354,
+          20333,
+          21533,
+          25194,
+          26344,
+          28108,
+          32092,
+          37912
+        ],
+        "roots": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            28,
+            28
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            49,
+            49
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            65,
+            65
+          ],
+          [
+            66,
+            66
+          ],
+          [
+            63,
+            63
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "steps": [
+          [
+            1917009322187649690,
+            [
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            3834018644375299380,
+            [
+              2,
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            7668037288750598760,
+            [
+              3,
+              3
+            ],
+            "match"
+          ],
+          [
+            23004111866251796280,
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            46008223732503592560,
+            [
+              5,
+              5
+            ],
+            "match"
+          ],
+          [
+            230041118662517962800,
+            [
+              3,
+              3,
+              3
+            ],
+            "match"
+          ],
+          [
+            690123355987553888400,
+            [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            1380246711975107776800,
+            [
+              7,
+              7
+            ],
+            "match"
+          ],
+          [
+            9661726983825754437600,
+            [
+              59
+            ],
+            "match"
+          ],
+          [
+            570041892045719511818400,
+            [
+              61
+            ],
+            "match"
+          ],
+          [
+            34772555414788890220922400,
+            [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            69545110829577780441844800,
+            [
+              67
+            ],
+            "match"
+          ],
+          [
+            4659522425581711289603601600,
+            [
+              71
+            ],
+            "match"
+          ],
+          [
+            330826092216301501561855713600,
+            [
+              73
+            ],
+            "match"
+          ],
+          [
+            24150304731790009614015467092800,
+            [
+              79
+            ],
+            "match"
+          ],
+          [
+            1907874073811410759507221900331200,
+            [
+              3,
+              3,
+              3,
+              3
+            ],
+            "match"
+          ],
+          [
+            5723622221434232278521665700993600,
+            [
+              83
+            ],
+            "match"
+          ],
+          [
+            475060644379041279117298253182468800,
+            [
+              89
+            ],
+            "match"
+          ],
+          [
+            42280397349734673841439544533239723200,
+            [
+              97
+            ],
+            "match"
+          ]
+        ],
+        "verdict": "unresolved"
+      }
+    },
+    "next_hidden": {
+      "Next": {
+        "final_period": 113103550009071331710,
+        "pulses": [
+          14072,
+          15148
+        ],
+        "roots": [
+          [
+            31,
+            31
+          ],
+          [
+            25,
+            31
+          ]
+        ],
+        "steps": [
+          [
+            1917009322187649690,
+            [
+              59
+            ],
+            "match"
+          ],
+          [
+            113103550009071331710,
+            [
+              61
+            ],
+            "differ"
+          ]
+        ],
+        "verdict": "differ"
+      },
+      "Open": {
+        "final_period": 1917009322187649690,
+        "pulses": [
+          43
+        ],
+        "roots": [
+          [
+            1,
+            3
+          ]
+        ],
+        "steps": [
+          [
+            1917009322187649690,
+            [
+              2,
+              2
+            ],
+            "differ"
+          ]
+        ],
+        "verdict": "differ"
+      }
+    },
+    "product": {
+      "Next": {
+        "final_period": 1917009322187649690,
+        "pulses": [
+          14121
+        ],
+        "roots": [
+          [
+            31,
+            16
+          ]
+        ],
+        "steps": [
+          [
+            1917009322187649690,
+            [
+              59
+            ],
+            "differ"
+          ]
+        ],
+        "verdict": "differ"
+      },
+      "Open": {
+        "final_period": 1917009322187649690,
+        "pulses": [
+          43
+        ],
+        "roots": [
+          [
+            1,
+            3
+          ]
+        ],
+        "steps": [
+          [
+            1917009322187649690,
+            [
+              2,
+              2
+            ],
+            "differ"
+          ]
+        ],
+        "verdict": "differ"
+      }
+    },
+    "saturated": {
+      "Next": {
+        "final_period": 135621644937971672044300126313632710,
+        "pulses": [
+          14072,
+          15289,
+          18354,
+          20333,
+          21533,
+          25194,
+          28108,
+          32092,
+          37912
+        ],
+        "roots": [
+          [
+            31,
+            31
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            65,
+            65
+          ],
+          [
+            66,
+            66
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "steps": [
+          [
+            1917009322187649690,
+            [
+              59
+            ],
+            "match"
+          ],
+          [
+            113103550009071331710,
+            [
+              61
+            ],
+            "match"
+          ],
+          [
+            6899316550553351234310,
+            [
+              67
+            ],
+            "match"
+          ],
+          [
+            462254208887074532698770,
+            [
+              71
+            ],
+            "match"
+          ],
+          [
+            32820048830982291821612670,
+            [
+              73
+            ],
+            "match"
+          ],
+          [
+            2395863564661707302977724910,
+            [
+              79
+            ],
+            "match"
+          ],
+          [
+            189273221608274876935240267890,
+            [
+              83
+            ],
+            "match"
+          ],
+          [
+            15709677393486814785624942234870,
+            [
+              89
+            ],
+            "match"
+          ],
+          [
+            1398161288020326515920619858903430,
+            [
+              97
+            ],
+            "match"
+          ]
+        ],
+        "verdict": "unresolved"
+      },
+      "Open": {
+        "final_period": 4101198542924263362619635819724253150400,
+        "pulses": [
+          41,
+          263,
+          363,
+          1075,
+          2596,
+          3038,
+          4203,
+          9834,
+          14072,
+          15289,
+          16595,
+          18354,
+          20333,
+          21533,
+          25194,
+          26344,
+          28108,
+          32092,
+          37912
+        ],
+        "roots": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            28,
+            28
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            49,
+            49
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            65,
+            65
+          ],
+          [
+            66,
+            66
+          ],
+          [
+            63,
+            63
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "steps": [
+          [
+            1917009322187649690,
+            [
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            3834018644375299380,
+            [
+              2,
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            7668037288750598760,
+            [
+              3,
+              3
+            ],
+            "match"
+          ],
+          [
+            23004111866251796280,
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            46008223732503592560,
+            [
+              5,
+              5
+            ],
+            "match"
+          ],
+          [
+            230041118662517962800,
+            [
+              3,
+              3,
+              3
+            ],
+            "match"
+          ],
+          [
+            690123355987553888400,
+            [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            1380246711975107776800,
+            [
+              7,
+              7
+            ],
+            "match"
+          ],
+          [
+            9661726983825754437600,
+            [
+              59
+            ],
+            "match"
+          ],
+          [
+            570041892045719511818400,
+            [
+              61
+            ],
+            "match"
+          ],
+          [
+            34772555414788890220922400,
+            [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "match"
+          ],
+          [
+            69545110829577780441844800,
+            [
+              67
+            ],
+            "match"
+          ],
+          [
+            4659522425581711289603601600,
+            [
+              71
+            ],
+            "match"
+          ],
+          [
+            330826092216301501561855713600,
+            [
+              73
+            ],
+            "match"
+          ],
+          [
+            24150304731790009614015467092800,
+            [
+              79
+            ],
+            "match"
+          ],
+          [
+            1907874073811410759507221900331200,
+            [
+              3,
+              3,
+              3,
+              3
+            ],
+            "match"
+          ],
+          [
+            5723622221434232278521665700993600,
+            [
+              83
+            ],
+            "match"
+          ],
+          [
+            475060644379041279117298253182468800,
+            [
+              89
+            ],
+            "match"
+          ],
+          [
+            42280397349734673841439544533239723200,
+            [
+              97
+            ],
+            "match"
+          ]
+        ],
+        "verdict": "unresolved"
+      }
+    },
+    "tight": {
+      "Next": {
+        "final_period": 1917009322187649690,
+        "pulses": [],
+        "roots": [],
+        "steps": [],
+        "verdict": "bounded_zero"
+      },
+      "Open": {
+        "final_period": 1917009322187649690,
+        "pulses": [],
+        "roots": [],
+        "steps": [],
+        "verdict": "bounded_zero"
+      }
+    },
+    "visible": {
+      "Next": {
+        "final_period": 0,
+        "pulses": [],
+        "roots": [],
+        "steps": [],
+        "verdict": "differ"
+      },
+      "Open": {
+        "final_period": 0,
+        "pulses": [],
+        "roots": [],
+        "steps": [],
+        "verdict": "differ"
+      }
+    }
+  },
+  "indistinguishable": 128,
+  "results": {
+    "bounded": {
+      "Cascade": {
+        "bounded_zero": 8,
+        "cases": 1536,
+        "decided_by_one": 768,
+        "differ": 1524,
+        "expanded": 1536,
+        "extra_bits": 645835,
+        "extra_credits": 5029180,
+        "extra_pulses": 1257295,
+        "first_detections": 768,
+        "first_programs": {
+          "2*2": 1536
+        },
+        "max_new_widths": 10,
+        "new_dark": 0,
+        "new_widths": 2946,
+        "old_bits": 38212352,
+        "old_credits": 302792704,
+        "old_dark": 1792,
+        "old_pulses": 75698176,
+        "separating_widths": {
+          "16": 82,
+          "25": 64,
+          "27": 10,
+          "32": 4,
+          "4": 768,
+          "49": 2,
+          "8": 384,
+          "9": 210
+        },
+        "unresolved": 4
+      },
+      "Next": {
+        "bounded_zero": 12,
+        "cases": 1536,
+        "decided_by_one": 1500,
+        "differ": 1524,
+        "expanded": 1536,
+        "extra_bits": 11241987,
+        "extra_credits": 89514836,
+        "extra_pulses": 22378709,
+        "first_detections": 1500,
+        "first_programs": {
+          "59": 1536
+        },
+        "max_new_widths": 3,
+        "new_dark": 6,
+        "new_widths": 1584,
+        "old_bits": 38212352,
+        "old_credits": 302792704,
+        "old_dark": 1792,
+        "old_pulses": 75698176,
+        "separating_widths": {
+          "59": 1500,
+          "61": 20,
+          "67": 4
+        },
+        "unresolved": 0
+      },
+      "Open": {
+        "bounded_zero": 12,
+        "cases": 1536,
+        "decided_by_one": 768,
+        "differ": 1524,
+        "expanded": 1536,
+        "extra_bits": 612007,
+        "extra_credits": 4758876,
+        "extra_pulses": 1189719,
+        "first_detections": 768,
+        "first_programs": {
+          "2*2": 1536
+        },
+        "max_new_widths": 9,
+        "new_dark": 0,
+        "new_widths": 2944,
+        "old_bits": 38212352,
+        "old_credits": 302792704,
+        "old_dark": 1792,
+        "old_pulses": 75698176,
+        "separating_widths": {
+          "16": 82,
+          "25": 64,
+          "27": 10,
+          "32": 4,
+          "4": 768,
+          "49": 2,
+          "8": 384,
+          "9": 210
+        },
+        "unresolved": 0
+      },
+      "Sealed": {
+        "bounded_zero": 0,
+        "cases": 1536,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 38212352,
+        "old_credits": 302792704,
+        "old_dark": 1792,
+        "old_pulses": 75698176,
+        "separating_widths": {},
+        "unresolved": 1536
+      }
+    },
+    "original_dense": {
+      "Cascade": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 0,
+        "differ": 12,
+        "expanded": 12,
+        "extra_bits": 225187,
+        "extra_credits": 1789708,
+        "extra_pulses": 447427,
+        "first_detections": 0,
+        "first_programs": {
+          "2*2": 12
+        },
+        "max_new_widths": 9,
+        "new_dark": 0,
+        "new_widths": 104,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {
+          "64": 12
+        },
+        "unresolved": 0
+      },
+      "Next": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 12,
+        "differ": 12,
+        "expanded": 12,
+        "extra_bits": 85242,
+        "extra_credits": 678464,
+        "extra_pulses": 169616,
+        "first_detections": 12,
+        "first_programs": {
+          "59": 12
+        },
+        "max_new_widths": 1,
+        "new_dark": 0,
+        "new_widths": 12,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {
+          "59": 12
+        },
+        "unresolved": 0
+      },
+      "Open": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 0,
+        "differ": 12,
+        "expanded": 12,
+        "extra_bits": 210563,
+        "extra_credits": 1672136,
+        "extra_pulses": 418034,
+        "first_detections": 0,
+        "first_programs": {
+          "2*2": 12
+        },
+        "max_new_widths": 9,
+        "new_dark": 0,
+        "new_widths": 104,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {
+          "59": 12
+        },
+        "unresolved": 0
+      },
+      "Sealed": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {},
+        "unresolved": 12
+      }
+    },
+    "original_equal": {
+      "Cascade": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 12,
+        "extra_bits": 357821,
+        "extra_credits": 2847752,
+        "extra_pulses": 711938,
+        "first_detections": 0,
+        "first_programs": {
+          "2*2": 12
+        },
+        "max_new_widths": 10,
+        "new_dark": 0,
+        "new_widths": 114,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {},
+        "unresolved": 12
+      },
+      "Next": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 12,
+        "extra_bits": 1260709,
+        "extra_credits": 10051368,
+        "extra_pulses": 2512842,
+        "first_detections": 0,
+        "first_programs": {
+          "59": 12
+        },
+        "max_new_widths": 9,
+        "new_dark": 2,
+        "new_widths": 108,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {},
+        "unresolved": 12
+      },
+      "Open": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 12,
+        "extra_bits": 1618530,
+        "extra_credits": 12899120,
+        "extra_pulses": 3224780,
+        "first_detections": 0,
+        "first_programs": {
+          "2*2": 12
+        },
+        "max_new_widths": 19,
+        "new_dark": 2,
+        "new_widths": 222,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {},
+        "unresolved": 12
+      },
+      "Sealed": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {},
+        "unresolved": 12
+      }
+    },
+    "original_next_hidden": {
+      "Cascade": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 12,
+        "differ": 12,
+        "expanded": 12,
+        "extra_bits": 499,
+        "extra_credits": 3568,
+        "extra_pulses": 892,
+        "first_detections": 12,
+        "first_programs": {
+          "2*2": 12
+        },
+        "max_new_widths": 1,
+        "new_dark": 0,
+        "new_widths": 12,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {
+          "4": 12
+        },
+        "unresolved": 0
+      },
+      "Next": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 0,
+        "differ": 12,
+        "expanded": 12,
+        "extra_bits": 179911,
+        "extra_credits": 1432456,
+        "extra_pulses": 358114,
+        "first_detections": 0,
+        "first_programs": {
+          "59": 12
+        },
+        "max_new_widths": 3,
+        "new_dark": 2,
+        "new_widths": 26,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {
+          "61": 10,
+          "67": 2
+        },
+        "unresolved": 0
+      },
+      "Open": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 12,
+        "differ": 12,
+        "expanded": 12,
+        "extra_bits": 499,
+        "extra_credits": 3568,
+        "extra_pulses": 892,
+        "first_detections": 12,
+        "first_programs": {
+          "2*2": 12
+        },
+        "max_new_widths": 1,
+        "new_dark": 0,
+        "new_widths": 12,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {
+          "4": 12
+        },
+        "unresolved": 0
+      },
+      "Sealed": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {},
+        "unresolved": 12
+      }
+    },
+    "original_product": {
+      "Cascade": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 12,
+        "differ": 12,
+        "expanded": 12,
+        "extra_bits": 499,
+        "extra_credits": 3568,
+        "extra_pulses": 892,
+        "first_detections": 12,
+        "first_programs": {
+          "2*2": 12
+        },
+        "max_new_widths": 1,
+        "new_dark": 0,
+        "new_widths": 12,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {
+          "4": 12
+        },
+        "unresolved": 0
+      },
+      "Next": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 12,
+        "differ": 12,
+        "expanded": 12,
+        "extra_bits": 84827,
+        "extra_credits": 675084,
+        "extra_pulses": 168771,
+        "first_detections": 12,
+        "first_programs": {
+          "59": 12
+        },
+        "max_new_widths": 1,
+        "new_dark": 0,
+        "new_widths": 12,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {
+          "59": 12
+        },
+        "unresolved": 0
+      },
+      "Open": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 12,
+        "differ": 12,
+        "expanded": 12,
+        "extra_bits": 499,
+        "extra_credits": 3568,
+        "extra_pulses": 892,
+        "first_detections": 12,
+        "first_programs": {
+          "2*2": 12
+        },
+        "max_new_widths": 1,
+        "new_dark": 0,
+        "new_widths": 12,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {
+          "4": 12
+        },
+        "unresolved": 0
+      },
+      "Sealed": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {},
+        "unresolved": 12
+      }
+    },
+    "original_saturated": {
+      "Cascade": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 12,
+        "extra_bits": 357821,
+        "extra_credits": 2847752,
+        "extra_pulses": 711938,
+        "first_detections": 0,
+        "first_programs": {
+          "2*2": 12
+        },
+        "max_new_widths": 10,
+        "new_dark": 0,
+        "new_widths": 114,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {},
+        "unresolved": 12
+      },
+      "Next": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 12,
+        "extra_bits": 1260709,
+        "extra_credits": 10051368,
+        "extra_pulses": 2512842,
+        "first_detections": 0,
+        "first_programs": {
+          "59": 12
+        },
+        "max_new_widths": 9,
+        "new_dark": 2,
+        "new_widths": 108,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {},
+        "unresolved": 12
+      },
+      "Open": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 12,
+        "extra_bits": 1618530,
+        "extra_credits": 12899120,
+        "extra_pulses": 3224780,
+        "first_detections": 0,
+        "first_programs": {
+          "2*2": 12
+        },
+        "max_new_widths": 19,
+        "new_dark": 2,
+        "new_widths": 222,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {},
+        "unresolved": 12
+      },
+      "Sealed": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {},
+        "unresolved": 12
+      }
+    },
+    "original_tight": {
+      "Cascade": {
+        "bounded_zero": 12,
+        "cases": 12,
+        "decided_by_one": 12,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {},
+        "unresolved": 0
+      },
+      "Next": {
+        "bounded_zero": 12,
+        "cases": 12,
+        "decided_by_one": 12,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {},
+        "unresolved": 0
+      },
+      "Open": {
+        "bounded_zero": 12,
+        "cases": 12,
+        "decided_by_one": 12,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {},
+        "unresolved": 0
+      },
+      "Sealed": {
+        "bounded_zero": 12,
+        "cases": 12,
+        "decided_by_one": 12,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 298534,
+        "old_credits": 2365568,
+        "old_dark": 14,
+        "old_pulses": 591392,
+        "separating_widths": {},
+        "unresolved": 0
+      }
+    },
+    "original_visible": {
+      "Cascade": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 12,
+        "differ": 12,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 298731,
+        "old_credits": 2365348,
+        "old_dark": 14,
+        "old_pulses": 591337,
+        "separating_widths": {},
+        "unresolved": 0
+      },
+      "Next": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 12,
+        "differ": 12,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 298731,
+        "old_credits": 2365348,
+        "old_dark": 14,
+        "old_pulses": 591337,
+        "separating_widths": {},
+        "unresolved": 0
+      },
+      "Open": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 12,
+        "differ": 12,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 298731,
+        "old_credits": 2365348,
+        "old_dark": 14,
+        "old_pulses": 591337,
+        "separating_widths": {},
+        "unresolved": 0
+      },
+      "Sealed": {
+        "bounded_zero": 0,
+        "cases": 12,
+        "decided_by_one": 12,
+        "differ": 12,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 298731,
+        "old_credits": 2365348,
+        "old_dark": 14,
+        "old_pulses": 591337,
+        "separating_widths": {},
+        "unresolved": 0
+      }
+    },
+    "transfer_dense": {
+      "Cascade": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 8,
+        "differ": 16,
+        "expanded": 16,
+        "extra_bits": 48085,
+        "extra_credits": 381260,
+        "extra_pulses": 95315,
+        "first_detections": 8,
+        "first_programs": {
+          "2*2": 4,
+          "3*3": 4,
+          "5*5": 4,
+          "7*7": 4
+        },
+        "max_new_widths": 5,
+        "new_dark": 0,
+        "new_widths": 32,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {
+          "16": 1,
+          "25": 6,
+          "32": 1,
+          "49": 6,
+          "8": 1,
+          "9": 1
+        },
+        "unresolved": 4
+      },
+      "Next": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 20,
+        "differ": 20,
+        "expanded": 20,
+        "extra_bits": 27217,
+        "extra_credits": 215612,
+        "extra_pulses": 53903,
+        "first_detections": 20,
+        "first_programs": {
+          "11": 5,
+          "17": 5,
+          "29": 5,
+          "37": 5
+        },
+        "max_new_widths": 1,
+        "new_dark": 0,
+        "new_widths": 20,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {
+          "11": 5,
+          "17": 5,
+          "29": 5,
+          "37": 5
+        },
+        "unresolved": 0
+      },
+      "Open": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 12,
+        "differ": 20,
+        "expanded": 20,
+        "extra_bits": 32638,
+        "extra_credits": 258004,
+        "extra_pulses": 64501,
+        "first_detections": 12,
+        "first_programs": {
+          "11": 3,
+          "17": 3,
+          "2*2": 4,
+          "29": 2,
+          "3*3": 4,
+          "37": 2,
+          "5*5": 2
+        },
+        "max_new_widths": 5,
+        "new_dark": 0,
+        "new_widths": 36,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {
+          "11": 3,
+          "16": 1,
+          "17": 4,
+          "25": 3,
+          "29": 2,
+          "32": 1,
+          "37": 4,
+          "8": 1,
+          "9": 1
+        },
+        "unresolved": 0
+      },
+      "Sealed": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {},
+        "unresolved": 20
+      }
+    },
+    "transfer_equal": {
+      "Cascade": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 16,
+        "extra_bits": 198819,
+        "extra_credits": 1580828,
+        "extra_pulses": 395207,
+        "first_detections": 0,
+        "first_programs": {
+          "2*2": 4,
+          "3*3": 4,
+          "5*5": 4,
+          "7*7": 4
+        },
+        "max_new_widths": 7,
+        "new_dark": 0,
+        "new_widths": 60,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {},
+        "unresolved": 20
+      },
+      "Next": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 20,
+        "extra_bits": 2619231,
+        "extra_credits": 20872188,
+        "extra_pulses": 5218047,
+        "first_detections": 0,
+        "first_programs": {
+          "11": 5,
+          "17": 5,
+          "29": 5,
+          "37": 5
+        },
+        "max_new_widths": 21,
+        "new_dark": 0,
+        "new_widths": 350,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {},
+        "unresolved": 20
+      },
+      "Open": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 20,
+        "extra_bits": 2818050,
+        "extra_credits": 22453016,
+        "extra_pulses": 5613254,
+        "first_detections": 0,
+        "first_programs": {
+          "11": 3,
+          "17": 3,
+          "2*2": 4,
+          "29": 2,
+          "3*3": 4,
+          "37": 2,
+          "5*5": 2
+        },
+        "max_new_widths": 28,
+        "new_dark": 0,
+        "new_widths": 410,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {},
+        "unresolved": 20
+      },
+      "Sealed": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {},
+        "unresolved": 20
+      }
+    },
+    "transfer_next_hidden": {
+      "Cascade": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 16,
+        "differ": 16,
+        "expanded": 16,
+        "extra_bits": 25773,
+        "extra_credits": 204416,
+        "extra_pulses": 51104,
+        "first_detections": 16,
+        "first_programs": {
+          "2*2": 4,
+          "3*3": 4,
+          "5*5": 4,
+          "7*7": 4
+        },
+        "max_new_widths": 1,
+        "new_dark": 0,
+        "new_widths": 16,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {
+          "25": 4,
+          "4": 4,
+          "49": 4,
+          "9": 4
+        },
+        "unresolved": 4
+      },
+      "Next": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 0,
+        "differ": 20,
+        "expanded": 20,
+        "extra_bits": 59622,
+        "extra_credits": 472508,
+        "extra_pulses": 118127,
+        "first_detections": 0,
+        "first_programs": {
+          "11": 5,
+          "17": 5,
+          "29": 5,
+          "37": 5
+        },
+        "max_new_widths": 2,
+        "new_dark": 0,
+        "new_widths": 40,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {
+          "13": 5,
+          "19": 5,
+          "31": 5,
+          "41": 5
+        },
+        "unresolved": 0
+      },
+      "Open": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 10,
+        "differ": 20,
+        "expanded": 20,
+        "extra_bits": 29179,
+        "extra_credits": 230868,
+        "extra_pulses": 57717,
+        "first_detections": 10,
+        "first_programs": {
+          "11": 3,
+          "17": 3,
+          "2*2": 4,
+          "29": 2,
+          "3*3": 4,
+          "37": 2,
+          "5*5": 2
+        },
+        "max_new_widths": 2,
+        "new_dark": 0,
+        "new_widths": 30,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {
+          "13": 3,
+          "19": 3,
+          "25": 2,
+          "31": 2,
+          "4": 4,
+          "41": 2,
+          "9": 4
+        },
+        "unresolved": 0
+      },
+      "Sealed": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {},
+        "unresolved": 20
+      }
+    },
+    "transfer_product": {
+      "Cascade": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 16,
+        "differ": 16,
+        "expanded": 16,
+        "extra_bits": 25717,
+        "extra_credits": 204192,
+        "extra_pulses": 51048,
+        "first_detections": 16,
+        "first_programs": {
+          "2*2": 4,
+          "3*3": 4,
+          "5*5": 4,
+          "7*7": 4
+        },
+        "max_new_widths": 1,
+        "new_dark": 0,
+        "new_widths": 16,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {
+          "25": 4,
+          "4": 4,
+          "49": 4,
+          "9": 4
+        },
+        "unresolved": 4
+      },
+      "Next": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 20,
+        "differ": 20,
+        "expanded": 20,
+        "extra_bits": 27123,
+        "extra_credits": 214672,
+        "extra_pulses": 53668,
+        "first_detections": 20,
+        "first_programs": {
+          "11": 5,
+          "17": 5,
+          "29": 5,
+          "37": 5
+        },
+        "max_new_widths": 1,
+        "new_dark": 0,
+        "new_widths": 20,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {
+          "11": 5,
+          "17": 5,
+          "29": 5,
+          "37": 5
+        },
+        "unresolved": 0
+      },
+      "Open": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 20,
+        "differ": 20,
+        "expanded": 20,
+        "extra_bits": 15284,
+        "extra_credits": 120568,
+        "extra_pulses": 30142,
+        "first_detections": 20,
+        "first_programs": {
+          "11": 3,
+          "17": 3,
+          "2*2": 4,
+          "29": 2,
+          "3*3": 4,
+          "37": 2,
+          "5*5": 2
+        },
+        "max_new_widths": 1,
+        "new_dark": 0,
+        "new_widths": 20,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {
+          "11": 3,
+          "17": 3,
+          "25": 2,
+          "29": 2,
+          "37": 2,
+          "4": 4,
+          "9": 4
+        },
+        "unresolved": 0
+      },
+      "Sealed": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {},
+        "unresolved": 20
+      }
+    },
+    "transfer_saturated": {
+      "Cascade": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 16,
+        "extra_bits": 198819,
+        "extra_credits": 1580828,
+        "extra_pulses": 395207,
+        "first_detections": 0,
+        "first_programs": {
+          "2*2": 4,
+          "3*3": 4,
+          "5*5": 4,
+          "7*7": 4
+        },
+        "max_new_widths": 7,
+        "new_dark": 0,
+        "new_widths": 60,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {},
+        "unresolved": 20
+      },
+      "Next": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 20,
+        "extra_bits": 2619231,
+        "extra_credits": 20872188,
+        "extra_pulses": 5218047,
+        "first_detections": 0,
+        "first_programs": {
+          "11": 5,
+          "17": 5,
+          "29": 5,
+          "37": 5
+        },
+        "max_new_widths": 21,
+        "new_dark": 0,
+        "new_widths": 350,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {},
+        "unresolved": 20
+      },
+      "Open": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 20,
+        "extra_bits": 2818050,
+        "extra_credits": 22453016,
+        "extra_pulses": 5613254,
+        "first_detections": 0,
+        "first_programs": {
+          "11": 3,
+          "17": 3,
+          "2*2": 4,
+          "29": 2,
+          "3*3": 4,
+          "37": 2,
+          "5*5": 2
+        },
+        "max_new_widths": 28,
+        "new_dark": 0,
+        "new_widths": 410,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {},
+        "unresolved": 20
+      },
+      "Sealed": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 0,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {},
+        "unresolved": 20
+      }
+    },
+    "transfer_tight": {
+      "Cascade": {
+        "bounded_zero": 19,
+        "cases": 20,
+        "decided_by_one": 19,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {},
+        "unresolved": 1
+      },
+      "Next": {
+        "bounded_zero": 20,
+        "cases": 20,
+        "decided_by_one": 20,
+        "differ": 0,
+        "expanded": 1,
+        "extra_bits": 263,
+        "extra_credits": 2040,
+        "extra_pulses": 510,
+        "first_detections": 0,
+        "first_programs": {
+          "11": 1
+        },
+        "max_new_widths": 1,
+        "new_dark": 0,
+        "new_widths": 1,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {},
+        "unresolved": 0
+      },
+      "Open": {
+        "bounded_zero": 20,
+        "cases": 20,
+        "decided_by_one": 20,
+        "differ": 0,
+        "expanded": 1,
+        "extra_bits": 263,
+        "extra_credits": 2040,
+        "extra_pulses": 510,
+        "first_detections": 0,
+        "first_programs": {
+          "11": 1
+        },
+        "max_new_widths": 1,
+        "new_dark": 0,
+        "new_widths": 1,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {},
+        "unresolved": 0
+      },
+      "Sealed": {
+        "bounded_zero": 19,
+        "cases": 20,
+        "decided_by_one": 19,
+        "differ": 0,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 55350,
+        "old_credits": 434552,
+        "old_dark": 44,
+        "old_pulses": 108638,
+        "separating_widths": {},
+        "unresolved": 1
+      }
+    },
+    "transfer_visible": {
+      "Cascade": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 19,
+        "differ": 19,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 55456,
+        "old_credits": 434636,
+        "old_dark": 44,
+        "old_pulses": 108659,
+        "separating_widths": {},
+        "unresolved": 1
+      },
+      "Next": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 20,
+        "differ": 20,
+        "expanded": 1,
+        "extra_bits": 265,
+        "extra_credits": 2040,
+        "extra_pulses": 510,
+        "first_detections": 1,
+        "first_programs": {
+          "11": 1
+        },
+        "max_new_widths": 1,
+        "new_dark": 0,
+        "new_widths": 1,
+        "old_bits": 55456,
+        "old_credits": 434636,
+        "old_dark": 44,
+        "old_pulses": 108659,
+        "separating_widths": {
+          "11": 1
+        },
+        "unresolved": 0
+      },
+      "Open": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 20,
+        "differ": 20,
+        "expanded": 1,
+        "extra_bits": 265,
+        "extra_credits": 2040,
+        "extra_pulses": 510,
+        "first_detections": 1,
+        "first_programs": {
+          "11": 1
+        },
+        "max_new_widths": 1,
+        "new_dark": 0,
+        "new_widths": 1,
+        "old_bits": 55456,
+        "old_credits": 434636,
+        "old_dark": 44,
+        "old_pulses": 108659,
+        "separating_widths": {
+          "11": 1
+        },
+        "unresolved": 0
+      },
+      "Sealed": {
+        "bounded_zero": 0,
+        "cases": 20,
+        "decided_by_one": 19,
+        "differ": 19,
+        "expanded": 0,
+        "extra_bits": 0,
+        "extra_credits": 0,
+        "extra_pulses": 0,
+        "first_detections": 0,
+        "first_programs": {},
+        "max_new_widths": 0,
+        "new_dark": 0,
+        "new_widths": 0,
+        "old_bits": 55456,
+        "old_credits": 434636,
+        "old_dark": 44,
+        "old_pulses": 108659,
+        "separating_widths": {},
+        "unresolved": 1
+      }
+    }
+  },
+  "sources": {
+    "../automorphic_instruments/apparatus.py": "b419201c6f717ee7080466319902387b368985f826d60af43cc27ff2168ae955",
+    "../automorphic_instruments/inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../intervention_calibration/walk.py": "184deb47f3ef5fef5db514e1ed6a48393e2a04c978469617adff0798c034ac2f",
+    "../selective_resolution/faults.json": "8f919404b4776b5648439eae249364b59dc6cf760188e13e1dfc077450a259c7",
+    "../selective_resolution/policy.py": "d5ff5c81b7a1bbd4286b83ee06bad6f55cfdb2a6a5e6d85c2fb9610dbaffb9ca",
+    "../selective_resolution/run.py": "3d4182842ef751eea576eac5baceca1c6b64634175ef77fc64dacc64e0301c0f",
+    "../shared_world/observer.py": "81e320593ebe8f3f39bcc57820485449a3849f00eb33295b8fac0fd975ee0bd5",
+    "../shared_world/results.json": "38a921e06f450f96121b3921b2723dc89c50f250cc4d9aa012ecc68bdb28f8da",
+    "PROTOCOL.md": "7f975d2ad56b3a9e01e5b7f14759798a95d3125b10e50185eda496391b24bb3f",
+    "experiment.py": "2304253de17ea476226670ed247053751c31efc62f6c5dc98e1f119985edffae",
+    "invent.py": "32d1df53eaa4a9dfb4dd3389ddde0463cbad970023e7fb3ece58201cfd19d74c",
+    "rig.py": "37b712643c912a8bca404742186e2331173cfcda98b7a64466596923db2d59b9"
+  },
+  "tape": {
+    "bytes": 817720,
+    "changed": 250785,
+    "ledger": "ed2409e60707ff15dc76bf674633dd8e318da42d117671dd15db8970a5a54226",
+    "loans": 32
+  }
+}
