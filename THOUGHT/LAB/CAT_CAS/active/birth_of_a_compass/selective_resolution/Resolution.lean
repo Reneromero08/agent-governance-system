@@ -579,4 +579,138 @@ theorem noCorrection {k p q : Nat} (hk : 0 < k)
 #print axioms ambiguousRepair
 #print axioms noCorrection
 
+-- Relaxed model, implied by one altered exponent with its owner unchanged.
+-- C unchanged: either B is measured correctly or A is correct and the
+-- measured B differs by an integer factor of at least two.
+def unchangedTotal (A B C : Nat) (x : Equation) : Prop :=
+  x.c = C ∧ (x.b = B ∨ (x.a = A ∧ (2*x.b ≤ B ∨ 2*B ≤ x.b)))
+
+def possible (A B C : Nat) (x : Equation) : Prop :=
+  unchangedTotal A B C x ∨ (x.a = A ∧ x.b = B)
+
+theorem sameTotalUnique {A B C : Nat} {x y : Equation}
+    (hx : unchangedTotal A B C x) (hy : unchangedTotal A B C y) : x = y := by
+  have := x.sum
+  have := y.sum
+  have := x.pos
+  have := y.pos
+  have := x.ordered
+  have := y.ordered
+  unfold unchangedTotal at hx hy
+  apply twoMatch
+  omega
+
+theorem oneTrustedBit {A B C k : Nat} {S : Equation → Prop}
+    (fit : ∀ z, S z → possible A B C z)
+    (cap : ∀ x y, S x → S y → Same (fun _ => False) k x.c y.c)
+    {x y : Equation} (hx : S x) (hy : S y) (ne : x ≠ y) :
+    ∃ p i : Nat, Prime p ∧ k < i ∧
+       ∀ u v, S u → S v → (p^i ∣ u.c ↔ p^i ∣ v.c) → u = v := by
+  have orig {u v : Equation} (hu : u.a = A ∧ u.b = B)
+      (hv : v.a = A ∧ v.b = B) : u = v :=
+    twoMatch u v (.inl ⟨hu.1.trans hv.1.symm, hu.2.trans hv.2.symm⟩)
+  have pair : ∀ z, S z → z = x ∨ z = y := by
+    intro z hz
+    rcases fit x hx with a|a <;> rcases fit y hy with b|b
+    · exact False.elim (ne (sameTotalUnique a b))
+    · exact (fit z hz).imp (fun h => sameTotalUnique h a) (fun h => orig h b)
+    · exact (fit z hz).symm.imp (fun h => orig h a) (fun h => sameTotalUnique h b)
+    · exact False.elim (ne (orig a b))
+  have diff : x.c ≠ y.c := by
+    intro eq
+    apply ne
+    rcases fit x hx with a|a <;> rcases fit y hy with b|b
+    · exact sameTotalUnique a b
+    · exact sameTotalUnique a ⟨eq.symm.trans a.1, .inl b.2⟩
+    · exact sameTotalUnique ⟨eq.trans b.1, .inl a.2⟩ b
+    · exact orig a b
+  obtain ⟨p,i,hp,split⟩ : ∃ p i : Nat, Prime p ∧ ¬ (p^i ∣ x.c ↔ p^i ∣ y.c) := by
+    apply Classical.byContradiction
+    intro h
+    exact diff (allPowers x.cpos y.cpos (fun p hp i =>
+      Classical.byContradiction (fun d => h ⟨p,i,hp,d⟩)))
+  have gt : k < i := by
+    by_cases le : i ≤ k
+    · exact False.elim (split (cap x y hx hy p hp i (.inl le)))
+    · omega
+  refine ⟨p,i,hp,gt,?_⟩
+  intro u v hu hv same
+  rcases pair u hu with rfl|rfl <;> rcases pair v hv with e|e <;> subst v
+  · rfl
+  · exact False.elim (split same)
+  · exact False.elim (split same.symm)
+  · rfl
+
+-- The measured A,B,C need not form an equation. One faulty saturated
+-- exponent replaces a term by another in an integer prime-power ratio.
+def raised (k x y : Nat) : Prop :=
+  ∃ p n : Nat, Prime p ∧ 0 < n ∧ p^k ∣ x ∧ y = p^n*x
+
+def shift (k x y : Nat) : Prop := raised k x y ∨ raised k y x
+
+def admissible (k A B C : Nat) (x : Equation) : Prop :=
+  (x.a = A ∧ x.b = B ∧ x.c = C) ∨
+  (shift k x.a A ∧ x.b = B ∧ x.c = C) ∨
+  (x.a = A ∧ shift k x.b B ∧ x.c = C) ∨
+  (x.a = A ∧ x.b = B ∧ shift k x.c C)
+
+theorem shiftGap {k x y : Nat} (s : shift k x y) : 2*x ≤ y ∨ 2*y ≤ x := by
+  have twice {u v : Nat} (h : raised k u v) : 2*u ≤ v := by
+    obtain ⟨p,n,hp,hn,_,rfl⟩ := h
+    exact Nat.mul_le_mul_right u (Nat.one_lt_pow (by omega : n ≠ 0) hp.1)
+  exact s.imp twice twice
+
+theorem capPreserved {k x y : Nat} (s : shift k x y) :
+    Same (fun _ => False) k x y := by
+  have same {u v : Nat} (h : raised k u v) : Same (fun _ => False) k u v := by
+    obtain ⟨p,n,hp,_,sat,rfl⟩ := h
+    exact hiddenRaise hp id sat
+  rcases s with h|h
+  · exact same h
+  · exact fun p hp i hi => (same h p hp i hi).symm
+
+theorem fits {k A B C : Nat} {x : Equation} (h : admissible k A B C x) :
+    possible A B C x := by
+  rcases h with ⟨a,b,_⟩|⟨_,b,c⟩|⟨a,s,c⟩|⟨a,b,_⟩
+  · exact .inr ⟨a,b⟩
+  · exact .inl ⟨c,.inl b⟩
+  · exact .inl ⟨c,.inr ⟨a,shiftGap s⟩⟩
+  · exact .inr ⟨a,b⟩
+
+theorem cappedC {k A B C : Nat} {x : Equation} (h : admissible k A B C x) :
+    Same (fun _ => False) k x.c C := by
+  have hc : x.c = C ∨ shift k x.c C := by
+    rcases h with ⟨_,_,e⟩|⟨_,_,e⟩|⟨_,_,e⟩|⟨_,_,e⟩
+    · exact .inl e
+    · exact .inl e
+    · exact .inl e
+    · exact .inr e
+  rcases hc with e|s
+  · rw [e]
+    exact fun _ _ _ _ => Iff.rfl
+  · exact capPreserved s
+
+theorem separateRepairs {k A B C : Nat} {x y : Equation}
+    (hx : admissible k A B C x) (hy : admissible k A B C y) (ne : x ≠ y) :
+    ∃ p i : Nat, Prime p ∧ k < i ∧
+      ∀ u v, admissible k A B C u → admissible k A B C v →
+      (p^i ∣ u.c ↔ p^i ∣ v.c) → u = v := by
+  apply oneTrustedBit (A := A) (B := B) (C := C) (fun _ h => fits h) _ hx hy ne
+  intro u v hu hv p hp i hi
+  exact (cappedC hu p hp i hi).trans (cappedC hv p hp i hi).symm
+
+theorem atMostTwoRepairs {k A B C : Nat} {x y z : Equation}
+    (hx : admissible k A B C x) (hy : admissible k A B C y)
+    (hz : admissible k A B C z) (ne : x ≠ y) : z = x ∨ z = y := by
+  obtain ⟨p,i,_,_,split⟩ := separateRepairs hx hy ne
+  by_cases h : p^i ∣ x.c ↔ p^i ∣ z.c
+  · exact .inl (split z x hz hx h.symm)
+  have bad : ¬ (p^i ∣ x.c ↔ p^i ∣ y.c) := fun e => ne (split x y hx hy e)
+  exact .inr (split z y hz hy (by omega))
+
+#print axioms sameTotalUnique
+#print axioms oneTrustedBit
+#print axioms separateRepairs
+#print axioms atMostTwoRepairs
+
 end Resolution

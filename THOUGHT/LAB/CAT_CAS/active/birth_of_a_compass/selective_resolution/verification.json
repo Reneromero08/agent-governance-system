@@ -1,5 +1,5 @@
 {
-  "code": "6a373e59f167105b72832776f4dd7b7b6fa975d27c2f7d969d72b62447a3e497",
+  "code": "65bb34a50bbabca49afcf7ecdcb44f9edd33e5b9caa086d513108089f97c0f59",
   "dependencies": {
     "adaptiveRecovery": [
       "propext",
@@ -7,6 +7,11 @@
       "Quot.sound"
     ],
     "ambiguousRepair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "atMostTwoRepairs": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -41,6 +46,11 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "oneTrustedBit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "planCost": [
       "propext",
       "Classical.choice",
@@ -53,10 +63,20 @@
     ],
     "publicPlan": [
       "propext"
+    ],
+    "sameTotalUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "separateRepairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
-  "lock": "8e24f3680337c1ae62647f42939c2cc62c2e7f91c0d113274cdbfd85aa3d40e4",
+  "lock": "036497c884f3dec8876d7cd2bbf703aedbe83997d09a858440ddf4248b06e6ff",
   "status": "lean_kernel_verified",
-  "verifier": "c0a2a17dbafb02c13baafd01b903a923dd10835ce2be6e7f2d07e7315bee0999"
+  "verifier": "38b8e390cf51b6a818cb1ed6294d26af5af9529e4a82e406cb9b8b759dadd6ab"
 }
