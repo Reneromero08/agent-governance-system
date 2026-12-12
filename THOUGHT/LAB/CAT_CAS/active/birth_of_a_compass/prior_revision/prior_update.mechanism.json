@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "prior_update",
+  "title": "Refresh an exact distribution over continuation rules",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/prior_revision/Prior.lean",
+  "entry_object": "initial",
+  "exit_object": "refreshed",
+  "objects": [
+    {
+      "object_id": "initial",
+      "description": "Base weights for signed copies and fallback.",
+      "fields": [
+        {
+          "name": "mass",
+          "label": "mass",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "weight_units"
+          },
+          "lower": 128,
+          "upper": 128
+        }
+      ],
+      "witness": {
+        "mass": 128
+      }
+    },
+    {
+      "object_id": "refreshed",
+      "description": "Factor for the new total in the adaptive update.",
+      "fields": [
+        {
+          "name": "factor",
+          "label": "factor",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "refresh_multiplier"
+          },
+          "lower": 4096,
+          "upper": 4096
+        }
+      ],
+      "witness": {
+        "factor": 4096
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "prior_update",
+      "src": "initial",
+      "dst": "refreshed",
+      "law_expr": "The refreshed weights sum to 4096 times the previous total, retaining 31 parts in 32 of the learned distribution.",
+      "provenance": "derived",
+      "domain_proof_id": "Prior.refresh_mass",
+      "assumptions": [
+        "The 96 signed rules have unit base weight",
+        "The fallback has weight 32",
+        "Integer weights are proportional to probabilities"
+      ]
+    }
+  ]
+}

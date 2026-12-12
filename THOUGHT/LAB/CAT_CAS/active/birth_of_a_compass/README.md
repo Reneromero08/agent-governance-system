@@ -142,6 +142,12 @@ formulas got all 16 remaining positions right. Measuring every position
 enabled all 96 transfers. The report counts the alternatives and shows
 what a known sign balance contributes.
 
+[Revising a learned prior](prior_revision/README.md) tests 96 possible
+ways to complete a hidden face. The Compass learned a replacement rule
+and recovered the original in all 16 streams. In a control designed to
+hide eight changes from its chosen question, it made 7,768 confident
+errors. A random check exposed 491 of 971 such changes at the same cost.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

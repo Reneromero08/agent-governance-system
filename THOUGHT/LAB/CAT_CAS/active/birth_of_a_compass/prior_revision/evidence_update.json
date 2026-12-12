@@ -1,0 +1,431 @@
+{
+  "direct": {
+    "dependencies": {
+      "Prior.gain": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Prior.likelihood": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Prior.matched_history": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Prior.matched_step": [],
+      "Prior.one_wrong": [],
+      "Prior.paired_error": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Prior.refresh_mass": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Prior.refresh_share": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Prior.uniform_hit": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "f502a5f49a68bb78267f589fc58803991518877ded3aacf8b030e116de6df28f",
+    "sha256": "ed17d8578c4e9033c9c4413ca0b19805fe27b92eb3c93c934fc4736177c332fe",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "7f5e58eed0735dbbe3c9d79c023bf42556d3c984edc6b840ee0db0c001b248bc",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "prior_update.mechanism.json",
+    "mechanism_id": "prior_update",
+    "mechanism_receipt_hash": "b6e0f68673d0e5a17751794a31e1af067f2f227fe52f0428b1e30f742f0248dd",
+    "numerical_results": [
+      {
+        "actual": 128.0,
+        "description": "Exact replay of mass",
+        "error": null,
+        "passed": true,
+        "predicted": 128.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "mass"
+      },
+      {
+        "actual": 4096.0,
+        "description": "Exact replay of factor",
+        "error": null,
+        "passed": true,
+        "predicted": 4096.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "factor"
+      },
+      {
+        "actual": 1536.0,
+        "description": "Exact replay of sensors",
+        "error": null,
+        "passed": true,
+        "predicted": 1536.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sensors"
+      },
+      {
+        "actual": 147456.0,
+        "description": "Exact replay of completions",
+        "error": null,
+        "passed": true,
+        "predicted": 147456.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "completions"
+      },
+      {
+        "actual": 256.0,
+        "description": "Exact replay of train",
+        "error": null,
+        "passed": true,
+        "predicted": 256.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "train"
+      },
+      {
+        "actual": 1280.0,
+        "description": "Exact replay of evaluation",
+        "error": null,
+        "passed": true,
+        "predicted": 1280.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "evaluation"
+      },
+      {
+        "actual": 20480.0,
+        "description": "Exact replay of purchases",
+        "error": null,
+        "passed": true,
+        "predicted": 20480.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "purchases"
+      },
+      {
+        "actual": 73728.0,
+        "description": "Exact replay of public",
+        "error": null,
+        "passed": true,
+        "predicted": 73728.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "public"
+      },
+      {
+        "actual": 50331648.0,
+        "description": "Exact replay of reads",
+        "error": null,
+        "passed": true,
+        "predicted": 50331648.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reads"
+      },
+      {
+        "actual": 50331648.0,
+        "description": "Exact replay of loans",
+        "error": null,
+        "passed": true,
+        "predicted": 50331648.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "loans"
+      },
+      {
+        "actual": 4704.0,
+        "description": "Exact replay of streams",
+        "error": null,
+        "passed": true,
+        "predicted": 4704.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "streams"
+      },
+      {
+        "actual": 24576.0,
+        "description": "Exact replay of rows",
+        "error": null,
+        "passed": true,
+        "predicted": 24576.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "rows"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of toggles",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "toggles"
+      },
+      {
+        "actual": 153.0,
+        "description": "Exact replay of score_rows",
+        "error": null,
+        "passed": true,
+        "predicted": 153.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "score_rows"
+      },
+      {
+        "actual": 16.0,
+        "description": "Exact replay of trained",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "trained"
+      },
+      {
+        "actual": 16.0,
+        "description": "Exact replay of wins",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "wins"
+      },
+      {
+        "actual": 14.0,
+        "description": "Exact replay of wins_random",
+        "error": null,
+        "passed": true,
+        "predicted": 14.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "wins_random"
+      },
+      {
+        "actual": 16.0,
+        "description": "Exact replay of acquired",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "acquired"
+      },
+      {
+        "actual": 16.0,
+        "description": "Exact replay of recovered",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "recovered"
+      },
+      {
+        "actual": 16.0,
+        "description": "Exact replay of fallback",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fallback"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of false_drops",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "false_drops"
+      },
+      {
+        "actual": 5.0,
+        "description": "Exact replay of drop_median",
+        "error": null,
+        "passed": true,
+        "predicted": 5.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "drop_median"
+      },
+      {
+        "actual": 11.0,
+        "description": "Exact replay of learn_median",
+        "error": null,
+        "passed": true,
+        "predicted": 11.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "learn_median"
+      },
+      {
+        "actual": 11.0,
+        "description": "Exact replay of return_median",
+        "error": null,
+        "passed": true,
+        "predicted": 11.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "return_median"
+      },
+      {
+        "actual": 535384760530986.0,
+        "description": "Exact replay of loss",
+        "error": null,
+        "passed": true,
+        "predicted": 535384760530986.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "loss"
+      },
+      {
+        "actual": 3602211821938060.0,
+        "description": "Exact replay of frozen",
+        "error": null,
+        "passed": true,
+        "predicted": 3602211821938060.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "frozen"
+      },
+      {
+        "actual": 2405304137328460.0,
+        "description": "Exact replay of cumulative",
+        "error": null,
+        "passed": true,
+        "predicted": 2405304137328460.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "cumulative"
+      },
+      {
+        "actual": 702798575707022.0,
+        "description": "Exact replay of random",
+        "error": null,
+        "passed": true,
+        "predicted": 702798575707022.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "random"
+      },
+      {
+        "actual": 3672.0,
+        "description": "Exact replay of changed",
+        "error": null,
+        "passed": true,
+        "predicted": 3672.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "changed"
+      },
+      {
+        "actual": 3309.0,
+        "description": "Exact replay of correct",
+        "error": null,
+        "passed": true,
+        "predicted": 3309.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "correct"
+      },
+      {
+        "actual": 218.0,
+        "description": "Exact replay of confident_errors",
+        "error": null,
+        "passed": true,
+        "predicted": 218.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "confident_errors"
+      },
+      {
+        "actual": 128.0,
+        "description": "Exact replay of first_errors",
+        "error": null,
+        "passed": true,
+        "predicted": 128.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "first_errors"
+      }
+    ],
+    "record_sha256": "61419a9a9b292df8001a8d658f0efbe0e8b15c9d6a1fe601e7074b61aa06bd62",
+    "upstream_receipt_hash": ""
+  },
+  "journal_sha256": "7d6b607530b5adbf790a27533ef5307eff1199e9a9e00bfcf1493219fb9a3d94",
+  "metrics": {
+    "acquired": 16,
+    "changed": 3672,
+    "completions": 147456,
+    "confident_errors": 218,
+    "correct": 3309,
+    "cumulative": 2405304137328460,
+    "drop_median": 5.0,
+    "evaluation": 1280,
+    "factor": 4096,
+    "fallback": 16,
+    "false_drops": 0,
+    "first_errors": 128,
+    "frozen": 3602211821938060,
+    "learn_median": 11.0,
+    "loans": 50331648,
+    "loss": 535384760530986,
+    "mass": 128,
+    "public": 73728,
+    "purchases": 20480,
+    "random": 702798575707022,
+    "reads": 50331648,
+    "recovered": 16,
+    "return_median": 11.0,
+    "rows": 24576,
+    "score_rows": 153,
+    "sensors": 1536,
+    "streams": 4704,
+    "toggles": 0,
+    "train": 256,
+    "trained": 16,
+    "wins": 16,
+    "wins_random": 14
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "7f5e58eed0735dbbe3c9d79c023bf42556d3c984edc6b840ee0db0c001b248bc",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "prior_update.mechanism.json",
+      "mechanism_id": "prior_update",
+      "mechanism_receipt_hash": "b6e0f68673d0e5a17751794a31e1af067f2f227fe52f0428b1e30f742f0248dd",
+      "numerical_tests_passed": 32,
+      "numerical_tests_run": 32,
+      "producer": "formalgen_evidence",
+      "record_sha256": "61419a9a9b292df8001a8d658f0efbe0e8b15c9d6a1fe601e7074b61aa06bd62"
+    },
+    "operation": "evidence_prior_update",
+    "parent_receipt_hash": "b6e0f68673d0e5a17751794a31e1af067f2f227fe52f0428b1e30f742f0248dd",
+    "post_sha256": "e37eb17a0255443e926c3cfbcb5c2cb0aeff925f282367b851f09bf6974e1096",
+    "pre_sha256": "61419a9a9b292df8001a8d658f0efbe0e8b15c9d6a1fe601e7074b61aa06bd62",
+    "pure_catalytic": false,
+    "receipt_hash": "dded2c32bfb210e41671c66b3379751ad1ec95a986fded0611cf86ea34da8f21",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

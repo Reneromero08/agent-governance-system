@@ -1,0 +1,211 @@
+{
+  "audit_sha256": "b7fcd341f4d8661ca7fb463648ab5b5e0600ae97991feb96c3cff7655f4d4aec",
+  "bridge": {
+    "chain_sha256": "d1147b28ad029359f2f13548ea5024a324786602281bfec42ae293eefa3adbef",
+    "exact_rational": true,
+    "kernel": "lean_kernel_verified",
+    "lean_lock_sha256": "8251bb9a55a6e446cfbfda4384f11d74cec24a7a79cc14c9dc5e922e32ff187e",
+    "proof_ids": [
+      "prior_update:Prior.refresh_mass",
+      "prior_matched:Prior.matched_step"
+    ],
+    "witness": [
+      {
+        "d:factor": 4096.0
+      }
+    ]
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "562dc0ea32b7d08801879703ec72e4b648e2974c2f198c00ca50b00e0a8ec912",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "prior_matched.mechanism.json",
+    "mechanism_id": "prior_matched",
+    "mechanism_receipt_hash": "ecf198898a63f3f7632e0c143112f90f8b82e68de60353ffccec7aef81e0256a",
+    "numerical_results": [
+      {
+        "actual": 8.0,
+        "description": "Exact replay of differences_per_sensor",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "differences_per_sensor"
+      },
+      {
+        "actual": 1280.0,
+        "description": "Exact replay of same",
+        "error": null,
+        "passed": true,
+        "predicted": 1280.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "same"
+      },
+      {
+        "actual": 971.0,
+        "description": "Exact replay of changed",
+        "error": null,
+        "passed": true,
+        "predicted": 971.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "changed"
+      },
+      {
+        "actual": 7768.0,
+        "description": "Exact replay of hidden",
+        "error": null,
+        "passed": true,
+        "predicted": 7768.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "hidden"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of found",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "found"
+      },
+      {
+        "actual": 491.0,
+        "description": "Exact replay of random_hits",
+        "error": null,
+        "passed": true,
+        "predicted": 491.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "random_hits"
+      },
+      {
+        "actual": 7768.0,
+        "description": "Exact replay of wrong",
+        "error": null,
+        "passed": true,
+        "predicted": 7768.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "wrong"
+      },
+      {
+        "actual": 331.0,
+        "description": "Exact replay of random_wrong",
+        "error": null,
+        "passed": true,
+        "predicted": 331.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "random_wrong"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of abstain",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "abstain"
+      },
+      {
+        "actual": 14885.0,
+        "description": "Exact replay of random_abstain",
+        "error": null,
+        "passed": true,
+        "predicted": 14885.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "random_abstain"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of abandoned",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "abandoned"
+      },
+      {
+        "actual": 16.0,
+        "description": "Exact replay of random_abandoned",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "random_abandoned"
+      },
+      {
+        "actual": 13645.0,
+        "description": "Exact replay of common",
+        "error": null,
+        "passed": true,
+        "predicted": 13645.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "common"
+      },
+      {
+        "actual": 20480.0,
+        "description": "Exact replay of stationary_hits",
+        "error": null,
+        "passed": true,
+        "predicted": 20480.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "stationary_hits"
+      }
+    ],
+    "record_sha256": "30c9162a82628f9637a4740539eca8c2d9b934ce6576d20fcc758b53332e3df7",
+    "upstream_receipt_hash": "dded2c32bfb210e41671c66b3379751ad1ec95a986fded0611cf86ea34da8f21"
+  },
+  "metrics": {
+    "abandoned": 0,
+    "abstain": 0,
+    "changed": 971,
+    "common": 13645,
+    "differences_per_sensor": 8,
+    "found": 0,
+    "hidden": 7768,
+    "random_abandoned": 16,
+    "random_abstain": 14885,
+    "random_hits": 491,
+    "random_wrong": 331,
+    "same": 1280,
+    "stationary_hits": 20480,
+    "wrong": 7768
+  },
+  "proof_sha256": "ed17d8578c4e9033c9c4413ca0b19805fe27b92eb3c93c934fc4736177c332fe",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "562dc0ea32b7d08801879703ec72e4b648e2974c2f198c00ca50b00e0a8ec912",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "prior_matched.mechanism.json",
+      "mechanism_id": "prior_matched",
+      "mechanism_receipt_hash": "ecf198898a63f3f7632e0c143112f90f8b82e68de60353ffccec7aef81e0256a",
+      "numerical_tests_passed": 14,
+      "numerical_tests_run": 14,
+      "producer": "formalgen_evidence",
+      "record_sha256": "30c9162a82628f9637a4740539eca8c2d9b934ce6576d20fcc758b53332e3df7"
+    },
+    "operation": "evidence_prior_matched",
+    "parent_receipt_hash": "ecf198898a63f3f7632e0c143112f90f8b82e68de60353ffccec7aef81e0256a",
+    "post_sha256": "082ade2669289d8ae91f85f97b44e4c16218cccb54fa160714e8701e19bf0dc7",
+    "pre_sha256": "30c9162a82628f9637a4740539eca8c2d9b934ce6576d20fcc758b53332e3df7",
+    "pure_catalytic": false,
+    "receipt_hash": "7545ccef0bee2c5a27b1a3bc637bb8fc5677a11884c9e5419fbfa0ec2dc61e8d",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "report_sha256": "3a970585f2be7fdb9d3b745b10a76f2661dbf90c42d458e4c23e3bb7f060d963",
+  "verifier_sha256": "9507c4a6540c80025e8dca802ff564923cfb0e0ede6e99b7db108263509be0ff"
+}

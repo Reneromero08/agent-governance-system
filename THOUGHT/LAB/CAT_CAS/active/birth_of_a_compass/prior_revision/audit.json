@@ -1,0 +1,39 @@
+{
+  "example": {
+    "flipped": [
+      1,
+      2,
+      4,
+      6,
+      7,
+      8,
+      10,
+      11
+    ],
+    "index": 37,
+    "matched": 31908,
+    "random": 4,
+    "rule": 49,
+    "site": 15,
+    "stationary": 29042,
+    "stream": 0,
+    "votes": 75
+  },
+  "report_sha256": "3a970585f2be7fdb9d3b745b10a76f2661dbf90c42d458e4c23e3bb7f060d963",
+  "totals": {
+    "adaptive_hits": 0,
+    "balanced_minimum": 517,
+    "bought": 20480,
+    "degree_five": 147456,
+    "differences": 7768,
+    "evaluation": 1280,
+    "identical": 1280,
+    "matched": 971,
+    "public": 73728,
+    "random_hits": 491,
+    "score_rows": 153,
+    "sensors": 1536,
+    "training": 256
+  },
+  "verifier_sha256": "5026dc25b2747d5463a3c2a7f83d9305e600138e3c667c5301ed63c2549db4a9"
+}
