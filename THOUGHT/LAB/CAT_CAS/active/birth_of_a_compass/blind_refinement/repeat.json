@@ -1,0 +1,4764 @@
+{
+  "decisions_sha256": "f60b21468b4c3617dcf20c18d973eac8f210a4fe8fd82a212703e34427398ad2",
+  "devices": {
+    "restricted": [
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 502,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16926,
+            "paid_with_probes": 16926,
+            "probe_cost": 0,
+            "rich_exact": 182,
+            "special_exact": 0,
+            "uniform_exact": 250,
+            "witnesses_exact": 70,
+            "wrong": 81
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17090,
+            "paid_with_probes": 18002,
+            "probe_cost": 912,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 502,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16926,
+            "paid_with_probes": 16926,
+            "probe_cost": 0,
+            "rich_exact": 182,
+            "special_exact": 0,
+            "uniform_exact": 250,
+            "witnesses_exact": 70,
+            "wrong": 81
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 892100,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 502,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16926,
+            "paid_with_probes": 17950,
+            "probe_cost": 1024,
+            "rich_exact": 182,
+            "special_exact": 0,
+            "uniform_exact": 250,
+            "witnesses_exact": 70,
+            "wrong": 81
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 519,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17054,
+            "paid_with_probes": 17054,
+            "probe_cost": 0,
+            "rich_exact": 195,
+            "special_exact": 0,
+            "uniform_exact": 254,
+            "witnesses_exact": 70,
+            "wrong": 64
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17204,
+            "paid_with_probes": 18108,
+            "probe_cost": 904,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 519,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17054,
+            "paid_with_probes": 17054,
+            "probe_cost": 0,
+            "rich_exact": 195,
+            "special_exact": 0,
+            "uniform_exact": 254,
+            "witnesses_exact": 70,
+            "wrong": 64
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 892200,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 519,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17054,
+            "paid_with_probes": 18078,
+            "probe_cost": 1024,
+            "rich_exact": 195,
+            "special_exact": 0,
+            "uniform_exact": 254,
+            "witnesses_exact": 70,
+            "wrong": 64
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 509,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16740,
+            "paid_with_probes": 16740,
+            "probe_cost": 0,
+            "rich_exact": 188,
+            "special_exact": 0,
+            "uniform_exact": 251,
+            "witnesses_exact": 70,
+            "wrong": 74
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 16910,
+            "paid_with_probes": 17810,
+            "probe_cost": 900,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 509,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16740,
+            "paid_with_probes": 16740,
+            "probe_cost": 0,
+            "rich_exact": 188,
+            "special_exact": 0,
+            "uniform_exact": 251,
+            "witnesses_exact": 70,
+            "wrong": 74
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 892300,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 16910,
+            "paid_with_probes": 17926,
+            "probe_cost": 1016,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 496,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16856,
+            "paid_with_probes": 16856,
+            "probe_cost": 0,
+            "rich_exact": 174,
+            "special_exact": 0,
+            "uniform_exact": 252,
+            "witnesses_exact": 70,
+            "wrong": 87
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17033,
+            "paid_with_probes": 17931,
+            "probe_cost": 898,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 496,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16856,
+            "paid_with_probes": 16856,
+            "probe_cost": 0,
+            "rich_exact": 174,
+            "special_exact": 0,
+            "uniform_exact": 252,
+            "witnesses_exact": 70,
+            "wrong": 87
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 892400,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 496,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16856,
+            "paid_with_probes": 17880,
+            "probe_cost": 1024,
+            "rich_exact": 174,
+            "special_exact": 0,
+            "uniform_exact": 252,
+            "witnesses_exact": 70,
+            "wrong": 87
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 515,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17008,
+            "paid_with_probes": 17008,
+            "probe_cost": 0,
+            "rich_exact": 193,
+            "special_exact": 0,
+            "uniform_exact": 252,
+            "witnesses_exact": 70,
+            "wrong": 68
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17160,
+            "paid_with_probes": 18064,
+            "probe_cost": 904,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 515,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17008,
+            "paid_with_probes": 17008,
+            "probe_cost": 0,
+            "rich_exact": 193,
+            "special_exact": 0,
+            "uniform_exact": 252,
+            "witnesses_exact": 70,
+            "wrong": 68
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 892500,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17160,
+            "paid_with_probes": 18156,
+            "probe_cost": 996,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 508,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17064,
+            "paid_with_probes": 17064,
+            "probe_cost": 0,
+            "rich_exact": 186,
+            "special_exact": 0,
+            "uniform_exact": 252,
+            "witnesses_exact": 70,
+            "wrong": 75
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17223,
+            "paid_with_probes": 18123,
+            "probe_cost": 900,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 508,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17064,
+            "paid_with_probes": 17064,
+            "probe_cost": 0,
+            "rich_exact": 186,
+            "special_exact": 0,
+            "uniform_exact": 252,
+            "witnesses_exact": 70,
+            "wrong": 75
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 892600,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 508,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17064,
+            "paid_with_probes": 18088,
+            "probe_cost": 1024,
+            "rich_exact": 186,
+            "special_exact": 0,
+            "uniform_exact": 252,
+            "witnesses_exact": 70,
+            "wrong": 75
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 511,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17159,
+            "paid_with_probes": 17159,
+            "probe_cost": 0,
+            "rich_exact": 187,
+            "special_exact": 0,
+            "uniform_exact": 254,
+            "witnesses_exact": 70,
+            "wrong": 72
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17323,
+            "paid_with_probes": 18231,
+            "probe_cost": 908,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 511,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17159,
+            "paid_with_probes": 17159,
+            "probe_cost": 0,
+            "rich_exact": 187,
+            "special_exact": 0,
+            "uniform_exact": 254,
+            "witnesses_exact": 70,
+            "wrong": 72
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 892700,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17323,
+            "paid_with_probes": 18315,
+            "probe_cost": 992,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 514,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16762,
+            "paid_with_probes": 16762,
+            "probe_cost": 0,
+            "rich_exact": 190,
+            "special_exact": 0,
+            "uniform_exact": 254,
+            "witnesses_exact": 70,
+            "wrong": 69
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 16911,
+            "paid_with_probes": 17809,
+            "probe_cost": 898,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 514,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16762,
+            "paid_with_probes": 16762,
+            "probe_cost": 0,
+            "rich_exact": 190,
+            "special_exact": 0,
+            "uniform_exact": 254,
+            "witnesses_exact": 70,
+            "wrong": 69
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 892800,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 514,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16762,
+            "paid_with_probes": 17786,
+            "probe_cost": 1024,
+            "rich_exact": 190,
+            "special_exact": 0,
+            "uniform_exact": 254,
+            "witnesses_exact": 70,
+            "wrong": 69
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 513,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17232,
+            "paid_with_probes": 17232,
+            "probe_cost": 0,
+            "rich_exact": 192,
+            "special_exact": 0,
+            "uniform_exact": 251,
+            "witnesses_exact": 70,
+            "wrong": 70
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17395,
+            "paid_with_probes": 18297,
+            "probe_cost": 902,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 513,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17232,
+            "paid_with_probes": 17232,
+            "probe_cost": 0,
+            "rich_exact": 192,
+            "special_exact": 0,
+            "uniform_exact": 251,
+            "witnesses_exact": 70,
+            "wrong": 70
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 892900,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 513,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17232,
+            "paid_with_probes": 18256,
+            "probe_cost": 1024,
+            "rich_exact": 192,
+            "special_exact": 0,
+            "uniform_exact": 251,
+            "witnesses_exact": 70,
+            "wrong": 70
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 504,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17036,
+            "paid_with_probes": 17036,
+            "probe_cost": 0,
+            "rich_exact": 179,
+            "special_exact": 0,
+            "uniform_exact": 255,
+            "witnesses_exact": 70,
+            "wrong": 79
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17203,
+            "paid_with_probes": 18101,
+            "probe_cost": 898,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 504,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17036,
+            "paid_with_probes": 17036,
+            "probe_cost": 0,
+            "rich_exact": 179,
+            "special_exact": 0,
+            "uniform_exact": 255,
+            "witnesses_exact": 70,
+            "wrong": 79
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 893000,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17203,
+            "paid_with_probes": 18119,
+            "probe_cost": 916,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 520,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17208,
+            "paid_with_probes": 17208,
+            "probe_cost": 0,
+            "rich_exact": 195,
+            "special_exact": 0,
+            "uniform_exact": 255,
+            "witnesses_exact": 70,
+            "wrong": 63
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17360,
+            "paid_with_probes": 18266,
+            "probe_cost": 906,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 520,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17208,
+            "paid_with_probes": 17208,
+            "probe_cost": 0,
+            "rich_exact": 195,
+            "special_exact": 0,
+            "uniform_exact": 255,
+            "witnesses_exact": 70,
+            "wrong": 63
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 893100,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 520,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17208,
+            "paid_with_probes": 18232,
+            "probe_cost": 1024,
+            "rich_exact": 195,
+            "special_exact": 0,
+            "uniform_exact": 255,
+            "witnesses_exact": 70,
+            "wrong": 63
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 514,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16935,
+            "paid_with_probes": 16935,
+            "probe_cost": 0,
+            "rich_exact": 193,
+            "special_exact": 0,
+            "uniform_exact": 251,
+            "witnesses_exact": 70,
+            "wrong": 69
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17106,
+            "paid_with_probes": 18004,
+            "probe_cost": 898,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 514,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16935,
+            "paid_with_probes": 16935,
+            "probe_cost": 0,
+            "rich_exact": 193,
+            "special_exact": 0,
+            "uniform_exact": 251,
+            "witnesses_exact": 70,
+            "wrong": 69
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 893200,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 514,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16935,
+            "paid_with_probes": 17959,
+            "probe_cost": 1024,
+            "rich_exact": 193,
+            "special_exact": 0,
+            "uniform_exact": 251,
+            "witnesses_exact": 70,
+            "wrong": 69
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 510,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16948,
+            "paid_with_probes": 16948,
+            "probe_cost": 0,
+            "rich_exact": 190,
+            "special_exact": 0,
+            "uniform_exact": 250,
+            "witnesses_exact": 70,
+            "wrong": 73
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17116,
+            "paid_with_probes": 18018,
+            "probe_cost": 902,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 510,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16948,
+            "paid_with_probes": 16948,
+            "probe_cost": 0,
+            "rich_exact": 190,
+            "special_exact": 0,
+            "uniform_exact": 250,
+            "witnesses_exact": 70,
+            "wrong": 73
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 893300,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 510,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16948,
+            "paid_with_probes": 17972,
+            "probe_cost": 1024,
+            "rich_exact": 190,
+            "special_exact": 0,
+            "uniform_exact": 250,
+            "witnesses_exact": 70,
+            "wrong": 73
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 521,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16864,
+            "paid_with_probes": 16864,
+            "probe_cost": 0,
+            "rich_exact": 198,
+            "special_exact": 0,
+            "uniform_exact": 253,
+            "witnesses_exact": 70,
+            "wrong": 62
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17037,
+            "paid_with_probes": 17939,
+            "probe_cost": 902,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 521,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16864,
+            "paid_with_probes": 16864,
+            "probe_cost": 0,
+            "rich_exact": 198,
+            "special_exact": 0,
+            "uniform_exact": 253,
+            "witnesses_exact": 70,
+            "wrong": 62
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 893400,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 521,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 16864,
+            "paid_with_probes": 17888,
+            "probe_cost": 1024,
+            "rich_exact": 198,
+            "special_exact": 0,
+            "uniform_exact": 253,
+            "witnesses_exact": 70,
+            "wrong": 62
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 510,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17036,
+            "paid_with_probes": 17036,
+            "probe_cost": 0,
+            "rich_exact": 187,
+            "special_exact": 0,
+            "uniform_exact": 253,
+            "witnesses_exact": 70,
+            "wrong": 73
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17201,
+            "paid_with_probes": 18101,
+            "probe_cost": 900,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 510,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17036,
+            "paid_with_probes": 17036,
+            "probe_cost": 0,
+            "rich_exact": 187,
+            "special_exact": 0,
+            "uniform_exact": 253,
+            "witnesses_exact": 70,
+            "wrong": 73
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 893500,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 510,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17036,
+            "paid_with_probes": 18060,
+            "probe_cost": 1024,
+            "rich_exact": 187,
+            "special_exact": 0,
+            "uniform_exact": 253,
+            "witnesses_exact": 70,
+            "wrong": 73
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 507,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17160,
+            "paid_with_probes": 17160,
+            "probe_cost": 0,
+            "rich_exact": 183,
+            "special_exact": 0,
+            "uniform_exact": 254,
+            "witnesses_exact": 70,
+            "wrong": 76
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17328,
+            "paid_with_probes": 18236,
+            "probe_cost": 908,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 507,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17160,
+            "paid_with_probes": 17160,
+            "probe_cost": 0,
+            "rich_exact": 183,
+            "special_exact": 0,
+            "uniform_exact": 254,
+            "witnesses_exact": 70,
+            "wrong": 76
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 1
+          }
+        },
+        "seed": 893600,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17328,
+            "paid_with_probes": 18296,
+            "probe_cost": 968,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      }
+    ],
+    "uniform": [
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 310,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 13572,
+            "paid_with_probes": 13572,
+            "probe_cost": 0,
+            "rich_exact": 0,
+            "special_exact": 1,
+            "uniform_exact": 239,
+            "witnesses_exact": 70,
+            "wrong": 273
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 70
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 70
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17090,
+            "paid_with_probes": 17986,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17090,
+            "paid_with_probes": 17090,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "seed": 892100,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17090,
+            "paid_with_probes": 17986,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 306,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 13670,
+            "paid_with_probes": 13670,
+            "probe_cost": 0,
+            "rich_exact": 1,
+            "special_exact": 1,
+            "uniform_exact": 234,
+            "witnesses_exact": 70,
+            "wrong": 277
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 64
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 64
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17204,
+            "paid_with_probes": 18100,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17204,
+            "paid_with_probes": 17204,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "seed": 892200,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17204,
+            "paid_with_probes": 18100,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 308,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 14092,
+            "paid_with_probes": 14092,
+            "probe_cost": 0,
+            "rich_exact": 0,
+            "special_exact": 1,
+            "uniform_exact": 237,
+            "witnesses_exact": 70,
+            "wrong": 275
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 68
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 68
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 16910,
+            "paid_with_probes": 17806,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 16910,
+            "paid_with_probes": 16910,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "seed": 892300,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 16910,
+            "paid_with_probes": 17806,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 296,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 13384,
+            "paid_with_probes": 13384,
+            "probe_cost": 0,
+            "rich_exact": 1,
+            "special_exact": 1,
+            "uniform_exact": 224,
+            "witnesses_exact": 70,
+            "wrong": 287
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 86
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 86
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17033,
+            "paid_with_probes": 17929,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17033,
+            "paid_with_probes": 17033,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "seed": 892400,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17033,
+            "paid_with_probes": 17929,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 302,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 13437,
+            "paid_with_probes": 13437,
+            "probe_cost": 0,
+            "rich_exact": 3,
+            "special_exact": 1,
+            "uniform_exact": 228,
+            "witnesses_exact": 70,
+            "wrong": 281
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 72
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 72
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17160,
+            "paid_with_probes": 18056,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17160,
+            "paid_with_probes": 17160,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "seed": 892500,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17160,
+            "paid_with_probes": 18056,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 302,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 13278,
+            "paid_with_probes": 13278,
+            "probe_cost": 0,
+            "rich_exact": 2,
+            "special_exact": 1,
+            "uniform_exact": 229,
+            "witnesses_exact": 70,
+            "wrong": 281
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 67
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 67
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17223,
+            "paid_with_probes": 18119,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17223,
+            "paid_with_probes": 17223,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "seed": 892600,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17223,
+            "paid_with_probes": 18119,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 305,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 13655,
+            "paid_with_probes": 13655,
+            "probe_cost": 0,
+            "rich_exact": 1,
+            "special_exact": 1,
+            "uniform_exact": 233,
+            "witnesses_exact": 70,
+            "wrong": 278
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 76
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 76
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17323,
+            "paid_with_probes": 18219,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17323,
+            "paid_with_probes": 17323,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "seed": 892700,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17323,
+            "paid_with_probes": 18219,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 301,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 13662,
+            "paid_with_probes": 13662,
+            "probe_cost": 0,
+            "rich_exact": 1,
+            "special_exact": 1,
+            "uniform_exact": 229,
+            "witnesses_exact": 70,
+            "wrong": 282
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 73
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 73
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 16911,
+            "paid_with_probes": 17807,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 16911,
+            "paid_with_probes": 16911,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "seed": 892800,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 16911,
+            "paid_with_probes": 17807,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 299,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 13294,
+            "paid_with_probes": 13294,
+            "probe_cost": 0,
+            "rich_exact": 0,
+            "special_exact": 1,
+            "uniform_exact": 228,
+            "witnesses_exact": 70,
+            "wrong": 284
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 93
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 93
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17395,
+            "paid_with_probes": 18291,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 1,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17395,
+            "paid_with_probes": 17395,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 1,
+            "spurious": 0
+          }
+        },
+        "seed": 892900,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 17395,
+            "paid_with_probes": 18291,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 1,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 306,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 13536,
+            "paid_with_probes": 13536,
+            "probe_cost": 0,
+            "rich_exact": 0,
+            "special_exact": 1,
+            "uniform_exact": 235,
+            "witnesses_exact": 70,
+            "wrong": 277
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 72
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 72
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17203,
+            "paid_with_probes": 18099,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17203,
+            "paid_with_probes": 17203,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "seed": 893000,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17203,
+            "paid_with_probes": 18099,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 298,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 13978,
+            "paid_with_probes": 13978,
+            "probe_cost": 0,
+            "rich_exact": 1,
+            "special_exact": 1,
+            "uniform_exact": 226,
+            "witnesses_exact": 70,
+            "wrong": 285
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 64
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 64
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17360,
+            "paid_with_probes": 18256,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17360,
+            "paid_with_probes": 17360,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "seed": 893100,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17360,
+            "paid_with_probes": 18256,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 304,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 13859,
+            "paid_with_probes": 13859,
+            "probe_cost": 0,
+            "rich_exact": 1,
+            "special_exact": 1,
+            "uniform_exact": 232,
+            "witnesses_exact": 70,
+            "wrong": 279
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 74
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 74
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17106,
+            "paid_with_probes": 18002,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17106,
+            "paid_with_probes": 17106,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "seed": 893200,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17106,
+            "paid_with_probes": 18002,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 305,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 13497,
+            "paid_with_probes": 13497,
+            "probe_cost": 0,
+            "rich_exact": 0,
+            "special_exact": 1,
+            "uniform_exact": 234,
+            "witnesses_exact": 70,
+            "wrong": 278
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 62
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 62
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17116,
+            "paid_with_probes": 18012,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17116,
+            "paid_with_probes": 17116,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "seed": 893300,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17116,
+            "paid_with_probes": 18012,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 301,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 13799,
+            "paid_with_probes": 13799,
+            "probe_cost": 0,
+            "rich_exact": 1,
+            "special_exact": 1,
+            "uniform_exact": 229,
+            "witnesses_exact": 70,
+            "wrong": 282
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 64
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 64
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17037,
+            "paid_with_probes": 17933,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17037,
+            "paid_with_probes": 17037,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "seed": 893400,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17037,
+            "paid_with_probes": 17933,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 303,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 13847,
+            "paid_with_probes": 13847,
+            "probe_cost": 0,
+            "rich_exact": 0,
+            "special_exact": 1,
+            "uniform_exact": 232,
+            "witnesses_exact": 70,
+            "wrong": 280
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 62
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 62
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17201,
+            "paid_with_probes": 18097,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17201,
+            "paid_with_probes": 17201,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "seed": 893500,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17201,
+            "paid_with_probes": 18097,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      },
+      {
+        "adaptive": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 306,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 13476,
+            "paid_with_probes": 13476,
+            "probe_cost": 0,
+            "rich_exact": 1,
+            "special_exact": 1,
+            "uniform_exact": 234,
+            "witnesses_exact": 70,
+            "wrong": 277
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 80
+          }
+        },
+        "fixed": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "paid": 20405,
+            "paid_with_probes": 20405,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": false,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 80
+          }
+        },
+        "rich_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17328,
+            "paid_with_probes": 18224,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "screen": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17328,
+            "paid_with_probes": 17328,
+            "probe_cost": 0,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        },
+        "seed": 893600,
+        "uniform_probes": {
+          "scores": {
+            "abstain": 0,
+            "calibration": 196608,
+            "cases": 583,
+            "exact": 583,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "paid": 17328,
+            "paid_with_probes": 18224,
+            "probe_cost": 896,
+            "rich_exact": 256,
+            "special_exact": 1,
+            "uniform_exact": 256,
+            "witnesses_exact": 70,
+            "wrong": 0
+          },
+          "structure": {
+            "compiled": true,
+            "exact_graph": true,
+            "exact_set": true,
+            "extra": 0,
+            "kept": 35,
+            "missing": 0,
+            "omitted": 0,
+            "spurious": 0
+          }
+        }
+      }
+    ]
+  },
+  "primary": true,
+  "scores": {
+    "restricted": {
+      "adaptive": {
+        "abstain": 0,
+        "calibration": 3145728,
+        "cases": 9328,
+        "exact": 8173,
+        "exact_graph": 0,
+        "exact_set": 16,
+        "paid": 271988,
+        "paid_with_probes": 271988,
+        "probe_cost": 0,
+        "rich_exact": 3012,
+        "special_exact": 0,
+        "uniform_exact": 4041,
+        "witnesses_exact": 1120,
+        "wrong": 1155
+      },
+      "fixed": {
+        "abstain": 0,
+        "calibration": 3145728,
+        "cases": 9328,
+        "exact": 9328,
+        "exact_graph": 0,
+        "exact_set": 16,
+        "paid": 326480,
+        "paid_with_probes": 326480,
+        "probe_cost": 0,
+        "rich_exact": 4096,
+        "special_exact": 16,
+        "uniform_exact": 4096,
+        "witnesses_exact": 1120,
+        "wrong": 0
+      },
+      "rich_probes": {
+        "abstain": 0,
+        "calibration": 3145728,
+        "cases": 9328,
+        "exact": 9328,
+        "exact_graph": 16,
+        "exact_set": 16,
+        "paid": 274600,
+        "paid_with_probes": 289040,
+        "probe_cost": 14440,
+        "rich_exact": 4096,
+        "special_exact": 16,
+        "uniform_exact": 4096,
+        "witnesses_exact": 1120,
+        "wrong": 0
+      },
+      "screen": {
+        "abstain": 0,
+        "calibration": 3145728,
+        "cases": 9328,
+        "exact": 8173,
+        "exact_graph": 0,
+        "exact_set": 16,
+        "paid": 271988,
+        "paid_with_probes": 271988,
+        "probe_cost": 0,
+        "rich_exact": 3012,
+        "special_exact": 0,
+        "uniform_exact": 4041,
+        "witnesses_exact": 1120,
+        "wrong": 1155
+      },
+      "uniform_probes": {
+        "abstain": 0,
+        "calibration": 3145728,
+        "cases": 9328,
+        "exact": 8542,
+        "exact_graph": 5,
+        "exact_set": 16,
+        "paid": 272809,
+        "paid_with_probes": 288961,
+        "probe_cost": 16152,
+        "rich_exact": 3362,
+        "special_exact": 5,
+        "uniform_exact": 4055,
+        "witnesses_exact": 1120,
+        "wrong": 786
+      }
+    },
+    "uniform": {
+      "adaptive": {
+        "abstain": 0,
+        "calibration": 3145728,
+        "cases": 9328,
+        "exact": 4852,
+        "exact_graph": 0,
+        "exact_set": 16,
+        "paid": 218036,
+        "paid_with_probes": 218036,
+        "probe_cost": 0,
+        "rich_exact": 13,
+        "special_exact": 16,
+        "uniform_exact": 3703,
+        "witnesses_exact": 1120,
+        "wrong": 4476
+      },
+      "fixed": {
+        "abstain": 0,
+        "calibration": 3145728,
+        "cases": 9328,
+        "exact": 9328,
+        "exact_graph": 0,
+        "exact_set": 16,
+        "paid": 326480,
+        "paid_with_probes": 326480,
+        "probe_cost": 0,
+        "rich_exact": 4096,
+        "special_exact": 16,
+        "uniform_exact": 4096,
+        "witnesses_exact": 1120,
+        "wrong": 0
+      },
+      "rich_probes": {
+        "abstain": 0,
+        "calibration": 3145728,
+        "cases": 9328,
+        "exact": 9328,
+        "exact_graph": 15,
+        "exact_set": 16,
+        "paid": 274600,
+        "paid_with_probes": 288936,
+        "probe_cost": 14336,
+        "rich_exact": 4096,
+        "special_exact": 16,
+        "uniform_exact": 4096,
+        "witnesses_exact": 1120,
+        "wrong": 0
+      },
+      "screen": {
+        "abstain": 0,
+        "calibration": 3145728,
+        "cases": 9328,
+        "exact": 9328,
+        "exact_graph": 15,
+        "exact_set": 16,
+        "paid": 274600,
+        "paid_with_probes": 274600,
+        "probe_cost": 0,
+        "rich_exact": 4096,
+        "special_exact": 16,
+        "uniform_exact": 4096,
+        "witnesses_exact": 1120,
+        "wrong": 0
+      },
+      "uniform_probes": {
+        "abstain": 0,
+        "calibration": 3145728,
+        "cases": 9328,
+        "exact": 9328,
+        "exact_graph": 15,
+        "exact_set": 16,
+        "paid": 274600,
+        "paid_with_probes": 288936,
+        "probe_cost": 14336,
+        "rich_exact": 4096,
+        "special_exact": 16,
+        "uniform_exact": 4096,
+        "witnesses_exact": 1120,
+        "wrong": 0
+      }
+    }
+  },
+  "sources": {
+    "CHALLENGE.md": "56b3fb156595dddb0c216aeca8f5018b96a261ccdde04a009782f74aeb1edace",
+    "challenge.py": "e14ee98af3d41d21264c551524626362599f0bb3f94cccfc862c13e7c0e62d30",
+    "results.json": "31049b4427f6c602b91d03ccf99bf5bcdd3a2f3a4f63210096009344d74cdfd7",
+    "screen.py": "03eb3d2ffedc53feba37d555ca8004f04c0eb55a7e6ec6428ec6ad023c2418fe"
+  },
+  "tape": {
+    "bytes": 59068416,
+    "changed": 7324704,
+    "ledger": "58fbf8ce7a9c5c03c10935c9f503885deb3ed49552d0e9e601a95ffe3c5f1f94",
+    "loans": 128
+  }
+}

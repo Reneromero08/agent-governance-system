@@ -1,0 +1,101 @@
+{
+  "code": "049a93eb4cded0a03c11195cba74acf651edff87879031169ba57370a0fc582a",
+  "dependencies": {
+    "Blind.auditWitness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Blind.censoredPair": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Blind.fixedBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Blind.flipped": [],
+    "Blind.fourCells": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Blind.mixedGate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Blind.powersSuffice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Blind.witnessPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Blind.witnessSplit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.allMatch": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.compareRoot": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.dark": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.firstPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Measurement.invisible": [
+      "propext"
+    ],
+    "Measurement.leastNew": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Measurement.liveAlternative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.necessaryTest": [
+      "propext"
+    ],
+    "Measurement.oneLevel": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.periodPositive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.pipeline": [
+      "propext"
+    ],
+    "Measurement.stopAtZero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.strictProgress": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "aa85ca91073395ee6029fee5a859ca0ed4176032261a23918461196e0915df6c",
+  "sources": {
+    "../new_measurements/Measurement.lean": "f5f17ecd10434fe4f7b9717ebf7f789ba2824e3313c61691f7f7ab5176e8db78",
+    "Blind.lean": "e352f676eb4c7690051d8c6c7be6d959309e4d553444ccb74b8553d265a58b15",
+    "verify.py": "3ad683e3196cb3eeb4e1ce7a538f36b7422a26fe2efd8c3eee74d5a4c99a3868"
+  },
+  "status": "lean_kernel_verified"
+}
