@@ -1,0 +1,311 @@
+{
+  "direct": {
+    "dependencies": {
+      "Knowability.attained": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Knowability.catalogue": [
+        "propext"
+      ],
+      "Knowability.columns_checked": [
+        "propext"
+      ],
+      "Knowability.dimensions": [
+        "propext"
+      ],
+      "Knowability.missing_coordinate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Knowability.no_formula_decoder": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Knowability.plans_checked": [
+        "propext"
+      ],
+      "Knowability.restore": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Knowability.sharp_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Knowability.tails_to_moments": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Knowability.unique_endpoints": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Knowability.vertices": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "f77f30c472a6f8627b7a29d98e327c2343129a4523b9ddee56c60fb9cf7fd1d0",
+    "sha256": "971c086f952ca462db53446b7d98c73fdb0380f8da80eead1a0058e79a054fc6",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "extreme_pair": {
+    "A": {
+      "Df": "3",
+      "E": "1/2",
+      "R": 0.03409195604538,
+      "coverage": [
+        "1",
+        "1/4",
+        "1/4"
+      ],
+      "hist": {
+        "1": "1/4",
+        "2/3": "3/4"
+      },
+      "matrix": [
+        "1/3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "second": "1/3",
+      "variance": "1/12"
+    },
+    "B": {
+      "Df": "3",
+      "E": "1/2",
+      "R": 0.03409195604538,
+      "coverage": [
+        "5/6",
+        "5/6",
+        "1/6"
+      ],
+      "hist": {
+        "1": "1/6",
+        "1/2": "1/6",
+        "3/4": "2/3"
+      },
+      "matrix": [
+        "1/3",
+        "0",
+        "0",
+        "-1/12",
+        "0",
+        "-1/12",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/6",
+        "1/12",
+        "0",
+        "1/12",
+        "-1/12",
+        "0",
+        "1/12",
+        "1/6",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "-1/12",
+        "0",
+        "1/12",
+        "0",
+        "0",
+        "1/3"
+      ],
+      "second": "1/3",
+      "variance": "1/12"
+    },
+    "gaps": [
+      "1/6",
+      "-7/12",
+      "1/12"
+    ],
+    "tickets": [
+      {
+        "128": 1,
+        "134": 1,
+        "138": 1,
+        "140": 1
+      },
+      {
+        "146": 2,
+        "148": 2,
+        "152": 4,
+        "16": 2,
+        "96": 2
+      }
+    ]
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "59f58f124070ed8d5fca3cdb544635e112bb1e78a1840e5a18e49de2e96f6268",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "knowability_project.mechanism.json",
+    "mechanism_id": "knowability_project",
+    "mechanism_receipt_hash": "de9402303a9e0b0a9ce1b6fe6e4732eb5422a7cadfdb5de589983b0cd4e50532",
+    "numerical_results": [
+      {
+        "actual": 12.0,
+        "description": "Exact replay of denominator",
+        "error": null,
+        "passed": true,
+        "predicted": 12.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "denominator"
+      },
+      {
+        "actual": 36.0,
+        "description": "Exact replay of first",
+        "error": null,
+        "passed": true,
+        "predicted": 36.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "first"
+      },
+      {
+        "actual": 144.0,
+        "description": "Exact replay of second",
+        "error": null,
+        "passed": true,
+        "predicted": 144.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "second"
+      },
+      {
+        "actual": 3.0,
+        "description": "Exact replay of w_a",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "w_a"
+      },
+      {
+        "actual": 2.0,
+        "description": "Exact replay of w_b",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "w_b"
+      }
+    ],
+    "record_sha256": "885115787c267b4c0df868822b01845207fb855d3d99d29536866108785aefd2",
+    "upstream_receipt_hash": ""
+  },
+  "geometry": {
+    "distinct": 6,
+    "support": [
+      "1/2",
+      "2/3",
+      "3/4",
+      "1"
+    ],
+    "vertices": [
+      [
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "3/4",
+        "0",
+        "1/4"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "59f58f124070ed8d5fca3cdb544635e112bb1e78a1840e5a18e49de2e96f6268",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "knowability_project.mechanism.json",
+      "mechanism_id": "knowability_project",
+      "mechanism_receipt_hash": "de9402303a9e0b0a9ce1b6fe6e4732eb5422a7cadfdb5de589983b0cd4e50532",
+      "numerical_tests_passed": 5,
+      "numerical_tests_run": 5,
+      "producer": "formalgen_evidence",
+      "record_sha256": "885115787c267b4c0df868822b01845207fb855d3d99d29536866108785aefd2"
+    },
+    "operation": "evidence_knowability_project",
+    "parent_receipt_hash": "de9402303a9e0b0a9ce1b6fe6e4732eb5422a7cadfdb5de589983b0cd4e50532",
+    "post_sha256": "0be529851afd410493ee86d4edd49611f77fb268b0509120a309c791d7590dfb",
+    "pre_sha256": "885115787c267b4c0df868822b01845207fb855d3d99d29536866108785aefd2",
+    "pure_catalytic": false,
+    "receipt_hash": "a8a6c74d928439ce46b997a3bc31d71dd91a1035f00037408c6d8ea1e0aae793",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

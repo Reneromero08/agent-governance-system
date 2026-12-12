@@ -1,0 +1,166 @@
+{
+  "mechanism_id": "knowability_bound",
+  "title": "Bound the missing certainty coordinate at equal moments",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/Knowability.lean",
+  "entry_object": "projection",
+  "exit_object": "gap",
+  "objects": [
+    {
+      "object_id": "projection",
+      "description": "Shared scaled bias moments, retaining both certainty numerators for comparison.",
+      "fields": [
+        {
+          "name": "denominator",
+          "label": "denominator",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "common_denominator"
+          },
+          "lower": 12,
+          "upper": 12
+        },
+        {
+          "name": "first",
+          "label": "first",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "scaled_bias"
+          },
+          "lower": 36,
+          "upper": 36
+        },
+        {
+          "name": "second",
+          "label": "second",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "scaled_square_bias"
+          },
+          "lower": 144,
+          "upper": 144
+        },
+        {
+          "name": "w_a",
+          "label": "w_a",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "tail_numerator"
+          },
+          "lower": 3,
+          "upper": 3
+        },
+        {
+          "name": "w_b",
+          "label": "w_b",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "tail_numerator"
+          },
+          "lower": 2,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "denominator": 12,
+        "first": 36,
+        "second": 144,
+        "w_a": 3,
+        "w_b": 2
+      }
+    },
+    {
+      "object_id": "gap",
+      "description": "Observed and largest possible absolute certainty difference in twelfths.",
+      "fields": [
+        {
+          "name": "observed",
+          "label": "observed",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "tail_numerator"
+          },
+          "lower": 1,
+          "upper": 1
+        },
+        {
+          "name": "bound",
+          "label": "bound",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "tail_numerator"
+          },
+          "lower": 1,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "observed": 1,
+        "bound": 1
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "bound_profiles",
+      "src": "projection",
+      "dst": "gap",
+      "law_expr": "The absolute difference in certainty numerators is at most n/12. This pair attains it.",
+      "provenance": "derived",
+      "domain_proof_id": "Knowability.sharp_bound",
+      "assumptions": [
+        "Both normalized points lie in the tetrahedron in Knowability.region.",
+        "Both moments agree before applying any dispersion floor."
+      ]
+    }
+  ]
+}

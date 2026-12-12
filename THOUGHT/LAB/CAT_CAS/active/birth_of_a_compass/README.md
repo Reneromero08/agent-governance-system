@@ -25,6 +25,12 @@ fresh menus strictly reversed the choice. An exhaustive follow-up found
 opposite preferences on 3.20% of equally weighted ordinary ten-port
 matching menus. The report separates those cases from the overall gain.
 
+[The Geometry of Knowability](geometry_of_knowability/README.md) finds
+the exact set of confidence curves for publicly randomized four-port
+probes. Two plans tie on every formula input yet differ by 58.33 points
+of coverage at a 75% requirement. Two trained observers recovered the
+same four vertices and passed useful predictions to fresh recipients.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass
