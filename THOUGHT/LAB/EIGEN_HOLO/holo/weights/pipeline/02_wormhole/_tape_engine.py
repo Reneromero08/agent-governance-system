@@ -70,8 +70,10 @@ class CatalyticEngine:
             r[...,0::2]=e*cr-o*sr; r[...,1::2]=e*sr+o*cr; return r
         q_rope=rope(q_rope); k_rope=rope(k_rope)
 
-        q_nope=F.normalize(q_nope,-1); q_rope=F.normalize(q_rope,-1)
-        k_nope=F.normalize(k_nope,-1); k_rope=F.normalize(k_rope,-1)
+        q_nope = F.normalize(q_nope, p=2, dim=-1)
+        q_rope = F.normalize(q_rope, p=2, dim=-1)
+        k_nope = F.normalize(k_nope, p=2, dim=-1)
+        k_rope = F.normalize(k_rope, p=2, dim=-1)
 
         qf=torch.cat([q_nope,q_rope],-1); kf=torch.cat([k_nope,k_rope],-1)
         sc=torch.einsum('bshd,bthd->bhst',qf,kf)/math.sqrt(c)
@@ -143,7 +145,8 @@ class CatalyticEngine:
     def _quantum_attention(self, x_r, x_i, layer):
         """Quantum attention: project real and imag separately, Hermitian combine."""
         w = {k: v.to(self.device) for k, v in self.attn[layer].items()}
-        B,S,D = x_r.shape; H,c,rd = 64,512,64
+        B, S, _ = x_r.shape
+        H, c = 64, 512
 
         wq_a = w[f"layers.{layer}.attn.wq_a.weight"]
         wq_b = w[f"layers.{layer}.attn.wq_b.weight"]
@@ -158,13 +161,11 @@ class CatalyticEngine:
         k_r = (x_r @ wkv.T).unsqueeze(2).expand(-1,-1,H,-1)
         k_i = (x_i @ wkv.T).unsqueeze(2).expand(-1,-1,H,-1)
 
-        # RoPE on last 64 dims for both channels
-        pos = torch.arange(S,device=self.device).float()
-        inv = 1.0/(10000**(torch.arange(0,rd,2,device=self.device).float()/rd))
-        fr = torch.outer(pos,inv); cr=torch.cos(fr).view(1,S,1,rd//2); sr=torch.sin(fr).view(1,S,1,rd//2)
-        # Apply RoPE to query and key tensors for positional encoding
-        q_r=F.normalize(q_r,-1); q_i=F.normalize(q_i,-1)
-        k_r=F.normalize(k_r,-1); k_i=F.normalize(k_i,-1)
+        # Normalize each [batch, token, head] vector separately in each channel.
+        q_r = F.normalize(q_r, p=2, dim=-1)
+        q_i = F.normalize(q_i, p=2, dim=-1)
+        k_r = F.normalize(k_r, p=2, dim=-1)
+        k_i = F.normalize(k_i, p=2, dim=-1)
 
         # Hermitian inner product: Re(Q^H K) = Q_r@K_r + Q_i@K_i
         sc = (torch.einsum('bshd,bthd->bhst',q_r,k_r) +

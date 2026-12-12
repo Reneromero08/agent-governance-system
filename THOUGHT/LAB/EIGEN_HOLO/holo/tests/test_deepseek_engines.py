@@ -92,6 +92,53 @@ def test_shared_class_forward_and_store_selection(name, cpu, monkeypatch):
         assert not first.ffn
 
 
+@pytest.fixture(params=[False, True], ids=["flat", "shared-int8"])
+def tape_model(cpu, request):
+    x = write_model(cpu, request.param)
+    cls = importlib.import_module(f"{PIPELINE}._tape_engine").CatalyticEngine
+    return cls(model_dir=cpu, device="cpu"), x
+
+
+def test_tape_standard_attention_matches_unified(tape_model):
+    tape, x = tape_model
+    cls = importlib.import_module(f"{PIPELINE}._unified").UnifiedEngine
+    reference = cls(model_dir=tape.holo, device="cpu")
+    torch.testing.assert_close(tape._attention(x, 0), reference._attention(x, 0))
+
+
+def test_tape_hermitian_attention_matches_complex_reference(tape_model):
+    """Check the feature axis independently with complex128 matrix products."""
+    tape, x = tape_model
+    # Different directions in each channel, plus a zero vector in both.
+    real = torch.cat((x, torch.zeros_like(x[:, :1])), dim=1)
+    imag = torch.cat((x.flip(1) * 0.5, torch.zeros_like(x[:, :1])), dim=1)
+    z = torch.complex(real.double(), imag.double())
+
+    def weight(name):
+        return tape.attn[0][f"layers.0.attn.{name}.weight"].to(z.dtype)
+
+    def unit(v):
+        return v / v.square().sum(dim=-1, keepdim=True).sqrt().clamp_min(1e-12)
+
+    q = (z @ weight("wq_a").T @ weight("wq_b").T).unflatten(-1, (64, 512)).transpose(1, 2)
+    k = (z @ weight("wkv").T).unsqueeze(1)
+    q = torch.complex(unit(q.real), unit(q.imag))
+    k = torch.complex(unit(k.real), unit(k.imag))
+    scores = (q.conj() @ k.mT).real / (k.size(-1) ** 0.5)
+    values = scores.softmax(-1).to(z.dtype) @ k
+    magnitude = (values.abs().square() + 1e-12).sqrt().transpose(1, 2).flatten(2)
+    projection = weight("wo_a").real
+    expected = magnitude[..., :projection.size(0)] @ projection
+    actual = tape._quantum_attention(real, imag, 0)
+    torch.testing.assert_close(actual, expected.float(), rtol=1e-4, atol=1e-6)
+
+
+def test_tape_forward_peak_on_two_token_fixture(tape_model):
+    tape, x = tape_model
+    output, _ = tape.forward(x)
+    assert output.abs().max().item() == pytest.approx(1.50052309, abs=1e-6)
+
+
 @pytest.mark.parametrize("package", [MERA, PIPELINE])
 @pytest.mark.parametrize("name", ENGINES)
 def test_local_command_from_another_directory(name, package, cpu, monkeypatch, capsys):
@@ -111,10 +158,10 @@ def test_local_command_from_another_directory(name, package, cpu, monkeypatch, c
     before = sys.path.copy()
     runpy.run_path(str(script), run_name="__main__")
     assert sys.path == before
-    # Pre-consolidation command outputs at 12f388ef on the same synthetic tensors.
+    # Only the tape command changes after correcting its Q/K normalization.
     expected = {
         "_infinity_engine": "Generated tokens: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1]",
-        "_tape_engine": "Gen: [1, 1, 1, 1, 1, 1, 1]",
+        "_tape_engine": "Gen: [0, 1, 0, 1, 0, 1, 0]",
         "_unified": "Generated: [0, 1, 0, 1, 0, 1, 0, 1, 0]",
     }
     assert expected[name] in capsys.readouterr().out

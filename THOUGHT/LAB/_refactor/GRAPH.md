@@ -407,18 +407,35 @@ reports the latest forward pass.
 
 The [CPU fixture](../EIGEN_HOLO/holo/tests/test_deepseek_engines.py)
 uses one synthetic layer, 64 heads, a four-wide residual and two tokens.
-Both weight formats through all six script paths reproduced the original
-forward tensors, statistics keys and generated token IDs in 12 comparisons.
-These checks establish refactor parity. They do not validate a trained
-DeepSeek checkpoint.
+At `122c2910`, both weight formats through all six script paths reproduced
+the original forward tensors, statistics keys and generated token IDs in
+12 comparisons. This established refactor parity before the math change
+below. The fixture does not validate a trained DeepSeek checkpoint.
+
+#### Tape attention normalization
+
+The [tape engine](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_tape_engine.py)
+stores queries and keys as [batch, token, head, feature]. Passing `-1` as
+the second argument to `F.normalize` selected norm order −1 across tokens.
+A zero in one token could drive the divisor for another down to 10⁻¹².
+Both attention paths now use `p=2, dim=-1` for each head and token.
+The complex path keeps the real and imaginary channels separate. It
+previously computed rotary angles without applying them. Removing that
+unused calculation leaves its positional behavior unchanged.
+
+On both flat and shared int8 weights, the peak absolute forward output
+fell from 388,554,948,608 to 1.500523 for inputs bounded by 3. Both tape
+commands changed from seven ones to `[0, 1, 0, 1, 0, 1, 0]`. Standard
+attention matched Unified. The complex path matched an independent
+complex128 calculation with distinct channels and a zero token.
 
 ### Review queue
 
-1. **Tape normalization.** In `_quantum_attention`, `F.normalize(x, -1)`
-   passes −1 as the norm order and leaves the dimension at 1. On both
-   fixture formats the largest absolute output was 388,554,948,608 for
-   inputs bounded by 3. An isolated run using `dim=-1` instead gave 1.50052.
-   Check the intended norm and axis before changing the experiment.
+1. **HolographicBrain.** Its separate [attention path](../EIGEN_HOLO/holo/pipeline/05_inference/holographic_engine.py)
+   has four positional `F.normalize(x, -1)` calls. On the same fixture,
+   the maximum difference from Unified was 1.10392 at two tokens and
+   zero with an in-memory change to feature-wise L2 normalization. Test
+   the factorized projections separately before changing this engine.
 
 2. **DeepSeek processing scripts.** Five matching MERA and EIGEN_HOLO
    pairs perform I/O during import. Three define helpers
