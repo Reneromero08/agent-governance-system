@@ -1,8 +1,10 @@
-# Eight and nine primes on the 50 to 60 Maass band
+# Eight to ten primes on the 50 to 60 Maass band
 
 **Eight primes got 35 of 38 states end to end at .03.** Every accepted identity passed the independent fourth-root check. Three correct candidates were outside the matching tolerance.
 
 The [nine-prime follow-up](#nine-prime-follow-up) got **37/38 end to end** at the same cutoff.
+
+The [ten-prime follow-up](#ten-prime-follow-up) got **38/38 end to end** at the same cutoff.
 
 FRAME: calibration
 CARRIER: catalytic_tape
@@ -43,6 +45,12 @@ Add the weight at prime 23. Reuse the 38 wave observations, the .03 matching rul
 
 Nine weights recovered states 124, 144 and 163. State 170 passed with eight weights at .029308607 and missed the cutoff with nine at .031071415. Its three-root gap against the independent reference was .031049265. Its fourth error at the true identity was .00812824. State 124 had the largest fourth error with nine weights, .02989382. The nine-prime replay reproduced all 1,444 first-three distances and the fourth-root decisions. [Nine-prime predictions and per-state scores](nine_prime.json)
 
+## Ten-prime follow-up
+
+Add the weight at prime 29. Reuse the 38-state panel, sealed wave observations, .03 matching rule and independent Mellin references. All 38 intended pairs were unique matches, with zero of 1,406 wrong pairs accepted. All 38 fourth-root predictions were within .03 after matching.
+
+State 170, the nine-prime miss, had the largest intended three-root gap at .020808111 and a fourth error of .00733953. The closest wrong pair was .122178212 away. Fourth-root error had a median of .00246171 and a maximum of .01126793, compared with .00308312 and .02989382 at nine primes. The prediction and scoring replay reproduced the result byte for byte. [Ten-prime predictions and per-state scores](ten_prime.json)
+
 ## Independent reference and verification
 
 The two [Mellin reference schedules](../five_prime_validation/MELLIN_PROTOCOL.md) agreed on all 38 rows and reproduced the 16 old published benchmark ordinates within `4.7e-14`. The largest wave discrepancies against those references in the new band were .00092923 for the first three roots and .00083435 for the fourth. The largest held-out collocation residual was .00062735. The references use rounded catalogue data and independently bracketed numerical crossings. [Reference estimates](references.json) · [Published benchmark](https://arxiv.org/abs/1703.08863)
@@ -59,6 +67,7 @@ python3 -B transfer.py predict --check
 python3 -B transfer.py reference --check
 python3 -B transfer.py evaluate --check
 python3 -B nine_prime.py --check
+python3 -B ten_prime.py --check
 ```
 
 carrier: catalytic_tape
