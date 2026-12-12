@@ -20,9 +20,7 @@ import importlib.util
 import json
 import math
 import os
-import re
 import sys
-from collections import defaultdict
 from pathlib import Path
 
 __all__ = [
@@ -40,7 +38,6 @@ STUDENT_NAME = "qwen_27b_llm_cavity_wormhole.holo"
 OUT_NAME = "qwen_27b_correction_tape.pt"
 CAT = "model.language_model.layers"
 
-_PATTERN = re.compile(r"(.+)\.L(\d+)\.(.+)")
 _holo_receipt_mod = None
 
 
@@ -108,46 +105,31 @@ def build_correction_tape(
     print(f'  Teacher: {len(teacher)} keys')
     print(f'  Student: {len(student)} keys')
 
-    # Parse student wormhole
-    s_groups = defaultdict(lambda: dict(first_U=None, first_l=-1, rots={}, res={}))
+    lab = str(Path(__file__).resolve().parents[4])
+    sys.path.insert(0, lab)
+    try:
+        layers = importlib.import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._wormhole_loader")
+    finally:
+        sys.path.remove(lab)
 
-    for key, val in student.items():
-        m = _PATTERN.match(key)
-        if not m: continue
-        wt, ls, field = m.groups()
-        l = int(ls)
-        g = s_groups[wt]
-        if field == 'U': g['first_U'] = val; g['first_l'] = l
-        elif field == 'R': g['rots'][l] = val
-        elif field == 'res_idx': g['res'].setdefault(l, {})['idx'] = val
-        elif field == 'res_max':
-            if l in g['res']: g['res'][l]['max'] = val
+    s_groups, _ = layers.parse_groups(student)
+    expected = layers.teacher_layers(teacher, CAT)
+    missing = []
+    for wt in sorted(expected.keys() | s_groups.keys()):
+        actual = set(layers.layer_ids(s_groups[wt])) if wt in s_groups else set()
+        wanted = set(expected.get(wt, {}))
+        if wanted != actual:
+            missing.append(f"{wt}: missing student={sorted(wanted-actual)}, missing teacher={sorted(actual-wanted)}")
+    if missing or not expected:
+        raise ValueError("Incomplete correction coverage: " + ", ".join(missing or ["no teacher layers"]))
 
     tape = {}
     total_entries = 0
-
     for wt, g in sorted(s_groups.items()):
-        all_layers = sorted(set([g['first_l']] + list(g['rots'].keys())))
-
-        for l in all_layers:
-            # STEP 1: Get teacher U for this layer
-            t_key = f'{CAT}.{l}.{wt}.U'
-            if t_key not in teacher: continue
-            t_U = teacher[t_key].float()
-
-            # Get student U (reconstructed from rotations)
-            if l == g['first_l']:
-                s_U = g['first_U'].float()
-            elif l in g['rots']:
-                anchor = g['first_U'].float()
-                R = g['rots'][l].float()
-                s_U = anchor @ R
-                if l in g['res'] and g['res'][l].get('idx') is not None:
-                    rd = g['res'][l]
-                    mval = rd.get('max', torch.tensor(1e-6)).item()
-                    levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(abs(mval), 1e-6)
-                    s_U = s_U + levels[rd['idx'].long()]
-            else: continue
+        for l, s_U in layers.iter_layers(g):
+            t_U = expected[wt][l].float()
+            if t_U.shape != s_U.shape:
+                raise ValueError(f"Correction shape mismatch at {wt}.L{l}")
 
             # STEP 2: Correction tape = teacher_U - student_U  (U-level)
             # This is the Hayden-Preskill diary — what the wormhole lost
@@ -167,6 +149,7 @@ def build_correction_tape(
             }
             total_entries += 1
 
+    print(f"Correction coverage: {total_entries}/{sum(map(len, expected.values()))} teacher layers")
     torch.save(tape, out_path)
     entries = len(tape)
     total_size = os.path.getsize(out_path)

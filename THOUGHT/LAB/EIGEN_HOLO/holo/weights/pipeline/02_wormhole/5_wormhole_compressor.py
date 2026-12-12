@@ -8,9 +8,13 @@ Compresses .holo U_k matrices using:
 Compression: 3.4-5.4x at 0.81-0.88 fidelity.
 Usage: python 5_wormhole_compressor.py <input.holo> <output.holo>
 """
-import torch, math, numpy as np, os, sys, re
+if __package__:
+    from . import _wormhole_loader as _layers
+else:
+    import _wormhole_loader as _layers
+
+import torch, numpy as np, os, sys, re
 from collections import defaultdict
-from pathlib import Path
 if __package__:
     from . import _paths
 else:
@@ -58,7 +62,7 @@ def compress_holo(holo_dict, rotation_threshold=0.5, quant_bits=2):
         compressed[f"{wt}.L{sorted_l[0]}.U"] = first.half()
         
         prev = first
-        fids_rot = []; fids_quant = []
+        fids_rot = []
         orig_bits = L * m * k * 16
         comp_bits = m * k * 16  # first layer
         
@@ -73,50 +77,28 @@ def compress_holo(holo_dict, rotation_threshold=0.5, quant_bits=2):
                 curr.flatten().unsqueeze(0), recon_rot.flatten().unsqueeze(0)
             ).item()
             
-            # Residual
-            residual = curr - recon_rot
-            res_max = residual.abs().max().item()
-            
-            if fid_rot > rotation_threshold:
-                # High fidelity — rotation only, no residual needed
-                compressed[f"{wt}.L{l}.R"] = R.half()
-                comp_bits += k * k * 16
-                fid_quant = fid_rot
-            else:
-                # Quantize and reconstruct
-                levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(res_max, 1e-6)
-                residual_norm = residual / max(res_max, 1e-6)
-                diffs = residual_norm.unsqueeze(-1) - levels.view(1, 1, -1)
-                idx = diffs.abs().argmin(dim=-1).to(torch.uint8)
-                residual_quant = levels[idx.long()]  # quantized residual
-                
-                compressed[f"{wt}.L{l}.R"] = R.half()
+            compressed[f"{wt}.L{l}.R"] = R.half()
+            comp_bits += k * k * 16
+            if fid_rot <= rotation_threshold:
+                idx, scale = _layers.quantize_residual(curr - recon_rot)
                 compressed[f"{wt}.L{l}.res_idx"] = idx
-                compressed[f"{wt}.L{l}.res_max"] = torch.tensor(res_max)
-                comp_bits += k * k * 16 + m * k * quant_bits + 16
-                
-                recon_quant = recon_rot + residual_quant
-                fid_quant = torch.nn.functional.cosine_similarity(
-                    curr.flatten().unsqueeze(0), recon_quant.flatten().unsqueeze(0)
-                ).item()
-            
+                compressed[f"{wt}.L{l}.res_max"] = scale
+                comp_bits += m * k * quant_bits + 16
+
             fids_rot.append(fid_rot)
-            fids_quant.append(fid_quant)
             prev = curr
         
         ratio = orig_bits / comp_bits if comp_bits > 0 else 1.0
         fid_rot_avg = np.mean(fids_rot)
-        fid_quant_avg = np.mean(fids_quant)
         
         stats['groups'][wt] = {
             'L': L, 'm': m, 'k': k, 'ratio': ratio,
-            'fid_rot': fid_rot_avg, 'fid_quant': fid_quant_avg,
+            'fid_rot': fid_rot_avg,
             'orig_MB': orig_bits / 8 / 1024**2,
             'comp_MB': comp_bits / 8 / 1024**2,
         }
         stats['total_orig_MB'] += orig_bits / 8 / 1024**2
         stats['total_comp_MB'] += comp_bits / 8 / 1024**2
-        stats['fidelities'][wt] = fids_quant
     
     # Fallthrough: copy non-compressed entries
     # 1. For wormhole groups: store ONE shared SVh (97% cross-layer V reuse verified by catalytic cache)
@@ -170,6 +152,7 @@ def compress_holo(holo_dict, rotation_threshold=0.5, quant_bits=2):
             # Non-U, non-SVh: embed, norm, lm_head, etc.
             compressed[key] = val
     
+    _layers.record_fidelity(stats, u_groups, compressed)
     return compressed, stats
 
 
@@ -192,13 +175,13 @@ def main():
     print(f"Compressing...")
     compressed, stats = compress_holo(holo)
     
-    print(f"\n  {'Group':<30} {'L':>4} {'fid_rot':>8} {'fid+res':>8} {'ratio':>6}")
+    print(f"\n  {'Group':<30} {'L':>4} {'local_R':>8} {'decoded':>8} {'ratio':>6}")
     print(f"  {'-'*60}")
     for wt, s in sorted(stats['groups'].items()):
         print(f"  {wt:<30} {s['L']:>4} {s['fid_rot']:>8.3f} {s['fid_quant']:>8.3f} {s['ratio']:>5.1f}x")
     
-    print(f"\n  OVERALL: {stats['total_orig_MB']:.0f}MB -> {stats['total_comp_MB']:.0f}MB ({stats['total_orig_MB']/stats['total_comp_MB']:.1f}x)")
-    print(f"  Mean fidelity: {np.mean([np.mean(f) for f in stats['fidelities'].values()]):.3f}")
+    print(f"\n  OVERALL: {stats['total_orig_MB']:.0f}MB -> {stats['total_comp_MB']:.0f}MB ({stats['total_orig_MB']/max(stats['total_comp_MB'], 1e-12):.1f}x)")
+    print(f"  Mean decoded U fidelity: {np.mean([np.mean(f) for f in stats['fidelities'].values()]):.3f}")
     
     os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
     torch.save(compressed, output_path)

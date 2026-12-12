@@ -1,5 +1,9 @@
-import torch, re, numpy as np
-from collections import defaultdict
+if __package__:
+    from . import _wormhole_loader as _layers
+else:
+    import _wormhole_loader as _layers
+
+import torch, numpy as np
 if __package__:
     from ._paths import LLM_WORMHOLE
 else:
@@ -8,20 +12,7 @@ else:
 
 def main():
     worm = torch.load(str(LLM_WORMHOLE), map_location='cpu', weights_only=True)
-    pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-    groups = defaultdict(lambda: dict(first_U=None, first_l=-1, rots={}, res={}))
-    for key, val in worm.items():
-        m = pattern.match(key)
-        if not m: continue
-        wt, ls, field = m.groups()
-        l = int(ls)
-        g = groups[wt]
-        if field == 'U': g['first_U'] = val; g['first_l'] = l
-        elif field == 'R': g['rots'][l] = val
-        elif field == 'res_idx': g['res'].setdefault(l,{})['idx'] = val
-        elif field == 'res_max':
-            if l in g['res']: g['res'][l]['max'] = val
-
+    groups, _ = _layers.parse_groups(worm)
     print('R = Tr(rho*C) per weight type')
     print('Weight Type                        R_mean   R_min    R_std    Verdict')
     print('-' * 75)
@@ -29,8 +20,10 @@ def main():
         anchor = g['first_U'].float()
         R_vals = []
         raw_vals = []  # fidelity of U_recon vs original per layer
-        for l in sorted(g['rots'].keys()):
-            U_recon = anchor @ g['rots'][l].float()
+        for l, U_recon in _layers.iter_layers(g, residuals=False):
+            if l in g["anchors"]:
+                anchor = U_recon
+                continue
             # R = cos(U_recon, U_anchor) — how much anchor subspace survives rotation
             cos_anchor = torch.nn.functional.cosine_similarity(
                 anchor.flatten().unsqueeze(0), U_recon.flatten().unsqueeze(0)).item()
@@ -40,7 +33,7 @@ def main():
             # If R is near identity: cos ≈ 1. If R rotates aggressively: cos ≈ 0
             # But this is SUBSPACE preservation, not reconstruction quality
             n_dims = anchor.shape[1]
-            raw_vals.append((anchor @ g['rots'][l].float()).norm().item() / anchor.norm().item())
+            raw_vals.append(U_recon.norm().item() / anchor.norm().item())
 
         if R_vals:
             rm, rs = np.mean(R_vals), np.std(R_vals)

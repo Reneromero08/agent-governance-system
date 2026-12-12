@@ -1,7 +1,8 @@
 """MTP Wormhole Correction Tape — K=128 student vs K=256 catalytic teacher."""
 import os
-import torch, re, math
-from collections import defaultdict
+import torch, math
+import importlib
+import sys
 from pathlib import Path
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
@@ -37,127 +38,82 @@ NAME_MAP = {
     'linear_attn.conv1d.weight': 'ssm_conv1d',
 }
 
-print(f'Loading teacher: {CATALYTIC}')
-teacher = torch.load(CATALYTIC, map_location='cpu', weights_only=True)
-print(f'Loading student: {MTP}')
-student = torch.load(MTP, map_location='cpu', weights_only=True)
-print(f'  Teacher: {len(teacher)} keys')
-print(f'  Student: {len(student)} keys')
+def full_weight(u, svh):
+    """Accept canonical k x input and legacy transposed SVh."""
+    svh = svh.float()
+    if svh.shape[0] != u.shape[1]:
+        svh = svh.T
+    return u @ svh
 
-# Parse student MTP wormhole
-p = re.compile(r'(.+)\.L(\d+)\.(.+)')
-s_groups = defaultdict(lambda: dict(first_U=None, first_l=-1, rots={}, res={}))
-s_svh = {}
-for k, v in student.items():
-    m = p.match(k)
-    if m:
-        wt, ls, f = m.groups(); l = int(ls)
-        g = s_groups[wt]
-        if f == 'U': g['first_U'] = v; g['first_l'] = l
-        elif f == 'R': g['rots'][l] = v
-        elif f == 'res_idx': g['res'].setdefault(l, {})['idx'] = v
-        elif f == 'res_max':
-            if l in g['res']: g['res'][l]['max'] = v
-    elif k.endswith('.SVh') and '.L' not in k:
-        s_svh[k.replace('.SVh', '')] = v
 
-CAT_PREFIX = 'model.language_model.layers'
-tape = {}
-total_entries = 0
-mapped = 0
-unmapped = 0
+def main():
+    lab = str(Path(__file__).resolve().parents[4])
+    sys.path.insert(0, lab)
+    try:
+        layers = importlib.import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._wormhole_loader")
+    finally:
+        sys.path.remove(lab)
+    print(f'Loading teacher: {CATALYTIC}')
+    teacher = torch.load(CATALYTIC, map_location='cpu', weights_only=True)
+    print(f'Loading student: {MTP}')
+    student = torch.load(MTP, map_location='cpu', weights_only=True)
+    print(f'  Teacher: {len(teacher)} keys')
+    print(f'  Student: {len(student)} keys')
 
-# Reverse map: Qwen 2.5 name -> Qwen 3.5 name
-REV_MAP = {v: k for k, v in NAME_MAP.items()}
+    s_groups, s_svh = layers.parse_groups(student)
 
-for wt_25, g in sorted(s_groups.items()):
-    # Map to catalytic (Qwen 3.5) name
-    wt_35 = REV_MAP.get(wt_25.replace('.weight', ''))
-    if wt_35 is None:
-        # Try direct match
-        wt_35 = wt_25.replace('.weight', '')
-    
-    all_layers = sorted(set([g['first_l']] + list(g['rots'].keys())))
-    matched = False
-    
-    for l in all_layers:
-        # Teacher U (Qwen 3.5 naming)
-        t_key = f'{CAT_PREFIX}.{l}.{wt_35}.weight.U' if wt_35 else None
-        if t_key is None or t_key not in teacher:
-            # Try alternate mappings
-            for key in teacher:
-                if f'.{l}.' in key and wt_35 and wt_35 in key and key.endswith('.U'):
-                    t_key = key
-                    break
-        
-        if t_key not in teacher:
-            continue
-        
-        t_U = teacher[t_key].float()
-        matched = True
-        
-        # Student U (reconstructed from MTP wormhole)
-        if l == g['first_l']:
-            s_U = g['first_U'].float()
-        elif l in g['rots']:
-            anchor = g['first_U'].float()
-            R = g['rots'][l].float()
-            s_U = anchor @ R
-            if l in g['res'] and g['res'][l].get('idx') is not None:
-                rd = g['res'][l]
-                mval = rd.get('max', torch.tensor(1e-6)).item()
-                levels = torch.tensor([-1., -0.333, 0.333, 1.]) * max(abs(mval), 1e-6)
-                s_U = s_U + levels[rd['idx'].long()]
-        else:
-            continue
-        
-        # Compare at WEIGHT level: W_teacher - W_student
-        # Teacher: W_t = U_t @ SVh_t^T (K=256)
-        # Student: W_s = U_s @ SVh_s^T (K=128)
-        t_svh_key = f'{CAT_PREFIX}.{l}.{wt_35}.weight.SVh'
-        t_SVh = teacher.get(t_svh_key)
-        if t_SVh is None: 
-            t_SVh = s_svh.get(wt_25.replace('.weight',''))
-        if t_SVh is None: continue
-        t_SVh = t_SVh.float()
-        
-        s_SVh_mat = s_svh.get(wt_25.replace('.weight',''))
-        if s_SVh_mat is None: continue
-        s_SVh_mat = s_SVh_mat.float()
-        
-        # Full weight matrices
-        W_t = t_U @ t_SVh.T  # (out_dim, in_dim) at K=256
-        W_s = s_U @ s_SVh_mat.T  # (out_dim, in_dim) at K=128
-        
-        if W_t.shape != W_s.shape:
-            # Project to common dimension
-            min_in = min(W_t.shape[1], W_s.shape[1])
-            W_t = W_t[:, :min_in]
-            W_s = W_s[:, :min_in]
-        
-        delta_W = W_t - W_s  # (out_dim, in_dim)
-        
-        # Rank-1 compression of weight delta
-        U_d, S_d, Vh_d = torch.linalg.svd(delta_W.float(), full_matrices=False)
-        u1 = U_d[:, 0] * math.sqrt(max(S_d[0].item(), 1e-9))
-        v1 = Vh_d[0, :] * math.sqrt(max(S_d[0].item(), 1e-9))
-        
-        tape[f'{wt_25}.L{l}'] = {
-            'u': u1.half(), 'v': v1.half(), 's': S_d[0].item()
-        }
-        total_entries += 1
-    
-    if matched: mapped += 1
-    else: unmapped += 1
+    expected = layers.teacher_layers(teacher)
+    mapped = {}
+    for wt, targets in expected.items():
+        tag = NAME_MAP.get(wt.removesuffix(".weight"), wt.removesuffix(".weight"))
+        match = next((key for key in (wt, f"{tag}.weight", tag) if key in s_groups), None)
+        if match is None:
+            raise ValueError(f"Incomplete MTP correction coverage: missing student {wt} {sorted(targets)}")
+        if match in mapped:
+            raise ValueError(f"Ambiguous MTP mapping for {match}")
+        mapped[match] = (wt, targets)
+    if not mapped or s_groups.keys() != mapped.keys():
+        raise ValueError(f"Incomplete MTP correction coverage: missing teacher for {sorted(s_groups.keys()-mapped.keys())}")
 
-OUT.parent.mkdir(parents=True, exist_ok=True)
-torch.save(tape, OUT)
-print(f'\n  Mapped: {mapped}, Unmapped: {unmapped}')
-print(f'  Tape entries: {total_entries} layers')
-print(f'  File: {OUT} ({Path(OUT).stat().st_size/1024:.0f} KB)')
+    tape = {}
+    for wt_25, g in sorted(s_groups.items()):
+        wt, targets = mapped[wt_25]
+        present = set(layers.layer_ids(g))
+        if present != targets.keys():
+            raise ValueError(f"Incomplete MTP correction coverage for {wt_25}: "
+                             f"missing student {sorted(targets.keys()-present)}, "
+                             f"missing teacher {sorted(present-targets.keys())}")
+        s_svh_mat = s_svh.get(wt_25, s_svh.get(wt_25.removesuffix(".weight")))
+        for l, s_U in layers.iter_layers(g):
+            t_svh = teacher.get(f"model.language_model.layers.{l}.{wt}.SVh")
+            if t_svh is None or s_svh_mat is None:
+                raise ValueError(f"Missing SVh for {wt_25}.L{l}")
+            # Ranks can differ. Both products must recover the same dimensions.
+            W_t = full_weight(targets[l].float(), t_svh)
+            W_s = full_weight(s_U, s_svh_mat)
+            if W_t.shape != W_s.shape:
+                raise ValueError(f"Correction shape mismatch for {wt_25}.L{l}: {W_t.shape} vs {W_s.shape}")
+            u, s, vh = torch.linalg.svd(W_t - W_s, full_matrices=False)
+            scale = math.sqrt(s[0].item())
+            tape[f"{wt_25}.L{l}"] = {
+                "u": (u[:, 0] * scale).half(), "v": (vh[0, :] * scale).half(), "s": s[0].item()
+            }
 
-# Show signal strength
-svals = [v['s'] for v in tape.values()]
-if svals:
-    print(f'  Signal: min={min(svals):.2f} max={max(svals):.2f} mean={sum(svals)/len(svals):.2f}')
-    print(f'  Strong signal (>1.0): {sum(1 for s in svals if s>1.0)}/{len(svals)} layers')
+    total_entries = len(tape)
+    count = sum(map(len, expected.values()))
+    print(f"MTP correction coverage: {total_entries}/{count} teacher layers")
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(tape, OUT)
+    print(f"  Mapped: {len(mapped)} weight types")
+    print(f'  Tape entries: {total_entries} layers')
+    print(f'  File: {OUT} ({Path(OUT).stat().st_size/1024:.0f} KB)')
+
+    # Show signal strength
+    svals = [v['s'] for v in tape.values()]
+    if svals:
+        print(f'  Signal: min={min(svals):.2f} max={max(svals):.2f} mean={sum(svals)/len(svals):.2f}')
+        print(f'  Strong signal (>1.0): {sum(1 for s in svals if s>1.0)}/{len(svals)} layers')
+
+
+if __name__ == "__main__":
+    main()

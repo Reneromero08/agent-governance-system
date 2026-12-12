@@ -28,6 +28,8 @@ _lab = str(Path(__file__).resolve().parents[3])
 sys.path.insert(0, _lab)
 try:
     cgl = import_module("CAT_CAS.4_holographic.33_mera_compression.9_catalytic_graph_loader")
+    receipts = import_module("EIGEN_HOLO.holo.weights.lib.holo_receipt")
+    layers = import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._wormhole_loader")
     paths = import_module("CAT_CAS.4_holographic.33_mera_compression._paths")
 finally:
     sys.path.remove(_lab)
@@ -44,7 +46,7 @@ class EigenmodeTapeCache:
     def __init__(self, max_entries=1024):
         self.max_entries = max_entries
         self.slots = {}
-        self.checksums = {}  # slot_idx -> int64
+        self.checksums = {}  # slot_idx -> SHA-256
         self.isomorphisms = {} # wt -> aliased_wt
         self.next_slot = 0
         self.hits = 0
@@ -61,7 +63,7 @@ class EigenmodeTapeCache:
         m.update(actual_wt.encode('utf-8'))
         m.update(str(layer_idx).encode('utf-8'))
         m.update(str(anchor_checksum).encode('utf-8'))
-        return int(m.hexdigest()[:15], 16)
+        return m.digest()
 
     def try_read(self, weight_type, layer_idx, anchor_checksum):
         expected_cs = self._fingerprint(weight_type, layer_idx, anchor_checksum)
@@ -93,44 +95,40 @@ class CachedCatalyticSession(CatalyticSession):
 
     def borrow(self, module_name):
         super().borrow(module_name)
-        # Compute anchor checksums to ensure cache validity across different module versions
         ws = self.workspace[module_name]
-        for wt, g in ws['groups'].items():
-            if g['first_U'] is not None:
-                # Fast pseudo-checksum of the anchor
-                # In production, use true SHA-256
-                cs = int(torch.sum(g['first_U']).item() * 1000)
-                self.anchor_checksums[wt] = cs
+        # An identical first U can lead to different later layers. Include
+        # every anchor, rotation, residual and explicit skip in the cache key.
+        by_type = {wt: {} for wt in ws["groups"]}
+        for key, value in ws["worm"].items():
+            wt, _, field = key.rpartition(".L")
+            if wt in by_type:
+                by_type[wt][field] = value
+        for wt, records in by_type.items():
+            self.anchor_checksums[wt] = receipts.hash_weight_dict(records)
 
     def reconstruct(self, weight_type, layer_idx):
-        """
-        Tape-Aware Reconstruction.
-        Checks the Tape Cache before multiplying out the Wormhole Rotations.
-        """
-        if weight_type not in self.anchor_checksums:
-            return super().reconstruct(weight_type, layer_idx)
-            
+        module = self.graph.route(weight_type)
+        if module not in self.workspace or weight_type not in self.anchor_checksums:
+            return None
+        group = self.workspace[module]["groups"][weight_type]
+        ids = layers.layer_ids(group)
+        if layer_idx not in ids:
+            return None
         anchor_cs = self.anchor_checksums[weight_type]
-        
-        # EXPLOIT 2: Cross-Layer Aliasing (Skip-R identity aliasing)
-        # If the absolute Wormhole rotation R is near-identity, U_layer ~ U_anchor.
-        # We can intentionally alias the checksum and reuse the anchor's cache slot!
-        ws = self.workspace[self.graph.route(weight_type)]
-        rots = ws['groups'][weight_type]['rots']
-        first_l = ws['groups'][weight_type]['first_l']
-        if layer_idx in rots and layer_idx != first_l:
-            R = rots[layer_idx].float()
-            k = R.shape[0]
-            I = torch.eye(k, device=R.device)
-            # Threshold for "near identity"
-            if torch.norm(R - I) < 0.2:
-                # Try to hit the anchor's cache directly!
-                cached_anchor = self.tape_cache.try_read(weight_type, first_l, anchor_cs)
-                if cached_anchor is not None:
-                    m = cached_anchor.shape[0]
-                    self.flops_saved += 2 * m * k * k
-                    return cached_anchor
-        
+        # Only exact identity transitions without residuals can reuse the
+        # preceding layer. They need not equal the first anchor.
+        rotation = group["rots"].get(layer_idx)
+        identity = (rotation is not None and layer_idx not in group["res"]
+                    and torch.equal(rotation, torch.eye(rotation.shape[0], device=rotation.device,
+                                                       dtype=rotation.dtype)))
+        if identity or layer_idx in group["skips"]:
+            previous = ids[ids.index(layer_idx) - 1]
+            cached = self.tape_cache.try_read(weight_type, previous, anchor_cs)
+            if cached is not None:
+                m, k = cached.shape
+                self.flops_saved += 2 * m * k * k
+                return cached
+
         # EXPLOIT 1 & 4: Check the Warm Tape (Returns Zero-Copy View if Hit)
         cached_U = self.tape_cache.try_read(weight_type, layer_idx, anchor_cs)
         if cached_U is not None:
@@ -285,16 +283,12 @@ def exploit_4_graph_isomorphism(graph, tape_cache):
     s = CachedCatalyticSession(graph, tape_cache)
     s.borrow("llm")
     
-    # We tell the system that up_proj's anchor checksum matches down_proj's
-    # (Simulating that the phase cavity proved they are isomorphic)
-    anchor_cs = s.anchor_checksums["mlp.down_proj.weight"]
-    s.anchor_checksums["mlp.up_proj.weight"] = anchor_cs
-    
+    # Aliased names may share a slot only when their full chains match.
     # We already warmed mlp.down_proj.weight Layer 5 in previous tests.
     hits_before = tape_cache.hits
     
     t0 = time.perf_counter()
-    # Now we ask for up_proj.weight Layer 5. It should hit down_proj's cache!
+    # A different rotation chain must miss even for an aliased weight name.
     U_up = s.reconstruct("mlp.up_proj.weight", 5)
     time_up = (time.perf_counter() - t0) * 1000
     

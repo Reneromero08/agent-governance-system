@@ -11,8 +11,12 @@ Key catalytic transfers from CAT_CAS Map:
   3. Phase cavity (Exp 20/21): eigenmode sieve detection
   4. Catalytic Feistel: multi-round borrow/return pattern
 """
-import torch, json, re
-from collections import defaultdict
+if __package__:
+    from . import _wormhole_loader as _layers
+else:
+    import _wormhole_loader as _layers
+
+import torch, json
 from pathlib import Path
 from dataclasses import dataclass, field
 
@@ -75,25 +79,7 @@ class CatalyticSession:
         worm = node.tensors
         if worm is None:
             worm = torch.load(node.path, map_location='cpu', weights_only=True)
-        # Parse wormhole groups
-        pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-        groups = defaultdict(lambda: dict(first_U=None, first_l=-1, rots={}, res={}))
-        for key, val in worm.items():
-            m = pattern.match(key)
-            if not m: continue
-            wt, layer_str, field = m.groups()
-            l = int(layer_str)
-            g = groups[wt]
-            if field == 'U':
-                g['first_U'] = val; g['first_l'] = l
-            elif field == 'R':
-                g['rots'][l] = val
-            elif field == 'res_idx':
-                g['res'].setdefault(l, {})['idx'] = val
-            elif field == 'res_max':
-                if l in g['res']:
-                    g['res'][l]['max'] = val
-        
+        groups, _ = _layers.parse_groups(worm)
         self.workspace[module_name] = {'worm': worm, 'groups': groups, 'node': node}
         self._loaded.add(module_name)
 
@@ -113,24 +99,7 @@ class CatalyticSession:
         if weight_type not in groups:
             return None
         
-        g = groups[weight_type]
-        first_l = g['first_l']
-        if layer_idx == first_l:
-            return g['first_U'].float()
-        
-        if layer_idx in g['rots']:
-            anchor = g['first_U'].float()
-            R = g['rots'][layer_idx].float()
-            recon = anchor @ R
-            if layer_idx in g['res'] and g['res'][layer_idx].get('idx') is not None:
-                rd = g['res'][layer_idx]
-                mval = rd.get('max', torch.tensor(1e-6)).item()
-                levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(abs(mval), 1e-6)
-                residual = levels[rd['idx'].long()]
-                recon = recon + residual
-            return recon
-        
-        return None
+        return _layers.reconstruct(groups[weight_type], layer_idx)
 
     def get_svh(self, weight_type):
         """Get shared SVh for a weight type across all layers."""
@@ -212,9 +181,9 @@ def load_graph(manifest_path_or_files):
 
 
 def _module(name, worm, path=None):
-    pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-    types = sorted({m[1] for key in worm if (m := pattern.match(key))})
-    svh = {wt: worm[wt + ".SVh"] for wt in types if wt + ".SVh" in worm}
+    groups, shared = _layers.parse_groups(worm)
+    types = sorted(groups)
+    svh = {wt: shared[wt] for wt in types if wt in shared}
     return ModuleNode(name=name, path=path, weight_types=types, rotation_fidelity={},
                       file_size_mb=path.stat().st_size / 1024**2 if path else 0,
                       svh_shared=svh, tensors=worm if path is None else None)

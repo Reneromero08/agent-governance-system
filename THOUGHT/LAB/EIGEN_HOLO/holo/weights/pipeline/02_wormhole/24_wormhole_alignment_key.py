@@ -15,9 +15,13 @@ Architecture:
 The rotation R IS the wormhole connecting two models.
 The canonical 128 anchors are the shared event horizon.
 """
+if __package__:
+    from . import _wormhole_loader as _layers
+else:
+    import _wormhole_loader as _layers
+
 import torch, numpy as np, sys, time, json
 from pathlib import Path
-from collections import defaultdict
 
 if __package__:
     from . import _paths
@@ -119,7 +123,6 @@ def create_wormhole_keypair(wormhole_path, weight_type='ffn_gate.weight'):
     
     Returns: (AlignedKeyPair, wormhole_key, cassette_key, stats)
     """
-    import re
     with _paths.project_imports():
         from CAPABILITY.PRIMITIVES.alignment_key import AlignmentKey
         from CAPABILITY.PRIMITIVES.canonical_anchors import CANONICAL_128
@@ -131,23 +134,7 @@ def create_wormhole_keypair(wormhole_path, weight_type='ffn_gate.weight'):
     # 1. Load wormhole
     print(f"\n[1] Loading wormhole: {wormhole_path}")
     worm = torch.load(wormhole_path, map_location='cpu', weights_only=True)
-    pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-    groups = defaultdict(lambda: dict(first_U=None, first_l=-1, rots={}, res={}))
-    shared_svh = {}
-    
-    for key, val in worm.items():
-        m = pattern.match(key)
-        if m:
-            wt, ls, field = m.groups(); l = int(ls)
-            g = groups[wt]
-            if field == 'U': g['first_U'] = val; g['first_l'] = l
-            elif field == 'R': g['rots'][l] = val
-            elif field == 'res_idx': g['res'].setdefault(l, {})['idx'] = val
-            elif field == 'res_max':
-                if l in g['res']: g['res'][l]['max'] = val
-        elif key.endswith('.SVh') and '.L' not in key:
-            shared_svh[key.replace('.SVh', '')] = val
-    
+    groups, shared_svh = _layers.parse_groups(worm)
     print(f"  Groups: {len(groups)}, SVh: {len(shared_svh)}")
     for wt in sorted(groups)[:5]:
         k = groups[wt]['first_U'].shape[1]

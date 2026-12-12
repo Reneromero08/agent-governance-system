@@ -1,7 +1,5 @@
 """Benchmark: Wormhole 27B — safetensors for norms, no 53 GB load."""
-import sys, io, torch, torch.nn as nn, time, json, gc, importlib.util
-from collections import defaultdict
-from safetensors import safe_open
+import sys, io, torch, torch.nn as nn, time, gc, importlib.util
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 sys.path.insert(0, 'THOUGHT/LAB/CAT_CAS/4_holographic/33_mera_compression')
 import _paths
@@ -20,7 +18,7 @@ dev = torch.device('cuda')
 print('Loading config...', flush=True)
 config = AutoConfig.from_pretrained(MODEL_DIR, local_files_only=True, trust_remote_code=True)
 with torch.device('meta'):
-    model = AutoModelForCausalLM.from_config(config, trust_remote_code=True)
+    model = AutoModelForCausalLM.from_config(config, trust_remote_code=True, dtype=torch.bfloat16)
 
 # Step 3: Parse wormhole cassettes
 all_groups = {}; all_svh = {}
@@ -32,46 +30,10 @@ for mod_name, path in wormhole_paths.items():
 
 # Step 4: Patch on meta
 print('Patching...', flush=True)
-model, stats = patcher.patch_model_with_wormhole(model, all_groups, all_svh, device='meta')
+model, stats = patcher.patch_model_with_wormhole(model, all_groups, all_svh, device=dev)
 print(f'  {stats["patched"]} layers, {stats["compression"]:.1f}x compression', flush=True)
 
-# Step 5: Materialize compressed model to CUDA
-print(f'Materializing to {dev}...', flush=True)
-model.to_empty(device=dev)
-
-# Step 6: Load norms/embeddings from SAFETENSORS (not full model!)
-print('Loading norms/embeddings from safetensors...', flush=True)
-with open(f'{MODEL_DIR}/model.safetensors.index.json') as f:
-    idx = json.load(f)
-wm = idx['weight_map']
-sf_by_shard = defaultdict(list)
-# Track which params are already patched (HoloLinear)
-hl_modules = set()
-for n, m in model.named_modules():
-    if isinstance(m, patcher.WormholeLinear):
-        hl_modules.add(n)
-for name, param in model.named_parameters():
-    if param.device.type != 'meta': continue
-    mod_name = name.rsplit('.', 1)[0]
-    if mod_name in hl_modules: continue
-    sf_key = name.replace('model.', 'model.language_model.', 1)
-    if sf_key in wm:
-        sf_by_shard[wm[sf_key]].append((name, sf_key))
-
-for shard, keys in sf_by_shard.items():
-    with safe_open(f'{MODEL_DIR}/{shard}', framework='pt', device='cpu') as sf:
-        for name, sf_key in keys:
-            val = sf.get_tensor(sf_key)
-            try:
-                parts = name.rsplit('.', 1)
-                if len(parts) == 2:
-                    parent = model.get_submodule(parts[0])
-                    m = getattr(parent, parts[1])
-                    if isinstance(m, nn.Parameter):
-                        m.data = val.to(dev, dtype=m.dtype)
-            except Exception:
-                pass
-
+patcher.load_remaining(model, MODEL_DIR, dev)
 model.eval(); gc.collect(); torch.cuda.empty_cache()
 mem = torch.cuda.memory_allocated() / 1e9
 meta = sum(1 for p in model.parameters() if p.device.type == 'meta')

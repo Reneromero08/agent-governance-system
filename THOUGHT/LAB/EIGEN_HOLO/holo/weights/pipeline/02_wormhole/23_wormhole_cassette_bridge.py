@@ -15,9 +15,13 @@ Architecture:
 Cassettes: canon, governance, capability, navigation, direction, 
            thought, memory, inbox, resident (130 MB, SQLite + FTS5)
 """
+if __package__:
+    from . import _wormhole_loader as _layers
+else:
+    import _wormhole_loader as _layers
+
 import torch, numpy as np, json, time, sys, os
 from pathlib import Path
-from collections import defaultdict
 
 if __package__:
     from . import _paths
@@ -195,28 +199,11 @@ def wire_full_system(wormhole_path):
         forward_fn: callable(x, wt, layer) -> (output_tensor, (results, context_string))
         adapter: WormholeCassetteAdapter for stats/config
     """
-    import re
     
     # 1. Load wormhole
     print(f"Loading wormhole: {wormhole_path}")
     worm = torch.load(wormhole_path, map_location='cpu', weights_only=True)
-    pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-    groups = defaultdict(lambda: dict(first_U=None, first_l=-1, rots={}, res={}))
-    shared_svh = {}
-    
-    for key, val in worm.items():
-        m = pattern.match(key)
-        if m:
-            wt, ls, field = m.groups(); l = int(ls)
-            g = groups[wt]
-            if field == 'U': g['first_U'] = val; g['first_l'] = l
-            elif field == 'R': g['rots'][l] = val
-            elif field == 'res_idx': g['res'].setdefault(l, {})['idx'] = val
-            elif field == 'res_max':
-                if l in g['res']: g['res'][l]['max'] = val
-        elif key.endswith('.SVh') and '.L' not in key:
-            shared_svh[key.replace('.SVh', '')] = val
-    
+    groups, shared_svh = _layers.parse_groups(worm)
     print(f"  Groups: {len(groups)}, SVh: {len(shared_svh)}")
     
     # 2. Initialize cassette network
@@ -233,18 +220,10 @@ def wire_full_system(wormhole_path):
         SVh = shared_svh[wt].float()
         h = x.float() @ SVh.float().T
         
-        if layer_idx == g['first_l']:
-            U = g['first_U'].float()
-        elif layer_idx in g['rots']:
-            U = g['first_U'].float() @ g['rots'][layer_idx].float()
-            if layer_idx in g['res'] and g['res'][layer_idx].get('idx') is not None:
-                rd = g['res'][layer_idx]
-                mval = rd.get('max', torch.tensor(1e-6)).item()
-                levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(abs(mval), 1e-6)
-                U = U + levels[rd['idx'].long()]
-        else:
+        U = _layers.reconstruct(g, layer_idx)
+        if U is None:
             return None, None
-        
+
         out = h @ U.float().T
         
         results, context = None, None
@@ -275,7 +254,7 @@ def main():
     for wt in test_types:
         SVh = shared_svh[wt]
         g = groups[wt]
-        available_layers = [g['first_l']] + sorted(g['rots'].keys())
+        available_layers = _layers.layer_ids(g)
         test_layers = available_layers[:5]  # first 5 available layers
         
         for layer in test_layers:

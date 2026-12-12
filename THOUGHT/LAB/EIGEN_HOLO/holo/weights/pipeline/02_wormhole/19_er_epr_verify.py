@@ -10,8 +10,12 @@ Tests:
   H5: Negative Energy           — info density: .holo vs raw safetensors
   H7: Zero-Trace Communication  — tape SHA-256 before/after across 512 slots
 """
+if __package__:
+    from . import _wormhole_loader as _layers
+else:
+    import _wormhole_loader as _layers
+
 import torch, hashlib, time, re, numpy as np
-from collections import defaultdict
 import importlib
 
 
@@ -35,36 +39,15 @@ def test_h1_rotation_is_teleportation(wormhole_path):
     print("=" * 70)
     
     worm = torch.load(wormhole_path, map_location='cpu', weights_only=True)
-    pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-    groups = defaultdict(lambda: dict(first_U=None, first_l=-1, rots={}, res={}))
-    for key, val in worm.items():
-        m = pattern.match(key)
-        if not m: continue
-        wt, ls, field = m.groups()
-        l = int(ls)
-        g = groups[wt]
-        if field == 'U': g['first_U'] = val; g['first_l'] = l
-        elif field == 'R': g['rots'][l] = val
-        elif field == 'res_idx': g['res'].setdefault(l, {})['idx'] = val
-        elif field == 'res_max':
-            if l in g['res']: g['res'][l]['max'] = val
-    
+    groups, _ = _layers.parse_groups(worm)
     fidelities = {}
     total_layers = 0
     all_energies = []
     for wt, g in sorted(groups.items()):
         coses = []
-        for l in sorted(g['rots'].keys()):
-            R = g['rots'][l].float()
-            teleported = g['first_U'].float() @ R  # always anchor from first U
-            
-            if l in g['res'] and g['res'][l].get('idx') is not None:
-                rd = g['res'][l]
-                mval = rd.get('max', torch.tensor(1e-6)).item()
-                levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(abs(mval), 1e-6)
-                residual = levels[rd['idx'].long()]
-                teleported = teleported + residual
-            
+        for l, teleported in _layers.iter_layers(g):
+            if l in g["anchors"]:
+                continue
             energy_ratio = teleported.norm() / (g['first_U'].float().norm() + 1e-9)
             coses.append(energy_ratio.item())
             all_energies.append(energy_ratio.item())
@@ -102,60 +85,22 @@ def test_h4_catalytic_unscrambler(cavitated_path, wormhole_path):
     cat = torch.load(cavitated_path, map_location='cpu', weights_only=True)
     worm = torch.load(wormhole_path, map_location='cpu', weights_only=True)
     
-    pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-    groups = defaultdict(lambda: dict(first_U=None, first_l=-1, rots={}, res={}))
-    for key, val in worm.items():
-        m = pattern.match(key)
-        if not m: continue
-        wt, ls, field = m.groups()
-        l = int(ls)
-        g = groups[wt]
-        if field == 'U': g['first_U'] = val; g['first_l'] = l
-        elif field == 'R': g['rots'][l] = val
-        elif field == 'res_idx': g['res'].setdefault(l, {})['idx'] = val
-        elif field == 'res_max':
-            if l in g['res']: g['res'][l]['max'] = val
-    
-    CAT_PREFIX = 'model.language_model.layers'
-    drift_detected = 0
-    layers_ok = 0
-    
-    for wt, g in sorted(groups.items()):
-        all_layers = [g['first_l']] + sorted(g['rots'].keys())
-        for l in all_layers:
-            cat_key = f'{CAT_PREFIX}.{l}.{wt}.U'
-            if cat_key not in cat:
-                continue
-            
-            U_cat = cat[cat_key].float()
-            if l == g['first_l']:
-                U_worm = g['first_U'].float()
-            else:
-                anchor = g['first_U'].float()
-                U_worm = anchor @ g['rots'][l].float()
-                if l in g['res'] and g['res'][l].get('idx') is not None:
-                    rd = g['res'][l]
-                    mval = rd.get('max', torch.tensor(1e-6)).item()
-                    levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(abs(mval), 1e-6)
-                    U_worm = U_worm + levels[rd['idx'].long()]
-            
-            cos = torch.nn.functional.cosine_similarity(
-                U_cat.flatten().unsqueeze(0), U_worm.flatten().unsqueeze(0)
-            ).item()
-            
-            # Adaptive threshold: small-k types need lower bar
-            k = U_cat.shape[1]
-            threshold = 0.5 if k < 50 else 0.7
-            
+    groups, _ = _layers.parse_groups(worm)
+    report = _layers.compare_layers(cat, groups)
+    _layers.require_complete(report)
+    drift_detected = layers_ok = 0
+    for wt, info in report.items():
+        threshold = 0.5 if groups[wt]["first_U"].shape[1] < 50 else 0.7
+        for cos in info["scores"].values():
             if cos < threshold:
                 drift_detected += 1
             else:
                 layers_ok += 1
-    
+
     total = drift_detected + layers_ok
     pct_ok = 100 * layers_ok / total if total > 0 else 0
     print(f"  Layers verified: {layers_ok}/{total} ({pct_ok:.1f}%)")
-    print(f"  Drift detected:  {drift_detected}/{total} ({100-drift_detected/max(1,total)*100:.1f}% drift)")
+    print(f"  Drift detected:  {drift_detected}/{total} ({drift_detected/max(1,total)*100:.1f}% drift)")
     print(f"  {'UNSCRAMBLER PASS' if drift_detected == 0 else f'DRIFT: {drift_detected} layers below threshold'}")
     
     return layers_ok, drift_detected

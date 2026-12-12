@@ -9,11 +9,17 @@ Fixes: "to_empty allocates full 53 GB on CUDA, OOM before patching happens"
 Usage:
   python 13_patch_model.py --model qwen --module llm
 """
-import torch, torch.nn as nn, json, sys, os, gc
+import json
+
+import torch
+import torch.nn as nn
 from pathlib import Path
 from collections import defaultdict
-from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
-import _paths
+if __package__:
+    from . import _paths, _wormhole_loader as _layers
+else:
+    import _paths
+    import _wormhole_loader as _layers
 
 
 class WormholeLinear(nn.Module):
@@ -24,7 +30,7 @@ class WormholeLinear(nn.Module):
         if U.ndim != 2 or SVh.ndim != 2 or U.shape[1] != SVh.shape[0]:
             raise ValueError(f"Invalid HoloLinear factor shapes: U={tuple(U.shape)}, SVh={tuple(SVh.shape)}")
         self.U = nn.Parameter(U, requires_grad=False)
-        self.SVh = nn.Parameter(SVh, requires_grad=False)
+        self.SVh = SVh if isinstance(SVh, nn.Parameter) else nn.Parameter(SVh, requires_grad=False)
         if bias is not None:
             self.bias = nn.Parameter(bias, requires_grad=False)
         else:
@@ -51,24 +57,9 @@ class WormholeLinear(nn.Module):
         if wt_name not in groups:
             return None
         
-        g = groups[wt_name]
-        first_l = g['first_l']
-        
-        if layer_idx == first_l:
-            U = g['first_U'].float()
-        elif layer_idx in g['rots']:
-            anchor = g['first_U'].float()
-            R = g['rots'][layer_idx].float()
-            U = anchor @ R
-            if layer_idx in g['res'] and g['res'][layer_idx].get('idx') is not None:
-                rd = g['res'][layer_idx]
-                mval = rd.get('max', torch.tensor(1e-6)).item()
-                levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(abs(mval), 1e-6)
-                residual = levels[rd['idx'].long()]
-                U = U + residual
-        else:
+        U = _layers.reconstruct(groups[wt_name], layer_idx)
+        if U is None:
             return None
-        
         SVh = shared_svh.get(wt_name)
         if SVh is None:
             return None
@@ -84,34 +75,8 @@ def parse_wormhole(wormhole_path):
     Parse a wormhole cassette into groups + shared SVh.
     Lightweight parse — takes ~1 second, no GPU allocation.
     """
-    import re
-    worm = torch.load(str(wormhole_path), map_location='cpu', weights_only=True)
-    pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-    groups = defaultdict(lambda: dict(first_U=None, first_l=-1, rots={}, res={}))
-    
-    for key, val in worm.items():
-        m = pattern.match(key)
-        if not m: continue
-        wt, layer_str, field = m.groups()
-        l = int(layer_str)
-        g = groups[wt]
-        if field == 'U':
-            g['first_U'] = val; g['first_l'] = l
-        elif field == 'R':
-            g['rots'][l] = val
-        elif field == 'res_idx':
-            g['res'].setdefault(l, {})['idx'] = val
-        elif field == 'res_max':
-            if l in g['res']:
-                g['res'][l]['max'] = val
-    
-    shared_svh = {}
-    for key, val in worm.items():
-        if '.L' not in key and key.endswith('.SVh'):
-            wt = key.replace('.SVh', '')
-            shared_svh[wt] = val
-    
-    return groups, shared_svh
+    worm = torch.load(str(wormhole_path), map_location="cpu", weights_only=True)
+    return _layers.parse_groups(worm)
 
 
 def map_wt_to_hf(wormhole_wt, config):
@@ -127,7 +92,7 @@ def map_wt_to_hf(wormhole_wt, config):
     Wormhole key:  'linear_attn.in_proj_qkv.weight'
     HF path:       model.language_model.layers.{N}.linear_attn.in_proj_qkv
     """
-    base = wt.replace('.weight', '')
+    base = wormhole_wt.removesuffix('.weight')
     # Handle special cases
     if base.startswith('linear_attn.'):
         return ('language_model', 'layers', base)
@@ -140,84 +105,132 @@ def map_wt_to_hf(wormhole_wt, config):
     return None
 
 
-def patch_model_with_wormhole(model, wormhole_groups, shared_svh, device='cuda'):
-    """
-    Patch a HF model's Linear layers with WormholeLinear.
-    Model must be on 'meta' or 'cpu' device. Only allocates compressed weights.
-    
-    Returns: (model, stats)
-    """
-    patched = 0
-    skipped = 0
-    total_params_orig = 0
-    total_params_comp = 0
-    
-    # Iterate through model layers
-    for name, module in list(model.named_modules()):
+def patch_model_with_wormhole(model, wormhole_groups, shared_svh, device='cuda', *,
+                              resolve=None, corrections=None):
+    """Walk each weight type once, even when model modules are interleaved."""
+    targets = defaultdict(dict)
+    for name, module in model.named_modules():
         if not isinstance(module, nn.Linear):
             continue
-        
-        # Parse the HF layer path to extract weight type + layer index
-        # e.g. 'model.language_model.layers.0.mlp.down_proj' -> wt='mlp.down_proj.weight', l=0
-        parts = name.split('.')
-        
-        layer_idx = None
-        for i, p in enumerate(parts):
-            if p in ('layers', 'blocks') and i + 1 < len(parts):
-                try: layer_idx = int(parts[i + 1])
-                except Exception: pass
-                break
-        
-        if layer_idx is None:
+        parts = name.split(".")
+        i = next((i for i, p in enumerate(parts[:-1])
+                  if p in ("layers", "blocks") and parts[i + 1].isdigit()), None)
+        if i is None:
             continue
-        
-        # Build wormhole weight type name
-        wt_parts = []
-        found = False
-        for p in ('mlp', 'self_attn', 'linear_attn', 'attn'):
-            if p in parts:
-                idx = parts.index(p)
-                wt_parts = parts[idx:]
-                found = True
-                break
-        
-        if not found:
+        layer = int(parts[i + 1])
+        if resolve is None:
+            wt = ".".join(parts[i + 2:]) + ".weight"
+        else:
+            wt = resolve(name, layer)
+        if wt is None:
             continue
-        
-        wt_name = '.'.join(wt_parts) + '.weight'
-        
-        # Try to construct the wormhole linear
-        wl = WormholeLinear.from_wormhole_rotations(
-            wt_name, layer_idx, wormhole_groups, shared_svh, device=device
-        )
-        
-        if wl is None:
-            skipped += 1
+        if layer in targets[wt]:
+            raise ValueError(f"Ambiguous model target for {wt}.L{layer}")
+        targets[wt][layer] = (name, module)
+
+    patched = total_params_orig = total_params_comp = 0
+    for wt, locations in targets.items():
+        if wt not in wormhole_groups or wt not in shared_svh:
             continue
-        
-        # Count compression
-        orig_w = module.weight
-        if hasattr(orig_w, 'shape'):
-            total_params_orig += orig_w.shape[0] * orig_w.shape[1]
-        total_params_comp += wl.U.shape[0] * wl.U.shape[1] + wl.SVh.shape[0] * wl.SVh.shape[1]
-        
-        # Replace the Linear layer in the model
-        parent_name = '.'.join(name.split('.')[:-1])
-        attr_name = name.split('.')[-1]
-        parent = model
-        for p in parent_name.split('.'):
-            parent = getattr(parent, p)
-        setattr(parent, attr_name, wl)
-        patched += 1
-    
+        svh = nn.Parameter(shared_svh[wt].to(device=device, dtype=torch.bfloat16), requires_grad=False)
+        first = True
+        for layer, u in _layers.iter_layers(wormhole_groups[wt]):
+            if layer not in locations:
+                continue
+            name, module = locations[layer]
+            if (u.shape[0], svh.shape[-1]) != tuple(module.weight.shape):
+                raise ValueError(f"Compressed weight shape mismatch for {name}")
+            if corrections is not None:
+                correction = corrections.get(f"{wt}.L{layer}")
+                if correction is not None:
+                    # The writer splits sqrt(s) between u and v. Never apply s twice.
+                    delta = torch.outer(correction["u"].float(), correction["v"].float())
+                    if delta.shape != u.shape:
+                        raise ValueError(f"Correction shape mismatch for {name}")
+                    u = u + delta
+            bias = module.bias
+            if bias is not None and not bias.is_meta:
+                bias = bias.to(device=device, dtype=torch.bfloat16)
+            wl = WormholeLinear(u.to(device=device, dtype=torch.bfloat16), svh, bias)
+            parent, _, field = name.rpartition(".")
+            setattr(model.get_submodule(parent), field, wl)
+            total_params_orig += module.weight.numel()
+            total_params_comp += wl.U.numel() + (wl.SVh.numel() if first else 0)
+            first = False
+            patched += 1
+
     stats = {
-        'patched': patched,
-        'skipped': skipped,
-        'params_orig': total_params_orig,
-        'params_comp': total_params_comp,
-        'compression': total_params_orig / total_params_comp if total_params_comp > 0 else 0,
+        "patched": patched,
+        "skipped": sum(map(len, targets.values())) - patched,
+        "params_orig": total_params_orig,
+        "params_comp": total_params_comp,
+        "compression": total_params_orig / total_params_comp if total_params_comp else 0,
     }
     return model, stats
+
+
+def _restore_rotary_buffers(model, device):
+    """Qwen generates these nonpersistent buffers from config, outside the shards."""
+    for module in model.modules():
+        if "RotaryEmbedding" not in type(module).__name__ or not hasattr(module, "config"):
+            continue
+        buffers = {name: buf for name, buf in module.named_buffers(recurse=False)
+                   if buf.is_meta and name in module._non_persistent_buffers_set}
+        if not buffers:
+            continue
+        fresh = type(module)(module.config)
+        for name, buf in buffers.items():
+            value = fresh.get_buffer(name)
+            if value.is_meta or value.shape != buf.shape:
+                raise ValueError(f"Cannot initialize rotary buffer {name}")
+            setattr(module, name, value.to(device=device, dtype=buf.dtype))
+
+
+def load_remaining(model, model_dir, device):
+    """Load only meta tensors from indexed shards. Preserve decoded parameters."""
+    from safetensors import safe_open
+
+    _restore_rotary_buffers(model, device)
+    root = Path(model_dir)
+    index_path = root / "model.safetensors.index.json"
+    if index_path.is_file():
+        with index_path.open() as stream:
+            index = json.load(stream)["weight_map"]
+    else:
+        shard = "model.safetensors"
+        with safe_open(str(root / shard), framework="pt", device="cpu") as reader:
+            index = dict.fromkeys(reader.keys(), shard)
+    shards = defaultdict(list)
+    missing = []
+    aliases = defaultdict(list)
+    tensors = list(model.named_parameters(remove_duplicate=False))
+    tensors.extend(model.named_buffers(remove_duplicate=False))
+    for name, tensor in tensors:
+        if tensor.is_meta:
+            aliases[tensor].append(name)
+    for tensor, names in aliases.items():
+        candidates = [key for name in names for key in
+                      (name, name.replace("model.", "model.language_model.", 1))]
+        key = next((candidate for candidate in candidates if candidate in index), None)
+        if key is None:
+            missing.append(names[0])
+        else:
+            shards[index[key]].append((key, tensor, names))
+    if missing:
+        raise ValueError(f"Missing {len(missing)} unmaterialized model tensors: {missing[:5]}")
+    for shard, entries in shards.items():
+        with safe_open(str(root / shard), framework="pt", device="cpu") as reader:
+            for key, original, names in entries:
+                value = reader.get_tensor(key)
+                if value.shape != original.shape:
+                    raise ValueError(f"Shape mismatch for {key}: {value.shape} vs {original.shape}")
+                value = value.to(device=device, dtype=original.dtype)
+                if isinstance(original, nn.Parameter):
+                    value = nn.Parameter(value, requires_grad=original.requires_grad)
+                for name in names:
+                    owner, _, field = name.rpartition(".")
+                    setattr(model.get_submodule(owner), field, value)
+    return len(aliases)
 
 
 def load_model_patched(wormhole_paths, model_id="Qwen/Qwen2.5-7B", device='cuda'):
@@ -227,16 +240,16 @@ def load_model_patched(wormhole_paths, model_id="Qwen/Qwen2.5-7B", device='cuda'
     1. Load config + build architecture on meta device (0 GPU memory)
     2. Parse wormhole cassettes (CPU, ~1 second)  
     3. Patch Linear -> WormholeLinear on meta device
-    4. Load remaining params (embed, norm, bias) from HF hub to CPU
-    5. Move to GPU only the compressed + remaining layers
+    4. Load remaining parameters without reallocating the decoded layers.
     """
+    from transformers import AutoConfig, AutoModelForCausalLM
     print(f"Loading config: {model_id}")
     config = AutoConfig.from_pretrained(model_id, trust_remote_code=True)
     
     # Step 1: Build architecture on meta (0 GPU memory)
     print("Building model architecture on meta device...")
     with torch.device('meta'):
-        model = AutoModelForCausalLM.from_config(config, trust_remote_code=True)
+        model = AutoModelForCausalLM.from_config(config, trust_remote_code=True, dtype=torch.bfloat16)
     
     # Step 2: Parse all wormhole cassettes
     all_groups = {}
@@ -253,59 +266,36 @@ def load_model_patched(wormhole_paths, model_id="Qwen/Qwen2.5-7B", device='cuda'
     
     # Step 3: Patch Linear layers with WormholeLinear
     print(f"Patching model with wormhole layers...")
-    model, stats = patch_model_with_wormhole(model, all_groups, all_svh, device='meta')
+    model, stats = patch_model_with_wormhole(model, all_groups, all_svh, device=device)
     print(f"  Patched: {stats['patched']} layers")
     print(f"  Compression: {stats['compression']:.1f}x ({stats['params_orig']/1e6:.0f}M -> {stats['params_comp']/1e6:.0f}M params)")
     
-    # Step 4: Materialize model to target device (only compressed layers allocated)
-    print(f"Materializing to {device}...")
-    model.to_empty(device=device)
-    
-    # Step 5: Load ONLY missing params (embed, norm, bias) from HF hub — NOT the full model
-    print("Loading embed/norm from config only (no 53 GB download)...")
-    try:
-        # Only download the tiny safetensors index + config, not the full 53 GB
+    # Never run to_empty on a model that already contains decoded U and SVh.
+    if any((Path(model_id) / name).is_file() for name in ("model.safetensors.index.json", "model.safetensors")):
+        load_remaining(model, model_id, device)
+    else:
         ref_model = AutoModelForCausalLM.from_pretrained(
-            model_id,
-            trust_remote_code=True,
-            torch_dtype=torch.bfloat16,
-            device_map='cpu',
-            low_cpu_mem_usage=True,
-            max_memory={0: "4GB"},  # limit CPU RAM, forces streaming
+            model_id, trust_remote_code=True, torch_dtype=torch.bfloat16,
+            device_map="cpu", low_cpu_mem_usage=True,
         )
-    except Exception as e:
-        print(f"  WARNING: Could not load reference: {e}")
-        print(f"  Trying with local_files_only + offline config...")
-        ref_model = None
-    
-    if ref_model is not None:
-        ref_params = dict(ref_model.named_parameters())
-        ref_buffers = dict(ref_model.named_buffers())
-        
-        # Copy non-HoloLinear params
-        for name, param in model.named_parameters():
-            if param.device.type != 'meta':
-                continue
-            if name in ref_params:
-                param.data = ref_params[name].data.to(device)
-            else:
-                param.data = torch.zeros(param.shape, dtype=torch.bfloat16, device=device)
-        
-        # Copy buffers
-        for name, buf in model.named_buffers():
-            if buf.device.type == 'meta' and name in ref_buffers:
-                buf.data = ref_buffers[name].data.to(device)
-        
-        del ref_model, ref_params, ref_buffers
-        gc.collect()
-        if device == 'cuda':
-            torch.cuda.empty_cache()
-    
+        for name, target in list(model.named_parameters(remove_duplicate=False)):
+            if target.is_meta:
+                owner, _, field = name.rpartition(".")
+                source = ref_model.get_parameter(name)
+                value = source.detach().to(device=device, dtype=target.dtype)
+                setattr(model.get_submodule(owner), field, nn.Parameter(value, target.requires_grad))
+        for name, target in list(model.named_buffers(remove_duplicate=False)):
+            if target.is_meta:
+                owner, _, field = name.rpartition(".")
+                setattr(model.get_submodule(owner), field, ref_model.get_buffer(name).to(device))
+        del ref_model
+
     model.eval()
     return model, stats
 
 
-if __name__ == "__main__":
+def main():
+    from transformers import AutoTokenizer
     wormhole_paths = _paths.MODULE_PATHS
     
     MODEL_ID = "Qwen/Qwen2.5-7B"  # Architecture template
@@ -339,10 +329,7 @@ if __name__ == "__main__":
     text = tokenizer.decode(outputs[0], skip_special_tokens=True)
     print(f"  Prompt: {prompt}")
     print(f"  Output: {text}")
-    
-    # Model size on disk
-    import tempfile, os as _os
-    tmp = _os.path.join(tempfile.gettempdir(), "wormhole_test.pt")
-    torch.save(model.state_dict(), tmp)
-    print(f"\n  State dict size: {_os.path.getsize(tmp) / 1024**2:.0f} MB")
-    _os.remove(tmp)
+
+
+if __name__ == "__main__":
+    main()

@@ -61,16 +61,25 @@ def benchmark(db):
         1_cross_layer_mera 2_subspace_overlap 3_phase_differential 4_wormhole_compress
         5_wormhole_compressor 6_wormhole_decoder 7_modular_compress 8_modular_decoder
         9_catalytic_graph_loader 10_cavity_sieve 11_tuneable_wormhole 12_memory_hierarchy
-        14_self_contained 15_temporal_calibration 16_auto_tune 17_pan_temporal_wormhole
+        13_patch_model 14_self_contained 15_temporal_calibration 16_auto_tune 17_pan_temporal_wormhole
         18_swarm_tape_comm 19_er_epr_verify 20_tuneable_holo_model 21_goe_validate
         22_living_formula_predict 23_wormhole_cassette_bridge 24_wormhole_alignment_key
         25_gguf_patcher _check_svh _debug_mtp _k_sweep _paths _r_diag _shard_experts
-        _test_keys _verify_fidelity _wormhole_loader
+        _test_keys _verify_fidelity _wormhole_loader _wormhole_v2_patcher
     """.split())
     check("Shared MERA entry points", entries, {
         name for name in entries if mera / f"{name}.py" in sources(pipeline / f"{name}.py", "imports")})
-    check("Shared layer decoder", {pipeline / "6_wormhole_decoder.py", pipeline / "8_modular_decoder.py"},
-          sources(pipeline / "_wormhole_loader.py", "imports"))
+    consumers = set("""
+        5_wormhole_compressor 6_wormhole_decoder 7_modular_compress 8_modular_decoder
+        9_catalytic_graph_loader 11_tuneable_wormhole 12_memory_hierarchy 13_patch_model
+        15_temporal_calibration 17_pan_temporal_wormhole 19_er_epr_verify 20_tuneable_holo_model
+        21_goe_validate 22_living_formula_predict 23_wormhole_cassette_bridge
+        24_wormhole_alignment_key 25_gguf_patcher _r_diag _verify_fidelity _wormhole_v2_patcher
+    """.split())
+    layer_readers = {pipeline / f"{name}.py" for name in consumers}
+    layer_readers.update(holo / "pipeline" / name for name in (
+        "03_wormhole/mtp_infer.py", "03_wormhole/mtp_correction.py", "04_calibrate/correction_tape.py"))
+    check("Shared layer decoder", layer_readers, sources(pipeline / "_wormhole_loader.py", "imports"))
     check("Shared loader sibling imports",
           {pipeline / p for p in ("11_tuneable_wormhole.py", "12_memory_hierarchy.py",
                                   "15_temporal_calibration.py", "17_pan_temporal_wormhole.py")},
@@ -125,6 +134,10 @@ def benchmark(db):
         "audio_chain": all(has(src, dst, "audio_input") for src, dst in
                            ((heldout, integrated), (integrated, ising), (ising, loop), (loop, operator))),
         "eigenmode_to_loader": has(experiment, adapter, "imports") and has(adapter, shared, "imports"),
+        "autotune_to_patcher": all((
+            has(holo / "pipeline/04_calibrate/autotune.py", mera / "13_patch_model.py", "loads"),
+            has(mera / "13_patch_model.py", pipeline / "13_patch_model.py", "imports"),
+            has(pipeline / "13_patch_model.py", pipeline / "_wormhole_loader.py", "imports"))),
         "autotune_to_decoder": has(holo / "pipeline/04_calibrate/autotune.py", mera / decoder, "loads")
                                and has(mera / decoder, pipeline / decoder, "imports"),
         "law": has("README.md", "LAW/CANON/CONSTITUTION/CONTRACT.md", "links"),

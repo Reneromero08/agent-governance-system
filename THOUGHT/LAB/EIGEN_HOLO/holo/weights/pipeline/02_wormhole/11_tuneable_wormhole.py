@@ -19,10 +19,14 @@ Forward pass:
   U_tuned   = U_prev @ R_tuned + gate * residual     (mode-gated residual)
   output    = x @ SVh_tuned^T @ U_tuned^T            (HoloLinear forward)
 """
+if __package__:
+    from . import _wormhole_loader as _layers
+else:
+    import _wormhole_loader as _layers
+
 import torch
 import torch.nn as nn
 import math, re, json
-from collections import defaultdict
 from pathlib import Path
 if __package__:
     from . import _paths
@@ -119,7 +123,7 @@ class TuneableWormhole(nn.Module):
         for wt, g in groups.items():
             if g['first_U'] is None: continue
             k = g['first_U'].shape[1]
-            n_layers = 1 + len(g['rots'])
+            n_layers = max(_layers.layer_ids(g)) + 1
             safe_key = wt.replace('.', '_')
             self._wt_map[wt] = safe_key
             self.tuneable[safe_key] = TuneableWeight(wt, k, n_layers, lora_rank=lora_rank)
@@ -133,169 +137,66 @@ class TuneableWormhole(nn.Module):
     def num_trainable_params(self):
         return self._param_count
     
+    def _inputs(self, wt):
+        workspace = self.session.workspace[self.module_name]
+        svh = workspace["worm"].get(f"{wt}.SVh")
+        if wt not in self._wt_map or svh is None:
+            return None
+        tw = self._tw(wt)
+        return workspace["groups"][wt], tw, svh.float() * tw.get_svh_gamma().unsqueeze(1)
+
     def forward_linear(self, x, wt, layer_idx):
-        """
-        Tuneable HoloLinear forward:
-        1. SVh with gamma scaling
-        2. R with LoRA delta
-        3. Residual with per-mode gate
-        """
-        ws = self.session.workspace[self.module_name]
-        groups = ws['groups']
-        worm = ws['worm']
-        
-        if wt not in groups or wt not in self._wt_map:
+        inputs = self._inputs(wt)
+        if inputs is None:
             return None
-        
-        tw = self._tw(wt)
-        g = groups[wt]
-        k = g['first_U'].shape[1]
-        
-        # 1. Get tuned SVh
-        svh_key = f"{wt}.SVh"
-        if svh_key in worm:
-            SVh_base = worm[svh_key].float()  # [k, n]
-            gamma = tw.get_svh_gamma()  # [k]
-            SVh = SVh_base * gamma.unsqueeze(1)  # scale each row
-        else:
-            return None
-        
-        # 2. Reconstruct U with tuned rotation + gated residual
-        first_l = g['first_l']
-        anchor = g['first_U'].float()  # [m, k]
-        
-        U = anchor
-        if layer_idx != first_l and layer_idx in g['rots']:
-            R_base = g['rots'][layer_idx].float()  # [k, k]
-            R_tuned = R_base + tw.get_dR()  # add LoRA delta
-            U = anchor @ R_tuned  # [m, k]
-            
-            # Gated residual
-            if layer_idx in g['res'] and g['res'][layer_idx].get('idx') is not None:
-                rd = g['res'][layer_idx]
-                mval = rd.get('max', torch.tensor(1e-6)).item()
-                levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(abs(mval), 1e-6)
-                residual = levels[rd['idx'].long()]  # [m, k]
-                gate = tw.get_res_gate(layer_idx)  # [k]
-                residual = residual * gate.unsqueeze(0)  # gate per mode
-                U = U + residual
-        
-        # 3. HoloLinear: x @ SVh^T @ U^T
-        h = x @ SVh.T  # (B, S, k)
-        out = h @ U.T   # (B, S, m)
-        return out
-    
+        group, tw, svh = inputs
+        u = _layers.reconstruct(group, layer_idx, tune=tw)
+        return None if u is None else (x @ svh.T) @ u.T
+
     def forward_layerwise(self, x, wt, start_layer=0, end_layer=None):
-        """
-        Forward through a sequence of layers of the same weight type.
-        Uses the rotation chain (R_i) to reconstruct each layer's U.
-        """
-        ws = self.session.workspace[self.module_name]
-        groups = ws['groups']
-        worm = ws['worm']
-        
-        if wt not in groups or wt not in self._wt_map:
+        """Use one running reconstruction, including the prefix before start_layer."""
+        inputs = self._inputs(wt)
+        if inputs is None:
             return []
-        
-        tw = self._tw(wt)
-        g = groups[wt]
-        
-        svh_key = f"{wt}.SVh"
-        if svh_key not in worm: return []
-        SVh_base = worm[svh_key].float()
-        gamma = tw.get_svh_gamma()
-        SVh = SVh_base * gamma.unsqueeze(1)
-        
-        layers = sorted([g['first_l']] + list(g['rots'].keys()))
-        if end_layer is None:
-            end_layer = layers[-1]
-        
-        anchor = g['first_U'].float()
-        U_prev = anchor
-        outputs = []
-        
-        for l in layers:
-            if l < start_layer: continue
-            if l > end_layer: break
-            
-            if l == g['first_l']:
-                U = anchor
-            else:
-                R_base = g['rots'][l].float()
-                R_tuned = R_base + tw.get_dR()
-                U = U_prev @ R_tuned
-                
-                if l in g['res'] and g['res'][l].get('idx') is not None:
-                    rd = g['res'][l]
-                    mval = rd.get('max', torch.tensor(1e-6)).item()
-                    levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(abs(mval), 1e-6)
-                    residual = levels[rd['idx'].long()]
-                    gate = tw.get_res_gate(l)
-                    residual = residual * gate.unsqueeze(0)
-                    U = U + residual
-            
-            h = x @ SVh.T
-            out = h @ U.T
-            outputs.append((l, out))
-            U_prev = anchor  # re-anchor from base
-        
-        return outputs
-    
+        group, tw, svh = inputs
+        h = x @ svh.T
+        return [(layer, h @ u.T) for layer, u in _layers.iter_layers(
+            group, start=start_layer, end=end_layer, tune=tw)]
+
+    @torch.no_grad()
     def merge_to_wormhole(self, output_path):
-        """
-        Bake learned deltas into a new wormhole file.
-        SVh: multiply by gamma, store as new SVh
-        R: add dR, store as new R
-        Residual: apply gate, store as new residual
-        """
+        """Keep stored factors when possible. Bake trained deltas into a dense R."""
         ws = self.session.workspace[self.module_name]
-        worm = ws['worm']
-        new_worm = {}
-        
-        for key, val in worm.items():
-            if '.L' in key:
-                # Wormhole internal key -- check if tuneable
-                parts = key.split('.')
-                m = re.match(r'(.+)\.L(\d+)\.(.+)', key)
-                if m:
-                    wt, layer_str, field = m.groups()
-                    l = int(layer_str)
-                    
-                    if wt in self.tuneable:
-                        tw = self._tw(wt)
-                        
-                        if field == 'R':
-                            R_base = val.float()
-                            dR = tw.get_dR().detach()
-                            new_worm[key] = (R_base + dR).half()
-                        elif field == 'res_idx':
-                            # Can't easily bake gate into res_idx (it's quantized)
-                            # Store gate alongside for runtime application
-                            new_worm[key] = val
-                        elif field == 'res_max':
-                            gate = tw.get_res_gate(l).detach()
-                            new_worm[key] = val * gate.mean()  # scale by mean gate
-                        else:
-                            new_worm[key] = val
-                    else:
-                        new_worm[key] = val
+        merged = dict(ws["worm"])
+        for wt, group in ws["groups"].items():
+            if wt not in self._wt_map:
+                continue
+            tw = self._tw(wt)
+            key = f"{wt}.SVh"
+            if key in merged:
+                svh = merged[key]
+                merged[key] = (svh.float() * tw.get_svh_gamma().unsqueeze(1)).to(svh.dtype)
+            delta = tw.get_dR()
+            if torch.count_nonzero(delta):
+                for layer in group["rots"].keys() | group["rots_A"].keys():
+                    prefix = f"{wt}.L{layer}"
+                    for suffix in ("R_A", "R_B", "r"):
+                        merged.pop(f"{prefix}.{suffix}", None)
+                    merged[f"{prefix}.R"] = (_layers.rotation(group, layer) + delta).half()
+            for layer, record in group["res"].items():
+                gate = tw.get_res_gate(layer)
+                prefix = f"{wt}.L{layer}"
+                if torch.all(gate == gate[0]):
+                    merged[f"{prefix}.res_max"] = record["max"] * gate[0]
                 else:
-                    new_worm[key] = val
-            
-            elif key.endswith('.SVh') and '.L' not in key:
-                wt = key.replace('.SVh', '')
-                if wt in self.tuneable:
-                    SVh_base = val.float()
-                    gamma = self._tw(wt).get_svh_gamma().detach()
-                    new_worm[key] = (SVh_base * gamma.unsqueeze(1)).half()
-                else:
-                    new_worm[key] = val
-            else:
-                new_worm[key] = val
-        
-        torch.save(new_worm, output_path)
+                    # A single residual scale cannot capture per-mode gates.
+                    # Store this layer as a regular anchor instead.
+                    for suffix in ("R", "R_A", "R_B", "r", "res_idx", "res_max"):
+                        merged.pop(f"{prefix}.{suffix}", None)
+                    merged[f"{prefix}.U"] = _layers.reconstruct(group, layer, tune=tw).half()
+        torch.save(merged, output_path)
         return output_path
-    
+
     def state_dict_compact(self):
         """Return compact state dict for checkpointing (only deltas)."""
         return {name: tw.state_dict() for name, tw in self.tuneable.items()}

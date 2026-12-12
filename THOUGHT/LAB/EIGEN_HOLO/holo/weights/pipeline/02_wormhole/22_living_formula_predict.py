@@ -11,7 +11,12 @@ If R < 0.3: SKIP (silence protocol — fall back to as-is storage)
 
 Run on catalytic .holo BEFORE cavity sieve or wormhole.
 """
-import torch, re, numpy as np
+if __package__:
+    from . import _wormhole_loader as _layers
+else:
+    import _wormhole_loader as _layers
+
+import torch, numpy as np
 from pathlib import Path
 from collections import defaultdict
 import sys
@@ -136,25 +141,21 @@ def predict_compression_quality(holo_path, sample_layers=5):
     if worm_path and Path(worm_path).exists():
         print(f"\n  Validation against actual wormhole fidelity:")
         worm = torch.load(worm_path, map_location='cpu', weights_only=True)
-        w_pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-        w_groups = defaultdict(lambda: dict(first_U=None, rots={}))
-        for key, val in worm.items():
-            m = w_pattern.match(key)
-            if not m: continue
-            wt, ls, field = m.groups()
-            if field == 'U': w_groups[wt]['first_U'] = val; w_groups[wt]['first_l'] = int(ls)
-            elif field == 'R': w_groups[wt]['rots'][int(ls)] = val
-        
+        w_groups, _ = _layers.parse_groups(worm)
         for wt, p in sorted(predictions.items()):
             if wt in w_groups:
-                g = w_groups[wt]
-                anchor = g['first_U'].float()
                 fids = []
-                for l in sorted(g['rots'].keys())[:5]:
-                    U_recon = anchor @ g['rots'][l].float()
-                    cos = torch.nn.functional.cosine_similarity(
-                        anchor.flatten().unsqueeze(0), U_recon.flatten().unsqueeze(0)).item()
-                    fids.append(cos)
+                for l, u in _layers.iter_layers(w_groups[wt]):
+                    target = groups[wt].get(l)
+                    if target is None or target.shape != u.shape:
+                        continue
+                    cos = torch.nn.functional.cosine_similarity(target.flatten(), u.flatten(), dim=0)
+                    fids.append(cos.item())
+                    if len(fids) >= sample_layers:
+                        break
+                if not fids:
+                    print(f"    {wt}: no comparable layers")
+                    continue
                 actual_fid = np.mean(fids)
                 match = "OK" if (p['verdict'] == 'COMPRESS' and actual_fid > 0.5) or \
                               (p['verdict'] == 'SKIP' and actual_fid < 0.3) else "MISMATCH"

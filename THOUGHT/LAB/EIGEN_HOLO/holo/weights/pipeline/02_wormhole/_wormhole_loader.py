@@ -1,165 +1,253 @@
-"""Wormhole .holo Loader — reconstructs U from rotations + SVh from catalytic."""
+"""Shared reader for MERA .L<number> wormhole cassettes."""
+import math
+import os
 import re
-import torch, math, os
 from collections import defaultdict
+
+import torch
+
 if __package__:
     from . import _paths
 else:
     import _paths
 
 
-def _decode_groups(worm):
-    """Decode the explicit layer IDs shared by the v2 and modular decoders."""
-    pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-    groups = defaultdict(lambda: dict(first_U=None, first_l=-1, rots={}, res={}))
+_FIELD = re.compile(r"(.+)\.L(\d+)\.(U|R|R_A|R_B|skip|res_idx|res_max)")
+_MAPS = {"U": "anchors", "R": "rots", "R_A": "rots_A", "R_B": "rots_B"}
+
+
+def parse_groups(worm):
+    """Index stored tensors by explicit layer ID without expanding rotations."""
+    groups = defaultdict(lambda: dict(anchors={}, rots={}, rots_A={}, rots_B={}, skips=set(), res={}))
+    svh = {}
     for key, value in worm.items():
-        match = pattern.fullmatch(key)
+        match = _FIELD.fullmatch(key)
         if not match:
+            if key.endswith(".SVh"):
+                svh[key[:-4]] = value
             continue
-        wt, layer, field = match.groups()
-        layer = int(layer)
+        wt, index, field = match.groups()
+        layer = int(index)
         group = groups[wt]
-        if field == "U":
-            group["first_U"] = value
-            group["first_l"] = layer
-        elif field == "R":
-            group["rots"][layer] = value
+        if field in _MAPS:
+            group[_MAPS[field]][layer] = value
         elif field == "skip":
-            group.setdefault("skips", set()).add(layer)
-        elif field in ("res_idx", "res_max"):
+            group["skips"].add(layer)
+        else:
             group["res"].setdefault(layer, {})[field[4:]] = value
 
-    all_layers = {}
-    rec_u = {}
-    shared_svh = {}
-    for wt, group in groups.items():
-        skips = group.get("skips", set())
-        first = group["first_l"]
-        if skips and (first < 0 or min(skips) <= first or skips.intersection(group["rots"])):
-            raise ValueError(f"{wt}: invalid skipped layer or missing anchor")
-        if group["first_U"] is None:
+    for wt, g in groups.items():
+        anchors, rotations = g["anchors"], g["rots"].keys()
+        low_rank = g["rots_A"].keys()
+        if low_rank != g["rots_B"].keys():
+            raise ValueError(f"{wt}: incomplete R_A/R_B pair at {sorted(low_rank ^ g['rots_B'].keys())}")
+        transitions = rotations | low_rank
+        if rotations & low_rank or anchors.keys() & transitions or g["skips"] & (anchors.keys() | transitions):
+            raise ValueError(f"{wt}: conflicting layer encodings")
+        if not anchors or min(anchors) != min(anchors.keys() | transitions | g["skips"]):
+            raise ValueError(f"{wt}: missing anchor before first transition")
+        for layer in layer_ids(g):
+            if layer in anchors:
+                anchor = anchors[layer]
+                if anchor.ndim != 2:
+                    raise ValueError(f"{wt}.L{layer}: expected a matrix anchor")
+                rank = anchor.shape[1]
+            elif layer in rotations and g["rots"][layer].shape != (rank, rank):
+                raise ValueError(f"{wt}.L{layer}: expected a {rank} x {rank} rotation")
+            elif layer in low_rank:
+                a, b = g["rots_A"][layer], g["rots_B"][layer]
+                if a.ndim != 2 or a.shape[0] != rank or b.shape != (a.shape[1], rank):
+                    raise ValueError(f"{wt}.L{layer}: incompatible low-rank rotation factors")
+        for layer, residual in g["res"].items():
+            if layer not in transitions or residual.keys() != {"idx", "max"}:
+                raise ValueError(f"{wt}.L{layer}: orphan or incomplete residual")
+        # The original session and patcher APIs expose these two fields.
+        g["first_l"] = min(anchors)
+        g["first_U"] = anchors[g["first_l"]]
+    return dict(groups), svh
+
+
+def layer_ids(group):
+    """Return only encoded layers, including skips and later anchors."""
+    anchors = group.get("anchors") or {group["first_l"]: group["first_U"]}
+    return sorted(anchors.keys() | group["rots"].keys() | group.get("rots_A", {}).keys()
+                  | group.get("skips", set()))
+
+
+def rotation(group, layer):
+    if layer in group["rots"]:
+        return group["rots"][layer].float()
+    return group["rots_A"][layer].float() @ group["rots_B"][layer].float()
+
+
+def quantize_residual(residual):
+    """Store the closest two-bit level in the same units as the residual."""
+    scale = residual.abs().max()
+    levels = residual.new_tensor([-1.0, -0.333, 0.333, 1.0]) * scale
+    return (residual.unsqueeze(-1) - levels).abs().argmin(-1).to(torch.uint8), scale
+
+
+def _residual(record, current):
+    # Both matrix indices and older flattened 2-bit codes are used on disk.
+    idx = record["idx"]
+    if idx.shape != current.shape and not (idx.ndim == 1 and idx.numel() == current.numel()):
+        raise ValueError(f"Residual shape {tuple(idx.shape)} does not match {tuple(current.shape)}")
+    if idx.is_floating_point() or idx.is_complex() or (idx.numel() and (idx.min() < 0 or idx.max() > 3)):
+        raise ValueError("Residual indices must be integer codes in [0, 3]")
+    scale = float(record["max"])
+    if not math.isfinite(scale) or scale < 0:
+        raise ValueError("Residual scale must be finite and nonnegative")
+    # The flattened DeepSeek variant used exact thirds. Matrix codes used 0.333.
+    inner = 1.0 / 3 if idx.ndim == 1 else 0.333
+    levels = current.new_tensor([-1.0, -inner, inner, 1.0]) * scale
+    return levels[idx.reshape(current.shape).to(device=current.device, dtype=torch.long)]
+
+
+def iter_layers(group, *, start=None, end=None, tune=None, residuals=True):
+    """Stream the requested interval from its nearest preceding anchor.
+
+    Writers store R relative to the preceding layer. Each update therefore
+    starts from the preceding reconstruction, including its residual.
+    """
+    anchors = group.get("anchors") or {group["first_l"]: group["first_U"]}
+    first = min(anchors)
+    if start is not None:
+        first = max((i for i in anchors if i <= start), default=first)
+    skips = group.get("skips", set())
+    delta = tune.get_dR() if tune is not None else None
+    for layer in layer_ids(group):
+        if layer < first:
             continue
-        anchor = group["first_U"].float()
-        previous = anchor
-        rec_u[wt, first] = anchor
-        all_layers[wt] = {first} | group["rots"].keys() | skips
-        for layer in sorted(group["rots"].keys() | skips):
-            if layer in skips:
-                # The compressor omits a near-identity rotation. Keep that layer,
-                # using the previous reconstruction even across consecutive skips.
-                rec_u[wt, layer] = previous
-                continue
-            recon = anchor @ group["rots"][layer].float()
-            residual = group["res"].get(layer, {})
-            if residual.get("idx") is not None:
-                scale = residual.get("max", torch.tensor(1e-6)).item()
-                levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(abs(scale), 1e-6)
-                recon = recon + levels[residual["idx"].long()]
-            rec_u[wt, layer] = previous = recon
-        key = f"{wt}.SVh"
-        if key in worm:
-            shared_svh[wt] = worm[key]
-    return groups, all_layers, rec_u, shared_svh
+        if end is not None and layer > end:
+            break
+        if layer in anchors:
+            current = anchors[layer].float()
+        elif layer not in skips:
+            matrix = rotation(group, layer)
+            if delta is not None:
+                matrix = matrix + delta
+            current = current @ matrix
+            if residuals and layer in group["res"]:
+                diff = _residual(group["res"][layer], current)
+                if tune is not None:
+                    diff = diff * tune.get_res_gate(layer)
+                current = current + diff
+        if start is None or layer >= start:
+            yield layer, current
+
+
+def reconstruct(group, layer, *, tune=None):
+    """Random access with the same semantics as streaming. Gaps return None."""
+    return next((u for _, u in iter_layers(group, start=layer, end=layer, tune=tune)), None)
+
+
+def record_fidelity(stats, original, encoded):
+    """Measure what a reader actually recovers, including lossy stored factors."""
+    groups, _ = parse_groups(encoded)
+    for wt, tensors in original.items():
+        if wt not in groups or set(layer_ids(groups[wt])) != tensors.keys():
+            raise ValueError(f"{wt}: compressed layer inventory differs from input")
+        scores = []
+        for layer, matrix in iter_layers(groups[wt]):
+            target = tensors[layer].float()
+            score = torch.nn.functional.cosine_similarity(target.flatten(), matrix.flatten(), dim=0)
+            scores.append(score.item())
+        stats["fidelities"][wt] = scores
+        if wt in stats["groups"]:
+            stats["groups"][wt]["fid_quant"] = sum(scores) / len(scores)
+
+
+def teacher_layers(teacher, prefix="model.language_model.layers"):
+    """Build an independent layer inventory from the uncompressed teacher."""
+    pattern = re.compile(re.escape(prefix) + r"\.(\d+)\.(.+)\.U")
+    by_type = defaultdict(dict)
+    for key, value in teacher.items():
+        if match := pattern.fullmatch(key):
+            by_type[match[2]][int(match[1])] = value
+    return dict(by_type)
+
+
+def compare_layers(teacher, groups, prefix="model.language_model.layers"):
+    """Report both sides of the match. Never score an incomplete type as complete."""
+    expected = teacher_layers(teacher, prefix)
+    if not expected:
+        raise ValueError(f"No teacher layers found under {prefix}")
+    report = {}
+    for wt in sorted(expected.keys() | groups.keys()):
+        targets = expected.get(wt, {})
+        present = set(layer_ids(groups[wt])) if wt in groups else set()
+        missing_student = sorted(targets.keys() - present)
+        missing_teacher = sorted(present - targets.keys())
+        scores, invalid = {}, []
+        if wt in groups:
+            for layer, u in iter_layers(groups[wt]):
+                if layer not in targets:
+                    continue
+                target = targets[layer].float()
+                if target.shape != u.shape:
+                    invalid.append(layer)
+                    continue
+                score = torch.nn.functional.cosine_similarity(target.flatten(), u.flatten(), dim=0)
+                if torch.isfinite(score):
+                    scores[layer] = score.item()
+                else:
+                    invalid.append(layer)
+        complete = bool(scores) and not (missing_student or missing_teacher or invalid)
+        values = torch.tensor(list(scores.values()), dtype=torch.float64)
+        report[wt] = {
+            "n": len(scores), "expected": len(targets), "complete": complete,
+            "missing_student": missing_student, "missing_teacher": missing_teacher,
+            "invalid": invalid, "scores": scores,
+            "mean": values.mean().item() if complete else None,
+            "std": values.std(correction=0).item() if complete else None,
+            "min": values.min().item() if complete else None,
+        }
+    return report
+
+
+def require_complete(report):
+    failures = []
+    for wt, info in report.items():
+        if not info.get("complete") or not info.get("n") or info["n"] != info.get("expected"):
+            failures.append(
+                f"{wt} ({info.get('n', 0)}/{info.get('expected', '?')}, "
+                f"missing student {info.get('missing_student', [])}, "
+                f"missing teacher {info.get('missing_teacher', [])}, invalid {info.get('invalid', [])})"
+            )
+    if failures or not report:
+        raise ValueError("Incomplete calibration coverage: " + ", ".join(failures or ["no layers"]))
+
+
+def _decode_groups(worm):
+    """Compatibility interface for the two state-dictionary decoders."""
+    groups, svh = parse_groups(worm)
+    layers, matrices = {}, {}
+    for wt, group in groups.items():
+        layers[wt] = set(layer_ids(group))
+        for layer, matrix in iter_layers(group):
+            matrices[wt, layer] = matrix
+    return groups, layers, matrices, {wt: svh[wt] for wt in groups if wt in svh}
 
 
 def load_wormhole_holo(wormhole_path, catalytic_path=None):
-    """Load wormhole-compressed .holo, supplementing SVh from catalytic if needed."""
-    wh = torch.load(wormhole_path, weights_only=False, map_location='cpu')
-    
+    """Keep the legacy wt.U.Ln result layout and optional catalytic SVh."""
+    wh = torch.load(wormhole_path, weights_only=False, map_location="cpu")
+    groups, shared = parse_groups(wh)
+    svh_keys = {wt: shared[wt].float() for wt in groups if wt in shared}
     if catalytic_path and os.path.exists(catalytic_path):
-        cat = torch.load(catalytic_path, weights_only=False, map_location='cpu')
-        print(f"  Loaded catalytic supplement: {len(cat)} keys")
-    else:
-        cat = {}
-    
-    # Parse wormhole keys
-    u_groups = defaultdict(dict)  # {wt: {layer: U or (R, res)}}
-    svh_keys = {}  # {wt: SVh_tensor} — shared SVh per weight type
-    
-    for key, val in wh.items():
-        parts = key.split('.')
-        if key.endswith('.U'):
-            # First layer U
-            wt = '.'.join(parts[:-2])  # e.g., mlp.down_proj.weight
-            layer = int(parts[-2][1:])  # L0 -> 0
-            u_groups[wt][layer] = ('U', val.float())
-        elif key.endswith('.R'):
-            wt = '.'.join(parts[:-2])
-            layer = int(parts[-2][1:])
-            res_idx_key = key.replace('.R', '.res_idx')
-            res_max_key = key.replace('.R', '.res_max')
-            res_idx = wh.get(res_idx_key)
-            res_max = wh.get(res_max_key)
-            u_groups[wt][layer] = ('R', val.float(), res_idx, res_max)
-    
-    # Collect SVh from catalytic
-    for key, val in cat.items():
-        if key.endswith('.SVh'):
-            # Match weight type
-            for wt in u_groups:
-                if key.startswith(wt):
-                    # Store first SVh found
-                    if wt not in svh_keys:
-                        svh_keys[wt] = val.float()
-                    break
-    
-    # Reconstruct full .holo dict
-    reconstructed = {}
-    stats = []
-    
-    for wt, layers in sorted(u_groups.items()):
-        sorted_l = sorted(layers.keys())
-        prev_U = None
-        
-        for l in sorted_l:
-            data = layers[l]
-            if data[0] == 'U':
-                U = data[1]
-                prev_U = U
-            else:
-                # Reconstruct: U_curr = U_prev @ R + residual
-                R = data[1]
-                res_idx = data[2]
-                res_max = data[3]
-                U_rot = prev_U @ R
-                
-                if res_idx is not None and res_max is not None:
-                    # Dequantize 2-bit residual
-                    levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(res_max.item(), 1e-6)
-                    residual_quant = levels[res_idx.long()]
-                    U = U_rot + residual_quant
-                else:
-                    U = U_rot
-                
-                prev_U = U  # use RECONSTRUCTED U for next rotation
-            
-            # Full key reconstruction
-            # Wormhole format: mlp.down_proj.weight.L0.U
-            # Original format: model.language_model.layers.0.mlp.down_proj.weight.U
-            # We need to map wormhole names to original .holo names
-            
-            # For loading into HoloLinear patcher, we need the original key format
-            # The catalytic SVh has keys like: model.language_model.layers.0.mlp.down_proj.weight.SVh
-            # We need to match U to SVh
-            
-            # Store with a key that patch_model_with_holo can find
-            # The patcher looks for name + ".weight.U" in the dict
-            # We need the weight type + layer number in the ORIGINAL format
-            
-            # For now, store all U matrices. The SVh comes from catalytic.
-            orig_key = f"{wt}.U.L{l}"  # temp key
-            reconstructed[orig_key] = U.half()
-            
-        stats.append(f"{wt}: {len(sorted_l)} layers, U shapes: {list(layers.values())[0][1].shape if 'U' in [x[0] for x in layers.values()] else 'rotations'}")
-    
-    # Copy SVh from catalytic
-    for wt, svh in svh_keys.items():
-        reconstructed[f"{wt}.SVh"] = svh.half()
-    
-    print(f"  Reconstructed: {len(reconstructed)} entries")
-    for s in stats[:10]: print(f"    {s}")
-    
-    return reconstructed, svh_keys
+        cat = torch.load(catalytic_path, weights_only=False, map_location="cpu")
+        for key, val in cat.items():
+            if key.endswith(".SVh"):
+                for wt in groups:
+                    if key.startswith(wt) or key.endswith(f".{wt}.SVh"):
+                        svh_keys.setdefault(wt, val.float())
+                        break
+    result = {f"{wt}.U.L{layer}": u.half()
+              for wt, group in groups.items() for layer, u in iter_layers(group)}
+    result.update({f"{wt}.SVh": svh.half() for wt, svh in svh_keys.items()})
+    print(f"  Reconstructed: {len(result)} entries")
+    return result, svh_keys
+
 
 def main():
     wormhole = str(_paths.WORMHOLE_27B)

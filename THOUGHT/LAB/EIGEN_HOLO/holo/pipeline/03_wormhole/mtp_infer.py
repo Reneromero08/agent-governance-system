@@ -7,21 +7,20 @@ using MTP K=128 wormhole. Loads only non-linear params from safetensors.
 Canonical HoloLinear convention: U is (out_dim, K), SVh is (K, in_dim),
 W ~= U @ SVh, and forward computes x @ SVh.T @ U.T.
 """
-import torch, torch.nn as nn, json, sys, os, gc, re, time
+import torch, torch.nn as nn, sys, gc, time
 from pathlib import Path
-from collections import defaultdict
-from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
-_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
-if str(_LAB_ROOT) not in sys.path:
-    sys.path.insert(0, str(_LAB_ROOT))
-from _lib import env_paths  # noqa: E402
+import importlib
+
+_LAB_ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(_LAB_ROOT))
+try:
+    _patcher = importlib.import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole.13_patch_model")
+    _layers = importlib.import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._wormhole_loader")
+finally:
+    sys.path.remove(str(_LAB_ROOT))
 
 # Config
-MODEL_DIR = str(env_paths.models_dir() / "Qwen3.6-27B")
-WORMHOLE_PATH = env_paths.resolve_path("THOUGHT/LAB/EIGEN_HOLO/holo/_models/qwen_27b_mtp_wormhole_k128.holo")
-DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 MAX_NEW_TOKENS = 50
 
 # GGUF weight type -> HF module attribute mapping
@@ -47,24 +46,7 @@ GGUF_TO_HF = {
 def parse_wormhole(path):
     """Parse wormhole cassette into groups + shared SVh. Lightweight."""
     worm = torch.load(str(path), map_location='cpu', weights_only=True)
-    pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-    groups = defaultdict(lambda: dict(first_U=None, first_l=-1, rots={}, res={}))
-    for key, val in worm.items():
-        m = pattern.match(key)
-        if not m: continue
-        wt, layer_str, field = m.groups()
-        l = int(layer_str)
-        g = groups[wt]
-        if field == 'U': g['first_U'] = val; g['first_l'] = l
-        elif field == 'R': g['rots'][l] = val
-        elif field == 'res_idx': g['res'].setdefault(l, {})['idx'] = val
-        elif field == 'res_max':
-            if l in g['res']: g['res'][l]['max'] = val
-    shared_svh = {}
-    for key, val in worm.items():
-        if '.L' not in key and key.endswith('.SVh'):
-            shared_svh[key.replace('.SVh', '')] = val
-    return groups, shared_svh
+    return _layers.parse_groups(worm)
 
 # ============================================================================
 # Fixed WormholeLinear — correct forward pass
@@ -102,17 +84,8 @@ class MTPWormholeLinear(nn.Module):
     def from_wormhole(wt_name, layer_idx, groups, shared_svh, device='cpu'):
         """Reconstruct one layer's compressed weights from wormhole rotations."""
         if wt_name not in groups: return None
-        g = groups[wt_name]
-        if layer_idx == g['first_l']:
-            U_anchor = g['first_U'].float()
-        elif layer_idx in g['rots']:
-            U_anchor = g['first_U'].float() @ g['rots'][layer_idx].float()
-            if layer_idx in g['res'] and g['res'][layer_idx].get('idx') is not None:
-                rd = g['res'][layer_idx]
-                mval = rd.get('max', torch.tensor(1e-6)).item()
-                levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(abs(mval), 1e-6)
-                U_anchor = U_anchor + levels[rd['idx'].long()]
-        else:
+        U_anchor = _layers.reconstruct(groups[wt_name], layer_idx)
+        if U_anchor is None:
             return None
         SVh = shared_svh.get(wt_name)
         if SVh is None: return None
@@ -145,6 +118,16 @@ def find_wt_name(hf_path, layer_idx):
 # Main: Patch and Infer
 # ============================================================================
 def main():
+    from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
+    sys.path.insert(0, str(_LAB_ROOT))
+    try:
+        from _lib import env_paths
+    finally:
+        sys.path.remove(str(_LAB_ROOT))
+
+    MODEL_DIR = str(env_paths.models_dir() / "Qwen3.6-27B")
+    WORMHOLE_PATH = env_paths.resolve_path("THOUGHT/LAB/EIGEN_HOLO/holo/_models/qwen_27b_mtp_wormhole_k128.holo")
+    DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     print("=" * 60)
     print("MTP WORMHOLE INFERENCE — Qwen 3.6 27B K=128")
     print("=" * 60)
@@ -152,7 +135,7 @@ def main():
     # 1. Parse wormhole
     print(f"\n[1] Parsing wormhole: {WORMHOLE_PATH}")
     groups, shared_svh = parse_wormhole(WORMHOLE_PATH)
-    n_weights = sum(1 + len(g['rots']) for g in groups.values())
+    n_weights = sum(len(_layers.layer_ids(g)) for g in groups.values())
     print(f"    {len(groups)} weight types, {n_weights} layers, {len(shared_svh)} SVh entries")
 
     # 2. Load config and build model on meta
@@ -165,108 +148,16 @@ def main():
 
     print("    Building model on meta device...")
     with torch.device('meta'):
-        model = AutoModelForCausalLM.from_config(config, trust_remote_code=True)
+        model = AutoModelForCausalLM.from_config(config, trust_remote_code=True, dtype=torch.bfloat16)
 
     # 3. Patch Linear layers
     print(f"\n[3] Patching Linear -> MTPWormholeLinear")
-    patched = 0
-    skipped = 0
-    for name, module in list(model.named_modules()):
-        if not isinstance(module, nn.Linear):
-            continue
-        # Extract layer index
-        parts = name.split('.')
-        layer_idx = None
-        for i, p in enumerate(parts):
-            if p in ('layers', 'blocks') and i + 1 < len(parts):
-                try: layer_idx = int(parts[i + 1])
-                except: pass
-                break
-        if layer_idx is None: continue
+    model, stats = _patcher.patch_model_with_wormhole(
+        model, groups, shared_svh, device=DEVICE, resolve=find_wt_name)
+    print(f"    Patched: {stats['patched']}  Skipped: {stats['skipped']}")
 
-        # Map to wormhole weight type
-        wt_name = find_wt_name(name, layer_idx)
-        if wt_name is None:
-            skipped += 1
-            continue
-
-        wl = MTPWormholeLinear.from_wormhole(wt_name, layer_idx, groups, shared_svh, device='meta')
-        if wl is None:
-            skipped += 1
-            continue
-
-        # Replace the Linear layer
-        parent_name = '.'.join(name.split('.')[:-1])
-        attr_name = name.split('.')[-1]
-        parent = model
-        for p in parent_name.split('.'):
-            parent = getattr(parent, p)
-        setattr(parent, attr_name, wl)
-        patched += 1
-
-    print(f"    Patched: {patched}  Skipped: {skipped}")
-
-    # 4. Materialize to GPU
-    print(f"\n[4] Materializing to {DEVICE}...")
-    model.to_empty(device=DEVICE)
+    loaded = _patcher.load_remaining(model, MODEL_DIR, DEVICE)
     model.eval()
-    gc.collect()
-    if DEVICE.type == 'cuda':
-        torch.cuda.empty_cache()
-        alloc = torch.cuda.memory_allocated() / 1e9
-        print(f"    GPU allocated: {alloc:.2f} GB")
-
-    # 5. Load missing params (norms, embeddings, SSM conv, etc.) from safetensors
-    print(f"\n[5] Loading norms/embeddings from safetensors...")
-    wt_mods = set()
-    for name, mod in model.named_modules():
-        if isinstance(mod, MTPWormholeLinear):
-            wt_mods.add(name)
-
-    index_path = Path(MODEL_DIR) / 'model.safetensors.index.json'
-    with open(index_path) as f:
-        idx = json.load(f)
-    weight_map = idx['weight_map']
-
-    # Collect all non-wormhole params and buffers that need loading
-    shard_keys = defaultdict(list)
-
-    def collect(name, is_param=True):
-        mod_name = '.'.join(name.split('.')[:-1])
-        if mod_name in wt_mods:
-            return  # skip WormholeLinear params
-        sf_key = name.replace('model.', 'model.language_model.', 1)
-        if sf_key in weight_map:
-            shard_keys[weight_map[sf_key]].append((name, sf_key, is_param))
-        elif name in weight_map:
-            shard_keys[weight_map[name]].append((name, name, is_param))
-
-    for name, _ in model.named_parameters():
-        collect(name, True)
-    for name, _ in model.named_buffers():
-        collect(name, False)
-
-    from safetensors import safe_open
-    loaded = 0
-    for shard_name, items in shard_keys.items():
-        shard_path = Path(MODEL_DIR) / shard_name
-        if not shard_path.exists():
-            print(f"    WARNING: {shard_name} not found")
-            continue
-        with safe_open(str(shard_path), framework='pt', device='cpu') as sf:
-            for param_name, sf_key, is_param in items:
-                try:
-                    val = sf.get_tensor(sf_key)
-                    parts = param_name.split('.')
-                    parent = model
-                    for p in parts[:-1]:
-                        parent = getattr(parent, p)
-                    target = getattr(parent, parts[-1])
-                    target.data = val.to(DEVICE, dtype=target.dtype)
-                    loaded += 1
-                except Exception:
-                    pass
-
     print(f"    Loaded: {loaded} params+buffers")
     gc.collect()
     if DEVICE.type == 'cuda':

@@ -23,6 +23,11 @@ CAT_CAS lineage:
   Exp 16 (Rust FFI throughput)  -> GPU compute
   Exp 10 (KV cache compression) -> residual cache pattern
 """
+if __package__:
+    from . import _wormhole_loader as _layers
+else:
+    import _wormhole_loader as _layers
+
 import importlib
 import queue
 import threading
@@ -223,6 +228,7 @@ class MemoryAwareLoader:
         self.placement = placement or CASSETTE_PLACEMENT
         self.tape = CatalyticTape(self.placement)
         self.cache = {}  # key -> (tensor, tier)
+        self.groups = {}
         self.prefetch_queue = queue.Queue(maxsize=16)
         self.prefetch_thread = None
         self.running = False
@@ -232,6 +238,10 @@ class MemoryAwareLoader:
         cfg = self.placement.get(module_name, {})
         worm = torch.load(str(wormhole_path), map_location='cpu', weights_only=True)
         
+        groups, _ = _layers.parse_groups(worm)
+        self.groups[module_name] = groups
+        for existing in [key for key in self.cache if key.startswith(f"{module_name}:")]:
+            del self.cache[existing]
         loaded = {"module": module_name, "keys": 0, "size_mb": 0}
         
         for key, val in worm.items():
@@ -319,115 +329,66 @@ class SaturatedForward:
             "bytes_streamed": 0,
         }
     
-    def forward_layer(self, x, module_name, weight_type, layer_idx):
-        """
-        Catalytic saturated forward through one HoloLinear layer.
-        All tiers operating:
-          RAM:   get SVh, R_base, first_U (always hot)
-          CPU:   decompress residual (2-bit -> fp16)
-          SSD:   stream R if not in RAM cache (prefetch already loaded)
-          GPU:   matmul x@SVh^T, h@U^T
-        """
-        cache = self.loader.cache
+    def _inputs(self, module_name, weight_type):
         prefix = f"{module_name}:{weight_type}"
-        
-        # RAM: shared SVh (always hot)
-        svh_key = f"{prefix}.SVh"
-        if svh_key in cache:
-            SVh = cache[svh_key][0].float()
-            self.stats["ram_hits"] += 1
+        svh = self.loader.get(module_name, f"{weight_type}.SVh")
+        if svh is None:
+            return None
+        if module_name in self.loader.groups:
+            group = self.loader.groups[module_name].get(weight_type)
         else:
-            return None  # module not loaded
-        
-        # RAM: first U
-        first_u_key = f"{prefix}.L0.U"
-        if first_u_key in cache:
-            first_U = cache[first_u_key][0].float()
-            self.stats["ram_hits"] += 1
-        else:
-            first_u_key = f"{prefix}.L{layer_idx}.U"
-            if first_u_key not in cache:
-                return None
-            first_U = cache[first_u_key][0].float()
-        
-        # If first layer, use directly
-        if layer_idx == 0 or first_u_key.endswith(f".L{layer_idx}.U"):
-            U = first_U
-        else:
-            # RAM/SSD: rotation
-            R_key = f"{prefix}.L{layer_idx}.R"
-            if R_key in cache:
-                R = cache[R_key][0].float()
-                self.stats["ram_hits"] += 1
-            else:
-                # No rotation was read, so no workspace or streamed bytes to count.
-                return None
-            
-            # CPU: decompress residual
-            res_key = f"{prefix}.L{layer_idx}.res_idx"
-            max_key = f"{prefix}.L{layer_idx}.res_max"
-            
-            U = first_U @ R
-            self.stats["cpu_decomp"] += 1
-            
-            if res_key in cache and max_key in cache:
-                res_idx = cache[res_key][0]
-                res_max = cache[max_key][0].item()
-                mval = max(abs(res_max), 1e-6)
-                levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * mval
-                residual = levels[res_idx.long()]
-                
-                # Apply tuneable gate if present
-                if self.tuneable and weight_type in self.tuneable._wt_map:
-                    tw = self.tuneable._tw(weight_type)
-                    gate = tw.get_res_gate(layer_idx)
-                    residual = residual * gate.unsqueeze(0)
-                
-                U = U + residual
-                self.stats["cpu_decomp"] += 1
-        
-        # Tuneable: apply SVh gamma and R delta
+            # Also accept a caller-populated cache without loading a file.
+            worm = {key.split(":", 1)[1]: val for key, (val, _) in self.loader.cache.items()
+                    if key.startswith(prefix + ".")}
+            group = _layers.parse_groups(worm)[0].get(weight_type)
+        if group is None:
+            return None
+        tune = None
+        svh = svh.float()
         if self.tuneable and weight_type in self.tuneable._wt_map:
-            tw = self.tuneable._tw(weight_type)
-            gamma = tw.get_svh_gamma()
-            SVh = SVh * gamma.unsqueeze(1)
-            if layer_idx > 0 and first_u_key.endswith(".L0.U"):
-                R = cache.get(R_key, [None])[0]
-                if R is not None:
-                    U = first_U @ (R.float() + tw.get_dR())
-        
+            tune = self.tuneable._tw(weight_type)
+            svh = svh * tune.get_svh_gamma().unsqueeze(1)
+        return group, tune, svh
+
+    def _project(self, x, weight_type, layer, group, u, svh):
+        self.stats["ram_hits"] += 2
+        if layer in group["rots"] or layer in group["rots_A"]:
+            self.stats["cpu_decomp"] += 1 + int(layer in group["res"])
         tape = self.loader.tape
-        fid = tape.borrow("GPU", f"U_{weight_type}_{layer_idx}", U)
+        fid = tape.borrow("GPU", f"U_{weight_type}_{layer}", u)
         try:
-            h = x @ SVh.T
-            out = h @ U.T
+            out = (x @ svh.T) @ u.T
         finally:
             verified = tape.return_workspace(fid)
         if not verified:
             raise RuntimeError(f"Workspace verification failed for {fid}")
         self.stats["gpu_forwards"] += 1
         return out
-    
+
+    def forward_layer(self, x, module_name, weight_type, layer_idx):
+        inputs = self._inputs(module_name, weight_type)
+        if inputs is None:
+            return None
+        group, tune, svh = inputs
+        u = _layers.reconstruct(group, layer_idx, tune=tune)
+        if u is None:
+            return None
+        return self._project(x, weight_type, layer_idx, group, u, svh)
+
     def forward_chain(self, x, module_name, weight_type, start_layer, end_layer):
-        """
-        Saturate all tiers through a chain of layers.
-        Prefetch starts before forward, continues during compute.
-        Each layer gets the SAME input (chain=False for weight types where input!=output dim).
-        """
-        layers = list(range(start_layer, end_layer + 1))
-        prefetch_ahead = layers[5:] if len(layers) > 5 else []
-        self.loader.start_prefetch(module_name, weight_type, prefetch_ahead)
-        
+        """Project the same input through each stored layer in the interval."""
+        inputs = self._inputs(module_name, weight_type)
+        if inputs is None:
+            return []
+        group, tune, svh = inputs
+        ahead = [i for i in _layers.layer_ids(group) if start_layer <= i <= end_layer][5:]
+        self.loader.start_prefetch(module_name, weight_type, ahead)
         try:
-            outputs = []
-            for layer in layers:
-                out = self.forward_layer(x, module_name, weight_type, layer)
-                if out is not None:
-                    outputs.append((layer, out))
-            return outputs
+            return [(layer, self._project(x, weight_type, layer, group, u, svh))
+                    for layer, u in _layers.iter_layers(group, start=start_layer, end=end_layer, tune=tune)]
         finally:
             self.loader.stop_prefetch()
-    
+
     def tier_report(self):
         """Report per-tier utilization."""
         sat = self.loader.tape.saturation()

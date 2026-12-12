@@ -13,9 +13,13 @@ Usage:
   python 7_modular_compress.py <input.holo> --module visual > visual_wormhole.holo
   python 7_modular_compress.py <input.holo> --module all    > _full_wormhole.holo
 """
-import torch, math, numpy as np, os, sys, re
+if __package__:
+    from . import _wormhole_loader as _layers
+else:
+    import _wormhole_loader as _layers
+
+import torch, numpy as np, os, re
 from collections import defaultdict
-from pathlib import Path
 if __package__:
     from . import _paths
 else:
@@ -65,7 +69,7 @@ def group_u_matrices(holo_dict, modules):
     return u_groups
 
 
-def compress_group(wt, tensors, compressed, stats, rotation_threshold=0.5, quant_bits=2, skip_threshold=0.01, lora_rank=0, d_f_blocks=0):
+def _encode_group(wt, tensors, compressed, stats, rotation_threshold=0.5, quant_bits=2, skip_threshold=0.01, lora_rank=0, d_f_blocks=0):
     """Wormhole-compress with D_f block compression.
     
     d_f_blocks: if > 0, split the rotation chain into independent correctable blocks.
@@ -83,23 +87,21 @@ def compress_group(wt, tensors, compressed, stats, rotation_threshold=0.5, quant
     L = len(sorted_l)
     
     # D_f block compression: use a dynamic anchor that resets when fidelity degrades
-    anchor = first
+    anchor_pos = 0
     anchor_idx = sorted_l[0]
     anchors_stored = 1
-    blocks = []
     
     # Store first anchor
     compressed[f"{wt}.L{anchor_idx}.U"] = first.half()
     prev = first
-    fids_rot = []; fids_quant = []
+    fids_rot = []
     skipped = 0
-    block_layers = [sorted_l[0]]
     
-    if lora_rank > 0 and lora_rank < k:
+    lora_rank = min(lora_rank, k)
+    if lora_rank > 0:
         r_bits = k * lora_rank * 16 * 2
     else:
         r_bits = k * k * 16
-    lora_rank = min(lora_rank, k) if lora_rank > 0 else 0
     
     orig_bits = L * m * k * 16
     comp_bits = m * k * 16  # first anchor
@@ -114,14 +116,14 @@ def compress_group(wt, tensors, compressed, stats, rotation_threshold=0.5, quant
         ).item()
         
         # D_f check: re-anchor if fidelity drops below threshold
-        if d_f_blocks > 0 and fid_rot < rotation_threshold:
+        if d_f_blocks > 0 and (fid_rot < rotation_threshold or i - anchor_pos >= d_f_blocks):
             # Re-anchor: store current U as new anchor, reset chain
-            anchor = curr; anchor_idx = l; anchors_stored += 1
+            anchor_pos = i
+            anchors_stored += 1
             compressed[f"{wt}.L{l}.U"] = curr.half()
             comp_bits += m * k * 16
-            fids_rot.append(1.0); fids_quant.append(1.0)
+            fids_rot.append(1.0)
             prev = curr
-            block_layers.append(l)
             continue
         
         # Skip-R detection
@@ -129,51 +131,30 @@ def compress_group(wt, tensors, compressed, stats, rotation_threshold=0.5, quant
         if identity_dist < skip_threshold:
             compressed[f"{wt}.L{l}.skip"] = torch.tensor(1)
             skipped += 1
-            fids_rot.append(1.0); fids_quant.append(1.0)
+            fids_rot.append(1.0)
             continue
 
-        residual = curr - recon_rot
-        res_max = residual.abs().max().item()
-
-        if fid_rot > rotation_threshold:
-            if lora_rank > 0:
-                U_r, S_r, Vh_r = torch.linalg.svd(R.float(), full_matrices=False)
-                A = U_r[:, :lora_rank] * S_r[:lora_rank].sqrt().unsqueeze(0)
-                B = S_r[:lora_rank].sqrt().unsqueeze(1) * Vh_r[:lora_rank, :]
-                compressed[f"{wt}.L{l}.R_A"] = A.half()
-                compressed[f"{wt}.L{l}.R_B"] = B.half()
-            else:
-                compressed[f"{wt}.L{l}.R"] = R.half()
-            comp_bits += r_bits
-            fid_quant = fid_rot
+        if lora_rank > 0:
+            u, values, vh = torch.linalg.svd(R.float(), full_matrices=False)
+            roots = values[:lora_rank].sqrt()
+            compressed[f"{wt}.L{l}.R_A"] = (u[:, :lora_rank] * roots).half()
+            compressed[f"{wt}.L{l}.R_B"] = (roots[:, None] * vh[:lora_rank]).half()
         else:
-            levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(res_max, 1e-6)
-            residual_norm = residual / max(res_max, 1e-6)
-            diffs = residual_norm.unsqueeze(-1) - levels.view(1, 1, -1)
-            idx = diffs.abs().argmin(dim=-1).to(torch.uint8)
-            if lora_rank > 0:
-                U_r, S_r, Vh_r = torch.linalg.svd(R.float(), full_matrices=False)
-                A = U_r[:, :lora_rank] * S_r[:lora_rank].sqrt().unsqueeze(0)
-                B = S_r[:lora_rank].sqrt().unsqueeze(1) * Vh_r[:lora_rank, :]
-                compressed[f"{wt}.L{l}.R_A"] = A.half()
-                compressed[f"{wt}.L{l}.R_B"] = B.half()
-            else:
-                compressed[f"{wt}.L{l}.R"] = R.half()
+            compressed[f"{wt}.L{l}.R"] = R.half()
+        comp_bits += r_bits
+        if fid_rot <= rotation_threshold:
+            idx, scale = _layers.quantize_residual(curr - recon_rot)
             compressed[f"{wt}.L{l}.res_idx"] = idx
-            compressed[f"{wt}.L{l}.res_max"] = torch.tensor(res_max)
-            comp_bits += r_bits + m * k * quant_bits + 16
-            recon_quant = recon_rot + levels[idx.long()]
-            fid_quant = torch.nn.functional.cosine_similarity(
-                curr.flatten().unsqueeze(0), recon_quant.flatten().unsqueeze(0)
-            ).item()
+            compressed[f"{wt}.L{l}.res_max"] = scale
+            comp_bits += m * k * quant_bits + 16
 
-        fids_rot.append(fid_rot); fids_quant.append(fid_quant)
+        fids_rot.append(fid_rot)
         prev = curr
 
     ratio = orig_bits / comp_bits if comp_bits > 0 else 1.0
     stats['groups'][wt] = {
         'L': L, 'm': m, 'k': k, 'ratio': ratio,
-        'fid_rot': np.mean(fids_rot), 'fid_quant': np.mean(fids_quant),
+        'fid_rot': np.mean(fids_rot),
         'orig_MB': orig_bits / 8 / 1024**2,
         'comp_MB': comp_bits / 8 / 1024**2,
         'skipped': skipped,
@@ -182,7 +163,16 @@ def compress_group(wt, tensors, compressed, stats, rotation_threshold=0.5, quant
     }
     stats['total_orig_MB'] += orig_bits / 8 / 1024**2
     stats['total_comp_MB'] += comp_bits / 8 / 1024**2
-    stats['fidelities'][wt] = fids_quant
+
+
+def compress_group(wt, tensors, compressed, stats, rotation_threshold=0.5, quant_bits=2,
+                   skip_threshold=0.01, lora_rank=0, d_f_blocks=0):
+    """Single-group API with the same measured fidelity as the modular writer."""
+    encoded = {}
+    _encode_group(wt, tensors, encoded, stats, rotation_threshold, quant_bits,
+                  skip_threshold, lora_rank, d_f_blocks)
+    _layers.record_fidelity(stats, {wt: tensors}, encoded)
+    compressed.update(encoded)
 
 
 def compress_holo_modular(holo_dict, modules, rotation_threshold=0.5, quant_bits=2, skip_threshold=0.3, lora_rank=0, d_f_blocks=0):
@@ -193,7 +183,7 @@ def compress_holo_modular(holo_dict, modules, rotation_threshold=0.5, quant_bits
     stats = {'groups': {}, 'total_orig_MB': 0, 'total_comp_MB': 0, 'fidelities': {}}
 
     for wt, tensors in sorted(u_groups.items()):
-        compress_group(wt, tensors, compressed, stats, rotation_threshold, quant_bits, skip_threshold, lora_rank, d_f_blocks)
+        _encode_group(wt, tensors, compressed, stats, rotation_threshold, quant_bits, skip_threshold, lora_rank, d_f_blocks)
 
     # Collect compressed prefixes for SVh dedup
     compressed_prefixes = set()
@@ -269,6 +259,7 @@ def compress_holo_modular(holo_dict, modules, rotation_threshold=0.5, quant_bits
                 compressed[key] = val
         # else: skip non-weight non-module entries
 
+    _layers.record_fidelity(stats, u_groups, compressed)
     return compressed, stats
 
 
@@ -308,14 +299,14 @@ def main():
     holo = torch.load(args.input, weights_only=False)
 
     print(f"Compressing...")
-    compressed, stats = compress_holo_modular(holo, modules, lora_rank=args.lora_rank)
+    compressed, stats = compress_holo_modular(holo, modules, lora_rank=args.lora_rank, d_f_blocks=args.df_blocks)
     
     if args.lora_rank > 0:
         lora_ratio = 256 / (2 * args.lora_rank) if args.lora_rank > 0 else 0
         print(f"\n  LoRA rank: {args.lora_rank} -> rotation compression: {lora_ratio:.0f}x on R matrices")
-        print(f"  ALL eigenmodes preserved. Uniform ratio compression.")
+        print("  Decoded fidelity includes the stored low-rank approximation.")
 
-    print(f"\n  {'Group':<30} {'L':>4} {'fid_rot':>8} {'fid+res':>8} {'ratio':>6} {'skip':>5}")
+    print(f"\n  {'Group':<30} {'L':>4} {'local_R':>8} {'decoded':>8} {'ratio':>6} {'skip':>5}")
     print(f"  {'-'*65}")
     for wt, s in sorted(stats['groups'].items()):
         print(f"  {wt:<30} {s['L']:>4} {s['fid_rot']:>8.3f} {s['fid_quant']:>8.3f} {s['ratio']:>5.1f}x {s.get('skipped',0):>5}")
@@ -323,7 +314,7 @@ def main():
     overall_ratio = stats['total_orig_MB'] / stats['total_comp_MB'] if stats['total_comp_MB'] > 0 else 1.0
     mean_fid = np.mean([np.mean(f) for f in stats['fidelities'].values()]) if stats['fidelities'] else 0
     print(f"\n  OVERALL: {stats['total_orig_MB']:.0f}MB -> {stats['total_comp_MB']:.0f}MB ({overall_ratio:.1f}x)")
-    print(f"  Mean fidelity: {mean_fid:.3f}")
+    print(f"  Mean decoded U fidelity: {mean_fid:.3f}")
 
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     torch.save(compressed, out_path)

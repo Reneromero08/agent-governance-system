@@ -21,8 +21,12 @@ Five drift failure modes detected:
   Runaway amplification: R rapid increase (residual over-amplifies noise)
   Value lock-in:        R stuck (no improvement across epochs)
 """
+if __package__:
+    from . import _wormhole_loader as _layers
+else:
+    import _wormhole_loader as _layers
+
 import torch, torch.nn as nn, torch.nn.functional as F
-from collections import defaultdict
 from pathlib import Path
 import math, sys, os
 
@@ -561,33 +565,11 @@ class TruthAnchor:
         
         Returns: (passed_count, failed_count, failures)
         """
-        import random, re
-        
-        ws = wormhole_session.workspace.get("llm", {})
-        groups = ws.get('groups', {})
-        
-        all_layers = []
-        pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-        for wt, g in groups.items():
-            for l in [g['first_l']] + sorted(g['rots'].keys()):
-                # Find corresponding HF key
-                hf_key = f'{weight_prefix}.{l}.{wt}.U'
-                all_layers.append((wt, l, hf_key, g))
-        
-        if not all_layers:
-            # Try direct from cavitated dict
-            for key in list(teacher_holo_dict.keys())[:100]:
-                if key.endswith('.U') and 'layers' in key:
-                    parts = key.split('.')
-                    try:
-                        idx = parts.index('layers')
-                        l = int(parts[idx+1])
-                        wt = '.'.join(parts[idx+2:-1])
-                        hf_key = key.replace('.U', '.weight')
-                        all_layers.append((wt, l, hf_key, None))
-                    except Exception:
-                        pass
-        
+        import random
+
+        groups = wormhole_session.workspace.get("llm", {}).get("groups", {})
+        all_layers = [(wt, layer, f"{weight_prefix}.{layer}.{wt}", g)
+                      for wt, g in groups.items() for layer in _layers.layer_ids(g)]
         sampled = random.sample(all_layers, min(n_samples, len(all_layers)))
         
         passed = 0
@@ -595,32 +577,15 @@ class TruthAnchor:
         failures = []
         
         for wt, l, hf_key, g in sampled:
-            # Reconstruct student U
-            if g:
-                if l == g['first_l']:
-                    U_stu = g['first_U'].float()
-                elif l in g['rots']:
-                    U_stu = g['first_U'].float() @ g['rots'][l].float()
-                    if l in g['res'] and g['res'][l].get('idx') is not None:
-                        rd = g['res'][l]
-                        mval = rd.get('max', torch.tensor(1e-6)).item()
-                        levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(abs(mval), 1e-6)
-                        U_stu = U_stu + levels[rd['idx'].long()]
-                else:
-                    continue
-            else:
-                U_key = hf_key.replace('.weight', '.U')
-                SVh_key = hf_key.replace('.weight', '.SVh')
-                if U_key in teacher_holo_dict:
-                    U_stu = teacher_holo_dict[U_key].float()
-                else:
-                    continue
-            
+            U_stu = _layers.reconstruct(g, l)
+
             # Get SVh (shared, from wormhole)
             svh_key = f'{wt}.SVh'
             ws_dict = wormhole_session.workspace.get("llm", {})
             worm_dict = ws_dict.get('worm', {})
             if svh_key not in worm_dict:
+                failed += 1
+                failures.append({"wt": wt, "layer": l, "verdict": "missing SVh"})
                 continue
             SVh = worm_dict[svh_key].float()
             

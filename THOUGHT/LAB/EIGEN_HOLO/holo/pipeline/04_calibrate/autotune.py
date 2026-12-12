@@ -1,8 +1,6 @@
 """Autotune: Teacher forward -> save -> free -> Student train."""
-import sys,io,torch,torch.nn as nn,time,json,gc,importlib.util,os
+import sys,io,torch,torch.nn as nn,time,gc,importlib.util,os
 from transformers import AutoConfig,AutoModelForCausalLM,AutoTokenizer
-from safetensors import safe_open
-from collections import defaultdict
 sys.stdout=io.TextIOWrapper(sys.stdout.buffer,encoding='utf-8',errors='replace')
 
 MD=r'F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B'
@@ -17,30 +15,6 @@ moddec=importlib.util.module_from_spec(spec2);spec2.loader.exec_module(moddec)
 class HL(nn.Module):
     def __init__(self,U,SVh):super().__init__();self.U=nn.Parameter(U,requires_grad=False);self.SVh=nn.Parameter(SVh,requires_grad=False)
     def forward(self,x):return x@self.SVh.t()@self.U.t()
-
-def load_norms(model):
-    with open(f'{MD}/model.safetensors.index.json')as f:idx=json.load(f)
-    wm=idx['weight_map'];sf=defaultdict(list)
-    hlmods=set()
-    for n,mod in model.named_modules():
-        if isinstance(mod,HL) or isinstance(mod,patcher.WormholeLinear):hlmods.add(n)
-    for name,param in model.named_parameters():
-        if param.device.type!='meta':continue
-        mod_name=name.rsplit('.',1)[0]
-        if mod_name in hlmods:continue
-        sfk=name.replace('model.','model.language_model.',1)
-        if sfk in wm:sf[wm[sfk]].append((name,sfk))
-    for shard,keys in sf.items():
-        with safe_open(f'{MD}/{shard}',framework='pt',device='cpu')as sf2:
-            for name,sfk in keys:
-                val=sf2.get_tensor(sfk)
-                try:
-                    parts=name.rsplit('.',1)
-                    if len(parts)==2:
-                        parent=model.get_submodule(parts[0]);mm=getattr(parent,parts[1])
-                        if isinstance(mm,nn.Parameter):mm.data=val.to(dev,dtype=mm.dtype)
-                except:pass
-    model.eval();gc.collect();torch.cuda.empty_cache()
 
 tok=AutoTokenizer.from_pretrained(MD,local_files_only=True,trust_remote_code=True)
 tok.pad_token=tok.eos_token
@@ -61,7 +35,7 @@ if attn is not None:attn=attn.to(dev)
 # ===== PHASE 1: Teacher forward -> save hidden states -> free =====
 print('=== PHASE 1: Teacher ===',flush=True)
 cf=AutoConfig.from_pretrained(MD,local_files_only=True,trust_remote_code=True)
-with torch.device('meta'):teacher=AutoModelForCausalLM.from_config(cf,trust_remote_code=True)
+with torch.device('meta'):teacher=AutoModelForCausalLM.from_config(cf,trust_remote_code=True, dtype=torch.bfloat16)
 sd_t=moddec.load_modules(['llm','visual'],module_dir=str(_paths.HOLO_MODELS))
 remap_t={k.replace('model.language_model.','model.'):v for k,v in sd_t.items()}
 tp=0
@@ -72,7 +46,7 @@ for n,m in teacher.named_modules():
             h=HL(remap_t[uk].to(dev,dtype=torch.bfloat16),remap_t[sk].to(dev,dtype=torch.bfloat16))
             p=n.rsplit('.',1)
             if len(p)==2:setattr(teacher.get_submodule(p[0]),p[1],h);tp+=1
-teacher.to_empty(device=dev);load_norms(teacher)
+patcher.load_remaining(teacher, MD, dev)
 print(f'  Patched: {tp}, GPU: {torch.cuda.memory_allocated()/1e9:.1f} GB',flush=True)
 
 teacher.eval()
@@ -91,13 +65,13 @@ print(f'  GPU after free: {torch.cuda.memory_allocated()/1e9:.1f} GB',flush=True
 
 # ===== PHASE 2: Student train against saved teacher states =====
 print('=== PHASE 2: Student Training ===',flush=True)
-with torch.device('meta'):student=AutoModelForCausalLM.from_config(cf,trust_remote_code=True)
+with torch.device('meta'):student=AutoModelForCausalLM.from_config(cf,trust_remote_code=True, dtype=torch.bfloat16)
 ag={};asvh={}
 for mn,path in _paths.MODULE_PATHS.items():
     if not path.exists():continue
     g,svh=patcher.parse_wormhole(path);ag.update(g);asvh.update(svh)
-student,stats=patcher.patch_model_with_wormhole(student,ag,asvh,device='meta')
-student.to_empty(device=dev);load_norms(student)
+student,stats=patcher.patch_model_with_wormhole(student,ag,asvh,device=dev)
+patcher.load_remaining(student, MD, dev)
 print(f'  Patched: {stats["patched"]}, GPU: {torch.cuda.memory_allocated()/1e9:.1f} GB',flush=True)
 
 # Baseline

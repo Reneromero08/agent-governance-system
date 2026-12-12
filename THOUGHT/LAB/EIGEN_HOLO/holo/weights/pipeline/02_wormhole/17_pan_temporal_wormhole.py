@@ -15,9 +15,13 @@ Key insight from 23_temporal_catalysis/PUSHED_REPORT.md:
    with zero new parameters. The Markov chain is broken. Any layer can
    instantly query the entire past and future timeline of the residual stream."
 """
+if __package__:
+    from . import _wormhole_loader as _layers
+else:
+    import _wormhole_loader as _layers
+
 import torch, torch.nn.functional as F, math, sys, time
 from pathlib import Path
-from collections import defaultdict
 
 
 class TemporalTape:
@@ -81,24 +85,8 @@ class PanTemporalWormhole:
             if svh_key not in worm: continue
             SVh = worm[svh_key].float()
             
-            all_layers = [g['first_l']] + sorted(g['rots'].keys())
             x_evolving = x.float().clone()
-            
-            for l in all_layers:
-                # Reconstruct U for this layer
-                if l == g['first_l']:
-                    U = g['first_U'].float()
-                elif l in g['rots']:
-                    anchor = g['first_U'].float()
-                    U = anchor @ g['rots'][l].float()
-                    if l in g['res'] and g['res'][l].get('idx') is not None:
-                        rd = g['res'][l]
-                        mval = rd.get('max', torch.tensor(1e-6)).item()
-                        levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(abs(mval), 1e-6)
-                        U = U + levels[rd['idx'].long()]
-                else:
-                    continue
-                
+            for l in _layers.layer_ids(g):
                 # Add layer-specific perturbation to differentiate hidden states
                 # (in full model, residual stream naturally differentiates)
                 noise = torch.randn_like(x_evolving) * 0.01 * l
@@ -176,21 +164,10 @@ class PanTemporalWormhole:
         # Actually: use the temporal fused output directly
         h_mixed = h_temporal
         
-        # Reconstruct U for query_layer and project back
-        if query_layer == g['first_l']:
-            U = g['first_U'].float()
-        elif query_layer in g['rots']:
-            anchor = g['first_U'].float()
-            R = g['rots'][query_layer].float()
-            U = anchor @ R
-            if query_layer in g['res'] and g['res'][query_layer].get('idx') is not None:
-                rd = g['res'][query_layer]
-                mval = rd.get('max', torch.tensor(1e-6)).item()
-                levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(abs(mval), 1e-6)
-                U = U + levels[rd['idx'].long()]
-        else:
+        U = _layers.reconstruct(g, query_layer)
+        if U is None:
             return None
-        
+
         # Project back: h_mixed @ U^T
         out = h_mixed @ U.T  # [B, S, m]
         
@@ -217,15 +194,10 @@ class PanTemporalWormhole:
         groups = ws['groups']
         g = groups[wt]
         
-        # Use source_layer's U matrix to project back
-        if source_layer == g['first_l']:
-            U = g['first_U'].float()
-        elif source_layer in g['rots']:
-            anchor = g['first_U'].float()
-            U = anchor @ g['rots'][source_layer].float()
-        else:
+        U = _layers.reconstruct(g, source_layer)
+        if U is None:
             return None
-        
+
         out = h_target.float() @ U.T
         self.stats["temporal_queries"] += 1
         return out

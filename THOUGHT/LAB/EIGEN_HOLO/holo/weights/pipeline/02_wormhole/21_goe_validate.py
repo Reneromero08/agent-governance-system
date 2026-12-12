@@ -8,9 +8,13 @@ This tests whether our wormhole rotation matrices R = U_prev^T @ U_curr
 also follow GOE — proving the wormhole operates on the "quantum chaotic"
 manifold, achieving maximum physical information density.
 """
-import torch, re, numpy as np
+if __package__:
+    from . import _wormhole_loader as _layers
+else:
+    import _wormhole_loader as _layers
+
+import torch, numpy as np
 from pathlib import Path
-from collections import defaultdict
 import sys
 if __package__:
     from ._paths import LLM_WORMHOLE
@@ -61,22 +65,14 @@ def test_goe(wormhole_path):
     print("=" * 60)
     
     worm = torch.load(wormhole_path, map_location='cpu', weights_only=True)
-    pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-    groups = defaultdict(lambda: dict(rots={}))
-    for key, val in worm.items():
-        m = pattern.match(key)
-        if not m: continue
-        wt, ls, field = m.groups()
-        if field == 'R':
-            groups[wt]['rots'][int(ls)] = val
-    
+    groups, _ = _layers.parse_groups(worm)
     print(f"{'Weight Type':<35} {'r_mean':>8} {'n_spacings':>10} {'Verdict':>15}")
     print("-" * 70)
     
     all_ratios = []
     all_vals = []
     for wt, g in sorted(groups.items()):
-        R_list = [g['rots'][l].float() for l in sorted(g['rots'].keys())]
+        R_list = [_layers.rotation(g, l) for l in sorted(g["rots"].keys() | g["rots_A"].keys())]
         if not R_list:
             continue
         

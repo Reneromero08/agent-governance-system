@@ -11,6 +11,16 @@ try:
 finally:
     sys.path.remove(_lab)
 
+teacher_layers = _impl.teacher_layers
+compare_layers = _impl.compare_layers
+require_complete = _impl.require_complete
+parse_groups = _impl.parse_groups
+layer_ids = _impl.layer_ids
+iter_layers = _impl.iter_layers
+rotation = _impl.rotation
+quantize_residual = _impl.quantize_residual
+record_fidelity = _impl.record_fidelity
+reconstruct = _impl.reconstruct
 _decode_groups = _impl._decode_groups
 load_wormhole_holo = _impl.load_wormhole_holo
 main = _impl.main

@@ -151,21 +151,43 @@ Python syntax trees. Git's line-ending normalization made three of those 13
 byte-identical in history too. All 29 now share the
 [pipeline implementations](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/).
 The [MERA scripts](../CAT_CAS/4_holographic/33_mera_compression/) retain
-their filenames and command entry points. The graph checks all 33 imports,
-including four earlier repairs. The two versions of `13_patch_model.py`
-still differ and are outside this set.
+their filenames and command entry points. The graph checks all 35 imports,
+including four earlier repairs and both model patchers.
 
 Autotune loads MERA's `8_modular_decoder.py`, which delegates to the pipeline.
 In a specified module directory it prefers cavity files and falls back to
-legacy names there. Decoders 6 and 8 share the layer reader. An explicit
-`.skip` repeats the previous reconstruction. Gaps without markers stay gaps.
-The [CPU checks](../CAT_CAS/tests/test_mera_pairs.py) cover both commands,
-the compressor round trip, calibration, tuning and expert sharding. Importing
-the diagnostics does not launch an experiment or write shards.
+legacy names there. The [CPU checks](../CAT_CAS/tests/test_mera_pairs.py)
+cover both commands, the compressor round trip, calibration, tuning and
+expert sharding. Importing the diagnostics does not launch an experiment
+or write shards.
 
 All 29 MERA files match the historical SHA-256 list above when read at
 `290f89a0dc713f98b9574cbc1738a20c5880d23d`. Use `2604335e` for the two
 trees immediately before consolidation. Archived weights remain external.
+
+### Ordered layer reconstruction · 2026-12-12
+
+The [shared reader](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_wormhole_loader.py)
+interprets numbered `.L<n>` records in layer order. A stored `.U` resets the
+chain. Each rotation uses the previous reconstruction, including its residual.
+Low-rank rotations use `R_A @ R_B`. An explicit `.skip` repeats the previous
+matrix. Unmarked gaps stay gaps. Random access starts at the closest preceding
+anchor. The patcher fills missing model storage without replacing decoded
+parameters.
+
+The graph checks 23 direct imports across compression, decoding, tuning,
+calibration, inference and diagnostics. The [regression tests](../EIGEN_HOLO/holo/tests/test_wormhole_reconstruction.py)
+compare synthetic CPU reconstructions against independent matrix products.
+Calibration checks both layer inventories before merging and checks the
+written artifact again. A missing, incompatible or nonfinite layer blocks
+a complete score. Coverage and fidelity are separate measurements. Lossy
+rotations can cover every layer and still have low cosine similarity.
+
+A three-layer Qwen2 model built from a tiny configuration exercises the
+local checkpoint path without downloading a model. The test compares logits
+against a dense model with the same matrices. It also checks the generated
+rotary buffers and the identity of the shared projection parameter. This
+fixture does not measure production-model accuracy or memory use.
 
 ### Workspace verification · 2026-12-12
 

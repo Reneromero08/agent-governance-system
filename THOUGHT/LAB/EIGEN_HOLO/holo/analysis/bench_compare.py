@@ -8,45 +8,20 @@ spec = importlib.util.spec_from_file_location('patcher', 'THOUGHT/LAB/CAT_CAS/4_
 patcher = importlib.util.module_from_spec(spec); spec.loader.exec_module(patcher)
 
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
-from safetensors import safe_open
-from collections import defaultdict
-import json
 
 MODEL_DIR = r'F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B'
 dev = torch.device('cuda')
 
 def build_and_test(wormhole_paths, label):
     config = AutoConfig.from_pretrained(MODEL_DIR, local_files_only=True, trust_remote_code=True)
-    with torch.device('meta'): model = AutoModelForCausalLM.from_config(config, trust_remote_code=True)
+    with torch.device('meta'): model = AutoModelForCausalLM.from_config(config, trust_remote_code=True, dtype=torch.bfloat16)
     all_groups = {}; all_svh = {}
     for mod_name, path in wormhole_paths.items():
         if not path.exists(): continue
         groups, svh = patcher.parse_wormhole(path)
         all_groups.update(groups); all_svh.update(svh)
-    model, stats = patcher.patch_model_with_wormhole(model, all_groups, all_svh, device='meta')
-    model.to_empty(device=dev)
-    with open(f'{MODEL_DIR}/model.safetensors.index.json') as f: idx = json.load(f)
-    wm = idx['weight_map']
-    sf_by_shard = defaultdict(list)
-    hl = set()
-    for n,m in model.named_modules():
-        if isinstance(m, patcher.WormholeLinear): hl.add(n)
-    for name, param in model.named_parameters():
-        if param.device.type != 'meta': continue
-        mod_name = name.rsplit('.',1)[0]
-        if mod_name in hl: continue
-        sf_key = name.replace('model.','model.language_model.',1)
-        if sf_key in wm: sf_by_shard[wm[sf_key]].append((name, sf_key))
-    for shard, keys in sf_by_shard.items():
-        with safe_open(f'{MODEL_DIR}/{shard}', framework='pt', device='cpu') as sf:
-            for name, sf_key in keys:
-                val = sf.get_tensor(sf_key)
-                try:
-                    parts = name.rsplit('.',1)
-                    if len(parts)==2:
-                        parent = model.get_submodule(parts[0]); m = getattr(parent, parts[1])
-                        if isinstance(m, torch.nn.Parameter): m.data = val.to(dev, dtype=m.dtype)
-                except: pass
+    model, stats = patcher.patch_model_with_wormhole(model, all_groups, all_svh, device=dev)
+    patcher.load_remaining(model, MODEL_DIR, dev)
     model.eval(); gc.collect(); torch.cuda.empty_cache()
     
     tok = AutoTokenizer.from_pretrained(MODEL_DIR, local_files_only=True, trust_remote_code=True)
