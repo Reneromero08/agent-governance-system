@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-12",
+  "model": "Qwen/Qwen2.5-0.5B",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "pipeline": "904849df",
+  "torch": "2.13.0+cpu",
+  "device": "cpu",
+  "rank": 128,
+  "factor_dtype": "bfloat16",
+  "inference_dtype": "float32",
+  "sha256": {
+    "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+    "model.safetensors": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+    "compressed-r128.holo": "7585798a9abd64ac43e0afeb4f60103444f6931eb671e30ada5f20cf29bb2bbb",
+    "calibrated-r128.holo": "7585798a9abd64ac43e0afeb4f60103444f6931eb671e30ada5f20cf29bb2bbb",
+    "autotuned-r128.holo": "ce724510f221a17052a694b7f6d07417941af8a9b7ab96efc9fbd1d74fe1ed82",
+    "correction-r128.pt": "16079895a14a5615c6cba41fd263f74744e529f854b979e64e05a30f5c3f8823",
+    "qwen_0_5b_k128.holo": "5577cba9cae9acb88d56b02c4eb21207a61c1d0be7b69260c9deada739242dfa",
+    "teacher-k128.holo": "a0dfcb91bfaeec14e3b3a991889ac5ca042d5784eebb417fa716848afdf0a96c",
+    "experiment.json": "17ea40d301a55b65b7b5e0814910e8c70e48d10b1483d6c187e3a35f7a1a71d3",
+    "test-inputs.json": "3f2bc3438d99d3a4eb52c01952dd2434ea7167e06f1ee8e78c560c1160473947"
+  },
+  "texts": {
+    "original": [
+      "A baker folded the dough before placing it in a warm oven.",
+      "During low tide, shallow pools formed between the rocks.",
+      "When a train enters a tunnel, the view through the windows changes.",
+      "Two notebooks and three more notebooks make five notebooks.",
+      "An orchestra tunes its instruments before the conductor arrives.",
+      "After the rain stopped, a cyclist crossed the wooden bridge."
+    ],
+    "extra": [
+      "At the end of the trail we stopped to refill our water bottles. The next stretch was steep, and the map showed no other springs for several miles.",
+      "Bread dough rises because yeast releases carbon dioxide. Some of the gas stays trapped in the dough, making the finished loaf lighter.",
+      "She checked her pockets for the key, then remembered leaving it on the kitchen table next to a stack of unopened mail.",
+      "A small library opens at nine on weekdays. On Saturday it opens an hour later, and on Sunday the doors remain closed.",
+      "If the total bill is twelve dollars and you pay with a twenty dollar bill, the cashier will give you eight dollars in change.",
+      "On a clear evening the sun drops below the horizon and the brightest stars slowly become visible against the darkening sky.",
+      "The engine would start only after the mechanic replaced the battery. By then it was too late to catch the morning ferry.",
+      "Data from the two sensors arrived at different times. To compare the readings, the team first aligned the timestamps and removed duplicate records.",
+      "After running the program twice with the same input, the developer compared the two output files and found a difference on the last line.",
+      "A rectangle has four sides and four right angles. Its area is the length multiplied by the width.",
+      "When water freezes it expands. A glass bottle filled to the top can crack if it is left in the freezer overnight.",
+      "The red line on the chart represents the average monthly temperature. It reaches its highest point in July and falls steadily through November.",
+      "An empty train arrived at the platform just as the station clock struck noon. A crowd of passengers stepped forward to board.",
+      "To make a copy of the document, open the file menu and choose Save As. Enter a different name before saving the new file.",
+      "Everyone in the room fell silent when the lights went out. A moment later someone turned on a flashlight and led the group outside.",
+      "The recipe calls for three eggs and a cup of milk. To double the recipe you need six eggs and two cups of milk.",
+      "A bird built a nest on the ledge above our door. We could see the chicks stretching their necks whenever a parent returned with food.",
+      "In a long experiment the order of the trials can affect the results. The researchers shuffled the order before each session to reduce this effect.",
+      "Once the storm had passed, the crew went out to inspect the roof. They found a loose tile but no sign of a leak.",
+      "My old bicycle has a basket on the front and a bell on the handlebars. I use it to carry groceries home from the market."
+    ],
+    "prompts": [
+      "The first three months of the year are January, February, and",
+      "The capital of Japan is",
+      "A square has four sides and a triangle has"
+    ],
+    "exclude": [
+      "The quick brown fox jumps over the lazy dog",
+      "Artificial intelligence is transforming the world",
+      "In the beginning the Universe was created",
+      "The meaning of life is to explore and discover",
+      "The capital of France is",
+      "Mathematics is the language of nature",
+      "Science is a way of thinking much more than a body of knowledge",
+      "Every great dream begins with a dreamer"
+    ]
+  },
+  "targets": {
+    "primary": 64,
+    "extended": 494
+  },
+  "columns": [
+    "primary_nll",
+    "primary_correct",
+    "extended_nll",
+    "extended_correct"
+  ],
+  "metrics": {
+    "variants": {
+      "autotuned": [16.920541, 0, 17.239549, 0],
+      "autotuned_all": [13.25253, 0, 13.606372, 0],
+      "compressed": [19.077668, 0, 19.50319, 0],
+      "compressed_all": [14.523746, 0, 14.732554, 0],
+      "decoded_u_layer_svh": [12.301983, 0, 12.156352, 3],
+      "embedding_only": [9.955861, 0, 9.507153, 0],
+      "fresh": [12.485567, 0, 12.499774, 2],
+      "fresh_all": [10.013548, 0, 9.401084, 1],
+      "fresh_u_shared_svh": [17.246271, 0, 17.420115, 0],
+      "historical": [12.484708, 0, 12.497749, 2],
+      "historical_all": [10.014821, 0, 9.401033, 1],
+      "mtp": [15.375577, 0, 15.6401, 0],
+      "mtp_all": [13.063621, 0, 12.928431, 0],
+      "original": [3.960988, 19, 2.994929, 192]
+    },
+    "single_projection": {
+      "mlp.down_proj.weight": [13.309648, 0, 13.928466, 0],
+      "mlp.gate_proj.weight": [9.379356, 1, 8.476288, 0],
+      "mlp.up_proj.weight": [14.942184, 1, 15.501367, 3],
+      "self_attn.k_proj.weight": [3.961052, 19, 2.995145, 192],
+      "self_attn.o_proj.weight": [11.199793, 1, 11.314761, 6],
+      "self_attn.q_proj.weight": [4.195093, 19, 3.262273, 179],
+      "self_attn.v_proj.weight": [3.962339, 19, 2.995022, 192]
+    }
+  }
+}

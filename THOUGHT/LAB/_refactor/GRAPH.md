@@ -20,7 +20,11 @@ Nothing starts automatically. Keep both databases out of Git.
 ## Reading an answer
 
 - `impact.py` checks current Lab Python imports and a subset of dynamic file loads.
-  Its optional `--db "$CBM" --calls NAME` follows indexed calls, marking ambiguous
+  The loader scan handles single assignments in top-level functions and
+  literal `Path.with_name` siblings. It skips calls to locally defined
+  `run_path` functions. The benchmark follows the correction tape writer and
+  the V2 loader to [holo_receipt.py](../EIGEN_HOLO/holo/weights/lib/holo_receipt.py).
+  The optional `impact.py` arguments `--db "$CBM" --calls NAME` follow indexed calls, marking ambiguous
   names with `?`.
 - `repo_graph.py trace` accepts repository-relative paths. The default shows up
   to five incoming paths. Use `--out` to follow outgoing links, `--kind` to
@@ -135,10 +139,24 @@ The graph benchmark checks ten dataset readers and eight engine consumers.
 `load_lwe_instance(path)` returns a dictionary. Missing inputs produce a
 fresh random sample in memory on each call. For repeatable comparisons,
 use the same saved dataset. The explicit `generate_lwe_instance` exporter
-continues to return a filename. The student stays at the pinned
-`gemini_update/qwen_0.5b` path. `THOUGHT_MODELS_DIR` overrides the directory
-for `qwen_0_5b_k128.holo`. The [CPU tests](../CAT_CAS/tests/test_lattice_inputs.py)
+continues to return a filename. The [CPU tests](../CAT_CAS/tests/test_lattice_inputs.py)
 use synthetic tensors and a tiny model, without restoring archived assets.
+
+The seven direct experiment readers, the CAT_CAS entry point and the
+[distiller](../EIGEN_HOLO/holo/weights/pipeline/01_distill/distill_0_5b_holo.py)
+share [local model settings](../_lib/env_paths.py). Set `THOUGHT_MODELS_DIR`
+to the external Models directory before starting Python. The same root can
+be supplied by `models_dir` in the Lab's local `.env.paths.json`.
+
+* The student uses `THOUGHT_QWEN_05B_DIR` when set. Otherwise it uses
+  `Qwen/Qwen2.5-0.5B` under the configured root if present, then the pinned
+  `gemini_update/qwen_0.5b` location.
+* The readers and MERA look for `qwen_0_5b_k128.holo` directly under that
+  root, then under `.holo/qwen-0.5b/`. Without a configured root they retain
+  the `eigen_buddy/cybernetic_truth` location.
+* For a fresh distillation use `--output "$PAYLOAD/fresh.holo"` in managed
+  disk Scratch. The writer refuses existing targets. The automatic 27B
+  standalone builder no longer tries the pinned 0.5B student as a fallback.
 
 All 15 pre-existing experiment and pipeline scripts changed here have
 matching historical SHA-256 records at `af863ab8830f53c1a7fd341d5829f0bc89e3433e`
@@ -337,8 +355,55 @@ share a separate local writer. Use `--model-dir`, `--shards-dir`, a new
 the numeric safetensors entries with the scaled expert factors. It rejects
 missing factors and shape mismatches. Its output uses the expert Ur/Vhr format.
 
+### Trained Qwen2.5-0.5B · 2026-12-12
+
+**Rank 128 failed the text check.** At `904849df`, all 168 transformer
+projections loaded and remained nonzero. The compressed model produced
+repeated fragments or spaces. The synthetic checks above establish loader
+behavior only. This result applies to the tested 0.5B model and sample.
+
+The [record](../EIGEN_HOLO/holo/analysis/qwen_05b_rank128.json) contains the
+model revision, hashes, exact texts, calibration exclusions and all 21
+readouts. Tokenize each passage separately without special tokens. Score
+each token after the first using the original prefix. Use the six original
+texts for the primary check (64 targets) and 20 extra passages for the
+extended check (494 targets). NLL is token-weighted. Lower is better.
+
+| CPU variant | Primary NLL | Extended NLL | Extended correct |
+| --- | ---: | ---: | ---: |
+| Dense | 3.9610 | 2.9949 | 192/494 |
+| Historical per-layer factors | 12.4847 | 12.4977 | 2/494 |
+| Fresh per-layer factors | 12.4856 | 12.4998 | 2/494 |
+| Shared encoder | 19.0777 | 19.5032 | 0/494 |
+| Shared + autotune | 16.9205 | 17.2395 | 0/494 |
+| Shared + MTP | 15.3756 | 15.6401 | 0/494 |
+
+These rows retain the original tied embeddings. Fresh BF16 factors from
+per-matrix SVD already had 78.17% relative error against dense weights.
+The modular encoder used the `model.language_model.layers` prefix, 111
+anchors, 57 rotations and seven shared SVh matrices. Temporal calibration
+retained the same file hash. Five epochs of autotuning at 0.00001 and
+rank-one MTP were separate treatments. Replacing only the query projections
+with fresh factors scored 179/494. Key and value outputs are already 128
+wide, so those two single-projection controls retain full possible rank.
+
 ### Review queue
 
-1. **CORTEX.** Python rejects a null byte at line 86 of
+1. **DeepSeek engine pairs.** Under MERA and EIGEN_HOLO's
+   `02_wormhole`, six file pairs match by Python syntax tree after excluding
+   their directory-depth assignment. Start with `_infinity_engine.py`,
+   `_tape_engine.py` and `_unified.py`. They duplicate 717 lines across
+   three classes. Preserve each command and defer device discovery when
+   importing. The other three (`_catalytic_offload.py`, `_ds_integrated.py`
+   and `_extract_aux.py`) perform I/O during import. Isolate those entry
+   points before sharing them.
+
+2. **Older Qwen experiments.** A separate search found 30 direct references
+   to the pinned student outside this reader group. Of these, 22 scripts
+   have no main guard. Check import-time training, FFI setup and file writes
+   before routing those experiments to a live model store. Two paths are
+   misrooted in `eigen_buddy_tokenizer.py` and `training/auto_feedback.py`.
+
+3. **CORTEX.** Python rejects a null byte at line 86 of
    `NAVIGATION/CORTEX/semantic/indexer.py`. This is outside Lab scope.
    Check whether the indexer is still used before repairing it.

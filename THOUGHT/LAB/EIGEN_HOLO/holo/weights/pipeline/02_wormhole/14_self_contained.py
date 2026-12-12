@@ -218,10 +218,9 @@ def main():
         return
 
     cavitated = _paths.CAVITATED_27B
-    # Try common model paths
+    # A 0.5B student cannot supply embeddings for the 27B cassette.
     model_dirs = [
         _paths.REPO / "THOUGHT/LAB/CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_27b",
-        _paths.REPO / "THOUGHT/LAB/CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_0.5b",
         _paths.REPO / "THOUGHT/LAB/EIGEN_HOLO/holo/models",
         _paths.REPO / "THOUGHT/LAB/_models",
     ]

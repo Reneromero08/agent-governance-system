@@ -153,6 +153,10 @@ def benchmark(db):
             has(pipeline / "13_patch_model.py", pipeline / "_wormhole_loader.py", "imports"))),
         "shared_inference": has(legacy, inference, "imports"),
         "qwen_engine": has(student, distill / "holographic_cybernetic_engine.py", "imports"),
+        "qwen_paths": all(has(src, lab / "_lib/env_paths.py", "imports") for src in (
+            student, distill / "distill_0_5b_holo.py", pipeline / "_paths.py")),
+        "holo_receipts": all(has(src, holo / "weights/lib/holo_receipt.py", "loads") for src in (
+            holo / "pipeline/04_calibrate/correction_tape.py", holo / "weights/lib/load_holo_v2.py")),
         "lattice_compressor": has(lattice / "6_holo_compress.py", distill / "distill_catalytic.py", "imports"),
         "file_generator": has(lattice / "2_holographic_svp.py", inputs, "loads"),
         "audio_freeze": has(freeze, integrated, "frozen_input"),

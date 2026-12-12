@@ -61,6 +61,26 @@ def test_shared_entry_points(name, cpu, monkeypatch, capsys):
             assert getattr(adapter, key) is value
 
 
+def test_standalone_27b_does_not_borrow_student_config(cpu, monkeypatch, tmp_path):
+    builder = module("14_self_contained", PIPELINE)
+    monkeypatch.setattr(builder._paths, "REPO", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["14_self_contained.py"])
+    calls = []
+    monkeypatch.setattr(builder, "build_self_contained", lambda *args: calls.append(args))
+    models = tmp_path / "THOUGHT/LAB/CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update"
+    student = models / "qwen_0.5b"
+    student.mkdir(parents=True)
+    (student / "config.json").write_text("{}")
+    with pytest.raises(SystemExit) as exc:
+        builder.main()
+    assert exc.value.code == 1 and not calls
+    teacher = models / "qwen_27b"
+    teacher.mkdir()
+    (teacher / "config.json").write_text("{}")
+    builder.main()
+    assert len(calls) == 1 and Path(calls[0][1]) == teacher
+
+
 @pytest.fixture
 def worm(cpu):
     return {f"{WEIGHT}.{key}": cpu.eye(4) for key in ("L0.U", "L1.R", "SVh")}

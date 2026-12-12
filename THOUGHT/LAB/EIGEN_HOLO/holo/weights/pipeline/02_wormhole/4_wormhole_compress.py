@@ -80,7 +80,7 @@ def main():
     print("WORMHOLE .holo COMPRESSION")
     print("=" * 78)
 
-    holo = torch.load(HOLO_05B, weights_only=False)
+    holo = torch.load(HOLO_05B, weights_only=True, map_location="cpu")
     u_groups = defaultdict(dict)
     for key, val in holo.items():
         if not key.endswith('.U') or val.ndim != 2: continue

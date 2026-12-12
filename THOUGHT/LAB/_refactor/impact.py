@@ -11,7 +11,7 @@ Neither mode establishes that an unreferenced file is safe to remove.
 """
 import argparse
 import ast
-from collections import deque
+from collections import Counter, deque
 from contextlib import closing
 import hashlib
 import os
@@ -54,6 +54,11 @@ def path_value(expr, names, depth=0):
         func = expr.func
         if isinstance(func, ast.Attribute) and func.attr in ("resolve", "absolute") and not expr.args:
             return value(func.value)
+        if isinstance(func, ast.Attribute) and func.attr == "with_name" and len(expr.args) == 1:
+            base, leaf = value(func.value), expr.args[0]
+            if (base and base.name and isinstance(leaf, ast.Constant) and isinstance(leaf.value, str)
+                    and leaf.value and Path(leaf.value).name == leaf.value and leaf.value != ".."):
+                return base.with_name(leaf.value)
         name = ast.unparse(func) if isinstance(func, (ast.Name, ast.Attribute)) else ""
         if name in ("os.path.dirname", "os.path.abspath", "os.path.realpath") and len(expr.args) == 1:
             path = value(expr.args[0])
@@ -77,6 +82,27 @@ def path_value(expr, names, depth=0):
     return None
 
 
+def _local_paths(function, globals_, line):
+    """Only resolve unconditional, single-assignment paths preceding the loader."""
+    bindings = Counter()
+    for node in ast.walk(function):
+        if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
+            bindings[node.id] += 1
+        elif isinstance(node, ast.arg):
+            bindings[node.arg] += 1
+        elif isinstance(node, ast.alias):
+            bindings[node.asname or node.name.split(".")[0]] += 1
+    names = {k: v for k, v in globals_.items() if k not in bindings}
+    for stmt in function.body:
+        if stmt.lineno >= line:
+            break
+        if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 and isinstance(stmt.targets[0], ast.Name):
+            name = stmt.targets[0].id
+            if bindings[name] == 1:
+                names[name] = path_value(stmt.value, names)
+    return names
+
+
 def file_loads(tree, source):
     """Yield possible repo-relative targets. Unknown expressions stay unresolved."""
     names = {"__file__": source}
@@ -85,16 +111,21 @@ def file_loads(tree, source):
             name = stmt.targets[0].id
             value = path_value(stmt.value, names)
             names[name] = value if name not in names else None
+    functions = [s for s in tree.body if isinstance(s, (ast.FunctionDef, ast.AsyncFunctionDef))]
     for node in ast.walk(tree):
         if not isinstance(node, ast.Call):
             continue
         name = getattr(node.func, "id", None) or getattr(node.func, "attr", None)
         if name not in ("spec_from_file_location", "SourceFileLoader", "run_path"):
             continue
+        if isinstance(node.func, ast.Name) and any(f.name == name for f in functions):
+            # Local experiment functions such as run_path(exact, student, ...) are not runpy.
+            continue
         position = 0 if name == "run_path" else 1
         arg = node.args[position] if len(node.args) > position else next(
             (kw.value for kw in node.keywords if kw.arg in ("location", "path_name", "path")), None)
-        p = path_value(arg, names)
+        scope = next((f for f in functions if f.lineno < node.lineno <= f.end_lineno), None)
+        p = path_value(arg, _local_paths(scope, names, node.lineno) if scope else names)
         if p and not p.is_absolute():
             p = Path(os.path.normpath(p))
             if ".." not in p.parts and p.suffix == ".py":

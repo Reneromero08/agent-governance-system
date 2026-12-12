@@ -68,10 +68,10 @@ def test_bad_dataset_is_never_replaced(tmp_path, invalid):
 def test_engine_and_student_paths(path):
     module = entry(path)
     engine = sys.modules["EIGEN_HOLO.holo.weights.pipeline.01_distill.holographic_cybernetic_engine"]
+    paths = sys.modules["_lib.env_paths"]
     assert module["patch_model_with_holo"] is engine.patch_model_with_holo
-    assert Path(module["MODEL_DIR"]) == (
-        LAB / "CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_0.5b")
-    assert Path(module["HOLO_PATH"]).name == "qwen_0_5b_k128.holo"
+    assert Path(module["MODEL_DIR"]) == paths.qwen_05b_dir()
+    assert Path(module["HOLO_PATH"]) == paths.qwen_05b_holo()
 
 
 def test_entry_point_preserves_its_dataset_location(monkeypatch):
@@ -84,10 +84,12 @@ def test_entry_point_preserves_its_dataset_location(monkeypatch):
 
 def test_weights_override_keeps_the_pinned_student_path(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(LAB))
+    monkeypatch.delenv("THOUGHT_QWEN_05B_DIR", raising=False)
     monkeypatch.setenv("THOUGHT_MODELS_DIR", str(tmp_path))
     settings = entry(INFERENCE.parent.parent / "qwen_05b.py")
     assert Path(settings["HOLO_PATH"]) == tmp_path / "qwen_0_5b_k128.holo"
-    assert Path(settings["MODEL_DIR"]).name == "qwen_0.5b"
+    assert Path(settings["MODEL_DIR"]) == (
+        LAB / "CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_0.5b")
 
 
 def test_nested_git_marker_does_not_redirect_engine(monkeypatch):

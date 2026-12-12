@@ -50,12 +50,42 @@ def python_exe() -> str:
     return override if override else sys.executable
 
 
+def _configured_models_dir() -> Optional[Path]:
+    val = os.environ.get("THOUGHT_MODELS_DIR") or _load_env_cfg().get("models_dir")
+    return Path(val) if val else None
+
+
 def models_dir() -> Path:
     """Return external model weights root (env THOUGHT_MODELS_DIR or optional .env.paths.json)."""
-    val = os.environ.get("THOUGHT_MODELS_DIR") or _load_env_cfg().get("models_dir")
-    if val:
-        return Path(val)
-    return lab_root() / "_models"
+    return _configured_models_dir() or lab_root() / "_models"
+
+
+def qwen_05b_dir() -> Path:
+    """Locate the local Qwen2.5-0.5B student without fetching or moving it."""
+    override = os.environ.get("THOUGHT_QWEN_05B_DIR")
+    if override:
+        return Path(override).expanduser().absolute()
+    root = _configured_models_dir()
+    if root:
+        student = root.expanduser() / "Qwen/Qwen2.5-0.5B"
+        if student.is_dir():
+            return student.absolute()
+    # A flat Holo directory alone must not redirect the pinned student.
+    return lab_root() / "CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+
+
+def qwen_05b_holo() -> Path:
+    """Prefer an existing flat cassette, then the organized external store."""
+    filename = "qwen_0_5b_k128.holo"
+    root = _configured_models_dir()
+    if root is None:
+        return lab_root() / "EIGEN_HOLO/eigen_buddy/cybernetic_truth" / filename
+    root = root.expanduser()
+    flat = root / filename
+    nested = root / ".holo/qwen-0.5b" / filename
+    if not flat.exists() and nested.is_file():
+        return nested.absolute()
+    return flat.absolute()
 
 
 def outputs_dir(namespace: str = "") -> Path:

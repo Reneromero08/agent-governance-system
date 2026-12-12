@@ -4,16 +4,22 @@
 Rapid prototyping script to test the holographic engine on the 0.5B model.
 """
 
+import argparse
 from pathlib import Path
+import sys
 
-_LAB = Path(__file__).resolve().parents[5]
-
-import os
 import torch
 from safetensors import safe_open
 
-MODEL_FILE = str(_LAB / "CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_0.5b/model.safetensors")
-OUTPUT_PATH = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/eigen_buddy/cybernetic_truth") / "qwen_0_5b_k128.holo")
+_lab = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _lab)
+try:
+    from _lib.env_paths import qwen_05b_dir, qwen_05b_holo
+finally:
+    sys.path.remove(_lab)
+
+MODEL_FILE = str(qwen_05b_dir() / "model.safetensors")
+OUTPUT_PATH = str(qwen_05b_holo())
 
 RANK_K = 128  # Even smaller rank for 0.5B
 
@@ -34,13 +40,17 @@ def compress_tensor(tensor: torch.Tensor, k: int) -> tuple:
     U_k = U_k.to(orig_dtype)
     return U_k, SVh_k
 
-def main():
-    print(f"[*] Compressing {MODEL_FILE}")
+def main(*, output=None):
+    source = Path(MODEL_FILE)
+    target = Path(output or OUTPUT_PATH)
+    if not source.is_file():
+        raise FileNotFoundError(f"Missing {source}. Set THOUGHT_QWEN_05B_DIR to the checkpoint directory.")
+    if target.exists() or target.is_symlink():
+        raise FileExistsError(f"Refusing to overwrite {target}. Choose a new --output file.")
+    print(f"[*] Compressing {source}")
     holo_state_dict = {}
-    
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    
-    with safe_open(MODEL_FILE, framework="pt", device="cpu") as f:
+
+    with safe_open(source, framework="pt", device="cpu") as f:
         keys = list(f.keys())
         print(f"[*] Found {len(keys)} tensors.")
         
@@ -56,11 +66,15 @@ def main():
             if i % 50 == 0:
                 print(f"  Processed {i}/{len(keys)}")
                 
-    print(f"[*] Saving holographic dict to {OUTPUT_PATH}...")
-    torch.save(holo_state_dict, OUTPUT_PATH)
-    
-    final_size = os.path.getsize(OUTPUT_PATH) / 1024**2
+    print(f"[*] Saving holographic dict to {target}...")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("xb") as stream:
+        torch.save(holo_state_dict, stream)
+
+    final_size = target.stat().st_size / 1024**2
     print(f"[*] Distillation Complete! Final Holo Size: {final_size:.2f} MB")
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, help="New Holo file. Existing files are never overwritten.")
+    main(output=parser.parse_args().output)

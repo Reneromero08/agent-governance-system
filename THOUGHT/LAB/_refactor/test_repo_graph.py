@@ -44,6 +44,29 @@ module = importlib.util.spec_from_file_location("x", p)
         self.assertEqual(list(rg.impact.file_loads(tree, self.source)), [(rg.CAT / "old/helper.py", 4)])
         self.assertIsNone(rg.relative(self.source, "old/helper.py", self.graph.paths))
 
+    def test_function_local_loads_and_non_loader_names(self):
+        self.graph.code(self.source, b"""
+path = Path(__file__).with_name("helper.py")
+def run_path(exact, student):
+    return exact
+def load():
+    path = Path(__file__).resolve().with_name("helper.py")
+    spec_from_file_location("h", str(path))
+    run_path("unrelated.py", 3)
+def other(path):
+    runpy.run_path(path)
+def ambiguous(flag):
+    path = Path(__file__).with_name("helper.py")
+    if flag:
+        path = get_external()
+    runpy.run_path(path)
+def invalid():
+    runpy.run_path(Path(__file__).with_name("../helper.py"))
+""")
+        self.assertEqual([(r[1], r[2]) for r in self.rows()], [(str(self.target), "loads")])
+        self.assertCountEqual([(r[1], r[2]) for r in self.rows("gaps")],
+                              [(10, "computed loader"), (15, "computed loader"), (17, "computed loader")])
+
     def test_links_and_archive_records_keep_separate_meanings(self):
         report = self.source.with_suffix(".md")
         self.graph.references(report, "[helper](helper.py)\npython3 -B helper.py\n")

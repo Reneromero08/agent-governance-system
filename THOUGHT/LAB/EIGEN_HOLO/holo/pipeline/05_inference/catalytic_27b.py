@@ -12,7 +12,7 @@ _lab = str(Path(__file__).resolve().parents[4])
 sys.path.insert(0, _lab)
 try:
     load_lwe_instance = import_module("CAT_CAS.4_holographic.25_lattice_holography.1_lwe_simulator").load_lwe_instance
-    from EIGEN_HOLO.holo.pipeline.qwen_05b import HOLO_PATH, MODEL_DIR, patch_model_with_holo
+    from EIGEN_HOLO.holo.pipeline.qwen_05b import HOLO_PATH, MODEL_DIR, load_holo_weights, patch_model_with_holo
 finally:
     sys.path.remove(_lab)
 
@@ -45,7 +45,7 @@ def main(*, instance_path=None):
     student = AutoModelForCausalLM.from_pretrained(MODEL_DIR, local_files_only=True, torch_dtype=torch.bfloat16, device_map=device)
     
     print("\n[*] Patching Student with Holographic Eigen-Weights...", flush=True)
-    holo_dict = torch.load(HOLO_PATH, weights_only=False)
+    holo_dict = load_holo_weights(HOLO_PATH)
     patch_model_with_holo(student, holo_dict)
     student.eval()
     

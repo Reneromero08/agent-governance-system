@@ -10,54 +10,58 @@ from pathlib import Path
 import sys
 
 REPO = Path(__file__).resolve().parents[7]
-_MODELS_OVERRIDE = os.environ.get("THOUGHT_MODELS_DIR")
+_lab = str(REPO / "THOUGHT/LAB")
+sys.path.insert(0, _lab)
+try:
+    from _lib.env_paths import qwen_05b_holo
+finally:
+    sys.path.remove(_lab)
 
-HOLO_MODELS = (
-    Path(_MODELS_OVERRIDE)
-    if _MODELS_OVERRIDE
-    else REPO / "THOUGHT/LAB/EIGEN_HOLO/holo/_models"
-)
-_TRUTH_DIR = (
-    Path(_MODELS_OVERRIDE)
-    if _MODELS_OVERRIDE
-    else REPO / "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth"
-)
 
-# Catalytic input (from distiller)
-CATALYTIC_27B = _TRUTH_DIR / "qwen_27b_catalytic_k256.holo"
-CATALYTIC_05B = _TRUTH_DIR / "qwen_0_5b_k128.holo"
-MTP_27B = _TRUTH_DIR / "qwen_27b_mtp_k128.holo"
+def _model_paths(override, student):
+    """Build one consistent set of names for the legacy module-level API."""
+    root = Path(override) if override else None
+    models = root or REPO / "THOUGHT/LAB/EIGEN_HOLO/holo/_models"
+    truth = root or REPO / "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth"
+    modules = {
+        "llm": models / "qwen_27b_llm_cavity_wormhole.holo",
+        "visual": models / "qwen_27b_visual_cavity_wormhole.holo",
+        "aux": models / "qwen_27b_aux_cavity_wormhole.holo",
+    }
+    return dict(
+        _MODELS_OVERRIDE=override,
+        HOLO_MODELS=models,
+        _TRUTH_DIR=truth,
+        CATALYTIC_27B=truth / "qwen_27b_catalytic_k256.holo",
+        CATALYTIC_05B=student,
+        MTP_27B=truth / "qwen_27b_mtp_k128.holo",
+        CAVITATED_27B=models / "qwen_27b_cavitated.holo",
+        LLM_WORMHOLE=modules["llm"],
+        VISUAL_WORMHOLE=modules["visual"],
+        AUX_WORMHOLE=modules["aux"],
+        MTP_WORMHOLE=models / "qwen_27b_mtp_wormhole_k128.holo",
+        WORMHOLE_27B=models / "qwen_27b_wormhole.holo",
+        WORMHOLE_V2=models / "qwen_27b_wormhole_v2.holo",
+        LLM_WORMHOLE_LEGACY=models / "qwen_27b_llm_wormhole.holo",
+        VISUAL_WORMHOLE_LEGACY=models / "qwen_27b_visual_wormhole.holo",
+        LLM_TUNED=models / "qwen_27b_llm_tuned.holo",
+        WORMHOLE_05B=models / "qwen_0_5b_wormhole.holo",
+        MODULE_PATHS=modules,
+    )
 
-# Cavity sieved
-CAVITATED_27B = HOLO_MODELS / "qwen_27b_cavitated.holo"
 
-# Wormhole modules (cavity-compressed)
-LLM_WORMHOLE = HOLO_MODELS / "qwen_27b_llm_cavity_wormhole.holo"
-VISUAL_WORMHOLE = HOLO_MODELS / "qwen_27b_visual_cavity_wormhole.holo"
-AUX_WORMHOLE = HOLO_MODELS / "qwen_27b_aux_cavity_wormhole.holo"
-MTP_WORMHOLE = HOLO_MODELS / "qwen_27b_mtp_wormhole_k128.holo"
-WORMHOLE_27B = HOLO_MODELS / "qwen_27b_wormhole.holo"
-WORMHOLE_V2 = HOLO_MODELS / "qwen_27b_wormhole_v2.holo"
+_initial = _model_paths(os.environ.get("THOUGHT_MODELS_DIR"), qwen_05b_holo())
+globals().update(_initial)
+CATALYTIC_MANIFEST = Path(__file__).resolve().with_name("catalytic_manifest.json")
 
-# Legacy (pre-cavity)
-LLM_WORMHOLE_LEGACY = HOLO_MODELS / "qwen_27b_llm_wormhole.holo"
-VISUAL_WORMHOLE_LEGACY = HOLO_MODELS / "qwen_27b_visual_wormhole.holo"
 
-# Tuned
-LLM_TUNED = HOLO_MODELS / "qwen_27b_llm_tuned.holo"
-
-# Manifests
-CATALYTIC_MANIFEST = Path(__file__).resolve().parent / "catalytic_manifest.json"
-
-# 0.5B
-WORMHOLE_05B = HOLO_MODELS / "qwen_0_5b_wormhole.holo"
-
-# All modules dict for loaders
-MODULE_PATHS = {
-    "llm":    LLM_WORMHOLE,
-    "visual": VISUAL_WORMHOLE,
-    "aux":    AUX_WORMHOLE,
-}
+def current_model_paths():
+    """Reuse the module map only while the adapter and pipeline use the same store."""
+    override = os.environ.get("THOUGHT_MODELS_DIR")
+    student = qwen_05b_holo()
+    if override == _initial["_MODELS_OVERRIDE"] and student == _initial["CATALYTIC_05B"]:
+        return _initial.copy()
+    return _model_paths(override, student)
 
 
 @contextmanager
