@@ -1,0 +1,63 @@
+{
+  "code": "79ee7b9aba1f273ea19c4baf241e3ec42f431d827c6de005a624a955cf58393a",
+  "dependencies": {
+    "localCorrection": [
+      "propext"
+    ],
+    "localRoots": [
+      "propext",
+      "Quot.sound"
+    ],
+    "localTrust": [
+      "propext"
+    ],
+    "offsetAlias": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "origin": [
+      "propext",
+      "Quot.sound"
+    ],
+    "referenceCorrection": [
+      "propext"
+    ],
+    "referenceRoots": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sameRoot": [
+      "propext",
+      "Quot.sound"
+    ],
+    "scaleAlias": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "successor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "traceIffCovers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "twistAlias": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "twistPermutation": [],
+    "walkInverse": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "0aaa83d426f235c78bc99053cd373b26f63f228b243f9f67700a324b9dc9f557",
+  "status": "lean_kernel_verified",
+  "verifier": "ce8cc09c66a4fdba1f6f492e3ea212765083f39f8f3b61f8dccd5a34c83b1823"
+}

@@ -1,0 +1,175 @@
+{
+  "decisions_sha256": "657d50799e4b113549529b30d124680d7297b64f767b1f72269fe30e9f7cb6b0",
+  "enumeration": {
+    "2": {
+      "abstentions": 4,
+      "inverses": 4
+    },
+    "3": {
+      "abstentions": 63,
+      "inverses": 18
+    },
+    "5": {
+      "abstentions": 15025,
+      "inverses": 600
+    },
+    "7": {
+      "abstentions": 0,
+      "inverses": 35280
+    }
+  },
+  "faults": 3200,
+  "initial_credits": 32000,
+  "jobs": 96000,
+  "n": 32000,
+  "rows": {
+    "cycle": {
+      "bad_abstain": 0,
+      "bad_accept": 0,
+      "bad_flag": 3200,
+      "bits": 73732661,
+      "clean_abstain": 0,
+      "clean_accept": 28800,
+      "clean_flag": 0,
+      "delivered": 96000,
+      "exact_table": 96000,
+      "extra_credits": 582281204,
+      "false_distrust": 0,
+      "false_trust": 0,
+      "max_pulses": 3223,
+      "no_command": 0,
+      "pulses": 145570301
+    },
+    "identity": {
+      "bad_abstain": 0,
+      "bad_accept": 0,
+      "bad_flag": 3200,
+      "bits": 6497027,
+      "clean_abstain": 0,
+      "clean_accept": 28800,
+      "clean_flag": 0,
+      "delivered": 96000,
+      "exact_table": 96000,
+      "extra_credits": 50561164,
+      "false_distrust": 0,
+      "false_trust": 0,
+      "max_pulses": 261,
+      "no_command": 0,
+      "pulses": 12640291
+    },
+    "merge": {
+      "bad_abstain": 3200,
+      "bad_accept": 0,
+      "bad_flag": 0,
+      "bits": 3566021,
+      "clean_abstain": 28800,
+      "clean_accept": 0,
+      "clean_flag": 0,
+      "delivered": 0,
+      "exact_table": 0,
+      "extra_credits": 27497116,
+      "false_distrust": 0,
+      "false_trust": 0,
+      "max_pulses": 160,
+      "no_command": 96000,
+      "pulses": 6874279
+    },
+    "mixed": {
+      "bad_abstain": 0,
+      "bad_accept": 0,
+      "bad_flag": 3200,
+      "bits": 9112158,
+      "clean_abstain": 0,
+      "clean_accept": 28800,
+      "clean_flag": 0,
+      "delivered": 96000,
+      "exact_table": 96000,
+      "extra_credits": 67293708,
+      "false_distrust": 0,
+      "false_trust": 0,
+      "max_pulses": 460,
+      "no_command": 0,
+      "pulses": 16823427
+    },
+    "shuffle": {
+      "bad_abstain": 0,
+      "bad_accept": 0,
+      "bad_flag": 3200,
+      "bits": 123246124,
+      "clean_abstain": 0,
+      "clean_accept": 28800,
+      "clean_flag": 0,
+      "delivered": 96000,
+      "exact_table": 96000,
+      "extra_credits": 979167552,
+      "false_distrust": 0,
+      "false_trust": 0,
+      "max_pulses": 5845,
+      "no_command": 0,
+      "pulses": 244791888
+    },
+    "spoof": {
+      "bad_abstain": 0,
+      "bad_accept": 0,
+      "bad_flag": 3200,
+      "bits": 6497027,
+      "clean_abstain": 0,
+      "clean_accept": 28800,
+      "clean_flag": 0,
+      "delivered": 0,
+      "exact_table": 0,
+      "extra_credits": 50561164,
+      "false_distrust": 0,
+      "false_trust": 96000,
+      "max_pulses": 261,
+      "no_command": 0,
+      "pulses": 12640291
+    },
+    "substitute": {
+      "bad_abstain": 0,
+      "bad_accept": 3200,
+      "bad_flag": 0,
+      "bits": 6335264,
+      "clean_abstain": 0,
+      "clean_accept": 28800,
+      "clean_flag": 0,
+      "delivered": 96000,
+      "exact_table": 96000,
+      "extra_credits": 49914112,
+      "false_distrust": 0,
+      "false_trust": 0,
+      "max_pulses": 212,
+      "no_command": 0,
+      "pulses": 12478528
+    },
+    "target_slip": {
+      "bad_abstain": 0,
+      "bad_accept": 0,
+      "bad_flag": 3200,
+      "bits": 11018599,
+      "clean_abstain": 0,
+      "clean_accept": 28800,
+      "clean_flag": 0,
+      "delivered": 96000,
+      "exact_table": 96000,
+      "extra_credits": 80741980,
+      "false_distrust": 0,
+      "false_trust": 0,
+      "max_pulses": 365,
+      "no_command": 0,
+      "pulses": 20185495
+    }
+  },
+  "sources": {
+    "WALK.md": "417e0f754e1b62b27f39dd37f1be8f7a16c80e13d86fc18469394929d9b51a44",
+    "results.json": "16417547f0c377b134149fc7fe19f5580347103b45ee357fabdd20c49ba5d1f9",
+    "walk.py": "184deb47f3ef5fef5db514e1ed6a48393e2a04c978469617adff0798c034ac2f",
+    "walk_test.py": "302952f32ab2d4b00e61366e0b2628d5565645ee94a085c5d25f1d009b5465ca"
+  },
+  "tape": {
+    "bytes": 5395536,
+    "changed": 1687460,
+    "ledger": "f6433878958f174056efe5c630492c5852720f96c60ec3a9456c116e6282d607",
+    "loans": 320
+  }
+}
