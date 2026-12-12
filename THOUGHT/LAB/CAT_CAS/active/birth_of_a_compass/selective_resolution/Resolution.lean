@@ -489,4 +489,94 @@ theorem adaptiveRecovery {k : Nat} {axes : List Nat} {x y : Equation}
 #print axioms planCost
 #print axioms adaptiveRecovery
 
+-- A channel is the complete threshold sequence at a prime, with the
+-- occupied term included. The public threshold prefix cannot be corrupted.
+abbrev View := Nat → Nat → Prop × Prop × Prop
+def report (x : Equation) : View :=
+  fun p i => (p^i ∣ x.a, p^i ∣ x.b, p^i ∣ x.c)
+
+def ExceptAt (k : Nat) (x : Equation) (w : View) (p : Nat) : Prop :=
+  ∀ t, Prime t → ∀ i, i ≤ k ∨ t ≠ p → report x t i = w t i
+
+def OneFault (k : Nat) (x : Equation) (w : View) (p : Nat) : Prop :=
+  ExceptAt k x w p ∧ ∃ i, report x p i ≠ w p i
+
+theorem reportAgree {x y : Equation} {F : Nat → Prop} {k : Nat} :
+    Agree F k x y ↔
+    ∀ p, Prime p → ∀ i : Nat, i ≤ k ∨ F p → report x p i = report y p i := by
+  constructor
+  · intro h p hp i hi
+    exact Prod.ext (propext (h.1 p hp i hi))
+      (Prod.ext (propext (h.2.1 p hp i hi)) (propext (h.2.2 p hp i hi)))
+  · intro h
+    exact ⟨fun p hp i hi => Iff.of_eq (congrArg Prod.fst (h p hp i hi)),
+           fun p hp i hi => Iff.of_eq (congrArg (fun z => z.2.1) (h p hp i hi)),
+           fun p hp i hi => Iff.of_eq (congrArg (fun z => z.2.2) (h p hp i hi))⟩
+
+-- If a full vector with at most one altered channel still represents
+-- an equation, it represents the original one.
+theorem detectOne {k p : Nat} (hk : 0 < k) {x y : Equation}
+    (h : ExceptAt k x (report y) p) : x = y := by
+  have one : AtMostOneMissing (fun t => t ≠ p) := by
+    intro r s _ _ a b
+    exact (Classical.byContradiction a : r = p).trans (Classical.byContradiction b : s = p).symm
+  exact (fixedCriterion hk _).mpr one x y (reportAgree.mpr h)
+
+-- A splice of two valid exact views is one changed channel from each.
+-- It uses genuine exponent readings even on the altered channels.
+theorem ambiguousRepair {k p q : Nat} (hk : 0 < k)
+    (hp : Prime p) (hq : Prime q) (ne : p ≠ q) :
+    ∃ (x y : Equation) (w : View), x.c < y.c ∧ OneFault k x w p ∧ OneFault k y w q := by
+  obtain ⟨x,y,_,_,lt,h⟩ := collision (F := fun t => t ≠ p ∧ t ≠ q)
+    hk hp hq ne (fun t => t.1 rfl) (fun t => t.2 rfl)
+  have eq := reportAgree.mp h
+  let w : View := fun t => if t = p then report y t else report x t
+  have ex : ExceptAt k x w p := by
+    intro t ht i hi
+    by_cases e : t = p
+    · rw [show w t = report y t by simp [w,e]]
+      exact eq t ht i (.inl (hi.resolve_right (fun n => n e)))
+    · simp [w,e]
+  have ey : ExceptAt k y w q := by
+    intro t ht i hi
+    by_cases e : t = p
+    · simp [w,e]
+    · rw [show w t = report x t by simp [w,e]]
+      exact (eq t ht i (hi.imp_right (fun d => ⟨e,d⟩))).symm
+  refine ⟨x,y,w,lt,⟨ex,?_⟩,ey,?_⟩
+  · apply Classical.byContradiction
+    intro no
+    have all (t i : Nat) : report x t i = w t i := by
+      by_cases e : t = p
+      · subst t
+        exact Classical.byContradiction fun d => no ⟨i,d⟩
+      · simp [w,e]
+    have same : y = x := detectOne (p := q) hk fun t ht i hi =>
+      (ey t ht i hi).trans (all t i).symm
+    rw [same] at lt
+    omega
+  · apply Classical.byContradiction
+    intro no
+    have all (t : Nat) (ht : Prime t) (i : Nat) : report y t i = w t i := by
+      by_cases e : t = q
+      · subst t
+        exact Classical.byContradiction fun d => no ⟨i,d⟩
+      · exact ey t ht i (.inr e)
+    have same : x = y := detectOne (p := p) hk fun t ht i hi =>
+      (ex t ht i hi).trans (all t ht i).symm
+    rw [same] at lt
+    omega
+
+theorem noCorrection {k p q : Nat} (hk : 0 < k)
+    (hp : Prime p) (hq : Prime q) (ne : p ≠ q) :
+    ¬ ∃ decode : View → Equation, ∀ x w t, Prime t → OneFault k x w t → decode w = x := by
+  rintro ⟨decode,ok⟩
+  obtain ⟨x,y,w,lt,a,b⟩ := ambiguousRepair hk hp hq ne
+  rw [← ok x w p hp a, ← ok y w q hq b] at lt
+  omega
+
+#print axioms detectOne
+#print axioms ambiguousRepair
+#print axioms noCorrection
+
 end Resolution

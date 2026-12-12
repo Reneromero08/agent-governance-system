@@ -22,7 +22,8 @@ sys.path.insert(0, str(HERE.parents[3]/"FORMALGEN"))
 from formalgen import certify_lean_source, find_lean_binary
 
 EXPECTED = {"powers", "collision", "noUniform", "fixedCriterion", "finiteSupport",
-            "publicPlan", "planCost", "adaptiveRecovery"}
+            "publicPlan", "planCost", "adaptiveRecovery", "detectOne", "ambiguousRepair",
+            "noCorrection"}
 
 
 def verify():

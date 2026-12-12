@@ -1,12 +1,22 @@
 {
-  "code": "0460b35118e58e3bc99681fcf24e2e15f64ab01c5e46ef504644b6662ae10a3c",
+  "code": "6a373e59f167105b72832776f4dd7b7b6fa975d27c2f7d969d72b62447a3e497",
   "dependencies": {
     "adaptiveRecovery": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
+    "ambiguousRepair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "detectOne": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -17,6 +27,11 @@
       "Quot.sound"
     ],
     "fixedCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "noCorrection": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -41,7 +56,7 @@
     ]
   },
   "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
-  "lock": "1d4459badad8f7fc7167724f2145576caeae239c4c4643f1bcd117077d9c11a9",
+  "lock": "8e24f3680337c1ae62647f42939c2cc62c2e7f91c0d113274cdbfd85aa3d40e4",
   "status": "lean_kernel_verified",
-  "verifier": "410eeae2a1342983bf58df66b4379071131bd9aaca569c73c60d58fe0a8aaf3c"
+  "verifier": "c0a2a17dbafb02c13baafd01b903a923dd10835ce2be6e7f2d07e7315bee0999"
 }
