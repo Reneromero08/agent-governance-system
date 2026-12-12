@@ -1,5 +1,7 @@
 # Fourteen primes with stabilized waves on the 90 to 100 Maass band
 
+**The [sixteen-prime follow-up](#sixteen-prime-follow-up) got 69/69 end to end** on both improved wave grids at .03 with the same ±144 integration window.
+
 **The [fifteen-prime follow-up](#fifteen-prime-follow-up) also got 68/69 end to end** on both wave grids. It narrowed the sole matching miss.
 
 **Fourteen primes got 68 of 69 states end to end** on both wave grids. Every accepted identity passed the independent fourth-root check at .03.
@@ -35,6 +37,12 @@ Add the weight at prime 47. Keep the two improved wave observations, ±144 integ
 
 State 570 remained the sole matching miss. Its primary three-root gap fell from .057017912 to .035894170. Its fifteen-prime prediction differed from the independent first three roots by .035894527 and from the independent fourth root by .008259370. All 69 correct states ranked first, and the largest fourth-root error at a true label was .014878481. Replay and exact-decimal scoring verified both grids. [Fifteen-prime predictions and per-state scores](fifteen_prime.json)
 
+## Sixteen-prime follow-up
+
+Add the weight at prime 53 from the frozen coefficient table. Keep the original fifteen weights, both improved wave observations, the ±144 integration window, the .03 rules and the independent fourth-root references.
+
+Both wave grids identified all 69 states, and all 69 fourth-root predictions passed. Each grid accepted zero of 4,692 wrong pairs. State 570, the sole fifteen-prime miss, dropped from a first-three gap of .035894170 to .020906345. Its fourth-root error was .002412207. The largest matching gap was .020906345 for state 570, and the largest fourth-root error was .012307680 for state 549. Bytewise replay and independent decimal scoring reproduced the result. [Sixteen-prime predictions and per-state scores](sixteen_prime.json)
+
 ## Independent references and wave check
 
 Both [continuous Mellin schedules](../five_prime_validation/MELLIN_PROTOCOL.md) returned usable estimates for all 69 states. The largest mesh discrepancy was `9.91e-7` at state 608. An additional check at 192 bits with 64 Gauss nodes per interval and scan spacing 1/64 agreed with its finer recorded estimate within `2.61e-14`. The four old published benchmark rows matched within `4.7e-14`. [Independent reference roots](references.json) · [Published benchmark](https://arxiv.org/abs/1703.08863)
@@ -53,6 +61,7 @@ python3 -B run_band.py predict --check
 python3 -B run_band.py reference --check
 python3 -B run_band.py evaluate --check
 python3 -B fifteen_prime.py --check
+python3 -B sixteen_prime.py --check
 ```
 
 carrier: catalytic_tape
