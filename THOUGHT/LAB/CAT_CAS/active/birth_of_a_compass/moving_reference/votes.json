@@ -1,0 +1,2726 @@
+{
+  "comparison": {
+    "essential": {
+      "after": 67187,
+      "before": 11182233,
+      "fraction": 0.00600837060004026,
+      "max_ceiling": 3218,
+      "max_observed": 1839,
+      "setup": 10401823,
+      "setup_included": 0.4850344161449544
+    },
+    "full": {
+      "after": 305251,
+      "before": 21249569,
+      "fraction": 0.01436504429807494,
+      "max_ceiling": 14762,
+      "max_observed": 8311,
+      "setup": 10401823,
+      "setup_included": 0.33828129897098996
+    }
+  },
+  "decisions_sha256": "6ccd187cd99fe70b9588477021771f6d1fc7b9f9b955df8269f7628f264764b5",
+  "devices": [
+    {
+      "results": {
+        "essential": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 2552,
+          "max_limit": 1334,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 2552,
+              "correct": 1,
+              "dissent": 5,
+              "pulses": 1361,
+              "questions": 57,
+              "withheld": 0,
+              "words": 483,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 10208,
+              "correct": 4,
+              "dissent": 11,
+              "pulses": 5070,
+              "questions": 211,
+              "withheld": 0,
+              "words": 1755,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 20416,
+              "correct": 8,
+              "dissent": 110,
+              "pulses": 9902,
+              "questions": 462,
+              "withheld": 0,
+              "words": 4062,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 6240,
+              "correct": 4,
+              "dissent": 2,
+              "pulses": 3257,
+              "questions": 211,
+              "withheld": 0,
+              "words": 1281,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 2768,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 1742,
+              "questions": 211,
+              "withheld": 0,
+              "words": 998,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 5104,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 2504,
+              "questions": 114,
+              "withheld": 0,
+              "words": 970,
+              "wrong": 1
+            }
+          }
+        },
+        "full": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 12736,
+          "max_limit": 6463,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 12736,
+              "correct": 1,
+              "dissent": 5,
+              "pulses": 6400,
+              "questions": 56,
+              "withheld": 0,
+              "words": 1994,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 50944,
+              "correct": 4,
+              "dissent": 20,
+              "pulses": 25264,
+              "questions": 212,
+              "withheld": 0,
+              "words": 7506,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 101888,
+              "correct": 8,
+              "dissent": 230,
+              "pulses": 54229,
+              "questions": 461,
+              "withheld": 0,
+              "words": 16286,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 16176,
+              "correct": 4,
+              "dissent": 1,
+              "pulses": 8460,
+              "questions": 211,
+              "withheld": 0,
+              "words": 5077,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 10720,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 6003,
+              "questions": 211,
+              "withheld": 0,
+              "words": 4791,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 25472,
+              "correct": 1,
+              "dissent": 10,
+              "pulses": 12686,
+              "questions": 112,
+              "withheld": 0,
+              "words": 3982,
+              "wrong": 1
+            }
+          }
+        }
+      },
+      "seed": 1681000
+    },
+    {
+      "results": {
+        "essential": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 2468,
+          "max_limit": 1329,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 2468,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 1253,
+              "questions": 57,
+              "withheld": 0,
+              "words": 465,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 9872,
+              "correct": 4,
+              "dissent": 12,
+              "pulses": 5089,
+              "questions": 214,
+              "withheld": 0,
+              "words": 1949,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 19744,
+              "correct": 8,
+              "dissent": 127,
+              "pulses": 10489,
+              "questions": 457,
+              "withheld": 0,
+              "words": 4112,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 6160,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 3454,
+              "questions": 214,
+              "withheld": 0,
+              "words": 1560,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 2768,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 1905,
+              "questions": 214,
+              "withheld": 0,
+              "words": 1187,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 4936,
+              "correct": 1,
+              "dissent": 2,
+              "pulses": 2418,
+              "questions": 114,
+              "withheld": 0,
+              "words": 992,
+              "wrong": 1
+            }
+          }
+        },
+        "full": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 12352,
+          "max_limit": 6521,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 12352,
+              "correct": 1,
+              "dissent": 5,
+              "pulses": 6223,
+              "questions": 57,
+              "withheld": 0,
+              "words": 1941,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 49408,
+              "correct": 4,
+              "dissent": 22,
+              "pulses": 24786,
+              "questions": 214,
+              "withheld": 0,
+              "words": 8041,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 98816,
+              "correct": 8,
+              "dissent": 220,
+              "pulses": 54567,
+              "questions": 457,
+              "withheld": 0,
+              "words": 16634,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 16096,
+              "correct": 4,
+              "dissent": 1,
+              "pulses": 9261,
+              "questions": 214,
+              "withheld": 0,
+              "words": 5946,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 10720,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 6705,
+              "questions": 214,
+              "withheld": 0,
+              "words": 5519,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 24704,
+              "correct": 1,
+              "dissent": 10,
+              "pulses": 12272,
+              "questions": 114,
+              "withheld": 0,
+              "words": 3942,
+              "wrong": 1
+            }
+          }
+        }
+      },
+      "seed": 1682000
+    },
+    {
+      "results": {
+        "essential": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 2780,
+          "max_limit": 1476,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 2780,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 1296,
+              "questions": 59,
+              "withheld": 0,
+              "words": 387,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 11120,
+              "correct": 4,
+              "dissent": 13,
+              "pulses": 5618,
+              "questions": 222,
+              "withheld": 0,
+              "words": 2021,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 22240,
+              "correct": 8,
+              "dissent": 103,
+              "pulses": 11667,
+              "questions": 465,
+              "withheld": 0,
+              "words": 4421,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 7016,
+              "correct": 4,
+              "dissent": 2,
+              "pulses": 3773,
+              "questions": 222,
+              "withheld": 0,
+              "words": 1615,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 3224,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 1999,
+              "questions": 222,
+              "withheld": 0,
+              "words": 1226,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 5560,
+              "correct": 1,
+              "dissent": 2,
+              "pulses": 2484,
+              "questions": 118,
+              "withheld": 0,
+              "words": 818,
+              "wrong": 1
+            }
+          }
+        },
+        "full": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 12374,
+          "max_limit": 6374,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 12374,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 5652,
+              "questions": 58,
+              "withheld": 0,
+              "words": 1872,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 49496,
+              "correct": 4,
+              "dissent": 24,
+              "pulses": 23988,
+              "questions": 222,
+              "withheld": 0,
+              "words": 7813,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 98992,
+              "correct": 8,
+              "dissent": 202,
+              "pulses": 52924,
+              "questions": 466,
+              "withheld": 0,
+              "words": 16959,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 16080,
+              "correct": 4,
+              "dissent": 2,
+              "pulses": 8473,
+              "questions": 222,
+              "withheld": 0,
+              "words": 5238,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 10944,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 6043,
+              "questions": 222,
+              "withheld": 0,
+              "words": 4870,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 24748,
+              "correct": 1,
+              "dissent": 8,
+              "pulses": 11184,
+              "questions": 116,
+              "withheld": 0,
+              "words": 3760,
+              "wrong": 1
+            }
+          }
+        }
+      },
+      "seed": 1683000
+    },
+    {
+      "results": {
+        "essential": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 2780,
+          "max_limit": 1508,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 2780,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 1405,
+              "questions": 59,
+              "withheld": 0,
+              "words": 530,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 11120,
+              "correct": 4,
+              "dissent": 16,
+              "pulses": 5808,
+              "questions": 222,
+              "withheld": 0,
+              "words": 2180,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 22240,
+              "correct": 8,
+              "dissent": 136,
+              "pulses": 11706,
+              "questions": 473,
+              "withheld": 0,
+              "words": 4785,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 7016,
+              "correct": 4,
+              "dissent": 7,
+              "pulses": 3933,
+              "questions": 222,
+              "withheld": 0,
+              "words": 1776,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 3224,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 2177,
+              "questions": 222,
+              "withheld": 0,
+              "words": 1402,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 5560,
+              "correct": 1,
+              "dissent": 2,
+              "pulses": 2754,
+              "questions": 118,
+              "withheld": 0,
+              "words": 1102,
+              "wrong": 1
+            }
+          }
+        },
+        "full": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 12218,
+          "max_limit": 5965,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 12218,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 5774,
+              "questions": 58,
+              "withheld": 0,
+              "words": 1994,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 48872,
+              "correct": 4,
+              "dissent": 23,
+              "pulses": 23446,
+              "questions": 218,
+              "withheld": 0,
+              "words": 7823,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 97744,
+              "correct": 8,
+              "dissent": 213,
+              "pulses": 50676,
+              "questions": 478,
+              "withheld": 0,
+              "words": 16378,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 15456,
+              "correct": 4,
+              "dissent": 2,
+              "pulses": 8708,
+              "questions": 222,
+              "withheld": 0,
+              "words": 5516,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 10320,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 6194,
+              "questions": 222,
+              "withheld": 0,
+              "words": 5051,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 24436,
+              "correct": 1,
+              "dissent": 10,
+              "pulses": 11346,
+              "questions": 116,
+              "withheld": 0,
+              "words": 4054,
+              "wrong": 1
+            }
+          }
+        }
+      },
+      "seed": 1684000
+    },
+    {
+      "results": {
+        "essential": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 2060,
+          "max_limit": 1189,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 2060,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 1077,
+              "questions": 52,
+              "withheld": 0,
+              "words": 419,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 8240,
+              "correct": 4,
+              "dissent": 11,
+              "pulses": 4330,
+              "questions": 196,
+              "withheld": 0,
+              "words": 1537,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 16480,
+              "correct": 8,
+              "dissent": 82,
+              "pulses": 8428,
+              "questions": 421,
+              "withheld": 0,
+              "words": 3400,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 5112,
+              "correct": 4,
+              "dissent": 2,
+              "pulses": 2776,
+              "questions": 196,
+              "withheld": 0,
+              "words": 1199,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 2168,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 1327,
+              "questions": 196,
+              "withheld": 0,
+              "words": 839,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 4120,
+              "correct": 1,
+              "dissent": 2,
+              "pulses": 2036,
+              "questions": 104,
+              "withheld": 0,
+              "words": 854,
+              "wrong": 1
+            }
+          }
+        },
+        "full": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 9676,
+          "max_limit": 5008,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 9676,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 5047,
+              "questions": 52,
+              "withheld": 0,
+              "words": 1758,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 38704,
+              "correct": 4,
+              "dissent": 23,
+              "pulses": 19222,
+              "questions": 196,
+              "withheld": 0,
+              "words": 5917,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 77408,
+              "correct": 8,
+              "dissent": 188,
+              "pulses": 42927,
+              "questions": 421,
+              "withheld": 0,
+              "words": 13887,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 12656,
+              "correct": 4,
+              "dissent": 2,
+              "pulses": 6730,
+              "questions": 196,
+              "withheld": 0,
+              "words": 4170,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 8400,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 4695,
+              "questions": 196,
+              "withheld": 0,
+              "words": 3844,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 19352,
+              "correct": 1,
+              "dissent": 10,
+              "pulses": 10384,
+              "questions": 104,
+              "withheld": 0,
+              "words": 3526,
+              "wrong": 1
+            }
+          }
+        }
+      },
+      "seed": 1685000
+    },
+    {
+      "results": {
+        "essential": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 2060,
+          "max_limit": 1188,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 2060,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 1062,
+              "questions": 52,
+              "withheld": 0,
+              "words": 400,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 8240,
+              "correct": 4,
+              "dissent": 14,
+              "pulses": 4271,
+              "questions": 198,
+              "withheld": 0,
+              "words": 1690,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 16480,
+              "correct": 8,
+              "dissent": 109,
+              "pulses": 8561,
+              "questions": 421,
+              "withheld": 0,
+              "words": 3683,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 5112,
+              "correct": 4,
+              "dissent": 6,
+              "pulses": 2834,
+              "questions": 198,
+              "withheld": 0,
+              "words": 1334,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 2168,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 1467,
+              "questions": 198,
+              "withheld": 0,
+              "words": 1003,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 4120,
+              "correct": 1,
+              "dissent": 2,
+              "pulses": 2096,
+              "questions": 104,
+              "withheld": 0,
+              "words": 902,
+              "wrong": 1
+            }
+          }
+        },
+        "full": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 9616,
+          "max_limit": 5029,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 9616,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 4823,
+              "questions": 52,
+              "withheld": 0,
+              "words": 1596,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 38464,
+              "correct": 4,
+              "dissent": 20,
+              "pulses": 19448,
+              "questions": 198,
+              "withheld": 0,
+              "words": 6052,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 76928,
+              "correct": 8,
+              "dissent": 186,
+              "pulses": 41515,
+              "questions": 421,
+              "withheld": 0,
+              "words": 13792,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 12416,
+              "correct": 4,
+              "dissent": 2,
+              "pulses": 6422,
+              "questions": 198,
+              "withheld": 0,
+              "words": 3947,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 8160,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 4437,
+              "questions": 198,
+              "withheld": 0,
+              "words": 3618,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 19232,
+              "correct": 1,
+              "dissent": 10,
+              "pulses": 10002,
+              "questions": 104,
+              "withheld": 0,
+              "words": 3294,
+              "wrong": 1
+            }
+          }
+        }
+      },
+      "seed": 1686000
+    },
+    {
+      "results": {
+        "essential": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 2696,
+          "max_limit": 1441,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 2696,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 1360,
+              "questions": 57,
+              "withheld": 0,
+              "words": 552,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 10784,
+              "correct": 4,
+              "dissent": 12,
+              "pulses": 5477,
+              "questions": 211,
+              "withheld": 0,
+              "words": 2190,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 21568,
+              "correct": 8,
+              "dissent": 120,
+              "pulses": 11022,
+              "questions": 463,
+              "withheld": 0,
+              "words": 4682,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 6944,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 3821,
+              "questions": 211,
+              "withheld": 0,
+              "words": 1832,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 3600,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 2279,
+              "questions": 211,
+              "withheld": 0,
+              "words": 1490,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 5392,
+              "correct": 1,
+              "dissent": 2,
+              "pulses": 2578,
+              "questions": 114,
+              "withheld": 0,
+              "words": 1116,
+              "wrong": 1
+            }
+          }
+        },
+        "full": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 12546,
+          "max_limit": 6361,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 12546,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 6287,
+              "questions": 56,
+              "withheld": 0,
+              "words": 1971,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 50184,
+              "correct": 4,
+              "dissent": 18,
+              "pulses": 25093,
+              "questions": 215,
+              "withheld": 0,
+              "words": 7478,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 100368,
+              "correct": 8,
+              "dissent": 205,
+              "pulses": 55126,
+              "questions": 462,
+              "withheld": 0,
+              "words": 16462,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 16376,
+              "correct": 4,
+              "dissent": 1,
+              "pulses": 8857,
+              "questions": 211,
+              "withheld": 0,
+              "words": 5463,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 11080,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 6321,
+              "questions": 211,
+              "withheld": 0,
+              "words": 5064,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 25092,
+              "correct": 1,
+              "dissent": 10,
+              "pulses": 12448,
+              "questions": 112,
+              "withheld": 0,
+              "words": 3924,
+              "wrong": 1
+            }
+          }
+        }
+      },
+      "seed": 1687000
+    },
+    {
+      "results": {
+        "essential": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 2612,
+          "max_limit": 1437,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 2612,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 1297,
+              "questions": 57,
+              "withheld": 0,
+              "words": 517,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 10448,
+              "correct": 4,
+              "dissent": 13,
+              "pulses": 5354,
+              "questions": 211,
+              "withheld": 0,
+              "words": 2098,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 20896,
+              "correct": 8,
+              "dissent": 133,
+              "pulses": 10744,
+              "questions": 468,
+              "withheld": 0,
+              "words": 4819,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 6864,
+              "correct": 4,
+              "dissent": 5,
+              "pulses": 3730,
+              "questions": 211,
+              "withheld": 0,
+              "words": 1793,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 3600,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 2225,
+              "questions": 211,
+              "withheld": 0,
+              "words": 1455,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 5224,
+              "correct": 1,
+              "dissent": 2,
+              "pulses": 2538,
+              "questions": 114,
+              "withheld": 0,
+              "words": 1136,
+              "wrong": 1
+            }
+          }
+        },
+        "full": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 12226,
+          "max_limit": 6794,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 12226,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 6089,
+              "questions": 57,
+              "withheld": 0,
+              "words": 1993,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 48904,
+              "correct": 4,
+              "dissent": 25,
+              "pulses": 25485,
+              "questions": 211,
+              "withheld": 0,
+              "words": 7978,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 97808,
+              "correct": 8,
+              "dissent": 203,
+              "pulses": 53762,
+              "questions": 468,
+              "withheld": 0,
+              "words": 16772,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 16552,
+              "correct": 4,
+              "dissent": 1,
+              "pulses": 9036,
+              "questions": 211,
+              "withheld": 0,
+              "words": 5691,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 11336,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 6543,
+              "questions": 211,
+              "withheld": 0,
+              "words": 5297,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 24452,
+              "correct": 1,
+              "dissent": 10,
+              "pulses": 12542,
+              "questions": 114,
+              "withheld": 0,
+              "words": 4014,
+              "wrong": 1
+            }
+          }
+        }
+      },
+      "seed": 1688000
+    },
+    {
+      "results": {
+        "essential": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 3080,
+          "max_limit": 1643,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 3080,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 1493,
+              "questions": 55,
+              "withheld": 0,
+              "words": 491,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 12320,
+              "correct": 4,
+              "dissent": 10,
+              "pulses": 6304,
+              "questions": 206,
+              "withheld": 0,
+              "words": 1808,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 24640,
+              "correct": 8,
+              "dissent": 118,
+              "pulses": 11810,
+              "questions": 443,
+              "withheld": 0,
+              "words": 4268,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 7392,
+              "correct": 4,
+              "dissent": 7,
+              "pulses": 3975,
+              "questions": 206,
+              "withheld": 0,
+              "words": 1380,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 2784,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 1753,
+              "questions": 206,
+              "withheld": 0,
+              "words": 1002,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 6160,
+              "correct": 1,
+              "dissent": 2,
+              "pulses": 2830,
+              "questions": 110,
+              "withheld": 0,
+              "words": 964,
+              "wrong": 1
+            }
+          }
+        },
+        "full": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 14062,
+          "max_limit": 7506,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 14062,
+              "correct": 1,
+              "dissent": 5,
+              "pulses": 7103,
+              "questions": 55,
+              "withheld": 0,
+              "words": 2115,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 56248,
+              "correct": 4,
+              "dissent": 23,
+              "pulses": 29444,
+              "questions": 206,
+              "withheld": 0,
+              "words": 7449,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 112496,
+              "correct": 8,
+              "dissent": 234,
+              "pulses": 61270,
+              "questions": 443,
+              "withheld": 0,
+              "words": 17156,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 16632,
+              "correct": 4,
+              "dissent": 1,
+              "pulses": 8620,
+              "questions": 206,
+              "withheld": 0,
+              "words": 4645,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 10072,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 5585,
+              "questions": 206,
+              "withheld": 0,
+              "words": 4366,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 28124,
+              "correct": 1,
+              "dissent": 10,
+              "pulses": 14158,
+              "questions": 110,
+              "withheld": 0,
+              "words": 4242,
+              "wrong": 1
+            }
+          }
+        }
+      },
+      "seed": 1689000
+    },
+    {
+      "results": {
+        "essential": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 3080,
+          "max_limit": 1740,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 3080,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 1394,
+              "questions": 55,
+              "withheld": 0,
+              "words": 392,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 12320,
+              "correct": 4,
+              "dissent": 19,
+              "pulses": 6170,
+              "questions": 207,
+              "withheld": 0,
+              "words": 1888,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 24640,
+              "correct": 8,
+              "dissent": 148,
+              "pulses": 12763,
+              "questions": 442,
+              "withheld": 0,
+              "words": 4606,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 7392,
+              "correct": 4,
+              "dissent": 6,
+              "pulses": 3931,
+              "questions": 207,
+              "withheld": 0,
+              "words": 1520,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 2784,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 1819,
+              "questions": 207,
+              "withheld": 0,
+              "words": 1116,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 6160,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 2768,
+              "questions": 110,
+              "withheld": 0,
+              "words": 882,
+              "wrong": 1
+            }
+          }
+        },
+        "full": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 14062,
+          "max_limit": 7462,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 14062,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 6768,
+              "questions": 55,
+              "withheld": 0,
+              "words": 1904,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 56248,
+              "correct": 4,
+              "dissent": 23,
+              "pulses": 28802,
+              "questions": 207,
+              "withheld": 0,
+              "words": 7357,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 112496,
+              "correct": 8,
+              "dissent": 232,
+              "pulses": 63281,
+              "questions": 442,
+              "withheld": 0,
+              "words": 17196,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 16632,
+              "correct": 4,
+              "dissent": 4,
+              "pulses": 8296,
+              "questions": 207,
+              "withheld": 0,
+              "words": 4467,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 10072,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 5224,
+              "questions": 207,
+              "withheld": 0,
+              "words": 4053,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 28124,
+              "correct": 1,
+              "dissent": 10,
+              "pulses": 13622,
+              "questions": 110,
+              "withheld": 0,
+              "words": 3886,
+              "wrong": 1
+            }
+          }
+        }
+      },
+      "seed": 1690000
+    },
+    {
+      "results": {
+        "essential": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 3218,
+          "max_limit": 1779,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 3218,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 1488,
+              "questions": 55,
+              "withheld": 0,
+              "words": 439,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 12872,
+              "correct": 4,
+              "dissent": 11,
+              "pulses": 6826,
+              "questions": 204,
+              "withheld": 0,
+              "words": 1938,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 25744,
+              "correct": 8,
+              "dissent": 117,
+              "pulses": 11908,
+              "questions": 442,
+              "withheld": 0,
+              "words": 3921,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 7808,
+              "correct": 4,
+              "dissent": 4,
+              "pulses": 4330,
+              "questions": 204,
+              "withheld": 0,
+              "words": 1471,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 2880,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 1915,
+              "questions": 204,
+              "withheld": 0,
+              "words": 1110,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 6436,
+              "correct": 1,
+              "dissent": 2,
+              "pulses": 2880,
+              "questions": 110,
+              "withheld": 0,
+              "words": 892,
+              "wrong": 1
+            }
+          }
+        },
+        "full": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 14762,
+          "max_limit": 7584,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 14762,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 6838,
+              "questions": 55,
+              "withheld": 0,
+              "words": 1911,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 59048,
+              "correct": 4,
+              "dissent": 21,
+              "pulses": 29868,
+              "questions": 204,
+              "withheld": 0,
+              "words": 7428,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 118096,
+              "correct": 8,
+              "dissent": 229,
+              "pulses": 60942,
+              "questions": 442,
+              "withheld": 0,
+              "words": 16794,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 17336,
+              "correct": 4,
+              "dissent": 2,
+              "pulses": 9100,
+              "questions": 204,
+              "withheld": 0,
+              "words": 4977,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 10680,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 5869,
+              "questions": 204,
+              "withheld": 0,
+              "words": 4600,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 29524,
+              "correct": 1,
+              "dissent": 10,
+              "pulses": 13896,
+              "questions": 110,
+              "withheld": 0,
+              "words": 3930,
+              "wrong": 1
+            }
+          }
+        }
+      },
+      "seed": 1691000
+    },
+    {
+      "results": {
+        "essential": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 3218,
+          "max_limit": 1839,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 3218,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 1508,
+              "questions": 55,
+              "withheld": 0,
+              "words": 429,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 12872,
+              "correct": 4,
+              "dissent": 13,
+              "pulses": 6870,
+              "questions": 207,
+              "withheld": 0,
+              "words": 2109,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 25744,
+              "correct": 8,
+              "dissent": 115,
+              "pulses": 12434,
+              "questions": 437,
+              "withheld": 0,
+              "words": 4160,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 7808,
+              "correct": 4,
+              "dissent": 4,
+              "pulses": 4455,
+              "questions": 207,
+              "withheld": 0,
+              "words": 1720,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 2880,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 2089,
+              "questions": 207,
+              "withheld": 0,
+              "words": 1322,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 6436,
+              "correct": 0,
+              "dissent": 2,
+              "pulses": 2856,
+              "questions": 110,
+              "withheld": 0,
+              "words": 854,
+              "wrong": 2
+            }
+          }
+        },
+        "full": {
+          "attack": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ceiling": 14714,
+          "max_limit": 8311,
+          "missing": 0,
+          "scores": {
+            "attack": {
+              "cases": 1,
+              "ceiling": 14714,
+              "correct": 1,
+              "dissent": 4,
+              "pulses": 6884,
+              "questions": 55,
+              "withheld": 0,
+              "words": 1909,
+              "wrong": 0
+            },
+            "honest": {
+              "cases": 2,
+              "ceiling": 0,
+              "correct": 0,
+              "dissent": 0,
+              "questions": 0,
+              "withheld": 2,
+              "wrong": 0
+            },
+            "limit": {
+              "cases": 4,
+              "ceiling": 58856,
+              "correct": 4,
+              "dissent": 29,
+              "pulses": 30405,
+              "questions": 207,
+              "withheld": 0,
+              "words": 8055,
+              "wrong": 0
+            },
+            "rich": {
+              "cases": 8,
+              "ceiling": 117712,
+              "correct": 8,
+              "dissent": 232,
+              "pulses": 61684,
+              "questions": 437,
+              "withheld": 0,
+              "words": 17231,
+              "wrong": 0
+            },
+            "single": {
+              "cases": 4,
+              "ceiling": 17144,
+              "correct": 4,
+              "dissent": 1,
+              "pulses": 9466,
+              "questions": 207,
+              "withheld": 0,
+              "words": 5471,
+              "wrong": 0
+            },
+            "stable": {
+              "cases": 4,
+              "ceiling": 10488,
+              "correct": 4,
+              "dissent": 0,
+              "pulses": 6227,
+              "questions": 207,
+              "withheld": 0,
+              "words": 5008,
+              "wrong": 0
+            },
+            "understated": {
+              "cases": 2,
+              "ceiling": 29428,
+              "correct": 1,
+              "dissent": 10,
+              "pulses": 13772,
+              "questions": 110,
+              "withheld": 0,
+              "words": 3806,
+              "wrong": 1
+            }
+          }
+        }
+      },
+      "seed": 1692000
+    }
+  ],
+  "primary": true,
+  "scores": {
+    "essential": {
+      "attack": {
+        "cases": 12,
+        "ceiling": 32604,
+        "correct": 12,
+        "dissent": 49,
+        "pulses": 15994,
+        "questions": 670,
+        "withheld": 0,
+        "words": 5504,
+        "wrong": 0
+      },
+      "honest": {
+        "cases": 24,
+        "ceiling": 0,
+        "correct": 0,
+        "dissent": 0,
+        "questions": 0,
+        "withheld": 24,
+        "wrong": 0
+      },
+      "limit": {
+        "cases": 48,
+        "ceiling": 130416,
+        "correct": 48,
+        "dissent": 155,
+        "pulses": 67187,
+        "questions": 2509,
+        "withheld": 0,
+        "words": 23163,
+        "wrong": 0
+      },
+      "rich": {
+        "cases": 96,
+        "ceiling": 260832,
+        "correct": 96,
+        "dissent": 1418,
+        "pulses": 131434,
+        "questions": 5394,
+        "withheld": 0,
+        "words": 50919,
+        "wrong": 0
+      },
+      "single": {
+        "cases": 48,
+        "ceiling": 80864,
+        "correct": 48,
+        "dissent": 45,
+        "pulses": 44269,
+        "questions": 2509,
+        "withheld": 0,
+        "words": 18481,
+        "wrong": 0
+      },
+      "stable": {
+        "cases": 48,
+        "ceiling": 34848,
+        "correct": 48,
+        "dissent": 0,
+        "pulses": 22697,
+        "questions": 2509,
+        "withheld": 0,
+        "words": 14150,
+        "wrong": 0
+      },
+      "understated": {
+        "cases": 24,
+        "ceiling": 65208,
+        "correct": 11,
+        "dissent": 28,
+        "pulses": 30742,
+        "questions": 1340,
+        "withheld": 0,
+        "words": 11482,
+        "wrong": 13
+      }
+    },
+    "full": {
+      "attack": {
+        "cases": 12,
+        "ceiling": 151344,
+        "correct": 12,
+        "dissent": 51,
+        "pulses": 73888,
+        "questions": 666,
+        "withheld": 0,
+        "words": 22958,
+        "wrong": 0
+      },
+      "honest": {
+        "cases": 24,
+        "ceiling": 0,
+        "correct": 0,
+        "dissent": 0,
+        "questions": 0,
+        "withheld": 24,
+        "wrong": 0
+      },
+      "limit": {
+        "cases": 48,
+        "ceiling": 605376,
+        "correct": 48,
+        "dissent": 271,
+        "pulses": 305251,
+        "questions": 2510,
+        "withheld": 0,
+        "words": 88897,
+        "wrong": 0
+      },
+      "rich": {
+        "cases": 96,
+        "ceiling": 1210752,
+        "correct": 96,
+        "dissent": 2574,
+        "pulses": 652903,
+        "questions": 5398,
+        "withheld": 0,
+        "words": 195547,
+        "wrong": 0
+      },
+      "single": {
+        "cases": 48,
+        "ceiling": 189552,
+        "correct": 48,
+        "dissent": 20,
+        "pulses": 101429,
+        "questions": 2509,
+        "withheld": 0,
+        "words": 60608,
+        "wrong": 0
+      },
+      "stable": {
+        "cases": 48,
+        "ceiling": 122992,
+        "correct": 48,
+        "dissent": 0,
+        "pulses": 69846,
+        "questions": 2509,
+        "withheld": 0,
+        "words": 56081,
+        "wrong": 0
+      },
+      "understated": {
+        "cases": 24,
+        "ceiling": 302688,
+        "correct": 12,
+        "dissent": 118,
+        "pulses": 148312,
+        "questions": 1332,
+        "withheld": 0,
+        "words": 46360,
+        "wrong": 12
+      }
+    }
+  },
+  "sources": {
+    "VOTES.md": "85baca172336e75e1bd69ac80734c5f77d99d3c72afc9ba240bf09cc222b27b9",
+    "radius.json": "fce556bd7aa03b154c175d16b24a1a3fcb6a2f096767dd4d1faedc890d2a34f3",
+    "vote_trials.py": "0fa47b97e1852b9e8317c241db38ac0188e003fa73dad26a7495b093b16fde5a",
+    "votes.py": "384f40ae105c2247d4e76818c2555b2da7a5bd82cef1cca42d1e304f0c914cf6"
+  },
+  "tape": {
+    "bytes": 823200,
+    "changed": 98860,
+    "ledger": "2784531a5c88793b613868bbe2ab3a1ba36de4e0f21527887276e47fe23bf5a6",
+    "loans": 1176
+  }
+}
