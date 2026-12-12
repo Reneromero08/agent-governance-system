@@ -1,5 +1,7 @@
 # Twelve primes with stabilized waves on the 80 to 90 Maass band
 
+**The [thirteen-prime follow-up](#thirteen-prime-follow-up) got 61/62 end to end** on both improved wave grids at .03 with the same ±144 integration window.
+
 **Twelve primes got 59 of 62 states end to end** at .03 on both wave grids. Every accepted identity passed the independent fourth-root check. Three intended pairs exceeded the matching tolerance.
 
 FRAME: calibration
@@ -30,6 +32,17 @@ The three intended pairs below missed the matching cutoff on both grids. Their p
 
 All 62 fitted spectral parameters were in-band and within `1.59e-6` of their published values. The largest fourth-root error among accepted identities was .028543882. [Per-state scores](results.json)
 
+## Thirteen-prime follow-up
+
+Add the weight at prime 41. Keep both wave observations, the spectral search from 8 through 92, the ±144 inverse Mellin integration, the .03 rules and the independent fourth-root references.
+
+| Prime weights | Correct identities | Correct identity and fourth | Wrong pairs accepted (of 3,782) | Fourth at true label |
+|---|---:|---:|---:|---:|
+| 12 | 59/62 | 59/62 | 0 | 61/62 |
+| 13 | 61/62 | 61/62 | 0 | 62/62 |
+
+Thirteen recovered states 422 and 444. State 373 was the sole matching miss, with a first-three gap of .033474037 on the primary wave grid and .033473281 against the independent first three roots. Its fourth-root prediction was within .002676491 of the independent reference. The intended state ranked first on all 62 queries, and the largest fourth error on true labels was .018619745. Bytewise replay and independent decimal checks reproduced both grids' decisions. [Thirteen-prime predictions and per-state scores](thirteen_prime.json)
+
 ## Independent reference and wave accuracy
 
 Both [Mellin reference schedules](../five_prime_validation/MELLIN_PROTOCOL.md) returned usable estimates on all 62 states and reproduced all 16 published benchmark ordinates within `4.7e-14`. The two stabilized wave fits agreed on the first four roots within `4.9e-8`. The primary wave's largest first-three discrepancy against the independent reference was `1.40e-6`. The three matching misses are visible in the arithmetic predictions against the independent roots. [Independent reference estimates](references.json) · [Published benchmark](https://arxiv.org/abs/1703.08863)
@@ -45,6 +58,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python3 -B run_band.py predict --check
 python3 -B run_band.py reference --check
 python3 -B run_band.py evaluate --check
+python3 -B thirteen_prime.py --check
 ```
 
 carrier: catalytic_tape
