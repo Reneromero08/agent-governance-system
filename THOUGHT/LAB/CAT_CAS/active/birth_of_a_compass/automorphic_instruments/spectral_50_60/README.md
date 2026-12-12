@@ -51,6 +51,8 @@ Add the weight at prime 29. Reuse the 38-state panel, sealed wave observations, 
 
 State 170, the nine-prime miss, had the largest intended three-root gap at .020808111 and a fourth error of .00733953. The closest wrong pair was .122178212 away. Fourth-root error had a median of .00246171 and a maximum of .01126793, compared with .00308312 and .02989382 at nine primes. The prediction and scoring replay reproduced the result byte for byte. [Ten-prime predictions and per-state scores](ten_prime.json)
 
+On the [60 to 70 transfer band](../spectral_60_70/README.md), the frozen wave instrument gave 31/47 end to end. A higher-resolution wave reconstruction raised that to 44/47 with the same ten-prime predictions.
+
 ## Independent reference and verification
 
 The two [Mellin reference schedules](../five_prime_validation/MELLIN_PROTOCOL.md) agreed on all 38 rows and reproduced the 16 old published benchmark ordinates within `4.7e-14`. The largest wave discrepancies against those references in the new band were .00092923 for the first three roots and .00083435 for the fourth. The largest held-out collocation residual was .00062735. The references use rounded catalogue data and independently bracketed numerical crossings. [Reference estimates](references.json) · [Published benchmark](https://arxiv.org/abs/1703.08863)
