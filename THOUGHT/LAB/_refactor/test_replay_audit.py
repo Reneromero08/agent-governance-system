@@ -66,6 +66,62 @@ class ReplayTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "computed loader"):
             replay.snapshot(self.g, self.case)
 
+    def test_separate_numerical_driver_closure_is_checked(self):
+        driver = self.home / "numeric.py"
+        dep = self.home / "support.py"
+        self.g.sha.update({driver: "a" * 64, dep: "b" * 64})
+        self.g.edge(driver, dep, "imports")
+        self.g.edge(self.record, driver, "hash_ref")
+        case = replay.Case(self.entry, self.case.revision, self.case.records, (), drivers=(driver.name,))
+        saved = replay.snapshot(self.g, case)
+        self.assertIn(str(driver), saved["recorded"])
+        self.assertIn(str(dep), saved["supplemental"])
+        del self.g.sha[dep]
+        with self.assertRaisesRegex(ValueError, "Missing inputs"):
+            replay.snapshot(self.g, case)
+
+    def test_frozen_proofs_and_upstream_results_select_checks_even_without_live_edges(self):
+        names = ("radical_readout", "selective_resolution", "coherent_substitution",
+                 "intervention_calibration", "shared_world", "new_measurements", "commitment_distance")
+        saved = {n: replay.read_manifest(n) for n in names}
+        for name in names:
+            case = replay.CASES[name]
+            if name == "coherent_substitution":
+                continue
+            lean, = [p for p in replay.frozen_files(saved[name])
+                     if p.suffix == ".lean" and p.parent == case.entry.parent]
+            group, = replay.effects(self.g, [lean], {name: saved[name]})
+            self.assertEqual(group["case"], name)
+            self.assertIn("python3 -B verify.py" + ("" if name == "commitment_distance" else " --check"),
+                          group["commands"])
+            self.assertTrue(any(case.alternative.stem in cmd for cmd in group["commands"]))
+            self.assertNotIn(case.alternative, replay.frozen_files(saved[name]))
+        start = replay.COMPASS / "selective_resolution/results.json"
+        groups = replay.effects(self.g, [start], saved)
+        self.assertEqual({group["case"] for group in groups}, set(names[1:6]))
+        self.assertTrue(all(group["commands"] for group in groups))
+
+    def test_composed_proof_finds_only_its_local_checker_even_after_source_drift(self):
+        source = self.home / "First.lean"
+        other = self.home.parent / "combined"
+        verify = other / "verify.py"
+        receipt = other / "verification.json"
+        data = {replay.LAB / source: b"-- changed", replay.LAB / verify:
+                b'"""Standalone\nREPRO: python3 -B verify.py --check\n"""',
+                replay.LAB / receipt: json.dumps(dict(status="lean_kernel_verified", sources={
+                    "verify.py": "a"*64, f"../{self.home.name}/First.lean": "b"*64})).encode()}
+        inventory = b"\0".join(str(p).encode() for p in data)
+        with patch.object(replay.graph, "git", return_value=inventory), \
+             patch.object(replay.graph, "regular", return_value=True), \
+             patch.object(Path, "read_bytes", lambda p: data[p.relative_to(replay.graph.ROOT)]), \
+             patch.object(replay.graph, "digest", lambda p: hashlib.sha256(data[p]).hexdigest()), \
+             patch.object(Path, "stat") as stat:
+            stat.return_value.st_size = 42
+            graph = replay.live()
+        groups = {g["directory"]: g for g in replay.effects(graph, [source], {})}
+        self.assertEqual(groups[str(other)]["commands"], ["python3 -B verify.py --check"])
+        self.assertFalse(graph.records[receipt])
+
     def test_reverse_impact_includes_tests_but_not_unrelated_experiments(self):
         test = self.home / "test_panel.py"
         self.g.edge(test, self.entry, "imports")

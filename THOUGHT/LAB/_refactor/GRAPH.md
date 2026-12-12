@@ -93,6 +93,13 @@ python3 -B _refactor/replay_audit.py inspect "$bands/spectral_160_170/evaluate_b
 | rule_recall | 68 | 19 | `050c51f4` |
 | challenge_memory | 71 | 20 | `e385ff17` |
 | timing_inquiry | 75 | 20 | `5a18eea5` |
+| commitment_distance | 83 | 21 | `993fa12c` |
+| radical_readout | 3 | 13 | `cb76c808` |
+| selective_resolution | 7 | 14 | `158c08e3` |
+| coherent_substitution | 10 | 1 | `098f898e` |
+| intervention_calibration | 13 | 13 | `f13b9233` |
+| shared_world | 15 | 13 | `39e24811` |
+| new_measurements | 10 | 13 | `c48b8c6c` |
 
 The two spectral cases share the same six supplemental files. The strategy
 case follows the shared verifier through FormalGen and its receipt loader.
@@ -102,7 +109,9 @@ original `hash_ref` links. A supplemental hash establishes which bytes were
 in Git at that revision. It cannot establish which code ran historically.
 
 For a new replay, register its entry, evidence roots, full Git revision,
-support files and reviewed checks in `CASES`. Run `snapshot CASE` to print
+support files and reviewed checks in `CASES`. List separate numerical drivers
+in `drivers` when the verifier does not import them. The audit follows the
+imports of each driver. Run `snapshot CASE` to print
 a candidate manifest after Git verification. Save a reviewed new baseline
 under `_refactor/replay_manifests/` and run `audit`. Preserve earlier baselines
 when an experiment changes.
@@ -289,6 +298,58 @@ The Timing Inquiry audit checks threshold selection and the control coin
 against the frozen training totals. To reproduce the fit from the earlier
 streams, run `python3 -B train_timing.py` in
 [Timing Inquiry](../CAT_CAS/active/birth_of_a_compass/timing_inquiry).
+
+### Commitment Distance
+
+The [independent replay](../CAT_CAS/tools/audit_compass_distance.py) uses the
+shared query observer. Its live forecast and stored word allow each threshold
+to be scored separately. The graph reaches 9 Python files in 2 directories,
+compared with 80 in 25 directories for the historical `audit_distance.py`.
+The [manifest](replay_manifests/commitment_distance.json) preserves the
+historical verifier and transfer driver at `993fa12c`.
+
+The replay recovered the 491,520 training choices from Timing Inquiry and
+searched all 698 candidates. It then used the paid journal to reproduce
+430,080 held-out choices. It checked the action digest and forecast
+commitment before opening held-out measurements. All 64 stream records,
+48 score groups, five paired comparisons with 20,000 resamples, and the
+audit receipt matched byte for byte. The fit failed both registered tests
+of learned distance. The supplied one-match lead passed its controls.
+
+```sh
+python3 -B -m CAT_CAS.tools.audit_compass_distance
+python3 -B _refactor/replay_audit.py audit commitment_distance
+python3 -B _refactor/replay_audit.py impact CAT_CAS/_lib/compass_query_audit.py
+```
+
+### Standalone Lean receipts and numerical checks
+
+The [shared checker](../CAT_CAS/tools/audit_compass_proofs.py) pins each
+receipt before reading the theorem names. It checks the original verifier
+and Lean source hashes, then reruns the [kernel check](../CAT_CAS/_lib/compass_verification.py)
+and compares the exact version, dependencies, status and both certificate
+hashes. Radical Readout (6 statements), Selective Resolution (25),
+Intervention Calibration (14), Shared World (12) and New Measurements (13)
+matched all 70 reports. Keep the numerical checks in the impact plan,
+including Radical Readout's comparison of Lean literals to the computed
+tables. Selective Resolution's full census requires the
+[published table in managed Scratch](../CAT_CAS/active/birth_of_a_compass/selective_resolution/README.md#reproduction).
+Its SHA-256 and all 1,663,449 rows were checked.
+
+Changing Selective Resolution's results selects Coherent Substitution,
+Intervention Calibration, Shared World and New Measurements as well.
+For composed proofs, a verification receipt that lists its verifier and
+Lean sources also supplies an impact link. This keeps Blind Refinement's
+checker visible after edits to `Measurement.lean`. The path alone cannot
+establish that a hash still matches.
+
+```sh
+compass=CAT_CAS/active/birth_of_a_compass
+python3 -B -m CAT_CAS.tools.audit_compass_proofs
+python3 -B _refactor/replay_audit.py impact "$compass/new_measurements/Measurement.lean"
+python3 -B _refactor/replay_audit.py impact "$compass/selective_resolution/results.json"
+python3 -B -m pytest -p no:cacheprovider -q CAT_CAS/tests/test_compass_distance.py CAT_CAS/tests/test_compass_proofs.py
+```
 
 ### Compass measurement generation · 2026-12-12
 

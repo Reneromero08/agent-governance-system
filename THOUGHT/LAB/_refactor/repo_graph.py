@@ -216,6 +216,19 @@ class Graph:
             return
         if not isinstance(obj, dict):
             return
+        # A composed Lean receipt hashes the expanded program, which need
+        # not exist on disk. Its explicit source paths still tell us which
+        # verifier to rerun after an edit breaks a recorded hash match.
+        sources = obj.get("sources")
+        verifier = src.with_name("verify.py")
+        if (src.name == "verification.json" and src.is_relative_to(CAT)
+                and obj.get("status") == "lean_kernel_verified" and isinstance(sources, dict)
+                and verifier in self.paths and SHA256.fullmatch(str(sources.get("verify.py")))):
+            for name, sha in sources.items():
+                if name.endswith(".lean") and SHA256.fullmatch(str(sha)):
+                    lean = Path(os.path.normpath(src.parent / name))
+                    if lean.is_relative_to(CAT) and lean in self.paths:
+                        self.add(verifier, lean, "proof_source", "inferred", detail=str(src))
         cert = obj.get("formalgen_certification")
         if isinstance(cert, dict) and isinstance(cert.get("mechanism_file"), str):
             self.add(src, relative(src, cert["mechanism_file"], self.paths), "evidence_for", "explicit")

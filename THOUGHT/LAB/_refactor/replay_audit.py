@@ -39,11 +39,64 @@ class Case:
     # A later implementation can trigger parity checks without being
     # misrepresented as part of the historical evidence.
     alternative: Path | None = None
+    # Some Lean verifiers never import the numerical driver. Both closures
+    # matter when selecting checks or detecting a changed replay dependency.
+    drivers: tuple = ()
+
+
+def proof_case(name, revision, drivers, checks, records=()):
+    return Case(
+        COMPASS / name / "verify.py", revision,
+        ("verification.json", "results.json", *records),
+        (*checks, "python3 -B verify.py --check",
+         f"(cd ../../../.. && python3 -B -m CAT_CAS.tools.audit_compass_proofs {name})"),
+        ("README.md", "../../../_lib/lean/lean-toolchain"),
+        alternative=Path("CAT_CAS/tools/audit_compass_proofs.py"), drivers=drivers)
 
 
 # Result-producing commits. Checks are reviewed commands, relative to the
 # experiment directory. These are printed only, never passed to a shell.
 CASES = {
+    "commitment_distance": Case(
+        COMPASS / "commitment_distance/verify.py",
+        "993fa12c0cec8d783f4600f9d5316923de1e501d",
+        ("evidence_search.json", "evidence_lead.json"),
+        ("python3 -B -m unittest -v test_distance", "python3 -B transfer.py --check",
+         "python3 -B verify.py", "python3 -B ../../../../FORMALGEN/cli.py audit . --strict",
+         "(cd ../../../.. && python3 -B -m CAT_CAS.tools.audit_compass_distance)"),
+        ("test_distance.py", "distance_search.mechanism.json", "distance_lead.mechanism.json",
+         "README.md", "diagnose.py", "diagnosis.json", "plot_distance.py", "distance.png",
+         "../../../../FORMALGEN/cli.py", "../../../_lib/lean/lean-toolchain"),
+        alternative=Path("CAT_CAS/tools/audit_compass_distance.py"), drivers=("transfer.py",)),
+    "radical_readout": proof_case(
+        "radical_readout", "cb76c808a7dd44220ece9738aa3d1cf8a4b14e6f",
+        ("radical.py",), ("python3 -B radical.py --check",)),
+    "selective_resolution": proof_case(
+        "selective_resolution", "158c08e31916a20be5e994ae10d64a6352c8f021",
+        ("run.py", "faults.py", "test_resolution.py"),
+        ("python3 -B test_resolution.py -v", "python3 -B faults.py --check",
+         'python3 -B run.py --check --table "${TMPDIR:?managed Scratch required}/s16.txt"'),
+        ("faults.json",)),
+    "coherent_substitution": Case(
+        COMPASS / "coherent_substitution/experiment.py",
+        "098f898ed290309cf67da5cbd3b0109a700aa019",
+        ("results.json", "followup.json"),
+        ("python3 -B experiment.py --check", "python3 -B followup.py --check",
+         "python3 -B test_coherence.py -v"),
+        ("README.md",), drivers=("followup.py", "test_coherence.py")),
+    "intervention_calibration": proof_case(
+        "intervention_calibration", "f13b9233d559c363f96530545beb59dddf928029",
+        ("experiment.py", "walk_test.py", "test_calibration.py"),
+        ("python3 -B experiment.py --check", "python3 -B walk_test.py --check",
+         "python3 -B test_calibration.py -v"), ("walk.json",)),
+    "shared_world": proof_case(
+        "shared_world", "39e2481154fa7aebedb6bbf51468e0866733c043",
+        ("experiment.py", "test_shared.py"),
+        ("python3 -B experiment.py --check", "python3 -B test_shared.py -v")),
+    "new_measurements": proof_case(
+        "new_measurements", "c48b8c6c45aa497d924e6783617fe482090b077d",
+        ("experiment.py", "test_measurement.py"),
+        ("python3 -B experiment.py --check", "python3 -B test_measurement.py -v")),
     "spectral_150_160": Case(
         BANDS / "spectral_150_160/transfer_check.py",
         "60adbe7b34afdf1e6867453c86bcfcbc8f389d9a",
@@ -174,10 +227,11 @@ class Dependencies:
             return
         self.reverse[dst].add(src)
 
-    def coverage(self, entry, records):
-        if entry.suffix != ".py" or not records or any(p.suffix != ".json" for p in records):
+    def coverage(self, entry, records, drivers=()):
+        scripts = [entry, *drivers]
+        if any(p.suffix != ".py" for p in scripts) or not records or any(p.suffix != ".json" for p in records):
             raise ValueError("Expected a Python entry point and one or more JSON records")
-        scripts = closure([entry], self.code)
+        scripts = closure(scripts, self.code)
         evidence = closure(records, self.records)
         missing = (scripts | evidence) - self.sha.keys()
         if missing:
@@ -225,6 +279,8 @@ def live(scope=COMPASS):
                 sha = hashlib.sha256(data).hexdigest()
                 if path.suffix == ".py":
                     scanner.code(src, data)
+                    if path.name == "verify.py" and b"REPRO: python3 -B verify.py --check" in data.splitlines():
+                        info.instructions[path].append("python3 -B verify.py --check")
                     pending.update(Path(d) for d, kind in db.execute(
                         "SELECT dst,kind FROM edges WHERE src=?", (str(src),)) if kind in CODE)
                 elif path.suffix == ".json":
@@ -256,7 +312,7 @@ def live(scope=COMPASS):
 def snapshot(info, case):
     home = case.entry.parent
     roots = [home / name for name in case.records]
-    scripts, evidence = info.coverage(case.entry, roots)
+    scripts, evidence = info.coverage(case.entry, roots, [home / name for name in case.drivers])
     extras = {local(os.path.normpath(home / p)) for p in case.support}
     paths = scripts | evidence | extras
     absent = paths - info.sha.keys()

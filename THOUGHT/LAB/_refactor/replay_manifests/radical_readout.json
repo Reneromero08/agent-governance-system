@@ -1,0 +1,37 @@
+{
+  "entry": "CAT_CAS/active/birth_of_a_compass/radical_readout/verify.py",
+  "recorded": {
+    "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/apparatus.py": "b419201c6f717ee7080466319902387b368985f826d60af43cc27ff2168ae955",
+    "CAT_CAS/active/birth_of_a_compass/radical_readout/radical.py": "40359aac32530264d5c9619ea4fa8ac8514bb4c13290116b602651943de03554",
+    "CAT_CAS/active/birth_of_a_compass/radical_readout/verify.py": "b63411264e9358a2f454c3a182d56642bdc0a79661e8dfa9a2d5f3b11fe7145c"
+  },
+  "records": [
+    "CAT_CAS/active/birth_of_a_compass/radical_readout/verification.json",
+    "CAT_CAS/active/birth_of_a_compass/radical_readout/results.json"
+  ],
+  "revision": "cb76c808a7dd44220ece9738aa3d1cf8a4b14e6f",
+  "schema": "lab.replay.v1",
+  "supplemental": {
+    "CAT_CAS/_lib/evidence_custody.py": "a0133086dce1a36b95101ce72183646c5708d605341a77827652c8f614dba0af",
+    "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "FORMALGEN/formalgen/__init__.py": "8af7f04e0646fd64a6e3b871694badd3630fef9144b58479606d2f404a6e47bf",
+    "FORMALGEN/formalgen/composer.py": "6eb917ff7dc9536080d695c1865e19ad76b4d18924f750e04432584a2726c487",
+    "FORMALGEN/formalgen/compositional_graph.py": "e0c78650210ba3dfe1bd1df86c10a95d54bf2d50189583f509575dd39758b79f",
+    "FORMALGEN/formalgen/diagnostics.py": "126f4dab93e779bae4c21602949539d2c87a03751293e98d868aec07bea1630b",
+    "FORMALGEN/formalgen/lean_certifier.py": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+    "FORMALGEN/formalgen/loader.py": "377477a3db997e57fa36c4112167c6b611d0022cf901f56f20ee1861c26da705",
+    "FORMALGEN/formalgen/mutators.py": "0f9c16c4eabcbf4ba52ce1ffbdb301fa160877bc32aea0ee8a632cc2b023530d",
+    "FORMALGEN/formalgen/pipeline.py": "5a62348362ac21587a6a40433cf6b8146df3e37c9b8cb2137750709f85b5c410",
+    "FORMALGEN/formalgen/schema.py": "287324e4b9342365018a3ffba8f15d0e707638fd48014e8ec56089c03471db76",
+    "FORMALGEN/formalgen/typing_and_feasibility.py": "b128b328ea94dd410ee1f272996d8df500f2f74fe75c30335bc3edd268bf8a1a",
+    "_lib/receipt.py": "367b5bf33edfdd73d3539839e43350a3768a5ee6b9acd3ec82c20b1a7db0798d"
+  },
+  "support": {
+    "CAT_CAS/_lib/lean/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "CAT_CAS/active/birth_of_a_compass/radical_readout/PROTOCOL.md": "e79f014802bf6dbc76279ba0487ca05653cbf8ce4f37f0e034e14961ec5d40d7",
+    "CAT_CAS/active/birth_of_a_compass/radical_readout/README.md": "0923ea403163dd13a04a9006074c6c65a9a738a4b7b19bb892bfedd3414fbfab",
+    "CAT_CAS/active/birth_of_a_compass/radical_readout/Radical.lean": "38db782653f585e83c99f3ddd601d934259eb515a4bd66d59fe1446a693b7c07",
+    "CAT_CAS/active/birth_of_a_compass/radical_readout/results.json": "a414ab5a3b365f67e6499c2704da6033f9fa67047c30882070c91949bce69400",
+    "CAT_CAS/active/birth_of_a_compass/radical_readout/verification.json": "1d8544e56c21e9793c15fae2acd2479372d83e8580116267be4ef5f377f6fd2f"
+  }
+}
