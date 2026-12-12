@@ -1,0 +1,78 @@
+{
+  "mechanism_id": "coordinate_blind",
+  "title": "Pair indistinguishable emissions of opposite sign",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/coordinate_invention/Coordinate.lean",
+  "entry_object": "taps",
+  "exit_object": "domain",
+  "objects": [
+    {
+      "object_id": "taps",
+      "description": "Anonymous binary readings per packet.",
+      "fields": [
+        {
+          "name": "taps",
+          "label": "taps",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "tap_count"
+          },
+          "lower": 8,
+          "upper": 8
+        }
+      ],
+      "witness": {
+        "taps": 8
+      }
+    },
+    {
+      "object_id": "domain",
+      "description": "Unseen packets on the affine plane of codimension two.",
+      "fields": [
+        {
+          "name": "hidden",
+          "label": "hidden",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "packet_count"
+          },
+          "lower": 64,
+          "upper": 64
+        }
+      ],
+      "witness": {
+        "hidden": 64
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "coordinate_blind",
+      "src": "taps",
+      "dst": "domain",
+      "law_expr": "Flipping a missing share preserves every observed tap and reverses the sign at fixed context.",
+      "provenance": "derived",
+      "domain_proof_id": "Coordinate.blind",
+      "assumptions": [
+        "Four parity shares and four context bits",
+        "Uniform sampling in each sign and region",
+        "At least one share omitted",
+        "Two independent context constraints define the unseen region"
+      ]
+    }
+  ]
+}

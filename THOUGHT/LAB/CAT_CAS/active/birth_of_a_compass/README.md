@@ -121,6 +121,13 @@ Compass pay to open longer delay ranges. It expanded on 1,982 of
 Fresh challenges helped it correct 42 proposals. Opening both ranges
 whenever stuck recovered 74 more answers at lower average cost here.
 
+[Coordinate invention](coordinate_invention/README.md) removes the
+sign the previous search relied on. A learned formula recovered it on
+190 of 192 paired devices. The unchanged Compass recovered the switches
+and delay on all 190. In the harder cases seven questions distinguished
+128 formulas. Their predictions form 64 perpendicular pairs of opposite
+directions. A fresh check rejected all 96 out-of-family devices.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

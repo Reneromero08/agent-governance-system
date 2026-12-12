@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "coordinate_complete",
+  "title": "Recover a hidden affine difference from seven answers",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/coordinate_invention/Coordinate.lean",
+  "entry_object": "domain",
+  "exit_object": "anchors",
+  "objects": [
+    {
+      "object_id": "domain",
+      "description": "Unseen packets on the affine plane of codimension two.",
+      "fields": [
+        {
+          "name": "hidden",
+          "label": "hidden",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "packet_count"
+          },
+          "lower": 64,
+          "upper": 64
+        }
+      ],
+      "witness": {
+        "hidden": 64
+      }
+    },
+    {
+      "object_id": "anchors",
+      "description": "Independent binary constraints for the cubic family.",
+      "fields": [
+        {
+          "name": "anchors",
+          "label": "anchors",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "anchor_count"
+          },
+          "lower": 7,
+          "upper": 7
+        }
+      ],
+      "witness": {
+        "anchors": 7
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "coordinate_complete",
+      "src": "domain",
+      "dst": "anchors",
+      "law_expr": "The origin value and the six unit values of an affine Boolean function determine its constant and six slopes.",
+      "provenance": "derived",
+      "domain_proof_id": "Coordinate.sufficient",
+      "assumptions": [
+        "Two degree-at-most-three polynomials agree off the plane",
+        "Six free binary coordinates on the plane",
+        "Independent rows and correct binary answers"
+      ]
+    }
+  ]
+}
