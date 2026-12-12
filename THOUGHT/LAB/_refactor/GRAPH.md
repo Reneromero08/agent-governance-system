@@ -49,6 +49,59 @@ Nothing starts automatically. Keep both databases out of Git.
 
 ## Before changing a research implementation
 
+Run the [replay auditor](replay_audit.py) from `THOUGHT/LAB`. It builds a
+fresh graph in memory, with no background job or commit hook. The default
+scope includes Compass, CAT_CAS tests and their reachable Python dependencies.
+Both `impact` and `inspect` accept `--scope DIR` to include another Lab
+directory or `--scope .` to scan the entire Lab.
+
+```sh
+bands=CAT_CAS/active/birth_of_a_compass/automorphic_instruments
+python3 -B _refactor/replay_audit.py audit
+python3 -B _refactor/replay_audit.py impact "$bands/spectral_140_150/adjudicate.py"
+python3 -B _refactor/replay_audit.py impact CAT_CAS/_lib/compass_verification.py --json
+python3 -B _refactor/replay_audit.py inspect "$bands/spectral_160_170/evaluate_band.py" \
+  "$bands/spectral_160_170/results.json"
+```
+
+- **Impact** accepts one or more proposed file changes. It follows reverse
+  imports, loaders, evidence, proofs and saved replay inputs. It lists
+  affected test files, reviewed replay commands for registered experiments
+  and simple documented `--check` commands for other affected scripts.
+  Use `--json` for full directory and file lists. Review and run the selected
+  checks from each experiment directory with its documented environment.
+  The auditor never executes the suggested commands. Runtime choices and
+  external dependencies can escape this analysis.
+- **Inspect** compares the Python files reachable from an entry point with
+  the hashes reachable from the supplied original JSON records. A missing
+  hash returns status 1, even when a supplemental manifest exists.
+- **Audit** compares live coverage with [saved manifests](replay_manifests/)
+  and checks each file against the Git blob at the result-producing revision.
+  Missing files, changed bytes, changed coverage or an unresolved loader in
+  the replay cause failure. The command returns 0 on success and 1 on drift.
+  An optional case name selects a single manifest.
+
+| Replay | Original Python hashes | Supplemental Python hashes | Git revision |
+|---|---:|---:|---|
+| spectral_150_160 | 27 | 6 | `60adbe7b` |
+| spectral_160_170 | 32 | 6 | `f9506363` |
+| strategy_audit | 55 | 13 | `557a52e5` |
+
+The two spectral cases share the same six supplemental files. The strategy
+case follows the shared verifier through FormalGen and its receipt loader.
+Each manifest also covers the linked records and specified support files.
+The graph keeps these later checks as `replay_pin` edges, separate from the
+original `hash_ref` links. A supplemental hash establishes which bytes were
+in Git at that revision. It cannot establish which code ran historically.
+
+For a new replay, register its entry, evidence roots, full Git revision,
+support files and reviewed checks in `CASES`. Run `snapshot CASE` to print
+a candidate manifest after Git verification. Save a reviewed new baseline
+under `_refactor/replay_manifests/` and run `audit`. Preserve earlier baselines
+when an experiment changes.
+
+### Tracing individual links
+
 Use both queries to find scripts that import the code and records that pin its
 current bytes. For example, run these commands from the Lab directory.
 

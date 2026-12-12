@@ -60,6 +60,8 @@ def path_value(expr, names, depth=0):
                     and leaf.value and Path(leaf.value).name == leaf.value and leaf.value != ".."):
                 return base.with_name(leaf.value)
         name = ast.unparse(func) if isinstance(func, (ast.Name, ast.Attribute)) else ""
+        if not expr.args and isinstance(func, ast.Name):
+            return names.get(name + "()")
         if name in ("os.path.dirname", "os.path.abspath", "os.path.realpath") and len(expr.args) == 1:
             path = value(expr.args[0])
             return path.parent if path and name == "os.path.dirname" else path
@@ -92,7 +94,7 @@ def _local_paths(function, globals_, line):
             bindings[node.arg] += 1
         elif isinstance(node, ast.alias):
             bindings[node.asname or node.name.split(".")[0]] += 1
-    names = {k: v for k, v in globals_.items() if k not in bindings}
+    names = {k: v for k, v in globals_.items() if k.removesuffix("()") not in bindings}
     for stmt in function.body:
         if stmt.lineno >= line:
             break
@@ -101,6 +103,23 @@ def _local_paths(function, globals_, line):
             if bindings[name] == 1:
                 names[name] = path_value(stmt.value, names)
     return names
+
+
+def _guarded_path(function, names):
+    """First choice of a finder such as FormalGen's receipt shim lookup."""
+    if (not isinstance(function, ast.FunctionDef) or function.decorator_list
+            or len(function.body) < 2 or any(ast.iter_child_nodes(function.args))):
+        return None
+    bind, guard = function.body[:2]
+    if (not isinstance(bind, ast.Assign) or len(bind.targets) != 1
+            or not isinstance(bind.targets[0], ast.Name) or not isinstance(guard, ast.If)
+            or len(guard.body) != 1 or not isinstance(guard.body[0], ast.Return)):
+        return None
+    key = bind.targets[0].id
+    if (ast.unparse(guard.test) == key + ".is_file()"
+            and getattr(guard.body[0].value, "id", None) == key):
+        return path_value(bind.value, names)
+    return None
 
 
 def file_loads(tree, source):
@@ -112,6 +131,9 @@ def file_loads(tree, source):
             value = path_value(stmt.value, names)
             names[name] = value if name not in names else None
     functions = [s for s in tree.body if isinstance(s, (ast.FunctionDef, ast.AsyncFunctionDef))]
+    for function in functions:
+        if candidate := _guarded_path(function, names):
+            names[function.name + "()"] = candidate
     for node in ast.walk(tree):
         if not isinstance(node, ast.Call):
             continue

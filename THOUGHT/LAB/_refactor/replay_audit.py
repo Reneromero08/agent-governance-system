@@ -1,0 +1,373 @@
+"""On-demand Compass replay coverage and reverse dependency queries.
+
+Run under THOUGHT/LAB. Never execute experiments, regenerate evidence or
+refresh a baseline during an audit. All CLI paths are Lab-relative.
+"""
+import argparse
+from collections import defaultdict
+from dataclasses import dataclass
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import subprocess
+import sys
+
+if __package__:
+    from . import repo_graph as graph
+else:
+    import repo_graph as graph
+
+
+LAB = graph.LAB
+COMPASS = Path("CAT_CAS/active/birth_of_a_compass")
+BANDS = COMPASS / "automorphic_instruments"
+MANIFESTS = Path(__file__).with_name("replay_manifests")
+CODE = {"imports", "loads", "invokes"}
+
+
+@dataclass(frozen=True)
+class Case:
+    entry: Path
+    revision: str
+    records: tuple
+    checks: tuple
+    support: tuple = ()
+
+
+# Result-producing commits. Checks are reviewed commands, relative to the
+# experiment directory. These are printed only, never passed to a shell.
+CASES = {
+    "spectral_150_160": Case(
+        BANDS / "spectral_150_160/transfer_check.py",
+        "60adbe7b34afdf1e6867453c86bcfcbc8f389d9a",
+        ("results.json",),
+        ("python3 -B transfer_check.py match --check",
+         "python3 -B transfer_check.py score --check", "python3 -B ambiguity.py --check"),
+        ("ambiguity.py", "ambiguity.json")),
+    "spectral_160_170": Case(
+        BANDS / "spectral_160_170/evaluate_band.py",
+        "f95063631f2306fb5b77c127f13196834c7ac4db",
+        ("results.json",),
+        ("python3 -B test_validation.py", "python3 -B evaluate_band.py match --check",
+         "python3 -B evaluate_band.py score --check", "python3 -B independent.py"),
+        ("test_validation.py", "independent.py")),
+    "strategy_audit": Case(
+        COMPASS / "strategy_audit/verify.py",
+        "557a52e5e2d077a431edbbe3b0d6c04bdfe8463c",
+        ("evidence_gain.json", "evidence_exposure.json"),
+        ("python3 -B -m unittest -v test_strategy test_paths", "python3 -B verify.py",
+         "python3 -B ../../../../FORMALGEN/cli.py audit . --strict"),
+        ("test_strategy.py", "test_paths.py", "Strategy.lean",
+         "strategy_exposure.mechanism.json", "strategy_gain.mechanism.json",
+         "../../../../FORMALGEN/cli.py", "../../../_lib/lean/lean-toolchain")),
+}
+
+
+def local(path):
+    """Reject paths outside the Lab, including traversal via a symlink."""
+    p = Path(path)
+    if p.is_absolute() or ".." in p.parts or p == Path("."):
+        raise ValueError(f"Expected a Lab-relative file: {path}")
+    disk = graph.ROOT / LAB / p
+    if disk.resolve() != disk:
+        raise ValueError(f"Refusing redirected path: {path}")
+    return p
+
+
+def closure(seeds, links):
+    seen = set()
+    todo = list(seeds)
+    while todo:
+        path = todo.pop()
+        if path not in seen:
+            seen.add(path)
+            todo.extend(links.get(path, ()))
+    return seen
+
+
+class Dependencies:
+    def __init__(self):
+        self.sha = {}
+        self.code = defaultdict(set)
+        self.records = defaultdict(set)
+        self.reverse = defaultdict(set)
+        self.gaps = defaultdict(set)
+        self.instructions = defaultdict(list)
+
+    def edge(self, src, dst, kind):
+        if kind in CODE and dst.suffix == ".py":
+            self.code[src].add(dst)
+        elif kind == "hash_ref":
+            self.records[src].add(dst)
+        elif kind not in {"proof_source", "evidence_for", "cites_theorem"}:
+            return
+        self.reverse[dst].add(src)
+
+    def coverage(self, entry, records):
+        if entry.suffix != ".py" or not records or any(p.suffix != ".json" for p in records):
+            raise ValueError("Expected a Python entry point and one or more JSON records")
+        scripts = closure([entry], self.code)
+        evidence = closure(records, self.records)
+        missing = (scripts | evidence) - self.sha.keys()
+        if missing:
+            raise ValueError("Missing inputs: " + ", ".join(map(str, sorted(missing))))
+        for path in sorted(scripts | evidence):
+            if path in self.gaps:
+                raise ValueError(f"{path}: {', '.join(sorted(self.gaps[path]))}")
+        return scripts, evidence
+
+
+def replay_commands(text):
+    """Select simple documented checks, excluding writes and shell fragments."""
+    for line in text.splitlines():
+        command = line.strip()
+        match = re.fullmatch(r"python3 -B (\w+\.py)(?: (?:match|score|evaluate))? --check", command)
+        if match:
+            yield match[1], command
+
+
+def live(scope=COMPASS):
+    """Build only the relevant part of the file graph, including live work."""
+    names = graph.git("ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", str(LAB))
+    paths = {Path(os.fsdecode(name)) for name in names.split(b"\0") if name}
+    pending = {p for p in paths if p.is_relative_to(LAB / scope)
+               or p.is_relative_to(LAB / COMPASS)
+               or p.is_relative_to(LAB / "CAT_CAS/tests")}
+    pending.update(LAB / Path(os.path.normpath(case.entry.parent / name))
+                   for case in CASES.values() for name in case.support)
+    info = Dependencies()
+    db = sqlite3.connect(":memory:")
+    try:
+        scanner = graph.Graph(db, paths)
+        # Parse Python dependencies outside the experiment tree on demand.
+        while pending:
+            src = pending.pop()
+            path = src.relative_to(LAB)
+            if path in info.sha or src not in paths or not graph.regular(src):
+                continue
+            disk = graph.ROOT / src
+            parse = path.suffix in {".py", ".json"} or path.name == "README.md"
+            if parse and disk.stat().st_size <= 4 * 1024 * 1024:
+                data = disk.read_bytes()
+                sha = hashlib.sha256(data).hexdigest()
+                if path.suffix == ".py":
+                    scanner.code(src, data)
+                    pending.update(Path(d) for d, kind in db.execute(
+                        "SELECT dst,kind FROM edges WHERE src=?", (str(src),)) if kind in CODE)
+                elif path.suffix == ".json":
+                    try:
+                        scanner.records(src, data.decode("utf-8"))
+                    except UnicodeDecodeError:
+                        info.gaps[path].add("invalid JSON encoding")
+                else:
+                    for script, command in replay_commands(data.decode("utf-8", errors="replace")):
+                        info.instructions[path.with_name(script)].append(command)
+            else:
+                sha = graph.digest(src)
+                if path.suffix in {".py", ".json"}:
+                    info.gaps[path].add("metadata only over 4 MiB")
+            info.sha[path] = sha
+            db.execute("INSERT INTO files(path,sha) VALUES(?,?)", (str(src), sha))
+        scanner.link_pins()
+        for src, dst, kind in db.execute("SELECT src,dst,kind FROM edges"):
+            if Path(src).is_relative_to(LAB) and Path(dst).is_relative_to(LAB):
+                info.edge(Path(src).relative_to(LAB), Path(dst).relative_to(LAB), kind)
+        for src, reason in db.execute("SELECT src,reason FROM gaps"):
+            if reason in {"parse", "json parse", "computed loader", "loader path absent"}:
+                info.gaps[Path(src).relative_to(LAB)].add(reason)
+    finally:
+        db.close()
+    return info
+
+
+def snapshot(info, case):
+    home = case.entry.parent
+    roots = [home / name for name in case.records]
+    scripts, evidence = info.coverage(case.entry, roots)
+    extras = {local(os.path.normpath(home / p)) for p in case.support}
+    paths = scripts | evidence | extras
+    absent = paths - info.sha.keys()
+    if absent:
+        raise ValueError("Missing support: " + ", ".join(map(str, sorted(absent))))
+
+    def hashes(group):
+        return {str(p): info.sha[p] for p in sorted(group)}
+
+    return {
+        "schema": "lab.replay.v1", "revision": case.revision, "entry": str(case.entry),
+        "records": list(map(str, roots)), "recorded": hashes(scripts & evidence),
+        "supplemental": hashes(scripts - evidence), "support": hashes(paths - scripts),
+    }
+
+
+def frozen_files(manifest):
+    return {local(path): sha for section in graph.REPLAY_GROUPS for path, sha in manifest[section].items()}
+
+
+def verify_revision(manifest):
+    """Prove both the live SHA-256 and the original Git blob for every file."""
+    files = frozen_files(manifest)
+    raw = graph.git("ls-tree", "-r", "-z", manifest["revision"], "--", str(LAB))
+    blobs = {}
+    for row in raw.split(b"\0"):
+        if row:
+            meta, path = row.split(b"\t", 1)
+            mode, kind, oid = meta.split()
+            if kind == b"blob" and mode in (b"100644", b"100755"):
+                blobs[Path(os.fsdecode(path)).relative_to(LAB)] = oid.decode()
+    failed = []
+    for path, sha in files.items():
+        data = (graph.ROOT / LAB / local(path)).read_bytes()
+        oid = blobs.get(path, "")
+        digest = hashlib.sha1 if len(oid) == 40 else hashlib.sha256
+        if (digest(b"blob %d\0" % len(data) + data).hexdigest() != oid
+                or hashlib.sha256(data).hexdigest() != sha):
+            failed.append(str(path))
+    if failed:
+        raise ValueError(f"Files differ from {manifest['revision'][:8]}: " + ", ".join(failed))
+
+
+def read_manifest(name):
+    path = MANIFESTS / (name + ".json")
+    if path.resolve() != path:
+        raise ValueError(f"Redirected manifest: {name}")
+    return json.loads(path.read_bytes())
+
+
+def changes(info, case, baseline):
+    """Compare saved paths first so lost imports cannot hide deleted files."""
+    for path, sha in frozen_files(baseline).items():
+        if path not in info.sha:
+            yield f"missing: {path}"
+        elif info.sha[path] != sha:
+            yield f"changed: {path}"
+    current = snapshot(info, case)
+    for group in graph.REPLAY_GROUPS:
+        for p in sorted(set(current[group]) - set(baseline[group])):
+            yield f"new {group}: {p}"
+        for p in sorted(set(baseline[group]) - set(current[group])):
+            yield f"left {group}: {p}"
+    if current != baseline:
+        yield "manifest differs from current coverage or case definition"
+    else:
+        verify_revision(current)
+
+
+def audit(info, names):
+    passed = True
+    for name in names:
+        case = CASES[name]
+        try:
+            saved = read_manifest(name)
+            errors = list(changes(info, case, saved))
+        except (ValueError, OSError, KeyError, TypeError, AttributeError) as exc:
+            errors = [str(exc)]
+        if errors:
+            passed = False
+            print(f"FAIL {name}")
+            for error in errors:
+                print("  " + error)
+        else:
+            print(f"OK {name} @{case.revision[:8]}: {len(saved['recorded'])} recorded Python files, "
+                  f"{len(saved['supplemental'])} supplemental, {len(saved['support'])} supporting files")
+    return passed
+
+
+def is_check(path):
+    return path.suffix == ".py" and (path.name == "verify.py" or path.name.startswith("test_")
+                                     or path.stem.endswith("_test"))
+
+
+def effects(info, targets, saved, scope=COMPASS):
+    """Select every downstream group, including lost edges from saved replays."""
+    affected = closure(targets, info.reverse)
+    by_dir = defaultdict(list)
+    for path in sorted(affected):
+        if path.is_relative_to(scope) or path.is_relative_to(COMPASS) or is_check(path):
+            by_dir[path.parent].append(path)
+    plans = {}
+    for name, manifest in saved.items():
+        case = CASES[name]
+        hits = affected.intersection(frozen_files(manifest))
+        if hits or case.entry in affected:
+            plans[case.entry.parent] = (name, case.checks)
+            by_dir.setdefault(case.entry.parent, [])  # Include deleted inputs outside Compass.
+    groups = []
+    for folder, files in sorted(by_dir.items()):
+        name, commands = plans.get(folder, (None, ()))
+        if not commands:
+            commands = list(dict.fromkeys(c for p in files for c in info.instructions.get(p, ())))
+        groups.append(dict(directory=str(folder), case=name, affected=[p.name for p in files],
+                           tests=[p.name for p in files if is_check(p)], commands=list(commands)))
+    return groups
+
+
+def report(groups):
+    print(f"{len(groups)} affected directories. Static leads only. No tests executed.")
+    print(f"./ is relative to {COMPASS}. Run checks from each listed directory.")
+    for group in groups:
+        root = Path(group["directory"])
+        short = "./" + str(root.relative_to(COMPASS)) if root.is_relative_to(COMPASS) else str(root)
+        checks = ", ".join(group["tests"])
+        print(f"{short} ({len(group['affected'])} affected)" + (f"  {checks}" if checks else ""))
+        for cmd in group["commands"]:
+            print("    " + cmd)
+
+
+def main(argv=None):
+    cli = argparse.ArgumentParser(description=__doc__)
+    commands = cli.add_subparsers(dest="command", required=True)
+    check = commands.add_parser("audit", help="verify saved coverage and Git revisions")
+    check.add_argument("case", nargs="?", choices=CASES)
+    emit = commands.add_parser("snapshot", help="print a Git-verified manifest to stdout for review")
+    emit.add_argument("case", choices=CASES)
+    plan = commands.add_parser("impact", help="find affected Compass experiments and checks")
+    plan.add_argument("files", nargs="+")
+    plan.add_argument("--json", action="store_true")
+    inspect = commands.add_parser("inspect", help="compare a Compass entry with its JSON evidence")
+    inspect.add_argument("entry")
+    inspect.add_argument("records", nargs="+")
+    for parser in (plan, inspect):
+        parser.add_argument("--scope", help="also scan this Lab-relative directory, or . for all Lab")
+    args = cli.parse_args(argv)
+    try:
+        scope = getattr(args, "scope", None) or COMPASS
+        scope = Path(".") if scope == "." else local(scope)
+        if not (graph.ROOT / LAB / scope).is_dir():
+            raise ValueError(f"Unknown Lab directory: {scope}")
+        info = live(scope)
+        if args.command == "audit":
+            return 0 if audit(info, [args.case] if args.case else CASES) else 1
+        if args.command == "snapshot":
+            data = snapshot(info, CASES[args.case])
+            verify_revision(data)
+            print(json.dumps(data, indent=2))
+        elif args.command == "inspect":
+            scripts, evidence = info.coverage(local(args.entry), list(map(local, args.records)))
+            print(f"{len(scripts & evidence)}/{len(scripts)} Python files match linked evidence")
+            for p in sorted(scripts - evidence):
+                print(f"  absent from evidence: {p}")
+            return int(bool(scripts - evidence))
+        else:
+            saved = {name: read_manifest(name) for name in CASES}
+            known = set(info.sha)
+            for baseline in saved.values():
+                known.update(frozen_files(baseline))
+            targets = set(map(local, args.files))
+            if targets - known:
+                raise ValueError("Outside scan or unknown: " + ", ".join(map(str, sorted(targets - known))))
+            groups = effects(info, targets, saved, scope)
+            if args.json:
+                print(json.dumps(groups, indent=2))
+            else:
+                report(groups)
+    except (ValueError, OSError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+        cli.error(str(exc))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

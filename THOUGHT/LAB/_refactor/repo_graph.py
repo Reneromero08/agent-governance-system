@@ -22,6 +22,8 @@ else:
 ROOT = impact.LAB.parents[1]
 LAB = impact.PREFIX
 CAT = LAB / "CAT_CAS"
+REPLAY_DIR = LAB / "_refactor/replay_manifests"
+REPLAY_GROUPS = ("recorded", "supplemental", "support")
 AUDIO = LAB / audio_refs.LANE
 AUDIO_LAUNCHER = LAB / "_refactor/audio_refs.py"
 AUDIO_INPUTS = {
@@ -116,6 +118,7 @@ class Graph:
         self.python = {p for p in paths if p.suffix == ".py"}
         self.resolver = impact.ScriptImports(self.python, ROOT)
         self.pins = {}
+        self.replays = []
         self.db.executescript(SCHEMA)
 
     def add(self, src, dst, kind, basis, line=0, detail=""):
@@ -190,6 +193,21 @@ class Graph:
     def records(self, src, text):
         try:
             obj = json.loads(text)
+            if src.parent == REPLAY_DIR:
+                # A later audit must never count as original evidence.
+                if (not isinstance(obj, dict) or obj.get("schema") != "lab.replay.v1"
+                        or not all(isinstance(obj.get(k), dict) for k in REPLAY_GROUPS)):
+                    self.gap(src, 0, "invalid replay manifest")
+                    return
+                for group in REPLAY_GROUPS:
+                    for path, sha in obj[group].items():
+                        dst = LAB / path
+                        if (not dst.is_relative_to(LAB) or ".." in dst.parts
+                                or not isinstance(sha, str) or not SHA256.fullmatch(sha)):
+                            self.gap(src, 0, "invalid replay pin", path)
+                        else:
+                            self.replays.append((src, dst, sha, group))
+                return
             if src.is_relative_to(LAB):
                 for sha, pointer in recorded_hashes(obj):
                     self.pins.setdefault((src, sha), pointer)
@@ -221,6 +239,11 @@ class Graph:
 
     def link_pins(self):
         """Resolve after scanning every file. A hash identifies bytes, not a producer."""
+        for src, dst, sha, group in self.replays:
+            if self.db.execute("SELECT 1 FROM files WHERE path=? AND sha=?", (str(dst), sha)).fetchone():
+                self.add(src, dst, "replay_pin", "sha256", detail=group)
+            else:
+                self.gap(src, 0, "replay pin drift", dst)
         by_hash = {}
         for path, sha in self.db.execute("SELECT path,sha FROM files"):
             by_hash[sha] = Path(path) if sha not in by_hash else None
@@ -317,7 +340,8 @@ class Graph:
                 self.code(src, data)
             text = data.decode("utf-8", errors="replace")
             self.references(src, text)
-            if src.suffix == ".json" and ("mechanism" in src.name or "formalgen_certification" in text
+            if src.suffix == ".json" and (src.parent == REPLAY_DIR or "mechanism" in src.name
+                                          or "formalgen_certification" in text
                                           or src.name.endswith("aliases.json")
                                           or (src.is_relative_to(LAB) and SHA256.search(text))):
                 self.records(src, text)
@@ -425,7 +449,7 @@ def trace(db, start, outward, depth, kinds, limit, to=None):
             label = f"{kind}/{basis}"
             if line:
                 label += f" L{line}"
-            elif kind in ("cites_theorem", "hash_ref"):
+            elif kind in ("cites_theorem", "hash_ref", "replay_pin"):
                 label += " " + detail
             step = (f" -[{label}]-> " if outward else f" <-[{label}]- ") + path
             queue.append((path, chain + (step,)))

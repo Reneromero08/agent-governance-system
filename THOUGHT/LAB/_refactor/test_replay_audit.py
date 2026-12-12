@@ -1,0 +1,163 @@
+"""Offline regression checks for replay coverage. All mutations are in memory."""
+from contextlib import redirect_stdout
+import ast
+import hashlib
+import io
+import json
+from pathlib import Path
+import sqlite3
+import unittest
+from unittest.mock import patch
+
+if __package__:
+    from . import replay_audit as replay
+else:
+    import replay_audit as replay
+
+
+class ReplayTests(unittest.TestCase):
+    def setUp(self):
+        self.case = replay.CASES["spectral_150_160"]
+        self.entry = self.case.entry
+        self.home = self.entry.parent
+        self.record = self.home / "results.json"
+        self.inner = self.home / "matches.json"
+        self.helper = self.home.parent / "shared.py"
+        self.g = replay.Dependencies()
+        for p in (self.entry, self.record, self.inner, self.helper, self.home / "ambiguity.py",
+                  self.home / "ambiguity.json"):
+            self.g.sha[p] = hashlib.sha256(str(p).encode()).hexdigest()
+        self.g.edge(self.entry, self.helper, "imports")
+        self.g.edge(self.helper, self.entry, "loads")
+        self.g.edge(self.record, self.inner, "hash_ref")
+        self.g.edge(self.inner, self.entry, "hash_ref")
+        self.saved = replay.snapshot(self.g, self.case)
+
+    def test_original_and_supplemental_pins_stay_separate(self):
+        self.assertEqual(set(self.saved["recorded"]), {str(self.entry)})
+        self.assertEqual(set(self.saved["supplemental"]), {str(self.helper)})
+        self.g.edge(self.inner, self.helper, "replay_pin")
+        self.assertEqual(self.saved, replay.snapshot(self.g, self.case))
+        self.g.edge(self.inner, self.helper, "hash_ref")
+        self.assertTrue(list(replay.changes(self.g, self.case, self.saved)))
+
+    def test_changed_script_and_changed_record_both_fail(self):
+        for path in (self.entry, self.helper, self.record, self.inner):
+            with patch.dict(self.g.sha, {path: "f" * 64}):
+                errors = list(replay.changes(self.g, self.case, self.saved))
+                self.assertIn(f"changed: {path}", errors)
+
+    def test_missing_dependency_cannot_disappear_from_audit_or_reruns(self):
+        del self.g.sha[self.helper]
+        self.g.code.clear()
+        self.g.reverse.clear()
+        errors = list(replay.changes(self.g, self.case, self.saved))
+        self.assertIn(f"missing: {self.helper}", errors)
+        group, = [
+            g for g in replay.effects(self.g, [self.helper], {"spectral_150_160": self.saved}) if g["case"]]
+        self.assertEqual(group["commands"], list(self.case.checks))
+
+    def test_added_and_unresolved_dependencies_fail(self):
+        extra = self.home / "extra.py"
+        self.g.sha[extra] = "a" * 64
+        self.g.edge(self.helper, extra, "imports")
+        self.assertIn(f"new supplemental: {extra}", list(replay.changes(self.g, self.case, self.saved)))
+        self.g.gaps[extra].add("computed loader")
+        with self.assertRaisesRegex(ValueError, "computed loader"):
+            replay.snapshot(self.g, self.case)
+
+    def test_reverse_impact_includes_tests_but_not_unrelated_experiments(self):
+        test = self.home / "test_panel.py"
+        self.g.edge(test, self.entry, "imports")
+        self.g.edge(self.home.parent / "other/test_other.py", self.home.parent / "other/x.py", "imports")
+        groups = replay.effects(self.g, [self.helper], {"spectral_150_160": self.saved})
+        self.assertEqual({g["directory"] for g in groups}, {str(self.home), str(self.home.parent)})
+        selected, = [g for g in groups if g["case"]]
+        self.assertEqual(selected["tests"], [test.name])
+        self.assertIn(self.record.name, selected["affected"])
+        self.assertEqual(replay.effects(self.g, [self.home.parent / "other/x.py"],
+                                        {"spectral_150_160": self.saved})[0]["commands"], [])
+
+    def test_command_discovery_allows_only_simple_checks(self):
+        text = """    python3 -B a.py match --check
+python3 -B a.py score --check
+python3 -B a.py --write
+python3 -B b.py --check && touch f
+python3 -B ../other.py --check"""
+        self.assertEqual(list(replay.replay_commands(text)), [
+            ("a.py", "python3 -B a.py match --check"), ("a.py", "python3 -B a.py score --check")])
+
+    def test_binary_json_fixture_does_not_block_other_experiments(self):
+        bad = self.home / "padded.json"
+        data = {replay.LAB / bad: b'{"x": 1}\x98', replay.LAB / self.record: b"{}",
+                replay.LAB / self.entry: b"pass"}
+        inventory = b"\0".join(str(p).encode() for p in data)
+        with patch.object(replay.graph, "git", return_value=inventory), \
+             patch.object(replay.graph, "regular", return_value=True), \
+             patch.object(Path, "read_bytes", lambda p: data[p.relative_to(replay.graph.ROOT)]), \
+             patch.object(Path, "stat") as stat:
+            stat.return_value.st_size = 12
+            graph = replay.live()
+        self.assertEqual(graph.coverage(self.entry, [self.record]), ({self.entry}, {self.record}))
+        with self.assertRaisesRegex(ValueError, "invalid JSON encoding"):
+            graph.coverage(self.entry, [bad])
+
+    def test_revision_check_rejects_self_consistent_edited_snapshot(self):
+        path = Path("_refactor/replay_audit.py")
+        data = (replay.graph.ROOT / replay.LAB / path).read_bytes()
+        oid = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+        manifest = {"support": {}, "recorded": {}, "revision": self.case.revision,
+                    "supplemental": {str(path): hashlib.sha256(data).hexdigest()}}
+
+        def row(digest):
+            return f"100644 blob {digest}\t{replay.LAB / path}\0".encode()
+
+        with patch.object(replay.graph, "git", side_effect=[row(oid), row("0" * 40), b""]):
+            replay.verify_revision(manifest)
+            for _ in range(2):
+                with self.assertRaisesRegex(ValueError, "Files differ"):
+                    replay.verify_revision(manifest)
+
+    def test_validate_cli_and_inspect_missing_hashes(self):
+        for path in ("/etc/passwd", "../outside", "x/../../outside"):
+            with self.assertRaises(ValueError):
+                replay.local(path)
+        with patch.object(replay, "live", return_value=self.g), redirect_stdout(io.StringIO()):
+            self.assertEqual(replay.main(["inspect", str(self.entry), str(self.record)]), 1)
+            self.g.edge(self.inner, self.helper, "hash_ref")
+            self.assertEqual(replay.main(["inspect", str(self.entry), str(self.record)]), 0)
+            bad = dict(self.saved, revision="0" * 40)
+            with patch.object(replay, "read_manifest", return_value=bad):
+                self.assertEqual(replay.main(["audit", "spectral_150_160"]), 1)
+
+    def test_replay_pin_requires_exact_path_and_digest(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        src = replay.graph.REPLAY_DIR / "example.json"
+        dst = replay.LAB / self.helper
+        scanner = replay.graph.Graph(db, {src, dst})
+        scanner.records(src, json.dumps(self.saved))
+        db.execute("INSERT INTO files(path,sha) VALUES(?,?)", (str(dst), self.g.sha[self.helper]))
+        scanner.link_pins()
+        self.assertEqual(db.execute("SELECT dst,kind,detail FROM edges").fetchall(),
+                         [(str(dst), "replay_pin", "supplemental")])
+        self.assertTrue(db.execute("SELECT 1 FROM gaps WHERE reason='replay pin drift'").fetchone())
+
+    def test_file_finder_only_resolves_guarded_first_choice(self):
+        tree = ast.parse("""
+def find():
+    path = Path(__file__).resolve().parents[2] / '_lib' / 'receipt.py'
+    if path.is_file():
+        return path
+    return fallback()
+
+def load():
+    module = find()
+    spec_from_file_location('a', str(module))
+
+def shadow(find):
+    spec_from_file_location('b', find())
+""")
+        source = replay.LAB / "FORMALGEN/formalgen/example.py"
+        self.assertEqual(list(replay.graph.impact.file_loads(tree, source)),
+                         [(replay.LAB / "_lib/receipt.py", 10), (None, 13)])

@@ -17,6 +17,8 @@ def benchmark(db):
     geom = cat / "active/birth_of_a_compass/geometry_of_knowability"
     bands = geom.parent / "automorphic_instruments"
     panel = bands / "spectral_150_160"
+    replay = graph.REPLAY_DIR
+    adjudicator = bands / "spectral_140_150/adjudicate.py"
     failures = []
 
     def sources(dst, kind):
@@ -183,6 +185,12 @@ def benchmark(db):
         "evidence": has(geom / "evidence_bound.json", geom / "knowability_bound.mechanism.json", "evidence_for"),
         "pinned_script": has(panel / "blind.json", panel / "cohort_check.py", "hash_ref"),
         "prior_panel": has(panel / "transfer_check.py", bands / "spectral_140_150/adjudicate.py", "imports"),
+        "supplemental_hashes": all(
+            has(replay / name, adjudicator, "replay_pin") and not has(replay / name, adjudicator, "hash_ref")
+            for name in ("spectral_150_160.json", "spectral_160_170.json")),
+        "shared_verifier": has(replay / "strategy_audit.json", cat / "_lib/compass_verification.py", "replay_pin"),
+        "receipt_loader": has(lab / "FORMALGEN/formalgen/pipeline.py", lab / "_lib/receipt.py", "loads")
+                          and has(lab / "_lib/receipt.py", cat / "_lib/evidence_custody.py", "loads"),
         "caller_path": has(bands / "spectral_100_110/recover.py", bands / "hardening/collocation.py", "imports"),
         "deferred_import": has(geom.parent / "coordinate_invention/transfer.py",
                                geom.parent / "autonomous_expansion/range_world.py", "imports"),
