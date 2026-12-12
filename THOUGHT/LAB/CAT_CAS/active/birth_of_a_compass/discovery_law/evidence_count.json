@@ -1,0 +1,180 @@
+{
+  "bridge": {
+    "chain_sha256": "6c78e9ef27619ea63416c619dab4fae0c04d13586ff37155d1a68734f59d1745",
+    "exact_rational": true,
+    "kernel": "lean_kernel_verified",
+    "lean_lock_sha256": "d08a5ec5867c9508f0dcc223d592018958de47bcac9198aeec1726fb050162ff",
+    "proof_ids": [
+      "discovery_reduce:Discovery.reduction",
+      "discovery_count:Discovery.law"
+    ],
+    "witness": [
+      {
+        "d:consistent_three": 1.0,
+        "d:consistent_two": 0.0,
+        "d:rank_three": 2.0,
+        "d:rank_two": 2.0
+      }
+    ]
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "4785acbb93f38b384f4cfdc92332fb6d649815c3a9d365b62b0ba35d32cab415",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "discovery_count.mechanism.json",
+    "mechanism_id": "discovery_count",
+    "mechanism_receipt_hash": "7d01e5201481b6af35fee07ab3ae7ebdaad0c3a71c1b0492ec6aef4f344c1440",
+    "numerical_results": [
+      {
+        "actual": 0.0,
+        "description": "Exact replay of hits_two",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "hits_two"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact replay of hits_three",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "hits_three"
+      },
+      {
+        "actual": 4.0,
+        "description": "Exact replay of units",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "units"
+      },
+      {
+        "actual": 444420.0,
+        "description": "Exact replay of direct_comparisons",
+        "error": null,
+        "passed": true,
+        "predicted": 444420.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "direct_comparisons"
+      },
+      {
+        "actual": 160.0,
+        "description": "Exact replay of shifted_first",
+        "error": null,
+        "passed": true,
+        "predicted": 160.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "shifted_first"
+      },
+      {
+        "actual": 320.0,
+        "description": "Exact replay of shifted_pair",
+        "error": null,
+        "passed": true,
+        "predicted": 320.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "shifted_pair"
+      },
+      {
+        "actual": 96.0,
+        "description": "Exact replay of fresh_pair",
+        "error": null,
+        "passed": true,
+        "predicted": 96.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fresh_pair"
+      },
+      {
+        "actual": 1704.0,
+        "description": "Exact replay of general_pair",
+        "error": null,
+        "passed": true,
+        "predicted": 1704.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "general_pair"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of underestimates",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "underestimates"
+      },
+      {
+        "actual": 1824.0,
+        "description": "Exact replay of reported",
+        "error": null,
+        "passed": true,
+        "predicted": 1824.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reported"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of reporting_errors",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reporting_errors"
+      }
+    ],
+    "record_sha256": "ece889d67db6dfcc3d40a5859943fd0aef77f29ea39813db52a0f8d7f5a34202",
+    "upstream_receipt_hash": "aaef3b51f93a4a6f61843d714d41e4ddddbe34de60b2836ad7bc7ca9e483f1b2"
+  },
+  "metrics": {
+    "direct_comparisons": 444420,
+    "fresh_pair": 96,
+    "general_pair": 1704,
+    "hits_three": 1,
+    "hits_two": 0,
+    "reported": 1824,
+    "reporting_errors": 0,
+    "shifted_first": 160,
+    "shifted_pair": 320,
+    "underestimates": 0,
+    "units": 4
+  },
+  "proof_sha256": "fa26cff5f469fb537edf2ff90cb2393d6aa998dcc12041845fba84aff985bf3f",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "4785acbb93f38b384f4cfdc92332fb6d649815c3a9d365b62b0ba35d32cab415",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "discovery_count.mechanism.json",
+      "mechanism_id": "discovery_count",
+      "mechanism_receipt_hash": "7d01e5201481b6af35fee07ab3ae7ebdaad0c3a71c1b0492ec6aef4f344c1440",
+      "numerical_tests_passed": 11,
+      "numerical_tests_run": 11,
+      "producer": "formalgen_evidence",
+      "record_sha256": "ece889d67db6dfcc3d40a5859943fd0aef77f29ea39813db52a0f8d7f5a34202"
+    },
+    "operation": "evidence_discovery_count",
+    "parent_receipt_hash": "7d01e5201481b6af35fee07ab3ae7ebdaad0c3a71c1b0492ec6aef4f344c1440",
+    "post_sha256": "404dbe6311f1a3cfdce6ccb27daa56580ffcffa5ef69129a4ffa9e7a0179783f",
+    "pre_sha256": "ece889d67db6dfcc3d40a5859943fd0aef77f29ea39813db52a0f8d7f5a34202",
+    "pure_catalytic": false,
+    "receipt_hash": "a8302243b5253e7c364aeaebc84194e5709e6d05b5de9059db16ea4f65eef69f",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "report_sha256": "f79a0ea8f8e5d8651b14054807b3577d67705472f3e1186aba721f4f2504f8ea",
+  "verifier_sha256": "0f30f3290f98765e052421e17dd15a048a5f6739dfad189a93f500490fd3428b"
+}

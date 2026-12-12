@@ -1,0 +1,166 @@
+{
+  "mechanism_id": "discovery_count",
+  "title": "Count consistent sign assignments",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/discovery_law/Discovery.lean",
+  "entry_object": "rows",
+  "exit_object": "forecast",
+  "objects": [
+    {
+      "object_id": "rows",
+      "description": "Ranks of the two coefficient matrices and consistency flags.",
+      "fields": [
+        {
+          "name": "rank_two",
+          "label": "rank_two",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "binary_rank"
+          },
+          "lower": 2,
+          "upper": 2
+        },
+        {
+          "name": "consistent_two",
+          "label": "consistent_two",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "bit"
+          },
+          "lower": 0,
+          "upper": 0
+        },
+        {
+          "name": "rank_three",
+          "label": "rank_three",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "binary_rank"
+          },
+          "lower": 2,
+          "upper": 2
+        },
+        {
+          "name": "consistent_three",
+          "label": "consistent_three",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "bit"
+          },
+          "lower": 1,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "rank_two": 2,
+        "consistent_two": 0,
+        "rank_three": 2,
+        "consistent_three": 1
+      }
+    },
+    {
+      "object_id": "forecast",
+      "description": "Reduced probabilities with a common denominator.",
+      "fields": [
+        {
+          "name": "hits_two",
+          "label": "hits_two",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "numerator"
+          },
+          "lower": 0,
+          "upper": 0
+        },
+        {
+          "name": "hits_three",
+          "label": "hits_three",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "numerator"
+          },
+          "lower": 1,
+          "upper": 1
+        },
+        {
+          "name": "units",
+          "label": "units",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "denominator"
+          },
+          "lower": 4,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "hits_two": 0,
+        "hits_three": 1,
+        "units": 4
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "count_question",
+      "src": "rows",
+      "dst": "forecast",
+      "law_expr": "Uniform signs yield zero hits if inconsistent, else hits * 2^rank = population",
+      "provenance": "derived",
+      "domain_proof_id": "Discovery.law",
+      "assumptions": [
+        "Signs are uniform conditional on a fixed unsigned wiring.",
+        "The question and probe are fixed before purchase."
+      ]
+    }
+  ]
+}

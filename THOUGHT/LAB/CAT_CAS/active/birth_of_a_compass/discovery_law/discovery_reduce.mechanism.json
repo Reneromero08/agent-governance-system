@@ -1,0 +1,166 @@
+{
+  "mechanism_id": "discovery_reduce",
+  "title": "Translate pair agreement into binary constraints",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/discovery_law/Discovery.lean",
+  "entry_object": "query",
+  "exit_object": "rows",
+  "objects": [
+    {
+      "object_id": "query",
+      "description": "Menu 6, B and E. Route IDs use the original Compass order.",
+      "fields": [
+        {
+          "name": "button_two",
+          "label": "button_two",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "signed_route_id"
+          },
+          "lower": 286,
+          "upper": 286
+        },
+        {
+          "name": "button_three",
+          "label": "button_three",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "signed_route_id"
+          },
+          "lower": 284,
+          "upper": 284
+        },
+        {
+          "name": "pair_be",
+          "label": "pair_be",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "question_id"
+          },
+          "lower": 2,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "button_two": 286,
+        "button_three": 284,
+        "pair_be": 2
+      }
+    },
+    {
+      "object_id": "rows",
+      "description": "Ranks of the two coefficient matrices and consistency flags.",
+      "fields": [
+        {
+          "name": "rank_two",
+          "label": "rank_two",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "binary_rank"
+          },
+          "lower": 2,
+          "upper": 2
+        },
+        {
+          "name": "consistent_two",
+          "label": "consistent_two",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "bit"
+          },
+          "lower": 0,
+          "upper": 0
+        },
+        {
+          "name": "rank_three",
+          "label": "rank_three",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "binary_rank"
+          },
+          "lower": 2,
+          "upper": 2
+        },
+        {
+          "name": "consistent_three",
+          "label": "consistent_three",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "bit"
+          },
+          "lower": 1,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "rank_two": 2,
+        "consistent_two": 0,
+        "rank_three": 2,
+        "consistent_three": 1
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "reduce_question",
+      "src": "query",
+      "dst": "rows",
+      "law_expr": "For each commuting frame h require z_i xor z_j xor z_hi xor z_hj = neg_i xor neg_j",
+      "provenance": "derived",
+      "domain_proof_id": "Discovery.reduction",
+      "assumptions": [
+        "The ambiguity set contains all signed symmetries of the public button.",
+        "Menu 6 ranks and consistency are computed by the independent numerical replay."
+      ]
+    }
+  ]
+}

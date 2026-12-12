@@ -1,0 +1,665 @@
+{
+  "blind": {
+    "adjacent": {
+      "agreement": 160,
+      "credit": {
+        "A": 160,
+        "B": 160,
+        "one_step": 82.5,
+        "shuffled": 0
+      },
+      "false_positive": 0,
+      "false_zero": 0,
+      "mae": {
+        "affine": 0.002081298828,
+        "constant": 0.076043701172,
+        "four_only": 0.122918701172,
+        "geometric": 0.0
+      },
+      "pairs": 160,
+      "probability_matches": {
+        "affine": 160,
+        "constant": 160,
+        "four_only": 160,
+        "geometric": 320
+      },
+      "probability_trials": 320,
+      "ties": {
+        "A": 0,
+        "B": 0,
+        "one_step": 141,
+        "shuffled": 0
+      },
+      "truth": {
+        "0": 160,
+        "1/1024": 32,
+        "1/16384": 32,
+        "1/256": 32,
+        "1/4096": 32,
+        "1/64": 32
+      }
+    },
+    "breadth": {
+      "always_zero_matches": 1536,
+      "false_positive": 576,
+      "false_zero": 192,
+      "matches": 1224,
+      "trials": 2304
+    },
+    "by_size": {
+      "8": {
+        "agreement": 32,
+        "credit": {
+          "A": 32,
+          "B": 32,
+          "one_step": 17.0,
+          "shuffled": 0
+        },
+        "false_positive": 0,
+        "false_zero": 0,
+        "mae": {
+          "affine": 0.0078125,
+          "constant": 0.0703125,
+          "four_only": 0.1171875,
+          "geometric": 0.0
+        },
+        "pairs": 32,
+        "probability_matches": {
+          "affine": 32,
+          "constant": 32,
+          "four_only": 32,
+          "geometric": 64
+        },
+        "probability_trials": 64,
+        "ties": {
+          "A": 0,
+          "B": 0,
+          "one_step": 28,
+          "shuffled": 0
+        },
+        "truth": {
+          "0": 32,
+          "1/64": 32
+        }
+      },
+      "10": {
+        "agreement": 32,
+        "credit": {
+          "A": 32,
+          "B": 32,
+          "one_step": 16.5,
+          "shuffled": 0
+        },
+        "false_positive": 0,
+        "false_zero": 0,
+        "mae": {
+          "affine": 0.001953125,
+          "constant": 0.076171875,
+          "four_only": 0.123046875,
+          "geometric": 0.0
+        },
+        "pairs": 32,
+        "probability_matches": {
+          "affine": 32,
+          "constant": 32,
+          "four_only": 32,
+          "geometric": 64
+        },
+        "probability_trials": 64,
+        "ties": {
+          "A": 0,
+          "B": 0,
+          "one_step": 27,
+          "shuffled": 0
+        },
+        "truth": {
+          "0": 32,
+          "1/256": 32
+        }
+      },
+      "12": {
+        "agreement": 32,
+        "credit": {
+          "A": 32,
+          "B": 32,
+          "one_step": 17.0,
+          "shuffled": 0
+        },
+        "false_positive": 0,
+        "false_zero": 0,
+        "mae": {
+          "affine": 0.00048828125,
+          "constant": 0.07763671875,
+          "four_only": 0.12451171875,
+          "geometric": 0.0
+        },
+        "pairs": 32,
+        "probability_matches": {
+          "affine": 32,
+          "constant": 32,
+          "four_only": 32,
+          "geometric": 64
+        },
+        "probability_trials": 64,
+        "ties": {
+          "A": 0,
+          "B": 0,
+          "one_step": 28,
+          "shuffled": 0
+        },
+        "truth": {
+          "0": 32,
+          "1/1024": 32
+        }
+      },
+      "14": {
+        "agreement": 32,
+        "credit": {
+          "A": 32,
+          "B": 32,
+          "one_step": 16.0,
+          "shuffled": 0
+        },
+        "false_positive": 0,
+        "false_zero": 0,
+        "mae": {
+          "affine": 0.000122070312,
+          "constant": 0.078002929688,
+          "four_only": 0.124877929688,
+          "geometric": 0.0
+        },
+        "pairs": 32,
+        "probability_matches": {
+          "affine": 32,
+          "constant": 32,
+          "four_only": 32,
+          "geometric": 64
+        },
+        "probability_trials": 64,
+        "ties": {
+          "A": 0,
+          "B": 0,
+          "one_step": 26,
+          "shuffled": 0
+        },
+        "truth": {
+          "0": 32,
+          "1/4096": 32
+        }
+      },
+      "16": {
+        "agreement": 32,
+        "credit": {
+          "A": 32,
+          "B": 32,
+          "one_step": 16.0,
+          "shuffled": 0
+        },
+        "false_positive": 0,
+        "false_zero": 0,
+        "mae": {
+          "affine": 3.0517578e-05,
+          "constant": 0.078094482422,
+          "four_only": 0.124969482422,
+          "geometric": 0.0
+        },
+        "pairs": 32,
+        "probability_matches": {
+          "affine": 32,
+          "constant": 32,
+          "four_only": 32,
+          "geometric": 64
+        },
+        "probability_trials": 64,
+        "ties": {
+          "A": 0,
+          "B": 0,
+          "one_step": 32,
+          "shuffled": 0
+        },
+        "truth": {
+          "0": 32,
+          "1/16384": 32
+        }
+      }
+    },
+    "checked_programs": {
+      "8": 64,
+      "10": 64,
+      "12": 64,
+      "14": 64,
+      "16": 64
+    },
+    "four_port_anchors": [
+      [
+        4,
+        0.0,
+        0.25
+      ]
+    ],
+    "menu6": [
+      {
+        "actual": "1/4",
+        "button": 284,
+        "forecast": 0.25,
+        "lag": 4,
+        "response": 1.0
+      },
+      {
+        "actual": "0",
+        "button": 286,
+        "forecast": 0.0,
+        "lag": 4,
+        "response": -1.0
+      }
+    ],
+    "one_step": {
+      "direction": -1,
+      "lag": 1,
+      "ports": "ji"
+    },
+    "return_types": {
+      "negative": 160,
+      "same": 160
+    },
+    "shifted": {
+      "agreement": 160,
+      "credit": {
+        "A": 160,
+        "B": 160,
+        "one_step": 112.0,
+        "shuffled": 64
+      },
+      "false_positive": 0,
+      "false_zero": 64,
+      "mae": {
+        "affine": 0.004162597656,
+        "constant": 0.074792480469,
+        "four_only": 0.121667480469,
+        "geometric": 0.002081298828
+      },
+      "pairs": 160,
+      "probability_matches": {
+        "affine": 96,
+        "constant": 96,
+        "four_only": 96,
+        "geometric": 160
+      },
+      "probability_trials": 320,
+      "ties": {
+        "A": 0,
+        "B": 0,
+        "one_step": 160,
+        "shuffled": 0
+      },
+      "truth": {
+        "0": 96,
+        "1/256": 64,
+        "1/32": 32,
+        "1/4096": 64,
+        "1/512": 32,
+        "1/8192": 32
+      }
+    },
+    "shuffled": {
+      "direction": -1,
+      "lag": "first_max_abs",
+      "ports": "ii"
+    },
+    "tape": {
+      "disturbed": 440320,
+      "moves": {
+        "calibration": 3788800,
+        "one_step": 153600,
+        "program": 512000,
+        "receiver": 1024000
+      },
+      "post_sha256": "978142b9f5161911d8c2cfa577ca443199b0b8d9a813c4ea2d15478e501ff96c",
+      "pre_sha256": "978142b9f5161911d8c2cfa577ca443199b0b8d9a813c4ea2d15478e501ff96c",
+      "trials": {
+        "calibration": 378880,
+        "one_step": 15360,
+        "program": 15360,
+        "receiver": 30720
+      }
+    },
+    "test_sha256": "a546dd620393718c63e885425893f44aec9d55bf3b762e525bce00ac4a7f9eb4",
+    "training": [
+      {
+        "anchors": [
+          [
+            4,
+            0.0,
+            0.25
+          ],
+          [
+            6,
+            0.0,
+            0.0625
+          ]
+        ],
+        "buttons": 51,
+        "labeled_sha256": "5a52791b3a0a28b66eb259ade811c97fe8ddb15c1d3f3a7a4883f8964b7f56ed",
+        "rule": {
+          "direction": 1,
+          "lag": "first_max_abs",
+          "ports": "ii"
+        },
+        "seed": 31401
+      },
+      {
+        "anchors": [
+          [
+            4,
+            0.0,
+            0.25
+          ],
+          [
+            6,
+            0.0,
+            0.0625
+          ]
+        ],
+        "buttons": 54,
+        "labeled_sha256": "06eea27a03009d905cb0f7a18be70f706f60b9c8bc6b6c7e9e18e9d682ca6650",
+        "rule": {
+          "direction": 1,
+          "lag": "first_max_abs",
+          "ports": "ii"
+        },
+        "seed": 31402
+      }
+    ],
+    "training_button_overlap": 14
+  },
+  "exact": {
+    "agreements": 444420,
+    "compass": {
+      "example": [
+        {
+          "consistent": false,
+          "images": [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              3,
+              1
+            ]
+          ],
+          "old_features": [
+            1,
+            8,
+            4,
+            4
+          ],
+          "probability": "0",
+          "probe": 2,
+          "rank": 2,
+          "recorded_answer": 0,
+          "route": [
+            -3,
+            -4,
+            -2,
+            1
+          ],
+          "route_id": 286
+        },
+        {
+          "consistent": true,
+          "images": [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              3,
+              1
+            ]
+          ],
+          "old_features": [
+            1,
+            8,
+            4,
+            4
+          ],
+          "probability": "1/4",
+          "probe": 3,
+          "rank": 2,
+          "recorded_answer": 0,
+          "route": [
+            -3,
+            -4,
+            2,
+            1
+          ],
+          "route_id": 284
+        }
+      ],
+      "expected_loss_on_ties": "25/4",
+      "learned_expected_hits": "1007/2",
+      "learned_ties": 314,
+      "optimal_expected_hits": "2039/4",
+      "questions": 1536,
+      "ties_below_optimum": 52
+    },
+    "distributions": {
+      "4_ports_1_probes": {
+        "0": 1536,
+        "1": 72,
+        "1/2": 120,
+        "1/4": 576
+      },
+      "4_ports_2_probes": {
+        "0": 72768,
+        "1": 351540,
+        "1/2": 12972,
+        "1/4": 3936
+      },
+      "5_ports_mixed": {
+        "0": 185,
+        "1": 444,
+        "1/16": 40,
+        "1/2": 8,
+        "1/4": 43
+      },
+      "6_ports_mixed": {
+        "0": 36,
+        "1": 120,
+        "1/16": 12,
+        "1/2": 2,
+        "1/4": 10
+      }
+    },
+    "scaling": [
+      {
+        "cycle": "1/1024",
+        "frames": 1961990553600,
+        "max_seeds": 12,
+        "ports": 12,
+        "twisted": "0",
+        "with_marker": "1"
+      },
+      {
+        "cycle": "1/1073741824",
+        "frames": 1130138339199322632554990773529330319360000000,
+        "max_seeds": 32,
+        "ports": 32,
+        "twisted": "0",
+        "with_marker": "1"
+      },
+      {
+        "cycle": "1/4611686018427387904",
+        "frames": 2340650764331144466221345754697091809049283736233503362096217361956854360782374130152842356326400000000000000,
+        "max_seeds": 64,
+        "ports": 64,
+        "twisted": "0",
+        "with_marker": "1"
+      },
+      {
+        "cycle": "1/85070591730234615865843651857942052864",
+        "frames": 131219850471532870280494180543930212298353497441690579517097209908251607023591082012615277517402188915738609914541751378117557938639583265587201015845713170909341970276087443974249733926280327057536337181401018889521520967680000000000000000000000000000000,
+        "max_seeds": 128,
+        "ports": 128,
+        "twisted": "0",
+        "with_marker": "1"
+      },
+      {
+        "cycle": "1/28948022309329048855892746252171976963317496166410141009864396001978282409984",
+        "frames": 99328512391854492929827950220006366861629511570441805373974218729746674196967126411183471112693646072267604904654112614668207210843902374299983614962680508920826350874723512370575096161954796184945290452396590799313569490148770160301932600764986458303740038504231532561676762669008689198673435975089132239844153881246385411683567847051371297069867394840157417203430157221344748187372282732388375246588655830045505917245634008608954220454623618175120858478116189482230293986708651006781531874777140120476369818638767620096000000000000000000000000000000000000000000000000000000000000000,
+        "max_seeds": 256,
+        "ports": 256,
+        "twisted": "0",
+        "with_marker": "1"
+      }
+    ]
+  },
+  "followup": {
+    "adjacent": {
+      "false_positive": 0,
+      "false_zero": 0,
+      "matches": 320,
+      "overestimate": 0,
+      "trials": 320,
+      "underestimate": 0
+    },
+    "breadth": {
+      "false_positive": 576,
+      "false_zero": 0,
+      "matches": 1704,
+      "overestimate": 600,
+      "trials": 2304,
+      "underestimate": 0
+    },
+    "identity": {
+      "actual": "0",
+      "predicted": "1"
+    },
+    "odd": {
+      "false_positive": 0,
+      "false_zero": 0,
+      "matches": 96,
+      "overestimate": 0,
+      "trials": 96,
+      "underestimate": 0
+    },
+    "reporting_guard": {
+      "abstain": 480,
+      "covered": 288,
+      "errors": 0,
+      "reported": 1824,
+      "split": 576,
+      "zero_bound": 960
+    },
+    "sensor_history_steps": 2016,
+    "shifted": {
+      "false_positive": 0,
+      "false_zero": 0,
+      "matches": 320,
+      "overestimate": 0,
+      "trials": 320,
+      "underestimate": 0
+    },
+    "tape": {
+      "disturbed": 523776,
+      "moves": {
+        "calibration": 4341760,
+        "history": 2876160
+      },
+      "post_sha256": "beb2b1671d6168f3053c62692811341599a26f027ac9f7b844880611cfef00bb",
+      "pre_sha256": "beb2b1671d6168f3053c62692811341599a26f027ac9f7b844880611cfef00bb",
+      "trials": {
+        "calibration": 434176,
+        "history": 89600
+      }
+    },
+    "training": {
+      "chosen": 6,
+      "error": [
+        "115/2",
+        "37/8",
+        "13/2",
+        "13/4",
+        "13/2",
+        "13/4",
+        "0",
+        "37/8",
+        "37/8",
+        "0",
+        "13/4",
+        "13/2",
+        "13/4",
+        "13/2",
+        "37/8",
+        "115/2"
+      ],
+      "recipient_error": [
+        "115/2",
+        "353/64",
+        "359/64",
+        "13/4",
+        "359/64",
+        "13/4",
+        "0",
+        "353/64",
+        "353/64",
+        "0",
+        "13/4",
+        "359/64",
+        "13/4",
+        "359/64",
+        "353/64",
+        "115/2"
+      ],
+      "recipient_winners": [
+        6,
+        9
+      ],
+      "winners": [
+        6,
+        9
+      ]
+    }
+  },
+  "sha256": {
+    "../../birth_of_a_distinction/world.py": "e25317f7580c41d72736bce8455abe6596fc59ec4fcbca860c00d3deffad5f86",
+    "../records.jsonl": "e3b025864593001dbb6e335a8506cc8d292bda595e305f49ae99a62d39f5a8aa",
+    "FOLLOWUP.md": "ef0195c2f8c7de187b263286807e691c31a4f108fc91ad518a9348bed22318ee",
+    "PROTOCOL.md": "fc6d3b2fa2898a766f0fd68cf0d43552f7098f7aedd310587c3b0626f934fc5f",
+    "blind.py": "f75d668cf51a0a6a9ef145df990ea6be6a362f2d5dbf8dd28a69eab60627a139",
+    "exact.py": "5ac3dc433d4d402be1168a890ae26f4310ed5bc3c9be95bbf2537beeee8d717f",
+    "followup.py": "877d9cf1b18e9ac68e6c6002c7c20abbb7c72942c9f892a91cba5719ac01ca55",
+    "guard.py": "f3f9fef7a023ec3b7f80060c5b024bdc1b116633ff8e60af9a6bdf205bd61457",
+    "independent.py": "dde10f950c8f38158d827dfa49e8003eabfd09f617bd74be08ab1c1205d68419",
+    "instrument.py": "7ddc53c4dce0545370d56fa67cd6cd3688e9c5defd83f86c778d2c294de5e5fd",
+    "observer.py": "a27b068eda8a711f3e73464d888e3d88d5433580e0a80af25cd84fed41838ca9",
+    "panels.py": "7bccbd81a1e990013508c7e2e86705b3953d9c75c73a484dfcb2ae88334ebf6f",
+    "predict.py": "b6f1482f3986a029f35eb3f06ff3f982b6a310ad1791702cf3fe60c27362b7be",
+    "run.py": "31c8b854b08eb6a55dffef29282ab57b97dd8af04a21c03795f54f1eeb6eea48"
+  }
+}

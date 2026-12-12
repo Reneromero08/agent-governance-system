@@ -14,6 +14,11 @@ The [Lean and FormalGen verification](verification/README.md) proves the
 case below, recomputes the main training counts and checks the finite
 decision, transfer and restricted-access scores.
 
+The [discovery law](discovery_law/README.md) generalizes the prior chance
+of settling a question to any finite number of signed ports. A separate
+observer learned a pair measurement from interactions. Lean proves when
+its repeated-button estimate is exact and why it can be too optimistic.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass
@@ -217,9 +222,10 @@ conflicting map pairs for each unresolved port.
 
 ## Next step
 
-Remove the hand-supplied symmetry counts. Train a selector using only the
-public response histories of previously measured worlds. Test on a larger
-unseen family against the same measurement budget and a connectivity rule.
+Test whether the observer can discover interchangeable disconnected
+cycles from public histories. The discovery-law study removes the supplied
+symmetry counts on single cycles. A comparison at the original measurement
+budget across mixed menus remains open.
 
 carrier: catalytic_tape
 geometry: signed coordinate frames on a finite four-phase sensor
