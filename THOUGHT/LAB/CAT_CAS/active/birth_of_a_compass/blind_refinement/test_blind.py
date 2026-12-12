@@ -23,6 +23,7 @@ import learner
 import population as pop
 import pulse
 import pulse_test
+import reuse
 import screen
 
 
@@ -147,6 +148,29 @@ class BlindTests(unittest.TestCase):
             self.assertEqual(entry["methods"]["sweep"]["scores"]["exact"], 512)
             for arm in ("early", "double", "no_reference"):
                 self.assertFalse(entry["methods"][arm]["scores"]["pass"])
+
+    def test_reuse_requires_a_complete_cycle(self):
+        local = pulse.Local(2, 0)
+        trace = {(2,): True, (2, 0): False, (2, 0, 0): False}
+        with self.assertRaises(ValueError):
+            reuse.cycle(local, trace)
+        trace[(2, 0, 0, 0)] = True
+        self.assertEqual(reuse.cycle(local, trace), (True, False, False))
+        trace[(2,)] = False
+        with self.assertRaises(ValueError):
+            reuse.cycle(local, trace)
+
+    def test_payback_includes_common_anchor_cost(self):
+        result = json.loads((exp.HERE/"reuse.json").read_bytes())
+        t = result["scores"]
+        self.assertEqual(t["exact"], 24)
+        self.assertEqual(sum(len(d["invisible_faults"]) for d in result["devices"]), 24)
+        for report in result["methods"].values():
+            def difference(n):
+                return (report["setup"] + n*t["deployment"]) - (t["anchors"] + n*t["full"])
+            first = report["first_strict_saving_batch"]
+            self.assertGreaterEqual(difference(first-1), 0)
+            self.assertLess(difference(first), 0)
 
 
 if __name__ == "__main__":

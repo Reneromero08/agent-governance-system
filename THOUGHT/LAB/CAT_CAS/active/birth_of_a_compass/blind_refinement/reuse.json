@@ -1,0 +1,429 @@
+{
+  "devices": [
+    {
+      "costs": {
+        "anchors": 2744,
+        "audit": 124,
+        "deployment": 58,
+        "discovery": 170406,
+        "exact": 2,
+        "fresh": 441441,
+        "full": 182,
+        "identical": 288080,
+        "periodic": 0
+      },
+      "invisible_faults": [
+        {
+          "handle": 0,
+          "swapped": [
+            1,
+            0
+          ],
+          "width": 10
+        },
+        {
+          "handle": 0,
+          "swapped": [
+            1,
+            0
+          ],
+          "width": 10
+        }
+      ],
+      "seed": 982000
+    },
+    {
+      "costs": {
+        "anchors": 2462,
+        "audit": 122,
+        "deployment": 60,
+        "discovery": 181023,
+        "exact": 2,
+        "fresh": 441441,
+        "full": 182,
+        "identical": 288080,
+        "periodic": 0
+      },
+      "invisible_faults": [
+        {
+          "handle": 1,
+          "swapped": [
+            32,
+            0
+          ],
+          "width": 33
+        },
+        {
+          "handle": 1,
+          "swapped": [
+            32,
+            0
+          ],
+          "width": 33
+        }
+      ],
+      "seed": 982100
+    },
+    {
+      "costs": {
+        "anchors": 2583,
+        "audit": 132,
+        "deployment": 60,
+        "discovery": 183498,
+        "exact": 2,
+        "fresh": 465696,
+        "full": 192,
+        "identical": 304000,
+        "periodic": 0
+      },
+      "invisible_faults": [
+        {
+          "handle": 0,
+          "swapped": [
+            39,
+            11
+          ],
+          "width": 45
+        },
+        {
+          "handle": 0,
+          "swapped": [
+            39,
+            13
+          ],
+          "width": 45
+        }
+      ],
+      "seed": 982200
+    },
+    {
+      "costs": {
+        "anchors": 2023,
+        "audit": 132,
+        "deployment": 60,
+        "discovery": 181424,
+        "exact": 2,
+        "fresh": 465696,
+        "full": 192,
+        "identical": 304000,
+        "periodic": 0
+      },
+      "invisible_faults": [
+        {
+          "handle": 0,
+          "swapped": [
+            27,
+            17
+          ],
+          "width": 92
+        },
+        {
+          "handle": 0,
+          "swapped": [
+            27,
+            17
+          ],
+          "width": 92
+        }
+      ],
+      "seed": 982300
+    },
+    {
+      "costs": {
+        "anchors": 3091,
+        "audit": 70,
+        "deployment": 54,
+        "discovery": 122023,
+        "exact": 2,
+        "fresh": 300762,
+        "full": 124,
+        "identical": 198690,
+        "periodic": 0
+      },
+      "invisible_faults": [
+        {
+          "handle": 1,
+          "swapped": [
+            30,
+            0
+          ],
+          "width": 74
+        },
+        {
+          "handle": 1,
+          "swapped": [
+            30,
+            0
+          ],
+          "width": 74
+        }
+      ],
+      "seed": 982400
+    },
+    {
+      "costs": {
+        "anchors": 3193,
+        "audit": 70,
+        "deployment": 54,
+        "discovery": 116196,
+        "exact": 2,
+        "fresh": 300762,
+        "full": 124,
+        "identical": 198690,
+        "periodic": 0
+      },
+      "invisible_faults": [
+        {
+          "handle": 0,
+          "swapped": [
+            78,
+            80
+          ],
+          "width": 92
+        },
+        {
+          "handle": 0,
+          "swapped": [
+            78,
+            80
+          ],
+          "width": 92
+        }
+      ],
+      "seed": 982500
+    },
+    {
+      "costs": {
+        "anchors": 2360,
+        "audit": 130,
+        "deployment": 58,
+        "discovery": 181742,
+        "exact": 2,
+        "fresh": 455994,
+        "full": 188,
+        "identical": 298687,
+        "periodic": 0
+      },
+      "invisible_faults": [
+        {
+          "handle": 3,
+          "swapped": [
+            49,
+            0
+          ],
+          "width": 74
+        },
+        {
+          "handle": 3,
+          "swapped": [
+            49,
+            0
+          ],
+          "width": 74
+        }
+      ],
+      "seed": 982600
+    },
+    {
+      "costs": {
+        "anchors": 2614,
+        "audit": 128,
+        "deployment": 60,
+        "discovery": 173684,
+        "exact": 2,
+        "fresh": 455994,
+        "full": 188,
+        "identical": 298687,
+        "periodic": 0
+      },
+      "invisible_faults": [
+        {
+          "handle": 0,
+          "swapped": [
+            76,
+            25
+          ],
+          "width": 81
+        },
+        {
+          "handle": 0,
+          "swapped": [
+            76,
+            20
+          ],
+          "width": 81
+        }
+      ],
+      "seed": 982700
+    },
+    {
+      "costs": {
+        "anchors": 2504,
+        "audit": 124,
+        "deployment": 58,
+        "discovery": 164866,
+        "exact": 2,
+        "fresh": 441441,
+        "full": 182,
+        "identical": 290345,
+        "periodic": 0
+      },
+      "invisible_faults": [
+        {
+          "handle": 0,
+          "swapped": [
+            16,
+            0
+          ],
+          "width": 34
+        },
+        {
+          "handle": 0,
+          "swapped": [
+            16,
+            0
+          ],
+          "width": 34
+        }
+      ],
+      "seed": 982800
+    },
+    {
+      "costs": {
+        "anchors": 2674,
+        "audit": 126,
+        "deployment": 56,
+        "discovery": 174898,
+        "exact": 2,
+        "fresh": 441441,
+        "full": 182,
+        "identical": 290345,
+        "periodic": 0
+      },
+      "invisible_faults": [
+        {
+          "handle": 0,
+          "swapped": [
+            70,
+            0
+          ],
+          "width": 78
+        },
+        {
+          "handle": 0,
+          "swapped": [
+            70,
+            0
+          ],
+          "width": 78
+        }
+      ],
+      "seed": 982900
+    },
+    {
+      "costs": {
+        "anchors": 2621,
+        "audit": 126,
+        "deployment": 56,
+        "discovery": 181781,
+        "exact": 2,
+        "fresh": 441441,
+        "full": 182,
+        "identical": 289982,
+        "periodic": 0
+      },
+      "invisible_faults": [
+        {
+          "handle": 0,
+          "swapped": [
+            7,
+            25
+          ],
+          "width": 56
+        },
+        {
+          "handle": 0,
+          "swapped": [
+            7,
+            14
+          ],
+          "width": 56
+        }
+      ],
+      "seed": 983000
+    },
+    {
+      "costs": {
+        "anchors": 2543,
+        "audit": 124,
+        "deployment": 58,
+        "discovery": 182513,
+        "exact": 2,
+        "fresh": 441441,
+        "full": 182,
+        "identical": 289982,
+        "periodic": 0
+      },
+      "invisible_faults": [
+        {
+          "handle": 0,
+          "swapped": [
+            51,
+            83
+          ],
+          "width": 88
+        },
+        {
+          "handle": 0,
+          "swapped": [
+            51,
+            44
+          ],
+          "width": 88
+        }
+      ],
+      "seed": 983100
+    }
+  ],
+  "methods": {
+    "fresh": {
+      "above_anchor_search": 7076192,
+      "first_strict_saving_batch": 5026,
+      "setup": 7107604
+    },
+    "identical": {
+      "above_anchor_search": 5322210,
+      "first_strict_saving_batch": 3780,
+      "setup": 5353622
+    },
+    "periodic": {
+      "above_anchor_search": 1982642,
+      "first_strict_saving_batch": 1409,
+      "setup": 2014054
+    }
+  },
+  "scores": {
+    "anchors": 31412,
+    "audit": 1408,
+    "deployment": 692,
+    "discovery": 2014054,
+    "exact": 24,
+    "fresh": 5093550,
+    "full": 2100,
+    "identical": 3339568,
+    "periodic": 0
+  },
+  "sources": {
+    "REUSE.md": "6a7ec8eabae459f81bcf072ce9d5b3ca33822bfb6abe2910c0ecbeb15f45b4ec",
+    "pulse_verification.json": "f46d5be84fde15e484311b010e193f4c335350a1b8fc11d80c3ef7e129044d88",
+    "pulses.json": "ccd8574790be400b1770d546d20e4f571a0cc8c1da1fd841dec2711264ce74a8",
+    "reuse.py": "ee1d2daad56f6bb66aa3cb201091be525d81daaf70fd8b2f9910efd1f6a24870"
+  },
+  "tape": {
+    "bytes": 2469600,
+    "changed": 313932,
+    "ledger": "fc58351fdf3cd2137c14acf8dda73e7e0b83de2fa28d4d2f35bdcd7e4d8955f1",
+    "loans": 3528
+  },
+  "transcript_sha256": "b29947b7205cdab323137d378cbce6f42afb34111d8a1618b72b3e6b831db25a"
+}
