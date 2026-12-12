@@ -1,0 +1,231 @@
+{
+  "direct": {
+    "dependencies": {
+      "Repair.add_square": [],
+      "Repair.affine_square": [],
+      "Repair.capacity": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Repair.combined_cut": [],
+      "Repair.covered": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Repair.four_need_one": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Repair.noise_bound": [],
+      "Repair.one_product": [],
+      "Repair.sealed_cut": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Repair.sixteen_need_two": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Repair.twin": [],
+      "Repair.witness": [],
+      "Repair.wrong_cut": [],
+      "Repair.wrong_mass": []
+    },
+    "lock_sha256": "bf6ee18b4c569002cc306e4f5a42908b3e10d5a9ad464990dc02ebef07a8ebe7",
+    "sha256": "24571607e19700673246b8151a1da6149a03e48495fb1a82b49e1ecdb4c8eb5d",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "48b98ad97539f32387c5614566acfe873e558472513225054b093d7eba8cbc0f",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "repair_diagnosis.mechanism.json",
+    "mechanism_id": "repair_diagnosis",
+    "mechanism_receipt_hash": "6a16da803bc01a4cd0b2116d1b80561e999b46c848ce633f25e710654890e0b4",
+    "numerical_results": [
+      {
+        "actual": 7.0,
+        "description": "Exact replay of anchors",
+        "error": null,
+        "passed": true,
+        "predicted": 7.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "anchors"
+      },
+      {
+        "actual": 15.0,
+        "description": "Exact replay of faces",
+        "error": null,
+        "passed": true,
+        "predicted": 15.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "faces"
+      },
+      {
+        "actual": 96.0,
+        "description": "Exact replay of cohort",
+        "error": null,
+        "passed": true,
+        "predicted": 96.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "cohort"
+      },
+      {
+        "actual": 96.0,
+        "description": "Exact replay of twin",
+        "error": null,
+        "passed": true,
+        "predicted": 96.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "twin"
+      },
+      {
+        "actual": 96.0,
+        "description": "Exact replay of original",
+        "error": null,
+        "passed": true,
+        "predicted": 96.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "original"
+      },
+      {
+        "actual": 384.0,
+        "description": "Exact replay of diagnosed",
+        "error": null,
+        "passed": true,
+        "predicted": 384.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "diagnosed"
+      },
+      {
+        "actual": 816.0,
+        "description": "Exact replay of odd",
+        "error": null,
+        "passed": true,
+        "predicted": 816.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "odd"
+      },
+      {
+        "actual": 5760.0,
+        "description": "Exact replay of tested",
+        "error": null,
+        "passed": true,
+        "predicted": 5760.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "tested"
+      },
+      {
+        "actual": 104832.0,
+        "description": "Exact replay of entries",
+        "error": null,
+        "passed": true,
+        "predicted": 104832.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "entries"
+      },
+      {
+        "actual": 17741728.0,
+        "description": "Exact replay of reads",
+        "error": null,
+        "passed": true,
+        "predicted": 17741728.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reads"
+      },
+      {
+        "actual": 9607072.0,
+        "description": "Exact replay of packet_bytes",
+        "error": null,
+        "passed": true,
+        "predicted": 9607072.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "packet_bytes"
+      },
+      {
+        "actual": 2209641.0,
+        "description": "Exact replay of toggles",
+        "error": null,
+        "passed": true,
+        "predicted": 2209641.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "toggles"
+      },
+      {
+        "actual": 24576.0,
+        "description": "Exact replay of sensor_rows",
+        "error": null,
+        "passed": true,
+        "predicted": 24576.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sensor_rows"
+      },
+      {
+        "actual": 10296.0,
+        "description": "Exact replay of streams",
+        "error": null,
+        "passed": true,
+        "predicted": 10296.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "streams"
+      }
+    ],
+    "record_sha256": "a83d63939a4d435b7478513b9d93246ce780dce4be7fc5fe81ccc5e0822698cb",
+    "upstream_receipt_hash": ""
+  },
+  "journal_sha256": "7af6b432221f1b614e3601fdc631f07b14eda5f0fac4e93654da3e7d0bd8ed7a",
+  "metrics": {
+    "anchors": 7,
+    "cohort": 96,
+    "diagnosed": 384,
+    "entries": 104832,
+    "faces": 15,
+    "odd": 816,
+    "original": 96,
+    "packet_bytes": 9607072,
+    "reads": 17741728,
+    "sensor_rows": 24576,
+    "streams": 10296,
+    "tested": 5760,
+    "toggles": 2209641,
+    "twin": 96
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "48b98ad97539f32387c5614566acfe873e558472513225054b093d7eba8cbc0f",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "repair_diagnosis.mechanism.json",
+      "mechanism_id": "repair_diagnosis",
+      "mechanism_receipt_hash": "6a16da803bc01a4cd0b2116d1b80561e999b46c848ce633f25e710654890e0b4",
+      "numerical_tests_passed": 14,
+      "numerical_tests_run": 14,
+      "producer": "formalgen_evidence",
+      "record_sha256": "a83d63939a4d435b7478513b9d93246ce780dce4be7fc5fe81ccc5e0822698cb"
+    },
+    "operation": "evidence_repair_diagnosis",
+    "parent_receipt_hash": "6a16da803bc01a4cd0b2116d1b80561e999b46c848ce633f25e710654890e0b4",
+    "post_sha256": "881e14f84ab6c9adbee74bc2cb6b7a0a3ae8d2fcd529ec46d8c373ed616a19e5",
+    "pre_sha256": "a83d63939a4d435b7478513b9d93246ce780dce4be7fc5fe81ccc5e0822698cb",
+    "pure_catalytic": false,
+    "receipt_hash": "ee4e8fd7b5551edad51ecc585c901417f6d820126e40d08ed3de942e98585520",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

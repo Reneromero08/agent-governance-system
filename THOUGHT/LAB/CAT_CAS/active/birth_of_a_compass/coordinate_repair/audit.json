@@ -1,0 +1,2091 @@
+{
+  "journal": "7af6b432221f1b614e3601fdc631f07b14eda5f0fac4e93654da3e7d0bd8ed7a",
+  "pilot": {
+    "all_pilots_right": 0.7438543001943088,
+    "anchor_below_cut": 1.4842768272897762e-07,
+    "correct_point_below_cut": 2.8829183246532976e-05,
+    "even": 4944,
+    "expected_errors": 0.29590059600006036,
+    "odd": 816,
+    "repeat": 0.7245332569976832,
+    "wrong_on_one": 0.0001145850606917062,
+    "wrong_on_zero": 4.0938346779050984e-05
+  },
+  "profiles": [
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    },
+    {
+      "affine": [
+        1,
+        1
+      ],
+      "clean": [
+        0,
+        1
+      ],
+      "deceptive": [
+        5
+      ],
+      "double": [
+        2,
+        16
+      ],
+      "original": [
+        2,
+        4
+      ]
+    }
+  ],
+  "sha256": "4a425383d772269ad3a4b77afa217fe215a2c7e549c774034c4ddecf511f0200",
+  "spectrum": {
+    "example": [
+      28,
+      44,
+      52,
+      56,
+      60
+    ],
+    "histogram": {
+      "0": 1,
+      "5": 21,
+      "7": 71,
+      "8": 245,
+      "9": 315,
+      "10": 1365,
+      "11": 3507,
+      "12": 8407,
+      "13": 24430,
+      "14": 54715,
+      "15": 98973,
+      "16": 161588,
+      "17": 236453,
+      "18": 322385,
+      "19": 421225,
+      "20": 499870,
+      "21": 527162,
+      "22": 499870,
+      "23": 421225,
+      "24": 322385,
+      "25": 236453,
+      "26": 161588,
+      "27": 98973,
+      "28": 54715,
+      "29": 24430,
+      "30": 8407,
+      "31": 3507,
+      "32": 1365,
+      "33": 315,
+      "34": 245,
+      "35": 71,
+      "37": 21,
+      "42": 1
+    },
+    "minimum": 5,
+    "multiplicity": 21
+  },
+  "totals": {
+    "correct_entries": 16128,
+    "diagnosed": 384,
+    "faces": 5760,
+    "held_entries": 16128,
+    "joint": 384,
+    "minimum": 384,
+    "odd": 816,
+    "point_checks": 104832,
+    "twins": 96,
+    "verified": 384
+  }
+}

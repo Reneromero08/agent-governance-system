@@ -128,6 +128,13 @@ and delay on all 190. In the harder cases seven questions distinguished
 128 formulas. Their predictions form 64 perpendicular pairs of opposite
 directions. A fresh check rejected all 96 out-of-family devices.
 
+[Coordinate repair](coordinate_repair/README.md) returns to those 96
+failures. Four-point comparisons exposed one missing interaction in
+each. Every repaired reading transferred to a fresh switch and delay
+task. Another 96 devices matched every fitting observation but needed
+different repairs. Independent checks stopped all 96. Using pilot
+votes directly tied the best score at lower cost in this run.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

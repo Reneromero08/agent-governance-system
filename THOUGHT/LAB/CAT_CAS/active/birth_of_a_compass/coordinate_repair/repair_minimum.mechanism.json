@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "repair_minimum",
+  "title": "Certify the product count of the repaired coordinate",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/coordinate_repair/Repair.lean",
+  "entry_object": "pairs",
+  "exit_object": "products",
+  "objects": [
+    {
+      "object_id": "pairs",
+      "description": "Binary interactions on the six chart axes.",
+      "fields": [
+        {
+          "name": "faces",
+          "label": "faces",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "pair_count"
+          },
+          "lower": 15,
+          "upper": 15
+        }
+      ],
+      "witness": {
+        "faces": 15
+      }
+    },
+    {
+      "object_id": "products",
+      "description": "Products needed for the largest stable correction in this panel.",
+      "fields": [
+        {
+          "name": "products",
+          "label": "products",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "product_count"
+          },
+          "lower": 2,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "products": 2
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "repair_minimum",
+      "src": "pairs",
+      "dst": "products",
+      "law_expr": "Each product of linear forms increases the number of possible derivative masks by a factor of at most four.",
+      "provenance": "derived",
+      "domain_proof_id": "Repair.capacity",
+      "assumptions": [
+        "Quadratic corrections with an affine remainder",
+        "Sixteen distinct derivative masks require at least two products",
+        "A two-product witness agrees at every point of each double control"
+      ]
+    }
+  ]
+}

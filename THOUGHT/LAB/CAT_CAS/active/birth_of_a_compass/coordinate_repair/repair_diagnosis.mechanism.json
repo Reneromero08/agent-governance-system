@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "repair_diagnosis",
+  "title": "Falsify an affine correction by a four-point parity",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/coordinate_repair/Repair.lean",
+  "entry_object": "anchors",
+  "exit_object": "pairs",
+  "objects": [
+    {
+      "object_id": "anchors",
+      "description": "Values fixing the affine residual on six bits.",
+      "fields": [
+        {
+          "name": "anchors",
+          "label": "anchors",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "anchor_count"
+          },
+          "lower": 7,
+          "upper": 7
+        }
+      ],
+      "witness": {
+        "anchors": 7
+      }
+    },
+    {
+      "object_id": "pairs",
+      "description": "Binary interactions on the six chart axes.",
+      "fields": [
+        {
+          "name": "faces",
+          "label": "faces",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "pair_count"
+          },
+          "lower": 15,
+          "upper": 15
+        }
+      ],
+      "witness": {
+        "faces": 15
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "repair_diagnosis",
+      "src": "anchors",
+      "dst": "pairs",
+      "law_expr": "An affine Boolean function has even parity around each origin-based coordinate face.",
+      "provenance": "derived",
+      "domain_proof_id": "Repair.affine_square",
+      "assumptions": [
+        "Six-dimensional affine packet chart",
+        "Reliable corner estimates",
+        "A nonzero second difference refutes the affine model"
+      ]
+    }
+  ]
+}
