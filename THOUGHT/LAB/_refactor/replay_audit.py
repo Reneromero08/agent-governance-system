@@ -57,6 +57,17 @@ CASES = {
         ("python3 -B test_validation.py", "python3 -B evaluate_band.py match --check",
          "python3 -B evaluate_band.py score --check", "python3 -B independent.py"),
         ("test_validation.py", "independent.py")),
+    "adaptive_memory": Case(
+        COMPASS / "adaptive_memory/verify.py",
+        "94ee537241c06878c1d43578b1c07857480a013d",
+        ("evidence_reset.json", "evidence_rebuild.json"),
+        ("python3 -B -m unittest -v test_memory", "python3 -B verify.py",
+         "python3 -B ../../../../FORMALGEN/cli.py audit . --strict",
+         "(cd ../../../.. && python3 -B -m CAT_CAS.tools.replay_adaptive_memory)"),
+        ("test_memory.py", "memory_reset.mechanism.json", "memory_rebuild.mechanism.json",
+         "README.md", "plot_memory.py", "memory.png",
+         "../../../../FORMALGEN/cli.py", "../../../_lib/lean/lean-toolchain"),
+        alternative=Path("CAT_CAS/tools/replay_adaptive_memory.py")),
     "online_map": Case(
         COMPASS / "online_map/verify.py",
         "136297552e894b20743266954f551b1ea42451f3",

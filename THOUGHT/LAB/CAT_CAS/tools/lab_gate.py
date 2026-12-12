@@ -8,6 +8,7 @@ the two regressions the shared critic does not:
   canon_lint        the carrier, repro, and tape-native contract
   moonshot_lint     the Wall-2 moonshot tree-search & anti-hillclimbing gate
   provenance_check  the solver/generator separation (self-test)
+  compass_freeze    staged measurement inputs match the proposed Git tree
   ascii_check       UTF-8 Markdown and ASCII source checks on staged blobs
 
 The strict `THOUGHT/LAB/LAB_CONTRACT.md` scope layer lives on `main` (commit
@@ -35,9 +36,9 @@ ASCII_SUFFIXES = {".py", ".json", ".txt", ".sh"}
 MARKDOWN_SUFFIXES = {".md", ".markdown"}
 
 
-def run(name: str, cmd: list[str]) -> bool:
+def run(name: str, cmd: list[str], *, cwd: Path | None = None) -> bool:
     print(f"[lab_gate] {name}")
-    result = subprocess.run(cmd)
+    result = subprocess.run(cmd, cwd=cwd)
     if result.returncode:
         print(f"[lab_gate] FAIL {name}")
         return False
@@ -138,6 +139,8 @@ def main() -> int:
             fg_cmd.append("--changed")
         ok &= run("formalgen", fg_cmd)
     if changed:
+        ok &= run("compass_freeze", [sys.executable, "-B", "-m", "_refactor.compass_freeze", "--staged"],
+                  cwd=LAB.parent)
         ok &= ascii_check()
     print("[lab_gate] OK" if ok else "[lab_gate] FAILED")
     return 0 if ok else 1

@@ -9,14 +9,15 @@ from dataclasses import dataclass
 from fractions import Fraction
 from hashlib import sha256
 from itertools import product
-import json
 from pathlib import Path
 from statistics import median
 
 import numpy as np
 
 from CAT_CAS._lib import compass_beliefs as beliefs
-from CAT_CAS._lib.compass_replay import Evidence, buyer, encode, journal, ordered_rows, public_rules
+from CAT_CAS._lib.compass_map import AREA, DENOM, SCALE, UNIT, History, aligned, delay, nearest
+from CAT_CAS._lib.compass_measurements import Measurements, ONLINE
+from CAT_CAS._lib.compass_replay import buyer, encode, journal, ordered_rows, public_rules
 
 
 HOME = Path(__file__).resolve().parents[1] / "active/birth_of_a_compass/online_map"
@@ -26,39 +27,8 @@ STREAMS = range(800, 832)
 WARMUP = 16
 ARMS = ("forward", "reverse", "only_rule", "only_shuffle", "random")
 
-# Sixteen times a billion keeps the mean of 16 rounded probabilities exact.
-SCALE = 16 * 10**9
-AREA = 16 * SCALE**2
-UNIT = 65536
-DENOM = UNIT * SCALE
 FIXED = dict(mean=0, quarter=UNIT // 4, half=UNIT // 2, three_quarters=3 * UNIT // 4, full=UNIT)
 METHODS = (*FIXED, "online", "cumulative", "variance", "rate")
-
-
-def nearest(n, d):
-    whole, remainder = divmod(n, d)
-    return whole + (2 * remainder >= d)
-
-
-def aligned(prediction, anchor):
-    d = prediction.denominator
-    return tuple(16 * nearest((n if anchor >> j & 1 else d - n) * 10**9, d)
-                 for j, n in enumerate(prediction.numerators))
-
-
-@dataclass(frozen=True)
-class History:
-    """Accumulate gain and variance as exact fractions in probability units."""
-    gain: Fraction = Fraction()
-    variance: Fraction = Fraction()
-
-    def weight(self):
-        w = Fraction(1, 2) + self.gain / (2 * (self.variance + Fraction(1, 16)))
-        return min(UNIT, max(0, nearest(UNIT * w.numerator, w.denominator)))
-
-    def add(self, paid, spread, retention):
-        return History(retention * self.gain + Fraction(paid, AREA),
-                       retention * self.variance + Fraction(spread, AREA))
 
 
 @dataclass(frozen=True)
@@ -147,11 +117,6 @@ def groups(arm, coherent, stage, age):
         if age < 4:
             names.append("first4_" + label)
     return names
-
-
-def delay(correct):
-    """First third consecutive forecast on the new side, censored at a switch."""
-    return next((i for i in range(3, len(correct) + 1) if all(correct[i - 3:i])), None)
 
 
 def stream(s, rows, totals, counts, observations, decisions, commitment):
@@ -292,26 +257,16 @@ def replay(records, sources):
 
 
 def check():
-    evidence = Evidence(HOME)
-    blind = json.loads(evidence.read("blind.json", BLIND))
-    if blind["scores"] != REPORT:
-        raise ValueError("Blind replay report mismatch")
-    library = Evidence(Path(beliefs.__file__).parent)
-    library.read("compass_beliefs.py", blind["library"])
-    evidence.read("blind_replay.py", blind["engine"])
-    evidence.read("project_observations.py", blind["projection"])
-    expected = json.loads(evidence.read("results.json", REPORT))
-    records = evidence.tape(expected["sources"])
-    evidence.read("decisions.jsonl", expected["trace"])
-    evidence.read("observed.jsonl", blind["observed"])
+    evidence = Measurements()
+    blind = evidence.record(ONLINE / "blind.json", BLIND)
+    expected, records = evidence.journal(ONLINE, REPORT)
 
     outputs, commitment, purchases = replay(records, expected["sources"])
     if (commitment, purchases) != (blind["commitment"], blind["choices"]):
         raise ValueError("Blind forecast commitment differs")
     for name, raw in outputs.items():
-        evidence.compare(name, raw)
+        evidence.compare(ONLINE / name, raw)
     evidence.verify()
-    library.verify()
     return outputs
 
 

@@ -50,7 +50,8 @@ Nothing starts automatically. Keep both databases out of Git.
 ## Before changing a research implementation
 
 Run the [replay auditor](replay_audit.py) from `THOUGHT/LAB`. It builds a
-fresh graph in memory, with no background job or commit hook. The default
+fresh graph in memory on demand. The separate [freeze check](#checking-a-freeze)
+runs during the existing Lab commit checks. The default replay
 scope includes Compass, CAT_CAS tests and their reachable Python dependencies.
 Both `impact` and `inspect` accept `--scope DIR` to include another Lab
 directory or `--scope .` to scan the entire Lab.
@@ -88,6 +89,7 @@ python3 -B _refactor/replay_audit.py inspect "$bands/spectral_160_170/evaluate_b
 | strategy_audit | 55 | 13 | `557a52e5` |
 | partial_trust | 52 | 0 | `4bfc93e7` |
 | online_map | 61 | 17 | `13629755` |
+| adaptive_memory | 67 | 19 | `94ee5372` |
 
 The two spectral cases share the same six supplemental files. The strategy
 case follows the shared verifier through FormalGen and its receipt loader.
@@ -101,6 +103,35 @@ support files and reviewed checks in `CASES`. Run `snapshot CASE` to print
 a candidate manifest after Git verification. Save a reviewed new baseline
 under `_refactor/replay_manifests/` and run `audit`. Preserve earlier baselines
 when an experiment changes.
+
+### Checking a freeze
+
+The Lab gate runs [compass_freeze](compass_freeze.py) for staged changes.
+For each new or modified Compass JSON record, it follows declared file
+references recursively and compares their SHA-256 values with the actual
+Git index blobs. Staging the dependency and the record together works.
+A missing file, symlink, conflicting pin or digest mismatch fails the
+check. Unrelated working edits stay outside the comparison.
+
+Run from `THOUGHT/LAB` to check staged records or inspect a historical tree.
+
+```sh
+python3 -B -m _refactor.compass_freeze --staged
+tape=CAT_CAS/active/birth_of_a_compass/adaptive_memory/train_tape.json
+python3 -B -m _refactor.compass_freeze --revision e4e31584 "$tape"
+python3 -B -m _refactor.compass_freeze --revision a31f45fb "$tape"
+```
+
+The first historical check should fail. The training tape already named
+the next version of `compass_replay.py`. The following commit contains all
+73 pinned inputs. Both commands read Git objects without changing checkouts.
+
+The [shared reader](../CAT_CAS/_lib/compass_measurements.py) understands
+path maps in `sources`, `hashes` and `sha256`, and explicit aliases for older
+records. Add a mapping and a test for a new symbolic file field. Aggregate
+digests such as forecast commitments require a replay. Records without
+recognized file links are skipped. Possible unpinned Python imports with
+local changes produce warnings. Dynamic imports can escape this check.
 
 ### Partial Trust replay · 2026-12-12
 
@@ -118,7 +149,7 @@ python3 -B _refactor/replay_audit.py audit partial_trust
 python3 -B -m pytest -p no:cacheprovider -q CAT_CAS/tests/test_compass_replay.py
 ```
 
-Three runs of each scorer in fresh Python processes with one BLAS thread
+At `65eb7403`, three runs of each scorer in fresh Python processes with one BLAS thread
 gave the following local medians. Elapsed time includes imports, scoring
 and output comparisons. Lab file counts come from loaded Python modules.
 
@@ -159,7 +190,7 @@ all 25 experiment files and the FormalGen CLI and Lean version pin.
 Changes to the shared replay library select both Online Map and Partial Trust.
 The new driver stays outside the historical manifest.
 
-Local medians from three runs per scorer in fresh Python 3.14 processes
+Local medians at `a31f45fb` from three runs per scorer in fresh Python 3.14 processes
 with NumPy 2.3.5 and one BLAS thread include imports and output checks.
 The original scorer checks the decisions and report. The isolated command
 also checks the redacted journal and blind forecast digest. The timings
@@ -169,6 +200,36 @@ exclude measurement generation and Lean verification.
 |---|---:|---:|---:|---:|
 | Original `online.replay(write=False)` | 54 | 19 | 4.670 s | 4.417 s |
 | Isolated `replay_online_map.check()` | 5 | 2 | 4.324 s | 4.088 s |
+
+### Adaptive Memory replay · 2026-12-12
+
+The [isolated replay](../CAT_CAS/tools/replay_adaptive_memory.py) issues
+12,800 decisions using the frozen policy and the paid journal. It verifies
+the public commitment and action log before opening hidden faces. It then
+reconstructs the paid observations for both splits and scores 22 methods.
+The action log and report matched `94ee5372` byte for byte. The negative
+recovery result is intentional. The policy won 16 of 32 early comparisons
+against the parent, below the required 20.
+
+```sh
+python3 -B -m CAT_CAS.tools.replay_adaptive_memory
+python3 -B _refactor/replay_audit.py audit adaptive_memory
+python3 -B _refactor/replay_audit.py impact CAT_CAS/_lib/compass_measurements.py
+```
+
+Local medians from three fresh runs per scorer with Python 3.14, NumPy
+2.3.5 and one BLAS thread include imports and output checks. Training,
+measurement generation and Lean verification ran separately.
+
+| Scorer | Loaded Lab files | Directories | Elapsed | CPU |
+|---|---:|---:|---:|---:|
+| Original `forget.replay(write=False)` | 60 | 21 | 3.849 s | 3.570 s |
+| Isolated `replay_adaptive_memory.check()` | 7 | 2 | 2.871 s | 2.769 s |
+
+The [manifest](replay_manifests/adaptive_memory.json) checks 127 files,
+including all 33 experiment files. Changes to the measurement reader select
+the three isolated replays. Changes to [map arithmetic](../CAT_CAS/_lib/compass_map.py)
+select Online Map and Adaptive Memory.
 
 ### Tracing individual links
 

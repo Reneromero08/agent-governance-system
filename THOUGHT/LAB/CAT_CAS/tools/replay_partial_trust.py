@@ -6,13 +6,13 @@ python3 -B -m CAT_CAS.tools.replay_partial_trust
 from collections import Counter, defaultdict
 from hashlib import sha256
 from itertools import product
-import json
 from pathlib import Path
 
 import numpy as np
 
 from CAT_CAS._lib.compass_beliefs import BASE, MODES, initialize, reference, vote
-from CAT_CAS._lib.compass_replay import Evidence, buyer, encode, journal, ordered_rows, public_rules
+from CAT_CAS._lib.compass_measurements import COMPASS, Measurements
+from CAT_CAS._lib.compass_replay import buyer, encode, journal, ordered_rows, public_rules
 
 
 HOME = Path(__file__).resolve().parents[1] / "active/birth_of_a_compass/partial_trust"
@@ -140,18 +140,16 @@ def replay(records, hashes, scoring):
 
 
 def check():
-    evidence = Evidence(HOME)
-    expected = json.loads(evidence.read("results.json", REPORT))
-    hashes = expected["hashes"]
-    records = evidence.tape(hashes)
-    evidence.read("forecasts.jsonl", expected["forecasts"])
+    evidence = Measurements()
+    home = COMPASS / "partial_trust"
+    expected, records = evidence.journal(home, REPORT)
 
     # Reuse only the frozen pure metric functions, after verifying their bytes.
     from CAT_CAS.active.birth_of_a_compass.partial_trust import scoring
 
-    forecasts, report = replay(records, hashes, scoring)
-    evidence.compare("forecasts.jsonl", forecasts)
-    evidence.compare("results.json", report)
+    forecasts, report = replay(records, expected["hashes"], scoring)
+    evidence.compare(home / "forecasts.jsonl", forecasts)
+    evidence.compare(home / "results.json", report)
     evidence.verify()
     return forecasts, report
 

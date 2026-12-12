@@ -88,8 +88,8 @@ python3 -B ../other.py --check"""
             ("a.py", "python3 -B a.py match --check"), ("a.py", "python3 -B a.py score --check")])
 
     def test_shared_replay_selects_historical_parity_without_rewriting_evidence(self):
-        library = Path("CAT_CAS/_lib/compass_replay.py")
-        saved = {name: replay.read_manifest(name) for name in ("partial_trust", "online_map")}
+        library = Path("CAT_CAS/_lib/compass_measurements.py")
+        saved = {name: replay.read_manifest(name) for name in ("partial_trust", "online_map", "adaptive_memory")}
         for name, manifest in saved.items():
             case = replay.CASES[name]
             self.assertNotIn(case.alternative, replay.frozen_files(manifest))

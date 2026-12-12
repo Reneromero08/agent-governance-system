@@ -225,9 +225,10 @@ def _script_steps(tree):
 class ScriptImports:
     """Infer script search order without importing or executing project code."""
 
-    def __init__(self, files, root):
+    def __init__(self, files, root, *, read=None):
         self.files = files
         self.root = root
+        self.read = read
         self.steps = {}
         self.names = {p.parent.name if p.name == "__init__.py" else p.stem for p in files}
         self.siblings = {}
@@ -239,10 +240,16 @@ class ScriptImports:
             path = self.root / src
             self.steps[src] = ()
             try:
-                if path.resolve() == path and path.stat().st_size <= 4 * 1024 * 1024:
+                if self.read is not None:
+                    data = self.read(src)
+                elif path.resolve() == path and path.stat().st_size <= 4 * 1024 * 1024:
+                    data = path.read_bytes()
+                else:
+                    return ()
+                if len(data) <= 4 * 1024 * 1024:
                     with diagnostic.catch_warnings():
                         diagnostic.simplefilter("ignore", SyntaxWarning)
-                        tree = ast.parse(path.read_bytes(), filename=str(src))
+                        tree = ast.parse(data, filename=str(src))
                     self.steps[src] = tuple(_script_steps(tree))
             except (OSError, SyntaxError, ValueError):
                 pass

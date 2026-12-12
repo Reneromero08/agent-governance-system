@@ -21,6 +21,7 @@ Run from `THOUGHT/LAB` with the Lab Python environment and NumPy.
 ```sh
 python3 -B -m CAT_CAS.tools.replay_partial_trust
 python3 -B -m CAT_CAS.tools.replay_online_map
+python3 -B -m CAT_CAS.tools.replay_adaptive_memory
 python3 -B _refactor/replay_audit.py impact CAT_CAS/_lib/compass_beliefs.py
 ```
 
@@ -32,8 +33,23 @@ still owns measurement generation and Lean verification.
 The [Online Map replay](../tools/replay_online_map.py) checks the decisions,
 redacted observations and report at `13629755`. It hashes all five forecasts
 before each purchase round and checks the digest against `blind.json`.
-Both commands run in memory. Use `evidence.tape(sources)` to follow the
-verified report's source map through `tape.json` to the sensor journal.
+The [Adaptive Memory replay](../tools/replay_adaptive_memory.py) checks
+both splits at `94ee5372`. All three use [Measurements](compass_measurements.py)
+to resolve file references and verify SHA-256 in memory.
+
+For a single journal, call `report, raw = inputs.journal(home, report_sha)`
+on a new `Measurements()` instance. Use a Lab-relative experiment directory
+and a trusted report digest. For split experiments, open the report with
+`inputs.record(path, digest)`, follow its linked records with
+`inputs.record(path)` and use `inputs.read(path)` for the paid journal.
+Commit the forecasts before calling `inputs.verify()` or opening the raw
+journal. `inputs.paired_rows(home, split, order, worlds)` checks row order
+and reconstructs every paid answer. Run `inputs.verify()` again after scoring.
+
+Record explicit file paths relative to the experiment in `hashes` or
+`sources`. Use `../sibling/name.py` for a sibling source. The
+[staged check](../../_refactor/GRAPH.md#checking-a-freeze) uses the same
+path rules. Avoid modifying shared modules pinned by an existing tape.
 
 For new experiments, import [compass_beliefs](compass_beliefs.py) and
 [compass_replay](compass_replay.py) by package name. The following example
