@@ -23,8 +23,8 @@ Up to f arbitrary replies may be wrong.
 | f | 31(2f+1) | 46+62f |
 
 These are bank sizes. Returning one bit from every installation is
-sufficient for the right column. [The follow-up](README.md) concerns
-how many replies need to be returned on a single path.
+sufficient for the right column. The [adaptive comparison](ADDRESS.md)
+achieves the full one-error result in ten replies.
 
 ## Why more questions on the original bank cannot help
 

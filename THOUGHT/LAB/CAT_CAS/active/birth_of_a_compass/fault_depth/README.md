@@ -15,6 +15,18 @@ reply. Every deterministic strategy needs nine in the worst case.**
 With reliable observers the [earlier optimum](../composition_audit/README.md)
 was five. The previous correction procedure guaranteed eleven.
 
+The follow-up measures the price of requiring the drift as well.
+Both minima in each row below are attained by a single strategy.
+
+| Target under one error | Installed peers | Worst replies |
+| --- | ---: | ---: |
+| Composition bit | 93 | 9 |
+| [Composition bit and drift](ADDRESS.md) | 108 | 10 |
+
+The [installation proof](INSTALLATIONS.md) covers any number of errors.
+The [full decision tree](adaptive.json) attains ten replies on the
+smallest bank that makes full recovery possible.
+
 This answers the [frozen question](PROTOCOL.md) at `239aa25d`. It assumes
 31 possible common drifts d from -15 through 15, 93 registered copies,
 private operands, independently selectable unknown permutations and
@@ -176,9 +188,8 @@ python3 -B -m unittest -v test_depth
 
 The tests include all 126 nonconstant predicates at every residue and
 orientation, a damaged tree, an illegal fourth copy, a nonbinary message
-and a concrete two-error failure. A natural next comparison is to
-require the drift as well as A. That would measure the communication
-saved by leaving an irrelevant quantity unresolved.
+and a concrete two-error failure. The [full recovery comparison](ADDRESS.md)
+includes its own replay instructions.
 
 carrier: catalytic_tape
 geometry: adaptive binary questions about cyclic measurements under one error
