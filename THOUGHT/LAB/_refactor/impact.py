@@ -158,19 +158,134 @@ def imports(tree):
                     yield module, level, node.lineno
 
 
-def resolve(source, name, level, files):
+def _find_module(roots, name, files):
     parts = name.split(".")
     if not all(p and p.replace("_", "").isalnum() for p in parts):
         return None
-    roots = source.parents
-    if level:
-        roots = roots[level - 1:level]
     for root in roots:
         base = root.joinpath(*parts)
         for candidate in (base / "__init__.py", base.with_suffix(".py")):
             if candidate in files:
                 return candidate
     return None
+
+
+def resolve(source, name, level, files):
+    roots = source.parents
+    if level:
+        roots = roots[level - 1:level]
+    return _find_module(roots, name, files)
+
+
+def _script_steps(tree):
+    """Keep module-level import events and simple path bindings in source order."""
+    for stmt in tree.body:
+        if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 and isinstance(stmt.targets[0], ast.Name):
+            yield "bind", stmt.targets[0].id, stmt.value
+        elif isinstance(stmt, ast.Import):
+            for alias in stmt.names:
+                yield "import", alias.name, stmt
+        elif isinstance(stmt, ast.ImportFrom) and not stmt.level and stmt.module:
+            yield "import", stmt.module, stmt
+        elif isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call):
+            call = stmt.value
+            if not isinstance(call.func, ast.Attribute) or call.keywords:
+                continue
+            method = ast.unparse(call.func)
+            if method == "sys.path.append" and len(call.args) == 1:
+                yield "insert", None, call.args[0]
+            elif method == "sys.path.insert" and len(call.args) == 2:
+                index = getattr(call.args[0], "value", None)
+                if type(index) is int and index >= 0:
+                    yield "insert", index, call.args[1]
+
+
+class ScriptImports:
+    """Infer script search order without importing or executing project code."""
+
+    def __init__(self, files, root):
+        self.files = files
+        self.root = root
+        self.steps = {}
+        self.names = {p.parent.name if p.name == "__init__.py" else p.stem for p in files}
+        self.siblings = {}
+        for p in files:
+            self.siblings.setdefault(p.parent, set()).add(p)
+
+    def _steps(self, src):
+        if src not in self.steps:
+            path = self.root / src
+            self.steps[src] = ()
+            try:
+                if path.resolve() == path and path.stat().st_size <= 4 * 1024 * 1024:
+                    with diagnostic.catch_warnings():
+                        diagnostic.simplefilter("ignore", SyntaxWarning)
+                        tree = ast.parse(path.read_bytes(), filename=str(src))
+                    self.steps[src] = tuple(_script_steps(tree))
+            except (OSError, SyntaxError, ValueError):
+                pass
+        return self.steps[src]
+
+    def _simulate(self, entry, watch):
+        # Each entry starts a fresh interpreter. Imported modules can export
+        # path constants and change search order for all later imports.
+        roots, loaded, exports, found = [entry.parent], {}, {}, {}
+
+        def visit(src, entry_line=None):
+            names = exports[src] = {"__file__": self.root / src}
+            for op, key, node in self._steps(src):
+                if op == "bind":
+                    names[key] = path_value(node, names)
+                elif op == "insert":
+                    path = path_value(node, names)
+                    if path and path.is_relative_to(self.root) and ".." not in path.parts:
+                        roots.insert(len(roots) if key is None else key, path.relative_to(self.root))
+                elif key in self.names:
+                    line = entry_line or node.lineno
+                    if key not in loaded:
+                        loaded[key] = (_find_module(roots, key, self.files), line)
+                    dest, _ = loaded[key]
+                    if dest is None:
+                        continue
+                    if src == watch:
+                        found[node.lineno, key] = dest
+                    if dest not in exports and len(exports) < 64:
+                        visit(dest, line)
+                    if isinstance(node, ast.ImportFrom):
+                        for alias in node.names:
+                            names[alias.asname or alias.name] = exports.get(dest, {}).get(alias.name)
+
+        visit(entry)
+        return found, loaded
+
+    def _caller_paths(self, source):
+        # Some helpers only run after a sibling imports them. Require an
+        # actual search path from a caller and agreement across such callers.
+        choices = {}
+        for entry in self.siblings[source.parent] - {source}:
+            if any(op == "import" and name == source.stem for op, name, _ in self._steps(entry)):
+                found, _ = self._simulate(entry, source)
+                for key, dest in found.items():
+                    choices.setdefault(key, set()).add(dest)
+        return {key: next(iter(paths)) for key, paths in choices.items() if len(paths) == 1}
+
+    def targets(self, source, tree):
+        self.steps[source] = tuple(_script_steps(tree))
+        direct, loaded = self._simulate(source, source)
+        callers = None
+        for name, level, line in imports(tree):
+            dest = direct.get((line, name)) if not level else None
+            # A deferred import can reuse a module already loaded by a helper.
+            if not level and name in loaded and loaded[name][1] < line:
+                dest = loaded[name][0]
+            if dest is None:
+                dest = resolve(source, name, level, self.files)
+            if not dest and not level and name in self.names:
+                if callers is None:
+                    callers = self._caller_paths(source)
+                dest = callers.get((line, name))
+            if dest:
+                yield dest, line, "explicit" if level else "inferred"
 
 
 def live_imports(target, depth, warnings):
@@ -182,6 +297,7 @@ def live_imports(target, depth, warnings):
     if target not in files:
         raise ValueError("Choose a non-ignored Python file or provide --calls and --db")
     # Parse only files containing a possible import name at this distance.
+    resolver = ScriptImports(files, LAB)
     paths = {target: ()}
     frontier = {target}
     for _ in range(depth):
@@ -207,8 +323,7 @@ def live_imports(target, depth, warnings):
             except (OSError, SyntaxError, ValueError):
                 warnings.add(f"unreadable: {src}")
                 continue
-            for name, level, line in imports(tree):
-                dest = resolve(src, name, level, files)
+            for dest, line, _ in resolver.targets(src, tree):
                 if dest in frontier:
                     paths[src] = ((src, line),) + paths[dest]
                     following.add(src)

@@ -15,6 +15,8 @@ def benchmark(db):
     mera = cat / "4_holographic/33_mera_compression"
     holo = lab / "EIGEN_HOLO/holo"
     geom = cat / "active/birth_of_a_compass/geometry_of_knowability"
+    bands = geom.parent / "automorphic_instruments"
+    panel = bands / "spectral_150_160"
     failures = []
 
     def sources(dst, kind):
@@ -179,6 +181,13 @@ def benchmark(db):
         "navigation": has("README.md", "NAVIGATION/PROOFS/COMPRESSION/COMPRESSION_PROOF_REPORT.md", "mentions"),
         "capability": has("CAPABILITY/TESTBENCH/01_core/test_contract_runner.py", "LAW/CONTRACTS/runner.py", "calls"),
         "evidence": has(geom / "evidence_bound.json", geom / "knowability_bound.mechanism.json", "evidence_for"),
+        "pinned_script": has(panel / "blind.json", panel / "cohort_check.py", "hash_ref"),
+        "prior_panel": has(panel / "transfer_check.py", bands / "spectral_140_150/adjudicate.py", "imports"),
+        "caller_path": has(bands / "spectral_100_110/recover.py", bands / "hardening/collocation.py", "imports"),
+        "deferred_import": has(geom.parent / "coordinate_invention/transfer.py",
+                               geom.parent / "autonomous_expansion/range_world.py", "imports"),
+        "run_shadowing": has(bands / "spectral_60_70/transfer.py", bands / "spectral_40_50/run.py", "imports")
+                         and not has(bands / "spectral_60_70/transfer.py", bands / "run.py", "imports"),
         "proof": has(geom / "knowability_bound.mechanism.json", geom / "Knowability.lean", "cites_theorem"),
         "formula": has(geom / "README.md", lab / "_lib/formula.py", "links"),
         "results": has(geom / "README.md", geom / "results.json", "links"),

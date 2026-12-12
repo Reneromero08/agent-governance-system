@@ -34,6 +34,21 @@ TOKEN = re.compile(
     r"(?<![\w./-])((?:[\w.-]+/)*[\w.-]+\.(?:py|lean|md|jsonl?|tsv|csv|sh|rs|toml|ya?ml|c|cpp|h|txt|sha256))\b"
 )
 ARCHIVE = re.compile(r"^([0-9a-f]{64})\s+\*?(THOUGHT/LAB/.*)$")
+SHA256 = re.compile(r"[0-9a-fA-F]{64}")
+
+
+def recorded_hashes(data, pointer=""):
+    """Yield exact JSON string values with their RFC 6901 locations."""
+    if isinstance(data, str):
+        if SHA256.fullmatch(data):
+            yield data.lower(), pointer
+    elif isinstance(data, (list, dict)):
+        items = enumerate(data) if isinstance(data, list) else data.items()
+        for key, value in items:
+            escaped = str(key).replace("~", "~0").replace("/", "~1")
+            yield from recorded_hashes(value, pointer + "/" + escaped)
+
+
 SCHEMA = """
 CREATE TABLE files(path TEXT PRIMARY KEY, sha TEXT, bytes INTEGER, tracked INTEGER, cbm INTEGER DEFAULT 0);
 CREATE TABLE edges(src TEXT, dst TEXT, kind TEXT, basis TEXT, line INTEGER, detail TEXT,
@@ -99,6 +114,8 @@ class Graph:
         self.db = db
         self.paths = paths
         self.python = {p for p in paths if p.suffix == ".py"}
+        self.resolver = impact.ScriptImports(self.python, ROOT)
+        self.pins = {}
         self.db.executescript(SCHEMA)
 
     def add(self, src, dst, kind, basis, line=0, detail=""):
@@ -117,9 +134,8 @@ class Graph:
         except (SyntaxError, ValueError) as err:
             self.gap(src, getattr(err, "lineno", 0) or 0, "parse", type(err).__name__)
             return
-        for name, level, line in impact.imports(tree):
-            target = impact.resolve(src, name, level, self.python)
-            self.add(src, target, "imports", "explicit" if level else "inferred", line)
+        for target, line, basis in self.resolver.targets(src, tree):
+            self.add(src, target, "imports", basis, line)
         redirected = set()
         if src in AUDIO_INPUTS and AUDIO_LAUNCHER in self.python:
             for node in tree.body:
@@ -174,6 +190,9 @@ class Graph:
     def records(self, src, text):
         try:
             obj = json.loads(text)
+            if src.is_relative_to(LAB):
+                for sha, pointer in recorded_hashes(obj):
+                    self.pins.setdefault((src, sha), pointer)
         except (ValueError, RecursionError):
             self.gap(src, 0, "json parse")
             return
@@ -199,6 +218,19 @@ class Graph:
             for key, val in obj.items():
                 if isinstance(val, str) and base / val in self.paths:
                     self.add(base / key, base / val, "alias", "recorded", 0, str(src))
+
+    def link_pins(self):
+        """Resolve after scanning every file. A hash identifies bytes, not a producer."""
+        by_hash = {}
+        for path, sha in self.db.execute("SELECT path,sha FROM files"):
+            by_hash[sha] = Path(path) if sha not in by_hash else None
+        for (src, sha), pointer in self.pins.items():
+            if sha not in by_hash:
+                continue  # May identify an external asset, old version or non-file object.
+            if by_hash[sha] is None:
+                self.gap(src, 0, "ambiguous file hash", pointer)
+            else:
+                self.add(src, by_hash[sha], "hash_ref", "sha256", detail=pointer)
 
     def audio_freeze(self):
         """Follow V3's historical relative paths only with an exact content match."""
@@ -286,8 +318,10 @@ class Graph:
             text = data.decode("utf-8", errors="replace")
             self.references(src, text)
             if src.suffix == ".json" and ("mechanism" in src.name or "formalgen_certification" in text
-                                          or src.name.endswith("aliases.json")):
+                                          or src.name.endswith("aliases.json")
+                                          or (src.is_relative_to(LAB) and SHA256.search(text))):
                 self.records(src, text)
+        self.link_pins()
         self.schedules()
         self.audio_freeze()
 
@@ -391,7 +425,7 @@ def trace(db, start, outward, depth, kinds, limit, to=None):
             label = f"{kind}/{basis}"
             if line:
                 label += f" L{line}"
-            elif kind == "cites_theorem":
+            elif kind in ("cites_theorem", "hash_ref"):
                 label += " " + detail
             step = (f" -[{label}]-> " if outward else f" <-[{label}]- ") + path
             queue.append((path, chain + (step,)))

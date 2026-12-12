@@ -14,6 +14,55 @@ spec.loader.exec_module(impact)
 
 
 class ImpactTests(unittest.TestCase):
+    def script_imports(self, sources, entry="new/main.py"):
+        resolver = impact.ScriptImports(set(map(Path, sources)), impact.LAB)
+        for name, text in sources.items():
+            resolver.steps[Path(name)] = tuple(impact._script_steps(ast.parse(text)))
+        return {(str(dest), line) for dest, line, _ in
+                resolver.targets(Path(entry), ast.parse(sources[entry]))}
+
+    def test_path_order_precedence_and_import_cache(self):
+        sources = {"new/main.py": """here = Path(__file__).resolve().parent
+sys.path.insert(1, str(here.parent / 'old'))
+import run, local
+sys.path.insert(0, str(here.parent / 'first'))
+import run, fresh
+""", "run.py": "", "new/local.py": "", "old/local.py": "", "old/run.py": "",
+                   "first/run.py": "", "first/fresh.py": "", "new/fresh.py": ""}
+        self.assertEqual(self.script_imports(sources), {("old/run.py", 3), ("new/local.py", 3),
+                                                       ("old/run.py", 5), ("first/fresh.py", 5)})
+
+    def test_path_export_cycle_and_deferred_import(self):
+        sources = {"new/main.py": """from setup import value
+from check import score
+def select():
+    from shared import test
+""", "new/setup.py": """from base import HERE as folder
+sys.path.insert(1, str(folder.parent / 'other'))
+import shared
+""", "new/base.py": "import setup\nHERE = Path(__file__).resolve().parent",
+                   "other/shared.py": "", "other/check.py": ""}
+        self.assertEqual(self.script_imports(sources), {("new/setup.py", 1), ("other/check.py", 2),
+                                                       ("other/shared.py", 4)})
+
+    def test_path_from_caller_requires_unique_resolution(self):
+        sources = {"new/main.py": "from panel import value", "one/panel.py": "", "two/panel.py": "",
+                   "new/first.py": """sys.path.insert(1, str(Path(__file__).parent.parent / 'one'))
+import main
+"""}
+        self.assertEqual(self.script_imports(sources), {("one/panel.py", 1)})
+        sources["new/second.py"] = sources["new/first.py"].replace("one", "two")
+        self.assertEqual(self.script_imports(sources), set())
+
+    def test_path_does_not_guess_by_name_or_look_ahead(self):
+        sources = {"new/main.py": """if cond:
+    sys.path.insert(0, str(Path(__file__).parent.parent / 'other'))
+sys.path.insert(0, get_path())
+import unique
+sys.path.insert(0, str(Path(__file__).parent.parent / 'other'))
+""", "other/unique.py": ""}
+        self.assertEqual(self.script_imports(sources), set())
+
     def test_live_imports_follow_two_hops_and_ignore_text_matches(self):
         sources = {
             "core.py": b"import test_driver",

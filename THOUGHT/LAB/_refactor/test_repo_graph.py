@@ -1,5 +1,6 @@
 """Offline tests. No source files, checkouts or Git state are created."""
 import ast
+import json
 from pathlib import Path
 import sqlite3
 import unittest
@@ -22,6 +23,32 @@ class GraphTests(unittest.TestCase):
 
     def rows(self, table="edges"):
         return self.db.execute("SELECT * FROM " + table).fetchall()
+
+    def test_search_path_can_override_same_named_sibling(self):
+        self.graph.code(self.source, b"""
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "other"))
+from helper import value
+""")
+        self.assertEqual(self.rows(), [(str(self.source), str(self.other), "imports", "inferred", 3, "")])
+
+    def test_hash_references_wait_for_all_files_and_keep_the_field(self):
+        record = self.source.with_suffix(".json")
+        sha = "ab" * 32
+        self.graph.records(record, json.dumps({"a/b~": [sha.upper(), sha], "other": "f" * 64}))
+        self.assertEqual(self.rows(), [])
+        self.db.execute("INSERT INTO files(path,sha) VALUES(?,?)", (str(self.target), sha))
+        self.graph.link_pins()
+        self.assertEqual(self.rows(), [(str(record), str(self.target), "hash_ref", "sha256", 0, "/a~1b~0/0")])
+
+    def test_ambiguous_hashes_keys_and_substrings_are_not_edges(self):
+        record = self.source.with_suffix(".json")
+        sha = "a" * 64
+        for p in (self.target, self.other):
+            self.db.execute("INSERT INTO files(path,sha) VALUES(?,?)", (str(p), sha))
+        self.graph.records(record, json.dumps({sha: "not a hash", "text": "prefix" + sha, "duplicate": sha}))
+        self.graph.link_pins()
+        self.assertEqual(self.rows(), [])
+        self.assertEqual(self.rows("gaps"), [(str(record), 0, "ambiguous file hash", "/duplicate")])
 
     def test_file_loads_and_unresolved_paths(self):
         self.graph.code(self.source, b"""

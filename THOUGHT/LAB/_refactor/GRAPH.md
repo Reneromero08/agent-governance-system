@@ -26,12 +26,18 @@ Nothing starts automatically. Keep both databases out of Git.
   the V2 loader to [holo_receipt.py](../EIGEN_HOLO/holo/weights/lib/holo_receipt.py).
   The optional `impact.py` arguments `--db "$CBM" --calls NAME` follow indexed calls, marking ambiguous
   names with `?`.
+- Both import queries simulate standalone scripts in source order. They follow
+  simple top-level `sys.path.insert` and `append` calls, including path constants
+  exported by imported helpers. A sibling caller can supply a missing search
+  path when the resolved callers agree. These edges remain `inferred`.
+  The simulation follows up to 64 modules per entry point. Environment settings,
+  conditional changes and arbitrary Python code can alter runtime resolution.
 - `repo_graph.py trace` accepts repository-relative paths. The default shows up
   to five incoming paths. Use `--out` to follow outgoing links, `--kind` to
   restrict the relationship and `--to` for a specific destination. Each step
   points from consumer to dependency. Line numbers belong to the consumer.
 - `explicit` means a declaration or a resolvable reference in source.
-  `sha256` means local manifest content matched a dataset. `recorded` points
+  `sha256` means a recorded digest matched local bytes. `recorded` points
   to the repository's alias or archive records. External archives are not
   reverified. `inferred`, `indexed` and `ambiguous` are leads to inspect.
   An import, test link or theorem citation alone cannot establish execution,
@@ -40,6 +46,28 @@ Nothing starts automatically. Keep both databases out of Git.
   Run it before making cleanup decisions. Trace checks returned files, but a
   snapshot can miss new consumers. Rebuild after changes. Never infer that
   zero matches authorize deletion.
+
+## Before changing a research implementation
+
+Use both queries to find scripts that import the code and records that pin its
+current bytes. For example, run these commands from the Lab directory.
+
+```sh
+bands=CAT_CAS/active/birth_of_a_compass/automorphic_instruments
+python3 -B _refactor/impact.py "$bands/spectral_140_150/adjudicate.py" --depth 1
+python3 -B _refactor/repo_graph.py trace "$GRAPH" \
+  "THOUGHT/LAB/$bands/spectral_150_160/cohort_check.py" --kind hash_ref
+```
+
+`transfer_check.py` imports the previous panel's adjudicator via a helper's
+search path. The second query traces a digest in `blind.json` at `/sources/code`.
+Keep pinned versions available for replay and review their records before
+changing shared code. A hash match alone cannot establish who produced a file.
+
+`hash_ref` links a complete SHA-256 string value in Lab JSON to a single file
+with those bytes in the snapshot. Each record and digest pair retains its
+first JSON Pointer. Multiple matching paths produce an `ambiguous file hash`
+gap. Old, external and non-file digests may have no local match.
 
 ## Scope
 
