@@ -47,6 +47,11 @@ button. The observer assembles a new measurement from reversible steps
 and transfers its pattern to longer chains of borrowed bits. Sealing
 the hidden coupling restores the information limit in every control.
 
+[Teaching instrument discovery](teaching_invention/README.md) transfers
+a search rule from eight-position rings to widths 16 and 32. A solver
+given the algebra ties the teacher. The report explains which ring
+lengths guarantee an instrument and where the cube appears in the rules.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

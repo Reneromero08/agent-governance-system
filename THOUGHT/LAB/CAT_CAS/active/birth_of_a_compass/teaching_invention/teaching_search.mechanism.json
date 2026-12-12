@@ -1,0 +1,112 @@
+{
+  "mechanism_id": "teaching_search",
+  "title": "Search a single ordered split point",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/teaching_invention/Teaching.lean",
+  "entry_object": "levels",
+  "exit_object": "found",
+  "objects": [
+    {
+      "object_id": "levels",
+      "description": "Orders at which the cyclic difference becomes one.",
+      "fields": [
+        {
+          "name": "tables",
+          "label": "tables",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "table_count"
+          },
+          "lower": 65534,
+          "upper": 65534
+        },
+        {
+          "name": "levels",
+          "label": "levels",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "level_count"
+          },
+          "lower": 15,
+          "upper": 15
+        }
+      ],
+      "witness": {
+        "tables": 65534,
+        "levels": 15
+      }
+    },
+    {
+      "object_id": "found",
+      "description": "Complete coverage of the ordered levels using four mask probes.",
+      "fields": [
+        {
+          "name": "solved",
+          "label": "solved",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "table_count"
+          },
+          "lower": 65534,
+          "upper": 65534
+        },
+        {
+          "name": "budget",
+          "label": "budget",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "probe_count"
+          },
+          "lower": 4,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "solved": 65534,
+        "budget": 4
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "teaching_search",
+      "src": "levels",
+      "dst": "found",
+      "law_expr": "The observed comparison searches all levels in a balanced binary decision tree.",
+      "provenance": "derived",
+      "domain_proof_id": "Teaching.finds",
+      "assumptions": [
+        "An unchanged result points to an earlier order. Variation points to a later order.",
+        "Each valid instrument separates just one level."
+      ]
+    }
+  ]
+}

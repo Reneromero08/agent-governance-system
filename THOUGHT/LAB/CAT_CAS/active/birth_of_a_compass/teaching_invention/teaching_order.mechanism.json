@@ -1,0 +1,112 @@
+{
+  "mechanism_id": "teaching_order",
+  "title": "Find the last nonzero cyclic difference",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/teaching_invention/Teaching.lean",
+  "entry_object": "ring",
+  "exit_object": "levels",
+  "objects": [
+    {
+      "object_id": "ring",
+      "description": "All nonconstant binary responses of width sixteen.",
+      "fields": [
+        {
+          "name": "width",
+          "label": "width",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "position_count"
+          },
+          "lower": 16,
+          "upper": 16
+        },
+        {
+          "name": "tables",
+          "label": "tables",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "table_count"
+          },
+          "lower": 65534,
+          "upper": 65534
+        }
+      ],
+      "witness": {
+        "width": 16,
+        "tables": 65534
+      }
+    },
+    {
+      "object_id": "levels",
+      "description": "Orders at which the cyclic difference becomes one.",
+      "fields": [
+        {
+          "name": "tables",
+          "label": "tables",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "table_count"
+          },
+          "lower": 65534,
+          "upper": 65534
+        },
+        {
+          "name": "levels",
+          "label": "levels",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "level_count"
+          },
+          "lower": 15,
+          "upper": 15
+        }
+      ],
+      "witness": {
+        "tables": 65534,
+        "levels": 15
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "teaching_order",
+      "src": "ring",
+      "dst": "levels",
+      "law_expr": "Every nonconstant binary signal of period dividing a power of two reaches the constant one at a positive order below the width.",
+      "provenance": "derived",
+      "domain_proof_id": "Teaching.threshold",
+      "assumptions": [
+        "The ring width is a power of two.",
+        "Signals are binary and nonconstant."
+      ]
+    }
+  ]
+}

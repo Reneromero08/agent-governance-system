@@ -1,0 +1,365 @@
+{
+  "bridge": {
+    "chain_sha256": "a176721021b5191bd2f07f5c8df2430b9231afe63a335f6e48b4b64af2e3bbcc",
+    "exact_rational": true,
+    "kernel": "lean_kernel_verified",
+    "lean_lock_sha256": "72d19742f4b022f8e4f204e784dcb0017681bef1ed2e0c5cb9dbe0ed37826fad",
+    "proof_ids": [
+      "teaching_order:Teaching.threshold",
+      "teaching_search:Teaching.finds"
+    ],
+    "witness": [
+      {
+        "d:levels": 15.0,
+        "d:tables": 65534.0
+      }
+    ]
+  },
+  "decoder_sha256": "9d64ff42d211745d7bae15fb1850bca83eec60934044ca7ca666a2e4a1f99d3b",
+  "followup": {
+    "coverage": {
+      "10": {
+        "impossible": 510,
+        "possible": 512
+      },
+      "12": {
+        "impossible": 510,
+        "possible": 3584
+      },
+      "14": {
+        "impossible": 8190,
+        "possible": 8192
+      },
+      "2": {
+        "impossible": 0,
+        "possible": 2
+      },
+      "4": {
+        "impossible": 0,
+        "possible": 14
+      },
+      "6": {
+        "impossible": 30,
+        "possible": 32
+      },
+      "8": {
+        "impossible": 0,
+        "possible": 254
+      }
+    },
+    "cubes": {
+      "16": {
+        "admissible_edges": 28,
+        "admissible_vertices": 15,
+        "dimensions": [
+          4,
+          4
+        ],
+        "edges": 32,
+        "vertices": 16
+      },
+      "32": {
+        "admissible_edges": 75,
+        "admissible_vertices": 31,
+        "dimensions": [
+          5,
+          5
+        ],
+        "edges": 80,
+        "vertices": 32
+      },
+      "8": {
+        "admissible_edges": 9,
+        "admissible_vertices": 7,
+        "dimensions": [
+          3,
+          3
+        ],
+        "edges": 12,
+        "vertices": 8
+      }
+    },
+    "direction": {
+      "16": {
+        "codes": [
+          12,
+          76
+        ],
+        "end_rotations": 1,
+        "independent_instruction": 13,
+        "same_policy_devices": 184,
+        "start_rotations": 16
+      },
+      "32": {
+        "codes": [
+          12,
+          76
+        ],
+        "end_rotations": 1,
+        "independent_instruction": 13,
+        "same_policy_devices": 312,
+        "start_rotations": 32
+      }
+    }
+  },
+  "followup_sha256": "edada8cbf49848c64cf65226f1595b4dec9b026a3d54829412e08a2d8f7ecd4a",
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "610dd25ab6f060af62356afbe5d4ed6bc30857fd82d66ceffb8da53b2a18215e",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "teaching_search.mechanism.json",
+    "mechanism_id": "teaching_search",
+    "mechanism_receipt_hash": "8ced214bef76f0e25c57c05fdf173aa0f82f607b269e93267684d9ddbac587f5",
+    "numerical_results": [
+      {
+        "actual": 65534.0,
+        "description": "Exact replay of solved",
+        "error": null,
+        "passed": true,
+        "predicted": 65534.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "solved"
+      },
+      {
+        "actual": 4.0,
+        "description": "Exact replay of budget",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "budget"
+      },
+      {
+        "actual": 13.0,
+        "description": "Exact replay of instruction",
+        "error": null,
+        "passed": true,
+        "predicted": 13.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "instruction"
+      },
+      {
+        "actual": 3701184.0,
+        "description": "Exact replay of restored",
+        "error": null,
+        "passed": true,
+        "predicted": 3701184.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "restored"
+      },
+      {
+        "actual": 34076.0,
+        "description": "Exact replay of phases",
+        "error": null,
+        "passed": true,
+        "predicted": 34076.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "phases"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of errors",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "errors"
+      },
+      {
+        "actual": 368.0,
+        "description": "Exact replay of controlled",
+        "error": null,
+        "passed": true,
+        "predicted": 368.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "controlled"
+      },
+      {
+        "actual": 192.0,
+        "description": "Exact replay of untaught",
+        "error": null,
+        "passed": true,
+        "predicted": 192.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "untaught"
+      },
+      {
+        "actual": 192.0,
+        "description": "Exact replay of active",
+        "error": null,
+        "passed": true,
+        "predicted": 192.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "active"
+      },
+      {
+        "actual": 368.0,
+        "description": "Exact replay of algebra",
+        "error": null,
+        "passed": true,
+        "predicted": 368.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "algebra"
+      },
+      {
+        "actual": 16.0,
+        "description": "Exact replay of flipped",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "flipped"
+      },
+      {
+        "actual": 72.0,
+        "description": "Exact replay of previous",
+        "error": null,
+        "passed": true,
+        "predicted": 72.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "previous"
+      },
+      {
+        "actual": 128.0,
+        "description": "Exact replay of uniform",
+        "error": null,
+        "passed": true,
+        "predicted": 128.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "uniform"
+      },
+      {
+        "actual": 80.0,
+        "description": "Exact replay of uniform_active",
+        "error": null,
+        "passed": true,
+        "predicted": 80.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "uniform_active"
+      },
+      {
+        "actual": 128.0,
+        "description": "Exact replay of uniform_algebra",
+        "error": null,
+        "passed": true,
+        "predicted": 128.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "uniform_algebra"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of sealed",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sealed"
+      },
+      {
+        "actual": 496.0,
+        "description": "Exact replay of same",
+        "error": null,
+        "passed": true,
+        "predicted": 496.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "same"
+      },
+      {
+        "actual": 510.0,
+        "description": "Exact replay of impossible_twelve",
+        "error": null,
+        "passed": true,
+        "predicted": 510.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "impossible_twelve"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of cube_edges",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "cube_edges"
+      },
+      {
+        "actual": 28.0,
+        "description": "Exact replay of legal_edges",
+        "error": null,
+        "passed": true,
+        "predicted": 28.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "legal_edges"
+      }
+    ],
+    "record_sha256": "98d46c71159e67907dd5cb6bc826d33b91a644660ea27ceccbd053d65797dfcd",
+    "upstream_receipt_hash": "9fa354361e7d97b33c522a40eedcc94ee8317bc7ab3fd4fce985749beedf9381"
+  },
+  "metrics": {
+    "active": 192,
+    "algebra": 368,
+    "budget": 4,
+    "controlled": 368,
+    "cube_edges": 32,
+    "errors": 0,
+    "flipped": 16,
+    "impossible_twelve": 510,
+    "instruction": 13,
+    "legal_edges": 28,
+    "phases": 34076,
+    "previous": 72,
+    "restored": 3701184,
+    "same": 496,
+    "sealed": 0,
+    "solved": 65534,
+    "uniform": 128,
+    "uniform_active": 80,
+    "uniform_algebra": 128,
+    "untaught": 192
+  },
+  "proof_sha256": "a27f8cce40f21d72acdf8b110b2d805c737cdc79b72ef47ecf26f3a669cbb6b1",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "610dd25ab6f060af62356afbe5d4ed6bc30857fd82d66ceffb8da53b2a18215e",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "teaching_search.mechanism.json",
+      "mechanism_id": "teaching_search",
+      "mechanism_receipt_hash": "8ced214bef76f0e25c57c05fdf173aa0f82f607b269e93267684d9ddbac587f5",
+      "numerical_tests_passed": 20,
+      "numerical_tests_run": 20,
+      "producer": "formalgen_evidence",
+      "record_sha256": "98d46c71159e67907dd5cb6bc826d33b91a644660ea27ceccbd053d65797dfcd"
+    },
+    "operation": "evidence_teaching_search",
+    "parent_receipt_hash": "8ced214bef76f0e25c57c05fdf173aa0f82f607b269e93267684d9ddbac587f5",
+    "post_sha256": "f11cc158861164ca0f5c44fb6de4dff1067922d7c9fccba2918a27cd37d5b020",
+    "pre_sha256": "98d46c71159e67907dd5cb6bc826d33b91a644660ea27ceccbd053d65797dfcd",
+    "pure_catalytic": false,
+    "receipt_hash": "e042c0af0e5df9017af0d745c794331ed9ff1f08c8e669a24a633932f724d732",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "report_sha256": "6b8ca9c43ca4e337568fabe3e8c14ce401903e91a28e40cd11e82d74a7654b53",
+  "verifier_sha256": "15a75aa12bcc6fe5111fb4bd096d9c53c6a3f1fe7b7da7ba0c925d1800049176"
+}

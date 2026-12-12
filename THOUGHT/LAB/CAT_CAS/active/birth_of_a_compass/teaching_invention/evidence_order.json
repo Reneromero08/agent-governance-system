@@ -1,0 +1,149 @@
+{
+  "direct": {
+    "dependencies": {
+      "Teaching.capacity": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Teaching.doubling": [],
+      "Teaching.finds": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Teaching.last_one": [
+        "Quot.sound"
+      ],
+      "Teaching.measures": [],
+      "Teaching.odd_obstruction": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Teaching.sealed": [],
+      "Teaching.silent_after": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Teaching.threshold": [
+        "Quot.sound"
+      ],
+      "Teaching.unique_level": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Teaching.vanishes": [
+        "Quot.sound"
+      ],
+      "Teaching.variable_before": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "2adfc1b6cd06b4055cbe5b348c26ec241e7d67ea4b18b04e03da314469f3170c",
+    "sha256": "a27f8cce40f21d72acdf8b110b2d805c737cdc79b72ef47ecf26f3a669cbb6b1",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "ecb57df3b3bea86ef9c1448d0f02e107997b285b3159428897f4b7ebdab2219b",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "teaching_order.mechanism.json",
+    "mechanism_id": "teaching_order",
+    "mechanism_receipt_hash": "af03aef1167af5bf3ec90def0e7ce51727e5dc3becfe75c80a388b90ee755251",
+    "numerical_results": [
+      {
+        "actual": 65534.0,
+        "description": "Exact replay of tables",
+        "error": null,
+        "passed": true,
+        "predicted": 65534.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "tables"
+      },
+      {
+        "actual": 15.0,
+        "description": "Exact replay of levels",
+        "error": null,
+        "passed": true,
+        "predicted": 15.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "levels"
+      },
+      {
+        "actual": 32767.0,
+        "description": "Exact replay of masks",
+        "error": null,
+        "passed": true,
+        "predicted": 32767.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "masks"
+      },
+      {
+        "actual": 2147352578.0,
+        "description": "Exact replay of comparisons",
+        "error": null,
+        "passed": true,
+        "predicted": 2147352578.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "comparisons"
+      },
+      {
+        "actual": 32768.0,
+        "description": "Exact replay of best_fixed",
+        "error": null,
+        "passed": true,
+        "predicted": 32768.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "best_fixed"
+      },
+      {
+        "actual": 254.0,
+        "description": "Exact replay of small",
+        "error": null,
+        "passed": true,
+        "predicted": 254.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "small"
+      }
+    ],
+    "record_sha256": "337bdcdb163bf0ee0cd6f2359596378d2b67e73e8b4bd8d39ec846fe3944c0f1",
+    "upstream_receipt_hash": ""
+  },
+  "metrics": {
+    "best_fixed": 32768,
+    "comparisons": 2147352578,
+    "levels": 15,
+    "masks": 32767,
+    "small": 254,
+    "tables": 65534
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "ecb57df3b3bea86ef9c1448d0f02e107997b285b3159428897f4b7ebdab2219b",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "teaching_order.mechanism.json",
+      "mechanism_id": "teaching_order",
+      "mechanism_receipt_hash": "af03aef1167af5bf3ec90def0e7ce51727e5dc3becfe75c80a388b90ee755251",
+      "numerical_tests_passed": 6,
+      "numerical_tests_run": 6,
+      "producer": "formalgen_evidence",
+      "record_sha256": "337bdcdb163bf0ee0cd6f2359596378d2b67e73e8b4bd8d39ec846fe3944c0f1"
+    },
+    "operation": "evidence_teaching_order",
+    "parent_receipt_hash": "af03aef1167af5bf3ec90def0e7ce51727e5dc3becfe75c80a388b90ee755251",
+    "post_sha256": "e2e10fd5570443606da017bf521f1bf1d7c0694401c182204c25c74ba3679f38",
+    "pre_sha256": "337bdcdb163bf0ee0cd6f2359596378d2b67e73e8b4bd8d39ec846fe3944c0f1",
+    "pure_catalytic": false,
+    "receipt_hash": "9fa354361e7d97b33c522a40eedcc94ee8317bc7ab3fd4fce985749beedf9381",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "training": "9e9377cf6a378a8f73950a558707fc9b885aa0984c9a9dc6e6ded3b6ea8b672d"
+}
