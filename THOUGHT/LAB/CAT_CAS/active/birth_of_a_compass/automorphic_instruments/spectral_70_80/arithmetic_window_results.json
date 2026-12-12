@@ -1,0 +1,905 @@
+{
+  "diagnostic_prediction_sha256": "5fa5f7d22e8a6f0ccf38ed86aba1b68581462a205923e8338bd9986b13e5ab0c",
+  "limit": 144,
+  "margin": "0.03",
+  "primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29
+  ],
+  "references_sha256": "1835addcd52bf7e620021d3f3d1426b7356bda4c6ef8ad2df591190e43bdc1a2",
+  "scores": {
+    "confirmation": {
+      "rows": [
+        {
+          "end_to_end": false,
+          "fourth_error_on_true_label": 0.037120745269,
+          "identified_as": null,
+          "identity_correct": false,
+          "index": 275,
+          "true_pair_gap": 0.044121945
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.008953942273,
+          "identified_as": 278,
+          "identity_correct": true,
+          "index": 278,
+          "true_pair_gap": 0.010137437
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.00055382259,
+          "identified_as": 280,
+          "identity_correct": true,
+          "index": 280,
+          "true_pair_gap": 0.010377132
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.005470441729,
+          "identified_as": 282,
+          "identity_correct": true,
+          "index": 282,
+          "true_pair_gap": 0.004726003
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.016944357681,
+          "identified_as": 284,
+          "identity_correct": true,
+          "index": 284,
+          "true_pair_gap": 0.019198205
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.002031918202,
+          "identified_as": 286,
+          "identity_correct": true,
+          "index": 286,
+          "true_pair_gap": 0.007339129
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.009299100393,
+          "identified_as": 288,
+          "identity_correct": true,
+          "index": 288,
+          "true_pair_gap": 0.012843992
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.006338675713,
+          "identified_as": 290,
+          "identity_correct": true,
+          "index": 290,
+          "true_pair_gap": 0.01686241
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.010647192296,
+          "identified_as": 291,
+          "identity_correct": true,
+          "index": 291,
+          "true_pair_gap": 0.006217037
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.006202940896,
+          "identified_as": 295,
+          "identity_correct": true,
+          "index": 295,
+          "true_pair_gap": 0.025799885
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.005424518604,
+          "identified_as": 297,
+          "identity_correct": true,
+          "index": 297,
+          "true_pair_gap": 0.006573053
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.019695392977,
+          "identified_as": 298,
+          "identity_correct": true,
+          "index": 298,
+          "true_pair_gap": 0.008931837
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.003857375819,
+          "identified_as": 299,
+          "identity_correct": true,
+          "index": 299,
+          "true_pair_gap": 0.003719475
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.001236452631,
+          "identified_as": 301,
+          "identity_correct": true,
+          "index": 301,
+          "true_pair_gap": 0.001401177
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.007825350443,
+          "identified_as": 302,
+          "identity_correct": true,
+          "index": 302,
+          "true_pair_gap": 0.001887714
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.00869140036,
+          "identified_as": 304,
+          "identity_correct": true,
+          "index": 304,
+          "true_pair_gap": 0.005173702
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.001584692165,
+          "identified_as": 306,
+          "identity_correct": true,
+          "index": 306,
+          "true_pair_gap": 0.014948319
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.002181454054,
+          "identified_as": 308,
+          "identity_correct": true,
+          "index": 308,
+          "true_pair_gap": 0.005428355
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.005135768789,
+          "identified_as": 309,
+          "identity_correct": true,
+          "index": 309,
+          "true_pair_gap": 0.015022752
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.00427044555,
+          "identified_as": 311,
+          "identity_correct": true,
+          "index": 311,
+          "true_pair_gap": 0.0054941
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.001271199466,
+          "identified_as": 314,
+          "identity_correct": true,
+          "index": 314,
+          "true_pair_gap": 0.011513848
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.012122772122,
+          "identified_as": 316,
+          "identity_correct": true,
+          "index": 316,
+          "true_pair_gap": 0.00303183
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.006621994566,
+          "identified_as": 317,
+          "identity_correct": true,
+          "index": 317,
+          "true_pair_gap": 0.014442374
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.005958496666,
+          "identified_as": 319,
+          "identity_correct": true,
+          "index": 319,
+          "true_pair_gap": 0.003584011
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.019149289538,
+          "identified_as": 321,
+          "identity_correct": true,
+          "index": 321,
+          "true_pair_gap": 0.013040036
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.003571940842,
+          "identified_as": 323,
+          "identity_correct": true,
+          "index": 323,
+          "true_pair_gap": 0.008115447
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.002218428097,
+          "identified_as": 324,
+          "identity_correct": true,
+          "index": 324,
+          "true_pair_gap": 0.006650372
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.029824873911,
+          "identified_as": 325,
+          "identity_correct": true,
+          "index": 325,
+          "true_pair_gap": 0.021591038
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.000416214208,
+          "identified_as": 327,
+          "identity_correct": true,
+          "index": 327,
+          "true_pair_gap": 0.004074523
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.002763207076,
+          "identified_as": 329,
+          "identity_correct": true,
+          "index": 329,
+          "true_pair_gap": 0.015887821
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.025037655379,
+          "identified_as": 330,
+          "identity_correct": true,
+          "index": 330,
+          "true_pair_gap": 0.016861257
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.002908556728,
+          "identified_as": 334,
+          "identity_correct": true,
+          "index": 334,
+          "true_pair_gap": 0.020580211
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.004481436724,
+          "identified_as": 335,
+          "identity_correct": true,
+          "index": 335,
+          "true_pair_gap": 0.003699779
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.008371253119,
+          "identified_as": 338,
+          "identity_correct": true,
+          "index": 338,
+          "true_pair_gap": 0.004257959
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.002378498619,
+          "identified_as": 339,
+          "identity_correct": true,
+          "index": 339,
+          "true_pair_gap": 0.00376512
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.003429366982,
+          "identified_as": 340,
+          "identity_correct": true,
+          "index": 340,
+          "true_pair_gap": 0.008799011
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.020659564714,
+          "identified_as": 342,
+          "identity_correct": true,
+          "index": 342,
+          "true_pair_gap": 0.01030761
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.024953571883,
+          "identified_as": 345,
+          "identity_correct": true,
+          "index": 345,
+          "true_pair_gap": 0.003050579
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.011210009739,
+          "identified_as": 346,
+          "identity_correct": true,
+          "index": 346,
+          "true_pair_gap": 0.009353327
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.003153708879,
+          "identified_as": 347,
+          "identity_correct": true,
+          "index": 347,
+          "true_pair_gap": 0.004970654
+        },
+        {
+          "end_to_end": false,
+          "fourth_error_on_true_label": 0.035164686011,
+          "identified_as": null,
+          "identity_correct": false,
+          "index": 349,
+          "true_pair_gap": 0.039207613
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.014968716035,
+          "identified_as": 352,
+          "identity_correct": true,
+          "index": 352,
+          "true_pair_gap": 0.013268524
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.00828093907,
+          "identified_as": 354,
+          "identity_correct": true,
+          "index": 354,
+          "true_pair_gap": 0.007526952
+        },
+        {
+          "end_to_end": false,
+          "fourth_error_on_true_label": 0.003548424953,
+          "identified_as": null,
+          "identity_correct": false,
+          "index": 357,
+          "true_pair_gap": 0.032124785
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.004346209579,
+          "identified_as": 358,
+          "identity_correct": true,
+          "index": 358,
+          "true_pair_gap": 0.004575653
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.014551235677,
+          "identified_as": 359,
+          "identity_correct": true,
+          "index": 359,
+          "true_pair_gap": 0.011178324
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.007469467112,
+          "identified_as": 361,
+          "identity_correct": true,
+          "index": 361,
+          "true_pair_gap": 0.014493712
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.005006696294,
+          "identified_as": 363,
+          "identity_correct": true,
+          "index": 363,
+          "true_pair_gap": 0.008116889
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.01741506026,
+          "identified_as": 364,
+          "identity_correct": true,
+          "index": 364,
+          "true_pair_gap": 0.005908295
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.001279606579,
+          "identified_as": 367,
+          "identity_correct": true,
+          "index": 367,
+          "true_pair_gap": 0.006336438
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.000855127227,
+          "identified_as": 369,
+          "identity_correct": true,
+          "index": 369,
+          "true_pair_gap": 0.010437213
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.02419285453,
+          "identified_as": 370,
+          "identity_correct": true,
+          "index": 370,
+          "true_pair_gap": 0.008410935
+        }
+      ],
+      "summary": {
+        "correct_identity": 49,
+        "fourth_all_labels": {
+          "max": 0.037120745269,
+          "median": 0.006080718781,
+          "n": 52,
+          "within": 50
+        },
+        "fourth_end_to_end": 49,
+        "fourth_on_identified": {
+          "max": 0.029824873911,
+          "median": 0.005958496666,
+          "n": 49,
+          "within": 49
+        },
+        "full_coverage": false,
+        "nearest_correct": 52,
+        "tape_bytes": 8320,
+        "tape_restored": 52,
+        "wrong_threshold_pairs": 0,
+        "wrong_unique": 0
+      }
+    },
+    "primary": {
+      "rows": [
+        {
+          "end_to_end": false,
+          "fourth_error_on_true_label": 0.037120745269,
+          "identified_as": null,
+          "identity_correct": false,
+          "index": 275,
+          "true_pair_gap": 0.044121944
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.008953942273,
+          "identified_as": 278,
+          "identity_correct": true,
+          "index": 278,
+          "true_pair_gap": 0.010137437
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.00055382259,
+          "identified_as": 280,
+          "identity_correct": true,
+          "index": 280,
+          "true_pair_gap": 0.010377132
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.005470441729,
+          "identified_as": 282,
+          "identity_correct": true,
+          "index": 282,
+          "true_pair_gap": 0.004726004
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.016944357681,
+          "identified_as": 284,
+          "identity_correct": true,
+          "index": 284,
+          "true_pair_gap": 0.019198206
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.002031918202,
+          "identified_as": 286,
+          "identity_correct": true,
+          "index": 286,
+          "true_pair_gap": 0.00733913
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.009299100393,
+          "identified_as": 288,
+          "identity_correct": true,
+          "index": 288,
+          "true_pair_gap": 0.012843992
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.006338675713,
+          "identified_as": 290,
+          "identity_correct": true,
+          "index": 290,
+          "true_pair_gap": 0.016862409
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.010647192296,
+          "identified_as": 291,
+          "identity_correct": true,
+          "index": 291,
+          "true_pair_gap": 0.006217037
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.006202940896,
+          "identified_as": 295,
+          "identity_correct": true,
+          "index": 295,
+          "true_pair_gap": 0.025799884
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.005424518604,
+          "identified_as": 297,
+          "identity_correct": true,
+          "index": 297,
+          "true_pair_gap": 0.006573052
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.019695392977,
+          "identified_as": 298,
+          "identity_correct": true,
+          "index": 298,
+          "true_pair_gap": 0.008931838
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.003857375819,
+          "identified_as": 299,
+          "identity_correct": true,
+          "index": 299,
+          "true_pair_gap": 0.003719475
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.001236452631,
+          "identified_as": 301,
+          "identity_correct": true,
+          "index": 301,
+          "true_pair_gap": 0.001401177
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.007825350443,
+          "identified_as": 302,
+          "identity_correct": true,
+          "index": 302,
+          "true_pair_gap": 0.001887715
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.00869140036,
+          "identified_as": 304,
+          "identity_correct": true,
+          "index": 304,
+          "true_pair_gap": 0.005173702
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.001584692165,
+          "identified_as": 306,
+          "identity_correct": true,
+          "index": 306,
+          "true_pair_gap": 0.014948318
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.002181454054,
+          "identified_as": 308,
+          "identity_correct": true,
+          "index": 308,
+          "true_pair_gap": 0.005428354
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.005135768789,
+          "identified_as": 309,
+          "identity_correct": true,
+          "index": 309,
+          "true_pair_gap": 0.015022752
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.00427044555,
+          "identified_as": 311,
+          "identity_correct": true,
+          "index": 311,
+          "true_pair_gap": 0.0054941
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.001271199466,
+          "identified_as": 314,
+          "identity_correct": true,
+          "index": 314,
+          "true_pair_gap": 0.011513848
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.012122772122,
+          "identified_as": 316,
+          "identity_correct": true,
+          "index": 316,
+          "true_pair_gap": 0.00303183
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.006621994566,
+          "identified_as": 317,
+          "identity_correct": true,
+          "index": 317,
+          "true_pair_gap": 0.01444241
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.005958496666,
+          "identified_as": 319,
+          "identity_correct": true,
+          "index": 319,
+          "true_pair_gap": 0.003584011
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.019149289538,
+          "identified_as": 321,
+          "identity_correct": true,
+          "index": 321,
+          "true_pair_gap": 0.013040037
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.003571940842,
+          "identified_as": 323,
+          "identity_correct": true,
+          "index": 323,
+          "true_pair_gap": 0.008115447
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.002218428097,
+          "identified_as": 324,
+          "identity_correct": true,
+          "index": 324,
+          "true_pair_gap": 0.006650376
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.029824873911,
+          "identified_as": 325,
+          "identity_correct": true,
+          "index": 325,
+          "true_pair_gap": 0.021591036
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.000416214208,
+          "identified_as": 327,
+          "identity_correct": true,
+          "index": 327,
+          "true_pair_gap": 0.004074523
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.002763207076,
+          "identified_as": 329,
+          "identity_correct": true,
+          "index": 329,
+          "true_pair_gap": 0.015887821
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.025037655379,
+          "identified_as": 330,
+          "identity_correct": true,
+          "index": 330,
+          "true_pair_gap": 0.016861257
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.002908556728,
+          "identified_as": 334,
+          "identity_correct": true,
+          "index": 334,
+          "true_pair_gap": 0.020580211
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.004481436724,
+          "identified_as": 335,
+          "identity_correct": true,
+          "index": 335,
+          "true_pair_gap": 0.003699779
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.008371253119,
+          "identified_as": 338,
+          "identity_correct": true,
+          "index": 338,
+          "true_pair_gap": 0.004257959
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.002378498619,
+          "identified_as": 339,
+          "identity_correct": true,
+          "index": 339,
+          "true_pair_gap": 0.003765119
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.003429366982,
+          "identified_as": 340,
+          "identity_correct": true,
+          "index": 340,
+          "true_pair_gap": 0.008799011
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.020659564714,
+          "identified_as": 342,
+          "identity_correct": true,
+          "index": 342,
+          "true_pair_gap": 0.01030761
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.024953571883,
+          "identified_as": 345,
+          "identity_correct": true,
+          "index": 345,
+          "true_pair_gap": 0.003050577
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.011210009739,
+          "identified_as": 346,
+          "identity_correct": true,
+          "index": 346,
+          "true_pair_gap": 0.009353324
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.003153708879,
+          "identified_as": 347,
+          "identity_correct": true,
+          "index": 347,
+          "true_pair_gap": 0.004970654
+        },
+        {
+          "end_to_end": false,
+          "fourth_error_on_true_label": 0.035164686011,
+          "identified_as": null,
+          "identity_correct": false,
+          "index": 349,
+          "true_pair_gap": 0.039207612
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.014968716035,
+          "identified_as": 352,
+          "identity_correct": true,
+          "index": 352,
+          "true_pair_gap": 0.013268524
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.00828093907,
+          "identified_as": 354,
+          "identity_correct": true,
+          "index": 354,
+          "true_pair_gap": 0.007526952
+        },
+        {
+          "end_to_end": false,
+          "fourth_error_on_true_label": 0.003548424953,
+          "identified_as": null,
+          "identity_correct": false,
+          "index": 357,
+          "true_pair_gap": 0.032124785
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.004346209579,
+          "identified_as": 358,
+          "identity_correct": true,
+          "index": 358,
+          "true_pair_gap": 0.004575652
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.014551235677,
+          "identified_as": 359,
+          "identity_correct": true,
+          "index": 359,
+          "true_pair_gap": 0.011178333
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.007469467112,
+          "identified_as": 361,
+          "identity_correct": true,
+          "index": 361,
+          "true_pair_gap": 0.014493711
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.005006696294,
+          "identified_as": 363,
+          "identity_correct": true,
+          "index": 363,
+          "true_pair_gap": 0.008116889
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.01741506026,
+          "identified_as": 364,
+          "identity_correct": true,
+          "index": 364,
+          "true_pair_gap": 0.005908296
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.001279606579,
+          "identified_as": 367,
+          "identity_correct": true,
+          "index": 367,
+          "true_pair_gap": 0.006336439
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.000855127227,
+          "identified_as": 369,
+          "identity_correct": true,
+          "index": 369,
+          "true_pair_gap": 0.010437212
+        },
+        {
+          "end_to_end": true,
+          "fourth_error_on_true_label": 0.02419285453,
+          "identified_as": 370,
+          "identity_correct": true,
+          "index": 370,
+          "true_pair_gap": 0.008410936
+        }
+      ],
+      "summary": {
+        "correct_identity": 49,
+        "fourth_all_labels": {
+          "max": 0.037120745269,
+          "median": 0.006080718781,
+          "n": 52,
+          "within": 50
+        },
+        "fourth_end_to_end": 49,
+        "fourth_on_identified": {
+          "max": 0.029824873911,
+          "median": 0.005958496666,
+          "n": 49,
+          "within": 49
+        },
+        "full_coverage": false,
+        "nearest_correct": 52,
+        "tape_bytes": 8320,
+        "tape_restored": 52,
+        "wrong_threshold_pairs": 0,
+        "wrong_unique": 0
+      }
+    }
+  },
+  "states": 52
+}

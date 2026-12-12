@@ -47,6 +47,8 @@ Cropping the same reconstruction reproduced the three misses at states 270, 271 
 
 The two extended grids agreed on the first four roots within `7e-9` across the panel. The primary fit's largest held-out residual was `1.68e-10`, and its first three roots agreed with the independent estimates within `1.03e-6`. A separate check of 60 scaled Bessel evaluations across both contours agreed with direct 192-bit PARI values within `1.12e-13` absolute. The largest ten-prime matching gap was .024689518 and the largest independent fourth-root error was .016190689. Both grids restored all their borrowed bytes. [Wave observations](accurate_wave_observations.json) · [Per-state scores](accurate_wave_results.json)
 
+The [70 to 80 transfer run](../spectral_70_80/README.md) used both stabilized wave fits. It found 25/52 end-to-end matches with the registered arithmetic fit and 49/52 after widening its numerical integration window.
+
 ## Independent reference and replay
 
 Both [Mellin schedules](../five_prime_validation/MELLIN_PROTOCOL.md) agreed for all 47 states. The reference also reproduced the 16 published benchmark roots within `4.7e-14`. Numerical crossings are checked on both meshes at the published rounded catalogue inputs. [Reference estimates](references.json) · [Published benchmark](https://arxiv.org/abs/1703.08863)
