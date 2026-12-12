@@ -1,0 +1,47 @@
+{
+  "code": "0460b35118e58e3bc99681fcf24e2e15f64ab01c5e46ef504644b6662ae10a3c",
+  "dependencies": {
+    "adaptiveRecovery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "finiteSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "fixedCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "noUniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "planCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "powers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "publicPlan": [
+      "propext"
+    ]
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "1d4459badad8f7fc7167724f2145576caeae239c4c4643f1bcd117077d9c11a9",
+  "status": "lean_kernel_verified",
+  "verifier": "410eeae2a1342983bf58df66b4379071131bd9aaca569c73c60d58fe0a8aaf3c"
+}
