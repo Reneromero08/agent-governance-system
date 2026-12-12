@@ -1,0 +1,195 @@
+{
+  "direct": {
+    "dependencies": {
+      "Distance.constantFit": [
+        "propext"
+      ],
+      "Distance.each_fails": [
+        "propext"
+      ],
+      "Distance.minimizers": [
+        "propext"
+      ],
+      "Distance.no_distance": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Distance.supplied": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Distance.tied": [
+        "propext"
+      ]
+    },
+    "lock_sha256": "dbbdae60d972bb947e85f78d4d1c179199e7cc96a4a7578f22e3de76fb40dac4",
+    "sha256": "cd6e3265d28252ee423f3100a94d5c377fcf6baaba7d83a09142cd60f0db1452",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "fit_sha256": "fdda811e4c8afeaf640a195def87c540d9e2b6ee6447a49a06fe968375bd7f61",
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "ece514cb54c1cab1eddb4bf44fbedf34e390105928aed07862758fa7cb0caed3",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "distance_search.mechanism.json",
+    "mechanism_id": "distance_search",
+    "mechanism_receipt_hash": "3181d365f17be6ac343a52b202bbe8e6161a1f8e6958a48ef75e2e1153b7111c",
+    "numerical_results": [
+      {
+        "actual": 698.0,
+        "description": "Exact replay of entries",
+        "error": null,
+        "passed": true,
+        "predicted": 698.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "entries"
+      },
+      {
+        "actual": 4.0,
+        "description": "Exact replay of optima",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "optima"
+      },
+      {
+        "actual": 8.0,
+        "description": "Exact replay of slope4",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "slope4"
+      },
+      {
+        "actual": 13.0,
+        "description": "Exact replay of intercept4",
+        "error": null,
+        "passed": true,
+        "predicted": 13.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "intercept4"
+      },
+      {
+        "actual": 491520.0,
+        "description": "Exact replay of training_queries",
+        "error": null,
+        "passed": true,
+        "predicted": 491520.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "training_queries"
+      },
+      {
+        "actual": 430080.0,
+        "description": "Exact replay of test_queries",
+        "error": null,
+        "passed": true,
+        "predicted": 430080.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "test_queries"
+      },
+      {
+        "actual": 64.0,
+        "description": "Exact replay of streams",
+        "error": null,
+        "passed": true,
+        "predicted": 64.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "streams"
+      },
+      {
+        "actual": 48.0,
+        "description": "Exact replay of groups",
+        "error": null,
+        "passed": true,
+        "predicted": 48.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "groups"
+      },
+      {
+        "actual": 201326592.0,
+        "description": "Exact replay of reads",
+        "error": null,
+        "passed": true,
+        "predicted": 201326592.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reads"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of ambiguous",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "ambiguous"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of incorrect",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "incorrect"
+      }
+    ],
+    "record_sha256": "f07f00f227716b6f3a479e3da69c13b5564aca2a25b8caa031b8e6fb9f223e93",
+    "upstream_receipt_hash": ""
+  },
+  "metrics": {
+    "ambiguous": 0,
+    "entries": 698,
+    "groups": 48,
+    "incorrect": 0,
+    "intercept4": 13,
+    "keys": 18528,
+    "optima": 4,
+    "packet_bytes": 201326592,
+    "reads": 201326592,
+    "rows": 24576,
+    "slope4": 8,
+    "streams": 64,
+    "test_queries": 430080,
+    "toggles": 0,
+    "training_queries": 491520
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "ece514cb54c1cab1eddb4bf44fbedf34e390105928aed07862758fa7cb0caed3",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "distance_search.mechanism.json",
+      "mechanism_id": "distance_search",
+      "mechanism_receipt_hash": "3181d365f17be6ac343a52b202bbe8e6161a1f8e6958a48ef75e2e1153b7111c",
+      "numerical_tests_passed": 11,
+      "numerical_tests_run": 11,
+      "producer": "formalgen_evidence",
+      "record_sha256": "f07f00f227716b6f3a479e3da69c13b5564aca2a25b8caa031b8e6fb9f223e93"
+    },
+    "operation": "evidence_distance_search",
+    "parent_receipt_hash": "3181d365f17be6ac343a52b202bbe8e6161a1f8e6958a48ef75e2e1153b7111c",
+    "post_sha256": "ed8dd0f06cb89ea390791f35ad669e4ac160a5b9b8f4c7234811398cfe4eb773",
+    "pre_sha256": "f07f00f227716b6f3a479e3da69c13b5564aca2a25b8caa031b8e6fb9f223e93",
+    "pure_catalytic": false,
+    "receipt_hash": "8d0708ddfae5df0fc21f9a4ada136835ee371b72ad7d83500b0451711b60d814",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "tape_sha256": "a00b3bf462ecfa7bbc6d0b0b078342687297b785a7abb0ce9953f014f795f073",
+  "testing": "ba9a937dc72adc55d56775a8311628f071a7ef3bafda305c866582e7faa4c106",
+  "training": "c1113e109ea1c6e90a0188b2f65b773f7d9a26a0413a0d1ca52fa08e73900dd3"
+}

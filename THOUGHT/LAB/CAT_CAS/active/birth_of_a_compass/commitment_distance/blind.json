@@ -1,0 +1,134 @@
+{
+  "commitment": "ba9a937dc72adc55d56775a8311628f071a7ef3bafda305c866582e7faa4c106",
+  "hashes": {
+    "actions.jsonl": "b59847d82c109603d42149b0380cfa423609f1033dd08ebffd2a3512c3aee082",
+    "catalog.py": "d9edac6cbd8f2e44f012dc3ace0d40e354395bf98bfbd8424bc3ef318017f33c",
+    "fit.json": "fdda811e4c8afeaf640a195def87c540d9e2b6ee6447a49a06fe968375bd7f61",
+    "observations.jsonl": "d45fa178b07d8a7b35e98a00fd57153b2e7ef5a3307eef718ed78d0bde345a86",
+    "paid_paths.py": "43ada5855f8e476f28f9aefd0318fc56c8b594c2b37a6b0a205e67dc8dc93e06",
+    "paths.py": "668715069b315645ba072e32984e3be661061870439e7d18cd1c9cf37abead37"
+  },
+  "menu": {
+    "3": {
+      "always": 0,
+      "before": 2,
+      "constant": 1,
+      "fixed4": 4,
+      "learned": 0,
+      "never": 11,
+      "wait": 3,
+      "wrong_before": 8,
+      "wrong_learned": 10
+    },
+    "7": {
+      "always": 0,
+      "before": 6,
+      "constant": 1,
+      "fixed4": 4,
+      "learned": 7,
+      "never": 11,
+      "wait": 7,
+      "wrong_before": 2,
+      "wrong_learned": 0
+    },
+    "9": {
+      "always": 0,
+      "before": 8,
+      "constant": 1,
+      "fixed4": 4,
+      "learned": 10,
+      "never": 11,
+      "wait": 9,
+      "wrong_before": 6,
+      "wrong_learned": 7
+    }
+  },
+  "panels": 5120,
+  "purchases": 430080,
+  "routes": [
+    [
+      "random",
+      0
+    ],
+    [
+      "random",
+      1
+    ],
+    [
+      "random",
+      2
+    ],
+    [
+      "random",
+      3
+    ],
+    [
+      "random",
+      4
+    ],
+    [
+      "random",
+      6
+    ],
+    [
+      "random",
+      7
+    ],
+    [
+      "random",
+      8
+    ],
+    [
+      "random",
+      9
+    ],
+    [
+      "random",
+      10
+    ],
+    [
+      "random",
+      11
+    ],
+    [
+      "split",
+      1
+    ],
+    [
+      "split",
+      2
+    ],
+    [
+      "split",
+      3
+    ],
+    [
+      "split",
+      4
+    ],
+    [
+      "split",
+      6
+    ],
+    [
+      "split",
+      7
+    ],
+    [
+      "split",
+      8
+    ],
+    [
+      "split",
+      9
+    ],
+    [
+      "split",
+      10
+    ],
+    [
+      "split",
+      11
+    ]
+  ]
+}

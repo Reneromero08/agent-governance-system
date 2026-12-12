@@ -193,6 +193,12 @@ false uses from 69 to 33 compared with waiting for five and improved
 forecast accuracy. Random questions until four matches followed by a
 challenge gave 18 false uses at nearly the same forecast error.
 
+[Distance to commitment](commitment_distance/README.md) varies how many
+matches it takes to trust memory. The learned timing rule failed to
+beat a fixed start after one match. A supplied rule that challenges
+one match before activation beat starting at four in 62 of 64 histories.
+The threshold of three accounted for 98.4% of that gain.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

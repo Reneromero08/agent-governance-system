@@ -1,0 +1,24 @@
+{
+  "archive_library": "c41d5f296930a27ce3a4dddb7dc55f1e32d9d0e53f602ffa272e07a2b0d607d4",
+  "criteria": {
+    "distance": false,
+    "joint": false,
+    "supplied": true,
+    "useful": false
+  },
+  "groups": 48,
+  "hashes": {
+    "../adaptive_memory/independent.py": "4784bb95d3d5f008290a67d132eb561a1eeab20ce91469d9c86d1ff6e2a24f8a",
+    "../online_map/inspect_online.py": "4ca33f3af61924e56d65372eedbefb7c0abda1346f4eeb0c4860b2fe6400c7ec",
+    "../partial_trust/inspect_trust.py": "36a8056a7fe723df575dcfcb02b9feac7b0ec492e314b267c48c1e133f33cd7b",
+    "../rule_recall/reconstruct.py": "eb3d80db3caa6496228df00a2bdfb77a6777a653344d4274c2f5c0e532b223b6",
+    "audit_distance.py": "e9ae088787308a1a21aea2cf890f501b2d69bf6fbfd6f2e33d85f0e3483c0403",
+    "rebuild.py": "b773a457e6ba78be90c1dc2eb88d6da09f795a0241dcef5444feea0eb0290041",
+    "results.json": "54ccc9f70d8f6fb4922c7968f63cf90097b514af77fae5644a81baa19dd6fab8"
+  },
+  "histories": 64,
+  "test": "ba9a937dc72adc55d56775a8311628f071a7ef3bafda305c866582e7faa4c106",
+  "test_queries": 430080,
+  "training": "c1113e109ea1c6e90a0188b2f65b773f7d9a26a0413a0d1ca52fa08e73900dd3",
+  "training_queries": 491520
+}

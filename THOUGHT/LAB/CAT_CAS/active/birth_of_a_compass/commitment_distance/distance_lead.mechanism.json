@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "distance_lead",
+  "title": "Absence of a positive common lead",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/commitment_distance/Distance.lean",
+  "entry_object": "minima",
+  "exit_object": "lead",
+  "objects": [
+    {
+      "object_id": "minima",
+      "description": "Four pairs of coefficients attain the same minimum empirical cost.",
+      "fields": [
+        {
+          "name": "optima",
+          "label": "optima",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "candidate_count"
+          },
+          "lower": 4,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "optima": 4
+      }
+    },
+    {
+      "object_id": "lead",
+      "description": "At seven matches each minimizer challenges at activation.",
+      "fields": [
+        {
+          "name": "lead",
+          "label": "lead",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "match_count"
+          },
+          "lower": 0,
+          "upper": 0
+        }
+      ],
+      "witness": {
+        "lead": 0
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "distance_lead",
+      "src": "minima",
+      "dst": "lead",
+      "law_expr": "Every minimizing line starts challenging at seven for threshold seven, excluding a constant positive lead.",
+      "provenance": "derived",
+      "domain_proof_id": "Distance.no_distance",
+      "assumptions": [
+        "The input set is the four minimizing coefficients in the measured table",
+        "The threshold is observable",
+        "Positive lead means challenging strictly before activation"
+      ]
+    }
+  ]
+}
