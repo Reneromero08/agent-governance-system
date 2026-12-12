@@ -1,0 +1,47 @@
+{
+  "ambiguous": 512,
+  "diagnostic_sha256": "d823f73a883eb309cee68ea22df6536f507ec18510fd907f38b8f939200e047c",
+  "errors": [
+    {
+      "frozen": [
+        2,
+        18,
+        128,
+        329,
+        1,
+        1
+      ],
+      "index": 1002,
+      "snapshot": [
+        2,
+        126,
+        256,
+        654,
+        1,
+        1
+      ],
+      "truth": [
+        2,
+        126
+      ]
+    }
+  ],
+  "expanded_512": {
+    "flat": {
+      "held": 512,
+      "right": 0,
+      "wrong": 0
+    },
+    "outside": {
+      "held": 2,
+      "right": 510,
+      "wrong": 0
+    }
+  },
+  "primary_sha256": "a496db088b6719d2c22715096375278134b1abaf5a35a3df3186350f77e86e36",
+  "transition_256": {
+    "held_to_held": 475,
+    "right_to_right": 1572,
+    "wrong_to_right": 1
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "direct": {
+    "dependencies": {
+      "Timescale.balanced": [],
+      "Timescale.bank_split": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Timescale.before_return": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Timescale.combined": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Timescale.delay_bound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Timescale.lane_split": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Timescale.mask_bound": [
+        "propext"
+      ],
+      "Timescale.pooled": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Timescale.spare_step": [
+        "propext"
+      ],
+      "Timescale.step_mass": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Timescale.tail_mass": [
+        "propext"
+      ],
+      "Timescale.threshold": [
+        "propext"
+      ],
+      "Timescale.unused": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Timescale.wager_split": []
+    },
+    "lock_sha256": "721c43494bbbf84ca3ef3835d69221f3c2a42c40cdb9df43cc84c43a31f62520",
+    "sha256": "3f0e2e80a77fff5ff4009b05563a212096697bfd0e43b824464794efbcf76e8b",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "ec77ead76a1e8c02a2c0d13b736f26d951a4c30ed8c30d2eb583ac5311ac2f9d",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "timescale_filter.mechanism.json",
+    "mechanism_id": "timescale_filter",
+    "mechanism_receipt_hash": "4d4a1bd716216099809ee01d4cf18f9e69105348fa2c29cb348fe1c1dfc9b085",
+    "numerical_results": [
+      {
+        "actual": 128.0,
+        "description": "Exact replay of lags",
+        "error": null,
+        "passed": true,
+        "predicted": 128.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "lags"
+      },
+      {
+        "actual": 6250000.0,
+        "description": "Exact replay of scale",
+        "error": null,
+        "passed": true,
+        "predicted": 6250000.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "scale"
+      },
+      {
+        "actual": 3072.0,
+        "description": "Exact replay of worlds",
+        "error": null,
+        "passed": true,
+        "predicted": 3072.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "worlds"
+      },
+      {
+        "actual": 3072.0,
+        "description": "Exact replay of valid",
+        "error": null,
+        "passed": true,
+        "predicted": 3072.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "valid"
+      },
+      {
+        "actual": 3072.0,
+        "description": "Exact replay of correct_roles",
+        "error": null,
+        "passed": true,
+        "predicted": 3072.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "correct_roles"
+      },
+      {
+        "actual": 4325376.0,
+        "description": "Exact replay of reads",
+        "error": null,
+        "passed": true,
+        "predicted": 4325376.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reads"
+      },
+      {
+        "actual": 6488622.0,
+        "description": "Exact replay of toggles",
+        "error": null,
+        "passed": true,
+        "predicted": 6488622.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "toggles"
+      },
+      {
+        "actual": 786432.0,
+        "description": "Exact replay of sensor_rows",
+        "error": null,
+        "passed": true,
+        "predicted": 786432.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sensor_rows"
+      }
+    ],
+    "record_sha256": "7a8856928f2904948c37921009451bdde46cbc7968294434c49053844165cf92",
+    "upstream_receipt_hash": ""
+  },
+  "journal_sha256": "e81f443f39a75237dfe63d9f8f3194bc4efe46f3bee97c49d72ccdded0ce2881",
+  "metrics": {
+    "correct_roles": 3072,
+    "lags": 128,
+    "reads": 4325376,
+    "scale": 6250000,
+    "sensor_rows": 786432,
+    "toggles": 6488622,
+    "valid": 3072,
+    "worlds": 3072
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "ec77ead76a1e8c02a2c0d13b736f26d951a4c30ed8c30d2eb583ac5311ac2f9d",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "timescale_filter.mechanism.json",
+      "mechanism_id": "timescale_filter",
+      "mechanism_receipt_hash": "4d4a1bd716216099809ee01d4cf18f9e69105348fa2c29cb348fe1c1dfc9b085",
+      "numerical_tests_passed": 8,
+      "numerical_tests_run": 8,
+      "producer": "formalgen_evidence",
+      "record_sha256": "7a8856928f2904948c37921009451bdde46cbc7968294434c49053844165cf92"
+    },
+    "operation": "evidence_timescale_filter",
+    "parent_receipt_hash": "4d4a1bd716216099809ee01d4cf18f9e69105348fa2c29cb348fe1c1dfc9b085",
+    "post_sha256": "7fd7784921d1707bc41b55df75bbe3f6cb8ade7a1462e5711adff4a96c115c56",
+    "pre_sha256": "7a8856928f2904948c37921009451bdde46cbc7968294434c49053844165cf92",
+    "pure_catalytic": false,
+    "receipt_hash": "320ec90f5c966ce366aa21898e96566105c739486179c908214d61329dd38b2a",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

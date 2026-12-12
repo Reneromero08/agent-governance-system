@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "timescale_filter",
+  "title": "Normalize an interleaved hidden sign filter",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/hidden_timescale/Timescale.lean",
+  "entry_object": "lags",
+  "exit_object": "law",
+  "objects": [
+    {
+      "object_id": "lags",
+      "description": "Positive candidate delays, in readings.",
+      "fields": [
+        {
+          "name": "lags",
+          "label": "lags",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "delays_count"
+          },
+          "lower": 128,
+          "upper": 128
+        }
+      ],
+      "witness": {
+        "lags": 128
+      }
+    },
+    {
+      "object_id": "law",
+      "description": "Denominator of each one-tick probability update.",
+      "fields": [
+        {
+          "name": "scale",
+          "label": "scale",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "probability_scale"
+          },
+          "lower": 6250000,
+          "upper": 6250000
+        }
+      ],
+      "witness": {
+        "scale": 6250000
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "timescale_filter",
+      "src": "lags",
+      "dst": "law",
+      "law_expr": "Reading and rotating the next lane splits total weight between both observations at the stated integer scale.",
+      "provenance": "derived",
+      "domain_proof_id": "Timescale.bank_split",
+      "assumptions": [
+        "Every lane starts independently fair.",
+        "Each return flips its sign with probability 1/16 and each reading includes four independent sign flips with probability 1/25."
+      ]
+    }
+  ]
+}

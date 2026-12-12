@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "timescale_bound",
+  "title": "Control likelihood comparisons across all observation times",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/hidden_timescale/Timescale.lean",
+  "entry_object": "law",
+  "exit_object": "contrast",
+  "objects": [
+    {
+      "object_id": "law",
+      "description": "Denominator of each one-tick probability update.",
+      "fields": [
+        {
+          "name": "scale",
+          "label": "scale",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "probability_scale"
+          },
+          "lower": 6250000,
+          "upper": 6250000
+        }
+      ],
+      "witness": {
+        "scale": 6250000
+      }
+    },
+    {
+      "object_id": "contrast",
+      "description": "Threshold for excluding a candidate delay by a rival likelihood.",
+      "fields": [
+        {
+          "name": "ratio",
+          "label": "ratio",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "likelihood_ratio"
+          },
+          "lower": 25600,
+          "upper": 25600
+        }
+      ],
+      "witness": {
+        "ratio": 25600
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "timescale_bound",
+      "src": "law",
+      "dst": "contrast",
+      "law_expr": "At any finite horizon the null mass ever reaching the specified likelihood ratio times the ratio is bounded by the initial alternative mass in the same units.",
+      "provenance": "derived",
+      "domain_proof_id": "Timescale.threshold",
+      "assumptions": [
+        "The compared laws are normalized binary trees with the same denominator.",
+        "For lag exclusion the true residual follows one of the candidate laws. The wiring check uses independent uniform private commands."
+      ]
+    }
+  ]
+}

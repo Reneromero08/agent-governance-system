@@ -108,6 +108,13 @@ observed output. On new pairs the Compass predicted sign changes
 72.40% of the time in drifting worlds where it reported a connection.
 A responsive decoy still passes the same test.
 
+[Hidden timescale](hidden_timescale/README.md) asks how far back to
+look. With 128 possible delays and eight possible switch subsets,
+the Compass identified both in 2,034 of 2,048 worlds by 512 readings.
+For delayed worlds where it answered by 256, forecasting changes
+on new data improved from 50.31% one tick apart to 72.32% at the
+chosen separation. The search range and noise model were supplied.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass
