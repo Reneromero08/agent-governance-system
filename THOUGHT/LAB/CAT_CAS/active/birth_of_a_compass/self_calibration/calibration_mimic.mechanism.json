@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "calibration_mimic",
+  "title": "Construct an observationally identical forecast",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_calibration/Calibration.lean",
+  "entry_object": "experiments",
+  "exit_object": "ambiguous",
+  "objects": [
+    {
+      "object_id": "experiments",
+      "description": "Ordered pairs of forecasts on all set partitions through six inputs.",
+      "fields": [
+        {
+          "name": "cases",
+          "label": "cases",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "cases_count"
+          },
+          "lower": 888932,
+          "upper": 888932
+        }
+      ],
+      "witness": {
+        "cases": 888932
+      }
+    },
+    {
+      "object_id": "ambiguous",
+      "description": "Cases admitting an observational mimic by reversing disagreement groups.",
+      "fields": [
+        {
+          "name": "ambiguous",
+          "label": "ambiguous",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "ambiguous_count"
+          },
+          "lower": 171756,
+          "upper": 171756
+        }
+      ],
+      "witness": {
+        "ambiguous": 171756
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "calibration_mimic",
+      "src": "experiments",
+      "dst": "ambiguous",
+      "law_expr": "When no group mixes agreement and disagreement a suitable group reversal makes the two forecasts identical everywhere.",
+      "provenance": "derived",
+      "domain_proof_id": "Calibration.mimic",
+      "assumptions": [
+        "Two binary forecasts are given on the same inputs.",
+        "A channel can apply an arbitrary fixed reversal to each known group."
+      ]
+    }
+  ]
+}

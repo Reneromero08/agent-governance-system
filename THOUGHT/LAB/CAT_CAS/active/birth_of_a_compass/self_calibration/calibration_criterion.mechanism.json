@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "calibration_criterion",
+  "title": "Characterize identifiable forecast pairs",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_calibration/Calibration.lean",
+  "entry_object": "ambiguous",
+  "exit_object": "identifiable",
+  "objects": [
+    {
+      "object_id": "ambiguous",
+      "description": "Cases admitting an observational mimic by reversing disagreement groups.",
+      "fields": [
+        {
+          "name": "ambiguous",
+          "label": "ambiguous",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "ambiguous_count"
+          },
+          "lower": 171756,
+          "upper": 171756
+        }
+      ],
+      "witness": {
+        "ambiguous": 171756
+      }
+    },
+    {
+      "object_id": "identifiable",
+      "description": "Cases containing both agreement and disagreement in a common group.",
+      "fields": [
+        {
+          "name": "identifiable",
+          "label": "identifiable",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "identifiable_count"
+          },
+          "lower": 717176,
+          "upper": 717176
+        }
+      ],
+      "witness": {
+        "identifiable": 717176
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "calibration_criterion",
+      "src": "ambiguous",
+      "dst": "identifiable",
+      "law_expr": "Two forecasts are identifiable under all permitted group reversals exactly when some group contains an agreement and a disagreement.",
+      "provenance": "derived",
+      "domain_proof_id": "Calibration.criterion",
+      "assumptions": [
+        "Group membership is known and is the same for the two forecasts.",
+        "The observation model here is binary and noiseless."
+      ]
+    }
+  ]
+}

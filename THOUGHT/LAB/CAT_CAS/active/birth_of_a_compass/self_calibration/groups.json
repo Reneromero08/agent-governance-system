@@ -1,0 +1,56 @@
+{
+  "cases": 888932,
+  "identifiable": 717176,
+  "path_source_sha256": "eade29897788511d5a42a40c563b9aa6719a596f4f29aae5b05c8f2774a1cf3e",
+  "rows": [
+    {
+      "ambiguous": 4,
+      "cases": 4,
+      "identifiable": 0,
+      "inputs": 1,
+      "partitions": 1
+    },
+    {
+      "ambiguous": 24,
+      "cases": 32,
+      "identifiable": 8,
+      "inputs": 2,
+      "partitions": 2
+    },
+    {
+      "ambiguous": 176,
+      "cases": 320,
+      "identifiable": 144,
+      "inputs": 3,
+      "partitions": 5
+    },
+    {
+      "ambiguous": 1504,
+      "cases": 3840,
+      "identifiable": 2336,
+      "inputs": 4,
+      "partitions": 15
+    },
+    {
+      "ambiguous": 14528,
+      "cases": 53248,
+      "identifiable": 38720,
+      "inputs": 5,
+      "partitions": 52
+    },
+    {
+      "ambiguous": 155520,
+      "cases": 831488,
+      "identifiable": 675968,
+      "inputs": 6,
+      "partitions": 203
+    }
+  ],
+  "source_sha256": "e658ccb0d1155876e2073db480ce5afbd010f707a09f8cbc6e1101278610f53d",
+  "two_stage": {
+    "correct_if_shared": 0.9999946546004682,
+    "mean": 44.073047597962784,
+    "withheld": 5.345391504512653e-06,
+    "wrong_if_shared": 8.02726709730582e-12
+  }
+}

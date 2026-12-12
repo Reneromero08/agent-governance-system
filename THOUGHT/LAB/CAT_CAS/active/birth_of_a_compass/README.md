@@ -77,6 +77,11 @@ question. Evidence can justify abstaining on shuffled feedback.
 A systematic reversal can instead look exactly like honest feedback
 from a different world.
 
+[Self-calibration](self_calibration/README.md) reuses the previously
+rejected offer as a reference. Two forecasts are distinguishable
+under unknown groupwise reversals exactly when one group contains
+both an agreement and a disagreement.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

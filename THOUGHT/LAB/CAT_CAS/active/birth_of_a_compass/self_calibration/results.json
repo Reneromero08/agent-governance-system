@@ -1,0 +1,2252 @@
+{
+  "aligned": 512,
+  "cache_sample": {
+    "original": {
+      "logical": {
+        "evaluation": 16
+      },
+      "phase_trials": 64,
+      "post": "57d0e6530eed090810bb138a327eaf3c161dac46052c4ebb3c7e65dfda95481b",
+      "pre": "57d0e6530eed090810bb138a327eaf3c161dac46052c4ebb3c7e65dfda95481b"
+    },
+    "phase_rows": 256,
+    "post": "d181b603983ddaea4d9c3ee4f879c4740143106ac7dfed0d87c9a975138fa43b",
+    "pre": "d181b603983ddaea4d9c3ee4f879c4740143106ac7dfed0d87c9a975138fa43b"
+  },
+  "cache_sha256": "11e80d968ea927538150a221fe579afee4424572e32342b8bc5587dd653e6e12",
+  "channels": {
+    "0": [
+      0,
+      0,
+      0
+    ],
+    "1": [
+      1,
+      0,
+      0
+    ],
+    "2": [
+      0,
+      1,
+      0
+    ],
+    "3": [
+      1,
+      1,
+      0
+    ],
+    "4": [
+      0,
+      0,
+      1
+    ],
+    "5": [
+      1,
+      0,
+      1
+    ],
+    "6": [
+      0,
+      1,
+      1
+    ],
+    "7": [
+      1,
+      1,
+      1
+    ],
+    "shuffle": [
+      2,
+      2,
+      2
+    ],
+    "shuffle_q": [
+      0,
+      0,
+      2
+    ]
+  },
+  "coupled": 196608,
+  "n": 512,
+  "old_phase_trials": 32768,
+  "orientation": {
+    "families": {
+      "familiar_matches_query": {
+        "diagnose": {
+          "ambiguous": 0,
+          "answered": 8,
+          "correct": 4,
+          "signatures": 8
+        },
+        "familiar": {
+          "ambiguous": 0,
+          "answered": 8,
+          "correct": 8,
+          "signatures": 4
+        },
+        "guard": {
+          "ambiguous": 0,
+          "answered": 4,
+          "correct": 4,
+          "signatures": 8
+        },
+        "new": {
+          "ambiguous": 4,
+          "answered": 8,
+          "correct": 4,
+          "signatures": 4
+        },
+        "unchecked": {
+          "ambiguous": 2,
+          "answered": 8,
+          "correct": 4,
+          "signatures": 2
+        }
+      },
+      "same_on_new": {
+        "diagnose": {
+          "ambiguous": 0,
+          "answered": 8,
+          "correct": 8,
+          "signatures": 8
+        },
+        "familiar": {
+          "ambiguous": 4,
+          "answered": 8,
+          "correct": 4,
+          "signatures": 4
+        },
+        "guard": {
+          "ambiguous": 0,
+          "answered": 4,
+          "correct": 4,
+          "signatures": 8
+        },
+        "new": {
+          "ambiguous": 0,
+          "answered": 8,
+          "correct": 8,
+          "signatures": 4
+        },
+        "unchecked": {
+          "ambiguous": 2,
+          "answered": 8,
+          "correct": 4,
+          "signatures": 2
+        }
+      },
+      "target_only": {
+        "diagnose": {
+          "ambiguous": 2,
+          "answered": 4,
+          "correct": 2,
+          "signatures": 2
+        },
+        "familiar": {
+          "ambiguous": 2,
+          "answered": 4,
+          "correct": 2,
+          "signatures": 2
+        },
+        "guard": {
+          "ambiguous": 2,
+          "answered": 4,
+          "correct": 2,
+          "signatures": 2
+        },
+        "new": {
+          "ambiguous": 2,
+          "answered": 4,
+          "correct": 2,
+          "signatures": 2
+        },
+        "unchecked": {
+          "ambiguous": 2,
+          "answered": 4,
+          "correct": 2,
+          "signatures": 2
+        }
+      },
+      "uniform": {
+        "diagnose": {
+          "ambiguous": 0,
+          "answered": 4,
+          "correct": 4,
+          "signatures": 4
+        },
+        "familiar": {
+          "ambiguous": 0,
+          "answered": 4,
+          "correct": 4,
+          "signatures": 4
+        },
+        "guard": {
+          "ambiguous": 0,
+          "answered": 4,
+          "correct": 4,
+          "signatures": 4
+        },
+        "new": {
+          "ambiguous": 0,
+          "answered": 4,
+          "correct": 4,
+          "signatures": 4
+        },
+        "unchecked": {
+          "ambiguous": 2,
+          "answered": 4,
+          "correct": 2,
+          "signatures": 2
+        }
+      },
+      "unrestricted": {
+        "diagnose": {
+          "ambiguous": 8,
+          "answered": 16,
+          "correct": 8,
+          "signatures": 8
+        },
+        "familiar": {
+          "ambiguous": 4,
+          "answered": 16,
+          "correct": 8,
+          "signatures": 4
+        },
+        "guard": {
+          "ambiguous": 8,
+          "answered": 8,
+          "correct": 4,
+          "signatures": 8
+        },
+        "new": {
+          "ambiguous": 4,
+          "answered": 16,
+          "correct": 8,
+          "signatures": 4
+        },
+        "unchecked": {
+          "ambiguous": 2,
+          "answered": 16,
+          "correct": 8,
+          "signatures": 2
+        }
+      }
+    },
+    "rows": [
+      {
+        "mask": 0,
+        "observed": [
+          0,
+          0,
+          0
+        ],
+        "outputs": {
+          "diagnose": 0,
+          "familiar": 0,
+          "guard": 0,
+          "new": 0,
+          "unchecked": 0
+        },
+        "truth": 0
+      },
+      {
+        "mask": 1,
+        "observed": [
+          1,
+          0,
+          0
+        ],
+        "outputs": {
+          "diagnose": 0,
+          "familiar": 1,
+          "guard": null,
+          "new": 0,
+          "unchecked": 0
+        },
+        "truth": 0
+      },
+      {
+        "mask": 2,
+        "observed": [
+          0,
+          1,
+          0
+        ],
+        "outputs": {
+          "diagnose": 1,
+          "familiar": 0,
+          "guard": null,
+          "new": 1,
+          "unchecked": 0
+        },
+        "truth": 0
+      },
+      {
+        "mask": 3,
+        "observed": [
+          1,
+          1,
+          0
+        ],
+        "outputs": {
+          "diagnose": 1,
+          "familiar": 1,
+          "guard": 1,
+          "new": 1,
+          "unchecked": 0
+        },
+        "truth": 0
+      },
+      {
+        "mask": 4,
+        "observed": [
+          0,
+          0,
+          1
+        ],
+        "outputs": {
+          "diagnose": 1,
+          "familiar": 1,
+          "guard": 1,
+          "new": 1,
+          "unchecked": 1
+        },
+        "truth": 0
+      },
+      {
+        "mask": 5,
+        "observed": [
+          1,
+          0,
+          1
+        ],
+        "outputs": {
+          "diagnose": 1,
+          "familiar": 0,
+          "guard": null,
+          "new": 1,
+          "unchecked": 1
+        },
+        "truth": 0
+      },
+      {
+        "mask": 6,
+        "observed": [
+          0,
+          1,
+          1
+        ],
+        "outputs": {
+          "diagnose": 0,
+          "familiar": 1,
+          "guard": null,
+          "new": 0,
+          "unchecked": 1
+        },
+        "truth": 0
+      },
+      {
+        "mask": 7,
+        "observed": [
+          1,
+          1,
+          1
+        ],
+        "outputs": {
+          "diagnose": 0,
+          "familiar": 0,
+          "guard": 0,
+          "new": 0,
+          "unchecked": 1
+        },
+        "truth": 0
+      },
+      {
+        "mask": 0,
+        "observed": [
+          0,
+          0,
+          1
+        ],
+        "outputs": {
+          "diagnose": 1,
+          "familiar": 1,
+          "guard": 1,
+          "new": 1,
+          "unchecked": 1
+        },
+        "truth": 1
+      },
+      {
+        "mask": 1,
+        "observed": [
+          1,
+          0,
+          1
+        ],
+        "outputs": {
+          "diagnose": 1,
+          "familiar": 0,
+          "guard": null,
+          "new": 1,
+          "unchecked": 1
+        },
+        "truth": 1
+      },
+      {
+        "mask": 2,
+        "observed": [
+          0,
+          1,
+          1
+        ],
+        "outputs": {
+          "diagnose": 0,
+          "familiar": 1,
+          "guard": null,
+          "new": 0,
+          "unchecked": 1
+        },
+        "truth": 1
+      },
+      {
+        "mask": 3,
+        "observed": [
+          1,
+          1,
+          1
+        ],
+        "outputs": {
+          "diagnose": 0,
+          "familiar": 0,
+          "guard": 0,
+          "new": 0,
+          "unchecked": 1
+        },
+        "truth": 1
+      },
+      {
+        "mask": 4,
+        "observed": [
+          0,
+          0,
+          0
+        ],
+        "outputs": {
+          "diagnose": 0,
+          "familiar": 0,
+          "guard": 0,
+          "new": 0,
+          "unchecked": 0
+        },
+        "truth": 1
+      },
+      {
+        "mask": 5,
+        "observed": [
+          1,
+          0,
+          0
+        ],
+        "outputs": {
+          "diagnose": 0,
+          "familiar": 1,
+          "guard": null,
+          "new": 0,
+          "unchecked": 0
+        },
+        "truth": 1
+      },
+      {
+        "mask": 6,
+        "observed": [
+          0,
+          1,
+          0
+        ],
+        "outputs": {
+          "diagnose": 1,
+          "familiar": 0,
+          "guard": null,
+          "new": 1,
+          "unchecked": 0
+        },
+        "truth": 1
+      },
+      {
+        "mask": 7,
+        "observed": [
+          1,
+          1,
+          0
+        ],
+        "outputs": {
+          "diagnose": 1,
+          "familiar": 1,
+          "guard": 1,
+          "new": 1,
+          "unchecked": 0
+        },
+        "truth": 1
+      }
+    ]
+  },
+  "records_sha256": "d58ba979dff38d8ce0f6312aa41a42cea57b8f5d5aef641afa0040ac062cd4e3",
+  "sensor_rows": 131072,
+  "sha256": {
+    "../active_inquiry/experiment.py": "2039013f1c8140558fc025169392a30ba4dd245b012237166ed9d626534e53c5",
+    "../active_inquiry/inquiry.py": "d304940381aaaf298718554b67e89ac12bcb4b35af435fae138775d08f67fedb",
+    "../blind_geometry/world.py": "7c95d42682c6d04522bc6428b9a9d150a780847c010f9b325f43d41ea9b9e298",
+    "../independent_instruments/switches.py": "68c9af43f80549f0547928578f8966a9d22a5c522fca6f1cefa25ec8fd91352a",
+    "../independent_instruments/worlds.py": "b73726ab486057ded601667c42c6bcc50d67e599f5a90939ae7ad933b40b953d",
+    "../prediction_control/apparatus.py": "d8b3e30780aa75429a6369c99ee2b5f624163485ae5e576a1344ebed16bb0404",
+    "../prediction_control/control.py": "d0766180f542faf402b00eb177f586dc17413e110df6289ff176e9cdb936948a",
+    "../prediction_control/evaluate.py": "541253cf634aee8af582294acd8a6bf640f1b90fa72a6d66c9e8092407d9910e",
+    "../prediction_control/forecast.py": "ba3ceb9827a9d4def17040f4a1194bd53509c67e1e1e78398ac8ac86ac0c8494",
+    "../when_to_stop/stopping.py": "362b7d4f6046c4b6255123b4f3631d252a89897ae2498bed3d123963e1c7a085",
+    "../when_to_stop/trials.py": "910b8cc296b5bbd5efe50ef6c05daa28c728e22b6affea1852fb760fdf69c7a8",
+    "PROTOCOL.md": "aaaec8598f69991e12d2dfbca3ba52d3c910ddeaf469eca8d1db294700312ad8",
+    "calibration.py": "0b57486b9cc4f13ec9e45e68aa398f1f171da7c5c681bf5e135589cf8840d6de",
+    "orientation.py": "64fa00b9ae79d627049e296474a9e4601dd2fbde28d564f0194c7dcb15547485",
+    "panels.py": "c07d75012519ef6ccabc516ba82a7784002fd24e5757706031e137ec72715b1b",
+    "run.py": "68dbbb29e5ee0f8981a318635b4182aa7974b45c09ca205e30c3b4c3f9f4e871"
+  },
+  "summary": {
+    "0": {
+      "diagnose": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "e69e7059182a5e2e13520b81c23019467beed5886d2617df3788f130724eb434",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 65.921875,
+        "mean_by_role": {
+          "D": 22.11328125,
+          "F": 22.06640625,
+          "Q": 21.7421875
+        },
+        "observations": 33752,
+        "p90": 84,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "familiar": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "481cc2fca103dcd599beda9e7b029421180c4d502ac829abcc2e192f5f28ce78",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 43.80859375,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 22.06640625,
+          "Q": 21.7421875
+        },
+        "observations": 22430,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "guard": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "e69e7059182a5e2e13520b81c23019467beed5886d2617df3788f130724eb434",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 65.921875,
+        "mean_by_role": {
+          "D": 22.11328125,
+          "F": 22.06640625,
+          "Q": 21.7421875
+        },
+        "observations": 33752,
+        "p90": 84,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "new": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "80a2294ed5c854a042787e238e571151133bcfc3643f26959b9fe02b791dcd6e",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 43.85546875,
+        "mean_by_role": {
+          "D": 22.11328125,
+          "F": 0.0,
+          "Q": 21.7421875
+        },
+        "observations": 22454,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "unchecked": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "fc9af0d349485658e194331cca9c53f8920342e18fb7ac39363c33f95c4e455e",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 21.7421875,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 0.0,
+          "Q": 21.7421875
+        },
+        "observations": 11132,
+        "p90": 33,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      }
+    },
+    "1": {
+      "diagnose": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "204e3e4d58c9f60ed26a9089bcff4dae6321ecd015dbf4b8c4e812ea42300e15",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 65.818359375,
+        "mean_by_role": {
+          "D": 22.11328125,
+          "F": 21.962890625,
+          "Q": 21.7421875
+        },
+        "observations": 33699,
+        "p90": 82,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "familiar": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "f7c0136022f3fd3b71dbf544e7a1ac38ccd50fb00a7f78acfca272aaf1dc368a",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 43.705078125,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 21.962890625,
+          "Q": 21.7421875
+        },
+        "observations": 22377,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      },
+      "guard": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": null,
+        "correct": 0,
+        "coverage": 0.0,
+        "decisions_sha256": "d35ced3864467e5592a73b2e6bf7be0511d6aa4aa837727a27e48f5f0965efb5",
+        "error_per_answer": null,
+        "loss": 1.0,
+        "mean": 44.076171875,
+        "mean_by_role": {
+          "D": 22.11328125,
+          "F": 21.962890625,
+          "Q": 0.0
+        },
+        "observations": 22567,
+        "p90": 57,
+        "reasons": {
+          "conflict": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 512,
+        "wrong": 0
+      },
+      "new": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "80a2294ed5c854a042787e238e571151133bcfc3643f26959b9fe02b791dcd6e",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 43.85546875,
+        "mean_by_role": {
+          "D": 22.11328125,
+          "F": 0.0,
+          "Q": 21.7421875
+        },
+        "observations": 22454,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "unchecked": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "fc9af0d349485658e194331cca9c53f8920342e18fb7ac39363c33f95c4e455e",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 21.7421875,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 0.0,
+          "Q": 21.7421875
+        },
+        "observations": 11132,
+        "p90": 33,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      }
+    },
+    "2": {
+      "diagnose": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "1b2874d6e7008b861cec3f976bbfaebb14ccc5fc0c93f97554e302edb25a9d12",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 65.81640625,
+        "mean_by_role": {
+          "D": 22.0078125,
+          "F": 22.06640625,
+          "Q": 21.7421875
+        },
+        "observations": 33698,
+        "p90": 84,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      },
+      "familiar": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "481cc2fca103dcd599beda9e7b029421180c4d502ac829abcc2e192f5f28ce78",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 43.80859375,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 22.06640625,
+          "Q": 21.7421875
+        },
+        "observations": 22430,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "guard": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": null,
+        "correct": 0,
+        "coverage": 0.0,
+        "decisions_sha256": "294c285caff30a423fdb761da673553f3cadf679c3d4630efb665aa7d31e2300",
+        "error_per_answer": null,
+        "loss": 1.0,
+        "mean": 44.07421875,
+        "mean_by_role": {
+          "D": 22.0078125,
+          "F": 22.06640625,
+          "Q": 0.0
+        },
+        "observations": 22566,
+        "p90": 57,
+        "reasons": {
+          "conflict": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 512,
+        "wrong": 0
+      },
+      "new": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "070420a7cfaa236be87e454a36ee3112205287c70dbb5827e859862c7b090e35",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 43.75,
+        "mean_by_role": {
+          "D": 22.0078125,
+          "F": 0.0,
+          "Q": 21.7421875
+        },
+        "observations": 22400,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      },
+      "unchecked": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "fc9af0d349485658e194331cca9c53f8920342e18fb7ac39363c33f95c4e455e",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 21.7421875,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 0.0,
+          "Q": 21.7421875
+        },
+        "observations": 11132,
+        "p90": 33,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      }
+    },
+    "3": {
+      "diagnose": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "466bb017a3e1469de2eed3640d0d4565f2c98e0b78dcb690dd0b0bfe7d1f5fbf",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 65.712890625,
+        "mean_by_role": {
+          "D": 22.0078125,
+          "F": 21.962890625,
+          "Q": 21.7421875
+        },
+        "observations": 33645,
+        "p90": 82,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      },
+      "familiar": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "f7c0136022f3fd3b71dbf544e7a1ac38ccd50fb00a7f78acfca272aaf1dc368a",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 43.705078125,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 21.962890625,
+          "Q": 21.7421875
+        },
+        "observations": 22377,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      },
+      "guard": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "466bb017a3e1469de2eed3640d0d4565f2c98e0b78dcb690dd0b0bfe7d1f5fbf",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 65.712890625,
+        "mean_by_role": {
+          "D": 22.0078125,
+          "F": 21.962890625,
+          "Q": 21.7421875
+        },
+        "observations": 33645,
+        "p90": 82,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      },
+      "new": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "070420a7cfaa236be87e454a36ee3112205287c70dbb5827e859862c7b090e35",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 43.75,
+        "mean_by_role": {
+          "D": 22.0078125,
+          "F": 0.0,
+          "Q": 21.7421875
+        },
+        "observations": 22400,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      },
+      "unchecked": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "fc9af0d349485658e194331cca9c53f8920342e18fb7ac39363c33f95c4e455e",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 21.7421875,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 0.0,
+          "Q": 21.7421875
+        },
+        "observations": 11132,
+        "p90": 33,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      }
+    },
+    "4": {
+      "diagnose": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "dea1cbda0773e5983db7ec73f210569c94a80068cadb91f4edbe07b8112466ee",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 65.974609375,
+        "mean_by_role": {
+          "D": 22.11328125,
+          "F": 22.06640625,
+          "Q": 21.794921875
+        },
+        "observations": 33779,
+        "p90": 84,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      },
+      "familiar": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "c33eb894fdc358dba9f71bf618aaf0f3a597775764ec657750dec77451fc1e46",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 43.861328125,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 22.06640625,
+          "Q": 21.794921875
+        },
+        "observations": 22457,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      },
+      "guard": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "dea1cbda0773e5983db7ec73f210569c94a80068cadb91f4edbe07b8112466ee",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 65.974609375,
+        "mean_by_role": {
+          "D": 22.11328125,
+          "F": 22.06640625,
+          "Q": 21.794921875
+        },
+        "observations": 33779,
+        "p90": 84,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      },
+      "new": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "46a5b019dcb345e578c906b8b37f93c837f0d8abae7ddc28eedf3302eda40cee",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 43.908203125,
+        "mean_by_role": {
+          "D": 22.11328125,
+          "F": 0.0,
+          "Q": 21.794921875
+        },
+        "observations": 22481,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      },
+      "unchecked": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "0e5c28f72cfc9b567ebdceae295c553c83ccacd239ec1c613a10725a641a1152",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 21.794921875,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 0.0,
+          "Q": 21.794921875
+        },
+        "observations": 11159,
+        "p90": 33,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      }
+    },
+    "5": {
+      "diagnose": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "bf845bdc20c8dfd7d8e485f8f76471bd2fb15c19fcebb5b6da2c6470154891da",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 65.87109375,
+        "mean_by_role": {
+          "D": 22.11328125,
+          "F": 21.962890625,
+          "Q": 21.794921875
+        },
+        "observations": 33726,
+        "p90": 84,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      },
+      "familiar": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "d5d5e1c683a722e3f9a2dffaceae12042eb5afa160977664ef1e7c1213ff93aa",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 43.7578125,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 21.962890625,
+          "Q": 21.794921875
+        },
+        "observations": 22404,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "guard": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": null,
+        "correct": 0,
+        "coverage": 0.0,
+        "decisions_sha256": "d35ced3864467e5592a73b2e6bf7be0511d6aa4aa837727a27e48f5f0965efb5",
+        "error_per_answer": null,
+        "loss": 1.0,
+        "mean": 44.076171875,
+        "mean_by_role": {
+          "D": 22.11328125,
+          "F": 21.962890625,
+          "Q": 0.0
+        },
+        "observations": 22567,
+        "p90": 57,
+        "reasons": {
+          "conflict": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 512,
+        "wrong": 0
+      },
+      "new": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "46a5b019dcb345e578c906b8b37f93c837f0d8abae7ddc28eedf3302eda40cee",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 43.908203125,
+        "mean_by_role": {
+          "D": 22.11328125,
+          "F": 0.0,
+          "Q": 21.794921875
+        },
+        "observations": 22481,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      },
+      "unchecked": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "0e5c28f72cfc9b567ebdceae295c553c83ccacd239ec1c613a10725a641a1152",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 21.794921875,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 0.0,
+          "Q": 21.794921875
+        },
+        "observations": 11159,
+        "p90": 33,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      }
+    },
+    "6": {
+      "diagnose": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "bf09fef549f1495d531f1bd57a6e36df6cbfbb39964632f3638b791700f12448",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 65.869140625,
+        "mean_by_role": {
+          "D": 22.0078125,
+          "F": 22.06640625,
+          "Q": 21.794921875
+        },
+        "observations": 33725,
+        "p90": 84,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "familiar": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "c33eb894fdc358dba9f71bf618aaf0f3a597775764ec657750dec77451fc1e46",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 43.861328125,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 22.06640625,
+          "Q": 21.794921875
+        },
+        "observations": 22457,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      },
+      "guard": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": null,
+        "correct": 0,
+        "coverage": 0.0,
+        "decisions_sha256": "294c285caff30a423fdb761da673553f3cadf679c3d4630efb665aa7d31e2300",
+        "error_per_answer": null,
+        "loss": 1.0,
+        "mean": 44.07421875,
+        "mean_by_role": {
+          "D": 22.0078125,
+          "F": 22.06640625,
+          "Q": 0.0
+        },
+        "observations": 22566,
+        "p90": 57,
+        "reasons": {
+          "conflict": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 512,
+        "wrong": 0
+      },
+      "new": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "c77534ebe3a4d402cb9a5d2dc8f615dd5232193171eded06a0d830fe043b1aa1",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 43.802734375,
+        "mean_by_role": {
+          "D": 22.0078125,
+          "F": 0.0,
+          "Q": 21.794921875
+        },
+        "observations": 22427,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "unchecked": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "0e5c28f72cfc9b567ebdceae295c553c83ccacd239ec1c613a10725a641a1152",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 21.794921875,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 0.0,
+          "Q": 21.794921875
+        },
+        "observations": 11159,
+        "p90": 33,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      }
+    },
+    "7": {
+      "diagnose": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "726b643896fc8c67ad3e1fe302de51f0d87c055f3a4be7c7f28348a875bf8478",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 65.765625,
+        "mean_by_role": {
+          "D": 22.0078125,
+          "F": 21.962890625,
+          "Q": 21.794921875
+        },
+        "observations": 33672,
+        "p90": 84,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "familiar": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "d5d5e1c683a722e3f9a2dffaceae12042eb5afa160977664ef1e7c1213ff93aa",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 43.7578125,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 21.962890625,
+          "Q": 21.794921875
+        },
+        "observations": 22404,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "guard": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "726b643896fc8c67ad3e1fe302de51f0d87c055f3a4be7c7f28348a875bf8478",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 65.765625,
+        "mean_by_role": {
+          "D": 22.0078125,
+          "F": 21.962890625,
+          "Q": 21.794921875
+        },
+        "observations": 33672,
+        "p90": 84,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "new": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 0.8736674338,
+        "correct": 512,
+        "coverage": 1.0,
+        "decisions_sha256": "c77534ebe3a4d402cb9a5d2dc8f615dd5232193171eded06a0d830fe043b1aa1",
+        "error_per_answer": 0.0,
+        "loss": 0.8736674338,
+        "mean": 43.802734375,
+        "mean_by_role": {
+          "D": 22.0078125,
+          "F": 0.0,
+          "Q": 21.794921875
+        },
+        "observations": 22427,
+        "p90": 57,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 512,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "unchecked": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 1.3866968082,
+        "correct": 0,
+        "coverage": 1.0,
+        "decisions_sha256": "0e5c28f72cfc9b567ebdceae295c553c83ccacd239ec1c613a10725a641a1152",
+        "error_per_answer": 1.0,
+        "loss": 1.3866968082,
+        "mean": 21.794921875,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 0.0,
+          "Q": 21.794921875
+        },
+        "observations": 11159,
+        "p90": 33,
+        "reasons": {
+          "answer": 512
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 0,
+        "withheld": 0,
+        "wrong": 512
+      }
+    },
+    "shuffle": {
+      "diagnose": {
+        "both_correct": null,
+        "both_measured": 0,
+        "conditional_loss": null,
+        "correct": 0,
+        "coverage": 0.0,
+        "decisions_sha256": "0c083a3318aded7564a3947d3e033d3e4a3f11176f040481a70a13dc0a144fae",
+        "error_per_answer": null,
+        "loss": 1.0,
+        "mean": 50.978515625,
+        "mean_by_role": {
+          "D": 0.529296875,
+          "F": 50.44921875,
+          "Q": 0.0
+        },
+        "observations": 26101,
+        "p90": 78,
+        "reasons": {
+          "cap": 5,
+          "weak": 507
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": null
+          },
+          "F": {
+            "estimated": 4,
+            "wrong": null
+          }
+        },
+        "transfer": 0,
+        "withheld": 512,
+        "wrong": 0
+      },
+      "familiar": {
+        "both_correct": null,
+        "both_measured": 0,
+        "conditional_loss": null,
+        "correct": 0,
+        "coverage": 0.0,
+        "decisions_sha256": "413f1de93e8213974b5ae52022a42ce1d3deedc75573c314687b67e19051fee4",
+        "error_per_answer": null,
+        "loss": 1.0,
+        "mean": 50.89453125,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 50.44921875,
+          "Q": 0.4453125
+        },
+        "observations": 26058,
+        "p90": 78,
+        "reasons": {
+          "cap": 5,
+          "weak": 507
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": null
+          },
+          "F": {
+            "estimated": 4,
+            "wrong": null
+          }
+        },
+        "transfer": 0,
+        "withheld": 512,
+        "wrong": 0
+      },
+      "guard": {
+        "both_correct": null,
+        "both_measured": 0,
+        "conditional_loss": null,
+        "correct": 0,
+        "coverage": 0.0,
+        "decisions_sha256": "0c083a3318aded7564a3947d3e033d3e4a3f11176f040481a70a13dc0a144fae",
+        "error_per_answer": null,
+        "loss": 1.0,
+        "mean": 50.978515625,
+        "mean_by_role": {
+          "D": 0.529296875,
+          "F": 50.44921875,
+          "Q": 0.0
+        },
+        "observations": 26101,
+        "p90": 78,
+        "reasons": {
+          "cap": 5,
+          "weak": 507
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": null
+          },
+          "F": {
+            "estimated": 4,
+            "wrong": null
+          }
+        },
+        "transfer": 0,
+        "withheld": 512,
+        "wrong": 0
+      },
+      "new": {
+        "both_correct": null,
+        "both_measured": 0,
+        "conditional_loss": null,
+        "correct": 0,
+        "coverage": 0.0,
+        "decisions_sha256": "3e577e2aec0eeff4b8f3bda1fafbae9166c0a49e09240864fdeefd4c685e22bd",
+        "error_per_answer": null,
+        "loss": 1.0,
+        "mean": 52.31640625,
+        "mean_by_role": {
+          "D": 51.927734375,
+          "F": 0.0,
+          "Q": 0.388671875
+        },
+        "observations": 26786,
+        "p90": 78,
+        "reasons": {
+          "cap": 4,
+          "weak": 508
+        },
+        "references": {
+          "D": {
+            "estimated": 4,
+            "wrong": null
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": null
+          }
+        },
+        "transfer": 0,
+        "withheld": 512,
+        "wrong": 0
+      },
+      "unchecked": {
+        "both_correct": null,
+        "both_measured": 0,
+        "conditional_loss": 0.9765164702,
+        "correct": 4,
+        "coverage": 0.009765625,
+        "decisions_sha256": "553999dc102897904f27b5efd95be1d0c5f98b02e401931f0172cd8dc7609a1c",
+        "error_per_answer": 0.2,
+        "loss": 0.9997706687,
+        "mean": 52.236328125,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 0.0,
+          "Q": 52.236328125
+        },
+        "observations": 26745,
+        "p90": 78,
+        "reasons": {
+          "answer": 5,
+          "cap": 4,
+          "weak": 503
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": null
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": null
+          }
+        },
+        "transfer": 4,
+        "withheld": 507,
+        "wrong": 1
+      }
+    },
+    "shuffle_q": {
+      "diagnose": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": 0.9765164702,
+        "correct": 4,
+        "coverage": 0.009765625,
+        "decisions_sha256": "f8eddc1ef5ffa139141f9ec92efac4481b14c6cf581e570df34941cbaa3c4689",
+        "error_per_answer": 0.2,
+        "loss": 0.9997706687,
+        "mean": 94.63671875,
+        "mean_by_role": {
+          "D": 22.11328125,
+          "F": 22.06640625,
+          "Q": 50.45703125
+        },
+        "observations": 48454,
+        "p90": 126,
+        "reasons": {
+          "answer": 5,
+          "cap": 49,
+          "weak": 458
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 4,
+        "withheld": 507,
+        "wrong": 1
+      },
+      "familiar": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 0.9765164702,
+        "correct": 4,
+        "coverage": 0.009765625,
+        "decisions_sha256": "a47b25babfc21cabed90f5495f0c64c844d0c76679c931f643bccdce2e61797d",
+        "error_per_answer": 0.2,
+        "loss": 0.9997706687,
+        "mean": 73.85546875,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 22.06640625,
+          "Q": 51.7890625
+        },
+        "observations": 37814,
+        "p90": 102,
+        "reasons": {
+          "answer": 5,
+          "cap": 18,
+          "weak": 489
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 4,
+        "withheld": 507,
+        "wrong": 1
+      },
+      "guard": {
+        "both_correct": 512,
+        "both_measured": 512,
+        "conditional_loss": 0.9765164702,
+        "correct": 4,
+        "coverage": 0.009765625,
+        "decisions_sha256": "f8eddc1ef5ffa139141f9ec92efac4481b14c6cf581e570df34941cbaa3c4689",
+        "error_per_answer": 0.2,
+        "loss": 0.9997706687,
+        "mean": 94.63671875,
+        "mean_by_role": {
+          "D": 22.11328125,
+          "F": 22.06640625,
+          "Q": 50.45703125
+        },
+        "observations": 48454,
+        "p90": 126,
+        "reasons": {
+          "answer": 5,
+          "cap": 49,
+          "weak": 458
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 512,
+            "wrong": 0
+          }
+        },
+        "transfer": 4,
+        "withheld": 507,
+        "wrong": 1
+      },
+      "new": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 0.9765164702,
+        "correct": 4,
+        "coverage": 0.009765625,
+        "decisions_sha256": "064aac416962a4f7731afe78f59e68d9cf313f4271480b2bb586b1bbb49dc7d0",
+        "error_per_answer": 0.2,
+        "loss": 0.9997706687,
+        "mean": 73.998046875,
+        "mean_by_role": {
+          "D": 22.11328125,
+          "F": 0.0,
+          "Q": 51.884765625
+        },
+        "observations": 37887,
+        "p90": 101,
+        "reasons": {
+          "answer": 5,
+          "cap": 16,
+          "weak": 491
+        },
+        "references": {
+          "D": {
+            "estimated": 512,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 4,
+        "withheld": 507,
+        "wrong": 1
+      },
+      "unchecked": {
+        "both_correct": 0,
+        "both_measured": 0,
+        "conditional_loss": 0.9765164702,
+        "correct": 4,
+        "coverage": 0.009765625,
+        "decisions_sha256": "553999dc102897904f27b5efd95be1d0c5f98b02e401931f0172cd8dc7609a1c",
+        "error_per_answer": 0.2,
+        "loss": 0.9997706687,
+        "mean": 52.236328125,
+        "mean_by_role": {
+          "D": 0.0,
+          "F": 0.0,
+          "Q": 52.236328125
+        },
+        "observations": 26745,
+        "p90": 78,
+        "reasons": {
+          "answer": 5,
+          "cap": 4,
+          "weak": 503
+        },
+        "references": {
+          "D": {
+            "estimated": 0,
+            "wrong": 0
+          },
+          "F": {
+            "estimated": 0,
+            "wrong": 0
+          }
+        },
+        "transfer": 4,
+        "withheld": 507,
+        "wrong": 1
+      }
+    }
+  }
+}
