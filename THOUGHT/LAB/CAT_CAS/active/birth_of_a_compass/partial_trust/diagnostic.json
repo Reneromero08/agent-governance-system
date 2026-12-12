@@ -1,0 +1,25 @@
+{
+  "code": "9b646d611b53050fd7a5bf38f220e4cba9da63a550bdd85fc73cfa1aef4ac063",
+  "post_hoc": true,
+  "report": "62e83ad39fe37c01f9c1178ec0706d79e02a89ce15cc0c83b77f0c024f54e759",
+  "values": {
+    "primary": {
+      "complete": -0.0104635929,
+      "positive_streams": 1,
+      "sampled": -0.0102820915,
+      "sensors": 7772
+    },
+    "replace": {
+      "complete": 0.1726152312,
+      "positive_streams": 32,
+      "sampled": 0.1760310436,
+      "sensors": 915
+    },
+    "shuffle": {
+      "complete": -0.0212501577,
+      "positive_streams": 3,
+      "sampled": -0.0195266449,
+      "sensors": 915
+    }
+  }
+}

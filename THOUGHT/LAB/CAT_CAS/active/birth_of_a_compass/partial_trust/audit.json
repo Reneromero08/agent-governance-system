@@ -1,0 +1,11 @@
+{
+  "checks": "36a8056a7fe723df575dcfcb02b9feac7b0ec492e314b267c48c1e133f33cd7b",
+  "comparison": "5026dc25b2747d5463a3c2a7f83d9305e600138e3c667c5301ed63c2549db4a9",
+  "forecasts": 138240,
+  "paired": 915,
+  "primary": true,
+  "replacement": true,
+  "report": "62e83ad39fe37c01f9c1178ec0706d79e02a89ce15cc0c83b77f0c024f54e759",
+  "score_rows": 108,
+  "sensors": 3072
+}

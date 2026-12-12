@@ -1,0 +1,5890 @@
+{
+  "counts": {
+    "distinct_sites": 792,
+    "eight_incidental": 18,
+    "four_incidental": 19,
+    "fourteen_incidental": 8,
+    "paired_learned": 915,
+    "paired_sensors": 915,
+    "purchases": 23040,
+    "reference_hits": 32,
+    "shuffle_incidental": 11,
+    "six_incidental": 8,
+    "step_incidental": 20,
+    "two_incidental": 13,
+    "warmup": 512
+  },
+  "forecasts": "0c50a04f5de144a75dd05bff81f91d3b11386a8c5f3e87a14b9bd97fa2d4c5a2",
+  "hashes": {
+    "scoring.py": "2d3b14e9ab8d057f12dfd1c6ee1342b53b31c41d6917af87b1bd45c54622ad0c",
+    "tape.json": "93dce2e01f8de670f9b9610ea559eb2e1bb156d0442fc70a24954d91bf64766c",
+    "tracker.py": "25320b80244785b913fcdf33840fbee64608a8cd50f17e10c84edce6b9b73bd1",
+    "trust.py": "97b3be397b3a9daf1e3e92b92d7c0ac30adefc434f46b26667e06079fea6391a"
+  },
+  "paired": {
+    "primary": {
+      "current": {
+        "brier": {
+          "difference": -123235947648823,
+          "losses": 0,
+          "ties": 0,
+          "wins": 32
+        },
+        "mse": {
+          "difference": -123930702290880,
+          "losses": 0,
+          "ties": 0,
+          "wins": 32
+        }
+      },
+      "decoy": {
+        "brier": {
+          "difference": -176294998941931,
+          "losses": 0,
+          "ties": 0,
+          "wins": 32
+        },
+        "mse": {
+          "difference": -124481554282799,
+          "losses": 0,
+          "ties": 0,
+          "wins": 32
+        }
+      },
+      "fair": {
+        "brier": {
+          "difference": -200925633272749,
+          "losses": 0,
+          "ties": 0,
+          "wins": 32
+        },
+        "mse": {
+          "difference": -282248677573179,
+          "losses": 0,
+          "ties": 0,
+          "wins": 32
+        }
+      },
+      "keep": {
+        "brier": {
+          "difference": -686675633272749,
+          "losses": 0,
+          "ties": 0,
+          "wins": 32
+        },
+        "mse": {
+          "difference": -767998677573179,
+          "losses": 0,
+          "ties": 0,
+          "wins": 32
+        }
+      },
+      "rate": {
+        "brier": {
+          "difference": 100161295811508,
+          "losses": 32,
+          "ties": 0,
+          "wins": 0
+        },
+        "mse": {
+          "difference": 18838251511078,
+          "losses": 26,
+          "ties": 0,
+          "wins": 6
+        }
+      }
+    },
+    "replace": {
+      "current": {
+        "brier": {
+          "difference": 744878468648,
+          "losses": 22,
+          "ties": 0,
+          "wins": 10
+        },
+        "mse": {
+          "difference": 811058949132,
+          "losses": 29,
+          "ties": 0,
+          "wins": 3
+        }
+      },
+      "decoy": {
+        "brier": {
+          "difference": 1705760747414,
+          "losses": 23,
+          "ties": 0,
+          "wins": 9
+        },
+        "mse": {
+          "difference": 827152120845,
+          "losses": 29,
+          "ties": 0,
+          "wins": 3
+        }
+      },
+      "fair": {
+        "brier": {
+          "difference": -154715450827195,
+          "losses": 0,
+          "ties": 0,
+          "wins": 32
+        },
+        "mse": {
+          "difference": 3227485717523,
+          "losses": 22,
+          "ties": 0,
+          "wins": 10
+        }
+      },
+      "keep": {
+        "brier": {
+          "difference": -378340450827195,
+          "losses": 0,
+          "ties": 0,
+          "wins": 32
+        },
+        "mse": {
+          "difference": -220397514282477,
+          "losses": 0,
+          "ties": 0,
+          "wins": 32
+        }
+      },
+      "rate": {
+        "brier": {
+          "difference": -186412329317175,
+          "losses": 0,
+          "ties": 0,
+          "wins": 32
+        },
+        "mse": {
+          "difference": -28469392772457,
+          "losses": 0,
+          "ties": 0,
+          "wins": 32
+        }
+      }
+    }
+  },
+  "primary_passed": true,
+  "replacement_passed": true,
+  "scores": {
+    "eight": {
+      "current": {
+        "abstain": 29464,
+        "accuracy": 0.50321668,
+        "actual": 0.5,
+        "brier": 0.2711666809,
+        "confident_correct": 803,
+        "confident_wrong": 821,
+        "correct": 15644,
+        "coverage": 0.05223881,
+        "devices": 1943,
+        "estimated": 0.5168921308,
+        "floor": 0.25,
+        "location_gain": -0.0119902627,
+        "mae": 0.0375726911,
+        "mse": 0.0091764182,
+        "totals": {
+          "actual": 971500000000000,
+          "brier": 526876860995249,
+          "estimated": 1004321410162439,
+          "floor": 485750000000000,
+          "mae": 73003738753669,
+          "mse": 17829780485012
+        }
+      },
+      "decoy": {
+        "abstain": 29276,
+        "accuracy": 0.5014475,
+        "actual": 0.5,
+        "brier": 0.2799417442,
+        "confident_correct": 913,
+        "confident_wrong": 899,
+        "correct": 15589,
+        "coverage": 0.05828616,
+        "devices": 1943,
+        "estimated": 0.5165263868,
+        "floor": 0.25,
+        "location_gain": -0.0200601198,
+        "mae": 0.0461630119,
+        "mse": 0.0098816244,
+        "totals": {
+          "actual": 971500000000000,
+          "brier": 543926808996823,
+          "estimated": 1003610769505899,
+          "floor": 485750000000000,
+          "mae": 89694732111121,
+          "mse": 19199996290975
+        }
+      },
+      "fair": {
+        "abstain": 31088,
+        "accuracy": 0.5,
+        "actual": 0.5,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 15544,
+        "coverage": 0.0,
+        "devices": 1943,
+        "estimated": 0.5,
+        "floor": 0.25,
+        "location_gain": 0.0,
+        "mae": 0.0,
+        "mse": 0.0,
+        "totals": {
+          "actual": 971500000000000,
+          "brier": 485750000000000,
+          "estimated": 971500000000000,
+          "floor": 485750000000000,
+          "mae": 0,
+          "mse": 0
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 0.5,
+        "actual": 0.5,
+        "brier": 0.5,
+        "confident_correct": 15544,
+        "confident_wrong": 15544,
+        "correct": 15544,
+        "coverage": 1.0,
+        "devices": 1943,
+        "estimated": 1.0,
+        "floor": 0.25,
+        "location_gain": 0.0,
+        "mae": 0.5,
+        "mse": 0.25,
+        "totals": {
+          "actual": 971500000000000,
+          "brier": 971500000000000,
+          "estimated": 1943000000000000,
+          "floor": 485750000000000,
+          "mae": 971500000000000,
+          "mse": 485750000000000
+        }
+      },
+      "partial": {
+        "abstain": 29245,
+        "accuracy": 0.5010615,
+        "actual": 0.5,
+        "brier": 0.2797882795,
+        "confident_correct": 921,
+        "confident_wrong": 922,
+        "correct": 15577,
+        "coverage": 0.05928332,
+        "devices": 1943,
+        "estimated": 0.5107391178,
+        "floor": 0.25,
+        "location_gain": -0.0154221434,
+        "mae": 0.0790695184,
+        "mse": 0.0143661361,
+        "totals": {
+          "actual": 971500000000000,
+          "brier": 543628627027102,
+          "estimated": 992366105952851,
+          "floor": 485750000000000,
+          "mae": 153632074323485,
+          "mse": 27913402367957
+        }
+      },
+      "rate": {
+        "abstain": 30240,
+        "accuracy": 0.5,
+        "actual": 0.5,
+        "brier": 0.2709076178,
+        "confident_correct": 424,
+        "confident_wrong": 424,
+        "correct": 15544,
+        "coverage": 0.02727741,
+        "devices": 1943,
+        "estimated": 0.5176683733,
+        "floor": 0.25,
+        "location_gain": 0.0,
+        "mae": 0.107385541,
+        "mse": 0.0209076178,
+        "totals": {
+          "actual": 971500000000000,
+          "brier": 526373501447084,
+          "estimated": 1005829649295328,
+          "floor": 485750000000000,
+          "mae": 208650106148036,
+          "mse": 40623501447084
+        }
+      }
+    },
+    "eight_last": {
+      "current": {
+        "abstain": 8061,
+        "accuracy": 0.51184082,
+        "actual": 0.5,
+        "brier": 0.2578954718,
+        "confident_correct": 70,
+        "confident_wrong": 61,
+        "correct": 4193,
+        "coverage": 0.01599121,
+        "devices": 512,
+        "estimated": 0.4974696526,
+        "floor": 0.25,
+        "location_gain": -0.0070066725,
+        "mae": 0.0136159672,
+        "mse": 0.0008887993,
+        "totals": {
+          "actual": 256000000000000,
+          "brier": 132042481559679,
+          "estimated": 254704462109760,
+          "floor": 128000000000000,
+          "mae": 6971375209920,
+          "mse": 455065261192
+        }
+      },
+      "decoy": {
+        "abstain": 8064,
+        "accuracy": 0.51098633,
+        "actual": 0.5,
+        "brier": 0.2655393356,
+        "confident_correct": 69,
+        "confident_wrong": 59,
+        "correct": 4186,
+        "coverage": 0.015625,
+        "devices": 512,
+        "estimated": 0.49556132,
+        "floor": 0.25,
+        "location_gain": -0.014144011,
+        "mae": 0.0221337167,
+        "mse": 0.0013953246,
+        "totals": {
+          "actual": 256000000000000,
+          "brier": 135956139831007,
+          "estimated": 253727395847443,
+          "floor": 128000000000000,
+          "mae": 11332462970665,
+          "mse": 714406186117
+        }
+      },
+      "fair": {
+        "abstain": 8192,
+        "accuracy": 0.5,
+        "actual": 0.5,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 4096,
+        "coverage": 0.0,
+        "devices": 512,
+        "estimated": 0.5,
+        "floor": 0.25,
+        "location_gain": 0.0,
+        "mae": 0.0,
+        "mse": 0.0,
+        "totals": {
+          "actual": 256000000000000,
+          "brier": 128000000000000,
+          "estimated": 256000000000000,
+          "floor": 128000000000000,
+          "mae": 0,
+          "mse": 0
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 0.5,
+        "actual": 0.5,
+        "brier": 0.5,
+        "confident_correct": 4096,
+        "confident_wrong": 4096,
+        "correct": 4096,
+        "coverage": 1.0,
+        "devices": 512,
+        "estimated": 1.0,
+        "floor": 0.25,
+        "location_gain": 0.0,
+        "mae": 0.5,
+        "mse": 0.25,
+        "totals": {
+          "actual": 256000000000000,
+          "brier": 256000000000000,
+          "estimated": 512000000000000,
+          "floor": 128000000000000,
+          "mae": 256000000000000,
+          "mse": 128000000000000
+        }
+      },
+      "partial": {
+        "abstain": 8012,
+        "accuracy": 0.50585938,
+        "actual": 0.5,
+        "brier": 0.2640381853,
+        "confident_correct": 95,
+        "confident_wrong": 85,
+        "correct": 4144,
+        "coverage": 0.02197266,
+        "devices": 512,
+        "estimated": 0.49679932,
+        "floor": 0.25,
+        "location_gain": -0.0093767895,
+        "mae": 0.0532152837,
+        "mse": 0.0046613958,
+        "totals": {
+          "actual": 256000000000000,
+          "brier": 135187550863268,
+          "estimated": 254361251839525,
+          "floor": 128000000000000,
+          "mae": 27246225259419,
+          "mse": 2386634660392
+        }
+      },
+      "rate": {
+        "abstain": 8192,
+        "accuracy": 0.5,
+        "actual": 0.5,
+        "brier": 0.2583294701,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 4096,
+        "coverage": 0.0,
+        "devices": 512,
+        "estimated": 0.5025776566,
+        "floor": 0.25,
+        "location_gain": 0.0,
+        "mae": 0.0725472354,
+        "mse": 0.0083294701,
+        "totals": {
+          "actual": 256000000000000,
+          "brier": 132264688673560,
+          "estimated": 257319760171647,
+          "floor": 128000000000000,
+          "mae": 37144184519045,
+          "mse": 4264688673560
+        }
+      }
+    },
+    "four": {
+      "current": {
+        "abstain": 27548,
+        "accuracy": 0.58051338,
+        "actual": 0.75,
+        "brier": 0.2495507849,
+        "confident_correct": 2583,
+        "confident_wrong": 957,
+        "correct": 18047,
+        "coverage": 0.1138703,
+        "devices": 1943,
+        "estimated": 0.5775711508,
+        "floor": 0.1875,
+        "location_gain": -0.0096592364,
+        "mae": 0.2211462188,
+        "mse": 0.0523915486,
+        "totals": {
+          "actual": 1457250000000000,
+          "brier": 484877175114521,
+          "estimated": 1122220745910592,
+          "floor": 364312500000000,
+          "mae": 429687103219688,
+          "mse": 101796778833595
+        }
+      },
+      "decoy": {
+        "abstain": 27174,
+        "accuracy": 0.5745947,
+        "actual": 0.75,
+        "brier": 0.2566338842,
+        "confident_correct": 2835,
+        "confident_wrong": 1079,
+        "correct": 17863,
+        "coverage": 0.12590067,
+        "devices": 1943,
+        "estimated": 0.5820475251,
+        "floor": 0.1875,
+        "location_gain": -0.0167662735,
+        "mae": 0.2196466107,
+        "mse": 0.0523676107,
+        "totals": {
+          "actual": 1457250000000000,
+          "brier": 498639637059514,
+          "estimated": 1130918341194482,
+          "floor": 364312500000000,
+          "mae": 426773364635518,
+          "mse": 101750267600897
+        }
+      },
+      "fair": {
+        "abstain": 31088,
+        "accuracy": 0.5,
+        "actual": 0.75,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 15544,
+        "coverage": 0.0,
+        "devices": 1943,
+        "estimated": 0.5,
+        "floor": 0.1875,
+        "location_gain": 0.0,
+        "mae": 0.25,
+        "mse": 0.0625,
+        "totals": {
+          "actual": 1457250000000000,
+          "brier": 485750000000000,
+          "estimated": 971500000000000,
+          "floor": 364312500000000,
+          "mae": 485750000000000,
+          "mse": 121437500000000
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 0.75,
+        "actual": 0.75,
+        "brier": 0.25,
+        "confident_correct": 23316,
+        "confident_wrong": 7772,
+        "correct": 23316,
+        "coverage": 1.0,
+        "devices": 1943,
+        "estimated": 1.0,
+        "floor": 0.1875,
+        "location_gain": 0.0,
+        "mae": 0.25,
+        "mse": 0.0625,
+        "totals": {
+          "actual": 1457250000000000,
+          "brier": 485750000000000,
+          "estimated": 1943000000000000,
+          "floor": 364312500000000,
+          "mae": 485750000000000,
+          "mse": 121437500000000
+        }
+      },
+      "partial": {
+        "abstain": 28229,
+        "accuracy": 0.69840453,
+        "actual": 0.75,
+        "brier": 0.2170963172,
+        "confident_correct": 2082,
+        "confident_wrong": 777,
+        "correct": 21712,
+        "coverage": 0.09196475,
+        "devices": 1943,
+        "estimated": 0.6824868631,
+        "floor": 0.1875,
+        "location_gain": -0.0086564032,
+        "mae": 0.1181591824,
+        "mse": 0.020939914,
+        "totals": {
+          "actual": 1457250000000000,
+          "brier": 421818144336671,
+          "estimated": 1326071975028790,
+          "floor": 364312500000000,
+          "mae": 229583291434082,
+          "mse": 40686252925786
+        }
+      },
+      "rate": {
+        "abstain": 28688,
+        "accuracy": 0.72915594,
+        "actual": 0.75,
+        "brier": 0.2023056109,
+        "confident_correct": 1800,
+        "confident_wrong": 600,
+        "correct": 22668,
+        "coverage": 0.07720021,
+        "devices": 1943,
+        "estimated": 0.721529671,
+        "floor": 0.1875,
+        "location_gain": 0.0,
+        "mae": 0.0933641162,
+        "mse": 0.0148056109,
+        "totals": {
+          "actual": 1457250000000000,
+          "brier": 393079801935459,
+          "estimated": 1401932150783359,
+          "floor": 364312500000000,
+          "mae": 181406477804391,
+          "mse": 28767301935459
+        }
+      }
+    },
+    "four_last": {
+      "current": {
+        "abstain": 7920,
+        "accuracy": 0.57507324,
+        "actual": 0.75,
+        "brier": 0.2466779116,
+        "confident_correct": 191,
+        "confident_wrong": 81,
+        "correct": 4711,
+        "coverage": 0.03320312,
+        "devices": 512,
+        "estimated": 0.5399912437,
+        "floor": 0.1875,
+        "location_gain": -0.0057404068,
+        "mae": 0.2243253213,
+        "mse": 0.0534375047,
+        "totals": {
+          "actual": 384000000000000,
+          "brier": 126299090719416,
+          "estimated": 276475516785599,
+          "floor": 96000000000000,
+          "mae": 114854564524963,
+          "mse": 27360002415189
+        }
+      },
+      "decoy": {
+        "abstain": 7800,
+        "accuracy": 0.55615234,
+        "actual": 0.75,
+        "brier": 0.2550783124,
+        "confident_correct": 275,
+        "confident_wrong": 117,
+        "correct": 4556,
+        "coverage": 0.04785156,
+        "devices": 512,
+        "estimated": 0.5444766672,
+        "floor": 0.1875,
+        "location_gain": -0.0139146586,
+        "mae": 0.2235675218,
+        "mse": 0.0536636538,
+        "totals": {
+          "actual": 384000000000000,
+          "brier": 130600095943635,
+          "estimated": 278772053613573,
+          "floor": 96000000000000,
+          "mae": 114466571174257,
+          "mse": 27475790755761
+        }
+      },
+      "fair": {
+        "abstain": 8192,
+        "accuracy": 0.5,
+        "actual": 0.75,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 4096,
+        "coverage": 0.0,
+        "devices": 512,
+        "estimated": 0.5,
+        "floor": 0.1875,
+        "location_gain": 0.0,
+        "mae": 0.25,
+        "mse": 0.0625,
+        "totals": {
+          "actual": 384000000000000,
+          "brier": 128000000000000,
+          "estimated": 256000000000000,
+          "floor": 96000000000000,
+          "mae": 128000000000000,
+          "mse": 32000000000000
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 0.75,
+        "actual": 0.75,
+        "brier": 0.25,
+        "confident_correct": 6144,
+        "confident_wrong": 2048,
+        "correct": 6144,
+        "coverage": 1.0,
+        "devices": 512,
+        "estimated": 1.0,
+        "floor": 0.1875,
+        "location_gain": 0.0,
+        "mae": 0.25,
+        "mse": 0.0625,
+        "totals": {
+          "actual": 384000000000000,
+          "brier": 128000000000000,
+          "estimated": 512000000000000,
+          "floor": 96000000000000,
+          "mae": 128000000000000,
+          "mse": 32000000000000
+        }
+      },
+      "partial": {
+        "abstain": 8152,
+        "accuracy": 0.7310791,
+        "actual": 0.75,
+        "brier": 0.1997233557,
+        "confident_correct": 19,
+        "confident_wrong": 21,
+        "correct": 5989,
+        "coverage": 0.00488281,
+        "devices": 512,
+        "estimated": 0.690908284,
+        "floor": 0.1875,
+        "location_gain": -0.0028611236,
+        "mae": 0.0752057408,
+        "mse": 0.0093622321,
+        "totals": {
+          "actual": 384000000000000,
+          "brier": 102258358118132,
+          "estimated": 353745041399560,
+          "floor": 96000000000000,
+          "mae": 38505339308610,
+          "mse": 4793462821442
+        }
+      },
+      "rate": {
+        "abstain": 8192,
+        "accuracy": 0.7421875,
+        "actual": 0.75,
+        "brier": 0.1957485705,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 6080,
+        "coverage": 0.0,
+        "devices": 512,
+        "estimated": 0.7137689937,
+        "floor": 0.1875,
+        "location_gain": 0.0,
+        "mae": 0.0687734659,
+        "mse": 0.0082485705,
+        "totals": {
+          "actual": 384000000000000,
+          "brier": 100223268119732,
+          "estimated": 365449724776263,
+          "floor": 96000000000000,
+          "mae": 35212014533889,
+          "mse": 4223268119732
+        }
+      }
+    },
+    "fourteen": {
+      "current": {
+        "abstain": 23104,
+        "accuracy": 0.67662764,
+        "actual": 0.125,
+        "brier": 0.2172753015,
+        "confident_correct": 6368,
+        "confident_wrong": 1616,
+        "correct": 21035,
+        "coverage": 0.25681935,
+        "devices": 1943,
+        "estimated": 0.355205476,
+        "floor": 0.109375,
+        "location_gain": -0.0119695844,
+        "mae": 0.2661886355,
+        "mse": 0.0959307171,
+        "totals": {
+          "actual": 242875000000000,
+          "brier": 422165910848613,
+          "estimated": 690164239937606,
+          "floor": 212515625000000,
+          "mae": 517204518772244,
+          "mse": 186393383288771
+        }
+      },
+      "decoy": {
+        "abstain": 22351,
+        "accuracy": 0.66865028,
+        "actual": 0.125,
+        "brier": 0.2200372018,
+        "confident_correct": 6974,
+        "confident_wrong": 1763,
+        "correct": 20787,
+        "coverage": 0.28104092,
+        "devices": 1943,
+        "estimated": 0.3451570555,
+        "floor": 0.109375,
+        "location_gain": -0.0173709474,
+        "mae": 0.259303245,
+        "mse": 0.0932912544,
+        "totals": {
+          "actual": 242875000000000,
+          "brier": 427532283078146,
+          "estimated": 670640158753440,
+          "floor": 212515625000000,
+          "mae": 503826204957432,
+          "mse": 181264907348857
+        }
+      },
+      "fair": {
+        "abstain": 31088,
+        "accuracy": 0.5,
+        "actual": 0.125,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 15544,
+        "coverage": 0.0,
+        "devices": 1943,
+        "estimated": 0.5,
+        "floor": 0.109375,
+        "location_gain": 0.0,
+        "mae": 0.375,
+        "mse": 0.140625,
+        "totals": {
+          "actual": 242875000000000,
+          "brier": 485750000000000,
+          "estimated": 971500000000000,
+          "floor": 212515625000000,
+          "mae": 728625000000000,
+          "mse": 273234375000000
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 0.125,
+        "actual": 0.125,
+        "brier": 0.875,
+        "confident_correct": 3886,
+        "confident_wrong": 27202,
+        "correct": 3886,
+        "coverage": 1.0,
+        "devices": 1943,
+        "estimated": 1.0,
+        "floor": 0.109375,
+        "location_gain": 0.0,
+        "mae": 0.875,
+        "mse": 0.765625,
+        "totals": {
+          "actual": 242875000000000,
+          "brier": 1700125000000000,
+          "estimated": 1943000000000000,
+          "floor": 212515625000000,
+          "mae": 1700125000000000,
+          "mse": 1487609375000000
+        }
+      },
+      "partial": {
+        "abstain": 27529,
+        "accuracy": 0.80584148,
+        "actual": 0.125,
+        "brier": 0.1576656394,
+        "confident_correct": 2617,
+        "confident_wrong": 942,
+        "correct": 25052,
+        "coverage": 0.11448147,
+        "devices": 1943,
+        "estimated": 0.2559807938,
+        "floor": 0.109375,
+        "location_gain": -0.0060761261,
+        "mae": 0.1403441779,
+        "mse": 0.0422145133,
+        "totals": {
+          "actual": 242875000000000,
+          "brier": 306344337406922,
+          "estimated": 497370682348747,
+          "floor": 212515625000000,
+          "mae": 272688737728045,
+          "mse": 82022799319475
+        }
+      },
+      "rate": {
+        "abstain": 28112,
+        "accuracy": 0.83408389,
+        "actual": 0.125,
+        "brier": 0.1462749426,
+        "confident_correct": 2160,
+        "confident_wrong": 816,
+        "correct": 25930,
+        "coverage": 0.09572826,
+        "devices": 1943,
+        "estimated": 0.2370175034,
+        "floor": 0.109375,
+        "location_gain": 0.0,
+        "mae": 0.1200825173,
+        "mse": 0.0368999426,
+        "totals": {
+          "actual": 242875000000000,
+          "brier": 284212213400530,
+          "estimated": 460525009029510,
+          "floor": 212515625000000,
+          "mae": 233320331148242,
+          "mse": 71696588400530
+        }
+      }
+    },
+    "fourteen_last": {
+      "current": {
+        "abstain": 6026,
+        "accuracy": 0.72668457,
+        "actual": 0.125,
+        "brier": 0.1903498695,
+        "confident_correct": 1894,
+        "confident_wrong": 272,
+        "correct": 5953,
+        "coverage": 0.2644043,
+        "devices": 512,
+        "estimated": 0.3180040132,
+        "floor": 0.109375,
+        "location_gain": -0.0070972392,
+        "mae": 0.2362550522,
+        "mse": 0.0738776303,
+        "totals": {
+          "actual": 64000000000000,
+          "brier": 97459133163251,
+          "estimated": 162818054750432,
+          "floor": 56000000000000,
+          "mae": 120962586718896,
+          "mse": 37825346695884
+        }
+      },
+      "decoy": {
+        "abstain": 5859,
+        "accuracy": 0.7232666,
+        "actual": 0.125,
+        "brier": 0.1899551314,
+        "confident_correct": 2026,
+        "confident_wrong": 307,
+        "correct": 5925,
+        "coverage": 0.28479004,
+        "devices": 512,
+        "estimated": 0.3049267631,
+        "floor": 0.109375,
+        "location_gain": -0.0108764669,
+        "mae": 0.2259730286,
+        "mse": 0.0697036645,
+        "totals": {
+          "actual": 64000000000000,
+          "brier": 97257027281210,
+          "estimated": 156122502706927,
+          "floor": 56000000000000,
+          "mae": 115698190638595,
+          "mse": 35688276218050
+        }
+      },
+      "fair": {
+        "abstain": 8192,
+        "accuracy": 0.5,
+        "actual": 0.125,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 4096,
+        "coverage": 0.0,
+        "devices": 512,
+        "estimated": 0.5,
+        "floor": 0.109375,
+        "location_gain": 0.0,
+        "mae": 0.375,
+        "mse": 0.140625,
+        "totals": {
+          "actual": 64000000000000,
+          "brier": 128000000000000,
+          "estimated": 256000000000000,
+          "floor": 56000000000000,
+          "mae": 192000000000000,
+          "mse": 72000000000000
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 0.125,
+        "actual": 0.125,
+        "brier": 0.875,
+        "confident_correct": 1024,
+        "confident_wrong": 7168,
+        "correct": 1024,
+        "coverage": 1.0,
+        "devices": 512,
+        "estimated": 1.0,
+        "floor": 0.109375,
+        "location_gain": 0.0,
+        "mae": 0.875,
+        "mse": 0.765625,
+        "totals": {
+          "actual": 64000000000000,
+          "brier": 448000000000000,
+          "estimated": 512000000000000,
+          "floor": 56000000000000,
+          "mae": 448000000000000,
+          "mse": 392000000000000
+        }
+      },
+      "partial": {
+        "abstain": 7563,
+        "accuracy": 0.86340332,
+        "actual": 0.125,
+        "brier": 0.1245234447,
+        "confident_correct": 551,
+        "confident_wrong": 78,
+        "correct": 7073,
+        "coverage": 0.07678223,
+        "devices": 512,
+        "estimated": 0.2032799454,
+        "floor": 0.109375,
+        "location_gain": -0.0020251425,
+        "mae": 0.087040086,
+        "mse": 0.0131233022,
+        "totals": {
+          "actual": 64000000000000,
+          "brier": 63756003674897,
+          "estimated": 104079332042077,
+          "floor": 56000000000000,
+          "mae": 44564524030689,
+          "mse": 6719130710138
+        }
+      },
+      "rate": {
+        "abstain": 7536,
+        "accuracy": 0.86914062,
+        "actual": 0.125,
+        "brier": 0.1212919705,
+        "confident_correct": 574,
+        "confident_wrong": 82,
+        "correct": 7120,
+        "coverage": 0.08007812,
+        "devices": 512,
+        "estimated": 0.1950850302,
+        "floor": 0.109375,
+        "location_gain": 0.0,
+        "mae": 0.0790945886,
+        "mse": 0.0119169705,
+        "totals": {
+          "actual": 64000000000000,
+          "brier": 62101488878986,
+          "estimated": 99883535467712,
+          "floor": 56000000000000,
+          "mae": 40496429343658,
+          "mse": 6101488878986
+        }
+      }
+    },
+    "primary": {
+      "current": {
+        "abstain": 104749,
+        "accuracy": 0.5921095,
+        "actual": 0.6875,
+        "brier": 0.2400039005,
+        "confident_correct": 15432,
+        "confident_wrong": 4171,
+        "correct": 73630,
+        "coverage": 0.15764121,
+        "devices": 7772,
+        "estimated": 0.592955315,
+        "floor": 0.1953125,
+        "location_gain": -0.0103742009,
+        "mae": 0.146128474,
+        "mse": 0.0343171995,
+        "totals": {
+          "actual": 5343250000000000,
+          "brier": 1865310314376074,
+          "estimated": 4608448708263315,
+          "floor": 1517968750000000,
+          "mae": 1135710499839999,
+          "mse": 266713274717701
+        }
+      },
+      "decoy": {
+        "abstain": 103400,
+        "accuracy": 0.58729252,
+        "actual": 0.6875,
+        "brier": 0.2468308499,
+        "confident_correct": 16352,
+        "confident_wrong": 4600,
+        "correct": 73031,
+        "coverage": 0.16848945,
+        "devices": 7772,
+        "estimated": 0.5951112457,
+        "floor": 0.1953125,
+        "location_gain": -0.0171302739,
+        "mae": 0.1474293093,
+        "mse": 0.034388076,
+        "totals": {
+          "actual": 5343250000000000,
+          "brier": 1918369365669182,
+          "estimated": 4625204601433832,
+          "floor": 1517968750000000,
+          "mae": 1145820591594208,
+          "mse": 267264126709620
+        }
+      },
+      "fair": {
+        "abstain": 124352,
+        "accuracy": 0.5,
+        "actual": 0.6875,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 62176,
+        "coverage": 0.0,
+        "devices": 7772,
+        "estimated": 0.5,
+        "floor": 0.1953125,
+        "location_gain": 0.0,
+        "mae": 0.1875,
+        "mse": 0.0546875,
+        "totals": {
+          "actual": 5343250000000000,
+          "brier": 1943000000000000,
+          "estimated": 3886000000000000,
+          "floor": 1517968750000000,
+          "mae": 1457250000000000,
+          "mse": 425031250000000
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 0.6875,
+        "actual": 0.6875,
+        "brier": 0.3125,
+        "confident_correct": 85492,
+        "confident_wrong": 38860,
+        "correct": 85492,
+        "coverage": 1.0,
+        "devices": 7772,
+        "estimated": 1.0,
+        "floor": 0.1953125,
+        "location_gain": 0.0,
+        "mae": 0.3125,
+        "mse": 0.1171875,
+        "totals": {
+          "actual": 5343250000000000,
+          "brier": 2428750000000000,
+          "estimated": 7772000000000000,
+          "floor": 1517968750000000,
+          "mae": 2428750000000000,
+          "mse": 910781250000000
+        }
+      },
+      "partial": {
+        "abstain": 109489,
+        "accuracy": 0.6515617,
+        "actual": 0.6875,
+        "brier": 0.2241474996,
+        "confident_correct": 11286,
+        "confident_wrong": 3577,
+        "correct": 81023,
+        "coverage": 0.11952361,
+        "devices": 7772,
+        "estimated": 0.6447711675,
+        "floor": 0.1953125,
+        "location_gain": -0.0104635929,
+        "mae": 0.1015595849,
+        "mse": 0.0183714066,
+        "totals": {
+          "actual": 5343250000000000,
+          "brier": 1742074366727251,
+          "estimated": 5011161514064864,
+          "floor": 1517968750000000,
+          "mae": 789321093506706,
+          "mse": 142782572426821
+        }
+      },
+      "rate": {
+        "abstain": 112144,
+        "accuracy": 0.66842512,
+        "actual": 0.6875,
+        "brier": 0.2112600452,
+        "confident_correct": 9732,
+        "confident_wrong": 2476,
+        "correct": 83120,
+        "coverage": 0.09817293,
+        "devices": 7772,
+        "estimated": 0.6705756013,
+        "floor": 0.1953125,
+        "location_gain": 0.0,
+        "mae": 0.0928259525,
+        "mse": 0.0159475452,
+        "totals": {
+          "actual": 5343250000000000,
+          "brier": 1641913070915743,
+          "estimated": 5211713572980029,
+          "floor": 1517968750000000,
+          "mae": 721443302716455,
+          "mse": 123944320915743
+        }
+      }
+    },
+    "replace": {
+      "current": {
+        "abstain": 4132,
+        "accuracy": 0.88592896,
+        "actual": 0.5056010929,
+        "brier": 0.0800980008,
+        "confident_correct": 10075,
+        "confident_wrong": 433,
+        "correct": 12970,
+        "coverage": 0.71775956,
+        "devices": 915,
+        "estimated": 0.5413857785,
+        "floor": 0.2337260929,
+        "location_gain": 0.1725429028,
+        "mae": 0.0595954799,
+        "mse": 0.0189148107,
+        "totals": {
+          "actual": 462625000000000,
+          "brier": 73289670704157,
+          "estimated": 495367987324992,
+          "floor": 213859375000000,
+          "mae": 54529864063998,
+          "mse": 17307051768391
+        }
+      },
+      "decoy": {
+        "abstain": 4023,
+        "accuracy": 0.89050546,
+        "actual": 0.5056010929,
+        "brier": 0.0790478562,
+        "confident_correct": 10180,
+        "confident_wrong": 437,
+        "correct": 13037,
+        "coverage": 0.72520492,
+        "devices": 915,
+        "estimated": 0.5413344948,
+        "floor": 0.2337260929,
+        "location_gain": 0.1735754592,
+        "mae": 0.0597600977,
+        "mse": 0.0188972225,
+        "totals": {
+          "actual": 462625000000000,
+          "brier": 72328788425391,
+          "estimated": 495321062732279,
+          "floor": 213859375000000,
+          "mae": 54680489412511,
+          "mse": 17290958596678
+        }
+      },
+      "fair": {
+        "abstain": 14640,
+        "accuracy": 0.5,
+        "actual": 0.5056010929,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 7320,
+        "coverage": 0.0,
+        "devices": 915,
+        "estimated": 0.5,
+        "floor": 0.2337260929,
+        "location_gain": 0.0,
+        "mae": 0.093579235,
+        "mse": 0.0162739071,
+        "totals": {
+          "actual": 462625000000000,
+          "brier": 228750000000000,
+          "estimated": 457500000000000,
+          "floor": 213859375000000,
+          "mae": 85625000000000,
+          "mse": 14890625000000
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 0.50560109,
+        "actual": 0.5056010929,
+        "brier": 0.4943989071,
+        "confident_correct": 7402,
+        "confident_wrong": 7238,
+        "correct": 7402,
+        "coverage": 1.0,
+        "devices": 915,
+        "estimated": 1.0,
+        "floor": 0.2337260929,
+        "location_gain": 0.0,
+        "mae": 0.4943989071,
+        "mse": 0.2606728142,
+        "totals": {
+          "actual": 462625000000000,
+          "brier": 452375000000000,
+          "estimated": 915000000000000,
+          "floor": 213859375000000,
+          "mae": 452375000000000,
+          "mse": 238515625000000
+        }
+      },
+      "partial": {
+        "abstain": 4003,
+        "accuracy": 0.88415301,
+        "actual": 0.5056010929,
+        "brier": 0.0809120756,
+        "confident_correct": 10202,
+        "confident_wrong": 435,
+        "correct": 12944,
+        "coverage": 0.72657104,
+        "devices": 915,
+        "estimated": 0.5383025026,
+        "floor": 0.2337260929,
+        "location_gain": 0.1726152312,
+        "mae": 0.063477,
+        "mse": 0.0198012139,
+        "totals": {
+          "actual": 462625000000000,
+          "brier": 74034549172805,
+          "estimated": 492546789851107,
+          "floor": 213859375000000,
+          "mae": 58081455001425,
+          "mse": 18118110717523
+        }
+      },
+      "rate": {
+        "abstain": 13776,
+        "accuracy": 0.49685792,
+        "actual": 0.5056010929,
+        "brier": 0.2846413973,
+        "confident_correct": 434,
+        "confident_wrong": 430,
+        "correct": 7274,
+        "coverage": 0.05901639,
+        "devices": 915,
+        "estimated": 0.5521426615,
+        "floor": 0.2337260929,
+        "location_gain": 0.0,
+        "mae": 0.1813445042,
+        "mse": 0.0509153044,
+        "totals": {
+          "actual": 462625000000000,
+          "brier": 260446878489980,
+          "estimated": 505210535260316,
+          "floor": 213859375000000,
+          "mae": 165930221327644,
+          "mse": 46587503489980
+        }
+      }
+    },
+    "replace_return": {
+      "current": {
+        "abstain": 3969,
+        "accuracy": 0.89743434,
+        "actual": 1.0,
+        "brier": 0.0751052472,
+        "confident_correct": 11949,
+        "confident_wrong": 530,
+        "correct": 14761,
+        "coverage": 0.75869407,
+        "devices": 1028,
+        "estimated": 0.8486019231,
+        "floor": 0.0,
+        "location_gain": -0.0178396256,
+        "mae": 0.1513980769,
+        "mse": 0.0572656216,
+        "totals": {
+          "actual": 1028000000000000,
+          "brier": 77208194125950,
+          "estimated": 872362776993221,
+          "floor": 0,
+          "mae": 155637223006779,
+          "mse": 58869058984716
+        }
+      },
+      "decoy": {
+        "abstain": 3947,
+        "accuracy": 0.89469844,
+        "actual": 1.0,
+        "brier": 0.0760075285,
+        "confident_correct": 11971,
+        "confident_wrong": 530,
+        "correct": 14716,
+        "coverage": 0.76003161,
+        "devices": 1028,
+        "estimated": 0.8488525092,
+        "floor": 0.0,
+        "location_gain": -0.0188147705,
+        "mae": 0.1511474908,
+        "mse": 0.0571927579,
+        "totals": {
+          "actual": 1028000000000000,
+          "brier": 78135739258428,
+          "estimated": 872620379441483,
+          "floor": 0,
+          "mae": 155379620558517,
+          "mse": 58794155137019
+        }
+      },
+      "fair": {
+        "abstain": 16448,
+        "accuracy": 0.5,
+        "actual": 1.0,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 8224,
+        "coverage": 0.0,
+        "devices": 1028,
+        "estimated": 0.5,
+        "floor": 0.0,
+        "location_gain": 0.0,
+        "mae": 0.5,
+        "mse": 0.25,
+        "totals": {
+          "actual": 1028000000000000,
+          "brier": 257000000000000,
+          "estimated": 514000000000000,
+          "floor": 0,
+          "mae": 514000000000000,
+          "mse": 257000000000000
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 1.0,
+        "actual": 1.0,
+        "brier": 0.0,
+        "confident_correct": 16448,
+        "confident_wrong": 0,
+        "correct": 16448,
+        "coverage": 1.0,
+        "devices": 1028,
+        "estimated": 1.0,
+        "floor": 0.0,
+        "location_gain": 0.0,
+        "mae": 0.0,
+        "mse": 0.0,
+        "totals": {
+          "actual": 1028000000000000,
+          "brier": 0,
+          "estimated": 1028000000000000,
+          "floor": 0,
+          "mae": 0,
+          "mse": 0
+        }
+      },
+      "partial": {
+        "abstain": 4380,
+        "accuracy": 0.94139105,
+        "actual": 1.0,
+        "brier": 0.0589849699,
+        "confident_correct": 11538,
+        "confident_wrong": 530,
+        "correct": 15484,
+        "coverage": 0.73370623,
+        "devices": 1028,
+        "estimated": 0.8512685844,
+        "floor": 0.0,
+        "location_gain": -0.0153039809,
+        "mae": 0.1487314156,
+        "mse": 0.043680989,
+        "totals": {
+          "actual": 1028000000000000,
+          "brier": 60636549038891,
+          "estimated": 875104104756430,
+          "floor": 0,
+          "mae": 152895895243570,
+          "mse": 44904056695775
+        }
+      },
+      "rate": {
+        "abstain": 8976,
+        "accuracy": 0.96498054,
+        "actual": 1.0,
+        "brier": 0.0433796707,
+        "confident_correct": 7472,
+        "confident_wrong": 0,
+        "correct": 15872,
+        "coverage": 0.45428016,
+        "devices": 1028,
+        "estimated": 0.8345335864,
+        "floor": 0.0,
+        "location_gain": 0.0,
+        "mae": 0.1654664136,
+        "mse": 0.0433796707,
+        "totals": {
+          "actual": 1028000000000000,
+          "brier": 44594301503539,
+          "estimated": 857900526847002,
+          "floor": 0,
+          "mae": 170099473152998,
+          "mse": 44594301503539
+        }
+      }
+    },
+    "shuffle": {
+      "current": {
+        "abstain": 13472,
+        "accuracy": 0.49036885,
+        "actual": 0.5056010929,
+        "brier": 0.2829491053,
+        "confident_correct": 596,
+        "confident_wrong": 572,
+        "correct": 7179,
+        "coverage": 0.07978142,
+        "devices": 915,
+        "estimated": 0.53951249,
+        "floor": 0.2337260929,
+        "location_gain": -0.0166532607,
+        "mae": 0.1295723318,
+        "mse": 0.0325697517,
+        "totals": {
+          "actual": 462625000000000,
+          "brier": 258898431389918,
+          "estimated": 493653928321737,
+          "floor": 213859375000000,
+          "mae": 118558683599353,
+          "mse": 29801322820435
+        }
+      },
+      "decoy": {
+        "abstain": 13337,
+        "accuracy": 0.4942623,
+        "actual": 0.5056010929,
+        "brier": 0.2930787896,
+        "confident_correct": 669,
+        "confident_wrong": 634,
+        "correct": 7236,
+        "coverage": 0.08900273,
+        "devices": 915,
+        "estimated": 0.539864524,
+        "floor": 0.2337260929,
+        "location_gain": -0.0262921684,
+        "mae": 0.1327629726,
+        "mse": 0.0330605282,
+        "totals": {
+          "actual": 462625000000000,
+          "brier": 268167092463919,
+          "estimated": 493976039489668,
+          "floor": 213859375000000,
+          "mae": 121478119939188,
+          "mse": 30250383336475
+        }
+      },
+      "fair": {
+        "abstain": 14640,
+        "accuracy": 0.5,
+        "actual": 0.5056010929,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 7320,
+        "coverage": 0.0,
+        "devices": 915,
+        "estimated": 0.5,
+        "floor": 0.2337260929,
+        "location_gain": 0.0,
+        "mae": 0.093579235,
+        "mse": 0.0162739071,
+        "totals": {
+          "actual": 462625000000000,
+          "brier": 228750000000000,
+          "estimated": 457500000000000,
+          "floor": 213859375000000,
+          "mae": 85625000000000,
+          "mse": 14890625000000
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 0.50560109,
+        "actual": 0.5056010929,
+        "brier": 0.4943989071,
+        "confident_correct": 7402,
+        "confident_wrong": 7238,
+        "correct": 7402,
+        "coverage": 1.0,
+        "devices": 915,
+        "estimated": 1.0,
+        "floor": 0.2337260929,
+        "location_gain": 0.0,
+        "mae": 0.4943989071,
+        "mse": 0.2606728142,
+        "totals": {
+          "actual": 462625000000000,
+          "brier": 452375000000000,
+          "estimated": 915000000000000,
+          "floor": 213859375000000,
+          "mae": 452375000000000,
+          "mse": 238515625000000
+        }
+      },
+      "partial": {
+        "abstain": 13324,
+        "accuracy": 0.4965847,
+        "actual": 0.5056010929,
+        "brier": 0.2949415725,
+        "confident_correct": 674,
+        "confident_wrong": 642,
+        "correct": 7270,
+        "coverage": 0.08989071,
+        "devices": 915,
+        "estimated": 0.5407189337,
+        "floor": 0.2337260929,
+        "location_gain": -0.0212501577,
+        "mae": 0.1524144824,
+        "mse": 0.0399653219,
+        "totals": {
+          "actual": 462625000000000,
+          "brier": 269871538840999,
+          "estimated": 494757824330804,
+          "floor": 213859375000000,
+          "mae": 139459251440260,
+          "mse": 36568269548362
+        }
+      },
+      "rate": {
+        "abstain": 13776,
+        "accuracy": 0.49685792,
+        "actual": 0.5056010929,
+        "brier": 0.2846413973,
+        "confident_correct": 434,
+        "confident_wrong": 430,
+        "correct": 7274,
+        "coverage": 0.05901639,
+        "devices": 915,
+        "estimated": 0.5521426615,
+        "floor": 0.2337260929,
+        "location_gain": 0.0,
+        "mae": 0.1813445042,
+        "mse": 0.0509153044,
+        "totals": {
+          "actual": 462625000000000,
+          "brier": 260446878489980,
+          "estimated": 505210535260316,
+          "floor": 213859375000000,
+          "mae": 165930221327644,
+          "mse": 46587503489980
+        }
+      }
+    },
+    "shuffle_return": {
+      "current": {
+        "abstain": 6599,
+        "accuracy": 0.89962305,
+        "actual": 1.0,
+        "brier": 0.0743476146,
+        "confident_correct": 9849,
+        "confident_wrong": 0,
+        "correct": 14797,
+        "coverage": 0.59879621,
+        "devices": 1028,
+        "estimated": 0.8164237102,
+        "floor": 0.0,
+        "location_gain": -0.0021077199,
+        "mae": 0.1835762898,
+        "mse": 0.0722398947,
+        "totals": {
+          "actual": 1028000000000000,
+          "brier": 76429347764548,
+          "estimated": 839283574109648,
+          "floor": 0,
+          "mae": 188716425890352,
+          "mse": 74262611723154
+        }
+      },
+      "decoy": {
+        "abstain": 6576,
+        "accuracy": 0.8853356,
+        "actual": 1.0,
+        "brier": 0.0758794716,
+        "confident_correct": 9871,
+        "confident_wrong": 1,
+        "correct": 14562,
+        "coverage": 0.60019455,
+        "devices": 1028,
+        "estimated": 0.8179362734,
+        "floor": 0.0,
+        "location_gain": -0.0043858473,
+        "mae": 0.1820637266,
+        "mse": 0.0714936244,
+        "totals": {
+          "actual": 1028000000000000,
+          "brier": 78004096833628,
+          "estimated": 840838489018808,
+          "floor": 0,
+          "mae": 187161510981192,
+          "mse": 73495445833202
+        }
+      },
+      "fair": {
+        "abstain": 16448,
+        "accuracy": 0.5,
+        "actual": 1.0,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 8224,
+        "coverage": 0.0,
+        "devices": 1028,
+        "estimated": 0.5,
+        "floor": 0.0,
+        "location_gain": 0.0,
+        "mae": 0.5,
+        "mse": 0.25,
+        "totals": {
+          "actual": 1028000000000000,
+          "brier": 257000000000000,
+          "estimated": 514000000000000,
+          "floor": 0,
+          "mae": 514000000000000,
+          "mse": 257000000000000
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 1.0,
+        "actual": 1.0,
+        "brier": 0.0,
+        "confident_correct": 16448,
+        "confident_wrong": 0,
+        "correct": 16448,
+        "coverage": 1.0,
+        "devices": 1028,
+        "estimated": 1.0,
+        "floor": 0.0,
+        "location_gain": 0.0,
+        "mae": 0.0,
+        "mse": 0.0,
+        "totals": {
+          "actual": 1028000000000000,
+          "brier": 0,
+          "estimated": 1028000000000000,
+          "floor": 0,
+          "mae": 0,
+          "mse": 0
+        }
+      },
+      "partial": {
+        "abstain": 8564,
+        "accuracy": 0.95142267,
+        "actual": 1.0,
+        "brier": 0.0546418217,
+        "confident_correct": 7883,
+        "confident_wrong": 1,
+        "correct": 15649,
+        "coverage": 0.47932879,
+        "devices": 1028,
+        "estimated": 0.823172496,
+        "floor": 0.0,
+        "location_gain": -0.0022776069,
+        "mae": 0.176827504,
+        "mse": 0.0523642149,
+        "totals": {
+          "actual": 1028000000000000,
+          "brier": 56171792732780,
+          "estimated": 846221325857962,
+          "floor": 0,
+          "mae": 181778674142038,
+          "mse": 53830412873233
+        }
+      },
+      "rate": {
+        "abstain": 8976,
+        "accuracy": 0.96498054,
+        "actual": 1.0,
+        "brier": 0.0433796707,
+        "confident_correct": 7472,
+        "confident_wrong": 0,
+        "correct": 15872,
+        "coverage": 0.45428016,
+        "devices": 1028,
+        "estimated": 0.8345335864,
+        "floor": 0.0,
+        "location_gain": 0.0,
+        "mae": 0.1654664136,
+        "mse": 0.0433796707,
+        "totals": {
+          "actual": 1028000000000000,
+          "brier": 44594301503539,
+          "estimated": 857900526847002,
+          "floor": 0,
+          "mae": 170099473152998,
+          "mse": 44594301503539
+        }
+      }
+    },
+    "six": {
+      "current": {
+        "abstain": 29236,
+        "accuracy": 0.51518271,
+        "actual": 0.625,
+        "brier": 0.2660258397,
+        "confident_correct": 1103,
+        "confident_wrong": 749,
+        "correct": 16016,
+        "coverage": 0.05957283,
+        "devices": 1943,
+        "estimated": 0.5299218306,
+        "floor": 0.234375,
+        "location_gain": -0.0111716256,
+        "mae": 0.1312324851,
+        "mse": 0.020479214,
+        "totals": {
+          "actual": 1214375000000000,
+          "brier": 516888206469858,
+          "estimated": 1029638116776256,
+          "floor": 455390625000000,
+          "mae": 254984718526176,
+          "mse": 39791112864412
+        }
+      },
+      "decoy": {
+        "abstain": 29051,
+        "accuracy": 0.5138317,
+        "actual": 0.625,
+        "brier": 0.2747229583,
+        "confident_correct": 1191,
+        "confident_wrong": 846,
+        "correct": 15974,
+        "coverage": 0.06552367,
+        "devices": 1943,
+        "estimated": 0.5297932528,
+        "floor": 0.234375,
+        "location_gain": -0.0191743841,
+        "mae": 0.1320370665,
+        "mse": 0.0211735742,
+        "totals": {
+          "actual": 1214375000000000,
+          "brier": 533786707913161,
+          "estimated": 1029388290204532,
+          "floor": 455390625000000,
+          "mae": 256548020112422,
+          "mse": 41140254697496
+        }
+      },
+      "fair": {
+        "abstain": 31088,
+        "accuracy": 0.5,
+        "actual": 0.625,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 15544,
+        "coverage": 0.0,
+        "devices": 1943,
+        "estimated": 0.5,
+        "floor": 0.234375,
+        "location_gain": 0.0,
+        "mae": 0.125,
+        "mse": 0.015625,
+        "totals": {
+          "actual": 1214375000000000,
+          "brier": 485750000000000,
+          "estimated": 971500000000000,
+          "floor": 455390625000000,
+          "mae": 242875000000000,
+          "mse": 30359375000000
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 0.625,
+        "actual": 0.625,
+        "brier": 0.375,
+        "confident_correct": 19430,
+        "confident_wrong": 11658,
+        "correct": 19430,
+        "coverage": 1.0,
+        "devices": 1943,
+        "estimated": 1.0,
+        "floor": 0.234375,
+        "location_gain": 0.0,
+        "mae": 0.375,
+        "mse": 0.140625,
+        "totals": {
+          "actual": 1214375000000000,
+          "brier": 728625000000000,
+          "estimated": 1943000000000000,
+          "floor": 455390625000000,
+          "mae": 728625000000000,
+          "mse": 273234375000000
+        }
+      },
+      "partial": {
+        "abstain": 29095,
+        "accuracy": 0.56359367,
+        "actual": 0.625,
+        "brier": 0.2633348376,
+        "confident_correct": 1171,
+        "confident_wrong": 822,
+        "correct": 17521,
+        "coverage": 0.06410834,
+        "devices": 1943,
+        "estimated": 0.5860454119,
+        "floor": 0.234375,
+        "location_gain": -0.0133825065,
+        "mae": 0.093312743,
+        "mse": 0.0155773311,
+        "totals": {
+          "actual": 1214375000000000,
+          "brier": 511659589460232,
+          "estimated": 1138686235300067,
+          "floor": 455390625000000,
+          "mae": 181306659715151,
+          "mse": 30266754312829
+        }
+      },
+      "rate": {
+        "abstain": 29760,
+        "accuracy": 0.57842254,
+        "actual": 0.625,
+        "brier": 0.2515611234,
+        "confident_correct": 830,
+        "confident_wrong": 498,
+        "correct": 17982,
+        "coverage": 0.04271745,
+        "devices": 1943,
+        "estimated": 0.6128845387,
+        "floor": 0.234375,
+        "location_gain": 0.0,
+        "mae": 0.1004137232,
+        "mse": 0.0171861234,
+        "totals": {
+          "actual": 1214375000000000,
+          "brier": 488783262747328,
+          "estimated": 1190834658673025,
+          "floor": 455390625000000,
+          "mae": 195103864114051,
+          "mse": 33392637747328
+        }
+      }
+    },
+    "six_last": {
+      "current": {
+        "abstain": 8169,
+        "accuracy": 0.5135498,
+        "actual": 0.625,
+        "brier": 0.2552305752,
+        "confident_correct": 13,
+        "confident_wrong": 10,
+        "correct": 4207,
+        "coverage": 0.00280762,
+        "devices": 512,
+        "estimated": 0.5075624544,
+        "floor": 0.234375,
+        "location_gain": -0.0058171046,
+        "mae": 0.1203969321,
+        "mse": 0.0150384706,
+        "totals": {
+          "actual": 320000000000000,
+          "brier": 130678054500220,
+          "estimated": 259871976657351,
+          "floor": 120000000000000,
+          "mae": 61643229216871,
+          "mse": 7699696958513
+        }
+      },
+      "decoy": {
+        "abstain": 8160,
+        "accuracy": 0.50878906,
+        "actual": 0.625,
+        "brier": 0.2633244882,
+        "confident_correct": 18,
+        "confident_wrong": 14,
+        "correct": 4168,
+        "coverage": 0.00390625,
+        "devices": 512,
+        "estimated": 0.5068719819,
+        "floor": 0.234375,
+        "location_gain": -0.0132951398,
+        "mae": 0.1210263961,
+        "mse": 0.0156543484,
+        "totals": {
+          "actual": 320000000000000,
+          "brier": 134822137967074,
+          "estimated": 259518454727796,
+          "floor": 120000000000000,
+          "mae": 61965514799864,
+          "mse": 8015026376808
+        }
+      },
+      "fair": {
+        "abstain": 8192,
+        "accuracy": 0.5,
+        "actual": 0.625,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 4096,
+        "coverage": 0.0,
+        "devices": 512,
+        "estimated": 0.5,
+        "floor": 0.234375,
+        "location_gain": 0.0,
+        "mae": 0.125,
+        "mse": 0.015625,
+        "totals": {
+          "actual": 320000000000000,
+          "brier": 128000000000000,
+          "estimated": 256000000000000,
+          "floor": 120000000000000,
+          "mae": 64000000000000,
+          "mse": 8000000000000
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 0.625,
+        "actual": 0.625,
+        "brier": 0.375,
+        "confident_correct": 5120,
+        "confident_wrong": 3072,
+        "correct": 5120,
+        "coverage": 1.0,
+        "devices": 512,
+        "estimated": 1.0,
+        "floor": 0.234375,
+        "location_gain": 0.0,
+        "mae": 0.375,
+        "mse": 0.140625,
+        "totals": {
+          "actual": 320000000000000,
+          "brier": 192000000000000,
+          "estimated": 512000000000000,
+          "floor": 120000000000000,
+          "mae": 192000000000000,
+          "mse": 72000000000000
+        }
+      },
+      "partial": {
+        "abstain": 8172,
+        "accuracy": 0.58203125,
+        "actual": 0.625,
+        "brier": 0.2469285227,
+        "confident_correct": 12,
+        "confident_wrong": 8,
+        "correct": 4768,
+        "coverage": 0.00244141,
+        "devices": 512,
+        "estimated": 0.5900953807,
+        "floor": 0.234375,
+        "location_gain": -0.0065937642,
+        "mae": 0.0602732817,
+        "mse": 0.0059597585,
+        "totals": {
+          "actual": 320000000000000,
+          "brier": 126427403630552,
+          "estimated": 302128834903596,
+          "floor": 120000000000000,
+          "mae": 30859920232202,
+          "mse": 3051396345564
+        }
+      },
+      "rate": {
+        "abstain": 8192,
+        "accuracy": 0.59423828,
+        "actual": 0.625,
+        "brier": 0.242956685,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 4868,
+        "coverage": 0.0,
+        "devices": 512,
+        "estimated": 0.6055062367,
+        "floor": 0.234375,
+        "location_gain": 0.0,
+        "mae": 0.0702315937,
+        "mse": 0.008581685,
+        "totals": {
+          "actual": 320000000000000,
+          "brier": 124393822720449,
+          "estimated": 310019193209518,
+          "floor": 120000000000000,
+          "mae": 35958575957408,
+          "mse": 4393822720449
+        }
+      }
+    },
+    "stable": {
+      "current": {
+        "abstain": 0,
+        "accuracy": 1.0,
+        "actual": 1.0,
+        "brier": 0.0009600569,
+        "confident_correct": 40960,
+        "confident_wrong": 0,
+        "correct": 40960,
+        "coverage": 1.0,
+        "devices": 2560,
+        "estimated": 0.9691654529,
+        "floor": 0.0,
+        "location_gain": -3.9059e-06,
+        "mae": 0.0308345471,
+        "mse": 0.000956151,
+        "totals": {
+          "actual": 2560000000000000,
+          "brier": 2457745638553,
+          "estimated": 2481063559314757,
+          "floor": 0,
+          "mae": 78936440685243,
+          "mse": 2447746625091
+        }
+      },
+      "decoy": {
+        "abstain": 0,
+        "accuracy": 1.0,
+        "actual": 1.0,
+        "brier": 0.0009625702,
+        "confident_correct": 40960,
+        "confident_wrong": 0,
+        "correct": 40960,
+        "coverage": 1.0,
+        "devices": 2560,
+        "estimated": 0.9691900422,
+        "floor": 0.0,
+        "location_gain": -6.8413e-06,
+        "mae": 0.0308099578,
+        "mse": 0.0009557289,
+        "totals": {
+          "actual": 2560000000000000,
+          "brier": 2464179812280,
+          "estimated": 2481126508132219,
+          "floor": 0,
+          "mae": 78873491867781,
+          "mse": 2446665977059
+        }
+      },
+      "fair": {
+        "abstain": 40960,
+        "accuracy": 0.5,
+        "actual": 1.0,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 20480,
+        "coverage": 0.0,
+        "devices": 2560,
+        "estimated": 0.5,
+        "floor": 0.0,
+        "location_gain": 0.0,
+        "mae": 0.5,
+        "mse": 0.25,
+        "totals": {
+          "actual": 2560000000000000,
+          "brier": 640000000000000,
+          "estimated": 1280000000000000,
+          "floor": 0,
+          "mae": 1280000000000000,
+          "mse": 640000000000000
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 1.0,
+        "actual": 1.0,
+        "brier": 0.0,
+        "confident_correct": 40960,
+        "confident_wrong": 0,
+        "correct": 40960,
+        "coverage": 1.0,
+        "devices": 2560,
+        "estimated": 1.0,
+        "floor": 0.0,
+        "location_gain": 0.0,
+        "mae": 0.0,
+        "mse": 0.0,
+        "totals": {
+          "actual": 2560000000000000,
+          "brier": 0,
+          "estimated": 2560000000000000,
+          "floor": 0,
+          "mae": 0,
+          "mse": 0
+        }
+      },
+      "partial": {
+        "abstain": 0,
+        "accuracy": 1.0,
+        "actual": 1.0,
+        "brier": 0.0009490748,
+        "confident_correct": 40960,
+        "confident_wrong": 0,
+        "correct": 40960,
+        "coverage": 1.0,
+        "devices": 2560,
+        "estimated": 0.9693487561,
+        "floor": 0.0,
+        "location_gain": -3.8992e-06,
+        "mae": 0.0306512439,
+        "mse": 0.0009451756,
+        "totals": {
+          "actual": 2560000000000000,
+          "brier": 2429631461987,
+          "estimated": 2481532815570603,
+          "floor": 0,
+          "mae": 78467184429397,
+          "mse": 2419649622051
+        }
+      },
+      "rate": {
+        "abstain": 6144,
+        "accuracy": 0.99375,
+        "actual": 1.0,
+        "brier": 0.0117020379,
+        "confident_correct": 34816,
+        "confident_wrong": 0,
+        "correct": 40704,
+        "coverage": 0.85,
+        "devices": 2560,
+        "estimated": 0.9135510715,
+        "floor": 0.0,
+        "location_gain": 0.0,
+        "mae": 0.0864489285,
+        "mse": 0.0117020379,
+        "totals": {
+          "actual": 2560000000000000,
+          "brier": 29957216930144,
+          "estimated": 2338690743162400,
+          "floor": 0,
+          "mae": 221309256837600,
+          "mse": 29957216930144
+        }
+      }
+    },
+    "step_early": {
+      "current": {
+        "abstain": 8195,
+        "accuracy": 0.79030055,
+        "actual": 0.875,
+        "brier": 0.1667958271,
+        "confident_correct": 5618,
+        "confident_wrong": 827,
+        "correct": 11570,
+        "coverage": 0.44023224,
+        "devices": 915,
+        "estimated": 0.7667044022,
+        "floor": 0.109375,
+        "location_gain": -0.0074611177,
+        "mae": 0.1838173362,
+        "mse": 0.0499597094,
+        "totals": {
+          "actual": 800625000000000,
+          "brier": 152618181773351,
+          "estimated": 701534527990699,
+          "floor": 100078125000000,
+          "mae": 168192862668171,
+          "mse": 45713134096917
+        }
+      },
+      "decoy": {
+        "abstain": 7919,
+        "accuracy": 0.77998634,
+        "actual": 0.875,
+        "brier": 0.1686589034,
+        "confident_correct": 5841,
+        "confident_wrong": 880,
+        "correct": 11419,
+        "coverage": 0.4590847,
+        "devices": 915,
+        "estimated": 0.7708247286,
+        "floor": 0.109375,
+        "location_gain": -0.0104048027,
+        "mae": 0.181486909,
+        "mse": 0.0488791007,
+        "totals": {
+          "actual": 800625000000000,
+          "brier": 154322896567966,
+          "estimated": 705304626635338,
+          "floor": 100078125000000,
+          "mae": 166060521699342,
+          "mse": 44724377113072
+        }
+      },
+      "fair": {
+        "abstain": 14640,
+        "accuracy": 0.5,
+        "actual": 0.875,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 7320,
+        "coverage": 0.0,
+        "devices": 915,
+        "estimated": 0.5,
+        "floor": 0.109375,
+        "location_gain": 0.0,
+        "mae": 0.375,
+        "mse": 0.140625,
+        "totals": {
+          "actual": 800625000000000,
+          "brier": 228750000000000,
+          "estimated": 457500000000000,
+          "floor": 100078125000000,
+          "mae": 343125000000000,
+          "mse": 128671875000000
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 0.875,
+        "actual": 0.875,
+        "brier": 0.125,
+        "confident_correct": 12810,
+        "confident_wrong": 1830,
+        "correct": 12810,
+        "coverage": 1.0,
+        "devices": 915,
+        "estimated": 1.0,
+        "floor": 0.109375,
+        "location_gain": 0.0,
+        "mae": 0.125,
+        "mse": 0.015625,
+        "totals": {
+          "actual": 800625000000000,
+          "brier": 114375000000000,
+          "estimated": 915000000000000,
+          "floor": 100078125000000,
+          "mae": 114375000000000,
+          "mse": 14296875000000
+        }
+      },
+      "partial": {
+        "abstain": 8548,
+        "accuracy": 0.82916667,
+        "actual": 0.875,
+        "brier": 0.1456810454,
+        "confident_correct": 5307,
+        "confident_wrong": 785,
+        "correct": 12139,
+        "coverage": 0.41612022,
+        "devices": 915,
+        "estimated": 0.803606973,
+        "floor": 0.109375,
+        "location_gain": -0.0057157389,
+        "mae": 0.1404898888,
+        "mse": 0.0305903065,
+        "totals": {
+          "actual": 800625000000000,
+          "brier": 133298156564875,
+          "estimated": 735300380324790,
+          "floor": 100078125000000,
+          "mae": 128548248210942,
+          "mse": 27990130470180
+        }
+      },
+      "rate": {
+        "abstain": 9152,
+        "accuracy": 0.86516393,
+        "actual": 0.875,
+        "brier": 0.1203195677,
+        "confident_correct": 4802,
+        "confident_wrong": 686,
+        "correct": 12666,
+        "coverage": 0.37486339,
+        "devices": 915,
+        "estimated": 0.841726498,
+        "floor": 0.109375,
+        "location_gain": 0.0,
+        "mae": 0.0716913797,
+        "mse": 0.0109445677,
+        "totals": {
+          "actual": 800625000000000,
+          "brier": 110092404436720,
+          "estimated": 770179745636246,
+          "floor": 100078125000000,
+          "mae": 65597612421786,
+          "mse": 10014279436720
+        }
+      }
+    },
+    "step_late": {
+      "current": {
+        "abstain": 15897,
+        "accuracy": 0.50322228,
+        "actual": 0.5,
+        "brier": 0.2680861188,
+        "confident_correct": 279,
+        "confident_wrong": 272,
+        "correct": 8277,
+        "coverage": 0.03349951,
+        "devices": 1028,
+        "estimated": 0.5116257803,
+        "floor": 0.25,
+        "location_gain": -0.011180404,
+        "mae": 0.0329391594,
+        "mse": 0.0069057148,
+        "totals": {
+          "actual": 514000000000000,
+          "brier": 275592530117829,
+          "estimated": 525951302130592,
+          "floor": 257000000000000,
+          "mae": 33861455832076,
+          "mse": 7099074851251
+        }
+      },
+      "decoy": {
+        "abstain": 15706,
+        "accuracy": 0.50492461,
+        "actual": 0.5,
+        "brier": 0.2794895607,
+        "confident_correct": 360,
+        "confident_wrong": 382,
+        "correct": 8305,
+        "coverage": 0.04511187,
+        "devices": 1028,
+        "estimated": 0.5103563173,
+        "floor": 0.25,
+        "location_gain": -0.0213814539,
+        "mae": 0.0436232645,
+        "mse": 0.0081081068,
+        "totals": {
+          "actual": 514000000000000,
+          "brier": 287315268408858,
+          "estimated": 524646294218748,
+          "floor": 257000000000000,
+          "mae": 44844715865820,
+          "mse": 8335133818686
+        }
+      },
+      "fair": {
+        "abstain": 16448,
+        "accuracy": 0.5,
+        "actual": 0.5,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 8224,
+        "coverage": 0.0,
+        "devices": 1028,
+        "estimated": 0.5,
+        "floor": 0.25,
+        "location_gain": 0.0,
+        "mae": 0.0,
+        "mse": 0.0,
+        "totals": {
+          "actual": 514000000000000,
+          "brier": 257000000000000,
+          "estimated": 514000000000000,
+          "floor": 257000000000000,
+          "mae": 0,
+          "mse": 0
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 0.5,
+        "actual": 0.5,
+        "brier": 0.5,
+        "confident_correct": 8224,
+        "confident_wrong": 8224,
+        "correct": 8224,
+        "coverage": 1.0,
+        "devices": 1028,
+        "estimated": 1.0,
+        "floor": 0.25,
+        "location_gain": 0.0,
+        "mae": 0.5,
+        "mse": 0.25,
+        "totals": {
+          "actual": 514000000000000,
+          "brier": 514000000000000,
+          "estimated": 1028000000000000,
+          "floor": 257000000000000,
+          "mae": 514000000000000,
+          "mse": 257000000000000
+        }
+      },
+      "partial": {
+        "abstain": 15901,
+        "accuracy": 0.49914883,
+        "actual": 0.5,
+        "brier": 0.2846282557,
+        "confident_correct": 284,
+        "confident_wrong": 263,
+        "correct": 8210,
+        "coverage": 0.03325632,
+        "devices": 1028,
+        "estimated": 0.554393362,
+        "floor": 0.25,
+        "location_gain": -0.015202105,
+        "mae": 0.1055687541,
+        "mse": 0.0194261507,
+        "totals": {
+          "actual": 514000000000000,
+          "brier": 292597846847768,
+          "estimated": 569916376177306,
+          "floor": 257000000000000,
+          "mae": 108524679164760,
+          "mse": 19970082906597
+        }
+      },
+      "rate": {
+        "abstain": 16336,
+        "accuracy": 0.5,
+        "actual": 0.5,
+        "brier": 0.2754521129,
+        "confident_correct": 56,
+        "confident_wrong": 56,
+        "correct": 8224,
+        "coverage": 0.00680934,
+        "devices": 1028,
+        "estimated": 0.5456169974,
+        "floor": 0.25,
+        "location_gain": 0.0,
+        "mae": 0.1261145594,
+        "mse": 0.0254521129,
+        "totals": {
+          "actual": 514000000000000,
+          "brier": 283164772014321,
+          "estimated": 560894273374814,
+          "floor": 257000000000000,
+          "mae": 129645767091852,
+          "mse": 26164772014321
+        }
+      }
+    },
+    "two": {
+      "current": {
+        "abstain": 18501,
+        "accuracy": 0.76952522,
+        "actual": 0.875,
+        "brier": 0.1732722963,
+        "confident_correct": 10943,
+        "confident_wrong": 1644,
+        "correct": 23923,
+        "coverage": 0.40488291,
+        "devices": 1943,
+        "estimated": 0.7474361479,
+        "floor": 0.109375,
+        "location_gain": -0.008675679,
+        "mae": 0.1945625009,
+        "mse": 0.0552216174,
+        "totals": {
+          "actual": 1700125000000000,
+          "brier": 336668071796446,
+          "estimated": 1452268435414028,
+          "floor": 212515625000000,
+          "mae": 378034939340466,
+          "mse": 107295602534682
+        }
+      },
+      "decoy": {
+        "abstain": 17899,
+        "accuracy": 0.75929619,
+        "actual": 0.875,
+        "brier": 0.176024813,
+        "confident_correct": 11413,
+        "confident_wrong": 1776,
+        "correct": 23605,
+        "coverage": 0.4242473,
+        "devices": 1943,
+        "estimated": 0.7520778181,
+        "floor": 0.109375,
+        "location_gain": -0.0125203184,
+        "mae": 0.191870548,
+        "mse": 0.0541294947,
+        "totals": {
+          "actual": 1700125000000000,
+          "brier": 342016211699684,
+          "estimated": 1461287200528919,
+          "floor": 212515625000000,
+          "mae": 372804474735147,
+          "mse": 105173608120252
+        }
+      },
+      "fair": {
+        "abstain": 31088,
+        "accuracy": 0.5,
+        "actual": 0.875,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 15544,
+        "coverage": 0.0,
+        "devices": 1943,
+        "estimated": 0.5,
+        "floor": 0.109375,
+        "location_gain": 0.0,
+        "mae": 0.375,
+        "mse": 0.140625,
+        "totals": {
+          "actual": 1700125000000000,
+          "brier": 485750000000000,
+          "estimated": 971500000000000,
+          "floor": 212515625000000,
+          "mae": 728625000000000,
+          "mse": 273234375000000
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 0.875,
+        "actual": 0.875,
+        "brier": 0.125,
+        "confident_correct": 27202,
+        "confident_wrong": 3886,
+        "correct": 27202,
+        "coverage": 1.0,
+        "devices": 1943,
+        "estimated": 1.0,
+        "floor": 0.109375,
+        "location_gain": 0.0,
+        "mae": 0.125,
+        "mse": 0.015625,
+        "totals": {
+          "actual": 1700125000000000,
+          "brier": 242875000000000,
+          "estimated": 1943000000000000,
+          "floor": 212515625000000,
+          "mae": 242875000000000,
+          "mse": 30359375000000
+        }
+      },
+      "partial": {
+        "abstain": 22920,
+        "accuracy": 0.84318708,
+        "actual": 0.875,
+        "brier": 0.136370564,
+        "confident_correct": 7112,
+        "confident_wrong": 1056,
+        "correct": 26213,
+        "coverage": 0.26273803,
+        "devices": 1943,
+        "estimated": 0.7998132773,
+        "floor": 0.109375,
+        "location_gain": -0.0043933186,
+        "mae": 0.1156968955,
+        "mse": 0.0226022454,
+        "totals": {
+          "actual": 1700125000000000,
+          "brier": 264968005903246,
+          "estimated": 1554037197783156,
+          "floor": 212515625000000,
+          "mae": 224799068033988,
+          "mse": 43916162820249
+        }
+      },
+      "rate": {
+        "abstain": 23456,
+        "accuracy": 0.86612198,
+        "actual": 0.875,
+        "brier": 0.1202658285,
+        "confident_correct": 6678,
+        "confident_wrong": 954,
+        "correct": 26926,
+        "coverage": 0.24549665,
+        "devices": 1943,
+        "estimated": 0.830219822,
+        "floor": 0.109375,
+        "location_gain": 0.0,
+        "mae": 0.0701404296,
+        "mse": 0.0108908285,
+        "totals": {
+          "actual": 1700125000000000,
+          "brier": 233676504785872,
+          "estimated": 1613117114228317,
+          "floor": 212515625000000,
+          "mae": 136282854649977,
+          "mse": 21160879785872
+        }
+      }
+    },
+    "two_last": {
+      "current": {
+        "abstain": 5235,
+        "accuracy": 0.75146484,
+        "actual": 0.875,
+        "brier": 0.1790263137,
+        "confident_correct": 2573,
+        "confident_wrong": 384,
+        "correct": 6156,
+        "coverage": 0.36096191,
+        "devices": 512,
+        "estimated": 0.7281827198,
+        "floor": 0.109375,
+        "location_gain": -0.0096324783,
+        "mae": 0.2051441754,
+        "mse": 0.0600188354,
+        "totals": {
+          "actual": 448000000000000,
+          "brier": 91661472598149,
+          "estimated": 372829552524862,
+          "floor": 56000000000000,
+          "mae": 105033817821162,
+          "mse": 30729643731471
+        }
+      },
+      "decoy": {
+        "abstain": 5084,
+        "accuracy": 0.73657227,
+        "actual": 0.875,
+        "brier": 0.1833217981,
+        "confident_correct": 2682,
+        "confident_wrong": 426,
+        "correct": 6034,
+        "coverage": 0.37939453,
+        "devices": 512,
+        "estimated": 0.7314298406,
+        "floor": 0.109375,
+        "location_gain": -0.0147597314,
+        "mae": 0.2029376657,
+        "mse": 0.0591870667,
+        "totals": {
+          "actual": 448000000000000,
+          "brier": 93860760618603,
+          "estimated": 374492078365561,
+          "floor": 56000000000000,
+          "mae": 103904084830251,
+          "mse": 30303778142028
+        }
+      },
+      "fair": {
+        "abstain": 8192,
+        "accuracy": 0.5,
+        "actual": 0.875,
+        "brier": 0.25,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "correct": 4096,
+        "coverage": 0.0,
+        "devices": 512,
+        "estimated": 0.5,
+        "floor": 0.109375,
+        "location_gain": 0.0,
+        "mae": 0.375,
+        "mse": 0.140625,
+        "totals": {
+          "actual": 448000000000000,
+          "brier": 128000000000000,
+          "estimated": 256000000000000,
+          "floor": 56000000000000,
+          "mae": 192000000000000,
+          "mse": 72000000000000
+        }
+      },
+      "keep": {
+        "abstain": 0,
+        "accuracy": 0.875,
+        "actual": 0.875,
+        "brier": 0.125,
+        "confident_correct": 7168,
+        "confident_wrong": 1024,
+        "correct": 7168,
+        "coverage": 1.0,
+        "devices": 512,
+        "estimated": 1.0,
+        "floor": 0.109375,
+        "location_gain": 0.0,
+        "mae": 0.125,
+        "mse": 0.015625,
+        "totals": {
+          "actual": 448000000000000,
+          "brier": 64000000000000,
+          "estimated": 512000000000000,
+          "floor": 56000000000000,
+          "mae": 64000000000000,
+          "mse": 8000000000000
+        }
+      },
+      "partial": {
+        "abstain": 7406,
+        "accuracy": 0.8626709,
+        "actual": 0.875,
+        "brier": 0.1240330282,
+        "confident_correct": 690,
+        "confident_wrong": 96,
+        "correct": 7067,
+        "coverage": 0.09594727,
+        "devices": 512,
+        "estimated": 0.802508951,
+        "floor": 0.109375,
+        "location_gain": -0.0018791905,
+        "mae": 0.0851177548,
+        "mse": 0.0127788377,
+        "totals": {
+          "actual": 448000000000000,
+          "brier": 63504910461036,
+          "estimated": 410884582896822,
+          "floor": 56000000000000,
+          "mae": 43580290458730,
+          "mse": 6542764914024
+        }
+      },
+      "rate": {
+        "abstain": 7168,
+        "accuracy": 0.86621094,
+        "actual": 0.875,
+        "brier": 0.1190539967,
+        "confident_correct": 896,
+        "confident_wrong": 128,
+        "correct": 7096,
+        "coverage": 0.125,
+        "devices": 512,
+        "estimated": 0.8220112911,
+        "floor": 0.109375,
+        "location_gain": 0.0,
+        "mae": 0.066075167,
+        "mse": 0.0096789967,
+        "totals": {
+          "actual": 448000000000000,
+          "brier": 60955646287201,
+          "estimated": 420869781036394,
+          "floor": 56000000000000,
+          "mae": 33830485494466,
+          "mse": 4955646287201
+        }
+      }
+    }
+  },
+  "streams": [
+    {
+      "anchor": 93,
+      "plan": {
+        "a": 93,
+        "b": 23,
+        "back": 60,
+        "start": 33
+      },
+      "primary": {
+        "current": {
+          "brier": 60535411714891,
+          "devices": 252,
+          "mse": 9691748443048
+        },
+        "decoy": {
+          "brier": 62333184182548,
+          "devices": 252,
+          "mse": 9796036566223
+        },
+        "fair": {
+          "brier": 63000000000000,
+          "devices": 252,
+          "mse": 13781250000000
+        },
+        "keep": {
+          "brier": 78750000000000,
+          "devices": 252,
+          "mse": 29531250000000
+        },
+        "partial": {
+          "brier": 55573160482835,
+          "devices": 252,
+          "mse": 4496087013354
+        },
+        "rate": {
+          "brier": 53930004931887,
+          "devices": 252,
+          "mse": 4711254931887
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2852396505699,
+          "devices": 27,
+          "mse": 905508532772
+        },
+        "decoy": {
+          "brier": 2870154258453,
+          "devices": 27,
+          "mse": 910277885044
+        },
+        "fair": {
+          "brier": 6750000000000,
+          "devices": 27,
+          "mse": 500000000000
+        },
+        "keep": {
+          "brier": 13500000000000,
+          "devices": 27,
+          "mse": 7250000000000
+        },
+        "partial": {
+          "brier": 2835130310082,
+          "devices": 27,
+          "mse": 908797232233
+        },
+        "rate": {
+          "brier": 7727134816964,
+          "devices": 27,
+          "mse": 1477134816964
+        }
+      },
+      "s": 600
+    },
+    {
+      "anchor": 81,
+      "plan": {
+        "a": 81,
+        "b": 63,
+        "back": 67,
+        "start": 34
+      },
+      "primary": {
+        "current": {
+          "brier": 57505391573392,
+          "devices": 248,
+          "mse": 7105694723128
+        },
+        "decoy": {
+          "brier": 59277383135110,
+          "devices": 248,
+          "mse": 6961730877899
+        },
+        "fair": {
+          "brier": 62000000000000,
+          "devices": 248,
+          "mse": 13562500000000
+        },
+        "keep": {
+          "brier": 77500000000000,
+          "devices": 248,
+          "mse": 29062500000000
+        },
+        "partial": {
+          "brier": 53243756639138,
+          "devices": 248,
+          "mse": 2664047722722
+        },
+        "rate": {
+          "brier": 50562636871562,
+          "devices": 248,
+          "mse": 2125136871562
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2060979311844,
+          "devices": 33,
+          "mse": 636724326680
+        },
+        "decoy": {
+          "brier": 2066926227685,
+          "devices": 33,
+          "mse": 641516770206
+        },
+        "fair": {
+          "brier": 8250000000000,
+          "devices": 33,
+          "mse": 625000000000
+        },
+        "keep": {
+          "brier": 15750000000000,
+          "devices": 33,
+          "mse": 8125000000000
+        },
+        "partial": {
+          "brier": 2105648069030,
+          "devices": 33,
+          "mse": 649369772508
+        },
+        "rate": {
+          "brier": 9223376635826,
+          "devices": 33,
+          "mse": 1598376635826
+        }
+      },
+      "s": 601
+    },
+    {
+      "anchor": 80,
+      "plan": {
+        "a": 80,
+        "b": 49,
+        "back": 63,
+        "start": 34
+      },
+      "primary": {
+        "current": {
+          "brier": 59832690963829,
+          "devices": 248,
+          "mse": 8616049203593
+        },
+        "decoy": {
+          "brier": 64113021375112,
+          "devices": 248,
+          "mse": 8852742098129
+        },
+        "fair": {
+          "brier": 62000000000000,
+          "devices": 248,
+          "mse": 13562500000000
+        },
+        "keep": {
+          "brier": 77500000000000,
+          "devices": 248,
+          "mse": 29062500000000
+        },
+        "partial": {
+          "brier": 53932180576526,
+          "devices": 248,
+          "mse": 2934599218199
+        },
+        "rate": {
+          "brier": 50253050352518,
+          "devices": 248,
+          "mse": 1815550352518
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2379821866717,
+          "devices": 29,
+          "mse": 493658520177
+        },
+        "decoy": {
+          "brier": 2356966493854,
+          "devices": 29,
+          "mse": 507747833287
+        },
+        "fair": {
+          "brier": 7250000000000,
+          "devices": 29,
+          "mse": 453125000000
+        },
+        "keep": {
+          "brier": 14875000000000,
+          "devices": 29,
+          "mse": 8078125000000
+        },
+        "partial": {
+          "brier": 2489934586928,
+          "devices": 29,
+          "mse": 572410023683
+        },
+        "rate": {
+          "brier": 9717445301241,
+          "devices": 29,
+          "mse": 2920570301241
+        }
+      },
+      "s": 602
+    },
+    {
+      "anchor": 89,
+      "plan": {
+        "a": 89,
+        "b": 2,
+        "back": 66,
+        "start": 38
+      },
+      "primary": {
+        "current": {
+          "brier": 57753042278220,
+          "devices": 232,
+          "mse": 7488679626547
+        },
+        "decoy": {
+          "brier": 59459370733690,
+          "devices": 232,
+          "mse": 7462413780359
+        },
+        "fair": {
+          "brier": 58000000000000,
+          "devices": 232,
+          "mse": 12687500000000
+        },
+        "keep": {
+          "brier": 72500000000000,
+          "devices": 232,
+          "mse": 27187500000000
+        },
+        "partial": {
+          "brier": 56476532015940,
+          "devices": 232,
+          "mse": 5705618426784
+        },
+        "rate": {
+          "brier": 50097252437686,
+          "devices": 232,
+          "mse": 4784752437686
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2676880943543,
+          "devices": 28,
+          "mse": 673841411808
+        },
+        "decoy": {
+          "brier": 2707654845302,
+          "devices": 28,
+          "mse": 701615323603
+        },
+        "fair": {
+          "brier": 7000000000000,
+          "devices": 28,
+          "mse": 390625000000
+        },
+        "keep": {
+          "brier": 13375000000000,
+          "devices": 28,
+          "mse": 6765625000000
+        },
+        "partial": {
+          "brier": 2724396513785,
+          "devices": 28,
+          "mse": 730321010460
+        },
+        "rate": {
+          "brier": 8041626772599,
+          "devices": 28,
+          "mse": 1432251772599
+        }
+      },
+      "s": 603
+    },
+    {
+      "anchor": 16,
+      "plan": {
+        "a": 16,
+        "b": 66,
+        "back": 67,
+        "start": 33
+      },
+      "primary": {
+        "current": {
+          "brier": 62105169495387,
+          "devices": 252,
+          "mse": 9909611747891
+        },
+        "decoy": {
+          "brier": 64222264944887,
+          "devices": 252,
+          "mse": 9779669273264
+        },
+        "fair": {
+          "brier": 63000000000000,
+          "devices": 252,
+          "mse": 13781250000000
+        },
+        "keep": {
+          "brier": 78750000000000,
+          "devices": 252,
+          "mse": 29531250000000
+        },
+        "partial": {
+          "brier": 57397990211660,
+          "devices": 252,
+          "mse": 5474138408845
+        },
+        "rate": {
+          "brier": 54782537695401,
+          "devices": 252,
+          "mse": 5563787695401
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2197294082300,
+          "devices": 34,
+          "mse": 499976225069
+        },
+        "decoy": {
+          "brier": 2161482371299,
+          "devices": 34,
+          "mse": 496881142416
+        },
+        "fair": {
+          "brier": 8500000000000,
+          "devices": 34,
+          "mse": 500000000000
+        },
+        "keep": {
+          "brier": 16500000000000,
+          "devices": 34,
+          "mse": 8500000000000
+        },
+        "partial": {
+          "brier": 2261080629197,
+          "devices": 34,
+          "mse": 587246780025
+        },
+        "rate": {
+          "brier": 9115445765720,
+          "devices": 34,
+          "mse": 1115445765720
+        }
+      },
+      "s": 604
+    },
+    {
+      "anchor": 10,
+      "plan": {
+        "a": 10,
+        "b": 93,
+        "back": 65,
+        "start": 35
+      },
+      "primary": {
+        "current": {
+          "brier": 61345488477220,
+          "devices": 244,
+          "mse": 11783975627975
+        },
+        "decoy": {
+          "brier": 62134012767367,
+          "devices": 244,
+          "mse": 11361539576489
+        },
+        "fair": {
+          "brier": 61000000000000,
+          "devices": 244,
+          "mse": 13343750000000
+        },
+        "keep": {
+          "brier": 76250000000000,
+          "devices": 244,
+          "mse": 28593750000000
+        },
+        "partial": {
+          "brier": 56703768397266,
+          "devices": 244,
+          "mse": 7076797629767
+        },
+        "rate": {
+          "brier": 54567716216046,
+          "devices": 244,
+          "mse": 6911466216046
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 1600706148346,
+          "devices": 30,
+          "mse": 239086935991
+        },
+        "decoy": {
+          "brier": 1573291214832,
+          "devices": 30,
+          "mse": 232720582981
+        },
+        "fair": {
+          "brier": 7500000000000,
+          "devices": 30,
+          "mse": 546875000000
+        },
+        "keep": {
+          "brier": 14625000000000,
+          "devices": 30,
+          "mse": 7671875000000
+        },
+        "partial": {
+          "brier": 1752202342712,
+          "devices": 30,
+          "mse": 289309222593
+        },
+        "rate": {
+          "brier": 8596434625627,
+          "devices": 30,
+          "mse": 1643309625627
+        }
+      },
+      "s": 605
+    },
+    {
+      "anchor": 60,
+      "plan": {
+        "a": 60,
+        "b": 64,
+        "back": 62,
+        "start": 34
+      },
+      "primary": {
+        "current": {
+          "brier": 57169738188987,
+          "devices": 248,
+          "mse": 5823098207634
+        },
+        "decoy": {
+          "brier": 58694596166217,
+          "devices": 248,
+          "mse": 5803777290602
+        },
+        "fair": {
+          "brier": 62000000000000,
+          "devices": 248,
+          "mse": 13562500000000
+        },
+        "keep": {
+          "brier": 77500000000000,
+          "devices": 248,
+          "mse": 29062500000000
+        },
+        "partial": {
+          "brier": 53249677291905,
+          "devices": 248,
+          "mse": 2183479398616
+        },
+        "rate": {
+          "brier": 50327851523083,
+          "devices": 248,
+          "mse": 1890351523083
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2116751416035,
+          "devices": 28,
+          "mse": 440318458219
+        },
+        "decoy": {
+          "brier": 2293610768825,
+          "devices": 28,
+          "mse": 456950805567
+        },
+        "fair": {
+          "brier": 7000000000000,
+          "devices": 28,
+          "mse": 468750000000
+        },
+        "keep": {
+          "brier": 14500000000000,
+          "devices": 28,
+          "mse": 7968750000000
+        },
+        "partial": {
+          "brier": 2143039178374,
+          "devices": 28,
+          "mse": 465432819981
+        },
+        "rate": {
+          "brier": 8738555399563,
+          "devices": 28,
+          "mse": 2207305399563
+        }
+      },
+      "s": 606
+    },
+    {
+      "anchor": 23,
+      "plan": {
+        "a": 23,
+        "b": 46,
+        "back": 64,
+        "start": 34
+      },
+      "primary": {
+        "current": {
+          "brier": 58737395017744,
+          "devices": 248,
+          "mse": 8451806474317
+        },
+        "decoy": {
+          "brier": 60775069557612,
+          "devices": 248,
+          "mse": 8561471928805
+        },
+        "fair": {
+          "brier": 62000000000000,
+          "devices": 248,
+          "mse": 13562500000000
+        },
+        "keep": {
+          "brier": 77500000000000,
+          "devices": 248,
+          "mse": 29062500000000
+        },
+        "partial": {
+          "brier": 54901501119675,
+          "devices": 248,
+          "mse": 4830000291008
+        },
+        "rate": {
+          "brier": 52673553664233,
+          "devices": 248,
+          "mse": 4236053664233
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2177152070939,
+          "devices": 30,
+          "mse": 305626550044
+        },
+        "decoy": {
+          "brier": 2175853592108,
+          "devices": 30,
+          "mse": 299332225671
+        },
+        "fair": {
+          "brier": 7500000000000,
+          "devices": 30,
+          "mse": 375000000000
+        },
+        "keep": {
+          "brier": 14500000000000,
+          "devices": 30,
+          "mse": 7375000000000
+        },
+        "partial": {
+          "brier": 2310921090074,
+          "devices": 30,
+          "mse": 360822815171
+        },
+        "rate": {
+          "brier": 8484115813918,
+          "devices": 30,
+          "mse": 1359115813918
+        }
+      },
+      "s": 607
+    },
+    {
+      "anchor": 85,
+      "plan": {
+        "a": 85,
+        "b": 12,
+        "back": 61,
+        "start": 36
+      },
+      "primary": {
+        "current": {
+          "brier": 54823507189149,
+          "devices": 240,
+          "mse": 5357649116551
+        },
+        "decoy": {
+          "brier": 55790536962700,
+          "devices": 240,
+          "mse": 5635325184775
+        },
+        "fair": {
+          "brier": 60000000000000,
+          "devices": 240,
+          "mse": 13125000000000
+        },
+        "keep": {
+          "brier": 75000000000000,
+          "devices": 240,
+          "mse": 28125000000000
+        },
+        "partial": {
+          "brier": 53581083033656,
+          "devices": 240,
+          "mse": 3582651903505
+        },
+        "rate": {
+          "brier": 50664575841319,
+          "devices": 240,
+          "mse": 3789575841319
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2719799414300,
+          "devices": 25,
+          "mse": 745639955774
+        },
+        "decoy": {
+          "brier": 2831838357186,
+          "devices": 25,
+          "mse": 751398438134
+        },
+        "fair": {
+          "brier": 6250000000000,
+          "devices": 25,
+          "mse": 375000000000
+        },
+        "keep": {
+          "brier": 12250000000000,
+          "devices": 25,
+          "mse": 6375000000000
+        },
+        "partial": {
+          "brier": 2752794986887,
+          "devices": 25,
+          "mse": 769519737650
+        },
+        "rate": {
+          "brier": 7290346472399,
+          "devices": 25,
+          "mse": 1415346472399
+        }
+      },
+      "s": 608
+    },
+    {
+      "anchor": 41,
+      "plan": {
+        "a": 41,
+        "b": 22,
+        "back": 64,
+        "start": 39
+      },
+      "primary": {
+        "current": {
+          "brier": 53959070512466,
+          "devices": 228,
+          "mse": 6966426559882
+        },
+        "decoy": {
+          "brier": 55364803629808,
+          "devices": 228,
+          "mse": 6948397998378
+        },
+        "fair": {
+          "brier": 57000000000000,
+          "devices": 228,
+          "mse": 12468750000000
+        },
+        "keep": {
+          "brier": 71250000000000,
+          "devices": 228,
+          "mse": 26718750000000
+        },
+        "partial": {
+          "brier": 51026359350298,
+          "devices": 228,
+          "mse": 4057575214811
+        },
+        "rate": {
+          "brier": 47507792954885,
+          "devices": 228,
+          "mse": 2976542954885
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2766450658170,
+          "devices": 25,
+          "mse": 854675344237
+        },
+        "decoy": {
+          "brier": 2732842872981,
+          "devices": 25,
+          "mse": 851072289906
+        },
+        "fair": {
+          "brier": 6250000000000,
+          "devices": 25,
+          "mse": 312500000000
+        },
+        "keep": {
+          "brier": 11750000000000,
+          "devices": 25,
+          "mse": 5812500000000
+        },
+        "partial": {
+          "brier": 2772896851764,
+          "devices": 25,
+          "mse": 854024658127
+        },
+        "rate": {
+          "brier": 7306362899861,
+          "devices": 25,
+          "mse": 1368862899861
+        }
+      },
+      "s": 609
+    },
+    {
+      "anchor": 89,
+      "plan": {
+        "a": 89,
+        "b": 53,
+        "back": 66,
+        "start": 39
+      },
+      "primary": {
+        "current": {
+          "brier": 57239880264202,
+          "devices": 228,
+          "mse": 9316448159664
+        },
+        "decoy": {
+          "brier": 57986146380122,
+          "devices": 228,
+          "mse": 9119763772315
+        },
+        "fair": {
+          "brier": 57000000000000,
+          "devices": 228,
+          "mse": 12468750000000
+        },
+        "keep": {
+          "brier": 71250000000000,
+          "devices": 228,
+          "mse": 26718750000000
+        },
+        "partial": {
+          "brier": 51411485029036,
+          "devices": 228,
+          "mse": 3550298645112
+        },
+        "rate": {
+          "brier": 46863883444016,
+          "devices": 228,
+          "mse": 2332633444016
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2531831433963,
+          "devices": 27,
+          "mse": 474238889539
+        },
+        "decoy": {
+          "brier": 2553817576991,
+          "devices": 27,
+          "mse": 488202011614
+        },
+        "fair": {
+          "brier": 6750000000000,
+          "devices": 27,
+          "mse": 343750000000
+        },
+        "keep": {
+          "brier": 14250000000000,
+          "devices": 27,
+          "mse": 7843750000000
+        },
+        "partial": {
+          "brier": 2543703736538,
+          "devices": 27,
+          "mse": 483594972750
+        },
+        "rate": {
+          "brier": 7490497158741,
+          "devices": 27,
+          "mse": 1084247158741
+        }
+      },
+      "s": 610
+    },
+    {
+      "anchor": 29,
+      "plan": {
+        "a": 29,
+        "b": 40,
+        "back": 62,
+        "start": 34
+      },
+      "primary": {
+        "current": {
+          "brier": 59094595264788,
+          "devices": 248,
+          "mse": 7377284130697
+        },
+        "decoy": {
+          "brier": 62527667526833,
+          "devices": 248,
+          "mse": 8546921025289
+        },
+        "fair": {
+          "brier": 62000000000000,
+          "devices": 248,
+          "mse": 13562500000000
+        },
+        "keep": {
+          "brier": 77500000000000,
+          "devices": 248,
+          "mse": 29062500000000
+        },
+        "partial": {
+          "brier": 55611200533976,
+          "devices": 248,
+          "mse": 3894924396207
+        },
+        "rate": {
+          "brier": 51870090979080,
+          "devices": 248,
+          "mse": 3432590979080
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2430197433389,
+          "devices": 28,
+          "mse": 586513472296
+        },
+        "decoy": {
+          "brier": 2465114522730,
+          "devices": 28,
+          "mse": 587115471661
+        },
+        "fair": {
+          "brier": 7000000000000,
+          "devices": 28,
+          "mse": 406250000000
+        },
+        "keep": {
+          "brier": 14500000000000,
+          "devices": 28,
+          "mse": 7906250000000
+        },
+        "partial": {
+          "brier": 2472008060487,
+          "devices": 28,
+          "mse": 638499413756
+        },
+        "rate": {
+          "brier": 7758778588441,
+          "devices": 28,
+          "mse": 1165028588441
+        }
+      },
+      "s": 611
+    },
+    {
+      "anchor": 52,
+      "plan": {
+        "a": 52,
+        "b": 78,
+        "back": 60,
+        "start": 36
+      },
+      "primary": {
+        "current": {
+          "brier": 56946406152951,
+          "devices": 240,
+          "mse": 7748104190702
+        },
+        "decoy": {
+          "brier": 57893657180964,
+          "devices": 240,
+          "mse": 7414232106399
+        },
+        "fair": {
+          "brier": 60000000000000,
+          "devices": 240,
+          "mse": 13125000000000
+        },
+        "keep": {
+          "brier": 75000000000000,
+          "devices": 240,
+          "mse": 28125000000000
+        },
+        "partial": {
+          "brier": 52911570629189,
+          "devices": 240,
+          "mse": 4002583885916
+        },
+        "rate": {
+          "brier": 49341411813978,
+          "devices": 240,
+          "mse": 2466411813978
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2103574624825,
+          "devices": 24,
+          "mse": 314996562071
+        },
+        "decoy": {
+          "brier": 2106838485021,
+          "devices": 24,
+          "mse": 305183540182
+        },
+        "fair": {
+          "brier": 6000000000000,
+          "devices": 24,
+          "mse": 593750000000
+        },
+        "keep": {
+          "brier": 12000000000000,
+          "devices": 24,
+          "mse": 6593750000000
+        },
+        "partial": {
+          "brier": 2109315622552,
+          "devices": 24,
+          "mse": 325176103731
+        },
+        "rate": {
+          "brier": 6465916263523,
+          "devices": 24,
+          "mse": 1059666263523
+        }
+      },
+      "s": 612
+    },
+    {
+      "anchor": 57,
+      "plan": {
+        "a": 57,
+        "b": 17,
+        "back": 65,
+        "start": 36
+      },
+      "primary": {
+        "current": {
+          "brier": 57390696550174,
+          "devices": 240,
+          "mse": 5995301925909
+        },
+        "decoy": {
+          "brier": 58736617761305,
+          "devices": 240,
+          "mse": 6066858704549
+        },
+        "fair": {
+          "brier": 60000000000000,
+          "devices": 240,
+          "mse": 13125000000000
+        },
+        "keep": {
+          "brier": 75000000000000,
+          "devices": 240,
+          "mse": 28125000000000
+        },
+        "partial": {
+          "brier": 55883392139447,
+          "devices": 240,
+          "mse": 4106411375074
+        },
+        "rate": {
+          "brier": 49052824906288,
+          "devices": 240,
+          "mse": 2177824906288
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 1930356304744,
+          "devices": 29,
+          "mse": 331101238221
+        },
+        "decoy": {
+          "brier": 2069458971306,
+          "devices": 29,
+          "mse": 319668534906
+        },
+        "fair": {
+          "brier": 7250000000000,
+          "devices": 29,
+          "mse": 421875000000
+        },
+        "keep": {
+          "brier": 14125000000000,
+          "devices": 29,
+          "mse": 7296875000000
+        },
+        "partial": {
+          "brier": 1918865129182,
+          "devices": 29,
+          "mse": 353862234036
+        },
+        "rate": {
+          "brier": 8082267002411,
+          "devices": 29,
+          "mse": 1254142002411
+        }
+      },
+      "s": 613
+    },
+    {
+      "anchor": 12,
+      "plan": {
+        "a": 12,
+        "b": 58,
+        "back": 66,
+        "start": 35
+      },
+      "primary": {
+        "current": {
+          "brier": 56848630089583,
+          "devices": 244,
+          "mse": 6644923502595
+        },
+        "decoy": {
+          "brier": 59441022505221,
+          "devices": 244,
+          "mse": 6576388065215
+        },
+        "fair": {
+          "brier": 61000000000000,
+          "devices": 244,
+          "mse": 13343750000000
+        },
+        "keep": {
+          "brier": 76250000000000,
+          "devices": 244,
+          "mse": 28593750000000
+        },
+        "partial": {
+          "brier": 53093102994688,
+          "devices": 244,
+          "mse": 2617581613201
+        },
+        "rate": {
+          "brier": 49555023911137,
+          "devices": 244,
+          "mse": 1898773911137
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 1623814455011,
+          "devices": 31,
+          "mse": 303579993580
+        },
+        "decoy": {
+          "brier": 1746388387365,
+          "devices": 31,
+          "mse": 315575715776
+        },
+        "fair": {
+          "brier": 7750000000000,
+          "devices": 31,
+          "mse": 203125000000
+        },
+        "keep": {
+          "brier": 15625000000000,
+          "devices": 31,
+          "mse": 8078125000000
+        },
+        "partial": {
+          "brier": 1606463368119,
+          "devices": 31,
+          "mse": 316331246321
+        },
+        "rate": {
+          "brier": 8818860549701,
+          "devices": 31,
+          "mse": 1271985549701
+        }
+      },
+      "s": 614
+    },
+    {
+      "anchor": 3,
+      "plan": {
+        "a": 3,
+        "b": 60,
+        "back": 66,
+        "start": 35
+      },
+      "primary": {
+        "current": {
+          "brier": 57407251051230,
+          "devices": 244,
+          "mse": 8031315928425
+        },
+        "decoy": {
+          "brier": 58236039793252,
+          "devices": 244,
+          "mse": 7764804519514
+        },
+        "fair": {
+          "brier": 61000000000000,
+          "devices": 244,
+          "mse": 13343750000000
+        },
+        "keep": {
+          "brier": 76250000000000,
+          "devices": 244,
+          "mse": 28593750000000
+        },
+        "partial": {
+          "brier": 53527706743652,
+          "devices": 244,
+          "mse": 4340657383468
+        },
+        "rate": {
+          "brier": 52601440936536,
+          "devices": 244,
+          "mse": 4945190936536
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2576656679827,
+          "devices": 31,
+          "mse": 677790018331
+        },
+        "decoy": {
+          "brier": 2592658013649,
+          "devices": 31,
+          "mse": 679150061976
+        },
+        "fair": {
+          "brier": 7750000000000,
+          "devices": 31,
+          "mse": 468750000000
+        },
+        "keep": {
+          "brier": 14750000000000,
+          "devices": 31,
+          "mse": 7468750000000
+        },
+        "partial": {
+          "brier": 2590293648053,
+          "devices": 31,
+          "mse": 693539668937
+        },
+        "rate": {
+          "brier": 9112743318169,
+          "devices": 31,
+          "mse": 1831493318169
+        }
+      },
+      "s": 615
+    },
+    {
+      "anchor": 57,
+      "plan": {
+        "a": 57,
+        "b": 88,
+        "back": 65,
+        "start": 36
+      },
+      "primary": {
+        "current": {
+          "brier": 56393516709071,
+          "devices": 240,
+          "mse": 7115636068387
+        },
+        "decoy": {
+          "brier": 57302759641456,
+          "devices": 240,
+          "mse": 6985125591967
+        },
+        "fair": {
+          "brier": 60000000000000,
+          "devices": 240,
+          "mse": 13125000000000
+        },
+        "keep": {
+          "brier": 75000000000000,
+          "devices": 240,
+          "mse": 28125000000000
+        },
+        "partial": {
+          "brier": 52940761130015,
+          "devices": 240,
+          "mse": 3353296832606
+        },
+        "rate": {
+          "brier": 49978772484008,
+          "devices": 240,
+          "mse": 3103772484008
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2228650481440,
+          "devices": 29,
+          "mse": 593762948657
+        },
+        "decoy": {
+          "brier": 1684623868608,
+          "devices": 29,
+          "mse": 583202546290
+        },
+        "fair": {
+          "brier": 7250000000000,
+          "devices": 29,
+          "mse": 421875000000
+        },
+        "keep": {
+          "brier": 15625000000000,
+          "devices": 29,
+          "mse": 8796875000000
+        },
+        "partial": {
+          "brier": 2196399619295,
+          "devices": 29,
+          "mse": 591112355672
+        },
+        "rate": {
+          "brier": 8036276183819,
+          "devices": 29,
+          "mse": 1208151183819
+        }
+      },
+      "s": 616
+    },
+    {
+      "anchor": 70,
+      "plan": {
+        "a": 70,
+        "b": 7,
+        "back": 60,
+        "start": 35
+      },
+      "primary": {
+        "current": {
+          "brier": 60191881817646,
+          "devices": 244,
+          "mse": 10530268916283
+        },
+        "decoy": {
+          "brier": 61193338964806,
+          "devices": 244,
+          "mse": 10325229275982
+        },
+        "fair": {
+          "brier": 61000000000000,
+          "devices": 244,
+          "mse": 13343750000000
+        },
+        "keep": {
+          "brier": 76250000000000,
+          "devices": 244,
+          "mse": 28593750000000
+        },
+        "partial": {
+          "brier": 53876778095054,
+          "devices": 244,
+          "mse": 4503109649561
+        },
+        "rate": {
+          "brier": 50658193512120,
+          "devices": 244,
+          "mse": 3001943512120
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2322196763206,
+          "devices": 25,
+          "mse": 765643792106
+        },
+        "decoy": {
+          "brier": 1896578753856,
+          "devices": 25,
+          "mse": 763902977540
+        },
+        "fair": {
+          "brier": 6250000000000,
+          "devices": 25,
+          "mse": 437500000000
+        },
+        "keep": {
+          "brier": 12250000000000,
+          "devices": 25,
+          "mse": 6437500000000
+        },
+        "partial": {
+          "brier": 2360986662096,
+          "devices": 25,
+          "mse": 779834822469
+        },
+        "rate": {
+          "brier": 7514309804163,
+          "devices": 25,
+          "mse": 1701809804163
+        }
+      },
+      "s": 617
+    },
+    {
+      "anchor": 39,
+      "plan": {
+        "a": 39,
+        "b": 9,
+        "back": 66,
+        "start": 33
+      },
+      "primary": {
+        "current": {
+          "brier": 61476605044215,
+          "devices": 252,
+          "mse": 9470959301221
+        },
+        "decoy": {
+          "brier": 63095678821610,
+          "devices": 252,
+          "mse": 9425663761383
+        },
+        "fair": {
+          "brier": 63000000000000,
+          "devices": 252,
+          "mse": 13781250000000
+        },
+        "keep": {
+          "brier": 78750000000000,
+          "devices": 252,
+          "mse": 29531250000000
+        },
+        "partial": {
+          "brier": 55237147669468,
+          "devices": 252,
+          "mse": 3519415212377
+        },
+        "rate": {
+          "brier": 51934948083084,
+          "devices": 252,
+          "mse": 2716198083084
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2762374019500,
+          "devices": 33,
+          "mse": 731998377890
+        },
+        "decoy": {
+          "brier": 2779070207943,
+          "devices": 33,
+          "mse": 705727020342
+        },
+        "fair": {
+          "brier": 8250000000000,
+          "devices": 33,
+          "mse": 859375000000
+        },
+        "keep": {
+          "brier": 16625000000000,
+          "devices": 33,
+          "mse": 9234375000000
+        },
+        "partial": {
+          "brier": 2763820161563,
+          "devices": 33,
+          "mse": 739619213957
+        },
+        "rate": {
+          "brier": 9426280641287,
+          "devices": 33,
+          "mse": 2035655641287
+        }
+      },
+      "s": 618
+    },
+    {
+      "anchor": 79,
+      "plan": {
+        "a": 79,
+        "b": 31,
+        "back": 65,
+        "start": 34
+      },
+      "primary": {
+        "current": {
+          "brier": 57114886448064,
+          "devices": 248,
+          "mse": 6727290009399
+        },
+        "decoy": {
+          "brier": 57749083340739,
+          "devices": 248,
+          "mse": 6752703671189
+        },
+        "fair": {
+          "brier": 62000000000000,
+          "devices": 248,
+          "mse": 13562500000000
+        },
+        "keep": {
+          "brier": 77500000000000,
+          "devices": 248,
+          "mse": 29062500000000
+        },
+        "partial": {
+          "brier": 53716037633925,
+          "devices": 248,
+          "mse": 4011612858006
+        },
+        "rate": {
+          "brier": 52151716724689,
+          "devices": 248,
+          "mse": 3714216724689
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2253099257281,
+          "devices": 31,
+          "mse": 489568443654
+        },
+        "decoy": {
+          "brier": 2237453348954,
+          "devices": 31,
+          "mse": 502241687746
+        },
+        "fair": {
+          "brier": 7750000000000,
+          "devices": 31,
+          "mse": 500000000000
+        },
+        "keep": {
+          "brier": 14500000000000,
+          "devices": 31,
+          "mse": 7250000000000
+        },
+        "partial": {
+          "brier": 2314397592131,
+          "devices": 31,
+          "mse": 558369652272
+        },
+        "rate": {
+          "brier": 8811262952511,
+          "devices": 31,
+          "mse": 1561262952511
+        }
+      },
+      "s": 619
+    },
+    {
+      "anchor": 81,
+      "plan": {
+        "a": 81,
+        "b": 37,
+        "back": 62,
+        "start": 33
+      },
+      "primary": {
+        "current": {
+          "brier": 60876117532015,
+          "devices": 252,
+          "mse": 8759413876733
+        },
+        "decoy": {
+          "brier": 62958498659205,
+          "devices": 252,
+          "mse": 8975175124721
+        },
+        "fair": {
+          "brier": 63000000000000,
+          "devices": 252,
+          "mse": 13781250000000
+        },
+        "keep": {
+          "brier": 78750000000000,
+          "devices": 252,
+          "mse": 29531250000000
+        },
+        "partial": {
+          "brier": 56695716544534,
+          "devices": 252,
+          "mse": 4129084694217
+        },
+        "rate": {
+          "brier": 53410443678577,
+          "devices": 252,
+          "mse": 4191693678577
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 1638879138002,
+          "devices": 29,
+          "mse": 384829709783
+        },
+        "decoy": {
+          "brier": 1587662947225,
+          "devices": 29,
+          "mse": 385639311992
+        },
+        "fair": {
+          "brier": 7250000000000,
+          "devices": 29,
+          "mse": 531250000000
+        },
+        "keep": {
+          "brier": 13750000000000,
+          "devices": 29,
+          "mse": 7031250000000
+        },
+        "partial": {
+          "brier": 1662859152092,
+          "devices": 29,
+          "mse": 414280192774
+        },
+        "rate": {
+          "brier": 8039998776634,
+          "devices": 29,
+          "mse": 1321248776634
+        }
+      },
+      "s": 620
+    },
+    {
+      "anchor": 94,
+      "plan": {
+        "a": 94,
+        "b": 47,
+        "back": 64,
+        "start": 37
+      },
+      "primary": {
+        "current": {
+          "brier": 59269898871042,
+          "devices": 236,
+          "mse": 10906586357703
+        },
+        "decoy": {
+          "brier": 60844888504161,
+          "devices": 236,
+          "mse": 10906919929681
+        },
+        "fair": {
+          "brier": 59000000000000,
+          "devices": 236,
+          "mse": 12906250000000
+        },
+        "keep": {
+          "brier": 73750000000000,
+          "devices": 236,
+          "mse": 27656250000000
+        },
+        "partial": {
+          "brier": 53326930501301,
+          "devices": 236,
+          "mse": 5296428041964
+        },
+        "rate": {
+          "brier": 50861333272174,
+          "devices": 236,
+          "mse": 4767583272174
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2488712789368,
+          "devices": 27,
+          "mse": 635210985306
+        },
+        "decoy": {
+          "brier": 2470993726850,
+          "devices": 27,
+          "mse": 606043971600
+        },
+        "fair": {
+          "brier": 6750000000000,
+          "devices": 27,
+          "mse": 453125000000
+        },
+        "keep": {
+          "brier": 13375000000000,
+          "devices": 27,
+          "mse": 7078125000000
+        },
+        "partial": {
+          "brier": 2521991294946,
+          "devices": 27,
+          "mse": 668421702640
+        },
+        "rate": {
+          "brier": 8228186194209,
+          "devices": 27,
+          "mse": 1931311194209
+        }
+      },
+      "s": 621
+    },
+    {
+      "anchor": 38,
+      "plan": {
+        "a": 38,
+        "b": 91,
+        "back": 65,
+        "start": 38
+      },
+      "primary": {
+        "current": {
+          "brier": 55786387354900,
+          "devices": 232,
+          "mse": 9252906451222
+        },
+        "decoy": {
+          "brier": 56805496143729,
+          "devices": 232,
+          "mse": 9217659003525
+        },
+        "fair": {
+          "brier": 58000000000000,
+          "devices": 232,
+          "mse": 12687500000000
+        },
+        "keep": {
+          "brier": 72500000000000,
+          "devices": 232,
+          "mse": 27187500000000
+        },
+        "partial": {
+          "brier": 51589119892031,
+          "devices": 232,
+          "mse": 4885420312539
+        },
+        "rate": {
+          "brier": 49366703733247,
+          "devices": 232,
+          "mse": 4054203733247
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 1828404210296,
+          "devices": 27,
+          "mse": 267304551579
+        },
+        "decoy": {
+          "brier": 1785146687095,
+          "devices": 27,
+          "mse": 265621211694
+        },
+        "fair": {
+          "brier": 6750000000000,
+          "devices": 27,
+          "mse": 437500000000
+        },
+        "keep": {
+          "brier": 13250000000000,
+          "devices": 27,
+          "mse": 6937500000000
+        },
+        "partial": {
+          "brier": 1816474467985,
+          "devices": 27,
+          "mse": 275275135994
+        },
+        "rate": {
+          "brier": 7662663057523,
+          "devices": 27,
+          "mse": 1350163057523
+        }
+      },
+      "s": 622
+    },
+    {
+      "anchor": 92,
+      "plan": {
+        "a": 92,
+        "b": 28,
+        "back": 62,
+        "start": 32
+      },
+      "primary": {
+        "current": {
+          "brier": 63525629522884,
+          "devices": 256,
+          "mse": 10927082679289
+        },
+        "decoy": {
+          "brier": 65409590714085,
+          "devices": 256,
+          "mse": 10820970916482
+        },
+        "fair": {
+          "brier": 64000000000000,
+          "devices": 256,
+          "mse": 14000000000000
+        },
+        "keep": {
+          "brier": 80000000000000,
+          "devices": 256,
+          "mse": 30000000000000
+        },
+        "partial": {
+          "brier": 62197377755863,
+          "devices": 256,
+          "mse": 9082347829308
+        },
+        "rate": {
+          "brier": 58392998330892,
+          "devices": 256,
+          "mse": 8392998330892
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 1808339372612,
+          "devices": 30,
+          "mse": 400141958650
+        },
+        "decoy": {
+          "brier": 1428735790987,
+          "devices": 30,
+          "mse": 375806840034
+        },
+        "fair": {
+          "brier": 7500000000000,
+          "devices": 30,
+          "mse": 421875000000
+        },
+        "keep": {
+          "brier": 14375000000000,
+          "devices": 30,
+          "mse": 7296875000000
+        },
+        "partial": {
+          "brier": 1809964286246,
+          "devices": 30,
+          "mse": 419184128972
+        },
+        "rate": {
+          "brier": 8243757150641,
+          "devices": 30,
+          "mse": 1165632150641
+        }
+      },
+      "s": 623
+    },
+    {
+      "anchor": 27,
+      "plan": {
+        "a": 27,
+        "b": 89,
+        "back": 60,
+        "start": 36
+      },
+      "primary": {
+        "current": {
+          "brier": 56565710688052,
+          "devices": 240,
+          "mse": 7252154841197
+        },
+        "decoy": {
+          "brier": 57911234102752,
+          "devices": 240,
+          "mse": 7288080500405
+        },
+        "fair": {
+          "brier": 60000000000000,
+          "devices": 240,
+          "mse": 13125000000000
+        },
+        "keep": {
+          "brier": 75000000000000,
+          "devices": 240,
+          "mse": 28125000000000
+        },
+        "partial": {
+          "brier": 53404575928284,
+          "devices": 240,
+          "mse": 4140132628540
+        },
+        "rate": {
+          "brier": 50185167986663,
+          "devices": 240,
+          "mse": 3310167986663
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2846777501196,
+          "devices": 24,
+          "mse": 824585113673
+        },
+        "decoy": {
+          "brier": 2837731700808,
+          "devices": 24,
+          "mse": 828884982547
+        },
+        "fair": {
+          "brier": 6000000000000,
+          "devices": 24,
+          "mse": 453125000000
+        },
+        "keep": {
+          "brier": 10875000000000,
+          "devices": 24,
+          "mse": 5328125000000
+        },
+        "partial": {
+          "brier": 2841323278801,
+          "devices": 24,
+          "mse": 814551461771
+        },
+        "rate": {
+          "brier": 6867430817041,
+          "devices": 24,
+          "mse": 1320555817041
+        }
+      },
+      "s": 624
+    },
+    {
+      "anchor": 50,
+      "plan": {
+        "a": 50,
+        "b": 18,
+        "back": 63,
+        "start": 38
+      },
+      "primary": {
+        "current": {
+          "brier": 55888493292280,
+          "devices": 232,
+          "mse": 7581330203345
+        },
+        "decoy": {
+          "brier": 57448124918334,
+          "devices": 232,
+          "mse": 7665462925716
+        },
+        "fair": {
+          "brier": 58000000000000,
+          "devices": 232,
+          "mse": 12687500000000
+        },
+        "keep": {
+          "brier": 72500000000000,
+          "devices": 232,
+          "mse": 27187500000000
+        },
+        "partial": {
+          "brier": 53988056261819,
+          "devices": 232,
+          "mse": 5772742408482
+        },
+        "rate": {
+          "brier": 50220315652151,
+          "devices": 232,
+          "mse": 4907815652151
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2146715726247,
+          "devices": 25,
+          "mse": 579301959073
+        },
+        "decoy": {
+          "brier": 2130548633219,
+          "devices": 25,
+          "mse": 562480199881
+        },
+        "fair": {
+          "brier": 6250000000000,
+          "devices": 25,
+          "mse": 578125000000
+        },
+        "keep": {
+          "brier": 13375000000000,
+          "devices": 25,
+          "mse": 7703125000000
+        },
+        "partial": {
+          "brier": 2153846788268,
+          "devices": 25,
+          "mse": 597666946909
+        },
+        "rate": {
+          "brier": 7032499207723,
+          "devices": 25,
+          "mse": 1360624207723
+        }
+      },
+      "s": 625
+    },
+    {
+      "anchor": 85,
+      "plan": {
+        "a": 85,
+        "b": 10,
+        "back": 67,
+        "start": 35
+      },
+      "primary": {
+        "current": {
+          "brier": 58423825062669,
+          "devices": 244,
+          "mse": 9001365531950
+        },
+        "decoy": {
+          "brier": 59360776630527,
+          "devices": 244,
+          "mse": 8688175381921
+        },
+        "fair": {
+          "brier": 61000000000000,
+          "devices": 244,
+          "mse": 13343750000000
+        },
+        "keep": {
+          "brier": 76250000000000,
+          "devices": 244,
+          "mse": 28593750000000
+        },
+        "partial": {
+          "brier": 53777119581899,
+          "devices": 244,
+          "mse": 4095662303633
+        },
+        "rate": {
+          "brier": 51705572464520,
+          "devices": 244,
+          "mse": 4049322464520
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2763101044824,
+          "devices": 32,
+          "mse": 573935295987
+        },
+        "decoy": {
+          "brier": 2769235702720,
+          "devices": 32,
+          "mse": 578848463229
+        },
+        "fair": {
+          "brier": 8000000000000,
+          "devices": 32,
+          "mse": 359375000000
+        },
+        "keep": {
+          "brier": 17125000000000,
+          "devices": 32,
+          "mse": 9484375000000
+        },
+        "partial": {
+          "brier": 2779588702494,
+          "devices": 32,
+          "mse": 596350815230
+        },
+        "rate": {
+          "brier": 8981975822192,
+          "devices": 32,
+          "mse": 1341350822192
+        }
+      },
+      "s": 626
+    },
+    {
+      "anchor": 64,
+      "plan": {
+        "a": 64,
+        "b": 37,
+        "back": 65,
+        "start": 35
+      },
+      "primary": {
+        "current": {
+          "brier": 58897140613233,
+          "devices": 244,
+          "mse": 7974932262314
+        },
+        "decoy": {
+          "brier": 60484691352568,
+          "devices": 244,
+          "mse": 8082883505483
+        },
+        "fair": {
+          "brier": 61000000000000,
+          "devices": 244,
+          "mse": 13343750000000
+        },
+        "keep": {
+          "brier": 76250000000000,
+          "devices": 244,
+          "mse": 28593750000000
+        },
+        "partial": {
+          "brier": 55474194593299,
+          "devices": 244,
+          "mse": 4645218508535
+        },
+        "rate": {
+          "brier": 49762380637963,
+          "devices": 244,
+          "mse": 2106130637963
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2463975227649,
+          "devices": 30,
+          "mse": 580948595782
+        },
+        "decoy": {
+          "brier": 2472844838248,
+          "devices": 30,
+          "mse": 577060216707
+        },
+        "fair": {
+          "brier": 7500000000000,
+          "devices": 30,
+          "mse": 593750000000
+        },
+        "keep": {
+          "brier": 14750000000000,
+          "devices": 30,
+          "mse": 7843750000000
+        },
+        "partial": {
+          "brier": 2491632608508,
+          "devices": 30,
+          "mse": 604145237483
+        },
+        "rate": {
+          "brier": 7947791627759,
+          "devices": 30,
+          "mse": 1041541627759
+        }
+      },
+      "s": 627
+    },
+    {
+      "anchor": 54,
+      "plan": {
+        "a": 54,
+        "b": 1,
+        "back": 65,
+        "start": 37
+      },
+      "primary": {
+        "current": {
+          "brier": 58090527781392,
+          "devices": 236,
+          "mse": 9847311754249
+        },
+        "decoy": {
+          "brier": 59820158968598,
+          "devices": 236,
+          "mse": 9921385573117
+        },
+        "fair": {
+          "brier": 59000000000000,
+          "devices": 236,
+          "mse": 12906250000000
+        },
+        "keep": {
+          "brier": 73750000000000,
+          "devices": 236,
+          "mse": 27656250000000
+        },
+        "partial": {
+          "brier": 54404074462151,
+          "devices": 236,
+          "mse": 5902539162738
+        },
+        "rate": {
+          "brier": 51697417093527,
+          "devices": 236,
+          "mse": 5603667093527
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 1731975525502,
+          "devices": 28,
+          "mse": 220147189124
+        },
+        "decoy": {
+          "brier": 1751826145077,
+          "devices": 28,
+          "mse": 227666632227
+        },
+        "fair": {
+          "brier": 7000000000000,
+          "devices": 28,
+          "mse": 453125000000
+        },
+        "keep": {
+          "brier": 12875000000000,
+          "devices": 28,
+          "mse": 6328125000000
+        },
+        "partial": {
+          "brier": 1693449756045,
+          "devices": 28,
+          "mse": 251828433308
+        },
+        "rate": {
+          "brier": 7707441497229,
+          "devices": 28,
+          "mse": 1160566497229
+        }
+      },
+      "s": 628
+    },
+    {
+      "anchor": 24,
+      "plan": {
+        "a": 24,
+        "b": 89,
+        "back": 62,
+        "start": 37
+      },
+      "primary": {
+        "current": {
+          "brier": 53106795077317,
+          "devices": 236,
+          "mse": 6090461488703
+        },
+        "decoy": {
+          "brier": 54922296014649,
+          "devices": 236,
+          "mse": 6348051898836
+        },
+        "fair": {
+          "brier": 59000000000000,
+          "devices": 236,
+          "mse": 12906250000000
+        },
+        "keep": {
+          "brier": 73750000000000,
+          "devices": 236,
+          "mse": 27656250000000
+        },
+        "partial": {
+          "brier": 49970871961185,
+          "devices": 236,
+          "mse": 2965233138004
+        },
+        "rate": {
+          "brier": 48923816475582,
+          "devices": 236,
+          "mse": 2830066475582
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2400820674918,
+          "devices": 25,
+          "mse": 502900914834
+        },
+        "decoy": {
+          "brier": 2399927181592,
+          "devices": 25,
+          "mse": 512186108926
+        },
+        "fair": {
+          "brier": 6250000000000,
+          "devices": 25,
+          "mse": 406250000000
+        },
+        "keep": {
+          "brier": 11250000000000,
+          "devices": 25,
+          "mse": 5406250000000
+        },
+        "partial": {
+          "brier": 2400255818296,
+          "devices": 25,
+          "mse": 516925054785
+        },
+        "rate": {
+          "brier": 6861219264736,
+          "devices": 25,
+          "mse": 1017469264736
+        }
+      },
+      "s": 629
+    },
+    {
+      "anchor": 16,
+      "plan": {
+        "a": 16,
+        "b": 39,
+        "back": 62,
+        "start": 33
+      },
+      "primary": {
+        "current": {
+          "brier": 59968218122726,
+          "devices": 252,
+          "mse": 8835655879052
+        },
+        "decoy": {
+          "brier": 61476961021082,
+          "devices": 252,
+          "mse": 8703681649255
+        },
+        "fair": {
+          "brier": 63000000000000,
+          "devices": 252,
+          "mse": 13781250000000
+        },
+        "keep": {
+          "brier": 78750000000000,
+          "devices": 252,
+          "mse": 29531250000000
+        },
+        "partial": {
+          "brier": 54454188009126,
+          "devices": 252,
+          "mse": 3754305991470
+        },
+        "rate": {
+          "brier": 52687530050095,
+          "devices": 252,
+          "mse": 3468780050095
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2306593319767,
+          "devices": 29,
+          "mse": 580285924489
+        },
+        "decoy": {
+          "brier": 2253462551037,
+          "devices": 29,
+          "mse": 584527720099
+        },
+        "fair": {
+          "brier": 7250000000000,
+          "devices": 29,
+          "mse": 500000000000
+        },
+        "keep": {
+          "brier": 15000000000000,
+          "devices": 29,
+          "mse": 8250000000000
+        },
+        "partial": {
+          "brier": 2300131294841,
+          "devices": 29,
+          "mse": 596757273951
+        },
+        "rate": {
+          "brier": 8247888294359,
+          "devices": 29,
+          "mse": 1497888294359
+        }
+      },
+      "s": 630
+    },
+    {
+      "anchor": 71,
+      "plan": {
+        "a": 71,
+        "b": 46,
+        "back": 67,
+        "start": 35
+      },
+      "primary": {
+        "current": {
+          "brier": 61040315654355,
+          "devices": 244,
+          "mse": 10131801528096
+        },
+        "decoy": {
+          "brier": 64600393268133,
+          "devices": 244,
+          "mse": 10504885231753
+        },
+        "fair": {
+          "brier": 61000000000000,
+          "devices": 244,
+          "mse": 13343750000000
+        },
+        "keep": {
+          "brier": 76250000000000,
+          "devices": 244,
+          "mse": 28593750000000
+        },
+        "partial": {
+          "brier": 58496949518410,
+          "devices": 244,
+          "mse": 7208570328252
+        },
+        "rate": {
+          "brier": 55324112256796,
+          "devices": 244,
+          "mse": 7667862256796
+        }
+      },
+      "replace": {
+        "current": {
+          "brier": 2554392302697,
+          "devices": 32,
+          "mse": 693209572995
+        },
+        "decoy": {
+          "brier": 2538049381585,
+          "devices": 32,
+          "mse": 686710072894
+        },
+        "fair": {
+          "brier": 8000000000000,
+          "devices": 32,
+          "mse": 500000000000
+        },
+        "keep": {
+          "brier": 16500000000000,
+          "devices": 32,
+          "mse": 9000000000000
+        },
+        "partial": {
+          "brier": 2538733565434,
+          "devices": 32,
+          "mse": 695530577374
+        },
+        "rate": {
+          "brier": 8867989813450,
+          "devices": 32,
+          "mse": 1367989813450
+        }
+      },
+      "s": 631
+    }
+  ],
+  "timing": {
+    "current": {
+      "by_stream": [
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 7
+        },
+        {
+          "replacement": 10,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 12
+        },
+        {
+          "replacement": 14,
+          "scramble": null,
+          "sparse_drop": 12
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 5
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 17
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 25
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 18
+        },
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 18
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 5
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 15
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 17
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 8
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 12
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 16
+        },
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 13
+        },
+        {
+          "replacement": 10,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 19
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 20
+        },
+        {
+          "replacement": 10,
+          "scramble": null,
+          "sparse_drop": 16
+        },
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 21
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 23
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 10
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 7
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 10
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 5
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 20
+        }
+      ],
+      "replacement": {
+        "censored": 0,
+        "events": 32,
+        "median": 12.0
+      },
+      "scramble": {
+        "censored": 32,
+        "events": 0,
+        "median": null
+      },
+      "sparse_drop": {
+        "censored": 0,
+        "events": 32,
+        "median": 12.0
+      }
+    },
+    "decoy": {
+      "by_stream": [
+        {
+          "replacement": 14,
+          "scramble": null,
+          "sparse_drop": 7
+        },
+        {
+          "replacement": 10,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 6
+        },
+        {
+          "replacement": 14,
+          "scramble": null,
+          "sparse_drop": 33
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 5
+        },
+        {
+          "replacement": 10,
+          "scramble": null,
+          "sparse_drop": 17
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 25
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 18
+        },
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 18
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 5
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 22
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 17
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 17
+        },
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 17
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 16
+        },
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 13
+        },
+        {
+          "replacement": 9,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 19
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 20
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 16
+        },
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 21
+        },
+        {
+          "replacement": 10,
+          "scramble": null,
+          "sparse_drop": 29
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 10
+        },
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 7
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 10
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 5
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 20
+        }
+      ],
+      "replacement": {
+        "censored": 3,
+        "events": 29,
+        "median": 12
+      },
+      "scramble": {
+        "censored": 32,
+        "events": 0,
+        "median": null
+      },
+      "sparse_drop": {
+        "censored": 0,
+        "events": 32,
+        "median": 14.5
+      }
+    },
+    "partial": {
+      "by_stream": [
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 7
+        },
+        {
+          "replacement": 10,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 12
+        },
+        {
+          "replacement": 14,
+          "scramble": null,
+          "sparse_drop": 36
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 8
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 17
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 33
+        },
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 18
+        },
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 22
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 18
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 13
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 22
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 17
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 17
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 17
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 16
+        },
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 13
+        },
+        {
+          "replacement": 10,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 19
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 20
+        },
+        {
+          "replacement": 10,
+          "scramble": null,
+          "sparse_drop": 16
+        },
+        {
+          "replacement": 13,
+          "scramble": null,
+          "sparse_drop": 21
+        },
+        {
+          "replacement": 10,
+          "scramble": null,
+          "sparse_drop": 29
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 10
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 7
+        },
+        {
+          "replacement": 11,
+          "scramble": null,
+          "sparse_drop": 35
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 28
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 4
+        },
+        {
+          "replacement": 12,
+          "scramble": null,
+          "sparse_drop": 20
+        }
+      ],
+      "replacement": {
+        "censored": 0,
+        "events": 32,
+        "median": 12.0
+      },
+      "scramble": {
+        "censored": 32,
+        "events": 0,
+        "median": null
+      },
+      "sparse_drop": {
+        "censored": 0,
+        "events": 32,
+        "median": 17.0
+      }
+    },
+    "rate": {
+      "by_stream": [
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": null
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": null
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": null
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 36
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 45
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 19
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": null
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 54
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 22
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 18
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 13
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": null
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 24
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": null
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 58
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": null
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": null
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 16
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 46
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 13
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 37
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 30
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": null
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 18
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": null
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": null
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 49
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 13
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": null
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 28
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 22
+        },
+        {
+          "replacement": null,
+          "scramble": null,
+          "sparse_drop": 26
+        }
+      ],
+      "replacement": {
+        "censored": 32,
+        "events": 0,
+        "median": null
+      },
+      "scramble": {
+        "censored": 32,
+        "events": 0,
+        "median": null
+      },
+      "sparse_drop": {
+        "censored": 12,
+        "events": 20,
+        "median": 25.0
+      }
+    }
+  }
+}

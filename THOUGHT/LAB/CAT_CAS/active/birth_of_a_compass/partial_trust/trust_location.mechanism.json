@@ -1,0 +1,78 @@
+{
+  "mechanism_id": "trust_location",
+  "title": "Measure the benefit of site-specific confidence",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/partial_trust/Trust.lean",
+  "entry_object": "history",
+  "exit_object": "location",
+  "objects": [
+    {
+      "object_id": "history",
+      "description": "One uniformly selected bit of evidence per sensor.",
+      "fields": [
+        {
+          "name": "budget",
+          "label": "budget",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "probe_count"
+          },
+          "lower": 1,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "budget": 1
+      }
+    },
+    {
+      "object_id": "location",
+      "description": "Possible reliability weights added to the predictor.",
+      "fields": [
+        {
+          "name": "levels",
+          "label": "levels",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "rate_count"
+          },
+          "lower": 16,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "levels": 16
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "trust_location",
+      "src": "history",
+      "dst": "location",
+      "law_expr": "The squared error saved by predicting positions separately equals twice the covariance with correctness minus the variance of those probabilities.",
+      "provenance": "derived",
+      "domain_proof_id": "Trust.location_gain",
+      "assumptions": [
+        "Probabilities are expressed as confidence in a common reference sign pattern",
+        "The 16 estimates share a positive denominator",
+        "The sums encode agreement counts, squared numerators and numerators on hits",
+        "One uniform site is drawn after predictions are fixed"
+      ]
+    }
+  ]
+}

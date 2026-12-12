@@ -154,6 +154,13 @@ A fixed half-audit mix scored better on 18 of 24 streams. With only two
 changed answers, the learned policy found the change in every stream
 and abandoned a rule that was still 87.5% correct in 23 of them.
 
+[Partial trust](partial_trust/README.md) estimates how much of a rule
+survives a contradiction. Tracking the agreement rate alone scored best
+on scattered exceptions. Two worlds then gave identical hit and miss
+histories. Using the sites of those errors, the Compass acquired a
+replacement rule in all 32 coherent streams and none of their shuffled
+twins. A single paid observation can estimate whether location helps.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

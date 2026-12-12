@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "trust_history",
+  "title": "Track the remaining reliability of a reference rule",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/partial_trust/Trust.lean",
+  "entry_object": "reference",
+  "exit_object": "history",
+  "objects": [
+    {
+      "object_id": "reference",
+      "description": "Positions per withheld face.",
+      "fields": [
+        {
+          "name": "sites",
+          "label": "sites",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "position_count"
+          },
+          "lower": 16,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "sites": 16
+      }
+    },
+    {
+      "object_id": "history",
+      "description": "One uniformly selected bit of evidence per sensor.",
+      "fields": [
+        {
+          "name": "budget",
+          "label": "budget",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "probe_count"
+          },
+          "lower": 1,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "budget": 1
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "trust_history",
+      "src": "reference",
+      "dst": "history",
+      "law_expr": "Two deterministic scalar trackers with the same start and the same hit bits have identical states at each subsequent sensor.",
+      "provenance": "derived",
+      "domain_proof_id": "Trust.scalar_path",
+      "assumptions": [
+        "A within-sign permutation transports the truth in the paired controls",
+        "The scalar tracker sees the agreement bit alone",
+        "Both buyers have the same initial state and one comparison each"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "direct": {
+    "dependencies": {
+      "Trust.audit_sum": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Trust.average_likelihood": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Trust.best_common": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Trust.center": [],
+      "Trust.equal_hit": [],
+      "Trust.fallback_mass": [],
+      "Trust.location_gain": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Trust.mean_floor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Trust.scalar_path": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Trust.sparse": []
+    },
+    "lock_sha256": "85b8d44a88b54a8b09b9e25d25aca8eaef45ce8168b19dab2237161e0796e65b",
+    "sha256": "bc241378328fce78ccb1ac005e808413c0ea67822b202e176d0affdb76b15aed",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "730506353db6235a4139818a7f12b296d63a43ba9c8cc7f3f843b22c1721eec4",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "trust_history.mechanism.json",
+    "mechanism_id": "trust_history",
+    "mechanism_receipt_hash": "1645ef280c4e05e544e3ce036fe93fcbd8d614c40b4eb0f8c957b9cb82442dfd",
+    "numerical_results": [
+      {
+        "actual": 16.0,
+        "description": "Exact replay of sites",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sites"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact replay of budget",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "budget"
+      },
+      {
+        "actual": 23040.0,
+        "description": "Exact replay of purchases",
+        "error": null,
+        "passed": true,
+        "predicted": 23040.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "purchases"
+      },
+      {
+        "actual": 512.0,
+        "description": "Exact replay of warmup",
+        "error": null,
+        "passed": true,
+        "predicted": 512.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "warmup"
+      },
+      {
+        "actual": 915.0,
+        "description": "Exact replay of paired",
+        "error": null,
+        "passed": true,
+        "predicted": 915.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "paired"
+      },
+      {
+        "actual": 915.0,
+        "description": "Exact replay of equal",
+        "error": null,
+        "passed": true,
+        "predicted": 915.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "equal"
+      },
+      {
+        "actual": 792.0,
+        "description": "Exact replay of distinct",
+        "error": null,
+        "passed": true,
+        "predicted": 792.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "distinct"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of reference",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reference"
+      },
+      {
+        "actual": 3072.0,
+        "description": "Exact replay of sensors",
+        "error": null,
+        "passed": true,
+        "predicted": 3072.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sensors"
+      },
+      {
+        "actual": 138240.0,
+        "description": "Exact replay of forecasts",
+        "error": null,
+        "passed": true,
+        "predicted": 138240.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "forecasts"
+      },
+      {
+        "actual": 108.0,
+        "description": "Exact replay of rows",
+        "error": null,
+        "passed": true,
+        "predicted": 108.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "rows"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of bad",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "bad"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of missing",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "missing"
+      },
+      {
+        "actual": 100663296.0,
+        "description": "Exact replay of reads",
+        "error": null,
+        "passed": true,
+        "predicted": 100663296.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reads"
+      },
+      {
+        "actual": 100663296.0,
+        "description": "Exact replay of bytes",
+        "error": null,
+        "passed": true,
+        "predicted": 100663296.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "bytes"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of acquisition",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "acquisition"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of scramble",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "scramble"
+      },
+      {
+        "actual": 260446878489980.0,
+        "description": "Exact replay of rate_loss",
+        "error": null,
+        "passed": true,
+        "predicted": 260446878489980.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "rate_loss"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of acquired_by_current",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "acquired_by_current"
+      }
+    ],
+    "record_sha256": "cf2b4c43d6addc9cc40f9ebcafbdd6ac80ae544b0ad516a5c9183a3d8a43e7d8",
+    "upstream_receipt_hash": ""
+  },
+  "metrics": {
+    "acquired_by_current": 32,
+    "acquisition": 32,
+    "bad": 0,
+    "budget": 1,
+    "bytes": 100663296,
+    "distinct": 792,
+    "equal": 915,
+    "forecasts": 138240,
+    "missing": 0,
+    "paired": 915,
+    "purchases": 23040,
+    "rate_loss": 260446878489980,
+    "reads": 100663296,
+    "reference": 32,
+    "rows": 108,
+    "scramble": 0,
+    "sensors": 3072,
+    "sites": 16,
+    "warmup": 512
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "730506353db6235a4139818a7f12b296d63a43ba9c8cc7f3f843b22c1721eec4",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "trust_history.mechanism.json",
+      "mechanism_id": "trust_history",
+      "mechanism_receipt_hash": "1645ef280c4e05e544e3ce036fe93fcbd8d614c40b4eb0f8c957b9cb82442dfd",
+      "numerical_tests_passed": 19,
+      "numerical_tests_run": 19,
+      "producer": "formalgen_evidence",
+      "record_sha256": "cf2b4c43d6addc9cc40f9ebcafbdd6ac80ae544b0ad516a5c9183a3d8a43e7d8"
+    },
+    "operation": "evidence_trust_history",
+    "parent_receipt_hash": "1645ef280c4e05e544e3ce036fe93fcbd8d614c40b4eb0f8c957b9cb82442dfd",
+    "post_sha256": "63e086f8ed47c7fbb0d06451e17504c2e6d52b6a29015f1c84bdea8556fd01fd",
+    "pre_sha256": "cf2b4c43d6addc9cc40f9ebcafbdd6ac80ae544b0ad516a5c9183a3d8a43e7d8",
+    "pure_catalytic": false,
+    "receipt_hash": "1c71a64764442ffb84ef29a7b9eeb589bdc18e2f6bde9937256f687530c59d61",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "records_sha256": "f897251c57d954316984ba0de79e57d24ae55a90fa2ea25bead585dc8dee2a41",
+  "tape_sha256": "93dce2e01f8de670f9b9610ea559eb2e1bb156d0442fc70a24954d91bf64766c"
+}
