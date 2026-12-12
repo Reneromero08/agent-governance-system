@@ -1,0 +1,79 @@
+{
+  "covered": 128,
+  "methods": {
+    "eight": {
+      "by_actual_errors": {
+        "0": {
+          "correct": 16
+        },
+        "1": {
+          "correct": 128
+        },
+        "2": {
+          "invalid": 448
+        }
+      },
+      "expected_cost": 20.0,
+      "iid_02": {
+        "correct": 0.9896631079113216,
+        "invalid": 0.0099297008054272,
+        "wrong": 0.0004071912832512
+      },
+      "maximum_cost": 20
+    },
+    "repeat": {
+      "by_actual_errors": {
+        "0": {
+          "correct": 16
+        },
+        "1": {
+          "correct": 112
+        },
+        "2": {
+          "invalid": 448
+        }
+      },
+      "expected_cost": 16.30130688,
+      "iid_02": {
+        "correct": 0.9896631079113216,
+        "invalid": 0.010123998976,
+        "wrong": 0.0002128931126784
+      },
+      "maximum_cost": 19
+    },
+    "seven": {
+      "by_actual_errors": {
+        "0": {
+          "correct": 16
+        },
+        "1": {
+          "correct": 112
+        },
+        "2": {
+          "wrong": 336
+        }
+      },
+      "expected_cost": 16.0,
+      "iid_02": {
+        "correct": 0.992143467008,
+        "invalid": 0.0,
+        "wrong": 0.007856532992
+      },
+      "maximum_cost": 16
+    }
+  },
+  "primary_sha256": "5d5d7dbb1283a86c60d790fa9aaab0da9b700f37960c7a20ad63d696c1e6154f",
+  "robust_eight": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  ],
+  "source_sha256": "1a1bdd5fba7b67c645091606e0f3262cb6391ee5b9d12a3c0cdf8762e81e3896"
+}

@@ -95,6 +95,12 @@ cases and withheld in the other 120 under a per-handle error bound.
 If the intervention follows the same faulty meter, two worlds can
 give identical evidence while requiring opposite judgments.
 
+[Independent routes](independent_routes/README.md) separates shared
+controls from access to the task. Local displays recover which
+switches share a register but leave attachment unresolved. With a
+trusted task response the Compass can combine two partial routes
+when neither reaches both disputed inputs.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

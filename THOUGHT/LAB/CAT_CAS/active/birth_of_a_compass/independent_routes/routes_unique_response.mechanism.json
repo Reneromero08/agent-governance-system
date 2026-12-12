@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "routes_unique_response",
+  "title": "Recover a subset of controls from seven readings",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/independent_routes/Routes.lean",
+  "entry_object": "experiments",
+  "exit_object": "responses",
+  "objects": [
+    {
+      "object_id": "experiments",
+      "description": "Task worlds crossed with stable four-endpoint layouts.",
+      "fields": [
+        {
+          "name": "trials",
+          "label": "trials",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "trials_count"
+          },
+          "lower": 12180,
+          "upper": 12180
+        }
+      ],
+      "witness": {
+        "trials": 12180
+      }
+    },
+    {
+      "object_id": "responses",
+      "description": "Stable trials with the correct subset of controls reaching the ordinary receiver.",
+      "fields": [
+        {
+          "name": "matched",
+          "label": "matched",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "matched_count"
+          },
+          "lower": 12180,
+          "upper": 12180
+        }
+      ],
+      "witness": {
+        "matched": 12180
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "routes_unique_response",
+      "src": "experiments",
+      "dst": "responses",
+      "law_expr": "A seven-bit response within one error of a sign-adjusted schedule determines the control subset uniquely.",
+      "provenance": "derived",
+      "domain_proof_id": "Routes.unique_response",
+      "assumptions": [
+        "The receiver reads the same masked event under the seven commands.",
+        "At most one bit changes in a trace."
+      ]
+    }
+  ]
+}

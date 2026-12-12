@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "routes_attachment",
+  "title": "Infer shared bank membership from matching control responses",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/independent_routes/Routes.lean",
+  "entry_object": "responses",
+  "exit_object": "links",
+  "objects": [
+    {
+      "object_id": "responses",
+      "description": "Stable trials with the correct subset of controls reaching the ordinary receiver.",
+      "fields": [
+        {
+          "name": "matched",
+          "label": "matched",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "matched_count"
+          },
+          "lower": 12180,
+          "upper": 12180
+        }
+      ],
+      "witness": {
+        "matched": 12180
+      }
+    },
+    {
+      "object_id": "links",
+      "description": "Stable trials where all four responses identified the complete control partition.",
+      "fields": [
+        {
+          "name": "identified",
+          "label": "identified",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "identified_count"
+          },
+          "lower": 12180,
+          "upper": 12180
+        }
+      ],
+      "witness": {
+        "identified": 12180
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "routes_attachment",
+      "src": "responses",
+      "dst": "links",
+      "law_expr": "Every pair of compatible layouts gives the same three attachment decisions for a receiver.",
+      "provenance": "derived",
+      "domain_proof_id": "Routes.attachment",
+      "assumptions": [
+        "All three controls toggle their bank reversibly and shared actions cancel in pairs.",
+        "Each receiver observes its actual bank under the intervention."
+      ]
+    }
+  ]
+}

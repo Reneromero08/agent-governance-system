@@ -1,0 +1,199 @@
+{
+  "direct": {
+    "dependencies": {
+      "Routes.attachment": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Routes.bit_confirmed": [],
+      "Routes.bit_triangle": [],
+      "Routes.checked_bound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Routes.compose": [],
+      "Routes.no_reliable_judge": [
+        "propext"
+      ],
+      "Routes.recheck": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Routes.separated": [],
+      "Routes.triangle": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Routes.unique_response": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Routes.without_task": [
+        "propext"
+      ]
+    },
+    "lock_sha256": "0a4537aceeb1213ef35ea47e448475a34a47018f2e7ef1891acc54e333770f2f",
+    "sha256": "1c35ed6eda932848ef5c4a624a3cfaf6475d76978edcfd65c6bc797f0725e140",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "followup_sha256": "3aa0c0505f2984879ae4edb52e0275d60a9498913d1f918eaf2219fcb2b00aa7",
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "64314acf942c3302401603c9b026697db0c0e1802b7db944b58dc5102ba992ee",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "routes_unique_response.mechanism.json",
+    "mechanism_id": "routes_unique_response",
+    "mechanism_receipt_hash": "eb4067c341c4e276d92a067123184fe4b72f560637e4cacd832e8cee3dec5006",
+    "numerical_results": [
+      {
+        "actual": 12180.0,
+        "description": "Exact replay of trials",
+        "error": null,
+        "passed": true,
+        "predicted": 12180.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "trials"
+      },
+      {
+        "actual": 12180.0,
+        "description": "Exact replay of matched",
+        "error": null,
+        "passed": true,
+        "predicted": 12180.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "matched"
+      },
+      {
+        "actual": 812.0,
+        "description": "Exact replay of worlds",
+        "error": null,
+        "passed": true,
+        "predicted": 812.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "worlds"
+      },
+      {
+        "actual": 812.0,
+        "description": "Exact replay of classified",
+        "error": null,
+        "passed": true,
+        "predicted": 812.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "classified"
+      },
+      {
+        "actual": 128.0,
+        "description": "Exact replay of code_trials",
+        "error": null,
+        "passed": true,
+        "predicted": 128.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "code_trials"
+      },
+      {
+        "actual": 3.0,
+        "description": "Exact replay of distance",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "distance"
+      },
+      {
+        "actual": 12180.0,
+        "description": "Exact replay of local",
+        "error": null,
+        "passed": true,
+        "predicted": 12180.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "local"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of blind",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "blind"
+      },
+      {
+        "actual": 128.0,
+        "description": "Exact replay of coverage",
+        "error": null,
+        "passed": true,
+        "predicted": 128.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "coverage"
+      },
+      {
+        "actual": 336.0,
+        "description": "Exact replay of silent",
+        "error": null,
+        "passed": true,
+        "predicted": 336.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "silent"
+      },
+      {
+        "actual": 448.0,
+        "description": "Exact replay of rejected",
+        "error": null,
+        "passed": true,
+        "predicted": 448.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "rejected"
+      }
+    ],
+    "record_sha256": "4a6b85e24aff3400a970677b044ecfd41482a4fc8d1f3377d78f6bc7f715f5fa",
+    "upstream_receipt_hash": ""
+  },
+  "journal_sha256": "da8ab88f143aa1a13926efc7aa9324d088b76704927db9939e5f2e4cd997c436",
+  "metrics": {
+    "blind": 0,
+    "classified": 812,
+    "code_trials": 128,
+    "coverage": 128,
+    "distance": 3,
+    "local": 12180,
+    "matched": 12180,
+    "rejected": 448,
+    "silent": 336,
+    "trials": 12180,
+    "worlds": 812
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "64314acf942c3302401603c9b026697db0c0e1802b7db944b58dc5102ba992ee",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "routes_unique_response.mechanism.json",
+      "mechanism_id": "routes_unique_response",
+      "mechanism_receipt_hash": "eb4067c341c4e276d92a067123184fe4b72f560637e4cacd832e8cee3dec5006",
+      "numerical_tests_passed": 11,
+      "numerical_tests_run": 11,
+      "producer": "formalgen_evidence",
+      "record_sha256": "4a6b85e24aff3400a970677b044ecfd41482a4fc8d1f3377d78f6bc7f715f5fa"
+    },
+    "operation": "evidence_routes_unique_response",
+    "parent_receipt_hash": "eb4067c341c4e276d92a067123184fe4b72f560637e4cacd832e8cee3dec5006",
+    "post_sha256": "137fffa0f67bd4d19d087b46877483b50f32d8067f57bf376cd62601540ad57e",
+    "pre_sha256": "4a6b85e24aff3400a970677b044ecfd41482a4fc8d1f3377d78f6bc7f715f5fa",
+    "pure_catalytic": false,
+    "receipt_hash": "c2027878d7e19e1f485d294e6917e8aaeeeefb5e238fcc791295bfbd8fb320e0",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}
