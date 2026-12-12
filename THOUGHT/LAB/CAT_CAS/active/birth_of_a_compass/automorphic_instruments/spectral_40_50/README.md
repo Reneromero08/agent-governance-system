@@ -34,6 +34,8 @@ Add only the weight at prime 19. Reuse the sealed wave observations, the matchin
 
 State 108 came closest to the cutoff, with an intended gap of .029157225. The closest wrong pair was .151170162 away. The median fourth-root error was .00334447 and the maximum was .01439160. The replay recomputed the 900 first-three distances and the fourth-root decisions. [Eight-prime predictions and per-state scores](eight_prime.json)
 
+The [50 to 60 transfer run](../spectral_50_60/README.md) got 35/38 end to end at the same cutoff, with the correct state ranked first on all 38 queries.
+
 ## Independent reference and verification
 
 The [Mellin reference](../five_prime_validation/MELLIN_PROTOCOL.md) computed its own brackets with a larger coefficient packet, using two quadrature and scanning schedules. Both schedules agreed for all 30 states within the registered tolerance. The calculation reproduced all four ordinates for each of the four old benchmark states within `4.7e-14`. Wave-to-reference discrepancies in the new band were at most `5.12e-7` on the first three ordinates and `7.88e-7` on the fourth. These are numerical estimates using rounded catalogue inputs, with results checked under two resolutions. [Reference estimates](references.json) · [Published benchmark](https://arxiv.org/abs/1703.08863)
