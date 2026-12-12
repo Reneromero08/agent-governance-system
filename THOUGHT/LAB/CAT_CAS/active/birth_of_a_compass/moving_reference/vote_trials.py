@@ -160,7 +160,8 @@ def evaluate():
                 totals[name][label].update(scores)
         devices.append(dict(seed=device.seed, results=results))
 
-    shared = sum(prior["setup"].values())
+    # discovery already includes each single-pulse anchor search.
+    shared = prior["setup"]["discovery"] + prior["setup"]["chart_pulses"]
     require(pop.receipt(tape) == prior["tape"], "Training discrepancy")
     comparison = {}
     primary = True
