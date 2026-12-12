@@ -1,6 +1,6 @@
-# Six and seven primes on the 40 to 50 Maass band
+# Six, seven, and eight primes on the 40 to 50 Maass band
 
-**Seven primes identified 27 of 30 states at .03. All 30 of its fourth-root predictions were within .03 when scored with the true labels.** The three end-to-end misses all came from the identification step.
+**Eight primes identified all 30 states at .03 and predicted all 30 fourth roots within .03 of the independent reference.** Seven primes identified 27 states. All 30 of its fourth-root predictions were within .03 when scored with the true labels.
 
 FRAME: calibration
 CARRIER: catalytic_tape
@@ -16,8 +16,9 @@ The [registered panel](PROTOCOL.md) used all 30 published odd level-one states w
 |---:|---:|---:|---:|---:|---:|
 | 6 | 22/30 | 0 | 22/30 | 27/30 | .05389956 |
 | 7 | 27/30 | 0 | 27/30 | 30/30 | .02599503 |
+| 8 | 30/30 | 0 | 30/30 | 30/30 | .01439160 |
 
-Both budgets ranked the intended match uniquely first for all 30 queries. For seven primes the closest wrong pair was .136378964 away. The three intended pairs below missed the .03 identification cutoff.
+Six and seven primes each ranked the intended match uniquely first for all 30 queries. For seven primes the closest wrong pair was .136378964 away. The three intended pairs below missed the .03 identification cutoff.
 
 | State | Largest first-three difference | Fourth error at the true label |
 |---:|---:|---:|
@@ -26,6 +27,12 @@ Both budgets ranked the intended match uniquely first for all 30 queries. For se
 | 103 | .036358683 | .024723530 |
 
 State 100 passed the matching cutoff with six primes at .026935579 and exceeded it with seven. The seventh weight improved coverage across the panel while shifting that individual fingerprint outside the tolerance. [Per-state scores](results.json)
+
+## Eight-prime follow-up
+
+Add only the weight at prime 19. Reuse the sealed wave observations, the matching rule, the .03 cutoff and the 30 independent Mellin references. The eighth weight recovered all three states missed at seven. Their three-root discrepancies fell to .010111896, .019000764 and .007068775, respectively.
+
+State 108 came closest to the cutoff, with an intended gap of .029157225. The closest wrong pair was .151170162 away. The median fourth-root error was .00334447 and the maximum was .01439160. The replay recomputed the 900 first-three distances and the fourth-root decisions. [Eight-prime predictions and per-state scores](eight_prime.json)
 
 ## Independent reference and verification
 
@@ -42,6 +49,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python3 -B run.py predict --check
 python3 -B run.py reference --check
 python3 -B run.py evaluate --check
+python3 -B eight_prime.py --check
 ```
 
 carrier: catalytic_tape
