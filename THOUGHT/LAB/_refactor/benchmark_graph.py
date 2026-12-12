@@ -68,7 +68,19 @@ def benchmark(db):
     experiment = cat / "2_substrate_expansion/12_structured_tape_acceleration/eigenmode_caching.py"
     adapter = mera / "9_catalytic_graph_loader.py"
     shared = holo / "weights/pipeline/02_wormhole/9_catalytic_graph_loader.py"
+    audio = cat / "dormant_gold/d02_audio_phase_lane"
+    wave = audio / "waveform_refs"
+    recursive = audio / "recursive_ising_refs"
+    loop = wave / "audio_catalytic_wave_loop_v1/catalytic_wave_loop_reference.py"
+    operator = recursive / "audio_recursive_wave_operator_v1/recursive_wave_operator_reference.py"
+    ising = recursive / "audio_recursive_catalytic_ising_v1/recursive_catalytic_ising_reference.py"
+    integrated = wave / "audio_integrated_catalytic_computation_v1/integrated_catalytic_computation_reference.py"
+    heldout = recursive / "audio_catalytic_waveform_ising_heldout_v1/heldout_generalization_reference.py"
+    freeze = recursive / "audio_catalytic_waveform_ising_v3/V3_FREEZE.json"
     controls = {
+        "audio_freeze": has(freeze, integrated, "frozen_input"),
+        "audio_chain": all(has(src, dst, "audio_input") for src, dst in
+                           ((heldout, integrated), (integrated, ising), (ising, loop), (loop, operator))),
         "eigenmode_to_loader": has(experiment, adapter, "imports") and has(adapter, shared, "imports"),
         "law": has("README.md", "LAW/CANON/CONSTITUTION/CONTRACT.md", "links"),
         "navigation": has("README.md", "NAVIGATION/PROOFS/COMPRESSION/COMPRESSION_PROOF_REPORT.md", "mentions"),

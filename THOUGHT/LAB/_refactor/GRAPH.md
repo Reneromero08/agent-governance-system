@@ -85,20 +85,52 @@ was unavailable locally. The new manifest keeps the original model metadata
 and changes the two path fields. The checks used small CPU fixtures and
 did not revalidate the archived weights or historical research claims.
 
+### Audio references · 2026-12-12
+
+The [wave loop](../CAT_CAS/dormant_gold/d02_audio_phase_lane/waveform_refs/audio_catalytic_wave_loop_v1/catalytic_wave_loop_reference.py)
+and its callers still expect sibling packages. Editing them would change
+the source hashes recorded by later experiments. From Lab, use the
+[launcher](audio_refs.py) in a separate process with the repo environment.
+
+```sh
+../../.venv-linux/bin/python -B _refactor/audio_refs.py check
+../../.venv-linux/bin/python -B _refactor/audio_refs.py self-test integrated
+../../.venv-linux/bin/python -B _refactor/audio_refs.py verify loop
+```
+
+`check` validates eight reference scripts and two fixture generators against
+their SHA-256 records, loads the chain and checks 12 input paths. The launcher
+redirects five exact package joins between `waveform_refs` and
+`recursive_ising_refs` in memory. It refuses conflicting directories, changed
+source bytes and build commands. Direct invocation still uses the old paths.
+Use managed disk Scratch for temporary output from self-tests.
+
+Use `--kind audio_input` to follow the launcher's recorded paths, including
+held-out → integrated → Ising → wave loop → operator. For V3, `frozen_input`
+requires a matching digest. All five external dependencies and one of ten
+local scripts match [the freeze](../CAT_CAS/dormant_gold/d02_audio_phase_lane/recursive_ising_refs/audio_catalytic_waveform_ising_v3/V3_FREEZE.json).
+The other nine appear in `gaps`. All ten scripts and the freeze are byte-identical
+to their versions at `290f89a0`. The launcher does not execute V3.
+
+**Replay limits.** Integrated self-tests passed 31/31. Held-out reproduced the
+recorded 13/15 with the same two projection failures. Exact loop verification
+fails on this Linux host. The stored phase-tree fixture hash matches, but
+381 of 6,000 recalculated carrier samples differ from the Windows record by
+at most 1.58 × 10⁻¹⁶, including with NumPy 1.26.4. Tree, Ising, integrated,
+held-out and batch also fail exact replay. The operator passed 78/78 with
+NumPy 1.26.4 and failed recomputation with 2.5.1. Keep the original checks
+and evidence intact.
+
 ### Ranked review queue
 
-1. **Audio references.** The
-   [wave loop](../CAT_CAS/dormant_gold/d02_audio_phase_lane/waveform_refs/audio_catalytic_wave_loop_v1/catalytic_wave_loop_reference.py)
-   looks under `waveform_refs` for a module now under `recursive_ising_refs`.
-   Check consumers in both directories and preserve recorded research outputs.
-2. **Inference.** The loader in
+1. **Inference.** The loader in
    [catalytic_27b.py](../EIGEN_HOLO/holo/pipeline/05_inference/catalytic_27b.py)
    expects a sibling simulator. Check compatibility with the existing file
    in the lattice experiment before making any change.
-3. **CORTEX.** Python rejects a null byte at line 86 of
+2. **CORTEX.** Python rejects a null byte at line 86 of
    `NAVIGATION/CORTEX/semantic/indexer.py`. This is outside Lab scope.
    Check whether the indexer is still used before repairing it.
-4. **Consolidation.** Sixteen byte-identical same-name Python pairs remain
+3. **Consolidation.** Sixteen byte-identical same-name Python pairs remain
    in MERA and EIGEN_HOLO after sharing the loader.
    Compare the public API and module-specific path resolution first.
    Identical content does not make either entry point disposable.

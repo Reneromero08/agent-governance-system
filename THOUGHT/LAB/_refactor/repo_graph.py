@@ -13,14 +13,22 @@ import subprocess
 import warnings
 
 if __package__:
-    from . import impact
+    from . import audio_refs, impact
 else:
+    import audio_refs
     import impact
 
 
 ROOT = impact.LAB.parents[1]
 LAB = impact.PREFIX
 CAT = LAB / "CAT_CAS"
+AUDIO = LAB / audio_refs.LANE
+AUDIO_LAUNCHER = LAB / "_refactor/audio_refs.py"
+AUDIO_INPUTS = {
+    AUDIO / audio_refs.SOURCES[name]: {field: AUDIO / audio_refs.SOURCES[target]
+                                      for field, target in fields.items()}
+    for name, fields in audio_refs.INPUTS.items()
+}
 PROTECTED = Path("AGENTS.md")
 TOKEN = re.compile(
     r"(?<![\w./-])((?:[\w.-]+/)*[\w.-]+\.(?:py|lean|md|jsonl?|tsv|csv|sh|rs|toml|ya?ml|c|cpp|h|txt|sha256))\b"
@@ -112,9 +120,23 @@ class Graph:
         for name, level, line in impact.imports(tree):
             target = impact.resolve(src, name, level, self.python)
             self.add(src, target, "imports", "explicit" if level else "inferred", line)
+        redirected = set()
+        if src in AUDIO_INPUTS and AUDIO_LAUNCHER in self.python:
+            for node in tree.body:
+                if not isinstance(node, ast.Assign) or not isinstance(node.targets[0], ast.Name):
+                    continue
+                field = node.targets[0].id
+                dst = AUDIO_INPUTS[src].get(field)
+                if dst in self.python:
+                    self.add(src, dst, "audio_input", "recorded", node.lineno, field)
+                    redirected.add(src.parent.parent / dst.parent.name / dst.name)
+                elif dst:
+                    self.gap(src, node.lineno, "missing audio input", dst)
         for target, line in impact.file_loads(tree, src):
             if target in self.python:
                 self.add(src, target, "loads", "explicit", line)
+            elif target in redirected:
+                self.gap(src, line, "requires audio_refs.py", target)
             else:
                 self.gap(src, line, "loader path absent" if target else "computed loader", target or "")
         for node in ast.walk(tree):
@@ -177,6 +199,28 @@ class Graph:
             for key, val in obj.items():
                 if isinstance(val, str) and base / val in self.paths:
                     self.add(base / key, base / val, "alias", "recorded", 0, str(src))
+
+    def audio_freeze(self):
+        """Follow V3's historical relative paths only with an exact content match."""
+        freeze = AUDIO / audio_refs.R / "audio_catalytic_waveform_ising_v3/V3_FREEZE.json"
+        if freeze not in self.paths or not regular(freeze):
+            return
+        try:
+            record = json.loads((ROOT / freeze).read_bytes())
+            local = record["execution_source_sha256"].items()
+            dependencies = record["transitive_dependency_sha256"].items()
+        except (ValueError, TypeError, KeyError, AttributeError):
+            self.gap(freeze, 0, "invalid audio freeze")
+            return
+        groups = (AUDIO / audio_refs.R, AUDIO / audio_refs.W)
+        for entries, parents in ((local, (freeze.parent,)), (dependencies, groups)):
+            for name, sha in entries:
+                candidates = [p / name for p in parents if p / name in self.python]
+                if len(candidates) == 1 and isinstance(sha, str) and self.db.execute(
+                        "SELECT 1 FROM files WHERE path=? AND sha=?", (str(candidates[0]), sha)).fetchone():
+                    self.add(freeze, candidates[0], "frozen_input", "sha256", detail=name)
+                else:
+                    self.gap(freeze, 0, "unverified frozen input", name)
 
     def schedules(self):
         """A manifest identifies the logical schedule. Verify its shared TSV by content."""
@@ -245,6 +289,7 @@ class Graph:
                                           or src.name.endswith("aliases.json")):
                 self.records(src, text)
         self.schedules()
+        self.audio_freeze()
 
     def memory(self, cbm):
         """Collapse symbol edges to file links only where both hashes match."""
