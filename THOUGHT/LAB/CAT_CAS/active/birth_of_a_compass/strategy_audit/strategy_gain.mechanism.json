@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "strategy_gain",
+  "title": "Estimate one-step improvement on one independent comparison",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/strategy_audit/Strategy.lean",
+  "entry_object": "hidden",
+  "exit_object": "audit",
+  "objects": [
+    {
+      "object_id": "hidden",
+      "description": "Sites on the withheld face.",
+      "fields": [
+        {
+          "name": "sites",
+          "label": "sites",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "position_count"
+          },
+          "lower": 16,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "sites": 16
+      }
+    },
+    {
+      "object_id": "audit",
+      "description": "One purchased comparison per sensor.",
+      "fields": [
+        {
+          "name": "budget",
+          "label": "budget",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "purchase_count"
+          },
+          "lower": 1,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "budget": 1
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "strategy_gain",
+      "src": "hidden",
+      "dst": "audit",
+      "law_expr": "The sum of differences in squared error over uniform audit sites equals the difference of total errors.",
+      "provenance": "derived",
+      "domain_proof_id": "Strategy.uniform_gain",
+      "assumptions": [
+        "The validation site is uniform and independent of both predictions",
+        "The two forecasts use a common squared denominator",
+        "The funding for the audit replaces the targeted purchase"
+      ]
+    }
+  ]
+}

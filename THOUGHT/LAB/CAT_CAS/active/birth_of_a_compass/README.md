@@ -148,6 +148,12 @@ and recovered the original in all 16 streams. In a control designed to
 hide eight changes from its chosen question, it made 7,768 confident
 errors. A random check exposed 491 of 971 such changes at the same cost.
 
+[When to audit a question](strategy_audit/README.md) learns from the
+next paid observation. The selector chose uniform checks everywhere.
+A fixed half-audit mix scored better on 18 of 24 streams. With only two
+changed answers, the learned policy found the change in every stream
+and abandoned a rule that was still 87.5% correct in 23 of them.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

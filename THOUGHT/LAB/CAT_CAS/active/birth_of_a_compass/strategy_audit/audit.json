@@ -1,0 +1,11 @@
+{
+  "groups": 7,
+  "passed": false,
+  "prior": "5026dc25b2747d5463a3c2a7f83d9305e600138e3c667c5301ed63c2549db4a9",
+  "purchases": 105600,
+  "report": "c6872c4e33ba303d07b2cdfe1b4b126dee643f25431caa1f8f0e0fa1d46ec7ad",
+  "rows": 77,
+  "training": 6144,
+  "verifier": "3ffa62d6c29efa333012a61e827c767bfa4a56272c9289f01a75c2a2f3355f15",
+  "warmup": 384
+}

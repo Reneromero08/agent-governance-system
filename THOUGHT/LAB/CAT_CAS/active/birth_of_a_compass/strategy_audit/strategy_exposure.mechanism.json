@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "strategy_exposure",
+  "title": "Guarantee the private audit contribution to mismatch exposure",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/strategy_audit/Strategy.lean",
+  "entry_object": "audit",
+  "exit_object": "exposure",
+  "objects": [
+    {
+      "object_id": "audit",
+      "description": "One purchased comparison per sensor.",
+      "fields": [
+        {
+          "name": "budget",
+          "label": "budget",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "purchase_count"
+          },
+          "lower": 1,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "budget": 1
+      }
+    },
+    {
+      "object_id": "exposure",
+      "description": "Equally likely private action draws.",
+      "fields": [
+        {
+          "name": "unit",
+          "label": "unit",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "coin_count"
+          },
+          "lower": 65536,
+          "upper": 65536
+        }
+      ],
+      "witness": {
+        "unit": 65536
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "strategy_exposure",
+      "src": "audit",
+      "dst": "exposure",
+      "law_expr": "Across the private action and site draws, audit draws alone contribute at least the number of audit draws times the hidden disagreements to the hit count.",
+      "provenance": "derived",
+      "domain_proof_id": "Strategy.audit_count",
+      "assumptions": [
+        "The world is fixed before the private draws",
+        "The targeted site is fixed by the history and the public view",
+        "Exactly one of the two types of query is purchased"
+      ]
+    }
+  ]
+}
