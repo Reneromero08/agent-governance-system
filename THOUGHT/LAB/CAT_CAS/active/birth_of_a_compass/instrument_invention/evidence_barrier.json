@@ -1,0 +1,137 @@
+{
+  "direct": {
+    "dependencies": {
+      "Instrument.equivalent": [
+        "propext"
+      ],
+      "Instrument.latent": [],
+      "Instrument.one_bit": [
+        "propext"
+      ],
+      "Instrument.relay_clean": [
+        "propext"
+      ],
+      "Instrument.restored": [
+        "propext"
+      ],
+      "Instrument.reverse_clean": [
+        "propext"
+      ],
+      "Instrument.sealed": [
+        "propext"
+      ],
+      "Instrument.separates": [
+        "propext"
+      ],
+      "Instrument.single": [],
+      "Instrument.sweep_effect": [],
+      "Instrument.three": []
+    },
+    "lock_sha256": "fc82222160026fd173053b0debf7982c3e47ca3eee3755f7c60c847da539ea21",
+    "sha256": "72e52286a7fadfe16683209efd2fc4aff009b4dc55a54567462a34552a97bb1d",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "342cdf54d60c4fc437206616504dcc590708894763a61a72044c21c2a4392902",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "instrument_barrier.mechanism.json",
+    "mechanism_id": "instrument_barrier",
+    "mechanism_receipt_hash": "c203cceaea289a213451c790ec07291154b80b991206b4dcadc20d89badb4385",
+    "numerical_results": [
+      {
+        "actual": 16.0,
+        "description": "Exact replay of states",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "states"
+      },
+      {
+        "actual": 8.0,
+        "description": "Exact replay of classes",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "classes"
+      },
+      {
+        "actual": 2.0,
+        "description": "Exact replay of fiber_size",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fiber_size"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of sealed_choices",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sealed_choices"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of sealed_symmetric",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sealed_symmetric"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of split_pairs",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "split_pairs"
+      }
+    ],
+    "record_sha256": "f8858d263d72e9fba7e47372f8095f2c2a62f3a254627f2f70cbce9534c0eb7f",
+    "upstream_receipt_hash": ""
+  },
+  "metrics": {
+    "classes": 8,
+    "fiber_size": 2,
+    "sealed_choices": 0,
+    "sealed_symmetric": 32,
+    "split_pairs": 0,
+    "states": 16
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "342cdf54d60c4fc437206616504dcc590708894763a61a72044c21c2a4392902",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "instrument_barrier.mechanism.json",
+      "mechanism_id": "instrument_barrier",
+      "mechanism_receipt_hash": "c203cceaea289a213451c790ec07291154b80b991206b4dcadc20d89badb4385",
+      "numerical_tests_passed": 6,
+      "numerical_tests_run": 6,
+      "producer": "formalgen_evidence",
+      "record_sha256": "f8858d263d72e9fba7e47372f8095f2c2a62f3a254627f2f70cbce9534c0eb7f"
+    },
+    "operation": "evidence_instrument_barrier",
+    "parent_receipt_hash": "c203cceaea289a213451c790ec07291154b80b991206b4dcadc20d89badb4385",
+    "post_sha256": "f3e18244bcdeb0f46b33530ed3c242730815b61122ffc5c6708cb16341bbc19f",
+    "pre_sha256": "f8858d263d72e9fba7e47372f8095f2c2a62f3a254627f2f70cbce9534c0eb7f",
+    "pure_catalytic": false,
+    "receipt_hash": "fdf1eb1773aacfcff6eebee6a52c5e4d78f822e27359d37fcdbb44032a09ea3c",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

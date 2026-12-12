@@ -42,6 +42,11 @@ labels. Two observers independently recover all four cube coordinates
 and reject controls with identical old readings. Lean proves why old
 actions cannot separate opposite states and why one new bit suffices.
 
+[Instrument invention](instrument_invention/README.md) removes that
+button. The observer assembles a new measurement from reversible steps
+and transfers its pattern to longer chains of borrowed bits. Sealing
+the hidden coupling restores the information limit in every control.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

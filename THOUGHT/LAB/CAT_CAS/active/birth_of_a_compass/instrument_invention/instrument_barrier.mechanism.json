@@ -1,0 +1,130 @@
+{
+  "mechanism_id": "instrument_barrier",
+  "title": "Bound observations on symmetric extended states",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/instrument_invention/Instrument.lean",
+  "entry_object": "population",
+  "exit_object": "quotient",
+  "objects": [
+    {
+      "object_id": "population",
+      "description": "Four signs measured through relative signs alone.",
+      "fields": [
+        {
+          "name": "states",
+          "label": "states",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "corner_count"
+          },
+          "lower": 16,
+          "upper": 16
+        },
+        {
+          "name": "pairs",
+          "label": "pairs",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "sensor_count"
+          },
+          "lower": 6,
+          "upper": 6
+        }
+      ],
+      "witness": {
+        "states": 16,
+        "pairs": 6
+      }
+    },
+    {
+      "object_id": "quotient",
+      "description": "Data classes visible under symmetric operations with a fixed loan.",
+      "fields": [
+        {
+          "name": "states",
+          "label": "states",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "corner_count"
+          },
+          "lower": 16,
+          "upper": 16
+        },
+        {
+          "name": "classes",
+          "label": "classes",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "class_count"
+          },
+          "lower": 8,
+          "upper": 8
+        },
+        {
+          "name": "fiber_size",
+          "label": "fiber_size",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "corner_count"
+          },
+          "lower": 2,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "states": 16,
+        "classes": 8,
+        "fiber_size": 2
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "sealed_histories",
+      "src": "population",
+      "dst": "quotient",
+      "law_expr": "If all full-state actions commute with data reversal, adaptive histories from opposite states agree.",
+      "provenance": "derived",
+      "domain_proof_id": "Instrument.sealed",
+      "assumptions": [
+        "Reversal leaves every borrowed cell fixed and preserves the token and any return check.",
+        "Every available action in the sealed device commutes with that reversal."
+      ]
+    }
+  ]
+}
