@@ -1,0 +1,1270 @@
+{
+  "decisions_sha256": "08fc72b5d31872a3f39b9203046604c5bb0670cda08ce1b952229a6527e734f1",
+  "devices": [
+    {
+      "scores": {
+        "prior": {
+          "cases": 2,
+          "changed_sides": 2,
+          "control_pulses": 2,
+          "control_wrong": 2,
+          "disputed": 2,
+          "exact_family": 2,
+          "paired": 2,
+          "pulses": 17028,
+          "recovered": 2,
+          "sum_pulses": 2,
+          "words": 4272
+        }
+      },
+      "seed": 1681000
+    },
+    {
+      "scores": {
+        "prior": {
+          "cases": 2,
+          "changed_sides": 2,
+          "control_pulses": 2,
+          "control_wrong": 2,
+          "disputed": 2,
+          "exact_family": 2,
+          "paired": 2,
+          "pulses": 16522,
+          "recovered": 2,
+          "sum_pulses": 2,
+          "words": 4254
+        }
+      },
+      "seed": 1682000
+    },
+    {
+      "scores": {
+        "prior": {
+          "cases": 2,
+          "changed_sides": 2,
+          "control_pulses": 2,
+          "control_wrong": 2,
+          "disputed": 2,
+          "exact_family": 2,
+          "paired": 2,
+          "pulses": 15302,
+          "recovered": 2,
+          "sum_pulses": 2,
+          "words": 4014
+        }
+      },
+      "seed": 1683000
+    },
+    {
+      "scores": {
+        "prior": {
+          "cases": 2,
+          "changed_sides": 2,
+          "control_pulses": 2,
+          "control_wrong": 2,
+          "disputed": 2,
+          "exact_family": 2,
+          "paired": 2,
+          "pulses": 15494,
+          "recovered": 2,
+          "sum_pulses": 2,
+          "words": 4342
+        }
+      },
+      "seed": 1684000
+    },
+    {
+      "scores": {
+        "prior": {
+          "cases": 2,
+          "changed_sides": 2,
+          "control_pulses": 2,
+          "control_wrong": 2,
+          "disputed": 2,
+          "exact_family": 2,
+          "paired": 2,
+          "pulses": 14390,
+          "recovered": 2,
+          "sum_pulses": 2,
+          "words": 3872
+        }
+      },
+      "seed": 1685000
+    },
+    {
+      "scores": {
+        "prior": {
+          "cases": 2,
+          "changed_sides": 2,
+          "control_pulses": 2,
+          "control_wrong": 2,
+          "disputed": 2,
+          "exact_family": 2,
+          "paired": 2,
+          "pulses": 14086,
+          "recovered": 2,
+          "sum_pulses": 2,
+          "words": 3556
+        }
+      },
+      "seed": 1686000
+    },
+    {
+      "scores": {
+        "prior": {
+          "cases": 2,
+          "changed_sides": 2,
+          "control_pulses": 2,
+          "control_wrong": 2,
+          "disputed": 2,
+          "exact_family": 2,
+          "paired": 2,
+          "pulses": 16808,
+          "recovered": 2,
+          "sum_pulses": 2,
+          "words": 4200
+        }
+      },
+      "seed": 1687000
+    },
+    {
+      "scores": {
+        "prior": {
+          "cases": 2,
+          "changed_sides": 2,
+          "control_pulses": 2,
+          "control_wrong": 2,
+          "disputed": 2,
+          "exact_family": 2,
+          "paired": 2,
+          "pulses": 16756,
+          "recovered": 2,
+          "sum_pulses": 2,
+          "words": 4296
+        }
+      },
+      "seed": 1688000
+    },
+    {
+      "scores": {
+        "prior": {
+          "cases": 2,
+          "changed_sides": 2,
+          "control_pulses": 2,
+          "control_wrong": 2,
+          "disputed": 2,
+          "exact_family": 2,
+          "paired": 2,
+          "pulses": 18622,
+          "recovered": 2,
+          "sum_pulses": 2,
+          "words": 4494
+        }
+      },
+      "seed": 1689000
+    },
+    {
+      "scores": {
+        "prior": {
+          "cases": 2,
+          "changed_sides": 2,
+          "control_pulses": 2,
+          "control_wrong": 2,
+          "disputed": 2,
+          "exact_family": 2,
+          "paired": 2,
+          "pulses": 18222,
+          "recovered": 2,
+          "sum_pulses": 2,
+          "words": 4182
+        }
+      },
+      "seed": 1690000
+    },
+    {
+      "scores": {
+        "prior": {
+          "cases": 2,
+          "changed_sides": 2,
+          "control_pulses": 2,
+          "control_wrong": 2,
+          "disputed": 2,
+          "exact_family": 2,
+          "paired": 2,
+          "pulses": 18348,
+          "recovered": 2,
+          "sum_pulses": 2,
+          "words": 4254
+        }
+      },
+      "seed": 1691000
+    },
+    {
+      "scores": {
+        "prior": {
+          "cases": 2,
+          "changed_sides": 2,
+          "control_pulses": 2,
+          "control_wrong": 2,
+          "disputed": 2,
+          "exact_family": 2,
+          "paired": 2,
+          "pulses": 18210,
+          "recovered": 2,
+          "sum_pulses": 2,
+          "words": 4076
+        }
+      },
+      "seed": 1692000
+    },
+    {
+      "scores": {
+        "coupled": {
+          "cases": 6,
+          "changed_sides": 12,
+          "control_pulses": 6,
+          "control_wrong": 6,
+          "disputed": 6,
+          "exact_family": 6,
+          "paired": 6,
+          "pulses": 49150,
+          "recovered": 6,
+          "sum_pulses": 6,
+          "words": 14460
+        },
+        "false_tie": {
+          "broken_tie": 8,
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "pulses": 60569,
+          "recovered": 8,
+          "words": 15798
+        },
+        "near": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "majority": 8,
+          "pulses": 59039,
+          "recovered": 8,
+          "words": 17593
+        },
+        "rich": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 6,
+          "majority": 2,
+          "pulses": 66538,
+          "recovered": 8,
+          "words": 18723
+        },
+        "silent": {
+          "cases": 2,
+          "disputed": 0,
+          "exact_family": 2,
+          "lower": 2,
+          "pulses": 13996,
+          "recovered": 2,
+          "words": 3620
+        },
+        "single": {
+          "cases": 4,
+          "changed_sides": 4,
+          "control_pulses": 4,
+          "control_wrong": 4,
+          "disputed": 4,
+          "exact_family": 4,
+          "paired": 4,
+          "pulses": 34080,
+          "recovered": 4,
+          "sum_pulses": 4,
+          "words": 8880
+        },
+        "uniform": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 7,
+          "majority": 1,
+          "pulses": 56828,
+          "recovered": 8,
+          "words": 15744
+        }
+      },
+      "seed": 1781000
+    },
+    {
+      "scores": {
+        "coupled": {
+          "cases": 6,
+          "changed_sides": 12,
+          "control_pulses": 6,
+          "control_wrong": 6,
+          "disputed": 6,
+          "exact_family": 6,
+          "paired": 6,
+          "pulses": 46828,
+          "recovered": 6,
+          "sum_pulses": 6,
+          "words": 13254
+        },
+        "false_tie": {
+          "broken_tie": 8,
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "pulses": 58946,
+          "recovered": 8,
+          "words": 15407
+        },
+        "near": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "majority": 8,
+          "pulses": 57238,
+          "recovered": 8,
+          "words": 17047
+        },
+        "rich": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 4,
+          "majority": 4,
+          "pulses": 63966,
+          "recovered": 8,
+          "words": 17259
+        },
+        "silent": {
+          "cases": 2,
+          "disputed": 0,
+          "exact_family": 2,
+          "lower": 2,
+          "pulses": 14204,
+          "recovered": 2,
+          "words": 3448
+        },
+        "single": {
+          "cases": 4,
+          "changed_sides": 4,
+          "control_pulses": 4,
+          "control_wrong": 4,
+          "disputed": 4,
+          "exact_family": 4,
+          "paired": 4,
+          "pulses": 32652,
+          "recovered": 4,
+          "sum_pulses": 4,
+          "words": 7588
+        },
+        "uniform": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 8,
+          "pulses": 55567,
+          "recovered": 8,
+          "words": 16271
+        }
+      },
+      "seed": 1782000
+    },
+    {
+      "scores": {
+        "coupled": {
+          "cases": 6,
+          "changed_sides": 12,
+          "control_pulses": 6,
+          "control_wrong": 6,
+          "disputed": 6,
+          "exact_family": 6,
+          "paired": 6,
+          "pulses": 44048,
+          "recovered": 6,
+          "sum_pulses": 6,
+          "words": 13146
+        },
+        "false_tie": {
+          "broken_tie": 8,
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "pulses": 55874,
+          "recovered": 8,
+          "words": 16062
+        },
+        "near": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "majority": 8,
+          "pulses": 53442,
+          "recovered": 8,
+          "words": 16703
+        },
+        "rich": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 1,
+          "majority": 7,
+          "pulses": 63769,
+          "recovered": 8,
+          "words": 18031
+        },
+        "silent": {
+          "cases": 2,
+          "disputed": 0,
+          "exact_family": 2,
+          "lower": 2,
+          "pulses": 12776,
+          "recovered": 2,
+          "words": 4096
+        },
+        "single": {
+          "cases": 4,
+          "changed_sides": 4,
+          "control_pulses": 4,
+          "control_wrong": 4,
+          "disputed": 4,
+          "exact_family": 4,
+          "paired": 4,
+          "pulses": 30780,
+          "recovered": 4,
+          "sum_pulses": 4,
+          "words": 8532
+        },
+        "uniform": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 7,
+          "majority": 1,
+          "pulses": 54103,
+          "recovered": 8,
+          "words": 16535
+        }
+      },
+      "seed": 1783000
+    },
+    {
+      "scores": {
+        "coupled": {
+          "cases": 6,
+          "changed_sides": 12,
+          "control_pulses": 6,
+          "control_wrong": 6,
+          "disputed": 6,
+          "exact_family": 6,
+          "paired": 6,
+          "pulses": 45522,
+          "recovered": 6,
+          "sum_pulses": 6,
+          "words": 13116
+        },
+        "false_tie": {
+          "broken_tie": 8,
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "pulses": 56182,
+          "recovered": 8,
+          "words": 16206
+        },
+        "near": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "majority": 8,
+          "pulses": 53606,
+          "recovered": 8,
+          "words": 16792
+        },
+        "rich": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 7,
+          "majority": 1,
+          "pulses": 61433,
+          "recovered": 8,
+          "words": 18284
+        },
+        "silent": {
+          "cases": 2,
+          "disputed": 0,
+          "exact_family": 2,
+          "lower": 2,
+          "pulses": 13328,
+          "recovered": 2,
+          "words": 3876
+        },
+        "single": {
+          "cases": 4,
+          "changed_sides": 4,
+          "control_pulses": 4,
+          "control_wrong": 4,
+          "disputed": 4,
+          "exact_family": 4,
+          "paired": 4,
+          "pulses": 32152,
+          "recovered": 4,
+          "sum_pulses": 4,
+          "words": 8768
+        },
+        "uniform": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 8,
+          "pulses": 52125,
+          "recovered": 8,
+          "words": 15819
+        }
+      },
+      "seed": 1784000
+    },
+    {
+      "scores": {
+        "coupled": {
+          "cases": 6,
+          "changed_sides": 12,
+          "control_pulses": 6,
+          "control_wrong": 6,
+          "disputed": 6,
+          "exact_family": 6,
+          "paired": 6,
+          "pulses": 37934,
+          "recovered": 6,
+          "sum_pulses": 6,
+          "words": 10170
+        },
+        "false_tie": {
+          "broken_tie": 8,
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "pulses": 48586,
+          "recovered": 8,
+          "words": 13008
+        },
+        "near": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "majority": 8,
+          "pulses": 45465,
+          "recovered": 8,
+          "words": 14244
+        },
+        "rich": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 5,
+          "majority": 3,
+          "pulses": 50706,
+          "recovered": 8,
+          "words": 14789
+        },
+        "silent": {
+          "cases": 2,
+          "disputed": 0,
+          "exact_family": 2,
+          "lower": 2,
+          "pulses": 10604,
+          "recovered": 2,
+          "words": 2980
+        },
+        "single": {
+          "cases": 4,
+          "changed_sides": 4,
+          "control_pulses": 4,
+          "control_wrong": 4,
+          "disputed": 4,
+          "exact_family": 4,
+          "paired": 4,
+          "pulses": 26544,
+          "recovered": 4,
+          "sum_pulses": 4,
+          "words": 6660
+        },
+        "uniform": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 8,
+          "pulses": 45100,
+          "recovered": 8,
+          "words": 13470
+        }
+      },
+      "seed": 1785000
+    },
+    {
+      "scores": {
+        "coupled": {
+          "cases": 6,
+          "changed_sides": 12,
+          "control_pulses": 6,
+          "control_wrong": 6,
+          "disputed": 6,
+          "exact_family": 6,
+          "paired": 6,
+          "pulses": 38084,
+          "recovered": 6,
+          "sum_pulses": 6,
+          "words": 10248
+        },
+        "false_tie": {
+          "broken_tie": 8,
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "pulses": 49408,
+          "recovered": 8,
+          "words": 14240
+        },
+        "near": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "majority": 8,
+          "pulses": 44948,
+          "recovered": 8,
+          "words": 14083
+        },
+        "rich": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 5,
+          "majority": 3,
+          "pulses": 50651,
+          "recovered": 8,
+          "words": 15884
+        },
+        "silent": {
+          "cases": 2,
+          "disputed": 0,
+          "exact_family": 2,
+          "lower": 2,
+          "pulses": 11520,
+          "recovered": 2,
+          "words": 3616
+        },
+        "single": {
+          "cases": 4,
+          "changed_sides": 4,
+          "control_pulses": 4,
+          "control_wrong": 4,
+          "disputed": 4,
+          "exact_family": 4,
+          "paired": 4,
+          "pulses": 27700,
+          "recovered": 4,
+          "sum_pulses": 4,
+          "words": 7312
+        },
+        "uniform": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 8,
+          "pulses": 44834,
+          "recovered": 8,
+          "words": 13374
+        }
+      },
+      "seed": 1786000
+    },
+    {
+      "scores": {
+        "coupled": {
+          "cases": 6,
+          "changed_sides": 12,
+          "control_pulses": 6,
+          "control_wrong": 6,
+          "disputed": 6,
+          "exact_family": 6,
+          "paired": 6,
+          "pulses": 47276,
+          "recovered": 6,
+          "sum_pulses": 6,
+          "words": 12882
+        },
+        "false_tie": {
+          "broken_tie": 8,
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "pulses": 60986,
+          "recovered": 8,
+          "words": 15691
+        },
+        "near": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "majority": 8,
+          "pulses": 56564,
+          "recovered": 8,
+          "words": 17245
+        },
+        "rich": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 7,
+          "majority": 1,
+          "pulses": 64408,
+          "recovered": 8,
+          "words": 17200
+        },
+        "silent": {
+          "cases": 2,
+          "disputed": 0,
+          "exact_family": 2,
+          "lower": 2,
+          "pulses": 14132,
+          "recovered": 2,
+          "words": 3804
+        },
+        "single": {
+          "cases": 4,
+          "changed_sides": 4,
+          "control_pulses": 4,
+          "control_wrong": 4,
+          "disputed": 4,
+          "exact_family": 4,
+          "paired": 4,
+          "pulses": 32812,
+          "recovered": 4,
+          "sum_pulses": 4,
+          "words": 7772
+        },
+        "uniform": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 8,
+          "pulses": 56318,
+          "recovered": 8,
+          "words": 16143
+        }
+      },
+      "seed": 1787000
+    },
+    {
+      "scores": {
+        "coupled": {
+          "cases": 6,
+          "changed_sides": 12,
+          "control_pulses": 6,
+          "control_wrong": 6,
+          "disputed": 6,
+          "exact_family": 6,
+          "paired": 6,
+          "pulses": 45974,
+          "recovered": 6,
+          "sum_pulses": 6,
+          "words": 12300
+        },
+        "false_tie": {
+          "broken_tie": 8,
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "pulses": 60600,
+          "recovered": 8,
+          "words": 16367
+        },
+        "near": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "majority": 8,
+          "pulses": 54865,
+          "recovered": 8,
+          "words": 15990
+        },
+        "rich": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 4,
+          "majority": 4,
+          "pulses": 63686,
+          "recovered": 8,
+          "words": 16948
+        },
+        "silent": {
+          "cases": 2,
+          "disputed": 0,
+          "exact_family": 2,
+          "lower": 2,
+          "pulses": 13616,
+          "recovered": 2,
+          "words": 4136
+        },
+        "single": {
+          "cases": 4,
+          "changed_sides": 4,
+          "control_pulses": 4,
+          "control_wrong": 4,
+          "disputed": 4,
+          "exact_family": 4,
+          "paired": 4,
+          "pulses": 32224,
+          "recovered": 4,
+          "sum_pulses": 4,
+          "words": 8456
+        },
+        "uniform": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 8,
+          "pulses": 52128,
+          "recovered": 8,
+          "words": 14739
+        }
+      },
+      "seed": 1788000
+    },
+    {
+      "scores": {
+        "coupled": {
+          "cases": 6,
+          "changed_sides": 12,
+          "control_pulses": 6,
+          "control_wrong": 6,
+          "disputed": 6,
+          "exact_family": 6,
+          "paired": 6,
+          "pulses": 52176,
+          "recovered": 6,
+          "sum_pulses": 6,
+          "words": 12630
+        },
+        "false_tie": {
+          "broken_tie": 8,
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "pulses": 70101,
+          "recovered": 8,
+          "words": 17173
+        },
+        "near": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "majority": 8,
+          "pulses": 67840,
+          "recovered": 8,
+          "words": 16467
+        },
+        "rich": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 6,
+          "majority": 2,
+          "pulses": 70029,
+          "recovered": 8,
+          "words": 17879
+        },
+        "silent": {
+          "cases": 2,
+          "disputed": 0,
+          "exact_family": 2,
+          "lower": 2,
+          "pulses": 17172,
+          "recovered": 2,
+          "words": 4524
+        },
+        "single": {
+          "cases": 4,
+          "changed_sides": 4,
+          "control_pulses": 4,
+          "control_wrong": 4,
+          "disputed": 4,
+          "exact_family": 4,
+          "paired": 4,
+          "pulses": 37272,
+          "recovered": 4,
+          "sum_pulses": 4,
+          "words": 9200
+        },
+        "uniform": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 8,
+          "pulses": 64430,
+          "recovered": 8,
+          "words": 15606
+        }
+      },
+      "seed": 1789000
+    },
+    {
+      "scores": {
+        "coupled": {
+          "cases": 6,
+          "changed_sides": 12,
+          "control_pulses": 6,
+          "control_wrong": 6,
+          "disputed": 6,
+          "exact_family": 6,
+          "paired": 6,
+          "pulses": 52150,
+          "recovered": 6,
+          "sum_pulses": 6,
+          "words": 13284
+        },
+        "false_tie": {
+          "broken_tie": 8,
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "pulses": 67846,
+          "recovered": 8,
+          "words": 14856
+        },
+        "near": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "majority": 8,
+          "pulses": 66308,
+          "recovered": 8,
+          "words": 15827
+        },
+        "rich": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 5,
+          "majority": 3,
+          "pulses": 70871,
+          "recovered": 8,
+          "words": 17759
+        },
+        "silent": {
+          "cases": 2,
+          "disputed": 0,
+          "exact_family": 2,
+          "lower": 2,
+          "pulses": 17280,
+          "recovered": 2,
+          "words": 3544
+        },
+        "single": {
+          "cases": 4,
+          "changed_sides": 4,
+          "control_pulses": 4,
+          "control_wrong": 4,
+          "disputed": 4,
+          "exact_family": 4,
+          "paired": 4,
+          "pulses": 37156,
+          "recovered": 4,
+          "sum_pulses": 4,
+          "words": 8116
+        },
+        "uniform": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 6,
+          "majority": 2,
+          "pulses": 67327,
+          "recovered": 8,
+          "words": 15864
+        }
+      },
+      "seed": 1790000
+    },
+    {
+      "scores": {
+        "coupled": {
+          "cases": 6,
+          "changed_sides": 12,
+          "control_pulses": 6,
+          "control_wrong": 6,
+          "disputed": 6,
+          "exact_family": 6,
+          "paired": 6,
+          "pulses": 51794,
+          "recovered": 6,
+          "sum_pulses": 6,
+          "words": 13038
+        },
+        "false_tie": {
+          "broken_tie": 8,
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "pulses": 68359,
+          "recovered": 8,
+          "words": 15311
+        },
+        "near": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "majority": 8,
+          "pulses": 67712,
+          "recovered": 8,
+          "words": 16545
+        },
+        "rich": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 1,
+          "majority": 7,
+          "pulses": 74445,
+          "recovered": 8,
+          "words": 18019
+        },
+        "silent": {
+          "cases": 2,
+          "disputed": 0,
+          "exact_family": 2,
+          "lower": 2,
+          "pulses": 15760,
+          "recovered": 2,
+          "words": 3608
+        },
+        "single": {
+          "cases": 4,
+          "changed_sides": 4,
+          "control_pulses": 4,
+          "control_wrong": 4,
+          "disputed": 4,
+          "exact_family": 4,
+          "paired": 4,
+          "pulses": 35644,
+          "recovered": 4,
+          "sum_pulses": 4,
+          "words": 8208
+        },
+        "uniform": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 7,
+          "majority": 1,
+          "pulses": 65760,
+          "recovered": 8,
+          "words": 15849
+        }
+      },
+      "seed": 1791000
+    },
+    {
+      "scores": {
+        "coupled": {
+          "cases": 6,
+          "changed_sides": 12,
+          "control_pulses": 6,
+          "control_wrong": 6,
+          "disputed": 6,
+          "exact_family": 6,
+          "paired": 6,
+          "pulses": 52382,
+          "recovered": 6,
+          "sum_pulses": 6,
+          "words": 13038
+        },
+        "false_tie": {
+          "broken_tie": 8,
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "pulses": 71379,
+          "recovered": 8,
+          "words": 17691
+        },
+        "near": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "majority": 8,
+          "pulses": 65413,
+          "recovered": 8,
+          "words": 16893
+        },
+        "rich": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 4,
+          "majority": 4,
+          "pulses": 72011,
+          "recovered": 8,
+          "words": 17445
+        },
+        "silent": {
+          "cases": 2,
+          "disputed": 0,
+          "exact_family": 2,
+          "lower": 2,
+          "pulses": 17680,
+          "recovered": 2,
+          "words": 4836
+        },
+        "single": {
+          "cases": 4,
+          "changed_sides": 4,
+          "control_pulses": 4,
+          "control_wrong": 4,
+          "disputed": 4,
+          "exact_family": 4,
+          "paired": 4,
+          "pulses": 37528,
+          "recovered": 4,
+          "sum_pulses": 4,
+          "words": 9044
+        },
+        "uniform": {
+          "cases": 8,
+          "disputed": 0,
+          "exact_family": 8,
+          "lower": 8,
+          "pulses": 64679,
+          "recovered": 8,
+          "words": 15826
+        }
+      },
+      "seed": 1792000
+    }
+  ],
+  "primary": true,
+  "scores": {
+    "coupled": {
+      "cases": 72,
+      "changed_sides": 144,
+      "control_pulses": 72,
+      "control_wrong": 72,
+      "disputed": 72,
+      "exact_family": 72,
+      "paired": 72,
+      "pulses": 563318,
+      "recovered": 72,
+      "sum_pulses": 72,
+      "words": 151566
+    },
+    "false_tie": {
+      "broken_tie": 96,
+      "cases": 96,
+      "disputed": 0,
+      "exact_family": 96,
+      "pulses": 728836,
+      "recovered": 96,
+      "words": 187810
+    },
+    "near": {
+      "cases": 96,
+      "disputed": 0,
+      "exact_family": 96,
+      "majority": 96,
+      "pulses": 692440,
+      "recovered": 96,
+      "words": 195429
+    },
+    "prior": {
+      "cases": 24,
+      "changed_sides": 24,
+      "control_pulses": 24,
+      "control_wrong": 24,
+      "disputed": 24,
+      "exact_family": 24,
+      "paired": 24,
+      "pulses": 199788,
+      "recovered": 24,
+      "sum_pulses": 24,
+      "words": 49812
+    },
+    "rich": {
+      "cases": 96,
+      "disputed": 0,
+      "exact_family": 96,
+      "lower": 55,
+      "majority": 41,
+      "pulses": 772513,
+      "recovered": 96,
+      "words": 208220
+    },
+    "silent": {
+      "cases": 24,
+      "disputed": 0,
+      "exact_family": 24,
+      "lower": 24,
+      "pulses": 172068,
+      "recovered": 24,
+      "words": 46088
+    },
+    "single": {
+      "cases": 48,
+      "changed_sides": 48,
+      "control_pulses": 48,
+      "control_wrong": 48,
+      "disputed": 48,
+      "exact_family": 48,
+      "paired": 48,
+      "pulses": 396544,
+      "recovered": 48,
+      "sum_pulses": 48,
+      "words": 98536
+    },
+    "uniform": {
+      "cases": 96,
+      "disputed": 0,
+      "exact_family": 96,
+      "lower": 91,
+      "majority": 5,
+      "pulses": 679199,
+      "recovered": 96,
+      "words": 185240
+    }
+  },
+  "setup": {
+    "archive": 16748896,
+    "discovery": 3974615
+  },
+  "sources": {
+    "BOUNDARY.md": "b138d4fd61d65c3ed3460bc82614dcfe14ebe21f339e00a692f6d909b2873f87",
+    "boundary.py": "210e5c46f4c1b44a598fd3af9a8f50272a405bf9f3fa1b52529d52685bf2136b",
+    "edge.py": "137eef9e79c153277d21f8b2c1bf15b604152327dd3b32c65f68efa7af3efcae",
+    "votes.json": "e7f89e487e821dcc9e8015c95a531755b65778a4a14cfc030658c1b5fbd3b08e"
+  },
+  "tape": {
+    "bytes": 1646400,
+    "changed": 202180,
+    "ledger": "437658d9fcabd1f2cd2ed924f5fa48e8c0ebc11e7b21a5786022567f13ac81fa",
+    "loans": 2352
+  },
+  "total": {
+    "broken_tie": 96,
+    "cases": 552,
+    "changed_sides": 216,
+    "control_pulses": 144,
+    "control_wrong": 144,
+    "disputed": 144,
+    "exact_family": 552,
+    "lower": 170,
+    "majority": 142,
+    "paired": 144,
+    "pulses": 4204706,
+    "recovered": 552,
+    "sum_pulses": 144,
+    "words": 1122701
+  }
+}
