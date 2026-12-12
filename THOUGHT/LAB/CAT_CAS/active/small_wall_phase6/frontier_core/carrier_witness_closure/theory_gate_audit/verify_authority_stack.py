@@ -3,13 +3,13 @@
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve()
-SUBSTRATE = HERE.parents[3]
-FRONTIER = SUBSTRATE / "14_noncollapse_frontier"
-AUDIT = FRONTIER / "carrier_witness_closure" / "theory_gate_audit"
+AUDIT = Path(__file__).resolve().parent
+FRONTIER = AUDIT.parent.parent
+SUBSTRATE = FRONTIER.parent
 
 FILES = {
     "base": FRONTIER / "COURSE_CORRECTION.md",
@@ -17,12 +17,42 @@ FILES = {
     "frontier": FRONTIER / "CHIRAL_LANE_NONCOLLAPSE_ROADMAP.md",
     "master": SUBSTRATE / "PHASE6_ROADMAP.md",
     "navigation": SUBSTRATE / "PHASE6_NAVIGATION.md",
+    "authority": SUBSTRATE / "PHASE6_AUTHORITY.json",
+    "entry": SUBSTRATE / "phase6b6/PHASE6B6_SOFTWARE_ENTRY_APPROVAL.json",
+    "ratification": SUBSTRATE / "gate_r/PROJECT_OWNER_RATIFICATION.md",
     "consolidation": AUDIT / "PHASE6B5D_CONSOLIDATION_REPORT.md",
     "deterministic": AUDIT / "PHASE6B5D_DETERMINISTIC_MANIFEST.json",
     "tone_order": AUDIT / "PHASE6B5E_TONE_ORDER_CONTROL_CONTRACT.md",
 }
 
+RECORDS = {
+    "authority": {
+        "schema": "cat_cas.phase6_authority.v1",
+        "gate_r_status": "INTEGRATION_APPROVED_SOFTWARE",
+        "phase6b6_entered": True,
+        "entry_mode": "SOFTWARE_ENTERED_ONLY",
+        "hardware_acquisition_authorized": False,
+        "gate_a_smoke_status": "FAILED_CLOSED_PRECONDITION_TEMP_FREQ",
+    },
+    "entry": {
+        "decision": "APPROVE_PHASE6B6_SOFTWARE_ENTRY_ONLY",
+        "phase6b6_entry_approved": True,
+        "phase6b6_entered": True,
+        "hardware_ran": False,
+        "authorization_artifact_created": False,
+        "calibration_authorized": False,
+        "scientific_acquisition_authorized": False,
+        "restoration_authorized": False,
+        "target_coupling_authorized": False,
+        "small_wall_authorized": False,
+    },
+}
+
 REQUIRED = {
+    "ratification": (
+        "**Decision:** `APPROVED_FOR_INTEGRATION`",
+        "**Gate R result:** `GATE_R_REVIEW_PASSED`",
+    ),
     "base": (
         "**Status:** ACTIVE DIRECTIVE",
         "**Primary doctrine:** `THE ALGORITHM IS DEAD`",
@@ -30,29 +60,29 @@ REQUIRED = {
     ),
     "addendum": (
         "ACTIVE_BINDING_ADDENDUM",
-        "Phase 6B.5C — Transfer-Aware Carrier Geometry Analysis",
+        "Phase 6B.5C \u2014 Transfer-Aware Carrier Geometry Analysis",
         "No new physical acquisition is authorized",
         "increase trials until the old conjunction passes",
     ),
     "frontier": (
         "COURSE_CORRECTION_ADDENDUM_2026-06-19.md",
-        "TRANSFER_EQUIVARIANCE_SUPPORTED__GATE_R_NEXT",
-        "Immediate gate:** Gate R",
-        "proposed but unauthorized",
+        "TRANSFER_EQUIVARIANCE_SUPPORTED",
+        "PHASE6B6_FREQUENCY_PREPARATION_SOURCE_INTEGRATED__NO_ACTIVE_AUTHORITY",
+        "engineering smoke is not authorized",
         "strict closure remains `PARTIAL`",
     ),
     "master": (
         "COURSE_CORRECTION_ADDENDUM_2026-06-19.md",
-        "PHASE6B5C_TRANSFER_EQUIVARIANCE_SUPPORTED__GATE_R_NEXT",
-        "Immediate gate:** Gate R",
-        "proposed but not authorized",
+        "TRANSFER_EQUIVARIANCE_SUPPORTED",
+        "PHASE6B6_FREQUENCY_PREPARATION_SOURCE_INTEGRATED__OWNER_DECISION_PENDING",
+        "No preparation authority exists",
         "strict carrier verdict remains `PARTIAL`",
     ),
     "navigation": (
         "COURSE_CORRECTION_ADDENDUM_2026-06-19.md",
-        "PHASE6B5C_TRANSFER_EQUIVARIANCE_SUPPORTED__GATE_R_NEXT",
+        "status: SOFTWARE_ENTERED_ONLY",
+        "hardware_acquisition_authorized: false",
         "No physical acquisition is authorized",
-        "Gate R",
         "Blind repetition or trial-count escalation is not an allowed substitute",
     ),
     "consolidation": (
@@ -103,6 +133,35 @@ def verify() -> list[str]:
             errors.append(f"missing authority file: {path}")
             continue
         texts[name] = path.read_text(encoding="utf-8")
+
+    for name, expected in RECORDS.items():
+        try:
+            record = json.loads(texts.get(name, ""))
+        except json.JSONDecodeError:
+            errors.append(f"{name} must contain a valid JSON record")
+            continue
+        for field, value in expected.items():
+            actual = record.get(field) if isinstance(record, dict) else None
+            if type(actual) is not type(value) or actual != value:
+                errors.append(f"{name}.{field} must be {value!r}")
+
+    # The frozen campaign still describes Gate R as pending. Only the
+    # current roadmaps and navigation must reflect the later software entry.
+    for name in ("frontier", "master", "navigation"):
+        lines = texts.get(name, "").splitlines()
+        for field, value in (
+            ("Gate R integration", "approved"),
+            ("phase6b6_entered", "true"),
+            ("scientific_acquisition_authorized", "false"),
+            ("restoration_authorized", "false"),
+            ("target_coupling_authorized", "false"),
+            ("small_wall_authorized", "false"),
+        ):
+            markers = [line for line in lines if line.startswith(field + ":")]
+            if markers != [f"{field}: {value}"]:
+                errors.append(f"{name} must declare {field}: {value} exactly once")
+        if any("GATE_R_NEXT" in line or "Immediate gate:** Gate R" in line for line in lines):
+            errors.append(f"{name} still describes Gate R as pending")
 
     for name, needles in REQUIRED.items():
         text = texts.get(name, "")

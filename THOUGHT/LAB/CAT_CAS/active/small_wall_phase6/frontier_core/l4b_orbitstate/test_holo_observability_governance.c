@@ -1,5 +1,5 @@
-#include "../holo_runtime/holo_observability_design.h"
-#include "../holo_runtime/holo_observability_governance.h"
+#include "holo_observability_design.h"
+#include "holo_observability_governance.h"
 
 #include <assert.h>
 #include <stdio.h>

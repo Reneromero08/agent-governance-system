@@ -79,12 +79,13 @@ class CarrierConsolidationTests(unittest.TestCase):
     def test_missing_file_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             copy_dir = Path(tmp) / "analysis"
-            shutil.copytree(str(RESULT_DIR), str(copy_dir))
+            missing = "route_conjugacy.json"
+            self.assertTrue((RESULT_DIR / missing).is_file())
+            shutil.copytree(RESULT_DIR, copy_dir, ignore=shutil.ignore_patterns(missing))
             output = Path(tmp) / "phase6b5d"
-            (copy_dir / "route_conjugacy.json").unlink()
             with self.assertRaises(FileNotFoundError) as ctx:
                 consolidation.build(copy_dir, output)
-            self.assertIn("route_conjugacy.json", str(ctx.exception))
+            self.assertIn(missing, str(ctx.exception))
 
     def test_wrong_schema_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,6 +1,4 @@
-#define _GNU_SOURCE
-#define main slot2_program_main
-#include "../../10_cross_core_wormhole/slot2_pdn/slot2_pdn_lockin.c"
+/* The Makefile prepends the pinned Slot 2 source with its main renamed. */
 #undef main
 
 #include <assert.h>

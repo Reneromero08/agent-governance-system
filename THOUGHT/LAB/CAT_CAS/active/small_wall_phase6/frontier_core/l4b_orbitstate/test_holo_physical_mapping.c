@@ -1,4 +1,4 @@
-#include "../holo_runtime/holo_physical_mapping.h"
+#include "holo_physical_mapping.h"
 
 #include <assert.h>
 #include <stdio.h>

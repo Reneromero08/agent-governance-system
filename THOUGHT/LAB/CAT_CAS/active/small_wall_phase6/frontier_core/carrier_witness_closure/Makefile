@@ -4,20 +4,26 @@ PYTHON ?= python3
 
 .PHONY: all test clean slot2
 
-SLOT2_DIR := ../../10_cross_core_wormhole/slot2_pdn
+SLOT2_DIR := ../../../../baselines/b08_phase_bm_reference/phase6_construct_terminus/10_cross_core_wormhole/slot2_pdn
+SLOT2_DEPS := $(SLOT2_DIR)/slot2_pdn_lockin.c $(SLOT2_DIR)/slot2_pdn_run.h
+SLOT2_INCLUDES := -iquote . -iquote $(SLOT2_DIR)
+
+# Both capture manifests pin the original source hash. Translate its moved
+# header on the compiler's input stream so the recorded file stays intact.
+SLOT2_SOURCE = sed 's|"[.][.]/[.][.]/14_noncollapse_frontier/carrier_witness_closure/carrier_witness_raw[.]h"|"carrier_witness_raw.h"|' $(SLOT2_DIR)/slot2_pdn_lockin.c
 
 all: test_carrier_witness_raw
 
 test_carrier_witness_raw: test_carrier_witness_raw.c carrier_witness_raw.c carrier_witness_raw.h
 	$(CC) $(CFLAGS) test_carrier_witness_raw.c carrier_witness_raw.c -o $@
 
-test_slot2_witness: test_slot2_witness.c carrier_witness_raw.c carrier_witness_raw.h \
-	$(SLOT2_DIR)/slot2_pdn_lockin.c $(SLOT2_DIR)/slot2_pdn_run.h
-	$(CC) $(CFLAGS) -pthread test_slot2_witness.c carrier_witness_raw.c -o $@ -lm
+test_slot2_witness: test_slot2_witness.c carrier_witness_raw.c carrier_witness_raw.h $(SLOT2_DEPS)
+	{ echo '#define main slot2_program_main'; $(SLOT2_SOURCE); cat $<; } | \
+		$(CC) $(CPPFLAGS) $(SLOT2_INCLUDES) $(CFLAGS) -pthread -x c - carrier_witness_raw.c -o $@ -lm
 
-slot2: carrier_witness_raw.c carrier_witness_raw.h $(SLOT2_DIR)/slot2_pdn_lockin.c $(SLOT2_DIR)/slot2_pdn_run.h
-	$(CC) -O2 -pthread -Wall -Wextra -Werror -march=amdfam10 \
-		$(SLOT2_DIR)/slot2_pdn_lockin.c carrier_witness_raw.c -o slot2 -lm
+slot2: carrier_witness_raw.c carrier_witness_raw.h $(SLOT2_DEPS)
+	$(SLOT2_SOURCE) | $(CC) $(CPPFLAGS) $(SLOT2_INCLUDES) -O2 -pthread -Wall -Wextra -Werror \
+		-march=amdfam10 -x c - carrier_witness_raw.c -o $@ -lm
 
 test: test_carrier_witness_raw test_slot2_witness
 	./test_carrier_witness_raw

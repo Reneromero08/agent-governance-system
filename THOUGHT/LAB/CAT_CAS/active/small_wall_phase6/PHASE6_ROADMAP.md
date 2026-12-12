@@ -2,7 +2,7 @@
 
 **Role:** master chronological task ledger.
 **Current head:** `PHASE6B6_FREQUENCY_PREPARATION_SOURCE_INTEGRATED__OWNER_DECISION_PENDING`
-**Binding directive:** `14_noncollapse_frontier/COURSE_CORRECTION.md`, `14_noncollapse_frontier/COURSE_CORRECTION_ADDENDUM_2026-06-19.md`, and `14_noncollapse_frontier/PHASE6_V2_ENGINEERING_QUALIFICATION_ADDENDUM_2026-06-22.md`
+**Binding directive:** `frontier_core/COURSE_CORRECTION.md`, `frontier_core/COURSE_CORRECTION_ADDENDUM_2026-06-19.md`, and `frontier_core/PHASE6_V2_ENGINEERING_QUALIFICATION_ADDENDUM_2026-06-22.md`
 **Immediate engineering gate:** Phase 6B.6 is entered; the target bundle and bounded Gate A engineering-smoke executor remain qualified. Two exact smoke authorities were consumed before physical runtime. The separate frequency preparation/restoration core, authority-gated transport, and process-custody repair are now integrated and exact-head reviewed, with no active frequency-preparation authority artifact; PRs #44-46 performed no live frequency write, preparation-lane target contact, or physical runtime.
 **Immediate scientific gate:** Gate A engineering smoke is not complete or currently authorized. Gate A physical runtime, sender execution, capture, calibration, scientific acquisition, restoration, target coupling, fold-odd recovery, Gate B, and Small Wall work remain unauthorized.
 **Next engineering boundary:** `PROJECT_OWNER_DECISION_FOR_ONE_NO_RETRY_FREQUENCY_PREPARATION_QUALIFICATION_AUTHORITY`. No preparation authority exists, no target contact is authorized, and no third smoke attempt is authorized.
@@ -107,7 +107,7 @@ The executable path is the transcript.
 - [x] ordered-journal continuity
 - [x] holonomy explicitly deferred
 
-Precise semantics are frozen in `14_noncollapse_frontier/holo_runtime/HOLO_RUNTIME_INTEGRITY.md`.
+Precise semantics are frozen in `../../primitives/p03_holo_runtime/holo_runtime/HOLO_RUNTIME_INTEGRITY.md`.
 
 ### L4B.5A — Physical mapping contract
 
@@ -258,7 +258,7 @@ analyzer nine-gate          0/6           2/6
 Binding contract:
 
 ```text
-14_noncollapse_frontier/carrier_witness_closure/theory_gate_audit/NEXT_ANALYSIS_CONTRACT.md
+frontier_core/carrier_witness_closure/theory_gate_audit/NEXT_ANALYSIS_CONTRACT.md
 ```
 
 Required work:
@@ -323,7 +323,7 @@ This is a forward-only engineering lane beneath Gate R. It does not enter Phase 
 - [x] regenerate generated contracts from the reviewed source head
 - [x] close independent generated-head review `4584795315`
 - [x] requalify exact generated head `500f7dfcd198e6e70dc3f999248aa61224d530cd` through hosted workflows and sealed-snapshot Phenom target software qualification
-- [x] bind exact-head evidence package `14_noncollapse_frontier/combined_observability_campaign/v2/evidence/exact_head_500f7dfc`
+- [x] bind exact-head evidence package `combined_observability_campaign/v2/evidence/exact_head_500f7dfc`
 - [x] close sealed-snapshot evidence custody gaps from independent evidence review `4585030778`
 - [x] close final evidence review `4585386261`
 - [x] close Gate R review `4585403632`
@@ -346,7 +346,7 @@ Phase 6 V2 Strict Qualification run: 28284598853 success
 Phase 6 Combined Campaign Plan run: 28284598854 success
 Phenom target identity: sealed git-archive snapshot, target Git checkout not applicable
 target software qualification: strict C, functional runtime, ASan, UBSan, and V2 Python contracts/analyzer passed
-evidence package: 14_noncollapse_frontier/combined_observability_campaign/v2/evidence/exact_head_500f7dfc
+evidence package: combined_observability_campaign/v2/evidence/exact_head_500f7dfc
 sealed-snapshot evidence custody: corrected
 evidence review: 4585386261 complete
 Gate R review: 4585403632 complete
@@ -369,7 +369,7 @@ gate_a_sender_starts: 0
 gate_a_capture_starts: 0
 hardware_ran: false
 frequency_precondition_observation: FAIL_REQUIRED_FREQUENCY_NOT_OBSERVED
-frequency_precondition_evidence: 14_noncollapse_frontier/phase6b6/evidence/gate_a_frequency_precondition_observation_dde70523_01
+frequency_precondition_evidence: phase6b6/evidence/gate_a_frequency_precondition_observation_dde70523_01
 frequency_precondition_source_commit: dde70523d639d34defa37f1b55982e789ea52c18
 frequency_precondition_evidence_commit: f617e288d93eb20d3845356b4c233d15d8cf5c2d
 frequency_precondition_source_review_comment: 4948537605
@@ -398,7 +398,7 @@ small_wall_authorized: false
 Binding addendum:
 
 ```text
-14_noncollapse_frontier/PHASE6_V2_ENGINEERING_QUALIFICATION_ADDENDUM_2026-06-22.md
+frontier_core/PHASE6_V2_ENGINEERING_QUALIFICATION_ADDENDUM_2026-06-22.md
 ```
 
 ### Gate R — L4B.5B0 integration review
@@ -421,7 +421,7 @@ Review scope:
 - claim ceiling
 - explicit non-authorization of restoration
 
-Output: `14_noncollapse_frontier/gate_r/GATE_R_INTEGRATION_APPROVAL.json`, using the existing `l4b5b0_observability_review_v1` envelope convention, records `APPROVED_FOR_INTEGRATION`. Separate external-human review is not pending. Gate R approval integrates the reviewed engineering lane only and does not authorize calibration, acquisition, restoration, target coupling, Small Wall work, or Phase 6B.6 entry.
+Output: `gate_r/GATE_R_INTEGRATION_APPROVAL.json`, using the existing `l4b5b0_observability_review_v1` envelope convention, records `APPROVED_FOR_INTEGRATION`. Separate external-human review is not pending. Gate R approval integrates the reviewed engineering lane only and does not authorize calibration, acquisition, restoration, target coupling, Small Wall work, or Phase 6B.6 entry.
 
 ### Phase 6B.6 — Physical observability/operator identification
 
@@ -431,7 +431,7 @@ Phase 6B.6 has been entered through the approved software-entry boundary. The ta
 - [x] implement and non-driving-test the frozen Gate A engineering-smoke executor
 - [x] preserve the first owner-authorized attempt as fail-closed on unobservable temperature before physical runtime
 - [x] preserve the second owner-authorized attempt as fail-closed on the `800000 kHz` versus `1600000 kHz` frequency veto before physical runtime
-- [x] seal the read-only frequency-precondition observation at `14_noncollapse_frontier/phase6b6/evidence/gate_a_frequency_precondition_observation_dde70523_01`, commit `f617e288d93eb20d3845356b4c233d15d8cf5c2d`
+- [x] seal the read-only frequency-precondition observation at `phase6b6/evidence/gate_a_frequency_precondition_observation_dde70523_01`, commit `f617e288d93eb20d3845356b4c233d15d8cf5c2d`
 - [x] establish from 200 paired `10 ms` samples that cores 4 and 5 remained at `800000 kHz`; the required `1600000 kHz` is supported but was never observed as a pair
 - [x] independently validate and integrate the sealed frequency-observation evidence in `8726b3d92e80fe4c3047f0b9708248d0da0c92ea`
 - [x] implement, exact-head review, and integrate the bounded frequency preparation/restoration core in `3cf5ae149251d0ba1e77a3c018177dba1e055e00`

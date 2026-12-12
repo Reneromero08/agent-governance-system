@@ -1,6 +1,6 @@
 #include "holo_invariant_family.h"
 #include "holo_geometry.h"
-#include "../l4b_orbitstate/holo_path_history.h"
+#include "holo_path_history.h"
 
 #include <inttypes.h>
 #include <math.h>

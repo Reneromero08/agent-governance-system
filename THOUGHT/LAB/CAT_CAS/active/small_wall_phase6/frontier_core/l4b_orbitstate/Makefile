@@ -2,12 +2,14 @@ CC ?= gcc
 CFLAGS ?= -O2 -std=gnu11 -Wall -Wextra -Werror
 LDLIBS ?= -lm -lcrypto
 
-HOLO_RUNTIME = ../holo_runtime/holo_geometry.c \
-	../holo_runtime/holo_invariant_family.c \
-	../holo_runtime/holo_physical_mapping.c \
-	../holo_runtime/holo_observability_design.c \
-	../holo_runtime/holo_observability_governance.c \
-	../holo_runtime/holo_semantic_integrity.c \
+HOLO_DIR := ../../../../primitives/p03_holo_runtime/holo_runtime
+HOLO_INCLUDES := -iquote . -iquote $(HOLO_DIR)
+HOLO_RUNTIME = $(HOLO_DIR)/holo_geometry.c \
+	$(HOLO_DIR)/holo_invariant_family.c \
+	$(HOLO_DIR)/holo_physical_mapping.c \
+	$(HOLO_DIR)/holo_observability_design.c \
+	$(HOLO_DIR)/holo_observability_governance.c \
+	$(HOLO_DIR)/holo_semantic_integrity.c \
 	holo_path_history.c
 
 .PHONY: all test run clean
@@ -18,28 +20,28 @@ all: l4b_orbitstate test_holo_geometry test_holo_path_history \
 	test_holo_semantic_integrity
 
 l4b_orbitstate: l4b_orbitstate_evolution.c orbit_state.c $(HOLO_RUNTIME)
-	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
+	$(CC) $(CPPFLAGS) $(HOLO_INCLUDES) $(CFLAGS) $^ -o $@ $(LDLIBS)
 
 test_holo_geometry: test_holo_geometry.c orbit_state.c $(HOLO_RUNTIME)
-	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
+	$(CC) $(CPPFLAGS) $(HOLO_INCLUDES) $(CFLAGS) $^ -o $@ $(LDLIBS)
 
 test_holo_path_history: test_holo_path_history.c orbit_state.c $(HOLO_RUNTIME)
-	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
+	$(CC) $(CPPFLAGS) $(HOLO_INCLUDES) $(CFLAGS) $^ -o $@ $(LDLIBS)
 
 test_holo_invariant_family: test_holo_invariant_family.c orbit_state.c $(HOLO_RUNTIME)
-	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
+	$(CC) $(CPPFLAGS) $(HOLO_INCLUDES) $(CFLAGS) $^ -o $@ $(LDLIBS)
 
 test_holo_physical_mapping: test_holo_physical_mapping.c orbit_state.c $(HOLO_RUNTIME)
-	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
+	$(CC) $(CPPFLAGS) $(HOLO_INCLUDES) $(CFLAGS) $^ -o $@ $(LDLIBS)
 
 test_holo_observability_design: test_holo_observability_design.c orbit_state.c $(HOLO_RUNTIME)
-	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
+	$(CC) $(CPPFLAGS) $(HOLO_INCLUDES) $(CFLAGS) $^ -o $@ $(LDLIBS)
 
 test_holo_observability_governance: test_holo_observability_governance.c orbit_state.c $(HOLO_RUNTIME)
-	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
+	$(CC) $(CPPFLAGS) $(HOLO_INCLUDES) $(CFLAGS) $^ -o $@ $(LDLIBS)
 
 test_holo_semantic_integrity: test_holo_semantic_integrity.c orbit_state.c $(HOLO_RUNTIME)
-	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
+	$(CC) $(CPPFLAGS) $(HOLO_INCLUDES) $(CFLAGS) $^ -o $@ $(LDLIBS)
 
 test: test_holo_geometry test_holo_path_history test_holo_invariant_family \
 	test_holo_physical_mapping test_holo_observability_design \

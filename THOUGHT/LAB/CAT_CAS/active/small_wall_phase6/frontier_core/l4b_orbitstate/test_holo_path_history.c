@@ -1,5 +1,5 @@
 #include "holo_path_history.h"
-#include "../holo_runtime/holo_geometry.h"
+#include "holo_geometry.h"
 
 #include <assert.h>
 #include <stdio.h>

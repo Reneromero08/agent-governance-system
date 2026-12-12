@@ -1,4 +1,4 @@
-#include "../holo_runtime/holo_observability_design.h"
+#include "holo_observability_design.h"
 
 #include <assert.h>
 #include <stdio.h>

@@ -2,7 +2,7 @@
 #define HOLO_SEMANTIC_INTEGRITY_H
 
 #include "holo_geometry.h"
-#include "../l4b_orbitstate/holo_path_history.h"
+#include "holo_path_history.h"
 
 /*
  * Validate that every authenticated path record is also a valid application of

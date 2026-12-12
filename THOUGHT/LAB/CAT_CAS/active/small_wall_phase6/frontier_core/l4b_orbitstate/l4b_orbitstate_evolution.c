@@ -9,9 +9,9 @@
  */
 #include "orbit_state.h"
 #include "holo_path_history.h"
-#include "../holo_runtime/holo_geometry.h"
-#include "../holo_runtime/holo_semantic_integrity.h"
-#include "../holo_runtime/holo_observability_governance.h"
+#include "holo_geometry.h"
+#include "holo_semantic_integrity.h"
+#include "holo_observability_governance.h"
 
 #include <math.h>
 #include <stdio.h>

@@ -1,8 +1,11 @@
 # Phase 6 Navigation
 
 **Role:** canonical entry point for the Phase 6 directory.
-**Current state:** `PHASE6_V2_EXACT_HEAD_GATE_R_INTEGRATION_APPROVED__PHASE6B6_NOT_ENTERED`
-**Active directives:** `14_noncollapse_frontier/COURSE_CORRECTION.md`, `14_noncollapse_frontier/COURSE_CORRECTION_ADDENDUM_2026-06-19.md`, and `14_noncollapse_frontier/PHASE6_V2_ENGINEERING_QUALIFICATION_ADDENDUM_2026-06-22.md`
+**Current state** — Phase 6B.6 has entered software qualification only (`SOFTWARE_ENTERED_ONLY`).
+
+[The reconciled record](PHASE6_AUTHORITY.json) distinguishes [Gate R integration](gate_r/PROJECT_OWNER_RATIFICATION.md) from [software entry](phase6b6/PHASE6B6_SOFTWARE_ENTRY_APPROVAL.json). Gate A stopped at the temperature and frequency precondition. No physical acquisition is authorized.
+
+**Active directives:** `frontier_core/COURSE_CORRECTION.md`, `frontier_core/COURSE_CORRECTION_ADDENDUM_2026-06-19.md`, and `frontier_core/PHASE6_V2_ENGINEERING_QUALIFICATION_ADDENDUM_2026-06-22.md`
 **Active roadmap:** `PHASE6_ROADMAP.md`
 
 ---
@@ -60,10 +63,10 @@ The current V2 plan uses ascending tone order. It qualifies the interface and do
 
 ---
 
-## Current V2 authority binding
+## V2 integration and Phase 6B.6 software entry
 
 ```text
-status: PHASE6_V2_EXACT_HEAD_GATE_R_INTEGRATION_APPROVED__PHASE6B6_NOT_ENTERED
+status: SOFTWARE_ENTERED_ONLY
 source repair head: ba48125d15009a044bb869b5716c412b1a8baa1b
 source review: 4584742973 complete
 generated-contract head: 500f7dfcd198e6e70dc3f999248aa61224d530cd
@@ -75,7 +78,7 @@ Contracts run: 28284598856 success
 Phase 6 V2 Strict Qualification run: 28284598853 success
 Phase 6 Combined Campaign Plan run: 28284598854 success
 Phenom target qualification: sealed exact-commit snapshot; strict C, runtime, ASan, UBSan, and V2 Python contracts/analyzer passed
-evidence package: 14_noncollapse_frontier/combined_observability_campaign/v2/evidence/exact_head_500f7dfc
+evidence package: combined_observability_campaign/v2/evidence/exact_head_500f7dfc
 sealed-snapshot evidence custody: corrected
 evidence review: 4585386261 complete
 Gate R review: 4585403632 complete
@@ -83,8 +86,9 @@ Gate R integration: approved
 Gate R reviewer: assistant review chain
 project-owner approval: complete
 separate external-human review pending: false
-Phase 6B.6: not entered
-phase6b6_entered: false
+Phase 6B.6: software only
+phase6b6_entered: true
+hardware_acquisition_authorized: false
 hardware_ran: false
 authorization_artifact_created: false
 calibration_authorized: false
@@ -113,7 +117,7 @@ small_wall_authorized: false
 | 11 | `pdn_catalytic_tape` | Simulation/hardware-gap analysis | Complete |
 | 12 | `chiral_lane_frontier` | Phase 6A public lane boundary | Closed |
 | 13 | `substrate_frontier` | Tape/fixed-point warmup and L4 rejection | Historical/corrected |
-| 14 | `noncollapse_frontier` | Active Phase 6B architecture and physical ladder | Phase 6B.5D frozen; V2 exact generated head qualified, custody-corrected, evidence-bound, and Gate R integration-approved |
+| 14 | `frontier_core` | Active Phase 6B architecture and physical ladder | Phase 6B.5D frozen; V2 exact generated head qualified, custody-corrected, evidence-bound, and Gate R integration-approved |
 
 ---
 
@@ -172,7 +176,7 @@ small_wall_authorized: false
 
 ## Binding execution order
 
-The active authority is the base course correction plus the 2026-06-19 and 2026-06-22 addenda. The current gate sequence is:
+Read the base course correction and the June 19 and June 22 addenda alongside [the reconciled record](PHASE6_AUTHORITY.json). Steps 10 through 13 remain blocked.
 
 1. **Repair verification** — complete.
 2. **Raw carrier witness** — complete structurally; official strict conjunction remains `PARTIAL`.
@@ -196,28 +200,28 @@ Blind repetition or trial-count escalation is not an allowed substitute for tran
 
 Read in order:
 
-1. `CAT_CAS_LAB_STATE_AUDIT.md`
-2. `13_substrate_frontier/EXP50_L4_GATE_DESIGN_AUDIT.md`
-3. `14_noncollapse_frontier/doctrine/EXP50_MEDIAN_BASIN_CORRUPTION_AUDIT.md`
-4. `14_noncollapse_frontier/doctrine/EXP50_NON_COLLAPSE_SUBSTRATE_ARCHITECTURE.md`
-5. `14_noncollapse_frontier/holo_runtime/HOLO_SCHEMA.md`
-6. `14_noncollapse_frontier/holo_runtime/HOLO_RUNTIME_INTEGRITY.md`
-7. `14_noncollapse_frontier/COURSE_CORRECTION.md`
-8. `14_noncollapse_frontier/COURSE_CORRECTION_ADDENDUM_2026-06-19.md`
-9. `14_noncollapse_frontier/carrier_witness_closure/theory_gate_audit/THEORY_TO_GATE_AUDIT.md`
-10. `14_noncollapse_frontier/carrier_witness_closure/theory_gate_audit/NEXT_ANALYSIS_CONTRACT.md`
-11. `14_noncollapse_frontier/PHASE6_V2_ENGINEERING_QUALIFICATION_ADDENDUM_2026-06-22.md`
-12. `14_noncollapse_frontier/combined_observability_campaign/audits/PHASE6_FULL_ADJUDICATION_SUMMARY.md`
-13. `14_noncollapse_frontier/combined_observability_campaign/EXECUTOR_V2_REMEDIATION.md`
-14. `14_noncollapse_frontier/combined_observability_campaign/v2/ARCHITECTURE_REVIEW.md`
-15. `14_noncollapse_frontier/CHIRAL_LANE_NONCOLLAPSE_ROADMAP.md`
+1. `../../baselines/b08_phase_bm_reference/phase6_construct_terminus/CAT_CAS_LAB_STATE_AUDIT.md`
+2. `../../baselines/b08_phase_bm_reference/phase6_construct_terminus/13_substrate_frontier/EXP50_L4_GATE_DESIGN_AUDIT.md`
+3. `frontier_core/doctrine/EXP50_MEDIAN_BASIN_CORRUPTION_AUDIT.md`
+4. `frontier_core/doctrine/EXP50_NON_COLLAPSE_SUBSTRATE_ARCHITECTURE.md`
+5. `../../primitives/p03_holo_runtime/holo_runtime/HOLO_SCHEMA.md`
+6. `../../primitives/p03_holo_runtime/holo_runtime/HOLO_RUNTIME_INTEGRITY.md`
+7. `frontier_core/COURSE_CORRECTION.md`
+8. `frontier_core/COURSE_CORRECTION_ADDENDUM_2026-06-19.md`
+9. `frontier_core/carrier_witness_closure/theory_gate_audit/THEORY_TO_GATE_AUDIT.md`
+10. `frontier_core/carrier_witness_closure/theory_gate_audit/NEXT_ANALYSIS_CONTRACT.md`
+11. `frontier_core/PHASE6_V2_ENGINEERING_QUALIFICATION_ADDENDUM_2026-06-22.md`
+12. `combined_observability_campaign/audits/PHASE6_FULL_ADJUDICATION_SUMMARY.md`
+13. `combined_observability_campaign/EXECUTOR_V2_REMEDIATION.md`
+14. `combined_observability_campaign/v2/ARCHITECTURE_REVIEW.md`
+15. `frontier_core/CHIRAL_LANE_NONCOLLAPSE_ROADMAP.md`
 16. `PHASE6_ROADMAP.md`
 
 Historical but non-authoritative:
 
-- `SPEC.md`
-- `13_substrate_frontier/EXP50_SUBSTRATE_FRONTIER_CHARTER.md`
-- `14_noncollapse_frontier/holo_runtime/holo_record.h/.c`
+- The original `SPEC.md` is a historical reference.
+- `../../baselines/b08_phase_bm_reference/phase6_construct_terminus/13_substrate_frontier/EXP50_SUBSTRATE_FRONTIER_CHARTER.md`
+- `../../primitives/p03_holo_runtime/holo_runtime/holo_record.h` and `../../primitives/p03_holo_runtime/holo_runtime/holo_record.c`
 
 ---
 
@@ -256,6 +260,4 @@ V2 does not prove: hardware calibration, an observable physical
 
 No physical acquisition is authorized.
 
-The immediate engineering boundary is closed for the exact generated head and Gate R integration is approved. The next legitimate phase boundary is separate Phase 6B.6 authority; no physical acquisition is authorized by this approval.
-
-PR #21 may be marked ready and merged after required checks pass and branch protection allows it.
+The [master roadmap](PHASE6_ROADMAP.md) records the pending owner decision on frequency preparation. Preparation, target contact and another smoke attempt remain unauthorized.
