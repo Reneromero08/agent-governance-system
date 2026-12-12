@@ -1,0 +1,363 @@
+{
+  "audit_sha256": "07130dc95fb563fef5693d31f9f9ea081a61a89a4a53428169387590a41728ef",
+  "bridge": {
+    "chain_sha256": "e7677dcfca07304d28d8602498dd9d3189d2e0d5f999db7e19b3019b0a4b41bf",
+    "exact_rational": true,
+    "kernel": "lean_kernel_verified",
+    "lean_lock_sha256": "37b71d8216562619ff5ed2335cf35af475918320714f15f677f384e49ae191a3",
+    "proof_ids": [
+      "challenge_separation:Challenge.separate",
+      "challenge_counterexample:Challenge.disproof1503"
+    ],
+    "witness": [
+      {
+        "d:sites": 16.0
+      }
+    ]
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "b91b04393d8c4392544f738d761dc1a776bb158de28e354310de735bfac803ec",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "challenge_counterexample.mechanism.json",
+    "mechanism_id": "challenge_counterexample",
+    "mechanism_receipt_hash": "26b865993ad7b056919661de98e89f8dcf3bb32ca9bd491e6f35d0cf7eef4058",
+    "numerical_results": [
+      {
+        "actual": 3.0,
+        "description": "Exact replay of rivals",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "rivals"
+      },
+      {
+        "actual": 8.0,
+        "description": "Exact replay of site",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "site"
+      },
+      {
+        "actual": 5.0,
+        "description": "Exact replay of streak",
+        "error": null,
+        "passed": true,
+        "predicted": 5.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "streak"
+      },
+      {
+        "actual": 61.0,
+        "description": "Exact replay of eligible",
+        "error": null,
+        "passed": true,
+        "predicted": 61.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "eligible"
+      },
+      {
+        "actual": 28.0,
+        "description": "Exact replay of possible",
+        "error": null,
+        "passed": true,
+        "predicted": 28.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "possible"
+      },
+      {
+        "actual": 6.0,
+        "description": "Exact replay of uniform",
+        "error": null,
+        "passed": true,
+        "predicted": 6.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "uniform"
+      },
+      {
+        "actual": 26.0,
+        "description": "Exact replay of challenge",
+        "error": null,
+        "passed": true,
+        "predicted": 26.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "challenge"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact replay of prevent",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "prevent"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact replay of preserve",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "preserve"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact replay of costs",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "costs"
+      },
+      {
+        "actual": 61.0,
+        "description": "Exact replay of uniform_prompt",
+        "error": null,
+        "passed": true,
+        "predicted": 61.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "uniform_prompt"
+      },
+      {
+        "actual": 63.0,
+        "description": "Exact replay of challenge_prompt",
+        "error": null,
+        "passed": true,
+        "predicted": 63.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "challenge_prompt"
+      },
+      {
+        "actual": 43.0,
+        "description": "Exact replay of uniform_novel",
+        "error": null,
+        "passed": true,
+        "predicted": 43.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "uniform_novel"
+      },
+      {
+        "actual": 3.0,
+        "description": "Exact replay of challenge_novel",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "challenge_novel"
+      },
+      {
+        "actual": 55.0,
+        "description": "Exact replay of uniform_third",
+        "error": null,
+        "passed": true,
+        "predicted": 55.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "uniform_third"
+      },
+      {
+        "actual": 8.0,
+        "description": "Exact replay of challenge_third",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "challenge_third"
+      },
+      {
+        "actual": 84.0,
+        "description": "Exact replay of uniform_shuffle",
+        "error": null,
+        "passed": true,
+        "predicted": 84.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "uniform_shuffle"
+      },
+      {
+        "actual": 75.0,
+        "description": "Exact replay of challenge_shuffle",
+        "error": null,
+        "passed": true,
+        "predicted": 75.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "challenge_shuffle"
+      },
+      {
+        "actual": 96182.0,
+        "description": "Exact replay of uniform_novel_error",
+        "error": null,
+        "passed": true,
+        "predicted": 96182.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "uniform_novel_error"
+      },
+      {
+        "actual": 98040.0,
+        "description": "Exact replay of challenge_novel_error",
+        "error": null,
+        "passed": true,
+        "predicted": 98040.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "challenge_novel_error"
+      },
+      {
+        "actual": 97743.0,
+        "description": "Exact replay of uniform_third_error",
+        "error": null,
+        "passed": true,
+        "predicted": 97743.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "uniform_third_error"
+      },
+      {
+        "actual": 104949.0,
+        "description": "Exact replay of challenge_third_error",
+        "error": null,
+        "passed": true,
+        "predicted": 104949.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "challenge_third_error"
+      },
+      {
+        "actual": 271905.0,
+        "description": "Exact replay of uniform_shuffle_error",
+        "error": null,
+        "passed": true,
+        "predicted": 271905.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "uniform_shuffle_error"
+      },
+      {
+        "actual": 266897.0,
+        "description": "Exact replay of challenge_shuffle_error",
+        "error": null,
+        "passed": true,
+        "predicted": 266897.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "challenge_shuffle_error"
+      }
+    ],
+    "record_sha256": "273c2322e45e86af8fe4e7240fe06e07fcabe89569eebaa793ded42c76f91de3",
+    "upstream_receipt_hash": "48ecdcd58dc9d0240334b1d3cce4f06b4aa25126112daed4428a271505e08932"
+  },
+  "metrics": {
+    "challenge": 26,
+    "challenge_novel": 3,
+    "challenge_novel_error": 98040,
+    "challenge_prompt": 63,
+    "challenge_shuffle": 75,
+    "challenge_shuffle_error": 266897,
+    "challenge_third": 8,
+    "challenge_third_error": 104949,
+    "costs": 1,
+    "eligible": 61,
+    "possible": 28,
+    "preserve": 1,
+    "prevent": 1,
+    "rivals": 3,
+    "site": 8,
+    "streak": 5,
+    "uniform": 6,
+    "uniform_novel": 43,
+    "uniform_novel_error": 96182,
+    "uniform_prompt": 61,
+    "uniform_shuffle": 84,
+    "uniform_shuffle_error": 271905,
+    "uniform_third": 55,
+    "uniform_third_error": 97743
+  },
+  "proof_sha256": "84cd16d8ef8b8714edc41aa2501fa57b644bd078fe8b3760434393f102144dff",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "b91b04393d8c4392544f738d761dc1a776bb158de28e354310de735bfac803ec",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "challenge_counterexample.mechanism.json",
+      "mechanism_id": "challenge_counterexample",
+      "mechanism_receipt_hash": "26b865993ad7b056919661de98e89f8dcf3bb32ca9bd491e6f35d0cf7eef4058",
+      "numerical_tests_passed": 24,
+      "numerical_tests_run": 24,
+      "producer": "formalgen_evidence",
+      "record_sha256": "273c2322e45e86af8fe4e7240fe06e07fcabe89569eebaa793ded42c76f91de3"
+    },
+    "operation": "evidence_challenge_counterexample",
+    "parent_receipt_hash": "26b865993ad7b056919661de98e89f8dcf3bb32ca9bd491e6f35d0cf7eef4058",
+    "post_sha256": "b1a9fa86c5d887a3125791917dd237a237fe6c95009266d47a238e8bc0c13ee6",
+    "pre_sha256": "273c2322e45e86af8fe4e7240fe06e07fcabe89569eebaa793ded42c76f91de3",
+    "pure_catalytic": false,
+    "receipt_hash": "e8f4db0143eeda2bf8cfbefd3a79598d3654080a0dccb6313100307a32a80fe2",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "report_sha256": "97767af5c54296dcd990bacdbd4873418da6027f3217da655ef13056d214400c",
+  "verifier_sha256": "c2442831e9e207be2afa7ad29a799bdbbccde408c1bcd7a20fe4a6a5dce88663",
+  "witness": {
+    "actual_run": 5,
+    "i": 91,
+    "left": [
+      0,
+      9,
+      85
+    ],
+    "observations": [
+      [
+        272856893744409,
+        3,
+        1
+      ],
+      [
+        218009162074315,
+        1,
+        1
+      ],
+      [
+        198552937428116,
+        0,
+        0
+      ],
+      [
+        181750541780715,
+        6,
+        1
+      ],
+      [
+        63004725611323,
+        12,
+        0
+      ]
+    ],
+    "proposed": 8,
+    "public": 273987884950990,
+    "s": 1503,
+    "sampled": 3,
+    "stored": 2,
+    "true_rule": 0
+  }
+}

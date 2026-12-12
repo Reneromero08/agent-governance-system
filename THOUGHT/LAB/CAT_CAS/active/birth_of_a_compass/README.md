@@ -180,6 +180,13 @@ Compass predicted all 16 signs on a new panel while more than one
 rule still fit the new observations. Under continued shuffling false
 recall affected 4.68% of forecasts and 42 of 64 streams.
 
+[Challenging a memory](challenge_memory/README.md) lets the Compass
+choose the one sign that would contradict its stored rule under the
+most surviving alternatives. False uses fell from 98 to 11 across two
+stable replacements. The tracker learned those replacements more
+slowly. A question that exposes a mistaken memory can leave every
+alternative indistinguishable.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

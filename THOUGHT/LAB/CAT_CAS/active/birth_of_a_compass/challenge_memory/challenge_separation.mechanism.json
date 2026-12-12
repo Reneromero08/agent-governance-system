@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "challenge_separation",
+  "title": "One question can separate all surviving alternatives",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/challenge_memory/Challenge.lean",
+  "entry_object": "purchase",
+  "exit_object": "menu",
+  "objects": [
+    {
+      "object_id": "purchase",
+      "description": "One sampled sign on the hidden face per step.",
+      "fields": [
+        {
+          "name": "budget",
+          "label": "budget",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "probe_count"
+          },
+          "lower": 1,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "budget": 1
+      }
+    },
+    {
+      "object_id": "menu",
+      "description": "All sites on the current hidden face are available for one question.",
+      "fields": [
+        {
+          "name": "sites",
+          "label": "sites",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "site_count"
+          },
+          "lower": 16,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "sites": 16
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "challenge_separation",
+      "src": "purchase",
+      "dst": "menu",
+      "law_expr": "If a site contradicts the stored rule under every rival, maximizing the number of contradictions chooses such a site.",
+      "provenance": "derived",
+      "domain_proof_id": "Challenge.separate",
+      "assumptions": [
+        "A finite menu of sites is available",
+        "The supplied rival list and disagreement table are fixed before purchase",
+        "The objective gives each rival equal weight"
+      ]
+    }
+  ]
+}

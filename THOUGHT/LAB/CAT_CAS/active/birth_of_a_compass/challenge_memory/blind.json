@@ -1,0 +1,20 @@
+{
+  "commitment": "97d3af1c2dca6b593f99a0b68175d1587b88d1e5a6daf72a325b324026ea4a5a",
+  "forecasts_per_method": 81920,
+  "hashes": {
+    "../adaptive_memory/policy.json": "6535e5daedee9b6ec0fcb32a924d67ac4d29beb973e23f8cbe1ff548d4ffe067",
+    "../adaptive_memory/retention.py": "0d08659e664294270741f8531e99023a6f288dac92b79a239567f55c42a86cf0",
+    "../online_map/shrinkage.py": "d578d606a80d2ecf72da6ad6f65983d11cc9d444978ce5f82caa71b35c17645c",
+    "../rule_recall/slot.py": "4151abac3fcfd2f9eacd27001789ce8a8ec6c76856351648fffeefd8f18a7e4b",
+    "actions.jsonl": "a2b6ab49d499b06a8fc8ffd150c8ebc85ffe6f2419c44d019907b3808bd539d7",
+    "observations.jsonl": "3be9537ab32e6ee07e0ec83dc2ba9accd3588cb18901ce15a97709386bfc3a29",
+    "questions.py": "f0266015d9707840bd15d82e6c3f14b2dc5d2dab0a3b6ba08e36e4fc0c83ebc4"
+  },
+  "panels": 5120,
+  "policies": [
+    "uniform",
+    "challenge",
+    "split",
+    "late"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "commitment": "97d3af1c2dca6b593f99a0b68175d1587b88d1e5a6daf72a325b324026ea4a5a",
+  "criteria": {
+    "costs": true,
+    "preserve": true,
+    "prevent": true
+  },
+  "groups": 52,
+  "hashes": {
+    "../adaptive_memory/independent.py": "4784bb95d3d5f008290a67d132eb561a1eeab20ce91469d9c86d1ff6e2a24f8a",
+    "../online_map/inspect_online.py": "4ca33f3af61924e56d65372eedbefb7c0abda1346f4eeb0c4860b2fe6400c7ec",
+    "../partial_trust/inspect_trust.py": "36a8056a7fe723df575dcfcb02b9feac7b0ec492e314b267c48c1e133f33cd7b",
+    "../rule_recall/reconstruct.py": "eb3d80db3caa6496228df00a2bdfb77a6777a653344d4274c2f5c0e532b223b6",
+    "audit_challenge.py": "6fa204f619366e5fc92b6be1ebc2f6173c85b6eabbef583ac41e67196bba02b8",
+    "results.json": "97767af5c54296dcd990bacdbd4873418da6027f3217da655ef13056d214400c"
+  },
+  "probability_vectors": 163840,
+  "query_decisions": 81920,
+  "streams": 64
+}

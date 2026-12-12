@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "challenge_counterexample",
+  "title": "One misleading confirmation in stream 1503",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/challenge_memory/Challenge.lean",
+  "entry_object": "menu",
+  "exit_object": "survivors",
+  "objects": [
+    {
+      "object_id": "menu",
+      "description": "All sites on the current hidden face are available for one question.",
+      "fields": [
+        {
+          "name": "sites",
+          "label": "sites",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "site_count"
+          },
+          "lower": 16,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "sites": 16
+      }
+    },
+    {
+      "object_id": "survivors",
+      "description": "All three recent alternatives disagree with the stored rule at the selected site.",
+      "fields": [
+        {
+          "name": "rivals",
+          "label": "rivals",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "rule_count"
+          },
+          "lower": 3,
+          "upper": 3
+        }
+      ],
+      "witness": {
+        "rivals": 3
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "challenge_counterexample",
+      "src": "menu",
+      "dst": "survivors",
+      "law_expr": "Testing site 8 resets the four-match streak under rule 0. The uniform site 3 supplies a fifth match.",
+      "provenance": "derived",
+      "domain_proof_id": "Challenge.disproof1503",
+      "assumptions": [
+        "The five previous pairs are the changed-shift uniform history of stream 1503",
+        "The stored rule is 2 and the true replacement is 0",
+        "Only the uniform answer updates this history"
+      ]
+    }
+  ]
+}

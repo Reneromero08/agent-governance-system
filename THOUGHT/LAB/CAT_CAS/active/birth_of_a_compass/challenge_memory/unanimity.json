@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "novel": {
+      "ambiguous": 1578,
+      "below80": 608,
+      "below80_unanimous": 222,
+      "challenge_unanimous": 582,
+      "panels": 1610,
+      "uniform_unanimous": 127
+    },
+    "third": {
+      "ambiguous": 1563,
+      "below80": 624,
+      "below80_unanimous": 217,
+      "challenge_unanimous": 570,
+      "panels": 1610,
+      "uniform_unanimous": 147
+    }
+  },
+  "hashes": {
+    "../rule_recall/slot.py": "4151abac3fcfd2f9eacd27001789ce8a8ec6c76856351648fffeefd8f18a7e4b",
+    "actions.jsonl": "a2b6ab49d499b06a8fc8ffd150c8ebc85ffe6f2419c44d019907b3808bd539d7",
+    "observations.jsonl": "3be9537ab32e6ee07e0ec83dc2ba9accd3588cb18901ce15a97709386bfc3a29",
+    "results.json": "97767af5c54296dcd990bacdbd4873418da6027f3217da655ef13056d214400c",
+    "unanimity.py": "f1f53bd4810ef4aacc243eafc55883c84d90fe3c9d232be70d77eaa6faa30c6c"
+  },
+  "status": "exploratory"
+}

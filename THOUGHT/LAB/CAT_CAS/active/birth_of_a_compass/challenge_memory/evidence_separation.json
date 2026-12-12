@@ -1,0 +1,198 @@
+{
+  "actions_sha256": "a2b6ab49d499b06a8fc8ffd150c8ebc85ffe6f2419c44d019907b3808bd539d7",
+  "blind_sha256": "bdaed64757f4ecc6bf9ac215ee7dc0e2301b31bcb98806d53de683166fab5e0c",
+  "direct": {
+    "dependencies": {
+      "Challenge.before": [
+        "propext"
+      ],
+      "Challenge.compatible": [
+        "propext"
+      ],
+      "Challenge.disproof1503": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Challenge.measured": [
+        "propext"
+      ],
+      "Challenge.optimum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Challenge.separate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "77d9d27e53e1084a46de9d048dfd527036e21578ee29ddf3cef136cda6ef76ce",
+    "sha256": "84cd16d8ef8b8714edc41aa2501fa57b644bd078fe8b3760434393f102144dff",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "e7c2ad817b87fc9b0877778da4add0b8dcccda02b90c1099201f4b40981b9b20",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "challenge_separation.mechanism.json",
+    "mechanism_id": "challenge_separation",
+    "mechanism_receipt_hash": "3949f4590eae2e451b740e7c404c681ecf833d52a3d5ef48b9f28395dca5bf6f",
+    "numerical_results": [
+      {
+        "actual": 1.0,
+        "description": "Exact replay of budget",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "budget"
+      },
+      {
+        "actual": 16.0,
+        "description": "Exact replay of sites",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sites"
+      },
+      {
+        "actual": 5.0,
+        "description": "Exact replay of window",
+        "error": null,
+        "passed": true,
+        "predicted": 5.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "window"
+      },
+      {
+        "actual": 81920.0,
+        "description": "Exact replay of queries",
+        "error": null,
+        "passed": true,
+        "predicted": 81920.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "queries"
+      },
+      {
+        "actual": 163840.0,
+        "description": "Exact replay of vectors",
+        "error": null,
+        "passed": true,
+        "predicted": 163840.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "vectors"
+      },
+      {
+        "actual": 64.0,
+        "description": "Exact replay of streams",
+        "error": null,
+        "passed": true,
+        "predicted": 64.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "streams"
+      },
+      {
+        "actual": 201326592.0,
+        "description": "Exact replay of reads",
+        "error": null,
+        "passed": true,
+        "predicted": 201326592.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reads"
+      },
+      {
+        "actual": 52.0,
+        "description": "Exact replay of groups",
+        "error": null,
+        "passed": true,
+        "predicted": 52.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "groups"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of incorrect",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "incorrect"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of ambiguous",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "ambiguous"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of toggles",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "toggles"
+      }
+    ],
+    "record_sha256": "6896a85b03ed457c2b8520de1ae6039a66196df545a41d386e264755e85b0984",
+    "upstream_receipt_hash": ""
+  },
+  "metrics": {
+    "ambiguous": 0,
+    "budget": 1,
+    "groups": 52,
+    "incorrect": 0,
+    "keys": 18528,
+    "packet_bytes": 201326592,
+    "queries": 81920,
+    "reads": 201326592,
+    "rows": 24576,
+    "sites": 16,
+    "streams": 64,
+    "toggles": 0,
+    "vectors": 163840,
+    "window": 5
+  },
+  "paid_sha256": "3be9537ab32e6ee07e0ec83dc2ba9accd3588cb18901ce15a97709386bfc3a29",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "e7c2ad817b87fc9b0877778da4add0b8dcccda02b90c1099201f4b40981b9b20",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "challenge_separation.mechanism.json",
+      "mechanism_id": "challenge_separation",
+      "mechanism_receipt_hash": "3949f4590eae2e451b740e7c404c681ecf833d52a3d5ef48b9f28395dca5bf6f",
+      "numerical_tests_passed": 11,
+      "numerical_tests_run": 11,
+      "producer": "formalgen_evidence",
+      "record_sha256": "6896a85b03ed457c2b8520de1ae6039a66196df545a41d386e264755e85b0984"
+    },
+    "operation": "evidence_challenge_separation",
+    "parent_receipt_hash": "3949f4590eae2e451b740e7c404c681ecf833d52a3d5ef48b9f28395dca5bf6f",
+    "post_sha256": "f298ef1ec7d85f7d804fd0001f90db20868b9535f212d548c4b07dcf7ec524c2",
+    "pre_sha256": "6896a85b03ed457c2b8520de1ae6039a66196df545a41d386e264755e85b0984",
+    "pure_catalytic": false,
+    "receipt_hash": "48ecdcd58dc9d0240334b1d3cce4f06b4aa25126112daed4428a271505e08932",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "tape_sha256": "2fbe7e368c294bddea3d33561c274708268fda0829b6a66b10b3dfc5ce572789"
+}
