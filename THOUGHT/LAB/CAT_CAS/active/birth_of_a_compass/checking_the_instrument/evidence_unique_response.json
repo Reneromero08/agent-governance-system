@@ -1,0 +1,166 @@
+{
+  "direct": {
+    "dependencies": {
+      "Audit.bit_symm": [],
+      "Audit.bit_triangle": [],
+      "Audit.exclusion": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Audit.limit": [],
+      "Audit.prefix_safe": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Audit.same_observation": [],
+      "Audit.separated": [],
+      "Audit.split_pure": [],
+      "Audit.subset": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Audit.symm": [],
+      "Audit.triangle": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Audit.unique_links": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Audit.unique_response": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "1866afffcee55b9ae79340bec034d416a69717817e9f6a7687fff900eb080198",
+    "sha256": "89e62115de6d04d64c620f3b21d57ed0f488a38d5ab2f43a10de7215b554b16e",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "5231fc0b850a78d13230585565a2a595f97c1c48191fa1a78820ca37678b9f99",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "audit_unique_response.mechanism.json",
+    "mechanism_id": "audit_unique_response",
+    "mechanism_receipt_hash": "4f1131e4fec020bc2aca087d1fb2f7d0b48cac630117b2b7af7466533f171400",
+    "numerical_results": [
+      {
+        "actual": 812.0,
+        "description": "Exact replay of worlds",
+        "error": null,
+        "passed": true,
+        "predicted": 812.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "worlds"
+      },
+      {
+        "actual": 812.0,
+        "description": "Exact replay of retained",
+        "error": null,
+        "passed": true,
+        "predicted": 812.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "retained"
+      },
+      {
+        "actual": 812.0,
+        "description": "Exact replay of classified",
+        "error": null,
+        "passed": true,
+        "predicted": 812.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "classified"
+      },
+      {
+        "actual": 812.0,
+        "description": "Exact replay of twins",
+        "error": null,
+        "passed": true,
+        "predicted": 812.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "twins"
+      },
+      {
+        "actual": 692.0,
+        "description": "Exact replay of opposed",
+        "error": null,
+        "passed": true,
+        "predicted": 692.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "opposed"
+      },
+      {
+        "actual": 812.0,
+        "description": "Exact replay of disconnected",
+        "error": null,
+        "passed": true,
+        "predicted": 812.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "disconnected"
+      },
+      {
+        "actual": 19488.0,
+        "description": "Exact replay of toggles",
+        "error": null,
+        "passed": true,
+        "predicted": 19488.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "toggles"
+      },
+      {
+        "actual": 350784.0,
+        "description": "Exact replay of pulse_cells",
+        "error": null,
+        "passed": true,
+        "predicted": 350784.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "pulse_cells"
+      }
+    ],
+    "record_sha256": "1c12c1ae08bf0b47fda24476ef33ade5671fb6a781a89c2a1072d4ae1b61b1a9",
+    "upstream_receipt_hash": ""
+  },
+  "journal_sha256": "22fdae1f038741687e27be1face9e5d8e059473ec07c748c4fbd722a0176dc32",
+  "metrics": {
+    "classified": 812,
+    "disconnected": 812,
+    "opposed": 692,
+    "pulse_cells": 350784,
+    "retained": 812,
+    "toggles": 19488,
+    "twins": 812,
+    "worlds": 812
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "5231fc0b850a78d13230585565a2a595f97c1c48191fa1a78820ca37678b9f99",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "audit_unique_response.mechanism.json",
+      "mechanism_id": "audit_unique_response",
+      "mechanism_receipt_hash": "4f1131e4fec020bc2aca087d1fb2f7d0b48cac630117b2b7af7466533f171400",
+      "numerical_tests_passed": 8,
+      "numerical_tests_run": 8,
+      "producer": "formalgen_evidence",
+      "record_sha256": "1c12c1ae08bf0b47fda24476ef33ade5671fb6a781a89c2a1072d4ae1b61b1a9"
+    },
+    "operation": "evidence_audit_unique_response",
+    "parent_receipt_hash": "4f1131e4fec020bc2aca087d1fb2f7d0b48cac630117b2b7af7466533f171400",
+    "post_sha256": "3be0342993be2b9a38e289f06f27ec6c210f56db8b254f56b07b528d8db24aa0",
+    "pre_sha256": "1c12c1ae08bf0b47fda24476ef33ade5671fb6a781a89c2a1072d4ae1b61b1a9",
+    "pure_catalytic": false,
+    "receipt_hash": "1949ba3b382c2e95a67487b999f93b5a0bf610cfd715717b4a82e1893a47680e",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

@@ -88,6 +88,13 @@ proves that 119 comparisons are impossible on the available menu.
 Matching histories remain fallible. One false link gave a correct
 forecast by chance.
 
+[Checking the instrument](checking_the_instrument/README.md) tests
+claims of impossibility by temporarily changing a task channel.
+On a fresh panel the shorter intervention recovered all 692 solvable
+cases and withheld in the other 120 under a per-handle error bound.
+If the intervention follows the same faulty meter, two worlds can
+give identical evidence while requiring opposite judgments.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

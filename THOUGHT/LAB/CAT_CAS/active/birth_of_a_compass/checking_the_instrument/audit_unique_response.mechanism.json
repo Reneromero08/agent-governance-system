@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "audit_unique_response",
+  "title": "Recover the incidence of two addressed channels",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/checking_the_instrument/Audit.lean",
+  "entry_object": "experiments",
+  "exit_object": "compatible",
+  "objects": [
+    {
+      "object_id": "experiments",
+      "description": "Fresh worlds with hidden task wiring on the primary panel.",
+      "fields": [
+        {
+          "name": "worlds",
+          "label": "worlds",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "worlds_count"
+          },
+          "lower": 812,
+          "upper": 812
+        }
+      ],
+      "witness": {
+        "worlds": 812
+      }
+    },
+    {
+      "object_id": "compatible",
+      "description": "Worlds in which the bounded intervention retained the task wiring.",
+      "fields": [
+        {
+          "name": "retained",
+          "label": "retained",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "retained_count"
+          },
+          "lower": 812,
+          "upper": 812
+        }
+      ],
+      "witness": {
+        "retained": 812
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "audit_unique_response",
+      "src": "experiments",
+      "dst": "compatible",
+      "law_expr": "Two candidate response types that fit the same eight observations within one error must agree.",
+      "provenance": "derived",
+      "domain_proof_id": "Audit.unique_response",
+      "assumptions": [
+        "Each control toggles a reversal observed at every member of that group.",
+        "Each response is a fixed offset plus the two control effects and at most one error."
+      ]
+    }
+  ]
+}

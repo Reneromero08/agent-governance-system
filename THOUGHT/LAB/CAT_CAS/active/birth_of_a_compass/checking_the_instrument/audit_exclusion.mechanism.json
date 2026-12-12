@@ -1,0 +1,94 @@
+{
+  "mechanism_id": "audit_exclusion",
+  "title": "Transfer a negative diagnosis to the task",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/checking_the_instrument/Audit.lean",
+  "entry_object": "compatible",
+  "exit_object": "decisions",
+  "objects": [
+    {
+      "object_id": "compatible",
+      "description": "Worlds in which the bounded intervention retained the task wiring.",
+      "fields": [
+        {
+          "name": "retained",
+          "label": "retained",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "retained_count"
+          },
+          "lower": 812,
+          "upper": 812
+        }
+      ],
+      "witness": {
+        "retained": 812
+      }
+    },
+    {
+      "object_id": "decisions",
+      "description": "Correct structural decisions including exclusions in pure worlds.",
+      "fields": [
+        {
+          "name": "usable",
+          "label": "usable",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "usable_count"
+          },
+          "lower": 692,
+          "upper": 692
+        },
+        {
+          "name": "excluded",
+          "label": "excluded",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "excluded_count"
+          },
+          "lower": 120,
+          "upper": 120
+        }
+      ],
+      "witness": {
+        "usable": 692,
+        "excluded": 120
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "audit_exclusion",
+      "src": "compatible",
+      "dst": "decisions",
+      "law_expr": "If the two addressed handles exhaust the disagreements, all fitted partitions agree on the impossibility of calibration.",
+      "provenance": "derived",
+      "domain_proof_id": "Audit.exclusion",
+      "assumptions": [
+        "The intervention reaches the task wiring and its response fits the one-error model.",
+        "Both disagreement handles are addressed by the schedule."
+      ]
+    }
+  ]
+}
