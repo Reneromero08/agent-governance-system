@@ -1,0 +1,1325 @@
+{
+  "collision": {
+    "costs": {
+      "archive": 732868,
+      "discovery": 192864,
+      "operation_pulses": 75528,
+      "operation_words": 22050,
+      "ordinary_pulses": 70512,
+      "ordinary_words": 48046
+    },
+    "digest": "ce1db8876a305b62d7ef17ce734f2a46fde587565f8eff6f5f75477e2504f105",
+    "errors": [
+      16,
+      -16
+    ],
+    "offsets": [
+      0,
+      2050599271462131681309817909862126575200
+    ],
+    "primary": "3f4b58186694c35f408101779a54ca84ebf2a5297226d56efce8a106439361a7",
+    "queries_each": 310,
+    "radius": 16,
+    "shared_residue": 16,
+    "tape": {
+      "bytes": 71344,
+      "changed": 7902,
+      "ledger": "09302c6057bf36a07460c3eab8bd80cf6cd3505b0e91f1ae7988193a5798d5f4",
+      "loans": 98
+    }
+  },
+  "geometry": {
+    "covered": [
+      0,
+      2,
+      3,
+      6,
+      8,
+      11,
+      13,
+      15,
+      16,
+      19,
+      23,
+      24,
+      29,
+      30,
+      31
+    ],
+    "missing": [
+      -15,
+      -14,
+      -12,
+      -11,
+      -10,
+      -7,
+      -6,
+      -5,
+      -4,
+      1,
+      4,
+      5,
+      7,
+      9,
+      10,
+      12,
+      14
+    ],
+    "necessary": {
+      "-15": [
+        15,
+        47
+      ],
+      "-14": [
+        14,
+        46
+      ],
+      "-13": [
+        13,
+        45
+      ],
+      "-12": [
+        12,
+        44
+      ],
+      "-11": [
+        11,
+        43
+      ],
+      "-10": [
+        10,
+        42
+      ],
+      "-9": [
+        9,
+        41
+      ],
+      "-8": [
+        8,
+        40
+      ],
+      "-7": [
+        7,
+        39
+      ],
+      "-6": [
+        6,
+        38
+      ],
+      "-5": [
+        5,
+        37
+      ],
+      "-4": [
+        4,
+        36
+      ],
+      "-3": [
+        3,
+        35
+      ],
+      "-2": [
+        2,
+        34
+      ],
+      "-1": [
+        1,
+        33
+      ],
+      "0": [
+        0,
+        32
+      ],
+      "1": [
+        31,
+        63
+      ],
+      "2": [
+        30,
+        62
+      ],
+      "3": [
+        29,
+        61
+      ],
+      "4": [
+        28,
+        60
+      ],
+      "5": [
+        27,
+        59
+      ],
+      "6": [
+        26,
+        58
+      ],
+      "7": [
+        25,
+        57
+      ],
+      "8": [
+        24,
+        56
+      ],
+      "9": [
+        23,
+        55
+      ],
+      "10": [
+        22,
+        54
+      ],
+      "11": [
+        21,
+        53
+      ],
+      "12": [
+        20,
+        52
+      ],
+      "13": [
+        19,
+        51
+      ],
+      "14": [
+        18,
+        50
+      ],
+      "15": [
+        17,
+        49
+      ]
+    },
+    "operand_pairs": 7872512,
+    "transformations": 1922
+  },
+  "peer_sha256": "82b299e64abd47e06d3c157b8085c020059e7a8453dd6aa3ef7f4cb48f6ad974",
+  "primary": true,
+  "profiles": [
+    {
+      "depth": {
+        "1": 8
+      },
+      "leaves": 2,
+      "optimum": 1,
+      "origins": 1,
+      "previous": {
+        "bits": 8,
+        "cases": 8,
+        "correct": 8,
+        "operation_pulses": 16,
+        "operation_words": 8,
+        "ordinary_pulses": 481,
+        "ordinary_words": 481
+      },
+      "radius": 0,
+      "scores": {
+        "bits": 8,
+        "cases": 8,
+        "correct": 8,
+        "operation_pulses": 483,
+        "operation_words": 91,
+        "ordinary_pulses": 481,
+        "ordinary_words": 481
+      }
+    },
+    {
+      "depth": {
+        "2": 24
+      },
+      "leaves": 4,
+      "optimum": 2,
+      "origins": 3,
+      "previous": {
+        "bits": 24,
+        "cases": 24,
+        "correct": 16,
+        "operation_pulses": 48,
+        "operation_words": 24,
+        "ordinary_pulses": 1306,
+        "ordinary_words": 1306
+      },
+      "radius": 1,
+      "scores": {
+        "bits": 48,
+        "cases": 24,
+        "correct": 24,
+        "operation_pulses": 4978,
+        "operation_words": 1466,
+        "ordinary_pulses": 3029,
+        "ordinary_words": 3029
+      }
+    },
+    {
+      "depth": {
+        "2": 8,
+        "3": 32
+      },
+      "leaves": 6,
+      "optimum": 3,
+      "origins": 5,
+      "previous": {
+        "bits": 40,
+        "cases": 40,
+        "correct": 24,
+        "operation_pulses": 80,
+        "operation_words": 40,
+        "ordinary_pulses": 2654,
+        "ordinary_words": 2654
+      },
+      "radius": 2,
+      "scores": {
+        "bits": 112,
+        "cases": 40,
+        "correct": 40,
+        "operation_pulses": 11531,
+        "operation_words": 3147,
+        "ordinary_pulses": 7182,
+        "ordinary_words": 7182
+      }
+    },
+    {
+      "depth": {
+        "3": 56
+      },
+      "leaves": 8,
+      "optimum": 3,
+      "origins": 7,
+      "previous": {
+        "bits": 56,
+        "cases": 56,
+        "correct": 32,
+        "operation_pulses": 112,
+        "operation_words": 56,
+        "ordinary_pulses": 3545,
+        "ordinary_words": 3545
+      },
+      "radius": 3,
+      "scores": {
+        "bits": 168,
+        "cases": 56,
+        "correct": 56,
+        "operation_pulses": 17862,
+        "operation_words": 4662,
+        "ordinary_pulses": 10694,
+        "ordinary_words": 10694
+      }
+    },
+    {
+      "depth": {
+        "3": 32,
+        "4": 40
+      },
+      "leaves": 10,
+      "optimum": 4,
+      "origins": 9,
+      "previous": {
+        "bits": 72,
+        "cases": 72,
+        "correct": 40,
+        "operation_pulses": 144,
+        "operation_words": 72,
+        "ordinary_pulses": 4684,
+        "ordinary_words": 4684
+      },
+      "radius": 4,
+      "scores": {
+        "bits": 256,
+        "cases": 72,
+        "correct": 72,
+        "operation_pulses": 26826,
+        "operation_words": 7130,
+        "ordinary_pulses": 15947,
+        "ordinary_words": 15947
+      }
+    },
+    {
+      "depth": {
+        "3": 16,
+        "4": 72
+      },
+      "leaves": 12,
+      "optimum": 4,
+      "origins": 11,
+      "previous": {
+        "bits": 88,
+        "cases": 88,
+        "correct": 48,
+        "operation_pulses": 176,
+        "operation_words": 88,
+        "ordinary_pulses": 5452,
+        "ordinary_words": 5452
+      },
+      "radius": 5,
+      "scores": {
+        "bits": 336,
+        "cases": 88,
+        "correct": 88,
+        "operation_pulses": 36393,
+        "operation_words": 10225,
+        "ordinary_pulses": 22048,
+        "ordinary_words": 22048
+      }
+    },
+    {
+      "depth": {
+        "3": 8,
+        "4": 96
+      },
+      "leaves": 14,
+      "optimum": 4,
+      "origins": 13,
+      "previous": {
+        "bits": 104,
+        "cases": 104,
+        "correct": 56,
+        "operation_pulses": 208,
+        "operation_words": 104,
+        "ordinary_pulses": 6867,
+        "ordinary_words": 6867
+      },
+      "radius": 6,
+      "scores": {
+        "bits": 408,
+        "cases": 104,
+        "correct": 104,
+        "operation_pulses": 45083,
+        "operation_words": 12995,
+        "ordinary_pulses": 26656,
+        "ordinary_words": 26656
+      }
+    },
+    {
+      "depth": {
+        "4": 120
+      },
+      "leaves": 16,
+      "optimum": 4,
+      "origins": 15,
+      "previous": {
+        "bits": 120,
+        "cases": 120,
+        "correct": 64,
+        "operation_pulses": 240,
+        "operation_words": 120,
+        "ordinary_pulses": 7382,
+        "ordinary_words": 7382
+      },
+      "radius": 7,
+      "scores": {
+        "bits": 480,
+        "cases": 120,
+        "correct": 120,
+        "operation_pulses": 53361,
+        "operation_words": 14825,
+        "ordinary_pulses": 30006,
+        "ordinary_words": 30006
+      }
+    },
+    {
+      "depth": {
+        "4": 88,
+        "5": 48
+      },
+      "leaves": 18,
+      "optimum": 5,
+      "origins": 17,
+      "previous": {
+        "bits": 136,
+        "cases": 136,
+        "correct": 72,
+        "operation_pulses": 272,
+        "operation_words": 136,
+        "ordinary_pulses": 9249,
+        "ordinary_words": 9249
+      },
+      "radius": 8,
+      "scores": {
+        "bits": 592,
+        "cases": 136,
+        "correct": 136,
+        "operation_pulses": 64129,
+        "operation_words": 17785,
+        "ordinary_pulses": 38678,
+        "ordinary_words": 38678
+      }
+    },
+    {
+      "depth": {
+        "4": 64,
+        "5": 88
+      },
+      "leaves": 20,
+      "optimum": 5,
+      "origins": 19,
+      "previous": {
+        "bits": 152,
+        "cases": 152,
+        "correct": 80,
+        "operation_pulses": 304,
+        "operation_words": 152,
+        "ordinary_pulses": 10101,
+        "ordinary_words": 10101
+      },
+      "radius": 9,
+      "scores": {
+        "bits": 696,
+        "cases": 152,
+        "correct": 152,
+        "operation_pulses": 75978,
+        "operation_words": 21834,
+        "ordinary_pulses": 45566,
+        "ordinary_words": 45566
+      }
+    },
+    {
+      "depth": {
+        "4": 48,
+        "5": 120
+      },
+      "leaves": 22,
+      "optimum": 5,
+      "origins": 21,
+      "previous": {
+        "bits": 168,
+        "cases": 168,
+        "correct": 88,
+        "operation_pulses": 336,
+        "operation_words": 168,
+        "ordinary_pulses": 10911,
+        "ordinary_words": 10911
+      },
+      "radius": 10,
+      "scores": {
+        "bits": 792,
+        "cases": 168,
+        "correct": 168,
+        "operation_pulses": 85740,
+        "operation_words": 24332,
+        "ordinary_pulses": 51092,
+        "ordinary_words": 51092
+      }
+    },
+    {
+      "depth": {
+        "4": 32,
+        "5": 152
+      },
+      "leaves": 24,
+      "optimum": 5,
+      "origins": 23,
+      "previous": {
+        "bits": 184,
+        "cases": 184,
+        "correct": 96,
+        "operation_pulses": 368,
+        "operation_words": 184,
+        "ordinary_pulses": 12059,
+        "ordinary_words": 12059
+      },
+      "radius": 11,
+      "scores": {
+        "bits": 888,
+        "cases": 184,
+        "correct": 184,
+        "operation_pulses": 97062,
+        "operation_words": 27862,
+        "ordinary_pulses": 57631,
+        "ordinary_words": 57631
+      }
+    },
+    {
+      "depth": {
+        "4": 24,
+        "5": 176
+      },
+      "leaves": 26,
+      "optimum": 5,
+      "origins": 25,
+      "previous": {
+        "bits": 200,
+        "cases": 200,
+        "correct": 104,
+        "operation_pulses": 400,
+        "operation_words": 200,
+        "ordinary_pulses": 13313,
+        "ordinary_words": 13313
+      },
+      "radius": 12,
+      "scores": {
+        "bits": 976,
+        "cases": 200,
+        "correct": 200,
+        "operation_pulses": 105737,
+        "operation_words": 29809,
+        "ordinary_pulses": 65575,
+        "ordinary_words": 65575
+      }
+    },
+    {
+      "depth": {
+        "4": 16,
+        "5": 200
+      },
+      "leaves": 28,
+      "optimum": 5,
+      "origins": 27,
+      "previous": {
+        "bits": 216,
+        "cases": 216,
+        "correct": 112,
+        "operation_pulses": 432,
+        "operation_words": 216,
+        "ordinary_pulses": 13852,
+        "ordinary_words": 13852
+      },
+      "radius": 13,
+      "scores": {
+        "bits": 1064,
+        "cases": 216,
+        "correct": 216,
+        "operation_pulses": 116893,
+        "operation_words": 33709,
+        "ordinary_pulses": 69376,
+        "ordinary_words": 69376
+      }
+    },
+    {
+      "depth": {
+        "4": 8,
+        "5": 224
+      },
+      "leaves": 30,
+      "optimum": 5,
+      "origins": 29,
+      "previous": {
+        "bits": 232,
+        "cases": 232,
+        "correct": 120,
+        "operation_pulses": 464,
+        "operation_words": 232,
+        "ordinary_pulses": 15515,
+        "ordinary_words": 15515
+      },
+      "radius": 14,
+      "scores": {
+        "bits": 1152,
+        "cases": 232,
+        "correct": 232,
+        "operation_pulses": 126999,
+        "operation_words": 36559,
+        "ordinary_pulses": 74221,
+        "ordinary_words": 74221
+      }
+    },
+    {
+      "depth": {
+        "5": 248
+      },
+      "leaves": 32,
+      "optimum": 5,
+      "origins": 31,
+      "previous": {
+        "bits": 248,
+        "cases": 248,
+        "correct": 128,
+        "operation_pulses": 496,
+        "operation_words": 248,
+        "ordinary_pulses": 15883,
+        "ordinary_words": 15883
+      },
+      "radius": 15,
+      "scores": {
+        "bits": 1240,
+        "cases": 248,
+        "correct": 248,
+        "operation_pulses": 136412,
+        "operation_words": 38188,
+        "ordinary_pulses": 80101,
+        "ordinary_words": 80101
+      }
+    }
+  ],
+  "sources": {
+    "DRIFT.md": "4be3830d95bc272ee0e1a7bf22ab53af06257a45c7d92a4ba1c5640d63a6abcd",
+    "drift.py": "886aeb0e3f53d0dd25b9b62afba676748d87df657fb5d47e8d5b3ac5eac8e343",
+    "messages.py": "60c42d215e15f0481ee100bdb24143613dd029398047a78e3d8b775f5aa0a3af",
+    "transfer.json": "33a1b381ee582d152b909b28eab4fb2905f0592ae606e0b9355a25f84487ccad"
+  },
+  "training": {
+    "rows": [
+      [
+        -15,
+        [
+          1,
+          49,
+          50
+        ],
+        1
+      ],
+      [
+        -14,
+        [
+          1,
+          50,
+          51
+        ],
+        1
+      ],
+      [
+        -13,
+        [
+          1,
+          51,
+          52
+        ],
+        1
+      ],
+      [
+        -12,
+        [
+          1,
+          52,
+          53
+        ],
+        1
+      ],
+      [
+        -11,
+        [
+          1,
+          53,
+          54
+        ],
+        1
+      ],
+      [
+        -10,
+        [
+          1,
+          54,
+          55
+        ],
+        1
+      ],
+      [
+        -9,
+        [
+          1,
+          55,
+          56
+        ],
+        1
+      ],
+      [
+        -8,
+        [
+          1,
+          56,
+          57
+        ],
+        1
+      ],
+      [
+        -7,
+        [
+          1,
+          57,
+          58
+        ],
+        1
+      ],
+      [
+        -6,
+        [
+          1,
+          186,
+          187
+        ],
+        1
+      ],
+      [
+        -5,
+        [
+          1,
+          123,
+          124
+        ],
+        1
+      ],
+      [
+        -4,
+        [
+          1,
+          124,
+          125
+        ],
+        1
+      ],
+      [
+        -3,
+        [
+          1,
+          125,
+          126
+        ],
+        1
+      ],
+      [
+        -2,
+        [
+          1,
+          62,
+          63
+        ],
+        1
+      ],
+      [
+        -1,
+        [
+          1,
+          63,
+          64
+        ],
+        1
+      ],
+      [
+        0,
+        [
+          1,
+          64,
+          65
+        ],
+        1
+      ],
+      [
+        1,
+        [
+          1,
+          1,
+          2
+        ],
+        1
+      ],
+      [
+        2,
+        [
+          1,
+          2,
+          3
+        ],
+        1
+      ],
+      [
+        3,
+        [
+          1,
+          3,
+          4
+        ],
+        1
+      ],
+      [
+        4,
+        [
+          1,
+          4,
+          5
+        ],
+        1
+      ],
+      [
+        5,
+        [
+          1,
+          5,
+          6
+        ],
+        1
+      ],
+      [
+        6,
+        [
+          1,
+          6,
+          7
+        ],
+        1
+      ],
+      [
+        7,
+        [
+          1,
+          7,
+          8
+        ],
+        1
+      ],
+      [
+        8,
+        [
+          1,
+          8,
+          9
+        ],
+        1
+      ],
+      [
+        9,
+        [
+          1,
+          9,
+          10
+        ],
+        1
+      ],
+      [
+        10,
+        [
+          1,
+          10,
+          11
+        ],
+        1
+      ],
+      [
+        11,
+        [
+          1,
+          11,
+          12
+        ],
+        1
+      ],
+      [
+        12,
+        [
+          1,
+          12,
+          13
+        ],
+        1
+      ],
+      [
+        13,
+        [
+          1,
+          13,
+          14
+        ],
+        1
+      ],
+      [
+        14,
+        [
+          1,
+          14,
+          15
+        ],
+        1
+      ],
+      [
+        15,
+        [
+          1,
+          15,
+          16
+        ],
+        1
+      ]
+    ],
+    "tape": {
+      "bytes": 5352,
+      "changed": 1638,
+      "ledger": "b700baaa31fd5146b5276032fbe3324ae70e6c285ccca0e0e260b68fa11f712d",
+      "loans": 1
+    },
+    "training": {
+      "ordinary_pulses": 1112,
+      "ordinary_words": 1081
+    }
+  },
+  "transfer": {
+    "by_delta": {
+      "-15": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 285760,
+        "operation_words": 90496,
+        "ordinary_pulses": 187997,
+        "ordinary_words": 187997
+      },
+      "-14": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 288874,
+        "operation_words": 89002,
+        "ordinary_pulses": 186752,
+        "ordinary_words": 186752
+      },
+      "-13": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 307645,
+        "operation_words": 88765,
+        "ordinary_pulses": 187266,
+        "ordinary_words": 187266
+      },
+      "-12": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 290868,
+        "operation_words": 88692,
+        "ordinary_pulses": 184861,
+        "ordinary_words": 184861
+      },
+      "-11": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 310194,
+        "operation_words": 89010,
+        "ordinary_pulses": 186980,
+        "ordinary_words": 186980
+      },
+      "-10": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 310389,
+        "operation_words": 89205,
+        "ordinary_pulses": 185842,
+        "ordinary_words": 185842
+      },
+      "-9": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 330752,
+        "operation_words": 90560,
+        "ordinary_pulses": 186268,
+        "ordinary_words": 186268
+      },
+      "-8": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 293121,
+        "operation_words": 89793,
+        "ordinary_pulses": 187050,
+        "ordinary_words": 187050
+      },
+      "-7": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 313066,
+        "operation_words": 90730,
+        "ordinary_pulses": 188347,
+        "ordinary_words": 188347
+      },
+      "-6": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 312600,
+        "operation_words": 90264,
+        "ordinary_pulses": 187878,
+        "ordinary_words": 187878
+      },
+      "-5": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 332153,
+        "operation_words": 90809,
+        "ordinary_pulses": 187749,
+        "ordinary_words": 187749
+      },
+      "-4": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 312642,
+        "operation_words": 90306,
+        "ordinary_pulses": 183990,
+        "ordinary_words": 183990
+      },
+      "-3": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 331503,
+        "operation_words": 90159,
+        "ordinary_pulses": 186498,
+        "ordinary_words": 186498
+      },
+      "-2": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 332167,
+        "operation_words": 90823,
+        "ordinary_pulses": 184119,
+        "ordinary_words": 184119
+      },
+      "-1": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 350733,
+        "operation_words": 90381,
+        "ordinary_pulses": 187307,
+        "ordinary_words": 187307
+      },
+      "0": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 292700,
+        "operation_words": 88796,
+        "ordinary_pulses": 187263,
+        "ordinary_words": 187263
+      },
+      "1": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 293205,
+        "operation_words": 89301,
+        "ordinary_pulses": 187881,
+        "ordinary_words": 187881
+      },
+      "2": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 294637,
+        "operation_words": 90733,
+        "ordinary_pulses": 187607,
+        "ordinary_words": 187607
+      },
+      "3": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 332818,
+        "operation_words": 90898,
+        "ordinary_pulses": 186400,
+        "ordinary_words": 186400
+      },
+      "4": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 295107,
+        "operation_words": 91203,
+        "ordinary_pulses": 186952,
+        "ordinary_words": 186952
+      },
+      "5": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 333418,
+        "operation_words": 91498,
+        "ordinary_pulses": 186881,
+        "ordinary_words": 186881
+      },
+      "6": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 331696,
+        "operation_words": 89776,
+        "ordinary_pulses": 187886,
+        "ordinary_words": 187886
+      },
+      "7": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 333605,
+        "operation_words": 91685,
+        "ordinary_pulses": 186915,
+        "ordinary_words": 186915
+      },
+      "8": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 293746,
+        "operation_words": 89842,
+        "ordinary_pulses": 187291,
+        "ordinary_words": 187291
+      },
+      "9": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 329898,
+        "operation_words": 87978,
+        "ordinary_pulses": 187972,
+        "ordinary_words": 187972
+      },
+      "10": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 332358,
+        "operation_words": 90438,
+        "ordinary_pulses": 187492,
+        "ordinary_words": 187492
+      },
+      "11": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 330034,
+        "operation_words": 88114,
+        "ordinary_pulses": 185366,
+        "ordinary_words": 185366
+      },
+      "12": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 332978,
+        "operation_words": 91058,
+        "ordinary_pulses": 187657,
+        "ordinary_words": 187657
+      },
+      "13": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 331227,
+        "operation_words": 89307,
+        "ordinary_pulses": 186242,
+        "ordinary_words": 186242
+      },
+      "14": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 335265,
+        "operation_words": 93345,
+        "ordinary_pulses": 187543,
+        "ordinary_words": 187543
+      },
+      "15": {
+        "bits": 2880,
+        "cases": 576,
+        "correct": 576,
+        "exact_rows": 576,
+        "exact_triple": 576,
+        "operation_pulses": 371181,
+        "operation_words": 91245,
+        "ordinary_pulses": 186940,
+        "ordinary_words": 186940
+      }
+    },
+    "original": {
+      "operation_pulses": 1707476,
+      "operation_words": 853738,
+      "ordinary_pulses": 12487724,
+      "ordinary_words": 3111532
+    },
+    "previous": {
+      "bits": 17856,
+      "cases": 17856,
+      "correct": 9216,
+      "operation_pulses": 35712,
+      "operation_words": 17856,
+      "ordinary_pulses": 1161885,
+      "ordinary_words": 1161885
+    },
+    "scores": {
+      "bits": 89280,
+      "cases": 17856,
+      "correct": 17856,
+      "exact_rows": 17856,
+      "exact_triple": 17856,
+      "operation_pulses": 9866340,
+      "operation_words": 2794212,
+      "ordinary_pulses": 5793192,
+      "ordinary_words": 5793192
+    },
+    "setup": {
+      "archive": 25124936,
+      "discovery": 5957717
+    },
+    "solo_sha256": "6b4e6917021810ee7b52a2ab0d1c8e917803c53e8e839f38638863670c909879",
+    "tape": {
+      "bytes": 2469600,
+      "changed": 308768,
+      "ledger": "e8873560be47124c82c92e8a8c806b44445902de9710e470cb9ab1d9729bc086",
+      "loans": 3528
+    }
+  }
+}
