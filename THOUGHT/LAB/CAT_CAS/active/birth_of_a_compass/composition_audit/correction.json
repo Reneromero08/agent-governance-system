@@ -1,0 +1,143 @@
+{
+  "code": "513c8f1edc646026631fec6a4e9dbaab1ce1075bc25541646097fa602e6b486b",
+  "dependencies": {
+    "Composition": {
+      "add": [
+        "propext"
+      ],
+      "cancel": [
+        "propext",
+        "Quot.sound"
+      ],
+      "contacts": [
+        "propext",
+        "Quot.sound"
+      ],
+      "doubled": [
+        "propext"
+      ],
+      "evenStep": [
+        "propext"
+      ],
+      "filterLevel": [
+        "propext"
+      ],
+      "fiveNeeded": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "fiveSuffice": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "halfStep": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "hiddenHalf": [
+        "propext",
+        "Quot.sound"
+      ],
+      "invisible": [
+        "propext",
+        "Quot.sound"
+      ],
+      "minimum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "multiple": [
+        "propext",
+        "Quot.sound"
+      ],
+      "oddOrigin": [
+        "propext",
+        "Quot.sound"
+      ],
+      "oddStep": [
+        "propext",
+        "Quot.sound"
+      ],
+      "peer": [
+        "propext",
+        "Quot.sound"
+      ],
+      "physical": [
+        "propext",
+        "Quot.sound"
+      ],
+      "preserve": [
+        "propext",
+        "Quot.sound"
+      ],
+      "radiusSixteen": [],
+      "realize": [
+        "propext",
+        "Quot.sound"
+      ],
+      "recover": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "required": [
+        "propext"
+      ],
+      "sameHit": [
+        "propext",
+        "Quot.sound"
+      ],
+      "sufficient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "transfer": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "transported": [
+        "propext"
+      ],
+      "virtual": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "Correction": {
+      "disagreement": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "eleven": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "simulate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "step": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "b8dbd894d3e98c95549b276b3fa71290fc864198379e4e53950f95f3e5cde19f",
+  "sources": {
+    "Correction.lean": "fa0570aff5a21e8759ca3befccde6c8b0589c6791f2e4058d8800cc2b0fe78b9",
+    "outliers.json": "135cb5ddb4484aad9213528d9d2821d785ab914a883fff92557cf8e0373b01e9",
+    "verify_faults.py": "ef9e142d870d1209a7a3cc8feb3cac1c4a2c0ea9793b6fbbf2803d786d730d95"
+  },
+  "status": "lean_kernel_verified"
+}
