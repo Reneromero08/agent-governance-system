@@ -1,0 +1,53 @@
+{
+  "code": "f7e0cf7ae44b26a6a94290138b8c3bbacf3099d00ffb67b16a41dd4a92f565db",
+  "dependencies": {
+    "adaptiveRelay": [
+      "propext"
+    ],
+    "commonMultiple": [
+      "propext"
+    ],
+    "decodeExact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exactRelay": [
+      "propext"
+    ],
+    "finiteAlias": [
+      "propext",
+      "Quot.sound"
+    ],
+    "invisible": [
+      "propext"
+    ],
+    "isolatedExists": [
+      "propext"
+    ],
+    "isolatedUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "panelCovered": [
+      "propext"
+    ],
+    "panelRelay": [
+      "propext"
+    ],
+    "shiftedHit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "uniqueHit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "66a2218c6429b98d49af4d40a2dccf5f2fb4db20d3e22fd7d2a24ae65e6654a5",
+  "status": "lean_kernel_verified",
+  "verifier": "e442cfb507c56c462c64fc03d789f55385a49702e00335d886f654ea865dc6ae"
+}
