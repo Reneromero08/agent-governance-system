@@ -117,6 +117,16 @@ same seven states. It supports the particular reflection-based
 instrument and leaves generalization to a fresh population open.
 [Follow-up results](extension.json)
 
+## Fresh panel and error audit
+
+On 14 additional states the first three roots matched all 14 intended
+pairs and rejected 182 wrong pairs at the registered margin. Five prime
+weights were sufficient at that margin in this panel. The fourth root
+alone accepted four wrong pairs and missed its registered target. The
+wave view was reconstructed by modular collocation at the published
+spectral parameter. The prime view inferred its own parameter from
+prime weights. [Hardening results](hardening/README.md)
+
 ## Why the two computations meet
 
 For the odd modular waveform, let y=exp(u) and put H(u)
@@ -169,10 +179,9 @@ python3 -B ../../../../FORMALGEN/cli.py audit . --strict
 
 ## Next step
 
-Freeze the reflection fit for a fresh population of odd Maass
-forms. Measure which prime observations reduce uncertainty in the
-zero pattern and whether the chosen measurements transfer between
-observers at a common cost.
+Measure the stability of the five-weight fingerprint on a new spectral
+band. Use the first three roots to identify the state, then evaluate the
+fourth ordinate as a prediction for that state.
 
 carrier: catalytic_tape
 geometry: common critical zeros and cross-view state correspondence
