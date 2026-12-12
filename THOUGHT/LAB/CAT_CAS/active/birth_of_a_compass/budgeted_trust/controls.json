@@ -1,0 +1,156 @@
+{
+  "controls": {
+    "moving": {
+      "alarms_only": {
+        "abstain": 0,
+        "alarms": 1593,
+        "audits": 15306,
+        "bits": 1518,
+        "challenges": 0,
+        "correct": 31911,
+        "disputes": 1518,
+        "explored": 3186,
+        "extra": 30773,
+        "ties": 1518,
+        "twin_wrong": 89,
+        "wrong": 89
+      },
+      "exploration_only": {
+        "abstain": 0,
+        "alarms": 1593,
+        "audits": 15384,
+        "bits": 1492,
+        "challenges": 0,
+        "correct": 31885,
+        "disputes": 1492,
+        "explored": 3206,
+        "extra": 30734,
+        "ties": 1492,
+        "twin_wrong": 115,
+        "wrong": 115
+      },
+      "no_memory": {
+        "abstain": 0,
+        "alarms": 1593,
+        "audits": 17097,
+        "bits": 917,
+        "challenges": 0,
+        "correct": 31310,
+        "disputes": 917,
+        "explored": 3549,
+        "extra": 30818,
+        "ties": 917,
+        "twin_wrong": 690,
+        "wrong": 690
+      },
+      "rename_each_block": {
+        "abstain": 0,
+        "alarms": 1593,
+        "audits": 17024,
+        "bits": 932,
+        "challenges": 0,
+        "correct": 31325,
+        "disputes": 932,
+        "explored": 3536,
+        "extra": 30872,
+        "ties": 932,
+        "twin_wrong": 675,
+        "wrong": 675
+      },
+      "unchanged": {
+        "abstain": 0,
+        "alarms": 1593,
+        "audits": 15325,
+        "bits": 1518,
+        "challenges": 0,
+        "correct": 31911,
+        "disputes": 1518,
+        "explored": 3193,
+        "extra": 30760,
+        "ties": 1518,
+        "twin_wrong": 89,
+        "wrong": 89
+      }
+    },
+    "silent": {
+      "alarms_only": {
+        "abstain": 0,
+        "alarms": 0,
+        "audits": 13880,
+        "bits": 1369,
+        "challenges": 0,
+        "correct": 30169,
+        "disputes": 1369,
+        "explored": 2901,
+        "extra": 30918,
+        "ties": 1369,
+        "twin_wrong": 1831,
+        "wrong": 1831
+      },
+      "exploration_only": {
+        "abstain": 0,
+        "alarms": 0,
+        "audits": 10703,
+        "bits": 2840,
+        "challenges": 0,
+        "correct": 31640,
+        "disputes": 2840,
+        "explored": 2262,
+        "extra": 30962,
+        "ties": 2840,
+        "twin_wrong": 360,
+        "wrong": 360
+      },
+      "no_memory": {
+        "abstain": 0,
+        "alarms": 0,
+        "audits": 13880,
+        "bits": 1369,
+        "challenges": 0,
+        "correct": 30169,
+        "disputes": 1369,
+        "explored": 2901,
+        "extra": 30918,
+        "ties": 1369,
+        "twin_wrong": 1831,
+        "wrong": 1831
+      },
+      "rename_each_block": {
+        "abstain": 0,
+        "alarms": 0,
+        "audits": 13910,
+        "bits": 1364,
+        "challenges": 0,
+        "correct": 30164,
+        "disputes": 1364,
+        "explored": 2910,
+        "extra": 30904,
+        "ties": 1364,
+        "twin_wrong": 1836,
+        "wrong": 1836
+      },
+      "unchanged": {
+        "abstain": 0,
+        "alarms": 0,
+        "audits": 10703,
+        "bits": 2840,
+        "challenges": 0,
+        "correct": 31640,
+        "disputes": 2840,
+        "explored": 2262,
+        "extra": 30962,
+        "ties": 2840,
+        "twin_wrong": 360,
+        "wrong": 360
+      }
+    }
+  },
+  "frozen_sha256": "fd684fd79003575ced745a166c7da3af987dcfa8f26900b8395170cc788b5838",
+  "source_sha256": "58a3aaa52111f9232cfe7c1b4fa44fb1a2ce67a89efd6a1418ccbbfa9049bdab",
+  "tape": {
+    "bytes": 11356648,
+    "changed": 3560318,
+    "ledger": "ebc13b648bafd75b58a5abd935de556f52fb13c2f5c8f8bf8ef6b6fdc45ba423",
+    "loans": 640
+  }
+}
