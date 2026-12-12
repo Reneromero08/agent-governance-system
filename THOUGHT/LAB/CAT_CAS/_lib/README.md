@@ -41,7 +41,7 @@ the evaluator. Give a blind learner only its registered paid observations.
 
 Record the stream order, seed base, source and template hashes, journal hash,
 `batch.totals` and `batch.digest` (SHA-256 over all 96 restoration receipts).
-The [generation check](../tools/check_compass_generation.py) compares seven
+The [generation check](../tools/check_compass_generation.py) compares eight
 historical acquisitions in memory. Run it from `THOUGHT/LAB`.
 
 ```sh
@@ -56,6 +56,7 @@ Run from `THOUGHT/LAB` with the Lab Python environment and NumPy.
 python3 -B -m CAT_CAS.tools.replay_partial_trust
 python3 -B -m CAT_CAS.tools.replay_online_map
 python3 -B -m CAT_CAS.tools.replay_adaptive_memory
+python3 -B -m CAT_CAS.tools.replay_rule_recall
 python3 -B _refactor/replay_audit.py impact CAT_CAS/_lib/compass_beliefs.py
 ```
 
@@ -68,8 +69,17 @@ The [Online Map replay](../tools/replay_online_map.py) checks the decisions,
 redacted observations and report at `13629755`. It hashes all five forecasts
 before each purchase round and checks the digest against `blind.json`.
 The [Adaptive Memory replay](../tools/replay_adaptive_memory.py) checks
-both splits at `94ee5372`. All three use [Measurements](compass_measurements.py)
-to resolve file references and verify SHA-256 in memory.
+both splits at `94ee5372`. The [Rule Recall replay](../tools/replay_rule_recall.py)
+checks all seven forecast methods at `050c51f4`. All four use
+[Measurements](compass_measurements.py) to resolve file references and verify
+SHA-256 in memory.
+
+The [recall observer](compass_recall.py) takes warmup weights and a retention
+table. Prime it with `next(player)`, then use `player.send(rules)` to issue
+the forecast and `player.send((site, bit))` to reveal one paid answer. Keep
+the [schedule and hidden faces](compass_recall_panels.py) with the evaluator.
+To check the generation and restoration of only those panels, run
+`python3 -B -m CAT_CAS.tools.check_compass_generation rule_recall`.
 
 For a single journal, call `report, raw = inputs.journal(home, report_sha)`
 on a new `Measurements()` instance. Use a Lab-relative experiment directory

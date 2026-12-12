@@ -58,6 +58,18 @@ CASES = {
         ("python3 -B test_validation.py", "python3 -B evaluate_band.py match --check",
          "python3 -B evaluate_band.py score --check", "python3 -B independent.py"),
         ("test_validation.py", "independent.py")),
+    "rule_recall": Case(
+        COMPASS / "rule_recall/verify.py",
+        "050c51f441a1bc21466abca320a2b79b174ce2e2",
+        ("evidence_activation.json", "evidence_ambiguity.json"),
+        ("python3 -B -m unittest -v test_recall", "python3 -B verify.py",
+         "python3 -B ../../../../FORMALGEN/cli.py audit . --strict",
+         "(cd ../../../.. && python3 -B -m CAT_CAS.tools.check_compass_generation rule_recall)",
+         "(cd ../../../.. && python3 -B -m CAT_CAS.tools.replay_rule_recall)"),
+        ("test_recall.py", "recall_activation.mechanism.json", "recall_ambiguity.mechanism.json",
+         "README.md", "plot_recall.py", "example.png", "timing.png", "diagnostic.py",
+         "question_sites.json", "../../../../FORMALGEN/cli.py", "../../../_lib/lean/lean-toolchain"),
+        alternative=Path("CAT_CAS/tools/replay_rule_recall.py")),
     "adaptive_memory": Case(
         COMPASS / "adaptive_memory/verify.py",
         "94ee537241c06878c1d43578b1c07857480a013d",
@@ -325,7 +337,7 @@ def effects(info, targets, saved, scope=COMPASS):
         if path.is_relative_to(scope) or path.is_relative_to(COMPASS) or is_check(path):
             by_dir[path.parent].append(path)
     plans = {}
-    # A single generator check spans seven acquisitions, including Prior
+    # A single generator check spans multiple acquisitions, including Prior
     # Revision which has no individual replay manifest. Keep the historical
     # commands and file closures independent of this newer implementation.
     if GENERATION_CHECK in affected:

@@ -11,8 +11,9 @@ import numpy as np
 
 from CAT_CAS._lib.compass_beliefs import BASE, mix, vote
 from CAT_CAS._lib.compass_generation import SENSORS, generate
-from CAT_CAS._lib.compass_measurements import COMPASS, ADAPTIVE, Measurements, disk
+from CAT_CAS._lib.compass_measurements import COMPASS, ADAPTIVE, RECALL, Measurements, disk
 from CAT_CAS._lib.compass_panels import faces, mapped_row, permute, plan, strata
+from CAT_CAS._lib import compass_recall_panels as recall
 from CAT_CAS._lib.compass_replay import buyer, journal, public_rules
 from CAT_CAS.tools import replay_adaptive_memory as memory
 from CAT_CAS.tools import replay_partial_trust as trust
@@ -99,6 +100,9 @@ CASES = {
     "adaptive_test": ("adaptive_memory/test_tape.json",
                       "4ae8feaadee13473fb512a63e4b351c5d7ec3d26b2f8272fd0108a58d0160dfb",
                       memory.STREAMS["test"], 2_600_000_000, lambda: mapped_row),
+    "rule_recall": ("rule_recall/tape.json",
+                    "39e4f7ee5f71152a2c9be8adaeb33cc10895c3ec6ac7c28ee3c80c4a55398f2d",
+                    recall.STREAMS, 2_800_000_000, lambda: recall.recall_row),
 }
 
 
@@ -135,6 +139,8 @@ def check(name, used_keys=None):
             memory.panels(inputs, split, {s: memory.schedule(s) for s in streams})
         else:
             inputs.compare(path.with_name("records.jsonl"), journal(batch.rows()))
+            if path.parent == RECALL:
+                inputs.compare(RECALL / "observations.jsonl", journal(map(recall.observation, batch.rows())))
     print(f"{name} OK  {len(streams) * SENSORS} panels  {batch.totals['keys']} keys  "
           f"receipts {batch.digest}", flush=True)
 

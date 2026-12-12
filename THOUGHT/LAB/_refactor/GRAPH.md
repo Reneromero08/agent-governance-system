@@ -90,6 +90,7 @@ python3 -B _refactor/replay_audit.py inspect "$bands/spectral_160_170/evaluate_b
 | partial_trust | 52 | 0 | `4bfc93e7` |
 | online_map | 61 | 17 | `13629755` |
 | adaptive_memory | 67 | 19 | `94ee5372` |
+| rule_recall | 68 | 19 | `050c51f4` |
 
 The two spectral cases share the same six supplemental files. The strategy
 case follows the shared verifier through FormalGen and its receipt loader.
@@ -228,8 +229,31 @@ measurement generation and Lean verification ran separately.
 
 The [manifest](replay_manifests/adaptive_memory.json) checks 127 files,
 including all 33 experiment files. Changes to the measurement reader select
-the three isolated replays. Changes to [map arithmetic](../CAT_CAS/_lib/compass_map.py)
-select Online Map and Adaptive Memory.
+all four isolated replays. Changes to [map arithmetic](../CAT_CAS/_lib/compass_map.py)
+select Online Map, Adaptive Memory and Rule Recall.
+
+### Rule Recall replay · 2026-12-12
+
+The graph traces the [isolated scorer](../CAT_CAS/tools/replay_rule_recall.py)
+to 10 Python files in two directories, including the entry point. The
+[original scorer](../CAT_CAS/active/birth_of_a_compass/rule_recall/recall.py)
+reaches 62 across 22 directories. The [manifest](replay_manifests/rule_recall.json)
+checks 131 files against `050c51f4`, including all 28 Rule Recall files.
+
+```sh
+python3 -B -m CAT_CAS.tools.check_compass_generation rule_recall
+python3 -B -m CAT_CAS.tools.replay_rule_recall
+python3 -B _refactor/replay_audit.py audit rule_recall
+python3 -B _refactor/replay_audit.py impact CAT_CAS/_lib/compass_recall.py
+```
+
+Four independent observers each issue seven forecasts per panel after
+warmup. The replay checks the commitment over 143,360 forecasts and the
+action log before opening the raw journal. It then reconstructs paid views,
+filters compatible rules after each purchase and recomputes all 109 score
+groups. Actions and the report match byte for byte. Strict early recall
+succeeded in 58 of 64 streams. On shuffled panels, false recall occurred
+on 90 of 1,922 forecasts across 42 of 64 streams.
 
 ### Compass measurement generation · 2026-12-12
 
@@ -247,10 +271,11 @@ python3 -B -m CAT_CAS.tools.check_compass_generation
 python3 -B -m pytest -p no:cacheprovider -q CAT_CAS/tests/test_compass_generation.py
 ```
 
-The [check](../CAT_CAS/tools/check_compass_generation.py) covers 22,272
-panels and 672 receipts across seven acquisitions. It compares the complete
-raw journals for Partial Trust, Online Map and both Adaptive Memory splits,
-including the paid projections for both splits. Prior Revision and Strategy
+The [check](../CAT_CAS/tools/check_compass_generation.py) covers 28,416
+panels and 768 receipts across eight acquisitions. It compares the complete
+raw journals for Partial Trust, Online Map, both Adaptive Memory splits
+and Rule Recall. It also checks the paid projections for Adaptive Memory
+and Rule Recall. Prior Revision and Strategy
 Audit mix learner state with measurements. For those, the check pins the
 whole journal and compares the generated measurement columns in their
 original order. A separate integration run passed the regenerated panels
