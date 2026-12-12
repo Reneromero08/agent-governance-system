@@ -1,0 +1,308 @@
+{
+  "blind_sha256": "c1504b989643facf22890764a5929f6da9c6d0b11b2c7137c04506630d89d900",
+  "direct": {
+    "dependencies": {
+      "Online.blend": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Online.causal": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Online.common_signal": [],
+      "Online.interior": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Online.left_end": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Online.reward": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Online.right_end": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Online.sign_hint": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Online.uniform_gain": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "a53c2eee36212c6cff0f1fc31d6224981e94a98327d9b7637f9b9947f9441747",
+    "sha256": "1da10c28d71153c3939120ad01bf4f833d185935e982361221e2d1b8a59838e2",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "060fb3662ef4aa883f537248473ef407a6a2d9518aaead10e0035ec9fba56770",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "map_blend.mechanism.json",
+    "mechanism_id": "map_blend",
+    "mechanism_receipt_hash": "95e8b092c22ebefd3b1389af980fb8d707e41e12585d2715706d334d10cd32b4",
+    "numerical_results": [
+      {
+        "actual": 16.0,
+        "description": "Exact replay of sites",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sites"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact replay of budget",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "budget"
+      },
+      {
+        "actual": 2238.0,
+        "description": "Exact replay of different_sites",
+        "error": null,
+        "passed": true,
+        "predicted": 2238.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "different_sites"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of learned_A",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "learned_A"
+      },
+      {
+        "actual": 12800.0,
+        "description": "Exact replay of purchases",
+        "error": null,
+        "passed": true,
+        "predicted": 12800.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "purchases"
+      },
+      {
+        "actual": 2560.0,
+        "description": "Exact replay of sensors",
+        "error": null,
+        "passed": true,
+        "predicted": 2560.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sensors"
+      },
+      {
+        "actual": 512.0,
+        "description": "Exact replay of warmup",
+        "error": null,
+        "passed": true,
+        "predicted": 512.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "warmup"
+      },
+      {
+        "actual": 115200.0,
+        "description": "Exact replay of forecasts",
+        "error": null,
+        "passed": true,
+        "predicted": 115200.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "forecasts"
+      },
+      {
+        "actual": 12800.0,
+        "description": "Exact replay of blind",
+        "error": null,
+        "passed": true,
+        "predicted": 12800.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "blind"
+      },
+      {
+        "actual": 162.0,
+        "description": "Exact replay of rows",
+        "error": null,
+        "passed": true,
+        "predicted": 162.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "rows"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of bad",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "bad"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of missing",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "missing"
+      },
+      {
+        "actual": 100663296.0,
+        "description": "Exact replay of reads",
+        "error": null,
+        "passed": true,
+        "predicted": 100663296.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reads"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of toggles",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "toggles"
+      },
+      {
+        "actual": 100663296.0,
+        "description": "Exact replay of packet_bytes",
+        "error": null,
+        "passed": true,
+        "predicted": 100663296.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "packet_bytes"
+      },
+      {
+        "actual": 3179.0,
+        "description": "Exact replay of positive",
+        "error": null,
+        "passed": true,
+        "predicted": 3179.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "positive"
+      },
+      {
+        "actual": 1941.0,
+        "description": "Exact replay of negative",
+        "error": null,
+        "passed": true,
+        "predicted": 1941.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "negative"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of zero",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "zero"
+      },
+      {
+        "actual": 613032675.0,
+        "description": "Exact replay of actual",
+        "error": null,
+        "passed": true,
+        "predicted": 613032675.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "actual"
+      },
+      {
+        "actual": 607544385.0,
+        "description": "Exact replay of sampled",
+        "error": null,
+        "passed": true,
+        "predicted": 607544385.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sampled"
+      }
+    ],
+    "record_sha256": "25596451a19fb1d4fce642f9506d7fa4cd7daeb55cb29be2cca4031cca3a17a8",
+    "upstream_receipt_hash": ""
+  },
+  "metrics": {
+    "actual": 613032675,
+    "bad": 0,
+    "blind": 12800,
+    "budget": 1,
+    "different_sites": 2238,
+    "forecasts": 115200,
+    "learned_A": 32,
+    "missing": 0,
+    "negative": 1941,
+    "packet_bytes": 100663296,
+    "positive": 3179,
+    "purchases": 12800,
+    "reads": 100663296,
+    "rows": 162,
+    "sampled": 607544385,
+    "sensors": 2560,
+    "sites": 16,
+    "toggles": 0,
+    "warmup": 512,
+    "zero": 0
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "060fb3662ef4aa883f537248473ef407a6a2d9518aaead10e0035ec9fba56770",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "map_blend.mechanism.json",
+      "mechanism_id": "map_blend",
+      "mechanism_receipt_hash": "95e8b092c22ebefd3b1389af980fb8d707e41e12585d2715706d334d10cd32b4",
+      "numerical_tests_passed": 20,
+      "numerical_tests_run": 20,
+      "producer": "formalgen_evidence",
+      "record_sha256": "25596451a19fb1d4fce642f9506d7fa4cd7daeb55cb29be2cca4031cca3a17a8"
+    },
+    "operation": "evidence_map_blend",
+    "parent_receipt_hash": "95e8b092c22ebefd3b1389af980fb8d707e41e12585d2715706d334d10cd32b4",
+    "post_sha256": "95712d09ef5e1b571afd12a41fae99dfa08917cb73ca6d03ed62c01bd7d2da06",
+    "pre_sha256": "25596451a19fb1d4fce642f9506d7fa4cd7daeb55cb29be2cca4031cca3a17a8",
+    "pure_catalytic": false,
+    "receipt_hash": "eade4f94874c31c549ff306aad031876e19da0eb8dd1158f9d204fc54c15ff27",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "records_sha256": "7ef0016b3a015feac45399631b15286e3a6f331c478477f076f5aa64f4afcbb6",
+  "tape_sha256": "8347a75dc07c48c0e02789e25890f7a9e68093f33faf42e75844bd4f7ab03c4e"
+}

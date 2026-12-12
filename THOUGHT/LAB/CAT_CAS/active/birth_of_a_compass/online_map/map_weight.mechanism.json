@@ -1,0 +1,78 @@
+{
+  "mechanism_id": "map_weight",
+  "title": "Choose a map weight from past paid evidence",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/online_map/Online.lean",
+  "entry_object": "evidence",
+  "exit_object": "weight",
+  "objects": [
+    {
+      "object_id": "evidence",
+      "description": "Uniformly sampled comparisons per forecast face.",
+      "fields": [
+        {
+          "name": "budget",
+          "label": "budget",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "probe_count"
+          },
+          "lower": 1,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "budget": 1
+      }
+    },
+    {
+      "object_id": "weight",
+      "description": "Fixed-point denominator used to encode a unit map weight.",
+      "fields": [
+        {
+          "name": "units",
+          "label": "units",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "weight_units"
+          },
+          "lower": 65536,
+          "upper": 65536
+        }
+      ],
+      "witness": {
+        "units": 65536
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "map_weight",
+      "src": "evidence",
+      "dst": "weight",
+      "law_expr": "The interior optimum of the regularized quadratic loses exactly the positive curvature coefficient times the squared distance to any alternative.",
+      "provenance": "derived",
+      "domain_proof_id": "Online.interior",
+      "assumptions": [
+        "The gain estimate uses past paid comparisons only",
+        "The quadratic coefficient is positive after the ridge penalty",
+        "The stationary point satisfies the stated integer equality before rounding",
+        "Endpoint cases use the separate bounds in Online.lean"
+      ]
+    }
+  ]
+}

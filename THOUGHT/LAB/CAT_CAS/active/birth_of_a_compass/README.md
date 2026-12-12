@@ -161,6 +161,12 @@ histories. Using the sites of those errors, the Compass acquired a
 replacement rule in all 32 coherent streams and none of their shuffled
 twins. A single paid observation can estimate whether location helps.
 
+[Online trust in the map](online_map/README.md) puts that estimate
+to work before the next reading. With one purchase per step and hidden
+changes, the Compass beat the full map on probability error in all 32
+paired streams. The advantage depended on persistence. When a fresh
+coin chose the pattern at each step, a fixed half blend did better.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

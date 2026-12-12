@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "map_blend",
+  "title": "Estimate the predictive gain from retaining location",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/online_map/Online.lean",
+  "entry_object": "hidden",
+  "exit_object": "evidence",
+  "objects": [
+    {
+      "object_id": "hidden",
+      "description": "Withheld sites on the face forecast at each step.",
+      "fields": [
+        {
+          "name": "sites",
+          "label": "sites",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "position_count"
+          },
+          "lower": 16,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "sites": 16
+      }
+    },
+    {
+      "object_id": "evidence",
+      "description": "Uniformly sampled comparisons per forecast face.",
+      "fields": [
+        {
+          "name": "budget",
+          "label": "budget",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "probe_count"
+          },
+          "lower": 1,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "budget": 1
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "map_blend",
+      "src": "hidden",
+      "dst": "evidence",
+      "law_expr": "Blending a map with its mean saves the weighted full-map gain plus the map variance times the weight and its complement, averaged over the face.",
+      "provenance": "derived",
+      "domain_proof_id": "Online.blend",
+      "assumptions": [
+        "Predictions and the true reference agreement share a scale",
+        "The selected site is uniform conditional on the frozen forecast and face",
+        "Weight and denominator encode a common fraction at every site"
+      ]
+    }
+  ]
+}
