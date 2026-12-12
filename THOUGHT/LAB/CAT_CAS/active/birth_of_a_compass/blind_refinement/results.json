@@ -1,0 +1,2005 @@
+{
+  "decisions_sha256": "d04c55364f8d452a5c8299144302bfdc26ccb89942d4174860a64181b420f174",
+  "devices": {
+    "replacement": [
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 36,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 17925,
+          "fixed": 21024,
+          "order": 17933
+        },
+        "seed": 872101,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 36,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 18041,
+          "fixed": 21024,
+          "order": 18629
+        },
+        "seed": 872102,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 36,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 17757,
+          "fixed": 21024,
+          "order": 18116
+        },
+        "seed": 872103,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 36,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 17630,
+          "fixed": 21024,
+          "order": 17705
+        },
+        "seed": 872104,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 36,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 17857,
+          "fixed": 21024,
+          "order": 18163
+        },
+        "seed": 872105,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 36,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 17486,
+          "fixed": 21024,
+          "order": 17787
+        },
+        "seed": 872106,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 36,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 17560,
+          "fixed": 21024,
+          "order": 17988
+        },
+        "seed": 872107,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 36,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 18012,
+          "fixed": 21024,
+          "order": 18260
+        },
+        "seed": 872108,
+        "spurious": 0
+      }
+    ],
+    "rich": [
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 17356,
+          "fixed": 20370,
+          "order": 17581
+        },
+        "seed": 872101,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 16835,
+          "fixed": 20370,
+          "order": 16884
+        },
+        "seed": 872102,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 17108,
+          "fixed": 20370,
+          "order": 16960
+        },
+        "seed": 872103,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 16875,
+          "fixed": 20370,
+          "order": 16833
+        },
+        "seed": 872104,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 17399,
+          "fixed": 20370,
+          "order": 17399
+        },
+        "seed": 872105,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 17360,
+          "fixed": 20370,
+          "order": 17737
+        },
+        "seed": 872106,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 17410,
+          "fixed": 20370,
+          "order": 17728
+        },
+        "seed": 872107,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": true,
+        "payments": {
+          "adaptive": 17035,
+          "fixed": 20370,
+          "order": 17635
+        },
+        "seed": 872108,
+        "spurious": 0
+      }
+    ],
+    "scrambled": [
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": false,
+        "extra": 61,
+        "kept": 96,
+        "missing": 0,
+        "omitted": 23,
+        "pass": false,
+        "payments": {
+          "adaptive": 55872,
+          "fixed": 55872,
+          "order": 55872
+        },
+        "seed": 872101,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": false,
+        "extra": 61,
+        "kept": 96,
+        "missing": 0,
+        "omitted": 23,
+        "pass": false,
+        "payments": {
+          "adaptive": 55872,
+          "fixed": 55872,
+          "order": 55872
+        },
+        "seed": 872102,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": false,
+        "extra": 61,
+        "kept": 96,
+        "missing": 0,
+        "omitted": 23,
+        "pass": false,
+        "payments": {
+          "adaptive": 55872,
+          "fixed": 55872,
+          "order": 55872
+        },
+        "seed": 872103,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": false,
+        "extra": 61,
+        "kept": 96,
+        "missing": 0,
+        "omitted": 23,
+        "pass": false,
+        "payments": {
+          "adaptive": 55872,
+          "fixed": 55872,
+          "order": 55872
+        },
+        "seed": 872104,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": false,
+        "extra": 61,
+        "kept": 96,
+        "missing": 0,
+        "omitted": 23,
+        "pass": false,
+        "payments": {
+          "adaptive": 55872,
+          "fixed": 55872,
+          "order": 55872
+        },
+        "seed": 872105,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": false,
+        "extra": 61,
+        "kept": 96,
+        "missing": 0,
+        "omitted": 23,
+        "pass": false,
+        "payments": {
+          "adaptive": 55872,
+          "fixed": 55872,
+          "order": 55872
+        },
+        "seed": 872106,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": false,
+        "extra": 61,
+        "kept": 96,
+        "missing": 0,
+        "omitted": 23,
+        "pass": false,
+        "payments": {
+          "adaptive": 55872,
+          "fixed": 55872,
+          "order": 55872
+        },
+        "seed": 872107,
+        "spurious": 0
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": false,
+        "extra": 61,
+        "kept": 96,
+        "missing": 0,
+        "omitted": 23,
+        "pass": false,
+        "payments": {
+          "adaptive": 55872,
+          "fixed": 55872,
+          "order": 55872
+        },
+        "seed": 872108,
+        "spurious": 0
+      }
+    ],
+    "short": [
+      {
+        "calibration_bits": 9216,
+        "compiled": false,
+        "exact_graph": false,
+        "exact_set": false,
+        "kept": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 0,
+          "failures": 582,
+          "fixed": 0,
+          "order": 0
+        },
+        "seed": 872101
+      },
+      {
+        "calibration_bits": 9216,
+        "compiled": false,
+        "exact_graph": false,
+        "exact_set": false,
+        "kept": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 0,
+          "failures": 582,
+          "fixed": 0,
+          "order": 0
+        },
+        "seed": 872102
+      },
+      {
+        "calibration_bits": 9216,
+        "compiled": false,
+        "exact_graph": false,
+        "exact_set": false,
+        "kept": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 0,
+          "failures": 582,
+          "fixed": 0,
+          "order": 0
+        },
+        "seed": 872103
+      },
+      {
+        "calibration_bits": 9216,
+        "compiled": false,
+        "exact_graph": false,
+        "exact_set": false,
+        "kept": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 0,
+          "failures": 582,
+          "fixed": 0,
+          "order": 0
+        },
+        "seed": 872104
+      },
+      {
+        "calibration_bits": 9216,
+        "compiled": false,
+        "exact_graph": false,
+        "exact_set": false,
+        "kept": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 0,
+          "failures": 582,
+          "fixed": 0,
+          "order": 0
+        },
+        "seed": 872105
+      },
+      {
+        "calibration_bits": 9216,
+        "compiled": false,
+        "exact_graph": false,
+        "exact_set": false,
+        "kept": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 0,
+          "failures": 582,
+          "fixed": 0,
+          "order": 0
+        },
+        "seed": 872106
+      },
+      {
+        "calibration_bits": 9216,
+        "compiled": false,
+        "exact_graph": false,
+        "exact_set": false,
+        "kept": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 0,
+          "failures": 582,
+          "fixed": 0,
+          "order": 0
+        },
+        "seed": 872107
+      },
+      {
+        "calibration_bits": 9216,
+        "compiled": true,
+        "exact_graph": true,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 17035,
+          "failures": 28,
+          "fixed": 20370,
+          "order": 17635
+        },
+        "seed": 872108,
+        "spurious": 0
+      }
+    ],
+    "uniform": [
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 13288,
+          "failures": 283,
+          "fixed": 20370,
+          "order": 14151
+        },
+        "seed": 872101,
+        "spurious": 84
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 13428,
+          "failures": 281,
+          "fixed": 20370,
+          "order": 13421
+        },
+        "seed": 872102,
+        "spurious": 76
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 13602,
+          "failures": 277,
+          "fixed": 20370,
+          "order": 13748
+        },
+        "seed": 872103,
+        "spurious": 66
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 13536,
+          "failures": 270,
+          "fixed": 20370,
+          "order": 13815
+        },
+        "seed": 872104,
+        "spurious": 64
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 13472,
+          "failures": 281,
+          "fixed": 20370,
+          "order": 13918
+        },
+        "seed": 872105,
+        "spurious": 75
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 14212,
+          "failures": 275,
+          "fixed": 20370,
+          "order": 14735
+        },
+        "seed": 872106,
+        "spurious": 60
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 13765,
+          "failures": 276,
+          "fixed": 20370,
+          "order": 14457
+        },
+        "seed": 872107,
+        "spurious": 66
+      },
+      {
+        "calibration_bits": 196608,
+        "compiled": true,
+        "exact_graph": false,
+        "exact_set": true,
+        "extra": 0,
+        "kept": 35,
+        "missing": 0,
+        "omitted": 0,
+        "pass": false,
+        "payments": {
+          "adaptive": 13750,
+          "failures": 279,
+          "fixed": 20370,
+          "order": 14277
+        },
+        "seed": 872108,
+        "spurious": 76
+      }
+    ]
+  },
+  "example": {
+    "flips_after_fit": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "gates": [
+      [
+        1,
+        43,
+        61,
+        1
+      ],
+      [
+        3,
+        38,
+        76,
+        13
+      ],
+      [
+        6,
+        16,
+        47,
+        11
+      ],
+      [
+        7,
+        16,
+        76,
+        8
+      ],
+      [
+        11,
+        1,
+        10,
+        4
+      ],
+      [
+        12,
+        10,
+        57,
+        1
+      ],
+      [
+        18,
+        10,
+        44,
+        2
+      ],
+      [
+        19,
+        29,
+        43,
+        4
+      ],
+      [
+        20,
+        47,
+        76,
+        13
+      ],
+      [
+        21,
+        15,
+        43,
+        4
+      ],
+      [
+        22,
+        43,
+        83,
+        2
+      ],
+      [
+        26,
+        7,
+        43,
+        4
+      ],
+      [
+        27,
+        10,
+        43,
+        1
+      ],
+      [
+        28,
+        16,
+        89,
+        4
+      ],
+      [
+        30,
+        28,
+        29,
+        7
+      ],
+      [
+        31,
+        13,
+        89,
+        1
+      ],
+      [
+        32,
+        43,
+        76,
+        13
+      ],
+      [
+        33,
+        4,
+        10,
+        1
+      ],
+      [
+        36,
+        10,
+        61,
+        14
+      ],
+      [
+        37,
+        16,
+        36,
+        4
+      ],
+      [
+        40,
+        16,
+        84,
+        8
+      ],
+      [
+        41,
+        28,
+        38,
+        11
+      ],
+      [
+        42,
+        15,
+        89,
+        11
+      ],
+      [
+        45,
+        36,
+        38,
+        1
+      ],
+      [
+        46,
+        10,
+        21,
+        13
+      ],
+      [
+        48,
+        15,
+        16,
+        7
+      ],
+      [
+        49,
+        10,
+        32,
+        14
+      ],
+      [
+        51,
+        27,
+        38,
+        4
+      ],
+      [
+        52,
+        43,
+        81,
+        13
+      ],
+      [
+        53,
+        10,
+        91,
+        14
+      ],
+      [
+        55,
+        43,
+        84,
+        13
+      ],
+      [
+        56,
+        10,
+        23,
+        1
+      ],
+      [
+        58,
+        10,
+        84,
+        2
+      ],
+      [
+        59,
+        27,
+        28,
+        8
+      ],
+      [
+        60,
+        43,
+        44,
+        13
+      ],
+      [
+        63,
+        10,
+        83,
+        2
+      ],
+      [
+        66,
+        10,
+        47,
+        1
+      ],
+      [
+        67,
+        10,
+        76,
+        13
+      ],
+      [
+        68,
+        44,
+        89,
+        11
+      ],
+      [
+        69,
+        43,
+        89,
+        1
+      ],
+      [
+        70,
+        10,
+        15,
+        2
+      ],
+      [
+        71,
+        13,
+        16,
+        2
+      ],
+      [
+        72,
+        47,
+        69,
+        13
+      ],
+      [
+        73,
+        67,
+        89,
+        1
+      ],
+      [
+        74,
+        10,
+        50,
+        14
+      ],
+      [
+        75,
+        61,
+        76,
+        2
+      ],
+      [
+        78,
+        10,
+        13,
+        14
+      ],
+      [
+        79,
+        6,
+        38,
+        1
+      ],
+      [
+        80,
+        16,
+        27,
+        8
+      ],
+      [
+        82,
+        61,
+        89,
+        1
+      ],
+      [
+        85,
+        13,
+        43,
+        14
+      ],
+      [
+        86,
+        19,
+        54,
+        11
+      ],
+      [
+        87,
+        10,
+        14,
+        14
+      ],
+      [
+        88,
+        10,
+        81,
+        13
+      ],
+      [
+        90,
+        16,
+        18,
+        7
+      ],
+      [
+        92,
+        76,
+        89,
+        11
+      ],
+      [
+        93,
+        43,
+        57,
+        14
+      ],
+      [
+        94,
+        10,
+        89,
+        14
+      ],
+      [
+        95,
+        15,
+        76,
+        8
+      ],
+      [
+        2,
+        10,
+        69,
+        2
+      ],
+      [
+        8,
+        2,
+        47,
+        11
+      ]
+    ],
+    "kept_indices": [
+      0,
+      4,
+      5,
+      9,
+      10,
+      13,
+      14,
+      15,
+      16,
+      17,
+      23,
+      24,
+      25,
+      29,
+      34,
+      35,
+      38,
+      39,
+      43,
+      44,
+      47,
+      50,
+      54,
+      57,
+      61,
+      62,
+      64,
+      65,
+      76,
+      77,
+      81,
+      83,
+      84,
+      89,
+      91
+    ],
+    "related": [
+      [
+        5,
+        10
+      ],
+      [
+        5,
+        16
+      ],
+      [
+        5,
+        29
+      ],
+      [
+        5,
+        38
+      ],
+      [
+        5,
+        54
+      ],
+      [
+        9,
+        76
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        10,
+        29
+      ],
+      [
+        10,
+        38
+      ],
+      [
+        10,
+        54
+      ],
+      [
+        16,
+        29
+      ],
+      [
+        16,
+        38
+      ],
+      [
+        16,
+        54
+      ],
+      [
+        23,
+        43
+      ],
+      [
+        23,
+        47
+      ],
+      [
+        23,
+        35
+      ],
+      [
+        29,
+        54
+      ],
+      [
+        29,
+        38
+      ],
+      [
+        35,
+        43
+      ],
+      [
+        35,
+        47
+      ],
+      [
+        38,
+        54
+      ],
+      [
+        43,
+        47
+      ],
+      [
+        83,
+        89
+      ]
+    ],
+    "rich": {
+      "after_scoring": [
+        16,
+        27,
+        4,
+        49,
+        25,
+        53,
+        37,
+        2,
+        19,
+        43,
+        13,
+        71,
+        73,
+        83,
+        67,
+        81,
+        79,
+        17,
+        41,
+        31,
+        11,
+        59,
+        97,
+        61,
+        7,
+        89,
+        29,
+        23,
+        5,
+        47
+      ],
+      "correct": true,
+      "purchased": [
+        29,
+        23,
+        16,
+        9,
+        83,
+        0,
+        4,
+        10,
+        13,
+        14,
+        15,
+        17,
+        24,
+        25,
+        34,
+        35,
+        39,
+        44,
+        50,
+        57,
+        61,
+        62,
+        64,
+        65,
+        76,
+        77,
+        81,
+        84,
+        89,
+        91
+      ],
+      "read": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "uniform": {
+      "after_scoring": [
+        16,
+        27,
+        4,
+        49,
+        3,
+        25,
+        53,
+        37,
+        2,
+        19,
+        43,
+        13,
+        71,
+        73,
+        83,
+        67,
+        79,
+        17,
+        9,
+        41,
+        31,
+        11,
+        59,
+        97,
+        61,
+        7,
+        89,
+        29,
+        23,
+        5,
+        47
+      ],
+      "correct": true,
+      "purchased": [
+        29,
+        23,
+        16,
+        9,
+        43,
+        83,
+        0,
+        4,
+        10,
+        13,
+        14,
+        15,
+        17,
+        24,
+        25,
+        34,
+        39,
+        44,
+        47,
+        50,
+        57,
+        61,
+        62,
+        64,
+        65,
+        76,
+        77,
+        81,
+        84,
+        89,
+        91
+      ],
+      "read": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    "widths_after_fit": [
+      53,
+      33,
+      30,
+      56,
+      37,
+      64,
+      36,
+      28,
+      90,
+      49,
+      2,
+      66,
+      62,
+      19,
+      43,
+      13,
+      4,
+      71,
+      34,
+      48,
+      63,
+      39,
+      75,
+      27,
+      73,
+      83,
+      84,
+      6,
+      20,
+      16,
+      80,
+      95,
+      21,
+      74,
+      67,
+      81,
+      22,
+      44,
+      8,
+      79,
+      92,
+      40,
+      65,
+      3,
+      17,
+      88,
+      78,
+      9,
+      52,
+      42,
+      41,
+      24,
+      87,
+      94,
+      32,
+      69,
+      54,
+      31,
+      46,
+      60,
+      51,
+      11,
+      59,
+      50,
+      97,
+      61,
+      18,
+      14,
+      85,
+      15,
+      26,
+      76,
+      45,
+      70,
+      82,
+      77,
+      7,
+      89,
+      38,
+      72,
+      12,
+      29,
+      55,
+      25,
+      23,
+      57,
+      96,
+      86,
+      58,
+      5,
+      68,
+      47,
+      35,
+      93,
+      10,
+      91
+    ],
+    "witness": {
+      "after_scoring": [
+        16,
+        27,
+        4,
+        49,
+        3,
+        25,
+        53,
+        37,
+        2,
+        19,
+        43,
+        13,
+        71,
+        73,
+        83,
+        67,
+        79,
+        17,
+        41,
+        31,
+        11,
+        59,
+        97,
+        61,
+        7,
+        89,
+        29,
+        23,
+        5,
+        47
+      ],
+      "correct": true,
+      "purchased": [
+        29,
+        23,
+        16,
+        9,
+        43,
+        83,
+        0,
+        4,
+        10,
+        13,
+        14,
+        15,
+        17,
+        24,
+        25,
+        34,
+        39,
+        44,
+        50,
+        57,
+        61,
+        62,
+        64,
+        65,
+        76,
+        77,
+        81,
+        84,
+        89,
+        91
+      ],
+      "read": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  "primary": true,
+  "scores": {
+    "replacement": {
+      "adaptive": {
+        "abstain": 0,
+        "buttons": 448512,
+        "cases": 4672,
+        "exact": 4672,
+        "max_paid": 32,
+        "min_paid": 28,
+        "paid": 142268,
+        "rich_cases": 2048,
+        "rich_exact": 2048,
+        "uniform_cases": 2048,
+        "uniform_exact": 2048,
+        "witness_cases": 576,
+        "witness_exact": 576,
+        "wrong": 0,
+        "wrong_bits": 0
+      },
+      "fixed": {
+        "abstain": 0,
+        "buttons": 448512,
+        "cases": 4672,
+        "exact": 4672,
+        "max_paid": 36,
+        "min_paid": 36,
+        "paid": 168192,
+        "rich_cases": 2048,
+        "rich_exact": 2048,
+        "uniform_cases": 2048,
+        "uniform_exact": 2048,
+        "witness_cases": 576,
+        "witness_exact": 576,
+        "wrong": 0,
+        "wrong_bits": 0
+      },
+      "order": {
+        "abstain": 0,
+        "buttons": 448512,
+        "cases": 4672,
+        "exact": 4672,
+        "max_paid": 34,
+        "min_paid": 27,
+        "paid": 144581,
+        "rich_cases": 2048,
+        "rich_exact": 2048,
+        "uniform_cases": 2048,
+        "uniform_exact": 2048,
+        "witness_cases": 576,
+        "witness_exact": 576,
+        "wrong": 0,
+        "wrong_bits": 0
+      }
+    },
+    "rich": {
+      "adaptive": {
+        "abstain": 0,
+        "buttons": 446976,
+        "cases": 4656,
+        "exact": 4656,
+        "max_paid": 31,
+        "min_paid": 27,
+        "paid": 137378,
+        "rich_cases": 2048,
+        "rich_exact": 2048,
+        "uniform_cases": 2048,
+        "uniform_exact": 2048,
+        "witness_cases": 560,
+        "witness_exact": 560,
+        "wrong": 0,
+        "wrong_bits": 0
+      },
+      "fixed": {
+        "abstain": 0,
+        "buttons": 446976,
+        "cases": 4656,
+        "exact": 4656,
+        "max_paid": 35,
+        "min_paid": 35,
+        "paid": 162960,
+        "rich_cases": 2048,
+        "rich_exact": 2048,
+        "uniform_cases": 2048,
+        "uniform_exact": 2048,
+        "witness_cases": 560,
+        "witness_exact": 560,
+        "wrong": 0,
+        "wrong_bits": 0
+      },
+      "order": {
+        "abstain": 0,
+        "buttons": 446976,
+        "cases": 4656,
+        "exact": 4656,
+        "max_paid": 34,
+        "min_paid": 25,
+        "paid": 138757,
+        "rich_cases": 2048,
+        "rich_exact": 2048,
+        "uniform_cases": 2048,
+        "uniform_exact": 2048,
+        "witness_cases": 560,
+        "witness_exact": 560,
+        "wrong": 0,
+        "wrong_bits": 0
+      }
+    },
+    "scrambled": {
+      "adaptive": {
+        "abstain": 0,
+        "buttons": 446976,
+        "cases": 4656,
+        "exact": 4656,
+        "max_paid": 96,
+        "min_paid": 96,
+        "paid": 446976,
+        "rich_cases": 2048,
+        "rich_exact": 2048,
+        "uniform_cases": 2048,
+        "uniform_exact": 2048,
+        "witness_cases": 560,
+        "witness_exact": 560,
+        "wrong": 0,
+        "wrong_bits": 0
+      },
+      "fixed": {
+        "abstain": 0,
+        "buttons": 446976,
+        "cases": 4656,
+        "exact": 4656,
+        "max_paid": 96,
+        "min_paid": 96,
+        "paid": 446976,
+        "rich_cases": 2048,
+        "rich_exact": 2048,
+        "uniform_cases": 2048,
+        "uniform_exact": 2048,
+        "witness_cases": 560,
+        "witness_exact": 560,
+        "wrong": 0,
+        "wrong_bits": 0
+      },
+      "order": {
+        "abstain": 0,
+        "buttons": 446976,
+        "cases": 4656,
+        "exact": 4656,
+        "max_paid": 96,
+        "min_paid": 96,
+        "paid": 446976,
+        "rich_cases": 2048,
+        "rich_exact": 2048,
+        "uniform_cases": 2048,
+        "uniform_exact": 2048,
+        "witness_cases": 560,
+        "witness_exact": 560,
+        "wrong": 0,
+        "wrong_bits": 0
+      }
+    },
+    "short": {
+      "adaptive": {
+        "abstain": 4074,
+        "buttons": 446976,
+        "cases": 4656,
+        "exact": 554,
+        "max_paid": 31,
+        "min_paid": 0,
+        "paid": 17035,
+        "rich_cases": 2048,
+        "rich_exact": 245,
+        "uniform_cases": 2048,
+        "uniform_exact": 239,
+        "witness_cases": 560,
+        "witness_exact": 70,
+        "wrong": 28,
+        "wrong_bits": 28
+      },
+      "fixed": {
+        "abstain": 4074,
+        "buttons": 446976,
+        "cases": 4656,
+        "exact": 554,
+        "max_paid": 35,
+        "min_paid": 0,
+        "paid": 20370,
+        "rich_cases": 2048,
+        "rich_exact": 245,
+        "uniform_cases": 2048,
+        "uniform_exact": 239,
+        "witness_cases": 560,
+        "witness_exact": 70,
+        "wrong": 28,
+        "wrong_bits": 28
+      },
+      "order": {
+        "abstain": 4074,
+        "buttons": 446976,
+        "cases": 4656,
+        "exact": 554,
+        "max_paid": 33,
+        "min_paid": 0,
+        "paid": 17635,
+        "rich_cases": 2048,
+        "rich_exact": 245,
+        "uniform_cases": 2048,
+        "uniform_exact": 239,
+        "witness_cases": 560,
+        "witness_exact": 70,
+        "wrong": 28,
+        "wrong_bits": 28
+      }
+    },
+    "uniform": {
+      "adaptive": {
+        "abstain": 0,
+        "buttons": 446976,
+        "cases": 4656,
+        "exact": 2434,
+        "max_paid": 31,
+        "min_paid": 12,
+        "paid": 109053,
+        "rich_cases": 2048,
+        "rich_exact": 7,
+        "uniform_cases": 2048,
+        "uniform_exact": 1867,
+        "witness_cases": 560,
+        "witness_exact": 560,
+        "wrong": 2222,
+        "wrong_bits": 18020
+      },
+      "fixed": {
+        "abstain": 0,
+        "buttons": 446976,
+        "cases": 4656,
+        "exact": 4656,
+        "max_paid": 35,
+        "min_paid": 35,
+        "paid": 162960,
+        "rich_cases": 2048,
+        "rich_exact": 2048,
+        "uniform_cases": 2048,
+        "uniform_exact": 2048,
+        "witness_cases": 560,
+        "witness_exact": 560,
+        "wrong": 0,
+        "wrong_bits": 0
+      },
+      "order": {
+        "abstain": 0,
+        "buttons": 446976,
+        "cases": 4656,
+        "exact": 2434,
+        "max_paid": 33,
+        "min_paid": 13,
+        "paid": 112522,
+        "rich_cases": 2048,
+        "rich_exact": 7,
+        "uniform_cases": 2048,
+        "uniform_exact": 1867,
+        "witness_cases": 560,
+        "witness_exact": 560,
+        "wrong": 2222,
+        "wrong_bits": 12876
+      }
+    }
+  },
+  "sources": {
+    "../automorphic_instruments/apparatus.py": "b419201c6f717ee7080466319902387b368985f826d60af43cc27ff2168ae955",
+    "../automorphic_instruments/inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../new_measurements/results.json": "021d449ca429e38714b40875a716162392a710b3871d761fc7e12c44b0a64a47",
+    "../selective_resolution/policy.py": "d5ff5c81b7a1bbd4286b83ee06bad6f55cfdb2a6a5e6d85c2fb9610dbaffb9ca",
+    "../selective_resolution/run.py": "3d4182842ef751eea576eac5baceca1c6b64634175ef77fc64dacc64e0301c0f",
+    "PROTOCOL.md": "17bf948750c86978b4b43caa2110f30b6e22caef85f091b054a87392cc89cfec",
+    "experiment.py": "b1fbe77ec807f1bcafa1bfd2cb64ac1f3bb1ed6f98755a2405e2e3a051de2754",
+    "learner.py": "3fbb522ba83133e8d7f427be7020f0fe663bfef091605197f833b49f5666936c",
+    "population.py": "0af7a9606c7ef21d139bb09227e9ccaded2fe9c87db6f5370eae126534befb1d"
+  },
+  "tape": {
+    "bytes": 57495552,
+    "changed": 7082226,
+    "ledger": "cf0c36d6201ec7a124507094b414b92b4761d78b59953d12d2927179e62e34ab",
+    "loans": 80
+  }
+}
