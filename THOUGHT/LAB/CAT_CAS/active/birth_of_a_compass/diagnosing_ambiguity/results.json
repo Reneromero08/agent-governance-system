@@ -1,0 +1,531 @@
+{
+  "by_cause": {
+    "full_procedural": {
+      "action_reinterpret": 1920,
+      "cost": 0,
+      "diagnosed": 1920,
+      "episodes": 1920,
+      "false_structural": 0,
+      "signed": 0,
+      "test_correct": 3840,
+      "test_total": 3840,
+      "true_procedural": 1920,
+      "unsigned": 0,
+      "wrong_cause": 0
+    },
+    "full_sampling": {
+      "action_observe": 1920,
+      "cost": 2311,
+      "diagnosed": 1920,
+      "episodes": 1920,
+      "false_structural": 0,
+      "signed": 0,
+      "test_correct": 3840,
+      "test_total": 3840,
+      "true_sampling": 1920,
+      "unsigned": 2311,
+      "wrong_cause": 0
+    },
+    "full_structural": {
+      "action_intervene": 960,
+      "cost": 5760,
+      "diagnosed": 960,
+      "episodes": 960,
+      "false_structural": 0,
+      "signed": 960,
+      "test_correct": 1920,
+      "test_total": 1920,
+      "true_structural": 960,
+      "unsigned": 1920,
+      "wrong_cause": 0
+    },
+    "naive_procedural": {
+      "action_reinterpret": 1920,
+      "cost": 0,
+      "diagnosed": 1920,
+      "episodes": 1920,
+      "false_structural": 0,
+      "signed": 0,
+      "test_correct": 3840,
+      "test_total": 3840,
+      "true_procedural": 1920,
+      "unsigned": 0,
+      "wrong_cause": 0
+    },
+    "naive_sampling": {
+      "action_abstain": 216,
+      "action_intervene": 175,
+      "action_observe": 1529,
+      "cost": 3484,
+      "diagnosed": 1529,
+      "episodes": 1920,
+      "false_structural": 175,
+      "signed": 391,
+      "test_correct": 3408,
+      "test_total": 3408,
+      "true_sampling": 1920,
+      "unsigned": 1920,
+      "wrong_cause": 175
+    },
+    "naive_structural": {
+      "action_intervene": 960,
+      "cost": 4800,
+      "diagnosed": 960,
+      "episodes": 960,
+      "false_structural": 0,
+      "signed": 960,
+      "test_correct": 1920,
+      "test_total": 1920,
+      "true_structural": 960,
+      "unsigned": 960,
+      "wrong_cause": 0
+    },
+    "one_unit_procedural": {
+      "action_reinterpret": 1920,
+      "cost": 0,
+      "diagnosed": 1920,
+      "episodes": 1920,
+      "false_structural": 0,
+      "signed": 0,
+      "test_correct": 3840,
+      "test_total": 3840,
+      "true_procedural": 1920,
+      "unsigned": 0,
+      "wrong_cause": 0
+    },
+    "one_unit_sampling": {
+      "action_abstain": 391,
+      "action_observe": 1529,
+      "cost": 1920,
+      "diagnosed": 1529,
+      "episodes": 1920,
+      "false_structural": 0,
+      "signed": 0,
+      "test_correct": 3058,
+      "test_total": 3058,
+      "true_sampling": 1920,
+      "unsigned": 1920,
+      "wrong_cause": 0
+    },
+    "one_unit_structural": {
+      "action_abstain": 960,
+      "cost": 960,
+      "diagnosed": 0,
+      "episodes": 960,
+      "false_structural": 0,
+      "signed": 0,
+      "true_structural": 960,
+      "unsigned": 960,
+      "wrong_cause": 0
+    },
+    "random_order_procedural": {
+      "action_reinterpret": 1920,
+      "cost": 0,
+      "diagnosed": 1920,
+      "episodes": 1920,
+      "false_structural": 0,
+      "signed": 0,
+      "test_correct": 3840,
+      "test_total": 3840,
+      "true_procedural": 1920,
+      "unsigned": 0,
+      "wrong_cause": 0
+    },
+    "random_order_sampling": {
+      "action_observe": 1920,
+      "cost": 2883,
+      "diagnosed": 1920,
+      "episodes": 1920,
+      "false_structural": 0,
+      "signed": 0,
+      "test_correct": 3840,
+      "test_total": 3840,
+      "true_sampling": 1920,
+      "unsigned": 2883,
+      "wrong_cause": 0
+    },
+    "random_order_structural": {
+      "action_abstain": 479,
+      "action_intervene": 481,
+      "cost": 4323,
+      "diagnosed": 960,
+      "episodes": 960,
+      "false_structural": 0,
+      "signed": 481,
+      "test_correct": 962,
+      "test_total": 962,
+      "true_structural": 960,
+      "unsigned": 2399,
+      "wrong_cause": 0
+    },
+    "unrestricted_procedural": {
+      "action_reinterpret": 384,
+      "cost": 0,
+      "diagnosed": 384,
+      "episodes": 384,
+      "false_structural": 0,
+      "signed": 0,
+      "test_correct": 768,
+      "test_total": 768,
+      "true_procedural": 384,
+      "unsigned": 0,
+      "wrong_cause": 0
+    },
+    "unrestricted_sampling": {
+      "action_abstain": 384,
+      "cost": 1152,
+      "diagnosed": 0,
+      "episodes": 384,
+      "false_structural": 0,
+      "signed": 0,
+      "true_sampling": 384,
+      "unsigned": 1152,
+      "wrong_cause": 0
+    },
+    "unrestricted_structural": {
+      "action_abstain": 192,
+      "cost": 576,
+      "diagnosed": 0,
+      "episodes": 192,
+      "false_structural": 0,
+      "signed": 0,
+      "true_structural": 192,
+      "unsigned": 576,
+      "wrong_cause": 0
+    },
+    "violated_bound_procedural": {
+      "action_reinterpret": 384,
+      "cost": 0,
+      "diagnosed": 384,
+      "episodes": 384,
+      "false_structural": 0,
+      "signed": 0,
+      "test_correct": 768,
+      "test_total": 768,
+      "true_procedural": 384,
+      "unsigned": 0,
+      "wrong_cause": 0
+    },
+    "violated_bound_sampling": {
+      "action_abstain": 194,
+      "action_intervene": 190,
+      "cost": 2304,
+      "diagnosed": 0,
+      "episodes": 384,
+      "false_structural": 190,
+      "signed": 384,
+      "test_correct": 380,
+      "test_total": 380,
+      "true_sampling": 384,
+      "unsigned": 768,
+      "wrong_cause": 190
+    },
+    "violated_bound_structural": {
+      "action_intervene": 192,
+      "cost": 1152,
+      "diagnosed": 192,
+      "episodes": 192,
+      "false_structural": 0,
+      "signed": 192,
+      "test_correct": 384,
+      "test_total": 384,
+      "true_structural": 192,
+      "unsigned": 384,
+      "wrong_cause": 0
+    }
+  },
+  "controls": {
+    "full": {
+      "action_intervene": 960,
+      "action_observe": 1920,
+      "action_reinterpret": 1920,
+      "cost": 8071,
+      "diagnosed": 4800,
+      "episodes": 4800,
+      "false_structural": 0,
+      "signed": 960,
+      "test_correct": 9600,
+      "test_total": 9600,
+      "true_procedural": 1920,
+      "true_sampling": 1920,
+      "true_structural": 960,
+      "unsigned": 4231,
+      "wrong_cause": 0
+    },
+    "full_count_one": {
+      "action_intervene": 480,
+      "action_observe": 960,
+      "action_reinterpret": 1920,
+      "cost": 4050,
+      "diagnosed": 3360,
+      "episodes": 3360,
+      "false_structural": 0,
+      "signed": 480,
+      "test_correct": 6720,
+      "test_total": 6720,
+      "true_procedural": 1920,
+      "true_sampling": 960,
+      "true_structural": 480,
+      "unsigned": 2130,
+      "wrong_cause": 0
+    },
+    "naive": {
+      "action_abstain": 216,
+      "action_intervene": 1135,
+      "action_observe": 1529,
+      "action_reinterpret": 1920,
+      "cost": 8284,
+      "diagnosed": 4409,
+      "episodes": 4800,
+      "false_structural": 175,
+      "signed": 1351,
+      "test_correct": 9168,
+      "test_total": 9168,
+      "true_procedural": 1920,
+      "true_sampling": 1920,
+      "true_structural": 960,
+      "unsigned": 2880,
+      "wrong_cause": 175
+    },
+    "naive_count_one": {
+      "action_abstain": 120,
+      "action_intervene": 570,
+      "action_observe": 750,
+      "action_reinterpret": 1920,
+      "cost": 4200,
+      "diagnosed": 3150,
+      "episodes": 3360,
+      "false_structural": 90,
+      "signed": 690,
+      "test_correct": 6480,
+      "test_total": 6480,
+      "true_procedural": 1920,
+      "true_sampling": 960,
+      "true_structural": 480,
+      "unsigned": 1440,
+      "wrong_cause": 90
+    },
+    "one_unit": {
+      "action_abstain": 1351,
+      "action_observe": 1529,
+      "action_reinterpret": 1920,
+      "cost": 2880,
+      "diagnosed": 3449,
+      "episodes": 4800,
+      "false_structural": 0,
+      "signed": 0,
+      "test_correct": 6898,
+      "test_total": 6898,
+      "true_procedural": 1920,
+      "true_sampling": 1920,
+      "true_structural": 960,
+      "unsigned": 2880,
+      "wrong_cause": 0
+    },
+    "one_unit_count_one": {
+      "action_abstain": 690,
+      "action_observe": 750,
+      "action_reinterpret": 1920,
+      "cost": 1440,
+      "diagnosed": 2670,
+      "episodes": 3360,
+      "false_structural": 0,
+      "signed": 0,
+      "test_correct": 5340,
+      "test_total": 5340,
+      "true_procedural": 1920,
+      "true_sampling": 960,
+      "true_structural": 480,
+      "unsigned": 1440,
+      "wrong_cause": 0
+    },
+    "random_order": {
+      "action_abstain": 479,
+      "action_intervene": 481,
+      "action_observe": 1920,
+      "action_reinterpret": 1920,
+      "cost": 7206,
+      "diagnosed": 4800,
+      "episodes": 4800,
+      "false_structural": 0,
+      "signed": 481,
+      "test_correct": 8642,
+      "test_total": 8642,
+      "true_procedural": 1920,
+      "true_sampling": 1920,
+      "true_structural": 960,
+      "unsigned": 5282,
+      "wrong_cause": 0
+    },
+    "random_order_count_one": {
+      "action_abstain": 247,
+      "action_intervene": 233,
+      "action_observe": 960,
+      "action_reinterpret": 1920,
+      "cost": 3601,
+      "diagnosed": 3360,
+      "episodes": 3360,
+      "false_structural": 0,
+      "signed": 233,
+      "test_correct": 6226,
+      "test_total": 6226,
+      "true_procedural": 1920,
+      "true_sampling": 960,
+      "true_structural": 480,
+      "unsigned": 2669,
+      "wrong_cause": 0
+    },
+    "unrestricted": {
+      "action_abstain": 576,
+      "action_reinterpret": 384,
+      "cost": 1728,
+      "diagnosed": 384,
+      "episodes": 960,
+      "false_structural": 0,
+      "signed": 0,
+      "test_correct": 768,
+      "test_total": 768,
+      "true_procedural": 384,
+      "true_sampling": 384,
+      "true_structural": 192,
+      "unsigned": 1728,
+      "wrong_cause": 0
+    },
+    "unrestricted_count_one": {
+      "action_abstain": 288,
+      "action_reinterpret": 384,
+      "cost": 864,
+      "diagnosed": 384,
+      "episodes": 672,
+      "false_structural": 0,
+      "signed": 0,
+      "test_correct": 768,
+      "test_total": 768,
+      "true_procedural": 384,
+      "true_sampling": 192,
+      "true_structural": 96,
+      "unsigned": 864,
+      "wrong_cause": 0
+    },
+    "violated_bound": {
+      "action_abstain": 194,
+      "action_intervene": 382,
+      "action_reinterpret": 384,
+      "cost": 3456,
+      "diagnosed": 576,
+      "episodes": 960,
+      "false_structural": 190,
+      "signed": 576,
+      "test_correct": 1532,
+      "test_total": 1532,
+      "true_procedural": 384,
+      "true_sampling": 384,
+      "true_structural": 192,
+      "unsigned": 1152,
+      "wrong_cause": 190
+    },
+    "violated_bound_count_one": {
+      "action_abstain": 101,
+      "action_intervene": 187,
+      "action_reinterpret": 384,
+      "cost": 1728,
+      "diagnosed": 480,
+      "episodes": 672,
+      "false_structural": 91,
+      "signed": 288,
+      "test_correct": 1142,
+      "test_total": 1142,
+      "true_procedural": 384,
+      "true_sampling": 192,
+      "true_structural": 96,
+      "unsigned": 576,
+      "wrong_cause": 91
+    }
+  },
+  "decisions_sha256": "1ac72740fa0b6be44825052de30876581082b7b7b2f73771bf2659cfeeb617ab",
+  "examples": {
+    "procedural": {
+      "cost": 0,
+      "decision": "procedural",
+      "pair": [
+        6,
+        10
+      ],
+      "raw": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "remedy": "reinterpret"
+    },
+    "sampling": {
+      "cost": 1,
+      "decision": "sampling",
+      "pair": [
+        6,
+        42
+      ],
+      "raw": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "remedy": "observe"
+    },
+    "structural": {
+      "cost": 6,
+      "decision": "structural",
+      "pair": [
+        6,
+        35
+      ],
+      "raw": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "remedy": "intervene"
+    }
+  },
+  "presentations": 14400,
+  "restored": 17280,
+  "sources": {
+    "PROTOCOL.md": "700aa17842c8185e55b951ca429a4055abb94142d0d64f3838ec65e19b897945",
+    "apparatus.py": "b419201c6f717ee7080466319902387b368985f826d60af43cc27ff2168ae955",
+    "benchmark.py": "6beeea5bb18503d829b5cf57f9a83abd2853ca5292c6834d42e61bec867a5852",
+    "observer.py": "75d47b45543d161940d98b80b2b97ad5135ebefa3168f799a76a78a6b01604df"
+  },
+  "strata": {
+    "0": {
+      "sampling": 480,
+      "structural": 240
+    },
+    "1": {
+      "procedural": 1920,
+      "sampling": 960,
+      "structural": 480
+    },
+    "2": {
+      "sampling": 480,
+      "structural": 240
+    },
+    "already": {
+      "distinct": 9600
+    }
+  }
+}
