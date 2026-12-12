@@ -24,7 +24,9 @@ from formalgen import certify_lean_source, find_lean_binary
 EXPECTED = {"powers", "collision", "noUniform", "fixedCriterion", "finiteSupport",
             "publicPlan", "planCost", "adaptiveRecovery", "detectOne", "ambiguousRepair",
             "noCorrection", "sameTotalUnique", "oneTrustedBit", "separateRepairs",
-            "atMostTwoRepairs"}
+            "atMostTwoRepairs", "indistinguishable", "noClosedDetector", "nonzeroGap",
+            "gapTest", "targetExists", "heightTest", "somePrimeSeparates",
+            "occupiedBlind", "fixedModulus", "fixedPanel"}
 
 
 def verify():

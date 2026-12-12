@@ -139,16 +139,22 @@ theorem liftPeriod {p e m : Nat} (h : p^e % m = 1) (i : Nat) :
   apply Nat.sub_mod_eq_zero_of_mod_eq
   rw [Nat.pow_mod, h, Nat.one_pow]
 
-theorem powers {p q k : Nat} (hp : Prime p) (hq : Prime q) (ne : p ≠ q) (hk : 0 < k) :
-    ∃ B C, Powers p q k B C ∨ Powers q p k B C := by
+-- The two powers can additionally return to 1 modulo any positive
+-- modulus coprime to the two primes.
+theorem powersMod {p q k M : Nat} (hp : Prime p) (hq : Prime q)
+    (ne : p ≠ q) (hk : 0 < k) (hm : 0 < M) (mp : M.Coprime p) (mq : M.Coprime q) :
+    ∃ B C, (Powers p q k B C ∨ Powers q p k B C) ∧ M ∣ B-1 := by
   have co := separate hp hq ne
-  obtain ⟨m,hm,hmq⟩ := period (Nat.one_lt_pow (by omega : k ≠ 0) hq.1) (co.symm.pow_left k)
-  obtain ⟨n,hn,hnp⟩ := period (Nat.one_lt_pow (by omega : k ≠ 0) hp.1) (co.pow_left k)
+  have gt {r : Nat} (hr : Prime r) : 1 < M*r^k :=
+    Nat.lt_of_lt_of_le (Nat.one_lt_pow (by omega : k ≠ 0) hr.1)
+      (Nat.le_mul_of_pos_left _ hm)
+  obtain ⟨m,hm',hmq⟩ := period (gt hq) (mp.mul_left (co.symm.pow_left k))
+  obtain ⟨n,hn,hnp⟩ := period (gt hp) (mq.mul_left (co.pow_left k))
   have hu := Nat.one_lt_pow (by omega : m ≠ 0) hp.1
   have hv := Nat.one_lt_pow (by omega : n ≠ 0) hq.1
   obtain ⟨i,j,hi,hj,lo,up⟩ := closePowers hu hv
   have a : ∃ s : Nat, 0 < s ∧ (p^m)^i = p^s :=
-    ⟨m*i,Nat.mul_pos hm hi,(Nat.pow_mul _ _ _).symm⟩
+    ⟨m*i,Nat.mul_pos hm' hi,(Nat.pow_mul _ _ _).symm⟩
   have b : ∃ s : Nat, 0 < s ∧ (q^n)^j = q^s :=
     ⟨n*j,Nat.mul_pos hn hj,(Nat.pow_mul _ _ _).symm⟩
   have cop := (co.pow m n).pow i j
@@ -157,9 +163,19 @@ theorem powers {p q k : Nat} (hp : Prime p) (hq : Prime q) (ne : p ≠ q) (hk : 
     rw [← e,Nat.coprime_self] at cop
     have := Nat.one_lt_pow (by omega : i ≠ 0) hu
     omega
+  have d := liftPeriod hmq i
+  have e := liftPeriod hnp j
+  have s := Nat.dvd_trans (Nat.dvd_mul_left (q^k) M) d
+  have t := Nat.dvd_trans (Nat.dvd_mul_left (p^k) M) e
   by_cases big : (q^n)^j < (p^m)^i
-  · exact ⟨_,_,.inl ⟨a,b,big,lo,liftPeriod hmq i,liftPeriod hnp j⟩⟩
-  · exact ⟨_,_,.inr ⟨b,a,by omega,up,liftPeriod hnp j,liftPeriod hmq i⟩⟩
+  · exact ⟨_,_,.inl ⟨a,b,big,lo,s,t⟩, Nat.dvd_trans (Nat.dvd_mul_right M _) d⟩
+  · exact ⟨_,_,.inr ⟨b,a,by omega,up,t,s⟩, Nat.dvd_trans (Nat.dvd_mul_right M _) e⟩
+
+theorem powers {p q k : Nat} (hp : Prime p) (hq : Prime q) (ne : p ≠ q) (hk : 0 < k) :
+    ∃ B C, Powers p q k B C ∨ Powers q p k B C := by
+  obtain ⟨B,C,h,_⟩ := powersMod hp hq ne hk (by decide : 0 < 1)
+    (Nat.coprime_one_left p) (Nat.coprime_one_left q)
+  exact ⟨B,C,h⟩
 
 structure Equation where
   a : Nat
@@ -195,10 +211,11 @@ theorem predecessor {x : Nat} (h : 0 < x) : x.Coprime (x-1) := by
   rw [Nat.coprime_iff_gcd_eq_one, Nat.gcd_self_sub_right (show 1 ≤ x from h), Nat.gcd_one_right]
 
 -- Reducing (B-C, C-1) divides both by the same gcd as (B-1, C-1).
-theorem makeTwins {F : Nat → Prop} {p q k B C : Nat}
+theorem scaledTwins {F : Nat → Prop} {p q k B C : Nat}
     (hp : Prime p) (hq : Prime q) (ne : p ≠ q) (hk : 0 < k)
     (fp : ¬ F p) (fq : ¬ F q) (pow : Powers p q k B C) :
-    ∃ x y : Equation, x.a < x.b ∧ y.a < y.b ∧ x.c < y.c ∧ Agree F k x y := by
+    ∃ x y : Equation, x.a < x.b ∧ y.a < y.b ∧ x.c < y.c ∧ Agree F k x y ∧
+      y.a = x.a ∧ y.b = B*x.b := by
   obtain ⟨u,hu,eu⟩ := pow.fromP
   obtain ⟨v,hv,ev⟩ := pow.fromQ
   have low := pow.lt
@@ -248,13 +265,20 @@ theorem makeTwins {F : Nat → Prop} {p q k B C : Nat}
     have := Nat.mul_lt_mul_of_pos_right hc (show 0 < c by unfold c; omega)
     simpa using this
   refine ⟨⟨a,b,c,pa,le,rfl,ab⟩, ⟨a,B*b,C*c,pa,Nat.le_of_lt le',eq,ax.mul_right ab⟩,
-          strict,le',hi,fun _ _ _ _ => Iff.rfl,?_,?_⟩
+          strict,le',hi,⟨fun _ _ _ _ => Iff.rfl,?_,?_⟩,rfl,rfl⟩
   · change Same F k b (B*b)
     rw [eu]
     exact hiddenRaise hp fp sb
   · change Same F k c (C*c)
     rw [ev]
     exact hiddenRaise hq fq sc
+
+theorem makeTwins {F : Nat → Prop} {p q k B C : Nat}
+    (hp : Prime p) (hq : Prime q) (ne : p ≠ q) (hk : 0 < k)
+    (fp : ¬ F p) (fq : ¬ F q) (pow : Powers p q k B C) :
+    ∃ x y : Equation, x.a < x.b ∧ y.a < y.b ∧ x.c < y.c ∧ Agree F k x y := by
+  obtain ⟨x,y,a,b,c,d,_⟩ := scaledTwins hp hq ne hk fp fq pow
+  exact ⟨x,y,a,b,c,d⟩
 
 theorem collision {F : Nat → Prop} {k p q : Nat} (hk : 0 < k)
     (hp : Prime p) (hq : Prime q) (ne : p ≠ q) (fp : ¬ F p) (fq : ¬ F q) :
@@ -712,5 +736,225 @@ theorem atMostTwoRepairs {k A B C : Nat} {x y z : Equation}
 #print axioms oneTrustedBit
 #print axioms separateRepairs
 #print axioms atMostTwoRepairs
+
+-- Coherent substitution. A locked strategy may adapt future requests
+-- to earlier replies. Any private random tape can first be fixed.
+inductive Strategy (Request Outcome : Type) where
+  | finish (value : Outcome)
+  | ask (q : Request) (next : Bool → Strategy Request Outcome)
+
+def interact {Q R : Type} (read : Q → Bool) : Strategy Q R → List (Q × Bool) × R
+  | .finish value => ([], value)
+  | .ask q next =>
+    let t := interact read (next (read q))
+    ((q, read q) :: t.1, t.2)
+
+theorem indistinguishable {Q R : Type} (s : Strategy Q R)
+    {live substitute : Q → Bool} (same : ∀ q, live q = substitute q) :
+    interact live s = interact substitute s := by
+  rw [funext same]
+
+theorem noClosedDetector {Q : Type} (s : Strategy Q Bool)
+    {live substitute : Q → Bool} (same : ∀ q, live q = substitute q) :
+    ¬ ((interact live s).2 = true ∧ (interact substitute s).2 = false) := by
+  rw [indistinguishable s same]
+  simp
+
+def shear (x : Equation) (m : Nat) : Equation where
+  a := x.a
+  b := x.b + m*x.a
+  c := x.c + m*x.a
+  pos := x.pos
+  ordered := by have := x.ordered; omega
+  sum := by rw [← Nat.add_assoc, x.sum]
+  primitive := by
+    rw [Nat.coprime_iff_gcd_eq_one,Nat.gcd_add_mul_right_right]
+    exact x.primitive
+
+def observed (x : Equation) (p m : Nat) : Prop := p ∣ (shear x m).b
+
+-- The unsigned determinant vanishes exactly on equal reduced ratios.
+def gap (x y : Equation) : Nat :=
+  (x.b*y.a - y.b*x.a) + (y.b*x.a - x.b*y.a)
+
+theorem nonzeroGap {x y : Equation} (ne : x ≠ y) : 0 < gap x y := by
+  have inject {u v : Equation} (e : u.b*v.a = v.b*u.a) : u.a ∣ v.a := by
+    apply u.primitive.dvd_of_dvd_mul_left
+    rw [e]
+    exact Nat.dvd_mul_left _ _
+  by_cases e : x.b*y.a = y.b*x.a
+  · have eq := Nat.dvd_antisymm (inject e) (inject e.symm)
+    rw [eq] at e
+    exact False.elim (ne (twoMatch x y (.inl ⟨eq,Nat.mul_right_cancel y.pos e⟩)))
+  · unfold gap; omega
+
+theorem gapTest {x y : Equation} {p m : Nat} (co : p.Coprime y.a)
+    (predicted : observed y p m) :
+    observed x p m ↔ p ∣ gap x y := by
+  let X := (x.b + m*x.a)*y.a
+  let Y := (y.b + m*y.a)*x.a
+  have hy : p ∣ Y := Nat.dvd_trans predicted (Nat.dvd_mul_right _ x.a)
+  have reduce : observed x p m ↔ p ∣ X :=
+    ⟨fun h => Nat.dvd_trans h (Nat.dvd_mul_right _ y.a),co.dvd_of_dvd_mul_right⟩
+  have de : (X-Y)+(Y-X) = gap x y := by
+    unfold X Y gap
+    rw [Nat.add_mul, Nat.add_mul, Nat.mul_assoc m x.a, Nat.mul_assoc m y.a,
+        Nat.mul_comm y.a x.a]
+    omega
+  rw [reduce, ← de]
+  constructor
+  · intro hx
+    exact Nat.dvd_add (Nat.dvd_sub hx hy) (Nat.dvd_sub hy hx)
+  · intro d
+    by_cases le : X ≤ Y
+    · have h : p ∣ Y-X := by simpa [Nat.sub_eq_zero_of_le le] using d
+      apply (Nat.dvd_add_left h).mp
+      rw [Nat.add_sub_of_le le]
+      exact hy
+    · have l : Y ≤ X := by omega
+      have h : p ∣ X-Y := by simpa [Nat.sub_eq_zero_of_le l] using d
+      have := Nat.dvd_add h hy
+      rwa [Nat.sub_add_cancel l] at this
+
+theorem targetExists (y : Equation) {p : Nat} (hp : Prime p)
+    (co : p.Coprime y.a) : ∃ m < p, observed y p m := by
+  obtain ⟨n,hn,he⟩ := period hp.1 co
+  cases n with
+  | zero => omega
+  | succ j =>
+    let d := y.b*(p-1)
+    refine ⟨(d*y.a^j)%p, Nat.mod_lt _ (by have := hp.1; omega), ?_⟩
+    change p ∣ y.b + (d*y.a^j % p)*y.a
+    apply Nat.dvd_of_mod_eq_zero
+    have h : y.b + d = y.b*p := by
+      unfold d
+      rw [Nat.mul_sub_one]
+      have := Nat.le_mul_of_pos_right y.b (show 0 < p by have := hp.1; omega)
+      omega
+    rw [← Nat.add_mod_mod, Nat.mod_mul_mod, Nat.mul_assoc, ← Nat.pow_succ,
+        ← Nat.mul_mod_mod, he, Nat.mul_one, Nat.add_mod_mod, h]
+    exact Nat.mod_eq_zero_of_dvd (Nat.dvd_mul_left _ _)
+
+theorem heightTest {x y : Equation} {p m : Nat} (ne : x ≠ y)
+    (co : p.Coprime y.a) (large : x.c*y.c < p) (yes : observed y p m) :
+    ¬ observed x p m := by
+  intro also
+  have lower := Nat.le_of_dvd (nonzeroGap ne) ((gapTest co yes).mp also)
+  have := x.sum
+  have := y.sum
+  have := Nat.mul_le_mul (show x.b ≤ x.c by omega) (show y.a ≤ y.c by omega)
+  have h := Nat.mul_le_mul (show x.a ≤ x.c by omega) (show y.b ≤ y.c by omega)
+  rw [Nat.mul_comm x.a y.b] at h
+  unfold gap at lower
+  omega
+
+theorem outside {M : Nat} (hm : 0 < M) : ∃ p, Prime p ∧ M.Coprime p := by
+  obtain ⟨p,hp,d⟩ := primeDivisor (M+1) (by omega)
+  have h : M.Coprime (M+1) := by
+    rw [Nat.coprime_iff_gcd_eq_one,Nat.gcd_self_add_right,Nat.gcd_one_right]
+  exact ⟨p,hp,h.coprime_dvd_right d⟩
+
+theorem somePrimeSeparates {x y : Equation} (ne : x ≠ y) :
+    ∃ p m, Prime p ∧ m < p ∧ observed y p m ∧ ¬ observed x p m := by
+  obtain ⟨p,hp,hco⟩ := outside (Nat.mul_pos (nonzeroGap ne) y.pos)
+  obtain ⟨d,co⟩ := Nat.coprime_mul_iff_right.mp hco.symm
+  obtain ⟨m,lt,h⟩ := targetExists y hp co
+  exact ⟨p,m,hp,lt,h,fun e => (Nat.not_coprime_of_dvd_of_dvd hp.1
+    (Nat.dvd_refl _) ((gapTest co h).mp e)) d⟩
+
+
+theorem occupiedBlind {x y : Equation} {k p : Nat} (hk : 0 < k) (hp : Prime p)
+    (s : Agree (fun _ => False) k x y) (used : p ∣ x.a ∨ p ∣ x.b ∨ p ∣ x.c)
+    (m : Nat) : observed x p m ↔ observed y p m := by
+  have supp {u v : Nat} (h : Same (fun _ => False) k u v) : p ∣ u ↔ p ∣ v := by
+    simpa using h p hp 1 (.inl hk)
+  have cancel {t : Nat} (co : p.Coprime t) (n : Nat) :
+      p ∣ n*t ↔ p ∣ n :=
+    ⟨co.dvd_of_dvd_mul_right, fun h => Nat.dvd_trans h (Nat.dvd_mul_right _ _)⟩
+  have btest {z : Equation} (h : p ∣ z.b) :
+      observed z p m ↔ p ∣ m := by
+    change p ∣ z.b + m*z.a ↔ p ∣ m
+    rw [Nat.dvd_add_right h]
+    exact cancel (z.primitive.symm.coprime_dvd_left h) m
+  have ctest {z : Equation} (h : p ∣ z.c) (n : Nat) :
+      observed z p (n+1) ↔ p ∣ n := by
+    have ac : z.a.Coprime z.c := by
+      rw [← z.sum,Nat.coprime_iff_gcd_eq_one,Nat.gcd_self_add_right]
+      exact z.primitive
+    change p ∣ z.b + (n+1)*z.a ↔ p ∣ n
+    have eq : z.b + (n+1)*z.a = z.c + n*z.a := by
+      rw [Nat.succ_mul,← z.sum]; omega
+    rw [eq,Nat.dvd_add_right h]
+    exact cancel (ac.symm.coprime_dvd_left h) n
+  rcases used with a|b|c
+  · have left := Nat.dvd_trans a (Nat.dvd_mul_left x.a m)
+    have right := Nat.dvd_trans ((supp s.1).mp a) (Nat.dvd_mul_left y.a m)
+    exact (Nat.dvd_add_left left).trans ((supp s.2.1).trans (Nat.dvd_add_left right).symm)
+  · exact (btest b).trans (btest ((supp s.2.1).mp b)).symm
+  · cases m with
+    | zero => simpa [observed,shear] using supp s.2.1
+    | succ n => exact (ctest c n).trans (ctest ((supp s.2.2).mp c) n).symm
+
+-- A fixed finite bank fails on some valid pairs, even for adaptive
+-- sequences of actions and even when the actuator reaches the true sum.
+theorem fixedModulus {M k : Nat} (hm : 0 < M) (hk : 0 < k) :
+    ∃ x y : Equation, x.c < y.c ∧ Agree (fun _ => False) k x y ∧
+      ∀ d, d ∣ M → ∀ m, observed x d m ↔ observed y d m := by
+  obtain ⟨p,hp,mp⟩ := outside hm
+  obtain ⟨q,hq,mc⟩ := outside (Nat.mul_pos hm (show 0 < p by have := hp.1; omega))
+  have mq := mc.coprime_dvd_left (Nat.dvd_mul_right M p)
+  have pq := mc.coprime_dvd_left (Nat.dvd_mul_left p M)
+  have ne : p ≠ q := by
+    intro e
+    rw [← e,Nat.coprime_self] at pq
+    have := hp.1
+    omega
+  obtain ⟨B,C,pow,modB⟩ := powersMod hp hq ne hk hm mp mq
+  have hb : 1 < B := by
+    rcases pow with h|h <;> have := h.lt <;> have := h.near <;> omega
+  have ex : ∃ x y : Equation, x.a < x.b ∧ y.a < y.b ∧ x.c < y.c ∧
+      Agree (fun _ => False) k x y ∧ y.a = x.a ∧ y.b = B*x.b := by
+    rcases pow with h|h
+    · exact scaledTwins hp hq ne hk id id h
+    · exact scaledTwins hq hp (Ne.symm ne) hk id id h
+  obtain ⟨x,y,_,_,lt,s,a,b⟩ := ex
+  refine ⟨x,y,lt,s,?_⟩
+  intro d hd m
+  have add : d ∣ (B-1)*x.b :=
+    Nat.dvd_trans (Nat.dvd_trans hd modB) (Nat.dvd_mul_right _ _)
+  change d ∣ x.b + m*x.a ↔ d ∣ y.b + m*y.a
+  have eq : y.b = (B-1)*x.b + x.b := by
+    rw [b,← Nat.succ_mul, Nat.succ_eq_add_one, Nat.sub_add_cancel (by omega : 1 ≤ B)]
+  rw [a,eq,Nat.add_assoc, Nat.dvd_add_right add]
+
+theorem fixedPanel (S : List Nat) {k : Nat}
+    (pr : ∀ p ∈ S, Prime p) (hk : 0 < k) :
+    ∃ x y : Equation, x.c < y.c ∧ Agree (fun _ => False) k x y ∧
+      ∀ d ∈ S, ∀ m, observed x d m ↔ observed y d m := by
+  have common : ∃ M : Nat, 0 < M ∧ ∀ p ∈ S, p ∣ M := by
+    induction S with
+    | nil => exact ⟨1,by decide,by simp⟩
+    | cons a l ih =>
+      obtain ⟨M,hm,d⟩ := ih (fun p h => pr p (List.mem_cons_of_mem _ h))
+      have := (pr a (by simp)).1
+      refine ⟨a*M, Nat.mul_pos (by omega) hm, ?_⟩
+      intro t h
+      rcases List.mem_cons.mp h with e|h
+      · rw [e]; exact Nat.dvd_mul_right _ _
+      · exact Nat.dvd_trans (d t h) (Nat.dvd_mul_left _ _)
+  obtain ⟨M,hm,h⟩ := common
+  obtain ⟨x,y,lt,s,blind⟩ := fixedModulus hm hk
+  exact ⟨x,y,lt,s,fun d hd => blind d (h d hd)⟩
+
+#print axioms indistinguishable
+#print axioms noClosedDetector
+#print axioms nonzeroGap
+#print axioms gapTest
+#print axioms targetExists
+#print axioms heightTest
+#print axioms somePrimeSeparates
+#print axioms occupiedBlind
+#print axioms fixedModulus
+#print axioms fixedPanel
 
 end Resolution

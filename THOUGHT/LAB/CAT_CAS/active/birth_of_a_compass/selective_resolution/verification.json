@@ -1,5 +1,5 @@
 {
-  "code": "65bb34a50bbabca49afcf7ecdcb44f9edd33e5b9caa086d513108089f97c0f59",
+  "code": "a9dafb2ba284db69bb7d4ead13434dea0c494e3bb6e6e3d93973aec30ab697e8",
   "dependencies": {
     "adaptiveRecovery": [
       "propext",
@@ -36,6 +36,31 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "fixedModulus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "fixedPanel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "gapTest": [
+      "propext",
+      "Quot.sound"
+    ],
+    "heightTest": [
+      "propext",
+      "Quot.sound"
+    ],
+    "indistinguishable": [
+      "Quot.sound"
+    ],
+    "noClosedDetector": [
+      "propext",
+      "Quot.sound"
+    ],
     "noCorrection": [
       "propext",
       "Classical.choice",
@@ -44,6 +69,14 @@
     "noUniform": [
       "propext",
       "Classical.choice",
+      "Quot.sound"
+    ],
+    "nonzeroGap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "occupiedBlind": [
+      "propext",
       "Quot.sound"
     ],
     "oneTrustedBit": [
@@ -73,10 +106,20 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "somePrimeSeparates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "targetExists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
-  "lock": "036497c884f3dec8876d7cd2bbf703aedbe83997d09a858440ddf4248b06e6ff",
+  "lock": "18bf5610d4a15a4fd73322fc78d80015cf8f67c06aace7f34a1aa0618c8d7ce4",
   "status": "lean_kernel_verified",
-  "verifier": "38b8e390cf51b6a818cb1ed6294d26af5af9529e4a82e406cb9b8b759dadd6ab"
+  "verifier": "0031e388598c776d601ecdaf19b5af60361b6de176c1d34c01a05e2e4d532c4f"
 }
