@@ -11,6 +11,8 @@ def compress_correction_tape(self, output_path=None):
         print("  No correction tape to compress.")
         return None
 
+    import torch
+
     compressed = {}
     total_orig = 0
     total_comp = 0

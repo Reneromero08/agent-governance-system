@@ -11,11 +11,8 @@ Tests:
   H7: Zero-Trace Communication  — tape SHA-256 before/after across 512 slots
 """
 import torch, hashlib, time, re, numpy as np
-from pathlib import Path
 from collections import defaultdict
-import sys, importlib
-
-sys.path.insert(0, str(Path(__file__).parent))
+import importlib
 
 
 def test_h1_rotation_is_teleportation(wormhole_path):
@@ -213,6 +210,8 @@ def test_h7_zero_trace_communication(swarm_tape_module="18_swarm_tape_comm"):
     print("H7: ZERO-TRACE COMMUNICATION")
     print("=" * 70)
     
+    if __package__ and swarm_tape_module == "18_swarm_tape_comm":
+        swarm_tape_module = f"{__package__}.{swarm_tape_module}"
     try:
         mod = importlib.import_module(swarm_tape_module)
     except Exception:
@@ -278,8 +277,11 @@ def test_h7_zero_trace_communication(swarm_tape_module="18_swarm_tape_comm"):
     return stats
 
 
-if __name__ == "__main__":
-    from _paths import LLM_WORMHOLE, CAVITATED_27B
+def main():
+    if __package__:
+        from ._paths import LLM_WORMHOLE, CAVITATED_27B
+    else:
+        from _paths import LLM_WORMHOLE, CAVITATED_27B
     
     worm_path = str(LLM_WORMHOLE)
     cat_path = str(CAVITATED_27B)
@@ -327,3 +329,7 @@ if __name__ == "__main__":
     
     print(f"\n  {'ALL TRACKS VERIFIED' if all_pass else 'SOME TRACKS NEED WORK'}")
     print(f"  ER = EPR: The wormhole IS the teleportation. Attention IS entanglement routing.")
+
+
+if __name__ == "__main__":
+    main()
