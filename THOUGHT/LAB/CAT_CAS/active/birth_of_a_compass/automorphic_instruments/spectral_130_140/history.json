@@ -1,0 +1,206 @@
+{
+  "100": {
+    "G2": {
+      "end_to_end": 81,
+      "failed": [],
+      "identified": 81,
+      "max_first": 0.018787426964249208,
+      "max_fourth": 0.012355966627,
+      "wrong_pairs": 0
+    },
+    "G4": {
+      "end_to_end": 81,
+      "failed": [],
+      "identified": 81,
+      "max_first": 7.091160897770275e-05,
+      "max_fourth": 6.5597627e-05,
+      "wrong_pairs": 0
+    },
+    "budget": 16,
+    "max_replay_drift": 0.0,
+    "passing": {
+      "budget": 16,
+      "first_missing": 59,
+      "leading_weight_G2": 0.037214629042343475,
+      "ratio": 3.5305517440342435,
+      "states": 81
+    }
+  },
+  "110": {
+    "G2": {
+      "end_to_end": 84,
+      "failed": [
+        812
+      ],
+      "identified": 84,
+      "max_first": 0.031114906103624624,
+      "max_fourth": 0.025746248046,
+      "wrong_pairs": 0
+    },
+    "G4": {
+      "end_to_end": 85,
+      "failed": [],
+      "identified": 85,
+      "max_first": 0.0005401591036246247,
+      "max_fourth": 0.000408209271,
+      "wrong_pairs": 0
+    },
+    "budget": 15,
+    "max_replay_drift": 0.0,
+    "passing": {
+      "budget": 16,
+      "first_missing": 59,
+      "leading_weight_G2": 0.04893060702052256,
+      "ratio": 3.223547244553005,
+      "states": 85
+    }
+  },
+  "120": {
+    "G2": {
+      "end_to_end": 94,
+      "failed": [
+        946,
+        1020
+      ],
+      "identified": 94,
+      "max_first": 0.042380739836479574,
+      "max_fourth": 0.022992153193,
+      "wrong_pairs": 0
+    },
+    "G4": {
+      "end_to_end": 96,
+      "failed": [],
+      "identified": 96,
+      "max_first": 0.0006160140424682483,
+      "max_fourth": 0.000386730979,
+      "wrong_pairs": 0
+    },
+    "budget": 16,
+    "max_replay_drift": 0.0,
+    "passing": {
+      "budget": 19,
+      "first_missing": 71,
+      "leading_weight_G2": 0.03599165911665382,
+      "ratio": 3.568849254478005,
+      "states": 96
+    }
+  },
+  "40": {
+    "passing": {
+      "budget": 8,
+      "first_missing": 23,
+      "leading_weight_G2": 0.04947398402787914,
+      "ratio": 3.211405823669566,
+      "states": 30
+    }
+  },
+  "50": {
+    "passing": {
+      "budget": 10,
+      "first_missing": 31,
+      "leading_weight_G2": 0.03686243841492053,
+      "ratio": 3.5414317185921305,
+      "states": 38
+    }
+  },
+  "60": {
+    "passing": {
+      "budget": 10,
+      "first_missing": 31,
+      "leading_weight_G2": 0.060323113363648914,
+      "ratio": 2.9965960695779565,
+      "states": 47
+    }
+  },
+  "70": {
+    "G2": {
+      "end_to_end": 49,
+      "failed": [
+        275,
+        349,
+        357
+      ],
+      "identified": 49,
+      "max_first": 0.04412209997326877,
+      "max_fourth": 0.037120745269,
+      "wrong_pairs": 0
+    },
+    "G4": {
+      "end_to_end": 52,
+      "failed": [],
+      "identified": 52,
+      "max_first": 0.000977864928392476,
+      "max_fourth": 0.001317981911,
+      "wrong_pairs": 0
+    },
+    "budget": 10,
+    "max_replay_drift": 0.0,
+    "passing": {
+      "budget": 12,
+      "first_missing": 41,
+      "leading_weight_G2": 0.040485088501849384,
+      "ratio": 3.43480796792484,
+      "states": 52
+    }
+  },
+  "80": {
+    "G2": {
+      "end_to_end": 59,
+      "failed": [
+        373,
+        422,
+        444
+      ],
+      "identified": 59,
+      "max_first": 0.04650230095139043,
+      "max_fourth": 0.041772419771,
+      "wrong_pairs": 0
+    },
+    "G4": {
+      "end_to_end": 62,
+      "failed": [],
+      "identified": 62,
+      "max_first": 0.0006961549513904253,
+      "max_fourth": 0.000654945771,
+      "wrong_pairs": 0
+    },
+    "budget": 12,
+    "max_replay_drift": 1.000000082740371e-09,
+    "passing": {
+      "budget": 14,
+      "first_missing": 47,
+      "leading_weight_G2": 0.03910025136270219,
+      "ratio": 3.474231875734595,
+      "states": 62
+    }
+  },
+  "90": {
+    "G2": {
+      "end_to_end": 68,
+      "failed": [
+        570
+      ],
+      "identified": 68,
+      "max_first": 0.057018268524778606,
+      "max_fourth": 0.023470919358,
+      "wrong_pairs": 0
+    },
+    "G4": {
+      "end_to_end": 69,
+      "failed": [],
+      "identified": 69,
+      "max_first": 0.00045765952477860655,
+      "max_fourth": 0.000244349817,
+      "wrong_pairs": 0
+    },
+    "budget": 14,
+    "max_replay_drift": 0.0,
+    "passing": {
+      "budget": 16,
+      "first_missing": 59,
+      "leading_weight_G2": 0.027083107642095847,
+      "ratio": 3.9021887697220587,
+      "states": 69
+    }
+  }
+}
