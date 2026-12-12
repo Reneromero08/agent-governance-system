@@ -6,6 +6,8 @@
 **Indexed Records:** `50` Track 1-6 experiments + `53` Neon stages (`n1..n44`) + `229` Wall Audit experiments (`E1..E235`) in `CAT_CAS/control/EXPERIMENT_LEDGER.md`.
 **Sibling Labs (`THOUGHT/LAB/`):** `AGENTS`, `EIGEN_HOLO`, `FORMALGEN`, `FORMULA`, `ORACLE`.
 
+For current file counts, run `python3 -B CAT_CAS/tools/build_lab_map.py --counts` from the Lab root.
+
 ## The 5 Open Complexity Walls (Start Here)
 
 1. `CAT_CAS/THREE_WALLS_INDEX.md` -- 1-page canonical wall map (`C-Wall 0..4`)
@@ -21,46 +23,46 @@
 
 ## Active Campaigns (`CAT_CAS/active/`)
 
-- `CAT_CAS/active/birth_of_a_compass/` (595 files) -- [The Birth of a Compass](active/birth_of_a_compass/README.md) - choosing reversible probes for a question across coordinate frames
-- `CAT_CAS/active/birth_of_a_distinction/` (9 files) -- [The Birth of a Distinction](active/birth_of_a_distinction/README.md) - learning and reusing reversible phase measurements
-- `CAT_CAS/active/c_wall_0_dihedral/` (1,241 files) -- 50.14 fold, encoding wall (50_5_10), wall_and_dynamics_audit (E1-E235)
-- `CAT_CAS/active/c_wall_2_multitape/` (3 files) -- moonshot_core/ C-Wall 0..4 search tree & immutable harness
-- `CAT_CAS/active/entropy_hardening/` (53 files) -- 
-- `CAT_CAS/active/external_frontiers/` (70 files) -- Exp 51 Poseidon, 61-63 live bounty lanes
-- `CAT_CAS/active/p_vs_np_constraint_trace/` (103 files) -- constraint_relational_trace_v1 (public 3-CNF phase carrier)
-- `CAT_CAS/active/riemann_holtz_2612/` (14 files) -- 
-- `CAT_CAS/active/small_wall_phase6/` (902 files) -- Phase 6B.6 (SOFTWARE_ENTERED_ONLY / FAILED_CLOSED_PRECONDITION_TEMP_FREQ)
+- `CAT_CAS/active/birth_of_a_compass/` -- [The Birth of a Compass](active/birth_of_a_compass/README.md) - choosing reversible probes for a question across coordinate frames
+- `CAT_CAS/active/birth_of_a_distinction/` -- [The Birth of a Distinction](active/birth_of_a_distinction/README.md) - learning and reusing reversible phase measurements
+- `CAT_CAS/active/c_wall_0_dihedral/` -- 50.14 fold, encoding wall (50_5_10), wall_and_dynamics_audit (E1-E235)
+- `CAT_CAS/active/c_wall_2_multitape/` -- moonshot_core/ C-Wall 0..4 search tree & immutable harness
+- `CAT_CAS/active/entropy_hardening/`
+- `CAT_CAS/active/external_frontiers/` -- Exp 51 Poseidon, 61-63 live bounty lanes
+- `CAT_CAS/active/p_vs_np_constraint_trace/` -- constraint_relational_trace_v1 (public 3-CNF phase carrier)
+- `CAT_CAS/active/riemann_holtz_2612/`
+- `CAT_CAS/active/small_wall_phase6/` -- Phase 6B.6 (SOFTWARE_ENTERED_ONLY / FAILED_CLOSED_PRECONDITION_TEMP_FREQ)
 
 ## Dormant Gold (`CAT_CAS/dormant_gold/` -- First-Class Peer, Do NOT Delete)
 
-- `CAT_CAS/dormant_gold/d02_audio_phase_lane/` (399 files) -- audio/waveform phase experiments + SILICON_PHONONIC_TARGET.md
-- `CAT_CAS/dormant_gold/d04_physical_phase_carrier_p0/` (73 files) -- P0 quartz phase-carrier build-readiness packet
-- `CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/` (1,571 files) -- Family 10h tomography (official/ vs screens/ + orbit_coupling/; bulk >100 KB .tsv dumps in data/family10h_dumps/)
-- `CAT_CAS/dormant_gold/d11_cross_substrate_transfer/` (105 files) -- imported audio/CATVM verification evidence (140 exact dupes retired via SNAPSHOT_CANONICAL_POINTERS.json; 9 unique preserved)
-- `CAT_CAS/dormant_gold/d12_jacobian_holonomy_bridge/` (17 files) -- exact weighted fiber trace = #SAT (pushforward open)
-- `CAT_CAS/dormant_gold/d13_class_b_pdn_screen/` (6 files) -- repaired Class B PDN screen (deferred)
-- `CAT_CAS/dormant_gold/d14_k10_voltage_tape/` (44 files) -- K10 MSR + catalytic tape restoration
-- `CAT_CAS/dormant_gold/d15_agesa_firmware/` (125 files) -- AGESA no-op rebuild & P4 MSR tracing
-- `CAT_CAS/dormant_gold/d18_boundary_program/` (77 files) -- Phase 5.1..5.9 boundary scaling & geometry
+- `CAT_CAS/dormant_gold/d02_audio_phase_lane/` -- audio/waveform phase experiments + SILICON_PHONONIC_TARGET.md
+- `CAT_CAS/dormant_gold/d04_physical_phase_carrier_p0/` -- P0 quartz phase-carrier build-readiness packet
+- `CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/` -- Family 10h tomography (official/ vs screens/ + orbit_coupling/; bulk >100 KB .tsv dumps in data/family10h_dumps/)
+- `CAT_CAS/dormant_gold/d11_cross_substrate_transfer/` -- imported audio/CATVM verification evidence (140 exact dupes retired via SNAPSHOT_CANONICAL_POINTERS.json; 9 unique preserved)
+- `CAT_CAS/dormant_gold/d12_jacobian_holonomy_bridge/` -- exact weighted fiber trace = #SAT (pushforward open)
+- `CAT_CAS/dormant_gold/d13_class_b_pdn_screen/` -- repaired Class B PDN screen (deferred)
+- `CAT_CAS/dormant_gold/d14_k10_voltage_tape/` -- K10 MSR + catalytic tape restoration
+- `CAT_CAS/dormant_gold/d15_agesa_firmware/` -- AGESA no-op rebuild & P4 MSR tracing
+- `CAT_CAS/dormant_gold/d18_boundary_program/` -- Phase 5.1..5.9 boundary scaling & geometry
 
 ## Reusable Primitives (`CAT_CAS/primitives/` & `CAT_CAS/_lib/`)
 
-- `CAT_CAS/primitives/p01_catalytic_tape/` (23 files) -- 50_3 ladder + 50_3b relational_carrier
-- `CAT_CAS/primitives/p02_phase_algebra/` (1,725 files) -- milestones/ partitioned into 6 family subdirs + 5 growing_rotor_finite_field topic folders (see milestones/INDEX.md)
-- `CAT_CAS/primitives/p03_holo_runtime/` (80 files) -- holo_runtime/ (schema 1.4.0) + 50_4 eigenbasis
-- `CAT_CAS/primitives/p03_qemu_phase_devices/` (137 files) -- compiled Phase-QEMU V0..V13 devices (V13 = highest compiled gate)
+- `CAT_CAS/primitives/p01_catalytic_tape/` -- 50_3 ladder + 50_3b relational_carrier
+- `CAT_CAS/primitives/p02_phase_algebra/` -- milestones/ partitioned into 6 family subdirs + 5 growing_rotor_finite_field topic folders (see milestones/INDEX.md)
+- `CAT_CAS/primitives/p03_holo_runtime/` -- holo_runtime/ (schema 1.4.0) + 50_4 eigenbasis
+- `CAT_CAS/primitives/p03_qemu_phase_devices/` -- compiled Phase-QEMU V0..V13 devices (V13 = highest compiled gate)
 
 ## Trusted Baselines (`CAT_CAS/baselines/` & Shallow Tracks `1..6`)
 
-- `CAT_CAS/baselines/b07_decoder_49/` (79 files) -- 49_the_decoder (extractive L4-5, wall localized)
-- `CAT_CAS/baselines/b08_phase_bm_reference/` (218 files) -- phase6_construct_terminus (01-13 + TERMINUS.md) + exp50_root
-- `CAT_CAS/baselines/b09_catalytic_register_records/` (781 files) -- n_stages/ (n1..n44, 2,163 Lean 4.35 theorems) + records_n*.json
+- `CAT_CAS/baselines/b07_decoder_49/` -- 49_the_decoder (extractive L4-5, wall localized)
+- `CAT_CAS/baselines/b08_phase_bm_reference/` -- phase6_construct_terminus (01-13 + TERMINUS.md) + exp50_root
+- `CAT_CAS/baselines/b09_catalytic_register_records/` -- n_stages/ (n1..n44, 2,163 Lean 4.35 theorems) + records_n*.json
 
 ## Archive (`CAT_CAS/archive/` -- See `archive/SALVAGE.md`)
 
-- `CAT_CAS/archive/a01_deprecated_claims/` (2 files) -- annotated overclaims (see archive/SALVAGE.md)
-- `CAT_CAS/archive/a02_superseded_reports/` (9 files) -- pre-pivot specs, superseded roadmaps (see archive/SALVAGE.md)
-- `CAT_CAS/archive/a03_retired_frontiers/` (145 files) -- phase_qemu_v14, gen5_sat_and_zk_killtest, phenom_phase_network
+- `CAT_CAS/archive/a01_deprecated_claims/` -- annotated overclaims (see archive/SALVAGE.md)
+- `CAT_CAS/archive/a02_superseded_reports/` -- pre-pivot specs, superseded roadmaps (see archive/SALVAGE.md)
+- `CAT_CAS/archive/a03_retired_frontiers/` -- phase_qemu_v14, gen5_sat_and_zk_killtest, phenom_phase_network
 
 ## Control, Shared Libraries, Bulk Data & Pinned Contracts
 

@@ -1,22 +1,16 @@
 #!/usr/bin/env python3
-"""build_lab_map.py - Deterministic self-healing generator for LAB_MAP.md and control/EXPERIMENT_LEDGER.md.
-
-Computes the 1-page boot map (`LAB_MAP.md`) and consolidated searchable
-experiment ledger (`control/EXPERIMENT_LEDGER.md`) directly from the live
-filesystem + `control/` + Wave-1/Wave-2 `records_*.json` indices so navigation
-docs can never silently rot.
-
-Usage:
-  python3 THOUGHT/LAB/CAT_CAS/tools/build_lab_map.py --write   generate/update docs
-  python3 THOUGHT/LAB/CAT_CAS/tools/build_lab_map.py --check   fail if stale (exit 1)
+"""Generate and check the Lab map, experiment ledger and sibling index.
+Use --counts for a live inventory. The commit hook uses --check --staged.
 """
 from __future__ import annotations
 
+import argparse
 import json
+import subprocess
 import os
 import sys
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List
 
 TOOLS_DIR = Path(__file__).resolve().parent
 CC = TOOLS_DIR.parent
@@ -70,6 +64,66 @@ ROLE_DESCRIPTIONS = {
 }
 
 
+class Inputs:
+    """Read either live paths or one snapshot of stage-zero blob IDs."""
+
+    def __init__(self, entries=None):
+        self.entries = entries
+        if entries is not None:
+            self.names = tuple(map(str, entries))
+
+    @classmethod
+    def staged(cls):
+        # Respect GIT_INDEX_FILE, including Git's temporary index for commit --only.
+        data = subprocess.check_output(["git", "ls-files", "--stage", "-z", "--", "."], cwd=LAB)
+        entries = {}
+        for row in data.split(b"\0"):
+            if not row:
+                continue
+            meta, name = row.split(b"\t", 1)
+            mode, oid, stage = meta.split()
+            if stage != b"0":
+                raise ValueError(f"Unmerged Lab path: {os.fsdecode(name)}")
+            entries[LAB / os.fsdecode(name)] = (mode, oid)
+        return cls(entries)
+
+    def exists(self, path):
+        return path.is_file() if self.entries is None else path in self.entries
+
+    def text(self, path):
+        if self.entries is None:
+            return path.read_text(encoding="utf-8")
+        mode, oid = self.entries[path]
+        if mode not in (b"100644", b"100755"):
+            raise ValueError(f"Expected an indexed regular file: {path}")
+        blob = subprocess.check_output(["git", "cat-file", "blob", oid], cwd=LAB)
+        return blob.decode("utf-8").replace("\r\n", "\n")
+
+    def records(self, folder, pattern):
+        if self.entries is None:
+            return sorted(folder.glob(pattern))
+        return sorted(p for p in self.entries if p.parent == folder and p.match(pattern))
+
+    def directories(self, parent):
+        if self.entries is None:
+            if not parent.is_dir():
+                return []
+            return sorted(p for p in parent.iterdir() if p.is_dir() and not p.is_symlink())
+        prefix = str(parent) + os.sep
+        return sorted({parent / name[len(prefix):].split(os.sep, 1)[0] for name in self.names
+                       if name.startswith(prefix) and os.sep in name[len(prefix):]})
+
+    def count(self, folder):
+        if self.entries is None:
+            return count_files(folder)
+        prefix = str(folder) + os.sep
+        return sum(1 for name in self.names if name.startswith(prefix)
+                   and not IGNORE_WALK.intersection(name[len(prefix):].split(os.sep)[:-1]))
+
+
+LIVE = Inputs()
+
+
 def count_files(d: Path) -> int:
     total = 0
     for root, dirs, files in os.walk(d):
@@ -78,11 +132,11 @@ def count_files(d: Path) -> int:
     return total
 
 
-def load_neon_records() -> List[Dict[str, str]]:
+def load_neon_records(inputs=LIVE) -> List[Dict[str, str]]:
     base = CC / "baselines/b09_catalytic_register_records"
     out: List[Dict[str, str]] = []
-    for p in sorted(base.glob("records_n*.json")):
-        data = json.loads(p.read_text(encoding="utf-8"))
+    for p in inputs.records(base, "records_n*.json"):
+        data = json.loads(inputs.text(p))
         for st in data.get("stages", []):
             out.append({
                 "source": "neon_n1_n44",
@@ -95,11 +149,11 @@ def load_neon_records() -> List[Dict[str, str]]:
     return out
 
 
-def load_wall_audit_records() -> List[Dict[str, str]]:
+def load_wall_audit_records(inputs=LIVE) -> List[Dict[str, str]]:
     base = CC / "active/c_wall_0_dihedral/wall_and_dynamics_audit"
     out: List[Dict[str, str]] = []
-    for p in sorted(base.glob("records_E*.json")):
-        data = json.loads(p.read_text(encoding="utf-8"))
+    for p in inputs.records(base, "records_E*.json"):
+        data = json.loads(inputs.text(p))
         for exp in data.get("experiments", []):
             out.append({
                 "source": "wall_audit",
@@ -112,11 +166,11 @@ def load_wall_audit_records() -> List[Dict[str, str]]:
     return out
 
 
-def load_track_records() -> List[Dict[str, str]]:
+def load_track_records(inputs=LIVE) -> List[Dict[str, str]]:
     ctrl = CC / "control"
     out: List[Dict[str, str]] = []
-    for p in sorted(ctrl.glob("records_tracks_*.json")):
-        data = json.loads(p.read_text(encoding="utf-8"))
+    for p in inputs.records(ctrl, "records_tracks_*.json"):
+        data = json.loads(inputs.text(p))
         for exp in data.get("experiments", []):
             out.append({
                 "source": "tracks_1_6",
@@ -129,10 +183,10 @@ def load_track_records() -> List[Dict[str, str]]:
     return out
 
 
-def render_lab_map(tracks_count: int, neon_count: int, audit_count: int) -> str:
+def render_lab_map(tracks_count: int, neon_count: int, audit_count: int, *, inputs=LIVE) -> str:
     sib_json = LAB / "SIBLING_PROJECTS_INDEX.json"
-    if sib_json.is_file():
-        projects = json.loads(sib_json.read_text(encoding="utf-8")).get("projects", [])
+    if inputs.exists(sib_json):
+        projects = json.loads(inputs.text(sib_json)).get("projects", [])
         siblings = sorted({
             p["name"].split("/", 1)[0]
             for p in projects
@@ -140,13 +194,13 @@ def render_lab_map(tracks_count: int, neon_count: int, audit_count: int) -> str:
         } - {"CAT_CAS"})
     else:
         siblings = sorted(
-            d.name for d in LAB.iterdir()
-            if d.is_dir() and not d.name.startswith(".") and not d.name.startswith("_") and d.name != "CAT_CAS"
+            d.name for d in inputs.directories(LAB)
+            if not d.name.startswith(".") and not d.name.startswith("_") and d.name != "CAT_CAS"
         )
     p6_auth = CC / "active/small_wall_phase6/PHASE6_AUTHORITY.json"
     p6_state = "software-entered (hardware Gate A blocked)"
-    if p6_auth.is_file():
-        pa = json.loads(p6_auth.read_text(encoding="utf-8"))
+    if inputs.exists(p6_auth):
+        pa = json.loads(inputs.text(p6_auth))
         p6_state = f"{pa.get('entry_mode')} / {pa.get('gate_a_smoke_status')}"
 
     lines = [
@@ -157,6 +211,8 @@ def render_lab_map(tracks_count: int, neon_count: int, audit_count: int) -> str:
         "**Paths:** All paths below are relative to `THOUGHT/LAB/` unless prefixed with `CAT_CAS/`.",
         f"**Indexed Records:** `{tracks_count}` Track 1-6 experiments + `{neon_count}` Neon stages (`n1..n44`) + `{audit_count}` Wall Audit experiments (`E1..E235`) in `CAT_CAS/control/EXPERIMENT_LEDGER.md`.",
         f"**Sibling Labs (`THOUGHT/LAB/`):** {', '.join(f'`{s}`' for s in siblings)}.",
+        "",
+        "For current file counts, run `python3 -B CAT_CAS/tools/build_lab_map.py --counts` from the Lab root.",
         "",
         "## The 5 Open Complexity Walls (Start Here)",
         "",
@@ -183,15 +239,14 @@ def render_lab_map(tracks_count: int, neon_count: int, audit_count: int) -> str:
         rdir = CC / role
         lines.append(title)
         lines.append("")
-        if rdir.is_dir():
-            for child in sorted(rdir.iterdir()):
-                if not child.is_dir() or child.name.startswith("."):
-                    continue
-                nf = count_files(child)
-                desc = ROLE_DESCRIPTIONS.get(role, {}).get(child.name, "")
-                if role == "active" and child.name == "small_wall_phase6":
-                    desc = f"Phase 6B.6 ({p6_state})"
-                lines.append(f"- `CAT_CAS/{role}/{child.name}/` ({nf:,d} files) -- {desc}")
+        for child in inputs.directories(rdir):
+            if child.name.startswith("."):
+                continue
+            desc = ROLE_DESCRIPTIONS.get(role, {}).get(child.name, "")
+            if role == "active" and child.name == "small_wall_phase6":
+                desc = f"Phase 6B.6 ({p6_state})"
+            entry = f"- `CAT_CAS/{role}/{child.name}/`"
+            lines.append(f"{entry} -- {desc}" if desc else entry)
         lines.append("")
 
     lines.extend([
@@ -269,11 +324,11 @@ def render_experiment_ledger(
     return "\n".join(lines)
 
 
-def render_thought_lab_index(tracks_n: int, neon_n: int, audit_n: int) -> str:
+def render_thought_lab_index(tracks_n: int, neon_n: int, audit_n: int, *, inputs=LIVE) -> str:
     sib_json = LAB / "SIBLING_PROJECTS_INDEX.json"
     projects = []
-    if sib_json.is_file():
-        projects = json.loads(sib_json.read_text(encoding="utf-8")).get("projects", [])
+    if inputs.exists(sib_json):
+        projects = json.loads(inputs.text(sib_json)).get("projects", [])
     lines = [
         "# THOUGHT/LAB Master Index (`LAB_INDEX.md`)",
         "",
@@ -316,43 +371,57 @@ def render_thought_lab_index(tracks_n: int, neon_n: int, audit_n: int) -> str:
     return "\n".join(lines)
 
 
-def main() -> int:
-    write_mode = "--write" in sys.argv
-    check_mode = "--check" in sys.argv
-    if not write_mode and not check_mode:
-        check_mode = True
+def documents(inputs):
+    tracks = load_track_records(inputs)
+    neon = load_neon_records(inputs)
+    audit = load_wall_audit_records(inputs)
+    sizes = len(tracks), len(neon), len(audit)
+    targets = {
+        CC / "LAB_MAP.md": render_lab_map(*sizes, inputs=inputs),
+        CC / "control/EXPERIMENT_LEDGER.md": render_experiment_ledger(tracks, neon, audit),
+    }
+    if inputs.exists(LAB / "SIBLING_PROJECTS_INDEX.json"):
+        targets[LAB / "LAB_INDEX.md"] = render_thought_lab_index(*sizes, inputs=inputs)
+    return targets
 
-    tracks = load_track_records()
-    neon = load_neon_records()
-    audit = load_wall_audit_records()
-    lab_map_txt = render_lab_map(len(tracks), len(neon), len(audit))
-    ledger_txt = render_experiment_ledger(tracks, neon, audit)
 
-    targets: List[Tuple[Path, str]] = [
-        (CC / "LAB_MAP.md", lab_map_txt),
-        (CC / "control/EXPERIMENT_LEDGER.md", ledger_txt),
-    ]
-    if (LAB / "SIBLING_PROJECTS_INDEX.json").is_file():
-        targets.append((LAB / "LAB_INDEX.md", render_thought_lab_index(len(tracks), len(neon), len(audit))))
+def stale_documents(inputs):
+    return {p: text for p, text in documents(inputs).items()
+            if not inputs.exists(p) or inputs.text(p) != text}
 
-    if write_mode:
-        for path, content in targets:
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Check navigation documents (default)")
+    mode.add_argument("--write", action="store_true", help="Update stale documents only")
+    mode.add_argument("--counts", action="store_true", help="Print file counts without writing the map")
+    parser.add_argument("--staged", action="store_true", help="Read inputs and documents from Git's index")
+    args = parser.parse_args(argv)
+    if args.staged and args.write:
+        parser.error("Use --write on the working tree and stage the intended documents")
+    inputs = Inputs.staged() if args.staged else LIVE
+    if args.counts:
+        for role in ROLE_DESCRIPTIONS:
+            for child in inputs.directories(CC / role):
+                if not child.name.startswith("."):
+                    print(f"{inputs.count(child):>7}  {child.relative_to(LAB)}")
+        return 0
+    stale = stale_documents(inputs)
+    for path, content in stale.items():
+        label = path.relative_to(LAB).as_posix()
+        if args.write:
             path.parent.mkdir(parents=True, exist_ok=True)
-            tmp = path.with_suffix(path.suffix + ".tmp")
+            tmp = path.with_suffix(f".{os.getpid()}.tmp")
             tmp.write_text(content, encoding="utf-8")
             tmp.replace(path)
-            label = path.relative_to(LAB).as_posix()
             print(f"[build_lab_map] wrote {label} ({len(content):,d} B)")
-        return 0
-
-    stale = []
-    for path, expected in targets:
-        if not path.is_file() or path.read_text(encoding="utf-8") != expected:
-            stale.append(path.relative_to(LAB).as_posix())
-    if stale:
-        print(f"[build_lab_map] STALE: {', '.join(stale)} (run: python3 THOUGHT/LAB/CAT_CAS/tools/build_lab_map.py --write)")
+        else:
+            hint = " and stage the intended updates" if args.staged else ""
+            print(f"[build_lab_map] STALE: {label} (run build_lab_map.py --write{hint})")
+    if stale and not args.write:
         return 1
-    print(f"[build_lab_map] OK ({len(tracks)} tracks + {len(neon)} neon + {len(audit)} wall-audit records current)")
+    print("[build_lab_map] OK (staged)" if args.staged else "[build_lab_map] OK")
     return 0
 
 

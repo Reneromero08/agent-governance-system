@@ -127,7 +127,10 @@ def main() -> int:
     ok &= run("provenance", [sys.executable, str(TOOLS / "provenance_check.py"),
                              "--self-test"])
     if (TOOLS / "build_lab_map.py").is_file():
-        ok &= run("lab_map", [sys.executable, str(TOOLS / "build_lab_map.py"), "--check"])
+        map_cmd = [sys.executable, str(TOOLS / "build_lab_map.py"), "--check"]
+        if changed:
+            map_cmd.append("--staged")
+        ok &= run("lab_map", map_cmd)
     formalgen_cli = LAB.parent / "FORMALGEN" / "cli.py"
     if formalgen_cli.is_file():
         fg_cmd = [sys.executable, str(formalgen_cli), "check"]
