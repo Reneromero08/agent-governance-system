@@ -16,6 +16,7 @@ MODULE_MAP = _impl.MODULE_MAP
 PREFIX_MAP = _impl.PREFIX_MAP
 _parse_wormhole = _impl._parse_wormhole
 _resolve_prefix = _impl._resolve_prefix
+decode_module = _impl.decode_module
 load_modules = _impl.load_modules
 decode_to_file = _impl.decode_to_file
 main = _impl.main

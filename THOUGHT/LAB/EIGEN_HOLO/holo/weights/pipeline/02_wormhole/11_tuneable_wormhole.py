@@ -164,7 +164,7 @@ class TuneableWormhole(nn.Module):
             group, start=start_layer, end=end_layer, tune=tw)]
 
     @torch.no_grad()
-    def merge_to_wormhole(self, output_path):
+    def merged_state(self):
         """Keep stored factors when possible. Bake trained deltas into a dense R."""
         ws = self.session.workspace[self.module_name]
         merged = dict(ws["worm"])
@@ -194,7 +194,10 @@ class TuneableWormhole(nn.Module):
                     for suffix in ("R", "R_A", "R_B", "r", "res_idx", "res_max"):
                         merged.pop(f"{prefix}.{suffix}", None)
                     merged[f"{prefix}.U"] = _layers.reconstruct(group, layer, tune=tw).half()
-        torch.save(merged, output_path)
+        return merged
+
+    def merge_to_wormhole(self, output_path):
+        torch.save(self.merged_state(), output_path)
         return output_path
 
     def state_dict_compact(self):

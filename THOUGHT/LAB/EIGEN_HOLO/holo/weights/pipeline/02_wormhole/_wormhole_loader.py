@@ -229,6 +229,55 @@ def _decode_groups(worm):
     return groups, layers, matrices, {wt: svh[wt] for wt in groups if wt in svh}
 
 
+_VISION = "model.visual.blocks."
+_LANGUAGE = "model.language_model.layers."
+
+
+def _qualified_type(wt, module=None):
+    """New visual groups carry their namespace. Older ones need module context."""
+    if wt.startswith((_VISION, _LANGUAGE, "model.visual.merger.")):
+        return wt
+    if wt.startswith("merger."):
+        return "model.visual." + wt
+    if module == "visual" or (module in (None, "full") and wt.startswith(
+            ("attn.", "mlp.fc1.", "mlp.fc2.", "mlp.linear_fc1.", "mlp.linear_fc2."))):
+        return _VISION + wt
+    return _LANGUAGE + wt
+
+
+def _target(name):
+    """Map a model module name to a typed group and a numerical layer ID."""
+    parts = name.split(".")
+    for i, tag in enumerate(parts[:-1]):
+        if tag in ("layers", "blocks") and parts[i + 1].isdigit():
+            wt = ".".join(parts[i + 2:]) + ".weight"
+            return (_VISION + wt if tag == "blocks" else wt), int(parts[i + 1])
+    return None
+
+
+def _factor_name(wt, layer, module=None):
+    qualified = _qualified_type(wt, module)
+    for prefix in (_VISION, _LANGUAGE):
+        if qualified.startswith(prefix):
+            return f"{prefix}{layer}.{qualified[len(prefix):]}"
+    return qualified
+
+
+def _decode_state(worm, module=None, *, dtype=torch.float16):
+    """Expand each group in its own namespace, including passthrough tensors."""
+    groups, layers, matrices, shared = _decode_groups(worm)
+    output = {key: val for key, val in worm.items()
+              if ".L" not in key and not (key.endswith(".SVh") and key[:-4] in shared)}
+    for (wt, layer), matrix in matrices.items():
+        base = _factor_name(wt, layer, module)
+        if base + ".U" in output or base + ".SVh" in output:
+            raise ValueError(f"Duplicate decoded layer {base}")
+        output[base + ".U"] = matrix.to(dtype=dtype)
+        if wt in shared:
+            output[base + ".SVh"] = shared[wt]
+    return output, groups, layers, shared
+
+
 def load_wormhole_holo(wormhole_path, catalytic_path=None):
     """Keep the legacy wt.U.Ln result layout and optional catalytic SVh."""
     wh = torch.load(wormhole_path, weights_only=False, map_location="cpu")

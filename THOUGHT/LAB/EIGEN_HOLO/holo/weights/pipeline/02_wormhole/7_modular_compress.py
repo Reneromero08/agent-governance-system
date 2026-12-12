@@ -18,7 +18,7 @@ if __package__:
 else:
     import _wormhole_loader as _layers
 
-import torch, numpy as np, os, re
+import torch, numpy as np, os
 from collections import defaultdict
 if __package__:
     from . import _paths
@@ -43,30 +43,39 @@ MODULES = {
     },
 }
 
+def _group_key(key, modules):
+    """Identify a numbered U/SVh pair before stripping its source path."""
+    parts = key.split(".")
+    for cfg in modules.values():
+        for tag in cfg["tag"]:
+            if tag not in parts:
+                continue
+            i = parts.index(tag)
+            if i + 2 >= len(parts) or not parts[i + 1].isdigit():
+                continue
+            wt = ".".join(parts[i + 2:-1])
+            if not any(t in wt for t in cfg["types"]):
+                continue
+            # The same type and index may exist on both sides of a multimodal model.
+            if tag == "blocks":
+                wt = "model.visual.blocks." + wt
+            return wt, int(parts[i + 1])
+    return None
+
+
 def group_u_matrices(holo_dict, modules):
-    """Group U matrices by weight type, filtered by module tags/types."""
-    u_groups = defaultdict(dict)
-    for key, val in holo_dict.items():
-        if not key.endswith('.U') or val.ndim != 2: continue
-        parts = key.split('.')
-        layer_idx = None; wt = None; ok = False
-        for mod_name, cfg in modules.items():
-            for tag in cfg["tag"]:
-                if not tag: continue
-                if tag in parts:
-                    i = parts.index(tag)
-                    try: layer_idx = int(parts[i + 1])
-                    except Exception: pass
-                    for t in cfg["types"]:
-                        if t in parts or any(t in p for p in parts):
-                            wt = '.'.join(parts[i + 2:-1])
-                            ok = True
-                            break
-                    break
-            if ok: break
-        if layer_idx is not None and wt is not None:
-            u_groups[wt][layer_idx] = val.float()
-    return u_groups
+    """Group numbered U by namespace and weight type."""
+    groups = defaultdict(dict)
+    for key, value in holo_dict.items():
+        if not key.endswith(".U") or value.ndim != 2:
+            continue
+        match = _group_key(key, modules)
+        if match is not None:
+            wt, layer = match
+            if layer in groups[wt]:
+                raise ValueError(f"Duplicate source for {wt}.L{layer}")
+            groups[wt][layer] = value.float()
+    return groups
 
 
 def _encode_group(wt, tensors, compressed, stats, rotation_threshold=0.5, quant_bits=2, skip_threshold=0.01, lora_rank=0, d_f_blocks=0):
@@ -185,79 +194,21 @@ def compress_holo_modular(holo_dict, modules, rotation_threshold=0.5, quant_bits
     for wt, tensors in sorted(u_groups.items()):
         _encode_group(wt, tensors, compressed, stats, rotation_threshold, quant_bits, skip_threshold, lora_rank, d_f_blocks)
 
-    # Collect compressed prefixes for SVh dedup
-    compressed_prefixes = set()
-    for key in compressed:
-        m = re.match(r'(.+)\.L\d+\.', key)
-        if m: compressed_prefixes.add(m.group(1))
-
-    # Fallthrough: SVh, non-compressed U, other -- FILTERED by module
-    # Only keep entries whose prefix matches an active module's tag
-    active_tags = []
-    active_types = []
-    for mod_name, cfg in modules.items():
-        active_tags.extend(cfg['tag'])
-        active_types.extend(cfg['types'])
-    
-    def _key_belongs_to_module(key):
-        """Check if a catalytic key belongs to any active module."""
-        parts = key.split('.')
-        # Explicit key matching (aux: lm_head, embed_tokens, norm)
-        for mod_name, cfg in modules.items():
-            if 'explicit_keys' in cfg:
-                for ek in cfg['explicit_keys']:
-                    if ek in key:
-                        return True
-        for tag in active_tags:
-            if not tag: continue
-            if tag in parts:
-                idx = parts.index(tag)
-                if idx + 1 < len(parts):
-                    try: int(parts[idx + 1])
-                    except Exception: continue
-                    for t in active_types:
-                        if t in parts:
-                            return True
-        return False
-    
-    svh_stored = set()
+    explicit = [name for cfg in modules.values() for name in cfg.get("explicit_keys", ())]
     for key, val in holo_dict.items():
-        if key in compressed: continue
-
-        parts = key.split('.')
-        wt = None
-
-        # Determine weight type from key
-        for tag_candidate in ('layers', 'blocks', 'blk'):
-            if tag_candidate in parts:
-                idx = parts.index(tag_candidate)
-                try: int(parts[idx + 1])
-                except Exception: continue
-                wt = '.'.join(parts[idx + 2:-1])
-                break
-        if wt is None:
-            wt = '.'.join(parts[:-1])
-
-        if key.endswith('.SVh'):
-            if wt in compressed_prefixes:
-                shared_key = f"{wt}.SVh"
-                if shared_key not in svh_stored:
-                    compressed[shared_key] = val
-                    svh_stored.add(shared_key)
-            elif _key_belongs_to_module(key):
-                compressed[key] = val
-            # else: SKIP -- not in this module
-
-        elif key.endswith('.U'):
-            if wt not in compressed_prefixes and _key_belongs_to_module(key):
-                compressed[key] = val
-            # else: SKIP -- not in this module
-
-        elif 'weight' in parts:
-            # Other weight-like entries (embed, norm) -- keep only if in module
-            if _key_belongs_to_module(key):
-                compressed[key] = val
-        # else: skip non-weight non-module entries
+        pair = _group_key(key, modules) if key.endswith((".U", ".SVh")) else None
+        if pair is not None:
+            wt, layer = pair
+            if layer in u_groups.get(wt, {}):
+                if key.endswith(".SVh"):
+                    compressed.setdefault(f"{wt}.SVh", val)
+                continue
+        # The visual merger has no layer number. Keep its exact key and factors.
+        if ("visual" in modules and key.startswith("model.visual.merger.")) or (
+            pair is not None or any(tag in key for tag in explicit)
+            or ("weight" in key.split(".") and _group_key(key + ".value", modules))
+        ):
+            compressed[key] = val
 
     _layers.record_fidelity(stats, u_groups, compressed)
     return compressed, stats

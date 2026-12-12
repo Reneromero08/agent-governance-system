@@ -154,7 +154,7 @@ The [MERA scripts](../CAT_CAS/4_holographic/33_mera_compression/) retain
 their filenames and command entry points. The graph checks all 35 imports,
 including four earlier repairs and both model patchers.
 
-Autotune loads MERA's `8_modular_decoder.py`, which delegates to the pipeline.
+Autotune imports MERA's `8_modular_decoder.py`, which delegates to the pipeline.
 In a specified module directory it prefers cavity files and falls back to
 legacy names there. The [CPU checks](../CAT_CAS/tests/test_mera_pairs.py)
 cover both commands, the compressor round trip, calibration, tuning and
@@ -188,6 +188,39 @@ local checkpoint path without downloading a model. The test compares logits
 against a dense model with the same matrices. It also checks the generated
 rotary buffers and the identity of the shared projection parameter. This
 fixture does not measure production-model accuracy or memory use.
+
+### Independent calibration and reload · 2026-12-12
+
+[Autotune](../EIGEN_HOLO/holo/pipeline/04_calibrate/autotune.py) imports
+the MERA patcher and decoder. The graph checks both imports and their
+delegation to the pipeline. Only the student comes from a numbered
+cassette. The teacher supplies independent per-layer U and SVh factors
+from before wormhole compression. A shared local model directory supplies
+the architecture, tokenizer and remaining parameters.
+
+Use `--model-dir` for that directory, `--teacher` for the original factors,
+`--student` for the compressed LLM and `--output` for a new file. The CLI
+defaults to CPU. It fits shared projections, scores each update at stored
+precision and keeps the best candidate including epoch zero. The output
+retains the entire LLM cassette. A fresh model must reproduce the selected
+hidden-state error after reload. This error is measured on calibration
+examples. It does not estimate performance on unseen inputs.
+
+New visual groups keep the `model.visual.blocks` prefix so an LLM weight
+with the same short name and layer number can coexist. For older visual
+files without prefixes, use the visual module slot or pass `module="visual"`
+to the single-file decoder. A historical mixed file that already overwrote
+a group must be rebuilt from its source.
+
+[The cybernetic tuner](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/20_tuneable_holo_model.py)
+uses a separate student. An explicit `student_model` avoids copying a large
+teacher. Resonance controls residual-gate updates. The forward pass uses
+the same factors as export. `safe_auto_tune` checks up to five sampled layers
+against raw safetensors at each interval and the final epoch. Missing
+evidence or a failed check aborts training and restores the starting deltas.
+The [offline tests](../EIGEN_HOLO/holo/tests/test_autotune_roundtrip.py)
+exercise the visual namespace, a tiny Qwen2 model, reload after improvement
+and regression, and rollback on failed verification.
 
 ### Workspace verification · 2026-12-12
 

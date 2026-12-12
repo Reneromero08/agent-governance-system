@@ -1,26 +1,12 @@
+"""Fit MERA factors against independent teacher activations.
+
+Resonance controls updates to the residual gates. Projection, transport and
+residuals in the forward pass use the same parameters as the exported file.
 """
-TuneableHoloModel — Cybernetically Tunable Wormhole Wrapper
-=============================================================
-Wraps a patched HF model. Each Linear -> TuneableHoloLinear replacement
-channels gradients through TuneableWormhole's 34K params.
+from copy import deepcopy
+import json
+import random
 
-Cybernetic control law (from Formula V4 / Cybernetic Truth):
-  R = Tr(rho * C)       per-layer resonance (student hidden @ teacher_hidden^T)
-  T = 1/(R + epsilon)   adaptive temperature -> modulates residual gate
-  dR/dt < 0             drift detected -> re-anchor rotation chain
-
-Three dynamical regimes:
-  CONVERGENT (R > 0.89):  residual gate -> 0, low temperature, deterministic
-  DIVERGENT  (0.7 < R < 0.89):  gate adaptive, medium temperature, exploring
-  CRITICAL   (R < 0.7):  residual gate -> 1, high temperature, re-anchor needed
-
-Five drift failure modes detected:
-  Echo chamber:         R high but d(output)/dt diverges
-  Sophistry:            R high locally but cross-layer consistency low
-  Decoherence death:    R -> 0 across multiple layers
-  Runaway amplification: R rapid increase (residual over-amplifies noise)
-  Value lock-in:        R stuck (no improvement across epochs)
-"""
 if __package__:
     from . import _wormhole_loader as _layers
 else:
@@ -28,7 +14,7 @@ else:
 
 import torch, torch.nn as nn, torch.nn.functional as F
 from pathlib import Path
-import math, sys, os
+import math
 
 
 # ---- Cybernetic Constants ----
@@ -81,185 +67,146 @@ class CyberneticState:
 
 
 class TuneableHoloLinear(nn.Module):
-    """
-    WormholeLinear with TuneableWormhole + Cybernetic Control.
-    R = Tr(rho * C) modulates the residual gate via T = 1/(R + epsilon).
-    """
+    """A live projection with the same rotation and residual semantics as export."""
+
     def __init__(self, U_base, SVh_base, weight_type, layer_idx,
-                 tuneable_weight=None, bias=None, teacher_SVh=None):
+                 tuneable_weight=None, bias=None, teacher_SVh=None, *, group=None):
         super().__init__()
-        self.U_base = nn.Parameter(U_base, requires_grad=False)
-        self.SVh_base = nn.Parameter(SVh_base, requires_grad=False)
+        self.U_base = nn.Parameter(U_base.detach(), requires_grad=False)
+        self.SVh_base = nn.Parameter(SVh_base.detach(), requires_grad=False)
         self.wt = weight_type
         self.layer_idx = layer_idx
         self.tuneable = tuneable_weight
-        self.teacher_SVh = teacher_SVh  # from cavitated teacher (for R computation)
-        
-        if bias is not None:
-            self.bias = nn.Parameter(bias, requires_grad=False)
-        else:
-            self.register_parameter('bias', None)
-        
-        # Cybernetic state
+        self.group = group
+        self.teacher_SVh = teacher_SVh
+        self.bias = nn.Parameter(bias.detach(), requires_grad=False) if bias is not None else None
         self.cyber = CyberneticState()
-        self._teacher_h_cache = None  # cached teacher eigenbasis projection
-    
+        self._teacher_h_cache = None
+        self._live_u = None
+
     def set_teacher_reference(self, teacher_h):
-        """Store teacher's eigenbasis projection for R computation."""
         self._teacher_h_cache = teacher_h.detach()
-    
+
     def compute_resonance(self, h):
-        """
-        R = Tr(rho * C)
-        rho = |h><h| / |h|^2   (student density)
-        C   = |h_teacher><h_teacher| / |h_teacher|^2  (teacher projection)
-        R   = |h^T @ h_teacher|^2 / (|h|^2 * |h_teacher|^2)  = cosine^2
-        """
         if self._teacher_h_cache is None:
-            return 0.5  # default: no teacher reference
-        h_norm = F.normalize(h.flatten(), dim=0, p=2)
-        t_norm = F.normalize(self._teacher_h_cache.flatten(), dim=0, p=2)
-        R = (h_norm @ t_norm).pow(2).item()
-        return max(0.0, min(1.0, R))
-    
+            return 0.5
+        target = self._teacher_h_cache.to(h.device)
+        if target.shape != h.shape:
+            raise ValueError(f"Teacher projection shape mismatch at {self.wt}.L{self.layer_idx}")
+        score = F.cosine_similarity(h.detach().float().flatten(), target.float().flatten(), dim=0)
+        return score.square().clamp(0, 1).item()
+
     def forward(self, x):
-        SVh = self.SVh_base
-        U = self.U_base
-        
-        # Eigenbasis projection
-        h = x.to(SVh.dtype) @ SVh.T.to(x.dtype)  # [B, S, k]
-        
-        if self.tuneable is not None and self.layer_idx > 0:
-            # Compute resonance R from eigenbasis projection
-            R = self.compute_resonance(h)
-            T = self.cyber.update(R)
-            
-            # Cybernetic control: modulate residual gate by T
-            # CONVERGENT (R > 0.89): gate -> 0 (close, trust rotation)
-            # CRITICAL (R < 0.70):   gate -> 1 (open, full residual)
-            # DIVERGENT:             gate = 1 - R (adaptive)
-            if self.cyber.regime == "CONVERGENT":
-                gate_strength = 0.0  # trust the rotation
-            elif self.cyber.regime == "CRITICAL":
-                gate_strength = 1.0  # full residual, re-anchor needed
-            else:
-                gate_strength = 1.0 - R  # adaptive: lower R = more gate
-            
-            # Apply gamma scaling
-            gamma = self.tuneable.get_svh_gamma()
-            SVh = SVh * gamma.unsqueeze(1)
-            
-            # Apply R delta (LoRA)
-            dR = self.tuneable.get_dR()
-            U = U @ (torch.eye(U.shape[1], device=U.device) + dR * 0.01)
-            
-            # Cybernetically-gated residual
-            h = h * (1.0 + gate_strength * 0.1)  # boost eigenbasis for low-R layers
-        
-        # HoloLinear: h @ U^T
-        out = h @ U.T.to(h.dtype)
-        
-        if self.tuneable is not None and self.layer_idx > 0:
-            # Final gate on output
-            if self.cyber.regime != "CONVERGENT":
-                gate = self.tuneable.get_res_gate(self.layer_idx)
-                out = out * gate.mean()
-        
+        # The projection must be scaled before multiplication, including at L0.
+        svh = self.SVh_base.to(device=x.device, dtype=torch.float32)
+        u = self.U_base
+        if self.tuneable is not None:
+            svh = svh * self.tuneable.get_svh_gamma().to(x.device)[:, None]
+            if self._live_u is not None:
+                u = self._live_u
+            elif self.group is not None:
+                u = _layers.reconstruct(self.group, self.layer_idx, tune=self.tuneable)
+            elif self.layer_idx > 0:
+                # Standalone layer without cassette metadata.
+                u = u.float() + u.float() @ self.tuneable.get_dR().to(u.device)
+        h = x.float() @ svh.T
+        if self.tuneable is not None:
+            self.cyber.update(self.compute_resonance(h))
+        out = h @ u.to(device=h.device, dtype=h.dtype).T
         if self.bias is not None:
-            out = out + self.bias.to(out.dtype)
-        return out
+            out = out + self.bias.to(out)
+        return out.to(x.dtype)
 
 
 class TuneableHoloModel:
-    """
-    Wraps a patched HF model, injecting Cybernetic TuneableWormhole parameters
-    into every WormholeLinear layer.
-    
-    Teacher mode: caches eigenbasis projections for resonance computation.
-    Student mode: computes R, modulates gate, backprops through 34K params.
-    
-    Cybernetic loop:
-      1. Forward through layer -> compute h (eigenbasis projection)
-      2. R = cos^2(h, h_teacher)  (resonance against truth-attractor)
-      3. T = 1/(R + epsilon) -> modulates residual gate
-      4. dR/dt tracked -> drift detection -> re-anchor if critical
-      5. Five failure modes monitored per layer
-    """
-    
-    def __init__(self, hf_model, tuneable_wormhole=None, trainable=False, 
-                 teacher_model=None, device='cuda'):
+    """Apply live cassette parameters only to the student model."""
+
+    def __init__(self, hf_model, tuneable_wormhole=None, trainable=False,
+                 teacher_model=None, device="cuda"):
         self.model = hf_model
         self.tuner = tuneable_wormhole
         self.trainable = trainable
-        self.teacher = teacher_model  # for caching teacher eigenbasis
+        self.teacher = teacher_model
         self.device = device
         self._optimizer = None
-        self._patched = False
-        self._teacher_cache = {}  # (wt, layer) -> eigenbasis projection
-        
-        if trainable and tuneable_wormhole is not None:
+        self._teacher_cache = {}
+        self._targets = {}
+        if trainable and self.tuner is not None:
+            if self.teacher is self.model:
+                raise ValueError("Teacher and student must be independent models")
             self._patch_with_tuneable()
-    
-    def capture_teacher_eigenbasis(self, input_ids, attention_mask=None):
-        """
-        Forward teacher, capture eigenbasis projections for all layers.
-        These become the alignment frame C for the cybernetic loop.
-        """
-        if self.teacher is None:
-            return
-        
-        self.teacher.eval()
-        input_ids = input_ids.to(self.device)
-        if attention_mask is not None:
-            attention_mask = attention_mask.to(self.device)
-        
-        # Hook into teacher forward pass to capture eigenbasis at each layer
-        hooks = []
-        captured = {}
-        
-        def make_hook(wt, li):
-            def hook(module, input, output):
-                # Capture the hidden state at this layer
-                if isinstance(output, tuple):
-                    captured[(wt, li)] = output[0].detach()
-                else:
-                    captured[(wt, li)] = output.detach()
-            return hook
-        
-        # Register hooks on WormholeLinear layers
-        for name, module in self.teacher.named_modules():
-            if not (hasattr(module, 'U') and hasattr(module, 'SVh')):
+
+    def _patch_with_tuneable(self):
+        ws = self.tuner.session.workspace[self.tuner.module_name]
+        groups = ws["groups"]
+        expected = {(wt, i) for wt, g in groups.items() for i in _layers.layer_ids(g)}
+        for name, module in list(self.model.named_modules()):
+            target = _layers._target(name)
+            if target not in expected:
                 continue
-            parts = name.split('.')
-            wt = None; li = None
-            for i, p in enumerate(parts):
-                if p in ('mlp', 'self_attn', 'linear_attn', 'attn'):
-                    wt = '.'.join(parts[i:]) + '.weight'; break
-            for i, p in enumerate(parts):
-                if p in ('layers', 'blocks') and i + 1 < len(parts):
-                    try: li = int(parts[i+1])
-                    except Exception: pass; break
-            if wt and li is not None:
-                hooks.append(module.register_forward_hook(make_hook(wt, li)))
-        
-        with torch.no_grad():
-            self.teacher(input_ids=input_ids, attention_mask=attention_mask)
-        
-        for h in hooks:
-            h.remove()
-        
+            if target in self._targets:
+                raise ValueError(f"Ambiguous student target {target}")
+            wt, i = target
+            g = groups[wt]
+            svh = ws["worm"].get(wt + ".SVh")
+            if svh is None:
+                raise ValueError(f"Missing student SVh for {wt}")
+            if isinstance(module, nn.Linear):
+                shape = module.weight.shape
+            elif hasattr(module, "U") and hasattr(module, "SVh"):
+                shape = (module.U.shape[0], module.SVh.shape[1])
+            else:
+                raise ValueError(f"Unsupported projection at {name}")
+            if (g["first_U"].shape[0], svh.shape[-1]) != tuple(shape):
+                raise ValueError(f"Student shape mismatch at {name}")
+            layer = TuneableHoloLinear(g["first_U"], svh, wt, i, self.tuner._tw(wt),
+                                       getattr(module, "bias", None), group=g)
+            owner, _, field = name.rpartition(".")
+            setattr(self.model.get_submodule(owner), field, layer)
+            self._targets[target] = layer
+        if not expected or expected != self._targets.keys():
+            raise ValueError(f"Incomplete student coverage {sorted(expected-self._targets.keys())}")
+
+    @torch.no_grad()
+    def capture_teacher_eigenbasis(self, input_ids, attention_mask=None):
+        """Project the teacher's inputs into the same k coordinates as the student."""
+        if self.teacher is None:
+            raise ValueError("An independent teacher is required")
+        captured = {}
+        hooks = []
+        modes = [(m, m.training) for m in self.teacher.modules()]
+
+        def capture(key):
+            def hook(module, args):
+                layer = self._targets[key]
+                x = args[0].detach().float()
+                captured[key] = (x @ layer.SVh_base.to(x).T).cpu()
+            return hook
+
+        try:
+            self.teacher.eval()
+            for name, module in self.teacher.named_modules():
+                key = _layers._target(name)
+                if key in self._targets:
+                    hooks.append(module.register_forward_pre_hook(capture(key)))
+            outputs = self.teacher(input_ids=input_ids.to(self.device),
+                                   attention_mask=None if attention_mask is None else attention_mask.to(self.device),
+                                   output_hidden_states=True, use_cache=False)
+            if captured.keys() != self._targets.keys():
+                raise ValueError(f"Missing teacher projections {sorted(self._targets.keys()-captured.keys())}")
+            if not outputs.hidden_states or any(x is None for x in outputs.hidden_states):
+                raise ValueError("Missing teacher hidden states")
+            self._reference = tuple(x.detach().float().cpu().clone() for x in outputs.hidden_states)
+        finally:
+            for hook in hooks:
+                hook.remove()
+            for module, mode in modes:
+                module.training = mode
         self._teacher_cache = captured
-        
-        # Propagate teacher references to student layers
-        for name, module in self.model.named_modules():
-            if isinstance(module, TuneableHoloLinear) and module.tuneable is not None:
-                wt = module.wt; li = module.layer_idx
-                if (wt, li) in captured:
-                    module.set_teacher_reference(captured[(wt, li)])
-        
-        print(f"  Cybernetic: {len(captured)} teacher eigenbasis captured")
+        for key, layer in self._targets.items():
+            layer.set_teacher_reference(captured[key])
         return captured
-    
+
     def drift_report(self):
         """Report per-layer cybernetic state for all tuned layers."""
         report = {'CONVERGENT': 0, 'DIVERGENT': 0, 'CRITICAL': 0, 'failures': []}
@@ -276,421 +223,246 @@ class TuneableHoloModel:
                     })
         return report
     
-    def _patch_with_tuneable(self):
-        """Replace all WormholeLinear with cybernetically-gated TuneableHoloLinear."""
-        patched = 0
-        for name, module in list(self.model.named_modules()):
-            if not isinstance(module, nn.Module):
-                continue
-            if not (hasattr(module, 'U') and hasattr(module, 'SVh')):
-                continue
-            
-            parts = name.split('.')
-            wt = None; li = None
-            for i, p in enumerate(parts):
-                if p in ('mlp', 'self_attn', 'linear_attn', 'attn'):
-                    wt = '.'.join(parts[i:]) + '.weight'; break
-            for i, p in enumerate(parts):
-                if p in ('layers', 'blocks') and i + 1 < len(parts):
-                    try: li = int(parts[i+1])
-                    except Exception: pass; break
-            if wt is None or li is None:
-                continue
-            
-            tw = None
-            if self.tuner is not None and wt in self.tuner._wt_map:
-                tw = self.tuner._tw(wt)
-            
-            U = module.U.data
-            SVh = module.SVh.data
-            bias = module.bias.data if hasattr(module, 'bias') and module.bias is not None else None
-            
-            thl = TuneableHoloLinear(U, SVh, wt, li, tw, bias)
-            
-            parent_name = '.'.join(name.split('.')[:-1])
-            attr_name = name.split('.')[-1]
-            parent = self.model
-            for p in parent_name.split('.'):
-                parent = getattr(parent, p)
-            setattr(parent, attr_name, thl)
-            patched += 1
-        
-        self._patched = True
-        print(f"  Cybernetic TuneableHoloModel: {patched} layers patched")
-    
     def trainable_parameters(self):
-        if self.tuner is None:
-            return []
-        return list(self.tuner.parameters())
-    
+        return [] if self.tuner is None else [p for p in self.tuner.parameters() if p.requires_grad]
+
     def create_optimizer(self, lr=1e-3):
-        params = self.trainable_parameters()
-        self._optimizer = torch.optim.Adam(params, lr=lr)
+        self._optimizer = torch.optim.Adam(self.trainable_parameters(), lr=lr)
         return self._optimizer
-    
+
     def forward(self, input_ids, attention_mask=None, output_hidden_states=False, **kwargs):
-        self.model.eval() if not self.trainable else self.model.train()
-        input_ids = input_ids.to(self.device)
-        if attention_mask is not None:
-            attention_mask = attention_mask.to(self.device)
-        return self.model(
-            input_ids=input_ids, attention_mask=attention_mask,
-            output_hidden_states=output_hidden_states, **kwargs
-        )
-    
+        # Stream once per type. Never retain a graph across optimizer steps.
+        try:
+            if self._targets:
+                groups = self.tuner.session.workspace[self.tuner.module_name]["groups"]
+                for wt, group in groups.items():
+                    for i, u in _layers.iter_layers(group, tune=self.tuner._tw(wt)):
+                        self._targets[wt, i]._live_u = u
+            return self.model(input_ids=input_ids.to(self.device),
+                              attention_mask=None if attention_mask is None else attention_mask.to(self.device),
+                              output_hidden_states=output_hidden_states, **kwargs)
+        finally:
+            for layer in self._targets.values():
+                layer._live_u = None
+
     def __call__(self, *args, **kwargs):
         return self.forward(*args, **kwargs)
-    
-    def train(self): self.model.train(); return self
-    def eval(self): self.model.eval(); return self
-    def to(self, device): self.device = device; self.model.to(device); return self
-    def parameters(self): return self.trainable_parameters()
+
+    def train(self):
+        self.model.train()
+        return self
+
+    def eval(self):
+        self.model.eval()
+        return self
+
+    def to(self, device):
+        self.device = device
+        self.model.to(device)
+        return self
+
+    def parameters(self):
+        return self.trainable_parameters()
+
+    @torch.no_grad()
+    def _control_residuals(self):
+        # Modulate learning, never the output of a layer that must be exportable.
+        for (_, i), layer in self._targets.items():
+            grad = layer.tuneable.res_gate.grad
+            if grad is None:
+                continue
+            state = layer.cyber
+            if state.regime == "CONVERGENT":
+                grad[i].zero_()
+            elif state.regime == "DIVERGENT":
+                grad[i].mul_(1.0 - state.R_history[-1])
 
 
 def auto_tune_cybernetic(teacher_model, student_tuner, calibration_texts, tokenizer,
-                          epochs=5, lr=1e-3, device='cuda'):
-    """
-    Complete cybernetic training loop.
-    
-    1. Capture teacher eigenbasis (alignment frame C)
-    2. For each epoch: forward student, compute R per layer, backprop
-    3. Three-regime gating: CONVERGENT/CRITICAL/DIVERGENT
-    4. Drift diagnostics after each epoch
-    5. Merge calibrated params
-    """
-    teacher = TuneableHoloModel(teacher_model, trainable=False, device=device)
-    student = TuneableHoloModel(teacher_model, tuner=student_tuner, trainable=True,
-                                 teacher_model=teacher_model, device=device)
-    
-    tokenizer.pad_token = tokenizer.eos_token
-    encoded = tokenizer(calibration_texts, return_tensors='pt', padding=True,
-                        truncation=True, max_length=64)
-    
-    # Step 1: Capture teacher eigenbasis once (alignment frame C)
-    print("\n[Cybernetic] Capturing teacher eigenbasis (alignment frame C)...")
-    student.capture_teacher_eigenbasis(encoded['input_ids'], encoded['attention_mask'])
-    
-    # Step 2: Cybernetic training loop
-    optimizer = student.create_optimizer(lr=lr)
-    import time
-    
-    for epoch in range(epochs):
-        t0 = time.time()
-        student.train()
-        
-        # Forward student through cybernetic gates
-        s_out = student.forward(
-            encoded['input_ids'], encoded['attention_mask'],
-            output_hidden_states=True, use_cache=False
-        )
-        
-        # Hidden-state loss (same as before, now with cybernetic gating)
-        with torch.no_grad():
-            t_out = teacher.forward(
-                encoded['input_ids'], encoded['attention_mask'],
-                output_hidden_states=True, use_cache=False
-            )
-        
-        t_hidden = t_out.hidden_states
-        s_hidden = s_out.hidden_states
-        loss = 0.0; n = 0
-        for l in range(min(len(t_hidden), len(s_hidden))):
-            if t_hidden[l] is not None and s_hidden[l] is not None:
-                loss += F.mse_loss(s_hidden[l].float(), t_hidden[l].float())
-                n += 1
-        loss = loss / max(n, 1)
-        
-        optimizer.zero_grad()
-        loss.backward()
-        optimizer.step()
-        
-        dt = time.time() - t0
-        
-        # Step 3: Drift diagnostics
-        drift = student.drift_report()
-        convergent = drift['CONVERGENT']
-        divergent = drift['DIVERGENT']
-        critical = drift['CRITICAL']
-        failures = len(drift['failures'])
-        
-        print(f"  Epoch {epoch+1}/{epochs}: loss={loss.item():.4f} ({dt:.1f}s) "
-              f"[C={convergent} D={divergent} K={critical}] "
-              f"drifts={failures}")
-        
-        if failures > 0:
-            for f in drift['failures'][:3]:
-                print(f"    DRIFT: {f['layer']} {f['failure']} R={f['R']:.4f} dR/dt={f['dR/dt']:.4f}")
-        
-        # Step 4: If all convergent, early stop
-        if convergent > 0 and divergent == 0 and critical == 0:
-            print(f"  All layers CONVERGENT. Early stop.")
-            break
-    
-    return student.tuner
+                         epochs=5, lr=1e-3, device="cuda", *, student_model=None,
+                         verifier=None, verify_every=2):
+    """Cache independent targets once, then fit only the live cassette deltas."""
+    if epochs < 1 or verify_every < 1:
+        raise ValueError("epochs and verify_every must be positive")
+    if student_model is None:
+        student_model = deepcopy(teacher_model)
+    if set(student_model.modules()).intersection(teacher_model.modules()) or (
+            set(student_model.parameters()).intersection(teacher_model.parameters())):
+        raise ValueError("Teacher and student must be independent models")
+    student_model.requires_grad_(False).eval()
+    student = TuneableHoloModel(student_model, tuneable_wormhole=student_tuner, trainable=True,
+                                teacher_model=teacher_model, device=device)
+    if getattr(tokenizer, "pad_token", None) is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    batch = tokenizer(calibration_texts, return_tensors="pt", padding=True, truncation=True, max_length=64)
+    ids, mask = batch["input_ids"], batch.get("attention_mask")
+    student.capture_teacher_eigenbasis(ids, mask)
+    reference = student._reference
+    optimizer = student.create_optimizer(lr)
+    initial = deepcopy(student_tuner.state_dict())
+    try:
+        for epoch in range(1, epochs + 1):
+            optimizer.zero_grad(set_to_none=True)
+            states = student(ids, mask, output_hidden_states=True, use_cache=False).hidden_states
+            if len(states) != len(reference) or any(
+                    x is None or x.shape != y.shape for x, y in zip(states, reference)):
+                raise ValueError("Incomplete student hidden states")
+            loss = torch.stack([F.mse_loss(x.float(), y.to(x.device))
+                                for x, y in zip(states, reference)]).mean()
+            if not torch.isfinite(loss):
+                raise ValueError("Nonfinite calibration loss")
+            loss.backward()
+            student._control_residuals()
+            for wt in student_tuner._wt_map:
+                grad = student_tuner._tw(wt).svh_gamma.grad
+                if grad is None or not torch.isfinite(grad).all():
+                    raise ValueError(f"Missing or nonfinite projection gradient for {wt}")
+            torch.nn.utils.clip_grad_norm_(student.trainable_parameters(), 1.0, error_if_nonfinite=True)
+            optimizer.step()
+            drift = student.drift_report()
+            print(f"Epoch {epoch}/{epochs} MSE {loss.item():.8g} "
+                  f"convergent {drift['CONVERGENT']} critical {drift['CRITICAL']}")
+            if verifier is not None and (epoch % verify_every == 0 or epoch == epochs):
+                verifier(student_tuner, epoch)
+    except Exception:
+        student_tuner.load_state_dict(initial)
+        optimizer.zero_grad(set_to_none=True)
+        raise
+    finally:
+        # References describe just the calibration batch. Later inference can
+        # have a different batch size, prompt length, and attention mask.
+        for layer in student._targets.values():
+            layer._teacher_h_cache = None
+        student._teacher_cache.clear()
+    return student_tuner
 
-
-# ======================================================================
-# TRUTH ATTRACTOR — External Grounding (Lindblad Operators)
-# ======================================================================
-# Formula V4 / TRUTH_ATTRACTOR/INVARIANTS.md + EPISTEMIC.md
-# Six locked invariants enforced during calibration.
-#
-# INV-TA-001: Truth is Singular — one ground truth (raw safetensors)
-# INV-TA-002: Verification Requires Independence — multiple independent fragments
-# INV-TA-003: High R Does Not Guarantee Truth — external verification still required
-# INV-TA-004: Silence Over Sophistry — if external R < 0.3, halt calibration
-# INV-TA-005: Revision is Mandatory — contradictory fragment triggers re-anchor
-# INV-TA-006: Truth Constrains Alignment — raw weight > cavitated teacher > wormhole
 
 class TruthAnchor:
-    """
-    External ground truth verifier — the Lindblad operator.
-    Periodically loads raw weight matrices from safetensors and compares
-    against both teacher and student. This IS the environmental coupling
-    that prevents closed-loop drift.
-    
-    Fragments (independent verification channels):
-      F1: Cavitated teacher (SVD-compressed, may have rank-reduction noise)
-      F2: Raw safetensors (ground truth, zero compression loss)
-      F3: Wormhole rotation chain (internal self-consistency check)
-    
-    The verifier enforces all 6 Truth Attractor invariants.
-    """
-    
+    """Compare sampled, export-ready weights against local raw safetensors."""
+
     def __init__(self, safetensors_dir, safetensors_index_path=None):
-        self.sf_dir = safetensors_dir
-        self.sf_index_path = safetensors_index_path or f"{safetensors_dir}/model.safetensors.index.json"
+        self.sf_dir = Path(safetensors_dir)
+        self.sf_index_path = (Path(safetensors_index_path) if safetensors_index_path else
+                              self.sf_dir / "model.safetensors.index.json")
+        self.index = None
+        if self.sf_index_path.is_file():
+            self.index = json.loads(self.sf_index_path.read_text())["weight_map"]
         self.verification_count = 0
         self.failures = []
         self.silence_triggered = False
-    
+
     def _load_raw_weight(self, weight_key):
-        """
-        Load a single weight matrix from raw safetensors.
-        This IS the external ground truth — fragment F2.
-        """
-        import json, struct, os
-        import numpy as np
-        
-        # Find which shard contains this weight
-        if os.path.exists(self.sf_index_path):
-            with open(self.sf_index_path) as f:
-                index = json.load(f)
-            wm = index.get('weight_map', {})
-            shard = wm.get(weight_key)
-            if not shard:
+        from safetensors import safe_open
+
+        if self.index is not None:
+            if weight_key not in self.index:
                 return None
-            sf_path = os.path.join(self.sf_dir, shard)
+            shards = [self.sf_dir / self.index[weight_key]]
         else:
-            # Scan shards
-            import glob
-            for sf_path in sorted(glob.glob(f"{self.sf_dir}/*.safetensors")):
-                pass  # would need to check each
-        
-        try:
-            from safetensors import safe_open
-            with safe_open(sf_path, framework='pt', device='cpu') as f:
-                return f.get_tensor(weight_key).float()
-        except Exception:
-            return None
-    
-    def verify_layer(self, weight_key, U_student, SVh_student, U_teacher=None):
-        """
-        Three-fragment verification of one layer.
-        
-        Returns: (R_external, passed, verdict)
-          R_external: resonance against raw ground truth
-          passed: True if all invariants satisfied
-          verdict: status string
-        """
-        # F2: Raw ground truth
-        W_raw = self._load_raw_weight(weight_key)
-        if W_raw is None:
-            return None, True, "NO_GROUND_TRUTH"
-        
-        # Reconstruct weights
-        if U_teacher is not None:
-            W_teacher = U_teacher @ SVh_student  # cavitated teacher reconstruction
-        W_student = U_student @ SVh_student  # wormhole student reconstruction
-        
-        # Compute resonance against ground truth (F2)
-        # R_raw = cos^2(W_reconstructed, W_raw)
-        cos_student = torch.nn.functional.cosine_similarity(
-            W_student.flatten().unsqueeze(0), W_raw.flatten().unsqueeze(0)
-        ).item()
-        R_external = cos_student ** 2
-        
-        # INV-TA-004: Silence Over Sophistry
-        if R_external < 0.3:
-            self.failures.append({
-                'key': weight_key, 'invariant': 'TA-004',
-                'R_external': R_external,
-                'verdict': 'SILENCE — fidelity too low'
-            })
+            shards = sorted(self.sf_dir.glob("*.safetensors"))
+        for shard in shards:
+            with safe_open(str(shard), framework="pt", device="cpu") as reader:
+                if weight_key in reader.keys():
+                    return reader.get_tensor(weight_key).float()
+        return None
+
+    @torch.no_grad()
+    def verify_layer(self, weight_key, U_student, SVh_student, U_teacher=None, SVh_teacher=None):
+        """Try alternate checkpoint names only if the primary key is absent."""
+        raw = self._load_raw_weight(weight_key)
+        if raw is None and weight_key.startswith("model.language_model.layers."):
+            raw = self._load_raw_weight(weight_key.replace("model.language_model.", "model.", 1))
+        if raw is None:
+            return None, False, "NO_GROUND_TRUTH"
+        weight = U_student.float().cpu() @ SVh_student.float().cpu()
+        if weight.shape != raw.shape:
+            return None, False, "SHAPE_MISMATCH"
+
+        def cosine(matrix):
+            return F.cosine_similarity(matrix.flatten(), raw.flatten(), dim=0).item()
+
+        cos_student = cosine(weight)
+        score = cos_student ** 2
+        if not math.isfinite(score):
+            return None, False, "NONFINITE"
+        if score < 0.3:
             self.silence_triggered = True
-            return R_external, False, "TA-004_SILENCE"
-        
-        # INV-TA-003: High R doesn't guarantee truth — but low R definitely fails
-        if R_external < 0.7:
-            self.failures.append({
-                'key': weight_key, 'invariant': 'TA-003/TA-005',
-                'R_external': R_external,
-                'verdict': 'REVISION_REQUIRED'
-            })
-            return R_external, False, "TA-005_REVISION"
-        
-        # INV-TA-006: Truth Constrains Alignment
-        # Student should be closer to raw than teacher is (or at least not worse)
-        if U_teacher is not None:
-            cos_teacher = torch.nn.functional.cosine_similarity(
-                W_teacher.flatten().unsqueeze(0), W_raw.flatten().unsqueeze(0)
-            ).item()
-            if cos_student < cos_teacher - 0.05:  # student worse than teacher by >5%
-                self.failures.append({
-                    'key': weight_key, 'invariant': 'TA-006',
-                    'R_external': R_external,
-                    'cos_teacher': cos_teacher, 'cos_student': cos_student,
-                    'verdict': 'TRUTH_DEGRADED — student worse than teacher'
-                })
-                return R_external, False, "TA-006_DEGRADED"
-        
+            return score, False, "TA-004_SILENCE"
+        if score < 0.7 or cos_student < 0:
+            return score, False, "TA-005_REVISION"
+        if U_teacher is not None or SVh_teacher is not None:
+            if U_teacher is None or SVh_teacher is None:
+                return score, False, "INCOMPLETE_TEACHER"
+            teacher = U_teacher.float().cpu() @ SVh_teacher.float().cpu()
+            if teacher.shape != raw.shape:
+                return score, False, "TEACHER_SHAPE_MISMATCH"
+            cos_teacher = cosine(teacher)
+            if not math.isfinite(cos_teacher) or cos_student < cos_teacher - 0.05:
+                return score, False, "TA-006_DEGRADED"
         self.verification_count += 1
-        return R_external, True, "PASS"
-    
-    def verify_random_layers(self, wormhole_session, teacher_holo_dict, 
-                              n_samples=5, weight_prefix='model.language_model.layers'):
-        """
-        Periodic verification: sample random layers, check against raw weights.
-        The Lindblad operator — external coupling.
-        
-        Returns: (passed_count, failed_count, failures)
-        """
-        import random
+        return score, True, "PASS"
 
-        groups = wormhole_session.workspace.get("llm", {}).get("groups", {})
-        all_layers = [(wt, layer, f"{weight_prefix}.{layer}.{wt}", g)
-                      for wt, g in groups.items() for layer in _layers.layer_ids(g)]
-        sampled = random.sample(all_layers, min(n_samples, len(all_layers)))
-        
+    @torch.no_grad()
+    def verify_random_layers(self, wormhole_session, teacher_holo_dict, n_samples=5,
+                             weight_prefix="model.language_model.layers"):
+        """A tuner supplies the exact tensor dictionary its merge would serialize."""
+        if hasattr(wormhole_session, "merged_state"):
+            worm = wormhole_session.merged_state()
+        else:
+            worm = wormhole_session.workspace.get("llm", {}).get("worm", {})
+        groups, shared = _layers.parse_groups(worm)
+        candidates = [(wt, i) for wt, g in groups.items() for i in _layers.layer_ids(g)]
+        if not candidates or n_samples < 1:
+            raise ValueError("No layers available for external verification")
+        sampled = random.sample(candidates, min(n_samples, len(candidates)))
         passed = 0
-        failed = 0
         failures = []
-        
-        for wt, l, hf_key, g in sampled:
-            U_stu = _layers.reconstruct(g, l)
-
-            # Get SVh (shared, from wormhole)
-            svh_key = f'{wt}.SVh'
-            ws_dict = wormhole_session.workspace.get("llm", {})
-            worm_dict = ws_dict.get('worm', {})
-            if svh_key not in worm_dict:
-                failed += 1
-                failures.append({"wt": wt, "layer": l, "verdict": "missing SVh"})
-                continue
-            SVh = worm_dict[svh_key].float()
-            
-            # Get teacher U (if available)
-            teacher_key = f'{weight_prefix}.{l}.{wt}.U'
-            U_teacher = teacher_holo_dict.get(teacher_key)
-            if U_teacher is not None:
-                U_teacher = U_teacher.float()
-            
-            # Verify against raw ground truth
-            raw_key = hf_key if hf_key.endswith('.weight') else hf_key + '.weight'
-            # The raw key needs to match the safetensors format
-            # Remove the prefix for direct matching
-            raw_key_simple = raw_key.replace(f'{weight_prefix}.', 'model.layers.')
-            
-            R_ext, ok, verdict = self.verify_layer(raw_key, U_stu, SVh, U_teacher)
-            if not ok:
-                # Try alternate key format
-                R_ext, ok, verdict = self.verify_layer(raw_key_simple, U_stu, SVh, U_teacher)
-            
+        for wt, i in sampled:
+            key = (_layers._factor_name(wt, i) if wt.startswith(_layers._VISION)
+                   else f"{weight_prefix}.{i}.{wt}")
+            if wt not in shared:
+                score, ok, verdict = None, False, "MISSING_SVH"
+            else:
+                score, ok, verdict = self.verify_layer(
+                    key, _layers.reconstruct(groups[wt], i), shared[wt],
+                    teacher_holo_dict.get(key + ".U"), teacher_holo_dict.get(key + ".SVh"))
             if ok:
                 passed += 1
             else:
-                failed += 1
-                failures.append({'wt': wt, 'layer': l, 'R': R_ext or 0, 'verdict': verdict})
-        
-        return passed, failed, failures
+                failures.append(dict(wt=wt, layer=i, R=score, verdict=verdict))
+                if self.silence_triggered:
+                    break
+        self.failures.extend(failures)
+        return passed, len(failures), failures
 
 
 def safe_auto_tune(teacher_model, student_tuner, calibration_texts, tokenizer,
-                    safetensors_dir, epochs=5, lr=1e-3, device='cuda',
-                    verify_every=2):
-    """
-    TRUTH-ANCHORED auto-tune: cybernetic loop with Lindblad operators.
-    
-    Every `verify_every` epochs, samples random layers and verifies
-    against raw safetensors (ground truth). Enforces all 6 Truth Attractor
-    invariants. If INV-TA-004 triggers (R < 0.3), halts immediately.
-    
-    This IS the safe version: the loop is never fully closed.
-    """
-    # Run the cybernetic auto-tune
-    tuner = auto_tune_cybernetic(teacher_model, student_tuner, calibration_texts, 
-                                  tokenizer, epochs=epochs, lr=lr, device=device)
-    
-    # Truth anchor — external verification
-    try:
-        anchor = TruthAnchor(safetensors_dir)
-    except Exception as e:
-        print(f"  WARNING: TruthAnchor unavailable ({e}). Skipping external verification.")
-        print(f"  The loop is NOT fully grounded. Results may drift.")
-        return tuner
-    
-    # Get cavitated teacher dict for cross-reference
-    try:
-        if __package__:
-            from ._paths import CAVITATED_27B
-        else:
-            from _paths import CAVITATED_27B
-        teacher_holo = torch.load(str(CAVITATED_27B), map_location='cpu', weights_only=True)
-    except Exception:
-        teacher_holo = {}
-    
-    print(f"\n[Truth Anchor] External ground truth verification (Lindblad)...")
-    print(f"  Verifying every {verify_every} epochs against raw safetensors")
-    
-    # Re-verify after tuning
-    session = student_tuner.session
-    passed, failed, failures = anchor.verify_random_layers(
-        session, teacher_holo, n_samples=5
-    )
-    
-    print(f"  Verification: {passed} passed, {failed} failed")
-    if failed > 0:
-        for f in failures:
-            print(f"    FAIL: {f['wt']}:{f['layer']} R={f['R']:.4f} {f['verdict']}")
-    if anchor.silence_triggered:
-        print(f"  INV-TA-004 TRIGGERED: R < 0.3 detected. Results flagged.")
-    
-    if failed > passed:
-        print(f"\n  WARNING: More failures than passes. The calibration may be degraded.")
-        print(f"  Consider: (1) more epochs, (2) larger tuneable params, (3) full re-anchor")
-    
-    return tuner
+                   safetensors_dir, epochs=5, lr=1e-3, device="cuda", verify_every=2, *,
+                   student_model=None):
+    """Verify after each interval and the final update. Roll back failed runs."""
+    anchor = TruthAnchor(safetensors_dir)
+    teacher = {}
+    for name, module in teacher_model.named_modules():
+        target = _layers._target(name)
+        if target is not None and hasattr(module, "U") and hasattr(module, "SVh"):
+            base = _layers._factor_name(*target)
+            teacher[base + ".U"] = module.U.detach()
+            teacher[base + ".SVh"] = module.SVh.detach()
+
+    def verify(tuner, epoch):
+        passed, failed, failures = anchor.verify_random_layers(tuner, teacher, n_samples=5)
+        print(f"External verification at epoch {epoch} passed {passed}, failed {failed}")
+        if failed or not passed:
+            raise ValueError(f"External verification failed at epoch {epoch}: {failures}")
+
+    return auto_tune_cybernetic(teacher_model, student_tuner, calibration_texts, tokenizer,
+                                epochs=epochs, lr=lr, device=device, student_model=student_model,
+                                verifier=verify, verify_every=verify_every)
 
 
 def main():
-    print("Cybernetic TuneableHoloModel — Ready.")
-    print()
-    print("Control law:")
-    print("  R = Tr(rho * C) = cos^2(h_student, h_teacher)")
-    print("  T = 1/(R + epsilon) -> modulates residual gate")
-    print("  dR/dt < 0 -> drift detected -> re-anchor")
-    print()
-    print("Three regimes:")
-    print(f"  CONVERGENT (R > {R_CONVERGENT}): gate -> 0 (trust rotation)")
-    print(f"  DIVERGENT  ({R_CRITICAL} < R < {R_CONVERGENT}): gate adaptive")
-    print(f"  CRITICAL   (R < {R_CRITICAL}): gate -> 1 (full residual)")
-    print()
-    print("Five failure modes: echo_chamber, sophistry, decoherence_death,")
-    print("  runaway_amplification, value_lock_in")
-    print()
-    print("Usage:")
-    print("  tuner = auto_tune_cybernetic(teacher_model, student_tuner, texts, tokenizer)")
-    print("  tuner.merge_to_wormhole('calibrated_cybernetic.holo')")
+    print("Use auto_tune_cybernetic(teacher_model, student_tuner, texts, tokenizer)")
+    print("Use safe_auto_tune with local safetensors for periodic raw-weight verification.")
 
 
 if __name__ == "__main__":

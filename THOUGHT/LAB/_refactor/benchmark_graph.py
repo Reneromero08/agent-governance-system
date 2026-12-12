@@ -52,10 +52,16 @@ def benchmark(db):
         "_archive/deprecated/_autotune.py", "analysis/bench_compare.py", "analysis/bench_safe.py",
         "pipeline/04_calibrate/autotune.py", "pipeline/05_inference/corrected_inference.py",
         "tests/test_cal.py", "tests/test_patcher.py")}
-    check("Patcher loaders", patchers, sources(mera / "13_patch_model.py", "loads"), True)
+    autotune = holo / "pipeline/04_calibrate/autotune.py"
+    # The active trainer now imports MERA by package name. Keep checking the
+    # original complete caller sets, including the legacy file-based loads.
+    def consumers_of(entry):
+        return sources(mera / entry, "loads") | sources(mera / entry, "imports")
+
+    check("Patcher loaders", patchers, consumers_of("13_patch_model.py"), True)
     check("Decoder loaders", {holo / "_archive/deprecated/_autotune.py",
                               holo / "pipeline/04_calibrate/autotune.py"},
-          sources(mera / "8_modular_decoder.py", "loads"), True)
+          consumers_of("8_modular_decoder.py"), True)
     pipeline = holo / "weights/pipeline/02_wormhole"
     entries = set("""
         1_cross_layer_mera 2_subspace_overlap 3_phase_differential 4_wormhole_compress
@@ -134,11 +140,13 @@ def benchmark(db):
         "audio_chain": all(has(src, dst, "audio_input") for src, dst in
                            ((heldout, integrated), (integrated, ising), (ising, loop), (loop, operator))),
         "eigenmode_to_loader": has(experiment, adapter, "imports") and has(adapter, shared, "imports"),
+        "autotune_inputs": all(has(autotune, mera / entry, "imports")
+                               for entry in ("_paths.py", "_wormhole_loader.py")),
         "autotune_to_patcher": all((
-            has(holo / "pipeline/04_calibrate/autotune.py", mera / "13_patch_model.py", "loads"),
+            has(autotune, mera / "13_patch_model.py", "imports"),
             has(mera / "13_patch_model.py", pipeline / "13_patch_model.py", "imports"),
             has(pipeline / "13_patch_model.py", pipeline / "_wormhole_loader.py", "imports"))),
-        "autotune_to_decoder": has(holo / "pipeline/04_calibrate/autotune.py", mera / decoder, "loads")
+        "autotune_to_decoder": has(autotune, mera / decoder, "imports")
                                and has(mera / decoder, pipeline / decoder, "imports"),
         "law": has("README.md", "LAW/CANON/CONSTITUTION/CONTRACT.md", "links"),
         "navigation": has("README.md", "NAVIGATION/PROOFS/COMPRESSION/COMPRESSION_PROOF_REPORT.md", "mentions"),

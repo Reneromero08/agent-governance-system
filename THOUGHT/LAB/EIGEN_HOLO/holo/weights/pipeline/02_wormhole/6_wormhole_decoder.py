@@ -5,52 +5,21 @@ Reconstructs full .holo from wormhole file alone.
 Shared SVh replicated to exact layers, not ranges.
 """
 import torch
+from pathlib import Path
 if __package__:
     from . import _paths
-    from ._wormhole_loader import _decode_groups
+    from . import _wormhole_loader as _layers
 else:
     import _paths
-    from _wormhole_loader import _decode_groups
+    import _wormhole_loader as _layers
 
 CAT_PREFIX = "model.language_model.layers"
 
-def decode_wormhole_holo(wormhole_path):
-    worm = torch.load(wormhole_path, map_location='cpu', weights_only=True)
-
-    groups, all_layers, rec_u, rec_svh = _decode_groups(worm)
-
-    # Build output
-    output = {}
-    wt_to_layers = all_layers  # exact layer mapping
-
-    for key, val in worm.items():
-        if '.L' in key: continue
-
-        if key.endswith('.SVh'):
-            wt = key.replace('.SVh', '')
-            if wt in wt_to_layers:
-                # Shared SVh -- replicate only to exact layers
-                for l in sorted(wt_to_layers[wt]):
-                    cat_key = f"{CAT_PREFIX}.{l}.{wt}.SVh"
-                    output[cat_key] = val
-            else:
-                # Non-compressed SVh (visual, lm_head etc.) -- keep as-is
-                output[key] = val
-
-        elif key.endswith('.U'):
-            # Non-compressed U -- keep as-is
-            output[key] = val
-
-        else:
-            # Everything else
-            output[key] = val
-
-    # Insert reconstructed U
-    for (wt, l), u_val in rec_u.items():
-        cat_key = f"{CAT_PREFIX}.{l}.{wt}.U"
-        output[cat_key] = u_val.half()
-
-    return output, groups, all_layers, rec_svh
+def decode_wormhole_holo(wormhole_path, module=None):
+    worm = torch.load(wormhole_path, map_location="cpu", weights_only=True)
+    if module is None and "visual" in Path(wormhole_path).stem.split("_"):
+        module = "visual"
+    return _layers._decode_state(worm, module)
 
 
 def main():
@@ -82,7 +51,7 @@ def main():
         coses = []
         for wt, layers in all_layers.items():
             for layer in layers:
-                cat_key = f"{CAT_PREFIX}.{layer}.{wt}.U"
+                cat_key = _layers._factor_name(wt, layer) + ".U"
                 if cat_key not in cat:
                     continue
                 u_rec = output[cat_key].float()

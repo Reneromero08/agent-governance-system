@@ -76,7 +76,18 @@ def parse_wormhole(wormhole_path):
     Lightweight parse — takes ~1 second, no GPU allocation.
     """
     worm = torch.load(str(wormhole_path), map_location="cpu", weights_only=True)
-    return _layers.parse_groups(worm)
+    groups, svh = _layers.parse_groups(worm)
+    if "visual" in Path(wormhole_path).stem.split("_"):
+        # Qualify legacy groups before a caller combines the per-module dictionaries.
+        for wt in list(groups):
+            key = _layers._qualified_type(wt, "visual")
+            if key != wt:
+                if key in groups:
+                    raise ValueError(f"Duplicate visual group {key}")
+                groups[key] = groups.pop(wt)
+                if wt in svh:
+                    svh[key] = svh.pop(wt)
+    return groups, svh
 
 
 def map_wt_to_hf(wormhole_wt, config):
@@ -93,6 +104,8 @@ def map_wt_to_hf(wormhole_wt, config):
     HF path:       model.language_model.layers.{N}.linear_attn.in_proj_qkv
     """
     base = wormhole_wt.removesuffix('.weight')
+    if base.startswith(_layers._VISION):
+        return ('visual', 'blocks', base.removeprefix(_layers._VISION))
     # Handle special cases
     if base.startswith('linear_attn.'):
         return ('language_model', 'layers', base)
@@ -106,22 +119,19 @@ def map_wt_to_hf(wormhole_wt, config):
 
 
 def patch_model_with_wormhole(model, wormhole_groups, shared_svh, device='cuda', *,
-                              resolve=None, corrections=None):
+                              resolve=None, corrections=None, dtype=torch.bfloat16):
     """Walk each weight type once, even when model modules are interleaved."""
     targets = defaultdict(dict)
+    aliases = {_layers._qualified_type(key): key for key in wormhole_groups}
     for name, module in model.named_modules():
-        if not isinstance(module, nn.Linear):
+        target = _layers._target(name)
+        if not isinstance(module, nn.Linear) or target is None:
             continue
-        parts = name.split(".")
-        i = next((i for i, p in enumerate(parts[:-1])
-                  if p in ("layers", "blocks") and parts[i + 1].isdigit()), None)
-        if i is None:
-            continue
-        layer = int(parts[i + 1])
-        if resolve is None:
-            wt = ".".join(parts[i + 2:]) + ".weight"
-        else:
+        wt, layer = target
+        if resolve is not None:
             wt = resolve(name, layer)
+        elif wt not in wormhole_groups and wt.startswith(_layers._VISION):
+            wt = aliases.get(wt, wt)
         if wt is None:
             continue
         if layer in targets[wt]:
@@ -132,7 +142,7 @@ def patch_model_with_wormhole(model, wormhole_groups, shared_svh, device='cuda',
     for wt, locations in targets.items():
         if wt not in wormhole_groups or wt not in shared_svh:
             continue
-        svh = nn.Parameter(shared_svh[wt].to(device=device, dtype=torch.bfloat16), requires_grad=False)
+        svh = nn.Parameter(shared_svh[wt].to(device=device, dtype=dtype), requires_grad=False)
         first = True
         for layer, u in _layers.iter_layers(wormhole_groups[wt]):
             if layer not in locations:
@@ -150,8 +160,9 @@ def patch_model_with_wormhole(model, wormhole_groups, shared_svh, device='cuda',
                     u = u + delta
             bias = module.bias
             if bias is not None and not bias.is_meta:
-                bias = bias.to(device=device, dtype=torch.bfloat16)
-            wl = WormholeLinear(u.to(device=device, dtype=torch.bfloat16), svh, bias)
+                bias = bias.to(device=device, dtype=dtype)
+            wl = WormholeLinear(u.to(device=device, dtype=dtype), svh, bias)
+            wl.wormhole_key = (wt, layer)
             parent, _, field = name.rpartition(".")
             setattr(model.get_submodule(parent), field, wl)
             total_params_orig += module.weight.numel()
