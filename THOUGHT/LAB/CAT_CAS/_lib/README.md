@@ -14,6 +14,28 @@ Local `catalytic_tape.py` and `reversible_cpu.py` files inside Tracks 1-6 and
 - `holo_schema.py` -- strict `.holo` v1.4.0 validator + tamper/smuggle detector (`--self-test`, `L1-08`)
 - `evidence_custody.py` -- fail-closed SHA-256 manifest + quorum replay verifier (`--self-test`, `L1-05`)
 
+## Verifying a new two-mechanism Compass experiment
+
+Put `THOUGHT/LAB` on the Python import path. Keep the experiment's replay,
+metric targets, evidence sealing and byte encoding in its own module.
+Use `checks(measured, expected)` inside the seal for zero-tolerance tests.
+
+```python
+from CAT_CAS._lib.compass_verification import checks, verify_pair
+
+audit = verify_pair(
+    source=HERE / "Example.lean", theorems=THEOREMS, files=FILES,
+    proof_ids=PROOF_IDS, names=NAMES, replay=replay, seal=seal, encode=encode,
+)
+```
+
+Declare all fully qualified theorems printed by Lean. Order the two local
+mechanism paths, reused proof IDs and evidence names by chain position.
+`seal(replay_result, mechanisms, direct_proof, bridge)` returns two receipts.
+By default each `encode(receipt)` must exactly match the bytes of
+`evidence_<name>.json`. Use `write=True` only for first publication.
+Existing evidence paths are protected. Keep previously pinned scripts intact.
+
 ## C11 Timing, Custody, Lock-In & SHA-256 (`_lib/c/`, Passes `L1-03` & Pass 2)
 - `c/timing/rdtsc.h` -- x86_64 `cpuid+rdtsc`/`rdtscp+cpuid`/`clflush` (`clflush_checked()` + `CLOCK_MONOTONIC` fallback), `fnv1a_64()`, `lcg_next()`
 - `c/timing/run_config.h` -- unified `run_config_t`, `worker_mode_t`, optional `stress_policy_t`, `run_config_init_defaults()`
