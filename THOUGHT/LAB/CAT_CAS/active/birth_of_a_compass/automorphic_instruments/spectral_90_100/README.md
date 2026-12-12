@@ -1,5 +1,7 @@
 # Fourteen primes with stabilized waves on the 90 to 100 Maass band
 
+**The [fifteen-prime follow-up](#fifteen-prime-follow-up) also got 68/69 end to end** on both wave grids. It narrowed the sole matching miss.
+
 **Fourteen primes got 68 of 69 states end to end** on both wave grids. Every accepted identity passed the independent fourth-root check at .03.
 
 FRAME: calibration
@@ -22,6 +24,17 @@ The [registered panel](PROTOCOL.md) contains every odd level-one form with publi
 
 State 570 was the sole matching miss. Its primary three-root gap was .057017912, and the prime prediction's gap against the independent first three roots was .057018269. The wave's first-three error for that state was `3.57e-7`. Its fourth-root prediction passed with a true-label error of .020639849. Across the panel, the largest fourth error was .023470919. [Per-state scores](results.json)
 
+## Fifteen-prime follow-up
+
+Add the weight at prime 47. Keep the two improved wave observations, ±144 integration window, .03 rules and independent fourth-root references fixed.
+
+| Prime weights | Correct identities | Correct identity and fourth | Wrong pairs accepted (of 4,692) | Fourth at true label |
+|---:|---:|---:|---:|---:|
+| 14 | 68/69 | 68/69 | 0 | 69/69 |
+| 15 | 68/69 | 68/69 | 0 | 69/69 |
+
+State 570 remained the sole matching miss. Its primary three-root gap fell from .057017912 to .035894170. Its fifteen-prime prediction differed from the independent first three roots by .035894527 and from the independent fourth root by .008259370. All 69 correct states ranked first, and the largest fourth-root error at a true label was .014878481. Replay and exact-decimal scoring verified both grids. [Fifteen-prime predictions and per-state scores](fifteen_prime.json)
+
 ## Independent references and wave check
 
 Both [continuous Mellin schedules](../five_prime_validation/MELLIN_PROTOCOL.md) returned usable estimates for all 69 states. The largest mesh discrepancy was `9.91e-7` at state 608. An additional check at 192 bits with 64 Gauss nodes per interval and scan spacing 1/64 agreed with its finer recorded estimate within `2.61e-14`. The four old published benchmark rows matched within `4.7e-14`. [Independent reference roots](references.json) · [Published benchmark](https://arxiv.org/abs/1703.08863)
@@ -39,6 +52,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python3 -B run_band.py predict --check
 python3 -B run_band.py reference --check
 python3 -B run_band.py evaluate --check
+python3 -B fifteen_prime.py --check
 ```
 
 carrier: catalytic_tape
