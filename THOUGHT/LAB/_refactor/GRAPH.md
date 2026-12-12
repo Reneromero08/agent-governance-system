@@ -69,6 +69,9 @@ python3 -B _refactor/replay_audit.py inspect "$bands/spectral_160_170/evaluate_b
   imports, loaders, evidence, proofs and saved replay inputs. It lists
   affected test files, reviewed replay commands for registered experiments
   and simple documented `--check` commands for other affected scripts.
+  When a downstream receipt is affected in an unregistered experiment,
+  the report also suggests documented checks for local scripts whose
+  hashes that receipt records. These suggestions do not register a replay.
   Use `--json` for full directory and file lists. Review and run the selected
   checks from each experiment directory with its documented environment.
   The auditor never executes the suggested commands. Runtime choices and
@@ -100,6 +103,9 @@ python3 -B _refactor/replay_audit.py inspect "$bands/spectral_160_170/evaluate_b
 | intervention_calibration | 13 | 13 | `f13b9233` |
 | shared_world | 15 | 13 | `39e24811` |
 | new_measurements | 10 | 13 | `c48b8c6c` |
+| blind_refinement | 23 | 13 | `1aff795d` |
+| calibration_drift | 25 | 13 | `aef06299` |
+| moving_reference | 30 | 13 | `eb422218` |
 
 The two spectral cases share the same six supplemental files. The strategy
 case follows the shared verifier through FormalGen and its receipt loader.
@@ -322,7 +328,7 @@ python3 -B _refactor/replay_audit.py audit commitment_distance
 python3 -B _refactor/replay_audit.py impact CAT_CAS/_lib/compass_query_audit.py
 ```
 
-### Standalone Lean receipts and numerical checks
+### Lean receipts and numerical checks
 
 The [shared checker](../CAT_CAS/tools/audit_compass_proofs.py) pins each
 receipt before reading the theorem names. It checks the original verifier
@@ -336,16 +342,32 @@ tables. Selective Resolution's full census requires the
 [published table in managed Scratch](../CAT_CAS/active/birth_of_a_compass/selective_resolution/README.md#reproduction).
 Its SHA-256 and all 1,663,449 rows were checked.
 
-Changing Selective Resolution's results selects Coherent Substitution,
-Intervention Calibration, Shared World and New Measurements as well.
-For composed proofs, a verification receipt that lists its verifier and
-Lean sources also supplies an impact link. This keeps Blind Refinement's
-checker visible after edits to `Measurement.lean`. The path alone cannot
-establish that a hash still matches.
+The checker also reconstructs two proof chains from Measurement. Blind
+Refinement adds 9 statements in Blind, 8 in Sweep and 4 in Pulse. Calibration
+Drift adds 17 in Renewal. Moving Reference checks 18 standalone statements
+and pins the boundary result. These bring the total to **126 distinct
+statements** across eight experiments. Each composed stage checks its
+expanded source hash and the full inherited axiom report before accepting
+the new declarations.
+
+Changing `Sweep.lean` or `Pulse.lean` selects
+[Blind Refinement](replay_manifests/blind_refinement.json),
+[Calibration Drift](replay_manifests/calibration_drift.json) and
+[Moving Reference](replay_manifests/moving_reference.json). The last two
+depend on the earlier results through recorded hashes. A named receipt
+such as `pulse_verification.json` also links its sources to the exact
+checker `verify_pulse.py`. Those path links survive a source edit. Only
+the replay audit establishes whether the bytes still match.
+
+The import resolver follows paths exported by modules it can locate
+statically. Calibration Drift's `certify.py` loads its own `experiment.py`
+via `bench.HERE`, despite another file with the same name in Blind
+Refinement. Moving Reference's `lab.HERE` leads to the FormalGen package.
 
 ```sh
 compass=CAT_CAS/active/birth_of_a_compass
 python3 -B -m CAT_CAS.tools.audit_compass_proofs
+python3 -B _refactor/replay_audit.py impact "$compass/blind_refinement/Pulse.lean"
 python3 -B _refactor/replay_audit.py impact "$compass/new_measurements/Measurement.lean"
 python3 -B _refactor/replay_audit.py impact "$compass/selective_resolution/results.json"
 python3 -B -m pytest -p no:cacheprovider -q CAT_CAS/tests/test_compass_distance.py CAT_CAS/tests/test_compass_proofs.py

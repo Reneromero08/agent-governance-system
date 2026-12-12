@@ -101,6 +101,16 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual({group["case"] for group in groups}, set(names[1:6]))
         self.assertTrue(all(group["commands"] for group in groups))
 
+    def scan_files(self, data):
+        inventory = b"\0".join(str(p).encode() for p in data)
+        with patch.object(replay.graph, "git", return_value=inventory), \
+             patch.object(replay.graph, "regular", return_value=True), \
+             patch.object(Path, "read_bytes", lambda p: data[p.relative_to(replay.graph.ROOT)]), \
+             patch.object(replay.graph, "digest", lambda p: hashlib.sha256(data[p]).hexdigest()), \
+             patch.object(Path, "stat") as stat:
+            stat.return_value.st_size = 42
+            return replay.live()
+
     def test_composed_proof_finds_only_its_local_checker_even_after_source_drift(self):
         source = self.home / "First.lean"
         other = self.home.parent / "combined"
@@ -110,17 +120,59 @@ class ReplayTests(unittest.TestCase):
                 b'"""Standalone\nREPRO: python3 -B verify.py --check\n"""',
                 replay.LAB / receipt: json.dumps(dict(status="lean_kernel_verified", sources={
                     "verify.py": "a"*64, f"../{self.home.name}/First.lean": "b"*64})).encode()}
-        inventory = b"\0".join(str(p).encode() for p in data)
-        with patch.object(replay.graph, "git", return_value=inventory), \
-             patch.object(replay.graph, "regular", return_value=True), \
-             patch.object(Path, "read_bytes", lambda p: data[p.relative_to(replay.graph.ROOT)]), \
-             patch.object(replay.graph, "digest", lambda p: hashlib.sha256(data[p]).hexdigest()), \
-             patch.object(Path, "stat") as stat:
-            stat.return_value.st_size = 42
-            graph = replay.live()
+        graph = self.scan_files(data)
         groups = {g["directory"]: g for g in replay.effects(graph, [source], {})}
         self.assertEqual(groups[str(other)]["commands"], ["python3 -B verify.py --check"])
         self.assertFalse(graph.records[receipt])
+
+    def test_named_checker_follows_its_own_receipt_and_previous_stage_after_drift(self):
+        verify = self.home / "verify_pulse.py"
+        other = self.home / "verify_other.py"
+        receipt = self.home / "pulse_verification.json"
+        prior = self.home / "sweep_verification.json"
+        proof = self.home / "Pulse.lean"
+        sources = {file.name: "a" * 64 for file in (proof, verify, prior)}
+        data = {replay.LAB / proof: b"-- edited",
+                replay.LAB / verify: b'"""Check\nREPRO: python3 -B verify_pulse.py --check\n"""',
+                replay.LAB / other: b'"""Other\nREPRO: python3 -B verify_other.py --check\n"""',
+                replay.LAB / prior: b"{}",
+                replay.LAB / receipt: json.dumps(dict(status="lean_kernel_verified", sources=sources)).encode()}
+        graph = self.scan_files(data)
+        for target in (proof, prior):
+            group, = replay.effects(graph, [target], {})
+            self.assertEqual(group["commands"], ["python3 -B verify_pulse.py --check"])
+            self.assertEqual(group["tests"], ["verify_pulse.py"])
+        self.assertFalse(graph.records[receipt])
+
+    def test_saved_proof_chain_selects_all_three_replays_when_live_links_are_lost(self):
+        names = ("blind_refinement", "calibration_drift", "moving_reference")
+        saved = {name: replay.read_manifest(name) for name in names}
+        home = replay.COMPASS / "blind_refinement"
+        for proof in ("Sweep.lean", "Pulse.lean"):
+            groups = {g["case"]: g["commands"] for g in replay.effects(self.g, [home / proof], saved)}
+            self.assertEqual(set(groups), set(names))
+            for name, commands in groups.items():
+                self.assertIn("python3 -B verify.py --check", commands)
+                self.assertTrue(any(f"audit_compass_proofs {name})" in cmd for cmd in commands))
+            for stage in ("sweep", "pulse"):
+                self.assertIn(f"python3 -B verify_{stage}.py --check", groups["blind_refinement"])
+        formalgen = Path("FORMALGEN/formalgen/__init__.py")
+        self.assertIn(str(formalgen), saved["moving_reference"]["supplemental"])
+
+    def test_downstream_record_offers_only_its_documented_local_scripts(self):
+        folder = self.home.parent / "later"
+        receipt = folder / "followup.json"
+        local = folder / "audit.py"
+        self.g.edge(receipt, self.record, "hash_ref")
+        self.g.edge(receipt, local, "hash_ref")
+        self.g.edge(receipt, self.helper, "hash_ref")
+        for p in (local, self.helper, folder / "other.py"):
+            self.g.instructions[p].append(f"python3 -B {p.name} --check")
+        group, = [g for g in replay.effects(self.g, [self.record], {})
+                  if g["directory"] == str(folder)]
+        self.assertEqual(group["commands"], ["python3 -B audit.py --check"])
+        self.assertEqual(group["affected"], ["followup.json"])
+        self.assertIsNone(group["case"])
 
     def test_reverse_impact_includes_tests_but_not_unrelated_experiments(self):
         test = self.home / "test_panel.py"

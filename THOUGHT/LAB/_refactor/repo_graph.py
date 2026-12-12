@@ -137,7 +137,8 @@ class Graph:
         except (SyntaxError, ValueError) as err:
             self.gap(src, getattr(err, "lineno", 0) or 0, "parse", type(err).__name__)
             return
-        for target, line, basis in self.resolver.targets(src, tree):
+        modules = {}
+        for target, line, basis in self.resolver.targets(src, tree, modules=modules):
             self.add(src, target, "imports", basis, line)
         redirected = set()
         if src in AUDIO_INPUTS and AUDIO_LAUNCHER in self.python:
@@ -151,7 +152,7 @@ class Graph:
                     redirected.add(src.parent.parent / dst.parent.name / dst.name)
                 elif dst:
                     self.gap(src, node.lineno, "missing audio input", dst)
-        for target, line in impact.file_loads(tree, src):
+        for target, line in impact.file_loads(tree, src, modules):
             if target in self.python:
                 self.add(src, target, "loads", "explicit", line)
             elif target in redirected:
@@ -220,15 +221,18 @@ class Graph:
         # not exist on disk. Its explicit source paths still tell us which
         # verifier to rerun after an edit breaks a recorded hash match.
         sources = obj.get("sources")
-        verifier = src.with_name("verify.py")
-        if (src.name == "verification.json" and src.is_relative_to(CAT)
-                and obj.get("status") == "lean_kernel_verified" and isinstance(sources, dict)
-                and verifier in self.paths and SHA256.fullmatch(str(sources.get("verify.py")))):
-            for name, sha in sources.items():
-                if name.endswith(".lean") and SHA256.fullmatch(str(sha)):
-                    lean = Path(os.path.normpath(src.parent / name))
-                    if lean.is_relative_to(CAT) and lean in self.paths:
-                        self.add(verifier, lean, "proof_source", "inferred", detail=str(src))
+        receipt = re.fullmatch(r"(?:(\w+)_)?verification\.json", src.name)
+        if (receipt and src.is_relative_to(CAT)
+                and obj.get("status") == "lean_kernel_verified" and isinstance(sources, dict)):
+            stage = receipt[1]
+            verifier = src.with_name(f"verify_{stage}.py" if stage else "verify.py")
+            if verifier in self.paths and SHA256.fullmatch(str(sources.get(verifier.name))):
+                for name, sha in sources.items():
+                    if (not Path(name).is_absolute() and name.endswith((".lean", "verification.json"))
+                            and SHA256.fullmatch(str(sha))):
+                        target = Path(os.path.normpath(src.parent / name))
+                        if target.is_relative_to(CAT) and target in self.paths and target != src:
+                            self.add(verifier, target, "proof_source", "inferred", detail=str(src))
         cert = obj.get("formalgen_certification")
         if isinstance(cert, dict) and isinstance(cert.get("mechanism_file"), str):
             self.add(src, relative(src, cert["mechanism_file"], self.paths), "evidence_for", "explicit")

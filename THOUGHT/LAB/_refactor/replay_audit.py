@@ -44,10 +44,10 @@ class Case:
     drivers: tuple = ()
 
 
-def proof_case(name, revision, drivers, checks, records=()):
+def proof_case(name, revision, drivers, checks, records=(), *, result="results.json"):
     return Case(
         COMPASS / name / "verify.py", revision,
-        ("verification.json", "results.json", *records),
+        ("verification.json", result, *records),
         (*checks, "python3 -B verify.py --check",
          f"(cd ../../../.. && python3 -B -m CAT_CAS.tools.audit_compass_proofs {name})"),
         ("README.md", "../../../_lib/lean/lean-toolchain"),
@@ -57,6 +57,28 @@ def proof_case(name, revision, drivers, checks, records=()):
 # Result-producing commits. Checks are reviewed commands, relative to the
 # experiment directory. These are printed only, never passed to a shell.
 CASES = {
+    "blind_refinement": proof_case(
+        "blind_refinement", "1aff795db611adeb310620be35799f7744d33cbc",
+        ("experiment.py", "apparatus_test.py", "challenge.py", "audit.py", "sweep.py",
+         "verify_sweep.py", "pulse_test.py", "verify_pulse.py", "reuse.py", "test_blind.py"),
+        ("python3 -B experiment.py --check", "python3 -B apparatus_test.py --check",
+         "python3 -B challenge.py --check", "python3 -B audit.py --check",
+         "python3 -B sweep.py --check", "python3 -B verify_sweep.py --check",
+         "python3 -B pulse_test.py --check", "python3 -B verify_pulse.py --check",
+         "python3 -B reuse.py --check", "python3 -B test_blind.py -v"),
+        ("reuse.json", "sweep_verification.json", "pulse_verification.json")),
+    "calibration_drift": proof_case(
+        "calibration_drift", "aef0629903f637293eee7d934608fc4ec57ad9b5",
+        ("experiment.py", "certify.py", "stream.py", "speed.py", "test_drift.py"),
+        ("python3 -B experiment.py --check", "python3 -B certify.py --check",
+         "python3 -B stream.py --check", "python3 -B speed.py --check",
+         "python3 -B test_drift.py -v"), ("speed.json",)),
+    "moving_reference": proof_case(
+        "moving_reference", "eb422218748c92034690cea03928167b9ed5925e",
+        ("experiment.py", "swaps.py", "vote_trials.py", "boundary.py", "test_reference.py"),
+        ("python3 -B experiment.py --check", "python3 -B swaps.py --check",
+         "python3 -B vote_trials.py --check", "python3 -B boundary.py --check",
+         "python3 -B test_reference.py -v"), result="boundary.json"),
     "commitment_distance": Case(
         COMPASS / "commitment_distance/verify.py",
         "993fa12c0cec8d783f4600f9d5316923de1e501d",
@@ -279,8 +301,10 @@ def live(scope=COMPASS):
                 sha = hashlib.sha256(data).hexdigest()
                 if path.suffix == ".py":
                     scanner.code(src, data)
-                    if path.name == "verify.py" and b"REPRO: python3 -B verify.py --check" in data.splitlines():
-                        info.instructions[path].append("python3 -B verify.py --check")
+                    if is_verifier(path):
+                        command = f"python3 -B {path.name} --check"
+                        if f"REPRO: {command}".encode() in data.splitlines():
+                            info.instructions[path].append(command)
                     pending.update(Path(d) for d, kind in db.execute(
                         "SELECT dst,kind FROM edges WHERE src=?", (str(src),)) if kind in CODE)
                 elif path.suffix == ".json":
@@ -402,8 +426,12 @@ def audit(info, names):
     return passed
 
 
+def is_verifier(path):
+    return re.fullmatch(r"verify(?:_\w+)?\.py", path.name) is not None
+
+
 def is_check(path):
-    return path.suffix == ".py" and (path.name == "verify.py" or path.name.startswith("test_")
+    return path.suffix == ".py" and (is_verifier(path) or path.name.startswith("test_")
                                      or path.stem.endswith("_test"))
 
 
@@ -432,7 +460,13 @@ def effects(info, targets, saved, scope=COMPASS):
     for folder, files in sorted(by_dir.items()):
         name, commands = plans.get(folder, (None, ()))
         if not commands:
-            commands = list(dict.fromkeys(c for p in files for c in info.instructions.get(p, ())))
+            # An upstream edit can affect only the saved result in a newer
+            # experiment. Offer its documented local checks without treating
+            # every script named by the receipt as an affected file.
+            local_scripts = {p for record in files for p in info.records.get(record, ())
+                             if p.parent == folder and p.suffix == ".py"}
+            candidates = [*files, *sorted(local_scripts)]
+            commands = list(dict.fromkeys(c for p in candidates for c in info.instructions.get(p, ())))
         groups.append(dict(directory=str(folder), case=name, affected=[p.name for p in files],
                            tests=[p.name for p in files if is_check(p)], commands=list(commands)))
     return groups

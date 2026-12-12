@@ -36,7 +36,12 @@ def path_value(expr, names, depth=0):
     if isinstance(expr, ast.Constant) and isinstance(expr.value, str) and expr.value:
         return Path(expr.value)
     if isinstance(expr, ast.Name):
-        return names.get(expr.id)
+        bound = names.get(expr.id)
+        return bound if isinstance(bound, Path) else None
+    if isinstance(expr, ast.Attribute) and isinstance(expr.value, ast.Name):
+        module = names.get(expr.value.id)
+        if isinstance(module, dict):
+            return module.get(expr.attr)
     if isinstance(expr, ast.BinOp) and isinstance(expr.op, ast.Div):
         left, right = value(expr.left), value(expr.right)
         if left and right:
@@ -122,7 +127,7 @@ def _guarded_path(function, names):
     return None
 
 
-def file_loads(tree, source):
+def file_loads(tree, source, modules=None):
     """Yield possible repo-relative targets. Unknown expressions stay unresolved."""
     names = {"__file__": source}
     for stmt in tree.body:
@@ -147,7 +152,11 @@ def file_loads(tree, source):
         arg = node.args[position] if len(node.args) > position else next(
             (kw.value for kw in node.keywords if kw.arg in ("location", "path_name", "path")), None)
         scope = next((f for f in functions if f.lineno < node.lineno <= f.end_lineno), None)
-        p = path_value(arg, _local_paths(scope, names, node.lineno) if scope else names)
+        visible = names.copy()
+        for alias, (line, paths) in (modules or {}).items():
+            if line < node.lineno and alias not in visible:
+                visible[alias] = paths
+        p = path_value(arg, _local_paths(scope, visible, node.lineno) if scope else visible)
         if p and not p.is_absolute():
             p = Path(os.path.normpath(p))
             if ".." not in p.parts and p.suffix == ".py":
@@ -255,7 +264,7 @@ class ScriptImports:
                 pass
         return self.steps[src]
 
-    def _simulate(self, entry, watch):
+    def _simulate(self, entry, watch, modules=None, prefix=Path()):
         # Each entry starts a fresh interpreter. Imported modules can export
         # path constants and change search order for all later imports.
         roots, loaded, exports, found = [entry.parent], {}, {}, {}
@@ -280,7 +289,17 @@ class ScriptImports:
                         found[node.lineno, key] = dest
                     if dest not in exports and len(exports) < 64:
                         visit(dest, line)
-                    if isinstance(node, ast.ImportFrom):
+                    if isinstance(node, ast.Import) and "." not in key:
+                        # Only expose actual paths exported by the resolved
+                        # module. Never infer a directory from a name like HERE.
+                        alias = next(a.asname or key for a in node.names if a.name == key)
+                        paths = {k: p for k, p in exports.get(dest, {}).items()
+                                 if isinstance(p, Path) and p.is_relative_to(self.root) and ".." not in p.parts}
+                        names[alias] = paths
+                        if src == watch and modules is not None:
+                            relative = {k: prefix / p.relative_to(self.root) for k, p in paths.items()}
+                            modules[alias] = (node.lineno, relative)
+                    elif isinstance(node, ast.ImportFrom):
                         for alias in node.names:
                             names[alias.asname or alias.name] = exports.get(dest, {}).get(alias.name)
 
@@ -298,9 +317,9 @@ class ScriptImports:
                     choices.setdefault(key, set()).add(dest)
         return {key: next(iter(paths)) for key, paths in choices.items() if len(paths) == 1}
 
-    def targets(self, source, tree):
+    def targets(self, source, tree, *, modules=None, prefix=Path()):
         self.steps[source] = tuple(_script_steps(tree))
-        direct, loaded = self._simulate(source, source)
+        direct, loaded = self._simulate(source, source, modules, prefix)
         callers = None
         for name, level, line in imports(tree):
             dest = direct.get((line, name)) if not level else None
@@ -352,14 +371,15 @@ def live_imports(target, depth, warnings):
             except (OSError, SyntaxError, ValueError):
                 warnings.add(f"unreadable: {src}")
                 continue
-            for dest, line, _ in resolver.targets(src, tree):
+            modules = {}
+            for dest, line, _ in resolver.targets(src, tree, modules=modules, prefix=PREFIX):
                 if dest in frontier:
                     paths[src] = ((src, line),) + paths[dest]
                     following.add(src)
                     yield paths[src]
                     break
             if src not in paths:
-                for dest, line in file_loads(tree, PREFIX / src):
+                for dest, line in file_loads(tree, PREFIX / src, modules):
                     if dest and dest.is_relative_to(PREFIX) and dest.relative_to(PREFIX) in frontier:
                         paths[src] = ((src, line),) + paths[dest.relative_to(PREFIX)]
                         following.add(src)

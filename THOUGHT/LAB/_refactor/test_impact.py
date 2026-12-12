@@ -63,6 +63,40 @@ sys.path.insert(0, str(Path(__file__).parent.parent / 'other'))
 """, "other/unique.py": ""}
         self.assertEqual(self.script_imports(sources), set())
 
+    def test_module_path_exports_resolve_imports_and_disambiguate_run_path(self):
+        entry = Path("new/main.py")
+        text = """import bench as env
+sys.path.insert(0, str(env.HERE.parent / 'lib'))
+from formalgen import certify
+run_path(str(env.HERE / 'experiment.py'))
+def shadow(env):
+    run_path(env.HERE / 'experiment.py')
+"""
+        sources = {entry: text, Path("new/bench.py"): "HERE = Path(__file__).resolve().parent",
+                   Path("new/experiment.py"): "", Path("lib/experiment.py"): "",
+                   Path("lib/formalgen/__init__.py"): ""}
+        resolver = impact.ScriptImports(set(sources), impact.LAB, read=lambda p: sources[p].encode())
+        modules = {}
+        tree = ast.parse(text)
+        deps = list(resolver.targets(entry, tree, modules=modules, prefix=impact.PREFIX))
+        self.assertIn((Path("lib/formalgen/__init__.py"), 3, "inferred"), deps)
+        self.assertEqual(list(impact.file_loads(tree, impact.PREFIX / entry, modules)),
+                         [(impact.PREFIX / "new/experiment.py", 4), (None, 6)])
+
+    def test_loader_rejects_late_rebound_or_computed_module_paths(self):
+        source = Path("new/main.py")
+        load = "run_path(bench.HERE / 'experiment.py')"
+        for main, export in [(load + "\nimport bench", "Path(__file__).parent"),
+                             ("import bench\nbench = other\n" + load, "Path(__file__).parent"),
+                             ("import bench\n" + load, "dynamic()")]:
+            tree = ast.parse(main)
+            modules = {}
+            resolver = impact.ScriptImports({source, Path("new/bench.py")}, impact.LAB,
+                                            read=lambda _: ("HERE = " + export).encode())
+            list(resolver.targets(source, tree, modules=modules))
+            line = main.splitlines().index(load) + 1
+            self.assertEqual(list(impact.file_loads(tree, source, modules)), [(None, line)])
+
     def test_live_imports_follow_two_hops_and_ignore_text_matches(self):
         sources = {
             "core.py": b"import test_driver",
