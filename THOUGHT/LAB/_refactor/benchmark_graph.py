@@ -70,7 +70,8 @@ def benchmark(db):
     check("Decoder loaders", {holo / "_archive/deprecated/_autotune.py",
                               holo / "pipeline/04_calibrate/autotune.py"},
           consumers_of("8_modular_decoder.py"), True)
-    entries = set("""
+    deepseek = {"_infinity_engine", "_tape_engine", "_unified"}
+    entries = deepseek | set("""
         1_cross_layer_mera 2_subspace_overlap 3_phase_differential 4_wormhole_compress
         5_wormhole_compressor 6_wormhole_decoder 7_modular_compress 8_modular_decoder
         9_catalytic_graph_loader 10_cavity_sieve 11_tuneable_wormhole 12_memory_hierarchy
@@ -82,6 +83,8 @@ def benchmark(db):
     """.split())
     check("Shared MERA entry points", entries, {
         name for name in entries if mera / f"{name}.py" in sources(pipeline / f"{name}.py", "imports")})
+    check("DeepSeek weight readers", {pipeline / f"{name}.py" for name in deepseek},
+          sources(pipeline / "_deepseek_weights.py", "imports"))
     consumers = set("""
         5_wormhole_compressor 6_wormhole_decoder 7_modular_compress 8_modular_decoder
         9_catalytic_graph_loader 11_tuneable_wormhole 12_memory_hierarchy 13_patch_model

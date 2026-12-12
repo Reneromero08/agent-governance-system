@@ -170,8 +170,9 @@ Python syntax trees. Git's line-ending normalization made three of those 13
 byte-identical in history too. All 29 now share the
 [pipeline implementations](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/).
 The [MERA scripts](../CAT_CAS/4_holographic/33_mera_compression/) retain
-their filenames and command entry points. The graph checks 36 imports,
-including the two model patchers and the expert residual writer.
+their filenames and command entry points. The graph now checks 39 imports,
+including the two model patchers, the expert residual writer and three
+DeepSeek engines.
 
 Autotune imports MERA's `8_modular_decoder.py`, which delegates to the pipeline.
 In a specified module directory it prefers cavity files and falls back to
@@ -387,25 +388,50 @@ rank-one MTP were separate treatments. Replacing only the query projections
 with fresh factors scored 179/494. Key and value outputs are already 128
 wide, so those two single-projection controls retain full possible rank.
 
+### DeepSeek V4 Flash engines · 2026-12-12
+
+The MERA commands for [Infinity](../CAT_CAS/4_holographic/33_mera_compression/_infinity_engine.py),
+[Catalytic](../CAT_CAS/4_holographic/33_mera_compression/_tape_engine.py)
+and [Unified](../CAT_CAS/4_holographic/33_mera_compression/_unified.py)
+export the corresponding EIGEN_HOLO classes and `main` functions. At
+`12f388ef` the three pairs matched by Python syntax tree after resolving
+their different Lab root depths. They duplicated 717 class lines.
+
+All three use the [same reader](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_deepseek_weights.py)
+for flat factors, shared int8 factors, embeddings and norms. The reader
+loads tensors on CPU with `weights_only=True`. Choose the local directory
+with `--model-dir` or `THOUGHT_MODELS_DIR`. The default is
+`EIGEN_HOLO/holo/_models`. Use `--device cpu` to skip CUDA discovery.
+Each tape engine accumulates its own phase. The legacy `GLOBAL_PHASE`
+reports the latest forward pass.
+
+The [CPU fixture](../EIGEN_HOLO/holo/tests/test_deepseek_engines.py)
+uses one synthetic layer, 64 heads, a four-wide residual and two tokens.
+Both weight formats through all six script paths reproduced the original
+forward tensors, statistics keys and generated token IDs in 12 comparisons.
+These checks establish refactor parity. They do not validate a trained
+DeepSeek checkpoint.
+
 ### Review queue
 
-1. **DeepSeek engine pairs.** Under MERA and EIGEN_HOLO's
-   `02_wormhole`, eight file pairs match by Python syntax tree after verifying
-   both `_LAB` assignments reach this Lab and normalizing their depth.
-   Start with `_infinity_engine.py`,
-   `_tape_engine.py` and `_unified.py`. They duplicate 717 lines across
-   three classes. Preserve each command and defer device discovery when
-   importing. Five pairs perform I/O during import. Three define helpers
+1. **Tape normalization.** In `_quantum_attention`, `F.normalize(x, -1)`
+   passes −1 as the norm order and leaves the dimension at 1. On both
+   fixture formats the largest absolute output was 388,554,948,608 for
+   inputs bounded by 3. An isolated run using `dim=-1` instead gave 1.50052.
+   Check the intended norm and axis before changing the experiment.
+
+2. **DeepSeek processing scripts.** Five matching MERA and EIGEN_HOLO
+   pairs perform I/O during import. Three define helpers
    (`_catalytic_offload.py`, `_ds_integrated.py` and `_extract_aux.py`).
    Two run entirely at module level (`_ds_wormhole.py` and
    `_pre_extract_ffn.py`). Isolate these entry points before sharing them.
 
-2. **Older Qwen experiments.** A separate search found 30 direct references
+3. **Older Qwen experiments.** A separate search found 30 direct references
    to the pinned student outside this reader group. Of these, 22 scripts
    have no main guard. Check import-time training, FFI setup and file writes
    before routing those experiments to a live model store. Two paths are
    misrooted in `eigen_buddy_tokenizer.py` and `training/auto_feedback.py`.
 
-3. **CORTEX.** Python rejects a null byte at line 86 of
+4. **CORTEX.** Python rejects a null byte at line 86 of
    `NAVIGATION/CORTEX/semantic/indexer.py`. This is outside Lab scope.
    Check whether the indexer is still used before repairing it.

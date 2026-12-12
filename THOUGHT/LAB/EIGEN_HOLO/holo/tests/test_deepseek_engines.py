@@ -1,0 +1,146 @@
+"""Exercise the three DeepSeek readers offline with one synthetic layer."""
+import importlib
+from pathlib import Path
+import runpy
+import sys
+from types import SimpleNamespace
+
+import pytest
+
+
+torch = pytest.importorskip("torch")
+LAB = Path(__file__).resolve().parents[3]
+MERA = "CAT_CAS.4_holographic.33_mera_compression"
+PIPELINE = "EIGEN_HOLO.holo.weights.pipeline.02_wormhole"
+ENGINES = {
+    "_infinity_engine": "InfinityEngine",
+    "_tape_engine": "CatalyticEngine",
+    "_unified": "UnifiedEngine",
+}
+ATTENTION = "deepseek_v4_flash_attention_k256.holo"
+
+
+def write_model(root, shared):
+    """Keep the real head geometry, with a four-wide residual and rank two."""
+    shards = root / "experts_shards"
+    shards.mkdir(parents=True)
+    torch.save({"w1": {"data": torch.eye(2, dtype=torch.int8), "scale": 0.5}},
+               shards / "svh_shared.holo")
+    table = torch.tensor([[1., -2., 3., 0.5], [0.25, 1., -0.5, 2.]])
+    torch.save({"embed.weight": table, "head.weight": table.flip(0),
+                "layers.0.attn_norm.weight": torch.tensor([0.5, 1., 1.5, 2.]),
+                "layers.0.ffn_norm.weight": torch.ones(4), "norm.weight": torch.ones(4)},
+               root / "ds_aux_weights.holo")
+    weights = {"_svh": {}, "_svh_scales": {}, "_svh_ref": {}} if shared else {}
+    for name, rows, cols in (("wq_a", 2, 4), ("wq_b", 64 * 512, 2),
+                             ("wkv", 512, 4), ("wo_a", 8192, 4)):
+        key = f"layers.0.attn.{name}.weight"
+        left = (torch.arange(rows * 2) % 7 - 3).reshape(rows, 2).to(torch.int8)
+        right = (torch.arange(2 * cols) % 5 - 2).reshape(2, cols).to(torch.int8)
+        scale = 1 / 512 if name == "wo_a" else 1 / 8
+        if shared:
+            weights[key + ".U"] = left
+            weights[key + ".scale"] = scale
+            weights["_svh_ref"][key + ".U"] = name + ".weight.weight"
+            weights["_svh"][name + ".weight"] = right
+            weights["_svh_scales"][name + ".weight"] = 0.25
+        else:
+            weights[key + ".U"] = left.float() * scale
+            weights[key + ".SVh"] = right.float() * 0.25
+    torch.save(weights, root / ATTENTION)
+    return table.unsqueeze(0)
+
+
+@pytest.fixture
+def cpu(tmp_path, monkeypatch):
+    def forbidden(*args, **kwargs):
+        pytest.fail("An explicit CPU run touched CUDA")
+
+    for method in ("is_available", "empty_cache", "memory_allocated"):
+        monkeypatch.setattr(torch.cuda, method, forbidden)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.syspath_prepend(str(LAB))
+    monkeypatch.setenv("THOUGHT_MODELS_DIR", str(tmp_path / "unused"))
+    return tmp_path / "local weights"
+
+
+@pytest.mark.parametrize("name", ENGINES)
+def test_shared_class_forward_and_store_selection(name, cpu, monkeypatch):
+    adapter = importlib.import_module(f"{MERA}.{name}")
+    shared = importlib.import_module(f"{PIPELINE}.{name}")
+    cls = getattr(adapter, ENGINES[name])
+    assert cls is getattr(shared, ENGINES[name])
+    assert adapter.main is shared.main
+    flat, quantized = cpu / "flat", cpu / "shared"
+    x = write_model(flat, False)
+    write_model(quantized, True)
+    first = cls(model_dir=flat, device="cpu")
+    monkeypatch.setenv("THOUGHT_MODELS_DIR", str(quantized))
+    second = cls(device="cpu")
+    assert first.holo == flat and second.holo == adapter.HOLO == shared.HOLO == quantized
+    assert adapter.AUX_PATH == quantized / "ds_aux_weights.holo"
+    assert adapter.SHARDS == quantized / "experts_shards"
+    original = x.clone()
+    one, a = first.forward(x)
+    two, b = second.forward(x)
+    assert a["layers"] == b["layers"] == 1
+    assert torch.isfinite(one).all() and not torch.equal(one, original)
+    torch.testing.assert_close(one, two, rtol=0, atol=0)
+    torch.testing.assert_close(x, original, rtol=0, atol=0)
+    if name == "_tape_engine":
+        assert first.global_phase == second.global_phase == adapter.GLOBAL_PHASE != 0
+        assert not first.ffn
+
+
+@pytest.mark.parametrize("package", [MERA, PIPELINE])
+@pytest.mark.parametrize("name", ENGINES)
+def test_local_command_from_another_directory(name, package, cpu, monkeypatch, capsys):
+    write_model(cpu, True)
+
+    def tokenizer(path, **options):
+        assert Path(path) == cpu and options["local_files_only"]
+        return SimpleNamespace(encode=lambda *a, **kw: torch.tensor([[0, 1]]),
+                               decode=lambda ids, **kw: str(ids))
+
+    monkeypatch.setitem(sys.modules, "transformers", SimpleNamespace(
+        AutoTokenizer=SimpleNamespace(from_pretrained=tokenizer)))
+    script = LAB.joinpath(*package.split("."), name + ".py")
+    monkeypatch.setattr(sys, "argv", [str(script), "--model-dir", str(cpu), "--device", "cpu"])
+    # Exercise the script bootstrap without relying on the test runner's Lab path.
+    monkeypatch.setattr(sys, "path", [p for p in sys.path if p != str(LAB)])
+    before = sys.path.copy()
+    runpy.run_path(str(script), run_name="__main__")
+    assert sys.path == before
+    # Pre-consolidation command outputs at 12f388ef on the same synthetic tensors.
+    expected = {
+        "_infinity_engine": "Generated tokens: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1]",
+        "_tape_engine": "Gen: [1, 1, 1, 1, 1, 1, 1]",
+        "_unified": "Generated: [0, 1, 0, 1, 0, 1, 0, 1, 0]",
+    }
+    assert expected[name] in capsys.readouterr().out
+
+
+def test_optional_ffn_and_selective_expert_shard(cpu):
+    write_model(cpu, True)
+    torch.save({f"layers.0.ffn.shared_experts.w{i}.weight": torch.eye(4) for i in (1, 2, 3)},
+               cpu / "ds_shared_ffn.holo")
+    tape = importlib.import_module(f"{MERA}._tape_engine").CatalyticEngine(model_dir=cpu, device="cpu")
+    x = torch.ones(1, 2, 4)
+    torch.testing.assert_close(tape._ffn(x, 0), torch.nn.functional.silu(x))
+    keys = [f"layers.0.ffn.experts.{i}.w1.weight" for i in (0, 1)]
+    shard = {"_svh_ref": {key + ".U": "w1" for key in keys}}
+    for key in keys:
+        shard[key + ".U"] = torch.eye(2)
+        shard[key + ".scale"] = 0.25
+    torch.save(shard, cpu / "experts_shards/experts_layer_00.holo")
+    inf = importlib.import_module(f"{MERA}._infinity_engine").InfinityEngine(model_dir=cpu, device="cpu")
+    selected = inf._load_experts(0, [1])
+    assert set(selected) == {1}
+    torch.testing.assert_close(selected[1]["w1"], torch.eye(2) * 0.125)
+
+
+def test_missing_input_does_not_create_model_directory(cpu):
+    module = importlib.import_module(f"{PIPELINE}._unified")
+    with pytest.raises(FileNotFoundError, match="svh_shared"):
+        module.UnifiedEngine(model_dir=cpu, device="cpu")
+    assert not cpu.exists()
