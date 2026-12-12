@@ -1,0 +1,112 @@
+{
+  "mechanism_id": "independent_agreement",
+  "title": "Separate complete readings from matching readings",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/independent_instruments/Independent.lean",
+  "entry_object": "partitions",
+  "exit_object": "agreement",
+  "objects": [
+    {
+      "object_id": "partitions",
+      "description": "Balanced partitions and those splitting every opposite pair, modulo complement.",
+      "fields": [
+        {
+          "name": "balanced",
+          "label": "balanced",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "cut_count"
+          },
+          "lower": 6435,
+          "upper": 6435
+        },
+        {
+          "name": "valid",
+          "label": "valid",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "cut_count"
+          },
+          "lower": 128,
+          "upper": 128
+        }
+      ],
+      "witness": {
+        "balanced": 6435,
+        "valid": 128
+      }
+    },
+    {
+      "object_id": "agreement",
+      "description": "Ordered pairs of valid instruments, identified up to complement.",
+      "fields": [
+        {
+          "name": "pairs",
+          "label": "pairs",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "comparison_count"
+          },
+          "lower": 16384,
+          "upper": 16384
+        },
+        {
+          "name": "matched",
+          "label": "matched",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "comparison_count"
+          },
+          "lower": 128,
+          "upper": 128
+        }
+      ],
+      "witness": {
+        "pairs": 16384,
+        "matched": 128
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "independent_agreement",
+      "src": "partitions",
+      "dst": "agreement",
+      "law_expr": "Two complete readings can induce different partitions in the same frame. Compare normalized cuts by equality.",
+      "provenance": "derived",
+      "domain_proof_id": "Independent.different",
+      "assumptions": [
+        "Align the same population states for the evaluator only.",
+        "Reversal of both output labels is immaterial."
+      ]
+    }
+  ]
+}

@@ -52,6 +52,11 @@ a search rule from eight-position rings to widths 16 and 32. A solver
 given the algebra ties the teacher. The report explains which ring
 lengths guarantee an instrument and where the cube appears in the rules.
 
+[Independent instruments](independent_instruments/README.md) compares
+a binary circuit with a continuous filter trained on separate samples.
+Their agreement depends on expressive capacity, a shared persistent
+distinction and the correspondence used to compare states.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

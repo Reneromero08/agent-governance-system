@@ -1,0 +1,112 @@
+{
+  "mechanism_id": "independent_valid",
+  "title": "Characterize complete observations",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/independent_instruments/Independent.lean",
+  "entry_object": "observations",
+  "exit_object": "partitions",
+  "objects": [
+    {
+      "object_id": "observations",
+      "description": "Pair parities on four signs.",
+      "fields": [
+        {
+          "name": "states",
+          "label": "states",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "state_count"
+          },
+          "lower": 16,
+          "upper": 16
+        },
+        {
+          "name": "classes",
+          "label": "classes",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "class_count"
+          },
+          "lower": 8,
+          "upper": 8
+        }
+      ],
+      "witness": {
+        "states": 16,
+        "classes": 8
+      }
+    },
+    {
+      "object_id": "partitions",
+      "description": "Balanced partitions and those splitting every opposite pair, modulo complement.",
+      "fields": [
+        {
+          "name": "balanced",
+          "label": "balanced",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "cut_count"
+          },
+          "lower": 6435,
+          "upper": 6435
+        },
+        {
+          "name": "valid",
+          "label": "valid",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "cut_count"
+          },
+          "lower": 128,
+          "upper": 128
+        }
+      ],
+      "witness": {
+        "balanced": 6435,
+        "valid": 128
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "independent_valid",
+      "src": "observations",
+      "dst": "partitions",
+      "law_expr": "A stable binary reading completes the pair sensor exactly when it separates each opposite pair.",
+      "provenance": "derived",
+      "domain_proof_id": "Independent.identifies",
+      "assumptions": [
+        "The old token represents the six relative signs.",
+        "Readings have a single value at each state across initial loans."
+      ]
+    }
+  ]
+}

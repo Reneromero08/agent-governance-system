@@ -1,0 +1,127 @@
+{
+  "direct": {
+    "dependencies": {
+      "Independent.alignment": [
+        "Quot.sound"
+      ],
+      "Independent.different": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Independent.fibers": [],
+      "Independent.identifies": [],
+      "Independent.odd": [],
+      "Independent.pair_barrier": [],
+      "Independent.pairwise": [],
+      "Independent.restrictions": [],
+      "Independent.reversible": [],
+      "Independent.triple_barrier": []
+    },
+    "lock_sha256": "337440a55a54134903c0650833171bf9338cccb51d58ee0f292869f2a29e14bb",
+    "sha256": "c4e262f9b03f7d66edf811e677a84eb3f82b61f87e60896052cf0810e0cdc952",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "1a2c458d140d876ab36b98d43e97fd7cb5e185993807dcbb69727c2291616441",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "independent_valid.mechanism.json",
+    "mechanism_id": "independent_valid",
+    "mechanism_receipt_hash": "416fa1aa46f04260d01d9d4ef848d9e5ba009dcaa8f04ed41577be43323d0c87",
+    "numerical_results": [
+      {
+        "actual": 16.0,
+        "description": "Exact replay of states",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "states"
+      },
+      {
+        "actual": 8.0,
+        "description": "Exact replay of classes",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "classes"
+      },
+      {
+        "actual": 6435.0,
+        "description": "Exact replay of balanced",
+        "error": null,
+        "passed": true,
+        "predicted": 6435.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "balanced"
+      },
+      {
+        "actual": 128.0,
+        "description": "Exact replay of valid",
+        "error": null,
+        "passed": true,
+        "predicted": 128.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "valid"
+      },
+      {
+        "actual": 8.0,
+        "description": "Exact replay of parity",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "parity"
+      },
+      {
+        "actual": 64.0,
+        "description": "Exact replay of products",
+        "error": null,
+        "passed": true,
+        "predicted": 64.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "products"
+      }
+    ],
+    "record_sha256": "d1a37e6f863e374105aa686ed2f97f1af02763720da76bd6f312173708fc89bd",
+    "upstream_receipt_hash": ""
+  },
+  "metrics": {
+    "balanced": 6435,
+    "classes": 8,
+    "parity": 8,
+    "products": 64,
+    "states": 16,
+    "valid": 128
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "1a2c458d140d876ab36b98d43e97fd7cb5e185993807dcbb69727c2291616441",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "independent_valid.mechanism.json",
+      "mechanism_id": "independent_valid",
+      "mechanism_receipt_hash": "416fa1aa46f04260d01d9d4ef848d9e5ba009dcaa8f04ed41577be43323d0c87",
+      "numerical_tests_passed": 6,
+      "numerical_tests_run": 6,
+      "producer": "formalgen_evidence",
+      "record_sha256": "d1a37e6f863e374105aa686ed2f97f1af02763720da76bd6f312173708fc89bd"
+    },
+    "operation": "evidence_independent_valid",
+    "parent_receipt_hash": "416fa1aa46f04260d01d9d4ef848d9e5ba009dcaa8f04ed41577be43323d0c87",
+    "post_sha256": "db54f370614c6de2bc930b3c530445a1283bb1b66e2cf0e56b70dbb05b56444d",
+    "pre_sha256": "d1a37e6f863e374105aa686ed2f97f1af02763720da76bd6f312173708fc89bd",
+    "pure_catalytic": false,
+    "receipt_hash": "e16f33eea433495e8736682b9df5f42f3ba330341ae77483f61e220a2f29d30b",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

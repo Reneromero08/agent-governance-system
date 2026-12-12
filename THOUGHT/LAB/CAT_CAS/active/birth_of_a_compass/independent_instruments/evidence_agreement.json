@@ -1,0 +1,303 @@
+{
+  "bridge": {
+    "chain_sha256": "de4ab2a01de62be6eae92f54ce65433cc16febc9ef636e7cfa16b3a337434528",
+    "exact_rational": true,
+    "kernel": "lean_kernel_verified",
+    "lean_lock_sha256": "a3d4b5eada28098f51436b6ba5a164509c207a14f4c565bbbac7afebe083ad8a",
+    "proof_ids": [
+      "independent_valid:Independent.identifies",
+      "independent_agreement:Independent.different"
+    ],
+    "witness": [
+      {
+        "d:balanced": 6435.0,
+        "d:valid": 128.0
+      }
+    ]
+  },
+  "coincidences": {
+    "distinct": [
+      8,
+      56,
+      56
+    ],
+    "maps": 1344,
+    "same_independent_target": [
+      "1/8",
+      "1/56",
+      "1/56"
+    ],
+    "uniform_valid": "1/128"
+  },
+  "extension_sha256": "006686a1390c79134c54d4d66f88212d88bff6d0dfbc2ffdef14dedeacfa2b32",
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "2695dd6cb6751123e6a636e1e59c45b3d654ea17398ee4d5d8de55453bef0749",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "independent_agreement.mechanism.json",
+    "mechanism_id": "independent_agreement",
+    "mechanism_receipt_hash": "608c2c14c582f32bcccad75ae3b90c049fe563cbea83eddb3621e4e189c8aa90",
+    "numerical_results": [
+      {
+        "actual": 16384.0,
+        "description": "Exact replay of pairs",
+        "error": null,
+        "passed": true,
+        "predicted": 16384.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "pairs"
+      },
+      {
+        "actual": 128.0,
+        "description": "Exact replay of matched",
+        "error": null,
+        "passed": true,
+        "predicted": 128.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "matched"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of linear",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "linear"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of quadratic",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "quadratic"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of cubic",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "cubic"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of swap",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "swap"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of shuffle",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "shuffle"
+      },
+      {
+        "actual": 5.0,
+        "description": "Exact replay of tied",
+        "error": null,
+        "passed": true,
+        "predicted": 5.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "tied"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of sealed",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sealed"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of weak_linear",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "weak_linear"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of weak_pair",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "weak_pair"
+      },
+      {
+        "actual": 25.0,
+        "description": "Exact replay of cubic_both",
+        "error": null,
+        "passed": true,
+        "predicted": 25.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "cubic_both"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of cubic_b",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "cubic_b"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of swapped_both",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "swapped_both"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of sealed_valid",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sealed_valid"
+      },
+      {
+        "actual": 8192.0,
+        "description": "Exact replay of sensor_rows",
+        "error": null,
+        "passed": true,
+        "predicted": 8192.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sensor_rows"
+      },
+      {
+        "actual": 2048.0,
+        "description": "Exact replay of old_phase_trials",
+        "error": null,
+        "passed": true,
+        "predicted": 2048.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "old_phase_trials"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of repaired",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "repaired"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of aligned",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "aligned"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of baseline",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "baseline"
+      },
+      {
+        "actual": 1344.0,
+        "description": "Exact replay of transforms",
+        "error": null,
+        "passed": true,
+        "predicted": 1344.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transforms"
+      }
+    ],
+    "record_sha256": "936263b6151f9c20cba2816f7b41082dbf002c16f49aa0711d6e1dd9fcb63562",
+    "upstream_receipt_hash": "e16f33eea433495e8736682b9df5f42f3ba330341ae77483f61e220a2f29d30b"
+  },
+  "metrics": {
+    "aligned": 32,
+    "baseline": 0,
+    "cubic": 0,
+    "cubic_b": 32,
+    "cubic_both": 25,
+    "linear": 32,
+    "matched": 128,
+    "old_phase_trials": 2048,
+    "pairs": 16384,
+    "quadratic": 32,
+    "repaired": 32,
+    "sealed": 0,
+    "sealed_valid": 0,
+    "sensor_rows": 8192,
+    "shuffle": 0,
+    "swap": 0,
+    "swapped_both": 32,
+    "tied": 5,
+    "transforms": 1344,
+    "weak_linear": 32,
+    "weak_pair": 0
+  },
+  "proof_sha256": "c4e262f9b03f7d66edf811e677a84eb3f82b61f87e60896052cf0810e0cdc952",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "2695dd6cb6751123e6a636e1e59c45b3d654ea17398ee4d5d8de55453bef0749",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "independent_agreement.mechanism.json",
+      "mechanism_id": "independent_agreement",
+      "mechanism_receipt_hash": "608c2c14c582f32bcccad75ae3b90c049fe563cbea83eddb3621e4e189c8aa90",
+      "numerical_tests_passed": 21,
+      "numerical_tests_run": 21,
+      "producer": "formalgen_evidence",
+      "record_sha256": "936263b6151f9c20cba2816f7b41082dbf002c16f49aa0711d6e1dd9fcb63562"
+    },
+    "operation": "evidence_independent_agreement",
+    "parent_receipt_hash": "608c2c14c582f32bcccad75ae3b90c049fe563cbea83eddb3621e4e189c8aa90",
+    "post_sha256": "8fd02b112d2cef2b58c51233728b0e07a714f756515ece95a788164797fa7b31",
+    "pre_sha256": "936263b6151f9c20cba2816f7b41082dbf002c16f49aa0711d6e1dd9fcb63562",
+    "pure_catalytic": false,
+    "receipt_hash": "c8c570748cac727e97e9d16260afaf44c69bb2fe4b30729cabc43ad08152fac2",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "report_sha256": "73b69703c7b154f25e56083dfdfbe39b5de02be6a08327a8aea089f71d1123c2",
+  "verifier_sha256": "95340c23427f5fce1efbcda596886ec095d415697094ccbe86badea7827c389d"
+}
