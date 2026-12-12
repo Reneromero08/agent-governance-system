@@ -26,6 +26,10 @@ IGNORE_WALK = {".lake", "__pycache__", ".git", "_generated", "target"}
 
 ROLE_DESCRIPTIONS = {
     "active": {
+        "birth_of_a_distinction": (
+            "[The Birth of a Distinction](active/birth_of_a_distinction/README.md)"
+            " - learning and reusing reversible phase measurements"
+        ),
         "c_wall_0_dihedral": "50.14 fold, encoding wall (50_5_10), wall_and_dynamics_audit (E1-E235)",
         "c_wall_2_multitape": "moonshot_core/ C-Wall 0..4 search tree & immutable harness",
         "external_frontiers": "Exp 51 Poseidon, 61-63 live bounty lanes",
