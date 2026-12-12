@@ -1,0 +1,94 @@
+{
+  "mechanism_id": "stopping_mass",
+  "title": "Bound the number of answering suffixes",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/when_to_stop/Stopping.lean",
+  "entry_object": "tree",
+  "exit_object": "budget",
+  "objects": [
+    {
+      "object_id": "tree",
+      "description": "Registered horizon for the binary vote tree.",
+      "fields": [
+        {
+          "name": "horizon",
+          "label": "horizon",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "horizon_count"
+          },
+          "lower": 128,
+          "upper": 128
+        }
+      ],
+      "witness": {
+        "horizon": 128
+      }
+    },
+    {
+      "object_id": "budget",
+      "description": "Initial evidence mass and per-orientation crossing threshold.",
+      "fields": [
+        {
+          "name": "orientations",
+          "label": "orientations",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "orientations_count"
+          },
+          "lower": 2,
+          "upper": 2
+        },
+        {
+          "name": "threshold",
+          "label": "threshold",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "threshold_count"
+          },
+          "lower": 200,
+          "upper": 200
+        }
+      ],
+      "witness": {
+        "orientations": 2,
+        "threshold": 200
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "stopping_mass",
+      "src": "tree",
+      "dst": "budget",
+      "law_expr": "Answering paths times the evidence threshold and denominator are bounded by the sum of current numerators times the number of binary suffixes.",
+      "provenance": "derived",
+      "domain_proof_id": "Stopping.mass",
+      "assumptions": [
+        "Each vote triples one numerator and doubles the common denominator.",
+        "Stop at first passage of an answer or weak-evidence boundary."
+      ]
+    }
+  ]
+}

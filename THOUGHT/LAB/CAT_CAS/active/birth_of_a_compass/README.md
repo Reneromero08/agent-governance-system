@@ -72,6 +72,11 @@ between two unseen pairs. Its disagreement rule matches affine rank
 on these menus. Noisy observations can still produce a unique wrong
 answer, even after the learner picks the right question.
 
+[When to stop](when_to_stop/README.md) tests how long to sample that
+question. Evidence can justify abstaining on shuffled feedback.
+A systematic reversal can instead look exactly like honest feedback
+from a different world.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

@@ -1,0 +1,120 @@
+{
+  "direct": {
+    "dependencies": {
+      "Stopping.decline_mass": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Stopping.fair": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Stopping.indistinguishable": [],
+      "Stopping.mass": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Stopping.partner": [],
+      "Stopping.reliable": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "153b454747d432630d5d5892a39eb0daabb9467fb045053effbfdac3dbf50a03",
+    "sha256": "92b3fdeb59f2ca60eaa376d96b59d445e2a5eb93e13cb73522598bdbcbe83eb5",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "9f7c385a6dc49066e1147ba44e17b8ff1f1e6e17ddbec962010e2d95fe34e04b",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "stopping_mass.mechanism.json",
+    "mechanism_id": "stopping_mass",
+    "mechanism_receipt_hash": "532120a1bdacd50e84a4fc7bb8147b9f800a5e0dcc4599205c3b0fb67cf0631b",
+    "numerical_results": [
+      {
+        "actual": 128.0,
+        "description": "Exact replay of horizon",
+        "error": null,
+        "passed": true,
+        "predicted": 128.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "horizon"
+      },
+      {
+        "actual": 2.0,
+        "description": "Exact replay of orientations",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "orientations"
+      },
+      {
+        "actual": 200.0,
+        "description": "Exact replay of threshold",
+        "error": null,
+        "passed": true,
+        "predicted": 200.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "threshold"
+      },
+      {
+        "actual": 129.0,
+        "description": "Exact replay of histograms",
+        "error": null,
+        "passed": true,
+        "predicted": 129.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "histograms"
+      },
+      {
+        "actual": 64.0,
+        "description": "Exact replay of worst",
+        "error": null,
+        "passed": true,
+        "predicted": 64.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "worst"
+      }
+    ],
+    "record_sha256": "c7c6aa5255f3c07e5bc7e22219f7b25ada5f515673ec87836f052399c8915b88",
+    "upstream_receipt_hash": ""
+  },
+  "metrics": {
+    "histograms": 129,
+    "horizon": 128,
+    "orientations": 2,
+    "threshold": 200,
+    "worst": 64
+  },
+  "path_digest": "cf050f119f716a5f23b7588c915989689d0c885096bfd9f643212dfc71131995",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "9f7c385a6dc49066e1147ba44e17b8ff1f1e6e17ddbec962010e2d95fe34e04b",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "stopping_mass.mechanism.json",
+      "mechanism_id": "stopping_mass",
+      "mechanism_receipt_hash": "532120a1bdacd50e84a4fc7bb8147b9f800a5e0dcc4599205c3b0fb67cf0631b",
+      "numerical_tests_passed": 5,
+      "numerical_tests_run": 5,
+      "producer": "formalgen_evidence",
+      "record_sha256": "c7c6aa5255f3c07e5bc7e22219f7b25ada5f515673ec87836f052399c8915b88"
+    },
+    "operation": "evidence_stopping_mass",
+    "parent_receipt_hash": "532120a1bdacd50e84a4fc7bb8147b9f800a5e0dcc4599205c3b0fb67cf0631b",
+    "post_sha256": "2ce0fd15a9847165e42d923d039263b94e36e1fdce09b30f69c5d0a46ff50ef8",
+    "pre_sha256": "c7c6aa5255f3c07e5bc7e22219f7b25ada5f515673ec87836f052399c8915b88",
+    "pure_catalytic": false,
+    "receipt_hash": "85307a0d2087dd7b34a4d036fb72ee58cfeb4978f45ab867739400cf1958bb30",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

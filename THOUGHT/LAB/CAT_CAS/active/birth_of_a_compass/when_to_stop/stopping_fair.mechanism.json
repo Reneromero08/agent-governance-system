@@ -1,0 +1,94 @@
+{
+  "mechanism_id": "stopping_fair",
+  "title": "Specialize the evidence budget to fair votes",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/when_to_stop/Stopping.lean",
+  "entry_object": "budget",
+  "exit_object": "guarantee",
+  "objects": [
+    {
+      "object_id": "budget",
+      "description": "Initial evidence mass and per-orientation crossing threshold.",
+      "fields": [
+        {
+          "name": "orientations",
+          "label": "orientations",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "orientations_count"
+          },
+          "lower": 2,
+          "upper": 2
+        },
+        {
+          "name": "threshold",
+          "label": "threshold",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "threshold_count"
+          },
+          "lower": 200,
+          "upper": 200
+        }
+      ],
+      "witness": {
+        "orientations": 2,
+        "threshold": 200
+      }
+    },
+    {
+      "object_id": "guarantee",
+      "description": "Upper bound on the percentage of fair paths that issue an answer.",
+      "fields": [
+        {
+          "name": "percent",
+          "label": "percent",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "percent_count"
+          },
+          "lower": 1,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "percent": 1
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "stopping_fair",
+      "src": "budget",
+      "dst": "guarantee",
+      "law_expr": "From unit starting evidence in both directions at most one percent of fair paths can produce an answer.",
+      "provenance": "derived",
+      "domain_proof_id": "Stopping.fair",
+      "assumptions": [
+        "The possible vote strings at a given horizon have equal probability.",
+        "The two initial numerators and common denominator are one."
+      ]
+    }
+  ]
+}
