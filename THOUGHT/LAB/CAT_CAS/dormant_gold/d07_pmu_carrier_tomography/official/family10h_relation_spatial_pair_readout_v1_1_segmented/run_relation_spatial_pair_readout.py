@@ -15,19 +15,19 @@ import relation_spatial_adjudication as synthetic_adjudication
 import relation_spatial_physical_adjudication as physical_adjudication
 import relation_spatial_public as pub
 
-# --- CAT_CAS post-refactor data resolver (Pass 2) ---
-def _resolve_d07_tsv(path_obj: Path) -> Path:
-    if path_obj.exists():
-        return path_obj
-    import sys as _sys
-    for _p in Path(__file__).resolve().parents:
-        if _p.name == 'CAT_CAS' and (_p / '_lib' / 'paths.py').is_file():
-            if str(_p) not in _sys.path:
-                _sys.path.insert(0, str(_p))
-            from _lib.paths import resolve_path as _rp
-            return _rp(path_obj)
-    return path_obj
 
+def _resolve_d07_tsv(path: Path) -> Path:
+    """Prefer local inputs when running a standalone package."""
+    if path.is_file():
+        return path
+    for root in Path(__file__).resolve().parents:
+        if root.name == "CAT_CAS" and (root / "_lib/paths.py").is_file():
+            import sys
+            if str(root.parent) not in sys.path:
+                sys.path.insert(0, str(root.parent))
+            from CAT_CAS._lib.paths import resolve_path
+            return resolve_path(path.absolute())
+    return path
 
 
 HERE = Path(__file__).resolve().parent
@@ -35,7 +35,8 @@ GRAMMAR_JSON = HERE / "RELATION_GRAMMAR.json"
 GRAMMAR_TSV = HERE / "RELATION_GRAMMAR.tsv"
 GRAMMAR_SHA = HERE / "RELATION_GRAMMAR.sha256"
 SCHEDULE_JSON = HERE / "RELATION_SPATIAL_PUBLIC_SCHEDULE.json"
-SCHEDULE_TSV = _resolve_d07_tsv(HERE / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv")
+# Outputs stay local. Only readers can fall back to the shared schedule.
+SCHEDULE_TSV = HERE / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv"
 SCHEDULE_SHA = HERE / "RELATION_SPATIAL_PUBLIC_SCHEDULE.sha256"
 MANIFEST_JSON = HERE / "RELATION_SPATIAL_IMPLEMENTATION_MANIFEST.json"
 MANIFEST_SHA = HERE / "RELATION_SPATIAL_IMPLEMENTATION_MANIFEST.sha256"
@@ -169,7 +170,7 @@ def run_runtime_build(schedule: dict[str, Any]) -> dict[str, Any]:
     if SYNTHETIC_OUTPUT.exists():
         shutil.rmtree(SYNTHETIC_OUTPUT)
     synthetic = (
-        run(["wsl.exe", "--", wsl_path(RUNTIME_BIN), "--synthetic-execute-schedule", wsl_path(SCHEDULE_TSV), wsl_path(SYNTHETIC_OUTPUT)], timeout=1200)
+        run(["wsl.exe", "--", wsl_path(RUNTIME_BIN), "--synthetic-execute-schedule", wsl_path(_resolve_d07_tsv(SCHEDULE_TSV)), wsl_path(SYNTHETIC_OUTPUT)], timeout=1200)
         if runtime_compile["passed"]
         else {"returncode": 1, "stdout": "", "stderr": "runtime compile failed"}
     )
@@ -385,7 +386,7 @@ def validate_artifacts() -> dict[str, Any]:
     source_hashes = json.loads(SOURCE_HASHES_JSON.read_text(encoding="utf-8"))
     if GRAMMAR_SHA.read_text(encoding="utf-8").strip() != pub.sha256_file(GRAMMAR_JSON):
         failures.append("grammar sha sidecar mismatch")
-    if SCHEDULE_SHA.read_text(encoding="utf-8").strip() != pub.sha256_file(SCHEDULE_TSV):
+    if SCHEDULE_SHA.read_text(encoding="utf-8").strip() != pub.sha256_file(_resolve_d07_tsv(SCHEDULE_TSV)):
         failures.append("schedule TSV sha sidecar mismatch")
     if MANIFEST_SHA.read_text(encoding="utf-8").strip() != pub.sha256_file(MANIFEST_JSON):
         failures.append("manifest sha sidecar mismatch")
@@ -393,7 +394,7 @@ def validate_artifacts() -> dict[str, Any]:
         failures.append("grammar validation failed")
     if not pub.validate_schedule(schedule, grammar)["passed"]:
         failures.append("schedule validation failed")
-    if not pub.validate_tsv(SCHEDULE_TSV, schedule)["passed"]:
+    if not pub.validate_tsv(_resolve_d07_tsv(SCHEDULE_TSV), schedule)["passed"]:
         failures.append("schedule TSV validation failed")
     if schedule_manifest.get("schedule_manifest_sha256") != pub.digest({k: v for k, v in schedule_manifest.items() if k != "schedule_manifest_sha256"}):
         failures.append("schedule manifest digest mismatch")

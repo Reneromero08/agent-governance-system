@@ -23,6 +23,20 @@ from typing import Any, Iterator
 import relation_spatial_public as pub
 
 
+def _resolve_d07_tsv(path: Path) -> Path:
+    """Prefer local inputs when running a standalone package."""
+    if path.is_file():
+        return path
+    for root in Path(__file__).resolve().parents:
+        if root.name == "CAT_CAS" and (root / "_lib/paths.py").is_file():
+            import sys
+            if str(root.parent) not in sys.path:
+                sys.path.insert(0, str(root.parent))
+            from CAT_CAS._lib.paths import resolve_path
+            return resolve_path(path.absolute())
+    return path
+
+
 AUTHORITY_ENV = "FAMILY10H_RELATION_SPATIAL_LIVE_AUTHORITY"
 SOURCE_AUTHORITY_ENV = "FAMILY10H_RELATION_SPATIAL_SOURCE_AUTHORITY_COMMIT"
 FREEZE_COMMIT_ENV = "FAMILY10H_RELATION_SPATIAL_FREEZE_COMMIT"
@@ -260,7 +274,12 @@ def validate_source_root(source_root: Path) -> dict[str, Any]:
         "relation_spatial_live_controller.py",
         "run_relation_spatial_pair_readout.py",
     ]
-    missing = [name for name in required if not (source_root / name).exists()]
+    schedule_input = _resolve_d07_tsv(source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv")
+    missing = [
+        name for name in required
+        if not (schedule_input if name == "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv"
+                else source_root / name).exists()
+    ]
     failures.extend(f"missing {name}" for name in missing)
     if missing:
         return {"passed": False, "failures": failures, "required_file_count": len(required)}
@@ -280,7 +299,7 @@ def validate_source_root(source_root: Path) -> dict[str, Any]:
     if grammar.get("grammar_sha256") != digest_without(grammar, "grammar_sha256"):
         failures.append("canonical grammar digest mismatch")
 
-    schedule_tsv_sha = pub.sha256_file(source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv")
+    schedule_tsv_sha = pub.sha256_file(schedule_input)
     if schedule_tsv_sha != (source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.sha256").read_text(encoding="utf-8").strip():
         failures.append("expanded schedule TSV sha sidecar mismatch")
     if schedule_manifest.get("schema") != "FAMILY10H_RELATION_SPATIAL_PUBLIC_SCHEDULE_MANIFEST_V3":
@@ -397,7 +416,7 @@ def artifact_identity(source_root: Path) -> dict[str, Any]:
     return {
         "grammar_file_sha256": pub.sha256_file(source_root / "RELATION_GRAMMAR.json"),
         "grammar_canonical_sha256": grammar.get("grammar_sha256"),
-        "schedule_tsv_sha256": pub.sha256_file(source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv"),
+        "schedule_tsv_sha256": pub.sha256_file(_resolve_d07_tsv(source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv")),
         "schedule_canonical_sha256": schedule_manifest.get("canonical_schedule_sha256"),
         "schedule_manifest_sha256": schedule_manifest.get("schedule_manifest_sha256"),
         "manifest_file_sha256": pub.sha256_file(source_root / "RELATION_SPATIAL_IMPLEMENTATION_MANIFEST.json"),
@@ -460,7 +479,7 @@ def runtime_refusal_probe(source_root: Path) -> dict[str, Any]:
     command, launch_mode = runtime_command(
         source_root,
         runtime,
-        ["--execute-schedule", source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv", source_root / "_no_live_output"],
+        ["--execute-schedule", _resolve_d07_tsv(source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv"), source_root / "_no_live_output"],
     )
     completed = subprocess.run(
         command,
@@ -1281,7 +1300,7 @@ def execute_authorized(source_root: Path, output_root: Path) -> dict[str, Any]:
     command, launch_mode = runtime_command(
         source_root,
         runtime,
-        [runtime_mode, source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv", output_root],
+        [runtime_mode, _resolve_d07_tsv(source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv"), output_root],
     )
     completed = subprocess.run(command, text=True, capture_output=True, check=False, timeout=3600, env=env)
     schedule = pub.build_schedule(read_json(source_root / "RELATION_GRAMMAR.json"))

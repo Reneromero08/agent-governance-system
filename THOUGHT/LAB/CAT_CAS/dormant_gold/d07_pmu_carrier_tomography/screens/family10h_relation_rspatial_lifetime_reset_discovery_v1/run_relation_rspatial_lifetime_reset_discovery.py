@@ -156,7 +156,17 @@ def copy_segmented_source() -> None:
         "relation_spatial_target.py",
     ]
     for name in include:
-        shutil.copy2(SEGMENTED_ROOT / name, SOURCE_ROOT / name)
+        source = SEGMENTED_ROOT / name
+        if not source.is_file():
+            source = SEGMENTED_ROOT.parent.parent / "official" / SEGMENTED_ROOT.name / name
+        if name == "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv" and not source.is_file():
+            import sys
+            lab = Path(__file__).resolve().parents[5]
+            if str(lab) not in sys.path:
+                sys.path.insert(0, str(lab))
+            from CAT_CAS._lib.paths import resolve_path
+            source = resolve_path(source)
+        shutil.copy2(source, SOURCE_ROOT / name)
 
 
 def patch_runtime_for_rspatial_lifetime_reset() -> None:

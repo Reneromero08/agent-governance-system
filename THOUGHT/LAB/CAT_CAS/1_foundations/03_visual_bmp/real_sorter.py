@@ -190,6 +190,9 @@ def solve_maze_catalytic(tape: CatalyticBmpTape, tracker: CleanMemoryTracker, st
 if __name__ == "__main__":
     base_dir = os.path.dirname(__file__)
     bmp_path = os.path.join(base_dir, "workspace", "fractal.bmp")
+    if not os.path.exists(bmp_path):
+        from generate_bmp import generate_gradient_bmp
+        generate_gradient_bmp(bmp_path)
     
     tracker = CleanMemoryTracker(limit_bytes=64)
     tape = CatalyticBmpTape(bmp_path)

@@ -45,6 +45,11 @@ def _load_aliases() -> List[Tuple[str, str]]:
             data = json.loads(alias_file.read_text(encoding="utf-8"))
             if isinstance(data, dict):
                 raw_map = data.get("aliases", data) if isinstance(data.get("aliases"), dict) else data
+        # Read aliases for the six shared family10h inputs are independent of
+        # the historical move ledger. Writers must use package-local paths.
+        schedules = lib_dir() / "family10h_schedule_aliases.json"
+        if schedules.is_file():
+            raw_map.update(json.loads(schedules.read_text(encoding="utf-8")))
         # Normalize slashes and sort longest old_prefix first for exact boundary matching
         items = [
             (str(k).replace("\\", "/").strip("/"), str(v).replace("\\", "/").strip("/"))

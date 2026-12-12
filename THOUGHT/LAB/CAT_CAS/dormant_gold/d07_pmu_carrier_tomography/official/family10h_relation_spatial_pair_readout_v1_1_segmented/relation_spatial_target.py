@@ -22,20 +22,19 @@ from typing import Any, Iterator
 
 import relation_spatial_public as pub
 
-# --- CAT_CAS post-refactor data resolver (Pass 2) ---
-def _resolve_d07_tsv(path_obj: Path) -> Path:
-    if path_obj.exists():
-        return path_obj
-    import sys as _sys
-    for _p in Path(__file__).resolve().parents:
-        if _p.name == 'CAT_CAS' and (_p / '_lib' / 'paths.py').is_file():
-            if str(_p) not in _sys.path:
-                _sys.path.insert(0, str(_p))
-            from _lib.paths import resolve_path as _rp
-            return _rp(path_obj)
-    return path_obj
 
-
+def _resolve_d07_tsv(path: Path) -> Path:
+    """Prefer local inputs when running a standalone package."""
+    if path.is_file():
+        return path
+    for root in Path(__file__).resolve().parents:
+        if root.name == "CAT_CAS" and (root / "_lib/paths.py").is_file():
+            import sys
+            if str(root.parent) not in sys.path:
+                sys.path.insert(0, str(root.parent))
+            from CAT_CAS._lib.paths import resolve_path
+            return resolve_path(path.absolute())
+    return path
 
 AUTHORITY_ENV = "FAMILY10H_RELATION_SPATIAL_LIVE_AUTHORITY"
 SOURCE_AUTHORITY_ENV = "FAMILY10H_RELATION_SPATIAL_SOURCE_AUTHORITY_COMMIT"
@@ -274,7 +273,12 @@ def validate_source_root(source_root: Path) -> dict[str, Any]:
         "relation_spatial_live_controller.py",
         "run_relation_spatial_pair_readout.py",
     ]
-    missing = [name for name in required if not (source_root / name).exists()]
+    schedule_input = _resolve_d07_tsv(source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv")
+    missing = [
+        name for name in required
+        if not (schedule_input if name == "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv"
+                else source_root / name).exists()
+    ]
     failures.extend(f"missing {name}" for name in missing)
     if missing:
         return {"passed": False, "failures": failures, "required_file_count": len(required)}
@@ -294,7 +298,7 @@ def validate_source_root(source_root: Path) -> dict[str, Any]:
     if grammar.get("grammar_sha256") != digest_without(grammar, "grammar_sha256"):
         failures.append("canonical grammar digest mismatch")
 
-    schedule_tsv_sha = pub.sha256_file(_resolve_d07_tsv(source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv"))
+    schedule_tsv_sha = pub.sha256_file(schedule_input)
     if schedule_tsv_sha != (source_root / "RELATION_SPATIAL_PUBLIC_SCHEDULE.sha256").read_text(encoding="utf-8").strip():
         failures.append("expanded schedule TSV sha sidecar mismatch")
     if schedule_manifest.get("schema") != "FAMILY10H_RELATION_SPATIAL_PUBLIC_SCHEDULE_MANIFEST_V3":

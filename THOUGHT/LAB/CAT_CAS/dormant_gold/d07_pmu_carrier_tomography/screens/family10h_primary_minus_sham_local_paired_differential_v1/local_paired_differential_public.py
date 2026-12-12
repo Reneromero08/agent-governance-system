@@ -64,8 +64,25 @@ def carrier_state_root() -> Path:
     return package_root().parent
 
 
+def _resolve_d07_tsv(path: Path) -> Path:
+    """Prefer local inputs when running a standalone package."""
+    if path.is_file():
+        return path
+    for root in Path(__file__).resolve().parents:
+        if root.name == "CAT_CAS" and (root / "_lib/paths.py").is_file():
+            import sys
+            if str(root.parent) not in sys.path:
+                sys.path.insert(0, str(root.parent))
+            from CAT_CAS._lib.paths import resolve_path
+            return resolve_path(path.absolute())
+    return path
+
+
 def segmented_package_root() -> Path:
-    return carrier_state_root() / SEGMENTED_PACKAGE_ID
+    local = carrier_state_root() / SEGMENTED_PACKAGE_ID
+    if local.is_dir():
+        return local
+    return carrier_state_root().parent / "official" / SEGMENTED_PACKAGE_ID
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -86,7 +103,7 @@ def write_json(path: Path, value: Any) -> None:
 
 
 def read_segmented_schedule_rows() -> tuple[list[str], list[dict[str, str]]]:
-    schedule = segmented_package_root() / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv"
+    schedule = _resolve_d07_tsv(segmented_package_root() / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv")
     with schedule.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle, delimiter="\t")
         fields = reader.fieldnames
@@ -221,7 +238,7 @@ def freeze_package_manifest(schedule_manifest: dict[str, Any]) -> dict[str, Any]
         "RELATION_SPATIAL_IMPLEMENTATION_MANIFEST.json": sha256_file(
             segmented / "RELATION_SPATIAL_IMPLEMENTATION_MANIFEST.json"
         ),
-        "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv": sha256_file(segmented / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv"),
+        "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv": sha256_file(_resolve_d07_tsv(segmented / "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv")),
         "RELATION_GRAMMAR.json": sha256_file(segmented / "RELATION_GRAMMAR.json"),
     }
     contract = threshold_contract()

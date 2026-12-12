@@ -33,7 +33,9 @@ Thumbs.db
 .DS_Store
 
 # NOTE: workspace/ holds a few tracked fixtures (exp 02/03) and is intentionally
-# NOT ignored here; its regenerable BMP/artifacts are handled per-experiment.
+# NOT ignored here. Only these generated BMPs are archived.
+/1_foundations/03_visual_bmp/workspace/fractal.bmp
+/1_foundations/03_visual_bmp/workspace/fractal_dirty.bmp
 
 # Compiled probe binaries inside 50_7_wall_and_dynamics_audit (sources stay tracked)
 active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/e101_walksat
