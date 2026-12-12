@@ -1,0 +1,278 @@
+{
+  "bridge": {
+    "chain_sha256": "40be88c113195d3ceda02e6756e24830affdcaf86b83680cc4e5157a1dd6c422",
+    "exact_rational": true,
+    "kernel": "lean_kernel_verified",
+    "lean_lock_sha256": "87128ce2ebfa82eba6bbd1fb6f52d59ada16197529dcf27a554cdab8faa16d96",
+    "proof_ids": [
+      "objective_one:Objectives.one",
+      "objective_persistent:Objectives.persistent"
+    ],
+    "witness": [
+      {
+        "d:goals": 16.0,
+        "d:mismatches": 4.0,
+        "d:states": 16.0
+      }
+    ]
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "6df4c5cdb2a3346a06c95ed0bad0867e62e1c149627720661a249506e8cd2f7e",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "objective_persistent.mechanism.json",
+    "mechanism_id": "objective_persistent",
+    "mechanism_receipt_hash": "9315d2c8dda85c6d9692dfbfb1f74ac56b600dc2fc2bcdf29dd1837937bd15b9",
+    "numerical_results": [
+      {
+        "actual": 16.0,
+        "description": "Exact replay of states",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "states"
+      },
+      {
+        "actual": 16.0,
+        "description": "Exact replay of goals",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "goals"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of mismatches",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "mismatches"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of h1",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "h1"
+      },
+      {
+        "actual": 31.0,
+        "description": "Exact replay of h2",
+        "error": null,
+        "passed": true,
+        "predicted": 31.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "h2"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of h4",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "h4"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of h8",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "h8"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of disabled",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "disabled"
+      },
+      {
+        "actual": 4.0,
+        "description": "Exact replay of shuffled",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "shuffled"
+      },
+      {
+        "actual": 17.0,
+        "description": "Exact replay of even",
+        "error": null,
+        "passed": true,
+        "predicted": 17.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "even"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of anchor",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "anchor"
+      },
+      {
+        "actual": 128.0,
+        "description": "Exact replay of h2_matches",
+        "error": null,
+        "passed": true,
+        "predicted": 128.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "h2_matches"
+      },
+      {
+        "actual": 128.0,
+        "description": "Exact replay of h4_matches",
+        "error": null,
+        "passed": true,
+        "predicted": 128.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "h4_matches"
+      },
+      {
+        "actual": 128.0,
+        "description": "Exact replay of h8_matches",
+        "error": null,
+        "passed": true,
+        "predicted": 128.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "h8_matches"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of off_full",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "off_full"
+      },
+      {
+        "actual": 32.0,
+        "description": "Exact replay of seen",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "seen"
+      },
+      {
+        "actual": 90.0,
+        "description": "Exact replay of reversed_starts",
+        "error": null,
+        "passed": true,
+        "predicted": 90.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reversed_starts"
+      },
+      {
+        "actual": 15.0,
+        "description": "Exact replay of reversed_runs",
+        "error": null,
+        "passed": true,
+        "predicted": 15.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reversed_runs"
+      },
+      {
+        "actual": 8192.0,
+        "description": "Exact replay of sensor_rows",
+        "error": null,
+        "passed": true,
+        "predicted": 8192.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sensor_rows"
+      },
+      {
+        "actual": 2048.0,
+        "description": "Exact replay of old_phase_trials",
+        "error": null,
+        "passed": true,
+        "predicted": 2048.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "old_phase_trials"
+      }
+    ],
+    "record_sha256": "7cac0af69f4b89c9ec3a86d2ad72a589fa0b99ade1bc1b1afac08131bc36df21",
+    "upstream_receipt_hash": "5e2c0b5bbd132f9fbce83a5e86213f823769d2246f3fa5710913b59daa0b8088"
+  },
+  "metrics": {
+    "anchor": 32,
+    "disabled": 0,
+    "even": 17,
+    "goals": 16,
+    "h1": 0,
+    "h2": 31,
+    "h2_matches": 128,
+    "h4": 32,
+    "h4_matches": 128,
+    "h8": 32,
+    "h8_matches": 128,
+    "mismatches": 0,
+    "off_full": 0,
+    "old_phase_trials": 2048,
+    "reversed_runs": 15,
+    "reversed_starts": 90,
+    "seen": 32,
+    "sensor_rows": 8192,
+    "shuffled": 4,
+    "states": 16
+  },
+  "proof_sha256": "4e0f603043f5b80d74ad9a228b61745fb8847c2217b4c6dc6fbd803f68801f8d",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "6df4c5cdb2a3346a06c95ed0bad0867e62e1c149627720661a249506e8cd2f7e",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "objective_persistent.mechanism.json",
+      "mechanism_id": "objective_persistent",
+      "mechanism_receipt_hash": "9315d2c8dda85c6d9692dfbfb1f74ac56b600dc2fc2bcdf29dd1837937bd15b9",
+      "numerical_tests_passed": 20,
+      "numerical_tests_run": 20,
+      "producer": "formalgen_evidence",
+      "record_sha256": "7cac0af69f4b89c9ec3a86d2ad72a589fa0b99ade1bc1b1afac08131bc36df21"
+    },
+    "operation": "evidence_objective_persistent",
+    "parent_receipt_hash": "9315d2c8dda85c6d9692dfbfb1f74ac56b600dc2fc2bcdf29dd1837937bd15b9",
+    "post_sha256": "4851fefa03fd82a38e2e735226f5d70416a69e5689954439f41afc419cb86a99",
+    "pre_sha256": "7cac0af69f4b89c9ec3a86d2ad72a589fa0b99ade1bc1b1afac08131bc36df21",
+    "pure_catalytic": false,
+    "receipt_hash": "28b4a563c4cbfcc848666f6f22d28fbf0f22066b89261a175d7ef6024fd7a2db",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "report_sha256": "576b8510eb05242db5bfd3e5812b5e64c145d3dcfa7495370a1915dca7460c17",
+  "verifier_sha256": "ba90852e05fe8501893710f7dcf51ee2778b286411c1239b69591b49939e3d1b"
+}

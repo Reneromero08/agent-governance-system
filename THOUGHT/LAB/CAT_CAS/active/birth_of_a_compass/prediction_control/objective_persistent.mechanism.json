@@ -1,0 +1,148 @@
+{
+  "mechanism_id": "objective_persistent",
+  "title": "Identify action rule from step two onward",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/prediction_control/Objectives.lean",
+  "entry_object": "one_step",
+  "exit_object": "later",
+  "objects": [
+    {
+      "object_id": "one_step",
+      "description": "Per-goal disagreement between the slow sign and the optimal one-step action.",
+      "fields": [
+        {
+          "name": "states",
+          "label": "states",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "states_count"
+          },
+          "lower": 16,
+          "upper": 16
+        },
+        {
+          "name": "goals",
+          "label": "goals",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "goals_count"
+          },
+          "lower": 16,
+          "upper": 16
+        },
+        {
+          "name": "mismatches",
+          "label": "mismatches",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "mismatches_count"
+          },
+          "lower": 4,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "states": 16,
+        "goals": 16,
+        "mismatches": 4
+      }
+    },
+    {
+      "object_id": "later",
+      "description": "Per-goal disagreement at two steps, with strict dominance thereafter.",
+      "fields": [
+        {
+          "name": "states",
+          "label": "states",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "states_count"
+          },
+          "lower": 16,
+          "upper": 16
+        },
+        {
+          "name": "goals",
+          "label": "goals",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "goals_count"
+          },
+          "lower": 16,
+          "upper": 16
+        },
+        {
+          "name": "mismatches",
+          "label": "mismatches",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "mismatches_count"
+          },
+          "lower": 0,
+          "upper": 0
+        }
+      ],
+      "witness": {
+        "states": 16,
+        "goals": 16,
+        "mismatches": 0
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "objective_persistent",
+      "src": "one_step",
+      "dst": "later",
+      "law_expr": "The first sign determines the optimal action at every integer horizon from two onward.",
+      "provenance": "derived",
+      "domain_proof_id": "Objectives.persistent",
+      "assumptions": [
+        "Keep the same fully controllable signs and goals.",
+        "Independent drift raises the four correlations to the horizon power."
+      ]
+    }
+  ]
+}

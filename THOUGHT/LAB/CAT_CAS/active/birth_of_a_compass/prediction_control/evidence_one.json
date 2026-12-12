@@ -1,0 +1,144 @@
+{
+  "direct": {
+    "dependencies": {
+      "Objectives.alias_cut": [],
+      "Objectives.anchor": [],
+      "Objectives.criterion": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Objectives.disabled": [],
+      "Objectives.grows": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Objectives.one": [],
+      "Objectives.passive_gap": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Objectives.persistent": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Objectives.transfer": []
+    },
+    "lock_sha256": "aed0a874e37cca4301c10126ed53fd3c43ecc7933913de813c7c0204e5a5cbca",
+    "sha256": "4e0f603043f5b80d74ad9a228b61745fb8847c2217b4c6dc6fbd803f68801f8d",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "83691620fa31cea0be32b1ffaaae604652525f532969d2f0f592e9d8e20136de",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "objective_one.mechanism.json",
+    "mechanism_id": "objective_one",
+    "mechanism_receipt_hash": "e49c77cc329463b4df4e69c9bcbe70926c8af1541e53c993e8c794e748ae69d0",
+    "numerical_results": [
+      {
+        "actual": 16.0,
+        "description": "Exact replay of states",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "states"
+      },
+      {
+        "actual": 16.0,
+        "description": "Exact replay of goals",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "goals"
+      },
+      {
+        "actual": 4.0,
+        "description": "Exact replay of mismatches",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "mismatches"
+      },
+      {
+        "actual": 32767.0,
+        "description": "Exact replay of partitions",
+        "error": null,
+        "passed": true,
+        "predicted": 32767.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "partitions"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact replay of saturating",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "saturating"
+      },
+      {
+        "actual": 96.0,
+        "description": "Exact replay of h1_matches",
+        "error": null,
+        "passed": true,
+        "predicted": 96.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "h1_matches"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of h1_full",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "h1_full"
+      }
+    ],
+    "record_sha256": "5ac2e40ea0448e2ffbc3eaa0b52324b6e2d14f844f8772cad208d2164fd21c59",
+    "upstream_receipt_hash": ""
+  },
+  "metrics": {
+    "goals": 16,
+    "h1_full": 0,
+    "h1_matches": 96,
+    "mismatches": 4,
+    "partitions": 32767,
+    "saturating": 1,
+    "states": 16
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "83691620fa31cea0be32b1ffaaae604652525f532969d2f0f592e9d8e20136de",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "objective_one.mechanism.json",
+      "mechanism_id": "objective_one",
+      "mechanism_receipt_hash": "e49c77cc329463b4df4e69c9bcbe70926c8af1541e53c993e8c794e748ae69d0",
+      "numerical_tests_passed": 7,
+      "numerical_tests_run": 7,
+      "producer": "formalgen_evidence",
+      "record_sha256": "5ac2e40ea0448e2ffbc3eaa0b52324b6e2d14f844f8772cad208d2164fd21c59"
+    },
+    "operation": "evidence_objective_one",
+    "parent_receipt_hash": "e49c77cc329463b4df4e69c9bcbe70926c8af1541e53c993e8c794e748ae69d0",
+    "post_sha256": "cd76eb336e0a1a79c350e68987c456d2091eb3bb6132e6f19ca78960e795f0ff",
+    "pre_sha256": "5ac2e40ea0448e2ffbc3eaa0b52324b6e2d14f844f8772cad208d2164fd21c59",
+    "pure_catalytic": false,
+    "receipt_hash": "5e2c0b5bbd132f9fbce83a5e86213f823769d2246f3fa5710913b59daa0b8088",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

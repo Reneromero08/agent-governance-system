@@ -57,6 +57,11 @@ a binary circuit with a continuous filter trained on separate samples.
 Their agreement depends on expressive capacity, a shared persistent
 distinction and the correspondence used to compare states.
 
+[Prediction and control](prediction_control/README.md) removes the
+shared training objective. With full control the two optimal bits
+coincide from step two onward. Hiding half the starting states reveals
+how perfect training agreement can reverse on every test state.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

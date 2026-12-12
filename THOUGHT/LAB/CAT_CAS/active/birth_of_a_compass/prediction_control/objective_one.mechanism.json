@@ -1,0 +1,148 @@
+{
+  "mechanism_id": "objective_one",
+  "title": "Identify one-step action rule",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/prediction_control/Objectives.lean",
+  "entry_object": "world",
+  "exit_object": "one_step",
+  "objects": [
+    {
+      "object_id": "world",
+      "description": "All current signs and goal configurations for full actuation.",
+      "fields": [
+        {
+          "name": "states",
+          "label": "states",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "states_count"
+          },
+          "lower": 16,
+          "upper": 16
+        },
+        {
+          "name": "goals",
+          "label": "goals",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "goals_count"
+          },
+          "lower": 16,
+          "upper": 16
+        },
+        {
+          "name": "coordinates",
+          "label": "coordinates",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "sign_count"
+          },
+          "lower": 4,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "states": 16,
+        "goals": 16,
+        "coordinates": 4
+      }
+    },
+    {
+      "object_id": "one_step",
+      "description": "Per-goal disagreement between the slow sign and the optimal one-step action.",
+      "fields": [
+        {
+          "name": "states",
+          "label": "states",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "states_count"
+          },
+          "lower": 16,
+          "upper": 16
+        },
+        {
+          "name": "goals",
+          "label": "goals",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "goals_count"
+          },
+          "lower": 16,
+          "upper": 16
+        },
+        {
+          "name": "mismatches",
+          "label": "mismatches",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "mismatches_count"
+          },
+          "lower": 4,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "states": 16,
+        "goals": 16,
+        "mismatches": 4
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "objective_one",
+      "src": "world",
+      "dst": "one_step",
+      "law_expr": "The optimal one-step action follows the majority of the first three goal matches.",
+      "provenance": "derived",
+      "domain_proof_id": "Objectives.one",
+      "assumptions": [
+        "An action keeps or reverses all four signs before independent drift.",
+        "The expected signed contributions are proportional to 92, 70, 46 and 20."
+      ]
+    }
+  ]
+}
