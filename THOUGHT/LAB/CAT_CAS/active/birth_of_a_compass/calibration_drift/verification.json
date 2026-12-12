@@ -1,0 +1,131 @@
+{
+  "code": "9c187c40c922fcea7751ccd60143020d2fc9afd7083aec5f1ded1e189df6a4d0",
+  "dependencies": {
+    "Measurement.allMatch": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.compareRoot": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.dark": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.firstPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Measurement.invisible": [
+      "propext"
+    ],
+    "Measurement.leastNew": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Measurement.liveAlternative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.necessaryTest": [
+      "propext"
+    ],
+    "Measurement.oneLevel": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.periodPositive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.pipeline": [
+      "propext"
+    ],
+    "Measurement.stopAtZero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.strictProgress": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Renewal.age": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Renewal.backward": [],
+    "Renewal.capacityIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Renewal.certificate": [
+      "Quot.sound"
+    ],
+    "Renewal.earliest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Renewal.exactQuota": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Renewal.fullPanel": [],
+    "Renewal.nextFits": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Renewal.noneOverdue": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Renewal.oneFault": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Renewal.reference": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Renewal.renewStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Renewal.renewalSchedule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Renewal.stream": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Renewal.tallies": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Renewal.uncovered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Renewal.withinBudget": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "bbee8e3aaaea5a342673d9bcc802e3ead61914bcb9a88d4889ddeb97e4ed3043",
+  "sources": {
+    "../new_measurements/Measurement.lean": "f5f17ecd10434fe4f7b9717ebf7f789ba2824e3313c61691f7f7ab5176e8db78",
+    "Renewal.lean": "17b93c5130bf4da09665fe05a1be7d5a4970b7410896b621024a3c2239a6ae2a",
+    "verify.py": "316cbde220b864f22426e2055321a31a410f48e9158ef5c9a4148b2efeb39d8f"
+  },
+  "status": "lean_kernel_verified"
+}
