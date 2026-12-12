@@ -1,0 +1,156 @@
+{
+  "collision": {
+    "alternative": {
+      "counts": {
+        "balanced": 384
+      },
+      "replies": 24,
+      "route": [
+        2,
+        -1,
+        -3,
+        4
+      ]
+    },
+    "flip": [
+      1,
+      2,
+      -3,
+      4
+    ],
+    "identical": 384,
+    "local_records": 96,
+    "original": {
+      "counts": {
+        "certain": 384
+      },
+      "replies": 12,
+      "route": [
+        -2,
+        -1,
+        -3,
+        -4
+      ]
+    },
+    "other_button": [
+      2,
+      -3,
+      -4,
+      -1
+    ],
+    "program": "BABB",
+    "rows": 384
+  },
+  "direct": {
+    "dependencies": {
+      "Complement.antipodes": [],
+      "Complement.balanced": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Complement.certain": [
+        "propext"
+      ],
+      "Complement.cube_projection": [],
+      "Complement.decode": [
+        "propext"
+      ],
+      "Complement.gram": [],
+      "Complement.local_match": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Complement.no_marginal_decoder": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Complement.permutes": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Complement.programs": [],
+      "Complement.uncertain": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "bdfca89ecfff3bae8ca54ef0101b2361e1cd75c59bfbe1f7296fa6788f46206c",
+    "sha256": "b062e953b74414807bae94130a37984fef3d1fb02c7c665613f284e7cb4edee9",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "94361cf3eacff1c241deb2fd0c089bb4793c117b50e5a4b17f636909358eba28",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "complement_match.mechanism.json",
+    "mechanism_id": "complement_match",
+    "mechanism_receipt_hash": "47c903a92e378cd7e57d7efe698c54a7c3d2286537b895a4c8d9702eb2eb2f90",
+    "numerical_results": [
+      {
+        "actual": 384.0,
+        "description": "Exact replay of frames",
+        "error": null,
+        "passed": true,
+        "predicted": 384.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "frames"
+      },
+      {
+        "actual": 3.0,
+        "description": "Exact replay of flipped_port",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "flipped_port"
+      },
+      {
+        "actual": 384.0,
+        "description": "Exact replay of matching",
+        "error": null,
+        "passed": true,
+        "predicted": 384.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "matching"
+      },
+      {
+        "actual": 96.0,
+        "description": "Exact replay of local_types",
+        "error": null,
+        "passed": true,
+        "predicted": 96.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "local_types"
+      }
+    ],
+    "record_sha256": "25fb6624fc52297155c6362297838088eda5267355fb2a8feb61970ffa6581b8",
+    "upstream_receipt_hash": ""
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "94361cf3eacff1c241deb2fd0c089bb4793c117b50e5a4b17f636909358eba28",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "complement_match.mechanism.json",
+      "mechanism_id": "complement_match",
+      "mechanism_receipt_hash": "47c903a92e378cd7e57d7efe698c54a7c3d2286537b895a4c8d9702eb2eb2f90",
+      "numerical_tests_passed": 4,
+      "numerical_tests_run": 4,
+      "producer": "formalgen_evidence",
+      "record_sha256": "25fb6624fc52297155c6362297838088eda5267355fb2a8feb61970ffa6581b8"
+    },
+    "operation": "evidence_complement_match",
+    "parent_receipt_hash": "47c903a92e378cd7e57d7efe698c54a7c3d2286537b895a4c8d9702eb2eb2f90",
+    "post_sha256": "6d729f38054e62e5dabdd4dc52103c65bb058c6a91afe31861bb49eb2b539a5c",
+    "pre_sha256": "25fb6624fc52297155c6362297838088eda5267355fb2a8feb61970ffa6581b8",
+    "pure_catalytic": false,
+    "receipt_hash": "180eaccba723042fa2b43e75c15c73b64b87fd29c35dbec20e95fa27f64e6244",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

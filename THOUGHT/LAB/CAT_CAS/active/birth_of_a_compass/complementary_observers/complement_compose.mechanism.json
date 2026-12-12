@@ -1,0 +1,166 @@
+{
+  "mechanism_id": "complement_compose",
+  "title": "Separate the worlds using a mixed measurement",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/complementary_observers/Complement.lean",
+  "entry_object": "marginals",
+  "exit_object": "comparison",
+  "objects": [
+    {
+      "object_id": "marginals",
+      "description": "Count of matching labeled local records after the permitted reindexing.",
+      "fields": [
+        {
+          "name": "frames",
+          "label": "frames",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "frame_count"
+          },
+          "lower": 384,
+          "upper": 384
+        },
+        {
+          "name": "flipped_port",
+          "label": "flipped_port",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "port_index"
+          },
+          "lower": 3,
+          "upper": 3
+        },
+        {
+          "name": "matching",
+          "label": "matching",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "frame_count"
+          },
+          "lower": 384,
+          "upper": 384
+        },
+        {
+          "name": "local_types",
+          "label": "local_types",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "labeled_record_count"
+          },
+          "lower": 96,
+          "upper": 96
+        }
+      ],
+      "witness": {
+        "frames": 384,
+        "flipped_port": 3,
+        "matching": 384,
+        "local_types": 96
+      }
+    },
+    {
+      "object_id": "comparison",
+      "description": "Frame mass in certain versus balanced response classes for BABB.",
+      "fields": [
+        {
+          "name": "original_certain",
+          "label": "original_certain",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "frame_count"
+          },
+          "lower": 384,
+          "upper": 384
+        },
+        {
+          "name": "alternate_certain",
+          "label": "alternate_certain",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "frame_count"
+          },
+          "lower": 0,
+          "upper": 0
+        },
+        {
+          "name": "alternate_balanced",
+          "label": "alternate_balanced",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "frame_count"
+          },
+          "lower": 384,
+          "upper": 384
+        }
+      ],
+      "witness": {
+        "original_certain": 384,
+        "alternate_certain": 0,
+        "alternate_balanced": 384
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "compose_witness",
+      "src": "marginals",
+      "dst": "comparison",
+      "law_expr": "The matched logs yield incompatible predictions of certainty for BABB.",
+      "provenance": "derived",
+      "domain_proof_id": "Complement.no_marginal_decoder",
+      "assumptions": [
+        "The two mechanisms use the specific A, B, and alternative B in Complement.",
+        "Each fresh trial observes the final composite action in one hidden frame."
+      ]
+    }
+  ]
+}

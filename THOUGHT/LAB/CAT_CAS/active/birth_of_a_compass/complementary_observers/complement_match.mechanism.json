@@ -1,0 +1,148 @@
+{
+  "mechanism_id": "complement_match",
+  "title": "Preserve the separate evidence under a change of pairing",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/complementary_observers/Complement.lean",
+  "entry_object": "worlds",
+  "exit_object": "marginals",
+  "objects": [
+    {
+      "object_id": "worlds",
+      "description": "Two possible wirings for B related by flipping the third port.",
+      "fields": [
+        {
+          "name": "frames",
+          "label": "frames",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "frame_count"
+          },
+          "lower": 384,
+          "upper": 384
+        },
+        {
+          "name": "flipped_port",
+          "label": "flipped_port",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "port_index"
+          },
+          "lower": 3,
+          "upper": 3
+        }
+      ],
+      "witness": {
+        "frames": 384,
+        "flipped_port": 3
+      }
+    },
+    {
+      "object_id": "marginals",
+      "description": "Count of matching labeled local records after the permitted reindexing.",
+      "fields": [
+        {
+          "name": "frames",
+          "label": "frames",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "frame_count"
+          },
+          "lower": 384,
+          "upper": 384
+        },
+        {
+          "name": "flipped_port",
+          "label": "flipped_port",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "port_index"
+          },
+          "lower": 3,
+          "upper": 3
+        },
+        {
+          "name": "matching",
+          "label": "matching",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "frame_count"
+          },
+          "lower": 384,
+          "upper": 384
+        },
+        {
+          "name": "local_types",
+          "label": "local_types",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "labeled_record_count"
+          },
+          "lower": 96,
+          "upper": 96
+        }
+      ],
+      "witness": {
+        "frames": 384,
+        "flipped_port": 3,
+        "matching": 384,
+        "local_types": 96
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "match_witness",
+      "src": "worlds",
+      "dst": "marginals",
+      "law_expr": "Reindex every B record by the label-preserving flip h. The A records remain fixed.",
+      "provenance": "derived",
+      "domain_proof_id": "Complement.local_match",
+      "assumptions": [
+        "The unknown maps are uniform over all four-port signed permutations.",
+        "An unpaired log can be reordered without changing its content."
+      ]
+    }
+  ]
+}

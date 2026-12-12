@@ -31,6 +31,12 @@ probes. Two plans tie on every formula input yet differ by 58.33 points
 of coverage at a 75% requirement. Two trained observers recovered the
 same four vertices and passed useful predictions to fresh recipients.
 
+[Complementary observers](complementary_observers/README.md) tests what
+becomes possible when two observers match their records and compose
+actions. Separate logs can be identical while the same program gives
+certainty in one world and a tie in the other. The report also derives
+the two regular tetrahedra in the six pair readings of a tesseract.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass
