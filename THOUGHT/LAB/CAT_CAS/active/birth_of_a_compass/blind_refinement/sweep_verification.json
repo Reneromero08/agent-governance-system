@@ -1,0 +1,135 @@
+{
+  "code": "01c32e1bb7b3cb69192940bc369a7c837a6899cc025611d83b9732ab849a0219",
+  "dependencies": {
+    "Blind.auditWitness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Blind.censoredPair": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Blind.fixedBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Blind.flipped": [],
+    "Blind.fourCells": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Blind.mixedGate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Blind.powersSuffice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Blind.witnessPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Blind.witnessSplit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.allMatch": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.compareRoot": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.dark": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.firstPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Measurement.invisible": [
+      "propext"
+    ],
+    "Measurement.leastNew": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Measurement.liveAlternative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.necessaryTest": [
+      "propext"
+    ],
+    "Measurement.oneLevel": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.periodPositive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.pipeline": [
+      "propext"
+    ],
+    "Measurement.stopAtZero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.strictProgress": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Sweep.agreesZero": [
+      "propext"
+    ],
+    "Sweep.early": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Sweep.gateExact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sweep.gateLCM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sweep.inputDivides": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sweep.pairCoverage": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Sweep.recoveredBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sweep.stop": [
+      "propext"
+    ]
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "09456743ded162e805eb884a5e7348a397e55336900742ceace2edc0bf5f728d",
+  "sources": {
+    "Sweep.lean": "ae3d8704c568ebc4df9bf65e08ebd42bc67d8c35da119957b868eaf472d04b12",
+    "verification.json": "e4fd6d4433838c06b6174a37a55f104f08a02235451b4ec6272dd2f56bb7aab7",
+    "verify_sweep.py": "aa69c592487a10eebe2571ef692b6bac654e6d3c7df14046c771fe499b717878"
+  },
+  "status": "lean_kernel_verified"
+}

@@ -1,0 +1,4509 @@
+{
+  "decisions_sha256": "62defe716c08f6ae1339b982680309d6e0d29f3bbdaad62a835c3fae80b97637",
+  "devices": [
+    {
+      "ceiling": 31,
+      "double_steps": 31,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 960,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 930,
+            "exact": 359,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 14,
+            "implications": 20,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 6599,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 153
+          },
+          "witness": [
+            31,
+            "gate",
+            15,
+            8,
+            31
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 960,
+            "exact": 3,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 248,
+            "invalid_gates": 0,
+            "invalid_implications": 228,
+            "models": 1,
+            "paid": 2396,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 509
+          },
+          "witness": [
+            33,
+            "implication",
+            3,
+            11
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 960,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 20,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 7111,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 912000,
+      "size": 30,
+      "steps": 31
+    },
+    {
+      "ceiling": 31,
+      "double_steps": 31,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 960,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 930,
+            "exact": 360,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 14,
+            "implications": 20,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 6609,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 152
+          },
+          "witness": [
+            31,
+            "gate",
+            16,
+            19,
+            31
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 960,
+            "exact": 2,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 248,
+            "invalid_gates": 0,
+            "invalid_implications": 228,
+            "models": 1,
+            "paid": 2402,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 510
+          },
+          "witness": [
+            33,
+            "implication",
+            3,
+            11
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 960,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 20,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 7121,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 912100,
+      "size": 30,
+      "steps": 31
+    },
+    {
+      "ceiling": 31,
+      "double_steps": 31,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 960,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 930,
+            "exact": 351,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 14,
+            "implications": 20,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 6560,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 161
+          },
+          "witness": [
+            31,
+            "gate",
+            17,
+            29,
+            31
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 960,
+            "exact": 6,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 248,
+            "invalid_gates": 0,
+            "invalid_implications": 228,
+            "models": 1,
+            "paid": 2390,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 506
+          },
+          "witness": [
+            33,
+            "implication",
+            3,
+            11
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 960,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 20,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 7072,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 912200,
+      "size": 30,
+      "steps": 31
+    },
+    {
+      "ceiling": 31,
+      "double_steps": 31,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 960,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 930,
+            "exact": 357,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 14,
+            "implications": 20,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 6680,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 155
+          },
+          "witness": [
+            31,
+            "gate",
+            18,
+            25,
+            31
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 960,
+            "exact": 2,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 248,
+            "invalid_gates": 0,
+            "invalid_implications": 228,
+            "models": 1,
+            "paid": 2390,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 510
+          },
+          "witness": [
+            33,
+            "implication",
+            3,
+            11
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 960,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 20,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 7192,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 912300,
+      "size": 30,
+      "steps": 31
+    },
+    {
+      "ceiling": 31,
+      "double_steps": 31,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 960,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 930,
+            "exact": 368,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 14,
+            "implications": 20,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 6690,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 144
+          },
+          "witness": [
+            31,
+            "gate",
+            19,
+            27,
+            31
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 960,
+            "exact": 1,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 248,
+            "invalid_gates": 0,
+            "invalid_implications": 228,
+            "models": 1,
+            "paid": 2467,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 511
+          },
+          "witness": [
+            33,
+            "implication",
+            3,
+            11
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 960,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 20,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 7202,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 912400,
+      "size": 30,
+      "steps": 31
+    },
+    {
+      "ceiling": 31,
+      "double_steps": 31,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 960,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 930,
+            "exact": 350,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 14,
+            "implications": 20,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 6582,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 162
+          },
+          "witness": [
+            31,
+            "gate",
+            28,
+            18,
+            31
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 960,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 248,
+            "invalid_gates": 0,
+            "invalid_implications": 228,
+            "models": 1,
+            "paid": 2370,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 512
+          },
+          "witness": [
+            33,
+            "implication",
+            3,
+            11
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 960,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 20,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 7094,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 912500,
+      "size": 30,
+      "steps": 31
+    },
+    {
+      "ceiling": 31,
+      "double_steps": 31,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 960,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 930,
+            "exact": 348,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 14,
+            "implications": 20,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 6841,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 164
+          },
+          "witness": [
+            31,
+            "gate",
+            16,
+            25,
+            31
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 960,
+            "exact": 1,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 248,
+            "invalid_gates": 0,
+            "invalid_implications": 228,
+            "models": 1,
+            "paid": 2461,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 511
+          },
+          "witness": [
+            33,
+            "implication",
+            3,
+            11
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 960,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 20,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 7353,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 912600,
+      "size": 30,
+      "steps": 31
+    },
+    {
+      "ceiling": 31,
+      "double_steps": 31,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 960,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 930,
+            "exact": 359,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 14,
+            "implications": 20,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 6708,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 153
+          },
+          "witness": [
+            31,
+            "gate",
+            4,
+            17,
+            31
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 960,
+            "exact": 3,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 248,
+            "invalid_gates": 0,
+            "invalid_implications": 228,
+            "models": 1,
+            "paid": 2374,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 509
+          },
+          "witness": [
+            33,
+            "implication",
+            3,
+            11
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 960,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 13,
+            "implications": 20,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 7220,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 912700,
+      "size": 30,
+      "steps": 31
+    },
+    {
+      "ceiling": 97,
+      "double_steps": 97,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9408,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9312,
+            "exact": 385,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 62,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 14823,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 127
+          },
+          "witness": [
+            97,
+            "gate",
+            69,
+            24,
+            97
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 14,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 1084,
+            "invalid_gates": 0,
+            "invalid_implications": 1038,
+            "models": 1,
+            "paid": 3806,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 498
+          },
+          "witness": [
+            98,
+            "implication",
+            2,
+            49
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15335,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 922000,
+      "size": 96,
+      "steps": 97
+    },
+    {
+      "ceiling": 97,
+      "double_steps": 97,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9408,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9312,
+            "exact": 379,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 62,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 14622,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 133
+          },
+          "witness": [
+            97,
+            "gate",
+            45,
+            40,
+            97
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 18,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 1084,
+            "invalid_gates": 0,
+            "invalid_implications": 1038,
+            "models": 1,
+            "paid": 3841,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 494
+          },
+          "witness": [
+            98,
+            "implication",
+            2,
+            49
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15134,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 922100,
+      "size": 96,
+      "steps": 97
+    },
+    {
+      "ceiling": 97,
+      "double_steps": 97,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9408,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9312,
+            "exact": 362,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 62,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 14815,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 150
+          },
+          "witness": [
+            97,
+            "gate",
+            49,
+            22,
+            97
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 14,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 1084,
+            "invalid_gates": 0,
+            "invalid_implications": 1038,
+            "models": 1,
+            "paid": 3744,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 498
+          },
+          "witness": [
+            98,
+            "implication",
+            2,
+            49
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15327,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 922200,
+      "size": 96,
+      "steps": 97
+    },
+    {
+      "ceiling": 97,
+      "double_steps": 97,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9408,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9312,
+            "exact": 364,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 62,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 14709,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 148
+          },
+          "witness": [
+            97,
+            "gate",
+            69,
+            96,
+            97
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 13,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 1084,
+            "invalid_gates": 0,
+            "invalid_implications": 1038,
+            "models": 1,
+            "paid": 3787,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 499
+          },
+          "witness": [
+            98,
+            "implication",
+            2,
+            49
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15221,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 922300,
+      "size": 96,
+      "steps": 97
+    },
+    {
+      "ceiling": 97,
+      "double_steps": 97,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9408,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9312,
+            "exact": 372,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 62,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 14767,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 140
+          },
+          "witness": [
+            97,
+            "gate",
+            14,
+            93,
+            97
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 10,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 1084,
+            "invalid_gates": 0,
+            "invalid_implications": 1038,
+            "models": 1,
+            "paid": 3783,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 502
+          },
+          "witness": [
+            98,
+            "implication",
+            2,
+            49
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15279,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 922400,
+      "size": 96,
+      "steps": 97
+    },
+    {
+      "ceiling": 97,
+      "double_steps": 97,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9408,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9312,
+            "exact": 364,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 62,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 14470,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 148
+          },
+          "witness": [
+            97,
+            "gate",
+            81,
+            20,
+            97
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 16,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 1084,
+            "invalid_gates": 0,
+            "invalid_implications": 1038,
+            "models": 1,
+            "paid": 3696,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 496
+          },
+          "witness": [
+            98,
+            "implication",
+            2,
+            49
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 14982,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 922500,
+      "size": 96,
+      "steps": 97
+    },
+    {
+      "ceiling": 97,
+      "double_steps": 97,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9408,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9312,
+            "exact": 390,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 62,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 14713,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 122
+          },
+          "witness": [
+            97,
+            "gate",
+            31,
+            64,
+            97
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 5,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 1084,
+            "invalid_gates": 0,
+            "invalid_implications": 1038,
+            "models": 1,
+            "paid": 3966,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 507
+          },
+          "witness": [
+            98,
+            "implication",
+            2,
+            49
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15225,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 922600,
+      "size": 96,
+      "steps": 97
+    },
+    {
+      "ceiling": 97,
+      "double_steps": 97,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9408,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9312,
+            "exact": 364,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 62,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 14385,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 148
+          },
+          "witness": [
+            97,
+            "gate",
+            20,
+            62,
+            97
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 14,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 1084,
+            "invalid_gates": 0,
+            "invalid_implications": 1038,
+            "models": 1,
+            "paid": 3877,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 498
+          },
+          "witness": [
+            98,
+            "implication",
+            2,
+            49
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9408,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 14897,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 922700,
+      "size": 96,
+      "steps": 97
+    },
+    {
+      "ceiling": 101,
+      "double_steps": 101,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9792,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9696,
+            "exact": 383,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15247,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 129
+          },
+          "witness": [
+            101,
+            "gate",
+            82,
+            54,
+            101
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 22,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1148,
+            "invalid_gates": 0,
+            "invalid_implications": 1102,
+            "models": 1,
+            "paid": 4027,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 490
+          },
+          "witness": [
+            104,
+            "implication",
+            8,
+            13
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15759,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 932000,
+      "size": 96,
+      "steps": 101
+    },
+    {
+      "ceiling": 101,
+      "double_steps": 101,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9792,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9696,
+            "exact": 384,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15228,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 128
+          },
+          "witness": [
+            101,
+            "gate",
+            52,
+            54,
+            101
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 15,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1148,
+            "invalid_gates": 0,
+            "invalid_implications": 1102,
+            "models": 1,
+            "paid": 3967,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 497
+          },
+          "witness": [
+            104,
+            "implication",
+            8,
+            13
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15740,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 932100,
+      "size": 96,
+      "steps": 101
+    },
+    {
+      "ceiling": 101,
+      "double_steps": 101,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9792,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9696,
+            "exact": 360,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 14893,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 152
+          },
+          "witness": [
+            101,
+            "gate",
+            95,
+            73,
+            101
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 15,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1148,
+            "invalid_gates": 0,
+            "invalid_implications": 1102,
+            "models": 1,
+            "paid": 3911,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 497
+          },
+          "witness": [
+            104,
+            "implication",
+            8,
+            13
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15405,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 932200,
+      "size": 96,
+      "steps": 101
+    },
+    {
+      "ceiling": 101,
+      "double_steps": 101,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9792,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9696,
+            "exact": 366,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15039,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 146
+          },
+          "witness": [
+            101,
+            "gate",
+            8,
+            31,
+            101
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 19,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1148,
+            "invalid_gates": 0,
+            "invalid_implications": 1102,
+            "models": 1,
+            "paid": 3919,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 493
+          },
+          "witness": [
+            104,
+            "implication",
+            8,
+            13
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15551,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 932300,
+      "size": 96,
+      "steps": 101
+    },
+    {
+      "ceiling": 101,
+      "double_steps": 101,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9792,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9696,
+            "exact": 390,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15167,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 122
+          },
+          "witness": [
+            101,
+            "gate",
+            16,
+            58,
+            101
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 19,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1148,
+            "invalid_gates": 0,
+            "invalid_implications": 1102,
+            "models": 1,
+            "paid": 3868,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 493
+          },
+          "witness": [
+            104,
+            "implication",
+            8,
+            13
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15679,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 932400,
+      "size": 96,
+      "steps": 101
+    },
+    {
+      "ceiling": 101,
+      "double_steps": 101,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9792,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9696,
+            "exact": 376,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15030,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 136
+          },
+          "witness": [
+            101,
+            "gate",
+            43,
+            32,
+            101
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 22,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1148,
+            "invalid_gates": 0,
+            "invalid_implications": 1102,
+            "models": 1,
+            "paid": 4002,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 490
+          },
+          "witness": [
+            104,
+            "implication",
+            8,
+            13
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15542,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 932500,
+      "size": 96,
+      "steps": 101
+    },
+    {
+      "ceiling": 101,
+      "double_steps": 101,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9792,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9696,
+            "exact": 380,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15061,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 132
+          },
+          "witness": [
+            101,
+            "gate",
+            15,
+            62,
+            101
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 20,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1148,
+            "invalid_gates": 0,
+            "invalid_implications": 1102,
+            "models": 1,
+            "paid": 3984,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 492
+          },
+          "witness": [
+            104,
+            "implication",
+            8,
+            13
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15573,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 932600,
+      "size": 96,
+      "steps": 101
+    },
+    {
+      "ceiling": 101,
+      "double_steps": 101,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 9792,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 9696,
+            "exact": 381,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 14972,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 131
+          },
+          "witness": [
+            101,
+            "gate",
+            31,
+            79,
+            101
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 12,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1148,
+            "invalid_gates": 0,
+            "invalid_implications": 1102,
+            "models": 1,
+            "paid": 3977,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 500
+          },
+          "witness": [
+            104,
+            "implication",
+            8,
+            13
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 9792,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15484,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 932700,
+      "size": 96,
+      "steps": 101
+    },
+    {
+      "ceiling": 127,
+      "double_steps": 127,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 16128,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 16002,
+            "exact": 381,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 84,
+            "implications": 52,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18169,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 131
+          },
+          "witness": [
+            127,
+            "gate",
+            101,
+            73,
+            127
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 15,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 1668,
+            "invalid_gates": 0,
+            "invalid_implications": 1616,
+            "models": 1,
+            "paid": 4214,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 497
+          },
+          "witness": [
+            129,
+            "implication",
+            3,
+            43
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 52,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18681,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 942000,
+      "size": 126,
+      "steps": 127
+    },
+    {
+      "ceiling": 127,
+      "double_steps": 127,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 16128,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 16002,
+            "exact": 366,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 84,
+            "implications": 52,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18147,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 146
+          },
+          "witness": [
+            127,
+            "gate",
+            115,
+            55,
+            127
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 13,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 1668,
+            "invalid_gates": 0,
+            "invalid_implications": 1616,
+            "models": 1,
+            "paid": 4127,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 499
+          },
+          "witness": [
+            129,
+            "implication",
+            3,
+            43
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 52,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18659,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 942100,
+      "size": 126,
+      "steps": 127
+    },
+    {
+      "ceiling": 127,
+      "double_steps": 127,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 16128,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 16002,
+            "exact": 379,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 84,
+            "implications": 52,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18091,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 133
+          },
+          "witness": [
+            127,
+            "gate",
+            8,
+            87,
+            127
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 11,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 1668,
+            "invalid_gates": 0,
+            "invalid_implications": 1616,
+            "models": 1,
+            "paid": 4207,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 501
+          },
+          "witness": [
+            129,
+            "implication",
+            3,
+            43
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 52,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18603,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 942200,
+      "size": 126,
+      "steps": 127
+    },
+    {
+      "ceiling": 127,
+      "double_steps": 127,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 16128,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 16002,
+            "exact": 393,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 84,
+            "implications": 52,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18407,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 119
+          },
+          "witness": [
+            127,
+            "gate",
+            41,
+            18,
+            127
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 14,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 1668,
+            "invalid_gates": 0,
+            "invalid_implications": 1616,
+            "models": 1,
+            "paid": 4184,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 498
+          },
+          "witness": [
+            129,
+            "implication",
+            3,
+            43
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 52,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18919,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 942300,
+      "size": 126,
+      "steps": 127
+    },
+    {
+      "ceiling": 127,
+      "double_steps": 127,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 16128,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 16002,
+            "exact": 390,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 84,
+            "implications": 52,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18478,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 122
+          },
+          "witness": [
+            127,
+            "gate",
+            49,
+            86,
+            127
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 12,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 1668,
+            "invalid_gates": 0,
+            "invalid_implications": 1616,
+            "models": 1,
+            "paid": 4097,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 500
+          },
+          "witness": [
+            129,
+            "implication",
+            3,
+            43
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 52,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18990,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 942400,
+      "size": 126,
+      "steps": 127
+    },
+    {
+      "ceiling": 127,
+      "double_steps": 127,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 16128,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 16002,
+            "exact": 382,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 84,
+            "implications": 52,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18211,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 130
+          },
+          "witness": [
+            127,
+            "gate",
+            16,
+            76,
+            127
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 13,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 1668,
+            "invalid_gates": 0,
+            "invalid_implications": 1616,
+            "models": 1,
+            "paid": 4197,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 499
+          },
+          "witness": [
+            129,
+            "implication",
+            3,
+            43
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 52,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18723,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 942500,
+      "size": 126,
+      "steps": 127
+    },
+    {
+      "ceiling": 127,
+      "double_steps": 127,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 16128,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 16002,
+            "exact": 388,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 84,
+            "implications": 52,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18123,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 124
+          },
+          "witness": [
+            127,
+            "gate",
+            123,
+            121,
+            127
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 16,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 1668,
+            "invalid_gates": 0,
+            "invalid_implications": 1616,
+            "models": 1,
+            "paid": 4192,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 496
+          },
+          "witness": [
+            129,
+            "implication",
+            3,
+            43
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 52,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18635,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 942600,
+      "size": 126,
+      "steps": 127
+    },
+    {
+      "ceiling": 127,
+      "double_steps": 127,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 16128,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 16002,
+            "exact": 378,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 84,
+            "implications": 52,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18151,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 134
+          },
+          "witness": [
+            127,
+            "gate",
+            50,
+            107,
+            127
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 11,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 1668,
+            "invalid_gates": 0,
+            "invalid_implications": 1616,
+            "models": 1,
+            "paid": 4214,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 501
+          },
+          "witness": [
+            129,
+            "implication",
+            3,
+            43
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 16128,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 83,
+            "implications": 52,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 18663,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 942700,
+      "size": 126,
+      "steps": 127
+    },
+    {
+      "ceiling": 211,
+      "double_steps": 211,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 20352,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 20256,
+            "exact": 369,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 14926,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 143
+          },
+          "witness": [
+            211,
+            "gate",
+            89,
+            37,
+            211
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 25,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1032,
+            "invalid_gates": 0,
+            "invalid_implications": 986,
+            "models": 1,
+            "paid": 4923,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 487
+          },
+          "witness": [
+            212,
+            "implication",
+            4,
+            53
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15438,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 952000,
+      "size": 96,
+      "steps": 211
+    },
+    {
+      "ceiling": 211,
+      "double_steps": 211,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 20352,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 20256,
+            "exact": 381,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15162,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 131
+          },
+          "witness": [
+            211,
+            "gate",
+            81,
+            25,
+            211
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 33,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1032,
+            "invalid_gates": 0,
+            "invalid_implications": 986,
+            "models": 1,
+            "paid": 4937,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 479
+          },
+          "witness": [
+            212,
+            "implication",
+            4,
+            53
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15674,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 952100,
+      "size": 96,
+      "steps": 211
+    },
+    {
+      "ceiling": 211,
+      "double_steps": 211,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 20352,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 20256,
+            "exact": 370,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15323,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 142
+          },
+          "witness": [
+            211,
+            "gate",
+            3,
+            82,
+            211
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 37,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1032,
+            "invalid_gates": 0,
+            "invalid_implications": 986,
+            "models": 1,
+            "paid": 4741,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 475
+          },
+          "witness": [
+            212,
+            "implication",
+            4,
+            53
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15835,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 952200,
+      "size": 96,
+      "steps": 211
+    },
+    {
+      "ceiling": 211,
+      "double_steps": 211,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 20352,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 20256,
+            "exact": 389,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15058,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 123
+          },
+          "witness": [
+            211,
+            "gate",
+            12,
+            85,
+            211
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 38,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1032,
+            "invalid_gates": 0,
+            "invalid_implications": 986,
+            "models": 1,
+            "paid": 4917,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 474
+          },
+          "witness": [
+            212,
+            "implication",
+            4,
+            53
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15570,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 952300,
+      "size": 96,
+      "steps": 211
+    },
+    {
+      "ceiling": 211,
+      "double_steps": 211,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 20352,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 20256,
+            "exact": 386,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15063,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 126
+          },
+          "witness": [
+            211,
+            "gate",
+            74,
+            29,
+            211
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 32,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1032,
+            "invalid_gates": 0,
+            "invalid_implications": 986,
+            "models": 1,
+            "paid": 4867,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 480
+          },
+          "witness": [
+            212,
+            "implication",
+            4,
+            53
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15575,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 952400,
+      "size": 96,
+      "steps": 211
+    },
+    {
+      "ceiling": 211,
+      "double_steps": 211,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 20352,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 20256,
+            "exact": 385,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15056,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 127
+          },
+          "witness": [
+            211,
+            "gate",
+            35,
+            74,
+            211
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 31,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1032,
+            "invalid_gates": 0,
+            "invalid_implications": 986,
+            "models": 1,
+            "paid": 4790,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 481
+          },
+          "witness": [
+            212,
+            "implication",
+            4,
+            53
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15568,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 952500,
+      "size": 96,
+      "steps": 211
+    },
+    {
+      "ceiling": 211,
+      "double_steps": 211,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 20352,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 20256,
+            "exact": 392,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 14818,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 120
+          },
+          "witness": [
+            211,
+            "gate",
+            91,
+            46,
+            211
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 27,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1032,
+            "invalid_gates": 0,
+            "invalid_implications": 986,
+            "models": 1,
+            "paid": 4934,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 485
+          },
+          "witness": [
+            212,
+            "implication",
+            4,
+            53
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15330,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 952600,
+      "size": 96,
+      "steps": 211
+    },
+    {
+      "ceiling": 211,
+      "double_steps": 211,
+      "methods": {
+        "double": {
+          "scores": {
+            "abstain": 1,
+            "calibration": 20352,
+            "exact": 0,
+            "exact_graph": 0,
+            "exact_set": 0,
+            "paid": 0,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "withheld": 512,
+            "wrong": 0
+          },
+          "witness": null
+        },
+        "early": {
+          "scores": {
+            "calibration": 20256,
+            "exact": 367,
+            "exact_graph": 1,
+            "exact_set": 0,
+            "gates": 61,
+            "implications": 46,
+            "invalid_gates": 1,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15238,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 0,
+            "withheld": 0,
+            "wrong": 145
+          },
+          "witness": [
+            211,
+            "gate",
+            55,
+            75,
+            211
+          ]
+        },
+        "no_reference": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 26,
+            "exact_graph": 0,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 1032,
+            "invalid_gates": 0,
+            "invalid_implications": 986,
+            "models": 1,
+            "paid": 4784,
+            "pass": 0,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 0,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 486
+          },
+          "witness": [
+            212,
+            "implication",
+            4,
+            53
+          ]
+        },
+        "sweep": {
+          "scores": {
+            "calibration": 20352,
+            "exact": 512,
+            "exact_graph": 1,
+            "exact_set": 1,
+            "gates": 60,
+            "implications": 46,
+            "invalid_gates": 0,
+            "invalid_implications": 0,
+            "models": 1,
+            "paid": 15750,
+            "pass": 1,
+            "tested": 512,
+            "timeout": 0,
+            "valid_adaptive": 1,
+            "valid_fixed": 1,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "witness": null
+        }
+      },
+      "seed": 952700,
+      "size": 96,
+      "steps": 211
+    }
+  ],
+  "diagnostic": {
+    "changes": [
+      {
+        "added": [
+          [
+            2,
+            64
+          ]
+        ],
+        "seed": 892900
+      }
+    ],
+    "scores": {
+      "closed": {
+        "exact": 9328,
+        "exact_graph": 16,
+        "exact_set": 16,
+        "gates": 976,
+        "implications": 736,
+        "invalid_gates": 0,
+        "invalid_implications": 0,
+        "models": 16,
+        "paid": 274600,
+        "pass": 16,
+        "tested": 9328,
+        "valid_adaptive": 16,
+        "valid_fixed": 16,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "screen_probes": {
+        "exact": 9328,
+        "exact_graph": 15,
+        "exact_set": 16,
+        "gates": 976,
+        "implications": 734,
+        "invalid_gates": 0,
+        "invalid_implications": 0,
+        "models": 16,
+        "paid": 274600,
+        "pass": 15,
+        "tested": 9328,
+        "valid_adaptive": 16,
+        "valid_fixed": 16,
+        "withheld": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "primary": true,
+  "scores": {
+    "101": {
+      "double": {
+        "abstain": 8,
+        "calibration": 78336,
+        "exact": 0,
+        "exact_graph": 0,
+        "exact_set": 0,
+        "paid": 0,
+        "pass": 0,
+        "tested": 4096,
+        "timeout": 0,
+        "withheld": 4096,
+        "wrong": 0
+      },
+      "early": {
+        "calibration": 77568,
+        "exact": 3020,
+        "exact_graph": 8,
+        "exact_set": 0,
+        "gates": 488,
+        "implications": 368,
+        "invalid_gates": 8,
+        "invalid_implications": 0,
+        "models": 8,
+        "paid": 120637,
+        "pass": 0,
+        "tested": 4096,
+        "timeout": 0,
+        "valid_adaptive": 0,
+        "valid_fixed": 0,
+        "withheld": 0,
+        "wrong": 1076
+      },
+      "no_reference": {
+        "calibration": 78336,
+        "exact": 144,
+        "exact_graph": 0,
+        "exact_set": 8,
+        "gates": 480,
+        "implications": 9184,
+        "invalid_gates": 0,
+        "invalid_implications": 8816,
+        "models": 8,
+        "paid": 31655,
+        "pass": 0,
+        "tested": 4096,
+        "timeout": 0,
+        "valid_adaptive": 0,
+        "valid_fixed": 8,
+        "withheld": 0,
+        "wrong": 3952
+      },
+      "sweep": {
+        "calibration": 78336,
+        "exact": 4096,
+        "exact_graph": 8,
+        "exact_set": 8,
+        "gates": 480,
+        "implications": 368,
+        "invalid_gates": 0,
+        "invalid_implications": 0,
+        "models": 8,
+        "paid": 124733,
+        "pass": 8,
+        "tested": 4096,
+        "timeout": 0,
+        "valid_adaptive": 8,
+        "valid_fixed": 8,
+        "withheld": 0,
+        "wrong": 0
+      }
+    },
+    "127": {
+      "double": {
+        "abstain": 8,
+        "calibration": 129024,
+        "exact": 0,
+        "exact_graph": 0,
+        "exact_set": 0,
+        "paid": 0,
+        "pass": 0,
+        "tested": 4096,
+        "timeout": 0,
+        "withheld": 4096,
+        "wrong": 0
+      },
+      "early": {
+        "calibration": 128016,
+        "exact": 3057,
+        "exact_graph": 8,
+        "exact_set": 0,
+        "gates": 672,
+        "implications": 416,
+        "invalid_gates": 8,
+        "invalid_implications": 0,
+        "models": 8,
+        "paid": 145777,
+        "pass": 0,
+        "tested": 4096,
+        "timeout": 0,
+        "valid_adaptive": 0,
+        "valid_fixed": 0,
+        "withheld": 0,
+        "wrong": 1039
+      },
+      "no_reference": {
+        "calibration": 129024,
+        "exact": 105,
+        "exact_graph": 0,
+        "exact_set": 8,
+        "gates": 664,
+        "implications": 13344,
+        "invalid_gates": 0,
+        "invalid_implications": 12928,
+        "models": 8,
+        "paid": 33432,
+        "pass": 0,
+        "tested": 4096,
+        "timeout": 0,
+        "valid_adaptive": 0,
+        "valid_fixed": 8,
+        "withheld": 0,
+        "wrong": 3991
+      },
+      "sweep": {
+        "calibration": 129024,
+        "exact": 4096,
+        "exact_graph": 8,
+        "exact_set": 8,
+        "gates": 664,
+        "implications": 416,
+        "invalid_gates": 0,
+        "invalid_implications": 0,
+        "models": 8,
+        "paid": 149873,
+        "pass": 8,
+        "tested": 4096,
+        "timeout": 0,
+        "valid_adaptive": 8,
+        "valid_fixed": 8,
+        "withheld": 0,
+        "wrong": 0
+      }
+    },
+    "211": {
+      "double": {
+        "abstain": 8,
+        "calibration": 162816,
+        "exact": 0,
+        "exact_graph": 0,
+        "exact_set": 0,
+        "paid": 0,
+        "pass": 0,
+        "tested": 4096,
+        "timeout": 0,
+        "withheld": 4096,
+        "wrong": 0
+      },
+      "early": {
+        "calibration": 162048,
+        "exact": 3039,
+        "exact_graph": 8,
+        "exact_set": 0,
+        "gates": 488,
+        "implications": 368,
+        "invalid_gates": 8,
+        "invalid_implications": 0,
+        "models": 8,
+        "paid": 120644,
+        "pass": 0,
+        "tested": 4096,
+        "timeout": 0,
+        "valid_adaptive": 0,
+        "valid_fixed": 0,
+        "withheld": 0,
+        "wrong": 1057
+      },
+      "no_reference": {
+        "calibration": 162816,
+        "exact": 249,
+        "exact_graph": 0,
+        "exact_set": 8,
+        "gates": 480,
+        "implications": 8256,
+        "invalid_gates": 0,
+        "invalid_implications": 7888,
+        "models": 8,
+        "paid": 38893,
+        "pass": 0,
+        "tested": 4096,
+        "timeout": 0,
+        "valid_adaptive": 0,
+        "valid_fixed": 8,
+        "withheld": 0,
+        "wrong": 3847
+      },
+      "sweep": {
+        "calibration": 162816,
+        "exact": 4096,
+        "exact_graph": 8,
+        "exact_set": 8,
+        "gates": 480,
+        "implications": 368,
+        "invalid_gates": 0,
+        "invalid_implications": 0,
+        "models": 8,
+        "paid": 124740,
+        "pass": 8,
+        "tested": 4096,
+        "timeout": 0,
+        "valid_adaptive": 8,
+        "valid_fixed": 8,
+        "withheld": 0,
+        "wrong": 0
+      }
+    },
+    "31": {
+      "double": {
+        "abstain": 8,
+        "calibration": 7680,
+        "exact": 0,
+        "exact_graph": 0,
+        "exact_set": 0,
+        "paid": 0,
+        "pass": 0,
+        "tested": 4096,
+        "timeout": 0,
+        "withheld": 4096,
+        "wrong": 0
+      },
+      "early": {
+        "calibration": 7440,
+        "exact": 2852,
+        "exact_graph": 8,
+        "exact_set": 0,
+        "gates": 112,
+        "implications": 160,
+        "invalid_gates": 8,
+        "invalid_implications": 0,
+        "models": 8,
+        "paid": 53269,
+        "pass": 0,
+        "tested": 4096,
+        "timeout": 0,
+        "valid_adaptive": 0,
+        "valid_fixed": 0,
+        "withheld": 0,
+        "wrong": 1244
+      },
+      "no_reference": {
+        "calibration": 7680,
+        "exact": 18,
+        "exact_graph": 0,
+        "exact_set": 8,
+        "gates": 104,
+        "implications": 1984,
+        "invalid_gates": 0,
+        "invalid_implications": 1824,
+        "models": 8,
+        "paid": 19250,
+        "pass": 0,
+        "tested": 4096,
+        "timeout": 0,
+        "valid_adaptive": 0,
+        "valid_fixed": 8,
+        "withheld": 0,
+        "wrong": 4078
+      },
+      "sweep": {
+        "calibration": 7680,
+        "exact": 4096,
+        "exact_graph": 8,
+        "exact_set": 8,
+        "gates": 104,
+        "implications": 160,
+        "invalid_gates": 0,
+        "invalid_implications": 0,
+        "models": 8,
+        "paid": 57365,
+        "pass": 8,
+        "tested": 4096,
+        "timeout": 0,
+        "valid_adaptive": 8,
+        "valid_fixed": 8,
+        "withheld": 0,
+        "wrong": 0
+      }
+    },
+    "97": {
+      "double": {
+        "abstain": 8,
+        "calibration": 75264,
+        "exact": 0,
+        "exact_graph": 0,
+        "exact_set": 0,
+        "paid": 0,
+        "pass": 0,
+        "tested": 4096,
+        "timeout": 0,
+        "withheld": 4096,
+        "wrong": 0
+      },
+      "early": {
+        "calibration": 74496,
+        "exact": 2980,
+        "exact_graph": 8,
+        "exact_set": 0,
+        "gates": 496,
+        "implications": 368,
+        "invalid_gates": 8,
+        "invalid_implications": 0,
+        "models": 8,
+        "paid": 117304,
+        "pass": 0,
+        "tested": 4096,
+        "timeout": 0,
+        "valid_adaptive": 0,
+        "valid_fixed": 0,
+        "withheld": 0,
+        "wrong": 1116
+      },
+      "no_reference": {
+        "calibration": 75264,
+        "exact": 104,
+        "exact_graph": 0,
+        "exact_set": 8,
+        "gates": 488,
+        "implications": 8672,
+        "invalid_gates": 0,
+        "invalid_implications": 8304,
+        "models": 8,
+        "paid": 30500,
+        "pass": 0,
+        "tested": 4096,
+        "timeout": 0,
+        "valid_adaptive": 0,
+        "valid_fixed": 8,
+        "withheld": 0,
+        "wrong": 3992
+      },
+      "sweep": {
+        "calibration": 75264,
+        "exact": 4096,
+        "exact_graph": 8,
+        "exact_set": 8,
+        "gates": 488,
+        "implications": 368,
+        "invalid_gates": 0,
+        "invalid_implications": 0,
+        "models": 8,
+        "paid": 121400,
+        "pass": 8,
+        "tested": 4096,
+        "timeout": 0,
+        "valid_adaptive": 8,
+        "valid_fixed": 8,
+        "withheld": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "sources": {
+    "SWEEP.md": "4f277dac5cc34a3c205dc0ccccfc9a95482261d58ada4a08011ec7c437196933",
+    "active.py": "a4c31581492a060bec79adaf12a20d45f495de0feec21ded1c278e7725077caf",
+    "audit.json": "b6f9b0487a489c5833d44063d99be7046509c83831dc33a6c8e3cf6a10c4b787",
+    "sweep.py": "c3ad615f37f0f2d01ce6c444ac4b296c561a4f215a810669eec5ecc3b05c644b"
+  },
+  "tape": {
+    "bytes": 80867328,
+    "changed": 10066862,
+    "ledger": "3a1a07b7591423099b07ba8d571535c85ef42a51dcdf53f839b155d023b5e65f",
+    "loans": 9320
+  }
+}
