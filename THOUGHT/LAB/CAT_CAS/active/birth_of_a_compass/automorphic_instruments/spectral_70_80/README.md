@@ -1,5 +1,7 @@
 # Ten primes with stabilized waves on the 70 to 80 Maass band
 
+**The [eleven-prime follow-up](#eleven-prime-follow-up) got 51/52 end to end** on both wave grids with the wider arithmetic integration window and the same .03 cutoff.
+
 **Ten primes gave 25/52 end to end** on both wave grids under the preregistered fit. A separate diagnostic that widened the arithmetic integration window gave **49/52**. Both runs used .03 for identity and the independent fourth ordinate.
 
 FRAME: calibration
@@ -21,6 +23,17 @@ Each row describes the result on both wave grids. The registered fit yielded 27 
 
 The remaining primary-view misses in the wider fit were states 275, 349 and 357. Their first-three gaps were .044121944, .039207612 and .032124785. States 275 and 349 also missed the fourth when scored with their true identities. All 49 matched states passed the fourth check. [Per-state diagnostic predictions](arithmetic_window_predictions.json)
 
+## Eleven-prime follow-up
+
+Add the weight at prime 31. Keep both stabilized wave views, the search interval from 8 to 82, the inverse Mellin window through absolute ordinate 144, the .03 scoring rule and the independent fourth-root references.
+
+| Prime weights using the wider window | Correct identities | Correct identity and fourth | Wrong pairs accepted (of 2,652) | Fourth at true label |
+|---|---:|---:|---:|---:|
+| 10 | 49/52 | 49/52 | 0 | 50/52 |
+| 11 | 51/52 | 51/52 | 0 | 52/52 |
+
+Eleven weights recovered states 349 and 357 and ranked the intended state first on all 52 queries. State 275 was the sole matching miss, with a first-three gap of .030086154 on the primary grid. Its fourth-root error at the true identity was .022636261. Doubling the arithmetic integration density for state 275 reproduced the same three-root gap. The largest fourth-root error over all true labels was .022991975. [Eleven-prime predictions and scores](eleven_prime.json)
+
 ## Independent reference and wave accuracy
 
 Both [continuous Mellin schedules](../five_prime_validation/MELLIN_PROTOCOL.md) returned usable estimates for all 52 rows. They reproduced the 16 old published benchmark ordinates within `4.7e-14`. The two stabilized wave grids agreed on the first four roots within `3.6e-8` across the panel. The primary wave's largest first-three difference against the independent reference was `1.40e-6`. These checks put the observed threshold misses on the arithmetic side. [Independent reference roots](references.json) · [Published benchmark](https://arxiv.org/abs/1703.08863)
@@ -38,6 +51,7 @@ python3 -B run_band.py reference --check
 python3 -B run_band.py evaluate --check
 python3 -B arithmetic_window.py predict --check
 python3 -B arithmetic_window.py evaluate --check
+python3 -B eleven_prime.py --check
 ```
 
 carrier: catalytic_tape
