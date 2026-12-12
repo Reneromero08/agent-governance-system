@@ -45,6 +45,8 @@ Reuse the same 22 wave observations, matching rule and independent Mellin refere
 
 The sweep verifies the five-prime baseline exactly and checks every match matrix with a second decimal scorer. This comparison measures the budget on the same finite panel. [Full sweep and per-state scores](budget_sweep.json)
 
+On the [next spectral band](../spectral_40_50/README.md), seven primes identified 27 of 30 states at the same cutoff and predicted the fourth root within tolerance for all 30 when scored with their true labels.
+
 ## Independent reference and custody
 
 The [generic PARI reference](references.json) produced zero usable rows in the new band, including after the [benchmark-driven precision adjustment](REFERENCE_AMENDMENT.md). The [continuous Mellin reference](MELLIN_PROTOCOL.md) then used PARI's direct Bessel evaluation and composite Gaussian quadrature on the larger tabulated coefficient packet. A separate process solved its own brackets from a fixed grid and had no access to either observer's root predictions. Both quadrature and root-search schedules agreed for all 22 states. The reference also reproduced all 16 published benchmark ordinates across four old archival states within `4.7e-14`. That benchmark checks the implementation. The accuracy of the new references also depends on the rounded catalogue inputs and the completeness of the numerical scan. [Reference roots and benchmark results](mellin_references.json) · [Booker and Then, Table 1](https://arxiv.org/abs/1703.08863)
