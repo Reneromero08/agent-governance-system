@@ -57,6 +57,17 @@ CASES = {
         ("python3 -B test_validation.py", "python3 -B evaluate_band.py match --check",
          "python3 -B evaluate_band.py score --check", "python3 -B independent.py"),
         ("test_validation.py", "independent.py")),
+    "online_map": Case(
+        COMPASS / "online_map/verify.py",
+        "136297552e894b20743266954f551b1ea42451f3",
+        ("evidence_blend.json", "evidence_weight.json"),
+        ("python3 -B -m unittest -v test_online", "python3 -B verify.py",
+         "python3 -B ../../../../FORMALGEN/cli.py audit . --strict",
+         "(cd ../../../.. && python3 -B -m CAT_CAS.tools.replay_online_map)"),
+        ("test_online.py", "map_blend.mechanism.json", "map_weight.mechanism.json",
+         "README.md", "plot_response.py", "switch_response.png",
+         "../../../../FORMALGEN/cli.py", "../../../_lib/lean/lean-toolchain"),
+        alternative=Path("CAT_CAS/tools/replay_online_map.py")),
     "partial_trust": Case(
         COMPASS / "partial_trust/trust.py",
         "4bfc93e7c1af6ff36a08c1f785afea82f8078f75",

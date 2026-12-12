@@ -88,14 +88,23 @@ python3 -B ../other.py --check"""
             ("a.py", "python3 -B a.py match --check"), ("a.py", "python3 -B a.py score --check")])
 
     def test_shared_replay_selects_historical_parity_without_rewriting_evidence(self):
-        case = replay.CASES["partial_trust"]
-        manifest = replay.read_manifest("partial_trust")
-        self.assertNotIn(case.alternative, replay.frozen_files(manifest))
-        library = Path("CAT_CAS/_lib/compass_beliefs.py")
-        self.g.edge(case.alternative, library, "imports")
-        group, = replay.effects(self.g, [library], {"partial_trust": manifest})
-        self.assertEqual(group["directory"], str(case.entry.parent))
-        self.assertEqual(group["commands"], list(case.checks))
+        library = Path("CAT_CAS/_lib/compass_replay.py")
+        saved = {name: replay.read_manifest(name) for name in ("partial_trust", "online_map")}
+        for name, manifest in saved.items():
+            case = replay.CASES[name]
+            self.assertNotIn(case.alternative, replay.frozen_files(manifest))
+            self.assertNotIn(library, replay.frozen_files(manifest))
+            self.g.edge(case.alternative, library, "imports")
+        groups = {g["case"]: g for g in replay.effects(self.g, [library], saved)}
+        self.assertEqual(groups.keys(), saved.keys())
+        for name, group in groups.items():
+            case = replay.CASES[name]
+            self.assertEqual(group["directory"], str(case.entry.parent))
+            self.assertEqual(group["commands"], list(case.checks))
+            self.assertTrue(any(case.alternative.stem in cmd for cmd in group["commands"]))
+        online = replay.CASES["online_map"]
+        group, = replay.effects(self.g, [online.alternative], saved)
+        self.assertEqual(group["case"], "online_map")
 
     def test_binary_json_fixture_does_not_block_other_experiments(self):
         bad = self.home / "padded.json"

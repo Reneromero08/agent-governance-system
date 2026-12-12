@@ -76,6 +76,13 @@ class Evidence:
         for name, sha in hashes.items():
             self.read(name, sha)
 
+    def tape(self, sources):
+        """Follow a pinned report's source map to the measured sensor rows."""
+        self.sources(sources)
+        tape = json.loads(self.read("tape.json", sources["tape.json"]))
+        self.sources(tape["hashes"])
+        return self.read("records.jsonl", tape["records"])
+
     def verify(self):
         self.sources(self.pins)
 

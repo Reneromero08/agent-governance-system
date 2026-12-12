@@ -87,6 +87,7 @@ python3 -B _refactor/replay_audit.py inspect "$bands/spectral_160_170/evaluate_b
 | spectral_160_170 | 32 | 6 | `f9506363` |
 | strategy_audit | 55 | 13 | `557a52e5` |
 | partial_trust | 52 | 0 | `4bfc93e7` |
+| online_map | 61 | 17 | `13629755` |
 
 The two spectral cases share the same six supplemental files. The strategy
 case follows the shared verifier through FormalGen and its receipt loader.
@@ -135,6 +136,39 @@ decisions from the earlier Prior Revision journal. They reuse recorded inputs
 and truth labels, reconstruct purchases and posterior summaries, and compare
 the serialized journal with the original. Regenerating physical measurements
 remains a separate experiment operation.
+
+### Online Map replay · 2026-12-12
+
+The [isolated replay](../CAT_CAS/tools/replay_online_map.py) reads the sealed
+sensor journal and uses the shared predictor. It imports no experiment
+scripts. Each arm sees the current public panel and its own past observations.
+The replay hashes all five forecasts before revealing the first purchased
+answer. The [tests](../CAT_CAS/tests/test_replay_online_map.py) check this
+order, coupled answers, rounding, window boundaries and evidence drift.
+
+```sh
+python3 -B -m CAT_CAS.tools.replay_online_map
+python3 -B _refactor/replay_audit.py audit online_map
+python3 -B _refactor/replay_audit.py impact CAT_CAS/_lib/compass_replay.py
+```
+
+The replay reproduced 12,800 choices over 32 streams. Both journals and
+the report matched byte for byte. The [manifest](replay_manifests/online_map.json)
+covers the full historical verifier, including both evidence receipts,
+all 25 experiment files and the FormalGen CLI and Lean version pin.
+Changes to the shared replay library select both Online Map and Partial Trust.
+The new driver stays outside the historical manifest.
+
+Local medians from three runs per scorer in fresh Python 3.14 processes
+with NumPy 2.3.5 and one BLAS thread include imports and output checks.
+The original scorer checks the decisions and report. The isolated command
+also checks the redacted journal and blind forecast digest. The timings
+exclude measurement generation and Lean verification.
+
+| Scorer | Loaded Lab files | Directories | Elapsed | CPU |
+|---|---:|---:|---:|---:|
+| Original `online.replay(write=False)` | 54 | 19 | 4.670 s | 4.417 s |
+| Isolated `replay_online_map.check()` | 5 | 2 | 4.324 s | 4.088 s |
 
 ### Tracing individual links
 

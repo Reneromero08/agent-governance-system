@@ -143,10 +143,7 @@ def check():
     evidence = Evidence(HOME)
     expected = json.loads(evidence.read("results.json", REPORT))
     hashes = expected["hashes"]
-    evidence.sources(hashes)
-    tape = json.loads(evidence.read("tape.json", hashes["tape.json"]))
-    evidence.sources(tape["hashes"])
-    records = evidence.read("records.jsonl", tape["records"])
+    records = evidence.tape(hashes)
     evidence.read("forecasts.jsonl", expected["forecasts"])
 
     # Reuse only the frozen pure metric functions, after verifying their bytes.

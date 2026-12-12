@@ -20,6 +20,7 @@ Run from `THOUGHT/LAB` with the Lab Python environment and NumPy.
 
 ```sh
 python3 -B -m CAT_CAS.tools.replay_partial_trust
+python3 -B -m CAT_CAS.tools.replay_online_map
 python3 -B _refactor/replay_audit.py impact CAT_CAS/_lib/compass_beliefs.py
 ```
 
@@ -27,6 +28,12 @@ The [Partial Trust replay](../tools/replay_partial_trust.py) checks the
 recorded journal at `4bfc93e7`. It recomputes forecasts and scores in
 memory, then compares both files byte for byte. The original experiment
 still owns measurement generation and Lean verification.
+
+The [Online Map replay](../tools/replay_online_map.py) checks the decisions,
+redacted observations and report at `13629755`. It hashes all five forecasts
+before each purchase round and checks the digest against `blind.json`.
+Both commands run in memory. Use `evidence.tape(sources)` to follow the
+verified report's source map through `tape.json` to the sensor journal.
 
 For new experiments, import [compass_beliefs](compass_beliefs.py) and
 [compass_replay](compass_replay.py) by package name. The following example
