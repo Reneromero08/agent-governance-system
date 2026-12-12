@@ -3,7 +3,7 @@ Catalytic Memory Hierarchy -- Saturate the Tape
 =================================================
 Distributes wormhole cassettes across SSD/HDD/RAM/CPU/GPU.
 Each tier is a catalytic fragment. All tiers operate simultaneously.
-Entropy = 0: every byte borrowed is returned byte-identical.
+Each workspace return is checked against the payload borrowed for that layer.
 
 Architecture per forward pass:
   GPU:   Hold current U, compute x -> forward
@@ -23,14 +23,22 @@ CAT_CAS lineage:
   Exp 16 (Rust FFI throughput)  -> GPU compute
   Exp 10 (KV cache compression) -> residual cache pattern
 """
-import torch, os, time, threading, queue, mmap
+import importlib
+import queue
+import threading
+import time
 from collections import defaultdict
-from pathlib import Path
 from dataclasses import dataclass, field
+
+import torch
+
 if __package__:
     from . import _paths
+    from ...lib.holo_receipt import hash_weight_dict as _hash_weight_dict
 else:
     import _paths
+    with _paths.project_imports(_paths.REPO / "THOUGHT/LAB"):
+        from EIGEN_HOLO.holo.weights.lib.holo_receipt import hash_weight_dict as _hash_weight_dict
 
 # ---- Tier Definitions ----
 
@@ -91,65 +99,90 @@ class TapeFragment:
     original_hash: str = ""   # SHA-256 for restoration verification
     in_use: bool = False
 
+
+def _fingerprint(data):
+    """Hash a tensor or buffer with the same encoding as the weight receipts."""
+    if isinstance(data, torch.Tensor):
+        payload = data.detach().resolve_conj().resolve_neg()
+        if payload.ndim == 0:
+            # The receipt helper's bfloat16 byte view requires a dimension.
+            return payload.nbytes, _hash_weight_dict({"scalar": payload.reshape(1)})
+    else:
+        payload = memoryview(data)
+    return payload.nbytes, _hash_weight_dict({"fragment": payload})
+
+
 class CatalyticTape:
     """Unified catalytic tape across all memory tiers."""
     
     def __init__(self, placement=CASSETTE_PLACEMENT):
         self.placement = placement
         self.fragments: dict[str, list[TapeFragment]] = defaultdict(list)
-        self.borrowed: set[str] = set()
+        self._active: dict[str, TapeFragment] = {}
         self.total_bytes = 0
         self.total_borrowed = 0
         self.returned_count = 0
         self.borrowed_count = 0
-    
+        self.verified_bytes = 0
+        self.verified_count = 0
+        self.unchecked_count = 0
+
+    @property
+    def borrowed(self):
+        return self._active.keys()
+
     def borrow(self, tier_name, key, data):
-        """Borrow a memory fragment. Returns fragment_id."""
-        import hashlib
+        """Bind a tier and key to one object until its workspace is returned."""
         fid = f"{tier_name}:{key}"
-        if fid in self.borrowed:
-            return fid  # already borrowed
-        
-        size = 0
-        if isinstance(data, torch.Tensor):
-            size = data.numel() * data.element_size()
-        elif isinstance(data, (bytes, bytearray)):
-            size = len(data)
-        elif hasattr(data, 'size'):
-            size = data.size
-        
-        h = hashlib.sha256()
-        if isinstance(data, torch.Tensor):
-            t = data.detach() if data.requires_grad else data
-            h.update(t.numpy().tobytes() if t.is_contiguous() else t.contiguous().numpy().tobytes())
-        
-        frag = TapeFragment(
-            tier=tier_name,
-            size_bytes=size,
-            data=data,
-            original_hash=h.hexdigest()[:16],
-            in_use=True,
-        )
-        self.fragments[tier_name].append(frag)
-        self.borrowed.add(fid)
+        if fid in self._active:
+            if self._active[fid].data is not data:
+                raise ValueError(f"{fid} is already borrowed for another object")
+            return fid
+
+        size, digest = _fingerprint(data)
+        slots = self.fragments[tier_name]
+        frag = next((slot for slot in slots if not slot.in_use), None)
+        if frag is None:
+            frag = TapeFragment(tier_name, size)
+            slots.append(frag)
+        frag.size_bytes = size
+        frag.data = data
+        frag.original_hash = digest
+        frag.in_use = True
+        self._active[fid] = frag
+        self.total_bytes += size
         self.borrowed_count += 1
         self.total_borrowed += size
         return fid
-    
+
     def return_workspace(self, fid, verify=True):
-        """Return borrowed fragment. Verify SHA-256 matches."""
-        if fid not in self.borrowed:
+        """Release once. Unknown IDs and mismatches return False.
+
+        An unchecked release succeeds but never counts as verified. The caller
+        retains its data, including any changes made during the borrow.
+        """
+        frag = self._active.pop(fid, None)
+        if frag is None:
+            return False
+        try:
+            if not verify:
+                self.unchecked_count += 1
+                return True
+            try:
+                current = _fingerprint(frag.data)
+            except (ValueError, BufferError):
+                # A closed mapping or released view can no longer be verified.
+                return False
+            if current != (frag.size_bytes, frag.original_hash):
+                return False
+            self.verified_count += 1
+            self.verified_bytes += frag.size_bytes
             return True
-        
-        tier_name, key = fid.split(":", 1)
-        for frag in self.fragments[tier_name]:
-            if frag.data is not None and key in str(id(frag.data)):
-                frag.in_use = False
-                break
-        
-        self.borrowed.discard(fid)
-        self.returned_count += 1
-        return True
+        finally:
+            frag.in_use = False
+            frag.data = None
+            self.total_bytes -= frag.size_bytes
+            self.returned_count += 1
     
     def saturation(self):
         """Return tape saturation percentage across all tiers."""
@@ -162,19 +195,18 @@ class CatalyticTape:
         return {t: min(100, used[t] / (caps.get(t, 1) * 1024**2) * 100) for t in used}
     
     def entropy_report(self):
-        """Report Landauer entropy: bits erased = k_B * T * ln(2) * bits_erased."""
-        k_B = 1.380649e-23
-        T = 300  # room temp
-        bits_in = self.total_borrowed * 8
-        bits_out = self.borrowed_count * 8  # every borrow had a return
-        erased = bits_in - bits_out  # should be zero
-        heat = erased * k_B * T * 0.693  # ln(2)
+        """Distinguish released bytes from verified restoration across all borrows."""
+        verified = self.borrowed_count > 0 and self.verified_count == self.borrowed_count
         return {
-            "bits_borrowed": bits_in,
-            "bits_returned": bits_out * self.returned_count / max(1, self.borrowed_count),
-            "bits_erased": erased,
-            "landauer_heat_J": heat,
-            "catalytic": erased == 0,
+            "bits_borrowed": self.total_borrowed * 8,
+            "bits_returned": (self.total_borrowed - self.total_bytes) * 8,
+            "bits_verified": self.verified_bytes * 8,
+            "unchecked_returns": self.unchecked_count,
+            "verification_failures": self.returned_count - self.verified_count - self.unchecked_count,
+            # A digest mismatch cannot quantify the number of bits erased.
+            "bits_erased": 0 if verified else None,
+            "landauer_heat_J": 0.0 if verified else None,
+            "catalytic": verified,
         }
 
 
@@ -328,10 +360,8 @@ class SaturatedForward:
                 R = cache[R_key][0].float()
                 self.stats["ram_hits"] += 1
             else:
-                self.stats["ssd_reads"] += 1
-                self.stats["bytes_streamed"] += R.numel() * 2
-                # Would actually stream from SSD
-                return None  # not in cache for this demo
+                # No rotation was read, so no workspace or streamed bytes to count.
+                return None
             
             # CPU: decompress residual
             res_key = f"{prefix}.L{layer_idx}.res_idx"
@@ -366,15 +396,16 @@ class SaturatedForward:
                 if R is not None:
                     U = first_U @ (R.float() + tw.get_dR())
         
-        # GPU: HoloLinear forward
-        h = x @ SVh.T
-        out = h @ U.T
+        tape = self.loader.tape
+        fid = tape.borrow("GPU", f"U_{weight_type}_{layer_idx}", U)
+        try:
+            h = x @ SVh.T
+            out = h @ U.T
+        finally:
+            verified = tape.return_workspace(fid)
+        if not verified:
+            raise RuntimeError(f"Workspace verification failed for {fid}")
         self.stats["gpu_forwards"] += 1
-        
-        # Tape: borrow GPU workspace for this layer's U, returned after
-        self.loader.tape.borrow("GPU", f"U_{weight_type}_{layer_idx}", U)
-        self.loader.tape.return_workspace(f"GPU:U_{weight_type}_{layer_idx}")
-        
         return out
     
     def forward_chain(self, x, module_name, weight_type, start_layer, end_layer):
@@ -387,16 +418,15 @@ class SaturatedForward:
         prefetch_ahead = layers[5:] if len(layers) > 5 else []
         self.loader.start_prefetch(module_name, weight_type, prefetch_ahead)
         
-        outputs = []
-        for l in layers:
-            out = self.forward_layer(x, module_name, weight_type, l)
-            if out is not None:
-                outputs.append((l, out))
-            # Note: NOT chaining output->input; each layer processes the original x
-            # For true chaining (e.g. attention where input=output dim), chain manually
-        
-        self.loader.stop_prefetch()
-        return outputs
+        try:
+            outputs = []
+            for layer in layers:
+                out = self.forward_layer(x, module_name, weight_type, layer)
+                if out is not None:
+                    outputs.append((layer, out))
+            return outputs
+        finally:
+            self.loader.stop_prefetch()
     
     def tier_report(self):
         """Report per-tier utilization."""
@@ -413,7 +443,6 @@ class SaturatedForward:
 # ---- CLI Demo ----
 
 def main():
-    import sys, importlib
     graph_mod = (importlib.import_module(".9_catalytic_graph_loader", __package__)
                  if __package__ else importlib.import_module("9_catalytic_graph_loader"))
     
@@ -434,8 +463,14 @@ def main():
     print("\n[Catalytic Tiers Active]:")
     graph = graph_mod.load_graph({k: v for k, v in modules.items() if v.exists()})
     session = graph_mod.CatalyticSession(graph=graph)
-    session.borrow("llm")
-    
+    try:
+        session.borrow("llm")
+        _run_demo(loader, session)
+    finally:
+        session.close()
+
+
+def _run_demo(loader, session):
     tuneable_mod = (importlib.import_module(".11_tuneable_wormhole", __package__)
                     if __package__ else importlib.import_module("11_tuneable_wormhole"))
     tuner = tuneable_mod.TuneableWormhole(session, "llm", lora_rank=8)
@@ -469,21 +504,20 @@ def main():
         bar = "#" * int(pct / 5) + "-" * (20 - int(pct / 5))
         print(f"  {tier:>4}: [{bar}] {pct:.1f}%")
     
-    print(f"\n[Entropy Audit]:")
+    print("\n[Workspace audit]")
     ent = loader.tape.entropy_report()
     print(f"  Bits borrowed:  {ent['bits_borrowed']:,.0f}")
-    print(f"  Bits erased:    {ent['bits_erased']:,} ({'CATALYTIC - ZERO' if ent['catalytic'] else 'LEAK'})")
-    print(f"  Landauer heat:  {ent['landauer_heat_J']:.2e} J")
+    print(f"  Bits returned:  {ent['bits_returned']:,}")
+    print(f"  Bits verified:  {ent['bits_verified']:,}")
     
     print(f"\n[Per-Op Stats]:")
     for k, v in report["stats"].items():
         if v > 0:
             print(f"  {k}: {v}")
     
-    session.close()
-    loader.tape.return_workspace("GPU:U_mlp.down_proj.weight_0")
-    print("\n  All tiers restored. Tape saturation complete.")
-    print("  D_f = 4 tiers -> R = (E/nabla_S) * sigma^4 amplification.")
+    if not ent["catalytic"]:
+        raise RuntimeError("Workspace restoration could not be verified")
+    print("\n  All borrowed workspaces verified.")
 
 
 if __name__ == "__main__":

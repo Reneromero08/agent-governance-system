@@ -167,12 +167,19 @@ All 29 MERA files match the historical SHA-256 list above when read at
 `290f89a0dc713f98b9574cbc1738a20c5880d23d`. Use `2604335e` for the two
 trees immediately before consolidation. Archived weights remain external.
 
-### Ranked review queue
+### Workspace verification · 2026-12-12
 
-1. **Workspace verification.** In `12_memory_hierarchy.py` borrow a CPU
-   tensor, mutate it and call `return_workspace(fid, verify=True)`. It reports
-   success without comparing the saved hash. The fragment can stay marked
-   in use because the lookup compares the caller's key to an object ID.
-2. **CORTEX.** Python rejects a null byte at line 86 of
+The [MERA entry point](../CAT_CAS/4_holographic/33_mera_compression/12_memory_hierarchy.py)
+uses the [shared tape](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/12_memory_hierarchy.py)
+and the [weight receipt hash](../EIGEN_HOLO/holo/weights/lib/holo_receipt.py).
+The forward pass borrows U before multiplication and checks it on return.
+A mismatch releases the slot, leaves caller data intact and fails the forward
+pass. The [CPU tests](../EIGEN_HOLO/holo/tests/test_memory_hierarchy.py)
+distinguish released bytes from verified bytes. A failed, unchecked or
+outstanding borrow prevents the tape from reporting verified restoration.
+
+### Review queue
+
+1. **CORTEX.** Python rejects a null byte at line 86 of
    `NAVIGATION/CORTEX/semantic/indexer.py`. This is outside Lab scope.
    Check whether the indexer is still used before repairing it.
