@@ -122,7 +122,6 @@ def calibrate_and_merge(catalytic_path, wormhole_llm_path, output_path):
     Returns calibrated wormhole file.
     """
     import importlib
-    sys.path.insert(0, str(Path(__file__).parent))
     
     calibration = compute_calibration(catalytic_path, wormhole_llm_path)
     
@@ -131,8 +130,10 @@ def calibrate_and_merge(catalytic_path, wormhole_llm_path, output_path):
         print(f"  {wt:<30} mean_fid={info['mean']:.4f} std={info['std']:.4f} min={info['min']:.4f} n={info['n']}")
     
     # Load wormhole into tuneable session
-    graph_mod = importlib.import_module("9_catalytic_graph_loader")
-    tuneable_mod = importlib.import_module("11_tuneable_wormhole")
+    graph_mod = (importlib.import_module(".9_catalytic_graph_loader", __package__)
+                 if __package__ else importlib.import_module("9_catalytic_graph_loader"))
+    tuneable_mod = (importlib.import_module(".11_tuneable_wormhole", __package__)
+                    if __package__ else importlib.import_module("11_tuneable_wormhole"))
     
     print(f"\nLoading wormhole into catalytic session...")
     graph = graph_mod.load_graph({"llm": wormhole_llm_path})
@@ -188,8 +189,11 @@ def calibrate_and_merge(catalytic_path, wormhole_llm_path, output_path):
     return output_path
 
 
-if __name__ == "__main__":
-    from _paths import CATALYTIC_27B, CAVITATED_27B, LLM_WORMHOLE, HOLO_MODELS
+def main():
+    if __package__:
+        from ._paths import CATALYTIC_27B, CAVITATED_27B, LLM_WORMHOLE, HOLO_MODELS
+    else:
+        from _paths import CATALYTIC_27B, CAVITATED_27B, LLM_WORMHOLE, HOLO_MODELS
     # Use cavitated (k~49) as teacher — same rank as wormhole, no dimension mismatch
     cat_path = str(CAVITATED_27B)  # 734 MB, cavity-sieved, same k as wormhole
     worm_path = str(LLM_WORMHOLE)
@@ -201,3 +205,7 @@ if __name__ == "__main__":
         out_path = sys.argv[3] if len(sys.argv) >= 4 else out_path
     
     calibrate_and_merge(cat_path, worm_path, out_path)
+
+
+if __name__ == "__main__":
+    main()

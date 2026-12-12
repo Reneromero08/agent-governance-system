@@ -12,8 +12,10 @@ import torch, re, numpy as np
 from pathlib import Path
 from collections import defaultdict
 import sys
-sys.path.insert(0, str(Path(__file__).parent))
-from _paths import LLM_WORMHOLE
+if __package__:
+    from ._paths import LLM_WORMHOLE
+else:
+    from _paths import LLM_WORMHOLE
 
 
 def compute_eigenvalue_spacings(R_list):
@@ -113,5 +115,9 @@ def test_goe(wormhole_path):
         else:
             print(f"\n  VERDICT: Poisson regular. Further compression possible.")
 
-if __name__ == "__main__":
+def main():
     test_goe(str(LLM_WORMHOLE))
+
+
+if __name__ == "__main__":
+    main()

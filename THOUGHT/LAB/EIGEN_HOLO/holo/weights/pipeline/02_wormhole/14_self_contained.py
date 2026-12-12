@@ -19,7 +19,10 @@ Usage:
 import torch, json, struct, mmap, os, sys, re
 from pathlib import Path
 from collections import defaultdict
-import _paths
+if __package__:
+    from . import _paths
+else:
+    import _paths
 
 
 def read_safetensors_metadata(path):
@@ -206,10 +209,15 @@ def build_self_contained(cavitated_path, model_dir, output_path):
     return holo
 
 
-if __name__ == "__main__":
-    # Paths
+def main():
+    if len(sys.argv) >= 3:
+        cavitated = Path(sys.argv[1])
+        model_dir = sys.argv[2]
+        output = Path(sys.argv[3]) if len(sys.argv) >= 4 else cavitated.parent / f"{cavitated.stem}_standalone.holo"
+        build_self_contained(str(cavitated), model_dir, str(output))
+        return
+
     cavitated = _paths.CAVITATED_27B
-    
     # Try common model paths
     model_dirs = [
         _paths.REPO / "THOUGHT/LAB/CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/gemini_update/qwen_27b",
@@ -230,10 +238,8 @@ if __name__ == "__main__":
         sys.exit(1)
     
     output = _paths.HOLO_MODELS / "qwen_27b_standalone.holo"
-    
-    if len(sys.argv) >= 3:
-        cavitated = Path(sys.argv[1])
-        model_dir = sys.argv[2]
-        output = Path(sys.argv[3]) if len(sys.argv) >= 4 else cavitated.parent / f"{cavitated.stem}_standalone.holo"
-    
     build_self_contained(str(cavitated), model_dir, str(output))
+
+
+if __name__ == "__main__":
+    main()

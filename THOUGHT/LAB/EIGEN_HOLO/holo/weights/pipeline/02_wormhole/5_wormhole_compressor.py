@@ -11,7 +11,10 @@ Usage: python 5_wormhole_compressor.py <input.holo> <output.holo>
 import torch, math, numpy as np, os, sys, re
 from collections import defaultdict
 from pathlib import Path
-import _paths
+if __package__:
+    from . import _paths
+else:
+    import _paths
 
 def compress_holo(holo_dict, rotation_threshold=0.5, quant_bits=2):
     """
@@ -197,7 +200,7 @@ def main():
     print(f"\n  OVERALL: {stats['total_orig_MB']:.0f}MB -> {stats['total_comp_MB']:.0f}MB ({stats['total_orig_MB']/stats['total_comp_MB']:.1f}x)")
     print(f"  Mean fidelity: {np.mean([np.mean(f) for f in stats['fidelities'].values()]):.3f}")
     
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
     torch.save(compressed, output_path)
     out_size = os.path.getsize(output_path) / 1024**2
     print(f"\n  Saved: {output_path} ({out_size:.1f} MB)")

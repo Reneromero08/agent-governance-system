@@ -54,9 +54,9 @@ hashes match. Its symbols and the file graph overlap. Do not add their counts.
 
 The original live query missed seven file-based loads of `13_patch_model.py`.
 The new query recovered seven, including two test scripts and a deprecated
-copy. It found both `8_modular_decoder.py` loads. The two copies of the
-catalytic graph loader each have four sibling importers. The benchmark checks
-these sets by exact path. It does not run the experiments.
+copy. It found both `8_modular_decoder.py` loads. The shared catalytic graph
+loader has four sibling importers. The benchmark checks these sets by exact
+path. It does not run the experiments.
 
 The repository index identified 43 schedule consumers from the historical
 repair, the independent writer and two tests. The import scan also found the
@@ -144,12 +144,35 @@ matching historical SHA-256 records at `af863ab8830f53c1a7fd341d5829f0bc89e3433e
 using today's repository paths. The snapshot lists the inference script
 under `HOLO` and both distillation files under `EIGEN_BUDDY/cybernetic_truth`.
 
+### MERA and EIGEN_HOLO consolidation · 2026-12-12
+
+The working tree contained 16 byte-identical pairs and 13 more with matching
+Python syntax trees. Git's line-ending normalization made three of those 13
+byte-identical in history too. All 29 now share the
+[pipeline implementations](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/).
+The [MERA scripts](../CAT_CAS/4_holographic/33_mera_compression/) retain
+their filenames and command entry points. The graph checks all 33 imports,
+including four earlier repairs. The two versions of `13_patch_model.py`
+still differ and are outside this set.
+
+Autotune loads MERA's `8_modular_decoder.py`, which delegates to the pipeline.
+In a specified module directory it prefers cavity files and falls back to
+legacy names there. Decoders 6 and 8 share the layer reader. An explicit
+`.skip` repeats the previous reconstruction. Gaps without markers stay gaps.
+The [CPU checks](../CAT_CAS/tests/test_mera_pairs.py) cover both commands,
+the compressor round trip, calibration, tuning and expert sharding. Importing
+the diagnostics does not launch an experiment or write shards.
+
+All 29 MERA files match the historical SHA-256 list above when read at
+`290f89a0dc713f98b9574cbc1738a20c5880d23d`. Use `2604335e` for the two
+trees immediately before consolidation. Archived weights remain external.
+
 ### Ranked review queue
 
-1. **Consolidation.** Sixteen byte-identical same-name Python pairs remain
-   in MERA and EIGEN_HOLO after sharing the loader.
-   Compare the public API and module-specific path resolution first.
-   Identical content does not make either entry point disposable.
+1. **Workspace verification.** In `12_memory_hierarchy.py` borrow a CPU
+   tensor, mutate it and call `return_workspace(fid, verify=True)`. It reports
+   success without comparing the saved hash. The fragment can stay marked
+   in use because the lookup compares the caller's key to an object ID.
 2. **CORTEX.** Python rejects a null byte at line 86 of
    `NAVIGATION/CORTEX/semantic/indexer.py`. This is outside Lab scope.
    Check whether the indexer is still used before repairing it.

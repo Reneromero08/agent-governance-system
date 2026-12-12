@@ -14,11 +14,16 @@ import torch, numpy as np, re, json, struct, sys, os
 from pathlib import Path
 from collections import defaultdict
 
-import _paths
+if __package__:
+    from . import _paths
+else:
+    import _paths
 
 GGUF_PATH = os.environ.get(
     "THOUGHT_GGUF_PATH",
-    r"F:\LLM_Models\lmstudio-models\Qwen3.6-27B\Qwen3.6-27B-F16-mtp.gguf",
+    r"F:\LLM_Models\lmstudio-models\Qwen3.6-27B\Qwen3.6-27B-F16-mtp.gguf"
+    if os.name == "nt" and not os.environ.get("THOUGHT_MODELS_DIR")
+    else str(_paths.HOLO_MODELS / "Qwen3.6-27B-F16-mtp.gguf"),
 )
 WORMHOLE_PATH = str(_paths.MTP_WORMHOLE)
 
@@ -167,7 +172,7 @@ def print_architecture(config):
     print(f"SSM: state_size={config.get('ssm_state_size')}, inner={config.get('ssm_inner_size')}")
 
 
-if __name__ == "__main__":
+def main():
     print("=" * 65)
     print("GGUF-NATIVE WORMHOLE PATCHER")
     print("=" * 65)
@@ -210,3 +215,7 @@ if __name__ == "__main__":
     print(f"  Tokenizer: GPT2-based, baked into GGUF")
     print(f"  Wormhole: {len(groups)} weight types, K=128, fidelity 0.862")
     print(f"  All dependencies satisfied from GGUF alone. No HF hub required.")
+
+
+if __name__ == "__main__":
+    main()

@@ -19,13 +19,12 @@ import torch, numpy as np, sys, time, json
 from pathlib import Path
 from collections import defaultdict
 
-import _paths
+if __package__:
+    from . import _paths
+else:
+    import _paths
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.insert(0, str(REPO / "CAPABILITY"))
-
-from PRIMITIVES.alignment_key import AlignmentKey, AlignedKeyPair
-from PRIMITIVES.canonical_anchors import CANONICAL_128
+REPO = _paths.REPO
 
 
 class WormholeEmbedFn:
@@ -121,6 +120,9 @@ def create_wormhole_keypair(wormhole_path, weight_type='ffn_gate.weight'):
     Returns: (AlignedKeyPair, wormhole_key, cassette_key, stats)
     """
     import re
+    with _paths.project_imports():
+        from CAPABILITY.PRIMITIVES.alignment_key import AlignmentKey
+        from CAPABILITY.PRIMITIVES.canonical_anchors import CANONICAL_128
     
     print("=" * 65)
     print("WORMHOLE ALIGNMENT KEY — Cross-Model Wormhole Generation")
@@ -253,7 +255,7 @@ def test_keypair_routing(pair, wormhole_key, cassette_key, embed_wormhole, embed
     return error
 
 
-if __name__ == "__main__":
+def main():
     MODEL_PATH = str(_paths.MTP_WORMHOLE)
     
     pair, wormhole_key, cassette_key, stats, embed_wormhole, embed_cassette = create_wormhole_keypair(MODEL_PATH, 'ffn_down.weight')
@@ -268,3 +270,7 @@ if __name__ == "__main__":
     print(f"  The keypair IS the SVTP bridge's authentication layer.")
     print(f"  R_a_to_b = wormhole rotation between two semantic manifolds.")
     print(f"  Ready for SVTPCortexBridge integration.")
+
+
+if __name__ == "__main__":
+    main()

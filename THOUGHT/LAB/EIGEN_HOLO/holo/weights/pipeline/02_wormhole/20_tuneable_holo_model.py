@@ -675,10 +675,11 @@ def safe_auto_tune(teacher_model, student_tuner, calibration_texts, tokenizer,
         return tuner
     
     # Get cavitated teacher dict for cross-reference
-    import importlib, sys
-    sys.path.insert(0, str(Path(__file__).parent))
     try:
-        from _paths import CAVITATED_27B
+        if __package__:
+            from ._paths import CAVITATED_27B
+        else:
+            from _paths import CAVITATED_27B
         teacher_holo = torch.load(str(CAVITATED_27B), map_location='cpu', weights_only=True)
     except Exception:
         teacher_holo = {}
@@ -706,7 +707,7 @@ def safe_auto_tune(teacher_model, student_tuner, calibration_texts, tokenizer,
     return tuner
 
 
-if __name__ == "__main__":
+def main():
     print("Cybernetic TuneableHoloModel — Ready.")
     print()
     print("Control law:")
@@ -726,3 +727,6 @@ if __name__ == "__main__":
     print("  tuner = auto_tune_cybernetic(teacher_model, student_tuner, texts, tokenizer)")
     print("  tuner.merge_to_wormhole('calibrated_cybernetic.holo')")
 
+
+if __name__ == "__main__":
+    main()

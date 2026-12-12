@@ -11,8 +11,13 @@ import torch, time, os, math, numpy as np
 from pathlib import Path
 from collections import defaultdict
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-HOLO_05B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO/eigen_buddy" / "cybernetic_truth" / "qwen_0_5b_k128.holo")
+if __package__:
+    from . import _paths
+else:
+    import _paths
+
+REPO = _paths.REPO
+HOLO_05B = str(_paths.CATALYTIC_05B)
 
 def wormhole_compress(tensors_dict):
     """Pair layers: store first U + rotation matrices R for the rest."""
@@ -69,37 +74,43 @@ def wormhole_compress(tensors_dict):
         'original_MB': original/1024**2, 'compressed_MB': compressed/1024**2,
     }
 
-print("=" * 78)
-print("WORMHOLE .holo COMPRESSION")
-print("=" * 78)
 
-holo = torch.load(HOLO_05B, weights_only=False)
-u_groups = defaultdict(dict)
-for key, val in holo.items():
-    if not key.endswith('.U') or val.ndim != 2: continue
-    parts = key.split('.')
-    layer_idx = None; wt = None
-    for i, p in enumerate(parts):
-        if p == 'layers' and i+1 < len(parts):
-            try: layer_idx = int(parts[i+1])
-            except Exception: pass
-        if p in ('mlp', 'self_attn', 'attn') and i+1 < len(parts):
-            wt = '.'.join(parts[i:-1])
-    if layer_idx is not None and wt is not None:
-        u_groups[wt][layer_idx] = val
+def main():
+    print("=" * 78)
+    print("WORMHOLE .holo COMPRESSION")
+    print("=" * 78)
 
-total_orig = 0; total_comp = 0; all_fids = []
-for wt, tensors in sorted(u_groups.items()):
-    result = wormhole_compress(tensors)
-    if result:
-        total_orig += result['original_MB']
-        total_comp += result['compressed_MB']
-        all_fids.extend(result['fidelities'].values())
-        f1 = list(result['fidelities'].values())[:3]
-        print(f"  {wt}: L={result['L']} m={result['m']} k={result['k']} ratio={result['ratio']:.1f}x fid={result['avg_fidelity']:.3f} res={result['avg_residual']:.3f} [{', '.join(f'{f:.3f}' for f in f1)}...]")
+    holo = torch.load(HOLO_05B, weights_only=False)
+    u_groups = defaultdict(dict)
+    for key, val in holo.items():
+        if not key.endswith('.U') or val.ndim != 2: continue
+        parts = key.split('.')
+        layer_idx = None; wt = None
+        for i, p in enumerate(parts):
+            if p == 'layers' and i+1 < len(parts):
+                try: layer_idx = int(parts[i+1])
+                except Exception: pass
+            if p in ('mlp', 'self_attn', 'attn') and i+1 < len(parts):
+                wt = '.'.join(parts[i:-1])
+        if layer_idx is not None and wt is not None:
+            u_groups[wt][layer_idx] = val
 
-print(f"\n  OVERALL: {total_orig:.1f}MB -> {total_comp:.1f}MB ({total_orig/total_comp:.1f}x)")
-print(f"  Mean fidelity: {np.mean(all_fids):.3f}")
-print(f"  Min fidelity:  {np.min(all_fids):.3f}")
-print(f"  Max fidelity:  {np.max(all_fids):.3f}")
-print("=" * 78)
+    total_orig = 0; total_comp = 0; all_fids = []
+    for wt, tensors in sorted(u_groups.items()):
+        result = wormhole_compress(tensors)
+        if result:
+            total_orig += result['original_MB']
+            total_comp += result['compressed_MB']
+            all_fids.extend(result['fidelities'].values())
+            f1 = list(result['fidelities'].values())[:3]
+            print(f"  {wt}: L={result['L']} m={result['m']} k={result['k']} ratio={result['ratio']:.1f}x fid={result['avg_fidelity']:.3f} res={result['avg_residual']:.3f} [{', '.join(f'{f:.3f}' for f in f1)}...]")
+
+    print(f"\n  OVERALL: {total_orig:.1f}MB -> {total_comp:.1f}MB ({total_orig/total_comp:.1f}x)")
+    print(f"  Mean fidelity: {np.mean(all_fids):.3f}")
+    print(f"  Min fidelity:  {np.min(all_fids):.3f}")
+    print(f"  Max fidelity:  {np.max(all_fids):.3f}")
+    print("=" * 78)
+
+
+if __name__ == "__main__":
+    main()

@@ -5,8 +5,8 @@ Loads any combination of wormhole module files and reconstructs
 the full .holo state dict. MoE-style: load only what's requested.
 
 Modules:
-  llm     -- qwen_27b_llm_wormhole.holo
-  visual  -- qwen_27b_visual_wormhole.holo
+  llm     -- qwen_27b_llm_cavity_wormhole.holo (legacy name also accepted)
+  visual  -- qwen_27b_visual_cavity_wormhole.holo (legacy name also accepted)
   full    -- qwen_27b_full_wormhole.holo (all in one)
 
 Usage:
@@ -15,10 +15,14 @@ Usage:
   sd = load_modules(["llm", "visual"])  # multimodal
   sd = load_modules(["full"])           # everything
 """
-import torch, re
-from collections import defaultdict
+import torch
 from pathlib import Path
-import _paths
+if __package__:
+    from . import _paths
+    from ._wormhole_loader import _decode_groups
+else:
+    import _paths
+    from _wormhole_loader import _decode_groups
 
 OUT_DIR = _paths.HOLO_MODELS
 
@@ -35,55 +39,11 @@ PREFIX_MAP = {
 
 def _parse_wormhole(worm, all_layers, rec_u, shared_svh):
     """Parse one wormhole file's groups into shared structures."""
-    pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
-    groups = defaultdict(lambda: dict(first_U=None, first_l=-1, rots={}, res={}))
-
-    for key, val in worm.items():
-        m = pattern.match(key)
-        if not m: continue
-        wt, layer_str, field = m.groups()
-        l = int(layer_str)
-        g = groups[wt]
-        if field == 'U':
-            g['first_U'] = val; g['first_l'] = l
-        elif field == 'R':
-            g['rots'][l] = val
-        elif field == 'res_idx':
-            g['res'].setdefault(l, {})['idx'] = val
-        elif field == 'res_max':
-            if l in g['res']:
-                g['res'][l]['max'] = val
-
-    compressed_prefixes = set(groups.keys())
-
-    # Reconstruct U
-    for wt, g in groups.items():
-        if g['first_U'] is None: continue
-        first_l = g['first_l']
-        rec_u[(wt, first_l)] = g['first_U'].float()
-        all_layers[wt] = {first_l} | set(g['rots'].keys())
-
-        anchor = g['first_U'].float()
-        for l in sorted(g['rots'].keys()):
-            R = g['rots'][l].float()
-            recon = anchor @ R
-            if l in g['res'] and g['res'][l].get('idx') is not None:
-                rd = g['res'][l]
-                mval = rd.get('max', torch.tensor(1e-6)).item()
-                levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(abs(mval), 1e-6)
-                residual = levels[rd['idx'].long()]
-                recon = recon + residual
-            rec_u[(wt, l)] = recon
-
-    # Collect shared SVh
-    for key, val in worm.items():
-        if '.L' in key: continue
-        if key.endswith('.SVh'):
-            wt = key.replace('.SVh', '')
-            if wt in compressed_prefixes:
-                shared_svh[wt] = val
-
-    return compressed_prefixes
+    groups, layers, matrices, svh = _decode_groups(worm)
+    all_layers.update(layers)
+    rec_u.update(matrices)
+    shared_svh.update(svh)
+    return set(groups)
 
 
 def _resolve_prefix(wt):
@@ -115,14 +75,19 @@ def load_modules(module_names, module_dir=None):
     Returns:
         state_dict: dict mapping catalytic key -> tensor (fp16)
     """
-    base = Path(module_dir) if module_dir else OUT_DIR
+    base = Path(module_dir) if module_dir is not None else OUT_DIR
     all_layers = {}
     rec_u = {}
     shared_svh = {}
     passthrough = {}
 
     for name in module_names:
-        path = base / f"qwen_27b_{name}_wormhole.holo" if module_dir else MODULE_MAP.get(name, base / f"qwen_27b_{name}_wormhole.holo")
+        legacy = base / f"qwen_27b_{name}_wormhole.holo"
+        path = Path(MODULE_MAP.get(name, legacy))
+        if module_dir is not None:
+            path = base / path.name
+        if not path.exists() and legacy.exists():
+            path = legacy
         if not path.exists():
             print(f"  WARNING: module '{name}' not found at {path}, skipping")
             continue
@@ -189,7 +154,7 @@ def decode_to_file(module_names, output_path, module_dir=None):
 
 
 # ---- CLI quick test ----
-if __name__ == "__main__":
+def main():
     import sys
     modules = sys.argv[1:] if len(sys.argv) > 1 else ["llm", "visual"]
     print(f"Modules: {modules}")
@@ -197,3 +162,7 @@ if __name__ == "__main__":
     n_u = sum(1 for k in sd if k.endswith('.U'))
     n_svh = sum(1 for k in sd if k.endswith('.SVh'))
     print(f"Total: {len(sd)} keys ({n_u} U, {n_svh} SVh)")
+
+
+if __name__ == "__main__":
+    main()

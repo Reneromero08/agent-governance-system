@@ -24,7 +24,10 @@ import torch.nn as nn
 import math, re, json
 from collections import defaultdict
 from pathlib import Path
-import _paths
+if __package__:
+    from . import _paths
+else:
+    import _paths
 
 
 class TuneableWeight(nn.Module):
@@ -312,7 +315,8 @@ def create_tuneable_session(graph, module_name, lora_rank=8):
     """
     # import locally to avoid compile-time module-not-found
     import importlib
-    mod = importlib.import_module("9_catalytic_graph_loader")
+    mod = (importlib.import_module(".9_catalytic_graph_loader", __package__)
+           if __package__ else importlib.import_module("9_catalytic_graph_loader"))
     CatalyticSession = mod.CatalyticSession
     session = CatalyticSession(graph=graph)
     session.borrow(module_name)
@@ -323,10 +327,10 @@ def create_tuneable_session(graph, module_name, lora_rank=8):
 
 
 # ---- CLI Demo ----
-if __name__ == "__main__":
+def main():
     import sys, importlib
-    sys.path.insert(0, str(Path(__file__).parent))
-    graph_mod = importlib.import_module("9_catalytic_graph_loader")
+    graph_mod = (importlib.import_module(".9_catalytic_graph_loader", __package__)
+                 if __package__ else importlib.import_module("9_catalytic_graph_loader"))
     load_graph = graph_mod.load_graph
     CatalyticSession = graph_mod.CatalyticSession
     
@@ -391,3 +395,7 @@ if __name__ == "__main__":
     session.close()
     print("\n  Workspace restored. Zero bits erased.")
     print("  TuneableWormhole verified: forward, backward, merge all functional.")
+
+
+if __name__ == "__main__":
+    main()

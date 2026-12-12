@@ -4,10 +4,12 @@ Weights are external data. By default they live under the current EIGEN_HOLO
 roots; set ``THOUGHT_MODELS_DIR`` to point at an alternate disk-backed model
 store. No path here creates or downloads a missing artifact.
 """
+from contextlib import contextmanager
 import os
 from pathlib import Path
+import sys
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+REPO = Path(__file__).resolve().parents[7]
 _MODELS_OVERRIDE = os.environ.get("THOUGHT_MODELS_DIR")
 
 HOLO_MODELS = (
@@ -35,6 +37,7 @@ VISUAL_WORMHOLE = HOLO_MODELS / "qwen_27b_visual_cavity_wormhole.holo"
 AUX_WORMHOLE = HOLO_MODELS / "qwen_27b_aux_cavity_wormhole.holo"
 MTP_WORMHOLE = HOLO_MODELS / "qwen_27b_mtp_wormhole_k128.holo"
 WORMHOLE_27B = HOLO_MODELS / "qwen_27b_wormhole.holo"
+WORMHOLE_V2 = HOLO_MODELS / "qwen_27b_wormhole_v2.holo"
 
 # Legacy (pre-cavity)
 LLM_WORMHOLE_LEGACY = HOLO_MODELS / "qwen_27b_llm_wormhole.holo"
@@ -55,3 +58,15 @@ MODULE_PATHS = {
     "visual": VISUAL_WORMHOLE,
     "aux":    AUX_WORMHOLE,
 }
+
+
+@contextmanager
+def project_imports(*extra):
+    """Scope legacy CORTEX and CAPABILITY imports to the bridge call."""
+    before = sys.path.copy()
+    try:
+        sys.path[:0] = [str(REPO), *map(str, extra)]
+        yield
+    finally:
+        # Some of the imported modules prepend the repository again.
+        sys.path[:] = before

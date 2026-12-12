@@ -19,31 +19,36 @@ import torch, numpy as np, json, time, sys, os
 from pathlib import Path
 from collections import defaultdict
 
-import _paths
+if __package__:
+    from . import _paths
+else:
+    import _paths
 
-# ---- Project paths ----
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-sys.path.insert(0, str(REPO / "NAVIGATION/CORTEX/network"))
-sys.path.insert(0, str(REPO / "CAPABILITY"))
+from functools import cache
 
-from generic_cassette import load_cassettes_from_json
-from network_hub import SemanticNetworkHub
+REPO = _paths.REPO
 
-# Geometric reasoning and SVTP primitives
-GeometricState = None
-AlignedKeyPair = None
-SVTPCortexBridge = None
-SVTP_AVAILABLE = False
 
-try:
-    from PRIMITIVES.geometric_reasoner import GeometricState
-    from PRIMITIVES.alignment_key import AlignedKeyPair
-    from svtp_bridge import SVTPCortexBridge
-    from PRIMITIVES.vector_packet import CrossModelDecoder, CrossModelEncoder, SVTPPacket, SVTP_256
-    SVTP_AVAILABLE = True
-    print("[SVTP] Bridge primitives loaded")
-except ImportError as e:
-    print(f"[SVTP] Unavailable: {e}")
+@cache
+def _bridge_types():
+    """Only initialize the optional model-service client when the bridge is used."""
+    with _paths.project_imports():
+        try:
+            from CAPABILITY.PRIMITIVES.geometric_reasoner import GeometricState
+            from CAPABILITY.PRIMITIVES.alignment_key import AlignedKeyPair
+            from NAVIGATION.CORTEX.network.svtp_bridge import SVTPCortexBridge
+        except ImportError:
+            return None, None, None
+    return GeometricState, AlignedKeyPair, SVTPCortexBridge
+
+
+def __getattr__(name):
+    names = ("GeometricState", "AlignedKeyPair", "SVTPCortexBridge")
+    if name == "SVTP_AVAILABLE":
+        return _bridge_types()[2] is not None
+    if name in names:
+        return _bridge_types()[names.index(name)]
+    raise AttributeError(name)
 
 
 class WormholeCassetteAdapter:
@@ -60,6 +65,9 @@ class WormholeCassetteAdapter:
         
         # Initialize the cassette network
         if hub is None and cassettes_config is not None:
+            with _paths.project_imports(REPO / "NAVIGATION/CORTEX/network"):
+                from NAVIGATION.CORTEX.network.generic_cassette import load_cassettes_from_json
+                from NAVIGATION.CORTEX.network.network_hub import SemanticNetworkHub
             cassettes = load_cassettes_from_json(cassettes_config, REPO)
             print(f"Loaded {len(cassettes)} cassettes from config")
             self.hub = SemanticNetworkHub()
@@ -71,7 +79,10 @@ class WormholeCassetteAdapter:
             self.hub = hub
         
         # Initialize SVTP bridge if primitives are available
-        if SVTP_AVAILABLE and self.hub is not None:
+        if self.hub is not None:
+            _, AlignedKeyPair, SVTPCortexBridge = _bridge_types()
+            if SVTPCortexBridge is None:
+                return
             try:
                 pair = AlignedKeyPair.generate()
                 self.svtp_bridge = SVTPCortexBridge(
@@ -108,6 +119,7 @@ class WormholeCassetteAdapter:
         
         self.query_count += 1
         
+        GeometricState, _, _ = _bridge_types()
         if GeometricState is not None:
             return GeometricState(vector=padded)
         return padded  # raw numpy fallback
@@ -118,6 +130,7 @@ class WormholeCassetteAdapter:
             return [], None
         
         geo = self.eigenbasis_to_geometric_state(h_eigen)
+        GeometricState, _, _ = _bridge_types()
         
         # Try SVTP bridge first (cryptographically secured, codebook-synced)
         if self.svtp_bridge is not None:
@@ -243,7 +256,7 @@ def wire_full_system(wormhole_path):
     return forward_with_cassette, groups, shared_svh, adapter
 
 
-if __name__ == "__main__":
+def main():
     MODEL_PATH = str(_paths.MTP_WORMHOLE)
     
     print("=" * 70)
@@ -289,3 +302,7 @@ if __name__ == "__main__":
     print(f"\n  WIRED: The wormhole model is connected to the real cassette network.")
     print(f"  Each layer's eigenbasis projection queries 9 cassettes via GeometricState.")
     print(f"  The black holes touch reality through the SemanticNetworkHub.")
+
+
+if __name__ == "__main__":
+    main()

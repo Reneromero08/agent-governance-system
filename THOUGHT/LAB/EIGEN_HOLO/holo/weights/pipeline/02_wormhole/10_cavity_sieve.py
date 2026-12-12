@@ -22,7 +22,10 @@ Usage:
 import torch, os, sys
 from collections import defaultdict
 from pathlib import Path
-import _paths
+if __package__:
+    from . import _paths
+else:
+    import _paths
 
 
 def cavity_sieve_weight_type(U_list, SVh_list, threshold=0.99, n_test=50):
@@ -226,7 +229,7 @@ def cavity_sieve_holo(holo_path, output_path, threshold=0.99, sample_layers=5):
     return kept_per_wt, all_stats
 
 
-if __name__ == "__main__":
+def main():
     default_in = _paths.CATALYTIC_27B
     default_out = _paths.CAVITATED_27B
     
@@ -234,3 +237,7 @@ if __name__ == "__main__":
     out_path = sys.argv[2] if len(sys.argv) > 2 else str(default_out)
     
     cavity_sieve_holo(in_path, out_path, threshold=0.99, sample_layers=5)
+
+
+if __name__ == "__main__":
+    main()

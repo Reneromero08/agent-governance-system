@@ -27,7 +27,10 @@ import torch, os, time, threading, queue, mmap
 from collections import defaultdict
 from pathlib import Path
 from dataclasses import dataclass, field
-import _paths
+if __package__:
+    from . import _paths
+else:
+    import _paths
 
 # ---- Tier Definitions ----
 
@@ -409,10 +412,10 @@ class SaturatedForward:
 
 # ---- CLI Demo ----
 
-if __name__ == "__main__":
+def main():
     import sys, importlib
-    sys.path.insert(0, str(Path(__file__).parent))
-    graph_mod = importlib.import_module("9_catalytic_graph_loader")
+    graph_mod = (importlib.import_module(".9_catalytic_graph_loader", __package__)
+                 if __package__ else importlib.import_module("9_catalytic_graph_loader"))
     
     modules = _paths.MODULE_PATHS
     
@@ -433,7 +436,8 @@ if __name__ == "__main__":
     session = graph_mod.CatalyticSession(graph=graph)
     session.borrow("llm")
     
-    tuneable_mod = importlib.import_module("11_tuneable_wormhole")
+    tuneable_mod = (importlib.import_module(".11_tuneable_wormhole", __package__)
+                    if __package__ else importlib.import_module("11_tuneable_wormhole"))
     tuner = tuneable_mod.TuneableWormhole(session, "llm", lora_rank=8)
     print(f"  Tuneable: {tuner.num_trainable_params():,} params")
     
@@ -480,3 +484,7 @@ if __name__ == "__main__":
     loader.tape.return_workspace("GPU:U_mlp.down_proj.weight_0")
     print("\n  All tiers restored. Tape saturation complete.")
     print("  D_f = 4 tiers -> R = (E/nabla_S) * sigma^4 amplification.")
+
+
+if __name__ == "__main__":
+    main()

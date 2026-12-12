@@ -234,10 +234,13 @@ class PanTemporalWormhole:
 def demo_pan_temporal():
     """Demo: prove pan-temporal routing works on wormhole."""
     import importlib, sys
-    sys.path.insert(0, str(Path(__file__).parent))
     
-    cgl = importlib.import_module("9_catalytic_graph_loader")
-    from _paths import LLM_WORMHOLE
+    cgl = (importlib.import_module(".9_catalytic_graph_loader", __package__)
+           if __package__ else importlib.import_module("9_catalytic_graph_loader"))
+    if __package__:
+        from ._paths import LLM_WORMHOLE
+    else:
+        from _paths import LLM_WORMHOLE
     
     print("=" * 70)
     print("PAN-TEMPORAL WORMHOLE — Infinity Exploit Demo")
@@ -275,5 +278,9 @@ def demo_pan_temporal():
     print("  Markov chain broken. Infinity achieved.")
 
 
-if __name__ == "__main__":
+def main():
     demo_pan_temporal()
+
+
+if __name__ == "__main__":
+    main()

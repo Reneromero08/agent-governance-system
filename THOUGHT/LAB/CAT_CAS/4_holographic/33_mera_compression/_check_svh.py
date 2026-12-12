@@ -1,24 +1,18 @@
-import torch
-import _paths
-cat = torch.load(_paths.CATALYTIC_27B, map_location="cpu", weights_only=True)
-svh = [k for k in cat if k.endswith(".SVh")]
+"""MERA entry point for the shared EIGEN_HOLO _check_svh module."""
+from importlib import import_module
+from pathlib import Path
+import sys
 
-types = {}
-for k in svh:
-    parts = k.split(".")
-    try:
-        idx = parts.index("layers")
-        wt = ".".join(parts[idx+2:-1])
-    except ValueError:
-        wt = k
-    if wt not in types:
-        types[wt] = {"count": 0, "shape": list(cat[k].shape)}
-    types[wt]["count"] += 1
 
-print(f"SVh: {len(svh)} keys total")
-print(f"Unique types: {len(types)}")
-for wt, info in sorted(types.items()):
-    mb = info["count"] * info["shape"][0] * info["shape"][1] * 2 / 1024 / 1024
-    print(f"  {wt}: {info['count']}x {info['shape']} = {mb:.0f} MB total ({mb/info['count']:.1f} MB each)")
-print(f"  Shared SVh (1/type): {sum(info['shape'][0]*info['shape'][1]*2/1024/1024 for info in types.values()):.0f} MB")
-print(f"  Per-layer SVh: {sum(info['count']*info['shape'][0]*info['shape'][1]*2/1024/1024 for info in types.values()):.0f} MB")
+_lab = str(Path(__file__).resolve().parents[3])
+sys.path.insert(0, _lab)
+try:
+    _impl = import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._check_svh")
+finally:
+    sys.path.remove(_lab)
+
+main = _impl.main
+
+
+if __name__ == "__main__":
+    main()

@@ -56,11 +56,25 @@ def benchmark(db):
     check("Decoder loaders", {holo / "_archive/deprecated/_autotune.py",
                               holo / "pipeline/04_calibrate/autotune.py"},
           sources(mera / "8_modular_decoder.py", "loads"), True)
-    for base in (mera, holo / "weights/pipeline/02_wormhole"):
-        check("Sibling imports in " + base.name,
-              {base / p for p in ("11_tuneable_wormhole.py", "12_memory_hierarchy.py",
+    pipeline = holo / "weights/pipeline/02_wormhole"
+    entries = set("""
+        1_cross_layer_mera 2_subspace_overlap 3_phase_differential 4_wormhole_compress
+        5_wormhole_compressor 6_wormhole_decoder 7_modular_compress 8_modular_decoder
+        9_catalytic_graph_loader 10_cavity_sieve 11_tuneable_wormhole 12_memory_hierarchy
+        14_self_contained 15_temporal_calibration 16_auto_tune 17_pan_temporal_wormhole
+        18_swarm_tape_comm 19_er_epr_verify 20_tuneable_holo_model 21_goe_validate
+        22_living_formula_predict 23_wormhole_cassette_bridge 24_wormhole_alignment_key
+        25_gguf_patcher _check_svh _debug_mtp _k_sweep _paths _r_diag _shard_experts
+        _test_keys _verify_fidelity _wormhole_loader
+    """.split())
+    check("Shared MERA entry points", entries, {
+        name for name in entries if mera / f"{name}.py" in sources(pipeline / f"{name}.py", "imports")})
+    check("Shared layer decoder", {pipeline / "6_wormhole_decoder.py", pipeline / "8_modular_decoder.py"},
+          sources(pipeline / "_wormhole_loader.py", "imports"))
+    check("Shared loader sibling imports",
+          {pipeline / p for p in ("11_tuneable_wormhole.py", "12_memory_hierarchy.py",
                                   "15_temporal_calibration.py", "17_pan_temporal_wormhole.py")},
-              {p for p in sources(base / "9_catalytic_graph_loader.py", "imports") if p.parent == base}, True)
+          {p for p in sources(pipeline / "9_catalytic_graph_loader.py", "imports") if p.parent == pipeline}, True)
 
     def has(src, dst, kind):
         return Path(src) in sources(dst, kind)
@@ -91,7 +105,8 @@ def benchmark(db):
 
     experiment = cat / "2_substrate_expansion/12_structured_tape_acceleration/eigenmode_caching.py"
     adapter = mera / "9_catalytic_graph_loader.py"
-    shared = holo / "weights/pipeline/02_wormhole/9_catalytic_graph_loader.py"
+    shared = pipeline / "9_catalytic_graph_loader.py"
+    decoder = "8_modular_decoder.py"
     audio = cat / "dormant_gold/d02_audio_phase_lane"
     wave = audio / "waveform_refs"
     recursive = audio / "recursive_ising_refs"
@@ -110,6 +125,8 @@ def benchmark(db):
         "audio_chain": all(has(src, dst, "audio_input") for src, dst in
                            ((heldout, integrated), (integrated, ising), (ising, loop), (loop, operator))),
         "eigenmode_to_loader": has(experiment, adapter, "imports") and has(adapter, shared, "imports"),
+        "autotune_to_decoder": has(holo / "pipeline/04_calibrate/autotune.py", mera / decoder, "loads")
+                               and has(mera / decoder, pipeline / decoder, "imports"),
         "law": has("README.md", "LAW/CANON/CONSTITUTION/CONTRACT.md", "links"),
         "navigation": has("README.md", "NAVIGATION/PROOFS/COMPRESSION/COMPRESSION_PROOF_REPORT.md", "mentions"),
         "capability": has("CAPABILITY/TESTBENCH/01_core/test_contract_runner.py", "LAW/CONTRACTS/runner.py", "calls"),

@@ -15,8 +15,10 @@ import torch, re, numpy as np
 from pathlib import Path
 from collections import defaultdict
 import sys
-sys.path.insert(0, str(Path(__file__).parent))
-from _paths import CATALYTIC_27B, LLM_WORMHOLE
+if __package__:
+    from ._paths import CATALYTIC_27B, LLM_WORMHOLE
+else:
+    from _paths import CATALYTIC_27B, LLM_WORMHOLE
 
 
 def predict_compression_quality(holo_path, sample_layers=5):
@@ -161,5 +163,9 @@ def predict_compression_quality(holo_path, sample_layers=5):
     return predictions
 
 
-if __name__ == "__main__":
+def main():
     predict_compression_quality(str(CATALYTIC_27B))
+
+
+if __name__ == "__main__":
+    main()

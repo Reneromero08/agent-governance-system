@@ -1,7 +1,66 @@
 """Wormhole .holo Loader — reconstructs U from rotations + SVh from catalytic."""
+import re
 import torch, math, os
 from collections import defaultdict
-import _paths
+if __package__:
+    from . import _paths
+else:
+    import _paths
+
+
+def _decode_groups(worm):
+    """Decode the explicit layer IDs shared by the v2 and modular decoders."""
+    pattern = re.compile(r'(.+)\.L(\d+)\.(.+)')
+    groups = defaultdict(lambda: dict(first_U=None, first_l=-1, rots={}, res={}))
+    for key, value in worm.items():
+        match = pattern.fullmatch(key)
+        if not match:
+            continue
+        wt, layer, field = match.groups()
+        layer = int(layer)
+        group = groups[wt]
+        if field == "U":
+            group["first_U"] = value
+            group["first_l"] = layer
+        elif field == "R":
+            group["rots"][layer] = value
+        elif field == "skip":
+            group.setdefault("skips", set()).add(layer)
+        elif field in ("res_idx", "res_max"):
+            group["res"].setdefault(layer, {})[field[4:]] = value
+
+    all_layers = {}
+    rec_u = {}
+    shared_svh = {}
+    for wt, group in groups.items():
+        skips = group.get("skips", set())
+        first = group["first_l"]
+        if skips and (first < 0 or min(skips) <= first or skips.intersection(group["rots"])):
+            raise ValueError(f"{wt}: invalid skipped layer or missing anchor")
+        if group["first_U"] is None:
+            continue
+        anchor = group["first_U"].float()
+        previous = anchor
+        rec_u[wt, first] = anchor
+        all_layers[wt] = {first} | group["rots"].keys() | skips
+        for layer in sorted(group["rots"].keys() | skips):
+            if layer in skips:
+                # The compressor omits a near-identity rotation. Keep that layer,
+                # using the previous reconstruction even across consecutive skips.
+                rec_u[wt, layer] = previous
+                continue
+            recon = anchor @ group["rots"][layer].float()
+            residual = group["res"].get(layer, {})
+            if residual.get("idx") is not None:
+                scale = residual.get("max", torch.tensor(1e-6)).item()
+                levels = torch.tensor([-1.0, -0.333, 0.333, 1.0]) * max(abs(scale), 1e-6)
+                recon = recon + levels[residual["idx"].long()]
+            rec_u[wt, layer] = previous = recon
+        key = f"{wt}.SVh"
+        if key in worm:
+            shared_svh[wt] = worm[key]
+    return groups, all_layers, rec_u, shared_svh
+
 
 def load_wormhole_holo(wormhole_path, catalytic_path=None):
     """Load wormhole-compressed .holo, supplementing SVh from catalytic if needed."""
@@ -102,7 +161,11 @@ def load_wormhole_holo(wormhole_path, catalytic_path=None):
     
     return reconstructed, svh_keys
 
-if __name__ == "__main__":
+def main():
     wormhole = str(_paths.WORMHOLE_27B)
     catalytic = str(_paths.CATALYTIC_27B)
     rec, svh = load_wormhole_holo(wormhole, catalytic)
+
+
+if __name__ == "__main__":
+    main()

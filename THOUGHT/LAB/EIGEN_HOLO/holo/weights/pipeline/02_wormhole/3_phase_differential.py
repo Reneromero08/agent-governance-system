@@ -16,9 +16,14 @@ import torch, time, os, math, numpy as np, cmath
 from pathlib import Path
 from collections import defaultdict
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-HOLO_05B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO/eigen_buddy" / "cybernetic_truth" / "qwen_0_5b_k128.holo")
-HOLO_27B = str(REPO / "THOUGHT" / "LAB" / "EIGEN_HOLO/eigen_buddy" / "cybernetic_truth" / "qwen_27b_catalytic_k256.holo")
+if __package__:
+    from . import _paths
+else:
+    import _paths
+
+REPO = _paths.REPO
+HOLO_05B = str(_paths.CATALYTIC_05B)
+HOLO_27B = str(_paths.CATALYTIC_27B)
 
 def matrix_to_phase(U):
     """Map U (m, k) to complex phases on unit circle.
@@ -125,67 +130,72 @@ def compress_phase_differential(tensors_dict):
     }
 
 
-print("=" * 78)
-print("MERA v3: PHASE ENCODING — Differential Compression on S^1")
-print("=" * 78)
+def main():
+    print("=" * 78)
+    print("MERA v3: PHASE ENCODING — Differential Compression on S^1")
+    print("=" * 78)
 
-for holo_path, label in [(HOLO_05B, "0.5B k128")]:
-    if not os.path.exists(holo_path): continue
-    
-    print(f"\n  {label}:")
-    holo = torch.load(holo_path, weights_only=False)
-    
-    u_groups = defaultdict(dict)
-    for key, val in holo.items():
-        if not key.endswith('.U') or val.ndim != 2: continue
-        parts = key.split('.')
-        layer_idx = None; wt = None
-        for i, p in enumerate(parts):
-            if p == 'layers' and i+1 < len(parts):
-                try: layer_idx = int(parts[i+1])
-                except Exception: pass
-            if p in ('mlp', 'self_attn', 'attn') and i+1 < len(parts):
-                wt = '.'.join(parts[i:-1])
-        if layer_idx is not None and wt is not None:
-            u_groups[wt][layer_idx] = val
-    
-    total_orig = 0; total_comp = 0
-    for wt, tensors in sorted(u_groups.items()):
-        if len(tensors) < 2: continue
-        result = compress_phase_differential(tensors)
-        if result:
-            total_orig += result['original_MB']
-            total_comp += result['compressed_MB']
-            first_fids = result['fidelities'][:3]
-            fid_str = ' '.join([f'{f:.3f}' for f in first_fids])
-            print(f"    {wt}: L={result['L']} m={result['m']} k={result['k']} ratio={result['ratio']:.1f}x fid_avg={result['avg_fidelity']:.3f} [{fid_str}...]")
-    
-    if total_orig > 0:
-        print(f"    OVERALL: {total_orig:.0f}MB -> {total_comp:.0f}MB ({total_orig/total_comp:.1f}x) avg_fid={result['avg_fidelity']:.3f}")
+    for holo_path, label in [(HOLO_05B, "0.5B k128")]:
+        if not os.path.exists(holo_path): continue
 
-# Show individual layer fidelities for one group
-print(f"\n  PHASE ROTATION FIDELITY (0.5B mlp.down_proj):")
-tensors = {}
-for key, val in torch.load(HOLO_05B, weights_only=False).items():
-    if 'mlp.down_proj' in key and key.endswith('.U') and val.ndim == 2:
-        parts = key.split('.')
-        for i, p in enumerate(parts):
-            if p == 'layers' and i+1 < len(parts):
-                try: tensors[int(parts[i+1])] = val
-                except Exception: pass
+        print(f"\n  {label}:")
+        holo = torch.load(holo_path, weights_only=False)
 
-sorted_l = sorted(tensors.keys())
-prev = tensors[sorted_l[0]]
-for i in range(1, len(sorted_l)):
-    curr = tensors[sorted_l[i]]
-    angles = phase_rotation_angle(prev, curr)
-    recon = apply_rotation(prev, angles)
-    fid = torch.nn.functional.cosine_similarity(
-        curr.flatten().unsqueeze(0), recon.flatten().unsqueeze(0)
-    ).item()
-    bar = '#' * int(fid * 50)
-    max_angle = angles.abs().max().item() * 180 / math.pi
-    print(f"    L{sorted_l[i-1]:>2}->L{sorted_l[i]:>2}: fid={fid:.4f} max_angle={max_angle:.1f}deg [{bar}]")
-    prev = curr
+        u_groups = defaultdict(dict)
+        for key, val in holo.items():
+            if not key.endswith('.U') or val.ndim != 2: continue
+            parts = key.split('.')
+            layer_idx = None; wt = None
+            for i, p in enumerate(parts):
+                if p == 'layers' and i+1 < len(parts):
+                    try: layer_idx = int(parts[i+1])
+                    except Exception: pass
+                if p in ('mlp', 'self_attn', 'attn') and i+1 < len(parts):
+                    wt = '.'.join(parts[i:-1])
+            if layer_idx is not None and wt is not None:
+                u_groups[wt][layer_idx] = val
 
-print("=" * 78)
+        total_orig = 0; total_comp = 0
+        for wt, tensors in sorted(u_groups.items()):
+            if len(tensors) < 2: continue
+            result = compress_phase_differential(tensors)
+            if result:
+                total_orig += result['original_MB']
+                total_comp += result['compressed_MB']
+                first_fids = result['fidelities'][:3]
+                fid_str = ' '.join([f'{f:.3f}' for f in first_fids])
+                print(f"    {wt}: L={result['L']} m={result['m']} k={result['k']} ratio={result['ratio']:.1f}x fid_avg={result['avg_fidelity']:.3f} [{fid_str}...]")
+
+        if total_orig > 0:
+            print(f"    OVERALL: {total_orig:.0f}MB -> {total_comp:.0f}MB ({total_orig/total_comp:.1f}x) avg_fid={result['avg_fidelity']:.3f}")
+
+    # Show individual layer fidelities for one group
+    print(f"\n  PHASE ROTATION FIDELITY (0.5B mlp.down_proj):")
+    tensors = {}
+    for key, val in torch.load(HOLO_05B, weights_only=False).items():
+        if 'mlp.down_proj' in key and key.endswith('.U') and val.ndim == 2:
+            parts = key.split('.')
+            for i, p in enumerate(parts):
+                if p == 'layers' and i+1 < len(parts):
+                    try: tensors[int(parts[i+1])] = val
+                    except Exception: pass
+
+    sorted_l = sorted(tensors.keys())
+    prev = tensors[sorted_l[0]]
+    for i in range(1, len(sorted_l)):
+        curr = tensors[sorted_l[i]]
+        angles = phase_rotation_angle(prev, curr)
+        recon = apply_rotation(prev, angles)
+        fid = torch.nn.functional.cosine_similarity(
+            curr.flatten().unsqueeze(0), recon.flatten().unsqueeze(0)
+        ).item()
+        bar = '#' * int(fid * 50)
+        max_angle = angles.abs().max().item() * 180 / math.pi
+        print(f"    L{sorted_l[i-1]:>2}->L{sorted_l[i]:>2}: fid={fid:.4f} max_angle={max_angle:.1f}deg [{bar}]")
+        prev = curr
+
+    print("=" * 78)
+
+
+if __name__ == "__main__":
+    main()

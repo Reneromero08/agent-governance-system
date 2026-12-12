@@ -16,7 +16,10 @@ Usage:
 import torch, math, numpy as np, os, sys, re
 from collections import defaultdict
 from pathlib import Path
-import _paths
+if __package__:
+    from . import _paths
+else:
+    import _paths
 
 MODULES = {
     "llm": {
@@ -322,7 +325,7 @@ def main():
     print(f"\n  OVERALL: {stats['total_orig_MB']:.0f}MB -> {stats['total_comp_MB']:.0f}MB ({overall_ratio:.1f}x)")
     print(f"  Mean fidelity: {mean_fid:.3f}")
 
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     torch.save(compressed, out_path)
     out_size = os.path.getsize(out_path) / 1024**2
     print(f"\n  Saved: {out_path} ({out_size:.1f} MB)")
