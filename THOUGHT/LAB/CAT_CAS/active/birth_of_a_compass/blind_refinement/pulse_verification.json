@@ -1,0 +1,149 @@
+{
+  "code": "5548f78c305730b4f22271dc1fad390458f2dd0bffee63be3eb707507ec31dc6",
+  "dependencies": {
+    "Blind.auditWitness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Blind.censoredPair": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Blind.fixedBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Blind.flipped": [],
+    "Blind.fourCells": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Blind.mixedGate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Blind.powersSuffice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Blind.witnessPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Blind.witnessSplit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.allMatch": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.compareRoot": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.dark": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.firstPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Measurement.invisible": [
+      "propext"
+    ],
+    "Measurement.leastNew": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Measurement.liveAlternative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.necessaryTest": [
+      "propext"
+    ],
+    "Measurement.oneLevel": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.periodPositive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.pipeline": [
+      "propext"
+    ],
+    "Measurement.stopAtZero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Measurement.strictProgress": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Pulse.anchor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Pulse.available": [
+      "propext"
+    ],
+    "Pulse.fullCycle": [
+      "propext"
+    ],
+    "Pulse.transfer": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Sweep.agreesZero": [
+      "propext"
+    ],
+    "Sweep.early": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Sweep.gateExact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sweep.gateLCM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sweep.inputDivides": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sweep.pairCoverage": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Sweep.recoveredBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sweep.stop": [
+      "propext"
+    ]
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "a2618481c52db60f46b1e024e8396f7b70495963100bff02fec3525c022ae2c1",
+  "sources": {
+    "Pulse.lean": "58515addefcbd0926468f532dce345b586d9650a58673d8e9376d648791707e8",
+    "sweep_verification.json": "41b8d89eda14ee90730c8ba62b6d424480d81435fe6c6e84f07e5974bd5126e0",
+    "verify_pulse.py": "d0e02c2fe948ed83d6d87d8f7edcc66c840c4916694fe08ea34d89d52104f8d9"
+  },
+  "status": "lean_kernel_verified"
+}
