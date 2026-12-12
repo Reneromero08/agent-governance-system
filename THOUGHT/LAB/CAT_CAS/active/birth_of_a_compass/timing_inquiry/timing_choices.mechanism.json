@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "timing_choices",
+  "title": "Two measured questions from the same four-match state",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/timing_inquiry/Timing.lean",
+  "entry_object": "opportunity",
+  "exit_object": "branches",
+  "objects": [
+    {
+      "object_id": "opportunity",
+      "description": "Four prior matches permit activation by one more hit.",
+      "fields": [
+        {
+          "name": "prior",
+          "label": "prior",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "match_count"
+          },
+          "lower": 4,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "prior": 4
+      }
+    },
+    {
+      "object_id": "branches",
+      "description": "Difference in the next two streaks after the measured purchases.",
+      "fields": [
+        {
+          "name": "difference",
+          "label": "difference",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "match_count"
+          },
+          "lower": 5,
+          "upper": 5
+        }
+      ],
+      "witness": {
+        "difference": 5
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "timing_choices",
+      "src": "opportunity",
+      "dst": "branches",
+      "law_expr": "Splitting creates a fifth match and testing the stored identity resets the counter on stream 1710 at panel 80.",
+      "provenance": "derived",
+      "domain_proof_id": "Timing.fork1710",
+      "assumptions": [
+        "Translation 72 supplies the hidden signs and the stored identity is 74",
+        "The prior five observations and public bits come from the paid journal",
+        "Both policies use cyclic tie breaking from site 11"
+      ]
+    }
+  ]
+}

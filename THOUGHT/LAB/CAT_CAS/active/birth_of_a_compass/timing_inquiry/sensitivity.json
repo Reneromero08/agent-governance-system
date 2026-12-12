@@ -1,0 +1,399 @@
+{
+  "conflicts": {
+    "challenge": {
+      "first_five": 16,
+      "other_at80": 0,
+      "replacement_at80": 0,
+      "uses": 17
+    },
+    "coin": {
+      "first_five": 25,
+      "other_at80": 29,
+      "replacement_at80": 29,
+      "uses": 69
+    },
+    "fallback": {
+      "first_five": 11,
+      "other_at80": 4,
+      "replacement_at80": 4,
+      "uses": 18
+    },
+    "fitted": {
+      "first_five": 30,
+      "other_at80": 0,
+      "replacement_at80": 0,
+      "uses": 33
+    },
+    "split": {
+      "first_five": 23,
+      "other_at80": 53,
+      "replacement_at80": 53,
+      "uses": 96
+    },
+    "switch": {
+      "first_five": 27,
+      "other_at80": 2,
+      "replacement_at80": 2,
+      "uses": 33
+    },
+    "uniform": {
+      "first_five": 24,
+      "other_at80": 49,
+      "replacement_at80": 49,
+      "uses": 92
+    },
+    "wait": {
+      "first_five": 19,
+      "other_at80": 35,
+      "replacement_at80": 35,
+      "uses": 69
+    }
+  },
+  "hashes": {
+    "actions.jsonl": "2c3583179509449ba5274f185f495ad25410bff1061fe4f4726ee82330baf9d2",
+    "results.json": "9c7f143f8466c3c7a2e1b225dfc1d6ba9db3054b5a944a3b27648ec9803d207a",
+    "sensitivity.py": "81ea7361fb8d924c9e21ff5db68b540da4d00a2dc9a7873c5eda54330224f2ac"
+  },
+  "paired": {
+    "fallback_minus_challenge": {
+      "loss": {
+        "change": -0.010467402346962688,
+        "losses": 25,
+        "lower": -0.017277219987936254,
+        "upper": -0.004012255156027536,
+        "wins": 39
+      },
+      "uses": {
+        "change": 0.00025906735751295336,
+        "losses": 11,
+        "lower": -0.005107317541650073,
+        "upper": 0.005681818181818182,
+        "wins": 7
+      }
+    },
+    "fallback_minus_coin": {
+      "loss": {
+        "change": -0.004667162841968237,
+        "losses": 24,
+        "lower": -0.007898745139408603,
+        "upper": -0.0016681261391089117,
+        "wins": 40
+      },
+      "uses": {
+        "change": -0.013212435233160623,
+        "losses": 4,
+        "lower": -0.019055064572573856,
+        "upper": -0.00770865194379015,
+        "wins": 29
+      }
+    },
+    "fallback_minus_fitted": {
+      "loss": {
+        "change": 0.0017078479918846497,
+        "losses": 33,
+        "lower": -0.0014402331300584618,
+        "upper": 0.00504600814936045,
+        "wins": 31
+      },
+      "uses": {
+        "change": -0.0038860103626943004,
+        "losses": 8,
+        "lower": -0.01004119464469619,
+        "upper": 0.0013164823591363876,
+        "wins": 14
+      }
+    },
+    "fallback_minus_split": {
+      "loss": {
+        "change": -0.006948717723150876,
+        "losses": 17,
+        "lower": -0.01081553178667732,
+        "upper": -0.0032133048166674235,
+        "wins": 47
+      },
+      "uses": {
+        "change": -0.020207253886010364,
+        "losses": 2,
+        "lower": -0.026700284858955252,
+        "upper": -0.013996756147349175,
+        "wins": 39
+      }
+    },
+    "fallback_minus_switch": {
+      "loss": {
+        "change": 1.3544522937741862e-05,
+        "losses": 36,
+        "lower": -0.0030071679351765216,
+        "upper": 0.0030051114533456397,
+        "wins": 28
+      },
+      "uses": {
+        "change": -0.0038860103626943004,
+        "losses": 4,
+        "lower": -0.008277289187790998,
+        "upper": -0.00025535935607429346,
+        "wins": 9
+      }
+    },
+    "fallback_minus_uniform": {
+      "loss": {
+        "change": -0.008164332379308126,
+        "losses": 14,
+        "lower": -0.011546741268783774,
+        "upper": -0.005071573577352408,
+        "wins": 42
+      },
+      "uses": {
+        "change": -0.01917098445595855,
+        "losses": 2,
+        "lower": -0.026615061254875304,
+        "upper": -0.01249333709560251,
+        "wins": 32
+      }
+    },
+    "fallback_minus_wait": {
+      "loss": {
+        "change": -0.005602143644653166,
+        "losses": 22,
+        "lower": -0.008865087640688298,
+        "upper": -0.002220269486709451,
+        "wins": 42
+      },
+      "uses": {
+        "change": -0.013212435233160623,
+        "losses": 2,
+        "lower": -0.01736290356160806,
+        "upper": -0.009095634095634096,
+        "wins": 37
+      }
+    },
+    "fitted_minus_challenge": {
+      "loss": {
+        "change": -0.012175250338847338,
+        "losses": 20,
+        "lower": -0.018989871649762593,
+        "upper": -0.005677293776051678,
+        "wins": 44
+      },
+      "uses": {
+        "change": 0.004145077720207254,
+        "losses": 14,
+        "lower": -0.000766127050872833,
+        "upper": 0.008781373208301179,
+        "wins": 5
+      }
+    },
+    "fitted_minus_coin": {
+      "loss": {
+        "change": -0.006375010833852886,
+        "losses": 23,
+        "lower": -0.01008069715158279,
+        "upper": -0.0027990208670168183,
+        "wins": 41
+      },
+      "uses": {
+        "change": -0.00932642487046632,
+        "losses": 9,
+        "lower": -0.01622721971589894,
+        "upper": -0.00234494080575821,
+        "wins": 26
+      }
+    },
+    "fitted_minus_fallback": {
+      "loss": {
+        "change": -0.0017078479918846497,
+        "losses": 31,
+        "lower": -0.0050460081493604505,
+        "upper": 0.0014402331300584618,
+        "wins": 33
+      },
+      "uses": {
+        "change": 0.0038860103626943004,
+        "losses": 14,
+        "lower": -0.0013164823591363876,
+        "upper": 0.01004119464469619,
+        "wins": 8
+      }
+    },
+    "fitted_minus_split": {
+      "loss": {
+        "change": -0.008656565715035527,
+        "losses": 22,
+        "lower": -0.013046047397813544,
+        "upper": -0.00463271740085063,
+        "wins": 42
+      },
+      "uses": {
+        "change": -0.016321243523316063,
+        "losses": 6,
+        "lower": -0.023930819792688792,
+        "upper": -0.008487436241483022,
+        "wins": 37
+      }
+    },
+    "fitted_minus_switch": {
+      "loss": {
+        "change": -0.001694303468946908,
+        "losses": 32,
+        "lower": -0.004923237350247247,
+        "upper": 0.0013970434210325367,
+        "wins": 32
+      },
+      "uses": {
+        "change": 0.0,
+        "losses": 11,
+        "lower": -0.006237006237006237,
+        "upper": 0.006670258515620311,
+        "wins": 11
+      }
+    },
+    "fitted_minus_uniform": {
+      "loss": {
+        "change": -0.009872180371192776,
+        "losses": 18,
+        "lower": -0.01398171664793192,
+        "upper": -0.005797641826628412,
+        "wins": 46
+      },
+      "uses": {
+        "change": -0.015284974093264249,
+        "losses": 6,
+        "lower": -0.02323814304949392,
+        "upper": -0.007747933884297521,
+        "wins": 28
+      }
+    },
+    "fitted_minus_wait": {
+      "loss": {
+        "change": -0.007309991636537815,
+        "losses": 20,
+        "lower": -0.011123261109640379,
+        "upper": -0.003530641027534561,
+        "wins": 44
+      },
+      "uses": {
+        "change": -0.00932642487046632,
+        "losses": 7,
+        "lower": -0.015300829875518672,
+        "upper": -0.0026343519494204425,
+        "wins": 33
+      }
+    },
+    "switch_minus_challenge": {
+      "loss": {
+        "change": -0.01048094686990043,
+        "losses": 23,
+        "lower": -0.01645955037434504,
+        "upper": -0.00465902375695216,
+        "wins": 41
+      },
+      "uses": {
+        "change": 0.004145077720207254,
+        "losses": 13,
+        "lower": -0.0018069179143004647,
+        "upper": 0.010534504054140394,
+        "wins": 7
+      }
+    },
+    "switch_minus_coin": {
+      "loss": {
+        "change": -0.004680707364905979,
+        "losses": 22,
+        "lower": -0.008667028739259218,
+        "upper": -0.0011272967985514867,
+        "wins": 42
+      },
+      "uses": {
+        "change": -0.00932642487046632,
+        "losses": 10,
+        "lower": -0.015885416666666666,
+        "upper": -0.002881089575694081,
+        "wins": 24
+      }
+    },
+    "switch_minus_fallback": {
+      "loss": {
+        "change": -1.3544522937741862e-05,
+        "losses": 28,
+        "lower": -0.0030051114533456405,
+        "upper": 0.003007167935176519,
+        "wins": 36
+      },
+      "uses": {
+        "change": 0.0038860103626943004,
+        "losses": 9,
+        "lower": 0.0002553593560742932,
+        "upper": 0.008277289187790998,
+        "wins": 4
+      }
+    },
+    "switch_minus_fitted": {
+      "loss": {
+        "change": 0.001694303468946908,
+        "losses": 32,
+        "lower": -0.0013970434210325447,
+        "upper": 0.00492323735024724,
+        "wins": 32
+      },
+      "uses": {
+        "change": 0.0,
+        "losses": 11,
+        "lower": -0.006670258515620326,
+        "upper": 0.006237006237006237,
+        "wins": 11
+      }
+    },
+    "switch_minus_split": {
+      "loss": {
+        "change": -0.006962262246088619,
+        "losses": 12,
+        "lower": -0.01005723388657682,
+        "upper": -0.003747659634378826,
+        "wins": 45
+      },
+      "uses": {
+        "change": -0.016321243523316063,
+        "losses": 3,
+        "lower": -0.022585669781931463,
+        "upper": -0.010116938869814537,
+        "wins": 38
+      }
+    },
+    "switch_minus_uniform": {
+      "loss": {
+        "change": -0.008177876902245869,
+        "losses": 16,
+        "lower": -0.012170089965705039,
+        "upper": -0.004365180311717811,
+        "wins": 48
+      },
+      "uses": {
+        "change": -0.015284974093264249,
+        "losses": 5,
+        "lower": -0.023511052789320634,
+        "upper": -0.00751684810782789,
+        "wins": 29
+      }
+    },
+    "switch_minus_wait": {
+      "loss": {
+        "change": -0.005615688167590907,
+        "losses": 15,
+        "lower": -0.008123845627778016,
+        "upper": -0.003080227426483795,
+        "wins": 42
+      },
+      "uses": {
+        "change": -0.00932642487046632,
+        "losses": 5,
+        "lower": -0.0145503333003333,
+        "upper": -0.003828337571593833,
+        "wins": 36
+      }
+    }
+  },
+  "seed": 3500000000,
+  "status": "exploratory",
+  "streams": 64,
+  "trials": 20000
+}

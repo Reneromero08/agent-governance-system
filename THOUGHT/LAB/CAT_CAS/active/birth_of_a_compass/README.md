@@ -187,6 +187,12 @@ stable replacements. The tracker learned those replacements more
 slowly. A question that exposes a mistaken memory can leave every
 alternative indistinguishable.
 
+[Timing the question](timing_inquiry/README.md) tests memory just before
+a fifth match can reactivate it. On fresh stable replacements this cut
+false uses from 69 to 33 compared with waiting for five and improved
+forecast accuracy. Random questions until four matches followed by a
+challenge gave 18 false uses at nearly the same forecast error.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

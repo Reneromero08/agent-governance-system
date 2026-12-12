@@ -1,0 +1,41 @@
+{
+  "commitment": "c01ab080d0345fe0583f40112b3577afe3d4ebf41c114760ae51a8db48211f62",
+  "criteria": {
+    "fitted": {
+      "combined": true,
+      "learn": {
+        "novel": true,
+        "third": true
+      },
+      "preserve": true,
+      "protect": {
+        "novel": true,
+        "third": true
+      }
+    },
+    "switch": {
+      "combined": true,
+      "learn": {
+        "novel": true,
+        "third": true
+      },
+      "preserve": true,
+      "protect": {
+        "novel": true,
+        "third": true
+      }
+    }
+  },
+  "groups": 48,
+  "hashes": {
+    "../adaptive_memory/independent.py": "4784bb95d3d5f008290a67d132eb561a1eeab20ce91469d9c86d1ff6e2a24f8a",
+    "../online_map/inspect_online.py": "4ca33f3af61924e56d65372eedbefb7c0abda1346f4eeb0c4860b2fe6400c7ec",
+    "../partial_trust/inspect_trust.py": "36a8056a7fe723df575dcfcb02b9feac7b0ec492e314b267c48c1e133f33cd7b",
+    "../rule_recall/reconstruct.py": "eb3d80db3caa6496228df00a2bdfb77a6777a653344d4274c2f5c0e532b223b6",
+    "audit_timing.py": "a71b48003a504317e8a5ba5a87191608c3000324738542cb0fc903f51ae863b6",
+    "independent_timing.py": "2ddf5751c66bfc7248c2849e77f703acccd218c76d3406d77bc77feb16a27e40",
+    "results.json": "9c7f143f8466c3c7a2e1b225dfc1d6ba9db3054b5a944a3b27648ec9803d207a"
+  },
+  "queries": 163840,
+  "vectors": 327680
+}

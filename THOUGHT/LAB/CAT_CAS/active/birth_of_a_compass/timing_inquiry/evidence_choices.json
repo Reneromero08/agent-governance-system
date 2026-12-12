@@ -1,0 +1,366 @@
+{
+  "audit_sha256": "24dfae0d4fa07026dc9553896d2d0b72b3aa03f11ba4e50d5fc81322e91ab434",
+  "bridge": {
+    "chain_sha256": "91f80affe262b56a5512d819eb083b8c1f994e37830061480b9e239b423f9076",
+    "exact_rational": true,
+    "kernel": "lean_kernel_verified",
+    "lean_lock_sha256": "da65a9c368a6340ae558c6d9b7b50648ec1c989040e77c4ab952ac0306c344a2",
+    "proof_ids": [
+      "timing_boundary:Timing.pivotal",
+      "timing_choices:Timing.fork1710"
+    ],
+    "witness": [
+      {
+        "d:prior": 4.0
+      }
+    ]
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "c62bff903300b97d05ffa40d0d6ca9590747b39dea3bd250372b167fae924733",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "timing_choices.mechanism.json",
+    "mechanism_id": "timing_choices",
+    "mechanism_receipt_hash": "f9ee53604d0f2f559e2807efba708eeed150f054003fdff3ac71a6469997248a",
+    "numerical_results": [
+      {
+        "actual": 5.0,
+        "description": "Exact replay of difference",
+        "error": null,
+        "passed": true,
+        "predicted": 5.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "difference"
+      },
+      {
+        "actual": 8.0,
+        "description": "Exact replay of wrong",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "wrong"
+      },
+      {
+        "actual": 12.0,
+        "description": "Exact replay of split",
+        "error": null,
+        "passed": true,
+        "predicted": 12.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "split"
+      },
+      {
+        "actual": 5.0,
+        "description": "Exact replay of site",
+        "error": null,
+        "passed": true,
+        "predicted": 5.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "site"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact replay of switch_joint",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "switch_joint"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact replay of fitted_joint",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fitted_joint"
+      },
+      {
+        "actual": 62.0,
+        "description": "Exact replay of switch_prompt",
+        "error": null,
+        "passed": true,
+        "predicted": 62.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "switch_prompt"
+      },
+      {
+        "actual": 61.0,
+        "description": "Exact replay of fitted_prompt",
+        "error": null,
+        "passed": true,
+        "predicted": 61.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fitted_prompt"
+      },
+      {
+        "actual": 91493.0,
+        "description": "Exact replay of switch_novel_brier",
+        "error": null,
+        "passed": true,
+        "predicted": 91493.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "switch_novel_brier"
+      },
+      {
+        "actual": 90901.0,
+        "description": "Exact replay of switch_third_brier",
+        "error": null,
+        "passed": true,
+        "predicted": 90901.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "switch_third_brier"
+      },
+      {
+        "actual": 90230.0,
+        "description": "Exact replay of fitted_novel_brier",
+        "error": null,
+        "passed": true,
+        "predicted": 90230.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fitted_novel_brier"
+      },
+      {
+        "actual": 88775.0,
+        "description": "Exact replay of fitted_third_brier",
+        "error": null,
+        "passed": true,
+        "predicted": 88775.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fitted_third_brier"
+      },
+      {
+        "actual": 1153.0,
+        "description": "Exact replay of switch_novel_at80",
+        "error": null,
+        "passed": true,
+        "predicted": 1153.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "switch_novel_at80"
+      },
+      {
+        "actual": 1152.0,
+        "description": "Exact replay of switch_third_at80",
+        "error": null,
+        "passed": true,
+        "predicted": 1152.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "switch_third_at80"
+      },
+      {
+        "actual": 1143.0,
+        "description": "Exact replay of fitted_novel_at80",
+        "error": null,
+        "passed": true,
+        "predicted": 1143.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fitted_novel_at80"
+      },
+      {
+        "actual": 1151.0,
+        "description": "Exact replay of fitted_third_at80",
+        "error": null,
+        "passed": true,
+        "predicted": 1151.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fitted_third_at80"
+      },
+      {
+        "actual": 92.0,
+        "description": "Exact replay of uniform_uses",
+        "error": null,
+        "passed": true,
+        "predicted": 92.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "uniform_uses"
+      },
+      {
+        "actual": 96.0,
+        "description": "Exact replay of split_uses",
+        "error": null,
+        "passed": true,
+        "predicted": 96.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "split_uses"
+      },
+      {
+        "actual": 17.0,
+        "description": "Exact replay of challenge_uses",
+        "error": null,
+        "passed": true,
+        "predicted": 17.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "challenge_uses"
+      },
+      {
+        "actual": 33.0,
+        "description": "Exact replay of switch_uses",
+        "error": null,
+        "passed": true,
+        "predicted": 33.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "switch_uses"
+      },
+      {
+        "actual": 18.0,
+        "description": "Exact replay of fallback_uses",
+        "error": null,
+        "passed": true,
+        "predicted": 18.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fallback_uses"
+      },
+      {
+        "actual": 69.0,
+        "description": "Exact replay of wait_uses",
+        "error": null,
+        "passed": true,
+        "predicted": 69.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "wait_uses"
+      },
+      {
+        "actual": 69.0,
+        "description": "Exact replay of coin_uses",
+        "error": null,
+        "passed": true,
+        "predicted": 69.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "coin_uses"
+      },
+      {
+        "actual": 33.0,
+        "description": "Exact replay of fitted_uses",
+        "error": null,
+        "passed": true,
+        "predicted": 33.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fitted_uses"
+      }
+    ],
+    "record_sha256": "10c7fea76f0a36bc0ec049434bdc1e31b7fa26adf651e34fb19fbac0200038d0",
+    "upstream_receipt_hash": "17640f53dd47f9bf35fc4b1c6dbfc2bdb31b18c3066fd57e657ca71923a143d2"
+  },
+  "metrics": {
+    "challenge_uses": 17,
+    "coin_uses": 69,
+    "difference": 5,
+    "fallback_uses": 18,
+    "fitted_joint": 1,
+    "fitted_novel_at80": 1143,
+    "fitted_novel_brier": 90230,
+    "fitted_prompt": 61,
+    "fitted_third_at80": 1151,
+    "fitted_third_brier": 88775,
+    "fitted_uses": 33,
+    "site": 5,
+    "split": 12,
+    "split_uses": 96,
+    "switch_joint": 1,
+    "switch_novel_at80": 1153,
+    "switch_novel_brier": 91493,
+    "switch_prompt": 62,
+    "switch_third_at80": 1152,
+    "switch_third_brier": 90901,
+    "switch_uses": 33,
+    "uniform_uses": 92,
+    "wait_uses": 69,
+    "wrong": 8
+  },
+  "proof_sha256": "065447c65306cf5d006de9f845aff617f799ec5f5776ad1aa351d2a66365569e",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "c62bff903300b97d05ffa40d0d6ca9590747b39dea3bd250372b167fae924733",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "timing_choices.mechanism.json",
+      "mechanism_id": "timing_choices",
+      "mechanism_receipt_hash": "f9ee53604d0f2f559e2807efba708eeed150f054003fdff3ac71a6469997248a",
+      "numerical_tests_passed": 24,
+      "numerical_tests_run": 24,
+      "producer": "formalgen_evidence",
+      "record_sha256": "10c7fea76f0a36bc0ec049434bdc1e31b7fa26adf651e34fb19fbac0200038d0"
+    },
+    "operation": "evidence_timing_choices",
+    "parent_receipt_hash": "f9ee53604d0f2f559e2807efba708eeed150f054003fdff3ac71a6469997248a",
+    "post_sha256": "4c31def9c48e61c92c78448bf712c737d2634783f3fc43a33278b98f6e7c72e6",
+    "pre_sha256": "10c7fea76f0a36bc0ec049434bdc1e31b7fa26adf651e34fb19fbac0200038d0",
+    "pure_catalytic": false,
+    "receipt_hash": "335ad6341bb43c2e0134d860e62f374ee0d852f4394b4ae0c16336655a764864",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "report_sha256": "9c7f143f8466c3c7a2e1b225dfc1d6ba9db3054b5a944a3b27648ec9803d207a",
+  "verifier_sha256": "3de4e5855892de42913790e1ba28dcc6307dc52978c763e29dd387c41e0c9313",
+  "witness": {
+    "current": 150588838560236,
+    "difference": 5,
+    "errors": 8,
+    "i": 80,
+    "next_public": 201385751073372,
+    "previous": [
+      [
+        220165542478695,
+        14,
+        0
+      ],
+      [
+        190429011412889,
+        15,
+        1
+      ],
+      [
+        33204488324159,
+        10,
+        0
+      ],
+      [
+        16957328011900,
+        6,
+        1
+      ],
+      [
+        176726488553690,
+        14,
+        0
+      ]
+    ],
+    "prior": 4,
+    "q": 11,
+    "s": 1710,
+    "split": [
+      12,
+      0
+    ],
+    "test": [
+      5,
+      0
+    ]
+  }
+}

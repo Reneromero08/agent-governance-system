@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "timing_boundary",
+  "title": "Last opportunity before activation",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/timing_inquiry/Timing.lean",
+  "entry_object": "activation",
+  "exit_object": "opportunity",
+  "objects": [
+    {
+      "object_id": "activation",
+      "description": "Prior matches required for a memory prediction.",
+      "fields": [
+        {
+          "name": "activation",
+          "label": "activation",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "match_count"
+          },
+          "lower": 5,
+          "upper": 5
+        }
+      ],
+      "witness": {
+        "activation": 5
+      }
+    },
+    {
+      "object_id": "opportunity",
+      "description": "Four prior matches permit activation by one more hit.",
+      "fields": [
+        {
+          "name": "prior",
+          "label": "prior",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "match_count"
+          },
+          "lower": 4,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "prior": 4
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "timing_boundary",
+      "src": "activation",
+      "dst": "opportunity",
+      "law_expr": "At exactly four prior matches one new sign can activate a currently inactive archive on the following forecast.",
+      "provenance": "derived",
+      "domain_proof_id": "Timing.pivotal",
+      "assumptions": [
+        "A miss resets the counter",
+        "Each paid observation either adds one match or is a miss",
+        "Five prior matches activate the archive"
+      ]
+    }
+  ]
+}

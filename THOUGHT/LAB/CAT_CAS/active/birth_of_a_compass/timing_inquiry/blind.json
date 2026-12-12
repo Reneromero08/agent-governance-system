@@ -1,0 +1,28 @@
+{
+  "coin": [
+    2299,
+    12440
+  ],
+  "commitment": "c01ab080d0345fe0583f40112b3577afe3d4ebf41c114760ae51a8db48211f62",
+  "fitted": "fitted",
+  "forecasts": 163840,
+  "hashes": {
+    "../challenge_memory/questions.py": "f0266015d9707840bd15d82e6c3f14b2dc5d2dab0a3b6ba08e36e4fc0c83ebc4",
+    "actions.jsonl": "2c3583179509449ba5274f185f495ad25410bff1061fe4f4726ee82330baf9d2",
+    "observations.jsonl": "f40cdcb22979187ca4073f26456d27bf2c1e5c502ed7a52be695134727021d2e",
+    "redacted.py": "4c841104972ad4cf42a30266dde9d939b8b7506f7f5f7ab1a2095b9611bf233d",
+    "timing.py": "28aaf28091879887f488bf81434661ad3554030fc6d606991f12818872afe065",
+    "training.json": "4f19824b99de0d92ea69f334535a0786012926cf7ace0f200830f033738506df"
+  },
+  "panels": 5120,
+  "policies": [
+    "uniform",
+    "challenge",
+    "split",
+    "switch",
+    "fallback",
+    "wait",
+    "coin",
+    "fitted"
+  ]
+}
