@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "fresh_balanced",
+  "title": "Remove a proposed switch effect from each fresh observation",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/fresh_outcomes/Fresh.lean",
+  "entry_object": "experiments",
+  "exit_object": "residuals",
+  "objects": [
+    {
+      "object_id": "experiments",
+      "description": "Independent four-step event streams in fresh simulated worlds.",
+      "fields": [
+        {
+          "name": "worlds",
+          "label": "worlds",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "worlds_count"
+          },
+          "lower": 1624,
+          "upper": 1624
+        }
+      ],
+      "witness": {
+        "worlds": 1624
+      }
+    },
+    {
+      "object_id": "residuals",
+      "description": "Wrong candidate subsets per world considered under randomized commands.",
+      "fields": [
+        {
+          "name": "rivals",
+          "label": "rivals",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "rivals_count"
+          },
+          "lower": 7,
+          "upper": 7
+        }
+      ],
+      "witness": {
+        "rivals": 7
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "fresh_balanced",
+      "src": "experiments",
+      "dst": "residuals",
+      "law_expr": "A false candidate yields four zeros and four ones across the eight commands for either untreated bit.",
+      "provenance": "derived",
+      "domain_proof_id": "Fresh.balanced",
+      "assumptions": [
+        "The task response is XOR of the untreated sign and the action parity on a fixed subset.",
+        "Each command is private and uniform, independent of the current untreated sign and history."
+      ]
+    }
+  ]
+}

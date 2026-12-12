@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "fresh_crossing",
+  "title": "Bound crossings of the mixture on fair residuals",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/fresh_outcomes/Fresh.lean",
+  "entry_object": "residuals",
+  "exit_object": "boundary",
+  "objects": [
+    {
+      "object_id": "residuals",
+      "description": "Wrong candidate subsets per world considered under randomized commands.",
+      "fields": [
+        {
+          "name": "rivals",
+          "label": "rivals",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "rivals_count"
+          },
+          "lower": 7,
+          "upper": 7
+        }
+      ],
+      "witness": {
+        "rivals": 7
+      }
+    },
+    {
+      "object_id": "boundary",
+      "description": "Integer evidence threshold in the finite-horizon bound.",
+      "fields": [
+        {
+          "name": "threshold",
+          "label": "threshold",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "threshold_count"
+          },
+          "lower": 800,
+          "upper": 800
+        }
+      ],
+      "witness": {
+        "threshold": 800
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "fresh_crossing",
+      "src": "residuals",
+      "dst": "boundary",
+      "law_expr": "For any finite residual suffix the number of histories ever meeting the threshold is bounded by initial score mass times the number of suffixes divided by threshold and denominator.",
+      "provenance": "derived",
+      "domain_proof_id": "Fresh.crossing",
+      "assumptions": [
+        "Each next residual under a wrong candidate is fair conditional on the past.",
+        "The initial mixture is normalized and updates before seeing any future observation."
+      ]
+    }
+  ]
+}

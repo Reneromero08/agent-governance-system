@@ -1,0 +1,255 @@
+{
+  "bridge": {
+    "chain_sha256": "be346db7acd10290da752df332484bcd0e1c5baee50e90a02141553e8a7feee4",
+    "exact_rational": true,
+    "kernel": "lean_kernel_verified",
+    "lean_lock_sha256": "adc0e51036d84d4dcaa640c3ab9d7bffb1c929b4f2e690aa2dda57b119adab14",
+    "proof_ids": [
+      "fresh_balanced:Fresh.balanced",
+      "fresh_crossing:Fresh.crossing"
+    ],
+    "witness": [
+      {
+        "d:rivals": 7.0
+      }
+    ]
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "0a070682e0dd22033eb52fb5b5d1920cd4e9f32ecb09692c090c3f04287d814e",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "fresh_crossing.mechanism.json",
+    "mechanism_id": "fresh_crossing",
+    "mechanism_receipt_hash": "58c0a87198b65a766a941a12ff6f9bc47607883e3f4c101df842eefac47f3246",
+    "numerical_results": [
+      {
+        "actual": 800.0,
+        "description": "Exact replay of threshold",
+        "error": null,
+        "passed": true,
+        "predicted": 800.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "threshold"
+      },
+      {
+        "actual": 1499.0,
+        "description": "Exact replay of steady",
+        "error": null,
+        "passed": true,
+        "predicted": 1499.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "steady"
+      },
+      {
+        "actual": 2.0,
+        "description": "Exact replay of steady_error",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "steady_error"
+      },
+      {
+        "actual": 871.0,
+        "description": "Exact replay of drifting",
+        "error": null,
+        "passed": true,
+        "predicted": 871.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "drifting"
+      },
+      {
+        "actual": 5.0,
+        "description": "Exact replay of drift_error",
+        "error": null,
+        "passed": true,
+        "predicted": 5.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "drift_error"
+      },
+      {
+        "actual": 748.0,
+        "description": "Exact replay of drift_cap",
+        "error": null,
+        "passed": true,
+        "predicted": 748.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "drift_cap"
+      },
+      {
+        "actual": 681.0,
+        "description": "Exact replay of drift_level",
+        "error": null,
+        "passed": true,
+        "predicted": 681.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "drift_level"
+      },
+      {
+        "actual": 1349.0,
+        "description": "Exact replay of drift_mixture",
+        "error": null,
+        "passed": true,
+        "predicted": 1349.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "drift_mixture"
+      },
+      {
+        "actual": 1579.0,
+        "description": "Exact replay of extended",
+        "error": null,
+        "passed": true,
+        "predicted": 1579.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "extended"
+      },
+      {
+        "actual": 1616.0,
+        "description": "Exact replay of flat_hold",
+        "error": null,
+        "passed": true,
+        "predicted": 1616.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "flat_hold"
+      },
+      {
+        "actual": 1508.0,
+        "description": "Exact replay of fixed",
+        "error": null,
+        "passed": true,
+        "predicted": 1508.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fixed"
+      },
+      {
+        "actual": 11.0,
+        "description": "Exact replay of random",
+        "error": null,
+        "passed": true,
+        "predicted": 11.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "random"
+      },
+      {
+        "actual": 1510.0,
+        "description": "Exact replay of proxy",
+        "error": null,
+        "passed": true,
+        "predicted": 1510.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "proxy"
+      },
+      {
+        "actual": 5.0,
+        "description": "Exact replay of disconnected",
+        "error": null,
+        "passed": true,
+        "predicted": 5.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "disconnected"
+      },
+      {
+        "actual": 31548.0,
+        "description": "Exact replay of fresh_steady",
+        "error": null,
+        "passed": true,
+        "predicted": 31548.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fresh_steady"
+      },
+      {
+        "actual": 17585.0,
+        "description": "Exact replay of fresh_drift",
+        "error": null,
+        "passed": true,
+        "predicted": 17585.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fresh_drift"
+      },
+      {
+        "actual": 24288.0,
+        "description": "Exact replay of pairs",
+        "error": null,
+        "passed": true,
+        "predicted": 24288.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "pairs"
+      },
+      {
+        "actual": 1132.0,
+        "description": "Exact replay of memory",
+        "error": null,
+        "passed": true,
+        "predicted": 1132.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "memory"
+      }
+    ],
+    "record_sha256": "f9e7ecc4a58fec2ba3fbfd980414824aef7809ed094bd919e568194c188b74a5",
+    "upstream_receipt_hash": "ba7db03a09a444d1f299baeb99f3a12eaddbf3602199c5e7740ef6644423effa"
+  },
+  "metrics": {
+    "disconnected": 5,
+    "drift_cap": 748,
+    "drift_error": 5,
+    "drift_level": 681,
+    "drift_mixture": 1349,
+    "drifting": 871,
+    "extended": 1579,
+    "fixed": 1508,
+    "flat_hold": 1616,
+    "fresh_drift": 17585,
+    "fresh_steady": 31548,
+    "memory": 1132,
+    "pairs": 24288,
+    "proxy": 1510,
+    "random": 11,
+    "steady": 1499,
+    "steady_error": 2,
+    "threshold": 800
+  },
+  "proof_sha256": "7dafb2b80657e6117c29f900f13ee04915c8628daedab0ed76bd2686be7c18bf",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "0a070682e0dd22033eb52fb5b5d1920cd4e9f32ecb09692c090c3f04287d814e",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "fresh_crossing.mechanism.json",
+      "mechanism_id": "fresh_crossing",
+      "mechanism_receipt_hash": "58c0a87198b65a766a941a12ff6f9bc47607883e3f4c101df842eefac47f3246",
+      "numerical_tests_passed": 18,
+      "numerical_tests_run": 18,
+      "producer": "formalgen_evidence",
+      "record_sha256": "f9e7ecc4a58fec2ba3fbfd980414824aef7809ed094bd919e568194c188b74a5"
+    },
+    "operation": "evidence_fresh_crossing",
+    "parent_receipt_hash": "58c0a87198b65a766a941a12ff6f9bc47607883e3f4c101df842eefac47f3246",
+    "post_sha256": "e2ce14f2f919970aefec646c6ddd90960418313ddbb8933f05e9545172a56327",
+    "pre_sha256": "f9e7ecc4a58fec2ba3fbfd980414824aef7809ed094bd919e568194c188b74a5",
+    "pure_catalytic": false,
+    "receipt_hash": "ebe2e1636872c13856c72cf2210ae543df4fcaae8206907fa6d42867bcff98ec",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "report_sha256": "cc93f959b204f19c0903f8cfa0fb229d1642573b9ad057d0b86e52f9c3486c62",
+  "temporal_sha256": "0ceda7935aeadd5e442388b0cf19fb75d04a441befee4d9dee1e87d1eba8c3ea",
+  "verifier_sha256": "abc2fb79d3f847d468d09d815fb5f92721b88886264d94d87726a6fc14a9f202"
+}

@@ -1,0 +1,52 @@
+{
+  "code_sha256": "dd12d2d0013a9344b23576024e295d3565c4023d627e7867266edeeacb4d1c2f",
+  "diagnostic": {
+    "drifting": {
+      "mean_after_permutation": {
+        "level": 109.0,
+        "memory": 38.15037905170769,
+        "mixture": 110.83787794847744
+      },
+      "mean_cost": 239.88115763546799,
+      "original": {
+        "level": 109,
+        "memory": 1132,
+        "mixture": 1145
+      },
+      "true_repeat_rate": 0.7277223230490019,
+      "worlds": 1624
+    },
+    "flat": {
+      "mean_after_permutation": {
+        "level": 0.0,
+        "memory": 0.062444092262180076,
+        "mixture": 0.062444092262180076
+      },
+      "mean_cost": 239.88115763546799,
+      "original": {
+        "level": 0,
+        "memory": 0,
+        "mixture": 0
+      },
+      "true_repeat_rate": 0.49933238268084,
+      "worlds": 1624
+    },
+    "steady": {
+      "mean_after_permutation": {
+        "level": 1620.0,
+        "memory": 1369.3010393466416,
+        "mixture": 1620.0944939536328
+      },
+      "mean_cost": 239.88115763546799,
+      "original": {
+        "level": 1620,
+        "memory": 1374,
+        "mixture": 1620
+      },
+      "true_repeat_rate": 0.7558529945553539,
+      "worlds": 1624
+    }
+  },
+  "n": 96,
+  "primary_sha256": "cc93f959b204f19c0903f8cfa0fb229d1642573b9ad057d0b86e52f9c3486c62"
+}

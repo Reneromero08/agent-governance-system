@@ -1,0 +1,150 @@
+{
+  "direct": {
+    "dependencies": {
+      "Fresh.balanced": [],
+      "Fresh.cancel": [],
+      "Fresh.clock_alias": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Fresh.conditional_bound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Fresh.crossing": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Fresh.fair_marginal": [],
+      "Fresh.flat_twin": [],
+      "Fresh.mass_step": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Fresh.pair_residual": [],
+      "Fresh.redirected": [],
+      "Fresh.seven_masks": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "350aebd2d73748fb2d46e7a9b2c1418816b3e3ed41d90845d8d6a3cc0f74cd5e",
+    "sha256": "7dafb2b80657e6117c29f900f13ee04915c8628daedab0ed76bd2686be7c18bf",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "153c96b6c772d871e33bddf19125007e562679df33cbfacb66b986b20e97a9bc",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "fresh_balanced.mechanism.json",
+    "mechanism_id": "fresh_balanced",
+    "mechanism_receipt_hash": "d7908061864a1f5e63af9146c00db90003fa19ebed24c11fb54ec7cd0c01b2c0",
+    "numerical_results": [
+      {
+        "actual": 1624.0,
+        "description": "Exact replay of worlds",
+        "error": null,
+        "passed": true,
+        "predicted": 1624.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "worlds"
+      },
+      {
+        "actual": 7.0,
+        "description": "Exact replay of rivals",
+        "error": null,
+        "passed": true,
+        "predicted": 7.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "rivals"
+      },
+      {
+        "actual": 1624.0,
+        "description": "Exact replay of valid",
+        "error": null,
+        "passed": true,
+        "predicted": 1624.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "valid"
+      },
+      {
+        "actual": 1624.0,
+        "description": "Exact replay of correct_roles",
+        "error": null,
+        "passed": true,
+        "predicted": 1624.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "correct_roles"
+      },
+      {
+        "actual": 6051024.0,
+        "description": "Exact replay of reads",
+        "error": null,
+        "passed": true,
+        "predicted": 6051024.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reads"
+      },
+      {
+        "actual": 9074198.0,
+        "description": "Exact replay of toggles",
+        "error": null,
+        "passed": true,
+        "predicted": 9074198.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "toggles"
+      },
+      {
+        "actual": 415744.0,
+        "description": "Exact replay of sensor_rows",
+        "error": null,
+        "passed": true,
+        "predicted": 415744.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sensor_rows"
+      }
+    ],
+    "record_sha256": "b9f4358414424ee5bfbbe41bd6022bdf87eefd47880b6be2b032332d507f2ee5",
+    "upstream_receipt_hash": ""
+  },
+  "journal_sha256": "d085cbcc2177514c8b141ce8489cc611cf1cd62d69e7625e73743eac5c693d42",
+  "metrics": {
+    "correct_roles": 1624,
+    "reads": 6051024,
+    "rivals": 7,
+    "sensor_rows": 415744,
+    "toggles": 9074198,
+    "valid": 1624,
+    "worlds": 1624
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "153c96b6c772d871e33bddf19125007e562679df33cbfacb66b986b20e97a9bc",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "fresh_balanced.mechanism.json",
+      "mechanism_id": "fresh_balanced",
+      "mechanism_receipt_hash": "d7908061864a1f5e63af9146c00db90003fa19ebed24c11fb54ec7cd0c01b2c0",
+      "numerical_tests_passed": 7,
+      "numerical_tests_run": 7,
+      "producer": "formalgen_evidence",
+      "record_sha256": "b9f4358414424ee5bfbbe41bd6022bdf87eefd47880b6be2b032332d507f2ee5"
+    },
+    "operation": "evidence_fresh_balanced",
+    "parent_receipt_hash": "d7908061864a1f5e63af9146c00db90003fa19ebed24c11fb54ec7cd0c01b2c0",
+    "post_sha256": "2c0ccd2b41dff08df3379ba82e67d9fda162799ac9ced5ec20ec4ce15fe7052d",
+    "pre_sha256": "b9f4358414424ee5bfbbe41bd6022bdf87eefd47880b6be2b032332d507f2ee5",
+    "pure_catalytic": false,
+    "receipt_hash": "ba7db03a09a444d1f299baeb99f3a12eaddbf3602199c5e7740ef6644423effa",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

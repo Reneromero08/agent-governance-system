@@ -101,6 +101,13 @@ switches share a register but leave attachment unresolved. With a
 trusted task response the Compass can combine two partial routes
 when neither reaches both disputed inputs.
 
+[Fresh outcomes](fresh_outcomes/README.md) removes the ability to
+replay an event. Even when each sign is individually fair, the order
+of responses to random commands can reveal which switches reach the
+observed output. On new pairs the Compass predicted sign changes
+72.40% of the time in drifting worlds where it reported a connection.
+A responsive decoy still passes the same test.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass
