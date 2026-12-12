@@ -106,6 +106,15 @@ python3 -B ../other.py --check"""
         group, = replay.effects(self.g, [online.alternative], saved)
         self.assertEqual(group["case"], "online_map")
 
+    def test_generation_parity_selected_once_outside_frozen_evidence(self):
+        library = Path("CAT_CAS/_lib/compass_generation.py")
+        self.g.edge(replay.GENERATION_CHECK, library, "imports")
+        group, = replay.effects(self.g, [library], {"spectral_150_160": self.saved})
+        self.assertEqual(group["directory"], "CAT_CAS/tools")
+        self.assertEqual(group["commands"], [
+            "(cd ../.. && python3 -B -m CAT_CAS.tools.check_compass_generation)"])
+        self.assertIsNone(group["case"])
+
     def test_binary_json_fixture_does_not_block_other_experiments(self):
         bad = self.home / "padded.json"
         data = {replay.LAB / bad: b'{"x": 1}\x98', replay.LAB / self.record: b"{}",

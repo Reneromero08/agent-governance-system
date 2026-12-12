@@ -231,6 +231,32 @@ including all 33 experiment files. Changes to the measurement reader select
 the three isolated replays. Changes to [map arithmetic](../CAT_CAS/_lib/compass_map.py)
 select Online Map and Adaptive Memory.
 
+### Compass measurement generation · 2026-12-12
+
+The [generator](../CAT_CAS/_lib/compass_generation.py) reads only the pinned
+Coordinate Invention and Language Growth template journals. It reconstructs
+the passive drift, paired emissions, reversible reads and restoration receipts.
+The [mapped panel builder](../CAT_CAS/_lib/compass_panels.py) supplies the
+same public faces and sign-preserving permutation for Online Map and Adaptive
+Memory. Together these load seven Lab Python files in one directory, including
+package initialization. The frozen experiments retain their original imports.
+
+```sh
+python3 -B _refactor/replay_audit.py impact CAT_CAS/_lib/compass_generation.py
+python3 -B -m CAT_CAS.tools.check_compass_generation
+python3 -B -m pytest -p no:cacheprovider -q CAT_CAS/tests/test_compass_generation.py
+```
+
+The [check](../CAT_CAS/tools/check_compass_generation.py) covers 22,272
+panels and 672 receipts across seven acquisitions. It compares the complete
+raw journals for Partial Trust, Online Map and both Adaptive Memory splits,
+including the paid projections for both splits. Prior Revision and Strategy
+Audit mix learner state with measurements. For those, the check pins the
+whole journal and compares the generated measurement columns in their
+original order. A separate integration run passed the regenerated panels
+through the frozen policies and reproduced all three combined journals byte
+for byte. The Strategy Audit fit and report also matched.
+
 ### Tracing individual links
 
 Use both queries to find scripts that import the code and records that pin its

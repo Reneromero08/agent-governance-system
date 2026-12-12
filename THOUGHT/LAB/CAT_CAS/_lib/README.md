@@ -14,6 +14,40 @@ Local `catalytic_tape.py` and `reversible_cpu.py` files inside Tracks 1-6 and
 - `holo_schema.py` -- strict `.holo` v1.4.0 validator + tamper/smuggle detector (`--self-test`, `L1-08`)
 - `evidence_custody.py` -- fail-closed SHA-256 manifest + quorum replay verifier (`--self-test`, `L1-05`)
 
+## Generating paired Compass measurements
+
+The [passive generator](compass_generation.py) checks two pinned template
+journals, then draws fresh paired observations for all 96 sensors. It imports
+no experiment scripts. For Online Map style worlds, call it from the evaluator
+with the stream IDs and seed base registered for each split.
+
+```python
+from CAT_CAS._lib.compass_generation import generate
+from CAT_CAS._lib.compass_panels import mapped_row
+from CAT_CAS._lib.compass_replay import journal
+
+keys = set()
+train = generate(train_ids, train_seed, mapped_row, used_keys=keys)
+test = generate(test_ids, test_seed, mapped_row, used_keys=keys)
+raw = journal(test.rows())
+```
+
+Use disjoint windows of 960,000 physical seeds. Stream order sets the draw
+positions. Stream IDs determine the public faces and mapped sites. Pass the
+same key set to catch accidental reuse. A custom row builder receives
+`(stream, sensor, initial, zero, one)` in sensor order. Each panel contains
+two complementary vectors of 64 counts. Keep hidden faces and raw counts in
+the evaluator. Give a blind learner only its registered paid observations.
+
+Record the stream order, seed base, source and template hashes, journal hash,
+`batch.totals` and `batch.digest` (SHA-256 over all 96 restoration receipts).
+The [generation check](../tools/check_compass_generation.py) compares seven
+historical acquisitions in memory. Run it from `THOUGHT/LAB`.
+
+```sh
+python3 -B -m CAT_CAS.tools.check_compass_generation
+```
+
 ## Replaying Compass measurements
 
 Run from `THOUGHT/LAB` with the Lab Python environment and NumPy.
@@ -28,7 +62,7 @@ python3 -B _refactor/replay_audit.py impact CAT_CAS/_lib/compass_beliefs.py
 The [Partial Trust replay](../tools/replay_partial_trust.py) checks the
 recorded journal at `4bfc93e7`. It recomputes forecasts and scores in
 memory, then compares both files byte for byte. The original experiment
-still owns measurement generation and Lean verification.
+retains its registered generator and Lean verification.
 
 The [Online Map replay](../tools/replay_online_map.py) checks the decisions,
 redacted observations and report at `13629755`. It hashes all five forecasts

@@ -26,6 +26,7 @@ COMPASS = Path("CAT_CAS/active/birth_of_a_compass")
 BANDS = COMPASS / "automorphic_instruments"
 MANIFESTS = Path(__file__).with_name("replay_manifests")
 CODE = {"imports", "loads", "invokes"}
+GENERATION_CHECK = Path("CAT_CAS/tools/check_compass_generation.py")
 
 
 @dataclass(frozen=True)
@@ -172,6 +173,7 @@ def live(scope=COMPASS):
     pending.update(LAB / Path(os.path.normpath(case.entry.parent / name))
                    for case in CASES.values() for name in case.support)
     pending.update(LAB / case.alternative for case in CASES.values() if case.alternative)
+    pending.add(LAB / GENERATION_CHECK)
     info = Dependencies()
     db = sqlite3.connect(":memory:")
     try:
@@ -323,6 +325,13 @@ def effects(info, targets, saved, scope=COMPASS):
         if path.is_relative_to(scope) or path.is_relative_to(COMPASS) or is_check(path):
             by_dir[path.parent].append(path)
     plans = {}
+    # A single generator check spans seven acquisitions, including Prior
+    # Revision which has no individual replay manifest. Keep the historical
+    # commands and file closures independent of this newer implementation.
+    if GENERATION_CHECK in affected:
+        plans[GENERATION_CHECK.parent] = (
+            None, ("(cd ../.. && python3 -B -m CAT_CAS.tools.check_compass_generation)",))
+        by_dir.setdefault(GENERATION_CHECK.parent, [])
     for name, manifest in saved.items():
         case = CASES[name]
         hits = affected.intersection(frozen_files(manifest))
