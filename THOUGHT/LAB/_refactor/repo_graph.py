@@ -1,0 +1,415 @@
+"""Build and query the local AGS file graph. No repository modules are executed."""
+import argparse
+import ast
+from collections import Counter, deque
+from contextlib import closing
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import subprocess
+import warnings
+
+if __package__:
+    from . import impact
+else:
+    import impact
+
+
+ROOT = impact.LAB.parents[1]
+LAB = impact.PREFIX
+CAT = LAB / "CAT_CAS"
+PROTECTED = Path("AGENTS.md")
+TOKEN = re.compile(
+    r"(?<![\w./-])((?:[\w.-]+/)*[\w.-]+\.(?:py|lean|md|jsonl?|tsv|csv|sh|rs|toml|ya?ml|c|cpp|h|txt|sha256))\b"
+)
+ARCHIVE = re.compile(r"^([0-9a-f]{64})\s+\*?(THOUGHT/LAB/.*)$")
+SCHEMA = """
+CREATE TABLE files(path TEXT PRIMARY KEY, sha TEXT, bytes INTEGER, tracked INTEGER, cbm INTEGER DEFAULT 0);
+CREATE TABLE edges(src TEXT, dst TEXT, kind TEXT, basis TEXT, line INTEGER, detail TEXT,
+                   PRIMARY KEY(src, dst, kind, basis, line, detail)) WITHOUT ROWID;
+CREATE TABLE gaps(src TEXT, line INTEGER, reason TEXT, detail TEXT);
+CREATE TABLE gitlinks(path TEXT PRIMARY KEY, oid TEXT);
+CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
+"""
+
+
+def git(*args):
+    return subprocess.check_output(["git", "--no-optional-locks", "-C", str(ROOT), *args])
+
+
+def inventory(*flags):
+    output = git("ls-files", "-z", *flags, "--", ".", ":(top,exclude)AGENTS.md")
+    return {Path(os.fsdecode(s)) for s in output.split(b"\0") if s}
+
+
+def gitlinks():
+    """Record submodule pins without entering another repository."""
+    entries = git("ls-files", "-sz", "--", ".", ":(top,exclude)AGENTS.md").split(b"\0")
+    return {os.fsdecode(item.split(b"\t", 1)[1]): item.split()[1].decode()
+            for item in entries if item.startswith(b"160000 ")}
+
+
+def regular(path):
+    return (path != PROTECTED and not path.is_absolute() and ".." not in path.parts
+            and (ROOT / path).resolve() == ROOT / path and (ROOT / path).is_file())
+
+
+def digest(path):
+    with (ROOT / path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def readonly(path):
+    db = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
+    db.execute("PRAGMA query_only=ON")
+    db.execute("PRAGMA temp_store=MEMORY")
+    return db
+
+
+def relative(source, text, files):
+    """Exact path from the report, repository or Lab. Never guess by basename."""
+    path = Path(text)
+    if path.is_absolute():
+        return None
+    anchors = [source.parent, Path()]
+    if source.is_relative_to(LAB):
+        anchors.append(LAB)
+    if source.is_relative_to(CAT):
+        anchors.append(CAT)
+    for anchor in anchors:
+        candidate = Path(os.path.normpath(anchor / path))
+        if candidate != PROTECTED and candidate in files:
+            return candidate
+    return None
+
+
+class Graph:
+    def __init__(self, db, paths):
+        self.db = db
+        self.paths = paths
+        self.python = {p for p in paths if p.suffix == ".py"}
+        self.db.executescript(SCHEMA)
+
+    def add(self, src, dst, kind, basis, line=0, detail=""):
+        if dst and src != dst and PROTECTED not in (src, dst):
+            self.db.execute("INSERT OR IGNORE INTO edges VALUES(?,?,?,?,?,?)",
+                            (str(src), str(dst), kind, basis, line, detail))
+
+    def gap(self, src, line, reason, detail=""):
+        self.db.execute("INSERT INTO gaps VALUES(?,?,?,?)", (str(src), line, reason, str(detail)))
+
+    def code(self, src, data):
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", SyntaxWarning)
+                tree = ast.parse(data, filename=str(src))
+        except (SyntaxError, ValueError) as err:
+            self.gap(src, getattr(err, "lineno", 0) or 0, "parse", type(err).__name__)
+            return
+        for name, level, line in impact.imports(tree):
+            target = impact.resolve(src, name, level, self.python)
+            self.add(src, target, "imports", "explicit" if level else "inferred", line)
+        for target, line in impact.file_loads(tree, src):
+            if target in self.python:
+                self.add(src, target, "loads", "explicit", line)
+            else:
+                self.gap(src, line, "loader path absent" if target else "computed loader", target or "")
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call) or not node.args:
+                continue
+            func = getattr(node.func, "attr", None) or getattr(node.func, "id", None)
+            if func not in ("run", "Popen", "call", "check_call", "check_output", "system"):
+                continue
+            command = node.args[0]
+            for arg in getattr(command, "elts", [command]):
+                value = impact.path_value(arg, {"__file__": src})
+                if value and value.suffix in (".py", ".sh", ".lean"):
+                    self.add(src, relative(src, str(value), self.paths), "invokes", "inferred", node.lineno)
+
+    def references(self, src, text):
+        ledger = src.parent == LAB / "_archive"
+        for line, row in enumerate(text.splitlines(), 1):
+            if ledger and (match := ARCHIVE.fullmatch(row)):
+                self.add(src, Path(match[2]), "archived", "recorded", line, match[1])
+                continue
+            for token in TOKEN.findall(row):
+                target = relative(src, token, self.paths)
+                if not target:
+                    continue
+                if src.suffix == ".md" and "](" + token + ")" in row:
+                    if Path(os.path.normpath(src.parent / token)) == target:
+                        self.add(src, target, "links", "explicit", line)
+                    else:
+                        self.add(src, target, "mentions", "inferred", line)
+                elif src.suffix == ".md" and re.search(r"\b(python[3]?|lean|bash)\s", row):
+                    self.add(src, target, "reproduces", "inferred", line)
+                else:
+                    self.add(src, target, "mentions", "inferred", line)
+
+    def records(self, src, text):
+        try:
+            obj = json.loads(text)
+        except (ValueError, RecursionError):
+            self.gap(src, 0, "json parse")
+            return
+        if not isinstance(obj, dict):
+            return
+        cert = obj.get("formalgen_certification")
+        if isinstance(cert, dict) and isinstance(cert.get("mechanism_file"), str):
+            self.add(src, relative(src, cert["mechanism_file"], self.paths), "evidence_for", "explicit")
+        if src.name.endswith(".mechanism.json") and isinstance(obj.get("source_ref"), str):
+            lean = relative(src, obj["source_ref"], self.paths)
+            if lean and lean.suffix == ".lean":
+                self.add(src, lean, "proof_source", "explicit")
+                declarations = (ROOT / lean).read_text(encoding="utf-8", errors="replace")
+                for proof in re.findall(r'"domain_proof_id"\s*:\s*"([\w.]+)"', text):
+                    name = re.escape(proof.rsplit(".", 1)[-1])
+                    decl = re.search(r"(?m)^\s*(?:theorem|lemma)\s+" + name + r"\b", declarations)
+                    if decl:
+                        self.add(src, lean, "cites_theorem", "explicit", 0, proof)
+                    else:
+                        self.gap(src, 0, "declaration unresolved", proof)
+        if src.name.endswith("aliases.json"):
+            base = CAT if src.is_relative_to(CAT) else LAB
+            for key, val in obj.items():
+                if isinstance(val, str) and base / val in self.paths:
+                    self.add(base / key, base / val, "alias", "recorded", 0, str(src))
+
+    def schedules(self):
+        """A manifest identifies the logical schedule. Verify its shared TSV by content."""
+        control = CAT / "control/path_aliases.json"
+        shared = CAT / "_lib/family10h_schedule_aliases.json"
+        if control not in self.paths or shared not in self.paths:
+            return
+        aliases = json.loads((ROOT / control).read_bytes())
+        shares = json.loads((ROOT / shared).read_bytes())
+        targets = set(shares.values())
+        for key, val in aliases.items():
+            dest = shares.get(val, val)
+            if dest not in targets:
+                continue
+            logical, retained = CAT / key, CAT / dest
+            if logical.name == "RELATION_SPATIAL_PUBLIC_SCHEDULE.tsv":
+                receipt = logical.with_suffix(".json")
+                sidecar = logical.with_suffix(".sha256")
+                if receipt not in self.paths or sidecar not in self.paths:
+                    self.gap(control, 0, "missing receipt", logical)
+                    continue
+                sha = json.loads((ROOT / receipt).read_bytes())["expanded_schedule_file_sha256"]
+                if sha != (ROOT / sidecar).read_text().strip():
+                    self.gap(sidecar, 0, "receipt mismatch", logical)
+                    continue
+            else:
+                candidates = [p for p in self.paths if p.parent == logical.parent.parent
+                              and p.name.endswith("SCHEDULE_MANIFEST.json")]
+                if len(candidates) != 1:
+                    self.gap(control, 0, "ambiguous receipt", logical)
+                    continue
+                receipt = candidates[0]
+                item = json.loads((ROOT / receipt).read_bytes())["variants"][logical.stem]
+                if receipt.parent / item["path"] != logical:
+                    self.gap(receipt, 0, "wrong schedule path", logical)
+                    continue
+                sha = item["sha256"]
+            if not self.db.execute("SELECT 1 FROM files WHERE path=? AND sha=?", (str(retained), sha)).fetchone():
+                self.gap(receipt, 0, "hash mismatch", retained)
+                continue
+            self.add(receipt, retained, "verifies", "sha256", 0, str(logical))
+            self.add(logical, retained, "alias", "sha256", 0, str(receipt))
+
+    def scan(self, tracked):
+        for src in sorted(self.paths):
+            if not regular(src):
+                self.gap(src, 0, "not regular or missing")
+                continue
+            path = ROOT / src
+            size = path.stat().st_size
+            read = src.suffix in (".py", ".md", ".lean", ".json", ".sha256", ".sh", ".yaml", ".yml")
+            if size > 4 * 1024 * 1024 and read:
+                self.gap(src, 0, "metadata only over 4 MiB")
+                read = False
+            data = path.read_bytes() if read or src.name in ("Makefile", "pre-commit", "pre-push") else None
+            sha = hashlib.sha256(data).hexdigest() if data is not None else digest(src)
+            self.db.execute("INSERT INTO files(path,sha,bytes,tracked) VALUES(?,?,?,?)",
+                            (str(src), sha, size, src in tracked))
+            if data is None:
+                continue
+            if src.suffix == ".py":
+                self.code(src, data)
+            text = data.decode("utf-8", errors="replace")
+            self.references(src, text)
+            if src.suffix == ".json" and ("mechanism" in src.name or "formalgen_certification" in text
+                                          or src.name.endswith("aliases.json")):
+                self.records(src, text)
+        self.schedules()
+
+    def memory(self, cbm):
+        """Collapse symbol edges to file links only where both hashes match."""
+        projects = cbm.execute("SELECT name FROM projects WHERE root_path=?", (str(ROOT),)).fetchall()
+        if len(projects) != 1:
+            raise ValueError("Expected one Codebase Memory project for this repository")
+        project = projects[0][0]
+        hashes = dict(cbm.execute("SELECT rel_path,sha256 FROM file_hashes WHERE project=?", (project,)))
+        valid = {p for p, sha in self.db.execute("SELECT path,sha FROM files") if hashes.get(p) == sha}
+        self.db.executemany("UPDATE files SET cbm=1 WHERE path=?", ((p,) for p in valid))
+        rows = cbm.execute("""
+            SELECT a.file_path,b.file_path,e.type, json_extract(e.properties,'$.candidates')
+            FROM edges e JOIN nodes a ON e.source_id=a.id JOIN nodes b ON e.target_id=b.id
+            WHERE e.project=? AND a.file_path!=b.file_path AND e.type IN
+            ('CALLS','IMPORTS','SPAWNS','TESTS','TESTS_FILE','REFERENCES_FILE','INHERITS','DEPENDS_ON')
+        """, (project,))
+        links = Counter((a, b, kind.lower(), "ambiguous" if isinstance(n, int) and n > 1 else "indexed")
+                        for a, b, kind, n in rows if a in valid and b in valid)
+        for (a, b, kind, basis), count in links.items():
+            self.add(a, b, kind, basis, 0, str(count))
+
+
+def build(db, memory=None, tracked_only=False):
+    head = git("rev-parse", "HEAD").decode().strip()
+    tracked = inventory("--cached")
+    untracked = set() if tracked_only else inventory("--others", "--exclude-standard")
+    pins = gitlinks()
+    graph = Graph(db, (tracked | untracked) - set(map(Path, pins)))
+    db.executemany("INSERT INTO gitlinks VALUES(?,?)", pins.items())
+    graph.scan(tracked)
+    if memory:
+        with closing(readonly(memory)) as cbm:
+            graph.memory(cbm)
+    db.execute("CREATE INDEX inbound ON edges(dst,kind)")
+    db.execute("CREATE INDEX by_hash ON files(sha)")
+    db.executemany("INSERT INTO meta VALUES(?,?)", [
+        ("head", head), ("root", str(ROOT)), ("tracked_only", str(int(tracked_only)))])
+    db.commit()
+    print("Files, tracked, matching Codebase Memory hashes",
+          db.execute("SELECT count(*),sum(tracked),sum(cbm) FROM files").fetchone())
+    for table, field in (("edges", "kind"), ("gaps", "reason")):
+        print(table, dict(db.execute(f"SELECT {field},count(*) FROM {table} GROUP BY {field}")))
+
+
+def changes(db):
+    tracked = inventory("--cached")
+    live = tracked.copy()
+    if dict(db.execute("SELECT * FROM meta")).get("tracked_only") != "1":
+        live.update(inventory("--others", "--exclude-standard"))
+    pins = gitlinks()
+    for path, oid in db.execute("SELECT path,oid FROM gitlinks"):
+        if pins.get(path) != oid:
+            yield Path(path)
+        live.discard(Path(path))
+    for path, sha, was_tracked in db.execute("SELECT path,sha,tracked FROM files"):
+        src = Path(path)
+        if src not in live or not regular(src) or digest(src) != sha or was_tracked != (src in tracked):
+            yield src
+        live.discard(src)
+    yield from sorted(live)
+
+
+def trace(db, start, outward, depth, kinds, limit, to=None):
+    """One shortest path per destination. Verify the live endpoints of each hop."""
+    source, other = ("src", "dst") if outward else ("dst", "src")
+    sql = f"""SELECT {other},kind,basis,line,detail FROM edges WHERE {source}=?
+              ORDER BY CASE basis WHEN 'sha256' THEN 0 WHEN 'explicit' THEN 1
+                       WHEN 'recorded' THEN 2 WHEN 'indexed' THEN 3 ELSE 4 END,
+                       kind='mentions', {other}, kind, line"""
+    queue = deque([(start, ())])
+    seen = {start}
+    checked = {}
+
+    def current(name):
+        if name not in checked:
+            row = db.execute("SELECT sha FROM files WHERE path=?", (name,)).fetchone()
+            path = Path(name)
+            if row:
+                checked[name] = regular(path) and digest(path) == row[0]
+            else:
+                checked[name] = not regular(path)
+        return checked[name]
+
+    if not db.execute("SELECT 1 FROM files WHERE path=? UNION ALL SELECT 1 FROM edges WHERE src=? OR dst=?",
+                      (start, start, start)).fetchone():
+        raise ValueError("Unknown repository-relative file or recorded alias")
+    if not current(start):
+        raise ValueError("File changed since indexing. Rebuild before tracing.")
+    while queue and limit:
+        item, chain = queue.popleft()
+        if len(chain) >= depth:
+            continue
+        for path, kind, basis, line, detail in db.execute(sql, (item,)):
+            if path in seen or (kinds and kind not in kinds):
+                continue
+            if not current(path):
+                raise ValueError(f"Stale link at {path}. Rebuild before tracing.")
+            seen.add(path)
+            label = f"{kind}/{basis}"
+            if line:
+                label += f" L{line}"
+            elif kind == "cites_theorem":
+                label += " " + detail
+            step = (f" -[{label}]-> " if outward else f" <-[{label}]- ") + path
+            queue.append((path, chain + (step,)))
+            if to and path != to:
+                continue
+            yield start + "".join(chain) + step
+            limit -= 1
+            if not limit or to:
+                return
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    build_cmd = commands.add_parser("build", help="Create a fresh local graph in managed Scratch")
+    build_cmd.add_argument("db", type=Path)
+    build_cmd.add_argument("--cbm", type=Path, help="Optional Codebase Memory database for the repo root")
+    build_cmd.add_argument("--tracked-only", action="store_true", help="Exclude untracked work from build and check")
+    audit = commands.add_parser("check", help="Check contents and Git membership against the graph")
+    audit.add_argument("db", type=Path)
+    query = commands.add_parser("trace", help="Show incoming links by default")
+    query.add_argument("db", type=Path)
+    query.add_argument("file", help="Repository-relative path")
+    query.add_argument("--out", action="store_true")
+    query.add_argument("--to", help="Show only a path reaching this repository-relative file")
+    query.add_argument("--depth", type=int, choices=range(1, 6), default=1)
+    query.add_argument("--limit", type=int, default=5)
+    query.add_argument("--kind", action="append", help="Filter by edge kind. Repeat for multiple types.")
+    args = parser.parse_args()
+    if git("rev-parse", "--show-toplevel").decode().strip() != str(ROOT):
+        parser.error("Unexpected repository root")
+    try:
+        if args.command == "build":
+            if args.db.resolve().is_relative_to(ROOT):
+                parser.error("Keep generated databases in managed Scratch outside the repository")
+            args.db.touch(mode=0o600, exist_ok=False)
+            with closing(sqlite3.connect(args.db)) as db:
+                db.execute("PRAGMA temp_store=MEMORY")
+                build(db, args.cbm, args.tracked_only)
+            return
+        with closing(readonly(args.db)) as db:
+            meta = dict(db.execute("SELECT * FROM meta"))
+            if meta.get("root") != str(ROOT):
+                parser.error("Not a completed graph of this repository")
+            if meta.get("tracked_only") == "1":
+                print("Tracked files only. Untracked work is outside this snapshot.")
+            if args.command == "check":
+                changed = list(changes(db))
+                print(f"{len(changed)} paths differ from the graph")
+                for path in changed[:10]:
+                    print(path)
+                return int(bool(changed))
+            if args.limit < 1:
+                parser.error("Use a positive limit")
+            found = False
+            for line in trace(db, args.file, args.out, args.depth, args.kind, args.limit, args.to):
+                print(line)
+                found = True
+            if not found:
+                print("No matching path in this snapshot. Computed dependencies may be absent.")
+    except (OSError, ValueError, sqlite3.Error, subprocess.CalledProcessError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

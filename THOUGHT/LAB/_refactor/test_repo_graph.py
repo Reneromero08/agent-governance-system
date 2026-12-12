@@ -1,0 +1,104 @@
+"""Offline tests. No source files, checkouts or Git state are created."""
+import ast
+from pathlib import Path
+import sqlite3
+import unittest
+from unittest.mock import patch
+
+if __package__:
+    from . import repo_graph as rg
+else:
+    import repo_graph as rg
+
+
+class GraphTests(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.source = rg.CAT / "example/caller.py"
+        self.target = self.source.with_name("helper.py")
+        self.other = rg.LAB / "other/helper.py"
+        self.graph = rg.Graph(self.db, {self.source, self.target, self.other})
+
+    def rows(self, table="edges"):
+        return self.db.execute("SELECT * FROM " + table).fetchall()
+
+    def test_file_loads_and_unresolved_paths(self):
+        self.graph.code(self.source, b"""
+HERE = Path(__file__).resolve().parent
+spec_from_file_location("a", str(HERE / "helper.py"))
+spec_from_file_location("b", "THOUGHT/LAB/other/helper.py")
+spec_from_file_location("c", os.path.join(os.path.dirname(__file__), "helper.py"))
+spec_from_file_location("d", arbitrary())
+runpy.run_path(HERE / "absent.py")
+""")
+        self.assertCountEqual([r[1] for r in self.rows()], [str(self.target)] * 2 + [str(self.other)])
+        self.assertEqual([r[2] for r in self.rows("gaps")], ["computed loader", "loader path absent"])
+
+    def test_parent_search_and_no_basename_fallback(self):
+        tree = ast.parse("""
+BASE = next(d for d in Path(__file__).resolve().parents if d.name == "CAT_CAS")
+p = BASE / "old" / "helper.py"
+module = importlib.util.spec_from_file_location("x", p)
+""")
+        self.assertEqual(list(rg.impact.file_loads(tree, self.source)), [(rg.CAT / "old/helper.py", 4)])
+        self.assertIsNone(rg.relative(self.source, "old/helper.py", self.graph.paths))
+
+    def test_links_and_archive_records_keep_separate_meanings(self):
+        report = self.source.with_suffix(".md")
+        self.graph.references(report, "[helper](helper.py)\npython3 -B helper.py\n")
+        ledger = rg.LAB / "_archive/receipt.sha256"
+        self.graph.references(ledger, "a" * 64 + "  THOUGHT/LAB/missing.bmp")
+        self.assertCountEqual([r[2:4] for r in self.rows()],
+                              [("links", "explicit"), ("reproduces", "inferred"), ("archived", "recorded")])
+        self.graph.add(report, rg.PROTECTED, "mentions", "inferred")
+        self.assertEqual(len(self.rows()), 3)
+        self.assertIsNone(rg.relative(Path("README.md"), "AGENTS.md", {rg.LAB / "AGENTS.md"}))
+
+    def test_tracked_snapshot_ignores_only_untracked_changes(self):
+        self.db.execute("INSERT INTO meta VALUES('tracked_only','1')")
+        self.db.execute("INSERT INTO files VALUES(?, 'today', 1, 1, 0)", (str(self.target),))
+        with patch.object(rg, "inventory", return_value={self.source, self.target}) as inventory, \
+             patch.object(rg, "gitlinks", return_value={}), patch.object(rg, "regular", return_value=True), \
+             patch.object(rg, "digest", return_value="changed"):
+            self.assertCountEqual(list(rg.changes(self.db)), [self.source, self.target])
+            inventory.assert_called_once_with("--cached")
+
+    def test_queries_filter_and_reject_changed_intermediates(self):
+        for p in self.graph.paths:
+            self.db.execute("INSERT INTO files VALUES(?, 'today', 1, 1, 0)", (str(p),))
+        self.graph.add(self.source, self.target, "loads", "explicit", 4)
+        self.graph.add(self.target, self.other, "imports", "inferred", 2)
+        self.graph.add(self.other, self.source, "mentions", "inferred", 1)
+        def trace(kinds=None):
+            return list(rg.trace(self.db, str(self.other), False, 3, kinds, 5, str(self.source)))
+        with patch.object(rg, "regular", return_value=True), patch.object(rg, "digest", return_value="today"):
+            self.assertEqual(trace(["loads"]), [])
+            self.assertEqual(len(trace()), 1)
+            self.assertIn("loads/explicit L4", trace()[0])
+            self.db.execute("UPDATE files SET sha='old' WHERE path=?", (str(self.target),))
+            with self.assertRaisesRegex(ValueError, "Stale"):
+                trace()
+
+    def test_cross_repository_calls_require_both_endpoint_hashes(self):
+        cbm = sqlite3.connect(":memory:")
+        self.addCleanup(cbm.close)
+        cbm.executescript("""
+            CREATE TABLE projects(name,root_path);
+            CREATE TABLE nodes(id,file_path);
+            CREATE TABLE edges(project,source_id,target_id,type,properties);
+            CREATE TABLE file_hashes(project,rel_path,sha256);
+            INSERT INTO edges VALUES('ags',1,2,'CALLS','{"candidates":2}');
+            INSERT INTO edges VALUES('ags',3,2,'CALLS','{}');
+        """)
+        cbm.execute("INSERT INTO projects VALUES('ags',?)", (str(rg.ROOT),))
+        for i, p in enumerate([self.source, self.target, self.other], 1):
+            cbm.execute("INSERT INTO nodes VALUES(?,?)", (i, str(p)))
+            cbm.execute("INSERT INTO file_hashes VALUES('ags',?,?)", (str(p), "old" if i == 3 else "today"))
+            self.db.execute("INSERT INTO files VALUES(?, 'today', 1, 1, 0)", (str(p),))
+        self.graph.memory(cbm)
+        self.assertEqual(self.rows(), [(str(self.source), str(self.target), "calls", "ambiguous", 0, "1")])
+
+
+if __name__ == "__main__":
+    unittest.main()

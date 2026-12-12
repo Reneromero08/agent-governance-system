@@ -1,0 +1,91 @@
+# AGS dependency queries
+
+Run from `THOUGHT/LAB`. The first command works directly on the checkout.
+
+```sh
+python3 -B _refactor/impact.py CAT_CAS/4_holographic/33_mera_compression/13_patch_model.py
+python3 -B _refactor/repo_graph.py build "$GRAPH" --cbm "$CBM"
+python3 -B _refactor/repo_graph.py check "$GRAPH"
+python3 -B _refactor/benchmark_graph.py "$GRAPH"
+python3 -B _refactor/repo_graph.py trace "$GRAPH" THOUGHT/LAB/_lib/formula.py --kind imports --depth 2 \
+  --to THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/test_knowability.py
+```
+
+Use a fresh filename in managed disk-backed Scratch for `GRAPH`. The optional
+`CBM` input is a local Codebase Memory SQLite database indexed at the Git root.
+The benchmark needs that database's relationships in the graph and the history
+of `8109a042`. Running without `--cbm` still builds the file and evidence links.
+Nothing starts automatically. Keep both databases out of Git.
+
+## Reading an answer
+
+- `impact.py` checks current Lab Python imports and a subset of dynamic file loads.
+  Its optional `--db "$CBM" --calls NAME` follows indexed calls, marking ambiguous
+  names with `?`.
+- `repo_graph.py trace` accepts repository-relative paths. The default shows up
+  to five incoming paths. Use `--out` to follow outgoing links, `--kind` to
+  restrict the relationship and `--to` for a specific destination. Each step
+  points from consumer to dependency. Line numbers belong to the consumer.
+- `explicit` means a declaration or a resolvable reference in source.
+  `sha256` means local manifest content matched a dataset. `recorded` points
+  to the repository's alias or archive records. External archives are not
+  reverified. `inferred`, `indexed` and `ambiguous` are leads to inspect.
+  An import, test link or theorem citation alone cannot establish execution,
+  test success or proof validity.
+- `check` compares current content hashes, tracked status and submodule pins.
+  Run it before making cleanup decisions. Trace checks returned files, but a
+  snapshot can miss new consumers. Rebuild after changes. Never infer that
+  zero matches authorize deletion.
+
+## Scope
+
+The file graph covers tracked and non-ignored untracked files. Use
+`build --tracked-only` during concurrent experiments to exclude new untracked
+files from that snapshot and its checks. Tracked edits still count.
+The graph excludes
+the repository-root instruction file, records the pinned submodule without
+entering it and keeps hashes for large and binary files. Text extraction is
+limited to selected source, report and configuration formats up to 4 MiB.
+The SQLite `gaps` table records parse failures and unresolved file loaders.
+The optional code index contributes cross-file links only when both endpoint
+hashes match. Its symbols and the file graph overlap. Do not add their counts.
+
+## Benchmark and next repairs · 2026-12-11
+
+The original live query missed seven file-based loads of `13_patch_model.py`.
+The new query recovered seven, including two test scripts and a deprecated
+copy. It found both `8_modular_decoder.py` loads. The two copies of the
+catalytic graph loader each have four sibling importers. The benchmark checks
+these sets by exact path. It does not run the experiments.
+
+The repository index identified 43 schedule consumers from the historical
+repair, the independent writer and two tests. The import scan also found the
+43, along with unrelated imports from the same module. A resolver call alone
+does not identify a reader. Receipt checks matched 36 logical schedules to
+six retained datasets. The Compass controls include a test → atlas → shared
+formula path and an evidence → mechanism → Lean declaration path.
+
+### Ranked review queue
+
+1. **Eigenmode caching.** In
+   [eigenmode_caching.py](../CAT_CAS/2_substrate_expansion/12_structured_tape_acceleration/eigenmode_caching.py)
+   the dynamic loader and manifest still use the old MERA root. The fallback
+   writes into an old experiment directory and unconditionally removes the
+   dummy if present. Test imports and synthetic data in isolation before
+   changing the two loader copies. Preserve archived weights.
+2. **Audio references.** The
+   [wave loop](../CAT_CAS/dormant_gold/d02_audio_phase_lane/waveform_refs/audio_catalytic_wave_loop_v1/catalytic_wave_loop_reference.py)
+   looks under `waveform_refs` for a module now under `recursive_ising_refs`.
+   Check consumers in both directories and preserve recorded research outputs.
+3. **Inference.** The loader in
+   [catalytic_27b.py](../EIGEN_HOLO/holo/pipeline/05_inference/catalytic_27b.py)
+   expects a sibling simulator. Check compatibility with the existing file
+   in the lattice experiment before making any change.
+4. **CORTEX.** Python rejects a null byte at line 86 of
+   `NAVIGATION/CORTEX/semantic/indexer.py`. This is outside Lab scope.
+   Check whether the indexer is still used before repairing it.
+5. **Consolidation.** Seventeen same-name Python pairs in MERA and EIGEN_HOLO
+   were byte-identical on this scan. Start with the two
+   `9_catalytic_graph_loader.py` copies after repairing the external caller.
+   Compare the public API and module-specific path resolution first.
+   Identical content does not make either entry point disposable.

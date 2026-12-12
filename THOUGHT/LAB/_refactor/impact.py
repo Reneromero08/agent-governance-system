@@ -4,8 +4,8 @@ From THOUGHT/LAB:
   python3 -B _refactor/impact.py _lib/formula.py
   python3 -B _refactor/impact.py CAT_CAS/_lib/paths.py --calls resolve_path --db /path/to/agslab.db
 
-The default follows static imports in current Python files, including untracked
-work. Dynamic paths and custom loaders can escape detection. The optional
+The default follows imports and statically resolvable file loaders in current
+Python files, including untracked work. Computed paths can escape detection. The optional
 Codebase Memory mode checks the indexed source hashes along each call path.
 Neither mode establishes that an unreferenced file is safe to remove.
 """
@@ -22,6 +22,85 @@ import warnings as diagnostic
 
 
 LAB = Path(__file__).resolve().parents[1]
+PREFIX = Path("THOUGHT/LAB")
+
+
+def path_value(expr, names, depth=0):
+    """Read a small subset of pathlib expressions without running project code."""
+    if depth > 12:
+        return None
+
+    def value(arg):
+        return path_value(arg, names, depth + 1)
+
+    if isinstance(expr, ast.Constant) and isinstance(expr.value, str) and expr.value:
+        return Path(expr.value)
+    if isinstance(expr, ast.Name):
+        return names.get(expr.id)
+    if isinstance(expr, ast.BinOp) and isinstance(expr.op, ast.Div):
+        left, right = value(expr.left), value(expr.right)
+        if left and right:
+            return left / right
+    if isinstance(expr, ast.Attribute) and expr.attr == "parent":
+        parent = value(expr.value)
+        if parent and parent.parts:
+            return parent.parent
+    if (isinstance(expr, ast.Subscript) and isinstance(expr.value, ast.Attribute)
+            and expr.value.attr == "parents" and isinstance(expr.slice, ast.Constant)):
+        base, index = value(expr.value.value), expr.slice.value
+        if base and type(index) is int and 0 <= index < len(base.parents):
+            return base.parents[index]
+    if isinstance(expr, ast.Call) and not expr.keywords:
+        func = expr.func
+        if isinstance(func, ast.Attribute) and func.attr in ("resolve", "absolute") and not expr.args:
+            return value(func.value)
+        name = ast.unparse(func) if isinstance(func, (ast.Name, ast.Attribute)) else ""
+        if name in ("os.path.dirname", "os.path.abspath", "os.path.realpath") and len(expr.args) == 1:
+            path = value(expr.args[0])
+            return path.parent if path and name == "os.path.dirname" else path
+        if name in ("Path", "pathlib.Path", "str", "os.path.join") and expr.args:
+            parts = [value(arg) for arg in expr.args]
+            if all(parts):
+                return Path(*parts)
+        if name == "next" and len(expr.args) == 1 and isinstance(expr.args[0], ast.GeneratorExp):
+            gen = expr.args[0]
+            if len(gen.generators) == 1:
+                loop = gen.generators[0]
+                if (isinstance(loop.target, ast.Name) and len(loop.ifs) == 1
+                        and isinstance(loop.iter, ast.Attribute) and loop.iter.attr == "parents"):
+                    var, test = loop.target.id, loop.ifs[0]
+                    base = value(loop.iter.value)
+                    if (base and ast.unparse(gen.elt) == var and isinstance(test, ast.Compare)
+                            and ast.unparse(test.left) == var + ".name" and len(test.ops) == 1
+                            and isinstance(test.ops[0], ast.Eq) and isinstance(test.comparators[0], ast.Constant)):
+                        return next((p for p in base.parents if p.name == test.comparators[0].value), None)
+    return None
+
+
+def file_loads(tree, source):
+    """Yield possible repo-relative targets. Unknown expressions stay unresolved."""
+    names = {"__file__": source}
+    for stmt in tree.body:
+        if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 and isinstance(stmt.targets[0], ast.Name):
+            name = stmt.targets[0].id
+            value = path_value(stmt.value, names)
+            names[name] = value if name not in names else None
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        name = getattr(node.func, "id", None) or getattr(node.func, "attr", None)
+        if name not in ("spec_from_file_location", "SourceFileLoader", "run_path"):
+            continue
+        position = 0 if name == "run_path" else 1
+        arg = node.args[position] if len(node.args) > position else next(
+            (kw.value for kw in node.keywords if kw.arg in ("location", "path_name", "path")), None)
+        p = path_value(arg, names)
+        if p and not p.is_absolute():
+            p = Path(os.path.normpath(p))
+            if ".." not in p.parts and p.suffix == ".py":
+                yield p, node.lineno
+                continue
+        yield None, node.lineno
 
 
 def imports(tree):
@@ -104,22 +183,32 @@ def live_imports(target, depth, warnings):
                     following.add(src)
                     yield paths[src]
                     break
+            if src not in paths:
+                for dest, line in file_loads(tree, PREFIX / src):
+                    if dest and dest.is_relative_to(PREFIX) and dest.relative_to(PREFIX) in frontier:
+                        paths[src] = ((src, line),) + paths[dest.relative_to(PREFIX)]
+                        following.add(src)
+                        yield paths[src]
+                        break
         frontier = following
 
 
 def indexed_calls(db, target, symbol, depth, warnings):
-    project = db.execute("SELECT name FROM projects WHERE root_path=?", (str(LAB),)).fetchall()
+    project = db.execute("SELECT name, root_path FROM projects WHERE root_path IN (?, ?)",
+                         (str(LAB), str(LAB.parents[1]))).fetchall()
     if len(project) != 1:
         raise ValueError("Expected one index for this Lab root")
-    project = project[0][0]
+    project, root = project[0]
+    root = Path(root)
+    target = LAB.relative_to(root) / target
     checked = {}
 
     def current(path):
         if path not in checked:
             row = db.execute("SELECT sha256 FROM file_hashes WHERE project=? AND rel_path=?",
                              (project, str(path))).fetchone()
-            file = LAB / path
-            checked[path] = bool(row and not path.is_absolute() and file.resolve() == file
+            file = root / path
+            checked[path] = bool(row and path != Path("AGENTS.md") and not path.is_absolute() and file.resolve() == file
                                  and file.is_file() and hashlib.sha256(file.read_bytes()).hexdigest() == row[0])
         return checked[path]
 

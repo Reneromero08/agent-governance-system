@@ -1,0 +1,96 @@
+"""Check known AGS relationships independently of the graph's extraction rules."""
+import argparse
+from contextlib import closing
+from pathlib import Path
+
+if __package__:
+    from . import repo_graph as graph
+else:
+    import repo_graph as graph
+
+
+def benchmark(db):
+    lab = graph.LAB
+    cat = graph.CAT
+    mera = cat / "4_holographic/33_mera_compression"
+    holo = lab / "EIGEN_HOLO/holo"
+    geom = cat / "active/birth_of_a_compass/geometry_of_knowability"
+    failures = []
+
+    def sources(dst, kind):
+        return {Path(row[0]) for row in db.execute(
+            "SELECT DISTINCT src FROM edges WHERE dst=? AND kind=?", (str(dst), kind))}
+
+    def check(label, expected, actual, exact=False):
+        missing, extra = expected - actual, actual - expected
+        print(f"{label}    {len(expected) - len(missing)}/{len(expected)}    {len(extra)} other")
+        if missing or (exact and extra):
+            failures.append(label)
+            print("Missing", sorted(map(str, missing))[:4])
+            if exact:
+                print("Unexpected", sorted(map(str, extra))[:4])
+
+    # Freeze the comparison to the original repair, independent of today's index.
+    d07 = cat / "dormant_gold/d07_pmu_carrier_tomography"
+    changed = graph.git("diff", "8109a042^", "8109a042", "--name-only", "--diff-filter=M", "--", str(d07))
+    readers = set()
+    for path in map(Path, changed.decode().splitlines()):
+        if path.suffix != ".py":
+            continue
+        content = graph.git("show", "8109a042:" + str(path))
+        if (b"schedule_input = _resolve_d07_tsv(" in content or b"schedule = _resolve_d07_tsv(" in content
+                or b"shutil.copy2(source, SOURCE_ROOT / name)" in content):
+            readers.add(path)
+    if len(readers) != 43:
+        raise ValueError("Historical benchmark changed. Expected 43 consumers.")
+    check("Schedule resolver call files", readers, sources(cat / "_lib/paths.py", "calls"))
+    writer = d07 / "official/family10h_relation_spatial_pair_readout_v1_1_segmented/run_relation_spatial_pair_readout.py"
+    other = {writer, cat / "tests/test_family10h_schedule_paths.py", cat / "tests/test_refactor_pass2_integrity.py"}
+    check("Writer and tests", other, sources(cat / "_lib/paths.py", "calls") - readers, True)
+    check("Schedule resolver imports", readers, sources(cat / "_lib/paths.py", "imports"))
+    patchers = {holo / p for p in (
+        "_archive/deprecated/_autotune.py", "analysis/bench_compare.py", "analysis/bench_safe.py",
+        "pipeline/04_calibrate/autotune.py", "pipeline/05_inference/corrected_inference.py",
+        "tests/test_cal.py", "tests/test_patcher.py")}
+    check("Patcher loaders", patchers, sources(mera / "13_patch_model.py", "loads"), True)
+    check("Decoder loaders", {holo / "_archive/deprecated/_autotune.py",
+                              holo / "pipeline/04_calibrate/autotune.py"},
+          sources(mera / "8_modular_decoder.py", "loads"), True)
+    for base in (mera, holo / "weights/pipeline/02_wormhole"):
+        check("Sibling imports in " + base.name,
+              {base / p for p in ("11_tuneable_wormhole.py", "12_memory_hierarchy.py",
+                                  "15_temporal_calibration.py", "17_pan_temporal_wormhole.py")},
+              {p for p in sources(base / "9_catalytic_graph_loader.py", "imports") if p.parent == base}, True)
+
+    def has(src, dst, kind):
+        return Path(src) in sources(dst, kind)
+
+    controls = {
+        "law": has("README.md", "LAW/CANON/CONSTITUTION/CONTRACT.md", "links"),
+        "navigation": has("README.md", "NAVIGATION/PROOFS/COMPRESSION/COMPRESSION_PROOF_REPORT.md", "mentions"),
+        "capability": has("CAPABILITY/TESTBENCH/01_core/test_contract_runner.py", "LAW/CONTRACTS/runner.py", "calls"),
+        "evidence": has(geom / "evidence_bound.json", geom / "knowability_bound.mechanism.json", "evidence_for"),
+        "proof": has(geom / "knowability_bound.mechanism.json", geom / "Knowability.lean", "cites_theorem"),
+        "formula": has(geom / "README.md", lab / "_lib/formula.py", "links"),
+        "results": has(geom / "README.md", geom / "results.json", "links"),
+        "archive": has(lab / "_archive/2026-12-11_visual_bmp.md",
+                       cat / "1_foundations/03_visual_bmp/workspace/fractal.bmp", "archived"),
+        "test_to_formula": has(geom / "test_knowability.py", geom / "atlas.py", "imports")
+                           and has(geom / "atlas.py", lab / "_lib/formula.py", "imports"),
+    }
+    check("Reference controls", set(controls), {key for key, value in controls.items() if value})
+    verified = db.execute("SELECT count(*),count(DISTINCT dst) FROM edges WHERE kind='verifies'").fetchone()
+    print("Schedule receipts, distinct datasets", verified)
+    if verified != (36, 6):
+        failures.append("receipts")
+    return failures
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("database", type=Path)
+    args = parser.parse_args()
+    with closing(graph.readonly(args.database)) as db:
+        failed = benchmark(db)
+    if failed:
+        raise SystemExit("Failed: " + ", ".join(failed))
