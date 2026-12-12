@@ -174,6 +174,12 @@ returned. Average error improved slightly. Over the first four
 forecasts after a change, the learned policy beat the old one in
 16 of 32 paired streams, short of the 20 required for recovery.
 
+[Remembering a rule](rule_recall/README.md) separates a learned
+translation from current confidence in it. In 58 of 64 returns the
+Compass predicted all 16 signs on a new panel while more than one
+rule still fit the new observations. Under continued shuffling false
+recall affected 4.68% of forecasts and 42 of 64 streams.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

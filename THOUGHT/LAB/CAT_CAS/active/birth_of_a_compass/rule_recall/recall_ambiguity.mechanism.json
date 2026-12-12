@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "recall_ambiguity",
+  "title": "More than one signed rule fits the new observations",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/rule_recall/Recall.lean",
+  "entry_object": "streak",
+  "exit_object": "possibilities",
+  "objects": [
+    {
+      "object_id": "streak",
+      "description": "Five matching observations with a stored translation.",
+      "fields": [
+        {
+          "name": "hits",
+          "label": "hits",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "match_count"
+          },
+          "lower": 5,
+          "upper": 5
+        }
+      ],
+      "witness": {
+        "hits": 5
+      }
+    },
+    {
+      "object_id": "possibilities",
+      "description": "Distinct compatible signed translations on the selected return trace.",
+      "fields": [
+        {
+          "name": "remaining",
+          "label": "remaining",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "rule_count"
+          },
+          "lower": 3,
+          "upper": 3
+        }
+      ],
+      "witness": {
+        "remaining": 3
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "recall_ambiguity",
+      "src": "streak",
+      "dst": "possibilities",
+      "law_expr": "On the five recorded returns in stream 1303, exactly three of the 96 signed translations agree with the new paid pairs.",
+      "provenance": "derived",
+      "domain_proof_id": "Recall.compatible1303",
+      "assumptions": [
+        "The trace fixes the public views and the five sampled answers",
+        "The signed rule numbering uses three public faces, XOR shifts and optional inversion",
+        "The compatible set is conditional on the finite family"
+      ]
+    }
+  ]
+}

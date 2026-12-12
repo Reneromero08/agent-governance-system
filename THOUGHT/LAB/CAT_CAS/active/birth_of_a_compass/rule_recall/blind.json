@@ -1,0 +1,18 @@
+{
+  "actions": "ae3495ca9a6ca40c5e7afd6dbc1068a8571672ec995d7e21657501e7b9d0f306",
+  "commitment": "5b40a29e998c2d36fa57381ddbbf15db3cf2d9bc326aae38c22043b7a7470c50",
+  "driver": "f6889f813ce9745787a49e094592d2b1569ceef02aae0767959ac5088c61f0b1",
+  "input": "653ecf5a0fec5836b337f7f9696a889e636e69a7480d3cc5bc23f877bc60e327",
+  "learner": "4151abac3fcfd2f9eacd27001789ce8a8ec6c76856351648fffeefd8f18a7e4b",
+  "methods": [
+    "recall",
+    "parent",
+    "map",
+    "swapped",
+    "always",
+    "three",
+    "seven"
+  ],
+  "panels": 5120,
+  "policy": "6535e5daedee9b6ec0fcb32a924d67ac4d29beb973e23f8cbe1ff548d4ffe067"
+}

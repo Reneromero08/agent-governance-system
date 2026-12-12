@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "recall_activation",
+  "title": "Five hits activate a remembered rule",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/rule_recall/Recall.lean",
+  "entry_object": "purchase",
+  "exit_object": "streak",
+  "objects": [
+    {
+      "object_id": "purchase",
+      "description": "One sampled sign on the hidden face per step.",
+      "fields": [
+        {
+          "name": "budget",
+          "label": "budget",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "probe_count"
+          },
+          "lower": 1,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "budget": 1
+      }
+    },
+    {
+      "object_id": "streak",
+      "description": "Five matching observations with a stored translation.",
+      "fields": [
+        {
+          "name": "hits",
+          "label": "hits",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "match_count"
+          },
+          "lower": 5,
+          "upper": 5
+        }
+      ],
+      "witness": {
+        "hits": 5
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "recall_activation",
+      "src": "purchase",
+      "dst": "streak",
+      "law_expr": "A validator with nonnegative initial run reaches threshold after five matches.",
+      "provenance": "derived",
+      "domain_proof_id": "Recall.five_hits",
+      "assumptions": [
+        "Standby starts the run at zero",
+        "Every purchased answer is decoded correctly",
+        "No prediction reads its own paid answer"
+      ]
+    }
+  ]
+}

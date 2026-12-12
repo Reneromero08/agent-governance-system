@@ -1,0 +1,21 @@
+{
+  "alias_faces": 1922,
+  "commitment": "5b40a29e998c2d36fa57381ddbbf15db3cf2d9bc326aae38c22043b7a7470c50",
+  "forecasts": 143360,
+  "gates": {
+    "benefit": true,
+    "early_recall": true,
+    "specificity": true
+  },
+  "groups": 109,
+  "report": "df20e0896454e0f78ac50b987b8ca13994aab1b19de605fe804f939da6a4955e",
+  "sources": {
+    "../adaptive_memory/independent.py": "4784bb95d3d5f008290a67d132eb561a1eeab20ce91469d9c86d1ff6e2a24f8a",
+    "../online_map/inspect_online.py": "4ca33f3af61924e56d65372eedbefb7c0abda1346f4eeb0c4860b2fe6400c7ec",
+    "../partial_trust/inspect_trust.py": "36a8056a7fe723df575dcfcb02b9feac7b0ec492e314b267c48c1e133f33cd7b",
+    "../prior_revision/crosscheck.py": "5026dc25b2747d5463a3c2a7f83d9305e600138e3c667c5301ed63c2549db4a9",
+    "audit_recall.py": "64c3c77b54b9b6518df51a3b423f563e4dd95304a5234d58500699fd22133185",
+    "reconstruct.py": "eb3d80db3caa6496228df00a2bdfb77a6777a653344d4274c2f5c0e532b223b6"
+  },
+  "streams": 64
+}
