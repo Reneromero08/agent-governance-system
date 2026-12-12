@@ -19,7 +19,7 @@ from cohort import HERE, REFERENCE, record
 from inputs import hash_bytes, require
 
 REPORT = HERE / "references.json"
-SEARCHES = ((96,16),(128,32))
+SEARCHES = (((96,88,104),16),((144,152,112),32))
 AGREEMENT = Decimal("1e-6")
 
 
@@ -54,17 +54,27 @@ def solve(gp, row, bits, divisor):
                 functional_equation=int(records["check"]))
 
 
+def search(gp, row, precisions, divisor, failures):
+    for bits in precisions:
+        try:
+            return solve(gp,row,bits,divisor)
+        except (ValueError, KeyError, subprocess.TimeoutExpired) as exc:
+            failures.append(dict(bits=bits,divisor=divisor,error=str(exc)))
+    return None
+
+
 def reference_row(gp, raw):
-    try:
-        baseline, fine = [solve(gp,raw,bits,d) for bits,d in SEARCHES]
-    except (ValueError, KeyError, subprocess.TimeoutExpired) as exc:
-        return dict(index=raw["index"],row_sha256=raw["row_sha256"],valid=False,error=str(exc))
+    failures = []
+    baseline, fine = [search(gp,raw,precisions,d,failures) for precisions,d in SEARCHES]
+    row = dict(index=raw["index"],row_sha256=raw["row_sha256"],
+               searches=[baseline,fine],failures=failures,valid=False,max_mesh_shift=None)
+    if baseline is None or fine is None:
+        return row
     delta = None
     a,b = baseline["zeros"][:4],fine["zeros"][:4]
     if len(a) == len(b) == 4:
         delta = max(abs(Decimal(t)-Decimal(u)) for t,u in zip(a,b,strict=True))
-    row = dict(index=raw["index"],row_sha256=raw["row_sha256"],
-               searches=[baseline,fine],max_mesh_shift=None if delta is None else str(delta),
+    row.update(max_mesh_shift=None if delta is None else str(delta),
                valid=delta is not None and delta <= AGREEMENT)
     if "published" in raw:
         row["published"] = raw["published"]
