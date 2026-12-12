@@ -1,0 +1,325 @@
+{
+  "message": 13,
+  "observations_sha256": "fa37bbb9a1d1d8cb3eaf2adb0907388cfdea60e0477c958bd355cb0a71e61f63",
+  "per_device": {
+    "masks": 127,
+    "presses": 325600,
+    "sensor": 10410
+  },
+  "records": [
+    {
+      "audit": {
+        "post": "c1443347b846b0694bc63d9c1e5d1181c5f9f6e886a605fa85c09767b9a39bea",
+        "pre": "c1443347b846b0694bc63d9c1e5d1181c5f9f6e886a605fa85c09767b9a39bea",
+        "presses": {
+          "fit": 325600
+        },
+        "records": "8ff57d29c92530b40f17e9df5250242ee84bd9f7de06c696d21474773df40298",
+        "tape": {
+          "logical": {
+            "basis": 10,
+            "fit": 10400
+          },
+          "phase_trials": 64,
+          "post": "ae2ef7bc95b04b757ce52d3b839a7d88b94f6b9e677bc950a754cd8671193dc1",
+          "pre": "ae2ef7bc95b04b757ce52d3b839a7d88b94f6b9e677bc950a754cd8671193dc1"
+        },
+        "trials": {
+          "fit": 10400
+        }
+      },
+      "counts": {
+        "split": 1,
+        "variable": 126
+      },
+      "f": 64,
+      "rank": 8,
+      "seed": 62080
+    },
+    {
+      "audit": {
+        "post": "8f3e31780f07940630bf87ae8db859e2dfaf832afcaf787be175409d5862e789",
+        "pre": "8f3e31780f07940630bf87ae8db859e2dfaf832afcaf787be175409d5862e789",
+        "presses": {
+          "fit": 325600
+        },
+        "records": "3952bd7ee800aa51bfbcad899963414ee853c1363dc819a02f38b7f66c52f327",
+        "tape": {
+          "logical": {
+            "basis": 10,
+            "fit": 10400
+          },
+          "phase_trials": 60,
+          "post": "9225fef91460392df86da313ae60a240f95a2960469c7e5b6c370f57f9c93c5c",
+          "pre": "9225fef91460392df86da313ae60a240f95a2960469c7e5b6c370f57f9c93c5c"
+        },
+        "trials": {
+          "fit": 10400
+        }
+      },
+      "counts": {
+        "split": 2,
+        "unchanged": 1,
+        "variable": 124
+      },
+      "f": 126,
+      "rank": 7,
+      "seed": 62081
+    },
+    {
+      "audit": {
+        "post": "b353ae12fc03e47564f5af3ff9f08457dc087dcdebc01558ec2e1879a9b381e1",
+        "pre": "b353ae12fc03e47564f5af3ff9f08457dc087dcdebc01558ec2e1879a9b381e1",
+        "presses": {
+          "fit": 325600
+        },
+        "records": "cec077b38f7e688d9f30d6fefa7b38502a160b859873134f9cdc05f24a2753a2",
+        "tape": {
+          "logical": {
+            "basis": 10,
+            "fit": 10400
+          },
+          "phase_trials": 60,
+          "post": "ee9a0eaccb837309b186ea7882add0f040c1b2d6aa417641edf0c50763f5bbbe",
+          "pre": "ee9a0eaccb837309b186ea7882add0f040c1b2d6aa417641edf0c50763f5bbbe"
+        },
+        "trials": {
+          "fit": 10400
+        }
+      },
+      "counts": {
+        "split": 8,
+        "unchanged": 7,
+        "variable": 112
+      },
+      "f": 60,
+      "rank": 5,
+      "seed": 62082
+    },
+    {
+      "audit": {
+        "post": "74fc4897c6b0b1af40d481363c4665f621935e4d03cc6236de9843dab3ca27b4",
+        "pre": "74fc4897c6b0b1af40d481363c4665f621935e4d03cc6236de9843dab3ca27b4",
+        "presses": {
+          "fit": 325600
+        },
+        "records": "89dbb1ec760178926d90147d5fbd7c01629fe2f980a177bdd4c766d918b7357c",
+        "tape": {
+          "logical": {
+            "basis": 10,
+            "fit": 10400
+          },
+          "phase_trials": 48,
+          "post": "afb574965dd2f6d60c12f0efc4a1f0f1c3b85de9de470ad8b760b2bc86c9bcc0",
+          "pre": "afb574965dd2f6d60c12f0efc4a1f0f1c3b85de9de470ad8b760b2bc86c9bcc0"
+        },
+        "trials": {
+          "fit": 10400
+        }
+      },
+      "counts": {
+        "split": 64,
+        "unchanged": 63
+      },
+      "f": 85,
+      "rank": 2,
+      "seed": 62083
+    },
+    {
+      "audit": {
+        "post": "30f2af747eac8977579a08792c0cbd0c3971e1e65cbeb26c6e9fd6f2dcf1b4d3",
+        "pre": "30f2af747eac8977579a08792c0cbd0c3971e1e65cbeb26c6e9fd6f2dcf1b4d3",
+        "presses": {
+          "fit": 325600
+        },
+        "records": "3f981e80af3e7ec1634600e82a40bab4c746cdd9bbf01045e060c458cf2da336",
+        "tape": {
+          "logical": {
+            "basis": 10,
+            "fit": 10400
+          },
+          "phase_trials": 64,
+          "post": "d5f8f91326929fdab52915d6c56fbe78652f1a16f3f6544f367334ca6075cffa",
+          "pre": "d5f8f91326929fdab52915d6c56fbe78652f1a16f3f6544f367334ca6075cffa"
+        },
+        "trials": {
+          "fit": 10400
+        }
+      },
+      "counts": {
+        "split": 4,
+        "unchanged": 3,
+        "variable": 120
+      },
+      "f": 39,
+      "rank": 6,
+      "seed": 62084
+    },
+    {
+      "audit": {
+        "post": "79f40f35b79abb3b1f2d3670dfef02bc009e3a89fb217e6de2a9d647190b5066",
+        "pre": "79f40f35b79abb3b1f2d3670dfef02bc009e3a89fb217e6de2a9d647190b5066",
+        "presses": {
+          "fit": 325600
+        },
+        "records": "6184b48b96b06b52dfa50c87a844aaad988d4d067cc26211b34812c2e827c29f",
+        "tape": {
+          "logical": {
+            "basis": 10,
+            "fit": 10400
+          },
+          "phase_trials": 60,
+          "post": "392226e5cb241032587f617975904f035244b90644216b74482efa69e498f6da",
+          "pre": "392226e5cb241032587f617975904f035244b90644216b74482efa69e498f6da"
+        },
+        "trials": {
+          "fit": 10400
+        }
+      },
+      "counts": {
+        "split": 16,
+        "unchanged": 15,
+        "variable": 96
+      },
+      "f": 68,
+      "rank": 4,
+      "seed": 62085
+    },
+    {
+      "audit": {
+        "post": "3b5ea1b60d7cd6bc1a58e18a69c0339c15a6e02f98efb0ca689801e5919d1dfd",
+        "pre": "3b5ea1b60d7cd6bc1a58e18a69c0339c15a6e02f98efb0ca689801e5919d1dfd",
+        "presses": {
+          "fit": 325600
+        },
+        "records": "701b401a74d71e66836ea2f8f65beaeffc21d5093416c968978a18b0b031c6d1",
+        "tape": {
+          "logical": {
+            "basis": 10,
+            "fit": 10400
+          },
+          "phase_trials": 60,
+          "post": "441be102a210c3df6797e0b9185ceeaa7636ad988b78ddb935581946dcb60d26",
+          "pre": "441be102a210c3df6797e0b9185ceeaa7636ad988b78ddb935581946dcb60d26"
+        },
+        "trials": {
+          "fit": 10400
+        }
+      },
+      "counts": {
+        "split": 32,
+        "unchanged": 31,
+        "variable": 64
+      },
+      "f": 153,
+      "rank": 3,
+      "seed": 62086
+    }
+  ],
+  "scores": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 1,
+    "13": 7,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+    "17": 0,
+    "18": 0,
+    "19": 0,
+    "20": 0,
+    "21": 0,
+    "22": 0,
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 0,
+    "27": 0,
+    "28": 0,
+    "29": 0,
+    "30": 1,
+    "31": 1,
+    "32": 0,
+    "33": 0,
+    "34": 0,
+    "35": 0,
+    "36": 0,
+    "37": 0,
+    "38": 0,
+    "39": 0,
+    "40": 0,
+    "41": 0,
+    "42": 0,
+    "43": 0,
+    "44": 0,
+    "45": 0,
+    "46": 0,
+    "47": 0,
+    "48": 0,
+    "49": 0,
+    "50": 1,
+    "51": 4,
+    "52": 0,
+    "53": 0,
+    "54": 0,
+    "55": 0,
+    "56": 0,
+    "57": 0,
+    "58": 0,
+    "59": 0,
+    "60": 0,
+    "61": 0,
+    "62": 1,
+    "63": 1,
+    "64": 0,
+    "65": 0,
+    "66": 0,
+    "67": 0,
+    "68": 0,
+    "69": 0,
+    "70": 0,
+    "71": 0,
+    "72": 0,
+    "73": 0,
+    "74": 0,
+    "75": 0,
+    "76": 1,
+    "77": 7,
+    "78": 0,
+    "79": 0,
+    "80": 0,
+    "81": 0,
+    "82": 0,
+    "83": 0,
+    "84": 0,
+    "85": 0,
+    "86": 0,
+    "87": 0,
+    "88": 0,
+    "89": 0,
+    "90": 0,
+    "91": 0,
+    "92": 0,
+    "93": 0,
+    "94": 1,
+    "95": 1
+  },
+  "seven_bits": "0001101",
+  "sources": {
+    "../blind_geometry/world.py": "7c95d42682c6d04522bc6428b9a9d150a780847c010f9b325f43d41ea9b9e298",
+    "PROTOCOL.md": "07e07f01dea68a9ade050f9d3a52cad55701b0ad045e70c118cc4c976c060311",
+    "learner.py": "4c57175d8b567f630f090dfccb1a806906b5bd22c51463542339cace781246d7",
+    "ring.py": "42d16c4f104a45ebf19bb51660e9dff58dc16b8354706f5795d3b9ec2b6a1099",
+    "train.py": "5e98afac6b5dc6d0bd35a1206b57c29ce780384e9066b646fa20e6a4d26bc20a"
+  }
+}
