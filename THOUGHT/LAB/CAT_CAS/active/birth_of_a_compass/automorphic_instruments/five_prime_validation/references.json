@@ -1,0 +1,1099 @@
+{
+  "benchmark": [
+    {
+      "failures": [],
+      "index": 1,
+      "max_mesh_shift": "4.19105324164440E-27",
+      "published": [
+        "17.0249420759926",
+        "19.3441154991815",
+        "22.8261931283343",
+        "25.7999235601013"
+      ],
+      "published_max_error": "3.473226711970923806996087651E-14",
+      "row_sha256": "34036b8ae0a41bc5e1416adcb3841cd4be8bc0058d32c8e8a60d9bba24cff5a0",
+      "searches": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "functional_equation": -53,
+          "zeros": [
+            "17.02494207599260451567381277",
+            "19.34411549918153473226711971",
+            "22.82619312833428453169909825",
+            "25.79992356010129558218699183",
+            "27.61643617491632217164811075",
+            "29.10188346486224696369929638",
+            "31.83106136997173668103968761",
+            "34.34710387931769969526397395",
+            "35.60950267126334830250183538"
+          ]
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "functional_equation": -104,
+          "zeros": [
+            "17.02494207599260451567381276911722124423872",
+            "19.34411549918153473226711970923806996087651",
+            "22.82619312833428453169909825119377515462068",
+            "25.79992356010129558218699182580894675835560",
+            "27.61643617491632217164811075020376711425518",
+            "29.10188346486224696369929637569739723444746",
+            "31.83106136997173668103968760832840302740143",
+            "34.34710387931769969526397394584661247899697",
+            "35.60950267126334830250183537053900155567381"
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "failures": [],
+      "index": 2,
+      "max_mesh_shift": "3.15742870384821E-27",
+      "published": [
+        "5.10553130864728",
+        "17.7442287880043",
+        "22.082883377235",
+        "23.6900118314732"
+      ],
+      "published_max_error": "4.693179461916184978498925583E-14",
+      "row_sha256": "7347fda594e7f41d73d2a9e81eb4dc44c8dda523fcc2403001898dbf197d3682",
+      "searches": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "functional_equation": -40,
+          "zeros": [
+            "5.105531308647276360801585293",
+            "17.74422878800425306820538084",
+            "22.08288337723498557622188791",
+            "23.69001183147319959875103616",
+            "27.14261261603596453085718763",
+            "28.89883786133343125575731215",
+            "31.21997782783049260112715291",
+            "33.30276999935530131108020116",
+            "34.94133150162811237703298272"
+          ]
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "functional_equation": -92,
+          "zeros": [
+            "5.105531308647276360801585292708025815237475",
+            "17.74422878800425306820538083815021501074417",
+            "22.08288337723498557622188790684257129615179",
+            "23.69001183147319959875103615835825800412675",
+            "27.14261261603596453085718769571196687909595",
+            "28.89883786133343125575730991689626958883413",
+            "31.21997782783049260112722494883340468294907",
+            "33.30276999935530131107921315585239519328409",
+            "34.94133150162811237702993918521373762271859"
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "failures": [],
+      "index": 4,
+      "max_mesh_shift": "3.22374291210332E-27",
+      "published": [
+        "3.76470190452593",
+        "8.44187034414965",
+        "19.4483544500909",
+        "23.0939623051538"
+      ],
+      "published_max_error": "1.375537816564322374291210332E-14",
+      "row_sha256": "b8fc41822867e5b1e0b80c5d515a2ac90ceb7674e15810350c0140f9472a0ef9",
+      "searches": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "functional_equation": -27,
+          "zeros": [
+            "3.764701904525931265925876322",
+            "8.441870344149643990720177399",
+            "19.44835445009088624462183436",
+            "23.09396230515378997523999828",
+            "26.15186612017136974020027891",
+            "27.82605783224072986713785142",
+            "30.99030754807483978825853865",
+            "32.06814583508196221478533381",
+            "35.04630814491471734351527717"
+          ]
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "functional_equation": -80,
+          "zeros": [
+            "3.764701904525931265925876321622989439460170",
+            "8.441870344149643990720177398547221317943087",
+            "19.44835445009088624462183435677625708789668",
+            "23.09396230515378997523999827708473985239559",
+            "26.15186612017136974020027891312408431901183",
+            "27.82605783224072986713785146767898632847601",
+            "30.99030754807483978825853058005890104748030",
+            "32.06814583508196221478536255653420546922744",
+            "35.04630814491471734351686016493831399165584"
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "failures": [],
+      "index": 5,
+      "max_mesh_shift": "6.331915781039660021252439459E-12",
+      "published": [
+        "4.07043016260804",
+        "6.01471804932679",
+        "11.9094970989896",
+        "22.3497093300588"
+      ],
+      "published_max_error": "6.300537416460260021252439459E-12",
+      "row_sha256": "ac0b3f2e3bf27a7c949a8173c26c2a3fd89162763db9657074752929b8c784a2",
+      "searches": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "functional_equation": -21,
+          "zeros": [
+            "4.070430162608039510030043438",
+            "6.014718049326786307182939865",
+            "11.90949709898959046273092746",
+            "22.34970933005876862163542060",
+            "23.67567490969987531724660036",
+            "27.78993192192937164927821471",
+            "30.03813473299053308394603104",
+            "32.02297365894272270661542790",
+            "33.81125062338910221006052716",
+            "35.50148697177875850996721180"
+          ]
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "functional_equation": -73,
+          "zeros": [
+            "4.070430162608039234379095425726372200810744",
+            "6.014718049326786541280375776120145115839529",
+            "11.90949709898959085081636068120376444597256",
+            "22.34970933006510053741646026002125243945856",
+            "23.67567490966994930809684747674943952464978",
+            "27.78993191676126874677686188118962864344439",
+            "30.03813508212612118527038022942808059356134",
+            "32.02296694163340953702179351481799725007063",
+            "33.81128447787240923139727906201253204864868",
+            "35.50179923435403014862466607200918376239303"
+          ]
+        }
+      ],
+      "valid": true
+    }
+  ],
+  "code_sha256": "99460160b622d89f2d6cf22a1af36cde958dd69184af1595904453db88b0d398",
+  "fixture_sha256": "16a99e30e2f0051b7c0e6cf97ad2aa79395044ff24c74da97efda1ff600c3498",
+  "forms": [
+    {
+      "failures": [
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E13."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E14."
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-16."
+        }
+      ],
+      "index": 33,
+      "max_mesh_shift": null,
+      "row_sha256": "907978161df3aa88e203aadd18bb62c82b167f07f31a39075a2af8c257b2d485",
+      "searches": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "functional_equation": 0,
+          "zeros": [
+            "13.12071893803618382145086082",
+            "27.20818935451943488812787499"
+          ]
+        },
+        null
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-12."
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-8."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E13."
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E9."
+        }
+      ],
+      "index": 34,
+      "max_mesh_shift": null,
+      "row_sha256": "2573642c30f8f1c323ead3f66de040facdc7012f995ae4e00bbba8396ce2cb2a",
+      "searches": [
+        {
+          "bits": 88,
+          "divisor": 16,
+          "functional_equation": -1,
+          "zeros": [
+            "14.457049238377675251645852",
+            "28.581416459358784819430770"
+          ]
+        },
+        null
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-6."
+        },
+        {
+          "bits": 88,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-12."
+        },
+        {
+          "bits": 104,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-3."
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 531239286753608318.5 + 0.E18*I."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E12."
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E7."
+        }
+      ],
+      "index": 36,
+      "max_mesh_shift": null,
+      "row_sha256": "caa77c5687aa292580555a653a2e1abd6678cf99d91e65b88f4857fefc1d4330",
+      "searches": [
+        null,
+        null
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-12."
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E7."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E11."
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-3."
+        }
+      ],
+      "index": 39,
+      "max_mesh_shift": null,
+      "row_sha256": "eb7b1d4fb70dbfb473381afda630c2348f96d020ff0331c04cb53c7de3f9c3d6",
+      "searches": [
+        {
+          "bits": 88,
+          "divisor": 16,
+          "functional_equation": 2,
+          "zeros": [
+            "10.289257195712461679554464",
+            "21.377716528005146251631584",
+            "32.749366852270375760697161"
+          ]
+        },
+        null
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E11."
+        },
+        {
+          "bits": 88,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E3."
+        },
+        {
+          "bits": 104,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E15."
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-2."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E7."
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-18."
+        }
+      ],
+      "index": 40,
+      "max_mesh_shift": null,
+      "row_sha256": "a9b35c76b5001aba9269293dba6bd8dba7b45cae7c2f315ad4bafc6007789e2a",
+      "searches": [
+        null,
+        null
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-5."
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E10."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E13."
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E10."
+        }
+      ],
+      "index": 43,
+      "max_mesh_shift": null,
+      "row_sha256": "440be63c8a39a3a8d3b2a6f51f55ac54e497070be8b6148c71c6a4e0bb92cd39",
+      "searches": [
+        {
+          "bits": 88,
+          "divisor": 16,
+          "functional_equation": 2,
+          "zeros": [
+            "12.080696598853637124440020",
+            "24.135920992383847564500662"
+          ]
+        },
+        null
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E9."
+        },
+        {
+          "bits": 88,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-7."
+        },
+        {
+          "bits": 104,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E16."
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-13."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E8."
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-18."
+        }
+      ],
+      "index": 44,
+      "max_mesh_shift": null,
+      "row_sha256": "7200192fd55d66022cd9aef8038303df58c4138a38a856417b3a2eb5e4844100",
+      "searches": [
+        null,
+        null
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E8."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E12."
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-11."
+        }
+      ],
+      "index": 45,
+      "max_mesh_shift": null,
+      "row_sha256": "2a108833a092dccda639537aafaa1130196ad960ff7da3354ec45bab2f5cada8",
+      "searches": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "functional_equation": 4,
+          "zeros": [
+            "12.33550554429055369615492706",
+            "24.66731976814837350699968109"
+          ]
+        },
+        null
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-6."
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-22."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-22."
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E10."
+        }
+      ],
+      "index": 47,
+      "max_mesh_shift": null,
+      "row_sha256": "9cb2b48222fc410ab6da1e6388bb98b99ebdaf826a9d962f594930e6f5170444",
+      "searches": [
+        {
+          "bits": 88,
+          "divisor": 16,
+          "functional_equation": 5,
+          "zeros": [
+            "11.553507757467799088401748",
+            "23.448646709035719586152610"
+          ]
+        },
+        null
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E7."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-9."
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E8."
+        }
+      ],
+      "index": 49,
+      "max_mesh_shift": null,
+      "row_sha256": "3f7bfdaa98a79cefddfad4da7da1c32af73dfa12adf71a951da7c8d6c72ea3c2",
+      "searches": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "functional_equation": 1,
+          "zeros": [
+            "11.04976173624002785060873020",
+            "22.27768001761434426304761393",
+            "34.02501436605933981561754980"
+          ]
+        },
+        null
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-18."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-10."
+        }
+      ],
+      "index": 50,
+      "max_mesh_shift": null,
+      "row_sha256": "9cd3349596f5bd1512db2ee6f97ff55af056bbe95d194754ec7c68605a70faef",
+      "searches": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "functional_equation": 0,
+          "zeros": [
+            "10.82672854720960699690493550",
+            "21.83291899489612784379792520",
+            "33.04017046503181787441951706"
+          ]
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "functional_equation": 3,
+          "zeros": [
+            "9.14808539222315575067146507773482",
+            "18.3766120216407091622461105903359",
+            "27.7299506396113361785793684754324"
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-9."
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E11."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E20."
+        }
+      ],
+      "index": 52,
+      "max_mesh_shift": null,
+      "row_sha256": "3788b971e499d91137eaf06ffa91054bc4a6e0e761daab305ac71510041a5360",
+      "searches": [
+        {
+          "bits": 88,
+          "divisor": 16,
+          "functional_equation": 0,
+          "zeros": [
+            "12.754134792546378655279386",
+            "26.075903862681045991603748"
+          ]
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "functional_equation": 3,
+          "zeros": [
+            "9.02860266926760092975413847992941",
+            "18.1725514888263842979448920422274",
+            "27.5043831043472032708764162958429"
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E10."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E11."
+        }
+      ],
+      "index": 54,
+      "max_mesh_shift": null,
+      "row_sha256": "33107d98c4b6fa9d68b50264bc013610a9c4233f6e3329b9a88a179f8d967509",
+      "searches": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "functional_equation": 0,
+          "zeros": [
+            "10.48534751033136459226460980",
+            "21.17305412343090122379539226",
+            "32.17534671249113803205730299"
+          ]
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "functional_equation": 3,
+          "zeros": [
+            "9.06300939350611437016939880051266",
+            "18.2176483566970571673651715847067",
+            "27.4974214371421164223517387612203"
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-4."
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-13."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E8."
+        }
+      ],
+      "index": 55,
+      "max_mesh_shift": null,
+      "row_sha256": "4d93ccb218de3179affd684efb1a73d11c3c925405f979f22d7126b5e9c70554",
+      "searches": [
+        {
+          "bits": 88,
+          "divisor": 16,
+          "functional_equation": -1,
+          "zeros": [
+            "13.128363033745272384120985",
+            "26.945931820739190648373044"
+          ]
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "functional_equation": 6,
+          "zeros": [
+            "8.02939829854026540858027213529587",
+            "16.1535604183727349558751096093552",
+            "24.4216640856652185491607231474683",
+            "32.8340437701828031334160320302846"
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E2."
+        },
+        {
+          "bits": 88,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E9."
+        },
+        {
+          "bits": 104,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E6."
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E10."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E11."
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E4."
+        }
+      ],
+      "index": 58,
+      "max_mesh_shift": null,
+      "row_sha256": "044e552f849488b98c57cccd1ddaf33ab7593b450756b1e0fd62a141b4dad1aa",
+      "searches": [
+        null,
+        null
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E7."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: 0 divisor in QD algorithm."
+        }
+      ],
+      "index": 59,
+      "max_mesh_shift": null,
+      "row_sha256": "6284878a2592a6f3bade86164ded4ab37eeedc25929cafdb64bebe68e70e55e6",
+      "searches": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "functional_equation": -1,
+          "zeros": [
+            "11.41452427800568182938800890",
+            "22.32094258763742765620323914",
+            "33.26051995324955883270959397"
+          ]
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "functional_equation": 4,
+          "zeros": [
+            "9.10298492952333696957092544714767",
+            "18.2868748901361002765555871312344",
+            "27.6086513052978557222031420197632"
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E13."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E14."
+        }
+      ],
+      "index": 60,
+      "max_mesh_shift": null,
+      "row_sha256": "6f3dd6a170e7cdc5134b4b7fa9c8a9dd489afc949368758139bbf2b346fbef4a",
+      "searches": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "functional_equation": -1,
+          "zeros": [
+            "10.91310372248521435769251004",
+            "22.11847933290622280160948114",
+            "33.56843475842478979350798532"
+          ]
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "functional_equation": 3,
+          "zeros": [
+            "9.13330757380492579084899747860571",
+            "18.3176091500356695150949204760840",
+            "27.6134633533362053025800016033295"
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-8."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E2."
+        }
+      ],
+      "index": 62,
+      "max_mesh_shift": null,
+      "row_sha256": "58b8119a9a3df82ae7401a51591c5465f800fe5467b72ac35b56080e838d9491",
+      "searches": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "functional_equation": 0,
+          "zeros": [
+            "10.55464497815990421807466167",
+            "21.38036497925483441679731992",
+            "32.50536412215295461141796259"
+          ]
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "functional_equation": 5,
+          "zeros": [
+            "8.99289682065000902081864464300067",
+            "18.0927214018354285987263379443267",
+            "27.3557804875894844745248987316422"
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-3."
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-22."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-3."
+        }
+      ],
+      "index": 64,
+      "max_mesh_shift": null,
+      "row_sha256": "01a3cf4626c21c11897efcb9ef038a63057c413ea6165c33f4a9be7e703e61df",
+      "searches": [
+        {
+          "bits": 88,
+          "divisor": 16,
+          "functional_equation": -1,
+          "zeros": [
+            "12.503177893016565094030476",
+            "23.067227419118781404708582",
+            "33.221922345293212947957375"
+          ]
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "functional_equation": 3,
+          "zeros": [
+            "8.57705841904377055433155727756796",
+            "17.3024031662026460212749834436509",
+            "26.2889468404898940711889503485444"
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-5."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E10."
+        }
+      ],
+      "index": 65,
+      "max_mesh_shift": null,
+      "row_sha256": "b8dabdf8b6b2a51faf37cb9e359b6c099637766ce2f38064bae1812e59767a03",
+      "searches": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "functional_equation": 0,
+          "zeros": [
+            "11.08388017320850289241550515",
+            "22.42794298428604994415922991",
+            "33.86831483264933073723930838"
+          ]
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "functional_equation": 8,
+          "zeros": [
+            "8.02141748326203398826135977664247",
+            "16.0694784483248344186289444210191",
+            "24.1766978091109389156204711997169",
+            "32.4027401572772410519439582535206"
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-22."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E-16."
+        }
+      ],
+      "index": 68,
+      "max_mesh_shift": null,
+      "row_sha256": "93af39792380cc5307ad1bc22053cd8d14d46579e84d8bb1c26815beaa19c53d",
+      "searches": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "functional_equation": 0,
+          "zeros": [
+            "10.60718885751006335607377204",
+            "21.54869412376139397679778666",
+            "32.70384403530938828428819426"
+          ]
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "functional_equation": 0,
+          "zeros": [
+            "8.04071156511379558926501898465149",
+            "16.1386642636546268506752123639364",
+            "24.3414396863608057439629884856669",
+            "32.7142856528547072505282380939815"
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "failures": [
+        {
+          "bits": 96,
+          "divisor": 16,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 113371503522.74293143 + 0.E11*I."
+        },
+        {
+          "bits": 144,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E2."
+        },
+        {
+          "bits": 152,
+          "divisor": 32,
+          "error": "***   at top-level: V=lfuninit(L,[38])\n  ***                   ^----------------\n  *** lfuninit: impossible inverse in gdiv: 0.E2."
+        }
+      ],
+      "index": 70,
+      "max_mesh_shift": null,
+      "row_sha256": "b07336df604c6aa6514e3189c8a5078c1127b426e8cc49eb6e4a8ba7702c8c77",
+      "searches": [
+        {
+          "bits": 88,
+          "divisor": 16,
+          "functional_equation": 1,
+          "zeros": [
+            "12.252324975024193635529303",
+            "24.873827943754486580135825"
+          ]
+        },
+        {
+          "bits": 112,
+          "divisor": 32,
+          "functional_equation": 5,
+          "zeros": [
+            "8.07542321886825489588236843216157",
+            "16.2030009570420703792434186974178",
+            "24.4316827638524043117650924811192",
+            "32.7959731452506868420243067923003"
+          ]
+        }
+      ],
+      "valid": false
+    }
+  ],
+  "version": "GP/PARI CALCULATOR Version 2.17.3 (released)"
+}

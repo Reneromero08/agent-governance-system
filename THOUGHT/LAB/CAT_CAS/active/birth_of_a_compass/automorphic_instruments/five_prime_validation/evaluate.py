@@ -15,6 +15,7 @@ from statistics import median
 
 from cohort import HERE, PREDICT, REFERENCE, record
 from inputs import hash_bytes, require
+from mellin_reference import REPORT as MELLIN_REPORT
 
 REPORT = HERE / "results.json"
 SEALED = "9ab58c06bd28dee7cf9258a9d8fe498dbdfe3b5effac527e981d78d7d704085a"
@@ -73,14 +74,16 @@ def error_stats(errors):
 
 def evaluation():
     sealed_raw = (HERE/"predictions.json").read_bytes()
-    reference_raw = (HERE/"references.json").read_bytes()
+    generic_raw = (HERE/"references.json").read_bytes()
+    reference_raw = MELLIN_REPORT.read_bytes()
     reference_input_raw = REFERENCE.read_bytes()
     require(hash_bytes(sealed_raw) == SEALED,"Prediction seal changed")
     sealed = json.loads(sealed_raw,parse_float=Decimal)
     reference = json.loads(reference_raw)
-    require(reference["fixture_sha256"] == hash_bytes(reference_input_raw)
-            and reference["code_sha256"] == hash_bytes((HERE/"reference.py").read_bytes()),
-            "Independent reference custody changed")
+    require(reference["fixture_sha256"] == hash_bytes(reference_input_raw),
+            "Independent reference input changed")
+    for name,digest in reference["sources"].items():
+        require(hash_bytes((HERE/name).read_bytes()) == digest, f"Reference source changed: {name}")
     for name,digest in sealed["sources"].items():
         require(hash_bytes((HERE/name).read_bytes()) == digest, f"Frozen prediction source changed: {name}")
     expected = json.loads(PREDICT.read_bytes())
@@ -144,7 +147,8 @@ def evaluation():
                    first_three_wave_reference=error_stats(wave_first),
                    first_three_prime_reference=error_stats(prime_first))
     return dict(summary=summary,rows=rows,predictions_sha256=SEALED,
-                references_sha256=hash_bytes(reference_raw))
+                references_sha256=hash_bytes(reference_raw),
+                generic_attempt_sha256=hash_bytes(generic_raw))
 
 
 if __name__ == "__main__":
