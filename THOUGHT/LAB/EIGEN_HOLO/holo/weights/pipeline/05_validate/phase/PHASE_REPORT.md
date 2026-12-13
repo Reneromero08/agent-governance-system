@@ -2,10 +2,24 @@
 
 ## Full model generation
 
-**2026-12-13 · Keep the first six GPT-2 layers at full width for the next
-experiment.** Compressing only layers 6–11 beat compressing only layers 0–5
-on all three seeds at the same cache size. Compressing every layer at rank
-9 or 3 made trained adapters generate almost nothing but blank lines.
+**2026-12-13 · Paused after the GPT-2 generation check.** At the same cache
+size, compressing layers 6–11 beat compressing layers 0–5 on all three seeds.
+It saved 49.4% of persistent K/V bytes, but perplexity rose from 145.55 to
+201.64. Keep original GPT-2 as the quality baseline. Compressing every layer
+at rank 9 or 3 made trained adapters generate almost nothing but blank lines.
+
+### If we resume
+
+1. Start with the [CPU commands](#reproduce-on-cpu) and rank 9 MSE. Keep
+   layers 0–5 intact. The comparison tested two halves, so the best cutoff
+   and the sensitivity of individual layers are still unknown.
+2. Compress one layer at a time to identify fragile layers. Compare the
+   resulting allocation with layers 6–11 at the same K/V byte budget.
+3. Validate on longer, unseen text. Check perplexity, distinct continuations,
+   repeated tokens, peak memory and tokens per second. The 12-token runs
+   below establish neither long-context quality nor a speedup.
+
+### Recorded results
 
 | Compressed layers and loss | K/V bytes per position | Perplexity ↓ | Next token correct ↑ | Only newlines ↓ |
 | --- | ---: | ---: | ---: | ---: |

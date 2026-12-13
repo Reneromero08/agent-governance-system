@@ -7,7 +7,7 @@ results into later tests. Use the paths below for this checkout.
 | Question | Current sources | What was measured |
 | --- | --- | --- |
 | How much smaller can one image get? | [Image codecs and commands](../image/README.md) and [VQ results](../image/results/REPORT_VECTOR_QUANTIZATION_HOLOGRAPHY.md) | One 2,165 KB JPEG gave 72 KB at 29.3 dB PSNR or 134 KB at 30.2 dB. Both reconstructions are lossy. A matched-quality JPEG comparison remains open. |
-| Can smaller key and value vectors preserve attention? | [Adapter code](../../weights/pipeline/03_adapter/README.md), [GPT-2 sweeps](../llm_spectral/sweeps/SWEEP_REPORT.md) and [feedback runs](../llm_spectral/auto_feedback/IMPL_REPORT.md) | The 85× figure divides 768 by 9. These width and attention comparisons do not establish the memory use or generation quality of a complete model. |
+| Does GPT-2 still generate text with compressed keys and values? | [Generation results and next steps](../../weights/pipeline/05_validate/phase/PHASE_REPORT.md#full-model-generation), [adapter code](../../weights/pipeline/03_adapter/README.md), [sweeps](../llm_spectral/sweeps/SWEEP_REPORT.md) and [feedback runs](../llm_spectral/auto_feedback/IMPL_REPORT.md) | Rank 9 across all layers with trained adapters produced mostly blank lines. Compressing just the last six avoided that failure, with higher perplexity than original GPT-2. |
 | Can shared references shorten known text? | [Symbol compressor](../../../../FORMULA/_lib/spc/canon_symbol/canon_compressor.py) and [resolver](../../../../FORMULA/_lib/spc/canon_symbol/symbol_resolver.py) | A short identifier relies on both ends having the referenced content. Include that dependency when comparing storage. |
 
 ## Choosing a rank

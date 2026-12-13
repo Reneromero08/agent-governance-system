@@ -134,7 +134,7 @@ For model formats use the [weights guide](weights/README.md).
 
 - [ADAPTER_REPORT.md](compression/llm_spectral/gemma/adapters/ADAPTER_REPORT.md) — Study report
 - [adapter_results.json](compression/llm_spectral/gemma/adapters/adapter_results.json) — Adapter measurements
-- [test_generation.py](compression/llm_spectral/gemma/adapters/test_generation.py) — Generation probe
+- [test_generation.py](compression/llm_spectral/gemma/adapters/test_generation.py) — Prints saved Gemma adapter scores without running generation
 - [train_gemma_adapter.py](compression/llm_spectral/gemma/adapters/train_gemma_adapter.py) — Training using the shared flat adapter
 
 ## Gemma projection integration · `compression/llm_spectral/gemma/native`

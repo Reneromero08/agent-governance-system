@@ -33,7 +33,7 @@ ADAPTER=EIGEN_HOLO/holo/weights/pipeline/03_adapter
 | Task | Entry point |
 | --- | --- |
 | Compare projection widths at different retained variances | [Per-layer profiler](activation_compress.py) with `--model`, `--variance` and `--benchmark` |
-| Study GPT-2 key/value projections | [GPT-2 experiment](eigen_gpt2.py) and [compression barrier](../05_validate/results/REPORT_COMPRESSION_BARRIER.md) |
+| Study GPT-2 key/value projections | [Generation results and next steps](../05_validate/phase/PHASE_REPORT.md#full-model-generation), [projection experiment](eigen_gpt2.py) and [compression barrier](../05_validate/results/REPORT_COMPRESSION_BARRIER.md) |
 | Learn attention or residual adapters | [Eigen attention](eigen_attention.py) and [flat adapter](flat_llm_adapter.py) |
 | Compare other spectral approaches | [Activation wrapper](compressed_inference.py), [matrix SVD](spectral_compress.py) and [spectral LLM](spectral_llm.py) |
 | Check historical measurements | [Spectral report](../05_validate/results/REPORT_SPECTRAL_COMPRESSION.md) and [training report](TRAIN_REPORT.md) |
@@ -41,5 +41,5 @@ ADAPTER=EIGEN_HOLO/holo/weights/pipeline/03_adapter
 Earlier experiments reported hidden-state effective ranks around 2 and projection
 ranks around 160–460 for some keys and values. The measured quantity depends
 on the layer, input and pooling. In the [May 2026 sweeps](../../../compression/llm_spectral/sweeps/SWEEP_REPORT.md),
-85× describes the change from 768 to 9 coordinates. Generation quality
-and total memory require separate measurements.
+85× describes the change from 768 to 9 coordinates. Applying that reduction
+across all layers with trained adapters produced mostly blank lines.

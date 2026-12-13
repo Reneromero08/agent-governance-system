@@ -1,15 +1,17 @@
 # Phase 3.5 GGUF demo notes
 
-These 2026-05-18 measurements came from a Windows installation. The
-[GGUF backend](../../weights/pipeline/03_adapter/gguf_backend.py) uses
-machine-specific model paths and sets up a CUDA DLL directory at import.
+These 2026-05-18 measurements came from a Windows installation. The current
+[GGUF backend](../../weights/pipeline/03_adapter/gguf_backend.py) resolves
+model paths through `THOUGHT_LFM_GGUF`, `THOUGHT_QWEN_35B_GGUF` or the Lab
+model directory. It loads `llama_cpp` when constructing a model.
 For local generation from a reconstructed model, use the
 [current adapter guide](../../weights/pipeline/03_adapter/README.md).
 
 ## Where the files moved
 
 - [Demo and benchmark code](../../weights/pipeline/03_adapter/flat_llm_adapter.py)
-- [GPT-2 training code](../../weights/pipeline/03_adapter/train_adapter.py) and [report](../../weights/pipeline/03_adapter/REPORT.md)
+- [GPT-2 generation results and next steps](../../weights/pipeline/05_validate/phase/PHASE_REPORT.md#full-model-generation)
+- [GPT-2 training code](../../weights/pipeline/03_adapter/train_adapter.py) and [May benchmark](../../weights/pipeline/03_adapter/REPORT.md)
 - [Recorded JSON results](../extensions/03_flat_llm/)
 
 ## What Was Done

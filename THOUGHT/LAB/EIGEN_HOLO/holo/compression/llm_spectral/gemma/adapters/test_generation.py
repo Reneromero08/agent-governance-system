@@ -1,4 +1,4 @@
-"""Test compressed generation with trained Gemma adapters."""
+"""Summarize saved Gemma adapter scores. This entry point runs no generation."""
 import json
 from pathlib import Path
 
@@ -21,10 +21,11 @@ def load_gemma():
 def main():
     with (OUT_DIR / "adapter_results.json").open() as stream:
         res = json.load(stream)
-    print(f"Adapter results: avg PCA={res['avg_pca']:.4f}, Ada={res['avg_ada']:.4f}, delta={res['avg_ada']-res['avg_pca']:+.4f}")
-    print(f"Delta too small to help generation. PCA already near-perfect on Gemma.")
-    print("Conclusion: Adapters add nothing at k=8,v=36 (116x) because PCA reconstruction is already 0.96+.")
-    print("Compression preserved. Generation fails due to hook-based in-place modification, not reconstruction quality.")
+    print(f"Saved attention cosine over {len(res['results'])} reported layers "
+          f"(K={res['k_K']}, V={res['k_V']})")
+    print(f"PCA={res['avg_pca']:.4f}, adapter={res['avg_ada']:.4f}, "
+          f"delta={res['avg_ada']-res['avg_pca']:+.4f}")
+    print("No generation ran. See ADAPTER_REPORT.md for the separate generation check.")
 
 
 if __name__ == "__main__":
