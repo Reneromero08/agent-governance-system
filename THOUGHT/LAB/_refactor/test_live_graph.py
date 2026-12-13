@@ -16,67 +16,65 @@ else:
 
 
 class SymbolPolicyTests(unittest.TestCase):
-    def test_generated_artifact_families_and_retained_project_files(self):
-        for path in (
-            engines.HOLO / "models/tokenizer.json",
-            engines.HOLO / "compression/models/new_package/vocab.json",
-            engines.COMPASS / "unknown_geometry/holdout.json",
-            engines.COMPASS / "subproject/deep/results.json",
-            engines.COMPASS / "automorphic_instruments/spectral_90_100/references.json",
-            engines.PMU / "screens/family10h_relation_more/generated_source/RELATION_GRAMMAR.json",
-            engines.WALL_RUNS / "E154_audio_1024.json",
-            engines.QEC_SWEEP / "v9/results/20260517T214104Z/sweep.json",
-            engines.FORMULA / "v1/questions/lower_q27_1220/results/q27_entropy_filter_20260115_025731.json",
-        ):
-            self.assertTrue(engines.evidence_only(path), str(path))
-        for path in (
-            Path("LAW/SCHEMAS/proof.schema.json"),
-            Path("other/tokenizer.json"),
-            Path("other/results.json"),
-            engines.COMPASS / "unrelated/holdout.json",
-            engines.COMPASS / "unknown_geometry/relay.py",
-            engines.COMPASS / "unknown_geometry/PROTOCOL.md",
-            engines.COMPASS / "unknown_geometry/protocol.json",
-            engines.COMPASS / "unknown_geometry/manifest.json",
-            engines.COMPASS / "automorphic_instruments/spectral_90_100/seeds.json",
-            engines.QEC_SWEEP / "v9/results/custom_run/config.json",
-            engines.HOLO / "compression/models/new_package/config.json",
-            engines.HOLO / "compression/models/new_package/tokenizer_config.json",
-            engines.HOLO / "compression/models/new_package/docs/tokenizer.json",
-            engines.PMU / "official/other/RELATION_GRAMMAR.json",
-        ):
-            self.assertFalse(engines.evidence_only(path), str(path))
+    def test_calls_key_excludes_only_data_and_reports(self):
+        source = {"code.py": "v1", ".gitignore": "rules", "Proof.lean": "proof"}
+        key = engines.call_generation(source, {})
+        for extra in ("new/results.json", "logs.jsonl", "REPORT.md"):
+            self.assertEqual(key, engines.call_generation({**source, extra: "draft"}, {}))
+        for extra in ("code.py", "Proof.lean", "Cargo.toml", "new/.gitignore", "new.c"):
+            self.assertNotEqual(key, engines.call_generation({**source, extra: "change"}, {}))
+        self.assertNotEqual(key, engines.call_generation(source, {"checkout": "pin"}))
+        self.assertEqual(key, engines.call_generation(dict(reversed(source.items())), {}))
+        self.assertFalse(engines.index_current("calls", {"format": 3, "generation": key}, key))
+        for name in ("semantic", "docs"):
+            self.assertTrue(engines.index_current(name, {"format": 2, "generation": key}, key))
 
-    def test_calls_masks_only_regular_local_artifacts(self):
-        included = engines.HOLO / "models/tokenizer.json"
-        linked = engines.HOLO / "models/vocab.json"
-        missing = engines.COMPASS / "trial/results.json"
-        config = engines.HOLO / "models/config.json"
-        with patch.object(Path, "resolve", lambda p: Path("/elsewhere") if p.name == "vocab.json" else p), \
-             patch.object(Path, "is_file", lambda p: p.name != "results.json"):
-            masks = engines.evidence_masks((str(config), str(linked), str(missing), str(included)))
-        self.assertEqual(masks, [engines.ROOT / included])
-        command = engines.call_command((), masks)
-        read_only_mounts = [tuple(command[i+1:i+3]) for i, arg in enumerate(command) if arg == "--ro-bind"]
-        self.assertIn(("/dev/null", str(engines.ROOT / included)), read_only_mounts)
-        self.assertNotIn(("/dev/null", str(engines.ROOT / config)), read_only_mounts)
-        self.assertIn((str(engines.call_policy_file()), "/cbm-config/codebase-memory-mcp/config.json"),
-                      read_only_mounts)
+    def test_private_ignore_preserves_rules_and_protected_mounts(self):
+        with patch.object(Path, "resolve", lambda p, **kw: p), patch.object(Path, "is_file", return_value=True), \
+             patch.object(Path, "read_bytes", return_value=b"local/*\n!local/main.py"), \
+             patch.object(Path, "write_bytes") as rules, patch.object(Path, "write_text") as policy:
+            engines.write_call_policy()
+        self.assertEqual(rules.call_args.args[0], b"local/*\n!local/main.py\n*.md\n*.json\n*.jsonl\n")
+        self.assertEqual(json.loads(policy.call_args.args[0]), {"extra_extensions": {}, "ags_symbol_policy": 4})
+        with patch.object(Path, "resolve", return_value=Path("/outside")):
+            with self.assertRaises(ValueError):
+                engines.write_call_policy()
+        command = engines.call_command(())
+        mounts = [tuple(command[i+1:i+3]) for i, arg in enumerate(command) if arg == "--ro-bind"]
+        self.assertIn(("/dev/null", str(engines.ROOT / "AGENTS.md")), mounts)
+        self.assertIn((str(engines.call_ignore_file()), str(engines.ROOT / ".gitignore")), mounts)
+        self.assertIn((str(engines.call_policy_file()), "/cbm-config/codebase-memory-mcp/config.json"), mounts)
 
-    def test_only_calls_migrates_and_mask_changes_are_seen_by_cbm(self):
-        previous = {"format": 2, "generation": "same"}
-        self.assertFalse(engines.index_current("calls", previous, "same"))
-        self.assertTrue(engines.index_current("semantic", previous, "same"))
-        self.assertTrue(engines.index_current("docs", previous, "same"))
-        with patch.object(Path, "write_text") as write:
-            p = engines.ROOT / engines.HOLO / "models/tokenizer.json"
-            engines.write_call_policy([p])
-            engines.write_call_policy([p])
-            engines.write_call_policy([])
-        old, repeated, changed = [json.loads(call.args[0]) for call in write.call_args_list]
-        self.assertEqual(old, repeated)
-        self.assertNotEqual(old["ags_evidence_paths"], changed["ags_evidence_paths"])
-        self.assertEqual(old["extra_extensions"], {})
+    def test_retry_uses_fresh_pins_and_only_publishes_success(self):
+        inputs = [("old", {}), ("middle", {}), ("new", {"vendor": "pin"}), ("new", {"vendor": "pin"})]
+        with patch.object(engines, "call_inputs", side_effect=inputs), patch.object(engines.time, "sleep"), \
+             patch.object(engines, "call_index", side_effect=[None, {"nodes": 20}]) as run, \
+             patch.object(engines, "record") as record:
+            engines.refresh_calls(None, {"generation": "published", "retries": 1})
+        self.assertEqual(run.call_count, 2)
+        self.assertEqual(run.call_args.args, ({"vendor": "pin"},))
+        first, last = [c.args[1] for c in record.call_args_list]
+        self.assertEqual((first["generation"], first["retries"]), ("published", 2))
+        self.assertEqual(last["generation"], "new")
+        self.assertNotIn("retries", last)
+
+    def test_busy_tree_and_repeated_aborts_have_bounded_cost(self):
+        for keys, attempts in (("abcdef", 1), ("abb", 2)):
+            with patch.object(engines, "call_inputs", side_effect=[(k, {}) for k in keys]), \
+                 patch.object(engines.time, "sleep"), patch.object(engines, "call_index", return_value=None) as run, \
+                 patch.object(engines, "record") as record:
+                engines.refresh_calls(None, {"generation": "published"})
+            self.assertEqual(run.call_count, attempts)
+            self.assertEqual(record.call_args.args[1]["generation"], "published")
+            self.assertEqual(record.call_args.args[1]["retries"], attempts)
+
+    def test_current_code_skips_native_index(self):
+        old = {"generation": "source", "format": engines.index_format("calls")}
+        with patch.object(engines, "call_inputs", return_value=("source", {})), \
+             patch.object(engines, "call_index") as run, patch.object(engines, "record") as record:
+            engines.refresh_calls(None, old)
+        run.assert_not_called()
+        record.assert_not_called()
 
 
 class LiveTests(unittest.TestCase):
@@ -132,13 +130,13 @@ class LiveTests(unittest.TestCase):
                          {str(self.source): 1, str(self.target): 0})
 
     def test_symbol_exclusions_retain_reports_and_hashed_evidence(self):
-        evidence = engines.COMPASS / "unknown_geometry/census.json"
+        evidence = cli.research.COMPASS / "unknown_geometry/census.json"
         report = evidence.with_name("REPORT.md")
         digest = hashlib.sha256(self.data[self.target]).hexdigest()
         self.data[evidence] = json.dumps({"sources": {"producer": digest}, "counts": [1, 2]}).encode()
         self.data[report] = b"[The census](census.json)\n"
-        self.assertTrue(engines.evidence_only(evidence))
-        self.assertFalse(engines.evidence_only(report))
+        self.assertIn(evidence.suffix, engines.NON_CODE)
+        self.assertIn(report.suffix, engines.NON_CODE)
         self.update({**self.old, evidence: (1, 1, 1, 1, 1), report: (1, 1, 1, 1, 1)})
         row = self.db.execute("SELECT sha,tracked,cbm FROM files WHERE path=?", (str(evidence),)).fetchone()
         self.assertEqual(row, (hashlib.sha256(self.data[evidence]).hexdigest(), 1, 0))
@@ -333,13 +331,6 @@ class LiveTests(unittest.TestCase):
              patch.object(live.graph, "digest", return_value=sha):
             self.assertEqual(list(cli.search(self.db, "docs", "test", 3)), [str(self.source)])
 
-    def test_retry_waits_only_after_abort_and_is_bounded(self):
-        old, meta = {"deferred": 100}, {"updated": "200"}
-        self.assertFalse(engines.wait_for_quiet({}, meta, 220))
-        self.assertTrue(engines.wait_for_quiet(old, meta, 220))
-        self.assertFalse(engines.wait_for_quiet(old, meta, 320))
-        self.assertFalse(engines.wait_for_quiet(old, {"updated": 1599}, 1600))
-
     def test_automatic_vault_missing_falls_back_but_explicit_request_fails(self):
         args = SimpleNamespace(command="discover", term="CAT_CAS", against=None, to=None,
                                limit=3, kind=None, no_vault=False, vault=False, include_reviewed=True)
@@ -369,7 +360,7 @@ class LiveTests(unittest.TestCase):
         with patch.object(engines.subprocess, "run", return_value=result), \
              patch.object(engines, "write_call_policy"), \
              patch.object(Path, "is_file", return_value=True), patch.object(Path, "is_dir", return_value=False):
-            self.assertIsNone(engines.call_index({}, ()))
+            self.assertIsNone(engines.call_index({}))
             result.stderr = b"engine error"
             with self.assertRaises(RuntimeError):
-                engines.call_index({}, ())
+                engines.call_index({})

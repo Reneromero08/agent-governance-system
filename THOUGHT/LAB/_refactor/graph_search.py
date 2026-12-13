@@ -4,7 +4,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import sqlite3
 import subprocess
 import sys
@@ -17,64 +16,25 @@ PY312 = Path.home() / ".local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/
 STATE = BASE / "state"
 CONTROL = STATE / "indexes.db"
 
-HOLO = Path("THOUGHT/LAB/EIGEN_HOLO/holo")
-COMPASS = Path("THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass")
-PMU = Path("THOUGHT/LAB/CAT_CAS/dormant_gold/d07_pmu_carrier_tomography")
-WALL_RUNS = Path("THOUGHT/LAB/CAT_CAS/active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments")
-FORMULA = Path("THOUGHT/LAB/FORMULA/data")
-QEC_SWEEP = FORMULA / "v4/qec_precision_sweep"
-TOKENIZER_DATA = {"tokenizer.json", "vocab.json"}
-COMPASS_OUTPUTS = {
-    Path(name) for name in (
-        "anonymous_memory/late.json", "arbitrary_pairs/census.json", "coordinate_invention/census.json",
-        "fault_depth/depth.json", "language_growth/census.json", "missing_link/stopping.json",
-        "missing_link/stopping.jsonl", "online_map/tape.json", "partial_trust/tape.json",
-        "phase_transfer/relay.json", "scientific_compass/census.json", "strategy_audit/fit.json",
-        "unknown_geometry/census.json", "unknown_geometry/holdout.json", "unknown_geometry/relay.json",
-    )
-}
-SPECTRAL_OUTPUTS = {"calibrated_fixed.json", "fixed.json", "predictions.json", "reference_inputs.json",
-                    "references.json", "streams.json", "waves.json"}
-PMU_OUTPUTS = {"RELATION_GRAMMAR.json", "RELATION_MARGINAL_EQUALITY_PROOF.json",
-               "RELATION_SPATIAL_BUILD_READINESS.json"}
-QEC_OUTPUTS = {"analysis.json", "combined_sweep.json", "evaluation_v2.json", "highshot_sweep.json",
-               "qec_precision_sweep.json", "qec_precision_sweep_v2.json", "sweep.json",
-               "threshold_reanalysis.json"}
+# AGS owns document links, data provenance and hashes. JSON keys have no
+# executable call sites. The native calls worker gets a private ignore overlay.
+NON_CODE = (".md", ".json", ".jsonl")
 
 
-def evidence_only(path):
-    """Generated data families that AGS records as files without CBM symbols."""
-    if path.suffix not in (".json", ".jsonl"):
-        return False
-    if path.name in TOKENIZER_DATA:
-        packages = HOLO / "compression/models"
-        return path.parent == HOLO / "models" or path.parent.parent == packages
-    if path.is_relative_to(COMPASS):
-        relative = path.relative_to(COMPASS)
-        if path.name == "results.json" or relative in COMPASS_OUTPUTS:
-            return True
-        return (len(relative.parts) == 3 and relative.parts[0] == "automorphic_instruments"
-                and re.fullmatch(r"spectral_[0-9]+_[0-9]+", relative.parts[1]) is not None
-                and path.name in SPECTRAL_OUTPUTS)
-    if path.name in PMU_OUTPUTS and path.is_relative_to(PMU):
-        relative = path.relative_to(PMU)
-        return (len(relative.parts) >= 3 and relative.parts[0] in {"official", "screens"}
-                and relative.parts[1].startswith("family10h_relation_"))
-    if path.parent == WALL_RUNS:
-        return re.fullmatch(r"E[0-9]+_audio_[0-9]+\.json", path.name) is not None
-    if path.is_relative_to(QEC_SWEEP):
-        parts = path.relative_to(QEC_SWEEP).parts
-        return (len(parts) == 4 and parts[1] == "results"
-                and re.fullmatch(r"v[0-9]+", parts[0]) is not None
-                and (path.name in QEC_OUTPUTS or path.name == f"{parts[0]}_analysis.json"))
-    return (path == FORMULA / "v1/questions/high_q12_1520/results/Q12_RESULTS.json"
-            or (path.parent == FORMULA / "v1/questions/lower_q27_1220/results"
-                and re.fullmatch(r"q27_entropy_filter_[0-9]{8}_[0-9]{6}\.json", path.name) is not None))
+def call_generation(files, pins):
+    """Key symbol freshness to inputs, independent of commits and report churn."""
+    digest = hashlib.sha256()
+    for path, sha in sorted(files.items()):
+        if not path.endswith(NON_CODE):
+            digest.update(os.fsencode(path) + b"\0" + sha.encode() + b"\0")
+    for path in sorted(pins):
+        digest.update(b"link\0" + os.fsencode(path) + b"\0")
+    return digest.hexdigest()
 
 
 def index_format(name):
     # Rerun calls on the existing checkout generation when symbol discovery changes.
-    return 3 if name == "calls" else 2
+    return 4 if name == "calls" else 2
 
 
 def index_current(name, state, generation):
@@ -104,33 +64,27 @@ def isolated(job):
             "--bind", str(job), "/job", "--ro-bind", str(TOOLS), "/tools", "--chdir", "/job"]
 
 
-def evidence_masks(paths):
-    masks = []
-    for path in sorted(map(Path, paths)):
-        file = ROOT / path
-        if evidence_only(path) and file.is_relative_to(ROOT) and file.resolve() == file and file.is_file():
-            masks.append(file)
-    return masks
-
-
 def call_policy_file():
     return BASE / "cbm/cache/ags-symbol-policy.json"
 
 
-def write_call_policy(masks):
-    # In CBM 0.13 a file that disappears from discovery but still stats can
-    # keep its old nodes. A changed extension-config digest makes CBM rebuild
-    # through its native staged publication path. Use an isolated config with
-    # the same default language mappings and the digest of this mask set.
-    manifest = hashlib.sha256()
-    for file in masks:
-        manifest.update(os.fsencode(file.relative_to(ROOT)) + b"\0")
-    policy = dict(extra_extensions={}, ags_symbol_policy=index_format("calls"),
-                  ags_evidence_paths=manifest.hexdigest())
+def call_ignore_file():
+    return BASE / "cbm/cache/ags-symbol-ignore"
+
+
+def write_call_policy():
+    # Preserve checkout rules, including negations. Add only exclusions in
+    # the isolated worker. New result names cannot change the config digest.
+    source = ROOT / ".gitignore"
+    if source.resolve(strict=True) != source or not source.is_file():
+        raise ValueError("Expected regular checkout ignore rules")
+    extra = "".join("*" + ext + "\n" for ext in NON_CODE)
+    call_ignore_file().write_bytes(source.read_bytes() + b"\n" + extra.encode())
+    policy = dict(extra_extensions={}, ags_symbol_policy=index_format("calls"))
     call_policy_file().write_text(json.dumps(policy) + "\n")
 
 
-def call_command(pins, masks):
+def call_command(pins):
     # No network or writable checkout. Mask the root instructions and all gitlinks.
     cmd = isolated(BASE / "cbm")
     for k, v in dict(CBM_CACHE_DIR="/job/db", CBM_RUNTIME_DIR="/job/run", CBM_WORKERS="3",
@@ -141,19 +95,15 @@ def call_command(pins, masks):
     for p in [ROOT / ".git", *(ROOT / name for name in pins)]:
         if p.is_dir() and p.resolve() == p and p.is_relative_to(ROOT):
             cmd.extend(["--ro-bind", str(BASE / "empty"), str(p)])
-    # CBM 0.13 discovers regular files only. These mounts hide the selected
-    # artifacts from CBM's pre-extraction walk without altering their host paths.
-    for file in masks:
-        cmd.extend(["--ro-bind", "/dev/null", str(file)])
+    cmd.extend(["--ro-bind", str(call_ignore_file()), str(ROOT / ".gitignore")])
     cmd.extend(["/tools/codebase-memory-mcp", "cli", "--quiet", "index_repository",
                 "--repo-path", str(ROOT), "--name", "ags", "--mode", "fast"])
     return cmd
 
 
-def call_index(pins, paths):
-    masks = evidence_masks(paths)
-    write_call_policy(masks)
-    run = subprocess.run(call_command(pins, masks), capture_output=True, timeout=1800)
+def call_index(pins):
+    write_call_policy()
+    run = subprocess.run(call_command(pins), capture_output=True, timeout=900)
     if run.returncode:
         if (BASE / "cbm/db/ags.db").is_file():
             for line in (run.stdout + b"\n" + run.stderr).splitlines():
@@ -315,10 +265,48 @@ def lexical(query):
                           (expr,)).fetchall()
 
 
-def wait_for_quiet(state, meta, now):
-    """Avoid starting a large retry during a burst, without starving active work."""
-    last = state.get("deferred")
-    return bool(last and 0 <= now - last < 25*60 and 0 <= now - int(meta["updated"]) < 120)
+def snapshot(live):
+    with closing(live.graph.readonly(live.DB)) as db:
+        db.execute("BEGIN")
+        generation = db.execute("SELECT value FROM meta WHERE key='generation'").fetchone()[0]
+        files = dict(db.execute("SELECT path,sha FROM files"))
+        pins = dict(db.execute("SELECT * FROM gitlinks"))
+    return generation, files, pins
+
+
+def call_inputs(live):
+    _, files, pins = snapshot(live)
+    return call_generation(files, pins), pins
+
+
+def refresh_calls(live, old):
+    """One fresh retry after a preserved publication. Never spin on a busy tree."""
+    generation, pins = call_inputs(live)
+    for attempt in range(2):
+        if index_current("calls", old, generation):
+            return
+        summary = call_index(pins)
+        if summary is not None:
+            record("calls", dict(summary, generation=generation, updated=int(time.time()),
+                                 format=index_format("calls")))
+            print("calls", summary, flush=True)
+            return
+        old = dict(old, deferred=int(time.time()), retries=old.get("retries", 0) + 1)
+        record("calls", old)
+        if attempt:
+            break
+        # The watcher polls every 20s. Wait for two matching code snapshots,
+        # with no SQLite transaction held while sleeping or indexing.
+        generation, pins = call_inputs(live)
+        for _ in range(4):
+            time.sleep(25)
+            previous = generation
+            generation, pins = call_inputs(live)
+            if generation == previous:
+                break
+        else:
+            break
+    print("Codebase Memory kept the previous index. Retrying on the next timer.", flush=True)
 
 
 def refresh(name):
@@ -330,24 +318,13 @@ def refresh(name):
     live_graph.boundary()
     with (STATE / (name+".lock")).open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        with closing(live_graph.graph.readonly(live_graph.DB)) as db:
-            db.execute("BEGIN")
-            meta = dict(db.execute("SELECT * FROM meta"))
-            files = dict(db.execute("SELECT path,sha FROM files"))
-            pins = dict(db.execute("SELECT * FROM gitlinks"))
         old = read_state().get(name, {})
-        if index_current(name, old, meta["generation"]):
-            return
         if name == "calls":
-            if wait_for_quiet(old, meta, time.time()):
-                print("Recent AGS changes. Waiting for a quieter timer tick before retrying.", flush=True)
-                return
-            summary = call_index(pins, files)
-            if summary is None:
-                record(name, dict(old, deferred=int(time.time()), retries=old.get("retries", 0)+1))
-                print("Codebase Memory kept the previous index. Retrying on the next timer.", flush=True)
-                return
-        elif name == "semantic":
+            return refresh_calls(live_graph, old)
+        generation, files, _ = snapshot(live_graph)
+        if index_current(name, old, generation):
+            return
+        if name == "semantic":
             summary = sem_run(dict(files=files, slot=old.get("slot")))
         elif name == "docs":
             keep = {p: sha for p, sha in files.items() if p.endswith(".md") and p != "AGENTS.md"}
@@ -381,7 +358,7 @@ def refresh(name):
                                                  if keep.get(p) == h))
         else:
             raise ValueError("Unknown index")
-        record(name, dict(summary, generation=meta["generation"], updated=int(time.time()),
+        record(name, dict(summary, generation=generation, updated=int(time.time()),
                           format=index_format(name)))
         print(name, summary, flush=True)
 

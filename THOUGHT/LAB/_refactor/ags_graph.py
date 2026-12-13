@@ -39,15 +39,16 @@ def status(db):
     indexed = engines.read_state()
     for name, title in (("calls", "Codebase Memory"), ("semantic", "Semble"), ("docs", "XERJ")):
         state = indexed.get(name, {})
+        generation = info["generation"]
         if name == "calls":
+            generation = engines.call_generation(dict(db.execute("SELECT path,sha FROM files")),
+                                                 dict(db.execute("SELECT * FROM gitlinks")))
             count = sum(c for _, _, c in rows)
         else:
             count = state.get("files_indexed", 0)
-        condition = "synced" if engines.index_current(name, state, info["generation"]) else "refresh pending"
+        condition = "synced" if engines.index_current(name, state, generation) else "refresh pending"
         if state.get("deferred") and condition != "synced":
             condition = "previous index retained, retry scheduled"
-            if name == "calls" and engines.wait_for_quiet(state, info, time.time()):
-                condition = "previous index retained, waiting for a quieter retry"
             if state.get("retries"):
                 condition += f" ({state['retries']} deferrals)"
         yield f"{title} · {count} files · {condition}"

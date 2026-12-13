@@ -119,25 +119,23 @@ generations skip the expensive step. Semble searches supported code and
 text types. XERJ searches Markdown titles and the first 3,000 bytes per
 document, embedding up to 512 characters. Restricted callers fall back to
 SQLite text search. Codebase Memory contributes symbol calls and verified
-file links. A moving input can delay a refresh until the next timer. After
-Codebase Memory preserves a previous index, a timer tick within two minutes
-of graph changes waits for the next tick. A retry is allowed regardless of
-activity after 25 minutes from the deferral. Searches still check hashes.
-Results can miss edges. Absence never proves a file is unused.
+file links. Its freshness key follows source hashes,
+ignore rules and mounted Gitlink paths. A commit alone, a Markdown edit or a
+new JSON result does not trigger a calls rebuild. The full graph, Semble and
+XERJ keep their own inputs.
 
-The calls worker omits the EIGEN_HOLO tokenizer and vocabulary payloads and
-selected CAT_CAS and FORMULA generated tables from Codebase Memory discovery.
-The rules in `graph_search.py` use repository-relative experiment and model
-paths. The AGS file graph still fingerprints those files and follows report
-references, replay pins and recorded hashes. Semble, XERJ and the vault use
-their existing inputs.
+Only the native calls worker overlays its read-only view of the root
+`.gitignore` with additional exclusions for `.md`, `.json` and `.jsonl`.
+This avoids interpreting result keys as calls. Native symbol counts and
+native document references can decrease. Use the AGS file graph for report
+links, evidence, configuration files, mechanisms and replay hashes. The
+checkout and its Git rules stay unchanged.
 
-The worker masks those paths inside its read-only Bubblewrap checkout mount.
-Codebase Memory 0.13.0 can carry forward nodes for a skipped path that still
-exists. The worker supplies its mask-set digest through private Codebase Memory
-configuration, which triggers the engine's staged rebuild when the policy or
-masked path set changes. Subsequent runs can reuse the clean index.
-[Codebase Memory 0.13.0 incremental indexing](https://github.com/DeusData/codebase-memory-mcp/blob/v0.13.0/src/pipeline/pipeline_incremental.c)
+When Codebase Memory preserves a previous publication, the worker checks for
+two matching source snapshots 25 seconds apart, for up to 100 seconds. It
+retries once with fresh inputs, then yields to the timer. Only a successful
+publication advances the calls generation. Results still require matching
+source hashes. Absence of an edge cannot prove a file is unused.
 
 Private engine data and models live in `~/.local/share/ags-graph` on disk
 outside Git. Codebase Memory and XERJ run in private network namespaces.
