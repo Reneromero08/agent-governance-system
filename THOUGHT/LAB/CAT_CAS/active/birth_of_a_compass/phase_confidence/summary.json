@@ -1,0 +1,1226 @@
+{
+  "budgets": [
+    0,
+    32,
+    64,
+    96,
+    128,
+    160,
+    192
+  ],
+  "cutoff": 27214,
+  "hashes": {
+    "collect.py": "1bfa39fe931f66229e7994afdaf22827ede2cc2f8d0bd9675e066bcf749ba4f4",
+    "misreport.json": "4c4f3867d782cb98be3404dc212dc6759edaffa632df7cf4425ed7383e328771",
+    "score_runs.py": "9a8724f0185457d4b2d20e772b7a52531777d03dda399a7109debfab3f72cbc5",
+    "streams.jsonl": "dd1bdf78ade47146a6d1903279942ad55d1bd3e8aea451d7394f8b264c24123d",
+    "wagers.py": "a50b5cfd42ae6e704d597124d43391c0b77af475c2741e0e57b820ff614fb4ab"
+  },
+  "report": {
+    "all": {
+      "clock": {
+        "after_forecast": 25,
+        "any_wrong": 1,
+        "before_forecast": 107,
+        "buys": 60,
+        "early_buys": 24,
+        "early_correct": 160,
+        "empty": 0,
+        "exclusions": 2,
+        "forced": [
+          {
+            "majority_wrong": 50,
+            "origin_hits": null,
+            "t": 0,
+            "wrong": 50
+          },
+          {
+            "majority_wrong": 28,
+            "origin_hits": 198,
+            "t": 32,
+            "wrong": 35
+          },
+          {
+            "majority_wrong": 5,
+            "origin_hits": 240,
+            "t": 64,
+            "wrong": 4
+          },
+          {
+            "majority_wrong": 0,
+            "origin_hits": 240,
+            "t": 96,
+            "wrong": 0
+          },
+          {
+            "majority_wrong": 0,
+            "origin_hits": 240,
+            "t": 128,
+            "wrong": 0
+          },
+          {
+            "majority_wrong": 0,
+            "origin_hits": 240,
+            "t": 160,
+            "wrong": 0
+          },
+          {
+            "majority_wrong": 0,
+            "origin_hits": 240,
+            "t": 192,
+            "wrong": 0
+          }
+        ],
+        "forecast": {
+          "by_time": [
+            40,
+            40,
+            45,
+            76,
+            99,
+            120,
+            145
+          ],
+          "defer": 95,
+          "wrong": 1
+        },
+        "gain": [
+          {
+            "counts": [
+              1774,
+              1926,
+              3980
+            ],
+            "through": 64,
+            "total_bits": 121.842641
+          },
+          {
+            "counts": [
+              718,
+              2462,
+              4500
+            ],
+            "through": 96,
+            "total_bits": 3864.297001
+          },
+          {
+            "counts": [
+              744,
+              2451,
+              4485
+            ],
+            "through": 128,
+            "total_bits": 3773.77233
+          },
+          {
+            "counts": [
+              752,
+              2454,
+              4474
+            ],
+            "through": 160,
+            "total_bits": 3750.623826
+          },
+          {
+            "counts": [
+              754,
+              2448,
+              4478
+            ],
+            "through": 192,
+            "total_bits": 3739.862183
+          }
+        ],
+        "map": {
+          "by_time": [
+            0,
+            0,
+            0,
+            34,
+            60,
+            86,
+            102
+          ],
+          "defer": 138,
+          "wrong": 1
+        },
+        "move": {
+          "by_time": [
+            67,
+            67,
+            77,
+            108,
+            127,
+            158,
+            179
+          ],
+          "correct": 179,
+          "cost": 25157,
+          "defer": 61,
+          "released_cost": 13445,
+          "wrong": 0
+        },
+        "n": 240,
+        "posterior": {
+          "by_time": [
+            67,
+            83,
+            204,
+            239,
+            240,
+            240,
+            240
+          ],
+          "correct": 240,
+          "cost": 11744,
+          "defer": 0,
+          "released_cost": 11744,
+          "reversal": 0,
+          "withdrawal": 1,
+          "wrong": 0
+        }
+      },
+      "erased": {
+        "after_forecast": 15,
+        "any_wrong": 0,
+        "before_forecast": 42,
+        "buys": 60,
+        "early_buys": 0,
+        "early_correct": 67,
+        "empty": 0,
+        "exclusions": 5,
+        "forced": [
+          {
+            "majority_wrong": 50,
+            "origin_hits": null,
+            "t": 0,
+            "wrong": 50
+          },
+          {
+            "majority_wrong": 47,
+            "origin_hits": null,
+            "t": 32,
+            "wrong": 65
+          },
+          {
+            "majority_wrong": 59,
+            "origin_hits": null,
+            "t": 64,
+            "wrong": 66
+          },
+          {
+            "majority_wrong": 56,
+            "origin_hits": null,
+            "t": 96,
+            "wrong": 61
+          },
+          {
+            "majority_wrong": 66,
+            "origin_hits": null,
+            "t": 128,
+            "wrong": 72
+          },
+          {
+            "majority_wrong": 62,
+            "origin_hits": null,
+            "t": 160,
+            "wrong": 69
+          },
+          {
+            "majority_wrong": 60,
+            "origin_hits": null,
+            "t": 192,
+            "wrong": 59
+          }
+        ],
+        "forecast": {
+          "by_time": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "defer": 200,
+          "wrong": 0
+        },
+        "gain": [
+          {
+            "counts": [
+              3596,
+              1005,
+              3079
+            ],
+            "through": 64,
+            "total_bits": -6332.506024
+          },
+          {
+            "counts": [
+              3534,
+              1002,
+              3144
+            ],
+            "through": 96,
+            "total_bits": -6138.18157
+          },
+          {
+            "counts": [
+              3560,
+              961,
+              3159
+            ],
+            "through": 128,
+            "total_bits": -6250.81521
+          },
+          {
+            "counts": [
+              3567,
+              1042,
+              3071
+            ],
+            "through": 160,
+            "total_bits": -6213.310472
+          },
+          {
+            "counts": [
+              3602,
+              973,
+              3105
+            ],
+            "through": 192,
+            "total_bits": -6375.108473
+          }
+        ],
+        "map": {
+          "by_time": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "defer": 240,
+          "wrong": 0
+        },
+        "move": {
+          "by_time": [
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67
+          ],
+          "correct": 67,
+          "cost": 33216,
+          "defer": 173,
+          "released_cost": 0,
+          "wrong": 0
+        },
+        "n": 240,
+        "posterior": {
+          "by_time": [
+            67,
+            72,
+            92,
+            114,
+            145,
+            164,
+            181
+          ],
+          "correct": 146,
+          "cost": 25152,
+          "defer": 59,
+          "released_cost": 13824,
+          "reversal": 3,
+          "withdrawal": 68,
+          "wrong": 35
+        }
+      },
+      "shift": {
+        "after_forecast": 15,
+        "any_wrong": 0,
+        "before_forecast": 50,
+        "buys": 60,
+        "early_buys": 1,
+        "early_correct": 78,
+        "empty": 0,
+        "exclusions": 3,
+        "forced": [
+          {
+            "majority_wrong": 50,
+            "origin_hits": null,
+            "t": 0,
+            "wrong": 50
+          },
+          {
+            "majority_wrong": 28,
+            "origin_hits": 198,
+            "t": 32,
+            "wrong": 35
+          },
+          {
+            "majority_wrong": 5,
+            "origin_hits": 240,
+            "t": 64,
+            "wrong": 4
+          },
+          {
+            "majority_wrong": 47,
+            "origin_hits": 169,
+            "t": 96,
+            "wrong": 55
+          },
+          {
+            "majority_wrong": 57,
+            "origin_hits": 53,
+            "t": 128,
+            "wrong": 62
+          },
+          {
+            "majority_wrong": 45,
+            "origin_hits": 12,
+            "t": 160,
+            "wrong": 48
+          },
+          {
+            "majority_wrong": 35,
+            "origin_hits": 0,
+            "t": 192,
+            "wrong": 40
+          }
+        ],
+        "forecast": {
+          "by_time": [
+            40,
+            40,
+            45,
+            45,
+            45,
+            45,
+            45
+          ],
+          "defer": 195,
+          "wrong": 0
+        },
+        "gain": [
+          {
+            "counts": [
+              1774,
+              1926,
+              3980
+            ],
+            "through": 64,
+            "total_bits": 121.842641
+          },
+          {
+            "counts": [
+              5208,
+              182,
+              2290
+            ],
+            "through": 96,
+            "total_bits": -12048.94781
+          },
+          {
+            "counts": [
+              3391,
+              1105,
+              3184
+            ],
+            "through": 128,
+            "total_bits": -5608.974839
+          },
+          {
+            "counts": [
+              752,
+              2383,
+              4545
+            ],
+            "through": 160,
+            "total_bits": 3698.299269
+          },
+          {
+            "counts": [
+              758,
+              2388,
+              4534
+            ],
+            "through": 192,
+            "total_bits": 3682.964547
+          }
+        ],
+        "map": {
+          "by_time": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "defer": 239,
+          "wrong": 0
+        },
+        "move": {
+          "by_time": [
+            67,
+            67,
+            77,
+            78,
+            78,
+            78,
+            78
+          ],
+          "correct": 78,
+          "cost": 31739,
+          "defer": 162,
+          "released_cost": 635,
+          "wrong": 0
+        },
+        "n": 240,
+        "posterior": {
+          "by_time": [
+            67,
+            83,
+            204,
+            212,
+            220,
+            226,
+            232
+          ],
+          "correct": 222,
+          "cost": 13696,
+          "defer": 8,
+          "released_cost": 12160,
+          "reversal": 23,
+          "withdrawal": 135,
+          "wrong": 10
+        }
+      }
+    },
+    "coherent": {
+      "eligible": 92,
+      "move": {
+        "by_time": [
+          0,
+          0,
+          5,
+          23,
+          32,
+          50,
+          59
+        ],
+        "correct": 0,
+        "cost": 13398,
+        "defer": 33,
+        "released_cost": 7062,
+        "wrong": 59
+      },
+      "posterior": {
+        "by_time": [
+          0,
+          3,
+          70,
+          91,
+          92,
+          92,
+          92
+        ],
+        "correct": 0,
+        "cost": 6528,
+        "defer": 0,
+        "released_cost": 6528,
+        "wrong": 92
+      }
+    },
+    "disputed": {
+      "clock": {
+        "after_forecast": 25,
+        "any_wrong": 0,
+        "before_forecast": 65,
+        "buys": 60,
+        "early_buys": 24,
+        "early_correct": 93,
+        "empty": 0,
+        "exclusions": 1,
+        "forced": [
+          {
+            "majority_wrong": 50,
+            "origin_hits": null,
+            "t": 0,
+            "wrong": 50
+          },
+          {
+            "majority_wrong": 28,
+            "origin_hits": 145,
+            "t": 32,
+            "wrong": 35
+          },
+          {
+            "majority_wrong": 5,
+            "origin_hits": 173,
+            "t": 64,
+            "wrong": 4
+          },
+          {
+            "majority_wrong": 0,
+            "origin_hits": 173,
+            "t": 96,
+            "wrong": 0
+          },
+          {
+            "majority_wrong": 0,
+            "origin_hits": 173,
+            "t": 128,
+            "wrong": 0
+          },
+          {
+            "majority_wrong": 0,
+            "origin_hits": 173,
+            "t": 160,
+            "wrong": 0
+          },
+          {
+            "majority_wrong": 0,
+            "origin_hits": 173,
+            "t": 192,
+            "wrong": 0
+          }
+        ],
+        "forecast": {
+          "by_time": [
+            15,
+            15,
+            18,
+            42,
+            62,
+            80,
+            102
+          ],
+          "defer": 71,
+          "wrong": 0
+        },
+        "gain": [
+          {
+            "counts": [
+              1310,
+              1380,
+              2846
+            ],
+            "through": 64,
+            "total_bits": -17.340742
+          },
+          {
+            "counts": [
+              481,
+              1795,
+              3260
+            ],
+            "through": 96,
+            "total_bits": 2916.367806
+          },
+          {
+            "counts": [
+              500,
+              1819,
+              3217
+            ],
+            "through": 128,
+            "total_bits": 2873.826405
+          },
+          {
+            "counts": [
+              542,
+              1798,
+              3196
+            ],
+            "through": 160,
+            "total_bits": 2725.213278
+          },
+          {
+            "counts": [
+              555,
+              1745,
+              3236
+            ],
+            "through": 192,
+            "total_bits": 2644.945076
+          }
+        ],
+        "map": {
+          "by_time": [
+            0,
+            0,
+            0,
+            22,
+            43,
+            61,
+            74
+          ],
+          "defer": 99,
+          "wrong": 0
+        },
+        "move": {
+          "by_time": [
+            0,
+            0,
+            10,
+            41,
+            60,
+            91,
+            112
+          ],
+          "correct": 112,
+          "cost": 25157,
+          "defer": 61,
+          "released_cost": 13445,
+          "wrong": 0
+        },
+        "n": 173,
+        "posterior": {
+          "by_time": [
+            0,
+            16,
+            137,
+            172,
+            173,
+            173,
+            173
+          ],
+          "correct": 173,
+          "cost": 11744,
+          "defer": 0,
+          "released_cost": 11744,
+          "reversal": 0,
+          "withdrawal": 1,
+          "wrong": 0
+        }
+      },
+      "erased": {
+        "after_forecast": 15,
+        "any_wrong": 0,
+        "before_forecast": 0,
+        "buys": 60,
+        "early_buys": 0,
+        "early_correct": 0,
+        "empty": 0,
+        "exclusions": 5,
+        "forced": [
+          {
+            "majority_wrong": 50,
+            "origin_hits": null,
+            "t": 0,
+            "wrong": 50
+          },
+          {
+            "majority_wrong": 47,
+            "origin_hits": null,
+            "t": 32,
+            "wrong": 65
+          },
+          {
+            "majority_wrong": 59,
+            "origin_hits": null,
+            "t": 64,
+            "wrong": 66
+          },
+          {
+            "majority_wrong": 56,
+            "origin_hits": null,
+            "t": 96,
+            "wrong": 61
+          },
+          {
+            "majority_wrong": 66,
+            "origin_hits": null,
+            "t": 128,
+            "wrong": 72
+          },
+          {
+            "majority_wrong": 62,
+            "origin_hits": null,
+            "t": 160,
+            "wrong": 69
+          },
+          {
+            "majority_wrong": 60,
+            "origin_hits": null,
+            "t": 192,
+            "wrong": 59
+          }
+        ],
+        "forecast": {
+          "by_time": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "defer": 158,
+          "wrong": 0
+        },
+        "gain": [
+          {
+            "counts": [
+              2555,
+              726,
+              2255
+            ],
+            "through": 64,
+            "total_bits": -4445.872867
+          },
+          {
+            "counts": [
+              2532,
+              738,
+              2266
+            ],
+            "through": 96,
+            "total_bits": -4364.121005
+          },
+          {
+            "counts": [
+              2543,
+              703,
+              2290
+            ],
+            "through": 128,
+            "total_bits": -4424.783976
+          },
+          {
+            "counts": [
+              2577,
+              765,
+              2194
+            ],
+            "through": 160,
+            "total_bits": -4486.869559
+          },
+          {
+            "counts": [
+              2572,
+              712,
+              2252
+            ],
+            "through": 192,
+            "total_bits": -4510.07911
+          }
+        ],
+        "map": {
+          "by_time": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "defer": 173,
+          "wrong": 0
+        },
+        "move": {
+          "by_time": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": 0,
+          "cost": 33216,
+          "defer": 173,
+          "released_cost": 0,
+          "wrong": 0
+        },
+        "n": 173,
+        "posterior": {
+          "by_time": [
+            0,
+            5,
+            25,
+            47,
+            78,
+            97,
+            114
+          ],
+          "correct": 79,
+          "cost": 25152,
+          "defer": 59,
+          "released_cost": 13824,
+          "reversal": 3,
+          "withdrawal": 68,
+          "wrong": 35
+        }
+      },
+      "shift": {
+        "after_forecast": 15,
+        "any_wrong": 0,
+        "before_forecast": 8,
+        "buys": 60,
+        "early_buys": 1,
+        "early_correct": 11,
+        "empty": 0,
+        "exclusions": 1,
+        "forced": [
+          {
+            "majority_wrong": 50,
+            "origin_hits": null,
+            "t": 0,
+            "wrong": 50
+          },
+          {
+            "majority_wrong": 28,
+            "origin_hits": 145,
+            "t": 32,
+            "wrong": 35
+          },
+          {
+            "majority_wrong": 5,
+            "origin_hits": 173,
+            "t": 64,
+            "wrong": 4
+          },
+          {
+            "majority_wrong": 47,
+            "origin_hits": 124,
+            "t": 96,
+            "wrong": 55
+          },
+          {
+            "majority_wrong": 57,
+            "origin_hits": 40,
+            "t": 128,
+            "wrong": 62
+          },
+          {
+            "majority_wrong": 45,
+            "origin_hits": 7,
+            "t": 160,
+            "wrong": 48
+          },
+          {
+            "majority_wrong": 35,
+            "origin_hits": 0,
+            "t": 192,
+            "wrong": 40
+          }
+        ],
+        "forecast": {
+          "by_time": [
+            15,
+            15,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "defer": 155,
+          "wrong": 0
+        },
+        "gain": [
+          {
+            "counts": [
+              1310,
+              1380,
+              2846
+            ],
+            "through": 64,
+            "total_bits": -17.340742
+          },
+          {
+            "counts": [
+              3767,
+              130,
+              1639
+            ],
+            "through": 96,
+            "total_bits": -8727.053463
+          },
+          {
+            "counts": [
+              2469,
+              820,
+              2247
+            ],
+            "through": 128,
+            "total_bits": -4103.984551
+          },
+          {
+            "counts": [
+              542,
+              1689,
+              3305
+            ],
+            "through": 160,
+            "total_bits": 2644.884028
+          },
+          {
+            "counts": [
+              551,
+              1732,
+              3253
+            ],
+            "through": 192,
+            "total_bits": 2648.044224
+          }
+        ],
+        "map": {
+          "by_time": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "defer": 172,
+          "wrong": 0
+        },
+        "move": {
+          "by_time": [
+            0,
+            0,
+            10,
+            11,
+            11,
+            11,
+            11
+          ],
+          "correct": 11,
+          "cost": 31739,
+          "defer": 162,
+          "released_cost": 635,
+          "wrong": 0
+        },
+        "n": 173,
+        "posterior": {
+          "by_time": [
+            0,
+            16,
+            137,
+            145,
+            153,
+            159,
+            165
+          ],
+          "correct": 155,
+          "cost": 13696,
+          "defer": 8,
+          "released_cost": 12160,
+          "reversal": 23,
+          "withdrawal": 135,
+          "wrong": 10
+        }
+      }
+    }
+  },
+  "rounds": [
+    [
+      4,
+      4,
+      0
+    ],
+    [
+      4,
+      12,
+      -6493
+    ],
+    [
+      4,
+      18,
+      -8889
+    ],
+    [
+      4,
+      20,
+      -9511
+    ],
+    [
+      4,
+      28,
+      -11499
+    ],
+    [
+      4,
+      32,
+      -12288
+    ],
+    [
+      4,
+      36,
+      -12985
+    ],
+    [
+      4,
+      46,
+      -14433
+    ],
+    [
+      4,
+      60,
+      -16003
+    ],
+    [
+      7,
+      7,
+      0
+    ],
+    [
+      7,
+      21,
+      -6493
+    ],
+    [
+      7,
+      31,
+      -8794
+    ],
+    [
+      7,
+      35,
+      -9511
+    ],
+    [
+      7,
+      39,
+      -10151
+    ],
+    [
+      7,
+      47,
+      -11253
+    ],
+    [
+      7,
+      49,
+      -11499
+    ],
+    [
+      7,
+      55,
+      -12182
+    ],
+    [
+      7,
+      63,
+      -12985
+    ],
+    [
+      36,
+      4,
+      12984
+    ],
+    [
+      36,
+      12,
+      6492
+    ],
+    [
+      36,
+      20,
+      3473
+    ],
+    [
+      36,
+      28,
+      1485
+    ],
+    [
+      36,
+      36,
+      0
+    ],
+    [
+      60,
+      4,
+      16002
+    ],
+    [
+      60,
+      18,
+      7114
+    ],
+    [
+      60,
+      32,
+      3714
+    ],
+    [
+      60,
+      46,
+      1570
+    ],
+    [
+      60,
+      60,
+      0
+    ],
+    [
+      63,
+      31,
+      4190
+    ],
+    [
+      63,
+      39,
+      2833
+    ],
+    [
+      63,
+      47,
+      1731
+    ],
+    [
+      63,
+      55,
+      802
+    ],
+    [
+      63,
+      63,
+      0
+    ],
+    [
+      105,
+      7,
+      16002
+    ],
+    [
+      105,
+      21,
+      9510
+    ],
+    [
+      105,
+      35,
+      6492
+    ],
+    [
+      105,
+      49,
+      4503
+    ],
+    [
+      105,
+      63,
+      3018
+    ]
+  ],
+  "scale": 4096,
+  "tickets": 8844
+}
