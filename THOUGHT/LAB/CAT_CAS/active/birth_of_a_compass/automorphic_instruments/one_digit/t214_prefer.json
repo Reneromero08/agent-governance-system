@@ -1,0 +1,1617 @@
+{
+  "arithmetic": {
+    "axioms": [],
+    "counts": {
+      "prefer0": 100,
+      "prefer100": 100,
+      "prefer1000": 100,
+      "prefer1100": 100,
+      "prefer1200": 100,
+      "prefer1300": 100,
+      "prefer1400": 100,
+      "prefer1500": 100,
+      "prefer1600": 100,
+      "prefer1700": 64,
+      "prefer200": 100,
+      "prefer300": 100,
+      "prefer400": 100,
+      "prefer500": 100,
+      "prefer600": 100,
+      "prefer700": 100,
+      "prefer800": 100,
+      "prefer900": 100
+    },
+    "exact_source": "8273163c3837ba4a339ce1bf1f815d295fbec0b62b38b9173850651aba4d748a",
+    "lock": "8ecf4656a2e279de34f2cea8daef4999c1ec372f99d55bb0ffd37cb8f6ff135c",
+    "sha256": "8273163c3837ba4a339ce1bf1f815d295fbec0b62b38b9173850651aba4d748a",
+    "status": "lean_kernel_verified"
+  },
+  "laws": {
+    "dependencies": {
+      "earliest": [],
+      "preserve": [],
+      "shrink": []
+    },
+    "lock_sha256": "85a1d898c8d835d0b0e63b03543f489663597bba9314eaba6698923b5a17656b",
+    "sha256": "742e4402f8b00f42d352d51422f6f52229583703089052d2b5be59d7de01da8c",
+    "status": "lean_kernel_verified"
+  },
+  "rows": {
+    "prior": [
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 0,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 149,
+        "joint": [
+          149,
+          151,
+          157
+        ],
+        "original": 163,
+        "packet": 1,
+        "passed": [
+          149,
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          149,
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 149,
+        "joint": [
+          149
+        ],
+        "original": 149,
+        "packet": 2,
+        "passed": [
+          149
+        ],
+        "safe": [
+          149
+        ]
+      },
+      {
+        "chosen": 131,
+        "joint": [
+          131,
+          137,
+          139,
+          149,
+          151,
+          157
+        ],
+        "original": 137,
+        "packet": 3,
+        "passed": [
+          131,
+          137,
+          139,
+          149,
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          131,
+          137,
+          139,
+          149,
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 4,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 139,
+        "joint": [],
+        "original": 139,
+        "packet": 5,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 139,
+        "joint": [],
+        "original": 139,
+        "packet": 6,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 7,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 8,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 9,
+        "passed": [
+          163
+        ],
+        "safe": [
+          163
+        ]
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 10,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 157,
+        "joint": [
+          151,
+          157
+        ],
+        "original": 163,
+        "packet": 11,
+        "passed": [
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 127,
+        "joint": [
+          127,
+          131,
+          137,
+          149,
+          151,
+          157,
+          163
+        ],
+        "original": 137,
+        "packet": 12,
+        "passed": [
+          127,
+          131,
+          137,
+          149,
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          127,
+          131,
+          137,
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 157,
+        "joint": [
+          157
+        ],
+        "original": 157,
+        "packet": 13,
+        "passed": [
+          157,
+          163
+        ],
+        "safe": [
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 127,
+        "joint": [],
+        "original": 127,
+        "packet": 14,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 137,
+        "joint": [],
+        "original": 137,
+        "packet": 15,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 139,
+        "joint": [],
+        "original": 139,
+        "packet": 16,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 17,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 18,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 157,
+        "joint": [],
+        "original": 157,
+        "packet": 19,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 139,
+        "joint": [
+          139,
+          149,
+          151,
+          157
+        ],
+        "original": 163,
+        "packet": 20,
+        "passed": [
+          139,
+          149,
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          139,
+          149,
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 127,
+        "joint": [
+          127
+        ],
+        "original": 127,
+        "packet": 21,
+        "passed": [
+          127
+        ],
+        "safe": [
+          127
+        ]
+      },
+      {
+        "chosen": 131,
+        "joint": [],
+        "original": 131,
+        "packet": 22,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 23,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 113,
+        "joint": [
+          113,
+          131,
+          149,
+          151,
+          157
+        ],
+        "original": 151,
+        "packet": 24,
+        "passed": [
+          113,
+          131,
+          149,
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          113,
+          131,
+          149,
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 25,
+        "passed": [
+          163
+        ],
+        "safe": [
+          163
+        ]
+      },
+      {
+        "chosen": 137,
+        "joint": [
+          137,
+          139,
+          149,
+          151,
+          157
+        ],
+        "original": 151,
+        "packet": 26,
+        "passed": [
+          137,
+          139,
+          149,
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          137,
+          139,
+          149,
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 27,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 131,
+        "joint": [
+          131,
+          137,
+          149,
+          151
+        ],
+        "original": 131,
+        "packet": 28,
+        "passed": [
+          131,
+          137,
+          149,
+          151
+        ],
+        "safe": [
+          131,
+          137,
+          149,
+          151
+        ]
+      },
+      {
+        "chosen": 149,
+        "joint": [
+          149,
+          151,
+          157
+        ],
+        "original": 151,
+        "packet": 29,
+        "passed": [
+          149,
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          149,
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 149,
+        "joint": [
+          149,
+          151
+        ],
+        "original": 149,
+        "packet": 30,
+        "passed": [
+          149,
+          151
+        ],
+        "safe": [
+          149,
+          151
+        ]
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 31,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 157,
+        "joint": [
+          157
+        ],
+        "original": 163,
+        "packet": 32,
+        "passed": [
+          157,
+          163
+        ],
+        "safe": [
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 33,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 139,
+        "joint": [],
+        "original": 139,
+        "packet": 34,
+        "passed": [],
+        "safe": []
+      }
+    ],
+    "site": [
+      {
+        "chosen": 137,
+        "joint": [],
+        "original": 137,
+        "packet": 0,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 1,
+        "passed": [
+          163
+        ],
+        "safe": [
+          163
+        ]
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 2,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 131,
+        "joint": [
+          127,
+          131,
+          137,
+          139,
+          149,
+          151,
+          157
+        ],
+        "original": 149,
+        "packet": 3,
+        "passed": [
+          127,
+          131,
+          137,
+          139,
+          149,
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          131,
+          137,
+          139,
+          149,
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 149,
+        "joint": [
+          149,
+          157
+        ],
+        "original": 163,
+        "packet": 4,
+        "passed": [
+          149,
+          157,
+          163
+        ],
+        "safe": [
+          149,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 137,
+        "joint": [
+          137,
+          149,
+          151,
+          157
+        ],
+        "original": 137,
+        "packet": 5,
+        "passed": [
+          137,
+          149,
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          137,
+          149,
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 137,
+        "joint": [],
+        "original": 137,
+        "packet": 6,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 7,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 157,
+        "joint": [],
+        "original": 157,
+        "packet": 8,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 157,
+        "joint": [],
+        "original": 157,
+        "packet": 9,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 113,
+        "joint": [
+          113
+        ],
+        "original": 163,
+        "packet": 10,
+        "passed": [
+          113,
+          163
+        ],
+        "safe": [
+          113,
+          163
+        ]
+      },
+      {
+        "chosen": 131,
+        "joint": [],
+        "original": 131,
+        "packet": 11,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 127,
+        "joint": [],
+        "original": 127,
+        "packet": 12,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 13,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 131,
+        "joint": [],
+        "original": 131,
+        "packet": 14,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 149,
+        "joint": [],
+        "original": 149,
+        "packet": 15,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 131,
+        "joint": [],
+        "original": 131,
+        "packet": 16,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 157,
+        "joint": [
+          157
+        ],
+        "original": 157,
+        "packet": 17,
+        "passed": [
+          157,
+          163
+        ],
+        "safe": [
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 113,
+        "joint": [
+          113,
+          149,
+          151,
+          157
+        ],
+        "original": 151,
+        "packet": 18,
+        "passed": [
+          113,
+          149,
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          113,
+          149,
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 139,
+        "joint": [
+          139,
+          149,
+          151,
+          157
+        ],
+        "original": 151,
+        "packet": 19,
+        "passed": [
+          139,
+          149,
+          151,
+          157
+        ],
+        "safe": [
+          139,
+          149,
+          151,
+          157
+        ]
+      },
+      {
+        "chosen": 157,
+        "joint": [],
+        "original": 157,
+        "packet": 20,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 139,
+        "joint": [
+          139,
+          157
+        ],
+        "original": 139,
+        "packet": 21,
+        "passed": [
+          139,
+          157,
+          163
+        ],
+        "safe": [
+          139,
+          163
+        ]
+      },
+      {
+        "chosen": 139,
+        "joint": [
+          139,
+          149,
+          151,
+          157
+        ],
+        "original": 157,
+        "packet": 22,
+        "passed": [
+          139,
+          149,
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          139,
+          149,
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 151,
+        "joint": [],
+        "original": 151,
+        "packet": 23,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 157,
+        "joint": [],
+        "original": 157,
+        "packet": 24,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 151,
+        "joint": [
+          151,
+          157
+        ],
+        "original": 163,
+        "packet": 25,
+        "passed": [
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 26,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 113,
+        "joint": [
+          113
+        ],
+        "original": 113,
+        "packet": 27,
+        "passed": [
+          113,
+          163
+        ],
+        "safe": [
+          113,
+          163
+        ]
+      },
+      {
+        "chosen": 131,
+        "joint": [
+          131
+        ],
+        "original": 131,
+        "packet": 28,
+        "passed": [
+          131
+        ],
+        "safe": [
+          131
+        ]
+      },
+      {
+        "chosen": 157,
+        "joint": [],
+        "original": 157,
+        "packet": 29,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 137,
+        "joint": [],
+        "original": 137,
+        "packet": 30,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 31,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 149,
+        "joint": [
+          149,
+          151,
+          157
+        ],
+        "original": 151,
+        "packet": 32,
+        "passed": [
+          149,
+          151,
+          157
+        ],
+        "safe": [
+          149,
+          151,
+          157
+        ]
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 33,
+        "passed": [
+          163
+        ],
+        "safe": [
+          163
+        ]
+      }
+    ],
+    "uniform": [
+      {
+        "chosen": 137,
+        "joint": [],
+        "original": 137,
+        "packet": 0,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 1,
+        "passed": [
+          163
+        ],
+        "safe": [
+          163
+        ]
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 2,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 131,
+        "joint": [
+          127,
+          131,
+          137,
+          139,
+          149,
+          151,
+          157
+        ],
+        "original": 149,
+        "packet": 3,
+        "passed": [
+          127,
+          131,
+          137,
+          139,
+          149,
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          131,
+          137,
+          139,
+          149,
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 149,
+        "joint": [
+          149,
+          157
+        ],
+        "original": 163,
+        "packet": 4,
+        "passed": [
+          149,
+          157,
+          163
+        ],
+        "safe": [
+          149,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 137,
+        "joint": [
+          137,
+          149,
+          151,
+          157
+        ],
+        "original": 137,
+        "packet": 5,
+        "passed": [
+          137,
+          149,
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          137,
+          149,
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 137,
+        "joint": [],
+        "original": 137,
+        "packet": 6,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 7,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 157,
+        "joint": [],
+        "original": 157,
+        "packet": 8,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 157,
+        "joint": [],
+        "original": 157,
+        "packet": 9,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 163,
+        "joint": [
+          113
+        ],
+        "original": 163,
+        "packet": 10,
+        "passed": [
+          113,
+          163
+        ],
+        "safe": [
+          163
+        ]
+      },
+      {
+        "chosen": 131,
+        "joint": [],
+        "original": 131,
+        "packet": 11,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 127,
+        "joint": [],
+        "original": 127,
+        "packet": 12,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 13,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 131,
+        "joint": [],
+        "original": 131,
+        "packet": 14,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 149,
+        "joint": [],
+        "original": 149,
+        "packet": 15,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 131,
+        "joint": [],
+        "original": 131,
+        "packet": 16,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 157,
+        "joint": [
+          157
+        ],
+        "original": 157,
+        "packet": 17,
+        "passed": [
+          157,
+          163
+        ],
+        "safe": [
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 149,
+        "joint": [
+          113,
+          149,
+          151,
+          157
+        ],
+        "original": 151,
+        "packet": 18,
+        "passed": [
+          113,
+          149,
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          149,
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 139,
+        "joint": [
+          139,
+          149,
+          151,
+          157
+        ],
+        "original": 151,
+        "packet": 19,
+        "passed": [
+          139,
+          149,
+          151,
+          157
+        ],
+        "safe": [
+          139,
+          149,
+          151,
+          157
+        ]
+      },
+      {
+        "chosen": 157,
+        "joint": [],
+        "original": 157,
+        "packet": 20,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 139,
+        "joint": [
+          139,
+          157
+        ],
+        "original": 139,
+        "packet": 21,
+        "passed": [
+          139,
+          157,
+          163
+        ],
+        "safe": [
+          139
+        ]
+      },
+      {
+        "chosen": 139,
+        "joint": [
+          139,
+          149,
+          151,
+          157
+        ],
+        "original": 157,
+        "packet": 22,
+        "passed": [
+          139,
+          149,
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          139,
+          149,
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 151,
+        "joint": [],
+        "original": 151,
+        "packet": 23,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 157,
+        "joint": [],
+        "original": 157,
+        "packet": 24,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 151,
+        "joint": [
+          151,
+          157
+        ],
+        "original": 163,
+        "packet": 25,
+        "passed": [
+          151,
+          157,
+          163
+        ],
+        "safe": [
+          151,
+          157,
+          163
+        ]
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 26,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 113,
+        "joint": [
+          113
+        ],
+        "original": 113,
+        "packet": 27,
+        "passed": [
+          113,
+          163
+        ],
+        "safe": [
+          113,
+          163
+        ]
+      },
+      {
+        "chosen": 131,
+        "joint": [
+          131
+        ],
+        "original": 131,
+        "packet": 28,
+        "passed": [
+          131
+        ],
+        "safe": [
+          131
+        ]
+      },
+      {
+        "chosen": 157,
+        "joint": [],
+        "original": 157,
+        "packet": 29,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 137,
+        "joint": [],
+        "original": 137,
+        "packet": 30,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 31,
+        "passed": [],
+        "safe": []
+      },
+      {
+        "chosen": 151,
+        "joint": [
+          149,
+          151,
+          157
+        ],
+        "original": 151,
+        "packet": 32,
+        "passed": [
+          149,
+          151,
+          157
+        ],
+        "safe": [
+          151,
+          157
+        ]
+      },
+      {
+        "chosen": 163,
+        "joint": [],
+        "original": 163,
+        "packet": 33,
+        "passed": [
+          163
+        ],
+        "safe": []
+      }
+    ]
+  },
+  "scope": "Post hoc joint score requires gas and all hidden weights in the selected output at .03. Predictions and full fit costs unchanged. New summaries omit the original abstention.",
+  "sources": {
+    "../compass_cpu.sh": "daeaaf1e0e901f0bc5ba5906edb8ae6fa589f6bfbdb3a11bf401385541e6944d",
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "EDGE210.md": "80754749664bd3756a4cb5f96257469992ff055950d7844853c7a9ca973d993b",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "SafePrefix.lean": "742e4402f8b00f42d352d51422f6f52229583703089052d2b5be59d7de01da8c",
+    "TRANSFER206.md": "bb2af17d4bea38c7cd182a63d1d943ff6b77bb19ad45eabb80dbf776266b33f9",
+    "TRANSFER208.md": "763b2b2c998a28515e152bccf2b09233422438f7b54457f1a780e964d6a2323e",
+    "TRANSFER210.md": "8e3d392e8327be8baad762301581ac9a407da715b3a533d792b441e925b93031",
+    "TRANSFER212.md": "d0b26ad307cabfd9cdc382907be16a06bfefbddf012edaa83696c83e2b4a33ea",
+    "TRANSFER214.md": "a0f9b9b70641d0d76b67456d2bf9cf437e07d8c1427a72cbaad0610dbd4b37d5",
+    "band194.py": "7f874065db5797fe95610aa3e1b2013d5db122fe16cb4f366ba807b0f81899c9",
+    "band196.py": "afd78fe087112d821f85fff4510c9a43b7f9bd7a9feeb814e6380db880309ee5",
+    "band198.py": "ef8cf2d11eda2b13bb43824a6f198c87d9fc8a9801d4de02f1d98a5718e31746",
+    "band200.py": "09dfb318cc498759f77b792858d5d3fe089354d4eed4048f1c108639c15674a8",
+    "band202.py": "e42651d8d88422f1a37f3cd507af6c7ed3b2756407b96a8f31f4b642517e5209",
+    "band204.py": "6c46d401ea7a743559be5cf730ab8849cdad7a5a4278fe80c70c964b7e0e71aa",
+    "band206.py": "a4491a32e61222e7fee90a5f8d03c08cb040afa02f9f86e3e5909d4fbb719b07",
+    "band208.py": "74ce25045195aa8e0ba10dec2fa5230c9bced524b22bccf72777bca70ad58560",
+    "band212.py": "9f67edef79c375a47116de7126db390f24778debb627de2ed04a00551b9622a9",
+    "band214.py": "04d4954e338d55b73f5752a959e0dee537ecbd69efd0fc899a10341951e7d3b1",
+    "cover210.py": "752c3581042b4c245d2bfc0a7661a24e119a61cf6947d0c8ae9fd24854cf9efa",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "disc214.py": "c6fcad18340c753754304285d52f23030a01523fac58f483989bd61eb47d402e",
+    "forecast212.py": "c2515dedd22235b9afa4e01309fada3e698095ebf9bd59438a1566c7c67f89e4",
+    "grade_shift212.py": "07aca05b000287dd6520c11a737da698939cdf9e7a1036944af4317835146545",
+    "measure212.py": "c948e465f7108e8903d7ba74e627cf84d8f8031abaec753144d240b4bceb7757",
+    "order212.py": "83beda8e620f108cff24094c12c7a060fed31d647ffe227fd22b012674d3daa7",
+    "prefer214.py": "f97a3cf2e528d4c1510272c8e9d35d6a744b5c620bc3446c990f023f856b7682",
+    "prove210.py": "b551f6f6c23a3edeb58fb5cdea7488960e3864e696f0a4a33d5ae13c075389cd",
+    "shift212.py": "29ccf2ece96e1c2c18cc3f7568637aa98fc462fcc5bfebfd2a7cc1dc11c0924e",
+    "t212_bracket.json": "bf77a0d1c10a798a8f1a128793f506de27af2318285c0537eb1e62baca34c245",
+    "t212_direct.json": "d0a170c0c30b6f3e7cd18b2449c37b55fc9f1f5f188861151cd8038dc44ed9dd",
+    "t212_predictions.json": "0e029d610bf6a49fd018af9745158de5450bc6d3623043c9035690be3e0652d9",
+    "t212_shift.json": "bd6598e7cf0f167de2553b21b7380c332b3e57cd4ad5f0cfd7b63875044d7b92",
+    "t212_shift_grade.json": "5a68926e2843f8ed65d6474d7b5169c9d7e3756a82bcce12ccd495989892953d",
+    "t214_direct.json": "87181b7d5e378b076ef23ef45d1829959a982e8d40933f00b94d28345e7839ef",
+    "t214_disc.json": "3af38b44c3ac2703466193a20cbd93db47857074e5046176c3b3a63fec5e7f0d",
+    "t214_proofs.json": "bd6a0aaffb1a25b48c6101ae99d05c5bedbe765f902c9c4fad58a9ab7d72cc6a",
+    "t214_queue.json": "ec04975e6e3a445a6126a498e8b56eedf57fb1854fa8e879eca800202b23e584",
+    "t214_results.json": "2bb06881166eff829fc6d7672d6cae73ed4832b1e141deb3dd0bcaf327d48c62",
+    "t214_selection.json": "a97d40d264be95233fb0ba886102a6ba759bdb922267a15bc471b8ed1e3f2228",
+    "t214_sparse.json": "9f70d001fe26ed0b5755d60f6f33094e708a38cc18fdd9f74006638e4497b3b7",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "verify214.py": "4905694366bd801aa6f63d4a6499acc30d204a08c8119a5e9e0771eb72339a96",
+    "verify_shift212.py": "a72f997d49451c61281c65e6fad5404732b27bae43a6ebe1ff95e6ebde815a79"
+  },
+  "summary": {
+    "prior": {
+      "available": 14,
+      "changed": [
+        1,
+        3,
+        11,
+        12,
+        20,
+        24,
+        26,
+        29,
+        32
+      ],
+      "chosen": {
+        "counts": {
+          "113": 1,
+          "127": 3,
+          "131": 3,
+          "137": 2,
+          "139": 5,
+          "149": 4,
+          "157": 4,
+          "163": 13
+        },
+        "gas": 16,
+        "joint": 14
+      },
+      "gains": [
+        1,
+        11,
+        20,
+        32
+      ],
+      "missed": [],
+      "n": 35,
+      "original": {
+        "counts": {
+          "127": 2,
+          "131": 2,
+          "137": 3,
+          "139": 4,
+          "149": 2,
+          "151": 3,
+          "157": 2,
+          "163": 17
+        },
+        "gas": 16,
+        "joint": 10
+      }
+    },
+    "site": {
+      "available": 13,
+      "changed": [
+        3,
+        4,
+        10,
+        18,
+        19,
+        22,
+        25,
+        32
+      ],
+      "chosen": {
+        "counts": {
+          "113": 3,
+          "127": 1,
+          "131": 5,
+          "137": 4,
+          "139": 3,
+          "149": 3,
+          "151": 2,
+          "157": 5,
+          "163": 7
+        },
+        "gas": 15,
+        "joint": 13
+      },
+      "gains": [
+        4,
+        10,
+        25
+      ],
+      "missed": [],
+      "n": 33,
+      "original": {
+        "counts": {
+          "113": 1,
+          "127": 1,
+          "131": 4,
+          "137": 4,
+          "139": 1,
+          "149": 2,
+          "151": 4,
+          "157": 6,
+          "163": 10
+        },
+        "gas": 15,
+        "joint": 10
+      }
+    },
+    "uniform": {
+      "available": 13,
+      "changed": [
+        3,
+        4,
+        18,
+        19,
+        22,
+        25
+      ],
+      "chosen": {
+        "counts": {
+          "113": 1,
+          "127": 1,
+          "131": 5,
+          "137": 4,
+          "139": 3,
+          "149": 3,
+          "151": 3,
+          "157": 5,
+          "163": 8
+        },
+        "gas": 15,
+        "joint": 12
+      },
+      "gains": [
+        4,
+        25
+      ],
+      "missed": [
+        10
+      ],
+      "n": 33,
+      "original": {
+        "counts": {
+          "113": 1,
+          "127": 1,
+          "131": 4,
+          "137": 4,
+          "139": 1,
+          "149": 2,
+          "151": 4,
+          "157": 6,
+          "163": 10
+        },
+        "gas": 15,
+        "joint": 10
+      }
+    }
+  }
+}
