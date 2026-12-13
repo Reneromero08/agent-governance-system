@@ -116,7 +116,9 @@ def assess(cases, raw, key):
     answers = worker(dict(geometry=raw.decode(), pin=key, queries=query))
     rows = []
     for args in zip(probes, episodes, labels, answers, cases, strict=True):
-        row = judge(*args)
+        d, ep, truth, predictions, case = args
+        check(len(d.public) == 1, "Expected one public parity")
+        row = judge(d, ep, truth, predictions, dict(case, public_bits=len(d.public)))
         if row["terminal"] == "continue":
             row["terminal"] = "queue spent"
         check(row["false_splits"] == 0 and (not row["sealed"] or row["installed"] == 0),
