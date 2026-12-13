@@ -338,6 +338,29 @@ formula and require safe rejection or rediscovery. Do not hand
 the learner the winning formula or reuse the 192 scored requests
 for training.
 
+## Measuring a change the earlier price summary cannot see
+
+The [cost probe study](discovering_a_cost_probe/REPORT.md)
+relearned the interaction law from the inherited reader's bills.
+The new [native reader](discovering_a_cost_probe/model.holo)
+retains the earlier stopping rule, a synthesized expression and
+a procedure for constructing diagnostic tasks. Affine prices
+cannot distinguish any translated origins. Three constructed
+quadratic questions after two shared checks distinguished every
+cost class across 1,280 origins and priced all 15,360 later
+decisions exactly. A fixed replay and a three-question analytic
+control both matched it. The price counter, partner hypothesis,
+translation family, learning algorithm and primitives were supplied.
+
+The [depth argument](discovering_a_cost_probe/DEPTH.md) shows
+why two quadratic questions cannot succeed even with adaptation.
+One binary question of any degree is insufficient here. Can
+the reader locate the missing interaction and extend its own
+measurement language to reach two? Keep all scored requests
+out of fitting. Counting full-population prices costs much more
+than the savings on twelve tasks. Preserve that negative result
+and test whether it can predict when a cheaper channel is needed.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
