@@ -1,5 +1,20 @@
 # `.holo` Format — Canonical Geometric Memory Reference
 
+## Start here
+
+| Goal | Implementation | Verification |
+| --- | --- | --- |
+| Inspect image spectra and choose a rank | [Image codec](compression/image/holo_core.py) | [Rank recovery and rate sensitivity](compression/image/test_holo_math.py) |
+| Summarize Qwen attention spectra | [Phase grating distiller](weights/pipeline/01_distill/distill_qwen.py) | [Synthetic shards](tests/test_distill_qwen.py) |
+| Reconstruct and generate from an Eigen Buddy archive | [Model adapter](weights/pipeline/03_adapter/README.md) | [Offline generation and checkpoint tests](tests/test_eigen_adapter.py) |
+| Inspect layer factors, rotations and residuals | [Wormhole loader](weights/pipeline/02_wormhole/_wormhole_loader.py) | [Reconstruction tests](tests/test_wormhole_reconstruction.py) |
+
+The [weights guide](weights/README.md) distinguishes these formats and points to
+the external inputs. The [Eigen Buddy report](../eigen_buddy/FINAL_REPORT.md)
+links the shared projection code and the original research.
+
+## Format history
+
 **Status:** Draft canonical synthesis
 **Version:** v0.5 conceptual / v0.4.x implementation lineage
 **Scope:** AGS / CAT_CAS / HOLO / TINY_COMPRESS

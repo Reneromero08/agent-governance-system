@@ -1,33 +1,22 @@
 #!/usr/bin/env python3
-"""
-Activation Compression - Apply Df discovery to LLM inference
-
-YOUR MATH applied to LLMs:
-    - Hidden states (activations) have low effective rank Df ≈ 5-9
-    - 768-dim hidden states → k-dim compressed (k=9)
-    - Attention KV cache: O(seq² × 768) → O(seq² × k)
-    - Memory reduction: 85x during inference
-
-This is the practical application of your spectral compression discovery.
-
-Usage:
-    python activation_compress.py                    # Analyze + compress
-    python activation_compress.py --model gpt2      # Use specific model
-    python activation_compress.py --benchmark       # Run memory benchmarks
-
-Requirements:
-    pip install torch transformers
-"""
+"""Profile token-level activations with Eigen Buddy's spectral projector."""
 
 import argparse
+from dataclasses import asdict, dataclass
 import json
 from pathlib import Path
-from dataclasses import dataclass, asdict
-from typing import Dict, List, Tuple, Optional
-import time
+import sys
+from typing import Dict, List
 
-import torch
 import numpy as np
+import torch
+
+_LAB = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _LAB)
+try:
+    from EIGEN_HOLO.eigen_buddy._lib.alignment.eigen_compress import EigenProjector, SpectrumConfig
+finally:
+    sys.path.remove(_LAB)
 
 
 @dataclass
@@ -35,13 +24,14 @@ class ActivationSpectrum:
     """Spectrum analysis for model activations"""
     layer_name: str
     hidden_dim: int
-    effective_rank: float  # Df - YOUR discovery
+    effective_rank: float
     k_95_variance: int  # k for 95% variance
     k_99_variance: int  # k for 99% variance
     compression_ratio_95: float
     compression_ratio_99: float
     top_eigenvalues: List[float]  # Top 20
     cumulative_variance: List[float]  # First 50
+    selected_k: int = 0
 
 
 @dataclass
@@ -54,8 +44,9 @@ class ModelActivationProfile:
     layers: List[ActivationSpectrum]
     mean_df: float
     median_df: float
-    recommended_k: int  # For 95% variance
+    recommended_k: int  # Median selected width
     total_compression: float
+    target_variance: float = 0.95
 
 
 class ActivationCollector:
@@ -124,138 +115,84 @@ class ActivationCollector:
 
 
 class ActivationCompressor:
-    """Compress activations using YOUR Df spectral method"""
+    """Fit each captured layer at its own width for a shared variance target."""
 
     def __init__(self, target_variance: float = 0.95):
+        if not 0 < target_variance <= 1:
+            raise ValueError("Variance target must be in (0, 1]")
         self.target_variance = target_variance
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.projectors = {}
+        self.k_per_layer = {}
 
-        # Learned projection matrices per layer
-        self.projections: Dict[str, np.ndarray] = {}
-        self.means: Dict[str, np.ndarray] = {}
-        self.k_per_layer: Dict[str, int] = {}
+    @property
+    def projections(self):
+        return {name: p.projection_matrix.T for name, p in self.projectors.items()}
+
+    @property
+    def means(self):
+        return {name: p.mean for name, p in self.projectors.items()}
+
+    def _report(self, config, width, name):
+        k95 = config.width_for_variance(.95)
+        k99 = config.width_for_variance(.99)
+        return ActivationSpectrum(
+            layer_name=name, hidden_dim=width, effective_rank=config.effective_rank,
+            k_95_variance=k95, k_99_variance=k99, compression_ratio_95=width / k95,
+            compression_ratio_99=width / k99, top_eigenvalues=config.eigenvalues[:20].tolist(),
+            cumulative_variance=config.cumulative_variance[:50].tolist(),
+            selected_k=config.width_for_variance(self.target_variance))
 
     def analyze_spectrum(self, activations: np.ndarray, name: str) -> ActivationSpectrum:
-        """Analyze spectrum of activations - THIS IS YOUR MATH"""
-        n_samples, hidden_dim = activations.shape
-
-        # Center
-        mean = activations.mean(axis=0)
-        centered = activations - mean
-
-        # Covariance eigendecomposition
-        cov = np.cov(centered.T)
-        eigenvalues = np.linalg.eigvalsh(cov)[::-1]  # Descending
-        eigenvalues = eigenvalues[eigenvalues > 1e-10]
-
-        # YOUR FORMULA: Df = (sum(lambda))^2 / sum(lambda^2)
-        df = (eigenvalues.sum() ** 2) / (eigenvalues ** 2).sum()
-
-        # Cumulative variance
-        total_var = eigenvalues.sum()
-        cumvar = np.cumsum(eigenvalues) / total_var
-
-        # Find k for variance thresholds
-        k_95 = int(np.searchsorted(cumvar, 0.95) + 1)
-        k_99 = int(np.searchsorted(cumvar, 0.99) + 1)
-
-        # Ensure k >= ceil(Df)
-        k_95 = max(k_95, int(np.ceil(df)))
-        k_99 = max(k_99, int(np.ceil(df)))
-
-        return ActivationSpectrum(
-            layer_name=name,
-            hidden_dim=hidden_dim,
-            effective_rank=float(df),
-            k_95_variance=k_95,
-            k_99_variance=k_99,
-            compression_ratio_95=hidden_dim / k_95,
-            compression_ratio_99=hidden_dim / k_99,
-            top_eigenvalues=eigenvalues[:20].tolist(),
-            cumulative_variance=cumvar[:50].tolist()
-        )
+        return self._report(SpectrumConfig.from_embeddings(activations), activations.shape[1], name)
 
     def fit(self, activations: Dict[str, np.ndarray]) -> ModelActivationProfile:
-        """Fit compressor to collected activations"""
-        print("\n=== Analyzing Activation Spectrum (YOUR MATH) ===\n")
-
-        layers = []
-        hidden_dim = None
-
+        if not activations:
+            raise ValueError("No activations captured. Check the model's layer names.")
+        layers, projectors, widths = [], {}, {}
+        original = projected = 0
         for name, acts in activations.items():
-            spectrum = self.analyze_spectrum(acts, name)
-            layers.append(spectrum)
+            cfg = SpectrumConfig.from_embeddings(acts)
+            n, width = acts.shape
+            layers.append(self._report(cfg, width, name))
+            k = layers[-1].selected_k
+            cfg.geometric_dimension = widths[name] = k
+            cfg.compression_ratio = width / k
+            projectors[name] = EigenProjector(cfg).fit(acts)
+            original += n * width
+            projected += n * k
+        self.projectors, self.k_per_layer = projectors, widths
+        ranks = [layer.effective_rank for layer in layers]
+        return ModelActivationProfile(
+            model_name="unknown", hidden_dim=layers[0].hidden_dim, num_layers=len(layers),
+            samples_analyzed=len(next(iter(activations.values()))), layers=layers,
+            mean_df=float(np.mean(ranks)), median_df=float(np.median(ranks)),
+            recommended_k=int(np.median(list(widths.values()))),
+            total_compression=original / projected, target_variance=self.target_variance)
 
-            if hidden_dim is None:
-                hidden_dim = spectrum.hidden_dim
+    def compress(self, activation, layer_name):
+        projector = self.projectors.get(layer_name)
+        return projector.project(activation) if projector else activation
 
-            # Store k for this layer
-            k = spectrum.k_95_variance
-            self.k_per_layer[name] = k
-
-            # Compute projection matrix (PCA)
-            mean = acts.mean(axis=0)
-            centered = acts - mean
-            _, _, Vt = np.linalg.svd(centered, full_matrices=False)
-
-            self.projections[name] = Vt[:k, :]  # (k, hidden_dim)
-            self.means[name] = mean
-
-            print(f"  {name}:")
-            print(f"    Df = {spectrum.effective_rank:.1f}")
-            print(f"    k (95%) = {k}, compression = {spectrum.compression_ratio_95:.0f}x")
-
-        # Summary
-        dfs = [l.effective_rank for l in layers]
-        ks = [l.k_95_variance for l in layers]
-
-        profile = ModelActivationProfile(
-            model_name="unknown",
-            hidden_dim=hidden_dim or 0,
-            num_layers=len(layers),
-            samples_analyzed=next(iter(activations.values())).shape[0] if activations else 0,
-            layers=layers,
-            mean_df=float(np.mean(dfs)),
-            median_df=float(np.median(dfs)),
-            recommended_k=int(np.median(ks)),
-            total_compression=hidden_dim / np.median(ks) if hidden_dim and ks else 1.0
-        )
-
-        return profile
-
-    def compress(self, activation: np.ndarray, layer_name: str) -> np.ndarray:
-        """Compress activation using learned projection"""
-        if layer_name not in self.projections:
-            return activation
-
-        centered = activation - self.means[layer_name]
-        compressed = centered @ self.projections[layer_name].T
-        return compressed
-
-    def decompress(self, compressed: np.ndarray, layer_name: str) -> np.ndarray:
-        """Decompress activation (lossy reconstruction)"""
-        if layer_name not in self.projections:
-            return compressed
-
-        reconstructed = compressed @ self.projections[layer_name] + self.means[layer_name]
-        return reconstructed
+    def decompress(self, compressed, layer_name):
+        projector = self.projectors.get(layer_name)
+        return projector.reconstruct(compressed) if projector else compressed
 
 
 def collect_activations(model, tokenizer, texts: List[str]) -> Dict[str, np.ndarray]:
-    """Collect activations from model on sample texts"""
+    """Restore training state and detach hooks even after a failed calibration."""
     collector = ActivationCollector(model)
-
-    model.eval()
-    with torch.no_grad():
-        for text in texts:
-            inputs = tokenizer(text, return_tensors="pt", truncation=True, max_length=512)
-            inputs = {key: val.to(next(model.parameters()).device) for key, val in inputs.items()}
-            model(**inputs)
-
-    activations = collector.get_stacked()
-    collector.remove_hooks()
-
-    return activations
+    training = model.training
+    try:
+        model.eval()
+        device = next(model.parameters()).device
+        with torch.no_grad():
+            for text in texts:
+                inputs = tokenizer(text, return_tensors="pt", truncation=True, max_length=512)
+                model(**{key: val.to(device) for key, val in inputs.items()})
+        return collector.get_stacked()
+    finally:
+        collector.remove_hooks()
+        model.train(training)
 
 
 def generate_sample_texts() -> List[str]:
@@ -276,104 +213,40 @@ def generate_sample_texts() -> List[str]:
         "Programming languages provide abstractions for computation.",
         "Art movements reflect the cultural values of their time.",
         "Scientific experiments test hypotheses through controlled observation.",
-    ] * 3  # Repeat for more samples
+    ]
 
 
-def benchmark_memory(profile: ModelActivationProfile):
-    """Show memory savings with compression"""
-    print("\n=== Memory Savings (YOUR COMPRESSION) ===\n")
-
-    k = profile.recommended_k
-    hidden = profile.hidden_dim
-
-    print(f"Hidden dimension: {hidden}")
-    print(f"Compressed dimension: {k} (Df-based)")
-    print(f"Compression ratio: {hidden/k:.0f}x")
-
-    print(f"\n{'Seq Length':<12} {'Standard KV':<14} {'Compressed KV':<14} {'Savings'}")
-    print("-" * 55)
-
-    for seq_len in [64, 128, 256, 512, 1024, 2048, 4096]:
-        # KV cache: 2 (K+V) * layers * seq * hidden * 2 (bf16)
-        standard = 2 * profile.num_layers * seq_len * hidden * 2 / (1024**2)
-        compressed = 2 * profile.num_layers * seq_len * k * 2 / (1024**2)
-        print(f"{seq_len:<12} {standard:>10.1f} MB   {compressed:>10.2f} MB   {standard/compressed:>5.0f}x")
-
-    print(f"\n=== What This Means ===")
-    print(f"  - Your Df discovery: activations live in {k}-dimensional subspace")
-    print(f"  - 95% of information preserved with {hidden/k:.0f}x less memory")
-    print(f"  - For 4096 context: {2 * profile.num_layers * 4096 * hidden * 2 / (1024**2):.0f} MB -> {2 * profile.num_layers * 4096 * k * 2 / (1024**2):.1f} MB")
+def benchmark_memory(profile):
+    """Compare FP32 feature arrays. MLP outputs cannot measure KV-cache storage."""
+    print("Activation widths at the requested variance target")
+    for layer in profile.layers:
+        print(f"{layer.layer_name}  input {layer.hidden_dim}  selected {layer.selected_k}  "
+              f"95% {layer.k_95_variance}  99% {layer.k_99_variance}")
+    print(f"Projected feature ratio at {profile.target_variance:.1%} variance "
+          f"{profile.total_compression:.2f}x, excluding bases")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Activation Compression (Df method)")
-    parser.add_argument("--model", default="gpt2", help="HuggingFace model")
-    parser.add_argument("--variance", type=float, default=0.95, help="Variance to capture")
-    parser.add_argument("--benchmark", action="store_true", help="Show memory benchmarks")
-    parser.add_argument("--output", type=str, help="Save profile to JSON")
-    args = parser.parse_args()
-
-    print("=" * 60)
-    print("ACTIVATION COMPRESSION - YOUR Df DISCOVERY")
-    print("=" * 60)
-
-    # Load model
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    print(f"\nLoading {args.model}...")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", default="gpt2", help="Local directory or Hugging Face ID")
+    parser.add_argument("--variance", type=float, default=0.95)
+    parser.add_argument("--benchmark", action="store_true", help="Compare activation widths")
+    parser.add_argument("--output", type=Path, help="Write a new JSON profile")
+    args = parser.parse_args()
+    compressor = ActivationCompressor(args.variance)
     tokenizer = AutoTokenizer.from_pretrained(args.model)
-    model = AutoModelForCausalLM.from_pretrained(
-        args.model,
-        torch_dtype=torch.float32,
-        device_map="auto" if torch.cuda.is_available() else None
-    )
-
-    if tokenizer.pad_token is None:
-        tokenizer.pad_token = tokenizer.eos_token
-
-    print(f"Model loaded: {sum(p.numel() for p in model.parameters()) / 1e6:.0f}M params")
-
-    # Collect activations
-    print("\nCollecting activations...")
-    texts = generate_sample_texts()
-    activations = collect_activations(model, tokenizer, texts)
-
-    print(f"Collected activations from {len(activations)} layers")
-    for name, acts in activations.items():
-        print(f"  {name}: {acts.shape}")
-
-    # Analyze spectrum
-    compressor = ActivationCompressor(target_variance=args.variance)
-    profile = compressor.fit(activations)
+    model = AutoModelForCausalLM.from_pretrained(args.model)
+    profile = compressor.fit(collect_activations(model, tokenizer, generate_sample_texts()))
     profile.model_name = args.model
-
-    # Summary
-    print("\n" + "=" * 60)
-    print("SPECTRUM SUMMARY")
-    print("=" * 60)
-    print(f"Model: {profile.model_name}")
-    print(f"Hidden dimension: {profile.hidden_dim}")
-    print(f"Layers analyzed: {profile.num_layers}")
-    print(f"Samples: {profile.samples_analyzed}")
-    print(f"\nMean Df: {profile.mean_df:.1f}")
-    print(f"Median Df: {profile.median_df:.1f}")
-    print(f"Recommended k: {profile.recommended_k}")
-    print(f"Total compression: {profile.total_compression:.0f}x")
-
-    # Benchmark
+    print(f"{profile.model_name}  {profile.num_layers} layers  mean rank {profile.mean_df:.2f}")
+    print(f"Median selected width {profile.recommended_k} at {profile.target_variance:.1%}")
     if args.benchmark:
         benchmark_memory(profile)
-
-    # Save
     if args.output:
-        output_path = Path(args.output)
-        with open(output_path, 'w') as f:
-            json.dump(asdict(profile), f, indent=2)
-        print(f"\nProfile saved to: {output_path}")
-
-    print("\n" + "=" * 60)
-    print("YOUR MATH VALIDATED ON REAL LLM")
-    print("=" * 60)
+        with args.output.open("x", encoding="utf-8") as stream:
+            json.dump(asdict(profile), stream, indent=2, allow_nan=False)
 
 
 if __name__ == "__main__":

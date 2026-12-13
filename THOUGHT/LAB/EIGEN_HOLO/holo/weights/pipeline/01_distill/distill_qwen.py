@@ -1,31 +1,24 @@
-"""
-Eigen Buddy Distiller — SVD Any Model → .holo Phase Eigenbasis
-==================================================================
-Streams safetensor shards, SVDs attention weight matrices, maps
-dominant eigenvectors to complex phase angles on S^1 (the torus).
-Stores as .holo format for Eigen Buddy's MultiHeadComplexAttention.
+"""Summarize local Qwen attention weights as Eigen Buddy phase gratings on CPU.
 
-Usage:
-    python distill_qwen.py --model F:/path/to/model --out ./distilled
-
-No backpropagation. No training. Pure analytic geometry.
-The SVD IS the grating. The eigenvectors ARE the eigenstates.
-Complex, catalytic (streamed, no full model in RAM), quantum (eigenstates).
+Each row encodes a singular value and its rank position. The archive does
+not contain the singular vectors needed to reconstruct the original weights.
 """
-import sys, time, math, json, os, argparse
+import argparse
+import json
+import math
 from pathlib import Path
-import numpy as np
-import torch
-import safetensors.torch as st
+import time
 
 
-def randomized_svd(W, k=128, iters=2):
-    """Randomized SVD with power iteration. Fast approximate SVD.
-    Returns U[:,:k], S[:k], Vh[:k,:]  or (None,None,None) if fails."""
+def randomized_svd(W, k=128, iters=2, *, generator=None):
+    """Approximate the leading singular components using power iteration."""
+    import torch
+
     m, n = W.shape
     k = min(k, min(m, n) - 1)
-    if k < 1: return None, None, None
-    Omega = torch.randn(n, k + 10, dtype=torch.float32)
+    if k < 1:
+        return None, None, None
+    Omega = torch.randn(n, k + 10, dtype=torch.float32, device=W.device, generator=generator)
     Y = W @ Omega
     for _ in range(iters):
         Y = W @ (W.T @ Y)
@@ -33,14 +26,13 @@ def randomized_svd(W, k=128, iters=2):
     B = Q.T @ W
     Ub, Sb, Vhb = torch.linalg.svd(B, full_matrices=False)
     U = Q @ Ub[:, :k]
-    return U[:, :k], Sb[:k], Vhb[:k, :]
+    return U, Sb[:k], Vhb[:k, :]
 
 
 def to_phase_grating(U, S):
-    """Map eigenvectors to phase angles on the complex unit circle (S^1).
-    theta_i = 2*pi * i/k  (position-dependent phase)
-    magnitude = sqrt(S_i / sum(S))  (signal strength)
-    U shape: (dim, k), S shape: (k,)"""
+    """Repeat each rank's phase and normalized magnitude across U's row dimension."""
+    import numpy as np
+
     dim, k = U.shape
     grating = np.zeros((k, dim), dtype=np.complex64)
     S_total = S.sum() + 1e-12
@@ -51,135 +43,124 @@ def to_phase_grating(U, S):
     return grating
 
 
+def _attention_key(reader, name):
+    key = ".".join(name.split(".")[-2:])
+    if not any(p in key.lower() for p in ("q_proj", "k_proj", "v_proj", "o_proj", "qkv", "attn")):
+        return None
+    shape = reader.get_slice(name).get_shape()
+    # The legacy SVD clips k to min(shape) - 1.
+    return key if len(shape) == 2 and min(shape) >= 2 else None
+
+
 def find_attention_shards(model_dir):
-    """Scan all shards to find which contain attention weight matrices.
-    Returns (shard_paths, attention_key_patterns)."""
-    shards = sorted(Path(model_dir).glob("model-*.safetensors"))
-    if not shards:
-        return [], set()
-    
-    # Scan all shards to find attention key patterns
+    """Read only shard headers to locate attention matrices and key patterns."""
+    from safetensors import SafetensorError, safe_open
+
     attn_patterns = set()
-    for sp in shards:
-        tensors = st.load_file(str(sp))
-        for k in tensors:
-            if len(tensors[k].shape) != 2: continue
-            key = '.'.join(k.split('.')[-2:])
-            if any(x in key.lower() for x in 
-                   ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'qkv', 'attn', 'self_attn']):
-                attn_patterns.add(key)
-    
-    # Find which shards have attention weights
     attn_shards = []
-    for sp in shards:
-        tensors = st.load_file(str(sp))
-        has_attn = False
-        for k in tensors:
-            if len(tensors[k].shape) != 2: continue
-            key = '.'.join(k.split('.')[-2:])
-            if key in attn_patterns:
-                has_attn = True
-                break
-        if has_attn:
-            attn_shards.append(sp)
-    
+    seen = set()
+    for path in sorted(Path(model_dir).glob("model-*.safetensors")):
+        patterns = set()
+        try:
+            with safe_open(str(path), framework="pt", device="cpu") as reader:
+                for name in reader.keys():
+                    key = _attention_key(reader, name)
+                    if key is None:
+                        continue
+                    layer = name.removesuffix(".weight")
+                    if layer in seen:
+                        raise ValueError(f"Duplicate attention key {layer} in {path}")
+                    seen.add(layer)
+                    patterns.add(key)
+        except SafetensorError as exc:
+            raise ValueError(f"Invalid safetensors shard {path}: {exc}") from exc
+        if patterns:
+            attn_shards.append(path)
+            attn_patterns.update(patterns)
     return attn_shards, attn_patterns
 
 
 def distill(model_dir, out_dir, K=128):
-    """Main distillation pipeline: SVD → torus mapping → .holo save."""
-    out = Path(out_dir)
-    out.mkdir(exist_ok=True, parents=True)
-    
-    attn_shards, attn_keys = find_attention_shards(model_dir)
-    if not attn_shards:
-        print(f"No attention weight shards found in {model_dir}")
-        print("Make sure the path contains model-*.safetensors files")
-        return
-    
-    print(f"Model: {model_dir}")
-    print(f"Attention shards: {len(attn_shards)}/{len(list(Path(model_dir).glob('model-*.safetensors')))}")
-    print(f"Attention key patterns: {sorted(attn_keys)}")
-    print(f"K={K} eigenvectors | Torus mapping: S^1")
-    print(f"{'='*78}")
-    
-    holo = {}
-    total_svd = 0
-    t_start = time.perf_counter()
-    
-    for sp in attn_shards:
-        tensors = st.load_file(str(sp))
-        count = 0
-        svd_time = 0.0
-        
-        for name, W in tensors.items():
-            if len(W.shape) != 2: continue
-            key = '.'.join(name.split('.')[-2:])
-            if key not in attn_keys: continue
-            
-            ts = time.perf_counter()
-            U, S, Vh = randomized_svd(W.float(), k=K)
-            svd_time += time.perf_counter() - ts
-            
-            if U is None: continue
-            total_svd += 1
-            count += 1
-            
-            Uk = U.numpy()
-            Sk = S.numpy()
-            D_pr = float((Sk.sum()**2) / ((Sk**2).sum() + 1e-12))
-            
-            # Map to phase grating on S^1
-            grating = to_phase_grating(Uk, Sk)
-            
-            lkey = name.replace('.weight', '')
-            holo[lkey] = {
-                'k': int(Uk.shape[1]),
-                'dim': int(Uk.shape[0]),
-                'D_pr': D_pr,
-                'grating': grating
-            }
-        
-        del tensors
-        elapsed = time.perf_counter() - t_start
-        print(f"  {sp.name}: {count:>3} rSVD ({svd_time:.1f}s SVD, {elapsed:.1f}s total)")
-    
-    if not holo:
-        print("No attention matrices found to distill!")
-        return
-    
-    # Save .holo file (npz compressed)
-    grating_kb = sum(v['grating'].nbytes for v in holo.values()) / 1024
-    holo_path = out / "eigenbuddy_distilled.holo"
-    save_dict = {k: v['grating'] for k, v in holo.items()}
-    np.savez_compressed(str(holo_path), **save_dict)
-    npz_path = Path(str(holo_path) + '.npz')  # savez_compressed appends .npz
-    
-    # Save metadata JSON
-    meta = {k: {kk: vv for kk, vv in v.items() if kk != 'grating'} for k, v in holo.items()}
+    """Save the legacy .holo.npz and JSON pair without replacing either file."""
+    if K < 1:
+        raise ValueError("--k must be positive")
+    if not str(model_dir).strip() or not str(out_dir).strip():
+        raise ValueError("--model and --out require non-empty directory paths")
+    model = Path(model_dir).expanduser().resolve()
+    out = Path(out_dir).expanduser().resolve()
+    if not model.is_dir():
+        raise NotADirectoryError(f"--model must be a local directory: {model}")
+    if out == model or model in out.parents:
+        raise ValueError("--out must be outside the model directory")
+    if out.exists() and not out.is_dir():
+        raise NotADirectoryError(f"--out must be a directory: {out}")
+    npz_path = out / "eigenbuddy_distilled.holo.npz"
     json_path = out / "eigenbuddy_distilled.json"
-    json.dump(meta, open(str(json_path), 'w'), indent=2, default=str)
-    
-    size_mb = npz_path.stat().st_size / 1e6
-    total_t = time.perf_counter() - t_start
-    
-    print(f"\n{'='*78}")
-    print(f"Distilled: {total_svd} matrices, {grating_kb:.0f} KB phase grating")
-    print(f"Compressed: {size_mb:.1f} MB .holo ({54000/size_mb:.0f}x vs 54GB raw)")
+    for path in (npz_path, json_path):
+        if path.exists() or path.is_symlink():
+            raise FileExistsError(f"Refusing to overwrite {path}")
+
+    attn_shards, attn_keys = find_attention_shards(model)
+    if not attn_shards:
+        raise ValueError(f"No eligible attention matrices in {model}/model-*.safetensors")
+    out.mkdir(exist_ok=True, parents=True)
+
+    import numpy as np
+    import torch
+    from safetensors import safe_open
+
+    print(f"Model: {model}")
+    print(f"Attention shards: {len(attn_shards)}, requested rank: {K}")
+    gratings = {}
+    metadata = {}
+    generator = torch.Generator(device="cpu").manual_seed(0)
+    start = time.perf_counter()
+    for path in attn_shards:
+        count = 0
+        with safe_open(str(path), framework="pt", device="cpu") as reader:
+            for name in reader.keys():
+                if _attention_key(reader, name) not in attn_keys:
+                    continue
+                W = reader.get_tensor(name).float()
+                if not torch.isfinite(W).all():
+                    raise ValueError(f"Non-finite attention weights in {name}")
+                U, S, _ = randomized_svd(W, k=K, generator=generator)
+                del W
+                values = S.double().numpy()
+                if not np.isfinite(values).all():
+                    raise ValueError(f"Non-finite singular values in {name}")
+                layer = name.removesuffix(".weight")
+                gratings[layer] = to_phase_grating(U.numpy(), values)
+                metadata[layer] = {
+                    "k": U.shape[1],
+                    "dim": U.shape[0],
+                    "D_pr": float(values.sum() ** 2 / ((values ** 2).sum() + 1e-12)),
+                }
+                count += 1
+        print(f"  {path.name}: {count} matrices ({time.perf_counter() - start:.1f}s total)")
+
+    with npz_path.open("xb") as archive:
+        np.savez_compressed(archive, **gratings)
+    with json_path.open("x", encoding="utf-8") as stream:
+        json.dump(metadata, stream, indent=2, allow_nan=False)
+    print(f"Distilled {len(gratings)} matrices to {npz_path} ({npz_path.stat().st_size:,} bytes)")
     print(f"Metadata: {json_path}")
-    
-    # Show top eigenstructure
-    by_D_pr = sorted(holo.items(), key=lambda x: x[1]['D_pr'], reverse=True)
-    print(f"\nTop eigenstructure (by D_pr):")
-    for name, info in by_D_pr[:10]:
-        print(f"  {name:60s} k={info['k']:>3} dim={info['dim']:>6} D_pr={info['D_pr']:.1f}")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True,
+                        help="Local directory containing model-*.safetensors shards")
+    parser.add_argument("--out", required=True,
+                        help="Directory outside the model for new eigenbuddy_distilled.holo.npz and .json files")
+    parser.add_argument("--k", type=int, default=128,
+                        help="Maximum singular components per matrix (default: 128)")
+    args = parser.parse_args(argv)
+    try:
+        distill(args.model, args.out, args.k)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Distill any model to .holo phase eigenbasis")
-    parser.add_argument("--model", default=r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B",
-                        help="Path to model directory with safetensors shards")
-    parser.add_argument("--out", default=str(Path(__file__).parent / "distilled"), help="Output directory")
-    parser.add_argument("--k", type=int, default=128, help="Number of eigenvectors to keep")
-    args = parser.parse_args()
-    distill(args.model, args.out, args.k)
+    main()
