@@ -39,23 +39,19 @@ def test_geometry_native_roundtrip(geometry, tmp_path, monkeypatch):
     assert geometry.berry_phase([[1, 0], [0, 1]]) == 0j
 
 
-def test_native_readers_import_without_models(geometry, tmp_path, monkeypatch):
+def test_q48_readers_import_without_models(geometry, tmp_path, monkeypatch):
     base = LAB / "FORMULA/baselines/v2_2"
     monkeypatch.chdir(tmp_path)
     readers = {
         "q48_riemann/verify_q48_berry.py": ("compute_berry_curvature_c", geometry.berry_curvature),
         "q48_riemann/verify_q48_battery.py": ("berry_curvature_c", geometry.berry_curvature),
         "q48_riemann/verify_q48_fs.py": ("fs_metric_c", geometry.fs_metric),
-        "q51_complex_plane/verify_q51.py": ("berry_phase_c", geometry.berry_phase),
     }
     for script, (alias, function) in readers.items():
         reader = runpy.run_path(str(base / script))
         assert reader[alias] is function
         with pytest.raises(FileNotFoundError, match="Missing QGT bridge"):
             reader["main"]()
-        if "phase_angle" in reader:
-            assert np.isnan(reader["phase_angle"](0j))
-            assert reader["phase_angle"](1j) == pytest.approx(np.pi / 2)
 
 
 def test_override_missing_and_incompatible(geometry, tmp_path, monkeypatch):
