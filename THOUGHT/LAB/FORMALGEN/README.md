@@ -37,10 +37,12 @@ Run these commands from `THOUGHT/LAB`.
 
 ```bash
 python3 -B FORMALGEN/cli.py graph
+python3 -B FORMALGEN/cli.py graph --verify --all-lengths --json
 python3 -B FORMALGEN/cli.py certify q25_sigma --emit-lean --json
 python3 -B FORMALGEN/cli.py chain q25_sigma q07_multiscale --require-equations
 python3 -B FORMALGEN/cli.py chain q25_sigma q07_multiscale q57_mera_holography --require-equations
 python3 -B FORMALGEN/cli.py chain eigen_mds_spectrum eigen_procrustes_align --require-equations
+python3 -B FORMALGEN/cli.py chain cat_cas_eh04_entanglement_boundary q25_sigma q07_multiscale q57_mera_holography --require-equations
 python3 -B FORMALGEN/cli.py audit FORMULA/active/v2_3 --strict
 python3 -B FORMALGEN/cli.py check
 ```
@@ -58,6 +60,62 @@ For a chain, require `certified` and inspect `scope`. Use `--require-equations` 
 `linear_screen` result with unresolved domain conditions fails certification.
 A static audit cannot certify a chain. Numerical tests have their own
 `numerical_status`, including `not_run` when no evaluator was supplied.
+
+### Verify a graph
+
+`graph` screens pairs and triples. Add `--all-lengths` to continue until
+the paths run out of distinct mechanisms. Enumeration stops at 500 paths
+or 50,000 expansions. `truncated` flags an incomplete search.
+
+`graph --verify` registers the records once, then reassembles every screened
+path and checks its witness digest, both Lean certificates and the receipt.
+This can take several minutes. The 20-row display sample has no effect on
+coverage. Truncation, missing Lean, changed witnesses and failed checks
+produce a nonzero exit. `graph --require-equations` includes verification
+and also fails if any path has only an interface witness.
+
+In JSON, `verification.chains` gives the per-path results.
+`verification.opaque_steps` groups the remaining gaps by mechanism and law.
+`only_gap_chains` counts verified paths where that law is the sole opaque
+step. A new equation can change downstream inputs, so those paths need to
+be checked again. Use `record_set_sha256` and `verified_witnesses_sha256`
+inside `verification` to compare runs. Rejected candidates are reported
+separately in `rejected_chain_count` and `rejected_samples`.
+
+### Exact entropy examples
+
+[EntropyPoints.lean](formalgen/EntropyPoints.lean) checks finite examples
+for three [sealed CAT_CAS records](../CAT_CAS/active/entropy_hardening/).
+Each model requires the original record digest and declared input.
+
+| Record | Checked example |
+| --- | --- |
+| EH-01 | The recorded passive information values sum to one bit. Swapping two clean bits with two of six uniformly mixed bits preserves the largest weight of 1/64. The four bad cells carry 1/16 in total. |
+| EH-03 | Complementing and restoring each of 64 tape values leaves six bits of min-entropy and zero disturbance. This cycle takes no samples and leaves the information and effective sample ratio unchanged. |
+| EH-04 | The normalized pure state has amplitude 1/4 on each matching pair of indices. Both reduced states are I/16. Conditional entropy is −4 bits and min-entropy is 4 bits. |
+
+The swap and reversible cycle are selected examples of the recorded laws.
+They do not reproduce the experiments' random unitary sweeps. The EH-04
+example matches the four-qubit case in the [original calculation](../CAT_CAS/active/entropy_hardening/eh04_negative_conditional_entropy.py).
+Changing the input requires a separate proof.
+
+### Runtime and readout
+
+The [EH-10 source circuit](../CAT_CAS/active/entropy_hardening/eh10_moonshot_handoff_and_decoupling.py)
+uses three system qubits and one borrowed qubit.
+[RuntimePoint.lean](formalgen/RuntimePoint.lean) checks all 16 basis inputs.
+The two gate pairs implement the standalone Toffoli gate and restore the
+borrowed bit. The identity extends to any number of untouched tape bits.
+
+For the recorded four-bit tape, the borrowed route acts on one bit and
+leaves three untouched. The standalone route ignores tape entropy.
+Both routes report unit fidelity and a one-bit readout. The example uses
+the parity of a and b for the sign of the Zₐ Zᵦ observation. This checks
+payload width, independent of the number of repetitions needed to estimate
+a correlator. Registration checks both routes. The graph selects the
+shorter standalone route.
+
+### Transfers through Q25, Q07 and Q57
 
 For Q25 → Q07 the declared input has four entropy bits. The path carries
 σ = 1/16 into Q07 and computes survival (1/16)² = 1/256 at depth two.
@@ -163,7 +221,11 @@ FORMALGEN/
     schema.py                  stage 1  objects, laws, diagrams, canonical SHA-256
     typing_and_feasibility.py   stage 2  s(x)=s(y) typing + joint rational feasibility
     composer.py                stage 3  composition, tensor, diagonal, exact transfers
+    compositional_graph.py     stage 3  directed connections and path enumeration
     equations.py               stage 3  arithmetic evaluation and Lean propositions
+    EntropyPoints.lean         stage 4  finite entropy and reversible cycle checks
+    RuntimePoint.lean          stage 4  catalytic gate and one-bit readout checks
+    Q57Point.lean              stage 4  finite graph minimum and capacity transfer
     lean_certifier.py          stage 4  Lean 4 emission, lock guard, axiom audit
   corpus/
     lab_mechanisms.py          12 Lab mechanisms + 3 negative controls

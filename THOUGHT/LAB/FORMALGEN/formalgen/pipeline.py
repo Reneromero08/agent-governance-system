@@ -445,6 +445,7 @@ class FormalGenPipeline:
             point=_lean_result_dict(point), equation_witness_verified=False,
             unresolved_conditions=list(proof.unresolved_conditions),
             opaque_laws=list(proof.opaque_laws), evaluated_laws=list(proof.evaluated_laws),
+            opaque_steps=[list(step) for step in proof.opaque_steps],
         )
         registration_hashes = [self._records[mid].canonical_receipt["receipt_hash"] for mid in ids]
         pre_sha256 = chain_parent_hash or sha256_record(

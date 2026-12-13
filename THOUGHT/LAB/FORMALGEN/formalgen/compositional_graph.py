@@ -228,13 +228,17 @@ class CompositionalGraph:
             targets.sort()
         return adjacency
 
-    def enumerate_certified_chains(self, max_length: int = 3, max_chains: int = 500) -> Dict[str, object]:
+    def enumerate_certified_chains(
+        self, max_length: int = 3, max_chains: int = 500, *, include_paths: bool = False
+    ) -> Dict[str, object]:
         """Screen candidate chains of distinct mechanisms without invoking Lean.
 
         A chain is a sequence of 2..``max_length`` distinct mechanisms whose
         consecutive boundary is a compositional ``exit_object -> entry_object``
         edge. The historical method and JSON names remain available for replay.
-        Call FormalGenPipeline.certify_chain to kernel-check a selected path.
+        With include_paths, return every screened sequence and its witness
+        digest for independent reassembly by FormalGenPipeline.certify_chain.
+        The display sample remains bounded in either mode.
         """
         if max_length < 2:
             raise ValueError("max_length must be >= 2 (a chain needs at least two mechanisms)")
@@ -245,6 +249,7 @@ class CompositionalGraph:
         chains_by_length: Dict[str, int] = {str(n): 0 for n in range(2, max_length + 1)}
         total_certified = 0
         sample_chains: List[Dict[str, object]] = []
+        screened_paths: List[Dict[str, object]] = []
         rejected_samples: List[Dict[str, object]] = []
         rejected_count = 0
         truncated = False
@@ -266,7 +271,7 @@ class CompositionalGraph:
                     proof = assemble_domain_chain_proof(
                         [self._by_id[mid] for mid in sequence], aliases=self.aliases
                     )
-                except (KeyError, ValueError) as exc:
+                except (KeyError, ValueError, ArithmeticError) as exc:
                     rejected_count += 1
                     if len(rejected_samples) < _REJECTED_SAMPLE_LIMIT:
                         rejected_samples.append(
@@ -276,6 +281,11 @@ class CompositionalGraph:
                     total_certified += 1
                     members.update(sequence)
                     unresolved_count += bool(proof.unresolved_conditions)
+                    if include_paths:
+                        screened_paths.append({
+                            "mechanisms": list(sequence),
+                            "bound_certificate_sha256": proof.bound_certificate_sha256,
+                        })
                     chains_by_length[str(len(sequence))] = chains_by_length.get(str(len(sequence)), 0) + 1
                     if len(sample_chains) < sample_limit:
                         sample_chains.append(
@@ -317,7 +327,7 @@ class CompositionalGraph:
                     continue
                 try:
                     assemble_domain_chain_proof([self._by_id[k] for k in pair], aliases=self.aliases)
-                except (KeyError, ValueError):
+                except (KeyError, ValueError, ArithmeticError):
                     continue
                 members.update(pair)
         return {
@@ -335,4 +345,5 @@ class CompositionalGraph:
             "rejected_chain_count": rejected_count,
             "rejected_samples": rejected_samples,
             "sample_chains": sample_chains,
+            **({"screened_paths": screened_paths} if include_paths else {}),
         }

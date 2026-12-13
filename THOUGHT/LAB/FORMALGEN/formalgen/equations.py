@@ -24,6 +24,70 @@ Environment = dict[str | tuple[str, str], Fraction]
 _Q57_RECORD = "01287222e4b771b9f2ae5b124afde95c99f92472d5c4ca4b084f60ba68d2b756"
 
 
+@dataclass(frozen=True)
+class _FiniteLaw:
+    """A trusted translation paired with a Lean predicate on every input and output."""
+
+    predicate: str
+    expression: str
+    declared_input_only: bool = True
+
+
+@dataclass(frozen=True)
+class _FiniteModel:
+    digest: str
+    source: str
+    laws: dict[str, _FiniteLaw]
+
+
+# The record hash fixes the ordered fields, parameters and hypotheses.
+# Neither Lean source paths nor predicate names come from the JSON.
+_FINITE_MODELS = {
+    "cat_cas_eh01_dual_regime_entropy": _FiniteModel(
+        "8e1628cfd2e48136ba84226d3f229c56740b5ecda576393ba6df2de6fa4ff634",
+        "EntropyPoints.lean",
+        {"dual_regime_entropy_law": _FiniteLaw(
+            "eh01Point",
+            "H_min_post_bits = H_min_tape_bits; I_ox_post = I_ox_bits; n_eff_ratio_post = 1; "
+            "bad_weight_post = 2 ^ clean_qubits_S / 2 ^ H_min_tape_bits",
+        )},
+    ),
+    "cat_cas_eh03_catalytic_resource_theory": _FiniteModel(
+        "7dddbbd80edc2d97fef2db63107419a2ab223bd8e25177db15a3a6096c0f569d",
+        "EntropyPoints.lean",
+        {"free_catalytic_operation": _FiniteLaw(
+            "eh03Point",
+            "I_ox_post = I_ox_pre; H_min_post = H_min_pre; carrier_disturbance = 0",
+        )},
+    ),
+    "cat_cas_eh04_entanglement_boundary": _FiniteModel(
+        "b6b64c6dbac4a9a7d966c18f22954d258c2edc5733247a6eeb16c2fec2188d03",
+        "EntropyPoints.lean",
+        {"partial_trace_boundary_projection": _FiniteLaw(
+            "eh04Point",
+            "S_A_bits = S_B_bits; S_A_given_B_bits = S_AB_bits - S_B_bits; H_min_A_bits = boundary_qubits_k",
+        )},
+    ),
+    "cat_cas_eh10_runtime_readout_decoupling": _FiniteModel(
+        "d2d998d176a9bf534da894fb1c5b83401377ca6f2b71ba2ea333f04552d05dc5",
+        "RuntimePoint.lean",
+        {
+            # The direct route never reads the tape. Only the borrowed route
+            # has a four-bit entropy assumption in the sealed record.
+            "standalone_fine_bulk_evolution": _FiniteLaw(
+                "eh10Standalone", "runtime_fid_ok = 1; query_bits = 1", declared_input_only=False,
+            ),
+            "catalytic_dirty_tape_fine_runtime": _FiniteLaw(
+                "eh10Borrowed", "fine_corr_fid = 1; macro_invariant_out = 1",
+            ),
+            "macro_invariant_boundary_query": _FiniteLaw(
+                "eh10Query", "runtime_fid_ok = fine_corr_fid; query_bits = macro_invariant_out",
+            ),
+        },
+    ),
+}
+
+
 class Unsupported(Exception):
     """An expression is outside the rational fragment."""
 
@@ -187,6 +251,16 @@ class Obligations:
                  *, record: MechanismRecord) -> Point | None:
         """Bare names and in.x are inputs. out.x must have been assigned earlier."""
         expression = law.law_expr
+        model = _FINITE_MODELS.get(record.mechanism_id)
+        if model and record.sha256() != model.digest:
+            model = None
+        if model:
+            if law not in record.morphisms or target != record.object_map()[law.dst]:
+                raise ValueError("Finite law or target differs from the sealed record")
+            translation = model.laws[law.morphism_id]
+            if translation.declared_input_only and src != declared(record.object_map()[law.src]):
+                raise ValueError(f"{law.morphism_id}: finite proof requires the declared input")
+            expression = translation.expression
         q57 = record.mechanism_id == "q57_mera_holography" and record.sha256() == _Q57_RECORD
         if q57:
             if law not in record.morphisms or target != record.object_map()[law.dst]:
@@ -221,6 +295,8 @@ class Obligations:
                     raise Unsupported
                 result[name] = src[name]
         except Unsupported as exc:
+            if model or q57:
+                raise ValueError(f"{law.morphism_id}: unsupported finite model expression") from exc
             if exc.args:
                 self.unresolved.append(f"{law.morphism_id}: {exc}")
             self.opaque_laws.append(law.morphism_id)
@@ -228,6 +304,22 @@ class Obligations:
         self.evaluated_laws.append(law.morphism_id)
         self.checks.extend(checks)
         self.domain(target, result, src)
+        if model:
+            if result != declared(target):
+                raise ValueError(f"{law.morphism_id}: finite model disagrees with the recorded output")
+            if model.source not in self.supplements:
+                source = Path(__file__).with_name(model.source).read_text(encoding="utf-8")
+                self.supplements[model.source] = source.removeprefix("import Std\n")
+            # The digest fixes the ordered fields. Bind every actual input and
+            # output in that order, regardless of the incoming mapping order.
+            args = [literal(src[f.name]) for f in record.object_map()[law.src].fields]
+            args.extend(literal(result[f.name]) for f in target.fields)
+            name = "check_" + translation.predicate
+            self.supplements[name] = (
+                f"namespace FormalGen.Point\ntheorem {name} : {translation.predicate} {' '.join(args)} := by\n"
+                f"  unfold {translation.predicate}\n  decide +kernel\n"
+                f"#print axioms {name}\nend FormalGen.Point"
+            )
         if q57:
             # Instantiate the checked claims with the exact state values used
             # by the chain. Changing a transfer must also change the theorem.

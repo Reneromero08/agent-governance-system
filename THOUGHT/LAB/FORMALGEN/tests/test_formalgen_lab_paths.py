@@ -26,6 +26,7 @@ from formalgen.typing_and_feasibility import _verify_rational_witness
 
 LIVE = pytest.mark.skipif(not find_lean_binary(), reason="live Lean required")
 STUDIES = LAB / "FORMULA" / "active" / "v2_3"
+ENTROPY = LAB / "CAT_CAS" / "active" / "entropy_hardening"
 SPECTRUM = get("eigen_mds_spectrum")
 ALIGN = get("eigen_procrustes_align")
 SCREEN = get("formula_df_alpha_screen")
@@ -42,6 +43,13 @@ def load_module(path):
 
 def study(name):
     return mechanism_from_json(STUDIES / name / (name + ".mechanism.json"))
+
+
+@pytest.fixture(scope="module")
+def entropy_records():
+    return [mechanism_from_json(ENTROPY / (name + ".mechanism.json")) for name in (
+        "eh01_dual_regime_entropy", "eh03_catalytic_resource_theory", "eh04_entanglement_boundary",
+    )]
 
 
 def with_witness(mechanism, obj_id, **changes):
@@ -211,3 +219,114 @@ def test_legacy_audit_api_rechecks_exact_values_without_rounding():
     assert _verify_rational_witness(*args, [1e-12])
     assert not _verify_rational_witness(*args, [0])
     assert not _verify_rational_witness(*args, [])
+
+
+def test_entropy_models_match_independent_finite_calculations(entropy_records):
+    eh01, eh03, eh04 = entropy_records
+    before = np.zeros((4, 16, 4))
+    before[0, :, :] = 1 / 64
+    after = before.swapaxes(0, 2)
+    assert after.sum() == 1 and after.max() == before.max()
+    swap = assemble_domain_chain_proof([eh01, eh03])
+    assert Fraction(swap.exact_transfers[0]["d:bad_weight_post"]) == after[:, 0, 0].sum()
+    assert swap.exact_states[-1]["H_min_post"] == str(int(-math.log2(after.max())))
+    assert swap.exact_states[-1]["carrier_disturbance"] == "0"
+
+    experiment = load_module(ENTROPY / "eh04_negative_conditional_entropy.py")
+    vector = np.eye(16).flatten() / 4
+    rho = np.outer(vector, vector)
+    a = experiment.partial_trace_b(rho, 16, 16)
+    b = experiment.partial_trace_a(rho, 16, 16)
+    np.testing.assert_array_equal(a, np.eye(16) / 16)
+    np.testing.assert_array_equal(a, b)
+    point = assemble_domain_chain_proof([eh04]).exact_states[-1]
+    assert float(point["S_A_bits"]) == experiment.vn_bits(a)
+    assert float(point["H_min_A_bits"]) == -math.log2(np.linalg.eigvalsh(a).max())
+    assert float(point["S_A_given_B_bits"]) == pytest.approx(experiment.vn_bits(rho) - experiment.vn_bits(b))
+
+
+def test_entropy_models_reject_other_inputs_and_detach_from_edited_records(entropy_records):
+    for m, field in zip(entropy_records, ("H_min_tape_bits", "H_min_pre", "S_B_bits")):
+        other = {**m.object_map()[m.entry_object].witness_dict(), field: 3}
+        with pytest.raises(ValueError, match="requires the declared input"):
+            assemble_domain_chain_proof([m], initial_state=other)
+        edited = replace(m, title="Changed experiment")
+        proof = assemble_domain_chain_proof([edited])
+        assert proof.opaque_laws == (m.morphisms[0].morphism_id,)
+        assert "check_eh" not in proof.point_lean
+
+
+@LIVE
+@pytest.mark.parametrize("indexes,bits", [((0, 1), 6), ((2,), 4)])
+def test_checked_entropy_reaches_q57(entropy_records, indexes, bits):
+    records = [entropy_records[i] for i in indexes]
+    records.extend(study(mid) for mid in ("q25_sigma", "q07_multiscale", "q57_mera_holography"))
+    proof = assemble_domain_chain_proof(records)
+    assert proof.scope == "equation_witness"
+    assert proof.exact_transfers[-2]["d:hash_entropy_bits"] == str(bits)
+    assert proof.exact_transfers[-1]["d:coherence_sigma"] == f"1/{2**bits}"
+    assert proof.exact_transfers[-1]["d:composed_survival_factor"] == f"1/{4**bits}"
+    assert proof.exact_states[-1]["rt_mincut_bits"] == "1"
+    result = certify_point(proof.point_lean)
+    assert result.status == "lean_kernel_verified", result.compiler_output
+
+
+@LIVE
+@pytest.mark.parametrize("index,old,new", [
+    (0, "(1 / 16 : Rat)", "(1 / 64 : Rat)"),
+    (1, "(0 / 1 : Rat)", "(1 / 1 : Rat)"),
+    (2, "(4 / 1 : Rat)", "(0 / 1 : Rat)"),
+])
+def test_lean_rejects_false_entropy_output(entropy_records, index, old, new):
+    src = assemble_domain_chain_proof([entropy_records[index]]).point_lean
+    statement = next(line for line in src.splitlines() if line.startswith("theorem check_eh"))
+    assert statement.endswith(old + " := by")
+    altered = statement.removesuffix(old + " := by") + new + " := by"
+    assert not certify_point(src.replace(statement, altered)).passed
+
+
+@pytest.fixture(scope="module")
+def runtime():
+    return mechanism_from_json(ENTROPY / "eh10_runtime_readout_decoupling.mechanism.json")
+
+
+def test_eh10_replays_original_circuit_and_compares_both_routes(runtime):
+    experiment = load_module(ENTROPY / "eh10_moonshot_handoff_and_decoupling.py")
+    result = experiment.verify_runtime_readout_decoupling(np.random.default_rng(1010))
+    assert result["max_fine_correlator_err"] < 1e-13
+    assert result["dirty_tape_restore_trace_dist"] < 1e-13
+    assert result["harlow_hayden_decode_calls_during_runtime"] == 0
+    assert result["formalgen_runtime_to_macro_query_accepted"]
+    assert result["formalgen_runtime_to_micro_decode_pruned"]
+    claim = runtime.commutativity_claims[0]
+    direct = assemble_domain_chain_proof([runtime], [claim.path_a])
+    borrowed = assemble_domain_chain_proof([runtime], [claim.path_b])
+    assert direct.scope == borrowed.scope == "equation_witness"
+    assert direct.exact_states[-1] == borrowed.exact_states[-1] == {
+        "runtime_fid_ok": "1", "query_bits": "1",
+    }
+    assert direct.bound_certificate_sha256 != borrowed.bound_certificate_sha256
+    assert float(borrowed.exact_states[1]["fine_corr_fid"]) == result["end_state_fidelity"]
+    assert borrowed.exact_states[1]["macro_invariant_out"] == "1"
+
+
+def test_eh10_borrowed_assumption_is_local_to_its_route(runtime, entropy_records):
+    six_bits = {"H_min_tape_bits": 6}
+    claim = runtime.commutativity_claims[0]
+    with pytest.raises(ValueError, match="requires the declared input"):
+        assemble_domain_chain_proof([runtime], [claim.path_b], initial_state=six_bits)
+    direct = assemble_domain_chain_proof([entropy_records[0], runtime])
+    assert direct.scope == "equation_witness" and direct.exact_states[-2]["H_min_tape_bits"] == "6"
+    edited = replace(runtime, commutativity_claims=())
+    assert len(record_obligations(edited).opaque_laws) == 3
+
+
+@LIVE
+def test_eh10_lean_checks_entire_tape_and_rejects_broken_gate(runtime):
+    proof = record_obligations(runtime)
+    assert len(proof.evaluated_laws) == 3 and not proof.opaque_laws
+    src = proof.lean(runtime.sha256())
+    assert src.count("theorem check_eh10_tape") == 1
+    assert certify_point(src).status == "lean_kernel_verified"
+    damaged = src.replace("let next := c ^^ a", "let next := c")
+    assert damaged != src and not certify_point(damaged).passed

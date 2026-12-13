@@ -169,6 +169,7 @@ class CertifiedChainProof:
     opaque_laws: Tuple[str, ...]
     evaluated_laws: Tuple[str, ...]
     point_lean: str
+    opaque_steps: Tuple[Tuple[str, str], ...] = ()
 
 
 def validate_mechanism_diagram(mech: MechanismRecord) -> List[str]:
@@ -255,6 +256,7 @@ def assemble_domain_chain_proof(
     bindings = []
     states = []
     obligations = Obligations()
+    opaque_steps = []
     incoming = None if initial_state is None else {k: rational(v) for k, v in initial_state.items()}
 
     for idx, mech in enumerate(mechanisms):
@@ -320,6 +322,7 @@ def assemble_domain_chain_proof(
             dst = objects[law.dst]
             computed = obligations.evaluate(law, state, dst, record=mech)
             if computed is None:
+                opaque_steps.append((mech.mechanism_id, step))
                 # This provides a domain witness only. It cannot establish
                 # that an opaque law takes the preceding input to this point.
                 if proposal and i == len(composed.path) - 1 and not dst.nonlinear_constraints:
@@ -402,6 +405,7 @@ def assemble_domain_chain_proof(
         opaque_laws=tuple(obligations.opaque_laws),
         evaluated_laws=tuple(obligations.evaluated_laws),
         point_lean=obligations.lean(bound),
+        opaque_steps=tuple(opaque_steps),
     )
 
 

@@ -18,7 +18,7 @@ from formalgen import (
     MechanismRecord, MorphismSpec, NonlinearConstraint, ObjectSpec, assemble_domain_chain_proof,
     audit_evidence_file, audit_theory_directory, certify_point, check_joint_feasibility,
     fault_check_mutation, find_lean_binary, match_object_interfaces, record_obligations,
-    source_review,
+    sha256_record, source_review,
 )
 from formalgen.loader import mechanism_from_json, mechanism_from_text, mechanism_to_json
 
@@ -240,6 +240,66 @@ def test_membership_independent_of_display_and_traversal_caps(tmp_path):
     assert result["isolated_mechanisms"] == []
     capped = CompositionalGraph(mechanisms).enumerate_certified_chains(max_chains=1)
     assert capped["truncated"] and len(capped["chained_mechanisms"]) == 42
+
+
+def test_graph_checks_beyond_sample_and_fails_without_lean(monkeypatch):
+    monkeypatch.setattr("formalgen.lean_certifier.find_lean_binary", lambda: None)
+    # Four interchangeable records give 12 pairs and 24 triples.
+    mechanisms = [model(name) for name in "abcd"]
+    monkeypatch.setattr(cli, "_collect_mechanisms", lambda: (mechanisms, [], []))
+    code, graph = cli.run_graph()
+    assert code == 0 and "verification" not in graph
+    assert len(graph["sample_chains"]) == 20 and graph["screened_chain_count"] == 36
+    code, graph = cli.run_graph(verify=True)
+    report = graph["verification"]
+    assert code == 1 and not report["passed"]
+    assert report["checked"] == report["failed"] == 36 and not report["certified"]
+    assert len({r["chain_id"] for r in report["chains"]}) == 36
+    assert all("live Lean" in r["reason"] for r in report["chains"])
+    assert report["verified_witnesses_sha256"] == sha256_record({})
+
+
+@LIVE_LEAN
+def test_graph_verifies_long_paths_and_distinguishes_opaque_steps(monkeypatch, capsys):
+    # Two different mechanisms both call their opaque law "step".
+    mechanisms = [model(name, "empirical" if name in "ad" else "x = x",
+                        src=obj("in", f"wire{i}"), dst=obj("out", f"wire{i+1}"))
+                  for i, name in enumerate("abcd")]
+    monkeypatch.setattr(cli, "_collect_mechanisms", lambda: (mechanisms, [], []))
+    assert cli.main(["graph", "--verify", "--all-lengths", "--json"]) == 0
+    graph = json.loads(capsys.readouterr().out)
+    report = graph["verification"]
+    assert graph["chains_by_length"] == {"2": 3, "3": 2, "4": 1}
+    assert report["checked"] == report["certified"] == 6 and not report["failed"]
+    assert report["equation_witness"] == 1 and report["interface_witness"] == 5
+    assert [r["mechanisms"] for r in report["chains"] if r["equation_witness_verified"]] == [["b", "c"]]
+    assert report["opaque_steps"] == [
+        {"mechanism_id": name, "morphism_id": "step", "affected_chains": 3, "only_gap_chains": 2}
+        for name in "ad"
+    ]
+    assert report["record_set_sha256"] == sha256_record({m.mechanism_id: m.sha256() for m in mechanisms})
+    assert report["verified_witnesses_sha256"] == sha256_record({
+        r["chain_id"]: r["bound_certificate_sha256"] for r in report["chains"]
+    })
+    assert all(len(r["receipt_hash"]) == 64 and not r["receipt_errors"] for r in report["chains"])
+    assert cli.main(["graph", "--require-equations"]) == 1
+    assert "verified equation witness" in capsys.readouterr().out
+
+
+@LIVE_LEAN
+def test_graph_verification_fails_on_truncation_or_changed_witness(monkeypatch):
+    mechanisms = [model(), model("b")]
+    monkeypatch.setattr(cli, "_collect_mechanisms", lambda: (mechanisms, [], []))
+    monkeypatch.setattr(cli, "GRAPH_MAX_CHAINS", 1)
+    code, graph = cli.run_graph(verify=True)
+    assert graph["truncated"] and graph["verification"]["certified"] == 1
+    assert code == 1 and "truncated" in graph["verification"]["failures"][0]
+
+    chains = CompositionalGraph(mechanisms).enumerate_certified_chains(include_paths=True)
+    chains["screened_paths"][0]["bound_certificate_sha256"] = "0" * 64
+    report = cli._verify_graph(mechanisms, chains, require_equations=False)
+    assert not report["passed"] and report["failed"] == report["equation_witness"] == 1
+    assert "witness changed" in report["chains"][0]["reason"]
 
 
 @pytest.mark.parametrize("damage", ["payload", "lock", "upstream", "numeric", "record"])

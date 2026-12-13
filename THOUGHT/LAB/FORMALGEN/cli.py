@@ -19,7 +19,8 @@ Subcommands
 
 ``graph``
     Fig. 5 pruning metrics plus screened chain candidates over the corpus and
-    every discovered mechanism file (deduplicated by ``mechanism_id``).
+    every discovered mechanism file (deduplicated by ``mechanism_id``). With
+    --verify, reassemble and kernel-check every screened path.
 
 ``chain``
     Check an ordered path and report exact transfers and Lean proof scope.
@@ -37,6 +38,7 @@ import argparse
 import json
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
@@ -64,7 +66,7 @@ from formalgen.loader import (  # noqa: E402
     mechanism_from_text,
 )
 from formalgen.pipeline import FormalGenPipeline  # noqa: E402
-from formalgen.schema import MechanismRecord  # noqa: E402
+from formalgen.schema import MechanismRecord, sha256_record  # noqa: E402
 from formalgen.typing_and_feasibility import canonical_wire_vocabulary  # noqa: E402
 
 SAVANT_CUSTODY_CHAIN: Tuple[str, ...] = (
@@ -262,27 +264,107 @@ def _chain_row(pipeline: FormalGenPipeline) -> Dict[str, Any]:
     }
 
 
-def _graph_payload(mechanisms: Sequence[MechanismRecord]) -> Dict[str, Any]:
+def _verify_graph(
+    mechanisms: Sequence[MechanismRecord], chains: Dict[str, Any], require_equations: bool
+) -> Dict[str, Any]:
+    """Check all screened paths in one registry, independently of the display sample."""
+    pipeline = FormalGenPipeline()
+    registrations = [_register(pipeline, mech, None) for mech in mechanisms]
+    failures = _failure_rows(registrations)
+    for row in registrations:
+        if row["accepted"] and not row["lean_kernel_verified"]:
+            failures.append(f"{row['mechanism_id']}: live Lean verification required")
+    if chains["truncated"]:
+        failures.append("Chain enumeration was truncated")
+    paths = chains["screened_paths"]
+    if not paths or len(paths) != chains["screened_chain_count"]:
+        failures.append("Expected a nonempty path list covering every screened chain")
+
+    rows = []
+    witnesses = {}
+    affected = Counter()
+    only_gap = Counter()
+    scopes = Counter()
+    for path in paths:
+        result = pipeline.certify_chain(path["mechanisms"])
+        chain_id = result["chain_id"]
+        digest = result.get("bound_certificate_sha256")
+        reason = result["reason"]
+        if result["certified"] and digest != path["bound_certificate_sha256"]:
+            reason = "witness changed between screening and verification"
+        if chain_id in witnesses:
+            reason = "duplicate chain identifier"
+        verified = result["certified"] and reason is None
+        steps = result.get("opaque_steps", [])
+        if verified:
+            witnesses[chain_id] = digest
+            scopes[result["scope"]] += 1
+            gaps = {tuple(step) for step in steps}
+            affected.update(gaps)
+            if len(gaps) == 1:
+                only_gap.update(gaps)
+        else:
+            failures.append(f"{chain_id}: {reason}")
+        rows.append({
+            "chain_id": chain_id, "mechanisms": path["mechanisms"],
+            "certified": verified, "reason": reason, "scope": result.get("scope"),
+            "equation_witness_verified": verified and result["equation_witness_verified"],
+            "bound_certificate_sha256": digest,
+            "lean_status": (result["lean"] or {}).get("status"),
+            "point_status": (result.get("point") or {}).get("status"),
+            "receipt_hash": (result["canonical_receipt"] or {}).get("receipt_hash"),
+            "receipt_errors": result["receipt_errors"],
+            "opaque_steps": steps,
+            "unresolved_conditions": result.get("unresolved_conditions", []),
+        })
+    if require_equations and not all(row["equation_witness_verified"] for row in rows):
+        failures.append("Every screened chain must have a verified equation witness")
+    return {
+        "passed": not failures, "failures": failures, "require_equations": require_equations,
+        "record_set_sha256": sha256_record({m.mechanism_id: m.sha256() for m in mechanisms}),
+        "verified_witnesses_sha256": sha256_record(witnesses),
+        "checked": len(rows), "certified": len(witnesses), "failed": len(rows) - len(witnesses),
+        "equation_witness": scopes["equation_witness"],
+        "interface_witness": scopes["interface_witness"],
+        "opaque_steps": [
+            {"mechanism_id": mid, "morphism_id": law, "affected_chains": affected[mid, law],
+             "only_gap_chains": only_gap[mid, law]}
+            for mid, law in sorted(affected, key=lambda k: (-only_gap[k], -affected[k], k))
+        ],
+        "chains": rows,
+    }
+
+
+def _graph_payload(
+    mechanisms: Sequence[MechanismRecord], *, verify: bool = False,
+    require_equations: bool = False, all_lengths: bool = False,
+) -> Dict[str, Any]:
     graph = CompositionalGraph(mechanisms)
     benchmark = graph.benchmark_pruning()
+    verify = verify or require_equations
     chains = graph.enumerate_certified_chains(
-        max_length=GRAPH_MAX_LENGTH, max_chains=GRAPH_MAX_CHAINS
+        max_length=max(2, len(mechanisms)) if all_lengths else GRAPH_MAX_LENGTH,
+        max_chains=GRAPH_MAX_CHAINS, include_paths=verify,
     )
-    return {
+    payload = {
         "mechanisms": [mech.mechanism_id for mech in mechanisms],
         "mechanism_count": len(mechanisms),
         "benchmark": benchmark,
-        "chains_by_length": dict(chains["chains_by_length"]),
+        "chains_by_length": {k: n for k, n in chains["chains_by_length"].items() if n or not all_lengths},
         "total_certified_chains": chains["total_certified_chains"],
         "chain_scope": chains["chain_scope"],
         "screened_chain_count": chains["screened_chain_count"],
         "chains_with_unresolved_conditions": chains["chains_with_unresolved_conditions"],
         "compositional_boundary_edges": chains["compositional_boundary_edges"],
         "rejected_chain_count": chains["rejected_chain_count"],
+        "rejected_samples": chains["rejected_samples"],
         "truncated": chains["truncated"],
         "max_length": chains["max_length"],
         "sample_chains": list(chains["sample_chains"]),
     }
+    if verify:
+        payload["verification"] = _verify_graph(mechanisms, chains, require_equations)
+    return payload
 
 
 def _collect_mechanisms() -> Tuple[List[MechanismRecord], List[Dict[str, str]], List[str]]:
@@ -643,15 +725,19 @@ def run_check(paths: Sequence[str], changed: bool, skip_corpus: bool) -> Tuple[i
     return _check_full(skip_corpus)
 
 
-def run_graph() -> Tuple[int, Dict[str, Any]]:
+def run_graph(
+    *, verify: bool = False, require_equations: bool = False, all_lengths: bool = False
+) -> Tuple[int, Dict[str, Any]]:
     mechanisms, discovered, failures = _collect_mechanisms()
-    graph = _graph_payload(mechanisms)
+    graph = _graph_payload(mechanisms, verify=verify, require_equations=require_equations,
+                           all_lengths=all_lengths)
     benchmark = graph["benchmark"]
     passed = (
         not failures
         and graph["mechanism_count"] > 0
         and benchmark["compositional_edge_count"] > 0
-        and graph["total_certified_chains"] > 0
+        and graph["screened_chain_count"] > 0
+        and ("verification" not in graph or graph["verification"]["passed"])
     )
     return (
         0 if passed else 1,
@@ -889,8 +975,20 @@ def _print_graph(payload: Dict[str, Any]) -> None:
         f"boundary_edges={payload['compositional_boundary_edges']} "
         f"rejected={payload['rejected_chain_count']}"
     )
-    for chain in payload["sample_chains"]:
-        print(f"[formalgen]   chain[{chain['length']}]: {chain['chain_id']}")
+    if "verification" in payload:
+        report = payload["verification"]
+        print(f"[formalgen] verified={report['certified']}/{report['checked']} "
+              f"equations={report['equation_witness']} interfaces={report['interface_witness']} "
+              f"failed={report['failed']}")
+        print(f"[formalgen] verified witness set SHA256 {report['verified_witnesses_sha256']}")
+        for step in report["opaque_steps"][:5]:
+            print(f"[formalgen]   {step['mechanism_id']}.{step['morphism_id']} "
+                  f"only_gap={step['only_gap_chains']} affected={step['affected_chains']}")
+        for failure in report["failures"]:
+            print(f"[formalgen] FAIL: {failure}")
+    else:
+        for chain in payload["sample_chains"]:
+            print(f"[formalgen]   chain[{chain['length']}]: {chain['chain_id']}")
     print(f"[formalgen] {'PASS' if payload['passed'] else 'FAIL'}")
 
 
@@ -1004,6 +1102,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     graph = subparsers.add_parser("graph", help="Fig. 5 pruning metrics and screened candidates")
+    graph.add_argument("--verify", action="store_true", help="kernel-check every screened chain")
+    graph.add_argument("--require-equations", action="store_true",
+                       help="verify all screened chains and fail if any selected law is opaque")
+    graph.add_argument("--all-lengths", action="store_true",
+                       help="traverse paths of distinct mechanisms beyond pairs and triples")
     graph.add_argument("--json", dest="json_output", action="store_true", help="strict JSON output")
 
     chain = subparsers.add_parser("chain", help="check an ordered path at an exact witness")
@@ -1040,7 +1143,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 _print_check(payload)
             return code
         if args.command == "graph":
-            code, payload = run_graph()
+            code, payload = run_graph(verify=args.verify, require_equations=args.require_equations,
+                                      all_lengths=args.all_lengths)
             if args.json_output:
                 emit_json(payload)
             else:
