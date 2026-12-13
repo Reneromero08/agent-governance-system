@@ -25,7 +25,7 @@ from loop import Gate, worker
 from mixed import after_survey
 from reframe import cycle
 
-FIT = "127982ca6b8a8937090fc4e629abb580749bbf80f7a221fd7f87b4129289dae5"
+FIT = "d7bc1e603478ae3306a47ec70dd446d88452cd0c87242709d213119ad233fc7f"
 LOCK = "f3606b9c1018d5ed36c127de7fd6009a1fa972b2ac6f75f74edcdfca8021c809"
 SOURCES = ("trial.py", "blind.py", "devices.py", "study.py", "Coordinate.lean", "fit.json",
            "editor.holo", "editor.py", "labio.py", "../SHA256SUMS")

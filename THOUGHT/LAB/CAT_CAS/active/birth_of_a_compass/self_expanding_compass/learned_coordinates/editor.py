@@ -106,13 +106,15 @@ def choose(table, obs):
         if action is None:
             reason = "stop"
             break
-        cols = apply(cols, action)
-        if cols in seen:
+        proposed = apply(cols, action)
+        if proposed in seen:
             reason = "cycle guard"
             break
+        cols = proposed
         seen.add(cols)
         trace.append(list(action))
     edited = dict(obs, response=list(columns(cols, size)))
+    check(edited == transform(obs, trace), "Returned frame disagrees with its trace")
     return edited, dict(trace=trace, inspected=inspected, reason=reason)
 
 

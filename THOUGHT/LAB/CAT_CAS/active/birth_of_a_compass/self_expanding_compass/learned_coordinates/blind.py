@@ -19,7 +19,7 @@ from geometry import import_memory
 from ledger import ident, pack, residual, span
 from pointer import algebra, generate, scores
 
-EDITOR = "9de8abf4a7f9be915dca4e59df4ec2d5095a235d4884676a98b009182992082f"
+EDITOR = "41c9077f556da794dccc4687281daf892b62b3016a0c90413d7f18afa1813e69"
 METHODS = ("learned", "fixed", "initial", "conjugate", "erased", "local", "full", "algebra")
 
 
