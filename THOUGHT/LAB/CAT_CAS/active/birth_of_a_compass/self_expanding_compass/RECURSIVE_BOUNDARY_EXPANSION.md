@@ -396,6 +396,31 @@ applies whenever the minimum is independent of the placement.
 Can an observer synthesize an informative reading from the
 timing of purchases while keeping the optimal total intact?
 
+## When to read a constant-price computation
+
+The [timing study](timed_receipts/REPORT.md) gave the reader
+access to one chosen bit of the depth counter during required
+work. At rank four seven readings identified all 128 price
+classes at no additional purchases. Original job order with
+optimized readings matched it. At rank three the one-bit
+limit per job left four cost classes dependent on one binary
+answer. The [capacity test](timed_receipts/required_bits.py)
+located the job from predictions and selected a second
+instant there. A fifth bit spent elsewhere changed nothing.
+At the selected instant it enabled all 6,016 deferred
+certificates, up from 4,288. The new counter access and
+permission to allocate two readings to one job were supplied.
+The inherited weights remain those of the cost probe extension.
+
+Next test combined capacity limits that a single omission
+cannot expose. Make the learner detect that its current
+explanation is insufficient, propose a stronger test and
+earn a reversible update only if it transfers. Change job
+families and search geometry, and keep all scored instances
+outside fitting. Demand controls with the same total number
+of bits, both exact and cheap placement mechanisms, and
+an independent check of every proposed obstruction.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
