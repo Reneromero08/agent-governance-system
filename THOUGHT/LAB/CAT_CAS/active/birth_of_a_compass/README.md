@@ -328,6 +328,14 @@ even perfect information could no longer pay earned 0.001589 per
 use after fees. Independently assigning the same training lengths
 earned 0.000510. For a single use, declining before training is optimal.
 
+[What survives a lost origin](lost_origin/README.md) separates detecting
+a failure from explaining it. Every old pair gives the same law for
+a random origin on one word and two independent words. Holding a word
+fixed for four readings breaks the tie. With whole laps, a second test
+isolates arrangement from counts. On fresh scrambled paths it recognized
+count-only agreement in 341 of 352 cases and improved predictions on
+new words, at the cost of more readings.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

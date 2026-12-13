@@ -1,0 +1,48 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "dependencies": {
+    "allOldPlans": [
+      "propext",
+      "Quot.sound"
+    ],
+    "anyThree": [
+      "propext"
+    ],
+    "changesJoint": [
+      "propext"
+    ],
+    "forecastBounds": [],
+    "fourthCell": [
+      "propext"
+    ],
+    "garbling": [
+      "propext"
+    ],
+    "prefixBound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "samePair": [
+      "propext"
+    ],
+    "survivingSignal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "twoGates": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "generation": "FormalGen kernel verification and direct Lean",
+  "hashes": {
+    "Origin.lean": "0f0cf36f9830f5d542242e581bc6d177c3656f44f84a6114e80c7373f2d1a77f",
+    "audit.json": "b3b04e16cebeb4b341c4d6d4d0ee31a5e612a519a6fb3d9d2b33be381414b03f",
+    "minimum.json": "47ed3ae1a8d783bc6dcb95d8d793750b3b1bc56dcd048753c6fee86addb3bf42",
+    "partial_scores.json": "4c354100af1c73196f97d634f3193c6b0a8937599b564d134f22811f65d398ce",
+    "proof_origin.py": "b55874669558bdcd57b50f083212469def3249c65bfe66e1cb9997d714f5c35e",
+    "transfer.json": "f1e2d8316cfae2dfbb08bf1e9aeec4d78bbfc4ea76f432008b750ce96f333105"
+  },
+  "lock": "d0b8a3dd882350e8bf80cf51507274287f0dd21cb72d99439e7565ee17b49c5a",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

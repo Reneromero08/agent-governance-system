@@ -1,0 +1,110 @@
+{
+  "hashes": {
+    "partial_lock.json": "16f10b128afecf6cad3456beba672f62effdd0960aa9e0656217071027018a4f",
+    "score_partial.py": "1618987b614675e414c7a8115ae12d7e07e2e051125311a590d1234f91ea238d",
+    "transfer.json": "f1e2d8316cfae2dfbb08bf1e9aeec4d78bbfc4ea76f432008b750ce96f333105"
+  },
+  "three": {
+    "C": {
+      "answers": {
+        "?": 8,
+        "C": 341,
+        "I": 2,
+        "R": 1
+      },
+      "decision_gain": 0.011869507412,
+      "fees": {
+        "mean_bits": 4402.5,
+        "mean_fee": 0.44025,
+        "median_bits": 3960.0,
+        "n": 352,
+        "total": 1549680
+      },
+      "mixture_gain": 0.012154620296
+    },
+    "I": {
+      "answers": {
+        "?": 4,
+        "C": 1,
+        "I": 346,
+        "R": 1
+      },
+      "decision_gain": -0.000360556528,
+      "fees": {
+        "mean_bits": 3586.5,
+        "mean_fee": 0.35865,
+        "median_bits": 3168.0,
+        "n": 352,
+        "total": 1262448
+      },
+      "mixture_gain": -0.000303674991
+    },
+    "R": {
+      "answers": {
+        "?": 0,
+        "C": 0,
+        "I": 1,
+        "R": 351
+      },
+      "decision_gain": 0.114076409908,
+      "fees": {
+        "mean_bits": 1986.0,
+        "mean_fee": 0.1986,
+        "median_bits": 1584.0,
+        "n": 352,
+        "total": 699072
+      },
+      "mixture_gain": 0.114120791147
+    }
+  },
+  "two": {
+    "C": {
+      "answers": {
+        "?": 0,
+        "C": 0,
+        "I": 329,
+        "R": 23
+      },
+      "decision_gain": -0.00583967686,
+      "fees": {
+        "mean_bits": 2509.5,
+        "mean_fee": 0.25095,
+        "median_bits": 1848.0,
+        "n": 352,
+        "total": 883344
+      }
+    },
+    "I": {
+      "answers": {
+        "?": 0,
+        "C": 0,
+        "I": 351,
+        "R": 1
+      },
+      "decision_gain": -0.000325004017,
+      "fees": {
+        "mean_bits": 1384.5,
+        "mean_fee": 0.13845,
+        "median_bits": 1188.0,
+        "n": 352,
+        "total": 487344
+      }
+    },
+    "R": {
+      "answers": {
+        "?": 0,
+        "C": 0,
+        "I": 1,
+        "R": 351
+      },
+      "decision_gain": 0.114076409908,
+      "fees": {
+        "mean_bits": 1332.0,
+        "mean_fee": 0.1332,
+        "median_bits": 1056.0,
+        "n": 352,
+        "total": 468864
+      }
+    }
+  }
+}

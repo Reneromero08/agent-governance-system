@@ -1,0 +1,27 @@
+{
+  "cases": 4224,
+  "hashes": {
+    "audit_origin.py": "011ca1b3ef53e4379edc8ba1909035c489b8be704319c94c6e9210a9a4e7536e",
+    "partial_scores.json": "4c354100af1c73196f97d634f3193c6b0a8937599b564d134f22811f65d398ce"
+  },
+  "hidden": 639540,
+  "laws": [
+    {
+      "cells": 15876,
+      "count_rank": 4,
+      "rank": 114,
+      "repeats": 1
+    },
+    {
+      "cells": 15876,
+      "count_rank": 4,
+      "rank": 114,
+      "repeats": 12
+    }
+  ],
+  "ranks": {
+    "arrangement": 110,
+    "combined": 114,
+    "count": 4
+  }
+}
