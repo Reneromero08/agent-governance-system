@@ -15,10 +15,9 @@ from scipy.signal import hilbert
 from sentence_transformers import SentenceTransformer
 
 # Path setup
-sys.path.insert(0, str(_LAB / "EIGEN_HOLO/eigen_buddy/vector_communication/lib"))
-from large_anchor_generator import ANCHOR_1024
+from EIGEN_HOLO.eigen_buddy.vector_communication.lib.large_anchor_generator import ANCHOR_777
 
-WORDS = list(ANCHOR_1024)
+WORDS = list(ANCHOR_777)
 print(f"Words: {len(WORDS)}")
 
 def complexify_eigenspace(embeddings):

@@ -151,6 +151,24 @@ def llm_api_url(default: str = "http://127.0.0.1:1234/v1") -> str:
     return os.environ.get("THOUGHT_LLM_API_URL") or _load_env_cfg().get("llm_api_url") or default
 
 
+def llm_chat_url() -> str:
+    """Resolve the chat endpoint for OpenAI-compatible model tests."""
+    return llm_api_url().rstrip("/") + "/chat/completions"
+
+
+def llm_model(default: str) -> str:
+    """Keep each runner's default unless the user explicitly selects a model."""
+    return os.environ.get("THOUGHT_LLM_MODEL", default)
+
+
+def qgt_diffgeo_library() -> Path:
+    """Find a user-selected bridge or the local build under the output root."""
+    override = os.environ.get("THOUGHT_QGT_DIFFGEO")
+    if override:
+        return Path(override).expanduser().resolve()
+    return (outputs_dir("qgt") / "libdiffgeo.so").resolve()
+
+
 def _preferred_lean_toolchain_slug() -> Optional[str]:
     tc_file = lab_root() / "CAT_CAS" / "_lib" / "lean" / "lean-toolchain"
     if tc_file.is_file():

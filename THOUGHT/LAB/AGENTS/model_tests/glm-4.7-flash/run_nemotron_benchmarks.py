@@ -20,8 +20,8 @@ if str(_LAB_ROOT) not in sys.path:
     sys.path.insert(0, str(_LAB_ROOT))
 from _lib import env_paths
 
-API_URL = env_paths.llm_api_url().rstrip("/") + "/chat/completions"
-MODEL = os.environ.get("THOUGHT_LLM_MODEL", "zai-org/glm-4.7-flash")
+API_URL = env_paths.llm_chat_url()
+MODEL = env_paths.llm_model("zai-org/glm-4.7-flash")
 OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nemotron-benchmarks")
 
 SYSTEM_PROMPT = """You are an expert reasoning assistant. You excel at logic, mathematics, coding, and analytical problem-solving.

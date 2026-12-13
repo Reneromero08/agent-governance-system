@@ -9,12 +9,6 @@
 
 #include "quantum_geometric/distributed/differential_geometry.h"
 
-#ifdef __APPLE__
-#include <Accelerate/Accelerate.h>
-#else
-#include <cblas.h>
-#endif
-
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>

@@ -290,6 +290,18 @@ def test_formula_inputs_and_generated_results(tmp_path: Path, monkeypatch: pytes
     assert (FORMULA / "data/v4/qec_precision_sweep/v8/results/v8_depol/sweep.json").is_file()
 
 
+def test_runner_model_selection(monkeypatch: pytest.MonkeyPatch) -> None:
+    paths = _load(LAB / "_lib/env_paths.py", "runner_env_paths")
+    monkeypatch.setenv("THOUGHT_LLM_API_URL", "http://localhost:5000/v1/")
+    assert paths.llm_chat_url() == "http://localhost:5000/v1/chat/completions"
+    monkeypatch.delenv("THOUGHT_LLM_MODEL", raising=False)
+    for default in ("zai-org/glm-4.7-flash", "nemotron-3-nano-30b-a3b"):
+        assert paths.llm_model(default) == default
+    for override in ("local-test", ""):
+        monkeypatch.setenv("THOUGHT_LLM_MODEL", override)
+        assert paths.llm_model("fallback") == override
+
+
 def test_relocated_import_targets() -> None:
     pipeline = LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter"
     for module in ("gguf_backend", "flat_llm_adapter"):

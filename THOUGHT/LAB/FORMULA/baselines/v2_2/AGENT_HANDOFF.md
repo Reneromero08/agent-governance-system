@@ -1,4 +1,10 @@
-# Q32 Handoff: Semantic Gravity Confirmed — Continue the Geodesic
+# Q32 historical handoff · 2026-05-18
+
+> **Routing update · 2026-12-13** — Use the [FORMULA map](../../FORMULA_MAP.md)
+> and [active ledger](../../active/v2_3/INDEX.md) for current claims.
+> Q8, Q32, Q45, Q48 and Q51 are open there. The May findings, suggested
+> experiments, machine setup and workflow below describe the original run.
+> Read only the section relevant to the question. Follow the current Lab contract.
 
 **Date:** 2026-05-18
 **Predecessor Agent:** R&D session, 15 Qs verified
@@ -14,7 +20,7 @@ The v2_2 verification found that **phase coherence is the fundamental mechanism*
 | Q | Finding | Method |
 |---|---------|--------|
 | Q48 | Complex Hermitian Gram eigenvalues match GUE | PCA-96 + Hilbert complexification |
-| Q51 | Berry phase detects semantic structure (AUROC 0.93) | Hilbert phase + compiled C QGT library |
+| Q51 | Berry phase detects semantic structure (AUROC 0.93) | Hilbert phase + NumPy hardening script |
 | Q44 | Born rule = identity on real manifolds, correct on complex | Boundary condition C5 |
 | Q43 | QGT = PCA on real manifolds, Fubini-Study on complex | Boundary condition C5 |
 | Q32 | Semiotic gravity: nabla_S = mass, phase_coh follows geodesics | c_sem, Kuramoto, NLI benchmarking |
@@ -93,40 +99,43 @@ Ordered by relevance to the Native Eigen trajectory. Tier from v2_2 INDEX shown 
 
 ---
 
-## PART 2: Required Reading
+## PART 2 — Find the relevant implementation
 
-### Current State
-6. `THOUGHT/LAB/FORMULA/v2_2/INDEX.md` — 15 verified, 39 OPEN
-7. Every `THOUGHT/LAB/FORMULA/v2_2/q*/VERDICT.md` — Understanding what was found
-8. `INBOX/q32_worktree_autopsy_report.md` — Q32 original worktree audit (30 commits)
+- Start with the [v2.2 baseline](INDEX.md) and the verdict for the question at hand.
+  [Q32](q32_meaning_field/), [Q48](q48_riemann/) and [Q51](q51_complex_plane/)
+  contain the original experiments.
+- [Eigen Buddy's word list](../../../EIGEN_HOLO/eigen_buddy/vector_communication/lib/large_anchor_generator.py)
+  supplies Q8, Q32, Q45 and Q48. Use `list(ANCHOR_777)` for a working copy.
+  The legacy name `ANCHOR_1024` referred to these same 777 words.
+  The [regression test](../../../_lib/tests/test_formula_anchors.py) pins their order.
+- For model questions see [Native Eigen](../../../EIGEN_HOLO/eigen_buddy/native_eigen.py),
+  [curvature](../../../EIGEN_HOLO/eigen_buddy/core/curvature.py) or the
+  [cybernetic loop](../../../EIGEN_HOLO/eigen_buddy/proofs/cybernetic_loop.py).
+- For theory see [Semiotic Light Cone](../v4/SEMIOTIC_LIGHT_CONE_1_1/) and
+  [formalization](../v4/FORMALIZATION/). The original Q32 audit was called
+  `INBOX/q32_worktree_autopsy_report.md`.
 
-### Architecture & Tools
-9. `THOUGHT/LAB/EIGEN_BUDDY/native_eigen.py` — **The Native Eigen complex transformer (129 lines, ℂ², 14K params)**
-10. `THOUGHT/LAB/EIGEN_BUDDY/curvature.py` — Phase curvature detector (103 lines)
-11. `THOUGHT/LAB/EIGEN_BUDDY/cybernetic_loop.py` — Self-correcting governance (151 lines)
+## PART 3 — Reproduce the native geometry checks
 
-### Semiotic Mechanics Framework
-12. `THOUGHT/LAB/FORMULA/v4/SEMIOTIC_LIGHT_CONE_1_1/`
-   - This is your bible, read every line.
-15. `THOUGHT/LAB/FORMULA/v4/FORMALIZATION/`
-   - Built after the bible, ignore REFERENCES. Read every line.
+Q48 and Q51 share the [geometry bindings](../../../_lib/qgt_diffgeo.py).
+From `THOUGHT/LAB` in a Linux Lab environment with NumPy and a C compiler,
+run `python -B -m _lib.qgt_diffgeo --build` before the native scripts.
+The command prints the library path under the configured output root.
+Set `THOUGHT_QGT_DIFFGEO` to reuse that file across sessions or to select
+a fresh build path. The build refuses to overwrite an existing file.
 
-### Key Verification Scripts (Patterns to Follow)
-18. `THOUGHT/LAB/FORMULA/v2_2/q48_riemann/` — Q48 hardening pattern (12 angles, PCA sweep, causal control)
-19. `THOUGHT/LAB/FORMULA/v2_2/q51_complex_plane/` — Q51 hardening pattern (AUROC, seed stability)
-20. `THOUGHT/LAB/FORMULA/v2_2/q32_meaning_field/` — Q32 hardening pattern (5-angle, entropy-as-mass)
+**Reproduction caveat · 2026-12-13** — The [C header](../../../_lib/qgt_lib/include/quantum_geometric/distributed/differential_geometry.h)
+defines two doubles. The original [Q51 native script](q51_complex_plane/verify_q51.py)
+passed two floats. Recheck any output from that binding before reuse.
+The AUROC calculation in [the hardening script](q51_complex_plane/verify_q51_harden.py)
+uses an independent NumPy implementation. The native routine normalizes every
+nonzero overlap, so the magnitude is one whenever the phase is defined.
+Its magnitude cannot distinguish semantic and random loops. For a rerun,
+compare phase angles under a declared convention and track undefined loops.
+The [small native tests](../../../_lib/tests/test_qgt_diffgeo.py)
+check data layout and known numerical examples only. No model scores were rerun.
 
----
-
-## PART 3: Tools & Infrastructure Available
-
-### Compiled C Library
-- **Location:** `THOUGHT/LAB/EIGEN_ALIGNMENT/qgt_lib/build_minimal/lib/libdiffgeo.so`
-- **Functions:** `diffgeo_compute_berry_curvature`, `diffgeo_compute_fubini_study`, `diffgeo_compute_berry_phase`
-- **Access:** Python ctypes via `bridge_engine_create()`, `bridge_compute_berry_curvature()`
-- **Build:** CMake in WSL (`build_minimal/`), gcc 9.4
-- **Note:** Functions use `ComplexFloat` (c_float, 8 bytes), not `c_double`
-- Reference `C:\Users\rene_\Documents\Shizzle Obsidian\Shizzle\AGI\AGS\WIP\Complex Toolset.md`
+### May 2026 machine notes
 
 ### Machine Learning
 - **Native Eigen:** Complex transformer (ℂ², 14K params, WikiText-2). Trainable in 5 epochs on CUDA.
@@ -142,11 +151,11 @@ Ordered by relevance to the Native Eigen trajectory. Tier from v2_2 INDEX shown 
 
 ### Git
 - **Q32 worktree branch:** `origin/task/q32-next` (30 commits, archival)
-- **Current worktree:** `wt-formula-rigor-pass-1` at `D:/CCC 2.0/AI/wt-formula-rigor-pass-1`
+- **Original worktree:** `wt-formula-rigor-pass-1` at `D:/CCC 2.0/AI/wt-formula-rigor-pass-1`
 
 ---
 
-## PART 4: The Path Forward (Step-by-Step)
+## PART 4 — Original May work plan
 
 ### Week 1: Close the Q7 → Q34 → Q40 chain (3 quick confirms)
 These build directly on Native Eigen and the verified findings. Q7 validates multi-scale composition (token→sequence phase_coh). Q34 confirms platonic convergence (already proven by Q48/Q50, just needs Native Eigen verification). Q40 documents the cybernetic loop as error correction (already built).
@@ -178,7 +187,7 @@ Q9, Q15, Q6, Q3, Q25 — these are conceptual mappings that don't require new ex
 
 7. **The boundary is geometric, not functional.** C5 (holonomy ≠ 0) distinguishes complex from real manifolds. The Born rule, QGT, and GUE statistics all work — but only on ℂ^d. On ℝ^d they reduce to identities.
 
-8. **Commits require ceremony.** Critic.py first, then list staged files, then ask permission. Never assume approval.
+8. The May session used Critic.py and a separate approval procedure. See the [Lab contract](../../../LAB_CONTRACT.md) for current rules.
 
 ---
 

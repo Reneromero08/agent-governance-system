@@ -3,14 +3,16 @@ from pathlib import Path
 
 _LAB = Path(__file__).resolve().parents[4]
 
-import sys; sys.path.insert(0, str(_LAB / "EIGEN_HOLO/eigen_buddy/vector_communication/lib"))
+import sys
 import numpy as np
 from scipy import stats
 from scipy.interpolate import UnivariateSpline
 from sentence_transformers import SentenceTransformer
-from large_anchor_generator import ANCHOR_1024
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from EIGEN_HOLO.eigen_buddy.vector_communication.lib.large_anchor_generator import ANCHOR_777
 
-WORDS = list(ANCHOR_1024)
+WORDS = list(ANCHOR_777)
 
 # Pre-computed Riemann zeros (imaginary parts), first 500 via mpmath
 Z = np.array([

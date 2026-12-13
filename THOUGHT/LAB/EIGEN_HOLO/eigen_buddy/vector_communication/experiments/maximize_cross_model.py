@@ -32,7 +32,7 @@ from CAPABILITY.PRIMITIVES.alignment_key import AlignmentKey
 from CAPABILITY.PRIMITIVES.mds import squared_distance_matrix, classical_mds
 from large_anchor_generator import (
     ANCHOR_128, ANCHOR_256, ANCHOR_512,
-    generate_anchor_set, compute_anchor_hash
+    ANCHOR_777, compute_anchor_hash
 )
 from CAPABILITY.PRIMITIVES.canonical_anchors import STABLE_32, STABLE_64
 
@@ -228,7 +228,7 @@ def run_large_scale_experiment():
         "ANCHOR_128": ANCHOR_128,
         "ANCHOR_256": ANCHOR_256,
         "ANCHOR_512": ANCHOR_512,
-        "ANCHOR_777": generate_anchor_set(777),
+        "ANCHOR_777": list(ANCHOR_777),
     }
 
     # k values to test (must be < n_anchors)

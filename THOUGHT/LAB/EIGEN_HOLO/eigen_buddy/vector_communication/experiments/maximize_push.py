@@ -25,7 +25,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[6]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from CAPABILITY.PRIMITIVES.alignment_key import AlignmentKey
-from large_anchor_generator import ANCHOR_256, ANCHOR_512, generate_anchor_set
+from large_anchor_generator import ANCHOR_256, ANCHOR_512, ANCHOR_777
 
 
 # Setup
@@ -129,12 +129,11 @@ def main():
 
     # Large anchor sets
     ANCHOR_512_clean = ANCHOR_512[:512]
-    ANCHOR_777 = generate_anchor_set(777)
 
     anchor_sets = {
         "ANCHOR_256": ANCHOR_256[:256],
         "ANCHOR_512": ANCHOR_512_clean,
-        "ANCHOR_777": ANCHOR_777,
+        "ANCHOR_777": list(ANCHOR_777),
     }
 
     k_values = [64, 96, 128, 192, 256]

@@ -10,7 +10,6 @@ import requests
 import json
 import sys
 import re
-import os
 from pathlib import Path
 from typing import Optional, Dict, Any
 
@@ -21,8 +20,8 @@ if str(_LAB_ROOT) not in sys.path:
     sys.path.insert(0, str(_LAB_ROOT))
 from _lib import env_paths
 
-API_URL = env_paths.llm_api_url().rstrip("/") + "/chat/completions"
-MODEL = os.environ.get("THOUGHT_LLM_MODEL", "nemotron-3-nano-30b-a3b")
+API_URL = env_paths.llm_chat_url()
+MODEL = env_paths.llm_model("nemotron-3-nano-30b-a3b")
 MAX_ITERATIONS = 10
 
 SYSTEM_PROMPT = """You are a computational assistant with Python access. USE THE TOOL IMMEDIATELY.

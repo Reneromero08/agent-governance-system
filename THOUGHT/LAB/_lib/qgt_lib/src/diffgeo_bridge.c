@@ -1,6 +1,11 @@
 // Thin bridge: exposes diffgeo_ functions as a shared library
 #include "quantum_geometric/distributed/differential_geometry.h"
 
+// Reject older float-pair bindings before passing arrays across the ABI.
+size_t bridge_complex_size(void) {
+    return sizeof(ComplexDouble);
+}
+
 diffgeo_engine_t* bridge_engine_create(void) {
     return diffgeo_engine_create();
 }

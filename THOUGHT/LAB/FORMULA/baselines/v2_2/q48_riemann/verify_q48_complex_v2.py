@@ -10,10 +10,11 @@ from scipy.interpolate import UnivariateSpline
 from scipy.signal import hilbert
 from sentence_transformers import SentenceTransformer
 
-sys.path.insert(0, str(_LAB / "EIGEN_HOLO/eigen_buddy/vector_communication/lib"))
-from large_anchor_generator import ANCHOR_1024
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from EIGEN_HOLO.eigen_buddy.vector_communication.lib.large_anchor_generator import ANCHOR_777
 
-WORDS = list(ANCHOR_1024)
+WORDS = list(ANCHOR_777)
 rz = np.array(json.load(open(Path(__file__).resolve().with_name("zeros_500.json"))))
 rz_sp = np.diff(rz) / (2 * np.pi); rz_sp /= rz_sp.mean()
 

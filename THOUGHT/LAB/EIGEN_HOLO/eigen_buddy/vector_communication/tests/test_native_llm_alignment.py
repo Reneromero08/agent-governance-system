@@ -33,8 +33,7 @@ spec.loader.exec_module(lag)
 ANCHOR_512 = lag.ANCHOR_512
 ANCHOR_256 = lag.ANCHOR_256
 
-# Generate ANCHOR_777 (all available words)
-ANCHOR_777 = lag.generate_anchor_set(777)
+ANCHOR_777 = list(lag.ANCHOR_777)
 
 OLLAMA_URL = "http://localhost:11434"
 SESSION = requests.Session()

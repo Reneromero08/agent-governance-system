@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Generate Large Anchor Sets for Cross-Model Alignment Research.
 
-Creates anchor sets of various sizes (500, 1000, 2000) using
-common English words across diverse semantic categories.
+Eigen Buddy and FORMULA share 777 ordered words. The smaller sets are
+prefixes. Existing results depend on both the words and their positions.
 
 Usage:
     python large_anchor_generator.py
 """
 
 import hashlib
-from typing import List
+from typing import List, Sequence
 
 # =============================================================================
 # EXPANDED ANCHOR SETS
@@ -192,8 +192,8 @@ VALUE_QUALITY = [
 ]
 
 
-def compute_anchor_hash(anchors: List[str]) -> str:
-    """Compute deterministic hash of anchor set."""
+def compute_anchor_hash(anchors: Sequence[str]) -> str:
+    """Legacy membership hash. Sorting makes this insensitive to word order."""
     canonical = "\n".join(sorted(anchors))
     full_hash = hashlib.sha256(canonical.encode('utf-8')).hexdigest()
     return full_hash[:16]
@@ -234,7 +234,12 @@ def generate_anchor_set(size: int) -> List[str]:
 ANCHOR_128 = generate_anchor_set(128)
 ANCHOR_256 = generate_anchor_set(256)
 ANCHOR_512 = generate_anchor_set(512)
-ANCHOR_1024 = generate_anchor_set(1024)
+ANCHOR_777 = tuple(generate_anchor_set(777))
+ANCHOR_777_ORDER_SHA256 = hashlib.sha256("\n".join(ANCHOR_777).encode("utf-8")).hexdigest()
+
+# Older experiments used the requested size as a name. Keep their mutable
+# list separate from the shared vocabulary and preserve the old set hash.
+ANCHOR_1024 = list(ANCHOR_777)
 
 # Compute hashes
 ANCHOR_128_HASH = compute_anchor_hash(ANCHOR_128)
@@ -252,7 +257,7 @@ if __name__ == "__main__":
         ("ANCHOR_128", ANCHOR_128),
         ("ANCHOR_256", ANCHOR_256),
         ("ANCHOR_512", ANCHOR_512),
-        ("ANCHOR_1024", ANCHOR_1024),
+        ("ANCHOR_777", ANCHOR_777),
     ]:
         print(f"\n{name}:")
         print(f"  Count: {len(anchors)}")
@@ -260,4 +265,4 @@ if __name__ == "__main__":
         print(f"  First 10: {anchors[:10]}")
         print(f"  Last 10: {anchors[-10:]}")
 
-    print(f"\n\nTotal unique words available: {len(generate_anchor_set(9999))}")
+    print(f"\nOrdered vocabulary SHA-256: {ANCHOR_777_ORDER_SHA256}")

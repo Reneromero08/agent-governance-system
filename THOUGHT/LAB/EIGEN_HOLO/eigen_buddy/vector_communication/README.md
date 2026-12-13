@@ -33,7 +33,7 @@ for transfer measurements independent of this ordering.
 | Task | Files |
 | --- | --- |
 | Inspect the channel and sweeps | [Channel](lib/vector_channel.py), [sweep](lib/vector_channel_sweep.py) and [experiments](experiments/) |
-| Inspect anchor generation | [Generator](lib/large_anchor_generator.py) defines `ANCHOR_512`. The sweep calls `generate_anchor_set(777)`. |
+| Inspect anchor generation | [Generator](lib/large_anchor_generator.py) owns the ordered `ANCHOR_777` tuple shared with [FORMULA](../../../FORMULA/baselines/v2_2/AGENT_HANDOFF.md). Use `list(ANCHOR_777)` for local edits. The legacy `ANCHOR_1024` list has the same 777 words. |
 | Inspect shared transport | [Vector packets](../../../../../CAPABILITY/PRIMITIVES/vector_packet.py), [canonical anchors](../../../../../CAPABILITY/PRIMITIVES/canonical_anchors.py) and [bridge](../../../../../CAPABILITY/PRIMITIVES/llm_vector_bridge.py) |
 | Trace reported runs | [Test scripts](tests/), [saved data](results/), [reports](reports/) and [session transcripts](transcripts/) |
 

@@ -6,9 +6,10 @@ _LAB = Path(__file__).resolve().parents[4]
 import sys, numpy as np
 from scipy.signal import hilbert
 from sentence_transformers import SentenceTransformer
-sys.path.insert(0,str(_LAB / "EIGEN_HOLO/eigen_buddy/vector_communication/lib"))
-from large_anchor_generator import ANCHOR_1024
-WORDS=list(ANCHOR_1024)
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from EIGEN_HOLO.eigen_buddy.vector_communication.lib.large_anchor_generator import ANCHOR_777
+WORDS = list(ANCHOR_777)
 
 SEMANTIC_GROUPS = {
     "dog":["cat","puppy","bark","pet","animal","tail","bone","wolf"],

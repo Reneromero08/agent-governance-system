@@ -34,8 +34,8 @@ if str(_LAB_ROOT) not in sys.path:
 from _lib import env_paths
 
 # Configuration for glm-4.7-flash
-API_URL = env_paths.llm_api_url().rstrip("/") + "/chat/completions"
-MODEL = os.environ.get("THOUGHT_LLM_MODEL", "zai-org/glm-4.7-flash")
+API_URL = env_paths.llm_chat_url()
+MODEL = env_paths.llm_model("zai-org/glm-4.7-flash")
 MAX_ITERATIONS = 10
 
 SYSTEM_PROMPT = """You are a computational assistant with extensive tool access.
