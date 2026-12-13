@@ -18,6 +18,15 @@ The next test must separate improvements in the learning procedure
 from the effect of fitting a new prior. The independent fourth family
 has not been used.
 
+In the [joint instrument experiment](joint_invention/REPORT.md),
+three native tables separated 128 signed orientations that all old
+questions conflated. Both new cues were correct on every one of the
+768 deployments. The broader table primitive was supplied. The same
+local edit algorithm can work well from random starts. Use that
+control in the next discovery comparison. This study included a
+development fix to preserve the old rounding decisions and is
+separate from the uninterrupted lineage.
+
 > Starting from the verified Compass, produce three successive generations
 > that each diagnose a failure, invent and validate a reusable change, and
 > pass it on through `.holo` without a human supplying the next repair.
