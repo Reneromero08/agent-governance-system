@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six switches, 63 cancellations · Compass</title>
+<!--
+FRAME: calibration
+CARRIER: catalytic_tape
+REPRO: python -B run.py check
+MOONSHOT_BRANCH: birth_of_a_compass
+CORE_TARGET: Q31 and Q34, learn to complete a diagnostic from its own incomplete results
+BRANCH_STATUS: OPEN
+OFF_MOONSHOT: finite binary response matrices, software only
+-->
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:dark; --ink:#eef5f7; --dim:#aac0cf; --sea:#58e3c6; --orange:#ffc47d; --line:#2d4251 }
+body { margin:0; color:var(--ink); background:#0a151f; font:16px/1.5 system-ui,sans-serif }
+main { max-width:1150px; margin:auto; padding:clamp(15px,4vw,54px) }
+header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line) }
+small, header, label { font:600 12px/1.4 ui-monospace,monospace; letter-spacing:.08em; color:var(--dim) }
+h1 { margin:.48em 0 .26em; line-height:1.12; font-size:clamp(29px,5vw,52px); letter-spacing:-.04em }
+h2 { font-size:21px; margin:0 0 6px }
+p { color:var(--dim); margin:.4rem 0 1rem; max-width:74ch }
+em { color:var(--sea); font-style:normal }
+.cols { display:grid; grid-template-columns:1.65fr 1fr; gap:clamp(24px,4vw,56px); margin:32px 0 }
+section { min-width:0 }
+button { cursor:pointer; border:1px solid var(--line); color:var(--ink); background:#152633; font:inherit; border-radius:6px }
+button:hover,button:focus-visible { outline:2px solid white; outline-offset:1px }
+#rows { display:grid; gap:5px; width:100% }
+.row { display:grid; gap:clamp(2px,.45vw,5px); grid-template-columns:2.1fr repeat(16,1fr); align-items:center; text-align:center; font:600 clamp(11px,1.25vw,14px)/1.2 ui-monospace,monospace; width:100%; padding:7px 5px; color:var(--dim) }
+.row[aria-pressed=true] { color:var(--sea); border-color:#488c89; background:#112c32 }
+.row b { display:grid; place-items:center; color:#8197a7; height:clamp(18px,2.3vw,26px); border-radius:3px; background:#1b303f }
+.row b.on { background:#547787; color:white }
+.row[aria-pressed=true] b.on { background:var(--sea); color:#0e2426 }
+#out { margin-top:.6rem; border-top:1px solid var(--line); padding-top:14px; color:var(--orange) }
+#out b.on { color:#231f19; background:var(--orange) }
+#map { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; max-width:380px; margin:15px 0 }
+#map button { padding:0; aspect-ratio:1.12; color:#081820; font-size:13px; font-weight:bold; border:none }
+#map button[aria-pressed=true] { outline:2px solid white; outline-offset:1px }
+.s1 { background:#75b6c3 } .s2 { background:var(--orange) } .s3 { background:#957eb6 } .s0 { background:#495e70 }
+#legend { display:grid; grid-template-columns:1fr 1fr; font-size:13px; gap:6px; color:var(--dim) }
+#legend span:before { background:var(--chip); content:""; display:inline-block; border-radius:3px; width:10px; height:10px; margin-right:6px }
+#details { margin-top:20px; padding:14px 0; border-top:1px solid var(--line) }
+#result { font:700 clamp(17px,2vw,22px)/1.45 ui-monospace,monospace; margin:.44rem 0; overflow-wrap:anywhere }
+#status { color:var(--orange); font-size:16px; font-weight:650 }
+#actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px }
+#actions button { padding:7px 12px; font-size:14px }
+footer { border-top:1px solid var(--line); padding-top:18px }
+a { color:var(--sea) }
+@media(max-width:780px){.cols {grid-template-columns:1fr} #map{max-width:360px} .row{font-size:12px} header{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><em>COMPASS &nbsp; / &nbsp; CYCLE 02</em><span>FRESH PANEL 145 &nbsp; · &nbsp; 16 BUTTONS</span></header>
+<h1>Six switches, 63 cancellations</h1>
+<p>The first reader ran out of queries after finding 48 minimal cancellations. The second reader recovered 56, including the eight marked <strong>+</strong> below. Try building one from pieces the first reader already had.</p>
+<div class="cols">
+<section>
+<h2>Choose any of the six starting programs</h2>
+<p>A button stays on if it appears an odd number of times. Two appearances cancel. This is the XOR rule the network learned.</p>
+<div id="rows"></div><div id="out" class="row"></div>
+<div id="actions"><button id="reset">Show the missed example</button><button id="clear">Clear</button></div>
+<div id="details" aria-live="polite">
+<small id="selection"></small><div id="result"></div>
+<div id="status"></div><p id="check"></p>
+</div>
+</section>
+<section>
+<h2>Every combination</h2>
+<p>Pick a square. Neighboring squares in each row or column differ by one switch. The outline marks your selection.</p>
+<div id="map"></div>
+<div id="legend">
+<span style="--chip:#75b6c3">48 previously found</span><span style="--chip:#ffc47d">8 newly found</span>
+<span style="--chip:#957eb6">7 nonminimal</span><span style="--chip:#495e70">1 empty</span>
+</div>
+</section>
+</div>
+<footer>
+<small>WHAT THE CHECK MEANS</small>
+<p>Each button has a measured response on ten binary lines. A cancellation returns all ten lines to zero. A minimal one has no smaller nonempty cancellation inside it. At most eight buttons can be used for a trial.</p>
+<p>The six independent choices give 64 combinations including the empty one. This page uses the <a href="repairs.json">verified trace</a> and the emitted truth table. It runs locally. <a href="REPORT.md">Read the experiment</a></p>
+</footer>
+</main>
+<script id="trace" type="application/json">{"index":145,"results":[0,740,1158,1634,4151,4819,5297,5717,10692,11040,11586,12198,14835,15127,15733,16273,18703,19435,19849,20333,22840,23516,23998,24410,24779,25135,25677,26281,28924,29208,29818,30366,34937,35485,36095,36379,38990,39594,40136,40492,41405,41817,42299,42975,45450,45934,46348,47080,49526,50066,50672,50964,53569,54181,54727,55075,59570,59990,60468,61136,63621,64097,64515,65255],"rows":[516,235,972,123,874,975,427,398,84,38,681,762,390,327,1014,395],"rule":26214,"seeds":[740,1158,4151,10692,18703,34937],"start":56,"states":[0,1,1,1,1,1,1,1,1,1,1,3,1,1,1,1,1,1,1,1,1,1,3,1,1,1,1,1,1,1,1,3,1,1,3,1,1,1,1,1,1,1,1,3,1,1,1,1,1,1,1,1,1,1,3,2,2,2,2,2,2,2,2,3]}</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId("trace").textContent);
+const slots=Array.from({length:16},(_,i)=>i);
+const letters="ABCDEF";
+const descriptions=["Empty selection","Found by the first reader","Missed by the first reader","Contains a smaller cancellation"];
+const chosen=(mask,i)=>Boolean(mask & (1<<i));
+const names=mask=>Array.from(letters).filter((_,j)=>chosen(mask,j)).join(" + ");
+function compose(x,y){
+  let word=0;
+  for(const i of slots){
+    const j=(i+1)%16;
+    const addr=(x>>i&1)+2*(y>>i&1)+4*(x>>j&1)+8*(y>>j&1);
+    word|=((data.rule>>addr)&1)<<i;
+  }
+  return word;
+}
+function evaluate(mask){
+  const parts=data.seeds.filter((_,i)=>chosen(mask,i));
+  const output=parts.length ? parts.reduce(compose) : 0;
+  const indices=slots.filter(i=>chosen(output,i));
+  const response=indices.reduce((bits,i)=>bits^data.rows[i],0);
+  if(output!==data.results[mask] || response!==0) throw Error("Trace mismatch");
+  return {output,indices,response};
+}
+let current=data.start;
+const cells=word=>slots.map(i=>chosen(word,i)?'<b class="on">1</b>':'<b>·</b>').join("");
+const labels=document.createElement("div");
+labels.className="row";
+labels.innerHTML="<span></span>"+slots.map(i=>"<span>"+i+"</span>").join("");
+byId("rows").append(labels);
+const controls=data.seeds.map((v,i)=>{
+  const b=document.createElement("button");
+  b.innerHTML="<span>"+letters[i]+"</span>"+cells(v);
+  b.className="row";
+  b.setAttribute("aria-label","Program "+letters[i]+", buttons "+slots.filter(k=>chosen(v,k)).join(", "));
+  b.onclick=()=>show(current^(1<<i));
+  byId("rows").append(b);
+  return b;
+});
+const choices=[];
+const order=[0,1,3,2,6,7,5,4];
+for(const y of order) for(const x of order){
+  const m=(y<<3)|x, t=data.states[m], b=document.createElement("button");
+  b.className="s"+t;
+  b.textContent=["0","·","+","◦"][t];
+  b.title=(names(m)||"None")+" / "+descriptions[t];
+  b.setAttribute("aria-label",b.title);
+  b.onclick=()=>show(m);
+  byId("map").append(b);
+  choices[m]=b;
+}
+function show(mask){
+  current=mask;
+  const r=evaluate(mask), n=r.indices.length;
+  controls.forEach((b,i)=>b.setAttribute("aria-pressed",String(chosen(mask,i))));
+  choices.forEach((b,i)=>b.setAttribute("aria-pressed",String(mask===i)));
+  byId("out").innerHTML="<span>⊕</span>"+cells(r.output);
+  byId("selection").textContent=names(mask)||"NO PROGRAMS";
+  byId("result").textContent=n ? "Buttons "+r.indices.join(", ") : "No buttons";
+  byId("status").textContent=descriptions[data.states[mask]];
+  byId("check").textContent="Response "+r.response.toString(2).padStart(10,"0")+" · "+
+    (n===0 ? "The empty choice is excluded." : n+" buttons · "+(n<=8?"Within the trial limit.":"Over the trial limit."));
+}
+byId("reset").onclick=()=>show(data.start);
+byId("clear").onclick=()=>show(0);
+show(data.start);
+</script>
+</body>
+</html>

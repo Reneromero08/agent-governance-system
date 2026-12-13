@@ -1,0 +1,185 @@
+{
+  "mechanism_id": "compass_complete",
+  "title": "Complete the learned family after a cold restart",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learned_coordinates/closure/Emitted.lean",
+  "entry_object": "descendant",
+  "exit_object": "tasks",
+  "objects": [
+    {
+      "object_id": "descendant",
+      "description": "Admitted second rule, trigger repair and size of the subsequent test.",
+      "fields": [
+        {
+          "name": "rule",
+          "label": "rule",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "truth_table_mask" },
+          "lower": 26214,
+          "upper": 26214
+        },
+        {
+          "name": "improved",
+          "label": "improved",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "seed_count" },
+          "lower": 5,
+          "upper": 5
+        },
+        {
+          "name": "practice_hits",
+          "label": "practice_hits",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "ordered_word_pair_count" },
+          "lower": 512,
+          "upper": 512
+        },
+        {
+          "name": "repaired",
+          "label": "repaired",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count" },
+          "lower": 3,
+          "upper": 3
+        },
+        {
+          "name": "panels",
+          "label": "panels",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count" },
+          "lower": 96,
+          "upper": 96
+        },
+        {
+          "name": "minimal",
+          "label": "minimal",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "program_count" },
+          "lower": 5951,
+          "upper": 5951
+        }
+      ],
+      "witness": {
+        "rule": 26214,
+        "improved": 5,
+        "practice_hits": 512,
+        "repaired": 3,
+        "panels": 96,
+        "minimal": 5951
+      }
+    },
+    {
+      "object_id": "tasks",
+      "description": "Audited recovery and restricted feasibility on new presentations.",
+      "fields": [
+        {
+          "name": "original",
+          "label": "original",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count" },
+          "lower": 56,
+          "upper": 56
+        },
+        {
+          "name": "direct",
+          "label": "direct",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count" },
+          "lower": 72,
+          "upper": 72
+        },
+        {
+          "name": "active",
+          "label": "active",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count" },
+          "lower": 96,
+          "upper": 96
+        },
+        {
+          "name": "exact",
+          "label": "exact",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count" },
+          "lower": 96,
+          "upper": 96
+        },
+        {
+          "name": "recovered",
+          "label": "recovered",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "program_count" },
+          "lower": 5951,
+          "upper": 5951
+        },
+        {
+          "name": "decisions",
+          "label": "decisions",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "availability_count" },
+          "lower": 5187840,
+          "upper": 5187840
+        },
+        {
+          "name": "errors",
+          "label": "errors",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "availability_count" },
+          "lower": 0,
+          "upper": 0
+        },
+        {
+          "name": "parent_ranks",
+          "label": "parent_ranks",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "rank_query_count" },
+          "lower": 1025775,
+          "upper": 1025775
+        },
+        {
+          "name": "active_ranks",
+          "label": "active_ranks",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "rank_query_count" },
+          "lower": 24785,
+          "upper": 24785
+        }
+      ],
+      "witness": {
+        "original": 56,
+        "direct": 72,
+        "active": 96,
+        "exact": 96,
+        "recovered": 5951,
+        "decisions": 5187840,
+        "errors": 0,
+        "parent_ranks": 1025775,
+        "active_ranks": 24785
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "compass_complete",
+      "src": "descendant",
+      "dst": "tasks",
+      "law_expr": "Compare the original and completed families with independent enumeration under all button restrictions.",
+      "provenance": "assumed",
+      "domain_proof_id": "Closure.minimal",
+      "assumptions": [
+        "These are sealed measurements from one finite calibration protocol. The original reader had already reported truncations.",
+        "The completeness guard assumes correct binary nullity and distinct nonzero valid outputs. The census checks these conditions on every tested panel."
+      ],
+      "nonzero_guards": [
+        "direct > original",
+        "active > direct",
+        "active == panels",
+        "active == exact",
+        "recovered == minimal",
+        "errors == 0",
+        "decisions > 0",
+        "active_ranks < parent_ranks"
+      ]
+    }
+  ]
+}

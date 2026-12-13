@@ -1,0 +1,161 @@
+{
+  "compass_files_sha256": {
+    "self_expanding_compass/learned_coordinates/closure/Emitted.lean": "d63c5ab8170051eb21e96bf20f38780ebc42657dc36848c6d452d3d4ecfa1449",
+    "self_expanding_compass/learned_coordinates/closure/admission.json": "9a8202fff74bdac967c9ef97681a557b74942082b0a517dd53ca02184dceb953",
+    "self_expanding_compass/learned_coordinates/closure/answers.json": "27abb4a86c5098b164180ee8325c8c6912de08f05621e204e532f1605bc4d0c0",
+    "self_expanding_compass/learned_coordinates/closure/ask.py": "7e03aaa85338f2d0c64645f387a156b07c50ba086b6154cfd2e3c7321ceb51a7",
+    "self_expanding_compass/learned_coordinates/closure/compare.py": "f86d0a8de3c60a484072fd9c547d4e821f0b2d5963f8e2330632dd496dd31d91",
+    "self_expanding_compass/learned_coordinates/closure/exhaustive.py": "5f78879c2c050fc1f7d7bf0e4ef402dc4b28312f676adb242d2abb0052fb1f73",
+    "self_expanding_compass/learned_coordinates/closure/judgment.py": "c311840299cc34e10584e8f2f849cd2bcd7507747c72308600a2b970200bbccb",
+    "self_expanding_compass/learned_coordinates/closure/panels.py": "4e3fe1edc5f511bae964a97de47f39064c61586774d1e22af3264d0fa7f2ff8f",
+    "self_expanding_compass/learned_coordinates/closure/proofchain.py": "53fce54890f537082ef1a7bda314a96e29461d821b0fa2d439df0fbb425d29ae",
+    "self_expanding_compass/learned_coordinates/closure/scores.json": "7dc37518cd9d107cc3ac8dfa0bf2f8bfc82d45eaf63c0ff4934ea206d0a2a89e",
+    "self_expanding_compass/learned_coordinates/closure/successor.holo": "66274169770493854dab4cc43f08804a990eae0f92cc52750f6d95c333edcbe0",
+    "self_expanding_compass/learned_coordinates/closure/training.json": "24c45f448d2d62794d139842da72cd2034dc9fb68434f8f23533576beb537a99",
+    "self_expanding_compass/learned_coordinates/discovery/census.py": "0355743bd6dfe95a25da98ee15a996b29088710c429c723492e6cbd9eeaba4bb",
+    "self_expanding_compass/panel.py": "bff5087d67ed868b0b1bb804a32cee5acc8fe16dd5ed4c4b113b1bdb6cce6f91"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "c929ead12230f02d683a4838a88cae415955fd0d23f1ae3ec980c6b718ec96d8",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "compass_complete.mechanism.json",
+    "mechanism_id": "compass_complete",
+    "mechanism_receipt_hash": "da308bf00919af066145d5a0ffa2927067e74a926f306d55e59a2b4d93bf4884",
+    "numerical_results": [
+      {
+        "actual": 56.0,
+        "description": "Replay original",
+        "error": null,
+        "passed": true,
+        "predicted": 56.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "original"
+      },
+      {
+        "actual": 72.0,
+        "description": "Replay direct",
+        "error": null,
+        "passed": true,
+        "predicted": 72.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "direct"
+      },
+      {
+        "actual": 96.0,
+        "description": "Replay active",
+        "error": null,
+        "passed": true,
+        "predicted": 96.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "active"
+      },
+      {
+        "actual": 96.0,
+        "description": "Replay exact",
+        "error": null,
+        "passed": true,
+        "predicted": 96.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "exact"
+      },
+      {
+        "actual": 5951.0,
+        "description": "Replay recovered",
+        "error": null,
+        "passed": true,
+        "predicted": 5951.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "recovered"
+      },
+      {
+        "actual": 5187840.0,
+        "description": "Replay decisions",
+        "error": null,
+        "passed": true,
+        "predicted": 5187840.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "decisions"
+      },
+      {
+        "actual": 0.0,
+        "description": "Replay errors",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "errors"
+      },
+      {
+        "actual": 1025775.0,
+        "description": "Replay parent_ranks",
+        "error": null,
+        "passed": true,
+        "predicted": 1025775.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "parent_ranks"
+      },
+      {
+        "actual": 24785.0,
+        "description": "Replay active_ranks",
+        "error": null,
+        "passed": true,
+        "predicted": 24785.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "active_ranks"
+      }
+    ],
+    "record_sha256": "fa58abf9726862bb94a18a790cbc2522bc031bc24bf168194bd7a7de14d900aa",
+    "upstream_receipt_hash": "c362c6b03d86a1ca56774dd21db7b088685cb2122f24bf36b4298ebc384f0127"
+  },
+  "inputs": {
+    "improved": 5,
+    "minimal": 5951,
+    "panels": 96,
+    "practice_hits": 512,
+    "repaired": 3,
+    "rule": 26214
+  },
+  "metrics": {
+    "active": 96,
+    "active_ranks": 24785,
+    "decisions": 5187840,
+    "direct": 72,
+    "errors": 0,
+    "exact": 96,
+    "original": 56,
+    "parent_ranks": 1025775,
+    "recovered": 5951
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "c929ead12230f02d683a4838a88cae415955fd0d23f1ae3ec980c6b718ec96d8",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "compass_complete.mechanism.json",
+      "mechanism_id": "compass_complete",
+      "mechanism_receipt_hash": "da308bf00919af066145d5a0ffa2927067e74a926f306d55e59a2b4d93bf4884",
+      "numerical_tests_passed": 9,
+      "numerical_tests_run": 9,
+      "producer": "formalgen_evidence",
+      "record_sha256": "fa58abf9726862bb94a18a790cbc2522bc031bc24bf168194bd7a7de14d900aa"
+    },
+    "operation": "evidence_compass_complete",
+    "parent_receipt_hash": "da308bf00919af066145d5a0ffa2927067e74a926f306d55e59a2b4d93bf4884",
+    "post_sha256": "625fb99e7fd2c16622d42e2a59420d8b20a2938f6acc717602866672ffbd84c2",
+    "pre_sha256": "fa58abf9726862bb94a18a790cbc2522bc031bc24bf168194bd7a7de14d900aa",
+    "pure_catalytic": false,
+    "receipt_hash": "4c1456a09bafae65773b769f31187a82e5cd8ccabcfb2f66653abd085a9c0d00",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

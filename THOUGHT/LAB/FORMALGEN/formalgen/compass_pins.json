@@ -454,6 +454,21 @@
       }
     }
   },
+  "self_expanding_compass/learned_coordinates/closure/Emitted.lean": {
+    "lean_sha256": "d63c5ab8170051eb21e96bf20f38780ebc42657dc36848c6d452d3d4ecfa1449",
+    "models": {
+      "compass_complete": {
+        "evidence": "evidence_compass_complete.json",
+        "evidence_sha256": "eb36e4296eac9f6cf8a6bc60331d0eb4c8b0b3daf5fdb7604f9a87181d3b88fe",
+        "record_sha256": "fa58abf9726862bb94a18a790cbc2522bc031bc24bf168194bd7a7de14d900aa"
+      },
+      "compass_recombine": {
+        "evidence": "evidence_compass_recombine.json",
+        "evidence_sha256": "189c6930235496570d3f2733b991b7455a76d160ea90d73355a3c25f7b581962",
+        "record_sha256": "9dbe809a000adf7b1bf13d469820a2b345fca05cabdca6898b63c07ee7b3b30e"
+      }
+    }
+  },
   "self_expanding_compass/learned_coordinates/diagnosis/Omission.lean": {
     "lean_sha256": "a3f7b28033a23436abe1ffd6600af2e44f84bf79a03a6a1dbe9cd6448d047f8f",
     "models": {

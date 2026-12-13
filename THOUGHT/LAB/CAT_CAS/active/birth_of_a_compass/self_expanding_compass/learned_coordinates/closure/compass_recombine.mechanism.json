@@ -1,0 +1,130 @@
+{
+  "mechanism_id": "compass_recombine",
+  "title": "Learn a composition rule from a parent's own answers",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learned_coordinates/closure/Emitted.lean",
+  "entry_object": "feedback",
+  "exit_object": "descendant",
+  "objects": [
+    {
+      "object_id": "feedback",
+      "description": "Observed defects and practice inputs in the parent calibration stream.",
+      "fields": [
+        {
+          "name": "faults",
+          "label": "faults",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count" },
+          "lower": 3,
+          "upper": 3
+        },
+        {
+          "name": "runs",
+          "label": "runs",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "seed_count" },
+          "lower": 5,
+          "upper": 5
+        },
+        {
+          "name": "pairs",
+          "label": "pairs",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "ordered_word_pair_count" },
+          "lower": 512,
+          "upper": 512
+        }
+      ],
+      "witness": {
+        "faults": 3,
+        "runs": 5,
+        "pairs": 512
+      }
+    },
+    {
+      "object_id": "descendant",
+      "description": "Admitted second rule, trigger repair and size of the subsequent test.",
+      "fields": [
+        {
+          "name": "rule",
+          "label": "rule",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "truth_table_mask" },
+          "lower": 26214,
+          "upper": 26214
+        },
+        {
+          "name": "improved",
+          "label": "improved",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "seed_count" },
+          "lower": 5,
+          "upper": 5
+        },
+        {
+          "name": "practice_hits",
+          "label": "practice_hits",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "ordered_word_pair_count" },
+          "lower": 512,
+          "upper": 512
+        },
+        {
+          "name": "repaired",
+          "label": "repaired",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count" },
+          "lower": 3,
+          "upper": 3
+        },
+        {
+          "name": "panels",
+          "label": "panels",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count" },
+          "lower": 96,
+          "upper": 96
+        },
+        {
+          "name": "minimal",
+          "label": "minimal",
+          "math_type": "integer",
+          "dim": { "length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "program_count" },
+          "lower": 5951,
+          "upper": 5951
+        }
+      ],
+      "witness": {
+        "rule": 26214,
+        "improved": 5,
+        "practice_hits": 512,
+        "repaired": 3,
+        "panels": 96,
+        "minimal": 5951
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "compass_recombine",
+      "src": "feedback",
+      "dst": "descendant",
+      "law_expr": "Fit a new native checkpoint on verified parent leaves and rederive held-back families.",
+      "provenance": "assumed",
+      "domain_proof_id": "Closure.preserves",
+      "assumptions": [
+        "These are sealed measurements from one finite calibration protocol. The original reader had already reported truncations.",
+        "The preservation theorem applies to parity checks. Training gains and the number of repairs are empirical."
+      ],
+      "nonzero_guards": [
+        "repaired == faults",
+        "improved >= 3",
+        "improved <= runs",
+        "practice_hits == pairs",
+        "rule == 26214",
+        "minimal > 0",
+        "panels > 0"
+      ]
+    }
+  ]
+}

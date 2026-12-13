@@ -1,0 +1,133 @@
+{
+  "compass_files_sha256": {
+    "self_expanding_compass/learned_coordinates/closure/Emitted.lean": "d63c5ab8170051eb21e96bf20f38780ebc42657dc36848c6d452d3d4ecfa1449",
+    "self_expanding_compass/learned_coordinates/closure/PROTOCOL.md": "163ebbcb27206e29310e810eed124d2325037a7c69bbb5aca35f12b8177658a6",
+    "self_expanding_compass/learned_coordinates/closure/Rule.lean": "270344259bac37efb9d6d930d71191e89a041f683f454d1b9852ab80c681b27d",
+    "self_expanding_compass/learned_coordinates/closure/admission.json": "9a8202fff74bdac967c9ef97681a557b74942082b0a517dd53ca02184dceb953",
+    "self_expanding_compass/learned_coordinates/closure/answers.json": "27abb4a86c5098b164180ee8325c8c6912de08f05621e204e532f1605bc4d0c0",
+    "self_expanding_compass/learned_coordinates/closure/compose.py": "9b4c040acd37948d99e6742a606b1b91463b81aea020306a5bd899da67376960",
+    "self_expanding_compass/learned_coordinates/closure/evolve.py": "a7d008aab7d6edde8f53f0f3d67e43cf09488cae91132b35e48a1809fd794272",
+    "self_expanding_compass/learned_coordinates/closure/origin.py": "1f0ed1a76e7be52946fe4ad5fc006fb967f4e757e5ca2fc1acb124a9e36aa9ce",
+    "self_expanding_compass/learned_coordinates/closure/proofchain.py": "53fce54890f537082ef1a7bda314a96e29461d821b0fa2d439df0fbb425d29ae",
+    "self_expanding_compass/learned_coordinates/closure/reflect.py": "edb264dee4e33e87bf4074e6db36737556968c137abdb523f9b8e23e40168c3a",
+    "self_expanding_compass/learned_coordinates/closure/scores.json": "7dc37518cd9d107cc3ac8dfa0bf2f8bfc82d45eaf63c0ff4934ea206d0a2a89e",
+    "self_expanding_compass/learned_coordinates/closure/succession.py": "08777afb6577a30487c90a2f445772af37a53b469cbe15d0b01d88f06e347f3e",
+    "self_expanding_compass/learned_coordinates/closure/successor.holo": "66274169770493854dab4cc43f08804a990eae0f92cc52750f6d95c333edcbe0",
+    "self_expanding_compass/learned_coordinates/closure/successor.py": "da8919407eca18df25d982b50dce3f706ec1fe2920cb8d35a3e6f58f52d71e82",
+    "self_expanding_compass/learned_coordinates/closure/training.json": "24c45f448d2d62794d139842da72cd2034dc9fb68434f8f23533576beb537a99",
+    "self_expanding_compass/learned_coordinates/discovery/aperture.holo": "f8610c356d75632e0ac86d79438f580601c75168c72222e227e3ec4853ce71b9",
+    "self_expanding_compass/learned_coordinates/discovery/cold.py": "638e9224d96d6f429d06a7027a023aac0aee1d26de550b07f8589a17452f7b31",
+    "self_expanding_compass/learned_coordinates/discovery/learn.py": "945b2bfbc5e32cc4489862ff673d8e4b5d4d1e5a38ea1bd8a99d45fbcd8f72de",
+    "self_expanding_compass/learned_coordinates/discovery/learned.holo": "cc5768299835b01488de344f327dc699dd4b09eacdff79e6ab7022d63f9a3f5c",
+    "self_expanding_compass/learned_coordinates/discovery/proposals.json": "4cf844c520833e2e06b618e8b66536cba42324292b3ce711789cb9d007e93068",
+    "self_expanding_compass/relearn.py": "1a939a5e5b988a04089fce9cd68adc56a86dce93afe1b8b9bbdcacf8d0313eab",
+    "self_expanding_compass/verifier.py": "48fd01fe6ec2bfefc73b69ea791ddfc1e7c68d0b106683cc6797caf3474f0de2"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "7272ece93df367c514a1a67a67027984efc39db70b4ae2849b4c84e991350124",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "compass_recombine.mechanism.json",
+    "mechanism_id": "compass_recombine",
+    "mechanism_receipt_hash": "f5e10dc5cc4ab31aa382ad9f1bf93788bdcafb033217bb614a987c922d1d9a48",
+    "numerical_results": [
+      {
+        "actual": 26214.0,
+        "description": "Replay rule",
+        "error": null,
+        "passed": true,
+        "predicted": 26214.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "rule"
+      },
+      {
+        "actual": 5.0,
+        "description": "Replay improved",
+        "error": null,
+        "passed": true,
+        "predicted": 5.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "improved"
+      },
+      {
+        "actual": 512.0,
+        "description": "Replay practice_hits",
+        "error": null,
+        "passed": true,
+        "predicted": 512.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "practice_hits"
+      },
+      {
+        "actual": 3.0,
+        "description": "Replay repaired",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "repaired"
+      },
+      {
+        "actual": 96.0,
+        "description": "Replay panels",
+        "error": null,
+        "passed": true,
+        "predicted": 96.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "panels"
+      },
+      {
+        "actual": 5951.0,
+        "description": "Replay minimal",
+        "error": null,
+        "passed": true,
+        "predicted": 5951.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "minimal"
+      }
+    ],
+    "record_sha256": "9dbe809a000adf7b1bf13d469820a2b345fca05cabdca6898b63c07ee7b3b30e",
+    "upstream_receipt_hash": ""
+  },
+  "inputs": {
+    "faults": 3,
+    "pairs": 512,
+    "runs": 5
+  },
+  "metrics": {
+    "improved": 5,
+    "minimal": 5951,
+    "panels": 96,
+    "practice_hits": 512,
+    "repaired": 3,
+    "rule": 26214
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "7272ece93df367c514a1a67a67027984efc39db70b4ae2849b4c84e991350124",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "compass_recombine.mechanism.json",
+      "mechanism_id": "compass_recombine",
+      "mechanism_receipt_hash": "f5e10dc5cc4ab31aa382ad9f1bf93788bdcafb033217bb614a987c922d1d9a48",
+      "numerical_tests_passed": 6,
+      "numerical_tests_run": 6,
+      "producer": "formalgen_evidence",
+      "record_sha256": "9dbe809a000adf7b1bf13d469820a2b345fca05cabdca6898b63c07ee7b3b30e"
+    },
+    "operation": "evidence_compass_recombine",
+    "parent_receipt_hash": "f5e10dc5cc4ab31aa382ad9f1bf93788bdcafb033217bb614a987c922d1d9a48",
+    "post_sha256": "b4ccb7dc07b2331d9dfd37e08b72a12782b8a1a952cf824009a04136a7627de9",
+    "pre_sha256": "9dbe809a000adf7b1bf13d469820a2b345fca05cabdca6898b63c07ee7b3b30e",
+    "pure_catalytic": false,
+    "receipt_hash": "c362c6b03d86a1ca56774dd21db7b088685cb2122f24bf36b4298ebc384f0127",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

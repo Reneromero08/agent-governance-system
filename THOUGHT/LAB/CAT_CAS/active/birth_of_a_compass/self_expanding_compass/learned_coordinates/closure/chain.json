@@ -1,0 +1,104 @@
+{
+  "chain": "compass_recombine -> compass_complete",
+  "computed_output": {
+    "active": "96",
+    "active_ranks": "24785",
+    "decisions": "5187840",
+    "direct": "72",
+    "errors": "0",
+    "exact": "96",
+    "original": "56",
+    "parent_ranks": "1025775",
+    "recovered": "5951"
+  },
+  "inputs": {
+    "faults": "3",
+    "pairs": "512",
+    "runs": "5"
+  },
+  "observations": [
+    {
+      "evidence_sha256": "189c6930235496570d3f2733b991b7455a76d160ea90d73355a3c25f7b581962",
+      "mechanism_id": "compass_recombine",
+      "method": "sealed_table",
+      "morphism_id": "compass_recombine",
+      "outputs": {
+        "improved": "5",
+        "minimal": "5951",
+        "panels": "96",
+        "practice_hits": "512",
+        "repaired": "3",
+        "rule": "26214"
+      },
+      "source_sha256": "d63c5ab8170051eb21e96bf20f38780ebc42657dc36848c6d452d3d4ecfa1449",
+      "theorem": "Closure.preserves"
+    },
+    {
+      "evidence_sha256": "eb36e4296eac9f6cf8a6bc60331d0eb4c8b0b3daf5fdb7604f9a87181d3b88fe",
+      "mechanism_id": "compass_complete",
+      "method": "sealed_table",
+      "morphism_id": "compass_complete",
+      "outputs": {
+        "active": "96",
+        "active_ranks": "24785",
+        "decisions": "5187840",
+        "direct": "72",
+        "errors": "0",
+        "exact": "96",
+        "original": "56",
+        "parent_ranks": "1025775",
+        "recovered": "5951"
+      },
+      "source_sha256": "d63c5ab8170051eb21e96bf20f38780ebc42657dc36848c6d452d3d4ecfa1449",
+      "theorem": "Closure.minimal"
+    }
+  ],
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "bound_certificate_sha256": "d7cf626061bdc82ffa9eb8f8e1fc98f3674748c7b6d2839222e886ea2962a813",
+      "chain_certificate_sha256": "aaa619674fae20abe3d3bd6b9aa65ed842e2b2d0086c8799e253d078cfede879",
+      "chain_id": "compass_recombine -> compass_complete",
+      "chain_parent_receipt_hashes": [
+        "90b4179087d9050dd855ceecf5790aaace76563521263cc339e58a0aeb394fa7",
+        "f65c3df84e10a10cd2bfb48a93a54b689002c50b774a071fe801644f29bf30dc"
+      ],
+      "combined_assumptions": [
+        "These are sealed measurements from one finite calibration protocol. The original reader had already reported truncations.",
+        "The preservation theorem applies to parity checks. Training gains and the number of repairs are empirical.",
+        "The completeness guard assumes correct binary nullity and distinct nonzero valid outputs. The census checks these conditions on every tested panel."
+      ],
+      "lean_lock_sha256": "8f57f87bf76d3e1758550c904b7b95ed732d7a3645ebc7287cdbbbc41e87c71e",
+      "lean_status": "lean_kernel_verified",
+      "mechanisms": [
+        "compass_recombine",
+        "compass_complete"
+      ],
+      "opaque_laws": [],
+      "pipeline": "formalgen",
+      "point_status": "lean_kernel_verified",
+      "reused_proof_count": 2,
+      "scope": "equation_witness",
+      "stage": "compose_discover",
+      "unresolved_conditions": [],
+      "zero_search_assembled": true
+    },
+    "operation": "formalgen_certify_chain",
+    "parent_receipt_hash": "f65c3df84e10a10cd2bfb48a93a54b689002c50b774a071fe801644f29bf30dc",
+    "post_sha256": "07d54980f5f3b9e09849c45e7a843dfbf5ae837a47f95da5fef1eb1e770dba21",
+    "pre_sha256": "3cd0fe77f891102ebb66e73abfcd73fd3754d4ba412162edd8ec73e3cd1bf9c3",
+    "pure_catalytic": false,
+    "receipt_hash": "8b5867b1ab45dd46ba09903002c5f5f66a602df7cd01820fb74adfadf58ee772",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "equation_witness",
+  "transferred": {
+    "improved": "5",
+    "minimal": "5951",
+    "panels": "96",
+    "practice_hits": "512",
+    "repaired": "3",
+    "rule": "26214"
+  }
+}
