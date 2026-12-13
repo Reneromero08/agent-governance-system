@@ -1,0 +1,2390 @@
+{
+  "calibration_per_paid_reader": 29872128,
+  "cohorts": {
+    "paid": {
+      "2048": {
+        "correct": 8,
+        "stale_correct": 0,
+        "times": {
+          "0": {
+            "ideal": "1139/9710976",
+            "pairs": 8,
+            "scores": {
+              "local": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "source": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "source_mix": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "stale": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "stale_mix": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "total": {
+                "gain": "1139/9710976",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "1139/9710976",
+                  "losses": 0,
+                  "se": 2.8321815e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 1.0
+              }
+            }
+          },
+          "128": {
+            "ideal": "1139/9710976",
+            "pairs": 8,
+            "scores": {
+              "local": {
+                "gain": "18192927295/162923141922816",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 8,
+                "recovery": 0.952048261
+              },
+              "source": {
+                "gain": "6346222989/54307713974272",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "105717709/20365392740352",
+                  "losses": 0,
+                  "se": 1.5178988e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.996306498
+              },
+              "source_mix": {
+                "gain": "38067163825/325846283845632",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "1681309235/325846283845632",
+                  "losses": 0,
+                  "se": 1.509928e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.996040289
+              },
+              "stale": {
+                "gain": "5503819593/217230855897088",
+                "hurt": 2,
+                "paired_local": {
+                  "avg": "-56260250401/651692567691264",
+                  "losses": 8,
+                  "se": 1.48113507e-05,
+                  "ties": 0,
+                  "wins": 0
+                },
+                "positive": 6,
+                "recovery": 0.216013967
+              },
+              "stale_mix": {
+                "gain": "72858107081/651692567691264",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "86397901/651692567691264",
+                  "losses": 1,
+                  "se": 1.065026e-07,
+                  "ties": 3,
+                  "wins": 4
+                },
+                "positive": 8,
+                "recovery": 0.953178576
+              },
+              "total": {
+                "gain": "1139/9710976",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "916321729/162923141922816",
+                  "losses": 0,
+                  "se": 1.5427272e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 1.0
+              }
+            }
+          },
+          "16": {
+            "ideal": "1139/9710976",
+            "pairs": 8,
+            "scores": {
+              "local": {
+                "gain": "5345396719/162923141922816",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 8,
+                "recovery": 0.279728246
+              },
+              "source": {
+                "gain": "18031525013/325846283845632",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "2446910525/108615427948544",
+                  "losses": 1,
+                  "se": 7.4456302e-06,
+                  "ties": 0,
+                  "wins": 7
+                },
+                "positive": 8,
+                "recovery": 0.471800985
+              },
+              "source_mix": {
+                "gain": "2636948587/54307713974272",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "1282724521/81461570961408",
+                  "losses": 1,
+                  "se": 5.0875764e-06,
+                  "ties": 0,
+                  "wins": 7
+                },
+                "positive": 8,
+                "recovery": 0.41397994
+              },
+              "stale": {
+                "gain": "-5185496225/651692567691264",
+                "hurt": 6,
+                "paired_local": {
+                  "avg": "-8855694367/217230855897088",
+                  "losses": 8,
+                  "se": 1.06876099e-05,
+                  "ties": 0,
+                  "wins": 0
+                },
+                "positive": 2,
+                "recovery": -0.067840136
+              },
+              "stale_mix": {
+                "gain": "5580115619/325846283845632",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "-1703559273/108615427948544",
+                  "losses": 8,
+                  "se": 4.9456798e-06,
+                  "ties": 0,
+                  "wins": 0
+                },
+                "positive": 8,
+                "recovery": 0.146005623
+              },
+              "total": {
+                "gain": "1139/9710976",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "13763852305/162923141922816",
+                  "losses": 0,
+                  "se": 7.8132141e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 1.0
+              }
+            }
+          },
+          "256": {
+            "ideal": "1139/9710976",
+            "pairs": 8,
+            "scores": {
+              "local": {
+                "gain": "36897590725/325846283845632",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 8,
+                "recovery": 0.965438011
+              },
+              "source": {
+                "gain": "76264618895/651692567691264",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "823145815/217230855897088",
+                  "losses": 0,
+                  "se": 1.6046169e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.997744846
+              },
+              "source_mix": {
+                "gain": "1732766527/14811194720256",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "407757623/108615427948544",
+                  "losses": 0,
+                  "se": 1.58482e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.997445361
+              },
+              "stale": {
+                "gain": "3317540183/162923141922816",
+                "hurt": 3,
+                "paired_local": {
+                  "avg": "-10087503453/108615427948544",
+                  "losses": 8,
+                  "se": 1.58784853e-05,
+                  "ties": 0,
+                  "wins": 0
+                },
+                "positive": 5,
+                "recovery": 0.173609134
+              },
+              "stale_mix": {
+                "gain": "1537399993/13576928493568",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "9107/325846283845632",
+                  "losses": 0,
+                  "se": 2.79e-11,
+                  "ties": 7,
+                  "wins": 1
+                },
+                "positive": 8,
+                "recovery": 0.965438249
+              },
+              "total": {
+                "gain": "1139/9710976",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "440302441/108615427948544",
+                  "losses": 0,
+                  "se": 1.769384e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 1.0
+              }
+            }
+          },
+          "32": {
+            "ideal": "1139/9710976",
+            "pairs": 8,
+            "scores": {
+              "local": {
+                "gain": "15262630445/217230855897088",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 8,
+                "recovery": 0.599027875
+              },
+              "source": {
+                "gain": "67355257099/651692567691264",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "5391841441/162923141922816",
+                  "losses": 0,
+                  "se": 6.4559653e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.881186605
+              },
+              "source_mix": {
+                "gain": "2604086567/27153856987136",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "46033571/1795296329728",
+                  "losses": 0,
+                  "se": 4.2195066e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.817641728
+              },
+              "stale": {
+                "gain": "18050812145/651692567691264",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "-13868539595/325846283845632",
+                  "losses": 7,
+                  "se": 1.28696271e-05,
+                  "ties": 0,
+                  "wins": 1
+                },
+                "positive": 8,
+                "recovery": 0.23615282
+              },
+              "stale_mix": {
+                "gain": "3392861419/59244778881024",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "-4233207863/325846283845632",
+                  "losses": 7,
+                  "se": 7.2189933e-06,
+                  "ties": 0,
+                  "wins": 1
+                },
+                "positive": 8,
+                "recovery": 0.488264551
+              },
+              "total": {
+                "gain": "1139/9710976",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "2786282251/59244778881024",
+                  "losses": 0,
+                  "se": 7.1678619e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 1.0
+              }
+            }
+          },
+          "64": {
+            "ideal": "1139/9710976",
+            "pairs": 8,
+            "scores": {
+              "local": {
+                "gain": "21040476205/217230855897088",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 8,
+                "recovery": 0.825796824
+              },
+              "source": {
+                "gain": "37375831181/325846283845632",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "1057293977/59244778881024",
+                  "losses": 0,
+                  "se": 4.4840811e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.977951335
+              },
+              "source_mix": {
+                "gain": "74102999755/651692567691264",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "2745392785/162923141922816",
+                  "losses": 0,
+                  "se": 4.318651e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.969465096
+              },
+              "stale": {
+                "gain": "1348710145/108615427948544",
+                "hurt": 2,
+                "paired_local": {
+                  "avg": "-18343055915/217230855897088",
+                  "losses": 7,
+                  "se": 1.79633951e-05,
+                  "ties": 0,
+                  "wins": 1
+                },
+                "positive": 6,
+                "recovery": 0.105868379
+              },
+              "stale_mix": {
+                "gain": "1483248449/17149804412928",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "-6757987553/651692567691264",
+                  "losses": 6,
+                  "se": 8.6391769e-06,
+                  "ties": 0,
+                  "wins": 2
+                },
+                "positive": 8,
+                "recovery": 0.737384303
+              },
+              "total": {
+                "gain": "1139/9710976",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "13315567481/651692567691264",
+                  "losses": 0,
+                  "se": 3.9399318e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 1.0
+              }
+            }
+          },
+          "8": {
+            "ideal": "1139/9710976",
+            "pairs": 8,
+            "scores": {
+              "local": {
+                "gain": "3765776295/217230855897088",
+                "hurt": 1,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 7,
+                "recovery": 0.147799226
+              },
+              "source": {
+                "gain": "713062743/27153856987136",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "1938725649/217230855897088",
+                  "losses": 1,
+                  "se": 2.40861e-06,
+                  "ties": 0,
+                  "wins": 7
+                },
+                "positive": 8,
+                "recovery": 0.22389035
+              },
+              "source_mix": {
+                "gain": "3936560981/162923141922816",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "4448915039/651692567691264",
+                  "losses": 0,
+                  "se": 1.3608817e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.206002914
+              },
+              "stale": {
+                "gain": "4408429547/651692567691264",
+                "hurt": 3,
+                "paired_local": {
+                  "avg": "-3444449669/325846283845632",
+                  "losses": 5,
+                  "se": 8.035281e-06,
+                  "ties": 0,
+                  "wins": 3
+                },
+                "positive": 5,
+                "recovery": 0.057674029
+              },
+              "stale_mix": {
+                "gain": "751839587/54307713974272",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "-758417947/217230855897088",
+                  "losses": 5,
+                  "se": 3.6442796e-06,
+                  "ties": 0,
+                  "wins": 3
+                },
+                "positive": 8,
+                "recovery": 0.118032831
+              },
+              "total": {
+                "gain": "1139/9710976",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "65139667211/651692567691264",
+                  "losses": 0,
+                  "se": 5.7649081e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 1.0
+              }
+            }
+          }
+        }
+      },
+      "256": {
+        "correct": 8,
+        "stale_correct": 0,
+        "times": {
+          "0": {
+            "ideal": "1139/9710976",
+            "pairs": 8,
+            "scores": {
+              "local": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "source": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "source_mix": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "stale": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "stale_mix": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "total": {
+                "gain": "36897590725/325846283845632",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "36897590725/325846283845632",
+                  "losses": 0,
+                  "se": 2.8354878e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.965438011
+              }
+            }
+          },
+          "128": {
+            "ideal": "1139/9710976",
+            "pairs": 8,
+            "scores": {
+              "local": {
+                "gain": "18192927295/162923141922816",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 8,
+                "recovery": 0.952048261
+              },
+              "source": {
+                "gain": "6346222989/54307713974272",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "105717709/20365392740352",
+                  "losses": 0,
+                  "se": 1.5178988e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.996306498
+              },
+              "source_mix": {
+                "gain": "38067163825/325846283845632",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "1681309235/325846283845632",
+                  "losses": 0,
+                  "se": 1.509928e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.996040289
+              },
+              "stale": {
+                "gain": "5503819593/217230855897088",
+                "hurt": 2,
+                "paired_local": {
+                  "avg": "-56260250401/651692567691264",
+                  "losses": 8,
+                  "se": 1.48113507e-05,
+                  "ties": 0,
+                  "wins": 0
+                },
+                "positive": 6,
+                "recovery": 0.216013967
+              },
+              "stale_mix": {
+                "gain": "72858107081/651692567691264",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "86397901/651692567691264",
+                  "losses": 1,
+                  "se": 1.065026e-07,
+                  "ties": 3,
+                  "wins": 4
+                },
+                "positive": 8,
+                "recovery": 0.953178576
+              },
+              "total": {
+                "gain": "6928886647/59244778881024",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "3446043937/651692567691264",
+                  "losses": 0,
+                  "se": 1.3249818e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.997131716
+              }
+            }
+          },
+          "16": {
+            "ideal": "1139/9710976",
+            "pairs": 8,
+            "scores": {
+              "local": {
+                "gain": "5345396719/162923141922816",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 8,
+                "recovery": 0.279728246
+              },
+              "source": {
+                "gain": "18031525013/325846283845632",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "2446910525/108615427948544",
+                  "losses": 1,
+                  "se": 7.4456302e-06,
+                  "ties": 0,
+                  "wins": 7
+                },
+                "positive": 8,
+                "recovery": 0.471800985
+              },
+              "source_mix": {
+                "gain": "2636948587/54307713974272",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "1282724521/81461570961408",
+                  "losses": 1,
+                  "se": 5.0875764e-06,
+                  "ties": 0,
+                  "wins": 7
+                },
+                "positive": 8,
+                "recovery": 0.41397994
+              },
+              "stale": {
+                "gain": "-5185496225/651692567691264",
+                "hurt": 6,
+                "paired_local": {
+                  "avg": "-8855694367/217230855897088",
+                  "losses": 8,
+                  "se": 1.06876099e-05,
+                  "ties": 0,
+                  "wins": 0
+                },
+                "positive": 2,
+                "recovery": -0.067840136
+              },
+              "stale_mix": {
+                "gain": "5580115619/325846283845632",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "-1703559273/108615427948544",
+                  "losses": 8,
+                  "se": 4.9456798e-06,
+                  "ties": 0,
+                  "wins": 0
+                },
+                "positive": 8,
+                "recovery": 0.146005623
+              },
+              "total": {
+                "gain": "73781277763/651692567691264",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "17466563629/217230855897088",
+                  "losses": 0,
+                  "se": 8.3978398e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.965256113
+              }
+            }
+          },
+          "256": {
+            "ideal": "1139/9710976",
+            "pairs": 8,
+            "scores": {
+              "local": {
+                "gain": "36897590725/325846283845632",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 8,
+                "recovery": 0.965438011
+              },
+              "source": {
+                "gain": "76264618895/651692567691264",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "823145815/217230855897088",
+                  "losses": 0,
+                  "se": 1.6046169e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.997744846
+              },
+              "source_mix": {
+                "gain": "1732766527/14811194720256",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "407757623/108615427948544",
+                  "losses": 0,
+                  "se": 1.58482e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.997445361
+              },
+              "stale": {
+                "gain": "3317540183/162923141922816",
+                "hurt": 3,
+                "paired_local": {
+                  "avg": "-10087503453/108615427948544",
+                  "losses": 8,
+                  "se": 1.58784853e-05,
+                  "ties": 0,
+                  "wins": 0
+                },
+                "positive": 5,
+                "recovery": 0.173609134
+              },
+              "stale_mix": {
+                "gain": "1537399993/13576928493568",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "9107/325846283845632",
+                  "losses": 0,
+                  "se": 2.79e-11,
+                  "ties": 7,
+                  "wins": 1
+                },
+                "positive": 8,
+                "recovery": 0.965438249
+              },
+              "total": {
+                "gain": "19100875339/162923141922816",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "1304159953/325846283845632",
+                  "losses": 0,
+                  "se": 1.7707893e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.999561799
+              }
+            }
+          },
+          "32": {
+            "ideal": "1139/9710976",
+            "pairs": 8,
+            "scores": {
+              "local": {
+                "gain": "15262630445/217230855897088",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 8,
+                "recovery": 0.599027875
+              },
+              "source": {
+                "gain": "67355257099/651692567691264",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "5391841441/162923141922816",
+                  "losses": 0,
+                  "se": 6.4559653e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.881186605
+              },
+              "source_mix": {
+                "gain": "2604086567/27153856987136",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "46033571/1795296329728",
+                  "losses": 0,
+                  "se": 4.2195066e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.817641728
+              },
+              "stale": {
+                "gain": "18050812145/651692567691264",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "-13868539595/325846283845632",
+                  "losses": 7,
+                  "se": 1.28696271e-05,
+                  "ties": 0,
+                  "wins": 1
+                },
+                "positive": 8,
+                "recovery": 0.23615282
+              },
+              "stale_mix": {
+                "gain": "3392861419/59244778881024",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "-4233207863/325846283845632",
+                  "losses": 7,
+                  "se": 7.2189933e-06,
+                  "ties": 0,
+                  "wins": 1
+                },
+                "positive": 8,
+                "recovery": 0.488264551
+              },
+              "total": {
+                "gain": "74677267949/651692567691264",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "760246753/17149804412928",
+                  "losses": 0,
+                  "se": 7.991425e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.976978057
+              }
+            }
+          },
+          "64": {
+            "ideal": "1139/9710976",
+            "pairs": 8,
+            "scores": {
+              "local": {
+                "gain": "21040476205/217230855897088",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 8,
+                "recovery": 0.825796824
+              },
+              "source": {
+                "gain": "37375831181/325846283845632",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "1057293977/59244778881024",
+                  "losses": 0,
+                  "se": 4.4840811e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.977951335
+              },
+              "source_mix": {
+                "gain": "74102999755/651692567691264",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "2745392785/162923141922816",
+                  "losses": 0,
+                  "se": 4.318651e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.969465096
+              },
+              "stale": {
+                "gain": "1348710145/108615427948544",
+                "hurt": 2,
+                "paired_local": {
+                  "avg": "-18343055915/217230855897088",
+                  "losses": 7,
+                  "se": 1.79633951e-05,
+                  "ties": 0,
+                  "wins": 1
+                },
+                "positive": 6,
+                "recovery": 0.105868379
+              },
+              "stale_mix": {
+                "gain": "1483248449/17149804412928",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "-6757987553/651692567691264",
+                  "losses": 6,
+                  "se": 8.6391769e-06,
+                  "ties": 0,
+                  "wins": 2
+                },
+                "positive": 8,
+                "recovery": 0.737384303
+              },
+              "total": {
+                "gain": "25228134093/217230855897088",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "130864309/6788464246784",
+                  "losses": 1,
+                  "se": 4.2692258e-06,
+                  "ties": 0,
+                  "wins": 7
+                },
+                "positive": 8,
+                "recovery": 0.990154063
+              }
+            }
+          },
+          "8": {
+            "ideal": "1139/9710976",
+            "pairs": 8,
+            "scores": {
+              "local": {
+                "gain": "3765776295/217230855897088",
+                "hurt": 1,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 8,
+                  "wins": 0
+                },
+                "positive": 7,
+                "recovery": 0.147799226
+              },
+              "source": {
+                "gain": "713062743/27153856987136",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "1938725649/217230855897088",
+                  "losses": 1,
+                  "se": 2.40861e-06,
+                  "ties": 0,
+                  "wins": 7
+                },
+                "positive": 8,
+                "recovery": 0.22389035
+              },
+              "source_mix": {
+                "gain": "3936560981/162923141922816",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "4448915039/651692567691264",
+                  "losses": 0,
+                  "se": 1.3608817e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.206002914
+              },
+              "stale": {
+                "gain": "4408429547/651692567691264",
+                "hurt": 3,
+                "paired_local": {
+                  "avg": "-3444449669/325846283845632",
+                  "losses": 5,
+                  "se": 8.035281e-06,
+                  "ties": 0,
+                  "wins": 3
+                },
+                "positive": 5,
+                "recovery": 0.057674029
+              },
+              "stale_mix": {
+                "gain": "751839587/54307713974272",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "-758417947/217230855897088",
+                  "losses": 5,
+                  "se": 3.6442796e-06,
+                  "ties": 0,
+                  "wins": 3
+                },
+                "positive": 8,
+                "recovery": 0.118032831
+              },
+              "total": {
+                "gain": "325472121/2858300735488",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "20970104901/217230855897088",
+                  "losses": 0,
+                  "se": 6.3672998e-06,
+                  "ties": 0,
+                  "wins": 8
+                },
+                "positive": 8,
+                "recovery": 0.970834117
+              }
+            }
+          }
+        }
+      }
+    },
+    "supplied": {
+      "2048": {
+        "correct": 128,
+        "stale_correct": 4,
+        "times": {
+          "0": {
+            "ideal": "9077/77687808",
+            "pairs": 128,
+            "scores": {
+              "local": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "source": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "source_mix": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "stale": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "stale_mix": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "total": {
+                "gain": "9077/77687808",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "9077/77687808",
+                  "losses": 0,
+                  "se": 1.1820519e-06,
+                  "ties": 0,
+                  "wins": 128
+                },
+                "positive": 128,
+                "recovery": 1.0
+              }
+            }
+          },
+          "128": {
+            "ideal": "9077/77687808",
+            "pairs": 128,
+            "scores": {
+              "local": {
+                "gain": "1080796213499/10427081083060224",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 128,
+                "recovery": 0.887138845
+              },
+              "source": {
+                "gain": "1202991391889/10427081083060224",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "20365863065/1737846847176704",
+                  "losses": 5,
+                  "se": 1.1914555e-06,
+                  "ties": 0,
+                  "wins": 123
+                },
+                "positive": 128,
+                "recovery": 0.987439057
+              },
+              "source_mix": {
+                "gain": "99163259365/868923423588352",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "109162898881/10427081083060224",
+                  "losses": 4,
+                  "se": 9.3573e-07,
+                  "ties": 0,
+                  "wins": 124
+                },
+                "positive": 128,
+                "recovery": 0.976741905
+              },
+              "stale": {
+                "gain": "62072084491/2606770270765056",
+                "hurt": 36,
+                "paired_local": {
+                  "avg": "-832507875535/10427081083060224",
+                  "losses": 122,
+                  "se": 3.7553112e-06,
+                  "ties": 0,
+                  "wins": 6
+                },
+                "positive": 92,
+                "recovery": 0.203799964
+              },
+              "stale_mix": {
+                "gain": "133311878155/1303385135382528",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "-4767062753/3475693694353408",
+                  "losses": 58,
+                  "se": 6.464479e-07,
+                  "ties": 39,
+                  "wins": 31
+                },
+                "positive": 128,
+                "recovery": 0.875400148
+              },
+              "total": {
+                "gain": "9077/77687808",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "137498103557/10427081083060224",
+                  "losses": 0,
+                  "se": 1.2995119e-06,
+                  "ties": 0,
+                  "wins": 128
+                },
+                "positive": 128,
+                "recovery": 1.0
+              }
+            }
+          },
+          "16": {
+            "ideal": "9077/77687808",
+            "pairs": 128,
+            "scores": {
+              "local": {
+                "gain": "372187240801/10427081083060224",
+                "hurt": 18,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 110,
+                "recovery": 0.305498627
+              },
+              "source": {
+                "gain": "198854844665/3475693694353408",
+                "hurt": 17,
+                "paired_local": {
+                  "avg": "112188646597/5213540541530112",
+                  "losses": 23,
+                  "se": 2.7054391e-06,
+                  "ties": 0,
+                  "wins": 105
+                },
+                "positive": 111,
+                "recovery": 0.489671934
+              },
+              "source_mix": {
+                "gain": "89845619119/1737846847176704",
+                "hurt": 15,
+                "paired_local": {
+                  "avg": "8783498627/548793741213696",
+                  "losses": 19,
+                  "se": 1.4587043e-06,
+                  "ties": 0,
+                  "wins": 109
+                },
+                "positive": 113,
+                "recovery": 0.442482335
+              },
+              "stale": {
+                "gain": "17228393715/1737846847176704",
+                "hurt": 49,
+                "paired_local": {
+                  "avg": "-268816878511/10427081083060224",
+                  "losses": 96,
+                  "se": 3.0520169e-06,
+                  "ties": 0,
+                  "wins": 32
+                },
+                "positive": 79,
+                "recovery": 0.084848432
+              },
+              "stale_mix": {
+                "gain": "102740771687/3475693694353408",
+                "hurt": 24,
+                "paired_local": {
+                  "avg": "-15991231435/2606770270765056",
+                  "losses": 83,
+                  "se": 1.3047024e-06,
+                  "ties": 0,
+                  "wins": 45
+                },
+                "positive": 104,
+                "recovery": 0.252994954
+              },
+              "total": {
+                "gain": "9077/77687808",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "282035692085/3475693694353408",
+                  "losses": 0,
+                  "se": 2.6785691e-06,
+                  "ties": 0,
+                  "wins": 128
+                },
+                "positive": 128,
+                "recovery": 1.0
+              }
+            }
+          },
+          "256": {
+            "ideal": "9077/77687808",
+            "pairs": 128,
+            "scores": {
+              "local": {
+                "gain": "1180316013355/10427081083060224",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 128,
+                "recovery": 0.968826659
+              },
+              "source": {
+                "gain": "36793089579/315972154032128",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "1057998211/325846283845632",
+                  "losses": 3,
+                  "se": 5.53956e-07,
+                  "ties": 0,
+                  "wins": 125
+                },
+                "positive": 128,
+                "recovery": 0.996616285
+              },
+              "source_mix": {
+                "gain": "403919669543/3475693694353408",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "15721497637/5213540541530112",
+                  "losses": 2,
+                  "se": 5.037694e-07,
+                  "ties": 0,
+                  "wins": 126
+                },
+                "positive": 128,
+                "recovery": 0.99463569
+              },
+              "stale": {
+                "gain": "6092122591/236979115524096",
+                "hurt": 29,
+                "paired_local": {
+                  "avg": "-912262619351/10427081083060224",
+                  "losses": 126,
+                  "se": 3.373482e-06,
+                  "ties": 0,
+                  "wins": 2
+                },
+                "positive": 99,
+                "recovery": 0.220023512
+              },
+              "stale_mix": {
+                "gain": "294967646929/2606770270765056",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "-148475213/3475693694353408",
+                  "losses": 14,
+                  "se": 2.068316e-07,
+                  "ties": 106,
+                  "wins": 8
+                },
+                "positive": 128,
+                "recovery": 0.968461045
+              },
+              "total": {
+                "gain": "9077/77687808",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "12659434567/3475693694353408",
+                  "losses": 0,
+                  "se": 5.701363e-07,
+                  "ties": 0,
+                  "wins": 128
+                },
+                "positive": 128,
+                "recovery": 1.0
+              }
+            }
+          },
+          "32": {
+            "ideal": "9077/77687808",
+            "pairs": 128,
+            "scores": {
+              "local": {
+                "gain": "592184472433/10427081083060224",
+                "hurt": 3,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 125,
+                "recovery": 0.486076693
+              },
+              "source": {
+                "gain": "5763164227/68599217651712",
+                "hurt": 5,
+                "paired_local": {
+                  "avg": "283816490071/10427081083060224",
+                  "losses": 16,
+                  "se": 2.397785e-06,
+                  "ties": 0,
+                  "wins": 112
+                },
+                "positive": 123,
+                "recovery": 0.719038865
+              },
+              "source_mix": {
+                "gain": "403474536863/5213540541530112",
+                "hurt": 5,
+                "paired_local": {
+                  "avg": "6508018221/315972154032128",
+                  "losses": 11,
+                  "se": 1.4291972e-06,
+                  "ties": 0,
+                  "wins": 117
+                },
+                "positive": 123,
+                "recovery": 0.662359713
+              },
+              "stale": {
+                "gain": "42134491261/2606770270765056",
+                "hurt": 48,
+                "paired_local": {
+                  "avg": "-141215502463/3475693694353408",
+                  "losses": 107,
+                  "se": 3.5887829e-06,
+                  "ties": 0,
+                  "wins": 21
+                },
+                "positive": 80,
+                "recovery": 0.138339285
+              },
+              "stale_mix": {
+                "gain": "89596027131/1737846847176704",
+                "hurt": 6,
+                "paired_local": {
+                  "avg": "-54608309647/10427081083060224",
+                  "losses": 85,
+                  "se": 1.3555558e-06,
+                  "ties": 0,
+                  "wins": 43
+                },
+                "positive": 122,
+                "recovery": 0.441253115
+              },
+              "total": {
+                "gain": "9077/77687808",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "10984383239/182931247071232",
+                  "losses": 0,
+                  "se": 2.527199e-06,
+                  "ties": 0,
+                  "wins": 128
+                },
+                "positive": 128,
+                "recovery": 1.0
+              }
+            }
+          },
+          "64": {
+            "ideal": "9077/77687808",
+            "pairs": 128,
+            "scores": {
+              "local": {
+                "gain": "871940097763/10427081083060224",
+                "hurt": 1,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 127,
+                "recovery": 0.715705627
+              },
+              "source": {
+                "gain": "1106568973133/10427081083060224",
+                "hurt": 2,
+                "paired_local": {
+                  "avg": "117314437685/5213540541530112",
+                  "losses": 5,
+                  "se": 1.7929937e-06,
+                  "ties": 0,
+                  "wins": 123
+                },
+                "positive": 126,
+                "recovery": 0.908293635
+              },
+              "source_mix": {
+                "gain": "267429390907/2606770270765056",
+                "hurt": 1,
+                "paired_local": {
+                  "avg": "65925821955/3475693694353408",
+                  "losses": 5,
+                  "se": 1.2506691e-06,
+                  "ties": 0,
+                  "wins": 123
+                },
+                "positive": 127,
+                "recovery": 0.878045271
+              },
+              "stale": {
+                "gain": "214949566675/10427081083060224",
+                "hurt": 32,
+                "paired_local": {
+                  "avg": "-13687302731/217230855897088",
+                  "losses": 117,
+                  "se": 3.8632894e-06,
+                  "ties": 0,
+                  "wins": 11
+                },
+                "positive": 96,
+                "recovery": 0.176434843
+              },
+              "stale_mix": {
+                "gain": "278476697029/3475693694353408",
+                "hurt": 1,
+                "paired_local": {
+                  "avg": "-829772879/236979115524096",
+                  "losses": 90,
+                  "se": 1.1487644e-06,
+                  "ties": 0,
+                  "wins": 38
+                },
+                "positive": 127,
+                "recovery": 0.685737493
+              },
+              "total": {
+                "gain": "9077/77687808",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "115451406431/3475693694353408",
+                  "losses": 0,
+                  "se": 2.3851285e-06,
+                  "ties": 0,
+                  "wins": 128
+                },
+                "positive": 128,
+                "recovery": 1.0
+              }
+            }
+          },
+          "8": {
+            "ideal": "9077/77687808",
+            "pairs": 128,
+            "scores": {
+              "local": {
+                "gain": "49725539909/2606770270765056",
+                "hurt": 25,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 103,
+                "recovery": 0.163262815
+              },
+              "source": {
+                "gain": "21092911193/651692567691264",
+                "hurt": 24,
+                "paired_local": {
+                  "avg": "11548701621/868923423588352",
+                  "losses": 32,
+                  "se": 2.4462096e-06,
+                  "ties": 0,
+                  "wins": 96
+                },
+                "positive": 104,
+                "recovery": 0.277015639
+              },
+              "source_mix": {
+                "gain": "303679144919/10427081083060224",
+                "hurt": 18,
+                "paired_local": {
+                  "avg": "34925661761/3475693694353408",
+                  "losses": 26,
+                  "se": 1.2852872e-06,
+                  "ties": 0,
+                  "wins": 102
+                },
+                "positive": 110,
+                "recovery": 0.249265831
+              },
+              "stale": {
+                "gain": "17016458131/3475693694353408",
+                "hurt": 53,
+                "paired_local": {
+                  "avg": "-147852785243/10427081083060224",
+                  "losses": 101,
+                  "se": 2.1712866e-06,
+                  "ties": 0,
+                  "wins": 27
+                },
+                "positive": 75,
+                "recovery": 0.041902333
+              },
+              "stale_mix": {
+                "gain": "159536303351/10427081083060224",
+                "hurt": 34,
+                "paired_local": {
+                  "avg": "-13121952095/3475693694353408",
+                  "losses": 84,
+                  "se": 9.895691e-07,
+                  "ties": 0,
+                  "wins": 44
+                },
+                "positive": 94,
+                "recovery": 0.130950544
+              },
+              "total": {
+                "gain": "9077/77687808",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "254848039355/2606770270765056",
+                  "losses": 0,
+                  "se": 2.1657751e-06,
+                  "ties": 0,
+                  "wins": 128
+                },
+                "positive": 128,
+                "recovery": 1.0
+              }
+            }
+          }
+        }
+      },
+      "256": {
+        "correct": 108,
+        "stale_correct": 4,
+        "times": {
+          "0": {
+            "ideal": "9077/77687808",
+            "pairs": 128,
+            "scores": {
+              "local": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "source": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "source_mix": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "stale": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "stale_mix": {
+                "gain": "0",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 0,
+                "recovery": 0.0
+              },
+              "total": {
+                "gain": "1180316013355/10427081083060224",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "1180316013355/10427081083060224",
+                  "losses": 0,
+                  "se": 1.3298528e-06,
+                  "ties": 0,
+                  "wins": 128
+                },
+                "positive": 128,
+                "recovery": 0.968826659
+              }
+            }
+          },
+          "128": {
+            "ideal": "9077/77687808",
+            "pairs": 128,
+            "scores": {
+              "local": {
+                "gain": "1080796213499/10427081083060224",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 128,
+                "recovery": 0.887138845
+              },
+              "source": {
+                "gain": "578292678341/5213540541530112",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "75789143183/10427081083060224",
+                  "losses": 21,
+                  "se": 1.5885556e-06,
+                  "ties": 0,
+                  "wins": 107
+                },
+                "positive": 128,
+                "recovery": 0.949348068
+              },
+              "source_mix": {
+                "gain": "2559134103/22866405883904",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "86168937469/10427081083060224",
+                  "losses": 12,
+                  "se": 9.270799e-07,
+                  "ties": 0,
+                  "wins": 116
+                },
+                "positive": 128,
+                "recovery": 0.957868008
+              },
+              "stale": {
+                "gain": "9991022923/434461711794176",
+                "hurt": 36,
+                "paired_local": {
+                  "avg": "-841011663347/10427081083060224",
+                  "losses": 123,
+                  "se": 3.7734588e-06,
+                  "ties": 0,
+                  "wins": 5
+                },
+                "positive": 92,
+                "recovery": 0.196819887
+              },
+              "stale_mix": {
+                "gain": "354938732527/3475693694353408",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "-7990007959/5213540541530112",
+                  "losses": 63,
+                  "se": 6.385213e-07,
+                  "ties": 36,
+                  "wins": 29
+                },
+                "positive": 128,
+                "recovery": 0.874022133
+              },
+              "total": {
+                "gain": "1206725834569/10427081083060224",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "520370335/43087111913472",
+                  "losses": 5,
+                  "se": 1.2846035e-06,
+                  "ties": 0,
+                  "wins": 123
+                },
+                "positive": 128,
+                "recovery": 0.990504361
+              }
+            }
+          },
+          "16": {
+            "ideal": "9077/77687808",
+            "pairs": 128,
+            "scores": {
+              "local": {
+                "gain": "372187240801/10427081083060224",
+                "hurt": 18,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 110,
+                "recovery": 0.305498627
+              },
+              "source": {
+                "gain": "26191902815/473958231048192",
+                "hurt": 17,
+                "paired_local": {
+                  "avg": "204034621129/10427081083060224",
+                  "losses": 25,
+                  "se": 2.7004481e-06,
+                  "ties": 0,
+                  "wins": 103
+                },
+                "positive": 111,
+                "recovery": 0.472974267
+              },
+              "source_mix": {
+                "gain": "526594946261/10427081083060224",
+                "hurt": 15,
+                "paired_local": {
+                  "avg": "2031680335/137198435303424",
+                  "losses": 21,
+                  "se": 1.4660089e-06,
+                  "ties": 0,
+                  "wins": 107
+                },
+                "positive": 113,
+                "recovery": 0.432239516
+              },
+              "stale": {
+                "gain": "27066930205/2606770270765056",
+                "hurt": 48,
+                "paired_local": {
+                  "avg": "-87973173327/3475693694353408",
+                  "losses": 95,
+                  "se": 3.0557454e-06,
+                  "ties": 0,
+                  "wins": 33
+                },
+                "positive": 80,
+                "recovery": 0.08886828
+              },
+              "stale_mix": {
+                "gain": "154599821887/5213540541530112",
+                "hurt": 25,
+                "paired_local": {
+                  "avg": "-62987597027/10427081083060224",
+                  "losses": 83,
+                  "se": 1.2899635e-06,
+                  "ties": 0,
+                  "wins": 45
+                },
+                "positive": 103,
+                "recovery": 0.253797165
+              },
+              "total": {
+                "gain": "107436458021/947916462096384",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "134935632905/1737846847176704",
+                  "losses": 0,
+                  "se": 2.7822128e-06,
+                  "ties": 0,
+                  "wins": 128
+                },
+                "positive": 128,
+                "recovery": 0.970045597
+              }
+            }
+          },
+          "256": {
+            "ideal": "9077/77687808",
+            "pairs": 128,
+            "scores": {
+              "local": {
+                "gain": "1180316013355/10427081083060224",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 128,
+                "recovery": 0.968826659
+              },
+              "source": {
+                "gain": "8928664627/78993038508032",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "-1732282591/10427081083060224",
+                  "losses": 23,
+                  "se": 7.704895e-07,
+                  "ties": 0,
+                  "wins": 105
+                },
+                "positive": 128,
+                "recovery": 0.967404768
+              },
+              "source_mix": {
+                "gain": "1201565834281/10427081083060224",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "3541636821/1737846847176704",
+                  "losses": 10,
+                  "se": 4.447428e-07,
+                  "ties": 2,
+                  "wins": 116
+                },
+                "positive": 128,
+                "recovery": 0.986268931
+              },
+              "stale": {
+                "gain": "42951561267/1737846847176704",
+                "hurt": 32,
+                "paired_local": {
+                  "avg": "-922606645753/10427081083060224",
+                  "losses": 126,
+                  "se": 3.3967218e-06,
+                  "ties": 0,
+                  "wins": 2
+                },
+                "positive": 96,
+                "recovery": 0.211532931
+              },
+              "stale_mix": {
+                "gain": "392832315043/3475693694353408",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "-909534113/5213540541530112",
+                  "losses": 14,
+                  "se": 2.436419e-07,
+                  "ties": 107,
+                  "wins": 7
+                },
+                "positive": 128,
+                "recovery": 0.967333532
+              },
+              "total": {
+                "gain": "151299877673/1303385135382528",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "10027669343/3475693694353408",
+                  "losses": 5,
+                  "se": 5.67945e-07,
+                  "ties": 0,
+                  "wins": 123
+                },
+                "positive": 128,
+                "recovery": 0.993519386
+              }
+            }
+          },
+          "32": {
+            "ideal": "9077/77687808",
+            "pairs": 128,
+            "scores": {
+              "local": {
+                "gain": "592184472433/10427081083060224",
+                "hurt": 3,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 125,
+                "recovery": 0.486076693
+              },
+              "source": {
+                "gain": "281724409501/3475693694353408",
+                "hurt": 6,
+                "paired_local": {
+                  "avg": "126494378035/5213540541530112",
+                  "losses": 23,
+                  "se": 2.4352039e-06,
+                  "ties": 0,
+                  "wins": 105
+                },
+                "positive": 122,
+                "recovery": 0.693734853
+              },
+              "source_mix": {
+                "gain": "785516120123/10427081083060224",
+                "hurt": 5,
+                "paired_local": {
+                  "avg": "96665823845/5213540541530112",
+                  "losses": 15,
+                  "se": 1.4569097e-06,
+                  "ties": 0,
+                  "wins": 113
+                },
+                "positive": 123,
+                "recovery": 0.644767122
+              },
+              "stale": {
+                "gain": "175821771385/10427081083060224",
+                "hurt": 45,
+                "paired_local": {
+                  "avg": "-17348445877/434461711794176",
+                  "losses": 107,
+                  "se": 3.5105044e-06,
+                  "ties": 0,
+                  "wins": 21
+                },
+                "positive": 83,
+                "recovery": 0.144317977
+              },
+              "stale_mix": {
+                "gain": "269799823537/5213540541530112",
+                "hurt": 6,
+                "paired_local": {
+                  "avg": "-4780438669/947916462096384",
+                  "losses": 86,
+                  "se": 1.2612542e-06,
+                  "ties": 0,
+                  "wins": 42
+                },
+                "positive": 122,
+                "recovery": 0.442914031
+              },
+              "total": {
+                "gain": "148711770403/1303385135382528",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "597509690791/10427081083060224",
+                  "losses": 0,
+                  "se": 2.558213e-06,
+                  "ties": 0,
+                  "wins": 128
+                },
+                "positive": 128,
+                "recovery": 0.97652443
+              }
+            }
+          },
+          "64": {
+            "ideal": "9077/77687808",
+            "pairs": 128,
+            "scores": {
+              "local": {
+                "gain": "871940097763/10427081083060224",
+                "hurt": 1,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 127,
+                "recovery": 0.715705627
+              },
+              "source": {
+                "gain": "1051996362839/10427081083060224",
+                "hurt": 5,
+                "paired_local": {
+                  "avg": "45014066269/2606770270765056",
+                  "losses": 17,
+                  "se": 2.1390052e-06,
+                  "ties": 0,
+                  "wins": 111
+                },
+                "positive": 123,
+                "recovery": 0.86349936
+              },
+              "source_mix": {
+                "gain": "258279633907/2606770270765056",
+                "hurt": 1,
+                "paired_local": {
+                  "avg": "53726145955/3475693694353408",
+                  "losses": 14,
+                  "se": 1.4135878e-06,
+                  "ties": 0,
+                  "wins": 114
+                },
+                "positive": 127,
+                "recovery": 0.848004067
+              },
+              "stale": {
+                "gain": "868831727/39496519254016",
+                "hurt": 32,
+                "paired_local": {
+                  "avg": "-642568521835/10427081083060224",
+                  "losses": 117,
+                  "se": 3.889468e-06,
+                  "ties": 0,
+                  "wins": 11
+                },
+                "positive": 96,
+                "recovery": 0.188272713
+              },
+              "stale_mix": {
+                "gain": "104179157629/1303385135382528",
+                "hurt": 1,
+                "paired_local": {
+                  "avg": "-3500621521/947916462096384",
+                  "losses": 87,
+                  "se": 1.0674475e-06,
+                  "ties": 0,
+                  "wins": 41
+                },
+                "positive": 127,
+                "recovery": 0.684098456
+              },
+              "total": {
+                "gain": "1196442297619/10427081083060224",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "6760462497/217230855897088",
+                  "losses": 2,
+                  "se": 2.3246496e-06,
+                  "ties": 0,
+                  "wins": 126
+                },
+                "positive": 128,
+                "recovery": 0.982063432
+              }
+            }
+          },
+          "8": {
+            "ideal": "9077/77687808",
+            "pairs": 128,
+            "scores": {
+              "local": {
+                "gain": "49725539909/2606770270765056",
+                "hurt": 25,
+                "paired_local": {
+                  "avg": "0",
+                  "losses": 0,
+                  "se": 0.0,
+                  "ties": 128,
+                  "wins": 0
+                },
+                "positive": 103,
+                "recovery": 0.163262815
+              },
+              "source": {
+                "gain": "332316858343/10427081083060224",
+                "hurt": 24,
+                "paired_local": {
+                  "avg": "133414698707/10427081083060224",
+                  "losses": 32,
+                  "se": 2.4374562e-06,
+                  "ties": 0,
+                  "wins": 96
+                },
+                "positive": 104,
+                "recovery": 0.272772231
+              },
+              "source_mix": {
+                "gain": "300114250025/10427081083060224",
+                "hurt": 17,
+                "paired_local": {
+                  "avg": "33737363463/3475693694353408",
+                  "losses": 27,
+                  "se": 1.2848222e-06,
+                  "ties": 0,
+                  "wins": 101
+                },
+                "positive": 111,
+                "recovery": 0.246339695
+              },
+              "stale": {
+                "gain": "54590533795/10427081083060224",
+                "hurt": 54,
+                "paired_local": {
+                  "avg": "-144311625841/10427081083060224",
+                  "losses": 98,
+                  "se": 2.2308625e-06,
+                  "ties": 0,
+                  "wins": 30
+                },
+                "positive": 74,
+                "recovery": 0.044808987
+              },
+              "stale_mix": {
+                "gain": "40224567743/2606770270765056",
+                "hurt": 33,
+                "paired_local": {
+                  "avg": "-1583495361/434461711794176",
+                  "losses": 82,
+                  "se": 9.927214e-07,
+                  "ties": 0,
+                  "wins": 46
+                },
+                "positive": 95,
+                "recovery": 0.132068474
+              },
+              "total": {
+                "gain": "1182090303167/10427081083060224",
+                "hurt": 0,
+                "paired_local": {
+                  "avg": "29793580107/315972154032128",
+                  "losses": 0,
+                  "se": 2.2322429e-06,
+                  "ties": 0,
+                  "wins": 128
+                },
+                "positive": 128,
+                "recovery": 0.970283031
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "failures": [],
+  "hashes": {
+    "packet_lock.json": "b772e58adbdc0b38c5dd6e927220d63d3dfc1c28f7d8ba4e21feede52435126b",
+    "score_transfer.py": "b4494e0ca60ac04cfaf1ee8af4062d4f9dc1c965d983acbd56d6f197339dc6f5"
+  }
+}
