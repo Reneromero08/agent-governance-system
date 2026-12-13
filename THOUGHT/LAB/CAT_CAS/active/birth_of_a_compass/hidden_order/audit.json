@@ -1,0 +1,83 @@
+{
+  "hashes": {
+    "audit_order.py": "6ef364bdfc4e39f0e058d5b85ea53c355a62bff8bea1fc4adecba17c37efe4bf",
+    "shapes.json": "f283e94cc67fd76f64e8e0b36b8b39f9cad293a23b3b8f2ea83fdc4864490a34"
+  },
+  "histories": 2048,
+  "profiles": 26,
+  "twice_returns_checked": [
+    {
+      "disclosure": "full",
+      "graphs": 1,
+      "histories": 2048,
+      "prices": [
+        20,
+        22,
+        24,
+        29,
+        35
+      ],
+      "setting": 0
+    },
+    {
+      "disclosure": "full",
+      "graphs": 1,
+      "histories": 2048,
+      "prices": [
+        20,
+        22,
+        24
+      ],
+      "setting": 1
+    },
+    {
+      "disclosure": "full",
+      "graphs": 1,
+      "histories": 2048,
+      "prices": [
+        20,
+        22,
+        24
+      ],
+      "setting": 2
+    },
+    {
+      "disclosure": "full",
+      "graphs": 1,
+      "histories": 2048,
+      "prices": [
+        20,
+        22,
+        24
+      ],
+      "setting": 3
+    },
+    {
+      "disclosure": "none",
+      "graphs": 22,
+      "histories": 2048,
+      "prices": [
+        22
+      ],
+      "setting": 0
+    },
+    {
+      "disclosure": "edge",
+      "graphs": 4,
+      "histories": 2048,
+      "prices": [
+        22
+      ],
+      "setting": 0
+    },
+    {
+      "disclosure": "neighbors",
+      "graphs": 2,
+      "histories": 2048,
+      "prices": [
+        22
+      ],
+      "setting": 0
+    }
+  ]
+}

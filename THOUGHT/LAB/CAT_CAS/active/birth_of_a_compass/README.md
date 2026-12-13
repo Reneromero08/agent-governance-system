@@ -300,6 +300,15 @@ The reply tells the reader which unseen position to measure.
 Feedback earns 5.20% more than planning both waits after the
 initial record. The absolute gain is 0.000383 units per opportunity.
 
+[Hidden order](hidden_order/README.md) removes the clock labels.
+Paid three-tick prediction outcomes reveal enough links to infer
+every undirected distance on 32 of 32 charts at full budget. A
+two-tick target leaves 22 possible interleavings. Even perfect
+knowledge of all bits then gives zero expected value on the original
+one-tick ticket until a link is supplied. On a known ring, exactly
+[26 messages](hidden_order/PROFILES.md) suffice to quote the optimal
+two-probe value across ticket prices.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass
