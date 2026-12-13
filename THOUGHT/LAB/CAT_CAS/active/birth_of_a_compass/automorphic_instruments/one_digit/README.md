@@ -144,6 +144,11 @@ targets. Allowing the targets to vary changed the answer.
 See the [figure](BAND216.png), [replay](REPLAY216.md)
 and [next registration](TRANSFER218.md).
 
+Before generating that panel, an [exact counterexample](SELECTIVE218.md)
+showed how leaving a shorter baseline alone can lose a joint
+success even when its weights are accurate. The test protocol
+stays fixed.
+
 ## What the observer gets
 
 * Twelve labeled prime coefficients through 37, each at six
