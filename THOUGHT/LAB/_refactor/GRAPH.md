@@ -51,8 +51,10 @@ The graph covers tracked files and Git-visible drafts across the checkout.
 It skips ignored output, symlinks, submodule contents and the protected root
 instruction file. Gitlinks are recorded separately. It fingerprints regular
 files, updates changed files and dependents, and reconciles the whole graph
-every six hours if needed. A newly resolvable reference from an untouched
-file can wait for reconciliation. A failed scan keeps the last published
+every six hours if needed. Newly added Python modules also trigger checks of
+unchanged files with matching qualified imports. The usual resolver verifies
+those candidates. Other new cross-folder references can wait for full
+reconciliation. A failed scan keeps the last published
 snapshot. A changed file may be temporarily unavailable for queries.
 
 The `ags-graph-index@semantic.timer` and `@docs.timer` units check every two

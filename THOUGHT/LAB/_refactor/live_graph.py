@@ -19,7 +19,7 @@ BASE = Path.home() / ".local/share/ags-graph"
 STATE = BASE / "state"
 DB = STATE / "graph.db"
 CBM = BASE / "cbm/db/ags.db"
-VERSION = "2"
+VERSION = "3"
 
 
 def boundary():
@@ -71,7 +71,32 @@ def generation(db):
     return h.hexdigest()
 
 
-class DeltaGraph(graph.Graph):
+class LiveGraph(graph.Graph):
+    def code(self, src, data):
+        tree = super().code(src, data)
+        if tree is not None:
+            # Keep unresolved qualified imports too. A future module can satisfy
+            # them without changing the consumer's content or timestamps.
+            names = {name for name, _, _ in graph.impact.imports(tree) if "." in name}
+            self.db.executemany("INSERT INTO qualified_imports VALUES(?,?)",
+                                ((name, str(src)) for name in names))
+        return tree
+
+
+def import_consumers(db, added):
+    """A module suffix selects candidates. The normal resolver must prove every edge."""
+    names = set()
+    for path in added:
+        if path.suffix != ".py":
+            continue
+        parts = (path.parent if path.name == "__init__.py" else path.with_suffix("")).parts
+        names.update(".".join(parts[i:]) for i in range(len(parts)-1))
+    for name in names:
+        for src, in db.execute("SELECT src FROM qualified_imports WHERE name=?", (name,)):
+            yield Path(src)
+
+
+class DeltaGraph(LiveGraph):
     """Invalidate only hash links that fail revalidation, even if an input disappeared."""
 
     def __init__(self, db, paths):
@@ -112,7 +137,7 @@ def index(db, snapshot, before=None, memory=None):
     paths = set(stamps)
     old = before or {}
     changed = {p for p in paths | old.keys() if old.get(p) != stamps.get(p)}
-    g = DeltaGraph(db, paths) if before else graph.Graph(db, paths)
+    g = DeltaGraph(db, paths) if before else LiveGraph(db, paths)
     if before:
         db.execute("CREATE INDEX IF NOT EXISTS detail_lookup ON edges(detail)")
         db.execute("CREATE INDEX IF NOT EXISTS by_stamp ON stamps(path)")
@@ -120,7 +145,9 @@ def index(db, snapshot, before=None, memory=None):
         retained = {p: sha for p, sha in db.execute("SELECT path,sha FROM files WHERE cbm=1")}
         # Re-evaluate consumers when a dependency or its resolution changes.
         affected = set(changed)
-        affected.update(local_consumers(paths, paths - old.keys()))
+        added = paths - old.keys()
+        affected.update(local_consumers(paths, added))
+        affected.update(import_consumers(db, added))
         for p in changed:
             affected.update(Path(a) for a, in db.execute(
                 """SELECT CASE WHEN kind IN ('alias','proof_source') AND detail!='' THEN detail ELSE src END
@@ -132,7 +159,7 @@ def index(db, snapshot, before=None, memory=None):
                      if Path(a) not in affected]
         for p in affected:
             for table, key in (("files", "path"), ("signals", "path"), ("gaps", "src"),
-                               ("pins", "path"), ("replays", "src")):
+                               ("pins", "path"), ("replays", "src"), ("qualified_imports", "src")):
                 db.execute(f"DELETE FROM {table} WHERE {key}=?", (str(p),))
             db.execute("DELETE FROM edges WHERE src=? AND basis NOT IN ('indexed','ambiguous','sha256')", (str(p),))
             db.execute("DELETE FROM edges WHERE detail=? AND kind IN ('alias','proof_source') AND basis!='sha256'",
@@ -150,6 +177,8 @@ def index(db, snapshot, before=None, memory=None):
             CREATE TABLE pins(path,sha,ptr);
             CREATE TABLE replays(src,dst,sha,kind);
             CREATE TABLE stamps(path,size,mtime,ctime,inode,tracked);
+            CREATE TABLE qualified_imports(name TEXT,src TEXT,PRIMARY KEY(name,src)) WITHOUT ROWID;
+            CREATE INDEX qualified_by_src ON qualified_imports(src);
         """)
         affected = paths
     db.executemany("INSERT INTO gitlinks VALUES(?,?)", submodules.items())

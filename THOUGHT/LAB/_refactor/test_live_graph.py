@@ -70,6 +70,27 @@ class LiveTests(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT dst FROM edges WHERE src=? AND kind='reproduces'",
                                          (str(protocol),)).fetchone(), (str(script),))
 
+    def test_qualified_module_added_after_consumer(self):
+        src = Path("THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/native_eigen.py")
+        dst = Path("THOUGHT/LAB/_lib/native_eigen.py")
+        wrong = Path("other/_lib/native_eigen.py")
+        self.data[src] = b"from _lib.native_eigen import NativeEigen\n"
+        self.data[wrong] = self.data[dst] = b"class NativeEigen: pass\n"
+        first = {**self.old, src: (1, 1, 1, 1, 1)}
+        self.update(first)
+        sql = "SELECT dst FROM edges WHERE kind='imports' AND src=?"
+        second = {**first, wrong: (1, 1, 1, 1, 1)}
+        live.index(self.db, ("one", {}, second), first)
+        self.assertEqual(self.db.execute(sql, (str(src),)).fetchall(), [])
+        last = {**second, dst: (1, 1, 1, 1, 1)}
+        live.index(self.db, ("two", {}, last), second)
+        self.assertEqual(self.db.execute(sql, (str(src),)).fetchall(), [(str(dst),)])
+        live.index(self.db, ("three", {}, second), last)
+        self.assertEqual(self.db.execute(sql, (str(src),)).fetchall(), [])
+        live.index(self.db, ("four", {}, self.old), second)
+        self.assertFalse(self.db.execute("SELECT 1 FROM qualified_imports WHERE src=?",
+                                         (str(src),)).fetchall())
+
     def test_unedited_hash_pin_expires_when_target_changes(self):
         sha = self.db.execute("SELECT sha FROM files WHERE path=?", (str(self.target),)).fetchone()[0]
         self.db.execute("INSERT INTO pins VALUES(?,?,?)", (str(self.source), sha, "/input"))
