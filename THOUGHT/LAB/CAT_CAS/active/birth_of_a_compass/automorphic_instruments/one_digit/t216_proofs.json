@@ -1,0 +1,439 @@
+{
+  "arithmetic": {
+    "axioms": [],
+    "counts": {
+      "alias0": 64,
+      "boundary0": 34,
+      "center0": 80,
+      "center80": 10,
+      "charge0": 64,
+      "contained0": 80,
+      "contained160": 80,
+      "contained240": 80,
+      "contained320": 80,
+      "contained400": 80,
+      "contained480": 80,
+      "contained560": 18,
+      "contained80": 80,
+      "corrected0": 64,
+      "diameter0": 30,
+      "excluded0": 80,
+      "excluded1040": 80,
+      "excluded1120": 80,
+      "excluded1200": 76,
+      "excluded160": 80,
+      "excluded240": 80,
+      "excluded320": 80,
+      "excluded400": 80,
+      "excluded480": 80,
+      "excluded560": 80,
+      "excluded640": 80,
+      "excluded720": 80,
+      "excluded80": 80,
+      "excluded800": 80,
+      "excluded880": 80,
+      "excluded960": 80,
+      "fourth0": 68,
+      "gas0": 80,
+      "gas160": 80,
+      "gas240": 80,
+      "gas320": 20,
+      "gas80": 80,
+      "indeterminate0": 10,
+      "leftBound0": 60,
+      "localFit0": 48,
+      "order0": 68,
+      "rest0": 64,
+      "rightBound0": 60,
+      "scopeWidth0": 63,
+      "siteRadius0": 80,
+      "siteRadius160": 80,
+      "siteRadius240": 80,
+      "siteRadius320": 80,
+      "siteRadius400": 76,
+      "siteRadius80": 80,
+      "strictGuide0": 80,
+      "strictGuide160": 80,
+      "strictGuide240": 80,
+      "strictGuide320": 80,
+      "strictGuide400": 76,
+      "strictGuide80": 80,
+      "switched0": 8,
+      "weight0": 80,
+      "weight160": 80,
+      "weight240": 80,
+      "weight320": 80,
+      "weight400": 80,
+      "weight480": 80,
+      "weight560": 80,
+      "weight640": 80,
+      "weight720": 80,
+      "weight80": 80,
+      "weight800": 80,
+      "weight880": 4
+    },
+    "exact_source": "457a6596bf88668dec156646740547ee4e5de1f7813286fcd2ac4f49636cedab",
+    "lock": "9f2d7464f381a7246c57249dded8a85c06c76525a3e4337abefd99c82652e4b1",
+    "sha256": "457a6596bf88668dec156646740547ee4e5de1f7813286fcd2ac4f49636cedab",
+    "status": "lean_kernel_verified"
+  },
+  "counts": {
+    "alias": 64,
+    "boundary": 34,
+    "center": 90,
+    "charge": 64,
+    "contained": 578,
+    "corrected": 64,
+    "diameter": 30,
+    "excluded": 1276,
+    "fourth": 68,
+    "gas": 340,
+    "indeterminate": 10,
+    "leftBound": 60,
+    "localFit": 48,
+    "order": 68,
+    "rest": 64,
+    "rightBound": 60,
+    "scopeWidth": 63,
+    "siteRadius": 476,
+    "strictGuide": 476,
+    "switched": 8,
+    "weight": 884
+  },
+  "engine": {
+    "cli.py": "ab74fb15dbd88077ea1847643e7b027ee775c8f2ef55339929b146eaf16f94b0",
+    "formalgen/__init__.py": "2575b2ddcffabda2a524ea00a0c98f9190f2cf74e41e55054487cf3d9c633ad2",
+    "formalgen/boundaries.py": "573d3ebb4cc244b2e39d2a9c0cf1118f21db1c63f8293234ca037746703dd5f8",
+    "formalgen/bridges.py": "e9a28b59e1df87cfb155b2c091b082fa876b56404f13a727ede85cbc5e6cea44",
+    "formalgen/cache_points.py": "b8bcc4446507b28a27bbd2562cd74d5f7a181d46035bc9d016c6219614538b71",
+    "formalgen/compass.py": "bbe5c32638506b642e13c86aef6540cfcc02eaecfd77fbfb63e3f59479785a50",
+    "formalgen/composer.py": "09bfa0129a263848e1ea2bfca0dcb5422182673de5f38645169f76357520ae83",
+    "formalgen/compositional_graph.py": "632144f99512f180ee10c6bd85cd786c51785f8159b3e094144c118e02476c9a",
+    "formalgen/costs.py": "589f3097c7f61f4eec5e08801cb7628e0b933ad050abd49d886caef6f8d85693",
+    "formalgen/custody.py": "d2878249e7041ec0ef7ec69d818a11a4021b5a2e123b8a21d3704518d471d48d",
+    "formalgen/diagnostics.py": "d86f0ded4e432427a1371b40434ebb6edd45d2ae3bc9d78d4703f85e2bf2b458",
+    "formalgen/dynamics.py": "577bd652e8d675d1870eb535399fce575d56238f2b6c1bea9fdd1de7cb69da58",
+    "formalgen/equations.py": "e3ddf63a0c5e30efe86c021fe746eda2cefeb4c4324d5ee2f2f12a3ec5b3015c",
+    "formalgen/holtz.py": "2f60fe25963b96e2a6a67a9dde7fac237be31dacc051fdf6f87ba2916f0b69d5",
+    "formalgen/lean_certifier.py": "456432c5387e6a791fd5b2e0dfe5c4a896046f11997e31cf0f40cff3414d79fb",
+    "formalgen/loader.py": "9937fb66a4265482c107e80e4312e954e2f0a02a83a65a9687dab48c190c216f",
+    "formalgen/mutators.py": "17329fa3cd461e254e75fe73b829488f6f51405caa4d0a79db7ee3554c0589a0",
+    "formalgen/paired.py": "91f4765080f21f5e015c2fa6ab5ae1be984c01e584eb825bdc5f62590b696941",
+    "formalgen/pipeline.py": "65e59016ebdf776586c1646f4233e31c73e6926992fb02ac888bbd728f456feb",
+    "formalgen/schema.py": "340e66a0c28a8552d118406975aea221545e076423d9bffde15ee395c98a72e3",
+    "formalgen/typing_and_feasibility.py": "666637898e60d9c9d96dbc8b730f89d91802b0f43287baffe5f7d4cefab43f12"
+  },
+  "exceptions": [
+    [
+      0,
+      "boundary"
+    ],
+    [
+      1,
+      "boundary"
+    ],
+    [
+      2,
+      "boundary"
+    ],
+    [
+      3,
+      "boundary"
+    ],
+    [
+      4,
+      "boundary"
+    ],
+    [
+      5,
+      "boundary"
+    ],
+    [
+      6,
+      "boundary"
+    ],
+    [
+      7,
+      "boundary"
+    ],
+    [
+      8,
+      "boundary"
+    ],
+    [
+      9,
+      "boundary"
+    ],
+    [
+      10,
+      "boundary"
+    ],
+    [
+      11,
+      "boundary"
+    ],
+    [
+      12,
+      "boundary"
+    ],
+    [
+      13,
+      "boundary"
+    ],
+    [
+      14,
+      "boundary"
+    ],
+    [
+      15,
+      "boundary"
+    ],
+    [
+      16,
+      "boundary"
+    ],
+    [
+      17,
+      "boundary"
+    ],
+    [
+      18,
+      "boundary"
+    ],
+    [
+      19,
+      "boundary"
+    ],
+    [
+      20,
+      "boundary"
+    ],
+    [
+      21,
+      "boundary"
+    ],
+    [
+      22,
+      "boundary"
+    ],
+    [
+      23,
+      "boundary"
+    ],
+    [
+      24,
+      "boundary"
+    ],
+    [
+      25,
+      "boundary"
+    ],
+    [
+      26,
+      "boundary"
+    ],
+    [
+      27,
+      "boundary"
+    ],
+    [
+      28,
+      "boundary"
+    ],
+    [
+      29,
+      "boundary"
+    ],
+    [
+      30,
+      "boundary"
+    ],
+    [
+      31,
+      "boundary"
+    ],
+    [
+      32,
+      "boundary"
+    ],
+    [
+      33,
+      "boundary"
+    ]
+  ],
+  "laws": {
+    "EdgeWindow": {
+      "dependencies": {
+        "crossing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "differences": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "interval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "necessary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "oneWindow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "samples": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sufficient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "6c83279f95a985627c1c60a2a370bb37f89f35799a3bc733e7c5a3c45ee41e61",
+      "sha256": "6c3bf071eef1e9064b11abd55aea71b2ba841b48dfff1916c592a52cc1427e03",
+      "status": "lean_kernel_verified"
+    },
+    "FoldBudget": {
+      "dependencies": {
+        "budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "minimax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "precise": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "square": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "5449481ee3f11f785f25d6d76663d1faa6aae2217a10f9d2ca6c5f56ec5a07dc",
+      "sha256": "384eeac41ea74b43f5ff6867d8f41dcdbff7ddf72c52b4f3db0d60205eb60ce4",
+      "status": "lean_kernel_verified"
+    },
+    "SafePrefix": {
+      "dependencies": {
+        "earliest": [],
+        "preserve": [],
+        "shrink": []
+      },
+      "lock_sha256": "85a1d898c8d835d0b0e63b03543f489663597bba9314eaba6698923b5a17656b",
+      "sha256": "742e4402f8b00f42d352d51422f6f52229583703089052d2b5be59d7de01da8c",
+      "status": "lean_kernel_verified"
+    }
+  },
+  "scope": "Lean checks conditional laws and supplied integer comparisons including failed inequalities. Python supplies extrema and operands. There is no certification of spectral completeness, the quadratic error premise, numerical quadrature or the physical model.",
+  "sources": {
+    "../compass_cpu.sh": "daeaaf1e0e901f0bc5ba5906edb8ae6fa589f6bfbdb3a11bf401385541e6944d",
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "EDGE210.md": "80754749664bd3756a4cb5f96257469992ff055950d7844853c7a9ca973d993b",
+    "EdgeWindow.lean": "6c3bf071eef1e9064b11abd55aea71b2ba841b48dfff1916c592a52cc1427e03",
+    "FoldBudget.lean": "384eeac41ea74b43f5ff6867d8f41dcdbff7ddf72c52b4f3db0d60205eb60ce4",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "SafePrefix.lean": "742e4402f8b00f42d352d51422f6f52229583703089052d2b5be59d7de01da8c",
+    "TRANSFER206.md": "bb2af17d4bea38c7cd182a63d1d943ff6b77bb19ad45eabb80dbf776266b33f9",
+    "TRANSFER208.md": "763b2b2c998a28515e152bccf2b09233422438f7b54457f1a780e964d6a2323e",
+    "TRANSFER210.md": "8e3d392e8327be8baad762301581ac9a407da715b3a533d792b441e925b93031",
+    "TRANSFER212.md": "d0b26ad307cabfd9cdc382907be16a06bfefbddf012edaa83696c83e2b4a33ea",
+    "TRANSFER214.md": "a0f9b9b70641d0d76b67456d2bf9cf437e07d8c1427a72cbaad0610dbd4b37d5",
+    "TRANSFER216.md": "5f08d78af9b9bfe608f363a67f794df5113d1775249277db208b1c61f6be649d",
+    "band194.py": "7f874065db5797fe95610aa3e1b2013d5db122fe16cb4f366ba807b0f81899c9",
+    "band196.py": "afd78fe087112d821f85fff4510c9a43b7f9bd7a9feeb814e6380db880309ee5",
+    "band198.py": "ef8cf2d11eda2b13bb43824a6f198c87d9fc8a9801d4de02f1d98a5718e31746",
+    "band200.py": "09dfb318cc498759f77b792858d5d3fe089354d4eed4048f1c108639c15674a8",
+    "band202.py": "e42651d8d88422f1a37f3cd507af6c7ed3b2756407b96a8f31f4b642517e5209",
+    "band204.py": "6c46d401ea7a743559be5cf730ab8849cdad7a5a4278fe80c70c964b7e0e71aa",
+    "band206.py": "a4491a32e61222e7fee90a5f8d03c08cb040afa02f9f86e3e5909d4fbb719b07",
+    "band208.py": "74ce25045195aa8e0ba10dec2fa5230c9bced524b22bccf72777bca70ad58560",
+    "band212.py": "9f67edef79c375a47116de7126db390f24778debb627de2ed04a00551b9622a9",
+    "band214.py": "04d4954e338d55b73f5752a959e0dee537ecbd69efd0fc899a10341951e7d3b1",
+    "band216.py": "09d3d7a3e8449ed72755bbe7af0b594353d19287a4392845825e057ac6ea98e8",
+    "budget214.py": "7404efa46c9ec74b43af74ae59a463bde73c11188bff2948807e295056295ebb",
+    "cover210.py": "752c3581042b4c245d2bfc0a7661a24e119a61cf6947d0c8ae9fd24854cf9efa",
+    "curve216.py": "f9dff337c33c4cb710383dead25513b970039010419d665993fbad7259c058ef",
+    "diagnose214.py": "445460a88eab649998390faddc579dbe22f01acbcf48c6f6c6a955ac709415c1",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "disc214.py": "c6fcad18340c753754304285d52f23030a01523fac58f483989bd61eb47d402e",
+    "forecast212.py": "c2515dedd22235b9afa4e01309fada3e698095ebf9bd59438a1566c7c67f89e4",
+    "grade216.py": "05ed2f5502708d8747104f44d211fa33f41aa0ce24576928866a4000dcb1bb5f",
+    "judge216.py": "1308cce5e0dfd4c5492915bacc77216f6413a45b8cada8349351c005a3253a1a",
+    "measure212.py": "c948e465f7108e8903d7ba74e627cf84d8f8031abaec753144d240b4bceb7757",
+    "order212.py": "83beda8e620f108cff24094c12c7a060fed31d647ffe227fd22b012674d3daa7",
+    "policy216.py": "37d5d9099485a0465b2330fd9998205842257ed842ef87983692f18f80a7c50c",
+    "prove210.py": "b551f6f6c23a3edeb58fb5cdea7488960e3864e696f0a4a33d5ae13c075389cd",
+    "shift212.py": "29ccf2ece96e1c2c18cc3f7568637aa98fc462fcc5bfebfd2a7cc1dc11c0924e",
+    "t216_catalogue.json": "0ab501ac81852e81c03ef2ba642412391e4a374730455cc47ce63731b7d44458",
+    "t216_center.json": "0367d9e9cf4136804dce1de930fe8a4939a124417c2ebf24de2f72544ee06b7b",
+    "t216_curve.json": "3f8da2d068e03bcadafab3b868017b5dbaa0289f8e7102917f3159bc3b7868c7",
+    "t216_direct.json": "6cc925795f7884677f1b06c57a3b599c8c3f4a0df6f151dac81cdb201f6e915e",
+    "t216_edges.json": "d04d360d6dece15b7d4808d8ad7671d8a0b9e3e9aa4cd6b3135837288f7fb058",
+    "t216_eleven.json": "c0286d21984e2578c926eb18e5b465d08ed437b2b38b2dd707617aba8023e466",
+    "t216_extension.json": "b68872d71c6596a083516250a1c765fa1e7b263859112d1148c59bf324933ba7",
+    "t216_fold.json": "4d11e8b126073c333922714f61a048b99e12d2260240c9c84e2f8456b94e861b",
+    "t216_fourths.json": "176c422e8e0a21437213d99cf4385c2e6f7374ceee08aac93cf7fdcb3f5b9713",
+    "t216_judgment.json": "7ab4228f7c816fe3a568cd0a256eedc56430cb388713670f0437c697c3d3cda8",
+    "t216_jump.json": "c4ae49d86815d9213ff24a7e9cf2d85e48d62d2d2581eb181113489f0a479f86",
+    "t216_jump_fourths.json": "4a3341d82b2c0d832a246c92cdcd95370d3b9b30ce478d68e89285eed3f55bc3",
+    "t216_jump_matches.json": "3c7c6c6128fe64c7113c761bfec5358a020474055343353d8847b62f41a9a460",
+    "t216_matches.json": "60eac353f49eb6300b9ceb7f7286e16c7fe2f3bd35dc78c34add93e73b58f8bc",
+    "t216_policy.json": "21fe91276573d2c3f6576df9b0dc04a8ae8c67000599e4231dd0b5182ac94dc9",
+    "t216_predictions.json": "bb458d847169db54224b69ec64aed65544fed1322bb465b15745a188fa4ca2a0",
+    "t216_primary_fourths.json": "7a07278dc9496f4073f1591219250844dbb5fbffdb41275f1f0b310f2c985a5e",
+    "t216_primary_matches.json": "7af45f72b8c1f9e94907a8211e8ae30dfe44856d3163ece20982719e3edd810b",
+    "t216_public.json": "cfdd1a38f466e64502f2f5820921be000834e9d86d773b5d3d7ccd71dddb1c74",
+    "t216_queue.json": "d52afb318d7a68467ef37b831e348fb89022aeaa6150d4ea6b7e937888234fd4",
+    "t216_results.json": "67d36f265d4449388e0c9eafa08e12781cda3cf15a90d15444ee98a1311b409b",
+    "t216_search.json": "dcc8764a4fc9831a3093a33ecc6ac35dfcf2615d1f9aabce78ddeca46575edcc",
+    "t216_selection.json": "4a7323e0b147fa437a25653468a1793afee45d0eea24ade8d464f7d171a8e2f9",
+    "t216_sparse.json": "556d99316690c23615d4e1a7749a3a11e5afa15a0caef6a9473de50ce24450f1",
+    "t216_survey.json": "800db779c35f91ebeaad5a1a24f8c5f15896d25f34da42aa9ecc3df07107e643",
+    "t216_waves.json": "daf972d0508bcbb55b440cc764e2a2940b77ea5025e93a80c08ae84f7c264abd",
+    "t216_weights.json": "070aec15d967b1e8f5fe5463066c47c1ec89ac5adba438b3c76dda0ff892c8ca",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "verify214.py": "4905694366bd801aa6f63d4a6499acc30d204a08c8119a5e9e0771eb72339a96",
+    "verify216.py": "501aef0c6b74cbce1f1c29bb0024f79dd5e6f964b7da14c76eada1928041b2e0",
+    "verify_shift212.py": "a72f997d49451c61281c65e6fad5404732b27bae43a6ebe1ff95e6ebde815a79"
+  },
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}
