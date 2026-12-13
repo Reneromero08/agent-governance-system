@@ -161,6 +161,15 @@ cutoffs using the wave retained 19 successes on 64 eligible
 earlier states against 13 for the best common cutoff.
 [Replay and conditional Lean proofs](one_digit/REPLAY_PLACEMENT212.md).
 
+[The 214–216 test](one_digit/BAND214.md) passed 33/34 states and
+recovered the abstention in a separate continuation. A prime
+product corrected a sparsely sampled wave. The wave then found
+all 15 available product successes, against 12 at the best fixed
+cutoff. On [packet 33](one_digit/COMPENSATION214.md) the only successful
+product required an inaccurate last weight with the earlier
+weights fixed. See the [measurements](one_digit/BAND214.png) and
+[replay with Lean checks](one_digit/REPLAY214.md).
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
