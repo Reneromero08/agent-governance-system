@@ -1,0 +1,76 @@
+{
+  "norms": [
+    0.015803870323617138,
+    0.0005283788927543759,
+    2.1974033705158043e-05
+  ],
+  "proof": {
+    "dependencies": {
+      "charge": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ratio": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "a75aa382ec725fcd6ce203f2441059137404210ffd5dad29ba5cb797c57ea61d",
+    "sha256": "1c72572173ee7947f9f088a223532e668290ccc17277bb3e36ee4091431b8e2e",
+    "status": "lean_kernel_verified"
+  },
+  "rows": {
+    "37": {
+      "absolute": 4.536788129558069e-08,
+      "certified_below": "1/5000000",
+      "first": "7/74",
+      "folded": 2.835492580973793e-06,
+      "geometric": 0.03968970257820485,
+      "ratio": 1.8147154164828146e-07,
+      "shift": "11/20",
+      "slope": "82/25"
+    },
+    "41": {
+      "absolute": 1.3584835506728005e-14,
+      "certified_below": "1/1000000000000",
+      "first": "7/82",
+      "folded": 8.490522191705002e-13,
+      "geometric": 0.01941314438272525,
+      "ratio": 5.4339342026913495e-14,
+      "shift": "69/100",
+      "slope": "399/100"
+    },
+    "48": {
+      "absolute": 4.5359892186035924e-27,
+      "certified_below": "1/1000000000000000000000000",
+      "first": "1",
+      "folded": 2.834993261627245e-25,
+      "geometric": 0.009383884971974904,
+      "ratio": 1.814395687441437e-26,
+      "shift": "17/20",
+      "slope": "471/100"
+    }
+  },
+  "scope": "Exact r and coefficients. Analytic inequalities on paper. Rounded displays for rational bounds.",
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "Fold.lean": "1c72572173ee7947f9f088a223532e668290ccc17277bb3e36ee4091431b8e2e",
+    "GAS196.md": "4a27e134d078abe3b86d22dc2c275c80d7f3ab3880b5ae46f8aa2382edb501c5",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "TRANSFER196.md": "dbb3738e215ee35423664b7afc84dc44c8b608c80469b7d51366a9465488deec",
+    "band194.py": "7f874065db5797fe95610aa3e1b2013d5db122fe16cb4f366ba807b0f81899c9",
+    "band196.py": "afd78fe087112d821f85fff4510c9a43b7f9bd7a9feeb814e6380db880309ee5",
+    "budget192.py": "e31219be04b544b898f6ee06d67d41cccb5ebdf7be90d557b053c82e15adbc2e",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "fold196.py": "b6d595825eb08960655fc53149d401513b527c7d8ca86d3957c310170fd3f04d",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576"
+  }
+}
