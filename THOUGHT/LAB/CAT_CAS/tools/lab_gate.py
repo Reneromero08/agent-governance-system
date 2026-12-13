@@ -8,6 +8,7 @@ the two regressions the shared critic does not:
   canon_lint        the carrier, repro, and tape-native contract
   moonshot_lint     the Wall-2 moonshot tree-search & anti-hillclimbing gate
   provenance_check  the solver/generator separation (self-test)
+  root_check        new Python root searches across the Lab (staged only)
   compass_freeze    staged measurement inputs match the proposed Git tree
   ascii_check       UTF-8 Markdown and ASCII source checks on staged blobs
 
@@ -139,6 +140,8 @@ def main() -> int:
             fg_cmd.append("--changed")
         ok &= run("formalgen", fg_cmd)
     if changed:
+        ok &= run("root_check", [sys.executable, "-B", "-m", "_refactor.root_check", "--staged"],
+                  cwd=LAB.parent)
         ok &= run("compass_freeze", [sys.executable, "-B", "-m", "_refactor.compass_freeze", "--staged"],
                   cwd=LAB.parent)
         ok &= ascii_check()
