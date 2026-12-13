@@ -1,0 +1,3942 @@
+{
+  "rows": [
+    {
+      "D": "295926202037446811/9444732965739290427392",
+      "arm": "retained",
+      "band": 212,
+      "center_errors": {
+        "incumbent": 0.0014660870023703865,
+        "midpoint": 0.00030064057099821184,
+        "vertex": 0.0001829732974840681
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 2,
+      "endpoint": "3753105412396751/17592186044416",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": true,
+          "alarms": [],
+          "center": 213.33934298563412,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 28,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1968120,
+            "response_products": 4498560,
+            "sweeps": 0
+          },
+          "error": "266927911/17592186044416",
+          "fit": {
+            "global_r": 213.33934298563412,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "51ad1ace151963cc656dca2c339193fa5c2a35ac545bd7d66551a2fae446ffbb"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 2.1842899827062208e-10,
+              "edge": false,
+              "evaluations": 28,
+              "inferred": -0.5342443888390875,
+              "r": 213.3378617255384
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": true,
+          "alarms": [],
+          "center": 213.33757625806246,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 24,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1686960,
+            "response_products": 4498560,
+            "sweeps": 0
+          },
+          "error": "532688041/35184372088832",
+          "fit": {
+            "global_r": 213.33757625806246,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "51ad1ace151963cc656dca2c339193fa5c2a35ac545bd7d66551a2fae446ffbb"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 2.184293211791829e-10,
+              "edge": false,
+              "evaluations": 24,
+              "inferred": -0.5342443248465977,
+              "r": 213.33786175872874
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": true,
+          "alarms": [],
+          "center": 213.33769392533597,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 21,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1476090,
+            "response_products": 4498560,
+            "sweeps": 0
+          },
+          "error": "16640291/1099511627776",
+          "fit": {
+            "global_r": 213.33769392533597,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "51ad1ace151963cc656dca2c339193fa5c2a35ac545bd7d66551a2fae446ffbb"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 2.1842912298357282e-10,
+              "edge": false,
+              "evaluations": 21,
+              "inferred": -0.534244313886947,
+              "r": 213.33786176437695
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "97600032355641903/591852404074893622",
+      "high": "783926363815656326/2663335818337021299",
+      "index": 23,
+      "low": "17461269067342064/295926202037446811",
+      "midpoint": "470538892710867451/2663335818337021299",
+      "packet": 18,
+      "path": "initial",
+      "vertex": 213.33769392533597,
+      "wide": false
+    },
+    {
+      "D": "1086886211320901/73786976294838206464",
+      "arm": "retained",
+      "band": 212,
+      "center_errors": {
+        "incumbent": 0.03999632242181406,
+        "midpoint": 0.00016523910275623166,
+        "vertex": 0.00033637651105777877
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 2,
+      "endpoint": "7510308264489535/35184372088832",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 213.45579922608337,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2741310,
+            "response_products": 4498560,
+            "sweeps": 0
+          },
+          "error": "527700888591/17592186044416",
+          "fit": {
+            "global_r": 213.45579922608337,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "9a0ced2713f76823342e8337df245e351a7b632c2eda12739afdd3fc3079bcf9"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 6.54497394893937e-05,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": 0.7724364416584395,
+              "r": 213.44579922630496
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": true,
+          "alarms": [],
+          "center": 213.4156376645596,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 19,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1335510,
+            "response_products": 4498560,
+            "sweeps": 0
+          },
+          "error": "598468351/17592186044416",
+          "fit": {
+            "global_r": 213.4156376645596,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "9a0ced2713f76823342e8337df245e351a7b632c2eda12739afdd3fc3079bcf9"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 2.161592711733966e-10,
+              "edge": false,
+              "evaluations": 19,
+              "inferred": 0.792626797230631,
+              "r": 213.4158369226487
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": true,
+          "alarms": [],
+          "center": 213.41613928017262,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 15,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1054350,
+            "response_products": 4498560,
+            "sweeps": 0
+          },
+          "error": "149484585/4398046511104",
+          "fit": {
+            "global_r": 213.41613928017262,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "9a0ced2713f76823342e8337df245e351a7b632c2eda12739afdd3fc3079bcf9"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 2.1615925009731739e-10,
+              "edge": false,
+              "evaluations": 15,
+              "inferred": 0.7926268176317937,
+              "r": 213.41583689252107
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "8621169861459341/2173772422641802",
+      "high": "14730911839539202/3260658633962703",
+      "index": 24,
+      "low": "42018963095975804/11955748324529911",
+      "midpoint": "144048459761429317/35867244973589733",
+      "packet": 31,
+      "path": "initial",
+      "vertex": 213.41613928017262,
+      "wide": false
+    },
+    {
+      "D": "1084471090290937/73786976294838206464",
+      "arm": "retained",
+      "band": 212,
+      "center_errors": {
+        "incumbent": 0.0299963226433988,
+        "midpoint": 0.00016469148923192733,
+        "vertex": 0.00023691865067121398
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 3,
+      "endpoint": "7509956420776443/35184372088832",
+      "first": false,
+      "forward": true,
+      "h": "6454642801907431/2168942180581874",
+      "high": "11119228366609364/3253413270872811",
+      "index": 24,
+      "low": "31188742919246218/11929181993200307",
+      "midpoint": "107938870395220829/35787545979600921",
+      "packet": 31,
+      "path": "initial",
+      "vertex": 213.41603982231223,
+      "wide": false
+    },
+    {
+      "D": "4327328132289619/295147905179352825856",
+      "arm": "retained",
+      "band": 212,
+      "center_errors": {
+        "incumbent": 0.01999632286498354,
+        "midpoint": 0.00014933113951087762,
+        "vertex": 0.0001521253990972582
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 4,
+      "endpoint": "7509604577063351/35184372088832",
+      "first": false,
+      "forward": true,
+      "h": "17174471171924615/8654656264579238",
+      "high": "90199683991912694/38945953190606571",
+      "index": 24,
+      "low": "7413184338848496/4327328132289619",
+      "midpoint": "78459171520774579/38945953190606571",
+      "packet": 31,
+      "path": "initial",
+      "vertex": 213.41595502906065,
+      "wide": false
+    },
+    {
+      "D": "17263606595172127/1180591620717411303424",
+      "arm": "retained",
+      "band": 212,
+      "center_errors": {
+        "incumbent": 0.009996323086568282,
+        "midpoint": 0.00011476122577391834,
+        "vertex": 8.63496159126953e-05
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 5,
+      "endpoint": "7509252733350259/35184372088832",
+      "first": false,
+      "forward": true,
+      "h": "34216377431340555/34527213190344254",
+      "high": "188345493751874902/155372459356549143",
+      "index": 24,
+      "low": "153818280561530648/189899672546893397",
+      "midpoint": "1728082478162199877/1709097052922040573",
+      "packet": 31,
+      "path": "initial",
+      "vertex": 213.41588925327747,
+      "wide": false
+    },
+    {
+      "D": "7922643011543224365/37778931862957161709568",
+      "arm": "retained",
+      "band": 214,
+      "center_errors": {
+        "incumbent": 0.0004646264548000545,
+        "midpoint": 0.0003422253009830456,
+        "vertex": 1.229327517648926e-05
+      },
+      "covered": true,
+      "dx": "87960928273/8796093022208",
+      "end": 2,
+      "endpoint": "941764509118981/4398046511104",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": true,
+          "alarms": [],
+          "center": 214.13245784037395,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 33,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2338578,
+            "response_products": 4535424,
+            "sweeps": 0
+          },
+          "error": "206740337/35184372088832",
+          "fit": {
+            "global_r": 214.13245784037395,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "bbbac192b34aa383b38fae3a524d8d610a93774c7a86632839041f9f806c7482"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.1878912882410447e-11,
+              "edge": false,
+              "evaluations": 33,
+              "inferred": -1.3811012732309513,
+              "r": 214.13292834274088
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": true,
+          "alarms": [],
+          "center": 214.13326469212808,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 24,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1700784,
+            "response_products": 4535424,
+            "sweeps": 0
+          },
+          "error": "206694135/35184372088832",
+          "fit": {
+            "global_r": 214.13326469212808,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "bbbac192b34aa383b38fae3a524d8d610a93774c7a86632839041f9f806c7482"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.1878761279870262e-11,
+              "edge": false,
+              "evaluations": 24,
+              "inferred": -1.381101269137929,
+              "r": 214.13292834142774
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": true,
+          "alarms": [],
+          "center": 214.13291017355357,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 21,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1488186,
+            "response_products": 4535424,
+            "sweeps": 0
+          },
+          "error": "25859145/4398046511104",
+          "fit": {
+            "global_r": 214.13291017355357,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "bbbac192b34aa383b38fae3a524d8d610a93774c7a86632839041f9f806c7482"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.1878775689080327e-11,
+              "edge": false,
+              "evaluations": 21,
+              "inferred": -1.3811012850981825,
+              "r": 214.13292834651594
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "716734876766163833/15845286023086448730",
+      "high": "2301263479074808706/14260757420777803857",
+      "index": 1,
+      "low": "0",
+      "midpoint": "1150631739537404353/14260757420777803857",
+      "packet": 9,
+      "path": "initial",
+      "vertex": 214.13291017355357,
+      "wide": false
+    },
+    {
+      "D": "1088354280796479/18446744073709551616",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.030433098614963683,
+        "midpoint": 0.0003722956954561596,
+        "vertex": 3.575824575818842e-05
+      },
+      "covered": true,
+      "dx": "87960928273/8796093022208",
+      "end": 2,
+      "endpoint": "3819946135560695/17592186044416",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.1387982094015,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "718925752393/35184372088832",
+          "fit": {
+            "global_r": 217.1387982094015,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "d0c82c279db7c118313f05d687ccc6c78745c422acd2e6151143875f65a50936"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 0.00012108648736781001,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": 0.5997827413494431,
+              "r": 217.14879820917992
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.16960360371158,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 28,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2000376,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "9570194175/35184372088832",
+          "fit": {
+            "global_r": 217.16960360371158,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "d0c82c279db7c118313f05d687ccc6c78745c422acd2e6151143875f65a50936"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 7.500225073445568e-09,
+              "edge": false,
+              "evaluations": 28,
+              "inferred": 0.610157111580142,
+              "r": 217.16895930673843
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.1691955497707,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 23,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1643166,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "4785376287/17592186044416",
+          "fit": {
+            "global_r": 217.1691955497707,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "d0c82c279db7c118313f05d687ccc6c78745c422acd2e6151143875f65a50936"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 7.500225773933329e-09,
+              "edge": false,
+              "evaluations": 23,
+              "inferred": 0.6101571034245347,
+              "r": 217.16895929086778
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "6616615249742797/2176708561592958",
+      "high": "34171430529510464/9795188527168311",
+      "index": 19,
+      "low": "31994721967917506/11971897088761269",
+      "midpoint": "331919116767936329/107747073798851421",
+      "packet": 6,
+      "path": "initial",
+      "vertex": 217.1691955497707,
+      "wide": false
+    },
+    {
+      "D": "4367150257972315/73786976294838206464",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.020433098836548425,
+        "midpoint": 0.000158849183236498,
+        "vertex": 0.0001470702950712166
+      },
+      "covered": true,
+      "dx": "87960928273/8796093022208",
+      "end": 3,
+      "endpoint": "3820122057417241/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "17718427348240159/8734300515944630",
+      "high": "2065761933314958/873430051594463",
+      "index": 19,
+      "low": "16844997296645696/9607730567539093",
+      "midpoint": "19784189281555117/9607730567539093",
+      "packet": 6,
+      "path": "initial",
+      "vertex": 217.1690842377214,
+      "wide": false
+    },
+    {
+      "D": "8760073175177345/147573952589676412928",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.010433099058133166,
+        "midpoint": 1.7305368430697854e-05,
+        "vertex": 0.00022146330312011742
+      },
+      "covered": true,
+      "dx": "87960928273/8796093022208",
+      "end": 4,
+      "endpoint": "3820297979273787/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "17890935686892913/17520146350354690",
+      "high": "19642950321928382/15768131715319221",
+      "index": 19,
+      "low": "16138921051857444/19272160985390159",
+      "midpoint": "180661371503964599/173449448868511431",
+      "packet": 6,
+      "path": "initial",
+      "vertex": 217.16900984471334,
+      "wide": false
+    },
+    {
+      "D": "17989729350059124421/302231454903657293676544",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.00043309927971790785,
+        "midpoint": 0.0002169666854570096,
+        "vertex": 0.00026298052088691293
+      },
+      "covered": true,
+      "dx": "87960928273/8796093022208",
+      "end": 5,
+      "endpoint": "3820473901130333/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "612078099342515121/35979458700118248842",
+      "high": "21050119846771700026/161907564150532119789",
+      "index": 19,
+      "low": "0",
+      "midpoint": "10525059923385850013/161907564150532119789",
+      "packet": 6,
+      "path": "initial",
+      "vertex": 217.16896832749558,
+      "wide": false
+    },
+    {
+      "D": "1215390229569741/1152921504606846976",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.027765212921849525,
+        "midpoint": 0.000830930251851214,
+        "vertex": 0.00044496882236444435
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 2,
+      "endpoint": "7664998083270975/35184372088832",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.8523483073313,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "156264467369/8796093022208",
+          "fit": {
+            "global_r": 217.8523483073313,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 87,
+              "readout": "596dbe6cb91d90e4d6460cb7d8221ebd7420389ea1715e3bdcc78b15cf3964c7"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 0.0016990131003132194,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": 1.0444141492986705,
+              "r": 217.8423483075529
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.82375216415943,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 24,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1714608,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "519274515/8796093022208",
+          "fit": {
+            "global_r": 217.82375216415943,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 87,
+              "readout": "596dbe6cb91d90e4d6460cb7d8221ebd7420389ea1715e3bdcc78b15cf3964c7"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.6207072341323304e-07,
+              "edge": false,
+              "evaluations": 24,
+              "inferred": 1.0492926369318571,
+              "r": 217.82452405973376
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.82413812558892,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 15,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1071630,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "2077416167/35184372088832",
+          "fit": {
+            "global_r": 217.82413812558892,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 87,
+              "readout": "596dbe6cb91d90e4d6460cb7d8221ebd7420389ea1715e3bdcc78b15cf3964c7"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.6207072500813337e-07,
+              "edge": false,
+              "evaluations": 15,
+              "inferred": 1.049292639375077,
+              "r": 217.82452405069262
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "6857276004762797/2430780459139482",
+      "high": "35501770253383726/10938512066127669",
+      "index": 31,
+      "low": "33070989794244244/13369292525267151",
+      "midpoint": "344079190467709591/120323632727404359",
+      "packet": 7,
+      "path": "initial",
+      "vertex": 217.82413812558892,
+      "wide": false
+    },
+    {
+      "D": "4898530078070939/4611686018427387904",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.017765213143434266,
+        "midpoint": 0.0004767515428625302,
+        "vertex": 0.00019433189822848362
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 3,
+      "endpoint": "7664646239557883/35184372088832",
+      "first": false,
+      "forward": true,
+      "h": "17595074703117335/9797060156141878",
+      "high": "30957967864552538/14695590234212817",
+      "index": 31,
+      "low": "83076843437515736/53883830858780329",
+      "midpoint": "294884088411312563/161651492576340987",
+      "packet": 7,
+      "path": "initial",
+      "vertex": 217.82438876251305,
+      "wide": false
+    },
+    {
+      "D": "19687944832456309/18446744073709551616",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.007765213365019008,
+        "midpoint": 0.0002652206365496568,
+        "vertex": 8.491629876061779e-05
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 4,
+      "endpoint": "7664294395844791/35184372088832",
+      "first": false,
+      "forward": true,
+      "h": "30910584627384169/39375889664912618",
+      "high": "19360096441041906/19687944832456309",
+      "index": 31,
+      "low": "134864978304464536/216567393157019399",
+      "midpoint": "173913019577962751/216567393157019399",
+      "packet": 7,
+      "path": "initial",
+      "vertex": 217.82449817811252,
+      "wide": false
+    },
+    {
+      "D": "63291317640329/2305843009213693952",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.11989134649675748,
+        "midpoint": 0.014160177822475362,
+        "vertex": 0.012719662581531566
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 2,
+      "endpoint": "7657987285569115/35184372088832",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.6530894521737,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "3866458032281/35184372088832",
+          "fit": {
+            "global_r": 217.6530894521737,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "fa39c050696c888711e40512de3c0ae1380946c436cceb563cd14bb71b1bacfe"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 0.0018992149932119437,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -1.2219015440749632,
+              "r": 217.6430894523953
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.51903792785606,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "73186626129/17592186044416",
+          "fit": {
+            "global_r": 217.51903792785606,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "fa39c050696c888711e40512de3c0ae1380946c436cceb563cd14bb71b1bacfe"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 2.917627028005754e-06,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -1.1413115389946047,
+              "r": 217.52903792763448
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.520478443097,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "95689628021/35184372088832",
+          "fit": {
+            "global_r": 217.520478443097,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "fa39c050696c888711e40512de3c0ae1380946c436cceb563cd14bb71b1bacfe"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.250988744161591e-06,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -1.1423605945621,
+              "r": 217.53047844287542
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "1678625136811235/126582635280658",
+      "high": "2818805667232168/189873952920987",
+      "index": 25,
+      "low": "8329834366415846/696204494043619",
+      "midpoint": "27998182719400693/2088613482130857",
+      "packet": 12,
+      "path": "initial",
+      "vertex": 217.520478443097,
+      "wide": true
+    },
+    {
+      "D": "128074752632375/4611686018427387904",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.10989134671834222,
+        "midpoint": 0.012439755401402408,
+        "vertex": 0.011116444382423651
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 3,
+      "endpoint": "7657635441856023/35184372088832",
+      "first": false,
+      "forward": true,
+      "h": "3099608651006003/256149505264750",
+      "high": "347247066836942/25614950526475",
+      "index": 25,
+      "low": "3073993700479528/281764455791225",
+      "midpoint": "689371143568589/56352891158245",
+      "packet": 12,
+      "path": "initial",
+      "vertex": 217.5220816612961,
+      "wide": true
+    },
+    {
+      "D": "129690280135747/4611686018427387904",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.09989134693992696,
+        "midpoint": 0.010753234770788822,
+        "vertex": 0.009546788955901775
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 4,
+      "endpoint": "7657283598142931/35184372088832",
+      "first": false,
+      "forward": true,
+      "h": "2838612563231137/259380560271494",
+      "high": "1591417010699048/129690280135747",
+      "index": 25,
+      "low": "14063372536019938/1426593081493217",
+      "midpoint": "15784479826854733/1426593081493217",
+      "packet": 12,
+      "path": "initial",
+      "vertex": 217.52365131672263,
+      "wide": true
+    },
+    {
+      "D": "65712581277447/2305843009213693952",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.0898913471615117,
+        "midpoint": 0.009126321053088304,
+        "vertex": 0.008036144373164689
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 5,
+      "endpoint": "7656931754429839/35184372088832",
+      "first": false,
+      "forward": true,
+      "h": "1287013677851101/131425162554894",
+      "high": "6500780970532952/591413231497023",
+      "index": 25,
+      "low": "6369355807978058/722838394051917",
+      "midpoint": "64416396473832497/6505545546467253",
+      "packet": 12,
+      "path": "initial",
+      "vertex": 217.52516196130537,
+      "wide": true
+    },
+    {
+      "D": "133274863885709/4611686018427387904",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.07989134738309644,
+        "midpoint": 0.007582366694208531,
+        "vertex": 0.006607629555674066
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 6,
+      "endpoint": "7656579910716747/35184372088832",
+      "first": false,
+      "forward": true,
+      "h": "2305627926599969/266549727771418",
+      "high": "3887138165628518/399824591657127",
+      "index": 25,
+      "low": "11394864769114136/1466023502742799",
+      "midpoint": "38471557064628053/4398070508228397",
+      "packet": 12,
+      "path": "initial",
+      "vertex": 217.52659047612286,
+      "wide": false
+    },
+    {
+      "D": "270468939991113/9223372036854775808",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.06989134760468119,
+        "midpoint": 0.006142104222220723,
+        "vertex": 0.0052817697061868785
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 7,
+      "endpoint": "7656228067003655/35184372088832",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.60308945328163,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "2107239466821/35184372088832",
+          "fit": {
+            "global_r": 217.60308945328163,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "fa39c050696c888711e40512de3c0ae1380946c436cceb563cd14bb71b1bacfe"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 0.0005792065572837648,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -1.187183652083171,
+              "r": 217.5930894535032
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.52705600145632,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 31,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2214702,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "452998061/35184372088832",
+          "fit": {
+            "global_r": 217.52705600145632,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "fa39c050696c888711e40512de3c0ae1380946c436cceb563cd14bb71b1bacfe"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.832901649035097e-09,
+              "edge": false,
+              "evaluations": 31,
+              "inferred": -1.144348371855241,
+              "r": 217.5332109806562
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.52791633597235,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 19,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1357398,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "223414311/17592186044416",
+          "fit": {
+            "global_r": 217.52791633597235,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "fa39c050696c888711e40512de3c0ae1380946c436cceb563cd14bb71b1bacfe"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.8329002661598838e-09,
+              "edge": false,
+              "evaluations": 19,
+              "inferred": -1.1443482444286401,
+              "r": 217.5332108053102
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "4066398760998017/540937879982226",
+      "high": "20602462744981198/2434220459920017",
+      "index": 25,
+      "low": "20061524864998972/2975158339902243",
+      "midpoint": "203590406989891963/26776425059120187",
+      "packet": 12,
+      "path": "initial",
+      "vertex": 217.52791633597235,
+      "wide": false
+    },
+    {
+      "D": "137298478373207/4611686018427387904",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.05989134782626593,
+        "midpoint": 0.004823677278437799,
+        "vertex": 0.00407652702963901
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 8,
+      "endpoint": "7655876223290563/35184372088832",
+      "first": false,
+      "forward": true,
+      "h": "878269207687472/137298478373207",
+      "high": "8919990555247927/1235686305358863",
+      "index": 25,
+      "low": "8645393598501513/1510283262105277",
+      "midpoint": "87964219247120407/13592549358947493",
+      "packet": 12,
+      "path": "initial",
+      "vertex": 217.5291215786489,
+      "wide": false
+    },
+    {
+      "D": "746161436608233/4611686018427387904",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.022277880856478305,
+        "midpoint": 0.0006670720793238161,
+        "vertex": 0.00033762255219471626
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 2,
+      "endpoint": "1915484142189971/8796093022208",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.76533483148012,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "431989536313/35184372088832",
+          "fit": {
+            "global_r": 217.76533483148012,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 86,
+              "readout": "eb575682429d6a4629ecae318ab029bb2174af3a22fabb168a86c5ed44e59677"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 0.00012746922269590597,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": 0.9203308026402452,
+              "r": 217.7553348317017
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.74238987854724,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 22,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1571724,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "4002672409/17592186044416",
+          "fit": {
+            "global_r": 217.74238987854724,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 86,
+              "readout": "eb575682429d6a4629ecae318ab029bb2174af3a22fabb168a86c5ed44e59677"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.9705944488345599e-07,
+              "edge": false,
+              "evaluations": 22,
+              "inferred": 0.9090874217169538,
+              "r": 217.74282942504226
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.74271932807437,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 29,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2071818,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "8006996251/35184372088832",
+          "fit": {
+            "global_r": 217.74271932807437,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 86,
+              "readout": "eb575682429d6a4629ecae318ab029bb2174af3a22fabb168a86c5ed44e59677"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.9705944103865657e-07,
+              "edge": false,
+              "evaluations": 29,
+              "inferred": 0.9090873793702076,
+              "r": 217.7428293781057
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "1124987792318413/497440957738822",
+      "high": "5873659440461476/2238484309824699",
+      "index": 28,
+      "low": "5376218482722654/2735925267563521",
+      "midpoint": "56498110094790061/24623327408071689",
+      "packet": 17,
+      "path": "initial",
+      "vertex": 217.74271932807437,
+      "wide": false
+    },
+    {
+      "D": "5982511135545053/36893488147419103232",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.012277881078063047,
+        "midpoint": 0.0005044232098043722,
+        "vertex": 0.00027660016917252506
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 3,
+      "endpoint": "957698090630849/4398046511104",
+      "first": false,
+      "forward": true,
+      "h": "15021465101872617/11965022271090106",
+      "high": "81089836644908138/53842600219905477",
+      "index": 28,
+      "low": "69124814373818032/65807622490995583",
+      "midpoint": "757055766229175903/592268602418960247",
+      "packet": 17,
+      "path": "initial",
+      "vertex": 217.7427803504574,
+      "wide": false
+    },
+    {
+      "D": "23980272063633653/147573952589676412928",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.002277881299647788,
+        "midpoint": 0.00036627323544280443,
+        "vertex": 0.0002398316923404309
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 4,
+      "endpoint": "1915308220333425/8796093022208",
+      "first": false,
+      "forward": true,
+      "h": "12075088758769721/47960544127267306",
+      "high": "28118571952494086/71940816190900959",
+      "index": 28,
+      "low": "36395171730214952/263782992699970183",
+      "midpoint": "209244903334039901/791348978099910549",
+      "packet": 17,
+      "path": "initial",
+      "vertex": 217.74281711893423,
+      "wide": false
+    },
+    {
+      "D": "167289441605801/1152921504606846976",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.0763777392523366,
+        "midpoint": 0.0002465585741333598,
+        "vertex": 0.0006196844026646886
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 2,
+      "endpoint": "1913795143371577/8796093022208",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.57331789690136,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "1167729542033/17592186044416",
+          "fit": {
+            "global_r": 217.57331789690136,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "8d25be153ce6996f95a0ecf54095f1e59ba4bd03db244fd9c775e0d7f801e20b"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 0.0031644256739145754,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -1.565547270490851,
+              "r": 217.56331789712294
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.49669359907566,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 23,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1643166,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "450712907/35184372088832",
+          "fit": {
+            "global_r": 217.49669359907566,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "8d25be153ce6996f95a0ecf54095f1e59ba4bd03db244fd9c775e0d7f801e20b"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.1483575626320812e-10,
+              "edge": false,
+              "evaluations": 23,
+              "inferred": -1.5309674274268519,
+              "r": 217.4969529676803
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.4975598420517,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 18,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1285956,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "451516201/35184372088832",
+          "fit": {
+            "global_r": 217.4975598420517,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "8d25be153ce6996f95a0ecf54095f1e59ba4bd03db244fd9c775e0d7f801e20b"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.148358249916706e-10,
+              "edge": false,
+              "evaluations": 18,
+              "inferred": -1.5309674397597086,
+              "r": 217.4969529905113
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "2534704594753627/334578883211602",
+      "high": "12840812415373936/1505604974452209",
+      "index": 24,
+      "low": "12506233532162334/1840183857663811",
+      "midpoint": "126902519179287151/16561654718974299",
+      "packet": 26,
+      "path": "initial",
+      "vertex": 217.4975598420517,
+      "wide": false
+    },
+    {
+      "D": "166929296009527/1152921504606846976",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.06637773947392134,
+        "midpoint": 0.0003215418024922201,
+        "vertex": 0.0004454510088010011
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 3,
+      "endpoint": "239213397805413/1099511627776",
+      "first": false,
+      "forward": true,
+      "h": "2201206148330847/333858592019054",
+      "high": "11172960037663762/1502363664085743",
+      "index": 24,
+      "low": "10839101445644708/1836222256104797",
+      "midpoint": "110227236712551877/16526000304943173",
+      "packet": 26,
+      "path": "initial",
+      "vertex": 217.49738560865782,
+      "wide": false
+    },
+    {
+      "D": "166597344367001/1152921504606846976",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.05637773969550608,
+        "midpoint": 0.0003632946571485718,
+        "vertex": 0.0003041156849121762
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 4,
+      "endpoint": "1913619221515031/8796093022208",
+      "first": false,
+      "forward": true,
+      "h": "1868343411239371/333194688734002",
+      "high": "9508314400563856/1499376099303009",
+      "index": 24,
+      "low": "9175119711829854/1832570788037011",
+      "midpoint": "93583767906335551/16493137092333099",
+      "packet": 26,
+      "path": "initial",
+      "vertex": 217.49724427333393,
+      "wide": false
+    },
+    {
+      "D": "665196647491983/4611686018427387904",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.04637773991709082,
+        "midpoint": 0.00037289868080847555,
+        "vertex": 0.00019460770371892977
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 5,
+      "endpoint": "956765630293379/4398046511104",
+      "first": false,
+      "forward": true,
+      "h": "2048057693316513/443464431661322",
+      "high": "10462020682413226/1995589942475949",
+      "index": 24,
+      "low": "10018556250751904/2439054374137271",
+      "midpoint": "102624616881656311/21951489367235439",
+      "packet": 26,
+      "path": "initial",
+      "vertex": 217.49713476535274,
+      "wide": false
+    },
+    {
+      "D": "83020146829309/576460752303423488",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.03637774013867556,
+        "midpoint": 0.000352492638626245,
+        "vertex": 0.00011480968768751154
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 6,
+      "endpoint": "1913443299658485/8796093022208",
+      "first": false,
+      "forward": true,
+      "h": "2408443101769053/664161174634472",
+      "high": "12374296096162501/2988725285855124",
+      "index": 24,
+      "low": "11710134921528029/3652886460489596",
+      "midpoint": "60377117837884943/16437989072203182",
+      "packet": 26,
+      "path": "initial",
+      "vertex": 217.4970549673367,
+      "wide": false
+    },
+    {
+      "D": "663304345250769/4611686018427387904",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.026377740360260304,
+        "midpoint": 0.00030532270474736833,
+        "vertex": 6.150792444259423e-05
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 7,
+      "endpoint": "478338834682553/2199023255552",
+      "first": false,
+      "forward": true,
+      "h": "3491134342420271/1326608690501538",
+      "high": "18118976057352124/5969739107256921",
+      "index": 24,
+      "low": "16792367366850586/7296347797758459",
+      "midpoint": "175220021466264319/65667130179826131",
+      "packet": 26,
+      "path": "initial",
+      "vertex": 217.49700166557346,
+      "wide": false
+    },
+    {
+      "D": "5301175456637291/36893488147419103232",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.016377740581845046,
+        "midpoint": 0.0002356953215780777,
+        "vertex": 3.0439036009966003e-05
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 8,
+      "endpoint": "1913267377801939/8796093022208",
+      "first": false,
+      "forward": true,
+      "h": "17331983131456447/10602350913274582",
+      "high": "91961091113919526/47710579109735619",
+      "index": 24,
+      "low": "81358740200644944/58312930023010201",
+      "midpoint": "871900332029459641/524816370207091809",
+      "packet": 26,
+      "path": "initial",
+      "vertex": 217.49697059668503,
+      "wide": false
+    },
+    {
+      "D": "53513173191110491/590295810358705651712",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.0013459267529469798,
+        "midpoint": 8.878613118668e-05,
+        "vertex": 2.5560996874673947e-05
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 2,
+      "endpoint": "3830898571674123/17592186044416",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.76137212294333,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 21,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1500282,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "171287055/35184372088832",
+          "fit": {
+            "global_r": 217.76137212294333,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 86,
+              "readout": "b786c273dc22f5c7978cdfed0dd036bba84ac287a15a4a1f6afa176d4cf50dff"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.7930899154840473e-08,
+              "edge": false,
+              "evaluations": 21,
+              "inferred": 1.2045694778580993,
+              "r": 217.7600310644613
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.75993741006064,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 21,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1500282,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "43011927/8796093022208",
+          "fit": {
+            "global_r": 217.75993741006064,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 86,
+              "readout": "b786c273dc22f5c7978cdfed0dd036bba84ac287a15a4a1f6afa176d4cf50dff"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.793090112343903e-08,
+              "edge": false,
+              "evaluations": 21,
+              "inferred": 1.204569492118469,
+              "r": 217.76003108608035
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.76005175718726,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 24,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1714608,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "85669023/17592186044416",
+          "fit": {
+            "global_r": 217.76005175718726,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 86,
+              "readout": "b786c273dc22f5c7978cdfed0dd036bba84ac287a15a4a1f6afa176d4cf50dff"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.7930899175357186e-08,
+              "edge": false,
+              "evaluations": 24,
+              "inferred": 1.204569478847149,
+              "r": 217.76003106591054
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "14131392589132439/107026346382220982",
+      "high": "124170136136772686/481618558719994419",
+      "index": 29,
+      "low": "17143789754551704/588644905102215401",
+      "midpoint": "760082802647732441/5297804145919938609",
+      "packet": 27,
+      "path": "initial",
+      "vertex": 217.76005175718726,
+      "wide": false
+    },
+    {
+      "D": "4749283033707/144115188075855872",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.4368018949878092,
+        "midpoint": 0.05861942195991787,
+        "vertex": 0.06250124668798662
+      },
+      "covered": false,
+      "dx": "-87960928273/8796093022208",
+      "end": 2,
+      "endpoint": "1917284396056525/8796093022208",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.97000000066475,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "7508378344633/17592186044416",
+          "fit": {
+            "global_r": 217.97000000066475,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "fa39c050696c888711e40512de3c0ae1380946c436cceb563cd14bb71b1bacfe"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 0.025967178215714176,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -1.423849450708023,
+              "r": 217.96000000088634
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.59181752763686,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "855321920389/17592186044416",
+          "fit": {
+            "global_r": 217.59181752763686,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "fa39c050696c888711e40512de3c0ae1380946c436cceb563cd14bb71b1bacfe"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 0.0003840395239077634,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -1.179225652222817,
+              "r": 217.58181752785845
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.59569935236493,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "923611703197/17592186044416",
+          "fit": {
+            "global_r": 217.59569935236493,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "fa39c050696c888711e40512de3c0ae1380946c436cceb563cd14bb71b1bacfe"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 0.00044687038340203493,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -1.181971736016115,
+              "r": 217.58569935258652
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "177765975786608/4749283033707",
+      "high": "1782409040899787/42743547303363",
+      "index": 25,
+      "low": "1772910474832373/52242113370777",
+      "midpoint": "17781346861694507/470179020336993",
+      "packet": 12,
+      "path": "s1_r12",
+      "vertex": 217.59569935236493,
+      "wide": true
+    },
+    {
+      "D": "9313282670961/288230376151711744",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.42680189520939393,
+        "midpoint": 0.05109820101469609,
+        "vertex": 0.05495523795443091
+      },
+      "covered": false,
+      "dx": "-87960928273/8796093022208",
+      "end": 3,
+      "endpoint": "479299108782063/2199023255552",
+      "first": false,
+      "forward": true,
+      "h": "692622621200963/18626565341922",
+      "high": "3472426388675776/83819544038649",
+      "index": 25,
+      "low": "3453799823333854/102446109380571",
+      "midpoint": "34640444342719111/922014984425139",
+      "packet": 12,
+      "path": "s1_r12",
+      "vertex": 217.58815334363138,
+      "wide": true
+    },
+    {
+      "D": "9136232180347/288230376151711744",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.4168018954309787,
+        "midpoint": 0.0438225559954617,
+        "vertex": 0.04765234938761864
+      },
+      "covered": false,
+      "dx": "-87960928273/8796093022208",
+      "end": 4,
+      "endpoint": "1917108474199979/8796093022208",
+      "first": false,
+      "forward": true,
+      "h": "674527207330883/18272464360694",
+      "high": "3381772268834762/82226089623123",
+      "index": 25,
+      "low": "3363499804474068/100498553983817",
+      "midpoint": "33735496598724497/904486985854353",
+      "packet": 12,
+      "path": "s1_r12",
+      "vertex": 217.58085045506456,
+      "wide": true
+    },
+    {
+      "D": "280235625587/9007199254740992",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.4068018956525634,
+        "midpoint": 0.03681418806667125,
+        "vertex": 0.040614065140317734
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 5,
+      "endpoint": "958510256635853/4398046511104",
+      "first": false,
+      "forward": true,
+      "h": "328380409727439/8967540018784",
+      "high": "1646385818646587/40353930084528",
+      "index": 25,
+      "low": "1637418278627803/49321470103312",
+      "midpoint": "8211752128190671/221946615464904",
+      "packet": 12,
+      "path": "s1_r12",
+      "vertex": 217.57381217081726,
+      "wide": true
+    },
+    {
+      "D": "8807343343727/288230376151711744",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.39680189587414816,
+        "midpoint": 0.03009546935055596,
+        "vertex": 0.033862533613586265
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 6,
+      "endpoint": "1916932552343433/8796093022208",
+      "first": false,
+      "forward": true,
+      "h": "639306329442481/17614686687454",
+      "high": "3205338990556132/79266090093543",
+      "index": 25,
+      "low": "3187724303868678/96880776780997",
+      "midpoint": "31974123815467777/871926991028973",
+      "packet": 12,
+      "path": "s1_r12",
+      "vertex": 217.56706063929053,
+      "wide": true
+    },
+    {
+      "D": "4327858376671/144115188075855872",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.3868018960957329,
+        "midpoint": 0.0236859937485292,
+        "vertex": 0.027417152769800168
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 7,
+      "endpoint": "239605573926895/1099511627776",
+      "first": false,
+      "forward": true,
+      "h": "311073261263091/8655716753342",
+      "high": "1559694164692126/38950725390039",
+      "index": 25,
+      "low": "1551038447938784/47606442143381",
+      "midpoint": "15557990921531221/428457979290429",
+      "packet": 12,
+      "path": "s1_r12",
+      "vertex": 217.56061525844675,
+      "wide": true
+    },
+    {
+      "D": "8512761672669/288230376151711744",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.37680189631731764,
+        "midpoint": 0.017606069789593448,
+        "vertex": 0.021298028052655127
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 8,
+      "endpoint": "1916756630486887/8796093022208",
+      "first": false,
+      "forward": true,
+      "h": "605263954261517/17025523345338",
+      "high": "3034832532980254/76614855054021",
+      "index": 25,
+      "low": "3017807009634916/93640378399359",
+      "midpoint": "30271710474748519/842763405594231",
+      "packet": 12,
+      "path": "s1_r12",
+      "vertex": 217.5544961337296,
+      "wide": true
+    },
+    {
+      "D": "30000755489843/1152921504606846976",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.18680189504789269,
+        "midpoint": 0.024307696677993818,
+        "vertex": 0.02209660076297837
+      },
+      "covered": false,
+      "dx": "-87960928273/8796093022208",
+      "end": 2,
+      "endpoint": "3830170745603003/17592186044416",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.72000000072484,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "1555165917293/8796093022208",
+          "fit": {
+            "global_r": 217.72000000072484,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "fa39c050696c888711e40512de3c0ae1380946c436cceb563cd14bb71b1bacfe"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 0.004760620819189713,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -1.266931673471769,
+              "r": 217.71000000094642
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.50889040900054,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "503407331449/35184372088832",
+          "fit": {
+            "global_r": 217.50889040900054,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "fa39c050696c888711e40512de3c0ae1380946c436cceb563cd14bb71b1bacfe"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 3.453913929718516e-05,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -1.1338990182532536,
+              "r": 217.51889040877896
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.51110150491556,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "425611310051/35184372088832",
+          "fit": {
+            "global_r": 217.51110150491556,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "fa39c050696c888711e40512de3c0ae1380946c436cceb563cd14bb71b1bacfe"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 2.4666266402961022e-05,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -1.135517537837632,
+              "r": 217.52110150469397
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "1253422566767959/60001510979686",
+      "high": "6297113589329638/270006799408587",
+      "index": 25,
+      "low": "6237112078349952/330008310388273",
+      "midpoint": "62701129093887793/2970074793494457",
+      "packet": 12,
+      "path": "s0_r15",
+      "vertex": 217.51110150491556,
+      "wide": true
+    },
+    {
+      "D": "30148700612787/1152921504606846976",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.17680189526947743,
+        "midpoint": 0.02314644559120893,
+        "vertex": 0.021046962184840368
+      },
+      "covered": false,
+      "dx": "-87960928273/8796093022208",
+      "end": 3,
+      "endpoint": "3829994823746457/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "132553024491049/6699711247286",
+      "high": "222038326026296/10049566870929",
+      "index": 25,
+      "low": "659415266831602/36848411860073",
+      "midpoint": "2210333693392031/110545235580219",
+      "packet": 12,
+      "path": "s0_r15",
+      "vertex": 217.5121511434937,
+      "wide": true
+    },
+    {
+      "D": "30331799229061/1152921504606846976",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.16680189549106217,
+        "midpoint": 0.0218085649095201,
+        "vertex": 0.01982246030775059
+      },
+      "covered": false,
+      "dx": "-87960928273/8796093022208",
+      "end": 4,
+      "endpoint": "3829818901889911/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "1132130523345045/60663598458122",
+      "high": "5690984415954286/272986193061549",
+      "index": 25,
+      "low": "5630320817496164/333649791519671",
+      "midpoint": "56636857966481311/3002848123677039",
+      "packet": 12,
+      "path": "s0_r15",
+      "vertex": 217.5133756453708,
+      "wide": true
+    },
+    {
+      "D": "15274808445479/576460752303423488",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.1568018957126469,
+        "midpoint": 0.02032747934080703,
+        "vertex": 0.018456185592498286
+      },
+      "covered": false,
+      "dx": "-87960928273/8796093022208",
+      "end": 5,
+      "endpoint": "3829642980033365/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "267703367975308/15274808445479",
+      "high": "897436162732853/45824425336437",
+      "index": 25,
+      "low": "2661758871307601/168022892900269",
+      "midpoint": "8928537201992093/504068678700807",
+      "packet": 12,
+      "path": "s0_r15",
+      "vertex": 217.51474192008604,
+      "wide": true
+    },
+    {
+      "D": "61603441002393/2305843009213693952",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.14680189593423165,
+        "midpoint": 0.018736203773073612,
+        "vertex": 0.01698082277823687
+      },
+      "covered": false,
+      "dx": "-87960928273/8796093022208",
+      "end": 6,
+      "endpoint": "3829467058176819/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "2017915854577201/123206882004786",
+      "high": "10151182713888398/554430969021537",
+      "index": 25,
+      "low": "10027975831883612/677637851026323",
+      "midpoint": "100957396169862443/6098740659236907",
+      "packet": 12,
+      "path": "s0_r15",
+      "vertex": 217.5162172829003,
+      "wide": true
+    },
+    {
+      "D": "62175039738197/2305843009213693952",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.1368018961558164,
+        "midpoint": 0.017067836517412616,
+        "vertex": 0.015429139192917773
+      },
+      "covered": false,
+      "dx": "-87960928273/8796093022208",
+      "end": 7,
+      "endpoint": "3829291136320273/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "1892994176365003/124350079476394",
+      "high": "9527145921563212/559575357643773",
+      "index": 25,
+      "low": "9402795842086818/683925437120167",
+      "midpoint": "94711883857988347/6155328934081503",
+      "packet": 12,
+      "path": "s0_r15",
+      "vertex": 217.51776896648562,
+      "wide": true
+    },
+    {
+      "D": "31406374946629/1152921504606846976",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.12680189637740114,
+        "midpoint": 0.015354404826297241,
+        "vertex": 0.013832841816480368
+      },
+      "covered": false,
+      "dx": "-87960928273/8796093022208",
+      "end": 8,
+      "endpoint": "3829115214463727/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "883365483211713/62812749893258",
+      "high": "4448233791005194/282657374519661",
+      "index": 25,
+      "low": "4385421041111936/345470124412919",
+      "midpoint": "44199680535532279/3109231119716271",
+      "packet": 12,
+      "path": "s0_r15",
+      "vertex": 217.51936526386206,
+      "wide": true
+    },
+    {
+      "D": "1082751110728995/18446744073709551616",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.02739365520744741,
+        "midpoint": 0.0006005066667569281,
+        "vertex": 0.00022056505025602746
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 2,
+      "endpoint": "7660844707174175/35184372088832",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.73430225875288,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "76498105575/4398046511104",
+          "fit": {
+            "global_r": 217.73430225875288,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 87,
+              "readout": "662bd75ff9c976d9f230eeeac1d2a2bf8cc379a9b4f9594e7943f48438e2067e"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 8.985421268380019e-05,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -0.7884787957938295,
+              "r": 217.72430225897446
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.70630809688228,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 26,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1857492,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "609493517/17592186044416",
+          "fit": {
+            "global_r": 217.70630809688228,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 87,
+              "readout": "662bd75ff9c976d9f230eeeac1d2a2bf8cc379a9b4f9594e7943f48438e2067e"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 4.561973673313794e-09,
+              "edge": false,
+              "evaluations": 26,
+              "inferred": -0.799708928150057,
+              "r": 217.70687395785376
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.70668803849878,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 27,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1928934,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "1213340305/35184372088832",
+          "fit": {
+            "global_r": 217.70668803849878,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 87,
+              "readout": "662bd75ff9c976d9f230eeeac1d2a2bf8cc379a9b4f9594e7943f48438e2067e"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 4.561979345917298e-09,
+              "edge": false,
+              "evaluations": 27,
+              "inferred": -0.7997088247230162,
+              "r": 217.70687411834345
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "5979865662911287/2165502221457990",
+      "high": "6196415885057086/1948951999312191",
+      "index": 27,
+      "low": "5763315440765488/2382052443603789",
+      "midpoint": "60015206851258669/21438471992434101",
+      "packet": 23,
+      "path": "s1_r9",
+      "vertex": 217.70668803849878,
+      "wide": false
+    },
+    {
+      "D": "4344692442486523/73786976294838206464",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.01739365542903215,
+        "midpoint": 0.0003957072284777041,
+        "vertex": 0.00011781360416307507
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 3,
+      "endpoint": "7660492863461083/35184372088832",
+      "first": false,
+      "forward": true,
+      "h": "15216389767101559/8689384884973046",
+      "high": "8936293475332702/4344692442486523",
+      "index": 27,
+      "low": "71737256393021272/47791616867351753",
+      "midpoint": "85018242310840497/47791616867351753",
+      "packet": 23,
+      "path": "s1_r9",
+      "vertex": 217.70679078994488,
+      "wide": false
+    },
+    {
+      "D": "4355802702289719/73786976294838206464",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.007393655650616893,
+        "midpoint": 0.00023669757561606275,
+        "vertex": 6.039404561875017e-05
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 4,
+      "endpoint": "7660141019747991/35184372088832",
+      "first": false,
+      "forward": true,
+      "h": "6493674102718925/8711605404579438",
+      "high": "36824173215884344/39202224320607471",
+      "index": 27,
+      "low": "28112567811304906/47913829725186909",
+      "midpoint": "329039507838235969/431224467526682181",
+      "packet": 23,
+      "path": "s1_r9",
+      "vertex": 217.70684820950342,
+      "wide": false
+    },
+    {
+      "D": "5378621442437/36028797018963968",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.223059843024771,
+        "midpoint": 0.0024740097102551317,
+        "vertex": 0.004779868041168811
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 2,
+      "endpoint": "3830170745602105/17592186044416",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.7200000006738,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "468523550123/2199023255552",
+          "fit": {
+            "global_r": 217.7200000006738,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "8d25be153ce6996f95a0ecf54095f1e59ba4bd03db244fd9c775e0d7f801e20b"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 0.03288592461840229,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -1.6350899430284476,
+              "r": 217.71000000089538
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.49941416735928,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 13,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 928746,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "112752321/8796093022208",
+          "fit": {
+            "global_r": 217.49941416735928,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "8d25be153ce6996f95a0ecf54095f1e59ba4bd03db244fd9c775e0d7f801e20b"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.1483589003086131e-10,
+              "edge": false,
+              "evaluations": 13,
+              "inferred": -1.530967432027752,
+              "r": 217.49695297610384
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": true,
+          "alarms": [],
+          "center": 217.5017200256902,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 16,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1143072,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "225413721/17592186044416",
+          "fit": {
+            "global_r": 217.5017200256902,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "8d25be153ce6996f95a0ecf54095f1e59ba4bd03db244fd9c775e0d7f801e20b"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 1.1483602189396869e-10,
+              "edge": false,
+              "evaluations": 16,
+              "inferred": -1.5309674292839908,
+              "r": 217.49695297093558
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "469618151966575/21514485769748",
+      "high": "786282667572583/32271728654622",
+      "index": 24,
+      "low": "212484865177091/10757242884874",
+      "midpoint": "355934315775964/16135864327311",
+      "packet": 26,
+      "path": "s1_r10",
+      "vertex": 217.5017200256902,
+      "wide": true
+    },
+    {
+      "D": "10750009913513/72057594037927936",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.21305984324635574,
+        "midpoint": 0.0024232719890164844,
+        "vertex": 0.00462963769936664
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 3,
+      "endpoint": "3829994823745559/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "224062682555455/10750009913513",
+      "high": "750458945156021/32250029740539",
+      "index": 24,
+      "low": "2229876815641037/118250109048643",
+      "midpoint": "7472339421819671/354750327145929",
+      "packet": 26,
+      "path": "s1_r10",
+      "vertex": 217.5015697953484,
+      "wide": true
+    },
+    {
+      "D": "42957907375549/288230376151711744",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.20305984346794048,
+        "midpoint": 0.00231283947493921,
+        "vertex": 0.004420309512653375
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 4,
+      "endpoint": "3829818901889013/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "1706627777971045/85915814751098",
+      "high": "2858698932410258/128873722126647",
+      "index": 24,
+      "low": "8490180982479676/472536981131039",
+      "midpoint": "28458115601975933/1417610943393117",
+      "packet": 26,
+      "path": "s1_r10",
+      "vertex": 217.50136046716167,
+      "wide": true
+    },
+    {
+      "D": "42903699650363/288230376151711744",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.19305984368952522,
+        "midpoint": 0.002153957318000721,
+        "vertex": 0.004163016179489887
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 5,
+      "endpoint": "3829642980032467/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "1620874586395505/85807399300726",
+      "high": "2715758877209296/128711098951089",
+      "index": 24,
+      "low": "8061469232327162/471940696153993",
+      "midpoint": "27028877673141871/1415822088461979",
+      "packet": 26,
+      "path": "s1_r10",
+      "vertex": 217.5011031738285,
+      "wide": true
+    },
+    {
+      "D": "42838617094873/288230376151711744",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.18305984391110997,
+        "midpoint": 0.001957414190712825,
+        "vertex": 0.0038684384857106124
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 6,
+      "endpoint": "3829467058175921/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "1535262434761249/85677234189746",
+      "high": "2573050263633706/128515851284619",
+      "index": 24,
+      "low": "7633473556711372/471224788043603",
+      "midpoint": "25601986785052441/1413674364130809",
+      "packet": 26,
+      "path": "s1_r10",
+      "vertex": 217.50080859613473,
+      "wide": true
+    },
+    {
+      "D": "10690977337701/72057594037927936",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.1730598441326947,
+        "midpoint": 0.001733395082055722,
+        "vertex": 0.003546659570332622
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 7,
+      "endpoint": "3829291136319375/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "724904661901855/42763909350804",
+      "high": "3645905264184677/192437592078618",
+      "index": 24,
+      "low": "3603141354833873/235201501429422",
+      "midpoint": "18133307524884076/1058406756432399",
+      "packet": 26,
+      "path": "s1_r10",
+      "vertex": 217.50048681721935,
+      "wide": true
+    },
+    {
+      "D": "10670222976643/72057594037927936",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.16305984435427945,
+        "midpoint": 0.0014915356275366776,
+        "vertex": 0.0032072187125891105
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 8,
+      "endpoint": "3829115214462829/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "682265278717399/42680891906572",
+      "high": "3432666839540281/192064013579574",
+      "index": 24,
+      "low": "3389985947633709/234744905486146",
+      "midpoint": "17067302190911618/1056352074687657",
+      "packet": 26,
+      "path": "s1_r10",
+      "vertex": 217.5001473763616,
+      "wide": true
+    },
+    {
+      "D": "3375979053893/18014398509481984",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.3242080246268131,
+        "midpoint": 0.049503611731239516,
+        "vertex": 0.05235065585796406
+      },
+      "covered": false,
+      "dx": "87960928273/8796093022208",
+      "end": 2,
+      "endpoint": "3820543107458261/17592186044416",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.17273213302298,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "11055212059563/35184372088832",
+          "fit": {
+            "global_r": 217.17273213302298,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "8d25be153ce6996f95a0ecf54095f1e59ba4bd03db244fd9c775e0d7f801e20b"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 0.0739690465731944,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -1.332792330303841,
+              "r": 217.1827321328014
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.44743654591855,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "1389909781801/35184372088832",
+          "fit": {
+            "global_r": 217.44743654591855,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "8d25be153ce6996f95a0ecf54095f1e59ba4bd03db244fd9c775e0d7f801e20b"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 0.0011216031622286896,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -1.5092452954590323,
+              "r": 217.45743654569696
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": false,
+          "alarms": [
+            "edge"
+          ],
+          "center": 217.44458950179182,
+          "correct": false,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 39,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2786238,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "1490081241709/35184372088832",
+          "fit": {
+            "global_r": 217.44458950179182,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 88,
+              "readout": "8d25be153ce6996f95a0ecf54095f1e59ba4bd03db244fd9c775e0d7f801e20b"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 0.0012891676963696793,
+              "edge": true,
+              "evaluations": 39,
+              "inferred": -1.5076458822323984,
+              "r": 217.45458950157024
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "367113921178711/13503916215572",
+      "high": "204702396000149/6751958107786",
+      "index": 24,
+      "low": "1828817647785769/74271539185646",
+      "midpoint": "1020136000946852/37135769592823",
+      "packet": 26,
+      "path": "s0_r16",
+      "vertex": 217.44458950179182,
+      "wide": true
+    },
+    {
+      "D": "13322265865383/72057594037927936",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.3142080248483978,
+        "midpoint": 0.04579151445133789,
+        "vertex": 0.04857567955309605
+      },
+      "covered": false,
+      "dx": "87960928273/8796093022208",
+      "end": 3,
+      "endpoint": "3820719029314807/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "707764960976845/26644531730766",
+      "high": "3552147070749608/119900392788447",
+      "index": 24,
+      "low": "3525502539018842/146544924519213",
+      "midpoint": "35401570314707633/1318904320672917",
+      "packet": 26,
+      "path": "s0_r16",
+      "vertex": 217.4483644780967,
+      "wide": true
+    },
+    {
+      "D": "3286123252025/18014398509481984",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.30420802506998257,
+        "midpoint": 0.04219538265158462,
+        "vertex": 0.04491550907357578
+      },
+      "covered": false,
+      "dx": "87960928273/8796093022208",
+      "end": 4,
+      "endpoint": "3820894951171353/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "85206718477241/3286123252025",
+      "high": "171070661604887/5915021853645",
+      "index": 24,
+      "low": "169756212304077/7229471154455",
+      "midpoint": "340958318839045/13013048078019",
+      "packet": 26,
+      "path": "s0_r16",
+      "vertex": 217.4520246485762,
+      "wide": true
+    },
+    {
+      "D": "12970838050893/72057594037927936",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.2942080252915673,
+        "midpoint": 0.038722275307861764,
+        "vertex": 0.04137713280547928
+      },
+      "covered": false,
+      "dx": "87960928273/8796093022208",
+      "end": 5,
+      "endpoint": "3821070873027899/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "218628575557783/8647225367262",
+      "high": "1097466490472546/38912514152679",
+      "index": 24,
+      "low": "1088819265105284/47559739519941",
+      "midpoint": "10935752390572781/428037655679469",
+      "packet": 26,
+      "path": "s0_r16",
+      "vertex": 217.4555630248443,
+      "wide": true
+    },
+    {
+      "D": "6400763394105/36028797018963968",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.28420802551315205,
+        "midpoint": 0.03537880406642557,
+        "vertex": 0.03796709627869177
+      },
+      "covered": false,
+      "dx": "87960928273/8796093022208",
+      "end": 6,
+      "endpoint": "3821246794884445/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "52537665363301/2133587798035",
+      "high": "105502048286209/3840458036463",
+      "index": 24,
+      "low": "104648613166995/4693893155677",
+      "midpoint": "1051180024825627/42245038401093",
+      "packet": 26,
+      "path": "s0_r16",
+      "vertex": 217.4589730613711,
+      "wide": true
+    },
+    {
+      "D": "12636803622265/72057594037927936",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.2742080257347368,
+        "midpoint": 0.03217175978326736,
+        "vertex": 0.034692122440588946
+      },
+      "covered": false,
+      "dx": "87960928273/8796093022208",
+      "end": 7,
+      "endpoint": "3821422716740991/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "605343100281027/25273607244530",
+      "high": "607870461005480/22746246520077",
+      "index": 24,
+      "low": "602815739556574/27800967968983",
+      "midpoint": "6055958363534723/250208711720847",
+      "packet": 26,
+      "path": "s0_r16",
+      "vertex": 217.4622480352092,
+      "wide": true
+    },
+    {
+      "D": "6238431880837/36028797018963968",
+      "arm": "extra",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.26420802595632153,
+        "midpoint": 0.029106680317909195,
+        "vertex": 0.03155769377207207
+      },
+      "covered": false,
+      "dx": "87960928273/8796093022208",
+      "end": 8,
+      "endpoint": "3821598638597537/17592186044416",
+      "first": false,
+      "forward": true,
+      "h": "290274656309135/12476863761674",
+      "high": "1457611713426512/56145886927533",
+      "index": 24,
+      "low": "1445134849664838/68622750689207",
+      "midpoint": "14519971247337587/617604756202863",
+      "packet": 26,
+      "path": "s0_r16",
+      "vertex": 217.46538246387772,
+      "wide": true
+    },
+    {
+      "D": "12297324026993439/73786976294838206464",
+      "arm": "retained",
+      "band": 216,
+      "center_errors": {
+        "incumbent": 0.008519707404332166,
+        "midpoint": 0.00016851178773436004,
+        "vertex": 1.8370402244727302e-05
+      },
+      "covered": true,
+      "dx": "-87960928273/8796093022208",
+      "end": 2,
+      "endpoint": "951130033669477/4398046511104",
+      "first": true,
+      "fits": {
+        "incumbent": {
+          "accepted": true,
+          "alarms": [],
+          "center": 216.26193157987404,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 31,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 2214702,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "88398681/4398046511104",
+          "fit": {
+            "global_r": 216.26193157987404,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 87,
+              "readout": "622a0df9aa66c3af25d10ca3729df9e3dc1461cf38998c3bae037c323d903139"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 2.7154284609813768e-08,
+              "edge": false,
+              "evaluations": 31,
+              "inferred": -1.8226241893322215,
+              "r": 216.25339177293696
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "midpoint": {
+          "accepted": true,
+          "alarms": [],
+          "center": 216.25324336068223,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 24,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1714608,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "176115629/8796093022208",
+          "fit": {
+            "global_r": 216.25324336068223,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 87,
+              "readout": "622a0df9aa66c3af25d10ca3729df9e3dc1461cf38998c3bae037c323d903139"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 2.7154275932604425e-08,
+              "edge": false,
+              "evaluations": 24,
+              "inferred": -1.8226241445971378,
+              "r": 216.25339185044103
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        },
+        "vertex": {
+          "accepted": true,
+          "alarms": [],
+          "center": 216.25343024287196,
+          "correct": true,
+          "cost": {
+            "derivative_designs": 1,
+            "evaluations": 18,
+            "fits": 1,
+            "global_products": 0,
+            "local_products": 1285956,
+            "response_products": 4572288,
+            "sweeps": 0
+          },
+          "error": "701670945/35184372088832",
+          "fit": {
+            "global_r": 216.25343024287196,
+            "receipt": {
+              "after": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "before": "ae41d8b11e2682978dffb43ce73b8820b480a8f8d69705500d9be68467f370b2",
+              "bytes": 88,
+              "changed": 87,
+              "readout": "622a0df9aa66c3af25d10ca3729df9e3dc1461cf38998c3bae037c323d903139"
+            },
+            "wide": {
+              "columns": 2,
+              "defect": 2.7154277516894357e-08,
+              "edge": false,
+              "evaluations": 18,
+              "inferred": -1.8226240988691862,
+              "r": 216.25339192978225
+            }
+          },
+          "ranks": {
+            "10": 2,
+            "15": 2,
+            "20": 2,
+            "25": 2,
+            "30": 2,
+            "35": 2,
+            "40": 2,
+            "5": 2
+          }
+        }
+      },
+      "forward": true,
+      "h": "20908739618798819/24594648053986878",
+      "high": "116841022120987534/110675916242940951",
+      "index": 3,
+      "low": "92246374067000656/135270564296927829",
+      "midpoint": "1057734304966934389/1217435078672350461",
+      "packet": 31,
+      "path": "s1_r16",
+      "vertex": 216.25343024287196,
+      "wide": false
+    }
+  ],
+  "scope": "Retrospective local fits on earlier packets and a stress test. No wave or gas credit.",
+  "sources": {
+    "../compass_cpu.sh": "daeaaf1e0e901f0bc5ba5906edb8ae6fa589f6bfbdb3a11bf401385541e6944d",
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "CENTER216.md": "c4d6cce80b8db091a60b6589ede64ee285bb9eba5c99d870653fb785f8b9a236",
+    "EDGE210.md": "80754749664bd3756a4cb5f96257469992ff055950d7844853c7a9ca973d993b",
+    "EdgeWindow.lean": "6c3bf071eef1e9064b11abd55aea71b2ba841b48dfff1916c592a52cc1427e03",
+    "JUMP216.md": "7a2a572937243119e77e63a2996be4a0c366c45307c87102f4c02169ddc1eeb0",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "TRANSFER206.md": "bb2af17d4bea38c7cd182a63d1d943ff6b77bb19ad45eabb80dbf776266b33f9",
+    "TRANSFER208.md": "763b2b2c998a28515e152bccf2b09233422438f7b54457f1a780e964d6a2323e",
+    "TRANSFER210.md": "8e3d392e8327be8baad762301581ac9a407da715b3a533d792b441e925b93031",
+    "TRANSFER212.md": "d0b26ad307cabfd9cdc382907be16a06bfefbddf012edaa83696c83e2b4a33ea",
+    "TRANSFER214.md": "a0f9b9b70641d0d76b67456d2bf9cf437e07d8c1427a72cbaad0610dbd4b37d5",
+    "TRANSFER216.md": "5f08d78af9b9bfe608f363a67f794df5113d1775249277db208b1c61f6be649d",
+    "anchor200.py": "2f7a28ff64bfb1d8fbf9439ca180c71ef87cf26b06e780d62c6a62de02e4adb9",
+    "band194.py": "7f874065db5797fe95610aa3e1b2013d5db122fe16cb4f366ba807b0f81899c9",
+    "band196.py": "afd78fe087112d821f85fff4510c9a43b7f9bd7a9feeb814e6380db880309ee5",
+    "band198.py": "ef8cf2d11eda2b13bb43824a6f198c87d9fc8a9801d4de02f1d98a5718e31746",
+    "band200.py": "09dfb318cc498759f77b792858d5d3fe089354d4eed4048f1c108639c15674a8",
+    "band202.py": "e42651d8d88422f1a37f3cd507af6c7ed3b2756407b96a8f31f4b642517e5209",
+    "band204.py": "6c46d401ea7a743559be5cf730ab8849cdad7a5a4278fe80c70c964b7e0e71aa",
+    "band206.py": "a4491a32e61222e7fee90a5f8d03c08cb040afa02f9f86e3e5909d4fbb719b07",
+    "band208.py": "74ce25045195aa8e0ba10dec2fa5230c9bced524b22bccf72777bca70ad58560",
+    "band212.py": "9f67edef79c375a47116de7126db390f24778debb627de2ed04a00551b9622a9",
+    "band214.py": "04d4954e338d55b73f5752a959e0dee537ecbd69efd0fc899a10341951e7d3b1",
+    "band216.py": "09d3d7a3e8449ed72755bbe7af0b594353d19287a4392845825e057ac6ea98e8",
+    "center216.py": "7a0ad2a8d138da734f042beb61425ca8b85bb9c0b323cc7a169c7ec05685abf6",
+    "curve216.py": "f9dff337c33c4cb710383dead25513b970039010419d665993fbad7259c058ef",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "forecast200.py": "cec0bdd75d340417a2ac5bc06c2d8ee42acf1615d46a4962c375a254e7bbe7fb",
+    "forecast202.py": "c18bc98dea28049b3f7be4a004544bb1c5775c7a5fb488e9c69c1b91ec9766a0",
+    "forecast212.py": "c2515dedd22235b9afa4e01309fada3e698095ebf9bd59438a1566c7c67f89e4",
+    "geometry200.py": "7d3a177f52d57bd52a9fd1702638249b62e7c3996cc0df4f3057c98d6e398c86",
+    "jump216.py": "1107dacd98dd687795128cd89d054985dd882bad0f3bb34363c09509b8838a5a",
+    "measure212.py": "c948e465f7108e8903d7ba74e627cf84d8f8031abaec753144d240b4bceb7757",
+    "search198.py": "80b0cbd5d2acadc8b6d42cdd4680a9a3a635bd8b12a7632524b1be43dc0fdfb7",
+    "t210_catalogue.json": "30b39a3aed9f39b58076f353f56f623b898dd9968b06d8b454e5dfd8bfc90192",
+    "t210_eleven.json": "8779e52ca6da3f03973a061207dd69756cd449f6266455887481b0d586627131",
+    "t210_retry.json": "c8fcc028759bf89b358cbf8ffa4b7a822286adf9085a432d263203f53e0ea393",
+    "t210_search.json": "b0bab633b78bb05df85f2d0abd9375e7e70fd902fcf5989ed2ca9be4228d6a3c",
+    "t212_catalogue.json": "22821658cdbcf1e68c1888ef5a3c2aa2193def43c92fc120cd0b5e85ef65bb3a",
+    "t212_edges.json": "a6ae7c384643d9776e9610522acb359ead374444abe298c1924221267da99345",
+    "t212_eleven.json": "738dbbc33487e4079d31001b2e1a9980bb01b1dd3886199f454d20367615354c",
+    "t212_search.json": "1dc5bbd9aee45df5ac95c04ddf648b5eabd7fb215ba0e531d7de7f6813aeb7d2",
+    "t214_catalogue.json": "d6449c5a87848fcfa52772e2b461ed9006fe77a40c32d88ebf6fe18ff13b1f53",
+    "t214_edges.json": "b89a4625da06f320f06177e86db4a419bb69cd79c2d9b24233ee1695c6086e4f",
+    "t214_eleven.json": "7ada560a8d6e9f51c43d52f4ac2a9e1b6bf0a4d7dbcd9cdbe2be3a112c96aed8",
+    "t214_queue.json": "ec04975e6e3a445a6126a498e8b56eedf57fb1854fa8e879eca800202b23e584",
+    "t214_search.json": "ea5670b796d18172afecc61f6c8dc33fa0cd75ac8bd66ccc4ae7d4f6175a8dcc",
+    "t216_catalogue.json": "0ab501ac81852e81c03ef2ba642412391e4a374730455cc47ce63731b7d44458",
+    "t216_curve.json": "3f8da2d068e03bcadafab3b868017b5dbaa0289f8e7102917f3159bc3b7868c7",
+    "t216_edges.json": "d04d360d6dece15b7d4808d8ad7671d8a0b9e3e9aa4cd6b3135837288f7fb058",
+    "t216_eleven.json": "c0286d21984e2578c926eb18e5b465d08ed437b2b38b2dd707617aba8023e466",
+    "t216_queue.json": "d52afb318d7a68467ef37b831e348fb89022aeaa6150d4ea6b7e937888234fd4",
+    "t216_search.json": "dcc8764a4fc9831a3093a33ecc6ac35dfcf2615d1f9aabce78ddeca46575edcc"
+  },
+  "summary": {
+    "extra": {
+      "backward": 0,
+      "calls": {
+        "incumbent": {
+          "accepted": 0,
+          "correct": 0,
+          "cost": {
+            "derivative_designs": 5,
+            "evaluations": 195,
+            "fits": 5,
+            "global_products": 0,
+            "local_products": 13931190,
+            "response_products": 22861440,
+            "sweeps": 0
+          },
+          "false": 0,
+          "fits": 5
+        },
+        "midpoint": {
+          "accepted": 1,
+          "correct": 1,
+          "cost": {
+            "derivative_designs": 5,
+            "evaluations": 169,
+            "fits": 5,
+            "global_products": 0,
+            "local_products": 12073698,
+            "response_products": 22861440,
+            "sweeps": 0
+          },
+          "false": 0,
+          "fits": 5
+        },
+        "vertex": {
+          "accepted": 1,
+          "correct": 1,
+          "cost": {
+            "derivative_designs": 5,
+            "evaluations": 172,
+            "fits": 5,
+            "global_products": 0,
+            "local_products": 12288024,
+            "response_products": 22861440,
+            "sweeps": 0
+          },
+          "false": 0,
+          "fits": 5
+        }
+      },
+      "covered": 16,
+      "packets": 2,
+      "wide": 32,
+      "windows": 33
+    },
+    "retained": {
+      "backward": 0,
+      "calls": {
+        "incumbent": {
+          "accepted": 4,
+          "correct": 4,
+          "cost": {
+            "derivative_designs": 11,
+            "evaluations": 386,
+            "fits": 11,
+            "global_products": 0,
+            "local_products": 27480420,
+            "response_products": 50110848,
+            "sweeps": 0
+          },
+          "false": 0,
+          "fits": 11
+        },
+        "midpoint": {
+          "accepted": 11,
+          "correct": 11,
+          "cost": {
+            "derivative_designs": 11,
+            "evaluations": 266,
+            "fits": 11,
+            "global_products": 0,
+            "local_products": 18940212,
+            "response_products": 50110848,
+            "sweeps": 0
+          },
+          "false": 0,
+          "fits": 11
+        },
+        "vertex": {
+          "accepted": 11,
+          "correct": 11,
+          "cost": {
+            "derivative_designs": 11,
+            "evaluations": 230,
+            "fits": 11,
+            "global_products": 0,
+            "local_products": 16378092,
+            "response_products": 50110848,
+            "sweeps": 0
+          },
+          "false": 0,
+          "fits": 11
+        }
+      },
+      "covered": 30,
+      "packets": 11,
+      "wide": 0,
+      "windows": 30
+    }
+  },
+  "tests": {
+    "incumbent": true,
+    "midpoint": true,
+    "miss": true,
+    "vertex": true,
+    "wide": true
+  }
+}
