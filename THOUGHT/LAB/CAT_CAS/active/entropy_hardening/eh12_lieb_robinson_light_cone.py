@@ -224,11 +224,34 @@ def verify_bidirectional_janus_arrow(h_mat: csr_matrix, n_qubits: int) -> Dict[s
     }
 
 
+def check_lattice_record(mechanism: Path, cone: Dict[str, Any], arrow: Dict[str, Any]) -> None:
+    """Keep the fitted grid and the output site count tied to the same simulation."""
+    record = json.loads(mechanism.read_text(encoding="utf-8"))
+    expected = {
+        "n_sites": cone["n_qubits"],
+        "max_outside_clean": float(format(cone["max_outside_cone_signal_t0_4_x7to9"], ".6e")),
+        "max_outside_dirty": float(format(cone["max_dirty_substrate_outside_cone_t0_4"], ".6e")),
+        "max_measured_asymmetry_bits": arrow["max_bidirectional_asymmetry"],
+    }
+    for row in cone["arrival_rows"]:
+        expected[f"arrival_t_{row['distance_x']}"] = row["arrival_time_t"]
+    if dict(record["morphisms"][0]["parameters"]) != expected:
+        raise ValueError("EH-12 parameters disagree with the measured lattice")
+    objects = {obj["object_id"]: obj["witness"] for obj in record["objects"]}
+    src, dst = objects[record["entry_object"]], objects[record["exit_object"]]
+    if not src["n_sites"] == cone["n_qubits"] == dst["n_sites_post"]:
+        raise ValueError("EH-12 evolution changed the lattice size")
+    if dst["v_LR"] != cone["emergent_speed_v_LR"]:
+        raise ValueError("EH-12 output disagrees with the measured speed")
+
+
 def main() -> int:
     n_qubits = 10
     h_mat = build_local_hamiltonian(n_qubits)
     lc = verify_lieb_robinson_light_cone(h_mat, n_qubits)
     janus = verify_bidirectional_janus_arrow(h_mat, n_qubits)
+    mechanism = HERE / "eh12_lieb_robinson_light_cone.mechanism.json"
+    check_lattice_record(mechanism, lc, janus)
 
     payload = {
         "experiment": "EH-12",
@@ -245,7 +268,7 @@ def main() -> int:
     }
 
     sealed = certify_mechanism_with_evidence(
-        HERE / "eh12_lieb_robinson_light_cone.mechanism.json",
+        mechanism,
         payload,
         numerical_tests=(
             NumericalTestSpec(

@@ -49,6 +49,25 @@ def evidence(n):
     return json.loads(path.read_bytes())
 
 
+def test_eh06_exact_inverse_agrees_with_both_full_control_measurements():
+    model = record(6)
+    sweep = experiment(6).run_quantum_control_sweep(np.random.default_rng(606))
+    row = sweep["control_sweep_rows"][0]
+    assert row == evidence(6)["quantum_unitary_control_sweep"]["control_sweep_rows"][0]
+    assert row["k_controlled_bath_qubits"] == 6 and row["n_unmonitored_bath_qubits"] == 0
+    proof = assemble_domain_chain_proof([model])
+    assert proof.scope == "equation_witness"
+    result = proof.exact_states[-1]
+    assert int(result["F_restore"]) == row["exact_schur_haar_system_fidelity"] == row["mean_pure_shot_fidelity"]
+    assert int(result["S_sys_post_bits"]) == row["exact_schur_haar_S_system_post_bits"] == 0
+    assert int(result["S_global_post_bits"]) == row["S_global_bits"] == 0
+    for sample in sweep["control_sweep_rows"][1:]:
+        state = {"S_global_bits": 0, "f_ctrl": sample["control_fraction_f_ctrl"]}
+        proof = assemble_domain_chain_proof([model], initial_state=state)
+        assert proof.scope == "interface_witness"
+        assert "check_bath_echo" not in proof.point_lean
+
+
 def test_eh07_direct_projection_matches_all_ticks_and_leaves_other_route_open():
     driver = experiment(7)
     rng = np.random.default_rng(707)
@@ -138,6 +157,52 @@ def test_eh11_only_nontrivial_cuts_have_recovery(bits):
         assert step["checked_fields"] == ["A_RT_m2"]
 
 
+def test_eh12_fit_matches_the_experiment_and_preserves_the_lattice():
+    driver = experiment(12)
+    h = driver.build_local_hamiltonian(10)
+    cone = driver.verify_lieb_robinson_light_cone(h, 10)
+    arrow = driver.verify_bidirectional_janus_arrow(h, 10)
+    driver.check_lattice_record(mechanism_path(12), cone, arrow)
+    sealed = evidence(12)
+    assert cone["arrival_rows"] == sealed["lieb_robinson_light_cone"]["arrival_rows"]
+    assert len(arrow["janus_rows"]) == 15
+    assert all(row["S_half_plus_t_bits"] == row["S_half_minus_t_bits"] for row in arrow["janus_rows"])
+    assert evidence(14)["formalgen_certification"]["upstream_receipt_hash"] == sealed["receipt"]["receipt_hash"]
+    proof = assemble_domain_chain_proof([record(12)])
+    assert proof.scope == "equation_witness"
+    result = proof.exact_states[-1]
+    assert result["n_sites_post"] == proof.exact_states[0]["n_sites"] == "10"
+    assert Fraction(result["v_LR"]) == Fraction(75, 32) == cone["emergent_speed_v_LR"]
+    assert result["janus_asym_bits"] == result["S_global_post_bits"] == "0"
+    cone["arrival_rows"][0]["arrival_time_t"] = 0.1
+    with pytest.raises(ValueError, match="measured lattice"):
+        driver.check_lattice_record(mechanism_path(12), cone, arrow)
+
+
+def test_eh12_rejects_implicit_resize_and_never_extrapolates_the_ten_site_fit():
+    models = [record(12), record(14)]
+    for n in (8, 10, 127):
+        state = {"n_sites": n, "S_origin_bits": 0}
+        with pytest.raises(ValueError, match="n_sites_post"):
+            assemble_domain_chain_proof(models, initial_state=state)
+    proof = assemble_domain_chain_proof(models, initial_state={"n_sites": 256, "S_origin_bits": 0})
+    assert proof.scope == "interface_witness"
+    assert proof.exact_states[1]["n_sites_post"] == proof.exact_states[2]["n_sites"] == "256"
+    assert proof.interface_steps[0]["checked_fields"] == ["n_sites_post"]
+    assert "v_LR" in proof.interface_steps[0]["independent_fields"]
+
+
+@LIVE
+@pytest.mark.parametrize("start", [6, 12])
+@pytest.mark.parametrize("cost", [5, 15])
+def test_dynamics_via_clock_preserve_the_three_bit_input(start, cost):
+    proof = assemble_domain_chain_proof([record(start), record(7), record(cost)])
+    assert proof.scope == "equation_witness"
+    key = "erased_bits" if cost == 5 else "query_bits"
+    assert proof.exact_states[-2][key] == "3"
+    assert certify_point(proof.point_lean).passed
+
+
 def test_eh13_seeded_direction_and_measured_bounds():
     driver = experiment(13)
     result = driver.verify_entanglement_first_law(np.random.default_rng(1313))
@@ -190,7 +255,7 @@ def test_eh13_never_extrapolates_a_sample(initial, eps):
     assert "check_eh13Point" not in proof.point_lean
 
 
-@pytest.mark.parametrize("n", [11, 13])
+@pytest.mark.parametrize("n", [6, 11, 12, 13])
 def test_edited_record_does_not_inherit_boundary_proof(n):
     model = record(n)
     assert not record_obligations(model).opaque_laws
@@ -233,11 +298,16 @@ def test_kernel_verifies_each_measured_ledger():
 
 @LIVE
 @pytest.mark.parametrize("n,old,wrong", [
+    (6, "if bath - tracked = 0", "if bath - tracked = 1"),
+    (6, "i = 0 ∧ b = 0", "i = 1 ∧ b = 0"),
     (7, "if t = u then 1/4 else 0", "if t = u then 1/4 else 1/4"),
     (7, "(3 / 1 : Rat) (8 / 1 : Rat)", "(1 / 1 : Rat) (8 / 1 : Rat)"),
     (11, "[1,0,0,-1", "[1,0,0,1"),
     (11, "4 * (gain : Int)", "3 * (gain : Int)"),
     (11, "724277806733 /", "724276000000 /"),
+    (12, "[3,9,16,25", "[3,8,16,25"),
+    (12, "(75 / 32 : Rat)", "(11719 / 5000 : Rat)"),
+    (12, "(10 / 1 : Rat) (0 / 1 : Rat) (2588847 /", "(256 / 1 : Rat) (0 / 1 : Rat) (2588847 /"),
     (13, "(1 / 1000 : Rat)", "(1 / 200 : Rat)"),
     (13, "(400641647 / 250000000 : Rat)", "(1110814512401 / 1000000000000 : Rat)"),
     (13, "(541 / 1562500000 : Rat)", "(0 / 1 : Rat)"),

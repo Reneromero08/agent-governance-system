@@ -127,6 +127,29 @@ payload width, independent of the number of repetitions needed to estimate
 a correlator. Registration checks both routes. The graph selects the
 shorter standalone route.
 
+### Inputs to the clock
+
+The [EH-06 check](formalgen/BathPoint.lean) covers full control of the
+six bath qubits. Under the unitary inverse assumption, no mismatch acts
+on the scrambled state. The initial pure product then returns exactly.
+In a basis aligned with that input, Lean checks the partial trace over
+64 bath states, unit restoration fidelity and zero system entropy.
+The model leaves partial control and empirical reversal rates open.
+
+The [EH-12 check](formalgen/ConePoint.lean) uses the nine measured arrival
+times for the ten-site lattice. It fits t = t₀ + x/v with a free intercept,
+giving v = 75/32 sites per time unit and R² = 49152/49345. It checks the
+two early signal bounds and the measured maximum entropy asymmetry.
+These are finite checks against the [experiment](../CAT_CAS/active/entropy_hardening/eh12_lieb_robinson_light_cone.py).
+They leave the Hamiltonian simulation and a general propagation bound
+outside Lean.
+
+Evolution preserves the lattice size even for inputs without a measured
+fit. At its recorded input EH-12 outputs ten sites. **EH-12 → EH-14**
+is rejected because EH-14 requires at least 128 sites. An explicit
+256-site input can match the EH-14 interface, but has no EH-12 speed
+measurement in this experiment.
+
 ### Measured clock record
 
 [ClockPoint.lean](formalgen/ClockPoint.lean) checks the direct EH-07

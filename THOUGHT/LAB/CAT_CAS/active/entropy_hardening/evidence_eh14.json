@@ -77,8 +77,8 @@
     "record_sha256": "f8bff7f881c625e2832049d3b54a4bc815f104518278bc7ad0a8a88ed88227b1",
     "lean_status": "lean_kernel_verified",
     "lean_lock_sha256": "6abc1950866587e10af6e56e23e64576fa4432951e21e63d2444847aec3035ba",
-    "mechanism_receipt_hash": "fc0f03eb276b1172f8ae4eb573ae945299d60d96ee66098cd0fdb79b5bd9da96",
-    "upstream_receipt_hash": "eb4780e63de8ddbdd5365e8c237a06605bd1adf5728fd16ca82c9ffd728a18a4",
+    "mechanism_receipt_hash": "18afd3cb0a82b8c75f694d9b0a45097a6377c598750c422128e778a3a9baa321",
+    "upstream_receipt_hash": "699f120721e0126f506b69075a6ef6d5da821401d96142a56033a5744621500a",
     "numerical_results": [
       {
         "test_id": "eh14_calabrese_cardy_central_charge",
@@ -130,18 +130,18 @@
     "post_sha256": "2da1e795a8b05d65442959a7344b93cef861e070d2a015ab0a2368638070bcaa",
     "pure_catalytic": false,
     "restored": false,
-    "parent_receipt_hash": "fc0f03eb276b1172f8ae4eb573ae945299d60d96ee66098cd0fdb79b5bd9da96",
+    "parent_receipt_hash": "18afd3cb0a82b8c75f694d9b0a45097a6377c598750c422128e778a3a9baa321",
     "metadata": {
       "producer": "formalgen_evidence",
       "mechanism_id": "cat_cas_eh14_critical_cft_lorentz",
       "mechanism_file": "eh14_critical_cft_and_lorentz_boost.mechanism.json",
       "record_sha256": "f8bff7f881c625e2832049d3b54a4bc815f104518278bc7ad0a8a88ed88227b1",
-      "mechanism_receipt_hash": "fc0f03eb276b1172f8ae4eb573ae945299d60d96ee66098cd0fdb79b5bd9da96",
+      "mechanism_receipt_hash": "18afd3cb0a82b8c75f694d9b0a45097a6377c598750c422128e778a3a9baa321",
       "lean_status": "lean_kernel_verified",
       "lean_lock_sha256": "6abc1950866587e10af6e56e23e64576fa4432951e21e63d2444847aec3035ba",
       "numerical_tests_run": 4,
       "numerical_tests_passed": 4
     },
-    "receipt_hash": "e235c0078ef9cd8d361adfe667baafc8adf3ebcd2b1b71a4128367cefcce8563"
+    "receipt_hash": "d737c1eed62612cc820a1d4a4b537a33d55d5a4c971278b101f11f643e1f55c9"
   }
 }

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from formalgen import (
-    FormalGenPipeline, assemble_domain_chain_proof, audit_evidence_file,
+    CompositionalGraph, FormalGenPipeline, assemble_domain_chain_proof, audit_evidence_file,
     certify_point, find_lean_binary, record_obligations,
 )
 from formalgen.loader import mechanism_from_json
@@ -32,6 +32,36 @@ def evidence(n):
     path = ENTROPY / f"evidence_eh{n:02d}.json"
     assert not audit_evidence_file(path)
     return json.loads(path.read_bytes())
+
+
+def test_all_cost_endings_use_the_transferred_record_width():
+    # Keep this regression independent of unrelated discoveries in the Lab.
+    models = {n: record(n) for n in (1, 3, 4, 5, 6, 7, 10, 12, 15)}
+    q25 = mechanism_from_json(ROOT.parent / "FORMULA/active/v2_3/q25_sigma/q25_sigma.mechanism.json")
+    by_id = {m.mechanism_id: m for m in [*models.values(), q25]}
+    graph = CompositionalGraph(list(by_id.values())).enumerate_certified_chains(
+        max_length=len(by_id), include_paths=True,
+    )
+    assert not graph["truncated"] and not graph["rejected_chain_count"]
+    for n in (5, 15):
+        widths = []
+        for row in graph["screened_paths"]:
+            ids = row["mechanisms"]
+            if ids[-1] != models[n].mechanism_id:
+                continue
+            proof = assemble_domain_chain_proof([by_id[mid] for mid in ids])
+            assert proof.scope == "equation_witness" and not proof.opaque_steps
+            width = 3 if ids[-2] == models[7].mechanism_id else 1
+            widths.append(width)
+            state, result = proof.exact_states[-2:]
+            if n == 5:
+                assert state == {"erased_bits": str(width), "bath_temp_K": "1"}
+                heat = {1: "9.5699297e-24", 3: "2.8709789e-23"}[width]
+                assert Fraction(result["Q_diss_J"]) == Fraction(heat)
+            else:
+                assert state["query_bits"] == str(width) and state["bulk_bits_V"] == "1000"
+                assert Fraction(result["clean_space_ratio"]) == Fraction("10.02")
+        assert sorted(widths) == [1] * 10 + [3] * 3
 
 
 def test_eh15_matches_every_sealed_cost_row():

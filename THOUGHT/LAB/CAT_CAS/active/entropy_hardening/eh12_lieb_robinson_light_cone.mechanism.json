@@ -10,10 +10,10 @@
         "Hamiltonian H is strictly nearest-neighbor local and time-reversal symmetric (real symmetric in computational basis)",
         "Global state remains strictly pure (S_global == 0) across all positive and negative evolution times"
       ],
-      "description": "Local unitary evolution exp(-i H t) generates both a finite emergent Lieb-Robinson causal speed limit v_LR (exponentially suppressed outside the cone) and symmetric bidirectional entanglement growth away from a low-entropy t=0 origin.",
+      "description": "Fit arrival time against distance on the fixed ten-site lattice, compare early signals and check the sampled entropy differences under time reversal.",
       "domain_proof_id": "proof_eh12_lieb_robinson_and_janus_symmetry",
       "dst": "emergent_causal_cone_and_janus_arrow",
-      "law_expr": "t_arr(x) ~ x / v_LR; C_outside < 1e-4; S_half(-t) == S_half(+t); S_global == 0",
+      "law_expr": "n_sites_post = n_sites; t_arr(x) ~ t0 + x / v_LR; R2 > 0.98; C_outside < 1e-4; S_half(-t) == S_half(+t); S_global == 0",
       "morphism_id": "local_unitary_causal_propagation",
       "nonzero_guards": [
         "n_sites >= 8"
@@ -22,6 +22,54 @@
         [
           "n_sites",
           10.0
+        ],
+        [
+          "arrival_t_1",
+          0.15
+        ],
+        [
+          "arrival_t_2",
+          0.45
+        ],
+        [
+          "arrival_t_3",
+          0.8
+        ],
+        [
+          "arrival_t_4",
+          1.25
+        ],
+        [
+          "arrival_t_5",
+          1.65
+        ],
+        [
+          "arrival_t_6",
+          2.1
+        ],
+        [
+          "arrival_t_7",
+          2.6
+        ],
+        [
+          "arrival_t_8",
+          3.1
+        ],
+        [
+          "arrival_t_9",
+          3.45
+        ],
+        [
+          "max_outside_clean",
+          2.588847e-09
+        ],
+        [
+          "max_outside_dirty",
+          2.938451e-09
+        ],
+        [
+          "max_measured_asymmetry_bits",
+          0.0
         ]
       ],
       "provenance": "standard",
@@ -173,8 +221,8 @@
       "witness": {
         "S_global_post_bits": 0.0,
         "janus_asym_bits": 0.0,
-        "n_sites_post": 256.0,
-        "v_LR": 2.3438
+        "n_sites_post": 10.0,
+        "v_LR": 2.34375
       }
     }
   ],

@@ -16,6 +16,7 @@ from pathlib import Path
 
 from .boundaries import clock_projection, first_law, planck_area
 from .costs import PointResult, energy_ledger, memory_cost
+from .dynamics import full_control, lattice_cone
 from .schema import MechanismRecord, MorphismSpec, ObjectSpec
 from .typing_and_feasibility import point_in_domain, rational
 
@@ -26,6 +27,7 @@ Environment = dict[str | tuple[str, str], Fraction]
 # exact record, including its topology, capacities, assumptions and endpoints.
 _Q57_RECORD = "01287222e4b771b9f2ae5b124afde95c99f92472d5c4ca4b084f60ba68d2b756"
 _EH11_RECORD = "e765e84cc37a7e2e27d126b88f4f2557c3048444824d32411d751e86e1fa035f"
+_EH12_RECORD = "666e586b8f6fbfc48554e3d8e35a8cd03bfc845b9f613a12902bc2669710e702"
 _EH13_RECORD = "4f3716d64a92fe54960b0ee6de441a95687682368f6592d23132eb174a9ab1d7"
 
 
@@ -82,6 +84,14 @@ _FINITE_MODELS = {
             "eh05Point", lambda src, _: energy_ledger(src), declared_input_only=False,
         )},
     ),
+    "cat_cas_eh06_operational_arrow": _FiniteModel(
+        "d75abd0bf53321ccd6ffa059d1e71ec8dfad57c3f498c164f6a5c1e9a57e8817",
+        "BathPoint.lean",
+        {"partial_inverse_bath_control": _FiniteLaw(
+            "eh06Point", full_control, declared_input_only=False,
+            assumptions=("The initial system and bath form a pure product state, as in the control sweep.",),
+        )},
+    ),
     "cat_cas_eh07_catalytic_clock": _FiniteModel(
         "b43a51117ebf7c39b60c68e891ce1e216f1b675573e3a321828fd212b0cc49bf",
         "ClockPoint.lean",
@@ -114,6 +124,13 @@ _FINITE_MODELS = {
         _EH11_RECORD, "ErasurePoint.lean",
         {"planck_area_rt_bridge": _FiniteLaw("eh11Point", planck_area, declared_input_only=False)},
         needs_ln2=True,
+    ),
+    "cat_cas_eh12_lieb_robinson_light_cone": _FiniteModel(
+        _EH12_RECORD, "ConePoint.lean",
+        {"local_unitary_causal_propagation": _FiniteLaw(
+            "eh12Point", lattice_cone, declared_input_only=False,
+            assumptions=("The measured arrival times, early signals and entropy differences are inputs.",),
+        )},
     ),
     "cat_cas_eh13_entanglement_first_law": _FiniteModel(
         _EH13_RECORD, "FirstLawPoint.lean",
@@ -315,6 +332,12 @@ class Obligations:
             self.condition(law.morphism_id, "area == scale * bits",
                            {"area": area, "scale": scale, "bits": src["rt_mincut_bits"]})
             return {**candidate, "A_RT_m2": area}, ["A_RT_m2"]
+        if (record.mechanism_id == "cat_cas_eh12_lieb_robinson_light_cone"
+                and record.sha256() == _EH12_RECORD):
+            # Evolution on a fixed lattice cannot resize it to fit the next model.
+            sites = src["n_sites"]
+            self.condition(law.morphism_id, "n_sites_post == n_sites", {**src, "n_sites_post": sites})
+            return {**candidate, "n_sites_post": sites}, ["n_sites_post"]
         if (record.mechanism_id == "cat_cas_eh13_entanglement_first_law"
                 and record.sha256() == _EH13_RECORD and src["eps_amp"] == 0):
             # exp(-i eps V) is the identity here. This says nothing about
