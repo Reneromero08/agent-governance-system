@@ -1,0 +1,444 @@
+# Graph benchmarks and repair history
+
+[Graph guide](GRAPH.md) · See [manual snapshots](GRAPH_OPERATIONS.md#manual-snapshots) to run the graph benchmark.
+
+## Dependency checks · 2026-12-13
+
+The 233 existing relationship checks include candidate links. Three further
+checks cover dependency precision. The graph must keep the verified Compass
+caller, exclude name-only matches on `Atlas.open` from normal traversal
+and reject a Rust `std` import that pointed to a Python function in FORMULA.
+These checks examine graph links. They do not run the experiments below.
+
+## Benchmark and next repairs · 2026-12-11
+
+The original live query missed seven file-based loads of `13_patch_model.py`.
+The new query recovered all seven, including two test scripts and a deprecated
+copy. Three callers now load the patcher directly and four reach it through
+the shared evaluation runner. The benchmark checks both hops, both
+`8_modular_decoder.py` loads and the four sibling importers of the catalytic
+graph loader by exact path. It does not run the experiments.
+
+The repository index identified 43 schedule consumers from the historical
+repair, the independent writer and two tests. The import scan also found the
+43, along with unrelated imports from the same module. A resolver call alone
+does not identify a reader. Receipt checks matched 36 logical schedules to
+six retained datasets. The Compass controls include a test → atlas → shared
+formula path and an evidence → mechanism → Lean declaration path.
+
+### MERA loading chain · 2026-12-12
+
+[Eigenmode caching](../CAT_CAS/2_substrate_expansion/12_structured_tape_acceleration/eigenmode_caching.py)
+now imports the [MERA entry point](../CAT_CAS/4_holographic/33_mera_compression/9_catalytic_graph_loader.py),
+which exposes the [shared implementation](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/9_catalytic_graph_loader.py).
+The experiment looks for the manifest's pre-cavity LLM first, then the
+cavity LLM, under `EIGEN_HOLO/holo/_models` in Lab or `THOUGHT_MODELS_DIR`.
+With neither present, it builds a synthetic example in memory. The two
+loader CLIs preview available cavity modules. Use `build_manifest(files,
+output_path=...)` for an explicit export to a separate destination.
+
+The [historical SHA-256 list](../CAT_CAS/active/small_wall_phase6/combined_observability_campaign/v2/evidence/exact_head_500f7dfc/snapshot/phase6_v2_500f7dfc.files.sha256)
+records the experiment, MERA loader and adjacent `catalytic_manifest.json`.
+All three pre-repair blobs matched those hashes at
+`89c73cc9c30f9484c2442bd61ed1637c25680336`. Use `git show <commit>:<repo-relative-path>`
+to inspect those versions. The historical commit named in the snapshot
+was unavailable locally. The new manifest keeps the original model metadata
+and changes the two path fields. The checks used small CPU fixtures and
+did not revalidate the archived weights or historical research claims.
+
+### Audio references · 2026-12-12
+
+The [wave loop](../CAT_CAS/dormant_gold/d02_audio_phase_lane/waveform_refs/audio_catalytic_wave_loop_v1/catalytic_wave_loop_reference.py)
+and its callers still expect sibling packages. Editing them would change
+the source hashes recorded by later experiments. From Lab, use the
+[launcher](audio_refs.py) in a separate process with the repo environment.
+
+```sh
+../../.venv-linux/bin/python -B _refactor/audio_refs.py check
+../../.venv-linux/bin/python -B _refactor/audio_refs.py self-test integrated
+../../.venv-linux/bin/python -B _refactor/audio_refs.py verify loop
+```
+
+`check` validates eight reference scripts and two fixture generators against
+their SHA-256 records, loads the chain and checks 12 input paths. The launcher
+redirects five exact package joins between `waveform_refs` and
+`recursive_ising_refs` in memory. It refuses conflicting directories, changed
+source bytes and build commands. Direct invocation still uses the old paths.
+Use managed disk Scratch for temporary output from self-tests.
+
+Use `--kind audio_input` to follow the launcher's recorded paths, including
+held-out → integrated → Ising → wave loop → operator. For V3, `frozen_input`
+requires a matching digest. All five external dependencies and one of ten
+local scripts match [the freeze](../CAT_CAS/dormant_gold/d02_audio_phase_lane/recursive_ising_refs/audio_catalytic_waveform_ising_v3/V3_FREEZE.json).
+The other nine appear in `gaps`. All ten scripts and the freeze are byte-identical
+to their versions at `290f89a0`. The launcher does not execute V3.
+
+**Replay limits.** Integrated self-tests passed 31/31. Held-out reproduced the
+recorded 13/15 with the same two projection failures. Exact loop verification
+fails on this Linux host. The stored phase-tree fixture hash matches, but
+381 of 6,000 recalculated carrier samples differ from the Windows record by
+at most 1.58 × 10⁻¹⁶, including with NumPy 1.26.4. Tree, Ising, integrated,
+held-out and batch also fail exact replay. The operator passed 78/78 with
+NumPy 1.26.4 and failed recomputation with 2.5.1. Keep the original checks
+and evidence intact.
+
+### Lattice and inference · 2026-12-12
+
+The [CAT_CAS entry point](../CAT_CAS/4_holographic/25_lattice_holography/10_catalytic_eigen_shor.py)
+delegates to [catalytic_27b.py](../EIGEN_HOLO/holo/pipeline/05_inference/catalytic_27b.py).
+Each still reads its own adjacent `lwe_instance.pt`. Follow `imports` to the
+[simulator](../CAT_CAS/4_holographic/25_lattice_holography/1_lwe_simulator.py)
+or through [Qwen settings](../EIGEN_HOLO/holo/pipeline/qwen_05b.py) to the
+[distillation engine](../EIGEN_HOLO/holo/weights/pipeline/01_distill/holographic_cybernetic_engine.py).
+The graph benchmark checks ten dataset readers and eight engine consumers.
+
+`load_lwe_instance(path)` returns a dictionary. Missing inputs produce a
+fresh random sample in memory on each call. For repeatable comparisons,
+use the same saved dataset. The explicit `generate_lwe_instance` exporter
+continues to return a filename. The [CPU tests](../CAT_CAS/tests/test_lattice_inputs.py)
+use synthetic tensors and a tiny model, without restoring archived assets.
+
+The seven direct experiment readers, the CAT_CAS entry point and the
+[distiller](../EIGEN_HOLO/holo/weights/pipeline/01_distill/distill_0_5b_holo.py)
+share [local model settings](../_lib/env_paths.py). Set `THOUGHT_MODELS_DIR`
+to the external Models directory before starting Python. The same root can
+be supplied by `models_dir` in the Lab's local `.env.paths.json`.
+
+* The student uses `THOUGHT_QWEN_05B_DIR` when set. Otherwise it uses
+  `Qwen/Qwen2.5-0.5B` under the configured root if present, then the pinned
+  `gemini_update/qwen_0.5b` location.
+* The readers and MERA look for `qwen_0_5b_k128.holo` directly under that
+  root, then under `.holo/qwen-0.5b/`. Without a configured root they retain
+  the `eigen_buddy/cybernetic_truth` location.
+* For a fresh distillation use `--output "$PAYLOAD/fresh.holo"` in managed
+  disk Scratch. The writer refuses existing targets. The automatic 27B
+  standalone builder no longer tries the pinned 0.5B student as a fallback.
+
+All 15 pre-existing experiment and pipeline scripts changed here have
+matching historical SHA-256 records at `af863ab8830f53c1a7fd341d5829f0bc89e3433e`
+using today's repository paths. The snapshot lists the inference script
+under `HOLO` and both distillation files under `EIGEN_BUDDY/cybernetic_truth`.
+
+### MERA and EIGEN_HOLO consolidation · 2026-12-12
+
+The working tree contained 16 byte-identical pairs and 13 more with matching
+Python syntax trees. Git's line-ending normalization made three of those 13
+byte-identical in history too. All 29 now share the
+[pipeline implementations](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/).
+The [MERA scripts](../CAT_CAS/4_holographic/33_mera_compression/) retain
+their filenames and command entry points. The graph now checks all 44
+MERA imports, including the two model patchers, the expert residual writer,
+three DeepSeek engines and five DeepSeek processing commands.
+
+Autotune imports MERA's `8_modular_decoder.py`, which delegates to the pipeline.
+In a specified module directory it prefers cavity files and falls back to
+legacy names there. The [CPU checks](../CAT_CAS/tests/test_mera_pairs.py)
+cover both commands, the compressor round trip, calibration, tuning and
+expert sharding. Importing the diagnostics does not launch an experiment
+or write shards.
+
+All 29 MERA files match the historical SHA-256 list above when read at
+`290f89a0dc713f98b9574cbc1738a20c5880d23d`. Use `2604335e` for the two
+trees immediately before consolidation. Archived weights remain external.
+
+### Ordered layer reconstruction · 2026-12-12
+
+The [shared reader](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_wormhole_loader.py)
+interprets numbered `.L<n>` records in layer order. A stored `.U` resets the
+chain. Each rotation uses the previous reconstruction, including its residual.
+Low-rank rotations use `R_A @ R_B`. An explicit `.skip` repeats the previous
+matrix. Unmarked gaps stay gaps. Random access starts at the closest preceding
+anchor. The patcher fills missing model storage without replacing decoded
+parameters.
+
+The graph checks 22 direct imports across compression, decoding, tuning,
+calibration, inference and diagnostics. It also follows V2 through the
+evaluation runner and MERA patcher to the same reader.
+The [regression tests](../EIGEN_HOLO/holo/tests/test_wormhole_reconstruction.py)
+compare synthetic CPU reconstructions against independent matrix products.
+Calibration checks both layer inventories before merging and checks the
+written artifact again. A missing, incompatible or nonfinite layer blocks
+a complete score. Coverage and fidelity are separate measurements. Lossy
+rotations can cover every layer and still have low cosine similarity.
+
+A three-layer Qwen2 model built from a tiny configuration exercises the
+local checkpoint path without downloading a model. The test compares logits
+against a dense model with the same matrices. It also checks the generated
+rotary buffers and the identity of the shared projection parameter. This
+fixture does not measure production-model accuracy or memory use.
+
+### Independent calibration and reload · 2026-12-12
+
+[Autotune](../EIGEN_HOLO/holo/pipeline/04_calibrate/autotune.py) imports
+the MERA patcher and decoder. The graph checks both imports and their
+delegation to the pipeline. Only the student comes from a numbered
+cassette. The teacher supplies independent per-layer U and SVh factors
+from before wormhole compression. A shared local model directory supplies
+the architecture, tokenizer and remaining parameters.
+
+Use `--model-dir` for that directory, `--teacher` for the original factors,
+`--student` for the compressed LLM and `--output` for a new file. The CLI
+defaults to CPU. It fits shared projections, scores each update at stored
+precision and keeps the best candidate including epoch zero. The output
+retains the entire LLM cassette. A fresh model must reproduce the selected
+hidden-state error after reload. This error is measured on calibration
+examples. It does not estimate performance on unseen inputs.
+
+New visual groups keep the `model.visual.blocks` prefix so an LLM weight
+with the same short name and layer number can coexist. For older visual
+files without prefixes, use the visual module slot or pass `module="visual"`
+to the single-file decoder. A historical mixed file that already overwrote
+a group must be rebuilt from its source.
+
+[The cybernetic tuner](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/20_tuneable_holo_model.py)
+uses a separate student. An explicit `student_model` avoids copying a large
+teacher. Resonance controls residual-gate updates. The forward pass uses
+the same factors as export. `safe_auto_tune` checks up to five sampled layers
+against raw safetensors at each interval and the final epoch. Missing
+evidence or a failed check aborts training and restores the starting deltas.
+The [offline tests](../EIGEN_HOLO/holo/tests/test_autotune_roundtrip.py)
+exercise the visual namespace, a tiny Qwen2 model, reload after improvement
+and regression, and rollback on failed verification.
+
+### Workspace verification · 2026-12-12
+
+The [MERA entry point](../CAT_CAS/4_holographic/33_mera_compression/12_memory_hierarchy.py)
+uses the [shared tape](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/12_memory_hierarchy.py)
+and the [weight receipt hash](../EIGEN_HOLO/holo/weights/lib/holo_receipt.py).
+The forward pass borrows U before multiplication and checks it on return.
+A mismatch releases the slot, leaves caller data intact and fails the forward
+pass. The [CPU tests](../EIGEN_HOLO/holo/tests/test_memory_hierarchy.py)
+distinguish released bytes from verified bytes. A failed, unchecked or
+outstanding borrow prevents the tape from reporting verified restoration.
+
+### Four-way inference comparison · 2026-12-12
+
+From the Lab directory, give the [runner](../EIGEN_HOLO/holo/analysis/bench_compare.py)
+a local model directory, three separate LLM cassettes and a new report path.
+It runs one model at a time on CPU by default.
+
+```sh
+python3 -B EIGEN_HOLO/holo/analysis/bench_compare.py \
+  --model-dir "$MODEL" --compressed "$COMPRESSED" --calibrated "$TEMPORAL" \
+  --autotuned "$AUTOTUNED" --max-new-tokens 12 --repeats 3 --report "$REPORT"
+```
+
+The [loader](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/13_patch_model.py)
+checks each cassette against the model's projection names and layer numbers
+before loading the remaining dense tensors. For a deliberately partial
+cassette, repeat `--weight-type` for each included projection, such as
+`mlp.down_proj.weight`. Each selected projection must cover every matching
+layer. The report lists the installed layers, hashes the files used and
+hashes the deployed parameters and buffers. Equal states are flagged.
+
+Six fixed evaluation texts are checked for duplicate or prefix overlap with
+the autotuner's prompts in text and token form. Lower token-weighted negative
+log likelihood (NLL) is better. Greedy throughput includes prompt processing
+and counts actual tokens emitted after warmup. Memory counts distinct model
+tensor storage once. Process RSS, when available, includes allocator overhead.
+
+At `00a4205f`, two offline CPU runs of the [three-layer Qwen2 fixture](../EIGEN_HOLO/holo/tests/test_inference_benchmark.py)
+with seed 42 produced identical state hashes, evaluation scores and
+generated tokens. Each compressed variant covered 21 of 21 projections.
+These 358 next-token predictions validate the measurement code only.
+
+| Variant | NLL | Top prediction agrees with original | Tensor bytes |
+| --- | ---: | ---: | ---: |
+| Original | 4.14280 | 100% | 39,968 |
+| Compressed | 4.14741 | 63.97% | 13,728 |
+| Temporal | 4.14948 | 63.69% | 13,728 |
+| Autotuned | 4.14517 | 69.27% | 13,728 |
+
+### Rotation rank and decoded weight error · 2026-12-12
+
+The earlier rank-one run installed 21 projections, but its third layer had
+seven zero weight matrices. The [shared encoder](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/7_modular_compress.py)
+now carries the actual reconstruction forward. It evaluates stored factors
+after rounding and truncation, checks skips and tries a two-bit residual
+or a fresh anchor when a transition fails. An anchor stores the full U for
+that layer. The report records how often the requested rank was used.
+
+[Temporal calibration](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/15_temporal_calibration.py)
+measures the whole linear map `W = U @ SVh`. A shared update that increases
+any layer's squared weight error leaves the original group in place.
+The loader checks the exported file again. Autotuning optimizes hidden
+states separately and can change weight error in either direction.
+
+Run the [rank comparison](../EIGEN_HOLO/holo/analysis/bench_ranks.py)
+with two new output directories under a managed disk Scratch payload.
+
+```sh
+../../.venv-linux/bin/python -B EIGEN_HOLO/holo/analysis/bench_ranks.py \
+  --output "$PAYLOAD/width2" --width 2 --ranks 1 2
+../../.venv-linux/bin/python -B EIGEN_HOLO/holo/analysis/bench_ranks.py \
+  --output "$PAYLOAD/width8" --width 8 --ranks 1 2 4 8
+```
+
+Width is the number of columns in U. Within each width the dense checkpoint
+and evaluation tokens are fixed. Each row uses seed 42, six held-out texts,
+three greedy repetitions and up to 12 new tokens per text. Relative error is
+the Frobenius norm of the difference divided by the teacher norm, accumulated
+over 21 projections. Zero collapsed projections were observed in all six runs.
+These are synthetic CPU checks. Timing varies by run.
+
+| Width | Requested rank | Full anchors | Compressed error | With MTP correction | Compressed NLL | With MTP correction | Compressed tokens/s | Compressed tensor bytes |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 1 | 7 | 57.735% | 0.017% | 4.15156 | 4.14281 | 858 | 13,728 |
+| 2 | 2 | 7 | 0% | 0% | 4.14280 | 4.14280 | 809 | 13,728 |
+| 8 | 1 | 21 | 0% | 0% | 4.15504 | 4.15504 | 949 | 27,168 |
+| 8 | 2 | 21 | 0% | 0% | 4.15504 | 4.15504 | 967 | 27,168 |
+| 8 | 4 | 7 | 58.905% | 44.975% | 4.18083 | 4.17134 | 944 | 27,168 |
+| 8 | 8 | 7 | 0% | 0% | 4.15504 | 4.15504 | 909 | 27,168 |
+
+The width-eight runs at ranks one and two stored every layer as an anchor.
+Their zero error gives no evidence of successful low-rank transport.
+Rotation rank changes the encoding on disk. The runtime reconstructs U at
+its full width. Dense tensors used 39,968 bytes. MTP updates added 3,264
+bytes to each compressed model. In the width-two rank-one case, temporal
+calibration retained the student and autotuning reached 4.14067 NLL with
+59.604% weight error. The original model scored 4.14280 NLL.
+
+For an existing local model, pass `--teacher` to the comparison for the
+per-layer error report. Generate a new tape with [mtp_correction.py](../EIGEN_HOLO/holo/pipeline/03_wormhole/mtp_correction.py)
+using `--teacher`, `--mtp` and `--output`. Supply it as `--mtp-corrections` to
+the comparison or `--corrections` to [mtp_infer.py](../EIGEN_HOLO/holo/pipeline/03_wormhole/mtp_infer.py).
+The tape carries the student file's SHA-256 and applies a rank-one update to
+the full weight. Regenerate older unbound MTP tapes at a new path. Ordinary
+correction tapes still update U.
+
+The three [expert residual entry points](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_residual_correct.py)
+share a separate local writer. Use `--model-dir`, `--shards-dir`, a new
+`--output` path and optionally `--rank` (default 4). This writer compares
+the numeric safetensors entries with the scaled expert factors. It rejects
+missing factors and shape mismatches. Its output uses the expert Ur/Vhr format.
+
+### Trained Qwen2.5-0.5B · 2026-12-12
+
+**Rank 128 failed the text check.** At `904849df`, all 168 transformer
+projections loaded and remained nonzero. The compressed model produced
+repeated fragments or spaces. The synthetic checks above establish loader
+behavior only. This result applies to the tested 0.5B model and sample.
+
+The [record](../EIGEN_HOLO/holo/analysis/qwen_05b_rank128.json) contains the
+model revision, hashes, exact texts, calibration exclusions and all 21
+readouts. Tokenize each passage separately without special tokens. Score
+each token after the first using the original prefix. Use the six original
+texts for the primary check (64 targets) and 20 extra passages for the
+extended check (494 targets). NLL is token-weighted. Lower is better.
+
+| CPU variant | Primary NLL | Extended NLL | Extended correct |
+| --- | ---: | ---: | ---: |
+| Dense | 3.9610 | 2.9949 | 192/494 |
+| Historical per-layer factors | 12.4847 | 12.4977 | 2/494 |
+| Fresh per-layer factors | 12.4856 | 12.4998 | 2/494 |
+| Shared encoder | 19.0777 | 19.5032 | 0/494 |
+| Shared + autotune | 16.9205 | 17.2395 | 0/494 |
+| Shared + MTP | 15.3756 | 15.6401 | 0/494 |
+
+These rows retain the original tied embeddings. Fresh BF16 factors from
+per-matrix SVD already had 78.17% relative error against dense weights.
+The modular encoder used the `model.language_model.layers` prefix, 111
+anchors, 57 rotations and seven shared SVh matrices. Temporal calibration
+retained the same file hash. Five epochs of autotuning at 0.00001 and
+rank-one MTP were separate treatments. Replacing only the query projections
+with fresh factors scored 179/494. Key and value outputs are already 128
+wide, so those two single-projection controls retain full possible rank.
+
+### DeepSeek V4 Flash engines · 2026-12-12
+
+The MERA commands for [Infinity](../CAT_CAS/4_holographic/33_mera_compression/_infinity_engine.py),
+[Catalytic](../CAT_CAS/4_holographic/33_mera_compression/_tape_engine.py)
+and [Unified](../CAT_CAS/4_holographic/33_mera_compression/_unified.py)
+export the corresponding EIGEN_HOLO classes and `main` functions. At
+`12f388ef` the three pairs matched by Python syntax tree after resolving
+their different Lab root depths. They duplicated 717 class lines.
+
+All three use the [same reader](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_deepseek_weights.py)
+for flat factors, shared int8 factors, embeddings and norms. The reader
+loads tensors on CPU with `weights_only=True`. Choose the local directory
+with `--model-dir` or `THOUGHT_MODELS_DIR`. The default is
+`EIGEN_HOLO/holo/_models`. Use `--device cpu` to skip CUDA discovery.
+Each tape engine accumulates its own phase. The legacy `GLOBAL_PHASE`
+reports the latest forward pass.
+
+The [CPU fixture](../EIGEN_HOLO/holo/tests/test_deepseek_engines.py)
+uses one synthetic layer, 64 heads, a four-wide residual and two tokens.
+At `122c2910`, both weight formats through all six script paths reproduced
+the original forward tensors, statistics keys and generated token IDs in
+12 comparisons. This established refactor parity before the math change
+below. The fixture does not validate a trained DeepSeek checkpoint.
+
+#### Tape attention normalization
+
+The [tape engine](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_tape_engine.py)
+stores queries and keys as [batch, token, head, feature]. Passing `-1` as
+the second argument to `F.normalize` selected norm order −1 across tokens.
+A zero in one token could drive the divisor for another down to 10⁻¹².
+Both attention paths now use `p=2, dim=-1` for each head and token.
+The complex path keeps the real and imaginary channels separate. It
+previously computed rotary angles without applying them. Removing that
+unused calculation leaves its positional behavior unchanged.
+
+On both flat and shared int8 weights, the peak absolute forward output
+fell from 388,554,948,608 to 1.500523 for inputs bounded by 3. Both tape
+commands changed from seven ones to `[0, 1, 0, 1, 0, 1, 0]`. Standard
+attention matched Unified. The complex path matched an independent
+complex128 calculation with distinct channels and a zero token.
+
+#### HolographicBrain attention normalization
+
+[HolographicBrain](../EIGEN_HOLO/holo/pipeline/05_inference/holographic_engine.py)
+keeps its query and key/value projections factorized. The
+[CPU tests](../EIGEN_HOLO/holo/tests/test_deepseek_engines.py) check
+`wq_a`, `wq_b` and `wkv` against dense projections and check the stored
+half-precision output projection separately. All four matched on flat
+and shared int8 weights before the attention fix.
+
+The rotary and non-rotary query and key vectors now use `p=2, dim=-1`.
+On the two-token fixture the maximum absolute attention difference from
+Unified fell from 1.10392 to zero for both formats. The regression test
+also covers five tokens with a zero vector in the middle. The comparison
+ends at attention because the engines use different residual gates.
+
+#### DeepSeek preprocessing
+
+At `3f593ec2` these five pairs matched by Python syntax tree after adjusting
+the Lab root depth. The MERA commands now call the EIGEN_HOLO implementations.
+Importing either path leaves model files and devices alone.
+
+Set `--model-dir` or `THOUGHT_MODELS_DIR` to the local store. For indexed
+safetensors, `--source-dir` overrides its `deepseek-ai/DeepSeek-V4-Flash`
+subdirectory. Writers refuse existing files. To repeat a run, choose a
+fresh `--output` and, for the two-output command, a fresh `--slim-output`.
+
+| Command | Inputs and behavior | Default output in the store |
+| --- | --- | --- |
+| [`_extract_aux.py`](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_extract_aux.py) | Indexed embeddings, head and norms converted to float32 | `ds_aux_weights.holo` |
+| [`_pre_extract_ffn.py`](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_pre_extract_ffn.py) | Shared expert factors in `experts_shards`. Uses the manifest layer count, otherwise 43, or explicit `--layers` | `ds_shared_ffn.holo` |
+| [`_ds_wormhole.py`](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_ds_wormhole.py) | Memory maps `deepseek_v4_flash_experts_k128.holo` or `--input`, extracts expert zero and encodes rotations with flattened residuals | `ds_experts_slim.holo` and `ds_experts_wormhole.holo` |
+| [`_ds_integrated.py`](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_ds_integrated.py) | Indexed int8 matrices, SVD and QR, one rotation per transition. Retains its separate `.anchor` and `.r` format | `ds_experts_wormhole_cavity.holo` |
+| [`_catalytic_offload.py`](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_catalytic_offload.py) | k128 attention and expert shards. Transfers up to five layers by default and probes the layer-zero query | Console measurements only |
+
+Use `--device cpu` on the integrated and offload commands to skip CUDA
+discovery. The [offline tests](../EIGEN_HOLO/holo/tests/test_deepseek_preprocessing.py)
+cover both command layouts. They check the standard `experts.0.w1` key
+that the old grouping loop skipped, scale integer factors before saving,
+and exercise unequal transition counts and the full-rank threshold case.
+For compatible synthetic inputs, all 214 tensors in five outputs and the
+seeded offload probe matched the earlier scripts exactly on CPU. The
+comparison redirected the old source paths and CUDA calls to local CPU
+fixtures. No trained checkpoint was used.
+
+## Review queue
+
+These leads came from the earlier review. Verify them against current source before acting.
+
+1. **Older Qwen experiments.** A separate search found 30 direct references
+   to the pinned student outside this reader group. Of these, 22 scripts
+   have no main guard. Check import-time training, FFI setup and file writes
+   before routing those experiments to a live model store. Two paths are
+   misrooted in `eigen_buddy_tokenizer.py` and `training/auto_feedback.py`.
+
+2. **CORTEX.** Python rejects a null byte at line 86 of
+   `NAVIGATION/CORTEX/semantic/indexer.py`. This is outside Lab scope.
+   Check whether the indexer is still used before repairing it.

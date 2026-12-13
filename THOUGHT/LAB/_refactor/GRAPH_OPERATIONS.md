@@ -1,0 +1,108 @@
+# Running the AGS graph
+
+[Graph guide](GRAPH.md) · Check `ags-graph status` first. The [query guide](GRAPH_USAGE.md) covers vault searches and the Lab Results page.
+
+## Local live installation
+
+The user service `ags-graph.service` polls for changes about every 20 seconds
+while the user manager runs and the drive is mounted. It resumes after login.
+The graph covers tracked files and Git-visible drafts across the checkout.
+It skips ignored output, symlinks, submodule contents and the protected root
+instruction file. Gitlinks are recorded separately. It fingerprints regular
+files, updates changed files and dependents, and reconciles the whole graph
+every six hours if needed. Newly added Python modules also trigger checks of
+unchanged files with matching qualified imports. The usual resolver verifies
+those candidates. Other new cross-folder references can wait for full
+reconciliation. A failed scan keeps the last published
+snapshot. A changed file may be temporarily unavailable for queries.
+
+The `ags-graph-index@semantic.timer` and `@docs.timer` units check every two
+minutes after completion. `@calls.timer` checks every ten minutes. Unchanged
+generations skip the expensive step. Semble searches supported code and
+text types. XERJ searches Markdown titles and the first 3,000 bytes per
+document, embedding up to 512 characters. Restricted callers fall back to
+SQLite text search. Codebase Memory contributes symbol calls and verified
+file links. Its freshness key follows source hashes,
+ignore rules and mounted Gitlink paths. A commit alone, a Markdown edit or a
+new JSON result does not trigger a calls rebuild. The full graph, Semble and
+XERJ keep their own inputs.
+
+Only the native calls worker overlays its read-only view of the root
+`.gitignore` with additional exclusions for `.md`, `.json` and `.jsonl`.
+This avoids interpreting result keys as calls. Native symbol counts and
+native document references can decrease. Use the AGS file graph for report
+links, evidence, configuration files, mechanisms and replay hashes. The
+checkout and its Git rules stay unchanged.
+
+In Compass and FormalGen the worker fixes the list of Python and Lean
+filenames at the start of a scan. Agents can add new programs during the
+scan. The file graph sees them on its usual poll and the next calls pass
+picks them up. Edits to existing inputs still invalidate an in-flight scan.
+This uses private ignore rules, with the original checkout rules taking
+precedence. No source files are copied. Pattern-sensitive names disable
+this optimization for that pass.
+
+When Codebase Memory preserves a previous publication, the worker checks for
+two matching source snapshots 25 seconds apart, for up to 100 seconds. It
+retries once with fresh inputs, then yields to the timer. Only a successful
+publication advances the calls generation. Results still require matching
+source hashes. Absence of an edge cannot prove a file is unused.
+
+Private engine data and models live in `~/.local/share/ags-graph` on disk
+outside Git. Codebase Memory and XERJ run in private network namespaces.
+Semble loads local models offline. The prepared dependencies on this host
+are Codebase Memory 0.13.0, Semble 0.9.0 with Blink and Shimmer, XERJ
+1.0.0-rc.106 with MiniLM, Bubblewrap, system Python and uv Python 3.12.
+The installer configures existing engines and performs no downloads.
+
+Worker files are hash-pinned at service start. After reviewing changes to
+the workers, run `/usr/bin/python3 -IB _refactor/install_graph.py --renew`
+from the Lab to refresh the pins. After renewal, let the calls timer run or
+start it with `systemctl --user start ags-graph-index@calls.service`. The first
+filtered run can take as long as a full index and uses Codebase Memory's
+existing publication path. Inspect health with `ags-graph status`,
+`systemctl --user list-timers 'ags-graph*'` and
+`journalctl --user -u 'ags-graph*' -n 20`. To pause without removing data,
+stop the three timers and the file watcher with
+`systemctl --user stop 'ags-graph-index@*.timer' ags-graph.service`.
+
+## Manual snapshots
+
+**Looking for an idea from another project?** Start with
+[cross-project discovery](CONNECTIONS.md). Run
+`python3 -B _refactor/repo_graph.py discover "$GRAPH" CAT_CAS/active/birth_of_a_compass/fault_depth`
+for up to three leads. Set `AGS_DISCOVERY_GRAPH="$GRAPH"` on a single-file
+impact command to surface one lead alongside its dependencies.
+
+Run from `THOUGHT/LAB`. The first command works directly on the checkout.
+
+```sh
+python3 -B _refactor/impact.py CAT_CAS/4_holographic/33_mera_compression/13_patch_model.py
+python3 -B _refactor/repo_graph.py build "$GRAPH" --cbm "$CBM"
+python3 -B _refactor/repo_graph.py check "$GRAPH"
+python3 -B _refactor/benchmark_graph.py "$GRAPH"
+python3 -B _refactor/repo_graph.py trace "$GRAPH" THOUGHT/LAB/_lib/formula.py --kind imports --depth 2 \
+  --to THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/test_knowability.py
+```
+
+Use a fresh filename in managed disk-backed Scratch for `GRAPH`. The optional
+`CBM` input is a local Codebase Memory SQLite database indexed at the Git root.
+The benchmark needs that database's relationships in the graph and the history
+of `8109a042`. Running without `--cbm` still builds the file and evidence links.
+Manual builds are independent of the user service. Keep both databases out of Git.
+
+## Separate private backup
+
+The Shizzle save watcher uses the full vault, including chats, archives and
+attachments. Its [file selection](shizzle_source.py) skips protected material,
+symlinks, Git internals, workspace state and common temporary files. Inspect
+the user service `cat-cas-vault-backup.service` and its journal for the latest
+verification, retries and held files. Its name predates the expanded scope.
+The service requires the Lab drive at startup and pins both backup scripts by
+SHA-256. Review and renew those pins after editing the scripts.
+
+The [backup client](vault_backup.py) verifies the private repository ID and
+Git blob hashes. It stores file contents as regular files. Local deletions
+and renames keep the old paths on GitHub. A separate remote edit pauses
+updates. Restore selected files from a verified snapshot and recheck permissions
+before enabling any hooks. The local vault's Git history stays local.

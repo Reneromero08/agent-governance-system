@@ -1,0 +1,129 @@
+# Checking research dependencies and replay inputs
+
+[Graph guide](GRAPH.md) · See [Compass replay results](COMPASS_REPLAYS.md) for the original checks.
+
+## Before changing a research implementation
+
+Run the [replay auditor](replay_audit.py) from `THOUGHT/LAB`. Live comparisons build a
+fresh graph in memory. The separate [freeze check](#checking-a-freeze)
+runs during the existing Lab commit checks. The default replay
+scope includes Compass, CAT_CAS tests and their reachable Python dependencies.
+Both `impact` and `inspect` accept `--scope DIR` to include another Lab
+directory or `--scope .` to scan the entire Lab.
+
+```sh
+bands=CAT_CAS/active/birth_of_a_compass/automorphic_instruments
+python3 -B _refactor/replay_audit.py audit --mode history
+python3 -B _refactor/replay_audit.py audit --mode current
+python3 -B _refactor/replay_audit.py audit partial_trust --details
+python3 -B _refactor/replay_audit.py impact "$bands/spectral_140_150/adjudicate.py"
+python3 -B _refactor/replay_audit.py impact CAT_CAS/_lib/compass_verification.py --json
+python3 -B _refactor/replay_audit.py inspect "$bands/spectral_160_170/evaluate_band.py" \
+  "$bands/spectral_160_170/results.json"
+```
+
+- **Impact** accepts one or more proposed file changes. It follows reverse
+  imports, loaders, evidence, proofs and saved replay inputs. It lists
+  affected test files, reviewed replay commands for registered experiments
+  and simple documented `--check` commands for other affected scripts.
+  When a downstream receipt is affected in an unregistered experiment,
+  the report also suggests documented checks for local scripts whose
+  hashes that receipt records. These suggestions do not register a replay.
+  Use `--json` for full directory and file lists. Review and run the selected
+  checks from each experiment directory with its documented environment.
+  The auditor never executes the suggested commands. Runtime choices and
+  external dependencies can escape this analysis.
+- **Inspect** compares the Python files reachable from an entry point with
+  the hashes reachable from the supplied original JSON records. A missing
+  hash returns status 1, even when a supplemental manifest exists.
+
+## Reading the audit
+
+`audit` runs both checks against the [saved manifests](replay_manifests/).
+Supply a case name to check one manifest. Add `--details` for each case's
+paths. A clean comparison exits 0. A discrepancy in either selected check
+exits 1. The auditor never changes a baseline or executes a replay.
+
+| Mode | Question | What to do with a difference |
+|---|---|---|
+| `--mode history` | Do the registered case and saved SHA-256 values agree with the original Git blobs? | Inspect the pinned revision and record. Preserve the original manifest. |
+| `--mode current` | Do the live bytes and reachable files still match the saved manifest? | Inspect the changed paths, additions, missing inputs or unresolved loaders. Run the relevant experiment checks before making a behavioral claim. |
+
+### Audit on 2026-12-13
+
+All 1,719 saved hashes across 19 manifests matched their original Git
+revisions. Four also matched the checkout at the time of the check
+(`coherent_substitution`, `spectral_150_160`, `spectral_160_170` and
+`partial_trust`). Across the other 15, 11 distinct FormalGen files had
+changed. The scan also reached nine additional FormalGen modules and
+[HOLO's receipt loader](../EIGEN_HOLO/holo/weights/lib/holo_receipt.py).
+These are differences in inputs and coverage. The comparison says nothing
+about whether outputs would change. It did not rerun the experiments.
+
+## Registered baselines
+
+| Replay | Original Python hashes | Supplemental Python hashes | Git revision |
+|---|---:|---:|---|
+| spectral_150_160 | 27 | 6 | `60adbe7b` |
+| spectral_160_170 | 32 | 6 | `f9506363` |
+| strategy_audit | 55 | 13 | `557a52e5` |
+| partial_trust | 52 | 0 | `4bfc93e7` |
+| online_map | 61 | 17 | `13629755` |
+| adaptive_memory | 67 | 19 | `94ee5372` |
+| rule_recall | 68 | 19 | `050c51f4` |
+| challenge_memory | 71 | 20 | `e385ff17` |
+| timing_inquiry | 75 | 20 | `5a18eea5` |
+| commitment_distance | 83 | 21 | `993fa12c` |
+| radical_readout | 3 | 13 | `cb76c808` |
+| selective_resolution | 7 | 14 | `158c08e3` |
+| coherent_substitution | 10 | 1 | `098f898e` |
+| intervention_calibration | 13 | 13 | `f13b9233` |
+| shared_world | 15 | 13 | `39e24811` |
+| new_measurements | 10 | 13 | `c48b8c6c` |
+| blind_refinement | 23 | 13 | `1aff795d` |
+| calibration_drift | 25 | 13 | `aef06299` |
+| moving_reference | 30 | 13 | `eb422218` |
+
+The two spectral cases share the same six supplemental files. The strategy
+case follows the shared verifier through FormalGen and its receipt loader.
+Each manifest also covers the linked records and specified support files.
+The graph keeps these later checks as `replay_pin` edges, separate from the
+original `hash_ref` links. A supplemental hash establishes which bytes were
+in Git at that revision. It cannot establish which code ran historically.
+
+For a new replay, register its entry, evidence roots, full Git revision,
+support files and reviewed checks in `CASES`. List separate numerical drivers
+in `drivers` when the verifier does not import them. The audit follows the
+imports of each driver. Run `snapshot CASE` to print
+a candidate manifest after Git verification. Save a reviewed new baseline
+under `_refactor/replay_manifests/` and run `audit`. Preserve earlier baselines
+when an experiment changes.
+
+### Checking a freeze
+
+The Lab gate runs [compass_freeze](compass_freeze.py) for staged changes.
+For each new or modified Compass JSON record, it follows declared file
+references recursively and compares their SHA-256 values with the actual
+Git index blobs. Staging the dependency and the record together works.
+A missing file, symlink, conflicting pin or digest mismatch fails the
+check. Unrelated working edits stay outside the comparison.
+
+Run from `THOUGHT/LAB` to check staged records or inspect a historical tree.
+
+```sh
+python3 -B -m _refactor.compass_freeze --staged
+tape=CAT_CAS/active/birth_of_a_compass/adaptive_memory/train_tape.json
+python3 -B -m _refactor.compass_freeze --revision e4e31584 "$tape"
+python3 -B -m _refactor.compass_freeze --revision a31f45fb "$tape"
+```
+
+The first historical check should fail. The training tape already named
+the next version of `compass_replay.py`. The following commit contains all
+73 pinned inputs. Both commands read Git objects without changing checkouts.
+
+The [shared reader](../CAT_CAS/_lib/compass_measurements.py) understands
+path maps in `sources`, `hashes` and `sha256`, and explicit aliases for older
+records. Add a mapping and a test for a new symbolic file field. Aggregate
+digests such as forecast commitments require a replay. Records without
+recognized file links are skipped. Possible unpinned Python imports with
+local changes produce warnings. Dynamic imports can escape this check.

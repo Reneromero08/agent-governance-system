@@ -1,0 +1,219 @@
+# Querying the AGS graph
+
+[Graph guide](GRAPH.md) · Use the installed command from any directory. Examples with `$GRAPH` use a [manual snapshot](GRAPH_OPERATIONS.md#manual-snapshots).
+
+```sh
+ags-graph status
+ags-graph overview
+ags-graph research Q34
+ags-graph discover CAT_CAS/active/birth_of_a_compass/joint_sampling --against EIGEN_HOLO
+ags-graph trace _lib/env_paths.py
+ags-graph calls resolve_path --limit 2
+ags-graph find "subspace overlap"
+ags-graph docs "replay manifest"
+ags-graph vault "phase transfer"
+ags-graph discover CAT_CAS/active/birth_of_a_compass --no-vault
+ags-graph discover CAT_CAS/active/birth_of_a_compass --include-reviewed
+ags-graph trace NAVIGATION/CORTEX/README.md --vault --kind vault_path
+```
+
+For a known project, experiment, Formula question or moved path, try
+`ags-graph find cat_chat`, `ags-graph find autonomous_trust`,
+`ags-graph find Q34` or `ags-graph find EIGEN_ALIGNMENT/lib/handshake.py`.
+Exact matches use the [Lab index](../LAB_INDEX.md) projects, active READMEs,
+[question index](../FORMULA/active/v2_3/INDEX.md) and [path map](path_aliases.json).
+Other queries use the existing search engines.
+
+`overview` ranks shared files by distinct consumers
+in other areas. `trace` follows incoming dependencies or, with `--out`, inputs.
+`discover` proposes research transfers and duplicate implementations. Omit
+`--against` to search all eligible projects. Open research discovery joins
+the selected CAT_CAS notes in memory. One relevant note can take one of
+three places. A one-result request keeps the repository lead if available.
+Use `--no-vault` for the repository alone or `--against vault` to focus
+on notes. An unavailable vault leaves automatic searches usable with a
+warning. Explicit vault requests fail closed. Trace stays opt-in with
+`--vault`. Check evidence in the source before making changes. Results
+default to three, capped at ten and 550 characters each. Only the small
+[agent skill](ags-knowledge-graph/SKILL.md) advertises this in new sessions.
+No graph dumps, injected reports, startup prompts, or global MCP tools.
+
+The live command hides uncertain call and test matches from rankings and
+traversal. Add `--include-ambiguous` to `calls` or `trace` to inspect them.
+Test links require a resolved call between the same two symbols. Suffix
+matches and unique names alone are uncertain. The graph rejects Python
+imports into INI, JSON, C and Rust files, and Rust imports into Python
+files or stubs. Explicit file references remain available.
+Python inheritance links are checked against the matching source hash,
+class line and imported base. A library base such as `torch.nn.Module`
+cannot establish a dependency on a repository class named `Module`.
+This check does not execute imports or resolve arbitrary runtime bindings.
+
+## Research map and memory
+
+Start with one question, topic or Lab path. The default is three pointers.
+The short answer combines the current FORMULA status where applicable, a
+related experiment, prior findings and an optional hypothesis. For example,
+Q34 remains open even when a Compass experiment lists Q34 as a target.
+The [generated ledger](../FORMULA/active/v2_3/INDEX.md) owns that status.
+
+```sh
+ags-graph research
+ags-graph research Q31
+ags-graph research "Q34 geometry" --kind target
+ags-graph research "joint sampling" --kind memory
+ags-graph research "birth of a distinction" --kind memory
+ags-graph research "FORMULA quantization" --kind memory
+ags-graph research "turbo swarm" --kind reuse
+ags-graph research "likelihood pooling" --kind reuse
+ags-graph research Q34 --kind reuse
+ags-graph research Q31 --kind lead --no-vault
+ags-graph research Q34 --against vault --limit 1
+```
+
+The live scanner records explicit `CORE_TARGET:` declarations in the first
+60 lines (up to 8 KiB) of eligible Lab sources. A tracked folder contributes
+one pointer per question. Under Compass, group nested work by direct child.
+The parent protocol does not count as another child. The first route can
+be selected in [research memory](research_memory.json) only while that folder
+still declares the target. Narrow broad queries with words from a path or
+target. These associations stay separate from dependency edges.
+
+**Memory** combines curated findings with a matching [board](../HORMIGUA_MESSAGE_BOARD.md)
+headline. Every finding points to a tracked paragraph. New paragraphs above it
+can shift the line number. Changed evidence prompts a recheck, and missing
+sources are skipped. `--kind reuse` selects findings with a current code path.
+These modes and `--kind target` work without the vault. A hypothesis is a
+proposed comparison. For a numbered question, `--kind lead` looks across the
+declaring Compass folders and filters out sources outside them. The default
+query looks near the first route. The selected vault stays in memory only.
+
+Search by project for known limitations or by method for a transfer.
+For example, check how remapping controls affected transfer in Birth of a
+Distinction. For a new ledger, compare the round-trip tests shared by Turbo
+Swarm and Feral Resident. A reuse link points to code to inspect. Only
+reviewed replays carry a replay label. Keep FORMULA v2_3 verdict
+calculations independent as required by the [Prime Rule](../FORMULA/FORMULA_MAP.md).
+
+**Recording a check.** Keep the original run and verdict intact. Record
+the question numbers, search terms, qualified finding, Lab-relative source
+and optional reusable implementation in [research_memory.json](research_memory.json).
+Use `research.paragraphs(text)` to get a paragraph's normalized SHA-256 and
+line number. For a reviewed transfer, link `review` to a repository-relative
+endpoint in [reviewed_connections.json](reviewed_connections.json). Pin the
+replay, inputs and endpoints. Avoid claiming a replay from a board post.
+
+Discovery checks both directions. Changed inputs, replay code or endpoints
+reopen the pair by default. One explicit exception covers the standalone HOLO
+Walsh transform. Its reviewed function body, signature and imports are checked
+independently of unrelated model paths. Ambiguous bindings invalidate the
+exception. This checks method reuse only. It says nothing about the rest of
+the model. Use `--include-reviewed` to revisit a completed transfer.
+
+## Follow a result between AGS and Obsidian
+
+Use the Lab Python environment with PyYAML installed. The optional overlay
+reads the current CAT_CAS index and eligible Markdown in Core, Architecture
+and Roadmap under `~/Documents/Shizzle/AGI/AGS/CAT_CAS`. It excludes chats,
+archives, raw and protected notes, linked files and files over 128 KiB.
+Each query joins notes to a temporary in-memory database. The on-disk graph
+and ordinary status and overview queries stay unchanged. Direct link totals
+count distinct note and file pairs. Both repo and Lab paths in inline code
+support suffixes such as `:20`, `:9,71-77` or `:L3-L7`. A resolved file does
+not certify that an old line number or scientific claim is still current.
+
+```sh
+python3 -B _refactor/repo_graph.py vault "$GRAPH" "phase transfer"
+python3 -B _refactor/repo_graph.py trace "$GRAPH" \
+  THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/phase_transfer/README.md --vault --kind vault_cites
+python3 -B _refactor/repo_graph.py discover "$GRAPH" vault --vault \
+  --against CAT_CAS/active/birth_of_a_compass --limit 2
+```
+
+The `vault` command without a search term reports local file citations outside
+the tracked snapshot. Rebuild the graph after new AGS commits before repairing
+a link. Follow `wiki` for resolved Obsidian links, `vault_cites` for local file
+URLs and `vault_path` for exact paths in backticks. Treat discovery matches
+as hypotheses. Confirm any scientific claim in the cited experiment.
+
+Run `python3 -B _refactor/vault_results.py` to preview page status. Add
+`--write` to refresh only `Architecture/Live Repo/Lab Results.md`. It lists
+up to twelve recent reports from local AGS main and checks the reviewed
+Compass source revisions. Hand edits to that page stop regeneration. Review
+changed evidence before updating a research card or its pinned revisions.
+The installed `ags-graph-vault.path` watches local main ref changes. Its
+one-shot user service checks the worker pins and refreshes only the existing,
+tracked Lab Results page. It stops on a staged page, a broken checksum or a
+protected or linked target. Handwritten research cards stay untouched.
+The private backup watcher handles saves. This trigger never stages files or
+creates commits. Use the vault's index hooks when committing the page.
+Inspect with `journalctl --user -u ags-graph-vault.service -n 5`.
+
+## Reading an answer
+
+- `impact.py` checks current Lab Python imports and a subset of dynamic file loads.
+  The loader scan handles single assignments in top-level functions and
+  literal `Path.with_name` siblings. It skips calls to locally defined
+  `run_path` functions. The benchmark follows the correction tape writer and
+  the V2 loader to [holo_receipt.py](../EIGEN_HOLO/holo/weights/lib/holo_receipt.py).
+  For this exact reviewed loader, the default Lab search can infer
+  [the shared receipt module](../_lib/receipt.py). A changed loader hash,
+  a different `LAB_ROOT`, a nearer copy or a missing or redirected path
+  leaves the reference unresolved. The graph never imports the module.
+  The optional `impact.py` arguments `--db "$CBM" --calls NAME` follow indexed calls, marking ambiguous
+  names with `?`.
+- Both import queries simulate standalone scripts in source order. They follow
+  simple top-level `sys.path.insert` and `append` calls, including path constants
+  exported by imported helpers. A sibling caller can supply a missing search
+  path when the resolved callers agree. These edges remain `inferred`.
+  The simulation follows up to 64 modules per entry point. Environment settings,
+  conditional changes and arbitrary Python code can alter runtime resolution.
+- `repo_graph.py trace` accepts repository-relative paths. The default shows up
+  to five incoming paths. Use `--out` to follow outgoing links, `--kind` to
+  restrict the relationship and `--to` for a specific destination. Each step
+  points from consumer to dependency. Line numbers belong to the consumer.
+- `explicit` means a declaration or a resolvable reference in source.
+  `sha256` means a recorded digest matched local bytes. `recorded` points
+  to the repository's alias or archive records. External archives are not
+  reverified. `inferred`, `indexed` and `ambiguous` are leads to inspect.
+  An import, test link or theorem citation alone cannot establish execution,
+  test success or proof validity.
+- `check` compares current content hashes, tracked status and submodule pins.
+  Run it before making cleanup decisions. Trace checks returned files, but a
+  snapshot can miss new consumers. Rebuild after changes. Never infer that
+  zero matches authorize deletion.
+
+### Tracing individual links
+
+Use both queries to find scripts that import the code and records that pin its
+current bytes. For example, run these commands from the Lab directory.
+
+```sh
+bands=CAT_CAS/active/birth_of_a_compass/automorphic_instruments
+python3 -B _refactor/impact.py "$bands/spectral_140_150/adjudicate.py" --depth 1
+python3 -B _refactor/repo_graph.py trace "$GRAPH" \
+  "THOUGHT/LAB/$bands/spectral_150_160/cohort_check.py" --kind hash_ref
+```
+
+`transfer_check.py` imports the previous panel's adjudicator via a helper's
+search path. The second query traces a digest in `blind.json` at `/sources/code`.
+Keep pinned versions available for replay and review their records before
+changing shared code. A hash match alone cannot establish who produced a file.
+
+`hash_ref` links a complete SHA-256 string value in Lab JSON to a single file
+with those bytes in the snapshot. Each record and digest pair retains its
+first JSON Pointer. Multiple matching paths produce an `ambiguous file hash`
+gap. Old, external and non-file digests may have no local match.
+
+## Scope
+
+The file graph covers tracked and non-ignored untracked files. Use
+`build --tracked-only` during concurrent experiments to exclude new untracked
+files from that snapshot and its checks. Tracked edits still count.
+The graph excludes
+the repository-root instruction file, records the pinned submodule without
+entering it and keeps hashes for large and binary files. Text extraction is
+limited to selected source, report and configuration formats up to 4 MiB.
+The SQLite `gaps` table records parse failures and unresolved file loaders.
+The optional code index contributes cross-file links only when both endpoint
+hashes match. Its symbols and the file graph overlap. Do not add their counts.
