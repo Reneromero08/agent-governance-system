@@ -1,0 +1,121 @@
+{
+  "mechanism_id": "eigen_relative_edit",
+  "title": "Relative editor on mixed panels, edit",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learned_coordinates/Coordinate.lean",
+  "entry_object": "survey",
+  "exit_object": "revision",
+  "objects": [
+    {
+      "object_id": "survey",
+      "description": "Mixed open panels. First-batch stable rank and the full dimension of stable programs, summed over panels.",
+      "fields": [
+        {
+          "name": "mixed_panels",
+          "label": "mixed_panels",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count"},
+          "lower": 36,
+          "upper": 36
+        },
+        {
+          "name": "first_rank",
+          "label": "first_rank",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "stable_rank"},
+          "lower": 16,
+          "upper": 16
+        },
+        {
+          "name": "capacity",
+          "label": "capacity",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "stable_rank"},
+          "lower": 168,
+          "upper": 168
+        }
+      ],
+      "witness": {
+        "mixed_panels": 36,
+        "first_rank": 16,
+        "capacity": 168
+      }
+    },
+    {
+      "object_id": "revision",
+      "description": "Tied held-out pairs, missing first-batch rank, panels with edits, trace lengths and stable rank after both batches.",
+      "fields": [
+        {
+          "name": "tied_pairs",
+          "label": "tied_pairs",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 1008,
+          "upper": 1008
+        },
+        {
+          "name": "rank_deficit",
+          "label": "rank_deficit",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "stable_rank"},
+          "lower": 152,
+          "upper": 152
+        },
+        {
+          "name": "edited_panels",
+          "label": "edited_panels",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count"},
+          "lower": 36,
+          "upper": 36
+        },
+        {
+          "name": "edit_count",
+          "label": "edit_count",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "column_additions"},
+          "lower": 420,
+          "upper": 420
+        },
+        {
+          "name": "combined_rank",
+          "label": "combined_rank",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "stable_rank"},
+          "lower": 133,
+          "upper": 133
+        }
+      ],
+      "witness": {
+        "tied_pairs": 1008,
+        "rank_deficit": 152,
+        "edited_panels": 36,
+        "edit_count": 420,
+        "combined_rank": 133
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "eigen_relative_edit",
+      "src": "survey",
+      "dst": "revision",
+      "law_expr": "Run the archived editor on public calibration responses and reverse each trace to recover the original presentation.",
+      "provenance": "assumed",
+      "domain_proof_id": "Edit.undo",
+      "assumptions": [
+        "Measured values apply only to the sealed relative cohort and its frozen policies.",
+        "Each two-donor edit expands to two single-donor XOR operations on distinct lines."
+      ],
+      "nonzero_guards": [
+        "tied_pairs == 28 * mixed_panels",
+        "rank_deficit + first_rank == capacity",
+        "edited_panels <= mixed_panels",
+        "edit_count >= edited_panels",
+        "edit_count <= 16 * edited_panels",
+        "first_rank <= combined_rank",
+        "combined_rank <= capacity"
+      ]
+    }
+  ]
+}

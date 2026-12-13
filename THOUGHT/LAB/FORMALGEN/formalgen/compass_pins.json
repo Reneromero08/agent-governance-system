@@ -419,6 +419,41 @@
       }
     }
   },
+  "self_expanding_compass/learned_coordinates/Coordinate.lean": {
+    "lean_sha256": "4e2d6939554a0e57113f0c9a300f606875c052a0052d5b6dc3a387b3839d2b84",
+    "models": {
+      "eigen_absolute_edit": {
+        "evidence": "evidence_eigen_absolute_edit.json",
+        "evidence_sha256": "4d9538ef1590bcc7f9f9035e2fea1e56df14b96036f7b1f778f67daf6c8f6160",
+        "record_sha256": "5ec0bfb4836dcd50f858b4f704ab3ea03b5083a043eaa7899d8426b067fac6d3"
+      },
+      "eigen_absolute_transfer": {
+        "evidence": "evidence_eigen_absolute_transfer.json",
+        "evidence_sha256": "04072eb096c6b0114de679cb886c1b46a5996c335452d1f50f8afb46ad8ed3bc",
+        "record_sha256": "2e3b98dd1392e0f27a1b1e3d5580c23fc73cf6d272c91c10678aa10a1ee33f5c"
+      },
+      "eigen_relative_edit": {
+        "evidence": "evidence_eigen_relative_edit.json",
+        "evidence_sha256": "56a7eb6a2d450702d9091d9df571e3ba5cf1a5b88029fd20c279f352a47b9913",
+        "record_sha256": "5f08bcce0f26c395da1761f6f96901e514c4a9d4b49a9195c3fe2ed88854ffcf"
+      },
+      "eigen_relative_transfer": {
+        "evidence": "evidence_eigen_relative_transfer.json",
+        "evidence_sha256": "b6967a4bf389103393753b22cd75cbc5ca17c029d64b5aee41111a49dfc136a1",
+        "record_sha256": "4f08231fb3618350cc443472f21cea0469a70188c525a4e55a6a7dc95dd04951"
+      },
+      "eigen_switch_edit": {
+        "evidence": "evidence_eigen_switch_edit.json",
+        "evidence_sha256": "5cbd87ae8f895f1bad9d000df3f9803a9822c4e8ca9721b6aec81149fbc1ad17",
+        "record_sha256": "b759cc66109d94ac0f002b517e88d112fe99f5097ed501924d638ebc600a2f29"
+      },
+      "eigen_switch_transfer": {
+        "evidence": "evidence_eigen_switch_transfer.json",
+        "evidence_sha256": "d628e2e53bf9744a15d1aae7aa3394aec7c00cfba2c4cb1847c8eb8aaa582aa1",
+        "record_sha256": "c234660415eb0c39960554ae54cdf2e220be37e390ab1d2c65910c63a8bbcadf"
+      }
+    }
+  },
   "strategy_audit/Strategy.lean": {
     "lean_sha256": "517ef7d65a0045378ad30da02e16221ca9d51c9465428f5257cffecae4f1b0ed",
     "models": {

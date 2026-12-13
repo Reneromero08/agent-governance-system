@@ -1,0 +1,296 @@
+{
+  "absolute": {
+    "chain": "eigen_absolute_edit -> eigen_absolute_transfer",
+    "computed_output": {
+      "available": "960",
+      "false_splits": "0",
+      "fixed": "152",
+      "gain": "148",
+      "installed": "22",
+      "learned": "300",
+      "missed": "660"
+    },
+    "inputs": {
+      "capacity": "168",
+      "first_rank": "13",
+      "mixed_panels": "36"
+    },
+    "observations": [
+      {
+        "evidence_sha256": "4d9538ef1590bcc7f9f9035e2fea1e56df14b96036f7b1f778f67daf6c8f6160",
+        "mechanism_id": "eigen_absolute_edit",
+        "method": "sealed_table",
+        "morphism_id": "eigen_absolute_edit",
+        "outputs": {
+          "combined_rank": "27",
+          "edit_count": "116",
+          "edited_panels": "30",
+          "rank_deficit": "155",
+          "tied_pairs": "1008"
+        },
+        "source_sha256": "4e2d6939554a0e57113f0c9a300f606875c052a0052d5b6dc3a387b3839d2b84",
+        "theorem": "Edit.undo"
+      },
+      {
+        "evidence_sha256": "04072eb096c6b0114de679cb886c1b46a5996c335452d1f50f8afb46ad8ed3bc",
+        "mechanism_id": "eigen_absolute_transfer",
+        "method": "sealed_table",
+        "morphism_id": "eigen_absolute_transfer",
+        "outputs": {
+          "available": "960",
+          "false_splits": "0",
+          "fixed": "152",
+          "gain": "148",
+          "installed": "22",
+          "learned": "300",
+          "missed": "660"
+        },
+        "source_sha256": "4e2d6939554a0e57113f0c9a300f606875c052a0052d5b6dc3a387b3839d2b84",
+        "theorem": "Edit.preserves"
+      }
+    ],
+    "receipt": {
+      "layer": "formula_evidence",
+      "metadata": {
+        "bound_certificate_sha256": "3aebbc8aa2668dfdbf442ac93c1ef6ac6bf967dc71665ea1327762b7fdcfdcfd",
+        "chain_certificate_sha256": "2649b98db9c97701366ed6c2d2654fdaa6cc86c5a03cbcaed0a299d3e30c887c",
+        "chain_id": "eigen_absolute_edit -> eigen_absolute_transfer",
+        "chain_parent_receipt_hashes": [
+          "b7c1ac9bf048a0c2a5e1e0d67f4bb36513a4d9e8efb416485ba1dfcf20ddee0b",
+          "b2a51e5e28e5f67f1a193f5ca61e50f49ae8cb092fc27bfadbec38c2e7b5e271"
+        ],
+        "combined_assumptions": [
+          "Measured values apply only to the sealed absolute cohort and its frozen policies.",
+          "Each two-donor edit expands to two single-donor XOR operations on distinct lines.",
+          "The fixed arm uses the same two draft budgets without editing. The experiment supplies the split counts."
+        ],
+        "lean_lock_sha256": "86a3aea692a41fbc9ec5e0635629f461d96bd3f1b123380236233e266d34a7f7",
+        "lean_status": "lean_kernel_verified",
+        "mechanisms": [
+          "eigen_absolute_edit",
+          "eigen_absolute_transfer"
+        ],
+        "opaque_laws": [],
+        "pipeline": "formalgen",
+        "point_status": "lean_kernel_verified",
+        "reused_proof_count": 2,
+        "scope": "equation_witness",
+        "stage": "compose_discover",
+        "unresolved_conditions": [],
+        "zero_search_assembled": true
+      },
+      "operation": "formalgen_certify_chain",
+      "parent_receipt_hash": "b2a51e5e28e5f67f1a193f5ca61e50f49ae8cb092fc27bfadbec38c2e7b5e271",
+      "post_sha256": "13b1828732110fcf4c0efe37d73b0f47eb56e9b9134c7973d63b9dc9b153dcbc",
+      "pre_sha256": "2a0e0444ce56dba877f6797d8370636a517f8e372006194434ea1dae35fcd133",
+      "pure_catalytic": false,
+      "receipt_hash": "f9280895c3e13ea4958c657fbd21750a0805b78012758d6501c2f613b44de398",
+      "restored": false,
+      "schema": "thought.catalytic_receipt.v1"
+    },
+    "scope": "equation_witness",
+    "transferred": {
+      "combined_rank": "27",
+      "edit_count": "116",
+      "edited_panels": "30",
+      "rank_deficit": "155",
+      "tied_pairs": "1008"
+    }
+  },
+  "relative": {
+    "chain": "eigen_relative_edit -> eigen_relative_transfer",
+    "computed_output": {
+      "available": "960",
+      "false_splits": "0",
+      "fixed": "204",
+      "gain": "672",
+      "installed": "81",
+      "learned": "876",
+      "missed": "84"
+    },
+    "inputs": {
+      "capacity": "168",
+      "first_rank": "16",
+      "mixed_panels": "36"
+    },
+    "observations": [
+      {
+        "evidence_sha256": "56a7eb6a2d450702d9091d9df571e3ba5cf1a5b88029fd20c279f352a47b9913",
+        "mechanism_id": "eigen_relative_edit",
+        "method": "sealed_table",
+        "morphism_id": "eigen_relative_edit",
+        "outputs": {
+          "combined_rank": "133",
+          "edit_count": "420",
+          "edited_panels": "36",
+          "rank_deficit": "152",
+          "tied_pairs": "1008"
+        },
+        "source_sha256": "4e2d6939554a0e57113f0c9a300f606875c052a0052d5b6dc3a387b3839d2b84",
+        "theorem": "Edit.undo"
+      },
+      {
+        "evidence_sha256": "b6967a4bf389103393753b22cd75cbc5ca17c029d64b5aee41111a49dfc136a1",
+        "mechanism_id": "eigen_relative_transfer",
+        "method": "sealed_table",
+        "morphism_id": "eigen_relative_transfer",
+        "outputs": {
+          "available": "960",
+          "false_splits": "0",
+          "fixed": "204",
+          "gain": "672",
+          "installed": "81",
+          "learned": "876",
+          "missed": "84"
+        },
+        "source_sha256": "4e2d6939554a0e57113f0c9a300f606875c052a0052d5b6dc3a387b3839d2b84",
+        "theorem": "Edit.preserves"
+      }
+    ],
+    "receipt": {
+      "layer": "formula_evidence",
+      "metadata": {
+        "bound_certificate_sha256": "0c3ca5f2abf6098f396a6f7afe23096205a892ef7a80b234877f20f73a5e02a3",
+        "chain_certificate_sha256": "7d19cad97dc91c8cb1aaae2858c50461e5307cd67f93bf416b0e5a4feb351e9a",
+        "chain_id": "eigen_relative_edit -> eigen_relative_transfer",
+        "chain_parent_receipt_hashes": [
+          "20aff5aa197d645aaec8f931916efd336e4d96f97104fd0d09be1df98c50a861",
+          "b82d4eafc2df6f4f90730f108845374072b7b571756c87d562d6ce452b5a64ad"
+        ],
+        "combined_assumptions": [
+          "Measured values apply only to the sealed relative cohort and its frozen policies.",
+          "Each two-donor edit expands to two single-donor XOR operations on distinct lines.",
+          "The fixed arm uses the same two draft budgets without editing. The experiment supplies the split counts."
+        ],
+        "lean_lock_sha256": "18c12b278ca16576f2e787b1ad9e2471d7c780540503304011d95536ebe3c5fd",
+        "lean_status": "lean_kernel_verified",
+        "mechanisms": [
+          "eigen_relative_edit",
+          "eigen_relative_transfer"
+        ],
+        "opaque_laws": [],
+        "pipeline": "formalgen",
+        "point_status": "lean_kernel_verified",
+        "reused_proof_count": 2,
+        "scope": "equation_witness",
+        "stage": "compose_discover",
+        "unresolved_conditions": [],
+        "zero_search_assembled": true
+      },
+      "operation": "formalgen_certify_chain",
+      "parent_receipt_hash": "b82d4eafc2df6f4f90730f108845374072b7b571756c87d562d6ce452b5a64ad",
+      "post_sha256": "07d29a709ad90826015c4c5e0b6e36b6ad6808744df5c43c48a092fc8f7d3d2d",
+      "pre_sha256": "cdd475ed8ebdcf37a5a0ad0a2fce0db1ead3d073795f8070759deb904d702e02",
+      "pure_catalytic": false,
+      "receipt_hash": "748c4897005d6fe373970577ec4d66141d701e152f6abe3c19b6ed2b36e2bbe8",
+      "restored": false,
+      "schema": "thought.catalytic_receipt.v1"
+    },
+    "scope": "equation_witness",
+    "transferred": {
+      "combined_rank": "133",
+      "edit_count": "420",
+      "edited_panels": "36",
+      "rank_deficit": "152",
+      "tied_pairs": "1008"
+    }
+  },
+  "switch": {
+    "chain": "eigen_switch_edit -> eigen_switch_transfer",
+    "computed_output": {
+      "available": "980",
+      "false_splits": "0",
+      "fixed": "172",
+      "gain": "716",
+      "installed": "84",
+      "learned": "888",
+      "missed": "92"
+    },
+    "inputs": {
+      "capacity": "168",
+      "first_rank": "14",
+      "mixed_panels": "36"
+    },
+    "observations": [
+      {
+        "evidence_sha256": "5cbd87ae8f895f1bad9d000df3f9803a9822c4e8ca9721b6aec81149fbc1ad17",
+        "mechanism_id": "eigen_switch_edit",
+        "method": "sealed_table",
+        "morphism_id": "eigen_switch_edit",
+        "outputs": {
+          "combined_rank": "114",
+          "edit_count": "413",
+          "edited_panels": "36",
+          "rank_deficit": "154",
+          "tied_pairs": "1008"
+        },
+        "source_sha256": "4e2d6939554a0e57113f0c9a300f606875c052a0052d5b6dc3a387b3839d2b84",
+        "theorem": "Edit.undo"
+      },
+      {
+        "evidence_sha256": "d628e2e53bf9744a15d1aae7aa3394aec7c00cfba2c4cb1847c8eb8aaa582aa1",
+        "mechanism_id": "eigen_switch_transfer",
+        "method": "sealed_table",
+        "morphism_id": "eigen_switch_transfer",
+        "outputs": {
+          "available": "980",
+          "false_splits": "0",
+          "fixed": "172",
+          "gain": "716",
+          "installed": "84",
+          "learned": "888",
+          "missed": "92"
+        },
+        "source_sha256": "4e2d6939554a0e57113f0c9a300f606875c052a0052d5b6dc3a387b3839d2b84",
+        "theorem": "Edit.preserves"
+      }
+    ],
+    "receipt": {
+      "layer": "formula_evidence",
+      "metadata": {
+        "bound_certificate_sha256": "54ce0d0132cc76d92e8494aa25e9c7231f119c9a8f59ce1f8f9160ae9b61dae5",
+        "chain_certificate_sha256": "6f06e2841baf3a2f2025abd309a02f4135296902131a217fdd8e843372a04afd",
+        "chain_id": "eigen_switch_edit -> eigen_switch_transfer",
+        "chain_parent_receipt_hashes": [
+          "e80e6816b5d7e4f12ae725c9ea721982faa8ab8ce48f56e0676aacfdf1bcb974",
+          "28da60831f0087d13f1a658f62d73e9d723080716b836b645b606666b3a7f868"
+        ],
+        "combined_assumptions": [
+          "Measured values apply only to the sealed switch cohort and its frozen policies.",
+          "Each two-donor edit expands to two single-donor XOR operations on distinct lines.",
+          "The fixed arm uses the same two draft budgets without editing. The experiment supplies the split counts."
+        ],
+        "lean_lock_sha256": "49f7936df217951fb6c958d504da667ddfac9e45d0b527e2c3a420fc427f75c2",
+        "lean_status": "lean_kernel_verified",
+        "mechanisms": [
+          "eigen_switch_edit",
+          "eigen_switch_transfer"
+        ],
+        "opaque_laws": [],
+        "pipeline": "formalgen",
+        "point_status": "lean_kernel_verified",
+        "reused_proof_count": 2,
+        "scope": "equation_witness",
+        "stage": "compose_discover",
+        "unresolved_conditions": [],
+        "zero_search_assembled": true
+      },
+      "operation": "formalgen_certify_chain",
+      "parent_receipt_hash": "28da60831f0087d13f1a658f62d73e9d723080716b836b645b606666b3a7f868",
+      "post_sha256": "c282cd8a07af2d33d9f34aa369ed5e43cbe4f7be5f503f07fbc7666b64dbf38b",
+      "pre_sha256": "8b52b49740f9aecf90ab640aaece79314d8d59f6daec4406a5559761b656689c",
+      "pure_catalytic": false,
+      "receipt_hash": "a9d9cc9419f42c85070870c1dc73dc494e8cfbfcc16b21705dad95ea79462ca2",
+      "restored": false,
+      "schema": "thought.catalytic_receipt.v1"
+    },
+    "scope": "equation_witness",
+    "transferred": {
+      "combined_rank": "114",
+      "edit_count": "413",
+      "edited_panels": "36",
+      "rank_deficit": "154",
+      "tied_pairs": "1008"
+    }
+  }
+}

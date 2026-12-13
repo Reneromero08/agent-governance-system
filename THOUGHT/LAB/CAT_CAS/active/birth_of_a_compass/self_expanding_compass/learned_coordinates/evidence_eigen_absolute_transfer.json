@@ -1,0 +1,160 @@
+{
+  "cohort": "mixed/open",
+  "compass_files_sha256": {
+    "self_expanding_compass/Pulses.lean": "c0e5f3a387808d7922c87dd375224ea52535df9441429188bc5dfffcd4261c0c",
+    "self_expanding_compass/SHA256SUMS": "594c2bfe53b6af956ec4c0be4a84abbe7092694b1836357841407ba0b41be40d",
+    "self_expanding_compass/evaluation.py": "ce5cf005ef219452a36717dfcc6382bfdf06c0c6d9bfc706e7f2fd1b3917b113",
+    "self_expanding_compass/geometry.py": "2afb39718124b6f1b935bb439f1b3b248e4cc340fe226b419f9b916a296e8908",
+    "self_expanding_compass/learned_coordinates/Coordinate.lean": "4e2d6939554a0e57113f0c9a300f606875c052a0052d5b6dc3a387b3839d2b84",
+    "self_expanding_compass/learned_coordinates/blind.py": "db2f8a5913e85620ec6e3e6dc09ae6b2691a1584b9bd030082a92748a2498202",
+    "self_expanding_compass/learned_coordinates/carry.holo": "59792a1cf68c332ac4c1d358ea1baa97fe8a9f417059a61b8ce8a0c1348049d7",
+    "self_expanding_compass/learned_coordinates/certificates.json": "a29c43a088d3f06a31aa999354926b73429c4fd18efe6869db36e98c7b7f54ba",
+    "self_expanding_compass/learned_coordinates/devices.py": "f541a0c24ca72cf798d34dbd57f3d8f99b99ea34fe57d45ceb9e97a68b6b3260",
+    "self_expanding_compass/learned_coordinates/editor.holo": "41c9077f556da794dccc4687281daf892b62b3016a0c90413d7f18afa1813e69",
+    "self_expanding_compass/learned_coordinates/editor.py": "bce032c1cfabb0cb4b21b2cc75829d69eabf27f352c93c01558eb21c6e5b444d",
+    "self_expanding_compass/learned_coordinates/fit.json": "d7bc1e603478ae3306a47ec70dd446d88452cd0c87242709d213119ad233fc7f",
+    "self_expanding_compass/learned_coordinates/labio.py": "b075bcd02abb40b04100d87369d28bec7785fdfab3f15e60699980c31edbca61",
+    "self_expanding_compass/learned_coordinates/proposals.json": "5f9b673a28de1e186815801e3ab1ca22b0e32b2ef5dc605b7f475537d306f0b3",
+    "self_expanding_compass/learned_coordinates/scores.json": "4d1f1f77557123793537511a3b8483f3d878a5dcfaac7c2b51f0b4c10fe16878",
+    "self_expanding_compass/learned_coordinates/study.py": "cb93da8bb3d5fcde1f20032fe8c23323624dec34424e3ecc3f1901fc07a86708",
+    "self_expanding_compass/learned_coordinates/trial.py": "50219e5d576dfb3c68253f5ef72622d34bae70dd2ebcb439181745ef886d21c9",
+    "self_expanding_compass/ledger.py": "eb0ba2f3fa45ac4cec522ab3aba2d502610a1603fcf27024a32c7c868e4e0186",
+    "self_expanding_compass/loop.py": "27ceaf0217de28d91e0d0385f8e475ab603998ef44dd9abe56134bba3d632abf",
+    "self_expanding_compass/panel.py": "bff5087d67ed868b0b1bb804a32cee5acc8fe16dd5ed4c4b113b1bdb6cce6f91",
+    "self_expanding_compass/student.holo": "fdaffb67435ace3af83959720c2fd2461dbe7f94d442e0d537bbca33c4aeb3f3",
+    "self_expanding_compass/verifier.py": "48fd01fe6ec2bfefc73b69ea791ddfc1e7c68d0b106683cc6797caf3474f0de2"
+  },
+  "coordinate_proof": {
+    "lock": "f3606b9c1018d5ed36c127de7fd6009a1fa972b2ac6f75f74edcdfca8021c809",
+    "reports": [
+      "'Edit.undo' depends on axioms: [propext, Quot.sound]",
+      "'Edit.additive' depends on axioms: [propext, Quot.sound]",
+      "'Edit.commute' depends on axioms: [propext, Quot.sound]",
+      "'Edit.preserves' depends on axioms: [propext, Quot.sound]"
+    ],
+    "source": "4e2d6939554a0e57113f0c9a300f606875c052a0052d5b6dc3a387b3839d2b84",
+    "status": "lean_kernel_verified"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "438498251b44633393be1af83a1e1cb67f37c1971adbdd2f9c17699570f9d90e",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "eigen_absolute_transfer.mechanism.json",
+    "mechanism_id": "eigen_absolute_transfer",
+    "mechanism_receipt_hash": "de5fcd00f6caffffa3bbf20599e59c0d2d52409d61e3a6a800f2f536bce41472",
+    "numerical_results": [
+      {
+        "actual": 22.0,
+        "description": "Mixed cohort installed",
+        "error": null,
+        "passed": true,
+        "predicted": 22.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "installed"
+      },
+      {
+        "actual": 960.0,
+        "description": "Mixed cohort available",
+        "error": null,
+        "passed": true,
+        "predicted": 960.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "available"
+      },
+      {
+        "actual": 152.0,
+        "description": "Mixed cohort fixed",
+        "error": null,
+        "passed": true,
+        "predicted": 152.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fixed"
+      },
+      {
+        "actual": 300.0,
+        "description": "Mixed cohort learned",
+        "error": null,
+        "passed": true,
+        "predicted": 300.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "learned"
+      },
+      {
+        "actual": 148.0,
+        "description": "Mixed cohort gain",
+        "error": null,
+        "passed": true,
+        "predicted": 148.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "gain"
+      },
+      {
+        "actual": 660.0,
+        "description": "Mixed cohort missed",
+        "error": null,
+        "passed": true,
+        "predicted": 660.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "missed"
+      },
+      {
+        "actual": 0.0,
+        "description": "Mixed cohort false_splits",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "false_splits"
+      }
+    ],
+    "record_sha256": "2e3b98dd1392e0f27a1b1e3d5580c23fc73cf6d272c91c10678aa10a1ee33f5c",
+    "upstream_receipt_hash": "d2e42a47bc7f80945ae7dbac4468928a0f76b68638cd7a3a271c37edca80f5b4"
+  },
+  "inputs": {
+    "combined_rank": 27,
+    "edit_count": 116,
+    "edited_panels": 30,
+    "rank_deficit": 155,
+    "tied_pairs": 1008
+  },
+  "metrics": {
+    "available": 960,
+    "false_splits": 0,
+    "fixed": 152,
+    "gain": 148,
+    "installed": 22,
+    "learned": 300,
+    "missed": 660
+  },
+  "panel_rows_sha256": "03d6535db415faef96337c88a76f8937916949c2ba9d8dd2797c44513496dd8a",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "438498251b44633393be1af83a1e1cb67f37c1971adbdd2f9c17699570f9d90e",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "eigen_absolute_transfer.mechanism.json",
+      "mechanism_id": "eigen_absolute_transfer",
+      "mechanism_receipt_hash": "de5fcd00f6caffffa3bbf20599e59c0d2d52409d61e3a6a800f2f536bce41472",
+      "numerical_tests_passed": 7,
+      "numerical_tests_run": 7,
+      "producer": "formalgen_evidence",
+      "record_sha256": "2e3b98dd1392e0f27a1b1e3d5580c23fc73cf6d272c91c10678aa10a1ee33f5c"
+    },
+    "operation": "evidence_eigen_absolute_transfer",
+    "parent_receipt_hash": "de5fcd00f6caffffa3bbf20599e59c0d2d52409d61e3a6a800f2f536bce41472",
+    "post_sha256": "6b1f14e4277906da170e0fa0c73be15bdc8b6128b7c7301e7f21339c9c8ed8fe",
+    "pre_sha256": "2e3b98dd1392e0f27a1b1e3d5580c23fc73cf6d272c91c10678aa10a1ee33f5c",
+    "pure_catalytic": false,
+    "receipt_hash": "30d3ce42936af838f0d3aaf67a90ee0bd47efc789ad876025e8f549dea1bf0af",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "study": "absolute"
+}

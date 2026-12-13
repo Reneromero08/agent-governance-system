@@ -1,0 +1,157 @@
+{
+  "mechanism_id": "eigen_switch_transfer",
+  "title": "Learned switch on mixed panels, transfer",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learned_coordinates/Coordinate.lean",
+  "entry_object": "revision",
+  "exit_object": "separation",
+  "objects": [
+    {
+      "object_id": "revision",
+      "description": "Tied held-out pairs, missing first-batch rank, panels with edits, trace lengths and stable rank after both batches.",
+      "fields": [
+        {
+          "name": "tied_pairs",
+          "label": "tied_pairs",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 1008,
+          "upper": 1008
+        },
+        {
+          "name": "rank_deficit",
+          "label": "rank_deficit",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "stable_rank"},
+          "lower": 154,
+          "upper": 154
+        },
+        {
+          "name": "edited_panels",
+          "label": "edited_panels",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count"},
+          "lower": 36,
+          "upper": 36
+        },
+        {
+          "name": "edit_count",
+          "label": "edit_count",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "column_additions"},
+          "lower": 413,
+          "upper": 413
+        },
+        {
+          "name": "combined_rank",
+          "label": "combined_rank",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "stable_rank"},
+          "lower": 114,
+          "upper": 114
+        }
+      ],
+      "witness": {
+        "tied_pairs": 1008,
+        "rank_deficit": 154,
+        "edited_panels": 36,
+        "edit_count": 413,
+        "combined_rank": 114
+      }
+    },
+    {
+      "object_id": "separation",
+      "description": "Verified learned instruments, distinguishable pairs and paired outcomes for learned and fixed coordinates.",
+      "fields": [
+        {
+          "name": "installed",
+          "label": "installed",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "instrument_count"},
+          "lower": 84,
+          "upper": 84
+        },
+        {
+          "name": "available",
+          "label": "available",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 980,
+          "upper": 980
+        },
+        {
+          "name": "fixed",
+          "label": "fixed",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 172,
+          "upper": 172
+        },
+        {
+          "name": "learned",
+          "label": "learned",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 888,
+          "upper": 888
+        },
+        {
+          "name": "gain",
+          "label": "gain",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 716,
+          "upper": 716
+        },
+        {
+          "name": "missed",
+          "label": "missed",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 92,
+          "upper": 92
+        },
+        {
+          "name": "false_splits",
+          "label": "false_splits",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 0,
+          "upper": 0
+        }
+      ],
+      "witness": {
+        "installed": 84,
+        "available": 980,
+        "fixed": 172,
+        "learned": 888,
+        "gain": 716,
+        "missed": 92,
+        "false_splits": 0
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "eigen_switch_transfer",
+      "src": "revision",
+      "dst": "separation",
+      "law_expr": "Preserve zero response under coordinate changes and compare certified instruments on the same held-out pairs.",
+      "provenance": "assumed",
+      "domain_proof_id": "Edit.preserves",
+      "assumptions": [
+        "Measured values apply only to the sealed switch cohort and its frozen policies.",
+        "The fixed arm uses the same two draft budgets without editing. The experiment supplies the split counts."
+      ],
+      "nonzero_guards": [
+        "installed <= combined_rank",
+        "available <= tied_pairs",
+        "learned == fixed + gain",
+        "learned + missed == available",
+        "gain > 0",
+        "missed >= 0",
+        "false_splits == 0"
+      ]
+    }
+  ]
+}

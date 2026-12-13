@@ -96,6 +96,14 @@ def observation(record: MechanismRecord, law: MorphismSpec, src: dict[str, Fract
         raise ValueError("Wrong Compass proof file")
     lean = _pinned(path, digest).decode("utf-8")
     evidence = json.loads(_pinned(path.with_name(pin["evidence"]), pin["evidence_sha256"]))
+    # The coordinate studies also commit to the original controller, proposals,
+    # measurements and .holo packets. Only a pinned envelope can name files.
+    if "compass_files_sha256" in evidence:
+        files = evidence["compass_files_sha256"]
+        if not files or evidence.get("inputs") != src:
+            raise ValueError("Missing Compass files or incorrect transfer input")
+        for name, expected in files.items():
+            _pinned(_ROOT / name, expected)
     cert = evidence["formalgen_certification"]
     if (cert["mechanism_id"] != record.mechanism_id or cert["record_sha256"] != pin["record_sha256"]
             or cert["accepted"] is not True
