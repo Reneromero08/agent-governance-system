@@ -70,6 +70,14 @@ would fail. In a different problem, [the real-axis gas
 budget](one_digit/PRIME_BUDGET.md) gives a worst-case price for
 a partial reading of a new prime under independent Hecke bounds.
 
+The [194 to 196 transfer](one_digit/BAND194.md) passed 30/30
+wave identifications and independent fourth checks. A stricter
+weight test missed three. The [one-bit rule](one_digit/BIT194.md)
+separates point accuracy from conditional guarantees. Under
+independent prime bounds, [two signs](one_digit/COMPLEX194.md)
+suffice for a factor of 1.005 on the half-plane starting at 5/2
+after twelve six-place readings.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can

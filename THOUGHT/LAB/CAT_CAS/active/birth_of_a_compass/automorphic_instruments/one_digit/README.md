@@ -31,6 +31,15 @@ known panel. The [matching bound](STABILITY.md) and [prime
 budget](PRIME_BUDGET.md) quantify how the result changes
 when the observer has a different task.
 
+On [194–196](BAND194.md) the moving search matched all 30
+states, passed every fourth check and saved 41.47% of the
+products. Three original forecasts missed .003 at 47. A
+later shared fit passed all 30. The [one-bit criterion](BIT194.md)
+raised conditional guarantees from 17 to 24 cases. For the
+[complex gas](COMPLEX194.md), two signs on different prime
+weights beat any 21-message code on a single prime under
+independent Hecke bounds.
+
 ## What the observer gets
 
 * Twelve labeled prime coefficients through 37, each at six
