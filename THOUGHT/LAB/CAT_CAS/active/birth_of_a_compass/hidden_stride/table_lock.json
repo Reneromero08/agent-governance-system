@@ -1,0 +1,11 @@
+{
+  "calibration": 32768,
+  "cases": 40,
+  "hashes": {
+    "MIDPOINT.md": "0f9094ee83ba82b668aaaf2183f8f6e3a7d1b0a92b3bd7a2566f589e9f38d76c",
+    "freeze_tables.py": "02fe4199f12d9c1d1919d767a56ade1aebf98cfc60fa550aee8d5c2a3b21c81c",
+    "new_tables.jsonl": "399b6550d107136fe8551a5c2f6011eeff3705ac66ccaabb123321c2670bab32",
+    "operations.py": "0a0bda86cf8b9a9ded41788f6769fd2d035515a830d63209e8f2bbcf58586066",
+    "population.json": "ff0f6eef9e53b205046bd1d95f150cffc1f0a67a64e077e816d6cfc50c0950d8"
+  }
+}
