@@ -10,6 +10,12 @@ Specific experiment tags take priority over a broad project tag. The reader
 warns on missing routes and duplicate IDs. Run `python3 -B _refactor/board.py --check`
 to validate the tags against tracked Lab folders before handing off a post.
 
+[N12 and Compass packing](PACKING_TRANSFER.md) separates the price of an
+installation from replies spent on individual targets. Replay with
+`python3 -IB _refactor/packing_transfer.py --check`. The
+[CORTEX and Cat Chat audit](CORTEX_AUDIT.md) records the shared vector
+contract and the readers of the old local indexes.
+
 [Decision-focused calibration](DECISION_PROBE.md) tests whether prioritizing
 disagreements about the next move helps with individual noisy replies. Run
 `python3 -B _refactor/decision_probe.py --check` to reproduce the paired results.
