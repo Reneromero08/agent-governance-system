@@ -1,0 +1,45 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "dependencies": {
+    "closePhase": [
+      "propext",
+      "Quot.sound"
+    ],
+    "flat": [],
+    "history": [],
+    "impossible": [
+      "propext"
+    ],
+    "odds": [],
+    "opposite": [],
+    "orbit": [],
+    "propagate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "recoverMoment": [
+      "propext"
+    ],
+    "repeatWeight": [],
+    "rowCodes": [],
+    "samePairs": [],
+    "strictPeak": [
+      "propext",
+      "Quot.sound"
+    ],
+    "triples": [],
+    "unrelated": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "generation": "FormalGen kernel verification and direct Lean",
+  "hashes": {
+    "Hidden.lean": "956786e2fdc7707b749ef31f2b1336b546984e121d965197333edbe7b27d582e",
+    "algebra.json": "6fdd2940c4ba643a2e6c76b3b0225962ccf580d965f556ccb4e623bd88da82f7",
+    "audit.json": "45e47871f7528dd526ae01f7cd0d054dc103a47ad45763b9896eda6da3e0b237",
+    "proof_hidden.py": "4c681d5755aaa5ba8b029c74e5672357868a37abd8ee31d41d26156984b6a0c8"
+  },
+  "lock": "d7729147ac41a46bb9a58220e1f6b688852e43808521012d5d2a756f0a682550",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

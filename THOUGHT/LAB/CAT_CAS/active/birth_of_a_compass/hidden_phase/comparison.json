@@ -1,0 +1,1603 @@
+{
+  "hashes": {
+    "../phase_confidence/SHA256SUMS": "3e4b93198b0ab3d2a2a52a16a5f34a3623a7d2d5d75c20a5317b057321f04b46",
+    "../phase_confidence/fresh.json": "b6ae944d9ec122b18dfc1af43e47263cf7bd6d226483532cb53e01a0cd2c1e7d",
+    "../phase_confidence/proofs.json": "93799e515a667f6370180e5e3894010d760b1c98b8b4a822e3189e79f59dc9af",
+    "PROTOCOL.md": "649d1b4efb98ed7e0ada5a43c4f38125b05dc6f2f7fe7383402fd88bc37b99ac",
+    "blind.py": "13c30c1776b35344c81eea584ebe033959b2dba17933346376f7fe264790c638",
+    "measure.py": "37ce3a3a9c5610052154b979daeaf7abdfa58a9538aea280b45adc3011876cca",
+    "observations.jsonl": "671fa034895dd8b842e109979d684222ee4437aa0ecc040d4a9ce29091cf4e02",
+    "untagged.py": "ed1b48d3fbe0893af4c7814c9de1048b9229bc4559617a4b0f809ddf6f286cb2"
+  },
+  "passed": true,
+  "report": {
+    "all": {
+      "forward": {
+        "any_wrong": 1,
+        "chart": 219,
+        "early": 195,
+        "early_buy": 43,
+        "forecast": {
+          "by_time": [
+            29,
+            39,
+            139,
+            200
+          ],
+          "correct": 200,
+          "cost": 34106,
+          "missing": 40,
+          "wrong": 0
+        },
+        "joint": 167,
+        "map": {
+          "by_time": [
+            0,
+            0,
+            93,
+            169
+          ],
+          "correct": 168,
+          "cost": 40681,
+          "missing": 71,
+          "wrong": 1
+        },
+        "modes": 22203,
+        "move": {
+          "by_time": [
+            63,
+            94,
+            185,
+            216
+          ],
+          "correct": 216,
+          "cost": 26857,
+          "missing": 24,
+          "wrong": 0
+        },
+        "n": 240,
+        "no_maps": 0,
+        "period": 227,
+        "positive": 224,
+        "total_bits": 10239.957627,
+        "true_lost": 2,
+        "word": 169
+      },
+      "independent": {
+        "any_wrong": 0,
+        "chart": 0,
+        "early": 63,
+        "early_buy": 0,
+        "forecast": {
+          "by_time": [
+            29,
+            29,
+            29,
+            29
+          ],
+          "correct": 29,
+          "cost": 40512,
+          "missing": 211,
+          "wrong": 0
+        },
+        "map": {
+          "by_time": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": 0,
+          "cost": 46080,
+          "missing": 240,
+          "wrong": 0
+        },
+        "move": {
+          "by_time": [
+            63,
+            63,
+            63,
+            63
+          ],
+          "correct": 63,
+          "cost": 33984,
+          "missing": 177,
+          "wrong": 0
+        },
+        "n": 240,
+        "no_maps": 0,
+        "positive": 0,
+        "total_bits": -19108.401726,
+        "true_lost": 0
+      },
+      "reverse": {
+        "any_wrong": 0,
+        "chart": 220,
+        "early": 192,
+        "early_buy": 39,
+        "forecast": {
+          "by_time": [
+            29,
+            35,
+            141,
+            188
+          ],
+          "correct": 188,
+          "cost": 34064,
+          "missing": 52,
+          "wrong": 0
+        },
+        "joint": 163,
+        "map": {
+          "by_time": [
+            0,
+            1,
+            81,
+            164
+          ],
+          "correct": 164,
+          "cost": 41027,
+          "missing": 76,
+          "wrong": 0
+        },
+        "modes": 22229,
+        "move": {
+          "by_time": [
+            63,
+            83,
+            183,
+            214
+          ],
+          "correct": 214,
+          "cost": 27146,
+          "missing": 26,
+          "wrong": 0
+        },
+        "n": 240,
+        "no_maps": 0,
+        "period": 231,
+        "positive": 223,
+        "total_bits": 10021.100976,
+        "true_lost": 0,
+        "word": 164
+      },
+      "shuffled": {
+        "any_wrong": 0,
+        "chart": 0,
+        "early": 63,
+        "early_buy": 0,
+        "forecast": {
+          "by_time": [
+            29,
+            29,
+            29,
+            29
+          ],
+          "correct": 29,
+          "cost": 40512,
+          "missing": 211,
+          "wrong": 0
+        },
+        "map": {
+          "by_time": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": 0,
+          "cost": 46080,
+          "missing": 240,
+          "wrong": 0
+        },
+        "move": {
+          "by_time": [
+            63,
+            63,
+            63,
+            63
+          ],
+          "correct": 63,
+          "cost": 33984,
+          "missing": 177,
+          "wrong": 0
+        },
+        "n": 240,
+        "no_maps": 0,
+        "positive": 0,
+        "total_bits": -18864.922641,
+        "true_lost": 2
+      }
+    },
+    "all_by_period": {
+      "11": {
+        "forward": {
+          "any_wrong": 1,
+          "chart": 76,
+          "early": 70,
+          "early_buy": 16,
+          "forecast": {
+            "by_time": [
+              5,
+              11,
+              57,
+              73
+            ],
+            "correct": 73,
+            "cost": 11539,
+            "missing": 7,
+            "wrong": 0
+          },
+          "joint": 76,
+          "map": {
+            "by_time": [
+              0,
+              0,
+              45,
+              70
+            ],
+            "correct": 69,
+            "cost": 12942,
+            "missing": 10,
+            "wrong": 1
+          },
+          "modes": 7619,
+          "move": {
+            "by_time": [
+              17,
+              30,
+              73,
+              78
+            ],
+            "correct": 78,
+            "cost": 8954,
+            "missing": 2,
+            "wrong": 0
+          },
+          "n": 80,
+          "no_maps": 0,
+          "period": 78,
+          "positive": 78,
+          "total_bits": 4198.53255,
+          "true_lost": 1,
+          "word": 78
+        },
+        "independent": {
+          "any_wrong": 0,
+          "chart": 0,
+          "early": 17,
+          "early_buy": 0,
+          "forecast": {
+            "by_time": [
+              5,
+              5,
+              5,
+              5
+            ],
+            "correct": 5,
+            "cost": 14400,
+            "missing": 75,
+            "wrong": 0
+          },
+          "map": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 15360,
+            "missing": 80,
+            "wrong": 0
+          },
+          "move": {
+            "by_time": [
+              17,
+              17,
+              17,
+              17
+            ],
+            "correct": 17,
+            "cost": 12096,
+            "missing": 63,
+            "wrong": 0
+          },
+          "n": 80,
+          "no_maps": 0,
+          "positive": 0,
+          "total_bits": -6380.90156,
+          "true_lost": 0
+        },
+        "reverse": {
+          "any_wrong": 0,
+          "chart": 80,
+          "early": 70,
+          "early_buy": 15,
+          "forecast": {
+            "by_time": [
+              5,
+              7,
+              51,
+              71
+            ],
+            "correct": 71,
+            "cost": 11726,
+            "missing": 9,
+            "wrong": 0
+          },
+          "joint": 79,
+          "map": {
+            "by_time": [
+              0,
+              0,
+              31,
+              67
+            ],
+            "correct": 67,
+            "cost": 13367,
+            "missing": 13,
+            "wrong": 0
+          },
+          "modes": 7675,
+          "move": {
+            "by_time": [
+              17,
+              26,
+              65,
+              76
+            ],
+            "correct": 76,
+            "cost": 9393,
+            "missing": 4,
+            "wrong": 0
+          },
+          "n": 80,
+          "no_maps": 0,
+          "period": 79,
+          "positive": 80,
+          "total_bits": 4255.29836,
+          "true_lost": 0,
+          "word": 79
+        },
+        "shuffled": {
+          "any_wrong": 0,
+          "chart": 0,
+          "early": 17,
+          "early_buy": 0,
+          "forecast": {
+            "by_time": [
+              5,
+              5,
+              5,
+              5
+            ],
+            "correct": 5,
+            "cost": 14400,
+            "missing": 75,
+            "wrong": 0
+          },
+          "map": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 15360,
+            "missing": 80,
+            "wrong": 0
+          },
+          "move": {
+            "by_time": [
+              17,
+              17,
+              17,
+              17
+            ],
+            "correct": 17,
+            "cost": 12096,
+            "missing": 63,
+            "wrong": 0
+          },
+          "n": 80,
+          "no_maps": 0,
+          "positive": 0,
+          "total_bits": -6138.281536,
+          "true_lost": 1
+        }
+      },
+      "22": {
+        "forward": {
+          "any_wrong": 0,
+          "chart": 75,
+          "early": 62,
+          "early_buy": 13,
+          "forecast": {
+            "by_time": [
+              12,
+              15,
+              45,
+              70
+            ],
+            "correct": 70,
+            "cost": 11065,
+            "missing": 10,
+            "wrong": 0
+          },
+          "joint": 59,
+          "map": {
+            "by_time": [
+              0,
+              0,
+              28,
+              58
+            ],
+            "correct": 58,
+            "cost": 13671,
+            "missing": 22,
+            "wrong": 0
+          },
+          "modes": 7508,
+          "move": {
+            "by_time": [
+              22,
+              29,
+              56,
+              73
+            ],
+            "correct": 73,
+            "cost": 9060,
+            "missing": 7,
+            "wrong": 0
+          },
+          "n": 80,
+          "no_maps": 0,
+          "period": 78,
+          "positive": 77,
+          "total_bits": 3728.949254,
+          "true_lost": 0,
+          "word": 59
+        },
+        "independent": {
+          "any_wrong": 0,
+          "chart": 0,
+          "early": 22,
+          "early_buy": 0,
+          "forecast": {
+            "by_time": [
+              12,
+              12,
+              12,
+              12
+            ],
+            "correct": 12,
+            "cost": 13056,
+            "missing": 68,
+            "wrong": 0
+          },
+          "map": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 15360,
+            "missing": 80,
+            "wrong": 0
+          },
+          "move": {
+            "by_time": [
+              22,
+              22,
+              22,
+              22
+            ],
+            "correct": 22,
+            "cost": 11136,
+            "missing": 58,
+            "wrong": 0
+          },
+          "n": 80,
+          "no_maps": 0,
+          "positive": 0,
+          "total_bits": -6402.263833,
+          "true_lost": 0
+        },
+        "reverse": {
+          "any_wrong": 0,
+          "chart": 78,
+          "early": 64,
+          "early_buy": 11,
+          "forecast": {
+            "by_time": [
+              12,
+              14,
+              52,
+              65
+            ],
+            "correct": 65,
+            "cost": 10878,
+            "missing": 15,
+            "wrong": 0
+          },
+          "joint": 56,
+          "map": {
+            "by_time": [
+              0,
+              0,
+              33,
+              58
+            ],
+            "correct": 58,
+            "cost": 13502,
+            "missing": 22,
+            "wrong": 0
+          },
+          "modes": 7524,
+          "move": {
+            "by_time": [
+              22,
+              29,
+              66,
+              74
+            ],
+            "correct": 74,
+            "cost": 8718,
+            "missing": 6,
+            "wrong": 0
+          },
+          "n": 80,
+          "no_maps": 0,
+          "period": 79,
+          "positive": 79,
+          "total_bits": 3890.242082,
+          "true_lost": 0,
+          "word": 57
+        },
+        "shuffled": {
+          "any_wrong": 0,
+          "chart": 0,
+          "early": 22,
+          "early_buy": 0,
+          "forecast": {
+            "by_time": [
+              12,
+              12,
+              12,
+              12
+            ],
+            "correct": 12,
+            "cost": 13056,
+            "missing": 68,
+            "wrong": 0
+          },
+          "map": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 15360,
+            "missing": 80,
+            "wrong": 0
+          },
+          "move": {
+            "by_time": [
+              22,
+              22,
+              22,
+              22
+            ],
+            "correct": 22,
+            "cost": 11136,
+            "missing": 58,
+            "wrong": 0
+          },
+          "n": 80,
+          "no_maps": 0,
+          "positive": 0,
+          "total_bits": -6162.772145,
+          "true_lost": 1
+        }
+      },
+      "33": {
+        "forward": {
+          "any_wrong": 0,
+          "chart": 68,
+          "early": 63,
+          "early_buy": 14,
+          "forecast": {
+            "by_time": [
+              12,
+              13,
+              37,
+              57
+            ],
+            "correct": 57,
+            "cost": 11502,
+            "missing": 23,
+            "wrong": 0
+          },
+          "joint": 32,
+          "map": {
+            "by_time": [
+              0,
+              0,
+              20,
+              41
+            ],
+            "correct": 41,
+            "cost": 14068,
+            "missing": 39,
+            "wrong": 0
+          },
+          "modes": 7076,
+          "move": {
+            "by_time": [
+              24,
+              35,
+              56,
+              65
+            ],
+            "correct": 65,
+            "cost": 8843,
+            "missing": 15,
+            "wrong": 0
+          },
+          "n": 80,
+          "no_maps": 0,
+          "period": 71,
+          "positive": 69,
+          "total_bits": 2312.475822,
+          "true_lost": 1,
+          "word": 32
+        },
+        "independent": {
+          "any_wrong": 0,
+          "chart": 0,
+          "early": 24,
+          "early_buy": 0,
+          "forecast": {
+            "by_time": [
+              12,
+              12,
+              12,
+              12
+            ],
+            "correct": 12,
+            "cost": 13056,
+            "missing": 68,
+            "wrong": 0
+          },
+          "map": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 15360,
+            "missing": 80,
+            "wrong": 0
+          },
+          "move": {
+            "by_time": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "correct": 24,
+            "cost": 10752,
+            "missing": 56,
+            "wrong": 0
+          },
+          "n": 80,
+          "no_maps": 0,
+          "positive": 0,
+          "total_bits": -6325.236334,
+          "true_lost": 0
+        },
+        "reverse": {
+          "any_wrong": 0,
+          "chart": 62,
+          "early": 58,
+          "early_buy": 13,
+          "forecast": {
+            "by_time": [
+              12,
+              14,
+              38,
+              52
+            ],
+            "correct": 52,
+            "cost": 11460,
+            "missing": 28,
+            "wrong": 0
+          },
+          "joint": 28,
+          "map": {
+            "by_time": [
+              0,
+              1,
+              17,
+              39
+            ],
+            "correct": 39,
+            "cost": 14158,
+            "missing": 41,
+            "wrong": 0
+          },
+          "modes": 7030,
+          "move": {
+            "by_time": [
+              24,
+              28,
+              52,
+              64
+            ],
+            "correct": 64,
+            "cost": 9035,
+            "missing": 16,
+            "wrong": 0
+          },
+          "n": 80,
+          "no_maps": 0,
+          "period": 73,
+          "positive": 64,
+          "total_bits": 1875.560534,
+          "true_lost": 0,
+          "word": 28
+        },
+        "shuffled": {
+          "any_wrong": 0,
+          "chart": 0,
+          "early": 24,
+          "early_buy": 0,
+          "forecast": {
+            "by_time": [
+              12,
+              12,
+              12,
+              12
+            ],
+            "correct": 12,
+            "cost": 13056,
+            "missing": 68,
+            "wrong": 0
+          },
+          "map": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 15360,
+            "missing": 80,
+            "wrong": 0
+          },
+          "move": {
+            "by_time": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "correct": 24,
+            "cost": 10752,
+            "missing": 56,
+            "wrong": 0
+          },
+          "n": 80,
+          "no_maps": 0,
+          "positive": 0,
+          "total_bits": -6563.868959,
+          "true_lost": 0
+        }
+      }
+    },
+    "disputed": {
+      "forward": {
+        "any_wrong": 1,
+        "chart": 163,
+        "early": 132,
+        "early_buy": 43,
+        "forecast": {
+          "by_time": [
+            12,
+            21,
+            103,
+            148
+          ],
+          "correct": 148,
+          "cost": 26431,
+          "missing": 29,
+          "wrong": 0
+        },
+        "joint": 129,
+        "map": {
+          "by_time": [
+            0,
+            0,
+            73,
+            132
+          ],
+          "correct": 131,
+          "cost": 29735,
+          "missing": 45,
+          "wrong": 1
+        },
+        "modes": 16466,
+        "move": {
+          "by_time": [
+            0,
+            31,
+            122,
+            153
+          ],
+          "correct": 153,
+          "cost": 26857,
+          "missing": 24,
+          "wrong": 0
+        },
+        "n": 177,
+        "no_maps": 0,
+        "period": 169,
+        "positive": 166,
+        "total_bits": 7843.325168,
+        "true_lost": 1,
+        "word": 131
+      },
+      "independent": {
+        "any_wrong": 0,
+        "chart": 0,
+        "early": 0,
+        "early_buy": 0,
+        "forecast": {
+          "by_time": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "correct": 12,
+          "cost": 31680,
+          "missing": 165,
+          "wrong": 0
+        },
+        "map": {
+          "by_time": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": 0,
+          "cost": 33984,
+          "missing": 177,
+          "wrong": 0
+        },
+        "move": {
+          "by_time": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": 0,
+          "cost": 33984,
+          "missing": 177,
+          "wrong": 0
+        },
+        "n": 177,
+        "no_maps": 0,
+        "positive": 0,
+        "total_bits": -14130.680033,
+        "true_lost": 0
+      },
+      "reverse": {
+        "any_wrong": 0,
+        "chart": 165,
+        "early": 129,
+        "early_buy": 39,
+        "forecast": {
+          "by_time": [
+            12,
+            16,
+            98,
+            139
+          ],
+          "correct": 139,
+          "cost": 26676,
+          "missing": 38,
+          "wrong": 0
+        },
+        "joint": 124,
+        "map": {
+          "by_time": [
+            0,
+            0,
+            59,
+            127
+          ],
+          "correct": 127,
+          "cost": 30185,
+          "missing": 50,
+          "wrong": 0
+        },
+        "modes": 16542,
+        "move": {
+          "by_time": [
+            0,
+            20,
+            120,
+            151
+          ],
+          "correct": 151,
+          "cost": 27146,
+          "missing": 26,
+          "wrong": 0
+        },
+        "n": 177,
+        "no_maps": 0,
+        "period": 173,
+        "positive": 167,
+        "total_bits": 7953.979703,
+        "true_lost": 0,
+        "word": 125
+      },
+      "shuffled": {
+        "any_wrong": 0,
+        "chart": 0,
+        "early": 0,
+        "early_buy": 0,
+        "forecast": {
+          "by_time": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "correct": 12,
+          "cost": 31680,
+          "missing": 165,
+          "wrong": 0
+        },
+        "map": {
+          "by_time": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": 0,
+          "cost": 33984,
+          "missing": 177,
+          "wrong": 0
+        },
+        "move": {
+          "by_time": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": 0,
+          "cost": 33984,
+          "missing": 177,
+          "wrong": 0
+        },
+        "n": 177,
+        "no_maps": 0,
+        "positive": 0,
+        "total_bits": -13854.906287,
+        "true_lost": 1
+      }
+    },
+    "disputed_by_period": {
+      "11": {
+        "forward": {
+          "any_wrong": 1,
+          "chart": 60,
+          "early": 53,
+          "early_buy": 16,
+          "forecast": {
+            "by_time": [
+              3,
+              8,
+              47,
+              57
+            ],
+            "correct": 57,
+            "cost": 9187,
+            "missing": 6,
+            "wrong": 0
+          },
+          "joint": 60,
+          "map": {
+            "by_time": [
+              0,
+              0,
+              37,
+              56
+            ],
+            "correct": 55,
+            "cost": 10148,
+            "missing": 7,
+            "wrong": 1
+          },
+          "modes": 6040,
+          "move": {
+            "by_time": [
+              0,
+              13,
+              56,
+              61
+            ],
+            "correct": 61,
+            "cost": 8954,
+            "missing": 2,
+            "wrong": 0
+          },
+          "n": 63,
+          "no_maps": 0,
+          "period": 62,
+          "positive": 62,
+          "total_bits": 3395.210153,
+          "true_lost": 1,
+          "word": 62
+        },
+        "independent": {
+          "any_wrong": 0,
+          "chart": 0,
+          "early": 0,
+          "early_buy": 0,
+          "forecast": {
+            "by_time": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "correct": 3,
+            "cost": 11520,
+            "missing": 60,
+            "wrong": 0
+          },
+          "map": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 12096,
+            "missing": 63,
+            "wrong": 0
+          },
+          "move": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 12096,
+            "missing": 63,
+            "wrong": 0
+          },
+          "n": 63,
+          "no_maps": 0,
+          "positive": 0,
+          "total_bits": -5094.857633,
+          "true_lost": 0
+        },
+        "reverse": {
+          "any_wrong": 0,
+          "chart": 63,
+          "early": 53,
+          "early_buy": 15,
+          "forecast": {
+            "by_time": [
+              3,
+              4,
+              39,
+              56
+            ],
+            "correct": 56,
+            "cost": 9397,
+            "missing": 7,
+            "wrong": 0
+          },
+          "joint": 62,
+          "map": {
+            "by_time": [
+              0,
+              0,
+              23,
+              53
+            ],
+            "correct": 53,
+            "cost": 10540,
+            "missing": 10,
+            "wrong": 0
+          },
+          "modes": 6043,
+          "move": {
+            "by_time": [
+              0,
+              9,
+              48,
+              59
+            ],
+            "correct": 59,
+            "cost": 9393,
+            "missing": 4,
+            "wrong": 0
+          },
+          "n": 63,
+          "no_maps": 0,
+          "period": 62,
+          "positive": 63,
+          "total_bits": 3348.034625,
+          "true_lost": 0,
+          "word": 62
+        },
+        "shuffled": {
+          "any_wrong": 0,
+          "chart": 0,
+          "early": 0,
+          "early_buy": 0,
+          "forecast": {
+            "by_time": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "correct": 3,
+            "cost": 11520,
+            "missing": 60,
+            "wrong": 0
+          },
+          "map": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 12096,
+            "missing": 63,
+            "wrong": 0
+          },
+          "move": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 12096,
+            "missing": 63,
+            "wrong": 0
+          },
+          "n": 63,
+          "no_maps": 0,
+          "positive": 0,
+          "total_bits": -4859.102092,
+          "true_lost": 1
+        }
+      },
+      "22": {
+        "forward": {
+          "any_wrong": 0,
+          "chart": 55,
+          "early": 40,
+          "early_buy": 13,
+          "forecast": {
+            "by_time": [
+              4,
+              7,
+              33,
+              51
+            ],
+            "correct": 51,
+            "cost": 8650,
+            "missing": 7,
+            "wrong": 0
+          },
+          "joint": 47,
+          "map": {
+            "by_time": [
+              0,
+              0,
+              22,
+              45
+            ],
+            "correct": 45,
+            "cost": 9809,
+            "missing": 13,
+            "wrong": 0
+          },
+          "modes": 5477,
+          "move": {
+            "by_time": [
+              0,
+              7,
+              34,
+              51
+            ],
+            "correct": 51,
+            "cost": 9060,
+            "missing": 7,
+            "wrong": 0
+          },
+          "n": 58,
+          "no_maps": 0,
+          "period": 57,
+          "positive": 56,
+          "total_bits": 2773.392377,
+          "true_lost": 0,
+          "word": 47
+        },
+        "independent": {
+          "any_wrong": 0,
+          "chart": 0,
+          "early": 0,
+          "early_buy": 0,
+          "forecast": {
+            "by_time": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "correct": 4,
+            "cost": 10368,
+            "missing": 54,
+            "wrong": 0
+          },
+          "map": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 11136,
+            "missing": 58,
+            "wrong": 0
+          },
+          "move": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 11136,
+            "missing": 58,
+            "wrong": 0
+          },
+          "n": 58,
+          "no_maps": 0,
+          "positive": 0,
+          "total_bits": -4599.407336,
+          "true_lost": 0
+        },
+        "reverse": {
+          "any_wrong": 0,
+          "chart": 56,
+          "early": 42,
+          "early_buy": 11,
+          "forecast": {
+            "by_time": [
+              4,
+              6,
+              35,
+              47
+            ],
+            "correct": 47,
+            "cost": 8661,
+            "missing": 11,
+            "wrong": 0
+          },
+          "joint": 42,
+          "map": {
+            "by_time": [
+              0,
+              0,
+              25,
+              44
+            ],
+            "correct": 44,
+            "cost": 9731,
+            "missing": 14,
+            "wrong": 0
+          },
+          "modes": 5447,
+          "move": {
+            "by_time": [
+              0,
+              7,
+              44,
+              52
+            ],
+            "correct": 52,
+            "cost": 8718,
+            "missing": 6,
+            "wrong": 0
+          },
+          "n": 58,
+          "no_maps": 0,
+          "period": 57,
+          "positive": 57,
+          "total_bits": 2839.072551,
+          "true_lost": 0,
+          "word": 43
+        },
+        "shuffled": {
+          "any_wrong": 0,
+          "chart": 0,
+          "early": 0,
+          "early_buy": 0,
+          "forecast": {
+            "by_time": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "correct": 4,
+            "cost": 10368,
+            "missing": 54,
+            "wrong": 0
+          },
+          "map": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 11136,
+            "missing": 58,
+            "wrong": 0
+          },
+          "move": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 11136,
+            "missing": 58,
+            "wrong": 0
+          },
+          "n": 58,
+          "no_maps": 0,
+          "positive": 0,
+          "total_bits": -4478.51579,
+          "true_lost": 0
+        }
+      },
+      "33": {
+        "forward": {
+          "any_wrong": 0,
+          "chart": 48,
+          "early": 39,
+          "early_buy": 14,
+          "forecast": {
+            "by_time": [
+              5,
+              6,
+              23,
+              40
+            ],
+            "correct": 40,
+            "cost": 8594,
+            "missing": 16,
+            "wrong": 0
+          },
+          "joint": 22,
+          "map": {
+            "by_time": [
+              0,
+              0,
+              14,
+              31
+            ],
+            "correct": 31,
+            "cost": 9778,
+            "missing": 25,
+            "wrong": 0
+          },
+          "modes": 4949,
+          "move": {
+            "by_time": [
+              0,
+              11,
+              32,
+              41
+            ],
+            "correct": 41,
+            "cost": 8843,
+            "missing": 15,
+            "wrong": 0
+          },
+          "n": 56,
+          "no_maps": 0,
+          "period": 50,
+          "positive": 48,
+          "total_bits": 1674.722639,
+          "true_lost": 0,
+          "word": 22
+        },
+        "independent": {
+          "any_wrong": 0,
+          "chart": 0,
+          "early": 0,
+          "early_buy": 0,
+          "forecast": {
+            "by_time": [
+              5,
+              5,
+              5,
+              5
+            ],
+            "correct": 5,
+            "cost": 9792,
+            "missing": 51,
+            "wrong": 0
+          },
+          "map": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 10752,
+            "missing": 56,
+            "wrong": 0
+          },
+          "move": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 10752,
+            "missing": 56,
+            "wrong": 0
+          },
+          "n": 56,
+          "no_maps": 0,
+          "positive": 0,
+          "total_bits": -4436.415064,
+          "true_lost": 0
+        },
+        "reverse": {
+          "any_wrong": 0,
+          "chart": 46,
+          "early": 34,
+          "early_buy": 13,
+          "forecast": {
+            "by_time": [
+              5,
+              6,
+              24,
+              36
+            ],
+            "correct": 36,
+            "cost": 8618,
+            "missing": 20,
+            "wrong": 0
+          },
+          "joint": 20,
+          "map": {
+            "by_time": [
+              0,
+              0,
+              11,
+              30
+            ],
+            "correct": 30,
+            "cost": 9914,
+            "missing": 26,
+            "wrong": 0
+          },
+          "modes": 5052,
+          "move": {
+            "by_time": [
+              0,
+              4,
+              28,
+              40
+            ],
+            "correct": 40,
+            "cost": 9035,
+            "missing": 16,
+            "wrong": 0
+          },
+          "n": 56,
+          "no_maps": 0,
+          "period": 54,
+          "positive": 47,
+          "total_bits": 1766.872526,
+          "true_lost": 0,
+          "word": 20
+        },
+        "shuffled": {
+          "any_wrong": 0,
+          "chart": 0,
+          "early": 0,
+          "early_buy": 0,
+          "forecast": {
+            "by_time": [
+              5,
+              5,
+              5,
+              5
+            ],
+            "correct": 5,
+            "cost": 9792,
+            "missing": 51,
+            "wrong": 0
+          },
+          "map": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 10752,
+            "missing": 56,
+            "wrong": 0
+          },
+          "move": {
+            "by_time": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct": 0,
+            "cost": 10752,
+            "missing": 56,
+            "wrong": 0
+          },
+          "n": 56,
+          "no_maps": 0,
+          "positive": 0,
+          "total_bits": -4517.288405,
+          "true_lost": 0
+        }
+      }
+    }
+  }
+}

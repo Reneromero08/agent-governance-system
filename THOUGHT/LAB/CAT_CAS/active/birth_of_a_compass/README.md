@@ -277,6 +277,13 @@ choose. A reader that learned the grouping made 149 correct moves
 even after a one-to-one renaming of the tags. The error bound
 requires uniform replies within each true group.
 
+[The hidden clock](hidden_phase/README.md) removes calibration tags
+and advances the sensor one tick per reading. From order alone the
+reader recovered 227 of 240 periods and made 153 correct moves in
+177 disputed transfers. It deferred on 24. Shuffling the same pairs
+left all 177 unresolved. In these cycles exact two-time laws identify
+the map, while the repeating pattern can require three-time laws.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

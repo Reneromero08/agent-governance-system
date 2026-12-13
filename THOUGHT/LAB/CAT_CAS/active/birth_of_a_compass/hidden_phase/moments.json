@@ -1,0 +1,265 @@
+{
+  "census": [
+    {
+      "high": 4,
+      "least_order": 3,
+      "levels": [
+        {
+          "classes": 20,
+          "mirror_pairs": 10,
+          "order": 2,
+          "other_pairs": 0,
+          "pairs": 10,
+          "partition_sha": "e8cbf5c9a6c0110a78fa82f99fa94c0ce80840d9b8d8a5e9be4d1d0eb28a93d6",
+          "sizes": {
+            "1": 10,
+            "2": 10
+          },
+          "unique": 10
+        },
+        {
+          "classes": 30,
+          "mirror_pairs": 0,
+          "order": 3,
+          "other_pairs": 0,
+          "pairs": 0,
+          "partition_sha": "81d4e43dae80355a45fd35a08cf317193c4da737ba704a08f14a78843aeb2bb2",
+          "sizes": {
+            "1": 30
+          },
+          "unique": 30
+        }
+      ],
+      "nonprimitive": 0,
+      "period": 11,
+      "rotation_classes": 30,
+      "witnesses": [
+        {
+          "a": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "b": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "counts": [
+            1,
+            0
+          ],
+          "denominator": 3308393,
+          "first": 3,
+          "lags": [
+            0,
+            1,
+            3
+          ],
+          "pairs": [
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "reverse": true,
+          "tickets": [
+            3903,
+            1159
+          ]
+        }
+      ],
+      "words": 330
+    },
+    {
+      "high": 8,
+      "least_order": 3,
+      "levels": [
+        {
+          "classes": 6810,
+          "mirror_pairs": 7100,
+          "order": 2,
+          "other_pairs": 2560,
+          "pairs": 9660,
+          "partition_sha": "42580c149c82308a3633d60e4875aecaae2050e7bce83336585938ab56421a1f",
+          "sizes": {
+            "1": 310,
+            "2": 5925,
+            "3": 10,
+            "4": 530,
+            "6": 35
+          },
+          "unique": 310
+        },
+        {
+          "classes": 14520,
+          "mirror_pairs": 0,
+          "order": 3,
+          "other_pairs": 0,
+          "pairs": 0,
+          "partition_sha": "ab82f271682f87a6a363a5b5e148f9928b8cdfd377c00b5caa6a7a65ba457c56",
+          "sizes": {
+            "1": 14520
+          },
+          "unique": 14520
+        }
+      ],
+      "nonprimitive": 330,
+      "period": 22,
+      "rotation_classes": 14520,
+      "witnesses": [
+        {
+          "a": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ],
+          "b": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "counts": [
+            5,
+            4
+          ],
+          "denominator": 6616786,
+          "first": 3,
+          "lags": [
+            0,
+            1,
+            3
+          ],
+          "pairs": [
+            6,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6
+          ],
+          "reverse": true,
+          "tickets": [
+            17410,
+            14666
+          ]
+        },
+        {
+          "a": [
+            0,
+            1,
+            2,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "b": [
+            0,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            13
+          ],
+          "counts": [
+            1,
+            3
+          ],
+          "denominator": 6616786,
+          "first": 3,
+          "lags": [
+            0,
+            1,
+            2
+          ],
+          "pairs": [
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            1,
+            0,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4
+          ],
+          "reverse": false,
+          "tickets": [
+            5454,
+            10942
+          ]
+        }
+      ],
+      "words": 319770
+    }
+  ],
+  "hashes": {
+    "../phase_confidence/SHA256SUMS": "3e4b93198b0ab3d2a2a52a16a5f34a3623a7d2d5d75c20a5317b057321f04b46",
+    "../phase_confidence/fresh.json": "b6ae944d9ec122b18dfc1af43e47263cf7bd6d226483532cb53e01a0cd2c1e7d",
+    "../phase_confidence/proofs.json": "93799e515a667f6370180e5e3894010d760b1c98b8b4a822e3189e79f59dc9af",
+    "PROTOCOL.md": "649d1b4efb98ed7e0ada5a43c4f38125b05dc6f2f7fe7383402fd88bc37b99ac",
+    "moments.py": "1c162d4f2f011af31152057fd601b4478ce35e84048fef7bee5f8ff1504f2941",
+    "untagged.py": "ed1b48d3fbe0893af4c7814c9de1048b9229bc4559617a4b0f809ddf6f286cb2"
+  },
+  "one_pair": {
+    "dot": [
+      10884,
+      1476,
+      6852
+    ],
+    "full_lag": [
+      907,
+      571
+    ],
+    "ordered_pairs": 132
+  }
+}
