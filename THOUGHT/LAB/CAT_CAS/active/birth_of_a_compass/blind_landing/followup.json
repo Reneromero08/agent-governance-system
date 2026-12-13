@@ -1,0 +1,27 @@
+{
+  "copies": 352,
+  "hashes": {
+    "STOPPING.md": "2c74d51d26ea3f7d9a3921a1cf817ae49eede2af7bde6cab4bd08fef1db5386f",
+    "earliest.json": "4f3b62df92d7d1fca96b1294279e66aae1c9cc84122563930422752b14277557",
+    "scores.json": "40965596dcbd54f63f3f3d9ffef4ba362d059ee919a6f4cda6ea465ab04f0141",
+    "stop_forecasts.py": "37ee8f8c08a2761b26e2b88107c72b3a945097f5ac0b9c1aae0e9fdfe47af2d9",
+    "stop_policy.py": "0ba8c95aab62c8c0f1d16e56867bfb7781a5052747cda8ca1894db3d531e07c3",
+    "stops.jsonl": "2a7acdc0cac5059d46c86751769d262669cabda58c2d16578116da44f9a3547f"
+  },
+  "horizons": [
+    1,
+    100,
+    1000
+  ],
+  "new_panels": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "new_rows": 720896
+}
