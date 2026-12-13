@@ -78,6 +78,14 @@ independent prime bounds, [two signs](one_digit/COMPLEX194.md)
 suffice for a factor of 1.005 on the half-plane starting at 5/2
 after twelve six-place readings.
 
+On [196 to 198](one_digit/BAND196.md), the shared estimator
+passed the tighter .003 weight test on all 31 states. A
+[mixed one-bit sensor](one_digit/MESSAGES196.md) could cover
+all 14 ambiguous cases under a fixed linear envelope.
+[Dropping higher modes](one_digit/FOLD196.md) gave a separate
+bound on how many exact prime weights suffice for gas ratios
+when the spectral parameter is known.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can

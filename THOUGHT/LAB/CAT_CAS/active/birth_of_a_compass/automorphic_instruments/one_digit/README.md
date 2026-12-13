@@ -40,6 +40,14 @@ raised conditional guarantees from 17 to 24 cases. For the
 weights beat any 21-message code on a single prime under
 independent Hecke bounds.
 
+The [196–198 transfer](BAND196.md) matched 31/31 and the
+shared fit passed every .003 test. Only 17 answers were
+guaranteed at .003 before a question. A [mixed bit](MESSAGES196.md)
+covered all 14 remaining cases. In the gas follow-up the
+[folded integral](FOLD196.md) predicted seven ratios per
+state, with very little sensitivity to dropping 41, 43 and
+47 once the parameter was fixed.
+
 ## What the observer gets
 
 * Twelve labeled prime coefficients through 37, each at six
