@@ -1,6 +1,13 @@
 # Can the Compass get better at making its next discovery?
 
-**Proposed long-term goal · Open · Starting point 36fffae5**
+**Active long-term goal · Open · Starting point 36fffae5**
+
+Activated 2026-12-13. Require the reader to choose when and how to edit
+its inherited EIGEN_BUDDY weights. Keep each edit reversible through
+the parent packet and verify old skills with the edited parameters.
+The [first controlled study](search_policy/REPORT.md) passed the
+baseline comparison but lost to a simple heuristic. The lineage count
+starts after this pilot.
 
 > Starting from the verified Compass, produce three successive generations
 > that each diagnose a failure, invent and validate a reusable change, and
