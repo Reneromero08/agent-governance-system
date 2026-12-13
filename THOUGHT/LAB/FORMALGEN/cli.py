@@ -39,8 +39,9 @@ import json
 import subprocess
 import sys
 from collections import Counter
+from functools import cache
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Collection, Dict, Iterable, List, Optional, Sequence, Tuple
 
 FORMALGEN_DIR = Path(__file__).resolve().parent
 LAB_ROOT = FORMALGEN_DIR.parent
@@ -64,6 +65,7 @@ from formalgen.lean_certifier import (  # noqa: E402
     generate_mechanism_lean,
 )
 from formalgen.loader import (  # noqa: E402
+    SKIP_DIR_NAMES,
     discover_mechanism_files,
     mechanism_from_json,
     mechanism_from_text,
@@ -109,9 +111,9 @@ def repo_root() -> Path:
 
 
 def staged_paths(root: Path) -> List[str]:
-    """Staged paths relative to ``root`` (``git diff --cached --name-only``)."""
+    """Include removals and both sides of renames so old dependents are checked."""
     proc = subprocess.run(
-        ["git", "-C", str(root), "diff", "--cached", "--name-only", "--diff-filter=ACMRT", "-z"],
+        ["git", "-C", str(root), "diff", "--cached", "--name-only", "--no-renames", "-z"],
         capture_output=True,
         text=True,
         timeout=60,
@@ -148,6 +150,7 @@ def _index_snapshot(root: Path):
             raise ValueError(f"Expected regular staged file: {name}")
         blobs[root / name] = oid
 
+    @cache
     def read(path):
         if path not in blobs:
             raise FileNotFoundError(f"Not in index: {path}")
@@ -159,15 +162,27 @@ def _index_snapshot(root: Path):
     return blobs, read
 
 
+def _evidence_dirs(p: Path) -> Tuple[Path, ...]:
+    return (p.parent, p.parent.parent) if p.parent.name == "results" else (p.parent,)
+
+
 def is_formalgen_backed_evidence(rel_path: str, root: Path, files=None) -> bool:
-    """Recognize sibling and results/ evidence in one snapshot."""
+    """Recognize evidence paths in a mechanism directory, including staged removals."""
     p = root / rel_path
     if not (p.name.startswith("evidence_") and p.suffix == ".json"):
         return False
-    dirs = (p.parent, p.parent.parent) if p.parent.name == "results" else (p.parent,)
+    dirs = _evidence_dirs(p)
     if files is not None:
-        return p in files and any(f.parent in dirs and f.name.endswith(MECHANISM_SUFFIX) for f in files)
+        return any(f.parent in dirs and f.name.endswith(MECHANISM_SUFFIX) for f in files)
     return p.is_file() and any(list(d.glob(f"*{MECHANISM_SUFFIX}")) for d in dirs)
+
+
+def _indexed_lab_evidence(root: Path, files: Collection[Path]) -> List[Path]:
+    """Match full Lab discovery without consulting the working tree."""
+    lab = root / "THOUGHT" / "LAB"
+    dirs = {p.parent for p in files if p.name.endswith(MECHANISM_SUFFIX)
+            and p.is_relative_to(lab) and SKIP_DIR_NAMES.isdisjoint(p.relative_to(lab).parts)}
+    return sorted(p for p in files if p.match("evidence_*.json") and not dirs.isdisjoint(_evidence_dirs(p)))
 
 
 # --------------------------------------------------------------------------- #
@@ -599,23 +614,21 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     files = None
     read = lambda path: path.read_text(encoding="utf-8")
     candidates = [rel for rel in staged if Path(rel).match("evidence_*.json")]
-    if (candidates or any(rel.endswith(MECHANISM_SUFFIX) for rel in staged)) and (root / ".git").exists():
+    records = [rel for rel in staged if rel.endswith(MECHANISM_SUFFIX)]
+    if (candidates or records) and (root / ".git").exists():
         files, read = _index_snapshot(root)
     staged_evidence = [rel for rel in candidates if is_formalgen_backed_evidence(rel, root, files)]
     # A staged record change can invalidate an unchanged seal in the same index.
-    affected = set(staged_evidence)
+    affected = {rel for rel in staged_evidence if files is None or root / rel in files}
     if files is not None:
-        changed_dirs = {(root / rel).parent for rel in staged if rel.endswith(MECHANISM_SUFFIX)}
+        changed_dirs = {(root / rel).parent for rel in records}
         # EH-10 commits to all previous stage seals, including the Grok screen.
         for rel in staged_evidence:
             ledger = (root / rel).with_name("evidence_eh10.json")
             if ledger in files:
                 affected.add(ledger.relative_to(root).as_posix())
         for path in files:
-            if path.match("evidence_*.json") and (
-                path.parent in changed_dirs or
-                (path.parent.name == "results" and path.parent.parent in changed_dirs)
-            ):
+            if path.match("evidence_*.json") and not changed_dirs.isdisjoint(_evidence_dirs(path)):
                 affected.add(path.relative_to(root).as_posix())
 
     payload: Dict[str, Any] = {
@@ -638,13 +651,24 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     pipeline = FormalGenPipeline()
     failures: List[str] = []
 
-    staged_rows = _validate_staged_mechanisms(pipeline, staged, root, read)
+    remaining = [rel for rel in records if files is None or root / rel in files]
+    staged_rows = _validate_staged_mechanisms(pipeline, remaining, root, read)
     payload["staged_mechanisms"] = staged_rows
     failures.extend(_failure_rows(staged_rows))
 
+    # An unchanged child in another study can lose its only verified parent.
+    # Resolve all active links against this index, including after deletions.
+    unresolved = set()
+    if files is not None and (records or staged_evidence):
+        custody = audit_evidence_paths(_indexed_lab_evidence(root, files), read=read)
+        payload["evidence_custody"] = custody
+        unresolved = {Path(p).relative_to(root).as_posix() for p in custody["external_upstream"]}
+
     evidence_rows: List[Dict[str, Any]] = []
-    for rel in sorted(affected):
+    for rel in sorted(affected | unresolved):
         ev_errs = audit_evidence_file(root / rel, read=read)
+        if rel in unresolved:
+            ev_errs.append(f"FG-REC-005: {rel}: unresolved upstream receipt in Git index")
         evidence_rows.append({"path": rel, "passed": not ev_errs, "errors": ev_errs})
         failures.extend(ev_errs)
     payload["staged_evidence"] = evidence_rows

@@ -64,6 +64,11 @@ For a chain, require `certified` and inspect `scope`. Use `--require-equations` 
 `linear_screen` result with unresolved domain conditions fails certification.
 A static audit cannot certify a chain. Numerical tests have their own
 `numerical_status`, including `not_run` when no evaluator was supplied.
+For exact counts, pass integers to `NumericalTestSpec` and return integers
+from the evaluator. At zero tolerance the two values must be equal. Counts
+at or above `2**53` in magnitude stay integers in the receipt, and their
+relative errors are compared before rounding for display. A count already
+rounded to a float cannot be recovered.
 
 `check --require-equations` requires live verification of every law at
 each record's own input, including standalone records and alternate
@@ -577,10 +582,18 @@ them by construction; that is the only degree of freedom a repair agent gets.
 The file and directory auditors rehash the payload, reload its mechanism,
 regenerate the v1 lock, recompute numerical comparisons from stored values
 and rebuild both receipts. This detects changed evidence without rerunning
-the experiment. A directory audit reports external upstream links separately.
-The full Lab check resolves them across studies. `check --changed` reads Git
-index blobs for mechanisms and sibling or nested `results/evidence_*.json`
-files, including existing evidence affected by a staged mechanism change.
+the experiment. Auditors reject decimal tokens that lose precision when
+read and written as JSON numbers. They also reject extra fields inside
+`formalgen_certification`. Put experiment-specific fields in the payload
+so the receipt covers them.
+
+A directory audit reports external upstream links separately. The full Lab
+check resolves them across studies. When a mechanism or its evidence changes,
+`check --changed` checks sibling and `results/evidence_*.json` files using
+Git index blobs and resolves upstream links across active Lab studies.
+Replacing, renaming or removing a parent can break an unchanged child's
+link. The check reports that child's path with `FG-REC-005`. If a parent's
+receipt hash changes, reseal and stage its dependents with the new hash.
 
 `CAT_CAS` tape receipts, `EIGEN_HOLO` `.holo` weight receipts, `AGENTS/cat_chat`
 bundle receipts and `FORMULA` evidence receipts all share one schema

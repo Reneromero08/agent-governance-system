@@ -1,0 +1,203 @@
+"""Exact measurements, sealed JSON and cross-directory Git index regressions."""
+from __future__ import annotations
+
+from decimal import Decimal
+from fractions import Fraction
+import json
+from pathlib import Path
+from types import SimpleNamespace
+import sys
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import cli
+from formalgen import NumericalTestSpec, audit_evidence_file, certify_mechanism_with_evidence, find_lean_binary
+from formalgen.pipeline import run_numerical_test
+
+FORMULA = ROOT.parent / "FORMULA/active/v2_3"
+Q25 = FORMULA / "q25_sigma/q25_sigma.mechanism.json"
+Q07 = FORMULA / "q07_multiscale/q07_multiscale.mechanism.json"
+PARENT = Q25.parent / "results/evidence_q25.json"
+CHILD = Q07.parent / "results/evidence_q07.json"
+LIVE = pytest.mark.skipif(not find_lean_binary(), reason="requires the live Lean kernel")
+
+
+def measure(actual, predicted, tol=0):
+    return run_numerical_test(NumericalTestSpec("count", "count comparison", lambda: actual, predicted, tol))
+
+
+@pytest.mark.parametrize("expected,actual", [
+    (2**53, 2**53 + 1), (2**53 + 1, 2**53), (float(2**53), 2**53 + 1),
+    (-2**53, -2**53 - 1), (10**24 + 1, 10**24 + 2),
+])
+def test_large_integer_comparison_preserves_the_measured_difference(expected, actual):
+    row = measure(actual, expected)
+    assert not row["passed"] and row["relative_error"] > 0
+    assert row["actual"] == actual and row["predicted"] == expected
+    assert not measure(actual, expected, 1e-30)["passed"]
+    assert measure(actual, expected, 1e-12)["passed"]
+
+
+def test_invalid_or_lossy_measurements_do_not_create_bad_json():
+    for row in (measure(Decimal("1.00000000000000001"), 1),
+                measure(Fraction(10**18 + 1, 10**18), 1),
+                measure(1, float("nan")), measure(float("inf"), 0),
+                measure(0, 0, float("inf")), measure(1e308, -1e308)):
+        assert not row["passed"] and row["error"]
+        json.dumps(row, allow_nan=False)
+
+
+def test_extended_precision_cannot_round_into_a_pass():
+    np = pytest.importorskip("numpy")
+    value = np.longdouble("1.00000000000000001")
+    if value != 1:
+        assert not measure(value, 1)["passed"]
+    assert not measure(np.uint64(2**53 + 1), 2**53)["passed"]
+    assert measure(np.float32(0.5), 0.5)["passed"]
+
+
+@pytest.mark.parametrize("count", [Decimal("1e23"), Fraction(10**23)])
+def test_exact_whole_number_that_round_trips_as_float_text(count):
+    rounded = int(float(count))
+    assert rounded != count
+    for actual, predicted in ((count, rounded), (rounded, count)):
+        row = measure(actual, predicted)
+        assert not row["passed"] and row["relative_error"] > 0
+        assert row["actual"] == actual and row["predicted"] == predicted
+    assert measure(count, 10**23)["passed"]
+
+
+def test_out_of_range_integer_returns_a_serializable_failure():
+    limit = getattr(sys, "get_int_max_str_digits", lambda: 0)()
+    if limit:
+        row = measure(10**limit, 1)
+        assert not row["passed"] and row["error"]
+        json.dumps(row, allow_nan=False)
+
+
+@LIVE
+def test_exact_integer_survives_sealing_and_replay():
+    count = 2**53 + 1
+    spec = NumericalTestSpec("count", "exact count", lambda: count, count, 0)
+    sealed = certify_mechanism_with_evidence(Q25, {"count": count}, numerical_tests=(spec,))
+    row = sealed["formalgen_certification"]["numerical_results"][0]
+    assert row["actual"] == row["predicted"] == count
+    assert not audit_evidence_file(PARENT, read=lambda p: json.dumps(sealed) if p == PARENT else p.read_text())
+    mismatch = NumericalTestSpec("count", "exact count", lambda: count, count - 1, 0)
+    with pytest.raises(RuntimeError, match="rejected"):
+        certify_mechanism_with_evidence(Q25, {"count": count}, numerical_tests=(mismatch,))
+
+
+@pytest.mark.parametrize("damage", ["payload", "measurement", "metadata"])
+def test_evidence_rejects_lossy_numbers_and_uncommitted_metadata(damage):
+    raw = PARENT.read_text()
+    if damage == "metadata":
+        doc = json.loads(raw)
+        doc["formalgen_certification"]["numerical_status"] = "failed"
+        changed = json.dumps(doc)
+    else:
+        key = "known_answer_m00_p_hat" if damage == "payload" else "actual"
+        changed = raw.replace(f'"{key}": 1.0,', f'"{key}": 1.00000000000000001,', 1)
+    assert changed != raw
+    assert audit_evidence_file(PARENT, read=lambda p: changed if p == PARENT else p.read_text())
+    assert not audit_evidence_file(PARENT)
+
+
+@pytest.fixture
+def staged_pair(monkeypatch):
+    """Use real receipts but simulate the snapshot without changing the shared index."""
+    root = cli.repo_root()
+    files = {p: p.read_text() for p in (Q25, Q07, PARENT, CHILD)}
+
+    def read(path):
+        if path not in files:
+            raise FileNotFoundError(path)
+        return files[path]
+
+    def check(*paths):
+        names = [p.relative_to(root).as_posix() for p in paths]
+        monkeypatch.setattr(cli, "staged_paths", lambda _: names)
+        monkeypatch.setattr(cli, "_index_snapshot", lambda _: (files, read))
+        return cli.run_check([], changed=True, skip_corpus=True)
+
+    return files, check
+
+
+@LIVE
+def test_staged_parent_change_requires_relinking_the_unchanged_child(staged_pair):
+    files, check = staged_pair
+    assert check(PARENT)[0] == check(CHILD)[0] == 0
+    parent = certify_mechanism_with_evidence(Q25, {"run": 2})
+    files[PARENT] = json.dumps(parent)
+    code, report = check(PARENT)
+    assert code == 1 and any(CHILD.name in error and "upstream" in error for error in report["failures"])
+    files[CHILD] = json.dumps(certify_mechanism_with_evidence(
+        Q07, {"run": 2}, upstream_receipt_hash=parent["receipt"]["receipt_hash"]))
+    assert check(PARENT, CHILD)[0] == 0
+
+
+def test_staged_child_requires_verified_parent_in_index(staged_pair):
+    files, check = staged_pair
+    files[PARENT] = json.dumps({**json.loads(files[PARENT]), "unsealed": True})
+    assert check(CHILD)[0] == 1
+    files.pop(PARENT)
+    code, report = check(CHILD)
+    assert code == 1 and any("upstream" in error for error in report["failures"])
+
+
+def test_parent_removal_or_rename_checks_remaining_links(staged_pair):
+    files, check = staged_pair
+    original = files.pop(PARENT)
+    code, report = check(PARENT)
+    assert code == 1 and any(CHILD.name in error for error in report["failures"])
+    moved = PARENT.with_name("evidence_renamed.json")
+    files[moved] = original
+    assert check(PARENT, moved)[0] == 0
+    files.pop(moved)
+    files.pop(Q25)
+    assert check(moved, Q25)[0] == 1
+    files.pop(CHILD)
+    assert check(moved, Q25, CHILD)[0] == 0
+
+
+def test_staged_paths_include_both_names_on_rename(monkeypatch):
+    def diff(argv, **options):
+        assert "--no-renames" in argv and "--cached" in argv
+        assert not any(arg.startswith("--diff-filter=") and "D" not in arg for arg in argv)
+        return SimpleNamespace(returncode=0, stdout="old name.json\0new name.json\0")
+
+    monkeypatch.setattr(cli.subprocess, "run", diff)
+    assert cli.staged_paths(ROOT) == ["old name.json", "new name.json"]
+
+
+def test_archive_cannot_supply_a_missing_parent(staged_pair):
+    files, check = staged_pair
+    archive = Q25.parent / "_archive"
+    files[archive / Q25.name] = files[Q25]
+    files[archive / PARENT.name] = files.pop(PARENT)
+    code, report = check(CHILD)
+    assert code == 1 and report["evidence_custody"]["external_upstream"] == [str(CHILD)]
+    assert not report["staged_evidence"][0]["passed"]
+
+
+def test_removed_record_cannot_leave_an_orphaned_seal(staged_pair):
+    files, check = staged_pair
+    files.pop(Q07)
+    code, report = check(Q07)
+    assert code == 1 and any(CHILD.name in error for error in report["failures"])
+    files.pop(CHILD)
+    assert check(Q07, CHILD)[0] == 0
+
+
+@LIVE
+def test_valid_staged_seal_with_unknown_parent_is_rejected(staged_pair):
+    files, check = staged_pair
+    files[CHILD] = json.dumps(certify_mechanism_with_evidence(
+        Q07, {"run": 3}, upstream_receipt_hash="7" * 64))
+    code, report = check(CHILD)
+    assert code == 1 and report["evidence_custody"]["verified_seals"] == 2
+    assert report["evidence_custody"]["resolved_upstream"] == 0
+    assert "FG-REC-005" in report["failures"][0]

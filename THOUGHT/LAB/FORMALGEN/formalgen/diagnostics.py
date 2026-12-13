@@ -10,12 +10,13 @@ from __future__ import annotations
 
 import json
 import re
+from decimal import Decimal
 from pathlib import Path
 from typing import Any, Dict, List, Sequence
 
 from .compositional_graph import CompositionalGraph
 from .lean_certifier import generate_mechanism_lean
-from .loader import _reject_duplicate_json_keys, _reject_json_constant, mechanism_from_text
+from .loader import _as_float, _reject_duplicate_json_keys, _reject_json_constant, mechanism_from_text
 from .pipeline import (
     NumericalTestSpec, _load_receipt_module, evidence_receipt, registration_receipt,
     run_numerical_test, source_review,
@@ -49,6 +50,12 @@ def _check_seal(ef, data, read):
     cert, receipt = data["formalgen_certification"], data["receipt"]
     if not isinstance(cert, dict) or not isinstance(receipt, dict):
         raise ValueError("expected a certification and a receipt")
+    # The envelope is excluded from the payload hash. Only the fields
+    # reconstructed or explicitly checked below are covered by the v1 seal.
+    fields = {"mechanism_id", "mechanism_file", "accepted", "record_sha256", "lean_status",
+              "lean_lock_sha256", "mechanism_receipt_hash", "upstream_receipt_hash", "numerical_results"}
+    if cert.keys() != fields:
+        raise ValueError(f"missing or unexpected certification fields: {sorted(fields ^ cert.keys())}")
     name = cert["mechanism_file"]
     if not isinstance(name, str) or Path(name).name != name or not name.endswith(".mechanism.json"):
         raise ValueError("invalid mechanism filename")
@@ -115,6 +122,7 @@ def _inspect_evidence(ef, read, summary):
 
     try:
         data = json.loads(read(ef), object_pairs_hook=_reject_duplicate_json_keys,
+                          parse_float=lambda token: _as_float(Decimal(token), "evidence"),
                           parse_constant=_reject_json_constant)
         receipts = _extract_receipts(data)
         if not receipts:

@@ -18,6 +18,9 @@ import math
 import re
 import sys
 from dataclasses import dataclass
+from decimal import Decimal
+from fractions import Fraction
+from numbers import Integral, Real
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
@@ -167,9 +170,31 @@ def source_review(mech: MechanismRecord) -> SourceReviewVerdict:
 class NumericalTestSpec:
     test_id: str
     description: str
-    evaluator: Callable[[], float]
-    predicted: float
+    evaluator: Callable[[], int | float]
+    predicted: int | float
     rel_tol: float = 0.05
+
+
+def _receipt_number(value: object) -> int | float:
+    """Keep the v1 float encoding for small counts, preserving larger integers exactly."""
+    if not isinstance(value, (Real, Decimal)):
+        raise ValueError("expected a real number")
+    if isinstance(value, Integral) and abs(int(value)) >= 2**53:
+        count = int(value)
+        str(count)  # Check Python's decimal digit limit before adding it to the JSON result.
+        return count
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError("non-finite number")
+    # For example, 1e23 round-trips as text but the float is 8,388,608 short.
+    if isinstance(value, (Decimal, Fraction)) and abs(number) >= 2**53 and value == int(value):
+        return int(value)
+    # Decimal and rational inputs must survive the JSON spelling. Wider
+    # floating-point types must survive conversion to a Python float.
+    replayed = Fraction(str(number)) if isinstance(value, (Decimal, Fraction)) else number
+    if replayed != value:
+        raise ValueError("measurement loses precision in the receipt")
+    return number
 
 
 def run_numerical_test(spec: NumericalTestSpec) -> Dict[str, Any]:
@@ -177,34 +202,34 @@ def run_numerical_test(spec: NumericalTestSpec) -> Dict[str, Any]:
     result: Dict[str, Any] = {
         "test_id": spec.test_id,
         "description": spec.description,
-        "predicted": float(spec.predicted),
-        "rel_tol": float(spec.rel_tol),
+        "predicted": None,
+        "rel_tol": None,
         "actual": None,
         "relative_error": None,
         "passed": False,
         "error": None,
     }
-    if not math.isfinite(spec.predicted):
-        result["error"] = "predicted value is not finite"
-        return result
-    if not math.isfinite(spec.rel_tol) or spec.rel_tol < 0.0:
-        result["error"] = "rel_tol must be a finite non-negative number"
-        return result
-
     try:
-        actual = float(spec.evaluator())
-    except Exception as exc:  # noqa: BLE001 - measurement failures must fail closed, not crash
-        result["error"] = f"{type(exc).__name__}: {exc}"
-        return result
-    if not math.isfinite(actual):
-        result["error"] = "evaluator returned a non-finite value"
-        return result
+        predicted = result["predicted"] = _receipt_number(spec.predicted)
+        tolerance = result["rel_tol"] = _receipt_number(spec.rel_tol)
+        if tolerance < 0:
+            raise ValueError("rel_tol must be non-negative")
+        actual = result["actual"] = _receipt_number(spec.evaluator())
 
-    denominator = abs(spec.predicted) if spec.predicted != 0.0 else 1.0
-    relative_error = abs(actual - spec.predicted) / denominator
-    result["actual"] = actual
-    result["relative_error"] = relative_error
-    result["passed"] = relative_error <= spec.rel_tol
+        if isinstance(actual, int) or isinstance(predicted, int):
+            # Mixed float/int subtraction otherwise rounds the integer before
+            # taking the difference. Compare before rounding the displayed error.
+            error = abs(Fraction(actual) - Fraction(predicted)) / (abs(Fraction(predicted)) or 1)
+        else:
+            # Preserve the exact stored error for historical v1 receipts.
+            error = abs(actual - predicted) / (abs(predicted) or 1.0)
+        reported = float(error)
+        if not math.isfinite(reported):
+            raise ValueError("relative error is not finite")
+        result["relative_error"] = reported
+        result["passed"] = actual == predicted if tolerance == 0 else error <= tolerance
+    except Exception as exc:  # noqa: BLE001 - rejected measurements still need a serializable result
+        result["error"] = f"{type(exc).__name__}: {exc}"
     return result
 
 
