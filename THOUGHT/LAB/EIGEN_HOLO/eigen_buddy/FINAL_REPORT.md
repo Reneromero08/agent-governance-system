@@ -1,13 +1,39 @@
-# Native Eigen Architecture — Final Report
+# Eigen Buddy · Native Eigen Architecture
 
-**Date:** 2026-05-19
-**Status:** Phase 1 complete. 15/15 math curriculum, unified model, catalytic theory proven.
+**Active research.** Start with the [CPU checks](HANDOFF.md#7-quick-verification).
+Read the [open limitations](KNOWN_LIMITATIONS.md) before citing results and the
+[roadmap](ROADMAP.md#5-open-targets-each-with-a-falsifier) before planning a test.
+
+| Task | Start here |
+| --- | --- |
+| Process complex vectors | [NativeEigenCore](core/engine.py) returns complex vectors and batch coherence. [Attention](core/attention.py) exposes the imaginary scores `si`. |
+| Predict tokens | Import `NativeEigen` from [`_lib.native_eigen`](../../_lib/native_eigen.py) at the Lab root. [The local script](native_eigen.py) re-exports it and trains on WikiText when run. |
+| Follow Feral integration | [NativeEigenReasoner](feral/reasoner.py) implements the adapter. [Vector Brain](../../AGENTS/feral_resident/cognition/vector_brain.py) selects it with `FERAL_EIGEN=1`. |
+| Align embeddings | See the [Eigen-Spectrum Alignment Protocol](docs/ALIGNMENT_README.md), [implementation](_lib/alignment/) and [tests](alignment/tests/). |
+| Test a spectral projection | Run the [offline demo](alignment/examples/compress_llm.py) with `--demo`. The [shared codec](_lib/alignment/eigen_compress.py) also powers [HOLO's model adapter](../holo/weights/pipeline/03_adapter/README.md). |
+| Distill weights | [HOLO weights](../holo/weights/README.md) owns the [Qwen distiller](../holo/weights/pipeline/01_distill/distill_qwen.py). See the [input and output requirements](HANDOFF.md#3-distillation). |
+
+The [attention implementation](core/attention.py) uses a signed phase rotation.
+The [calculator](models/holographic_calc.py) reads
+products from a table. Learned multiplication in this calculator and catalytic
+restoration in native attention remain open.
 
 ---
 
+## Historical Phase 1 report · 2026-05-19
+
+The original status line claimed completion of 15/15 sections and a proof of
+catalytic behavior. The summary below says 14/15. Cite the individual results
+in sections 3 and 4. Section 7 records the original interpretation of phase
+reuse. Check the [current limitations](KNOWN_LIMITATIONS.md) before treating
+signal transport as restoration.
+
 ## 1. Executive Summary
 
-The Native Eigen architecture proves that a complex-plane transformer with Hermitian attention, phase accumulation, and geometric initialization can learn mathematical operations from arithmetic through graph theory. 14 of 15 sections pass at ≥90% accuracy. A unified model handles 7 domains simultaneously at 100% on 6 of 7. The phase channel (si matrix) is proven to be a catalytic substrate — it passes through attention layers unconsumed, enabling multi-step algorithmic computation via repeated rounds.
+The May summary reported that a complex-plane transformer with Hermitian
+attention, phase accumulation and geometric initialization passed 14 of 15
+sections at ≥90% accuracy. A unified model reached 100% on 6 of 7 domains.
+The team attributed multi-step computation to reuse of the phase channel.
 
 ## 2. Original Roadmap Completion
 
@@ -64,7 +90,7 @@ One architecture, 7 domains, 492K params. Domain-tag routing with per-section A/
 
 3. **Cramer structural bias** — for 2x2 systems, biasing attention heads toward specific token pairs (a1↔b2, a2↔b1, etc.) relieves Q/K routing burden. Without bias: 51%. With bias: 98.5%.
 
-4. **Catalytic rounds** — repeated attention passes on the same input deepen geodesics for iterative tasks. Sets: +45pp. Graphs: +61pp. The si matrix persists across rounds — phase is a reusable computational substrate.
+4. **Catalytic rounds** — the curriculum reported gains of 45 percentage points on sets and 61 on graphs with repeated attention passes.
 
 5. **Position encoding** — fixed sinusoidal complex phase rotation before attention. Without it, subtraction is 2% (model can't distinguish a-b from b-a). With it, 100%.
 
@@ -79,20 +105,20 @@ One architecture, 7 domains, 492K params. Domain-tag routing with per-section A/
 
 ## 7. Catalytic Phase Theory
 
-**Proven:** The si matrix (phase curvature from Q·K†) passes through attention layers unconsumed. Each layer borrows si, computes with it, and passes it forward. This IS the catalytic property — the same principle that makes CAT_CAS quantum simulator reversible.
-
-**Standard attention IS catalytic** — no special architecture needed. The Feistel rounds and catalytic rounds add computational depth by reusing weights on the same input, but the base mechanism was already there.
-
-**Phase rotation = reversible** — e^(iθ) undoes via e^(-iθ). The Core's PhaseAccumulator applies reversible rotations per layer. This is the atom's standing wave analogy — phase persists because rotation is unitary.
+The original argument treated reuse of `si` as catalytic and repeated Feistel
+rounds as extra depth. A [phase rotation](core/phase.py) has an inverse, but
+that alone leaves restoration of the whole state unverified. Check the
+state before and after each round in [CatalyticCore](core/catalytic_core.py).
 
 ## 8. Feral Resident Integration
 
-**NativeEigenReasoner** (`feral/reasoner.py`): Drop-in replacement for GeometricReasoner. Implements initialize/readout/navigate/entangle/superpose/project with the trained Core (d=64, +18.9% phase delta on Feral DB).
+[NativeEigenReasoner](feral/reasoner.py) uses MiniLM for initialization and
+readout, and the Core for multi-vector operations. The report measured
++18.9% phase delta on the Feral DB with the trained Core at d=64.
 
-**Wired into:**
-- `vector_brain.py` — FERAL_EIGEN=1 flag swaps GeometricReasoner → NativeEigenReasoner
-- `geometric_chat.py` — reasoner parameter accepts NativeEigenReasoner
-- `feral_daemon.py` — smash_chunk uses Core's E_with() for resonance measurement
+The [compatibility module](../../AGENTS/feral_resident/cognition/native_eigen_reasoner.py)
+loads this implementation. The [daemon](../../AGENTS/feral_resident/autonomic/feral_daemon.py)
+checks for `E_with()` when `FERAL_EIGEN=1`.
 
 **Feral DB:** 8904 vectors, 4381 edges, 99 paper sequences. Core trained on these geodesics at +74.3% phase delta (6x compression). Phase hops across concept-paper boundaries at +11.4%.
 
@@ -108,7 +134,10 @@ One architecture, 7 domains, 492K params. Domain-tag routing with per-section A/
 
 CUDA is available but not beneficial for current model sizes. Complex attention with batch=128, dim=64, 6 tokens runs faster on CPU (0.05s) than GPU (0.08s) due to kernel launch overhead. GPU would benefit at d ≥ 256, batch ≥ 512.
 
-## 11. Phase 2 Directions (ROADMAP_2)
+## 11. Original Phase 2 directions
+
+The [original plan](_archive/roadmaps_v1/ROADMAP_2.md) is archived. See the
+[unified roadmap](ROADMAP.md) for the current targets.
 
 1. **Holographic phase encoding** — operations as phase signatures on S1, zero-training computation
 2. **Modular generalization** — train on mod 2-12, test >90% on mod 13, 17, 19
@@ -120,7 +149,7 @@ CUDA is available but not beneficial for current model sizes. Complex attention 
 ## 12. Repository Structure
 
 ```
-THOUGHT/LAB/EIGEN_BUDDY/
+THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/
 ├── core/               # Physics engine
 │   ├── attention.py    # MultiHeadComplexAttention
 │   ├── curvature.py    # CurvatureModulator
@@ -149,9 +178,9 @@ THOUGHT/LAB/EIGEN_BUDDY/
 │   └── reasoner.py     # NativeEigenReasoner
 ├── proofs/             # Original mathematical proofs
 ├── config.json         # Centralized parameters
-├── HANDOFF.md          # Executable spec
-├── ROADMAP.md          # Phase 1 roadmap
-└── ROADMAP_2.md        # Phase 2 roadmap
+├── HANDOFF.md          # Setup and CPU checks
+├── KNOWN_LIMITATIONS.md # Open failures and closing conditions
+└── ROADMAP.md          # Unified plan
 ```
 
 ---

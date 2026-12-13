@@ -1,42 +1,54 @@
-# HANDOFF (CONSOLIDATED)
-
-Replaces HANDOFF.md (2026-05-18) and HANDOFF_V2.md (2026-05-19). Originals archived in _archive/handoffs/ and are historical only. Conflict order: KNOWN_LIMITATIONS.md, then FINAL_REPORT.md, then ROADMAP.md, then this file.
+# Eigen Buddy handoff
 
 ## 1. Read order
 
-1. ROADMAP.md: current state and open targets. 2. KNOWN_LIMITATIONS.md: what is broken and what is not. 3. FINAL_REPORT.md: curriculum evidence. 4. This file.
+Start with the [project guide and Phase 1 report](FINAL_REPORT.md).
+For conflicting research claims, give precedence to [known limitations](KNOWN_LIMITATIONS.md),
+then the report, then the [roadmap](ROADMAP.md), then this handoff.
+The [May 18](_archive/roadmaps_v1/HANDOFF.md) and
+[May 19](_archive/roadmaps_v1/HANDOFF_V2.md) handoffs are historical.
 
-## 2. What exists and works
+## 2. Code ownership
 
-- core/: NativeEigenCore (12K params), MultiHeadComplexAttention, ComplexPositionEncoding, CurvatureModulator, PhaseAccumulator, CatalyticFeistel, HybridCore, CatalyticCore. Stable.
-- models/: 15-section curriculum, unified 7-domain model (492K params, 6/7 at 100%), hologram_verify (scalar phase arithmetic confirmed), narrow (Unlock 3, +97% phase delta), contrastive scaffold.
-- training/: feral (Core trained on Feral geodesics, +74.3% phase delta), iterative, thermo (Kuramoto r monitor, polar noise injection).
-- feral/: NativeEigenReasoner, wired through FERAL_EIGEN=1 into vector_brain.py, geometric_chat.py, feral_daemon.py. The local copy is a fork; the canonical file is THOUGHT/LAB/FERAL_RESIDENT/cognition/native_eigen_reasoner.py and the fork must become an import.
-- distill/: distill_qwen.py (safetensor shards -> SVD K=128 -> phase angles on S^1 -> .holo), train/train_code.py (single-layer CatalyticLM, CE+Kuramoto, manual SGD; the only proven trainer), sandbox/ (torus_proof, three laws, no autograd), the VSA native-hologram scripts.
+- [`core`](core/__init__.py) exports `NativeEigenCore` for complex vectors.
+  The original handoff described a 12K-parameter configuration.
+  [`NativeEigen`](../../_lib/native_eigen.py) takes token IDs and returns logits.
+  The [training entry point](native_eigen.py) loads WikiText when run directly.
+- [`feral/reasoner.py`](feral/reasoner.py) owns `NativeEigenReasoner`.
+  [Vector Brain](../../AGENTS/feral_resident/cognition/vector_brain.py) selects it
+  via [Feral's import shim](../../AGENTS/feral_resident/cognition/native_eigen_reasoner.py)
+  with `FERAL_EIGEN=1`. Check the checkpoint before interpreting results.
+  A missing file or a mismatched `d` leaves the Core randomly initialized.
+- [ESAP](docs/ALIGNMENT_README.md) lives in [`_lib/alignment`](_lib/alignment/).
+  [`lib`](lib/__init__.py) supports older imports. [Procrustes](_lib/alignment/procrustes.py)
+  re-exports the shared AGS primitives.
+- [Models](models/) and [training scripts](training/) cover the curriculum,
+  Feral geodesics and thermodynamic cycling. See the [reported measurements](FINAL_REPORT.md)
+  for the original results.
 
-Measured numbers live in ROADMAP.md Section 1. Do not re-derive them; cite them.
+## 3. Distillation
 
-## 3. Where the distill artifacts live (pointer, not a copy)
+[HOLO weights](../holo/weights/README.md) maintains the [distiller](../holo/weights/pipeline/01_distill/distill_qwen.py),
+[history](../holo/weights/docs/LAB_HISTORY.md) and [manifest](../holo/weights/MANIFEST.md).
+Pass `--model` with a local safetensor shard directory and `--out` with a
+managed disk-backed Scratch destination outside it. Both arguments are required.
 
-Canonical location: EIGEN_HOLO/holo/weights/.
+At `--k 128` the distiller requests up to 128 singular components. It writes
+`eigenbuddy_distilled.holo.npz` and `eigenbuddy_distilled.json` under `--out`.
+This pair summarizes singular values and omits the vectors needed for weight
+reconstruction. For a restorable model use the [Eigen adapter](../holo/weights/pipeline/03_adapter/README.md).
+The historical [code trainer](distill/train/train_code.py)
+expects local artifacts, a Windows model path and CUDA.
 
-- distilled/eigenbuddy_distilled.holo.npz (1.6 MB, gitignored binary)
-- distilled/eigenbuddy_distilled.json (D_pr, k, dim, singular values)
-- LAB_HISTORY.md (canonical honest record)
-- MANIFEST.md (counts reconciled after the move, before any other move)
-- DEDUPE_REPORT.md (SHA-256 duplicate retirement, extend this method)
+## 4. Lessons from the original runs
 
-distill/ keeps scripts plus POINTER.md and nothing else. No script may read a local distilled/ directory; resolve the path through config/paths.json key weights_root. The weights tree is read after the move, not written.
-
-## 4. Load-bearing rules (violating these collapses accuracy)
-
-1. Separate operand embeddings for bilinear operations. Shared embeddings: 78% on multiplication; separate: 100% in the curriculum setting.
-2. Classification over regression for discrete answer spaces. Systems 85.4 -> 98.5; GCD 32 -> 100.
-3. Position encoding is mandatory. Without it subtraction is 2%; with it 100%.
+1. Separate operand embeddings raised curriculum multiplication from 78% to 100%.
+2. Classification raised systems from 85.4% to 98.5% and GCD from 32% to 100%.
+3. Position encoding raised subtraction from 2% to 100%.
 4. Cramer structural bias for multi-bilinear routing. Without bias 51%, with bias 98.5%.
-5. Catalytic rounds for iterative tasks. Sets +45pp, graphs +61pp; si persists across rounds.
-6. Standard attention is already catalytic in the carry sense. si passes through unconsumed.
-7. CPU beats GPU at d=64, batch=128, 6 tokens. GPU pays off at d >= 256, batch >= 512.
+5. The curriculum reported gains of 45 percentage points for sets and 61 for graphs with repeated rounds.
+6. [Native attention](core/attention.py) rotates values using `si`. A catalytic claim also requires a restoration check.
+7. The original CPU run beat the GPU at d=64, batch=128 and 6 tokens. A GPU advantage at d >= 256 and batch >= 512 was a prediction.
 
 ## 5. Do not modify
 
@@ -44,19 +56,35 @@ core/attention.py, core/engine.py, core/position.py, core/phase.py, models/math.
 
 ## 6. Next steps
 
-R1 first, one file: models/holographic_calc.py, read the odd component on multiplication. Then R5 (readout reads Re and Im). Then R3 (phase adjoint credit assignment) only after R1 and R5 report, because R3 needs a trustworthy readout before it can measure an error. All three are specified with falsifiers in ROADMAP.md Section 5.
+For R1, isolate the learned multiplication readout in [the calculator](models/holographic_calc.py)
+from its product table and per-operation parameters. For R5, compare matched
+real-only and complex readouts. Interpret R3 credit assignment only after
+both report. See the [targets and falsifiers](ROADMAP.md#5-open-targets-each-with-a-falsifier).
 
 ## 7. Quick verification
 
-python core/engine.py -> NativeEigenCore OK
-python models/math.py -> S1 100/100/100/98
-python models/push_s7.py -> S7 98.5
-python models/unified.py -> 6/7 domains at 100
+From `THOUGHT/LAB`, use the AGS Python environment with PyTorch, NumPy and pytest.
+Both commands use local inputs and need no model download.
+
+```sh
+../../.venv-linux/bin/python -B -m pytest -q -p no:cacheprovider EIGEN_HOLO/eigen_buddy/alignment/tests _refactor/test_native_eigen_contract.py
+../../.venv-linux/bin/python -IB EIGEN_HOLO/eigen_buddy/alignment/examples/compress_llm.py --demo
+```
+
+The first checks [ESAP](alignment/tests/) and [CPU equivalence to FORMULA Q12](../../_refactor/test_native_eigen_contract.py).
+The [second](alignment/examples/compress_llm.py) fits a projection on synthetic
+data, reports held-out error and estimates attention tensor sizes.
+Running `core/engine.py` alone only defines the class. The curriculum scripts train models.
 
 ## 8. Environment
 
-No drive letters. config/paths.json holds weights_root, data_root, feral_db, scratch. Windows absolute paths are a defect, not a convention, and are being removed across distill/ and core/.
+[Lab path resolution](../../_lib/env_paths.py) uses `THOUGHT_MODELS_DIR`,
+then `models_dir` in the optional Lab `.env.paths.json`, then `THOUGHT/LAB/_models`.
+The default Feral checkpoint is `eigen_buddy/feral.pt` under that root.
+[Local configuration](config.json) describes model and training parameters.
 
 ## 9. The one lesson
 
-Six forward-only attempts stalled at CE 12.42. One .backward() run reached 0.003. One attention-free VSA path reached state tracking and pointers. Do not relitigate this from memory; it is recorded, with numbers, in KNOWN_LIMITATIONS.md.
+Six forward-only attempts stalled at CE 12.42. One `.backward()` run reached
+0.003. One attention-free VSA path reached state tracking and pointers.
+See the [training comparison](ROADMAP.md#2-forward-only-versus-backprop-reconciled).

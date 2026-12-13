@@ -7,10 +7,10 @@ Modules:
     procrustes: Procrustes alignment and out-of-sample projection
     protocol: Protocol message types and operations
     handshake: ESAP handshake protocol (Spectral Convergence Theorem)
-    eigen_compress: LLM compression using Df discovery
+    eigen_compress: projection, weight archives and measured reconstruction
 
 Example:
-    >>> from eigen_alignment.lib import mds, procrustes, protocol
+    >>> from EIGEN_HOLO.eigen_buddy._lib.alignment import mds, procrustes, protocol
     >>>
     >>> # Compute MDS coordinates
     >>> D2 = mds.squared_distance_matrix(embeddings)
@@ -23,9 +23,9 @@ Example:
     >>> R, residual = procrustes.procrustes_align(X_source, X_target)
     >>>
     >>> # Compress LLM using Df discovery
-    >>> from eigen_alignment.lib.eigen_compress import EigenCompressor
+    >>> from EIGEN_HOLO.eigen_buddy._lib.alignment.eigen_compress import EigenCompressor
     >>> compressor = EigenCompressor.from_model(model)
-    >>> print(f"Effective rank: {compressor.effective_rank}")  # ~22
+    >>> print(compressor.effective_rank)
 """
 
 from . import mds
