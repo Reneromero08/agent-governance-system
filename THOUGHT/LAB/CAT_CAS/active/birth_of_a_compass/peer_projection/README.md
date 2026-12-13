@@ -115,9 +115,9 @@ already require. These questions suffice exactly when
 
     delta < 2*d   for every rival.
 
-This is a local completion criterion. The general minimum purchase
-with two or more faults remains open when informative questions and
-ordinary decisions can be interleaved.
+This is a local completion criterion. The [next study](../recovery_vote/README.md)
+uses early private checks to realize the projected minimum for every
+finite fault budget under these same assumptions.
 
 ## Verification
 

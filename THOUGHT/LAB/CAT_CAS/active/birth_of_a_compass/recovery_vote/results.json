@@ -1,0 +1,1414 @@
+{
+  "control": [
+    {
+      "disabled": {
+        "faults": [
+          10
+        ],
+        "log": [
+          [
+            "ask",
+            0,
+            1
+          ],
+          [
+            "edge",
+            2,
+            1,
+            1,
+            0
+          ],
+          [
+            "edge",
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            "edge",
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            "edge",
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            "edge",
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            "edge",
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            "leaf",
+            "label",
+            4,
+            1,
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        "outcome": "Unfunded private margin",
+        "raw": [
+          [
+            2,
+            3,
+            1,
+            10
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            11
+          ],
+          [
+            2,
+            2,
+            0,
+            12
+          ],
+          [
+            2,
+            2,
+            0,
+            13
+          ],
+          [
+            2,
+            2,
+            0,
+            14
+          ],
+          [
+            2,
+            2,
+            0,
+            15
+          ]
+        ],
+        "target": 0
+      },
+      "f": 2,
+      "good": {
+        "faults": [
+          10
+        ],
+        "log": [
+          [
+            "ask",
+            0,
+            1
+          ],
+          [
+            "edge",
+            2,
+            1,
+            0,
+            1
+          ],
+          [
+            "edge",
+            2,
+            1,
+            1,
+            0
+          ],
+          [
+            "edge",
+            2,
+            1,
+            1,
+            0
+          ],
+          [
+            "edge",
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            "edge",
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            "edge",
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            "leaf",
+            "peer",
+            0,
+            1,
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        "outcome": "correct",
+        "raw": [
+          [
+            2,
+            3,
+            1,
+            10
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            2,
+            6,
+            1,
+            11
+          ],
+          [
+            2,
+            14,
+            1,
+            12
+          ],
+          [
+            2,
+            10,
+            0,
+            13
+          ],
+          [
+            2,
+            2,
+            0,
+            14
+          ],
+          [
+            2,
+            2,
+            0,
+            15
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            2
+          ]
+        ],
+        "target": 0
+      },
+      "price": 16,
+      "prior": {
+        "insufficient": 1,
+        "new_only": 0,
+        "tested": 64,
+        "tight": 0
+      },
+      "replay": {
+        "assignments": 822,
+        "digest": "ecd573a41d6ab6260d7e8e77a1c1e38d518d8e26f9f568426e49e5f273951696",
+        "exhaustive": true,
+        "maximum": 13,
+        "minimum": 7
+      },
+      "table": [
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          4,
+          3,
+          4
+        ],
+        [
+          4,
+          8,
+          3
+        ]
+      ]
+    },
+    {
+      "f": 3,
+      "price": 22,
+      "prior": {
+        "insufficient": 1,
+        "new_only": 7,
+        "tested": 256,
+        "tight": 0
+      },
+      "replay": {
+        "assignments": 10764,
+        "digest": "2a12c6e6d7e965f9b62ee9072f6ad94486883e53d39028cfade8f2b43c93abb4",
+        "exhaustive": true,
+        "maximum": 19,
+        "minimum": 9
+      },
+      "table": [
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          4,
+          3,
+          8
+        ],
+        [
+          4,
+          4,
+          3
+        ]
+      ],
+      "twice": {
+        "faults": [
+          15
+        ],
+        "log": [
+          [
+            "edge",
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            "ask",
+            2,
+            1
+          ],
+          [
+            "ask",
+            0,
+            1
+          ],
+          [
+            "edge",
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            "edge",
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            "edge",
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            "edge",
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            "edge",
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            "edge",
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            "edge",
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            "leaf",
+            "peer",
+            0,
+            1,
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "outcome": "correct",
+        "raw": [
+          [
+            1,
+            3,
+            0,
+            7
+          ],
+          [
+            1,
+            6,
+            1,
+            8
+          ],
+          [
+            2,
+            3,
+            1,
+            15
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            1,
+            14,
+            1,
+            9
+          ],
+          [
+            1,
+            14,
+            1,
+            10
+          ],
+          [
+            1,
+            10,
+            0,
+            11
+          ],
+          [
+            1,
+            2,
+            0,
+            12
+          ],
+          [
+            1,
+            2,
+            0,
+            13
+          ],
+          [
+            1,
+            2,
+            0,
+            14
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            0,
+            3
+          ],
+          [
+            0,
+            2,
+            0,
+            4
+          ]
+        ],
+        "target": 0
+      }
+    },
+    {
+      "f": 4,
+      "price": 28,
+      "prior": {
+        "insufficient": 1,
+        "new_only": 9,
+        "tested": 1024,
+        "tight": 9
+      },
+      "replay": {
+        "assignments": 144948,
+        "digest": "2f7e9dc0d6097dea806317d37f2142e3f6cd64f27d40a51244a40500980a5b01",
+        "exhaustive": true,
+        "maximum": 25,
+        "minimum": 12
+      }
+    }
+  ],
+  "corners": {
+    "by_extra": {
+      "0": 2,
+      "1": 48,
+      "2": 336,
+      "3": 343
+    },
+    "digest": "b7df2265f4adc52ad14863cae4d6cc1e0c9c7563381541643c5b13813ed19e29",
+    "examples": {
+      "0": {
+        "check": {
+          "assignments": 3260,
+          "digest": "8afff1cfbe007fc8fecf99e4c409c3f313a5862b644282e81cdc2eaa7b4b3824",
+          "exhaustive": true,
+          "maximum": 15,
+          "minimum": 7
+        },
+        "copies": 25,
+        "f": 2,
+        "screened": 0,
+        "signals": [
+          4,
+          8,
+          8,
+          4,
+          4,
+          8
+        ]
+      },
+      "1": {
+        "check": {
+          "assignments": 3520,
+          "digest": "79850da67064689f596f0173b1b0ca427dc023bbe05951f878ae7abb7eb10130",
+          "exhaustive": true,
+          "maximum": 15,
+          "minimum": 7
+        },
+        "copies": 26,
+        "f": 2,
+        "screened": 0,
+        "signals": [
+          4,
+          4,
+          4,
+          8,
+          8,
+          4
+        ]
+      },
+      "2": {
+        "check": {
+          "assignments": 3790,
+          "digest": "3e6aac197f5bd432cc903cf5c96102bfe055385189ae76b0c104f5e3ef641a3a",
+          "exhaustive": true,
+          "maximum": 15,
+          "minimum": 7
+        },
+        "copies": 27,
+        "f": 2,
+        "screened": 0,
+        "signals": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          8
+        ]
+      },
+      "3": {
+        "check": {
+          "assignments": 4070,
+          "digest": "34b8e3f626523beb6850d31a46b601279b4f0f35fc32aa32af78b4cb3c0c1a65",
+          "exhaustive": true,
+          "maximum": 16,
+          "minimum": 7
+        },
+        "copies": 28,
+        "f": 2,
+        "screened": 0,
+        "signals": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    "totals": {
+      "bounds": 729,
+      "considered": 10214,
+      "entered": 729,
+      "exhaustive": 2844930,
+      "plans": 729,
+      "states": 224156
+    }
+  },
+  "geometry": {
+    "rows": [
+      {
+        "case": 0,
+        "check": {
+          "assignments": 12,
+          "digest": "6b95e35ed1df41da52045d0a39e0f1e5e46330f10ae820195e314afded24fe5f",
+          "exhaustive": true,
+          "maximum": 5,
+          "minimum": 2
+        },
+        "copies": 9,
+        "f": 0,
+        "screened": 0
+      },
+      {
+        "case": 0,
+        "check": {
+          "assignments": 252,
+          "digest": "a2328ebb3f0581ec35113fb734f23d7dbe473d22fecc84efa375dc67ef64a4c1",
+          "exhaustive": true,
+          "maximum": 12,
+          "minimum": 4
+        },
+        "copies": 20,
+        "f": 1,
+        "screened": 0
+      },
+      {
+        "case": 0,
+        "check": {
+          "assignments": 6348,
+          "digest": "24109b0d291d6943e966aeebaa300ff670dddaa9bfa8823370eac215021ccea0",
+          "exhaustive": true,
+          "maximum": 19,
+          "minimum": 7
+        },
+        "copies": 32,
+        "f": 2,
+        "screened": 0
+      },
+      {
+        "case": 1,
+        "check": {
+          "assignments": 22,
+          "digest": "aa402e8de1b08ce43a595969eed517b941745d18e734ce24a7aebad12211d789",
+          "exhaustive": true,
+          "maximum": 5,
+          "minimum": 4
+        },
+        "copies": 15,
+        "f": 0,
+        "screened": 0
+      },
+      {
+        "case": 1,
+        "check": {
+          "assignments": 792,
+          "digest": "cd684ac3100276b997d5e43ca4d58aa4c42b77d6c51cc87125b4ccbb36f45791",
+          "exhaustive": true,
+          "maximum": 11,
+          "minimum": 5
+        },
+        "copies": 35,
+        "f": 1,
+        "screened": 0
+      },
+      {
+        "case": 1,
+        "check": {
+          "assignments": 36388,
+          "digest": "d6729ef28a651bae7a5143f0cf3bb0d35135c1d54c814e3434733955fbfe904a",
+          "exhaustive": true,
+          "maximum": 23,
+          "minimum": 7
+        },
+        "copies": 57,
+        "f": 2,
+        "screened": 0
+      },
+      {
+        "case": 2,
+        "check": {
+          "assignments": 16,
+          "digest": "d95355ca0b765de3fc63c6902ee3e0aaf262bb797bb801a8292801f3e2d7a089",
+          "exhaustive": true,
+          "maximum": 5,
+          "minimum": 3
+        },
+        "copies": 11,
+        "f": 0,
+        "screened": 0
+      },
+      {
+        "case": 2,
+        "check": {
+          "assignments": 432,
+          "digest": "f295844f2527659b2dd00396b75216c51618cf1520679800e40be96a524f0da3",
+          "exhaustive": true,
+          "maximum": 13,
+          "minimum": 4
+        },
+        "copies": 26,
+        "f": 1,
+        "screened": 0
+      },
+      {
+        "case": 2,
+        "check": {
+          "assignments": 14464,
+          "digest": "84ce0446614434260a5a8a1d65fa6a7e076b31da7d0882418519243e4d3290e9",
+          "exhaustive": true,
+          "maximum": 24,
+          "minimum": 7
+        },
+        "copies": 42,
+        "f": 2,
+        "screened": 0
+      },
+      {
+        "case": 3,
+        "check": {
+          "assignments": 10,
+          "digest": "395d10d227cf138c4dece81783ce766a47efbea97cf255d3bd4daf85d854d40a",
+          "exhaustive": true,
+          "maximum": 5,
+          "minimum": 2
+        },
+        "copies": 8,
+        "f": 0,
+        "screened": 2
+      },
+      {
+        "case": 3,
+        "check": {
+          "assignments": 190,
+          "digest": "ef09e213f2f411abf5f0c04f8e566b5b37b9e57fa8b1e1daa06de2168aedf1bf",
+          "exhaustive": true,
+          "maximum": 11,
+          "minimum": 3
+        },
+        "copies": 18,
+        "f": 1,
+        "screened": 2
+      },
+      {
+        "case": 3,
+        "check": {
+          "assignments": 4070,
+          "digest": "a796853d04da2713f691acf50cd7b0379101412903219162e007ab70bfd55d6b",
+          "exhaustive": true,
+          "maximum": 18,
+          "minimum": 11
+        },
+        "copies": 28,
+        "f": 2,
+        "plan": {
+          "axes": [
+            0
+          ],
+          "f": 2,
+          "letters": [
+            [
+              8,
+              4
+            ],
+            [],
+            [],
+            [],
+            []
+          ],
+          "low": [
+            1,
+            2
+          ],
+          "screened": [
+            3,
+            4
+          ],
+          "stock": [
+            6,
+            5,
+            5,
+            6,
+            6
+          ],
+          "tree": [
+            0,
+            12,
+            [
+              0,
+              2,
+              [
+                0,
+                2,
+                [
+                  0,
+                  2,
+                  [
+                    "label",
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    [
+                      "label",
+                      0
+                    ],
+                    [
+                      0,
+                      2,
+                      [
+                        "label",
+                        0
+                      ],
+                      [
+                        "label",
+                        1
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  0,
+                  2,
+                  [
+                    0,
+                    2,
+                    [
+                      "label",
+                      0
+                    ],
+                    [
+                      0,
+                      2,
+                      [
+                        "label",
+                        0
+                      ],
+                      [
+                        "label",
+                        1
+                      ]
+                    ]
+                  ],
+                  [
+                    0,
+                    2,
+                    [
+                      0,
+                      2,
+                      [
+                        "label",
+                        0
+                      ],
+                      [
+                        "label",
+                        1
+                      ]
+                    ],
+                    [
+                      "label",
+                      1
+                    ]
+                  ]
+                ]
+              ],
+              [
+                0,
+                2,
+                [
+                  0,
+                  2,
+                  [
+                    0,
+                    2,
+                    [
+                      "label",
+                      0
+                    ],
+                    [
+                      0,
+                      2,
+                      [
+                        "label",
+                        0
+                      ],
+                      [
+                        "label",
+                        1
+                      ]
+                    ]
+                  ],
+                  [
+                    0,
+                    2,
+                    [
+                      0,
+                      2,
+                      [
+                        "label",
+                        0
+                      ],
+                      [
+                        "label",
+                        1
+                      ]
+                    ],
+                    [
+                      "label",
+                      1
+                    ]
+                  ]
+                ],
+                [
+                  0,
+                  2,
+                  [
+                    0,
+                    2,
+                    [
+                      0,
+                      2,
+                      [
+                        "label",
+                        0
+                      ],
+                      [
+                        "label",
+                        1
+                      ]
+                    ],
+                    [
+                      "label",
+                      1
+                    ]
+                  ],
+                  [
+                    "label",
+                    1
+                  ]
+                ]
+              ]
+            ],
+            [
+              0,
+              12,
+              [
+                0,
+                2,
+                [
+                  0,
+                  2,
+                  [
+                    "label",
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    [
+                      "label",
+                      0
+                    ],
+                    [
+                      "label",
+                      1
+                    ]
+                  ]
+                ],
+                [
+                  0,
+                  2,
+                  [
+                    0,
+                    2,
+                    [
+                      "label",
+                      0
+                    ],
+                    [
+                      "label",
+                      1
+                    ]
+                  ],
+                  [
+                    "label",
+                    1
+                  ]
+                ]
+              ],
+              [
+                0,
+                12,
+                [
+                  0,
+                  2,
+                  [
+                    "label",
+                    0
+                  ],
+                  [
+                    "label",
+                    1
+                  ]
+                ],
+                [
+                  0,
+                  8,
+                  [
+                    "peer",
+                    2
+                  ],
+                  [
+                    "peer",
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        },
+        "screened": 2,
+        "table": [
+          [
+            3,
+            8,
+            4,
+            8,
+            8
+          ],
+          [
+            4,
+            3,
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            3,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            3,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            4,
+            3
+          ]
+        ]
+      },
+      {
+        "case": 4,
+        "check": {
+          "assignments": 8,
+          "digest": "ce5c8c5412a10eacdd328632c3c6b58b200d5852010809bce5c4c3915046a120",
+          "exhaustive": true,
+          "maximum": 4,
+          "minimum": 2
+        },
+        "copies": 7,
+        "f": 0,
+        "screened": 3
+      },
+      {
+        "case": 4,
+        "check": {
+          "assignments": 128,
+          "digest": "eae1b0f35d542577c3871a46302efae41eba03b8acbc90058c462491ffe09cc7",
+          "exhaustive": true,
+          "maximum": 9,
+          "minimum": 3
+        },
+        "copies": 15,
+        "f": 1,
+        "screened": 3
+      },
+      {
+        "case": 4,
+        "check": {
+          "assignments": 2216,
+          "digest": "c8928c546b7ee47e5a3ce43857886cf099633b45d0ccff7768e14ac92aac2f2a",
+          "exhaustive": true,
+          "maximum": 15,
+          "minimum": 9
+        },
+        "copies": 23,
+        "f": 2,
+        "screened": 3
+      },
+      {
+        "case": 5,
+        "check": {
+          "assignments": 10,
+          "digest": "b67d777111f8f6236858ca10b285cd7290a43b944de9ac7b773ac1d7407963a0",
+          "exhaustive": true,
+          "maximum": 4,
+          "minimum": 3
+        },
+        "copies": 5,
+        "f": 0,
+        "screened": 0
+      },
+      {
+        "case": 5,
+        "check": {
+          "assignments": 160,
+          "digest": "571ec7b1e091e58f2df7e80c1039b7eaae02b3181df41730485fca52bf7acf73",
+          "exhaustive": true,
+          "maximum": 9,
+          "minimum": 4
+        },
+        "copies": 15,
+        "f": 1,
+        "screened": 0
+      },
+      {
+        "case": 5,
+        "check": {
+          "assignments": 3260,
+          "digest": "2b017153e32662a773f3890ec170fa1a3211aadc2cd536674c3dcb7e2bb8849c",
+          "exhaustive": true,
+          "maximum": 15,
+          "minimum": 7
+        },
+        "copies": 25,
+        "f": 2,
+        "screened": 0
+      },
+      {
+        "case": 0,
+        "check": {
+          "assignments": 71760,
+          "digest": "72d50329bc54cc2da3102f7364a8107ef398fb012a2648c3a41f88b32d7b42f2",
+          "exhaustive": true,
+          "maximum": 21,
+          "minimum": 10
+        },
+        "copies": 35,
+        "f": 3,
+        "screened": 0
+      },
+      {
+        "case": 1,
+        "check": {
+          "assignments": 91780,
+          "digest": "0cf9f5baa3435f050a656418b1d9d6739f137d8c7a7785fc39c09cb22db6823a",
+          "exhaustive": true,
+          "maximum": 20,
+          "minimum": 10
+        },
+        "copies": 38,
+        "f": 3,
+        "screened": 0
+      },
+      {
+        "case": 2,
+        "check": {
+          "assignments": 220,
+          "digest": "9c1d3d41b740ad71ed3213b599a0bc87829b6b7c0d74fa83c01b2d34918bb81d"
+        },
+        "copies": 79,
+        "f": 3,
+        "screened": 0
+      },
+      {
+        "case": 3,
+        "check": {
+          "assignments": 91780,
+          "digest": "18e1f957eda5f591d34c12881752fe9d0ead4bbaab573a19cd83ac26cf0752a0",
+          "exhaustive": true,
+          "maximum": 28,
+          "minimum": 14
+        },
+        "copies": 38,
+        "f": 3,
+        "screened": 2
+      },
+      {
+        "case": 4,
+        "check": {
+          "assignments": 120,
+          "digest": "6fcefbbfa46400a61a5d5b9e592793b039c39297b881747fa53c46f5c1ad4bab"
+        },
+        "copies": 47,
+        "f": 3,
+        "screened": 5
+      },
+      {
+        "case": 0,
+        "check": {
+          "assignments": 130,
+          "digest": "0a39c051cbb463d741ae5e6377f1011a16754f334272c6a8b38da2ef7181870c"
+        },
+        "copies": 45,
+        "f": 4,
+        "screened": 0
+      },
+      {
+        "case": 1,
+        "check": {
+          "assignments": 130,
+          "digest": "bd05014fecbf9592638aaad98f3366e9082c0fc2b4f2806a0da8d305bb912ea2"
+        },
+        "copies": 48,
+        "f": 4,
+        "screened": 0
+      },
+      {
+        "case": 2,
+        "check": {
+          "assignments": 286,
+          "digest": "311a32e2f72508b2875c434a0a6956d6483ed72deaa511d9a6a95a075be210e5"
+        },
+        "copies": 101,
+        "f": 4,
+        "screened": 0
+      },
+      {
+        "case": 3,
+        "check": {
+          "assignments": 130,
+          "digest": "295e22bafc092bb377ff6c377e1820b30fe1860b21edecea5a76e9f2a3f8c06f"
+        },
+        "copies": 48,
+        "f": 4,
+        "screened": 2
+      },
+      {
+        "case": 4,
+        "check": {
+          "assignments": 156,
+          "digest": "b00e536e546ceb8b4447f32c586dc00f324be8ffc5d95ed9036f22da167d8a42"
+        },
+        "copies": 59,
+        "f": 4,
+        "screened": 5
+      }
+    ],
+    "totals": {
+      "bounds": 16,
+      "comparisons": 12,
+      "considered": 157,
+      "entered": 30,
+      "exhaustive": 324098,
+      "plans": 28,
+      "sampled": 1172,
+      "states": 6311
+    }
+  },
+  "receipt": {
+    "packets": "296d22360bf7e756f2d1aacbae26435aa0d1c86b0f724c2647f45e89492172f7",
+    "registration": {
+      "bytes": 1488,
+      "changed": 189,
+      "ledger": "0efea79b895f1442625e2e5efbd82616eb80198f4432e2b7b11507f5cbabad1f",
+      "loans": 93
+    },
+    "tape": {
+      "bytes": 29078784,
+      "changed": 8850412,
+      "ledger": "fa763f52e5de5520d7fc479c5429294195f9f2ca028b104ee87f608194abc354",
+      "loans": 1543
+    }
+  },
+  "refused": [
+    "Changing peer letter",
+    "External alphabet",
+    "Negative fault allowance"
+  ],
+  "sources": {
+    "../peer_projection/margin.json": "1d378840123a6cd3bcf7c994d1d1e2eba8f64bc0f79c27d78b3e36abdda0bbe7",
+    "PROTOCOL.md": "82216f3994398a10a76ed584838c47a1e60e63f84e2e61b046527d575d9031c6",
+    "deploy.py": "73b865ed6e788ab4a6dc9a49428ff3175dd6994b52ef905ccb07befce89dcd26",
+    "experiment.py": "e08b09f0ccce4c3ebb4dc38021a10ee359ec66c58fbe3d58405c9b090cf4dfb7",
+    "purchase.py": "4613bde1d21dfa2314b384e87910b630d6834526631fc50ecb9bc5c858c32674",
+    "testbeds.py": "d3c4d5f6690571c44ffced4873e594625ad2a7aa88948675cc6cf91a4ecc851c"
+  },
+  "thresholds": {
+    "rows": [
+      {
+        "check": {
+          "assignments": 3036,
+          "digest": "b0c1ea861675548b8b013d1607b14278916ff8c2b5431ff5f1eaf78c164f9ab9",
+          "exhaustive": true,
+          "maximum": 28,
+          "minimum": 4
+        },
+        "copies": 68,
+        "diagonal": true,
+        "f": 1,
+        "screened": 0,
+        "seed": 12204641,
+        "side": 5
+      },
+      {
+        "check": {
+          "assignments": 3036,
+          "digest": "fe0b612d92a78f7fb0e366b751d014d90b74c5607c050472a7b46c281c9d4f3d",
+          "exhaustive": true,
+          "maximum": 28,
+          "minimum": 4
+        },
+        "copies": 68,
+        "diagonal": true,
+        "f": 1,
+        "screened": 0,
+        "seed": 12204642,
+        "side": 5
+      },
+      {
+        "check": {
+          "assignments": 3080,
+          "digest": "b13f32733973f5237df7d481bd9c1087180e5c95ab14c88d0dd15db0ea751c5e",
+          "exhaustive": true,
+          "maximum": 28,
+          "minimum": 4
+        },
+        "copies": 69,
+        "diagonal": false,
+        "f": 1,
+        "screened": 0,
+        "seed": 12204641,
+        "side": 5
+      },
+      {
+        "check": {
+          "assignments": 3080,
+          "digest": "7b87eceba6fda830dac1a746c73f900069a61e65029d5aa8eee4fb8d68e44393",
+          "exhaustive": true,
+          "maximum": 28,
+          "minimum": 4
+        },
+        "copies": 69,
+        "diagonal": false,
+        "f": 1,
+        "screened": 0,
+        "seed": 12204642,
+        "side": 5
+      },
+      {
+        "check": {
+          "assignments": 1036,
+          "digest": "2561d87f5114e19e04255f66f90ef6e3ffa4ac8532229e459aff9cd04018065b"
+        },
+        "copies": 372,
+        "diagonal": true,
+        "f": 2,
+        "screened": 0,
+        "seed": 12204651,
+        "side": 9
+      },
+      {
+        "check": {
+          "assignments": 1036,
+          "digest": "e8bd383a3927f9a5525ab180e6e12483f6f7718f25123f237c746dceacb467c6"
+        },
+        "copies": 372,
+        "diagonal": true,
+        "f": 2,
+        "screened": 0,
+        "seed": 12204652,
+        "side": 9
+      },
+      {
+        "check": {
+          "assignments": 1036,
+          "digest": "37f8268e8100219567495290cc4fefd914c8f930c20a484bf882763b5167b3c4"
+        },
+        "copies": 373,
+        "diagonal": false,
+        "f": 2,
+        "screened": 0,
+        "seed": 12204651,
+        "side": 9
+      },
+      {
+        "check": {
+          "assignments": 1036,
+          "digest": "9fc8b6b58a427aa5d4e41787cbff7fc3eedb98abe7e3fcfd2aac4d89a3ac317a"
+        },
+        "copies": 373,
+        "diagonal": false,
+        "f": 2,
+        "screened": 0,
+        "seed": 12204652,
+        "side": 9
+      }
+    ],
+    "totals": {
+      "bounds": 8,
+      "comparisons": 4,
+      "considered": 72,
+      "entered": 12,
+      "exhaustive": 12232,
+      "plans": 8,
+      "sampled": 4144,
+      "states": 2130
+    }
+  }
+}
