@@ -11,6 +11,7 @@ Implements FormalGen (arXiv:2611.41809v1):
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+import re
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from .schema import (
@@ -85,6 +86,14 @@ def identity_morphism(obj: ObjectSpec) -> MorphismSpec:
     )
 
 
+def _tensor_condition(expr: str, side: str) -> str:
+    """Rename operands on one side, preserving functions, qualifiers and decimal literals."""
+    return re.sub(
+        r"\b((?:(?:in|source|out)\.)?)([A-Za-z_]\w*)\b(?!\s*\()",
+        lambda m: f"{m[1]}{side}_{m[2]}", expr,
+    )
+
+
 def tensor_objects(obj_a: ObjectSpec, obj_b: ObjectSpec, tensor_id: Optional[str] = None) -> ObjectSpec:
     """Parallel composition (monoidal tensor product A (x) B) preserving disjoint field names."""
     tid = tensor_id or f"{obj_a.object_id}__x__{obj_b.object_id}"
@@ -118,7 +127,7 @@ def tensor_objects(obj_a: ObjectSpec, obj_b: ObjectSpec, tensor_id: Optional[str
                 )
             )
         for nlc in obj.nonlinear_constraints:
-            nonlin.append(NonlinearConstraint(expr=f"{prefix}:{nlc.expr}", description=nlc.description))
+            nonlin.append(replace(nlc, expr=_tensor_condition(nlc.expr, prefix)))
         if obj.witness is not None:
             for k, v in obj.witness:
                 witness_items.append((f"{prefix}_{k}", v))

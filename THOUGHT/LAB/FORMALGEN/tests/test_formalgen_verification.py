@@ -19,7 +19,7 @@ from formalgen import (
     MechanismRecord, MorphismSpec, NonlinearConstraint, ObjectSpec, assemble_domain_chain_proof,
     audit_evidence_file, audit_theory_directory, certify_point, check_joint_feasibility,
     fault_check_mutation, find_lean_binary, match_object_interfaces, record_obligations,
-    sha256_record, source_review,
+    diagonal_morphism, identity_morphism, sha256_record, source_review, tensor_objects,
 )
 from formalgen.loader import mechanism_from_json, mechanism_from_text, mechanism_to_json
 
@@ -132,6 +132,38 @@ def test_opaque_maps_still_enforce_independent_guards():
     with pytest.raises(ValueError, match="violates"):
         assemble_domain_chain_proof([m])
     assert assemble_domain_chain_proof([m], initial_state={"x": 1}).scope == "interface_witness"
+
+
+def test_tensor_qualifies_each_constraint_without_renaming_functions_or_exponents():
+    local = replace(obj("out"), nonlinear_constraints=(
+        NonlinearConstraint("x == sqrt(in.x ** 2) + 1e-12"),
+    ))
+    product = tensor_objects(local, local)
+    assert [c.expr for c in product.nonlinear_constraints] == [
+        f"{side}_x == sqrt(in.{side}_x ** 2) + 1e-12" for side in ("L", "R")
+    ]
+
+
+@LIVE_LEAN
+def test_identity_and_diagonal_preserve_both_nonlinear_spectra():
+    src = cli.get_mechanism_by_id("eigen_mds_spectrum").object_map()["centered_spectrum"]
+    dst, diag = diagonal_morphism(src)
+    ident = identity_morphism(src)
+    m = replace(model(src=src, dst=dst), morphisms=(ident, diag))
+    registration = record_obligations(m)
+    assert registration.evaluated_laws == [ident.morphism_id, diag.morphism_id]
+    proof = assemble_domain_chain_proof([m], internal_paths=[(ident.morphism_id, diag.morphism_id)])
+    assert proof.scope == "equation_witness"
+    assert proof.exact_states[-1] == {
+        f"{side}_{k}": v for side in ("L", "R") for k, v in proof.exact_states[0].items()
+    }
+    assert certify_point(proof.point_lean).status == "lean_kernel_verified"
+    damaged = replace(dst, witness=tuple(
+        (k, 1.0 if k == "R_participation_ratio" else v) for k, v in dst.witness))
+    with pytest.raises(ValueError, match="R_participation_ratio"):
+        record_obligations(replace(m, objects=(src, damaged)))
+    altered = replace(m, morphisms=(replace(diag, provenance="assumed"),))
+    assert record_obligations(altered).opaque_laws == [diag.morphism_id]
 
 
 def test_transfer_must_be_reachable_and_digest_commits_to_the_points():

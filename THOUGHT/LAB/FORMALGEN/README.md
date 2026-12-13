@@ -520,8 +520,11 @@ FORMALGEN/
 
 - `compose_path(path, morphisms, source)` - checks every `src == current` boundary
   and builds the nested symbolic expression `g(f(x))`.
-- `identity_morphism`, `tensor_objects` (monoidal product with `L_`/`R_` disjoint
-  renaming of fields, constraints and witnesses), `diagonal_morphism` (`(x, x)`).
+- `tensor_objects` gives each side its own `L_` or `R_` fields and renames
+  the operands of linear and nonlinear constraints. The generated
+  `identity_morphism` and `diagonal_morphism` keep their symbolic notation
+  and check each copied coordinate. An altered law or target layout cannot
+  reuse the original copy rule.
 - `validate_mechanism_diagram(mech)` checks identifiers, endpoints and path types.
 - `assemble_domain_chain_proof(mechanisms, initial_state=...)` uses the
   supplied first point or its declared witness and tracks each transfer.

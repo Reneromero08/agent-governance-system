@@ -618,6 +618,17 @@ end FormalGen.Point""")
         if measured is not None:
             return self._observed_point(record, law, src, target, measured)
         expression = law.law_expr
+        if expression in ("x", "(x, x)") and all(re.fullmatch(r"[A-Za-z_]\w*", name) for name in src):
+            # The constructors retain their symbolic notation for diagram
+            # replay. Only their exact laws and object layouts are copies.
+            from .composer import diagonal_morphism, identity_morphism
+
+            src_obj = record.object_map()[law.src]
+            if law == identity_morphism(src_obj) and target == src_obj:
+                expression = "; ".join(f"{f.name} = in.{f.name}" for f in src_obj.fields)
+            elif expression == "(x, x)" and (target, law) == diagonal_morphism(src_obj):
+                expression = "; ".join(f"{side}_{f.name} = in.{f.name}"
+                                       for side in ("L", "R") for f in src_obj.fields)
         model = _FINITE_MODELS.get(record.mechanism_id)
         if model and record.sha256() != model.digest:
             model = None
