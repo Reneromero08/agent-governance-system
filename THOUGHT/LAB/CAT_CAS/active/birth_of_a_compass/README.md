@@ -10,6 +10,10 @@ The strongest result is choosing according to the question. Two purchases
 made this task easy for several methods. The original resonance formula
 under the definitions tested here did not outperform cosine. Q31 stays open.
 
+[Related work on the Geometry of Knowability](RELATED_WORK.md) connects
+six studies to the Compass experiments on hidden structure, choosing a
+new measurement and teaching another observer how to use it.
+
 The [Lean and FormalGen verification](verification/README.md) proves the
 case below, recomputes the main training counts and checks the finite
 decision, transfer and restricted-access scores.
