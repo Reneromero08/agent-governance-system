@@ -1,0 +1,281 @@
+{
+  "controls": {
+    "distances": 1364904,
+    "plans": 192,
+    "positive_positions": 11520,
+    "reachable": 17372,
+    "recovered": 48,
+    "words": 18728
+  },
+  "disclosures": {
+    "by_packing": [
+      0,
+      61,
+      1134,
+      5835
+    ],
+    "prices": [
+      {
+        "bellman_states": 181,
+        "f": 0,
+        "guarantee": 36,
+        "price": 126,
+        "retained": 2
+      },
+      {
+        "bellman_states": 2267,
+        "f": 1,
+        "guarantee": 54,
+        "price": 253,
+        "retained": 3
+      },
+      {
+        "bellman_states": 2267,
+        "f": 2,
+        "guarantee": 54,
+        "price": 381,
+        "retained": 3
+      },
+      {
+        "bellman_states": 2267,
+        "f": 3,
+        "guarantee": 54,
+        "price": 509,
+        "retained": 3
+      }
+    ],
+    "records": 7030,
+    "worst_by_depth": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "graphs": {
+    "counts": {
+      "2": {
+        "1": 1,
+        "2": 1
+      },
+      "3": {
+        "1": 1,
+        "2": 6,
+        "3": 1
+      },
+      "4": {
+        "1": 1,
+        "2": 40,
+        "3": 22,
+        "4": 1
+      },
+      "5": {
+        "1": 1,
+        "2": 387,
+        "3": 570,
+        "4": 65,
+        "5": 1
+      }
+    },
+    "path": [
+      {
+        "assignments": 8,
+        "digest": "f8bb862688efedd9eddcc0e6eec13267b2ac4ab0a1bb4aaee4530f02e67b8223",
+        "max": 4,
+        "min": 2,
+        "paths": {
+          "core": 6,
+          "yes": 2
+        }
+      },
+      {
+        "assignments": 120,
+        "digest": "38815be6a2c94d0fb3c21e7ca949ed187e16feacfa8de47540c278a5a9aa8295",
+        "max": 9,
+        "min": 3,
+        "paths": {
+          "core": 78,
+          "yes": 42
+        }
+      },
+      {
+        "assignments": 2032,
+        "digest": "ac75c25e14ab7dca79758cf81542a842063bcc2cd6a1e5992062ff37fc24997f",
+        "max": 16,
+        "min": 9,
+        "paths": {
+          "core": 1146,
+          "yes": 886
+        }
+      },
+      {
+        "assignments": 36208,
+        "digest": "1ecbff3f83608e66fda38ca36b5e4e3a929bf69ac90c019745205173512e241c",
+        "max": 23,
+        "min": 12,
+        "paths": {
+          "core": 17712,
+          "yes": 18496
+        }
+      }
+    ],
+    "totals": {
+      "distances": 1644280,
+      "plans": 4392,
+      "positive_positions": 24840,
+      "reachable": 320907,
+      "words": 375960
+    },
+    "two_pivots": "declined"
+  },
+  "omissions": {
+    "(7, 18, 34)": 24,
+    "(8, 17, 35)": 6,
+    "(9, 17, 36)": 1,
+    "(9, 18, 36)": 1
+  },
+  "receipt": {
+    "packets": "b11bcef73454a940fbc28b3719076b0fa0b87f58212f1628d0aa3106d1c4c079",
+    "registration": {
+      "bytes": 1488,
+      "changed": 189,
+      "ledger": "0efea79b895f1442625e2e5efbd82616eb80198f4432e2b7b11507f5cbabad1f",
+      "loans": 93
+    },
+    "tape": {
+      "bytes": 914221384,
+      "changed": 257097017,
+      "ledger": "a49fd8f41d7bb71012cb3d7c889c4b89817b18450e81187bcdbfbad655f6c562",
+      "loans": 17363
+    }
+  },
+  "sources": {
+    "EXTENSION.md": "56b3f777de6301307f22d7df4e0e85fa828c11d3cd433b03285d6af1d97622a4",
+    "disclosures.py": "da015b350f2bfab4f8a19a4acf44c52dff76848bc1d1e84f5f1570588ae09964",
+    "packing.py": "69ee7ffd384839b326421ca3a2cc5a1390da6d03c9be787882425ac312474087",
+    "proof.json": "1e0fb4c65a36647fe8ee44099f9fc80e097bca3684f45b15e336148bdfdc89b7",
+    "screen.py": "e227e54f45ebd67535a271fe11c3cf68bf18548b60546d2b0e9f67a9c9d77f05"
+  },
+  "sparse": {
+    "cases": [
+      {
+        "checks": [
+          230,
+          122,
+          158,
+          2
+        ],
+        "replay": {
+          "assignments": 32512,
+          "corruption": "Pivot leaks the wiring",
+          "digest": "56f7566848a70d6d110af571891c1fe2750f8f5bbc897ff5d90e9e4f25d88912",
+          "max": 128,
+          "min": 3,
+          "paths": {
+            "core": 1072,
+            "yes": 31440
+          }
+        },
+        "retained": [
+          18,
+          13,
+          22,
+          39
+        ]
+      },
+      {
+        "checks": [
+          62,
+          234,
+          214,
+          2
+        ],
+        "replay": {
+          "assignments": 32512,
+          "corruption": "Pivot leaks the wiring",
+          "digest": "ff11b13e3a304d0cf83c524ba543a5c6cb91c276764834a85d28f38b751707b1",
+          "max": 128,
+          "min": 3,
+          "paths": {
+            "core": 1072,
+            "yes": 31440
+          }
+        },
+        "retained": [
+          49,
+          10,
+          29,
+          58
+        ]
+      }
+    ],
+    "totals": {
+      "assignments": 65024,
+      "distances": 3558,
+      "plans": 8,
+      "positive_positions": 1200,
+      "reachable": 592,
+      "words": 688
+    }
+  }
+}

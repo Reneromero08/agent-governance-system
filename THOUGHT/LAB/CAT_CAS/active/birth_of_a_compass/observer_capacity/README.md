@@ -29,6 +29,12 @@ fault allowance by one always cost exactly two extra copies per
 family. Here the controller can spend some of that added capacity
 to make a distinction that previously required a separate copy.
 
+**Follow-up.** [How much calibration is worth keeping?](PACKING.md)
+extends the rule to arbitrary overlaps at one receiver. In this tree,
+three deliberately retained assignments out of 63 still achieve 253.
+A blind observer may need 54 reliable disclosures to guarantee that
+price.
+
 ## What it discovered
 
 After calibration each observer knows which letters each target
