@@ -1,0 +1,14 @@
+{
+  "events": 256,
+  "hashes": {
+    "TEAMS.md": "d635c9c9b0a6e27fdea70d8579ab6b68ff5737c6606498a9ad51a01c233621f2",
+    "fleet.jsonl": "da70128e4f3142a81d56569e3990e1ba057c0a623a2330a3e8fab84b988ab877",
+    "freeze_teams.py": "c13c65e677a4ecadc1fcb97d5a432d3649c82bf3c9d8c1212aac1cdb60265bfa",
+    "transfer.json": "bbc6eb1cbc65a12e1249d5f6958256ce9e4fbb04355c4ec24d751044b0f4f9d7"
+  },
+  "sizes": [
+    8,
+    16,
+    32
+  ]
+}
