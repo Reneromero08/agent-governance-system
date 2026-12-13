@@ -1,0 +1,48 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "dependencies": {
+    "affineMid": [],
+    "byTwo": [
+      "propext",
+      "Quot.sound"
+    ],
+    "cancelMid": [
+      "propext",
+      "Quot.sound"
+    ],
+    "counterexample": [],
+    "fixedMid": [],
+    "heldOut": [],
+    "lowerDistinct": [],
+    "recoverSum": [],
+    "regularAction": [
+      "propext"
+    ],
+    "strideCells": [
+      "propext"
+    ],
+    "strideFive": [
+      "propext"
+    ],
+    "turnCells": [
+      "propext"
+    ],
+    "turnFive": [
+      "propext"
+    ],
+    "uniqueMid": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "generation": "FormalGen kernel verification and direct Lean",
+  "hashes": {
+    "Stride.lean": "b6d19e794e133da5cf27fc788cee1b2e52e34b0f8db6c20684285e90eaec8f78",
+    "audit.json": "32e557a8b1b444fb6361ee9414afe06067a15cbd78db02300f4714a29299e348",
+    "population.json": "ff0f6eef9e53b205046bd1d95f150cffc1f0a67a64e077e816d6cfc50c0950d8",
+    "proof_stride.py": "eb1928447c3f89a662aa9dfe6319510a92ef9cda00a9806d176b8684a6db8857",
+    "translation.json": "b233b7d9b7d1ac4128f7a2592b4b5278dd2d88733a691dea6e39f2011c29c617"
+  },
+  "lock": "828d654b534661e7b97ec3878fe8d54227d1fd8a9451fd6dfd7c0fe93fef6ebe",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

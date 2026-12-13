@@ -1,0 +1,44 @@
+{
+  "fresh": {
+    "charts": 48,
+    "exact": 40
+  },
+  "hashes": {
+    "audit_stride.py": "4f75b23cb0394a4d5d63559250a7147867d957497c760f2b81a3999d92270d19",
+    "scores.json": "a8ce106a0e493df8fcc804306a47d57d90f5c6832f58f163126dbf3d6d472899",
+    "translation.json": "b233b7d9b7d1ac4128f7a2592b4b5278dd2d88733a691dea6e39f2011c29c617"
+  },
+  "imports": {
+    "operations.py": [
+      "itertools"
+    ],
+    "relations.py": [
+      "functools",
+      "itertools",
+      "math",
+      "numpy"
+    ]
+  },
+  "lower": {
+    "binary_words": 2048,
+    "displacements": 11,
+    "ordered_pairs": 110
+  },
+  "pricing": {
+    "actions": 475200,
+    "exact": [
+      [
+        8192,
+        24
+      ],
+      [
+        32768,
+        40
+      ],
+      [
+        131072,
+        40
+      ]
+    ]
+  }
+}

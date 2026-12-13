@@ -336,6 +336,14 @@ isolates arrangement from counts. On fresh scrambled paths it recognized
 count-only agreement in 341 of 352 cases and improved predictions on
 new words, at the cost of more readings.
 
+[Arithmetic from anonymous marks](hidden_stride/README.md) hides the
+order of both readers' sites and changes the step size on every trial.
+Pairs show no arrangement signal in this case. Triples split into two
+classes, and the learned maps determine a midpoint table under a
+symmetry assumption. Independently trained readers translated all nine
+remaining names from two trusted matches in twelve device pairings.
+An explicit four-site example defeats every three-site summary tested.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

@@ -1,0 +1,349 @@
+{
+  "arbitrary": 362880,
+  "charts": [
+    [
+      8,
+      "Stride",
+      0
+    ],
+    [
+      8,
+      "Turn",
+      2
+    ],
+    [
+      8,
+      "Flip",
+      4
+    ],
+    [
+      9,
+      "Stride",
+      1
+    ],
+    [
+      9,
+      "Turn",
+      2
+    ],
+    [
+      9,
+      "Flip",
+      3
+    ],
+    [
+      10,
+      "Flip",
+      0
+    ],
+    [
+      10,
+      "Turn",
+      1
+    ],
+    [
+      10,
+      "Stride",
+      2
+    ],
+    [
+      11,
+      "Flip",
+      0
+    ],
+    [
+      11,
+      "Turn",
+      1
+    ],
+    [
+      11,
+      "Stride",
+      3
+    ],
+    [
+      12,
+      "Stride",
+      2
+    ],
+    [
+      12,
+      "Flip",
+      3
+    ],
+    [
+      12,
+      "Turn",
+      4
+    ],
+    [
+      13,
+      "Stride",
+      0
+    ],
+    [
+      13,
+      "Flip",
+      3
+    ],
+    [
+      13,
+      "Turn",
+      4
+    ],
+    [
+      14,
+      "Stride",
+      1
+    ],
+    [
+      14,
+      "Turn",
+      2
+    ],
+    [
+      14,
+      "Flip",
+      3
+    ],
+    [
+      15,
+      "Flip",
+      0
+    ],
+    [
+      15,
+      "Turn",
+      2
+    ],
+    [
+      15,
+      "Stride",
+      3
+    ]
+  ],
+  "correct": 1320,
+  "hashes": {
+    "table_lock.json": "d4d54a77ae720c5f0fba055083957985fd9949ffd980377854fccaadcc110ee8",
+    "translate_stride.py": "b2e70dc1b66eda3ff539f58ca78082b983e04a8fd0b5d8b38a0a1ac9f597f479"
+  },
+  "held_out": 11880,
+  "links": [
+    {
+      "counts": [
+        [
+          110,
+          10,
+          1
+        ]
+      ],
+      "end": 9,
+      "exact": 110,
+      "held_out": 990,
+      "start": 8,
+      "target": "Turn"
+    },
+    {
+      "counts": [
+        [
+          110,
+          10,
+          1
+        ]
+      ],
+      "end": 9,
+      "exact": 110,
+      "held_out": 990,
+      "start": 8,
+      "target": "Flip"
+    },
+    {
+      "counts": [
+        [
+          110,
+          10,
+          1
+        ]
+      ],
+      "end": 9,
+      "exact": 110,
+      "held_out": 990,
+      "start": 8,
+      "target": "Stride"
+    },
+    {
+      "counts": [
+        [
+          110,
+          10,
+          1
+        ]
+      ],
+      "end": 11,
+      "exact": 110,
+      "held_out": 990,
+      "start": 10,
+      "target": "Turn"
+    },
+    {
+      "counts": [
+        [
+          110,
+          10,
+          1
+        ]
+      ],
+      "end": 11,
+      "exact": 110,
+      "held_out": 990,
+      "start": 10,
+      "target": "Flip"
+    },
+    {
+      "counts": [
+        [
+          110,
+          10,
+          1
+        ]
+      ],
+      "end": 11,
+      "exact": 110,
+      "held_out": 990,
+      "start": 10,
+      "target": "Stride"
+    },
+    {
+      "counts": [
+        [
+          110,
+          10,
+          1
+        ]
+      ],
+      "end": 13,
+      "exact": 110,
+      "held_out": 990,
+      "start": 12,
+      "target": "Turn"
+    },
+    {
+      "counts": [
+        [
+          110,
+          10,
+          1
+        ]
+      ],
+      "end": 13,
+      "exact": 110,
+      "held_out": 990,
+      "start": 12,
+      "target": "Flip"
+    },
+    {
+      "counts": [
+        [
+          110,
+          10,
+          1
+        ]
+      ],
+      "end": 13,
+      "exact": 110,
+      "held_out": 990,
+      "start": 12,
+      "target": "Stride"
+    },
+    {
+      "counts": [
+        [
+          110,
+          10,
+          1
+        ]
+      ],
+      "end": 15,
+      "exact": 110,
+      "held_out": 990,
+      "start": 14,
+      "target": "Turn"
+    },
+    {
+      "counts": [
+        [
+          110,
+          10,
+          1
+        ]
+      ],
+      "end": 15,
+      "exact": 110,
+      "held_out": 990,
+      "start": 14,
+      "target": "Flip"
+    },
+    {
+      "counts": [
+        [
+          110,
+          10,
+          1
+        ]
+      ],
+      "end": 15,
+      "exact": 110,
+      "held_out": 990,
+      "start": 14,
+      "target": "Stride"
+    }
+  ],
+  "orders": {
+    "Flip": {
+      "2": 8
+    },
+    "Free": {
+      "decline": 8
+    },
+    "Shuffle": {
+      "decline": 8
+    },
+    "Stride": {
+      "3": 8
+    },
+    "Turn": {
+      "2": 8
+    }
+  },
+  "planned": 1320,
+  "profiles": {
+    "directed": 188,
+    "prefix_three": 102,
+    "shapes": 126,
+    "variants": [
+      [
+        3,
+        [
+          [
+            100,
+            5
+          ],
+          [
+            102,
+            5
+          ]
+        ]
+      ],
+      [
+        4,
+        [
+          [
+            126,
+            5
+          ]
+        ]
+      ]
+    ]
+  },
+  "tables": 48
+}
