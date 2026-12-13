@@ -1,0 +1,13 @@
+{
+  "hashes": {
+    "../repair_geometry/SHA256SUMS": "f4fe28fcf31df3795f61770399da480ab3e657c860293e6c1e94922c833f2cfe",
+    "../repair_geometry/proofs.json": "c794b12b76eb3e039d17a523d14913b71d5c39e9931a9b17a2b5fd741eefa05f",
+    "PROTOCOL.md": "ee5c058d011ae129be8982a4d817f1f8fac472ff46027608aee0500ff9eb3cf1",
+    "freeze_validation.py": "bbccb46d6ed8742112b2111a38036299be54c3145f82330e429725dbb7f245ce",
+    "predictions.jsonl": "d69e3b6fed6dc6cfb53235b30c38eb65734bb01fcc8b479165a969c0986db5b3",
+    "validate_law.py": "66e8936704b95a8ea8ef64b3e60d2a56930d56f5601f3feda604c5f3fdb51860",
+    "validation_source.py": "ca4cabd8f00e6749d0323fb95123a538bd68856e0e1dddf40bdb8e02565b100d"
+  },
+  "panels": 144,
+  "pins": 687
+}
