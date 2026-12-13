@@ -128,6 +128,24 @@ The next challenge is to recognize this conflict in paid training
 receipts and learn which order will expose a difference. The retrospective
 inventory stays outside fitting.
 
+## The order that makes evidence useful
+
+With the decisive old catalogue withheld, the [order learner](order_of_a_probe/REPORT.md)
+found a conflict in its training history. It selected 72 predictors
+and retained them all in inherited EIGEN_BUDDY weights. The first
+encoding failed. The supplied retry with two bits per prompt worked.
+On mixed devices it found 192 decisive trials in 192 attempts against
+92 with the prior ranking. Averaging over orders reduced that to 92.
+A simple gap calculation also achieved 192.
+
+None of the available pairs worked on 64 other devices. On 57, no
+product of any number of existing signs could do it, even though a
+different binary combination of their inputs could. A majority vote
+already solved every downstream task. Next, let the reader detect
+when multiplication is insufficient and learn a new operation. Keep
+the older verified reader, this branch and all unresolved explanations.
+Use fresh development receipts. Do not train on the closure audit.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
