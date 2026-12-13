@@ -70,6 +70,12 @@ def cross_project(ref):
     """Keep each short research link conditional on its own note and reviewed report."""
     lines = []
     for rev, name, note, label, description, finding in (
+        ("c28bc245", "HANDOFF", "Roadmap/Formula V4/Phase 4/Phase 4b Cybernetic Truth",
+         "Shared symbols", "One-way communication",
+         "one selected paired episode settled BABB. The certainty message shrank "
+         "from three bits to one with a pre-agreed receiver record. Context matters "
+         "for @C too. All 31 historical texts verified at 03ac3b12, only seven "
+         "at the recorded paths in the checkout tested."),
         ("3ac25b79", "OBSERVABILITY", "Core/Canon/\u2665 Topological Sensors of Catalytic Boundaries",
          "Invariant extraction", "Compass sender accuracy",
          "across repeated events with a fixed claim, the population law of four replies "

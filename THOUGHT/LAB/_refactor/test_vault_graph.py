@@ -33,14 +33,18 @@ class VaultTests(unittest.TestCase):
 
     def test_cross_project_card_skips_missing_notes_and_flags_new_evidence(self):
         with patch.object(vault_results, "git", return_value="100644 blob example"), \
-             patch.object(vault_results, "read_note", side_effect=[True, True, True, None] * 2), \
-             patch.object(vault_results, "blob", side_effect=["a", "a"] * 3 + ["b", "a"] * 3):
+             patch.object(vault_results, "read_note", side_effect=[True]*4 + [None]) as note, \
+             patch.object(vault_results, "blob", return_value="a") as blob:
             text = " ".join(vault_results.cross_project("HEAD"))
+            self.assertIn("31 historical texts", text)
             self.assertIn("packet 58", text)
             self.assertIn("230 sparse shapes", text)
             self.assertIn("507 likelihood groups", text)
             self.assertNotIn("Torus harmonics", text)
+            note.side_effect = [True]*4 + [None]
+            blob.side_effect = lambda rev, path: rev
             stale = " ".join(vault_results.cross_project("HEAD"))
+            self.assertNotIn("31 historical texts", stale)
             self.assertNotIn("packet 58", stale)
             self.assertNotIn("230 sparse shapes", stale)
             self.assertNotIn("507 likelihood groups", stale)
