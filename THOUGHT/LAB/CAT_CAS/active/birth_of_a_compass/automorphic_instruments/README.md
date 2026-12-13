@@ -135,6 +135,15 @@ excluded all four tested partial products even with variable
 weights. The pair was selected on this panel. [Replay](one_digit/REPLAY208.md)
 includes the integration journal and Lean and FormalGen checks.
 
+On [210–212](one_digit/BAND210.md), the wave and gas test passed 28/32
+on the original search and 31/32 with three retries. A separate
+wave comparison failed on state 17. The correction at 103
+transferred. The old fixed gas pair failed. [One state](one_digit/ADVICE210.md)
+needed only a bit about the rival's length to let one reading
+do the work of two. Across both usable panels every fixed pair
+fails, while three sites suffice. See the [two tables](one_digit/ADVICE210.png)
+and [replay](one_digit/REPLAY210.md).
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
