@@ -66,6 +66,38 @@ def recent(ref):
                 return
 
 
+def cross_project(ref):
+    """Keep each short research link conditional on its own note and reviewed report."""
+    lines = []
+    for rev, name, note, label, description in (
+        ("67136c05", "COMPASS_COMPRESSION", "Core/Canon/\u2665 Holo Format",
+         "Holo and projection", "Compass reply compression"),
+        ("7d488c61", "CLOCK_SPECTRUM", "Core/\u2665 Torus Is The Key",
+         "Torus harmonics", "Compass pair spacings"),
+    ):
+        path = "_refactor/" + name + ".md"
+        report = LAB / path
+        if (not git("ls-tree", ref, "--", path).startswith("100644 blob ")
+                or report.resolve() != report or not report.is_file()
+                or not read_note(VAULT, VAULT / (note + ".md"))):
+            continue
+        if not lines:
+            lines.extend(["", "## Cross-project evidence"])
+        link = f"[[AGI/AGS/CAT_CAS/{note}|{label}]] and [{description}]({report.as_uri()})"
+        if blob(ref, path) != blob(rev, path):
+            result = f"Review report changes since `{rev}`."
+        elif name == "COMPASS_COMPRESSION":
+            result = (f"At `{rev}`, 507 likelihood groups reproduced all 960 sessions exactly. "
+                      "With 34 groups, local alarms fell from 106 to 104 in 128 fresh cases "
+                      "at the same sensor cost.")
+        else:
+            result = (f"At `{rev}`, four distances plus count preserve all 126 eleven-site "
+                      "shapes. Even the complete profile loses distinctions on the 22-site "
+                      "eight-mark control.")
+        lines.extend(["", f"{link} \u00b7 {result}"])
+    return lines
+
+
 def render():
     if (LAB / ".agent-root").read_text().strip() != "ags-lab-root-v1" or git("rev-parse", "--show-toplevel") != str(LAB.parents[1]):
         raise ValueError("Unexpected Lab boundary")
@@ -99,23 +131,12 @@ identifies a source revision. It does not certify an experiment.
         message = "Source revisions match the reviewed card."
         if changed:
             message = "Review changes in " + ", ".join("`" + p + "`" for p in changed) + "."
-        lines.append(f"- [[AGI/AGS/CAT_CAS/Architecture/Live Repo/{title}|{title}]] · {message}")
-    evidence = "_refactor/CLOCK_SPECTRUM.md"
-    torus = "Core/\u2665 Torus Is The Key"
-    if (git("ls-tree", ref, "--", evidence).startswith("100644 blob ")
-            and (LAB / evidence).resolve() == LAB / evidence and (LAB / evidence).is_file()
-            and read_note(VAULT, VAULT / (torus + ".md"))):
-        lines.extend(["", "## Cross-project evidence", "",
-                      f"[[AGI/AGS/CAT_CAS/{torus}|Torus harmonics]] and "
-                      f"[Compass pair spacings]({(LAB / evidence).as_uri()}) "
-                      "share a test of what remains after a shift or reversal. "
-                      "At `7d488c61`, four distances plus count preserve all 126 "
-                      "eleven-site shapes. Even the complete profile loses distinctions "
-                      "on the 22-site eight-mark control."])
+        lines.append(f"- [[AGI/AGS/CAT_CAS/Architecture/Live Repo/{title}|{title}]] \u00b7 {message}")
+    lines.extend(cross_project(ref))
     lines.extend(["", "## Recent reports", "", "| Report | Commit |", "| --- | --- |"])
     for rev, path in rows:
         label = path.removeprefix(COMPASS).removeprefix("_refactor/").removesuffix("/README.md")
-        label = label.removesuffix(".md").replace("_", " ").replace("/", " · ").title()
+        label = label.removesuffix(".md").replace("_", " ").replace("/", " \u00b7 ").title()
         if path == COMPASS + "README.md":
             label = "Compass overview"
         lines.append(f"| [{label}]({(LAB / path).as_uri()}) | `{rev[:8]}` |")

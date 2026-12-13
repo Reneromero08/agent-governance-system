@@ -33,6 +33,28 @@ class DiscoveryTests(unittest.TestCase):
     def find(self, **kwargs):
         return c.discover(self.db, self.seed.relative_to(c.LAB), lambda *_: True, **kwargs)
 
+    def test_measurement_compression_vault_bridge(self):
+        self.add(self.seed, "# sensor channels\ninfo = score.T @ (p[:, None]*score)\n")
+        self.add(Path("vault/Core/Geometry.md"), "projection boundary\nphase channel is absent")
+        self.add(Path("vault/Core/Weak.md"), "phase loss")
+        lead, = self.find(vault_slot=True)
+        self.assertEqual(lead["kind"], "transfer")
+        self.assertEqual(lead["source"]["lines"], {"sensor": 1, "fisher": 2})
+        self.assertEqual(lead["target"]["path"], "vault/Core/Geometry.md")
+        self.assertEqual(self.find(against=self.seed), [])
+        self.add(Path("vault/Architecture/Older.md"), "projection boundary and phase loss")
+        priority = {"vault/Core/Geometry.md": 2, "vault/Architecture/Older.md": 1}
+        ranked, = self.find(vault_slot=True, importance=priority, limit=1)
+        self.assertEqual(ranked["target"]["path"], "vault/Core/Geometry.md")
+
+    def test_identifiability_requires_sensor_context(self):
+        self.add(self.seed, "# identifiable response law")
+        self.add(self.target, "# Fisher information and sufficient statistics")
+        self.add(c.LAB / "AGENTS/x/noise.py", "# fisher test, response log")
+        lead, = self.find()
+        self.assertEqual(lead["kind"], "transfer")
+        self.assertEqual(lead["target"]["path"], str(self.target))
+
     def test_transfer_requires_coherent_evidence_across_projects(self):
         self.add(self.seed, "def joint(a, shift):\n    return a ^ shift\n", False)
         self.add(c.COMPASS / "other/near.py", "import fwht")

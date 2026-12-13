@@ -47,8 +47,9 @@ def resolve_wiki(value, paths, short):
     key = key.removeprefix(PREFIX).removesuffix(".md").casefold()
     if key in paths:
         return paths[key]
-    # Never pull in a namesake from a different directory for a qualified link.
-    if "/" not in key and len(short.get(key, ())) == 1:
+    # An old qualified path must be a unique explicit alias in full.
+    # Never strip its parent to match a namesake in a different directory.
+    if len(short.get(key, ())) == 1:
         return next(iter(short[key]))
     return None
 

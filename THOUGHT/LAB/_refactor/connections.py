@@ -36,6 +36,7 @@ TERMS = {
     "orthogonal": r"orthogon(?:al|ality)|orthonormal|gram_schmidt",
     "spectrum": r"eigenvalues?|eigenvectors?|eigh|eigvalsh|spectral",
     "fourier": r"fft|ifft|rfft|fourier|dft|ntt", "convolution": r"convol(?:ve|ution)",
+    "measurement_compression": r"measurement_compression|sufficient_statistics?|projection_boundary",
     "circulant": r"circulant|toeplitz|cyclic_shift", "projection": r"projectors?|projections?",
     "sparse": r"sparse|sparsity", "quantization": r"quantiz(?:e|ed|ation)|int4|int8",
     "residual": r"residuals?|error_feedback", "entropy": r"entropy|mutual_information",
@@ -48,6 +49,11 @@ TERMS = {
     "cover": r"hitting_sets?|set_cover", "sat": r"cnf|3sat|dpll",
     "minimax": r"minimax|adversarial", "bounds": r"lower_bound|upper_bound",
     "likelihood": r"likelihood_ratio", "threshold": r"threshold",
+    # Also recognize the weighted score Gram matrix in calibrated detectors.
+    "fisher": r"fisher_(?:information|matrix|metric)|score\.t_*@_*\(_*p\[:,_*none\]_*\*_*score_*\)",
+    "identifiability": r"identifiability|identifiable|missing_directions|full_rank_(?:actions?|interventions?)",
+    "sensor": r"sensor_channels?|response_law",
+    "phase_loss": r"phase_channel_is_absent|discarded_phase|phase_loss|loss_of_phase",
     "neighborhoods": r"neighbou?rhoods?", "unanimity": r"unanimous|unanimity",
 }
 PATTERN = re.compile(r"(?<![a-z0-9])(?:" + "|".join(
@@ -109,6 +115,10 @@ def index(db, path, text, tree=None):
 # These rules join unlike vocabularies. Require all signals on each side
 # in a single file, and always suggest a falsifiable check.
 BRIDGES = (
+    ({"fisher", "sensor"}, {"measurement_compression", "phase_loss"},
+     "Pool replies by equal likelihood ratios. Compare fault rank and held-out gain against phase loss."),
+    ({"identifiability", "sensor"}, {"fisher", "measurement_compression"},
+     "Check every identifiable direction before and after pooling, then reprice unseen forecasts."),
     ({"likelihood", "threshold"}, {"neighborhoods", "unanimity"},
      "Check first exclusion at every prefix under the true reply law before releasing a unanimous move."),
     ({"joint", "xor", "shift"}, {"walsh"},
@@ -159,7 +169,7 @@ def scope(db, value):
 
 
 def discover(db, seed, current, against=None, kind=None, limit=3, *,
-             reviewed=frozenset(), vault_slot=False):
+             reviewed=frozenset(), vault_slot=False, importance=None):
     """Diversify leads by project and method. Check both files before reporting."""
     if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='signals'").fetchone():
         raise ValueError("Rebuild the graph to index cross-project signals")
@@ -226,7 +236,9 @@ def discover(db, seed, current, against=None, kind=None, limit=3, *,
                     check += f" {label} probe | python3 -B _refactor/connection_checks.py {probe}"
         key = (category, projects[b], example_key)
         sibling = project(files[a][0]) == project(files[b][0])
-        candidate = (not example_key, -score, sibling, a, b, left, right, check, example_key)
+        # With equally strong evidence prefer the user's higher-rated note.
+        priority = importance.get(b, 0) if importance else 0
+        candidate = (not example_key, -score, (sibling, -priority), a, b, left, right, check, example_key)
         if key not in best or candidate < best[key]:
             best[key] = candidate
 

@@ -19,6 +19,25 @@ else:
 
 
 class VaultTests(unittest.TestCase):
+    def test_cross_project_card_skips_missing_notes_and_flags_new_evidence(self):
+        with patch.object(vault_results, "git", return_value="100644 blob example"), \
+             patch.object(vault_results, "read_note", side_effect=[True, None, True, None]), \
+             patch.object(vault_results, "blob", side_effect=["a", "a", "b", "a"]):
+            text = " ".join(vault_results.cross_project("HEAD"))
+            self.assertIn("507 likelihood groups", text)
+            self.assertNotIn("Torus harmonics", text)
+            stale = " ".join(vault_results.cross_project("HEAD"))
+            self.assertNotIn("507 likelihood groups", stale)
+            self.assertIn("Review report changes", stale)
+
+    def test_qualified_alias_requires_unique_full_match(self):
+        names = {"a": {"Core/A"}, "old/a": {"Core/A"}}
+        self.assertIsNone(graph.resolve_wiki("Missing/A", {}, names))
+        self.assertEqual(graph.resolve_wiki("Old/A#h|Title", {}, names), "Core/A")
+        names["old/a"].add("Other/A")
+        self.assertIsNone(graph.resolve_wiki("Old/A", {}, names))
+        self.assertEqual(graph.resolve_wiki("Old/A", {"old/a": "Old/A"}, names), "Old/A")
+
     def test_ephemeral_join(self):
         db = sqlite3.connect(":memory:")
         self.addCleanup(db.close)

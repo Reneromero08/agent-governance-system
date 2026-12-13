@@ -514,8 +514,14 @@ def suggestions(db, seed, against=None, kind=None, limit=3, overlay=None, *,
         if overlay and path.parts[0] == "vault":
             return overlay.current(path, sha)
         return regular(path) and digest(path) == sha
+    importance = {}
+    if overlay:
+        for name, note in overlay.notes.items():
+            value = note.metadata.get("importance")
+            if type(value) is int and 0 <= value <= 3:
+                importance["vault/" + name] = value
     return connections.discover(db, seed, current, against, kind, limit,
-                                reviewed=reviewed, vault_slot=vault_slot)
+                                reviewed=reviewed, vault_slot=vault_slot, importance=importance)
 
 
 def impact_hints(targets):
