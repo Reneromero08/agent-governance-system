@@ -80,6 +80,15 @@ at 61](SENSITIVITY204.md) predicted 67 within .10 on 27/30
 primary outputs in a secondary check. [Reproduction](REPLAY204.md)
 includes the updated FormalGen integrity checks.
 
+On [206–208](BAND206.md), all 33 states passed the wave and
+gas checks. The [shared error test](SHARED206.md) correctly
+predicted seven passes and three misses at 67, leaving 23 open.
+[Additional reflection pairs](EXTENSION73.md) recovered the
+weights through 79 within .001 on this panel. Three discrepancies
+in the claimed uncertainty at 67 led to a separate precision
+check. [Replay instructions](REPLAY206.md) cover the numerical
+results and the updated FormalGen verifier.
+
 ## What the observer gets
 
 * Twelve labeled prime coefficients through 37, each at six

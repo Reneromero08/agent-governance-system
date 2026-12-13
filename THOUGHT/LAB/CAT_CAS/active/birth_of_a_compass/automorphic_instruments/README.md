@@ -111,6 +111,15 @@ the variance rule for two new weights, 59 and 61. The
 [disagreement at 61](one_digit/SENSITIVITY204.md) then
 predicted the weight at 67 on the same states.
 
+On [206–208](one_digit/BAND206.md), all 33 states passed the wave and
+gas checks. The [shared error test](one_digit/SHARED206.md) correctly
+predicted seven passes and three misses at 67, leaving 23 open.
+[Additional reflection pairs](one_digit/EXTENSION73.md) recovered the
+weights through 79 within .001 on this panel. Three discrepancies
+in the claimed uncertainty at 67 led to a separate precision
+check. [Replay instructions](one_digit/REPLAY206.md) cover the numerical
+results and the updated FormalGen verifier.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
