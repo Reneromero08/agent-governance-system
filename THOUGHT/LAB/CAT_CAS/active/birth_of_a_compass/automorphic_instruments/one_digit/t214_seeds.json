@@ -1,0 +1,182 @@
+{
+  "forms": [
+    {
+      "index": 1,
+      "r": "214.132922"
+    },
+    {
+      "index": 2,
+      "r": "214.159710"
+    },
+    {
+      "index": 3,
+      "r": "214.198510"
+    },
+    {
+      "index": 4,
+      "r": "214.302311"
+    },
+    {
+      "index": 5,
+      "r": "214.338784"
+    },
+    {
+      "index": 6,
+      "r": "214.357398"
+    },
+    {
+      "index": 7,
+      "r": "214.389584"
+    },
+    {
+      "index": 8,
+      "r": "214.499610"
+    },
+    {
+      "index": 9,
+      "r": "214.594580"
+    },
+    {
+      "index": 10,
+      "r": "214.599348"
+    },
+    {
+      "index": 11,
+      "r": "214.640400"
+    },
+    {
+      "index": 12,
+      "r": "214.741916"
+    },
+    {
+      "index": 13,
+      "r": "214.824018"
+    },
+    {
+      "index": 14,
+      "r": "214.839795"
+    },
+    {
+      "index": 15,
+      "r": "214.915584"
+    },
+    {
+      "index": 16,
+      "r": "214.970261"
+    },
+    {
+      "index": 17,
+      "r": "215.022886"
+    },
+    {
+      "index": 18,
+      "r": "215.035095"
+    },
+    {
+      "index": 19,
+      "r": "215.074798"
+    },
+    {
+      "index": 20,
+      "r": "215.164915"
+    },
+    {
+      "index": 21,
+      "r": "215.315433"
+    },
+    {
+      "index": 22,
+      "r": "215.375837"
+    },
+    {
+      "index": 23,
+      "r": "215.401018"
+    },
+    {
+      "index": 24,
+      "r": "215.419584"
+    },
+    {
+      "index": 25,
+      "r": "215.470259"
+    },
+    {
+      "index": 26,
+      "r": "215.474482"
+    },
+    {
+      "index": 27,
+      "r": "215.626395"
+    },
+    {
+      "index": 28,
+      "r": "215.663158"
+    },
+    {
+      "index": 29,
+      "r": "215.687172"
+    },
+    {
+      "index": 30,
+      "r": "215.778885"
+    },
+    {
+      "index": 31,
+      "r": "215.936988"
+    },
+    {
+      "index": 32,
+      "r": "215.962022"
+    },
+    {
+      "index": 33,
+      "r": "215.981365"
+    },
+    {
+      "index": 34,
+      "r": "215.993912"
+    }
+  ],
+  "sources": {
+    "../compass_cpu.sh": "daeaaf1e0e901f0bc5ba5906edb8ae6fa589f6bfbdb3a11bf401385541e6944d",
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hardening/collocation.py": "55397188967ebf2b22b15c366ddda1eae8e3f9a405c6f516666500f29cbe3e57",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_37/discover.py": "874f81c1a8c9f98633940cc8fe2e783ffebaaa1360b4b7957b497d233ae9a344",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_160_170/panel160.py": "475fe8af18102f497fb2812d39ad54a47694238a8459ffe96f760f19b1859a31",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "../spectral_60_70/accurate_wave.py": "88835003a171b938f81a99864d6701c624ba3b118357c31ef4425bfba5047232",
+    "EDGE210.md": "80754749664bd3756a4cb5f96257469992ff055950d7844853c7a9ca973d993b",
+    "MATRIX.md": "9bb1b331ef388395130a081924821f3d099cf5fb165bc60068b27762a1a8711a",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "TRANSFER206.md": "bb2af17d4bea38c7cd182a63d1d943ff6b77bb19ad45eabb80dbf776266b33f9",
+    "TRANSFER208.md": "763b2b2c998a28515e152bccf2b09233422438f7b54457f1a780e964d6a2323e",
+    "TRANSFER210.md": "8e3d392e8327be8baad762301581ac9a407da715b3a533d792b441e925b93031",
+    "TRANSFER212.md": "d0b26ad307cabfd9cdc382907be16a06bfefbddf012edaa83696c83e2b4a33ea",
+    "TRANSFER214.md": "a0f9b9b70641d0d76b67456d2bf9cf437e07d8c1427a72cbaad0610dbd4b37d5",
+    "band192.py": "062d01b244d64b8689fb533a67fc28be6944ab04d2d42203f52ac1012505504a",
+    "band194.py": "7f874065db5797fe95610aa3e1b2013d5db122fe16cb4f366ba807b0f81899c9",
+    "band196.py": "afd78fe087112d821f85fff4510c9a43b7f9bd7a9feeb814e6380db880309ee5",
+    "band198.py": "ef8cf2d11eda2b13bb43824a6f198c87d9fc8a9801d4de02f1d98a5718e31746",
+    "band200.py": "09dfb318cc498759f77b792858d5d3fe089354d4eed4048f1c108639c15674a8",
+    "band202.py": "e42651d8d88422f1a37f3cd507af6c7ed3b2756407b96a8f31f4b642517e5209",
+    "band204.py": "6c46d401ea7a743559be5cf730ab8849cdad7a5a4278fe80c70c964b7e0e71aa",
+    "band206.py": "a4491a32e61222e7fee90a5f8d03c08cb040afa02f9f86e3e5909d4fbb719b07",
+    "band208.py": "74ce25045195aa8e0ba10dec2fa5230c9bced524b22bccf72777bca70ad58560",
+    "band212.py": "9f67edef79c375a47116de7126db390f24778debb627de2ed04a00551b9622a9",
+    "band214.py": "04d4954e338d55b73f5752a959e0dee537ecbd69efd0fc899a10341951e7d3b1",
+    "catalogue194.py": "05e1bb3df9c18ff00345bac9886537eb512c295e703b351ef1dc623439a73910",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "forecast212.py": "c2515dedd22235b9afa4e01309fada3e698095ebf9bd59438a1566c7c67f89e4",
+    "measure212.py": "c948e465f7108e8903d7ba74e627cf84d8f8031abaec753144d240b4bceb7757",
+    "pencil192.py": "84e8d279597cd7dd1daf1a648e3ca86cc69434e1d7d52cba1f3b328ed37a403a",
+    "reference192.py": "195de86c31e23b144a712884af30d704b29ec06d68956ac9b4a2f9160d7f74bb",
+    "reference198.py": "249e4d4c84f9fdf35ecb6494733987f23d8ca2064e38bced390a1706f65dcdf1",
+    "reference208.py": "45fd57dc9795b7fa262fea42affc6b88b6e28e0649bd3864236e23746b01cf09",
+    "scan188.py": "abe85b291dd177e0945013ed29ed1b2fb2a3aef97bad372a6be39347424300a9",
+    "t214_catalogue.json": "d6449c5a87848fcfa52772e2b461ed9006fe77a40c32d88ebf6fe18ff13b1f53"
+  }
+}
