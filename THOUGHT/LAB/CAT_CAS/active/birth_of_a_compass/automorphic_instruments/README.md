@@ -203,6 +203,18 @@ resolved 48 of 59 eligible questions against 29 for the
 equal-request control. See the [replay](one_digit/REPLAY220.md)
 and [next registration](one_digit/TRANSFER222.md).
 
+[On 222–224](one_digit/BAND222.md) eleven measured weights identified
+all 36 states. The registered instrument passed 31 complete
+tests. In a later comparison, [all eight final sums](one_digit/t222_subsets.json)
+that included the estimate at 37 passed every wave check.
+All eight omitting it missed the same four packets.
+[The local test](one_digit/LOCAL222.md) found that the two-weight
+model could include the reference pairs and separate the
+rivals at the required precision on at most [32 states](one_digit/BAND222.png).
+Allowing 43 to vary gave 36, even though each state's range
+at 43 spanned the whole design box. See [shared readings](one_digit/DISCLOSURE222.md),
+[verification](one_digit/REPLAY222.md) and the [224–226 plan](one_digit/TRANSFER224.md).
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can

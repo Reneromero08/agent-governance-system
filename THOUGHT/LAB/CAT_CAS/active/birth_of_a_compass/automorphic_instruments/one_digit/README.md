@@ -171,6 +171,18 @@ resolved 48 of 59 eligible questions against 29 for the
 equal-request control. See the [replay](REPLAY220.md)
 and [next registration](TRANSFER222.md).
 
+[On 222–224](BAND222.md) eleven measured weights identified
+all 36 states. The registered instrument passed 31 complete
+tests. In a later comparison, [all eight final sums](t222_subsets.json)
+that included the estimate at 37 passed every wave check.
+All eight omitting it missed the same four packets.
+[The local test](LOCAL222.md) found that the two-weight
+model could include the reference pairs and separate the
+rivals at the required precision on at most [32 states](BAND222.png).
+Allowing 43 to vary gave 36, even though each state's range
+at 43 spanned the whole design box. See [shared readings](DISCLOSURE222.md),
+[verification](REPLAY222.md) and the [224–226 plan](TRANSFER224.md).
+
 ## What the observer gets
 
 * Twelve labeled prime coefficients through 37, each at six
