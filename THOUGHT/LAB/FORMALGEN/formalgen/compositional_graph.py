@@ -195,6 +195,12 @@ class CompositionalGraph:
         )
 
     # -------------------------------------------------------------- benchmark
+    def probe_interface(self, mechanism_id: str, donor: str, recipient: str) -> DirectedConnection:
+        """Apply the graph screen to a same-record control without adding an edge."""
+        mech = self._by_id[mechanism_id]
+        objects = mech.object_map()
+        return self._evaluate_pair(mech, objects[donor], mech, objects[recipient], self.aliases)
+
     def benchmark_pruning(self) -> Dict[str, object]:
         """Screen counts. Legacy precision keys measure retention, not accuracy."""
         total = len(self.connections)
@@ -212,6 +218,8 @@ class CompositionalGraph:
                 bool(c.omitted_nonlinear_constraints) for c in self._boundary_links.values()
             ),
             "linear_witness_fraction": _fraction(exact_comp_count, comp_count),
+            "kg_retention_fraction": _fraction(comp_count, kg_count),
+            "typed_retention_fraction": _fraction(comp_count, typed_count),
             "typing_pruning_fraction": 1.0 - _fraction(typed_count, total),
             "compositional_pruning_fraction": 1.0 - _fraction(comp_count, total),
             "kg_precision": _fraction(comp_count, kg_count),

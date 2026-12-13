@@ -69,6 +69,7 @@ from formalgen.schema import (
 
 __all__ = [
     "BRIDGE_PAIRS",
+    "NEGATIVE_CONTROLS",
     "LAB_DOORS",
     "MECHANISM_IDS",
     "NEGATIVE_CONTROL_OBJECTS",
@@ -124,11 +125,14 @@ BRIDGE_PAIRS: Tuple[Tuple[str, str], ...] = (
     ("formula_meaning_wave_speed", "agents_market_shift_regime"),
 )
 
-NEGATIVE_CONTROL_OBJECTS: Tuple[str, ...] = (
-    "phase_error_signal_probe",
-    "wave_speed_units_trap",
-    "df_alpha_joint_trap",
+# (mechanism, donor object, trap object, expected rejection stage).
+# These probes are within one record, outside the cross-record edge count.
+NEGATIVE_CONTROLS = (
+    ("cat_chat_phase_selector", "phase_selection", "phase_error_signal_probe", "typing"),
+    ("formula_meaning_wave_speed", "meaning_wave_state", "wave_speed_units_trap", "typing"),
+    ("eigen_mds_spectrum", "centered_spectrum", "df_alpha_joint_trap", "joint_linear_infeasible"),
 )
+NEGATIVE_CONTROL_OBJECTS: Tuple[str, ...] = tuple(row[2] for row in NEGATIVE_CONTROLS)
 
 # --------------------------------------------------------------------------- #
 # Small constructors (keep the mechanism bodies readable and typo-proof)

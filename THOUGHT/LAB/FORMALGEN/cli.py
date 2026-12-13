@@ -50,6 +50,9 @@ if str(FORMALGEN_DIR) not in sys.path:
     sys.path.insert(0, str(FORMALGEN_DIR))
 
 from corpus.lab_mechanisms import (  # noqa: E402  (path bootstrap must come first)
+    BRIDGE_PAIRS,
+    MECHANISM_IDS,
+    NEGATIVE_CONTROLS,
     build_lab_mechanism_corpus,
     get_mechanism_by_id,
 )
@@ -341,6 +344,45 @@ def _verify_graph(
     }
 
 
+def _reference_controls(
+    graph: CompositionalGraph, chains: Dict[str, Any], verification: Optional[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Measure declared controls separately from retention on unlabeled pairs."""
+    pairs = {tuple(row["mechanisms"]) for row in chains["screened_paths"]}
+    proved = {tuple(row["mechanisms"]) for row in verification["chains"]
+              if row["certified"] and row["equation_witness_verified"]} if verification else set()
+    positives = [
+        {"mechanisms": list(pair), "screened": pair in pairs,
+         "equation_verified": pair in proved if verification else None}
+        for pair in BRIDGE_PAIRS
+    ]
+    negatives = []
+    for mid, donor, trap, expected in NEGATIVE_CONTROLS:
+        try:
+            edge = graph.probe_interface(mid, donor, trap)
+        except KeyError:
+            observed = "missing_object"
+        else:
+            if edge.is_compositional:
+                observed = "accepted"
+            elif not edge.label_matches:
+                observed = "missing_label_collision"
+            elif not edge.typed_matches:
+                observed = "typing"
+            else:
+                observed = edge.feasibility_reason
+        negatives.append({"mechanism_id": mid, "donor": donor, "trap": trap,
+                          "expected": expected, "observed": observed, "passed": observed == expected})
+    return {
+        "truncated": chains["truncated"],
+        "positive_controls": positives, "negative_controls": negatives,
+        "expected": len(positives), "matched": sum(row["screened"] for row in positives),
+        "equation_verified": sum(row["equation_verified"] for row in positives) if verification else None,
+        "expected_rejections": len(negatives), "correct_rejections": sum(row["passed"] for row in negatives),
+        "false_positives": sum(row["observed"] == "accepted" for row in negatives),
+    }
+
+
 def _graph_payload(
     mechanisms: Sequence[MechanismRecord], *, verify: bool = False,
     require_equations: bool = False, all_lengths: bool = False,
@@ -348,9 +390,10 @@ def _graph_payload(
     graph = CompositionalGraph(mechanisms)
     benchmark = graph.benchmark_pruning()
     verify = verify or require_equations
+    has_controls = set(MECHANISM_IDS).issubset(m.mechanism_id for m in mechanisms)
     chains = graph.enumerate_certified_chains(
         max_length=max(2, len(mechanisms)) if all_lengths else GRAPH_MAX_LENGTH,
-        max_chains=GRAPH_MAX_CHAINS, include_paths=verify,
+        max_chains=GRAPH_MAX_CHAINS, include_paths=verify or has_controls,
     )
     payload = {
         "mechanisms": [mech.mechanism_id for mech in mechanisms],
@@ -370,6 +413,8 @@ def _graph_payload(
     }
     if verify:
         payload["verification"] = _verify_graph(mechanisms, chains, require_equations)
+    if has_controls:
+        benchmark["reference_controls"] = _reference_controls(graph, chains, payload.get("verification"))
     return payload
 
 
@@ -728,12 +773,39 @@ def _check_full(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
 # --------------------------------------------------------------------------- #
 # Command implementations
 # --------------------------------------------------------------------------- #
-def run_check(paths: Sequence[str], changed: bool, skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
+def run_check(
+    paths: Sequence[str], changed: bool, skip_corpus: bool, *, require_equations: bool = False,
+) -> Tuple[int, Dict[str, Any]]:
     if paths:
-        return _check_paths(paths)
-    if changed:
-        return _check_changed(skip_corpus)
-    return _check_full(skip_corpus)
+        code, payload = _check_paths(paths)
+    elif changed:
+        code, payload = _check_changed(skip_corpus)
+    else:
+        code, payload = _check_full(skip_corpus)
+    if payload.get("skipped"):
+        return code, payload
+
+    rows = [*payload.get("corpus", {}).get("mechanisms", []), *payload.get("discovered", []),
+            *payload.get("staged_mechanisms", []), *payload.get("checked_files", [])]
+    records = [row for row in rows if not row.get("deduplicated")]
+    gaps = [r for r in records if not (r.get("accepted") and r.get("lean_kernel_verified")
+            and r.get("point_status") == "lean_kernel_verified" and r.get("scope") == "equation_witness")]
+    payload["record_equations"] = {
+        "required": require_equations, "checked": len(records), "verified": len(records) - len(gaps),
+        "gaps": [r.get("mechanism_id") or r.get("path") for r in gaps],
+    }
+    if require_equations:
+        if not records:
+            payload["failures"].append("No records available for equation verification")
+        for row in gaps:
+            if row.get("accepted"):
+                payload["failures"].append(
+                    f"{row['mechanism_id']}: verified equation witness required for every recorded law "
+                    f"(scope={row.get('scope')}, opaque={row.get('opaque_laws')})")
+        if gaps or not records:
+            payload["passed"] = False
+            code = 1
+    return code, payload
 
 
 def run_graph(
@@ -940,6 +1012,9 @@ def _print_check(payload: Dict[str, Any]) -> None:
                 f"[formalgen] savant custody chain: {status} "
                 f"({' -> '.join(chain.get('chain') or [])})"
             )
+    if "record_equations" in payload:
+        equations = payload["record_equations"]
+        print(f"[formalgen] record equations={equations['verified']}/{equations['checked']}")
     if "evidence_custody" in payload:
         ev = payload["evidence_custody"]
         print(f"[formalgen] seals={ev['verified_seals']}/{ev['files_scanned']} "
@@ -974,10 +1049,17 @@ def _print_graph(payload: Dict[str, Any]) -> None:
         "[formalgen] pruning: "
         f"typing={bench['typing_pruning_fraction']:.4f} "
         f"compositional={bench['compositional_pruning_fraction']:.4f} "
-        f"retention(kg)={bench['kg_precision']:.4f} "
-        f"retention(typed)={bench['typed_precision']:.4f} "
+        f"retention(kg)={bench['kg_retention_fraction']:.4f} "
+        f"retention(typed)={bench['typed_retention_fraction']:.4f} "
         f"linear_witness_fraction={bench['linear_witness_fraction']:.4f}"
     )
+    controls = bench.get("reference_controls")
+    if controls:
+        equations = controls["equation_verified"]
+        print(f"[formalgen] controls: bridges={controls['matched']}/{controls['expected']} "
+              f"equations={equations if equations is not None else 'not_run'} "
+              f"correct rejections={controls['correct_rejections']}/{controls['expected_rejections']} "
+              f"false positives={controls['false_positives']}")
     print(
         "[formalgen] chains: "
         f"screened={payload['screened_chain_count']} "
@@ -1114,6 +1196,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     check.add_argument("paths", nargs="*", help="explicit *.mechanism.json files to check")
     check.add_argument("--json", dest="json_output", action="store_true", help="strict JSON output")
+    check.add_argument("--require-equations", action="store_true",
+                       help="require live equation witnesses for every law of each checked record")
     check.add_argument(
         "--changed",
         action="store_true",
@@ -1158,7 +1242,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         if args.command == "check":
-            code, payload = run_check(args.paths, args.changed, args.skip_corpus)
+            code, payload = run_check(args.paths, args.changed, args.skip_corpus,
+                                      require_equations=args.require_equations)
             if args.json_output:
                 emit_json(payload)
             else:

@@ -37,7 +37,8 @@ Run these commands from `THOUGHT/LAB`.
 
 ```bash
 python3 -B FORMALGEN/cli.py graph
-python3 -B FORMALGEN/cli.py graph --verify --all-lengths --json
+python3 -B FORMALGEN/cli.py check --require-equations --json
+python3 -B FORMALGEN/cli.py graph --require-equations --all-lengths --json
 python3 -B FORMALGEN/cli.py certify q25_sigma --emit-lean --json
 python3 -B FORMALGEN/cli.py chain q25_sigma q07_multiscale --require-equations
 python3 -B FORMALGEN/cli.py chain q25_sigma q07_multiscale q57_mera_holography --require-equations
@@ -62,6 +63,12 @@ For a chain, require `certified` and inspect `scope`. Use `--require-equations` 
 `linear_screen` result with unresolved domain conditions fails certification.
 A static audit cannot certify a chain. Numerical tests have their own
 `numerical_status`, including `not_run` when no evaluator was supplied.
+
+`check --require-equations` requires live verification of every law at
+each record's own input, including standalone records and alternate
+routes. `record_equations` reports the counts and any gaps. With file
+arguments it checks just those files. An ordinary `check` still allows
+structural registration.
 
 Use `computed_output` to consume a chain result. It is populated only after
 live verification of all selected equations. Interface checks and failed
@@ -396,9 +403,17 @@ also commit to `bound_certificate_sha256` (v2), covering the ordered record
 hashes, selected path, bindings, exact states, obligations and gaps. Use
 `chain_proof.exact_transfers` for rational values. Historical JSON keys
 `total_certified_chains` and `certified_chain_count` alias
-`screened_chain_count`. Old precision fields describe filter retention
-or linear witness coverage. Estimating discovery accuracy requires a
-separate set of verified connections.
+`screened_chain_count`. Use `kg_retention_fraction`, `typed_retention_fraction`
+and `linear_witness_fraction` for the legacy precision fields.
+
+With the built-in corpus present, `benchmark.reference_controls` reports
+which of the seven declared two-record bridges survived screening and
+whether the three negative controls failed at their expected stages.
+These three same-record probes are separate from the cross-record edge
+counts. The equation count is null until verification runs. Check
+`truncated` before interpreting a missing path. The controls measure
+regressions on known cases. Most possible connections are unlabeled,
+so these results cannot estimate discovery accuracy on the full graph.
 
 ### Verifying a pair of mechanisms
 

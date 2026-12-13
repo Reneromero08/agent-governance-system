@@ -70,6 +70,60 @@ def test_kernel_source_depends_on_actual_law_and_rejects_opaque_code():
     assert "outside_function" not in opaque.lean("same")
 
 
+@LIVE_LEAN
+def test_check_requires_equations_for_standalone_and_alternate_routes(tmp_path, formula, capsys):
+    cases = [model("exact"), model("prose", "unmeasured"), replace(formula[1], title="Changed hypothesis")]
+    paths = []
+    for m in cases:
+        path = tmp_path / f"{m.mechanism_id}.mechanism.json"
+        path.write_text(mechanism_to_json(m))
+        paths.append(str(path))
+    assert cli.main(["check", "--json", "--require-equations", *paths]) == 1
+    result = json.loads(capsys.readouterr().out)
+    assert all(r["accepted"] for r in result["checked_files"])
+    assert result["record_equations"] == {
+        "required": True, "checked": 3, "verified": 1, "gaps": ["prose", "q07_multiscale"],
+    }
+    assert result["checked_files"][-1]["scope"] == "partial_equation_witness"
+    code, result = cli.run_check(paths[:1], False, False, require_equations=True)
+    assert code == 0 and result["record_equations"]["verified"] == 1
+
+
+def test_reference_controls_use_the_complete_screen_and_verified_rows_only():
+    corpus = cli.build_lab_mechanism_corpus()
+    graph = CompositionalGraph(corpus)
+    paths = graph.enumerate_certified_chains(include_paths=True)
+    paths["sample_chains"] = []
+    control = cli._reference_controls(graph, paths, None)
+    assert control["matched"] == control["expected"] == 7
+    assert control["correct_rejections"] == control["expected_rejections"] == 3
+    assert control["false_positives"] == 0 and control["equation_verified"] is None
+    verification = {"chains": [
+        {"mechanisms": pair, "certified": i != 0, "equation_witness_verified": i != 1}
+        for i, pair in enumerate(cli.BRIDGE_PAIRS)
+    ]}
+    assert cli._reference_controls(graph, paths, verification)["equation_verified"] == 5
+    assert "reference_controls" not in cli._graph_payload([model()])["benchmark"]
+
+
+def test_reference_controls_expose_a_false_positive_even_with_linear_witnesses():
+    corpus = list(cli.build_lab_mechanism_corpus())
+    mid, donor, trap, _ = cli.NEGATIVE_CONTROLS[0]
+    i = next(i for i, m in enumerate(corpus) if m.mechanism_id == mid)
+    m = corpus[i]
+    compatible = m.object_map()[donor].field_map()["phase_error_rad"]
+    objects = tuple(replace(o, fields=(compatible,), witness=((compatible.name, .35),))
+                    if o.object_id == trap else o for o in m.objects)
+    corpus[i] = replace(m, objects=objects)
+    bench = cli._graph_payload(corpus)["benchmark"]
+    assert bench["kg_retention_fraction"] == bench["kg_precision"]
+    assert bench["typed_retention_fraction"] == bench["typed_precision"]
+    assert bench["linear_witness_fraction"] == 1.0
+    controls = bench["reference_controls"]
+    assert controls["correct_rejections"] == 2 and controls["false_positives"] == 1
+    assert controls["negative_controls"][0]["observed"] == "accepted"
+
+
 def test_opaque_maps_still_enforce_independent_guards():
     m = model(expr="empirical description")
     guarded = replace(m.morphisms[0], nonzero_guards=("x",))
