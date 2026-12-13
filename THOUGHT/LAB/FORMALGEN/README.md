@@ -94,6 +94,29 @@ be checked again. Use `record_set_sha256` and `verified_witnesses_sha256`
 inside `verification` to compare runs. Rejected candidates are reported
 separately in `rejected_chain_count` and `rejected_samples`.
 
+### Compass observations
+
+The [Compass experiments](../CAT_CAS/active/birth_of_a_compass/) have
+singleton discrete domains. For each registered point, FormalGen checks
+the input against the sole key of a finite table and reads each output
+from a distinct, zero-tolerance numerical result. Lean checks that lookup
+against the transferred input and required output, together with the
+original named theorem. The theorem establishes the procedure's stated
+property. The experiment supplies the measured numbers. The two purchase
+budgets also have to balance the recorded forecast totals. For Case 47
+FormalGen enumerates all 384 signed permutations and checks the two
+survivors and their votes.
+
+`chain_proof.observations` and each graph row's `observations` identify
+the method, outputs, theorem, and hashes. `verification.sealed_table_chains`
+counts paths using a measured table. These checks neither rerun the
+original simulations nor extrapolate to other inputs. Use the experiment's
+`python3 -B verify.py` for an independent replay. The
+[pin list](formalgen/compass_pins.json) fixes the 33 reviewed Lean files,
+66 records and 66 evidence envelopes. Changes to the pinned artifacts
+invalidate the corresponding checks. The v2 witness binds each observation
+while the v1 diagram IDs remain reproducible.
+
 ### Exact entropy examples
 
 [EntropyPoints.lean](formalgen/EntropyPoints.lean) checks finite examples

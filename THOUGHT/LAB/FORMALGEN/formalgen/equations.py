@@ -15,6 +15,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from .boundaries import clock_projection, first_law, observer, planck_area, readout
+from .compass import Observation, observation
 from .costs import PointResult, energy_ledger, memory_cost
 from .dynamics import full_control, lattice_cone
 from .schema import MechanismRecord, MorphismSpec, ObjectSpec
@@ -284,6 +285,7 @@ class Obligations:
     opaque_laws: list[str] = field(default_factory=list)
     evaluated_laws: list[str] = field(default_factory=list)
     model_assumptions: list[str] = field(default_factory=list)
+    observations: list[dict] = field(default_factory=list)
     supplements: dict[str, str] = field(default_factory=dict)
 
     def _claim(self, base: str, statement: str, proof: str) -> None:
@@ -401,9 +403,52 @@ class Obligations:
             result[name] = src[name]
         return result
 
+    def _observed_point(self, record: MechanismRecord, law: MorphismSpec, src: Point,
+                        target: ObjectSpec, measured: Observation) -> Point:
+        """Check the named law and the finite table at the *incoming* point.
+
+        The original theorem proves the stated property of the procedure. Its
+        empirical output is a separate, sealed input to the table equation.
+        """
+        self.supplements.setdefault("compass_table", """namespace FormalGen.Point
+def withObservation {P : Prop} (_ : P) (Q : Prop) : Prop := P ∧ Q
+def observe (key value input : List Rat) : Option (List Rat) :=
+  if input = key then some value else none
+end FormalGen.Point""")
+        self.supplements.setdefault("compass_" + measured.source_hash, measured.source)
+        self.supplements[record.mechanism_id + "_evidence"] = f"-- Sealed evidence: {measured.evidence_hash}"
+        origin = record.object_map()[law.src]
+
+        def row(obj, point):
+            return "[" + ", ".join(literal(point[f.name]) for f in obj.fields) + "]"
+
+        key = row(origin, declared(origin))
+        value = row(target, measured.point)
+        claims = [f"observe {key} {value} {row(origin, src)} = some {row(target, declared(target))}"]
+        if measured.budget_counts:
+            methods, paid, forecasts = measured.budget_counts
+            claims.append(f"({paid} * {methods} : Rat) = {literal(measured.point['budget'])} * {forecasts}")
+        theorem = measured.theorem
+        self._claim("check_compass_" + record.mechanism_id,
+                    f"withObservation (@{theorem}) ({' ∧ '.join(claims)})",
+                    f"by\n  exact ⟨@{theorem}, by decide +kernel⟩")
+        self.observations.append({
+            "mechanism_id": record.mechanism_id, "morphism_id": law.morphism_id,
+            "theorem": theorem, "source_sha256": measured.source_hash,
+            "evidence_sha256": measured.evidence_hash,
+            "method": "signed_permutations" if theorem.startswith("Compass.Case47.") else "sealed_table",
+            "outputs": {name: str(v) for name, v in measured.point.items()},
+        })
+        self.evaluated_laws.append(law.morphism_id)
+        self.domain(target, measured.point, src)
+        return measured.point
+
     def evaluate(self, law: MorphismSpec, src: Point, target: ObjectSpec,
                  *, record: MechanismRecord) -> Point | None:
         """Bare names and in.x are inputs. out.x must have been assigned earlier."""
+        measured = observation(record, law, src, target)
+        if measured is not None:
+            return self._observed_point(record, law, src, target, measured)
         expression = law.law_expr
         model = _FINITE_MODELS.get(record.mechanism_id)
         if model and record.sha256() != model.digest:

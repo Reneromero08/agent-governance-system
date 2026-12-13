@@ -1,0 +1,497 @@
+{
+  "active_inquiry/Inquiry.lean": {
+    "lean_sha256": "b3e0d0bba58515670d7ce86a7f2bc887dd09c307c8bd003add388b45545b003a",
+    "models": {
+      "inquiry_separates": {
+        "evidence": "evidence_separates.json",
+        "evidence_sha256": "948085cfab60be56203e022d7a6b3471d0e51d21cd0b9141d0e5c78ef06d30b1",
+        "record_sha256": "8812bee560cf04d6ab354cd9d67713de2c9711ee79d2b8e605cde286d34d76af"
+      },
+      "inquiry_span": {
+        "evidence": "evidence_span.json",
+        "evidence_sha256": "16071862892591301a40485215af124e62c6e8358bea3a6646862439d16db13b",
+        "record_sha256": "7de8977352c1bd6d95f325542b1a980b21d86d6ce1f27d52e1cb94f9ba16436c"
+      }
+    }
+  },
+  "adaptive_memory/Retention.lean": {
+    "lean_sha256": "ef904b76494a6526c4660ac37bef7e77e93a204a792ec38d30cca4f285919997",
+    "models": {
+      "memory_rebuild": {
+        "evidence": "evidence_rebuild.json",
+        "evidence_sha256": "501fc0c4456498a469e8c4c1e5c57c18abda170e2a79e547875ac4826dd4e311",
+        "record_sha256": "460382fb9d2f8b24a56c3c69fa2c787bba09abe12d9be667b2d2856758f9a32b"
+      },
+      "memory_reset": {
+        "evidence": "evidence_reset.json",
+        "evidence_sha256": "13e7c6071f5e12f434d8626ed66e03319add640337a6fe2afa4405bcb672e6ed",
+        "record_sha256": "47b94a2e071befa52ec8dbab00c09b5656ec3b470732b30587aee0912cad55d4"
+      }
+    }
+  },
+  "automorphic_instruments/Fingerprint.lean": {
+    "lean_sha256": "16d53eb1abdb024da123609beded261d7996ef21495be1f7a725da6984134efc",
+    "models": {
+      "automorphic_same": {
+        "evidence": "evidence_same.json",
+        "evidence_sha256": "90b99c0e8d8856237eaeb6069ecd42c9c102fac02fc6d7d424efbb5dfc8299fd",
+        "record_sha256": "2029ba658661f33633ef214ea2de3f10d708bec0206a90ad7f3294c3885a19e1"
+      },
+      "automorphic_separate": {
+        "evidence": "evidence_separate.json",
+        "evidence_sha256": "7e4a912e74eec6ffd2f5e88174e89f0f7debc137033fdd3b1a38eb181238f78e",
+        "record_sha256": "d61fd07b6a4c9787eb51bfd0f21aea01bfe61fefb0c3cd3caead5e11e7401ac6"
+      }
+    }
+  },
+  "automorphic_instruments/hidden_41/Placement.lean": {
+    "lean_sha256": "08d35d2bbb3db627f7db5f7cfa4e5fd84326abd3f760e50010614ace955ec3f4",
+    "models": {
+      "placement_lower": {
+        "evidence": "evidence_lower.json",
+        "evidence_sha256": "64c574387d3affe7e284fd1f918f8a309b6a3f226d391dec6ac24e324fbd36cb",
+        "record_sha256": "ba6db9997d2a6f3a69f6f89ebe9db9a0911c801cc85aa5b37b4f42817d67b6a3"
+      },
+      "placement_upper": {
+        "evidence": "evidence_upper.json",
+        "evidence_sha256": "1d6e0bb4d730d750f88e169362b0e4914219a689907b6df4df7a3e9b3dbc58e4",
+        "record_sha256": "f29ab43c12de3fffe6fdf9c670f7ce958a12f0d0ddbfea59479aeee4073a3bf2"
+      }
+    }
+  },
+  "autonomous_expansion/Expansion.lean": {
+    "lean_sha256": "fa19f69bc33382e99ee76b5d3f1ffd6e9abc25fe761d02eedb67247244044fd1",
+    "models": {
+      "expansion_challenge": {
+        "evidence": "evidence_challenge.json",
+        "evidence_sha256": "c4234ec04bda32867472a1ceae064b5efc83c11e300b743475532ffafce91035",
+        "record_sha256": "edb407b82527141953c7a6ff3d1ae9dd592093f4a5a90390d91ee6c5896a1d97"
+      },
+      "expansion_gate": {
+        "evidence": "evidence_gate.json",
+        "evidence_sha256": "d3875ac7cb1dd7d180029d4ba5430eea52bbda7074952fea5eb7e4a9be01ef14",
+        "record_sha256": "5f295dc70ab3b28b8052bda92bb9d7d2773c1c7d47a09200686df3ee23457282"
+      }
+    }
+  },
+  "blind_geometry/Blind.lean": {
+    "lean_sha256": "e13d945a7c812cb624970ffe5302e9ce6439d00b2e018c1590489d961b77d775",
+    "models": {
+      "blind_fold": {
+        "evidence": "evidence_fold.json",
+        "evidence_sha256": "a08e88c8eea452cd0564c10a49c66ebff16278e35b8e7a31b1232ec7326d5cf9",
+        "record_sha256": "c3743501ee81f2cd8e5eebf85fa6b94d378e3b5fea7948fa365a0eceaf1a3589"
+      },
+      "blind_resolve": {
+        "evidence": "evidence_resolve.json",
+        "evidence_sha256": "781c9cf8bbffdc40dbd8411ccb76518cd065206302c75c310fb3b6bff92b79c3",
+        "record_sha256": "5073e9e3381a9e1160f61248e0eb7ec416dcd467eca3b65d71e11e7d8978d3ef"
+      }
+    }
+  },
+  "challenge_memory/Challenge.lean": {
+    "lean_sha256": "84cd16d8ef8b8714edc41aa2501fa57b644bd078fe8b3760434393f102144dff",
+    "models": {
+      "challenge_counterexample": {
+        "evidence": "evidence_counterexample.json",
+        "evidence_sha256": "8ce95509293fcc854f6fae0a126fac05ac278d8022ba2cf6b35763b77c383fa2",
+        "record_sha256": "273c2322e45e86af8fe4e7240fe06e07fcabe89569eebaa793ded42c76f91de3"
+      },
+      "challenge_separation": {
+        "evidence": "evidence_separation.json",
+        "evidence_sha256": "1c97ed93bf40d2931e0b896b3f9d306396d8b01c2dcd828520aba78b2742212c",
+        "record_sha256": "6896a85b03ed457c2b8520de1ae6039a66196df545a41d386e264755e85b0984"
+      }
+    }
+  },
+  "checking_the_instrument/Audit.lean": {
+    "lean_sha256": "89e62115de6d04d64c620f3b21d57ed0f488a38d5ab2f43a10de7215b554b16e",
+    "models": {
+      "audit_exclusion": {
+        "evidence": "evidence_exclusion.json",
+        "evidence_sha256": "b3973dbfa8a9bed5c116659940ee939b397342bd3ef4ba5267a19a14caab76ac",
+        "record_sha256": "f88785dbf94f88795e63502fa8853289635286481885607ce8db76ec243d5eeb"
+      },
+      "audit_unique_response": {
+        "evidence": "evidence_unique_response.json",
+        "evidence_sha256": "93d0d7d65772c7cdc343c153989e5efe4a682a198abda0c88f4843be0f825bb8",
+        "record_sha256": "1c12c1ae08bf0b47fda24476ef33ade5671fb6a781a89c2a1072d4ae1b61b1a9"
+      }
+    }
+  },
+  "commitment_distance/Distance.lean": {
+    "lean_sha256": "cd6e3265d28252ee423f3100a94d5c377fcf6baaba7d83a09142cd60f0db1452",
+    "models": {
+      "distance_lead": {
+        "evidence": "evidence_lead.json",
+        "evidence_sha256": "071c8933b947cd9c61542d100c9dd867ef99dbaf2789ba16161ebe492fe3cc11",
+        "record_sha256": "aabe608b00a813283a5179a4ad7a69cdce1344ca470f602ad44d688b6e3cb2a4"
+      },
+      "distance_search": {
+        "evidence": "evidence_search.json",
+        "evidence_sha256": "022ec8ec99f472e9cd50e566feb43d963bbbc5736280badfa7b731083584e435",
+        "record_sha256": "f07f00f227716b6f3a479e3da69c13b5564aca2a25b8caa031b8e6fb9f223e93"
+      }
+    }
+  },
+  "complementary_observers/Complement.lean": {
+    "lean_sha256": "b062e953b74414807bae94130a37984fef3d1fb02c7c665613f284e7cb4edee9",
+    "models": {
+      "complement_compose": {
+        "evidence": "evidence_compose.json",
+        "evidence_sha256": "176effd73723b942b1a3926e9b99328143bb5f9371bd02fef010de7a3ee2dcc4",
+        "record_sha256": "b8e8d851c9e39b0b820bcdb88c53a22aea01679ed16911fc86f1770dd990f08f"
+      },
+      "complement_match": {
+        "evidence": "evidence_match.json",
+        "evidence_sha256": "bbfbbb8aa86f5c94b2590c81abfbb6561eae9729e174d56e8b779379d1cee810",
+        "record_sha256": "25fb6624fc52297155c6362297838088eda5267355fb2a8feb61970ffa6581b8"
+      }
+    }
+  },
+  "coordinate_invention/Coordinate.lean": {
+    "lean_sha256": "cd9ae4545c5f6c950623e7ff04f140eb7c2d68c2f3d9a3d09fabad916be56ae8",
+    "models": {
+      "coordinate_blind": {
+        "evidence": "evidence_blind.json",
+        "evidence_sha256": "93e0173ae56dfac258c28baaf33d1a9c0f018308cb5e4e9af4c7f5bb361fc32e",
+        "record_sha256": "ec5fff095fe416ab8705a6880b7e693f974c6a6e2c8f07933fd64ac5d76969da"
+      },
+      "coordinate_complete": {
+        "evidence": "evidence_complete.json",
+        "evidence_sha256": "9bf6266c3e6afa1c85f77acfbd55bde68ad598952053ba26548020ac90007f07",
+        "record_sha256": "0b2d4c8bcfdb71084384fdc9a9351ebfc95239905df00b339088ee9021ac2a36"
+      }
+    }
+  },
+  "coordinate_repair/Repair.lean": {
+    "lean_sha256": "24571607e19700673246b8151a1da6149a03e48495fb1a82b49e1ecdb4c8eb5d",
+    "models": {
+      "repair_diagnosis": {
+        "evidence": "evidence_diagnosis.json",
+        "evidence_sha256": "3dc3f7cbd6557c920aa4886f7f3f75fb5418a33ba9b4c41193161259dbb82c06",
+        "record_sha256": "a83d63939a4d435b7478513b9d93246ce780dce4be7fc5fe81ccc5e0822698cb"
+      },
+      "repair_minimum": {
+        "evidence": "evidence_minimum.json",
+        "evidence_sha256": "8316a706f816c087eea407d733a6a01c8c2928d880d709113b8dd09b4f94c8b7",
+        "record_sha256": "e10f9801907a4e748c7e0833febf546a8eaa6dfb79ae896c5526b5c3770abb9c"
+      }
+    }
+  },
+  "discovery_law/Discovery.lean": {
+    "lean_sha256": "fa26cff5f469fb537edf2ff90cb2393d6aa998dcc12041845fba84aff985bf3f",
+    "models": {
+      "discovery_count": {
+        "evidence": "evidence_count.json",
+        "evidence_sha256": "bc4a259ba3000dabecef236b5a298518df4972dc6c063c808e7a382fa6707591",
+        "record_sha256": "ece889d67db6dfcc3d40a5859943fd0aef77f29ea39813db52a0f8d7f5a34202"
+      },
+      "discovery_reduce": {
+        "evidence": "evidence_reduce.json",
+        "evidence_sha256": "8e27ea2e41da9c5c18beedcfe2e2851f9c857317330cbb7cdc597a441e2fa624",
+        "record_sha256": "8d3f4ce632484a875be20f0978bf4c17a3c896389f202c74fecb49f827a0f80c"
+      }
+    }
+  },
+  "fresh_outcomes/Fresh.lean": {
+    "lean_sha256": "7dafb2b80657e6117c29f900f13ee04915c8628daedab0ed76bd2686be7c18bf",
+    "models": {
+      "fresh_balanced": {
+        "evidence": "evidence_balanced.json",
+        "evidence_sha256": "3337bdd3a66e6069345a7527125bb00ec736ed289839ad66008b4ca2f82b0217",
+        "record_sha256": "b9f4358414424ee5bfbbe41bd6022bdf87eefd47880b6be2b032332d507f2ee5"
+      },
+      "fresh_crossing": {
+        "evidence": "evidence_crossing.json",
+        "evidence_sha256": "b94c01334c8675619c3236dbe1259fed78c0654e6bc61721452e6de84f42dabc",
+        "record_sha256": "f9e7ecc4a58fec2ba3fbfd980414824aef7809ed094bd919e568194c188b74a5"
+      }
+    }
+  },
+  "geometry_of_knowability/Knowability.lean": {
+    "lean_sha256": "971c086f952ca462db53446b7d98c73fdb0380f8da80eead1a0058e79a054fc6",
+    "models": {
+      "knowability_bound": {
+        "evidence": "evidence_bound.json",
+        "evidence_sha256": "85c9f4a8e16312cdf429b3efff69ac3261bc5c3b9ac8683185c6726390a4efd3",
+        "record_sha256": "0c89603d9ec70e637a2ae5180558ffe645079431d169751f80ceb142d251bae7"
+      },
+      "knowability_project": {
+        "evidence": "evidence_project.json",
+        "evidence_sha256": "53cb703939d419d751eb02e3bc50d116e1ccda6e04928e3e9566da352095ab9d",
+        "record_sha256": "885115787c267b4c0df868822b01845207fb855d3d99d29536866108785aefd2"
+      }
+    }
+  },
+  "hidden_groups/Hidden.lean": {
+    "lean_sha256": "d96ab4d2c152361738856f2d948f84369c3206325d63b216cf8f79da93508c92",
+    "models": {
+      "hidden_compatible_iff": {
+        "evidence": "evidence_compatible_iff.json",
+        "evidence_sha256": "02423784407f47a1eb66bc60c5c4ae0d0b19c96d6ea36f6115079976562cfb56",
+        "record_sha256": "e304349e851443716289f4ad936fb3f630d30dbe262ec546ffda4dc50fadf014"
+      },
+      "hidden_negative": {
+        "evidence": "evidence_negative.json",
+        "evidence_sha256": "77326c146a1ab263bafac916bbced022ae354ee1820b5b6e0689645e033139b3",
+        "record_sha256": "e03fd1e7304811c276846be3a3722209d7abcf84d825809c01c7f395f7259a53"
+      }
+    }
+  },
+  "hidden_timescale/Timescale.lean": {
+    "lean_sha256": "3f0e2e80a77fff5ff4009b05563a212096697bfd0e43b824464794efbcf76e8b",
+    "models": {
+      "timescale_bound": {
+        "evidence": "evidence_bound.json",
+        "evidence_sha256": "e8c2f76eff8e892c78328e5ba45a0e35679d10fb029ce2730c0d7ecadcc1e2a1",
+        "record_sha256": "c62f6b99c343483be482bdfcf587f14e99f8560147fbe99dba826ef6347b9677"
+      },
+      "timescale_filter": {
+        "evidence": "evidence_filter.json",
+        "evidence_sha256": "7734f6243bf95baadb6b448a5b825f678695891c7ba7aa78c89483953f8a6b07",
+        "record_sha256": "7a8856928f2904948c37921009451bdde46cbc7968294434c49053844165cf92"
+      }
+    }
+  },
+  "independent_instruments/Independent.lean": {
+    "lean_sha256": "c4e262f9b03f7d66edf811e677a84eb3f82b61f87e60896052cf0810e0cdc952",
+    "models": {
+      "independent_agreement": {
+        "evidence": "evidence_agreement.json",
+        "evidence_sha256": "3168047739abbb39a0e20dcbcd6ab4327c56c246f98213539d5a8d6f3eb6e488",
+        "record_sha256": "936263b6151f9c20cba2816f7b41082dbf002c16f49aa0711d6e1dd9fcb63562"
+      },
+      "independent_valid": {
+        "evidence": "evidence_valid.json",
+        "evidence_sha256": "4c8321f44ca8cceeff5d104674d3bb672608c8c0760830e1ea1bd2c09e91980e",
+        "record_sha256": "d1a37e6f863e374105aa686ed2f97f1af02763720da76bd6f312173708fc89bd"
+      }
+    }
+  },
+  "independent_routes/Routes.lean": {
+    "lean_sha256": "1c35ed6eda932848ef5c4a624a3cfaf6475d76978edcfd65c6bc797f0725e140",
+    "models": {
+      "routes_attachment": {
+        "evidence": "evidence_attachment.json",
+        "evidence_sha256": "adb1a7635fb53666450563de55f176f2c805fbe2295806074f4a83e00c4e4183",
+        "record_sha256": "9ff534a4ea7d170371b6effda7bde10e566964e89788a3d4279fd446ed62c6d0"
+      },
+      "routes_unique_response": {
+        "evidence": "evidence_unique_response.json",
+        "evidence_sha256": "12018dd6075e364ff0a0bc22fd22177c80647efb63f89bb7edfcb5edb51d1aab",
+        "record_sha256": "4a6b85e24aff3400a970677b044ecfd41482a4fc8d1f3377d78f6bc7f715f5fa"
+      }
+    }
+  },
+  "instrument_invention/Instrument.lean": {
+    "lean_sha256": "72e52286a7fadfe16683209efd2fc4aff009b4dc55a54567462a34552a97bb1d",
+    "models": {
+      "instrument_barrier": {
+        "evidence": "evidence_barrier.json",
+        "evidence_sha256": "f72dd8a1d7dc8219e35c1312119805919d00ccb5040d35413741c44c163b837e",
+        "record_sha256": "f8858d263d72e9fba7e47372f8095f2c2a62f3a254627f2f70cbce9534c0eb7f"
+      },
+      "instrument_relay": {
+        "evidence": "evidence_relay.json",
+        "evidence_sha256": "72fc974fd2828ad7c5b68b54e02a67d59fe00d8e200385b8f99ed6768e11132f",
+        "record_sha256": "6fdac5b9bc048e5cf13d7432c85df2c0bf392018ad7e89b517b4a4df0cd8f24e"
+      }
+    }
+  },
+  "language_growth/Growth.lean": {
+    "lean_sha256": "19e4a7044cf44e5075a469bd9d281596475a95beda39bfab96f2217c39d4992f",
+    "models": {
+      "growth_ambiguity": {
+        "evidence": "evidence_ambiguity.json",
+        "evidence_sha256": "3bbd5aafe9bfaeba75758400864a75097e5e6d45a2b7342580c8b734a6fde8b3",
+        "record_sha256": "4ee1fab1a33d13153420e9a4b9d8b308e2be943589f25a7ab731dbce49154a0d"
+      },
+      "growth_witness": {
+        "evidence": "evidence_witness.json",
+        "evidence_sha256": "ff275c142829c5770a56fde191b62120a4c44f5b22035b3bb7d01e8129aead97",
+        "record_sha256": "d85ae33b7ba82613c7fc8bc13d618e0291592daad119b27f096f0a208c1b17db"
+      }
+    }
+  },
+  "online_map/Online.lean": {
+    "lean_sha256": "1da10c28d71153c3939120ad01bf4f833d185935e982361221e2d1b8a59838e2",
+    "models": {
+      "map_blend": {
+        "evidence": "evidence_blend.json",
+        "evidence_sha256": "6b6e21089d43c314722cfc3244338dd7dce283d6d7ccaf5da0b8d5c895ed9f04",
+        "record_sha256": "25596451a19fb1d4fce642f9506d7fa4cd7daeb55cb29be2cca4031cca3a17a8"
+      },
+      "map_weight": {
+        "evidence": "evidence_weight.json",
+        "evidence_sha256": "5ef4aa74f4876a55ced6fa5fbfb248d28202f4e7a65f0fc1471d9b0750d8f50e",
+        "record_sha256": "277f6655ac3e8e80eb277a9be226b01db118777927d62ac2a2c66fa0e4aeec3a"
+      }
+    }
+  },
+  "partial_trust/Trust.lean": {
+    "lean_sha256": "bc241378328fce78ccb1ac005e808413c0ea67822b202e176d0affdb76b15aed",
+    "models": {
+      "trust_history": {
+        "evidence": "evidence_history.json",
+        "evidence_sha256": "f4d8c2798af4f36237c3d2c4288d18940df13f031e4335054db176e8d97c2b83",
+        "record_sha256": "cf2b4c43d6addc9cc40f9ebcafbdd6ac80ae544b0ad516a5c9183a3d8a43e7d8"
+      },
+      "trust_location": {
+        "evidence": "evidence_location.json",
+        "evidence_sha256": "c8ce47cdb4730d3c5d573116f8f78452941939f89e76a4735f5e8330e290e0db",
+        "record_sha256": "f6ea3ed29139200e2875ece5390bd515ce31fc22df5f6f5369b9567c2ca7b116"
+      }
+    }
+  },
+  "prediction_control/Objectives.lean": {
+    "lean_sha256": "4e0f603043f5b80d74ad9a228b61745fb8847c2217b4c6dc6fbd803f68801f8d",
+    "models": {
+      "objective_one": {
+        "evidence": "evidence_one.json",
+        "evidence_sha256": "194f4271aa578fb4a7df9eceea32a3d49aa64b788f227f0a49d90df0745bf247",
+        "record_sha256": "5ac2e40ea0448e2ffbc3eaa0b52324b6e2d14f844f8772cad208d2164fd21c59"
+      },
+      "objective_persistent": {
+        "evidence": "evidence_persistent.json",
+        "evidence_sha256": "f12c150e97403e63c1094406527bb66a2758627acdae099ca31b99048dd65460",
+        "record_sha256": "7cac0af69f4b89c9ec3a86d2ad72a589fa0b99ade1bc1b1afac08131bc36df21"
+      }
+    }
+  },
+  "prior_revision/Prior.lean": {
+    "lean_sha256": "ed17d8578c4e9033c9c4413ca0b19805fe27b92eb3c93c934fc4736177c332fe",
+    "models": {
+      "prior_matched": {
+        "evidence": "evidence_matched.json",
+        "evidence_sha256": "09c4b28f7a07bc77c74d36862a9879f7333d68e46865d87374bbb319f5494bd6",
+        "record_sha256": "30c9162a82628f9637a4740539eca8c2d9b934ce6576d20fcc758b53332e3df7"
+      },
+      "prior_update": {
+        "evidence": "evidence_update.json",
+        "evidence_sha256": "d19b0c9e40e99f0a18f717efe27dab1d5f1e97a057bb556019fac99a5833a6ba",
+        "record_sha256": "61419a9a9b292df8001a8d658f0efbe0e8b15c9d6a1fe601e7074b61aa06bd62"
+      }
+    }
+  },
+  "rule_recall/Recall.lean": {
+    "lean_sha256": "3a63e4949fd7cea5657a9e602a77abf5dc34aba2df4005179ad6935fc11f5aac",
+    "models": {
+      "recall_activation": {
+        "evidence": "evidence_activation.json",
+        "evidence_sha256": "8c92841b1efe199b0f99b31a4d1f34f7f2056831acbeb5d8f8fd0f5efb3e578d",
+        "record_sha256": "0ed278c64e62a12014c65a12015c6fea9ba6afca05a64b608e9187c8be8cdd6b"
+      },
+      "recall_ambiguity": {
+        "evidence": "evidence_ambiguity.json",
+        "evidence_sha256": "70b5a3b80f6358f6730f232f395956d03cefc9a1108b8528901725c5a1320aff",
+        "record_sha256": "67dcfbfc8b81a9d7203b95866dba644bb0ac0edb670e7607bdb0d171306eca91"
+      }
+    }
+  },
+  "scientific_compass/Scientific.lean": {
+    "lean_sha256": "af886f92673a8708fd31ba623139f5c0c985fe5233687c5afb7d61c65694ce12",
+    "models": {
+      "scientific_qualify": {
+        "evidence": "evidence_qualify.json",
+        "evidence_sha256": "5cacbc2c9ff01070ce81f9d1e76a3ba8491d4ace1789885262a41baf12963012",
+        "record_sha256": "0c70198dddb10bbec10e264daf4d0669a47d0c8c885ecc9e8fd2082869faaaa3"
+      },
+      "scientific_switch": {
+        "evidence": "evidence_switch.json",
+        "evidence_sha256": "413e665ab7e3b3a86a879fcd1eda0b183bde691ed879325e200d083129f55344",
+        "record_sha256": "b14033bb5f5b133523ea4b1e4d9e9140dca3a24725a054cd57606cbd58dd20b5"
+      }
+    }
+  },
+  "self_calibration/Calibration.lean": {
+    "lean_sha256": "4cc9d016466d33ae133b94d8488b32638f4743ff01b4b31b66755dca7cc7a653",
+    "models": {
+      "calibration_criterion": {
+        "evidence": "evidence_criterion.json",
+        "evidence_sha256": "45560bd757da7b310f90b55e13cffbb229067bc3e72dc55e30251f40aa9d8d9d",
+        "record_sha256": "ad246049d3f175c40c2588d302b08039492261822307ce5da42c4aac8eebd69f"
+      },
+      "calibration_mimic": {
+        "evidence": "evidence_mimic.json",
+        "evidence_sha256": "b7f6afb837fdb82a2cd17f4f65706ee2f9166de058fe3cb2b43630716a5e3836",
+        "record_sha256": "856d32202e37bd294004a82b512ebacb5ae7231732c445f86aa6a25272a7c2d4"
+      }
+    }
+  },
+  "strategy_audit/Strategy.lean": {
+    "lean_sha256": "517ef7d65a0045378ad30da02e16221ca9d51c9465428f5257cffecae4f1b0ed",
+    "models": {
+      "strategy_exposure": {
+        "evidence": "evidence_exposure.json",
+        "evidence_sha256": "7d601ee2cce5c68f97ac8c771fbe22e9b5e3ad365cd2d2de9c54a2b10a563a1e",
+        "record_sha256": "54dea321519dd607830edf80d782eb218c59f479b8aea34dbe1707c3b770895b"
+      },
+      "strategy_gain": {
+        "evidence": "evidence_gain.json",
+        "evidence_sha256": "d26f265fe071007eacb0200aaac68424219218fe52ac968abfee908ac7ebdfe4",
+        "record_sha256": "414cf029613153125146a10f99d41c1435d7ab7d7dfcd547e3567e07bb26784e"
+      }
+    }
+  },
+  "teaching_invention/Teaching.lean": {
+    "lean_sha256": "a27f8cce40f21d72acdf8b110b2d805c737cdc79b72ef47ecf26f3a669cbb6b1",
+    "models": {
+      "teaching_order": {
+        "evidence": "evidence_order.json",
+        "evidence_sha256": "6fcc7c3bae6bc984904bb18133822d539a33b164119f2f8ca23b31293e72cd85",
+        "record_sha256": "337bdcdb163bf0ee0cd6f2359596378d2b67e73e8b4bd8d39ec846fe3944c0f1"
+      },
+      "teaching_search": {
+        "evidence": "evidence_search.json",
+        "evidence_sha256": "22b3d95bb200afc7a0a19d28c5610e71d939b6b5992ff3b7ff27916c862ab62a",
+        "record_sha256": "98d46c71159e67907dd5cb6bc826d33b91a644660ea27ceccbd053d65797dfcd"
+      }
+    }
+  },
+  "timing_inquiry/Timing.lean": {
+    "lean_sha256": "065447c65306cf5d006de9f845aff617f799ec5f5776ad1aa351d2a66365569e",
+    "models": {
+      "timing_boundary": {
+        "evidence": "evidence_boundary.json",
+        "evidence_sha256": "71f68dd2dccf7a1e9f6a1b9c09fa6896e0533e4e3d4fd0d37b29f45268d33bed",
+        "record_sha256": "953de67b0f24cc3c2b887b01d1c246eaf9b1c1b5b0c30ec7cb47ab7c4b754763"
+      },
+      "timing_choices": {
+        "evidence": "evidence_choices.json",
+        "evidence_sha256": "89c4e357f3203feb72142ae92e583e7c2719791bf761e61a6db40f75680cf1e8",
+        "record_sha256": "10c7fea76f0a36bc0ec049434bdc1e31b7fa26adf651e34fb19fbac0200038d0"
+      }
+    }
+  },
+  "verification/Compass.lean": {
+    "lean_sha256": "e05611cb55234d9c23295399d56c2c42ace4a5742171ec149256bf5426bc7672",
+    "models": {
+      "compass_certify": {
+        "evidence": "evidence_certify.json",
+        "evidence_sha256": "9a8284b6ec7ef68409a9c3e69ace72414d7ea7fa98122277e75d65a9ea877efc",
+        "record_sha256": "27b32aead359c44f36c97e2e644f33ff1f5a2c13460698cd128b731b2314e8c8"
+      },
+      "compass_restrict": {
+        "evidence": "evidence_restrict.json",
+        "evidence_sha256": "a9e1413e856940debbab839dc8c5bed4312b02795ab8fa1a3da0fbac588dcac9",
+        "record_sha256": "9c6538ff55b0d723df2524bea3653c076ce047b708ab9dc4f203813a2ed9b449"
+      }
+    }
+  },
+  "when_to_stop/Stopping.lean": {
+    "lean_sha256": "92b3fdeb59f2ca60eaa376d96b59d445e2a5eb93e13cb73522598bdbcbe83eb5",
+    "models": {
+      "stopping_fair": {
+        "evidence": "evidence_fair.json",
+        "evidence_sha256": "a475c88faf1bfbedfa6b07ca2173a9ebbda57c118c73e0debb83f8a710ab8747",
+        "record_sha256": "2f44c2ff475645a20ede1f7e064f50c4f70563fe19fa4024acb62615f5fee903"
+      },
+      "stopping_mass": {
+        "evidence": "evidence_mass.json",
+        "evidence_sha256": "aa996bc132890bb231aa3ab6103c07a06e9d9e4b54e3a6d34ef629dedc3da32c",
+        "record_sha256": "c7c6aa5255f3c07e5bc7e22219f7b25ada5f515673ec87836f052399c8915b88"
+      }
+    }
+  }
+}

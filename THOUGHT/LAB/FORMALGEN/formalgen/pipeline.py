@@ -340,13 +340,13 @@ class FormalGenPipeline:
         lean_result = certify_lean_source(lean_code)
         lean_info = _lean_result_dict(lean_result)
         lean_info.update(scope="structural", evaluated_laws=[], point_status="not_run",
-                         opaque_laws=[], unresolved_conditions=[])
+                         opaque_laws=[], unresolved_conditions=[], observations=[])
         if not review.passed:
             lean_info.update(passed=False, status="failed", audit_errors=list(review.issues))
         else:
             proof = record_obligations(mech)
             lean_info.update(evaluated_laws=proof.evaluated_laws, opaque_laws=proof.opaque_laws,
-                             unresolved_conditions=proof.unresolved)
+                             unresolved_conditions=proof.unresolved, observations=proof.observations)
             if proof.evaluated_laws:
                 point = certify_point(proof.lean(record_sha256))
                 lean_info.update(point_status=point.status, point_sha256=point.certificate_sha256)
@@ -516,6 +516,7 @@ class FormalGenPipeline:
                     "exact_transfers": list(proof.exact_transfers),
                     "exact_states": list(proof.exact_states),
                     "interface_steps": list(proof.interface_steps),
+                    "observations": list(proof.observations),
                     "bindings": list(proof.bindings),
                     "combined_assumptions": list(proof.combined_assumptions),
                     "final_object": proof.final_object,

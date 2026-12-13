@@ -171,6 +171,7 @@ class CertifiedChainProof:
     point_lean: str
     opaque_steps: Tuple[Tuple[str, str], ...] = ()
     interface_steps: Tuple[dict, ...] = ()
+    observations: Tuple[dict, ...] = ()
 
 
 def validate_mechanism_diagram(mech: MechanismRecord) -> List[str]:
@@ -405,6 +406,7 @@ def assemble_domain_chain_proof(
         "records": [m.sha256() for m in mechanisms], "bindings": bindings,
         "states": states, "transfers": transfers, "checks": obligations.checks,
         **({"supplements": obligations.supplements} if obligations.supplements else {}),
+        **({"observations": obligations.observations} if obligations.observations else {}),
         "unresolved": obligations.unresolved, "opaque": obligations.opaque_laws,
     })
     return CertifiedChainProof(
@@ -428,6 +430,7 @@ def assemble_domain_chain_proof(
         point_lean=obligations.lean(bound),
         opaque_steps=tuple(opaque_steps),
         interface_steps=tuple(interface_steps),
+        observations=tuple(obligations.observations),
     )
 
 

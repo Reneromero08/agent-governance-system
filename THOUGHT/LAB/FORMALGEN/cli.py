@@ -191,7 +191,7 @@ def _registered_sha256(pipeline: FormalGenPipeline) -> Dict[str, str]:
 
 
 _SCOPE_FIELDS = ("scope", "point_status", "point_sha256", "numerical_status",
-                 "evaluated_laws", "opaque_laws", "unresolved_conditions")
+                 "evaluated_laws", "opaque_laws", "unresolved_conditions", "observations")
 
 
 def _register(
@@ -317,6 +317,7 @@ def _verify_graph(
             "opaque_steps": steps,
             "combined_assumptions": (result["chain_proof"] or {}).get("combined_assumptions", []),
             "interface_steps": (result["chain_proof"] or {}).get("interface_steps", []),
+            "observations": (result["chain_proof"] or {}).get("observations", []),
             "computed_output": result.get("computed_output") if verified else None,
             "unresolved_conditions": result.get("unresolved_conditions", []),
         })
@@ -329,6 +330,8 @@ def _verify_graph(
         "checked": len(rows), "certified": len(witnesses), "failed": len(rows) - len(witnesses),
         "equation_witness": scopes["equation_witness"],
         "interface_witness": scopes["interface_witness"],
+        "sealed_table_chains": sum(row["certified"] and any(
+            obs["method"] == "sealed_table" for obs in row["observations"]) for row in rows),
         "opaque_steps": [
             {"mechanism_id": mid, "morphism_id": law, "affected_chains": affected[mid, law],
              "only_gap_chains": only_gap[mid, law]}
@@ -982,7 +985,7 @@ def _print_graph(payload: Dict[str, Any]) -> None:
         report = payload["verification"]
         print(f"[formalgen] verified={report['certified']}/{report['checked']} "
               f"equations={report['equation_witness']} interfaces={report['interface_witness']} "
-              f"failed={report['failed']}")
+              f"sealed_tables={report['sealed_table_chains']} failed={report['failed']}")
         print(f"[formalgen] verified witness set SHA256 {report['verified_witnesses_sha256']}")
         for step in report["opaque_steps"][:5]:
             print(f"[formalgen]   {step['mechanism_id']}.{step['morphism_id']} "
@@ -999,6 +1002,8 @@ def _print_chain(payload: Dict[str, Any]) -> None:
     print(f"[formalgen] {payload['chain_id']}")
     print(f"[formalgen] scope={payload.get('scope')} kernel={(payload.get('point') or {}).get('status')}")
     proof = payload.get("chain_proof") or {}
+    for obs in proof.get("observations", []):
+        print(f"[formalgen] {obs['mechanism_id']} {obs['method']} evidence={obs['evidence_sha256']}")
     for transfer in proof.get("exact_transfers", []):
         print("[formalgen] transfer", " ".join(f"{k}={v}" for k, v in transfer.items()))
     for step in proof.get("interface_steps", []):
@@ -1027,6 +1032,8 @@ def _print_certify(payload: Dict[str, Any], emit_lean: bool) -> None:
     )
     print(f"[formalgen] scope={payload['scope']} point={payload['point_status']} "
           f"numerics={payload['numerical_status']}")
+    for obs in payload.get("observations") or []:
+        print(f"[formalgen] {obs['theorem']} {obs['method']} evidence={obs['evidence_sha256']}")
     for field in ("opaque_laws", "unresolved_conditions"):
         for item in payload.get(field) or []:
             print(f"[formalgen] {field}: {item}")
