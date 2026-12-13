@@ -70,11 +70,17 @@ def cross_project(ref):
     """Keep each short research link conditional on its own note and reviewed report."""
     lines = []
     for rev, name, note, label, description, finding in (
-        ("625657ce", "SPARSE_TRANSFER", "Architecture/Complex Toolset",
+        ("3ac25b79", "OBSERVABILITY", "Core/Canon/\u2665 Topological Sensors of Catalytic Boundaries",
+         "Invariant extraction", "Compass sender accuracy",
+         "across repeated events with a fixed claim, the population law of four replies "
+         "per event can reveal perfect accuracy on the sparse alphabet. Two populations "
+         "can agree through seven replies while packet 58 is correct 1/6 of the time in "
+         "one and never in the other. Eight replies identify arbitrary accuracy rates."),
+        ("3ac25b79", "SPARSE_TRANSFER", "Architecture/Complex Toolset",
          "QGT phase recovery", "Sparse Compass messages",
-         "adding two three-way correlations to pair measurements distinguished all "
-         "230 sparse shapes. With 2,048 sender trials the two codes tied on 120 of 128 "
-         "random draws. Spending the combined budget locally gave higher average gain."),
+         "one fourth moment resolves the same ten pairwise ties as two triple energies "
+         "for 230 sparse shapes. All 288 paired comparisons replayed unchanged. "
+         "Spending the combined budget locally gave higher average gain."),
         ("67136c05", "COMPASS_COMPRESSION", "Core/Canon/\u2665 Holo Format",
          "Holo and projection", "Compass reply compression",
          "507 likelihood groups reproduced all 960 sessions exactly. "
