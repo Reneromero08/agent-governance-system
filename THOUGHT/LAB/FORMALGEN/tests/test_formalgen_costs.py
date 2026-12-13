@@ -146,6 +146,16 @@ def test_kernel_rejects_stale_value_wrong_rounding_or_wrong_energy(n, old, wrong
     assert not certify_point(src.replace(claim, claim.replace(old, wrong))).passed
 
 
+def test_incompatible_physical_inputs_are_not_screened_as_valid_routes():
+    models = [record(i) for i in (4, 6, 13, 11)]
+    graph = CompositionalGraph(models).enumerate_certified_chains(max_length=4)
+    assert not graph["truncated"] and graph["screened_chain_count"] == 0
+    assert graph["rejected_chain_count"] == 7
+    reasons = [r["reason"] for r in graph["rejected_samples"]]
+    assert sum("EH-11" in reason for reason in reasons) == 5
+    assert sum("EH-13" in reason for reason in reasons) == 4
+
+
 @LIVE
 def test_partial_interface_checks_never_report_a_computed_result():
     models = [record(4), record(13), record(11)]
@@ -153,7 +163,11 @@ def test_partial_interface_checks_never_report_a_computed_result():
     for m in models:
         assert pipeline.register_mechanism(m).accepted
     report = pipeline.certify_chain([m.mechanism_id for m in models])
-    assert report["certified"] and not report["equation_witness_verified"]
+    assert not report["certified"] and not report["equation_witness_verified"]
+    assert len(report["model_conflicts"]) == 2
+    assert "EH-13" in report["reason"] and "EH-11" in report["reason"]
+    assert report["point"]["status"] == "lean_kernel_verified"
+    assert report["canonical_receipt"]["metadata"]["model_conflicts"] == report["model_conflicts"]
     assert report["computed_output"] is None
     proof = report["chain_proof"]
     assert proof["exact_states"][-3] == {"delta_S_A": "0", "delta_K_A": "0", "S_A_post_bits": "4"}

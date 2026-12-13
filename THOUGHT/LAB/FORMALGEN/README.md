@@ -290,6 +290,14 @@ direct measurement within 2 × 10⁻¹² nats, allowing for rounding of four
 inputs. The quadratic bound applies to the sampled points. The underlying
 eigensolver and the general first law remain outside this arithmetic proof.
 
+FormalGen distinguishes an unmeasured input from a contradiction of an
+experiment's assumptions. A nontrivial five-qubit cut cannot have four
+bits, and a full-rank three-qubit reference cannot have zero bits. The
+graph reports such paths in `rejected_samples`. Direct certification
+returns the failed premises in `model_conflicts` and leaves
+`computed_output` empty. Any valid scalar subcalculations, such as an
+area conversion, remain available for diagnosis.
+
 When a path repeats a finite law at different points, each point gets
 its own theorem and axiom report.
 

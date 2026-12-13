@@ -346,6 +346,7 @@ class Obligations:
     evaluated_laws: list[str] = field(default_factory=list)
     model_assumptions: list[str] = field(default_factory=list)
     observations: list[dict] = field(default_factory=list)
+    model_conflicts: list[str] = field(default_factory=list)
     supplements: dict[str, str] = field(default_factory=dict)
 
     def _claim(self, base: str, statement: str, proof: str) -> None:
@@ -415,6 +416,10 @@ class Obligations:
         """Constrain individual fields without certifying the entire opaque law."""
         if (record.mechanism_id == "cat_cas_eh11_holographic_rt_geometry"
                 and record.sha256() == _EH11_RECORD):
+            bits = src["rt_mincut_bits"]
+            if bits not in (1, 2):
+                self.model_conflicts.append(
+                    f"EH-11: nontrivial five-qubit cuts require 1 or 2 bits, received {bits}")
             # Use the declared SI coefficient. The wedge recovery fidelity
             # remains an independent observation from the tensor experiment.
             scale = rational(dict(law.parameters)["area_per_bit_m2"])
@@ -429,7 +434,13 @@ class Obligations:
             self.condition(law.morphism_id, "n_sites_post == n_sites", {**src, "n_sites_post": sites})
             return {**candidate, "n_sites_post": sites}, ["n_sites_post"]
         if (record.mechanism_id == "cat_cas_eh13_entanglement_first_law"
-                and record.sha256() == _EH13_RECORD and src["eps_amp"] == 0):
+                and record.sha256() == _EH13_RECORD):
+            bits = src["S_A0_bits"]
+            if not 0 < bits <= 3:
+                self.model_conflicts.append(
+                    f"EH-13: full-rank three-qubit entropy requires 0 < S ≤ 3 bits, received {bits}")
+            if src["eps_amp"] != 0:
+                return candidate, []
             # exp(-i eps V) is the identity here. This says nothing about
             # the order of the remainder for nonzero perturbations.
             point = {"delta_S_A": Fraction(0), "delta_K_A": Fraction(0),

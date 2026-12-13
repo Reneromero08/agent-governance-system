@@ -447,6 +447,7 @@ class FormalGenPipeline:
             unresolved_conditions=list(proof.unresolved_conditions),
             opaque_laws=list(proof.opaque_laws), evaluated_laws=list(proof.evaluated_laws),
             opaque_steps=[list(step) for step in proof.opaque_steps],
+            model_conflicts=list(proof.model_conflicts),
         )
         registration_hashes = [self._records[mid].canonical_receipt["receipt_hash"] for mid in ids]
         pre_sha256 = chain_parent_hash or sha256_record(
@@ -482,6 +483,7 @@ class FormalGenPipeline:
                 "bound_certificate_sha256": proof.bound_certificate_sha256,
                 "scope": proof.scope, "point_status": point.status,
                 "opaque_laws": list(proof.opaque_laws),
+                **({"model_conflicts": list(proof.model_conflicts)} if proof.model_conflicts else {}),
                 "unresolved_conditions": list(proof.unresolved_conditions),
                 "lean_status": lean_info["status"],
                 "lean_lock_sha256": lean_info["lock_sha256"],
@@ -498,6 +500,8 @@ class FormalGenPipeline:
             self._records[mid].lean_certification["status"] != "lean_kernel_verified" for mid in ids
         ):
             reason = "live Lean verification required"
+        elif proof.model_conflicts:
+            reason = " | ".join(proof.model_conflicts)
         elif proof.unresolved_conditions:
             reason = "unresolved domain conditions"
         certification_ok = reason is None

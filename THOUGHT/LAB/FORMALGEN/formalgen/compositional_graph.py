@@ -271,6 +271,8 @@ class CompositionalGraph:
                     proof = assemble_domain_chain_proof(
                         [self._by_id[mid] for mid in sequence], aliases=self.aliases
                     )
+                    if proof.model_conflicts:
+                        raise ValueError(" | ".join(proof.model_conflicts))
                 except (KeyError, ValueError, ArithmeticError) as exc:
                     rejected_count += 1
                     if len(rejected_samples) < _REJECTED_SAMPLE_LIMIT:
@@ -326,7 +328,9 @@ class CompositionalGraph:
                 if members.issuperset(pair):
                     continue
                 try:
-                    assemble_domain_chain_proof([self._by_id[k] for k in pair], aliases=self.aliases)
+                    proof = assemble_domain_chain_proof([self._by_id[k] for k in pair], aliases=self.aliases)
+                    if proof.model_conflicts:
+                        continue
                 except (KeyError, ValueError, ArithmeticError):
                     continue
                 members.update(pair)

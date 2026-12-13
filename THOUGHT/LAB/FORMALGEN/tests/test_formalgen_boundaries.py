@@ -152,6 +152,7 @@ def test_eh11_only_nontrivial_cuts_have_recovery(bits):
         assert proof.exact_states[-1]["wedge_recovery_fid"] == "1"
     else:
         assert proof.scope == "interface_witness"
+        assert len(proof.model_conflicts) == 1 and "EH-11" in proof.model_conflicts[0]
         step, = proof.interface_steps
         assert step["independent_fields"] == ["wedge_recovery_fid"]
         assert step["checked_fields"] == ["A_RT_m2"]
@@ -250,6 +251,7 @@ def test_eh13_never_extrapolates_a_sample(initial, eps):
     state = {"S_A0_bits": initial, "eps_amp": eps}
     proof = assemble_domain_chain_proof([record(13)], initial_state=state)
     assert proof.scope == "interface_witness"
+    assert bool(proof.model_conflicts) == (not 0 < initial <= 3)
     step, = proof.interface_steps
     assert bool(step["independent_fields"]) == bool(eps)
     assert "check_eh13Point" not in proof.point_lean
