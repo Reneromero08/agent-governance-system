@@ -125,6 +125,33 @@ class LiveTests(unittest.TestCase):
              patch.object(live.graph, "digest", return_value=sha):
             self.assertEqual(list(cli.search(self.db, "docs", "test", 3)), [str(self.source)])
 
+    def test_retry_waits_only_after_abort_and_is_bounded(self):
+        old, meta = {"deferred": 100}, {"updated": "200"}
+        self.assertFalse(engines.wait_for_quiet({}, meta, 220))
+        self.assertTrue(engines.wait_for_quiet(old, meta, 220))
+        self.assertFalse(engines.wait_for_quiet(old, meta, 320))
+        self.assertFalse(engines.wait_for_quiet(old, {"updated": 1599}, 1600))
+
+    def test_automatic_vault_missing_falls_back_but_explicit_request_fails(self):
+        args = SimpleNamespace(command="discover", term="CAT_CAS", against=None, to=None,
+                               limit=3, kind=None, no_vault=False, vault=False, include_reviewed=True)
+        with cli.ExitStack() as stack, patch.object(cli, "vault_view", side_effect=OSError) as load, \
+             patch.object(cli.graph, "suggestions", return_value=[]) as suggest:
+            self.assertFalse(list(cli.query(args, self.db, stack)))
+            self.assertFalse(suggest.call_args.kwargs["vault_slot"])
+            args.no_vault = True
+            self.assertFalse(list(cli.query(args, self.db, stack)))
+            load.assert_called_once()
+            args.no_vault, args.vault = False, True
+            with self.assertRaisesRegex(ValueError, "vault"):
+                list(cli.query(args, self.db, stack))
+
+    def test_review_needs_receipt_and_both_current_endpoints(self):
+        with patch.object(cli, "valid", return_value=True):
+            self.assertGreaterEqual(len(cli.reviewed_pairs(self.db)), 4)
+        with patch.object(cli, "valid", side_effect=lambda db, p, sha: "/_refactor/" not in p):
+            self.assertFalse(cli.reviewed_pairs(self.db))
+
     def test_unknown_engine_rejected_before_lock(self):
         with self.assertRaises(ValueError):
             engines.refresh("../wrong")

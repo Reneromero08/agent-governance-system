@@ -508,12 +508,14 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
                 return
 
 
-def suggestions(db, seed, against=None, kind=None, limit=3, overlay=None):
+def suggestions(db, seed, against=None, kind=None, limit=3, overlay=None, *,
+                reviewed=frozenset(), vault_slot=False):
     def current(path, sha):
         if overlay and path.parts[0] == "vault":
             return overlay.current(path, sha)
         return regular(path) and digest(path) == sha
-    return connections.discover(db, seed, current, against, kind, limit)
+    return connections.discover(db, seed, current, against, kind, limit,
+                                reviewed=reviewed, vault_slot=vault_slot)
 
 
 def impact_hints(targets):

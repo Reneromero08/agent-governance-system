@@ -18,9 +18,13 @@ SERVICES = ("ags-graph.service", "ags-graph-index@.service")
 TIMERS = [f"ags-graph-index@{name}.timer" for name in ("semantic", "docs", "calls")]
 
 
-def runner_check():
+PAGE = "ags-graph-vault.service"
+TRIGGER = "ags-graph-vault.path"
+
+
+def runner_check(workers=WORKERS):
     hashes = {}
-    for name in WORKERS:
+    for name in workers:
         file = HERE / f"{name}.py"
         if file.resolve(strict=True) != file:
             raise ValueError(f"Linked worker {file}")
@@ -77,12 +81,47 @@ WantedBy=timers.target
 """
 
 
+def vault_service():
+    return f"""{OWNER}
+[Unit]
+Description=Refresh the generated CAT_CAS results page from committed AGS reports
+
+[Service]
+Type=oneshot
+Nice=12
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+UMask=0077
+Environment=PATH=/usr/bin:/bin GIT_OPTIONAL_LOCKS=0
+Environment="TMPDIR={BASE}/state/cache"
+ExecStartPre=/usr/bin/python3 -IB "{BASE}/tools/check_report.py"
+ExecStart=/usr/bin/python3 -IB "{HERE}/vault_results.py" --refresh-existing
+"""
+
+
+def vault_path():
+    return f"""{OWNER}
+[Unit]
+Description=Watch AGS main for new Lab evidence
+
+[Path]
+PathChanged={HERE.parents[2]}/.git/refs/heads/main
+Unit={PAGE}
+
+[Install]
+WantedBy=default.target
+"""
+
+
 def files():
     skill = (HERE / SKILL / "SKILL.md").read_text().rstrip()
     return {
         BIN: f"#!/bin/sh\n{OWNER}\numask 077\nexec /usr/bin/python3 -IB {shlex.quote(str(HERE / 'ags_graph.py'))} \"$@\"\n",
         HOME / ".agents/skills" / SKILL / "SKILL.md": f"{skill}\n\n<!-- {OWNER} -->\n",
         BASE / "tools/check.py": runner_check(),
+        BASE / "tools/check_report.py": runner_check(("vault_source", "vault_results")),
+        UNITS / PAGE: vault_service(),
+        UNITS / TRIGGER: vault_path(),
         UNITS / SERVICES[0]: service(),
         UNITS / SERVICES[1]: service(True),
         **{UNITS / name: timer(name) for name in TIMERS},
@@ -115,12 +154,15 @@ def main():
         with path.open("w" if args.renew else "x") as output:
             output.write(data)
         path.chmod(0o700 if path == BIN else 0o600)
-    subprocess.run(["systemd-analyze", "--user", "verify", *[str(UNITS / f) for f in (*SERVICES, *TIMERS)]],
+    units = (*SERVICES, *TIMERS, PAGE, TRIGGER)
+    subprocess.run(["systemd-analyze", "--user", "verify", *[str(UNITS / f) for f in units]],
                    check=True)
     ctl = ["systemctl", "--user"]
     subprocess.run(ctl + ["daemon-reload"], check=True)
-    subprocess.run(ctl + ["enable", SERVICES[0], *TIMERS], check=True)
-    subprocess.run(ctl + ["restart" if args.renew else "start", SERVICES[0], *TIMERS], check=True)
+    enabled = [SERVICES[0], *TIMERS, TRIGGER]
+    subprocess.run(ctl + ["enable", *enabled], check=True)
+    subprocess.run(ctl + ["restart" if args.renew else "start", *enabled], check=True)
+    subprocess.run(ctl + ["start", PAGE], check=True)
     print("Installed", BIN, "and", SKILL)
 
 

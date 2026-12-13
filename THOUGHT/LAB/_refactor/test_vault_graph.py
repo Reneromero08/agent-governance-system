@@ -48,6 +48,30 @@ class VaultTests(unittest.TestCase):
         with self.assertRaises(sqlite3.OperationalError):
             overlay.db.execute("INSERT INTO files(path) VALUES('unexpected')")
 
+    def test_path_citations_resolve_exact_targets_only(self):
+        path = "NAVIGATION/CORTEX/README.md"
+        repo = {path, "CAPABILITY/images.py", "THOUGHT/LAB/CAT_CAS/r.py"}
+        for suffix in ("", ":9,71-77", ":L2-L7"):
+            self.assertEqual(graph.citation(path + suffix, repo), path)
+        self.assertEqual(graph.citation("CAT_CAS/r.py:3", repo), "THOUGHT/LAB/CAT_CAS/r.py")
+        for bad in ("/" + path, "../" + path, path + ":row", "README.md", "missing"):
+            self.assertIsNone(graph.citation(bad, repo))
+        self.assertIsNone(graph.citation(path, repo | {"THOUGHT/LAB/" + path}))
+
+    def test_refresh_refuses_unavailable_or_staged_note(self):
+        with patch.object(vault_results, "read_note", return_value=None), \
+             patch.object(vault_results, "update") as update:
+            with self.assertRaises(ValueError):
+                vault_results.refresh_existing()
+            update.assert_not_called()
+        with patch.object(vault_results, "read_note", return_value=True), \
+             patch.object(vault_results.subprocess, "run", side_effect=[
+                 None, vault_results.subprocess.CalledProcessError(1, "diff")]), \
+             patch.object(vault_results, "update") as update:
+            with self.assertRaises(vault_results.subprocess.CalledProcessError):
+                vault_results.refresh_existing()
+            update.assert_not_called()
+
     def test_narrow_graph(self):
         self.assertFalse(set(vault_source.SECTIONS) & {"AI Chats", "Archive"})
         self.assertTrue({"ai chats", "archive", "private"} <= vault_source.EXCLUDE)

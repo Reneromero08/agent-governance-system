@@ -158,7 +158,8 @@ def scope(db, value):
     raise ValueError(f"Outside this graph: {value}. Rebuild to include new work.")
 
 
-def discover(db, seed, current, against=None, kind=None, limit=3):
+def discover(db, seed, current, against=None, kind=None, limit=3, *,
+             reviewed=frozenset(), vault_slot=False):
     """Diversify leads by project and method. Check both files before reporting."""
     if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='signals'").fetchone():
         raise ValueError("Rebuild the graph to index cross-project signals")
@@ -209,10 +210,13 @@ def discover(db, seed, current, against=None, kind=None, limit=3):
     def offer(a, b, category, score, left, right, check):
         if (kind and category != kind) or projects[a] == projects[b]:
             return
+        if reviewed and frozenset(((a, files[a][1]), (b, files[b][1]))) in reviewed:
+            return
         if category in ("transfer", "related"):
             if files[a][0].suffix == files[b][0].suffix == ".md":
                 return
-            if files[b][0].suffix == ".md" or files[a][0].suffix == ".md":
+            if (files[b][0].suffix == ".md" or files[a][0].suffix == ".md") and not (
+                    a.startswith("vault/") or b.startswith("vault/")):
                 score *= 0.25
         example_key = ""
         if category == "transfer":
@@ -277,7 +281,15 @@ def discover(db, seed, current, against=None, kind=None, limit=3):
     # First round gives research, architecture and cleanup a chance each.
     queues = {k: sorted(v for (category, _, _), v in best.items() if category == k)
               for k in ("transfer", "copy", "reuse", "related")}
-    while any(queues.values()):
+    # Use at most one of the existing results for the best applicable note.
+    # Keep explicitly scoped searches (including --against vault) unrestricted.
+    notes = []
+    if vault_slot and not other and source.parts[0] != "vault":
+        for category, queue in queues.items():
+            notes.extend((category, row) for row in queue if row[4].startswith("vault/"))
+            queues[category] = [row for row in queue if not row[4].startswith("vault/")]
+    budget = limit - 1 if notes and limit > 1 else limit
+    while any(queues.values()) and len(results) < budget:
         for category, queue in queues.items():
             while queue:
                 _, _, _, a, b, left, right, check, probe = queue.pop(0)
@@ -289,9 +301,16 @@ def discover(db, seed, current, against=None, kind=None, limit=3):
                     methods.add(method)
                 results.append(dict(kind=category, probe=probe or None, source=evidence(a, left),
                                     target=evidence(b, right), check=check))
-                if len(results) >= limit:
-                    return results
                 break
+            if len(results) >= budget:
+                break
+    if notes and len(results) < limit:
+        # Prefer a second method over repeating the same proposed experiment.
+        category, (_, _, _, a, b, left, right, check, probe) = next(
+            ((k, row) for k, row in notes if (tuple(row[5]), tuple(row[6])) not in methods),
+            notes[0])
+        results.append(dict(kind=category, probe=probe or None, source=evidence(a, left),
+                            target=evidence(b, right), check=check))
     return results
 
 

@@ -10,6 +10,17 @@ Specific experiment tags take priority over a broad project tag. The reader
 warns on missing routes and duplicate IDs. Run `python3 -B _refactor/board.py --check`
 to validate the tags against tracked Lab folders before handing off a post.
 
+[Clock spectra](CLOCK_SPECTRUM.md) tests the Torus note's Fourier idea
+against the Lost Origin sensor. Four spacings and a count represent all
+eleven-site shapes. Three spacings supply a partial predictive control.
+Run `../../.venv-linux/bin/python -IB _refactor/clock_spectrum.py --check`.
+
+For new experiments import `NativeEigen` from [the shared module](../_lib/native_eigen.py).
+The original Eigen Buddy script re-exports the same model. Dataset loading
+is lazy and only training seeds the generator. The [CPU contract](test_native_eigen_contract.py)
+compares two models, their gradients and synthetic token windows against the
+hash-pinned FORMULA Q12 baseline. The historical verdict stands.
+
 [N12 and Compass packing](PACKING_TRANSFER.md) separates the price of an
 installation from replies spent on individual targets. Replay with
 `python3 -IB _refactor/packing_transfer.py --check`. The
@@ -64,7 +75,7 @@ with `--limit` to adjust. A path and `term@line` on each side show where to look
 
 | Kind | Evidence | Decision |
 | --- | --- | --- |
-| transfer | A rule joins different sets of operations. The two worked examples get priority when their rules match. | Run the proposed countercheck. A probe name means a check exists, not that it just passed. |
+| transfer | A rule joins different operations. Live discovery skips reviewed pairs unless requested or their evidence changes. | Replay the proposed check before drawing conclusions. |
 | related | Shared methods with at least one uncommon signal in the target scope | Compare the underlying assumptions before spending more time. |
 | reuse | Matching Python function syntax trees spanning ≥15 lines | Compare globals, callers, and replay pins. EIGEN_HOLO and CAPABILITY share three such functions in their Procrustes modules. |
 | copy | Equal SHA-256 on source files ≥512 bytes | Check both paths, including frozen consumers. The shared Lean library and baseline copies are examples. |

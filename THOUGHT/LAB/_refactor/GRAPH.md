@@ -12,13 +12,21 @@ ags-graph calls resolve_path --limit 2
 ags-graph find "subspace overlap"
 ags-graph docs "replay manifest"
 ags-graph vault "phase transfer"
+ags-graph discover CAT_CAS/active/birth_of_a_compass --no-vault
+ags-graph discover CAT_CAS/active/birth_of_a_compass --include-reviewed
+ags-graph trace NAVIGATION/CORTEX/README.md --vault --kind vault_path
 ```
 
 Start with the question. `overview` ranks shared files by distinct consumers
 in other areas. `trace` follows incoming dependencies or, with `--out`, inputs.
 `discover` proposes research transfers and duplicate implementations. Omit
-`--against` to search all eligible projects. Add `--vault` to join active notes
-at query time. Check evidence in the source before making changes. Results
+`--against` to search all eligible projects. Open research discovery joins
+the selected CAT_CAS notes in memory. One relevant note can take one of
+three places. A one-result request keeps the repository lead if available.
+Use `--no-vault` for the repository alone or `--against vault` to focus
+on notes. An unavailable vault leaves automatic searches usable with a
+warning. Explicit vault requests fail closed. Trace stays opt-in with
+`--vault`. Check evidence in the source before making changes. Results
 default to three, capped at ten and 550 characters each. Only the small
 [agent skill](ags-knowledge-graph/SKILL.md) advertises this in new sessions.
 No graph dumps, injected reports, startup prompts, or global MCP tools.
@@ -28,6 +36,12 @@ traversal. Add `--include-ambiguous` to `calls` or `trace` to inspect them.
 Test links require a resolved call between the same two symbols. Suffix
 matches alone are uncertain. Python import matches to INI, JSON, C and Rust
 source files are discarded. Separate file references remain available.
+
+The live discovery command checks [reviewed pairs](reviewed_connections.json).
+Each entry has two repository-relative paths with their SHA-256 digests and a
+replay or test path with its digest. Add a pair after checking the evidence.
+A change to either endpoint or the receipt reopens the lead. Reverse queries
+use the same record. Add `--include-reviewed` to revisit prior work.
 
 ## Local live installation
 
@@ -47,8 +61,11 @@ generations skip the expensive step. Semble searches supported code and
 text types. XERJ searches Markdown titles and the first 3,000 bytes per
 document, embedding up to 512 characters. Restricted callers fall back to
 SQLite text search. Codebase Memory contributes symbol calls and verified
-file links. A moving input can delay a refresh until the next timer. Search
-checks file hashes. Missing edges do not prove that a file is unused.
+file links. A moving input can delay a refresh until the next timer. After
+Codebase Memory preserves a previous index, a timer tick within two minutes
+of graph changes waits for the next tick. A retry is allowed regardless of
+activity after 25 minutes from the deferral. Searches still check hashes.
+Results can miss edges. Absence never proves a file is unused.
 
 Private engine data and models live in `~/.local/share/ags-graph` on disk
 outside Git. Codebase Memory and XERJ run in private network namespaces.
@@ -97,7 +114,10 @@ reads the current CAT_CAS index and eligible Markdown in Core, Architecture
 and Roadmap under `~/Documents/Shizzle/AGI/AGS/CAT_CAS`. It excludes chats,
 archives, raw and protected notes, linked files and files over 128 KiB.
 Each query joins notes to a temporary in-memory database. The on-disk graph
-and ordinary queries stay unchanged.
+and ordinary status and overview queries stay unchanged. Direct link totals
+count distinct note and file pairs. Both repo and Lab paths in inline code
+support suffixes such as `:20`, `:9,71-77` or `:L3-L7`. A resolved file does
+not certify that an old line number or scientific claim is still current.
 
 ```sh
 python3 -B _refactor/repo_graph.py vault "$GRAPH" "phase transfer"
@@ -118,7 +138,13 @@ Run `python3 -B _refactor/vault_results.py` to preview page status. Add
 up to twelve recent reports from local AGS main and checks the reviewed
 Compass source revisions. Hand edits to that page stop regeneration. Review
 changed evidence before updating a research card or its pinned revisions.
-Use the vault's normal index hooks when committing the generated page.
+The installed `ags-graph-vault.path` watches local main ref changes. Its
+one-shot user service checks the worker pins and refreshes only the existing,
+tracked Lab Results page. It stops on a staged page, a broken checksum or a
+protected or linked target. Handwritten research cards stay untouched.
+The private backup watcher handles saves. This trigger never stages files or
+creates commits. Use the vault's index hooks when committing the page.
+Inspect with `journalctl --user -u ags-graph-vault.service -n 5`.
 
 ### Separate private backup
 

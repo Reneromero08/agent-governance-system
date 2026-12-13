@@ -214,6 +214,12 @@ def lexical(query):
                           (expr,)).fetchall()
 
 
+def wait_for_quiet(state, meta, now):
+    """Avoid starting a large retry during a burst, without starving active work."""
+    last = state.get("deferred")
+    return bool(last and 0 <= now - last < 25*60 and 0 <= now - int(meta["updated"]) < 120)
+
+
 def refresh(name):
     import fcntl
     if name not in ("calls", "semantic", "docs"):
@@ -232,9 +238,12 @@ def refresh(name):
         if old.get("generation") == meta["generation"] and old.get("format") == 2:
             return
         if name == "calls":
+            if wait_for_quiet(old, meta, time.time()):
+                print("Recent AGS changes. Waiting for a quieter timer tick before retrying.", flush=True)
+                return
             summary = call_index(pins)
             if summary is None:
-                record(name, dict(old, deferred=int(time.time())))
+                record(name, dict(old, deferred=int(time.time()), retries=old.get("retries", 0)+1))
                 print("Codebase Memory kept the previous index. Retrying on the next timer.", flush=True)
                 return
         elif name == "semantic":

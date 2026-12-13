@@ -1,0 +1,38 @@
+[
+  {
+    "pair": {
+      "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/fault_depth/synthesis.py": "18d7e0cdad46d3ca51cdd8a03c9034e5ef7665320fee905006e34cd0a1c79474",
+      "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/02_wormhole/2_subspace_overlap.py": "d8cae9923f968e43296441e071f93a121e922820cee192437225f47f4490ddde"
+    },
+    "receipt": {
+      "THOUGHT/LAB/_refactor/connection_checks.py": "86185cd2cc74da0c05842096f0b5a6babc6c0154df8f1794f8088e76c420b9dc"
+    }
+  },
+  {
+    "pair": {
+      "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/joint_sampling/geometry.py": "faec97444e1e9813ab92f8d2371dc0764dcb7fabdc8be2ac8e2b605026f0c7e2",
+      "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/holographic_cybernetic_engine.py": "34ad66cec1664b819654f0aad98dae1cf0aac14f7989f904082f275f948adc76"
+    },
+    "receipt": {
+      "THOUGHT/LAB/_refactor/connection_checks.py": "86185cd2cc74da0c05842096f0b5a6babc6c0154df8f1794f8088e76c420b9dc"
+    }
+  },
+  {
+    "pair": {
+      "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/native_eigen.py": "245e8658b7c908b69017ee0f8695f252f7363cf7a69bb489bffcab0a622ba648",
+      "THOUGHT/LAB/FORMULA/baselines/v2_2/q12_phase_transitions/train_q12.py": "eed9f09909fd4b212639b66e8d46fe544a62317db4054c867637445bc27df4f5"
+    },
+    "receipt": {
+      "THOUGHT/LAB/_refactor/test_native_eigen_contract.py": "73e4686b75cef60b547138f9bb40b6cd69ce5ddbb021e9d1b291ffbb406191d2"
+    }
+  },
+  {
+    "pair": {
+      "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/lost_origin/lap_law.py": "a2779626c0d521a8dab7a26457bff02f79a2614f4086ef4446a7472a010cf89e",
+      "THOUGHT/LAB/EIGEN_HOLO/holo/compression/image/catcas_holo_image.py": "9fbc1356e424204cba4931b761db4ef71772e22fc94a33eda0d440796b17e746"
+    },
+    "receipt": {
+      "THOUGHT/LAB/_refactor/clock_spectrum.py": "1443678a6c5e16dc2c6aaadc3d7e7d5c3f8857989340931ca75846af03eb51d7"
+    }
+  }
+]

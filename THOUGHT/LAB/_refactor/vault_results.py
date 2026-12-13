@@ -1,14 +1,18 @@
 """Generate one Obsidian card showing recently committed Lab evidence and drift."""
 import argparse
+import fcntl
+import os
+import sys
 from hashlib import sha256
 from pathlib import Path
 import re
 import subprocess
 
 if __package__:
-    from .vault_source import VAULT
+    from .vault_source import VAULT, read_note
 else:
-    from vault_source import VAULT
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from vault_source import VAULT, read_note
 
 
 LAB = Path(__file__).resolve().parents[1]
@@ -25,7 +29,7 @@ CARDS = {
     "Compass Hidden Geometry": [
         ("4235e213", COMPASS+"unknown_geometry/HOLDOUT_RESULTS.md"),
         ("afc52248", COMPASS+"unknown_geometry/RELAY.md"),
-        ("afc52248", COMPASS+"blind_deployment/README.md"),
+        ("235204bd", COMPASS+"blind_deployment/README.md"),
         ("afc52248", COMPASS+"blind_deployment/results.json"),
     ],
 }
@@ -96,6 +100,18 @@ identifies a source revision. It does not certify an experiment.
         if changed:
             message = "Review changes in " + ", ".join("`" + p + "`" for p in changed) + "."
         lines.append(f"- [[AGI/AGS/CAT_CAS/Architecture/Live Repo/{title}|{title}]] · {message}")
+    evidence = "_refactor/CLOCK_SPECTRUM.md"
+    torus = "Core/\u2665 Torus Is The Key"
+    if (git("ls-tree", ref, "--", evidence).startswith("100644 blob ")
+            and (LAB / evidence).resolve() == LAB / evidence and (LAB / evidence).is_file()
+            and read_note(VAULT, VAULT / (torus + ".md"))):
+        lines.extend(["", "## Cross-project evidence", "",
+                      f"[[AGI/AGS/CAT_CAS/{torus}|Torus harmonics]] and "
+                      f"[Compass pair spacings]({(LAB / evidence).as_uri()}) "
+                      "share a test of what remains after a shift or reversal. "
+                      "At `7d488c61`, four distances plus count preserve all 126 "
+                      "eleven-site shapes. Even the complete profile loses distinctions "
+                      "on the 22-site eight-mark control."])
     lines.extend(["", "## Recent reports", "", "| Report | Commit |", "| --- | --- |"])
     for rev, path in rows:
         label = path.removeprefix(COMPASS).removeprefix("_refactor/").removesuffix("/README.md")
@@ -129,19 +145,42 @@ def update(target, text, write=False):
         with target.open("x") as f:
             f.write(text)
     else:
-        with target.open("r+") as f:
-            if f.read() != old or target.stat().st_nlink != 1:
+        with open(target, "r+", encoding="utf-8", newline="",
+                  opener=lambda p, flags: os.open(p, flags | os.O_NOFOLLOW)) as f:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            st = os.fstat(f.fileno())
+            if f.read() != old or st.st_nlink != 1 or not os.path.samestat(st, target.lstat()):
                 raise ValueError("Concurrent edit or hard link")
             f.seek(0)
             f.write(text)
             f.truncate()
+            f.flush()
+            os.fsync(f.fileno())
+    if target.read_text() != text:
+        raise ValueError("Generated page changed during refresh")
     return "updated"
+
+
+def refresh_existing():
+    """Watcher scope is one existing tracked page. Never stage, commit or create it."""
+    page = FOLDER / NAME
+    if not read_note(VAULT, page):
+        raise ValueError("Missing, protected or linked results page")
+    git_cmd = ["git", "--no-optional-locks", "-C", str(FOLDER)]
+    subprocess.run([*git_cmd, "ls-files", "--error-unmatch", "--", NAME],
+                   check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([*git_cmd, "diff", "--cached", "--quiet", "--", NAME], check=True)
+    return update(page, render(), write=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Update only the generated Lab Results card")
+    parser.add_argument("--refresh-existing", action="store_true", help="Guarded main-commit watcher")
     args = parser.parse_args()
+    if args.refresh_existing:
+        print(refresh_existing())
+        raise SystemExit(0)
     content = render()
     print(update(FOLDER / NAME, content, args.write))
     for line in content.splitlines():

@@ -15,7 +15,19 @@ else:
 
 WIKI = re.compile(r"\[\[([^\]\n]+)\]\]")
 LINK = re.compile(r"\]\(<?(file://[^)>\n]+)>?\)")
-CODE = re.compile(r"`((?:THOUGHT/LAB/|CAT_CAS/|EIGEN_HOLO/|FORMULA/)[^`\n]+)`")
+CODE = re.compile(r"`([^`\n]+/[^`\n]+)`")
+LOCATION = re.compile(r":(?:L?\d+(?:[-,]L?\d+)*)$")
+
+
+def citation(value, repo):
+    """Only unique tracked paths, with optional line/range suffixes."""
+    name = LOCATION.sub("", value)
+    if name.startswith(("/", ".")) or ".." in name.split("/") or "\\" in name:
+        return None
+    matches = [p for p in (name, "THOUGHT/LAB/" + name) if p in repo]
+    return matches[0] if len(matches) == 1 else None
+
+
 HEADING = re.compile(r"^#{1,6}\s+(.+)$", re.M)
 
 
@@ -83,10 +95,9 @@ def join(graph, root, notes):
                 elif dst != "AGENTS.md":
                     gaps.add((src, n, dst))
             for value in CODE.findall(line):
-                for dst in (value, "THOUGHT/LAB/" + value):
-                    if dst in repo:
-                        edges.add((src, dst, "vault_path", "recorded", n, ""))
-                        break
+                dst = citation(value, repo)
+                if dst:
+                    edges.add((src, dst, "vault_path", "recorded", n, ""))
     graph.executemany("INSERT INTO edges VALUES(?,?,?,?,?,?)", sorted(edges))
     return Counter(kind for src, dst, kind, *_ in edges), sorted(gaps)
 

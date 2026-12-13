@@ -5,7 +5,8 @@ description: Use for the AGS knowledge graph, cross-project research, refactorin
 
 Run `ags-graph status` and `ags-graph overview` for broad questions. Pick one follow-up with up to three hits.
 
-- `ags-graph discover <area> --against <area>` for transfer ideas. Omit the second area to search across projects. Add `--vault` only for relevant CAT_CAS notes.
+- `ags-graph discover <area>` for fresh transfer ideas across projects, including one relevant CAT_CAS vault lead within the same budget. Use `--against <area>` to focus, `--no-vault` for AGS only, or `--include-reviewed` for prior work.
+- `ags-graph vault "topic"` finds selected notes. Use `trace <repo-file> --vault` for backlinks.
 - `ags-graph trace <file>` for dependents, `--out` for inputs, or `ags-graph calls <symbol>`.
 - `ags-graph find "concept"` for code or `ags-graph docs "topic"` for documentation.
 

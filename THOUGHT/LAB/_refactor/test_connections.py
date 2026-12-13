@@ -82,6 +82,29 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(self.find(against=self.seed.parent), [])
         self.assertEqual(c.discover(self.db, c.COMPASS, lambda *_: True), [])
 
+    def test_vault_lead_shares_budget_and_respects_scope(self):
+        self.add(self.seed, "# shift joint xor")
+        self.add(self.target, "# walsh")
+        self.add(Path("vault/Core/Idea.md"), "# walsh", False)
+        self.add(Path("vault/Architecture/Other.md"), "# walsh", False)
+        pair = self.find(vault_slot=True, limit=2)
+        self.assertEqual(len(pair), 2)
+        self.assertEqual(pair[0]["target"]["path"], str(self.target))
+        self.assertIn("(vault)", c.display(pair[1]))
+        self.assertEqual(self.find(vault_slot=True, limit=1), pair[:1])
+        self.assertEqual(self.find(vault_slot=True, against="FORMULA"), pair[:1])
+        self.assertTrue(self.find(vault_slot=True, against="vault"))
+
+    def test_review_is_symmetric_and_expires_on_new_content(self):
+        self.add(self.seed, "# joint shift xor")
+        self.add(self.target, "# walsh")
+        versions = frozenset(self.db.execute("SELECT path,sha FROM files"))
+        self.assertEqual(self.find(reviewed={versions}), [])
+        self.assertEqual(c.discover(self.db, self.target, lambda *_: True, reviewed={versions}), [])
+        self.assertEqual(len(self.find()), 1)
+        self.db.execute("UPDATE files SET sha='new' WHERE path=?", (str(self.seed),))
+        self.assertEqual(len(self.find(reviewed={versions})), 1)
+
     def test_repeated_driver_is_one_suggestion(self):
         body = "def go():\n" + "".join(f"    x = {i}\n" for i in range(20))
         self.add(self.seed, body)

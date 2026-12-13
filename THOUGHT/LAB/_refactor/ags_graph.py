@@ -1,5 +1,6 @@
 """Compact, read-only entry point for the whole AGS knowledge graph."""
 import argparse
+import json
 from collections import Counter
 from contextlib import ExitStack, closing
 from pathlib import Path
@@ -42,6 +43,10 @@ def status(db):
         condition = "synced" if state.get("generation") == info["generation"] else "refresh pending"
         if state.get("deferred") and condition != "synced":
             condition = "previous index retained, retry scheduled"
+            if name == "calls" and engines.wait_for_quiet(state, info, time.time()):
+                condition = "previous index retained, waiting for a quieter retry"
+            if state.get("retries"):
+                condition += f" ({state['retries']} deferrals)"
         yield f"{title} · {count} files · {condition}"
     heartbeat = live.STATE / "heartbeat"
     age = int(time.time() - heartbeat.stat().st_mtime) if heartbeat.is_file() else None
@@ -123,6 +128,29 @@ def calls(db, name, limit, include_ambiguous=False):
                     return
 
 
+def reviewed_pairs(db):
+    """A changed endpoint or replay reopens a reviewed connection."""
+    history = Path(__file__).with_name("reviewed_connections.json")
+    if history.is_symlink():
+        raise ValueError("Linked connection history")
+    pairs = set()
+    for record in json.loads(history.read_text()):
+        pair, receipt = record["pair"], record["receipt"]
+        if len(pair) != 2 or not receipt:
+            raise ValueError("Expected two endpoints and a receipt")
+        if all(valid(db, p, sha) for p, sha in {**pair, **receipt}.items()):
+            pairs.add(frozenset(pair.items()))
+    return pairs
+
+
+def vault_view(db):
+    if __package__:
+        from .vault_graph import Overlay
+    else:
+        from vault_graph import Overlay
+    return Overlay(db, graph.ROOT)
+
+
 def query(args, db, stack):
     mode, term = args.command, args.term
     if mode == "status":
@@ -140,19 +168,34 @@ def query(args, db, stack):
         yield from calls(db, term, args.limit, args.include_ambiguous)
         return
     overlay = None
-    if mode == "vault" or args.vault:
-        if __package__:
-            from .vault_graph import Overlay
-        else:
-            from vault_graph import Overlay
-        overlay = stack.enter_context(closing(Overlay(db, graph.ROOT)))
-        db = overlay.db
+    explicit = (mode == "vault" or args.vault or
+                any(Path(p).parts[:1] == ("vault",) for p in (term, args.against, args.to) if p))
+    automatic = (mode == "discover" and not args.against and not args.no_vault
+                 and args.kind in (None, "transfer", "related"))
+    if explicit and args.no_vault:
+        raise ValueError("Vault path supplied with --no-vault")
+    if automatic or explicit:
+        try:
+            overlay = stack.enter_context(closing(vault_view(db)))
+            db = overlay.db
+        except (ImportError, OSError, ValueError) as exc:
+            if explicit:
+                raise ValueError("Cannot load selected vault notes") from exc
+            print("Vault unavailable. Showing repository leads only.", file=sys.stderr)
     if mode == "vault":
-        yield f"{len(overlay.notes)} active notes · {sum(overlay.counts.values())} links · {len(overlay.gaps)} unresolved repo citations"
+        notes, files, pairs = db.execute(
+            "SELECT count(DISTINCT src),count(DISTINCT dst),count(*) FROM "
+            "(SELECT DISTINCT src,dst FROM edges WHERE kind IN ('vault_cites','vault_path'))"
+        ).fetchone()
+        yield (f"{len(overlay.notes)} active notes · {overlay.counts['wiki']} wiki links · "
+               f"{pairs} direct links from {notes} notes to {files} repo files · "
+               f"{len(overlay.gaps)} unresolved file URLs")
         if term:
             yield from overlay.search(term, args.limit)
     elif mode == "discover":
-        for lead in graph.suggestions(db, term, args.against, args.kind, args.limit, overlay):
+        history = frozenset() if args.include_reviewed else reviewed_pairs(db)
+        for lead in graph.suggestions(db, term, args.against, args.kind, args.limit, overlay,
+                                      reviewed=history, vault_slot=automatic and overlay is not None):
             yield graph.connections.display(lead)
     else:
         key = str(graph.connections.scope(db, term))
@@ -172,7 +215,10 @@ def main():
     parser.add_argument("--to")
     parser.add_argument("--against")
     parser.add_argument("--kind")
-    parser.add_argument("--vault", action="store_true")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--vault", action="store_true", help="Require the selected vault overlay")
+    selection.add_argument("--no-vault", action="store_true", help="Limit discovery to AGS")
+    parser.add_argument("--include-reviewed", action="store_true", help="Also show completed discovery pairs")
     args = parser.parse_args()
     try:
         live.boundary()
