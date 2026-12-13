@@ -142,6 +142,14 @@ native document references can decrease. Use the AGS file graph for report
 links, evidence, configuration files, mechanisms and replay hashes. The
 checkout and its Git rules stay unchanged.
 
+In Compass and FormalGen the worker fixes the list of Python and Lean
+filenames at the start of a scan. Agents can add new programs during the
+scan. The file graph sees them on its usual poll and the next calls pass
+picks them up. Edits to existing inputs still invalidate an in-flight scan.
+This uses private ignore rules, with the original checkout rules taking
+precedence. No source files are copied. Pattern-sensitive names disable
+this optimization for that pass.
+
 When Codebase Memory preserves a previous publication, the worker checks for
 two matching source snapshots 25 seconds apart, for up to 100 seconds. It
 retries once with fresh inputs, then yields to the timer. Only a successful

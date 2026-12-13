@@ -72,14 +72,29 @@ def call_ignore_file():
     return BASE / "cbm/cache/ags-symbol-ignore"
 
 
-def write_call_policy():
-    # Preserve checkout rules, including negations. Add only exclusions in
-    # the isolated worker. New result names cannot change the config digest.
+def source_rules(files):
+    """Defer new Compass and FormalGen program names until the next scan."""
+    roots = ("THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/", "THOUGHT/LAB/FORMALGEN/")
+    suffixes = (".py", ".lean")
+    # Only Git-visible regular paths can be named here. Refuse to form
+    # patterns from metacharacters. Put original checkout rules last so an
+    # exception here cannot unignore a path excluded by the repository.
+    paths = sorted(p for p in files if p.startswith(roots) and p.endswith(suffixes))
+    if not paths or any(".." in Path(p).parts or set(p).intersection("*?[]\\\n\r") for p in paths):
+        return b""
+    rules = [f"/{root}**/*{ext}" for root in roots for ext in suffixes]
+    rules.extend("!/" + p for p in paths)
+    return os.fsencode("\n".join(rules) + "\n")
+
+
+def write_call_policy(rules):
+    # Original exclusions take precedence over generated name exceptions.
+    # New result names cannot change the config digest.
     source = ROOT / ".gitignore"
     if source.resolve(strict=True) != source or not source.is_file():
         raise ValueError("Expected regular checkout ignore rules")
     extra = "".join("*" + ext + "\n" for ext in NON_CODE)
-    call_ignore_file().write_bytes(source.read_bytes() + b"\n" + extra.encode())
+    call_ignore_file().write_bytes(rules + source.read_bytes() + b"\n" + extra.encode())
     policy = dict(extra_extensions={}, ags_symbol_policy=index_format("calls"))
     call_policy_file().write_text(json.dumps(policy) + "\n")
 
@@ -101,8 +116,8 @@ def call_command(pins):
     return cmd
 
 
-def call_index(pins):
-    write_call_policy()
+def call_index(pins, rules):
+    write_call_policy(rules)
     run = subprocess.run(call_command(pins), capture_output=True, timeout=900)
     if run.returncode:
         if (BASE / "cbm/db/ags.db").is_file():
@@ -276,16 +291,16 @@ def snapshot(live):
 
 def call_inputs(live):
     _, files, pins = snapshot(live)
-    return call_generation(files, pins), pins
+    return call_generation(files, pins), pins, source_rules(files)
 
 
 def refresh_calls(live, old):
     """One fresh retry after a preserved publication. Never spin on a busy tree."""
-    generation, pins = call_inputs(live)
+    generation, pins, rules = call_inputs(live)
     for attempt in range(2):
         if index_current("calls", old, generation):
             return
-        summary = call_index(pins)
+        summary = call_index(pins, rules)
         if summary is not None:
             record("calls", dict(summary, generation=generation, updated=int(time.time()),
                                  format=index_format("calls")))
@@ -297,11 +312,11 @@ def refresh_calls(live, old):
             break
         # The watcher polls every 20s. Wait for two matching code snapshots,
         # with no SQLite transaction held while sleeping or indexing.
-        generation, pins = call_inputs(live)
+        generation, pins, rules = call_inputs(live)
         for _ in range(4):
             time.sleep(25)
             previous = generation
-            generation, pins = call_inputs(live)
+            generation, pins, rules = call_inputs(live)
             if generation == previous:
                 break
         else:

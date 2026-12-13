@@ -29,16 +29,34 @@ class SymbolPolicyTests(unittest.TestCase):
         for name in ("semantic", "docs"):
             self.assertTrue(engines.index_current(name, {"format": 2, "generation": key}, key))
 
+    def test_frontier_names_are_stable_until_next_pass(self):
+        root = "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/"
+        known = root + "one/first.py"
+        new = root + "one/second.py"
+        proof = "THOUGHT/LAB/FORMALGEN/Lock.lean"
+        names = [known, proof, "other/file.py", root + "report.md"]
+        before = engines.source_rules(names)
+        self.assertEqual(before, engines.source_rules(reversed(names)))
+        self.assertIn(("/" + root + "**/*.py").encode(), before.splitlines())
+        self.assertIn(("!/" + proof).encode(), before.splitlines())
+        self.assertIn(("!/" + known).encode(), before.splitlines())
+        self.assertNotIn(new.encode(), before)
+        self.assertNotIn(b"file.py", before)
+        self.assertEqual(before, engines.source_rules(names + [root + "results.json"]))
+        self.assertIn(("!/" + new).encode(), engines.source_rules(names + [new]).splitlines())
+        for unsafe in ("a*.py", "a?.py", "a[b].py", "a\n!read.py", "../other.py"):
+            self.assertEqual(engines.source_rules(names + [root + unsafe]), b"")
+
     def test_private_ignore_preserves_rules_and_protected_mounts(self):
         with patch.object(Path, "resolve", lambda p, **kw: p), patch.object(Path, "is_file", return_value=True), \
              patch.object(Path, "read_bytes", return_value=b"local/*\n!local/main.py"), \
              patch.object(Path, "write_bytes") as rules, patch.object(Path, "write_text") as policy:
-            engines.write_call_policy()
-        self.assertEqual(rules.call_args.args[0], b"local/*\n!local/main.py\n*.md\n*.json\n*.jsonl\n")
+            engines.write_call_policy(b"!/local/main.py\n")
+        self.assertEqual(rules.call_args.args[0], b"!/local/main.py\nlocal/*\n!local/main.py\n*.md\n*.json\n*.jsonl\n")
         self.assertEqual(json.loads(policy.call_args.args[0]), {"extra_extensions": {}, "ags_symbol_policy": 4})
         with patch.object(Path, "resolve", return_value=Path("/outside")):
             with self.assertRaises(ValueError):
-                engines.write_call_policy()
+                engines.write_call_policy(b"")
         command = engines.call_command(())
         mounts = [tuple(command[i+1:i+3]) for i, arg in enumerate(command) if arg == "--ro-bind"]
         self.assertIn(("/dev/null", str(engines.ROOT / "AGENTS.md")), mounts)
@@ -46,13 +64,14 @@ class SymbolPolicyTests(unittest.TestCase):
         self.assertIn((str(engines.call_policy_file()), "/cbm-config/codebase-memory-mcp/config.json"), mounts)
 
     def test_retry_uses_fresh_pins_and_only_publishes_success(self):
-        inputs = [("old", {}), ("middle", {}), ("new", {"vendor": "pin"}), ("new", {"vendor": "pin"})]
+        inputs = [("old", {}, b"old"), ("middle", {}, b"mid"),
+                  ("new", {"vendor": "pin"}, b"new"), ("new", {"vendor": "pin"}, b"new")]
         with patch.object(engines, "call_inputs", side_effect=inputs), patch.object(engines.time, "sleep"), \
              patch.object(engines, "call_index", side_effect=[None, {"nodes": 20}]) as run, \
              patch.object(engines, "record") as record:
             engines.refresh_calls(None, {"generation": "published", "retries": 1})
         self.assertEqual(run.call_count, 2)
-        self.assertEqual(run.call_args.args, ({"vendor": "pin"},))
+        self.assertEqual(run.call_args.args, ({"vendor": "pin"}, b"new"))
         first, last = [c.args[1] for c in record.call_args_list]
         self.assertEqual((first["generation"], first["retries"]), ("published", 2))
         self.assertEqual(last["generation"], "new")
@@ -60,7 +79,7 @@ class SymbolPolicyTests(unittest.TestCase):
 
     def test_busy_tree_and_repeated_aborts_have_bounded_cost(self):
         for keys, attempts in (("abcdef", 1), ("abb", 2)):
-            with patch.object(engines, "call_inputs", side_effect=[(k, {}) for k in keys]), \
+            with patch.object(engines, "call_inputs", side_effect=[(k, {}, b"") for k in keys]), \
                  patch.object(engines.time, "sleep"), patch.object(engines, "call_index", return_value=None) as run, \
                  patch.object(engines, "record") as record:
                 engines.refresh_calls(None, {"generation": "published"})
@@ -70,7 +89,7 @@ class SymbolPolicyTests(unittest.TestCase):
 
     def test_current_code_skips_native_index(self):
         old = {"generation": "source", "format": engines.index_format("calls")}
-        with patch.object(engines, "call_inputs", return_value=("source", {})), \
+        with patch.object(engines, "call_inputs", return_value=("source", {}, b"")), \
              patch.object(engines, "call_index") as run, patch.object(engines, "record") as record:
             engines.refresh_calls(None, old)
         run.assert_not_called()
@@ -360,7 +379,7 @@ class LiveTests(unittest.TestCase):
         with patch.object(engines.subprocess, "run", return_value=result), \
              patch.object(engines, "write_call_policy"), \
              patch.object(Path, "is_file", return_value=True), patch.object(Path, "is_dir", return_value=False):
-            self.assertIsNone(engines.call_index({}))
+            self.assertIsNone(engines.call_index({}, b""))
             result.stderr = b"engine error"
             with self.assertRaises(RuntimeError):
-                engines.call_index({})
+                engines.call_index({}, b"")
