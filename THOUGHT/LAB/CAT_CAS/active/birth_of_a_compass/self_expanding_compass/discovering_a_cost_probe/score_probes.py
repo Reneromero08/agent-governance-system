@@ -14,7 +14,7 @@ from random import Random
 from probe_memory import TREES,MOVES,ROOT,cli,digest,load,reopen,save
 from learn_probes import check,ident,plan,previous
 from price_oracle import Meter
-from reader import run,release
+from live_probe_reader import run,release
 from realize_probe import deploy
 from check_share import history
 from growth import ancestor
@@ -185,7 +185,7 @@ def evaluate(write,pin):
               zip(probes["blocks"],choices["offers"],strict=True)]
     retained = history(dict(ancestor()[0],weights=body["weights"]))
     sources = {k:digest((ROOT/k).read_bytes()) for k in (
-        "score_probes.py","reader.py","price_oracle.py","realize_probe.py","../learning_when_to_stop/verify_frames.py",
+        "score_probes.py","live_probe_reader.py","price_oracle.py","realize_probe.py","../learning_when_to_stop/verify_frames.py",
         "../learning_when_to_stop/measure_decisions.py","../distinguishing_continuations/deployment.py")}
     save("scores.json",dict(choices=pin,sources=sources,results=scores,retention=retained,
                             passed=all(row["passed"] for row in scores)),write)
