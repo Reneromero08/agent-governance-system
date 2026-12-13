@@ -1,0 +1,36 @@
+{
+  "certificate": "897d0f8a6d5c55b7e03fa38577fdaf2abd7abe0f1338c189031c6441b35bc15a",
+  "counts": {
+    "140_150": 112,
+    "150_160": 122,
+    "160_170": 126,
+    "170_178": 109,
+    "178_180": 28,
+    "180_182": 26
+  },
+  "dependencies": [
+    "'Placement.upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Placement.twins' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Placement.lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Placement.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Placement.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "lock": "d242527a4ccb1b8e57cb3ec86190f8177f519c71a094e185cc4889ef24d10665",
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "Joint.lean": "43bd1fbebe710065bc479bc145bb40b64c2e4a0de643084086ddf845a087366f",
+    "PROTOCOL.md": "0fa0f3be9a5d4eb505d5b9c047c30b9de5b929a64346d64f60bad1d027525d34",
+    "Placement.lean": "08d35d2bbb3db627f7db5f7cfa4e5fd84326abd3f760e50010614ace955ec3f4",
+    "audit.json": "73bc4944c2049eb324d16f06d72c95b7484b80be07f45313c5ce320b832b904a",
+    "base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "corollary.py": "5b558a354dd67cbcb302bd18d085deb91eb1ac1ec23c0a6cf522793b830345ce",
+    "evidence_lower.json": "64c574387d3affe7e284fd1f918f8a309b6a3f226d391dec6ac24e324fbd36cb",
+    "evidence_upper.json": "1d6e0bb4d730d750f88e169362b0e4914219a689907b6df4df7a3e9b3dbc58e4",
+    "fits.json": "19aa9676ac3999ada4c23e37adab2b3e547fbfa6691a53cce1b956b10b83ea58",
+    "verify.py": "af277a16f88cbc925034dede6bf80f973e31e78fdee8afaec6f333163d09a7e4"
+  },
+  "status": "lean_kernel_verified"
+}

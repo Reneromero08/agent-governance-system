@@ -1,0 +1,84 @@
+{
+  "panels": {
+    "140_150": {
+      "checked_forecasts": 448,
+      "max_selected_slope": 32.84530338816505,
+      "min_selected_slope": 5.770638169325114,
+      "rows": 112,
+      "same_x_z_joint": 112
+    },
+    "150_160": {
+      "checked_forecasts": 488,
+      "max_selected_slope": 35.14169865729665,
+      "min_selected_slope": 5.063842273717517,
+      "rows": 122,
+      "same_x_z_joint": 122
+    },
+    "160_170": {
+      "checked_forecasts": 504,
+      "max_selected_slope": 42.579369562362,
+      "min_selected_slope": 5.334001328857257,
+      "rows": 126,
+      "same_x_z_joint": 126
+    },
+    "170_178": {
+      "checked_forecasts": 436,
+      "max_selected_slope": 44.33843785679145,
+      "min_selected_slope": 5.797640230484682,
+      "rows": 109,
+      "same_x_z_joint": 109
+    },
+    "178_180": {
+      "checked_forecasts": 112,
+      "max_selected_slope": 33.76431314970896,
+      "min_selected_slope": 6.197951708438185,
+      "rows": 28,
+      "same_x_z_joint": 28
+    },
+    "180_182": {
+      "checked_forecasts": 104,
+      "max_selected_slope": 34.925563641417874,
+      "min_selected_slope": 6.29469064317071,
+      "rows": 26,
+      "same_x_z_joint": 26
+    }
+  },
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hardening/strict_match.py": "543041ccf27e86e1dcacf6f92aedd94d38f38ed4e8ac0a9a5dcc90f699e95fa5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_37/candidates.json": "6cad69b2418ace721ac4962204962ee8f2fdc0bba66cf9a4ba7f4520a05558c0",
+    "../hidden_37/references.json": "9ea7f30fbca854b9b4dd42bf4f17e6024a677c32a76d62d1e5975d1274573d1f",
+    "../hidden_37/waves.json": "3688ca1d37fa86f0f898aaaaff5d7a7f8bd45b986d7d0a12c4700cd51d82f78c",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../spectral_140_150/reference_inputs.json": "0d58148fae762956ca759e410ad83ecf990cb7d777ed8f74a4b0cee01fdcf813",
+    "../spectral_140_150/references.json": "15bde49c7a22ec57ac9a038cb4603fb1812ae5c8c31994d9e7993547f8b3e19a",
+    "../spectral_140_150/waves.json": "a8abe54cf54008d4fbca1b1dc2de92063be474eb285e69c0bbdf782093c02389",
+    "../spectral_150_160/reference_inputs.json": "0b3dfae831f45908534d6c2893477dbe942c38f4372732ef0a112ea49ae2cf75",
+    "../spectral_150_160/references.json": "98243e16e2bef7193af182b20756dcebfca107f4a4c07669767bc3e1916544df",
+    "../spectral_150_160/waves.json": "166d6f09b35bedb0828a47c4c0ad5dcc972bb346acbc98897153df951426e0cf",
+    "../spectral_160_170/reference_inputs.json": "4ec57d2f7550b0a8597db2f75c2a6eeaf237767affcbb0ea1d6604d40e2b8892",
+    "../spectral_160_170/references.json": "33b2eaf76a57a46e3e7c2ef7af5bac7ced658f846a79f365bb3d939fa4948a07",
+    "../spectral_160_170/waves.json": "ee7de190a5f204ebbfaa295dbf2ba7eeb012417255813768d0ec19654111af92",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "../spectral_170_178/reference_inputs.json": "6df086c8dc3e43b21e029212165857151bfe4d7d9543e0370979417d9eec47fa",
+    "../spectral_170_178/references.json": "10707ced94fb683b0a95678e088e715ee8466da0d88281a6e12937a6d4a0a6e0",
+    "../spectral_170_178/waves.json": "73bc967fd371c854e35612f8a51988ea7a885056d11da1bde881f6650e96690f",
+    "FREEZE.md": "4788cc6e70c1f0cfad4ed51cfeaab82c5db6c8da2c65f6b3604b24bf435f2160",
+    "PROTOCOL.md": "0fa0f3be9a5d4eb505d5b9c047c30b9de5b929a64346d64f60bad1d027525d34",
+    "audit41.py": "0bd532c069aae7cab1cbfa916cf1de27b395905979c5922e3cb1f322656b761d",
+    "base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "candidates.json": "615cb9bfc6bfa7384f6f841ab77c558227715dc7acc3d10a384765a3738f5b28",
+    "design.py": "42a482500c6243293fc56e480b42bd87de140e8bee23ed2ea15c719e9bd7e326",
+    "fit41.py": "cfa316194cd45bf92ff537048f77f5c345503e09929a736ec1d069588fccf8fd",
+    "fits.json": "19aa9676ac3999ada4c23e37adab2b3e547fbfa6691a53cce1b956b10b83ea58",
+    "forecasts.json": "137090146e243317fcbf1d60427751e8caf29e91cd77476bb61af8d901e3dc30",
+    "matches.json": "88496bdbaa907530060a66e7e4d571c545c3f98356ed26093507fbd3009b8eea",
+    "nodes41.py": "ca70303026283faf3453de600e0f63901e1b8cd04ed40ab6da59286d78468428",
+    "prefixes.json": "d31f861f5d30f07ff9e451f8bc59064a39a6543cb950dfa988b96f69172ed272",
+    "references.json": "6bb8b887c9644ea4154db9267878bc1936826402e8343fd2ae35e54fd6e19a09",
+    "results.json": "e8ad3c3fc80f204fd204fd1eeeb23e0892bdd36557b6e690d404cadb7aa0345c",
+    "score.py": "c8ba6d9b9ea206d67fa5871afe3e665772352303d8a78353072e29005eccd8cb",
+    "waves.json": "7c9b5b9b80b60b406432b77608f1897f454b65e6415f683cf98160650c3c8a17"
+  }
+}
