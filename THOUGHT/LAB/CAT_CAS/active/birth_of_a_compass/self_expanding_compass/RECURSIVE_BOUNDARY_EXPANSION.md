@@ -45,6 +45,15 @@ two-trial cutoff, discovery improved from 122 to 126 of 128, below
 the required ten-point gain. The controller still needs to learn
 when that additional diagnostic work is worth doing.
 
+The [active learning lineage](learning_to_inquire/REPORT.md) found
+a four-frame product and learned to acquire distinctions relevant
+to a later receiver. Updated policies solved 384/384 installations
+versus 75 with their immediate predecessors at equal access. Resetting
+learning reached the same solutions in 83 program trials versus 19
+with inheritance. The audit attributes the savings to starting near
+the last rule. Neural tie ordering stayed unchanged. A simple
+decision-conflict count per price matched the final policy.
+
 > Starting from the verified Compass, produce three successive generations
 > that each diagnose a failure, invent and validate a reusable change, and
 > pass it on through `.holo` without a human supplying the next repair.
