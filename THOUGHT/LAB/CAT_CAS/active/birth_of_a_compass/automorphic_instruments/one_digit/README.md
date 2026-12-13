@@ -22,6 +22,15 @@ We use the odd level-one Maass sector. These are numerical
 experiments within that model. They make no empirical claim
 about a physical singularity.
 
+The [third test on 192–194](BAND192.md) reached 26/26 with
+one wide search per packet and 25/26 with selective restarts.
+A later [matrix search](MATRIX.md) recovered two close pairs
+that the initial scan could not resolve. A [moving integration
+window](MOVING.md) reduced the number of products on this
+known panel. The [matching bound](STABILITY.md) and [prime
+budget](PRIME_BUDGET.md) quantify how the result changes
+when the observer has a different task.
+
 ## What the observer gets
 
 * Twelve labeled prime coefficients through 37, each at six
@@ -243,12 +252,13 @@ of solution remains a challenge.
 
 ## What to test next
 
-Use both checks before paying for precision. Compare with
-residual alone and always searching the full wide range.
-Retain impossible outcomes as failures if the wider search
-cannot fix them. Measure the cost in searches and digits
-separately. Ask whether the simpler purchase at 2 survives.
-The combined rule still needs an unseen panel.
+On a fresh band, test whether a single moving-window search
+using the same twelve readings can preserve the accuracy of
+the full wide search. Compare both candidate searches before
+scoring and report any disagreements. Record saturation of the
+local search step as a diagnostic and keep the raw predictions
+even when the diagnostic fires. The [third report](BAND192.md)
+separates the registered comparison from later tests.
 
 ## Evidence and reproduction
 
@@ -264,7 +274,8 @@ The runs used Python 3.14.4, NumPy 2.3.5, SciPy 1.16.3, the
 Lab's FormalGen, Lean 4.35.0 and PARI/GP 2.17.3. Point
 `THOUGHT_LEAN_BIN` and `PARI_GP` at the corresponding executables.
 Use single-threaded numerical libraries for a byte comparison.
-The two score scripts check the stored evidence directly.
+These two score scripts check the first two panels directly.
+The [third panel](BAND192.md#reproduction) has its own sequence.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1

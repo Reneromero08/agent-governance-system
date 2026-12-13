@@ -1,0 +1,79 @@
+{
+  "added": [
+    27,
+    28,
+    29,
+    30
+  ],
+  "checks": {
+    "coefficient": 4.818861754074533e-09,
+    "faults": [],
+    "hecke": 1.314323527790151e-08,
+    "mesh": 6.579027124612123e-10,
+    "wave": 5.120147489246603e-05
+  },
+  "original": 26,
+  "paired": true,
+  "scores": {
+    "joint": {
+      "extra_failures": [],
+      "extra_passed": 4,
+      "lost_identity": []
+    },
+    "original": {
+      "extra_failures": [
+        27,
+        28,
+        29,
+        30
+      ],
+      "extra_passed": 0,
+      "lost_identity": []
+    },
+    "refit": {
+      "extra_failures": [],
+      "extra_passed": 4,
+      "lost_identity": []
+    },
+    "residual": {
+      "extra_failures": [],
+      "extra_passed": 4,
+      "lost_identity": []
+    },
+    "two": {
+      "extra_failures": [],
+      "extra_passed": 4,
+      "lost_identity": []
+    },
+    "wide": {
+      "extra_failures": [],
+      "extra_passed": 4,
+      "lost_identity": []
+    }
+  },
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "JOINT.md": "1d6440f24e15ac160db1fad093f72779b7fd10368910dda3f3ddb1d42b70daca",
+    "NEIGHBORS.md": "3424155d47ee1ed5f6c9081a87451c9a41d1071e78528d32985cb745f0a73425",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "append192.py": "48643eb180d67b27daf1ab55f941176b6bcf3ee0f87be121e2fd24931920b0f0",
+    "band192.py": "062d01b244d64b8689fb533a67fc28be6944ab04d2d42203f52ac1012505504a",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "exchange188.py": "c57848c716f3897d9ada21d94097d21b130693f2ec9591dc0361d94e0d7e76bd",
+    "extra192.py": "6588139ef96bc2f7521cccb00b2577bfc694fd727e382e4d4bc7ef9ca37506e1",
+    "reference192.py": "195de86c31e23b144a712884af30d704b29ec06d68956ac9b4a2f9160d7f74bb",
+    "t192_catalogue.json": "172ce4c98369dbb9aeceed15adeb7065e5b3633a24104ec070ca5b47749e0f19",
+    "t192_matches.json": "8da2bfd0e64b5e130a72c693dc121ea0d9b3e169ba0fd7b6e1196b7525b3812a",
+    "t192_public.json": "9d05e08243c3947eaba52fbb67f5ad761b40d346b1f0b7d3f266b29b4b4daf02",
+    "t192_results.json": "6a461ea0389453a49f6376e52d359e4f917255ec8b699706ae7224ea1a784922",
+    "t192_waves.json": "47cb74ae1287da90de96159f56d5a7c607876f169df25ed786c28fc83797a110",
+    "x192_catalogue.json": "55d3e7555274144e41b1c92117170aa465b0f2ab5d9d7c48019532edc70c0bef",
+    "x192_matches.json": "95c2ea86f98cb7897fcaabc2bca7546b2813fdcf9eecb05ccc38335de73bee30",
+    "x192_results.json": "86464ec5f80b1042a2c1806b959ee2cd1941dcad382bdbf30ece3a07decd73ca"
+  }
+}

@@ -60,6 +60,16 @@ and [an audit at tolerance .01](one_digit/margin.json) separate
 the value of a new measurement from the ability to reject an
 impossible answer.
 
+On [192 to 194](one_digit/BAND192.md) the selective restart
+rule passed every identity and fourth-zero test, yet missed
+the coefficient at 47 by .238 on one state. One full wide
+search on the same measurements passed 26/26, then all four
+supplementary cases. The [stability calculation](one_digit/STABILITY.md)
+shows how far the reported triples could move before a match
+would fail. In a different problem, [the real-axis gas
+budget](one_digit/PRIME_BUDGET.md) gives a worst-case price for
+a partial reading of a new prime under independent Hecke bounds.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
