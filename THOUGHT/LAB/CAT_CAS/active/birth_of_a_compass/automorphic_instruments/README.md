@@ -14,7 +14,7 @@ CORE_TARGET: Q34 state identification across automorphic representations
 BRANCH_STATUS: OPEN
 OFF_MOONSHOT: numerical comparison on a finite set of published odd Maass forms
 
-## Later experiments on the missing weight at 31
+## Later experiments on missing weights at 31 and 37
 
 In the [170 to 178 experiment](spectral_170_178/README.md), ten
 measured prime weights and modular reflection recovered the hidden
@@ -23,6 +23,13 @@ test on four bands found that moving one pair of checks to the
 turning point of the missing mode raised recovery from 286 to 469
 of 469. The [audit](spectral_170_178/AUDIT.md) separates the
 registered Compass run from both follow-ups.
+
+The [transfer to 37](hidden_37/README.md) recovered 457 of those
+469 weights at the predicted turning point. Moving .02 inward in
+the log coordinate recovered all 469. A separate search above the
+published range found 28 numerical candidates. Three failed the
+original test and passed after we refined the search endpoints.
+The [audit](hidden_37/AUDIT.md) keeps those scores separate.
 
 ## The connection to the Canon
 
