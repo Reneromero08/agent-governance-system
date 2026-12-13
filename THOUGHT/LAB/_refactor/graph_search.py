@@ -335,11 +335,22 @@ def defer_index(name, old, start):
     return True
 
 
-def publish(name, summary, generation, old, *, worker_ran=True):
-    # Each timer invokes a fresh Linux process. Keep the last child measurement
-    # across metadata-only updates that start no index worker.
+def worker_peak(name):
+    """Include sandbox descendants, but never borrow a desktop group's peak."""
+    try:
+        lines = Path("/proc/self/cgroup").read_text().splitlines()
+        group = Path(next(line[3:] for line in lines if line.startswith("0::/")))
+        if group.name == f"ags-graph-index@{name}.service" and ".." not in group.parts:
+            peak = Path("/sys/fs/cgroup") / group.relative_to("/") / "memory.peak"
+            return int(peak.read_text()) // 1024
+    except (OSError, StopIteration, ValueError):
+        pass
     import resource
-    peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss if worker_ran else 0
+    return resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+
+
+def publish(name, summary, generation, old, *, worker_ran=True):
+    peak = worker_peak(name) if worker_ran else 0
     record(name, dict(summary, generation=generation, updated=int(time.time()),
                       format=index_format(name), peak_kib=peak or old.get("peak_kib", 0)))
 
@@ -358,7 +369,8 @@ def refresh_calls(live, old):
             publish("calls", summary, generation, old)
             print("calls", summary, flush=True)
             return
-        old = dict(old, deferred=int(time.time()), retries=old.get("retries", 0) + 1)
+        old = dict(old, deferred=int(time.time()), retries=old.get("retries", 0) + 1,
+                   peak_kib=worker_peak("calls") or old.get("peak_kib", 0))
         old.pop("pressure", None)
         record("calls", old)
         if attempt:

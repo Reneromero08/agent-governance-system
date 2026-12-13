@@ -20,6 +20,9 @@ class SymbolPolicyTests(unittest.TestCase):
         sample = patch.object(engines, "memory_pressure", return_value=None)
         sample.start()
         self.addCleanup(sample.stop)
+        peak = patch.object(engines, "worker_peak", return_value=0)
+        peak.start()
+        self.addCleanup(peak.stop)
 
     def test_calls_key_excludes_only_data_and_reports(self):
         source = {"code.py": "v1", ".gitignore": "rules", "Proof.lean": "proof"}
@@ -102,6 +105,15 @@ class SymbolPolicyTests(unittest.TestCase):
 
 
 class MemorySchedulingTests(unittest.TestCase):
+    def test_only_own_service_can_supply_group_peak(self):
+        unit = "0::/user.slice/app.slice/ags-graph-index@docs.service\n"
+        desktop = "0::/user.slice/app.slice/app-browser.scope\n"
+        with patch.object(Path, "read_text", side_effect=[unit, "8388608\n", desktop, unit]), \
+             patch("resource.getrusage", return_value=SimpleNamespace(ru_maxrss=128)):
+            self.assertEqual(engines.worker_peak("docs"), 8192)
+            self.assertEqual(engines.worker_peak("docs"), 128)
+            self.assertEqual(engines.worker_peak("semantic"), 128)
+
     def test_linux_full_stalls_and_missing_telemetry(self):
         psi = "some avg10=90 avg60=50 total=80\nfull avg10=3 avg60=2 total=40\n"
         with patch.object(Path, "read_text", side_effect=[OSError(), psi]):

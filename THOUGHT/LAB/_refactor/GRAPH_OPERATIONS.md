@@ -28,7 +28,9 @@ new JSON result does not trigger a calls rebuild. The full graph, Semble and
 XERJ keep their own inputs.
 
 Before launching an optional index worker, AGS compares available memory with
-that worker's last measured peak RSS. It also checks Linux memory pressure
+the last peak of that worker's own service, including sandbox processes.
+Outside a dedicated service it falls back to child peak RSS. Metadata-only
+updates retain the previous measurement. AGS also checks Linux memory pressure
 before and after scanning the inputs. A new full memory stall counts when the
 10-second average is positive and at least the 60-second average. Either
 insufficient headroom or active stalls defer the build to the next timer.
