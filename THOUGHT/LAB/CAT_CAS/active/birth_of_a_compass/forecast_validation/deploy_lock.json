@@ -1,0 +1,9 @@
+{
+  "events": 256,
+  "fixed": 11,
+  "hashes": {
+    "deployment.jsonl": "b2a38193aa20c93c1743f4f2068e79bc40baf3d56b9c7c5cc08ca92a4b8c6e4a",
+    "freeze_policy.py": "1e53654083efe21041448897d1f368c1f1a8553f15590977a057b654c2ae1bdb",
+    "policy.json": "807dccdc2cde417237e9550f33ec8bd82010c1cd2e9c06d984accf17db167dd7"
+  }
+}
