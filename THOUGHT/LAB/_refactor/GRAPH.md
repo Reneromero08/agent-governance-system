@@ -62,6 +62,10 @@ ags-graph research
 ags-graph research Q31
 ags-graph research "Q34 geometry" --kind target
 ags-graph research "joint sampling" --kind memory
+ags-graph research "birth of a distinction" --kind memory
+ags-graph research "FORMULA quantization" --kind memory
+ags-graph research "turbo swarm" --kind reuse
+ags-graph research "likelihood pooling" --kind reuse
 ags-graph research Q34 --kind reuse
 ags-graph research Q31 --kind lead --no-vault
 ags-graph research Q34 --against vault --limit 1
@@ -83,6 +87,13 @@ These modes and `--kind target` work without the vault. A hypothesis is a
 proposed comparison. For a numbered question, `--kind lead` looks across the
 declaring Compass folders and filters out sources outside them. The default
 query looks near the first route. The selected vault stays in memory only.
+
+Search by project for known limitations or by method for a transfer.
+For example, check how remapping controls affected transfer in Birth of a
+Distinction. For a new ledger, compare the round-trip tests shared by Turbo
+Swarm and Feral Resident. A reuse link points to code to inspect. Only
+reviewed replays carry a replay label. Keep FORMULA v2_3 verdict
+calculations independent as required by the [Prime Rule](../FORMULA/FORMULA_MAP.md).
 
 **Recording a check.** Keep the original run and verdict intact. Record
 the question numbers, search terms, qualified finding, Lab-relative source

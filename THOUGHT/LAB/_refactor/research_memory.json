@@ -205,6 +205,280 @@
       "paragraph": "3970384f063c0e5c7df5d99eb9f2a20d0b4ce3f1e7feee56273d23d18d21063b",
       "finding": "The audit matched nine CORTEX and Cat Chat embedding methods. Run the compatibility tests before sharing an implementation.",
       "reuse": "_refactor/test_embedding_contract.py"
+    },
+    {
+      "questions": [],
+      "kind": "limit",
+      "topics": "AGENTS commonsense LIL_Q retrieval failure context model size",
+      "source": "AGENTS/commonsense/evidence/lil_q/test_sandbox/QUANTUM_RESCUE_REPORT.md",
+      "paragraph": "d1c2392838ce300fe998b4fa10751bcc1a1b866021c17e3e3940a8cb52574f62",
+      "finding": "Qwen2.5-Coder 0.5B failed the reported multi-step task even with the exact solution in context. Score retrieval and the ability to use the answer separately."
+    },
+    {
+      "questions": [],
+      "kind": "control",
+      "topics": "AGENTS cat chat deterministic bundles chain KV cache",
+      "source": "AGENTS/cat_chat/PROJECT_CARD.json",
+      "paragraph": "aa65895f9bed940f8823cd5b54664d61b9f2eca9850ab4a64523b69caa05967a",
+      "finding": "Use the golden demo to check bundle and receipt integrity. The project card leaves a hardware KV cache unimplemented.",
+      "reuse": "AGENTS/cat_chat/golden_demo/golden_demo.py"
+    },
+    {
+      "questions": [],
+      "kind": "control",
+      "topics": "AGENTS cat chat receipt Merkle order replay",
+      "source": "AGENTS/cat_chat/tests/test_receipt_chain_ordering.py",
+      "paragraph": "d7734b2a0e100cf612a5e7aacca2f15b2489659138bf55c216db1875f321f194",
+      "finding": "Permute file creation order and compare Merkle roots. A receipt chain should depend on the recorded order, independent of directory enumeration.",
+      "reuse": "AGENTS/cat_chat/tests/test_receipt_chain_ordering.py"
+    },
+    {
+      "questions": [],
+      "kind": "control",
+      "topics": "AGENTS feral resident vector memory blend regression equal weights",
+      "source": "AGENTS/feral_resident/tests/test_geometric_memory.py",
+      "paragraph": "4a4d30d6681285e62bf25fec1d25cede312a39411c147e1b8a22b59ca70a8d99",
+      "finding": "A blend once gave memories unequal amplitudes. Reuse the equal-weight test with an injected reasoner to isolate geometry from model loading.",
+      "reuse": "AGENTS/feral_resident/tests/test_geometric_memory.py"
+    },
+    {
+      "questions": [],
+      "kind": "limit",
+      "topics": "AGENTS feral resident FORMULA 8e health conservation",
+      "source": "AGENTS/feral_resident/PROJECT_CARD.json",
+      "paragraph": "80fb168285dbb5b5732dd6ff81ca0a0415766887904ff10840e603b7f658d896",
+      "finding": "Feral Resident uses 8e as a health heuristic. Keep its threshold separate from claims of a conserved quantity."
+    },
+    {
+      "questions": [],
+      "kind": "limit",
+      "topics": "AGENTS market bot Trecena cycles resonance statistics",
+      "source": "AGENTS/market_bot/PROJECT_CARD.json",
+      "paragraph": "6eefcd4306587afc0dd881c3e2472ee9cc8976bf470f49d1999fe0edc93549d3",
+      "finding": "The paper experiment reports small samples and p near 0.05. Before reusing its cycle detector, test on held-out periods and control for multiple comparisons.",
+      "reuse": "_lib/stats.py"
+    },
+    {
+      "questions": [],
+      "kind": "control",
+      "topics": "AGENTS model tests persistent state executor reasoning",
+      "source": "AGENTS/model_tests/docs/FINDINGS.md",
+      "paragraph": "12f20ea72c2c1c6e510ab8cfa302c851171c5f04df370e06196e50d35f97886a",
+      "finding": "The Mersenne 67 example depends on state across calls. Include a define-then-reuse control before attributing a lost variable to model reasoning.",
+      "reuse": "AGENTS/model_tests/scripts/tool_executor_v2.py"
+    },
+    {
+      "questions": [],
+      "kind": "limit",
+      "topics": "AGENTS model tests evaluation tool harness ranking",
+      "source": "AGENTS/model_tests/PROJECT_CARD.json",
+      "paragraph": "57bb75c5dcfb1b2973654228795d36b94f7f5f4e6d25866e1c17be7730ecc28a",
+      "finding": "Scores in the harness depend on the model and run. Pin the endpoint, inputs and executor state before comparing runs."
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "AGENTS turbo swarm feral resident provenance chain receipt custody",
+      "source": "AGENTS/turbo_swarm/tests/test_provenance_receipt.py",
+      "paragraph": "214954da7638f93ba7dde427461ed14e4b518fc4e79ad94d67541791752947b1",
+      "finding": "Turbo Swarm and Feral Resident share a receipt contract. Test parent hashes, round trips and the rejection of invalid pure_catalytic claims before adapting another ledger.",
+      "reuse": "AGENTS/turbo_swarm/tests/test_provenance_receipt.py"
+    },
+    {
+      "questions": [],
+      "kind": "limit",
+      "topics": "AGENTS turbo swarm throughput orchestration",
+      "source": "AGENTS/turbo_swarm/PROJECT_CARD.json",
+      "paragraph": "b44802a2a57f449cf9fc229686465235776768b7f6132370998431b0e33192bc",
+      "finding": "The project card flags duplicate orchestrators. Measure throughput before treating a larger swarm as a scaling gain."
+    },
+    {
+      "questions": [],
+      "kind": "limit",
+      "topics": "ORACLE topology Chern Weyl annihilation finite size",
+      "source": "ORACLE/ORACLE_MASTER_REPORT.md",
+      "paragraph": "5fb893b3a3da7c7a9d04283e1118146e0109f2122a85e3efd3450ae0bed71f9d",
+      "finding": "The status audit records large-lattice edge loss for the Chern experiment and the need for uniform gamma in the Weyl experiment. Check size and loss profiles before interpreting a transition.",
+      "reuse": "ORACLE/visualizer/engine/oracle_2d.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "ORACLE spectral projector Bott index Chern sweep",
+      "source": "ORACLE/visualizer/engine/oracle_2d.py",
+      "paragraph": "971b91e35f1e3f8ccd5b73d3a0126a73130fe5c2dd66d2a759d268251839330f",
+      "finding": "For the 2D Chern experiment, follow the spectral projector into the Bott index and sweep gamma. This wrapper loads the original implementation.",
+      "reuse": "ORACLE/visualizer/engine/oracle_2d.py"
+    },
+    {
+      "questions": [],
+      "kind": "limit",
+      "topics": "FormalGen Lean interface equations proof witness",
+      "source": "FORMALGEN/README.md",
+      "paragraph": "a2571afff20c23fc1c4042bd15a3ebca7e53677aea88ec695af5ee7556d88914",
+      "finding": "A structural pass assumes domain preservation. An equation witness checks selected points. Inspect opaque laws before treating a chain as executable.",
+      "reuse": "FORMALGEN/formalgen/lean_certifier.py"
+    },
+    {
+      "questions": [],
+      "kind": "control",
+      "topics": "FormalGen chain computed output transfer verification",
+      "source": "FORMALGEN/README.md",
+      "paragraph": "7d572fb665af462ef05c91ffa3035a7605c8df5dc888a19d3731fadaf0ed82bb",
+      "finding": "Read computed_output only after live equation verification. Check interface_steps for solver or example values that can masquerade as transferred outputs.",
+      "reuse": "FORMALGEN/formalgen/composer.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "FormalGen rational feasibility linear constraints HiGHS",
+      "source": "FORMALGEN/README.md",
+      "paragraph": "ade85aec0e1775df8df2d4064bfffbc73b7a4c5bd38a4c1444f344ccc75d10e2",
+      "finding": "Use the linear solver to propose compatible mechanisms, then verify witness values with rational arithmetic before handing a path to Lean.",
+      "reuse": "FORMALGEN/formalgen/typing_and_feasibility.py"
+    },
+    {
+      "questions": [
+        49
+      ],
+      "kind": "control",
+      "topics": "FORMULA 8e sample size negative control Df alpha",
+      "source": "FORMULA/FORMULA_MAP.md",
+      "paragraph": "abe9d2fbfb37f29e7830c0cc54433c3a9d86833d24053689eec139f3f0442ce6",
+      "finding": "Vary vocabulary size before reusing 8e. The old match at N = 75 moved with N. The reconciliation names Q49 as a negative control."
+    },
+    {
+      "questions": [
+        25
+      ],
+      "kind": "limit",
+      "topics": "FORMULA sigma Feistel entropy noise floor",
+      "source": "FORMULA/FORMULA_MAP.md",
+      "paragraph": "abe9d2fbfb37f29e7830c0cc54433c3a9d86833d24053689eec139f3f0442ce6",
+      "finding": "Feistel hash entropy and embedding noise share the symbol sigma. Check the mechanism before transferring a result between them."
+    },
+    {
+      "questions": [
+        44
+      ],
+      "kind": "limit",
+      "topics": "FORMULA LIL_Q Born rule overlap correlation",
+      "source": "FORMULA/FORMULA_MAP.md",
+      "paragraph": "abe9d2fbfb37f29e7830c0cc54433c3a9d86833d24053689eec139f3f0442ce6",
+      "finding": "The full R check reported r = 0.156. Comparing E with its square on positive overlaps cannot establish the Born rule."
+    },
+    {
+      "questions": [],
+      "kind": "control",
+      "topics": "FORMULA Prime Rule verification independent shared code",
+      "source": "FORMULA/FORMULA_MAP.md",
+      "paragraph": "48381e82907c55db5ee6d619db7e397dc048ea5aac0bdb1502f5a6e9e3be9863",
+      "finding": "Keep v2_3 verdict calculations independent. Shared mathematical routines can serve exploratory comparisons outside the verifier."
+    },
+    {
+      "questions": [],
+      "kind": "limit",
+      "topics": "FORMULA v4 alpha sequential holdout overfitting",
+      "source": "FORMULA/baselines/v4/FORMALIZATION/HARDENING_RESULTS.md",
+      "paragraph": "26ed131b266c47cc134f900a1196a9ac4d2cdf6614579f08624301acc6954bec",
+      "finding": "The 2026-05-18 hardening report found alpha near 0.66 under sequential holdout. The earlier 1.03 depended on the training set. Vary the split before interpreting convergence."
+    },
+    {
+      "questions": [],
+      "kind": "control",
+      "topics": "FORMULA v4 quantization standing wave null model rounding",
+      "source": "FORMULA/baselines/v4/FORMALIZATION/HARDENING_RESULTS.md",
+      "paragraph": "8586ee49381df8030f9577deef41d391182a9edb45537d99339566935288403a",
+      "finding": "Tiny ratios all rounded to zero. The standing-wave test could barely distinguish random draws. Run the same rounding rule on a matched null distribution."
+    },
+    {
+      "questions": [],
+      "kind": "limit",
+      "topics": "FORMULA v4 threshold curvature sign flip",
+      "source": "FORMULA/baselines/v4/FORMALIZATION/HARDENING_RESULTS.md",
+      "paragraph": "1dad9900d542c07a9f53f6cd4b5c11b40f1b655dc003ba93aee1cc31d86f6309",
+      "finding": "The reported curvature stayed positive on average on both sides of the threshold. Check sign by regime before transferring a geometric interpretation."
+    },
+    {
+      "questions": [],
+      "kind": "control",
+      "topics": "CAT_CAS birth of a distinction program compression budget probe",
+      "source": "CAT_CAS/active/birth_of_a_distinction/README.md",
+      "paragraph": "95b546a8e4d1cad8d12f528ad8d4af01c81f3b163f5b1a4efc0694c3cc9e9f3d",
+      "finding": "Two programs matched on every tested state, yet the shorter one left room for a new probe. Check which follow-up operations still fit after compressing a representation.",
+      "reuse": "CAT_CAS/active/birth_of_a_distinction/observer.py"
+    },
+    {
+      "questions": [],
+      "kind": "limit",
+      "topics": "CAT_CAS birth of a distinction transfer remapping cost",
+      "source": "CAT_CAS/active/birth_of_a_distinction/README.md",
+      "paragraph": "de1542226ce5fd86024675ba91af71a449a5f1abfb7db98f6b91ed08f13da202",
+      "finding": "The first program saved 34.4% with stable controls. After remapping buttons it was cheaper on only 1 of 48 targets. Include the cost of learning the source.",
+      "reuse": "CAT_CAS/active/birth_of_a_distinction/run.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "CAT_CAS Jacobian holonomy rational certificate polynomial identities",
+      "source": "CAT_CAS/dormant_gold/d12_jacobian_holonomy_bridge/jacobian_holonomy_small_wall_bridge_v1/proof_certificate.py",
+      "paragraph": "475be09ed8ae6ec3e7acccc98c9a815d75816ddff0ebc44d219126250410ba22",
+      "finding": "The Jacobian certificates check algebraic identities in the case split. Reuse them for exact polynomial checks. The native catalytic fiber pushforward remains separate.",
+      "reuse": "CAT_CAS/dormant_gold/d12_jacobian_holonomy_bridge/jacobian_holonomy_small_wall_bridge_v1/proof_certificate.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "prime field modular rank exact rational integer matrix",
+      "source": "_lib/modular_rank.py",
+      "paragraph": "41c40cf119f4f8afec0ee46f2347ad32fe4bb0c2d82bcbae1539543fc52917ce",
+      "finding": "Rank modulo a prime gives a lower bound on rational rank. Full rank certifies full rational rank. A drop at one prime needs another check.",
+      "reuse": "_lib/modular_rank.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "likelihood pooling exact ratios compression mass",
+      "source": "_lib/likelihood.py",
+      "paragraph": "75272f1a54eac0ead63795cb1f6461dae563def900656033bf637c5505111fea",
+      "finding": "Pool integer likelihood rows only when every response-to-mass ratio is preserved. exact_pool verifies the grouped ratios by cross multiplication.",
+      "reuse": "_lib/likelihood.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "phase clock symmetry ternary balanced sparse signatures",
+      "source": "_lib/clock_signatures.py",
+      "paragraph": "c481351a341309df4f63a969f2f219f8f3a42fe70d5b8d57eb74289cbcd2f15e",
+      "finding": "The sparse signature is complete only for balanced clocks with three positive and three negative sites. Recheck collisions when changing the alphabet.",
+      "reuse": "_lib/clock_signatures.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Walsh Hadamard XOR integer transforms power of two",
+      "source": "_lib/invariants.py",
+      "paragraph": "77e4cc139d30a2a0b98d84f03791d035c70f8f75a1a56e7db046b7a2fa7c39ee",
+      "finding": "Use the unnormalized integer Walsh transform on the last axis. Require a nonempty power-of-two length and account for normalization before comparing spectra.",
+      "reuse": "_lib/invariants.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Eigen Buddy HOLO effective rank spectrum participation variance",
+      "source": "_lib/spectral.py",
+      "paragraph": "8368f8309f8f02d248372f35ac95a34843b8b253409df8af4ceb4a3b435ec395",
+      "finding": "Measure mode concentration with participation ratio and retained variance with effective_rank_at_threshold. Pair both with a task-level control when evaluating compression.",
+      "reuse": "_lib/spectral.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "statistics bootstrap permutation null multiple testing FDR",
+      "source": "_lib/stats.py",
+      "paragraph": "98178b9ccb0757976291c2916732ee95518a2d4a7e53c6e7968fb97dc0ef152a",
+      "finding": "Use a permutation test for differences in means, bootstrap intervals for means and Benjamini-Hochberg adjustment across a family of tests.",
+      "reuse": "_lib/stats.py"
     }
   ]
 }
