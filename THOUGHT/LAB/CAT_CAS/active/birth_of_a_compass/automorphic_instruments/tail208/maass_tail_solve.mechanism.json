@@ -1,0 +1,132 @@
+{
+  "mechanism_id": "maass_tail_solve",
+  "title": "Separate the two common weights when the gain difference is nonzero",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/Tail.lean",
+  "entry_object": "contrasts",
+  "exit_object": "estimates",
+  "objects": [
+    {
+      "object_id": "contrasts",
+      "description": "Two scaled estimates and the signed gain difference.",
+      "fields": [
+        {
+          "name": "numU",
+          "label": "maass_tail_numU",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "numV",
+          "label": "maass_tail_numV",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "delta",
+          "label": "maass_tail_delta",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "dimensionless"
+          },
+          "lower": -2,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "numU": "-451177713553182012949634295967498622905099573161438291876543/4355614296588012332331194975126633106636800000000000000000000000",
+        "numV": "-17644407098156147153418706114246353006981/1180591620717411303424000000000000000000000000",
+        "delta": "-391861739296225/4611686018427387904"
+      }
+    },
+    {
+      "object_id": "estimates",
+      "description": "Recovered coefficients at 89 and 97 for the assumed two-mode system.",
+      "fields": [
+        {
+          "name": "weight89",
+          "label": "maass_tail_weight89",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "weight97",
+          "label": "maass_tail_weight97",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "weight89": "451177713553182012949634295967498622905099573161438291876543/370102948714299179028000366154219520000000000000000000000000",
+        "weight97": "17644407098156147153418706114246353006981/100316605259833600000000000000000000000000"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "maass_tail_solve",
+      "src": "contrasts",
+      "dst": "estimates",
+      "law_expr": "weight89 = numU / delta; weight97 = numV / delta",
+      "provenance": "derived",
+      "domain_proof_id": "Tail.solve",
+      "assumptions": [
+        "The preceding step supplies the contrasts of a common two-mode linear model with distinct gains."
+      ],
+      "nonzero_guards": [
+        "delta"
+      ]
+    }
+  ]
+}

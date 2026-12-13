@@ -1,0 +1,166 @@
+{
+  "mechanism_id": "maass_tail_contrast",
+  "title": "Form the two contrasts and their signed denominator",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/Tail.lean",
+  "entry_object": "readings",
+  "exit_object": "contrasts",
+  "objects": [
+    {
+      "object_id": "readings",
+      "description": "Two readings corrected for four composite modes and the signed sensitivities to 97.",
+      "fields": [
+        {
+          "name": "readA",
+          "label": "maass_tail_readA",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "readB",
+          "label": "maass_tail_readB",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "gainA",
+          "label": "maass_tail_gainA",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "dimensionless"
+          },
+          "lower": -1,
+          "upper": 1
+        },
+        {
+          "name": "gainB",
+          "label": "maass_tail_gainB",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "dimensionless"
+          },
+          "lower": -1,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "readA": "1439228598542848025408735085666879672655867449/1180591620717411303424000000000000000000000000",
+        "readB": "143924624294994618155588850437299391900887443/118059162071741130342400000000000000000000000",
+        "gainA": "1469004507824085/18446744073709551616",
+        "gainB": "3036451465008985/18446744073709551616"
+      }
+    },
+    {
+      "object_id": "contrasts",
+      "description": "Two scaled estimates and the signed gain difference.",
+      "fields": [
+        {
+          "name": "numU",
+          "label": "maass_tail_numU",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "numV",
+          "label": "maass_tail_numV",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "delta",
+          "label": "maass_tail_delta",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "dimensionless"
+          },
+          "lower": -2,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "numU": "-451177713553182012949634295967498622905099573161438291876543/4355614296588012332331194975126633106636800000000000000000000000",
+        "numV": "-17644407098156147153418706114246353006981/1180591620717411303424000000000000000000000000",
+        "delta": "-391861739296225/4611686018427387904"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "maass_tail_contrast",
+      "src": "readings",
+      "dst": "contrasts",
+      "law_expr": "numU = gainA * readB - gainB * readA; numV = readA - readB; delta = gainA - gainB",
+      "provenance": "derived",
+      "domain_proof_id": "Tail.contrast",
+      "assumptions": [
+        "Both corrected readings contain the same weight with coefficient one. The second weight has the displayed gains."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
