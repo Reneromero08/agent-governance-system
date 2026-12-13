@@ -112,8 +112,8 @@ the method, outputs, theorem, and hashes. `verification.sealed_table_chains`
 counts paths using a measured table. These checks neither rerun the
 original simulations nor extrapolate to other inputs. Use the experiment's
 `python3 -B verify.py` for an independent replay. The
-[pin list](formalgen/compass_pins.json) fixes the 33 reviewed Lean files,
-66 records and 66 evidence envelopes. Changes to the pinned artifacts
+[pin list](formalgen/compass_pins.json) fixes each reviewed Lean file,
+record and evidence envelope. Changes to the pinned artifacts
 invalidate the corresponding checks. The v2 witness binds each observation
 while the v1 diagram IDs remain reproducible.
 
@@ -333,16 +333,38 @@ accuracy on production embeddings.
 
 Spectral participation ratio has its own `spectral_rank` unit. It cannot
 supply a Feistel round count. Q07's Feistel composition still feeds Q57.
-The Q49 path checks the product and sample count. Its historical slope and
-negative-control verdict require data from a separate multi-size sweep.
+The Q49 path checks the four-anchor product 121/49 separately from the
+[archived size sweep](../FORMULA/baselines/v2_2/q49_why_8e/verification_complete.json).
+The 11 sizes from 20 to 160 give slopes of 0.266138 for MiniLM and
+0.265824 for MPNet. Both positive slopes reject a constant on those
+samples. The reported slope is the MiniLM fit.
 
 The [Lorentzian threshold example](../FORMULA/baselines/v4/phase5/synthetic/kuramoto.py)
 sets γ = 4/5 and uses πg(0) = 1/γ. The threshold is 8/5. The order
 parameter is a separate example with seven aligned and one opposed phase.
 The [Q32 experiment](../FORMULA/baselines/v2_2/q32_meaning_field/verify_q32.py)
 uses c = √(σ/∇S). With σ = 1/2 and ∇S = 2, the transferred speed is 1/2.
-The exponential coherence readout, rescue prediction and market detector
-remain outside the exact arithmetic proof.
+[BridgePoints.lean](formalgen/BridgePoints.lean) uses adjacent partial
+sums of the alternating series for exp(−x) at 0 ≤ x ≤ 3. The analytic
+enclosure is an assumption. Lean checks the finite sums, both ends of
+the rounding interval and each decision against the unrounded bounds.
+
+The following are checks of specific examples. The corresponding
+[roadmap experiments](../ROADMAP.md) remain open.
+
+* **Phase selection.** A synthetic eight-axis distribution gives axis 3
+  95% of the power, up from 77% without context. The selected power is
+  now a required wire. With phase error 0.35 radians the cavity delivers
+  fidelity 0.893558660196 and leakage 0.05 under the declared model.
+* **Context retrieval.** The [archived 3b logic trial](../AGENTS/commonsense/evidence/lil_q/test_sandbox/QUANTUM_RESCUE_RESULTS.md)
+  lists four distinct hits and one successful answer with context. If
+  effective coupling is the order parameter times the sum of scores,
+  this trial clears 8/5. One success in one trial cannot establish a
+  transition or estimate general accuracy.
+* **SHIFT threshold.** A synthetic logistic example uses weights 1 and
+  1/2, bias 1/2 and an upper threshold of 0.9. A half-width of 0.4
+  keeps the threshold attainable. The wave example gives a rounded
+  score of 0.73 and label 0. No market performance is inferred.
 
 Existing receipts keep their diagram-only v1 hashes. New chain receipts
 also commit to `bound_certificate_sha256` (v2), covering the ordered record

@@ -852,23 +852,9 @@ def _formula_df_alpha_screen() -> MechanismRecord:
         witness={
             "df_alpha_product": _DF,
             "sample_size_n": 4.0,
-            "n_dependence_slope": 0.26,
+            "n_dependence_slope": Fraction(30786869580986530277, 115680000000000000000),
             "universal_constant_rejected": 1.0,
         },
-        linear=[
-            _lc(
-                [("df_alpha_product", 1.0), ("sample_size_n", -0.26)],
-                ">=",
-                0.0,
-                "v2_2 regression Df*alpha = 0.26 N + C with C >= 0; 8e is the N=75 artifact",
-            ),
-            _lc(
-                [("df_alpha_product", 1.0), ("n_dependence_slope", -32768.0)],
-                "<=",
-                0.0,
-                "product stays inside Df_max * alpha_max",
-            ),
-        ],
         nonlinear=[
             (
                 "df_alpha_product == in.participation_ratio * in.power_law_alpha",
@@ -878,16 +864,15 @@ def _formula_df_alpha_screen() -> MechanismRecord:
         ],
         description=(
             "Verdict of the Q49 negative-control law. v1 reported Df*alpha = 8e at a single "
-            "vocabulary N=75; v2_2 varied N and found Df*alpha = 0.26 N + C. 8e is therefore an "
-            "N=75 artefact, NOT a universal constant: if the protocol re-confirms it, the "
-            "instrument is broken."
+            "vocabulary size. The reported slope is a separate MiniLM regression over 11 sizes "
+            "from 20 to 160. A second MPNet regression checks the sign independently."
         ),
     )
     return MechanismRecord(
         mechanism_id="formula_df_alpha_screen",
         title="Df * alpha negative-control screen (FORMULA Q49)",
         door="FORMULA",
-        source_ref="THOUGHT/LAB/FORMULA/baselines/v2_2/q49_why_8e/VERDICT.md",
+        source_ref="THOUGHT/LAB/FORMULA/baselines/v2_2/q49_why_8e/verification_complete.json",
         objects=(observation, verdict),
         morphisms=(
             _m(
@@ -897,7 +882,7 @@ def _formula_df_alpha_screen() -> MechanismRecord:
                 "p(N) = Df(N) * alpha(N); reject p(N) == 8e for all N; slope(N) != 0 records N-dependence",
                 "derived",
                 "proof_df_alpha_negative_control",
-                assumptions=("N is varied across at least two vocabulary sizes",),
+                assumptions=("Use the archived MiniLM and MPNet product sweeps at 11 vocabulary sizes from 20 to 160.",),
                 description="The 8e relation is a falsified sample-size artefact and is kept only as a control.",
             ),
         ),
@@ -945,12 +930,14 @@ def _cat_chat_phase_selector() -> MechanismRecord:
         [
             _f("phase_error_rad", D_RAD, "angle_rad", 0.0, PI),
             _f("retained_eigenmode_axis", D_RANK, "integer", 0.0, 127.0),
+            _f("retained_mode_power", D_PROB, "probability", 0.0, 1.0),
             _f("axis_retention_gain", D_PROB, "probability", 0.0, 1.0),
         ],
         witness={
             "phase_error_rad": 0.35,
             "retained_eigenmode_axis": 3.0,
             "axis_retention_gain": 0.18,
+            "retained_mode_power": 0.95,
         },
         linear=[
             _lc(
@@ -999,9 +986,11 @@ def _cat_chat_phase_selector() -> MechanismRecord:
                 "phase_context_embedding",
                 "phase_selection",
                 "phase-averaged embedding -> best relational axis j* = argmax_j |<psi, e_j>|",
-                "source",
+                "assumed",
                 "proof_cat_chat_phase_selector",
-                assumptions=("the relation-axis basis is orthonormal",),
+                parameters=(("phase_offset", -0.35), ("baseline_power", 0.77),
+                            *((f"axis_pct_{i}", float(v)) for i, v in enumerate((1, 1, 1, 95, 1, 1, 0, 0)))),
+                assumptions=("Synthetic orthonormal eight-axis example with declared power percentages and baseline.",),
             ),
         ),
         entry_object="phase_context_embedding",
@@ -1024,8 +1013,9 @@ def _holo_phase_cavity() -> MechanismRecord:
         [
             _f("phase_error_rad", D_RAD, "angle_rad", 0.0, PI),
             _f("retained_eigenmode_axis", D_RANK, "integer", 0.0, 127.0),
+            _f("retained_mode_power", D_PROB, "probability", 0.0, 1.0),
         ],
-        witness={"phase_error_rad": 0.35, "retained_eigenmode_axis": 3.0},
+        witness={"phase_error_rad": 0.35, "retained_eigenmode_axis": 3.0, "retained_mode_power": 0.95},
         linear=[
             _lc([("phase_error_rad", 1.0)], "<=", PI, "wrapped phase error in [0, pi]"),
             _lc(
@@ -1045,7 +1035,7 @@ def _holo_phase_cavity() -> MechanismRecord:
             _f("mode_leakage", D_PROB, "probability", 0.0, 1.0),
         ],
         witness={
-            "sieved_routing_fidelity": 0.92,
+            "sieved_routing_fidelity": 0.893558660196,
             "cavity_q_factor": 250.0,
             "mode_leakage": 0.05,
         },
@@ -1071,9 +1061,10 @@ def _holo_phase_cavity() -> MechanismRecord:
                 "cavity_eigenmode_input",
                 "cavity_routing",
                 "fidelity = |<psi | phi_retained>|^2 * exp(-phase_error_rad^2 / 2)",
-                "standard",
+                "assumed",
                 "proof_holo_phase_cavity_sieve",
-                assumptions=("cavity modes are orthogonal and lossless apart from leakage",),
+                parameters=(("center_frequency", 1000.0), ("bandwidth", 4.0)),
+                assumptions=("Synthetic cavity with off-axis power counted as leakage and Q = center / bandwidth.",),
             ),
         ),
         entry_object="cavity_eigenmode_input",
@@ -1202,8 +1193,8 @@ def _agents_lilq_context_rescue() -> MechanismRecord:
             _f("fragment_count_n", D_DIMENSIONLESS, "integer", 1.0, 16.0),
         ],
         witness={
-            "rescue_accuracy": 0.75,
-            "fragments_recovered": 3.0,
+            "rescue_accuracy": 1.0,
+            "fragments_recovered": 4.0,
             "fragment_count_n": 4.0,
         },
         linear=[
@@ -1224,7 +1215,7 @@ def _agents_lilq_context_rescue() -> MechanismRecord:
         mechanism_id="agents_lilq_context_rescue",
         title="LIL_Q context-fragment rescue transition",
         door="AGENTS",
-        source_ref="THOUGHT/LAB/AGENTS/commonsense (LIL_Q) + ROADMAP Savant Bridge 4",
+        source_ref="THOUGHT/LAB/AGENTS/commonsense/evidence/lil_q/test_sandbox/QUANTUM_RESCUE_RESULTS.md",
         objects=(state, outcome),
         morphisms=(
             _m(
@@ -1232,9 +1223,11 @@ def _agents_lilq_context_rescue() -> MechanismRecord:
                 "lilq_rescue_state",
                 "rescue_outcome",
                 "rescue_accuracy(N) = P(deterministic rescue | K_eff(N) >= critical_coupling_kc)",
-                "source",
+                "assumed",
                 "proof_lilq_context_rescue",
-                assumptions=("rescue verdicts are deterministic given the fragment set",),
+                parameters=(("retrieval_threshold", 0.3),),
+                assumptions=("Single archived 3b Knights and Knaves trial with four distinct retrieved documents.",
+                             "Assume K_eff = r times the sum of retrieved scores. A single outcome cannot establish a transition."),
             ),
         ),
         entry_object="lilq_rescue_state",
@@ -1365,30 +1358,21 @@ def _agents_market_shift_regime() -> MechanismRecord:
             _lc([("semiotic_wave_speed", 1.0)], "<=", 4.0, "normalised c_sem box"),
             _lc([("entropy_gradient", 1.0)], "<=", 8.0, "normalised nabla_S box"),
         ],
-        description="Historical headline window summarised by wave speed and entropy gradient.",
+        description="Synthetic window summarised by wave speed and entropy gradient.",
     )
     verdict = _o(
         "market_regime_verdict",
         [
             _f("paradigm_shift_score", D_PROB, "probability", 0.0, 1.0),
-            _f("regime_hysteresis", D_DIMENSIONLESS, "scalar", 0.0, 2.0),
+            _f("regime_hysteresis", D_DIMENSIONLESS, "scalar", 0.0, 0.5, strict_upper=True),
             _f("regime_label", D_DIMENSIONLESS, "boolean", 0.0, 1.0),
         ],
         witness={
             "paradigm_shift_score": 0.73,
-            "regime_hysteresis": 0.9,
+            "regime_hysteresis": 0.4,
             "regime_label": 0.0,
         },
-        linear=[
-            _lc(
-                [("paradigm_shift_score", 1.0), ("regime_hysteresis", 1.0)],
-                "<=",
-                2.0,
-                "score plus hysteresis stays inside the declared regime box",
-            ),
-            _lc([("regime_hysteresis", 1.0)], "<=", 2.0, "hysteresis band is at most 2 units"),
-        ],
-        description="SHIFT/STABLE regime verdict with hysteresis so a single window cannot flip the label.",
+        description="Single-window SHIFT threshold at 0.5 plus the hysteresis half-width.",
     )
     return MechanismRecord(
         mechanism_id="agents_market_shift_regime",
@@ -1402,9 +1386,11 @@ def _agents_market_shift_regime() -> MechanismRecord:
                 "market_regime_observation",
                 "market_regime_verdict",
                 "shift_score = sigmoid(w1 * c_sem + w2 * nabla_S - b); label = 1 iff score > 0.5 + hysteresis",
-                "source",
+                "assumed",
                 "proof_market_shift_detector",
-                assumptions=("headline windows are non-overlapping and timestamped before the trade",),
+                parameters=(("speed_weight", 1.0), ("gradient_weight", 0.5),
+                            ("bias", 0.5), ("half_width", 0.4)),
+                assumptions=("Synthetic sigmoid calibration with an upper threshold of 0.9. No market observations are used.",),
             ),
         ),
         entry_object="market_regime_observation",

@@ -27,7 +27,11 @@ def read(mid):
 
 
 def test_each_pinned_output_matches_the_exact_seal_and_original_proof():
-    assert len(compass._INDEX) == 2 * len(compass._PINS) == 66
+    # A source may host several experimental pairs. Require a unique index
+    # and check every added model rather than freezing the registry size.
+    sizes = [len(group["models"]) for group in compass._PINS.values()]
+    assert all(n >= 2 and n % 2 == 0 for n in sizes)
+    assert len(compass._INDEX) == sum(sizes) >= 66
     for mid in compass._INDEX:
         record, evidence = read(mid)
         assert not audit_evidence_file(evidence)

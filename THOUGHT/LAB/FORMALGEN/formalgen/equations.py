@@ -15,6 +15,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from .boundaries import clock_projection, first_law, observer, planck_area, readout
+from .bridges import cavity, regime, rescue, screen, select_axis, wave
 from .cache_points import thickness, timing
 from .compass import Observation, observation
 from .costs import PointResult, energy_ledger, memory_cost
@@ -57,7 +58,47 @@ class _FiniteModel:
 
 # The record hash fixes the ordered fields, parameters and hypotheses.
 # Neither Lean source paths nor predicate names come from the JSON.
+_EXP_ASSUMPTION = "Use the alternating-series bound for exp(-x) at 0 ≤ x ≤ 3 with partial sums 22 and 23."
 _FINITE_MODELS = {
+    "formula_df_alpha_screen": _FiniteModel(
+        "c927dc799ff0ba152c2ab19257b8bcf141dc37b5bef1bae87e69fae659515ea4", "BridgePoints.lean",
+        {"df_alpha_negative_control": _FiniteLaw(
+            "q49Sample", screen,
+        )},
+    ),
+    "cat_chat_phase_selector": _FiniteModel(
+        "ee2bc74ed8ec4d99ad7fe72a5257100cb6c7d41820f32cfae1f80d00ba14649c", "BridgePoints.lean",
+        {"select_contextual_relation_axis": _FiniteLaw(
+            "axisSample", select_axis,
+        )},
+    ),
+    "holo_phase_cavity": _FiniteModel(
+        "7315afc25fe61179b092b730edc04816a1835303bd1ef775d7356220f2400ba8", "BridgePoints.lean",
+        {"cavity_eigenmode_sieve": _FiniteLaw(
+            "cavitySample", cavity, declared_input_only=False,
+            assumptions=(_EXP_ASSUMPTION,),
+        )},
+    ),
+    "agents_lilq_context_rescue": _FiniteModel(
+        "6809c90a2f2d8fcd2fbf215549abc0f83b15ca06086398fc48b7a2663e45be8d", "BridgePoints.lean",
+        {"lilq_context_rescue_transition": _FiniteLaw(
+            "rescueSample", rescue,
+        )},
+    ),
+    "formula_meaning_wave_speed": _FiniteModel(
+        "cbdbfc7dde9e7a8aef32f72009160909c4c1ac5ebbc746d1dc7fb47c8766c245", "BridgePoints.lean",
+        {"semiotic_dispersion_law": _FiniteLaw(
+            "waveSample", wave, declared_input_only=False,
+            assumptions=(_EXP_ASSUMPTION,),
+        )},
+    ),
+    "agents_market_shift_regime": _FiniteModel(
+        "94b94ae30ce436eb925aa65a0ca0ba9302c30cf66ef82cc593a1d100b368e40f", "BridgePoints.lean",
+        {"paradigm_shift_detector": _FiniteLaw(
+            "shiftSample", regime, declared_input_only=False,
+            assumptions=(_EXP_ASSUMPTION,),
+        )},
+    ),
     "cat_cas_xor_tape": _FiniteModel(
         "ae92746ab97d2fc7d1b6cfb1e30852e3576bdaf39ab876c098d8b03fa0e49dfc", "CustodyPoints.lean",
         {"xor_tape_involution": _FiniteLaw("custodyXor", xor_point)},

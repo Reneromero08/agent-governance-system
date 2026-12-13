@@ -156,14 +156,18 @@ def test_spectral_rank_cannot_drive_feistel_depth():
     (SPECTRUM, SCREEN, "df_alpha_product", "121/49"),
     (THRESHOLD, get("agents_lilq_context_rescue"), "critical_coupling_kc", "8/5"),
     (WAVE, get("agents_market_shift_regime"), "semiotic_wave_speed", "1/2"),
+    (get("cat_chat_phase_selector"), get("holo_phase_cavity"), "retained_mode_power", "19/20"),
 ])
-def test_empirical_paths_are_checked_only_at_interfaces(first, second, quantity, expected):
+def test_finite_bridge_points_preserve_assumptions(first, second, quantity, expected):
     pipeline = FormalGenPipeline()
     for model in (first, second):
         assert pipeline.register_mechanism(model).accepted
     report = pipeline.certify_chain([first.mechanism_id, second.mechanism_id])
-    assert report["certified"] and report["scope"] == "interface_witness"
-    assert report["opaque_laws"] and not report["equation_witness_verified"]
+    assert report["certified"] and report["scope"] == "equation_witness"
+    assert not report["opaque_laws"] and report["equation_witness_verified"]
+    assert not report["chain_proof"]["interface_steps"]
+    assert report["computed_output"] == report["chain_proof"]["exact_states"][-1]
+    assert all(s in report["chain_proof"]["combined_assumptions"] for s in second.morphisms[0].assumptions)
     assert not report["unresolved_conditions"]
     assert any(state.get(quantity) == expected for state in report["chain_proof"]["exact_states"])
 
