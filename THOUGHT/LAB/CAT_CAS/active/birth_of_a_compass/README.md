@@ -291,6 +291,15 @@ settled 98 of 177 disputed moves correctly. Counting arrivals settled
 offset becomes clear. A separate test challenges all fixed periodic
 patterns up to length 40 before raising a timing alarm.
 
+[Choosing when to look](active_cadence/README.md) lets the reader
+choose its next sampling interval. For a separate one-tick bet
+on 319,770 clocks, staying on the original rhythm can never earn
+positive expected value. With two more readings, initial records
+carrying 62.31% of the probability require revisiting a miss first.
+The reply tells the reader which unseen position to measure.
+Feedback earns 5.20% more than planning both waits after the
+initial record. The absolute gain is 0.000383 units per opportunity.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

@@ -1,0 +1,41 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "dependencies": {
+    "anyMixture": [
+      "propext",
+      "Quot.sound"
+    ],
+    "breakEven": [],
+    "feedbackBoundary": [],
+    "passiveBound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "passiveIdentity": [],
+    "price": [
+      "propext",
+      "Quot.sound"
+    ],
+    "profitable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "profitableGaps": [],
+    "revisitExample": [],
+    "splitControl": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "generation": "FormalGen kernel verification and direct Lean",
+  "hashes": {
+    "Cadence.lean": "8a72d72646590b3ba3f2c17b51e02caa55f181ebf75d8d51981e312692f0e49f",
+    "audit.json": "b10e42f949f153bdf9457bbaceaf262339172827ca5a79132aa7e1b18cfd5886",
+    "cert_tables.py": "69b9f38e4e610fbfec7f171e16d0866df014ec94b8e5809bf66070943e447883",
+    "deadlines.json": "3cb6c4ed2c59a06bc56d1c7bf543b5ea5ff3f2e3f042d9fe515bdae6903b5680",
+    "proof_cadence.py": "c57a4e3c4ddb6a70c96912099a5f7a9b608794127bf6bfc1844fd23d7dffbd48",
+    "rule.json": "73df2777216413e56048cadb228804ebda58e0015dca948259ce3dfbb72f1da9"
+  },
+  "lock": "acd6f8944db5a0cb5b5377986adf922469212f1fc7b327a33b5c9c2cedb042b9",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}
