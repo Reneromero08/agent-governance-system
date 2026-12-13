@@ -1,0 +1,65 @@
+{
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/audit41.py": "0bd532c069aae7cab1cbfa916cf1de27b395905979c5922e3cb1f322656b761d",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "PROTOCOL.md": "b0c5245e02f81a9c1145f8dea8b24bf65a8253d5607abf4ac7a6166b392545d9",
+    "base47.py": "e79031a15bfe1e9830d9a71d8f49cd3a5948df8b30a6196d26b66e06f5ca6462",
+    "candidates.json": "811951e4794b7fd73e1daadc8e8ade054631ccf5b9b1dbced8eb1f3c7b547794",
+    "forecasts.json": "61e80e9f6a30d01f7f09ffa29417a487ba93838c3479016d8182a19cd1d16f13",
+    "prefixes.json": "48f84d9a2aef0d7f8f58645fe69bfafeae266829426f63c0b95a998d75a186d7",
+    "probe_fourth.json": "59a6ba3244d7bc23e2065696145900d1c1f22233de9a3ba6548f57ed570bdcae",
+    "probe_matches.json": "c43415eeef5586d49a5a745952461c6bdc5a7b83f0693b539c83854cd54260b7",
+    "probe_score.py": "bab5c57ad37bd6e5b44bdb1bad53c8de2e5b6f8c650e0b924482ac1524b3a406",
+    "references.json": "adaeb6eb92b1fe51bd9799185bb7b14a02ee7222c9a42a4ff9061fd6bffab29b",
+    "results.json": "58e735a0850c39fc67a14d1fcfe75435361077de0bebebf8b011ac3a2eb49ab3",
+    "waves.json": "aa9be0f9c9c4d1069ceab09cd6dc3ad287fe61c09b06b4031c28d8fe32207baa"
+  },
+  "summary": {
+    "all": {
+      "both_001": 29,
+      "changed": [
+        1
+      ],
+      "fourth_001": 29,
+      "fourth_03": 29,
+      "maximum": "0.0005672931619992909599288280828504894321561152995457842250565",
+      "queries": 1,
+      "recovered": 29
+    },
+    "pair": {
+      "both_001": 29,
+      "changed": [
+        1
+      ],
+      "fourth_001": 29,
+      "fourth_03": 29,
+      "maximum": "0.0005765841619992909599288280828504894321561152995457842250565",
+      "queries": 1,
+      "recovered": 29
+    },
+    "three": {
+      "both_001": 29,
+      "changed": [
+        1
+      ],
+      "fourth_001": 29,
+      "fourth_03": 29,
+      "maximum": "0.0001064865149965699961229185026458461408400452635685435342094",
+      "queries": 1,
+      "recovered": 29
+    },
+    "zero": {
+      "both_001": 14,
+      "changed": [],
+      "fourth_001": 14,
+      "fourth_03": 28,
+      "maximum": "2.67486347845385141671534928840867644286087558522937627888973",
+      "queries": 1,
+      "recovered": 28
+    }
+  }
+}

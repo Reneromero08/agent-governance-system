@@ -14,7 +14,7 @@ CORE_TARGET: Q34 state identification across automorphic representations
 BRANCH_STATUS: OPEN
 OFF_MOONSHOT: numerical comparison on a finite set of published odd Maass forms
 
-## Later experiments on missing weights at 31 and 37
+## Later experiments on missing prime weights
 
 In the [170 to 178 experiment](spectral_170_178/README.md), ten
 measured prime weights and modular reflection recovered the hidden
@@ -30,6 +30,14 @@ the log coordinate recovered all 469. A separate search above the
 published range found 28 numerical candidates. Three failed the
 original test and passed after we refined the search endpoints.
 The [audit](hidden_37/AUDIT.md) keeps those scores separate.
+
+[Choosing two reflection sites](hidden_41/README.md) recovered
+the weights at 41 and 43 within .01 on 26 of 26 fresh states. A
+[worst-case proof](hidden_41/THEORY.md) explains when the pair
+suffices. Adding a column for 47 led to a [new transfer on 182 to
+184](hidden_47/README.md). All three weights passed on 29 of 29.
+The original node test stopped at 28. A targeted sample recovered
+two skipped zeros in a separate replay.
 
 ## The connection to the Canon
 
