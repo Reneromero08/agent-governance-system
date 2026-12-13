@@ -1,0 +1,231 @@
+{
+  "code": "f129eeadf20f9d51ec3276ebaced6add30b1cb1b304479491a923a9e8670435f",
+  "dependencies": {
+    "Action.addGroups": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.adversary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.conflict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.cumulative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.hidden": [
+      "propext"
+    ],
+    "Action.individual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.oneMore": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Action.ordinary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.partners": [
+      "propext"
+    ],
+    "Action.perGroup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.preserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.quartet": [
+      "propext"
+    ],
+    "Action.tradeoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.twoSame": [
+      "propext"
+    ],
+    "Action.unchanged": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Action.unresolved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Inventory.accounting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Inventory.alive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Inventory.blockCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Inventory.changingBill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Inventory.combine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Inventory.cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Inventory.debit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Inventory.exterior": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Inventory.firstBit": [
+      "propext"
+    ],
+    "Inventory.fixedStep": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Inventory.follow": [
+      "propext"
+    ],
+    "Inventory.hiddenBill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Inventory.isolates": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Inventory.linkedCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Inventory.obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Inventory.stack": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Inventory.triangleCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Inventory.uniformStep": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Sixteen.admissible": [
+      "propext"
+    ],
+    "Sixteen.changing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sixteen.geometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sixteen.identical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sixteen.left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sixteen.priv": [
+      "propext"
+    ],
+    "Sixteen.right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Wiring.distance": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wiring.embed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wiring.lockstep": [],
+    "Wiring.outside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Wiring.realizable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wiring.recover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Wiring.stable": []
+  },
+  "formalgen": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "95db33b0b07041cdb8d046d3c2b7eed5f0d0e31e4da5de274654851a507cd0e2",
+  "sources": {
+    "../blind_deployment/Action.lean": "aa563bedd2cb6cc8e032b523a64564a758e76389143fdda65d26f634db13d443",
+    "../blind_refinement/verify.py": "3ad683e3196cb3eeb4e1ce7a538f36b7422a26fe2efd8c3eee74d5a4c99a3868",
+    "../wiring_invariance/Switching.lean": "39fcfb1313e9920b5ded6dc01193f369103d88010f03444175dfd92268833f06",
+    "Inventory.lean": "92c183b79e8eae0c937f52a5223684cab5340977be3a4576b6c7ece86186895a",
+    "Sixteen.lean": "88b9c8228a27810a05a5aca506d48eb353c23f99cea17ae05c7172ea2e5ed336",
+    "proof.py": "0339a8fc249b84fc051386a9a709aa07d0b1db5f9064088e16c79d0ca5c68979",
+    "results.json": "b0b43610e3b6a7a38518d107c0e3be5f414a2fbaa60df8df21f7053d0958bf4a"
+  },
+  "status": "lean_kernel_verified"
+}

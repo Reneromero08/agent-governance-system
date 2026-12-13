@@ -21,6 +21,11 @@ at `00162bd2` asks what it costs to stop the action itself from giving
 away any more of the wiring. The guarantee starts **after calibration**.
 The calibration answers can reveal a great deal.
 
+The [inventory follow-up](../calibration_stock/README.md) prices
+every calibration budget for the eight-family panel. It also gives a
+16-family example in which identical transcripts cost one extra copy
+even though recovery already tolerates changing wiring.
+
 ## What the controller sees
 
 Eight named families occupy the leaves of a perfect binary tree in
