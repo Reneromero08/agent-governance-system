@@ -17,7 +17,14 @@ ags-graph discover CAT_CAS/active/birth_of_a_compass --include-reviewed
 ags-graph trace NAVIGATION/CORTEX/README.md --vault --kind vault_path
 ```
 
-Start with the question. `overview` ranks shared files by distinct consumers
+For a known project, experiment, Formula question or moved path, try
+`ags-graph find cat_chat`, `ags-graph find autonomous_trust`,
+`ags-graph find Q34` or `ags-graph find EIGEN_ALIGNMENT/lib/handshake.py`.
+Exact matches use the [Lab index](../LAB_INDEX.md) projects, active READMEs,
+[question index](../FORMULA/active/v2_3/INDEX.md) and [path map](path_aliases.json).
+Other queries use the existing search engines.
+
+`overview` ranks shared files by distinct consumers
 in other areas. `trace` follows incoming dependencies or, with `--out`, inputs.
 `discover` proposes research transfers and duplicate implementations. Omit
 `--against` to search all eligible projects. Open research discovery joins

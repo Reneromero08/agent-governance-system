@@ -1,4 +1,5 @@
 """Exercise live indexing in memory, without a checkout copy or background tasks."""
+import hashlib
 from pathlib import Path
 import sqlite3
 from types import SimpleNamespace
@@ -133,6 +134,70 @@ class LiveTests(unittest.TestCase):
             inventory.return_value = ("def", {}, self.old)
             self.assertTrue(live.refresh(self.db))
             self.assertEqual(dict(self.db.execute("SELECT * FROM meta"))["head"], "def")
+
+    def add_guides(self, files):
+        """Use the real index and digest checks with in-memory file contents."""
+        self.data.update({Path(p): text.encode() for p, text in files.items()})
+        self.update({p: (1, 0, 0, 1, 1) for p in self.data})
+        for mock in [
+            patch.object(Path, "read_text", lambda p: p.read_bytes().decode()),
+            patch.object(live.graph, "digest", lambda p: hashlib.sha256(self.data[p]).hexdigest()),
+            patch.object(engines, "sem_run", side_effect=AssertionError("unexpected semantic lookup")),
+            patch.object(engines, "docs_run", side_effect=AssertionError("unexpected document lookup")),
+        ]:
+            mock.start()
+            self.addCleanup(mock.stop)
+
+    def test_formula_current_row_precedes_prior_evidence_even_during_refresh(self):
+        base = "THOUGHT/LAB/FORMULA/"
+        active = base + "active/v2_3/"
+        index = active + "INDEX.md"
+        prior = base + "baselines/v2_2/q34_platonic/VERDICT.md"
+        verdict = active + "q07_multiscale/VERDICT.md"
+        self.add_guides({
+            index: "| Q34 | x | y | OPEN | - | 0 | - | 0 | q34_platonic |\n"
+                   "| Q7 | topic | VERIFIED | 1 | 1 | 2 | 3 | q07_multiscale |\n",
+            prior: "PARTIALLY_VERIFIED", verdict: "VERIFIED",
+        })
+        self.assertEqual(list(cli.search(self.db, "find", "Q34", 3)),
+                         [index + ":1 \u00b7 Q34 OPEN", prior])
+        self.assertEqual(list(cli.search(self.db, "docs", "formula q07", 2)),
+                         [index + ":2 \u00b7 Q7 VERIFIED", verdict])
+        self.data[Path(index)] = b"new verdict"
+        self.assertIn("unavailable", next(cli.search(self.db, "find", "Q34", 1)))
+
+    def test_most_specific_move_and_current_file_win(self):
+        lab = "THOUGHT/LAB/"
+        aliases = lab + "_refactor/path_aliases.json"
+        current = lab + "OLD/keep.py"
+        moved = lab + "OTHER/tool.py"
+        self.add_guides({
+            aliases: '{"OLD":"NEW","THOUGHT/DEPRECATED/OLD/sub":"THOUGHT/LAB/OTHER"}',
+            current: "original", lab + "NEW/keep.py": "different", moved: "script",
+        })
+        self.assertEqual(list(cli.search(self.db, "find", r"OLD\sub\tool.py", 1)), [moved])
+        self.assertEqual(list(cli.navigation(self.db, "OLD/keep.py")), [current])
+        for name in ("../OLD/keep.py", "/OLD/keep.py", "AGENTS.md", "OLD/sub/tool.py"):
+            self.assertFalse(list(cli.navigation(self.db, name, docs=True)))
+        self.data[Path(aliases)] = b"changed"
+        self.assertFalse(list(cli.navigation(self.db, "OLD/sub/tool.py")))
+
+    def test_project_guides_and_ambiguous_active_names(self):
+        project = "THOUGHT/LAB/AGENTS/cat_chat/"
+        card, guide = project + "PROJECT_CARD.json", project + "START.md"
+        root = "THOUGHT/LAB/CAT_CAS/active/"
+        shared = [root + name + "/shared/README.md" for name in ("one", "two")]
+        compass = root + "birth_of_a_compass/README.md"
+        self.add_guides({card: '{"front_door":"START.md"}', guide: "start", compass: "current",
+                         shared[0]: "one", shared[1]: "two", "LAW/CONTEXT/README.md": "rules"})
+        for term, mode, limit, expected in [
+            ("cat chat", "find", 2, [guide, card]), ("cat-chat", "find", 1, [guide]),
+            ("AGENTS", "find", 3, [guide]), ("cat_chat", "docs", 3, [guide]),
+            ("shared", "docs", 3, shared), ("Compass", "find", 1, [compass]),
+            ("CONTEXT", "find", 3, ["LAW/CONTEXT/README.md"]),
+        ]:
+            self.assertEqual(list(cli.search(self.db, mode, term, limit)), expected, term)
+        self.assertFalse(list(cli.navigation(self.db, "context")))
 
     def test_stale_search_hit_rejected(self):
         with patch.object(engines, "read_state", return_value={"semantic": {"slot": 0}}), \

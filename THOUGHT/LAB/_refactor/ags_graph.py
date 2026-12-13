@@ -4,6 +4,7 @@ import json
 from collections import Counter
 from contextlib import ExitStack, closing
 from pathlib import Path
+import re
 import sqlite3
 import subprocess
 import sys
@@ -61,7 +62,142 @@ def valid(db, name, expected=None):
     return graph.regular(p) and row[0] == graph.digest(p)
 
 
+def question_hits(db, number):
+    """The generated active index owns status. The crosswalk is historical."""
+    formula = graph.LAB / "FORMULA"
+    active = formula / "active/v2_3"
+    index = active / "INDEX.md"
+    if not valid(db, str(index)):
+        yield "Current Formula index unavailable. Check ags-graph status."
+        return
+    for line, row in enumerate((graph.ROOT / index).read_text().splitlines(), 1):
+        if not row.startswith(f"| Q{number} |"):
+            continue
+        fields = row.strip("|").rsplit("|", 6)
+        if len(fields) != 7:
+            return
+        status, slug = fields[1].strip(), fields[-1].strip()
+        if not re.fullmatch(rf"q{number:02d}_\w+", slug):
+            return
+        yield f"{index}:{line} \u00b7 Q{number} {status}"
+        for path in (active / slug / "VERDICT.md",
+                     formula / "baselines/v2_2" / slug / "VERDICT.md",
+                     active / "V2_2_RECONCILIATION.md"):
+            if valid(db, str(path)):
+                yield str(path)
+        return
+
+
+def metadata(db, path):
+    """Skip missing or malformed metadata without disabling general search."""
+    if valid(db, str(path)):
+        try:
+            value = json.loads((graph.ROOT / path).read_text())
+        except (OSError, ValueError):
+            return {}
+        if isinstance(value, dict):
+            return value
+    return {}
+
+
+def moved_path(db, path):
+    """An absorbed subproject can have a different home than its parent."""
+    aliases = graph.LAB / "_refactor/path_aliases.json"
+
+    def relative(name):
+        return name.removeprefix("THOUGHT/LAB/").removeprefix("THOUGHT/DEPRECATED/")
+
+    moves = {}
+    for old, new in metadata(db, aliases).items():
+        if isinstance(new, str) and new:
+            moves.setdefault(relative(old).casefold(), set()).add(relative(new))
+    local = Path(relative(str(path)))
+    for prefix in (local, *local.parents):
+        targets = moves.get(str(prefix).casefold())
+        if targets:
+            if len(targets) != 1:
+                return None
+            result = graph.LAB / next(iter(targets)) / local.relative_to(prefix)
+            if result.is_relative_to(graph.LAB) and ".." not in result.parts:
+                return result
+            return None
+    return None
+
+
+def navigation(db, term, docs=False):
+    """Use existing maps for exact names before invoking a search engine."""
+    question = re.fullmatch(r"(?:formula[ /]+)?q0?(\d{1,2})", term.strip(), re.I)
+    if question:
+        yield from question_hits(db, int(question[1]))
+        return
+    path = Path(term.strip().replace("\\", "/"))
+    if path.is_absolute() or ".." in path.parts or not path.parts or path == graph.PROTECTED:
+        return
+    for candidate in (path, graph.LAB / path):
+        if (not docs or candidate.suffix.lower() == ".md") and valid(db, str(candidate)):
+            yield str(candidate)
+            return
+    token = str(path).removeprefix("THOUGHT/LAB/").casefold()
+    if "/" not in token:
+        token = token.replace(" ", "_").replace("-", "_")
+    moved = moved_path(db, path if "/" in str(path) else Path(token))
+    if moved:
+        if (not docs or moved.suffix.lower() == ".md") and valid(db, str(moved)):
+            yield str(moved)
+            return
+        token = str(moved.relative_to(graph.LAB)).casefold()
+
+    # Prefer project cards over arbitrary READMEs inside a project's history.
+    sql = """SELECT path FROM files WHERE tracked=1 AND
+             (path GLOB 'THOUGHT/LAB/*/PROJECT_CARD.json' OR
+              path GLOB 'THOUGHT/LAB/*/active/*/README.md' OR
+              (path GLOB 'THOUGHT/LAB/_lib/*/README.md' AND
+               path NOT GLOB 'THOUGHT/LAB/_lib/*/*/README.md') OR
+              (path GLOB '*/*/README.md' AND path NOT GLOB '*/*/*/README.md'))
+              ORDER BY path"""
+    matched = False
+    for (item,) in db.execute(sql):
+        p = Path(item)
+        folder = str(p.parent).removeprefix("THOUGHT/LAB/").casefold()
+        name = p.parent.name.casefold()
+        # Require exact case for broad repo names such as LAW/CONTEXT.
+        if not p.is_relative_to(graph.LAB) and str(path) not in (str(p.parent), p.parent.name):
+            continue
+        # A family like EIGEN_HOLO has several guides. Omit the cards here.
+        group = p.name == "PROJECT_CARD.json" and folder.startswith(token + "/")
+        if not group and token not in (folder, name, name.removeprefix("birth_of_a_"), name.removesuffix("_lib")):
+            continue
+        if p.name == "PROJECT_CARD.json":
+            guide = metadata(db, p).get("front_door")
+            if not isinstance(guide, str) or not guide:
+                continue
+            door = p.parent / guide
+            if valid(db, str(door)) and (not docs or door.suffix.lower() == ".md"):
+                yield str(door)
+            if not docs and not group:
+                yield item
+        elif valid(db, item):
+            yield item
+        else:
+            continue
+        matched = True
+
+    if moved and not matched:
+        if valid(db, str(moved / "README.md")):
+            yield str(moved / "README.md")
+        elif not docs:
+            # SQLite LIKE treats underscores in project names as wildcards.
+            prefix = str(moved) + "/"
+            rows = db.execute("SELECT path FROM files WHERE tracked=1 AND instr(path,?)=1", (prefix,))
+            if any(valid(db, name) for name, in rows):
+                yield prefix
+
+
 def search(db, mode, query, limit):
+    routes = list(navigation(db, query, docs=mode == "docs"))
+    if routes:
+        yield from routes[:limit]
+        return
     if mode == "find":
         slot = engines.read_state().get("semantic", {}).get("slot")
         if slot is None:

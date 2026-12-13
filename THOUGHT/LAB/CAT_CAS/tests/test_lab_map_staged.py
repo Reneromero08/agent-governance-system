@@ -46,6 +46,17 @@ def test_staged_records_drive_all_generated_outputs():
     assert "example" in stale["CAT_CAS/control/EXPERIMENT_LEDGER.md"]
 
 
+def test_lab_index_follows_project_guide_changes():
+    catalog = "SIBLING_PROJECTS_INDEX.json"
+    files = {catalog: '{"projects":[{"name":"A/B","front_door":"A/B/guide.md"}]}'}
+    files.update(snapshot(files))
+    assert "[A/B](A/B/guide.md)" in files["LAB_INDEX.md"]
+    files[catalog] = files[catalog].replace("guide.md", "current.md")
+    updated = snapshot(files)["LAB_INDEX.md"]
+    assert "[A/B](A/B/current.md)" in updated
+    assert "A/B/guide.md" not in updated
+
+
 def test_staged_inventory_skips_cache_and_unrelated_prefix():
     folder = maps.CC / "active/one"
     inputs = maps.Inputs({folder / "file": None, folder / "__pycache__/old": None,
