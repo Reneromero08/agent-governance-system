@@ -1,0 +1,74 @@
+{
+  "levels": [
+    {
+      "all_57_wrong": 16,
+      "changed": 61,
+      "changed_success": 244,
+      "context_defer": 2,
+      "context_success": 62,
+      "mixed_defer": 1,
+      "mixed_failed": 1,
+      "mixed_success": 62,
+      "paired_success": 64,
+      "row_defer": 2,
+      "row_failed": 1,
+      "row_success": 61,
+      "unchanged_defer": 5,
+      "unchanged_failed": 2,
+      "unchanged_success": 5,
+      "worst_unanimity_defer": 0,
+      "worst_unanimity_failed": 1,
+      "worst_unanimity_success": 15
+    },
+    {
+      "all_57_wrong": 22,
+      "changed": 61,
+      "changed_success": 244,
+      "context_defer": 1,
+      "context_success": 63,
+      "mixed_defer": 1,
+      "mixed_success": 63,
+      "paired_success": 64,
+      "row_defer": 1,
+      "row_success": 63,
+      "unchanged_defer": 3,
+      "unchanged_success": 9,
+      "worst_unanimity_defer": 0,
+      "worst_unanimity_success": 22
+    },
+    {
+      "all_57_wrong": 22,
+      "changed": 57,
+      "changed_success": 228,
+      "context_defer": 6,
+      "context_success": 58,
+      "mixed_defer": 3,
+      "mixed_failed": 3,
+      "mixed_success": 58,
+      "paired_success": 64,
+      "row_defer": 5,
+      "row_failed": 2,
+      "row_success": 57,
+      "unchanged_defer": 14,
+      "unchanged_failed": 5,
+      "unchanged_success": 9,
+      "worst_unanimity_defer": 0,
+      "worst_unanimity_failed": 2,
+      "worst_unanimity_success": 20
+    }
+  ],
+  "proof": {
+    "lock": "d4af5fb888e3f7702318783f8202d484e15c958192fcb1fac56227e44b08a3fc",
+    "proof": "7119a9c267eb2cc9f77ed6e7d15d6cbacec2972d47ec46bc2357c4fd0eaee5e3",
+    "reports": [
+      "'Limit.limiting_vote' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Limit.missed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "status": "lean_kernel_verified"
+  },
+  "source": [
+    "20810288f167bd2cdb8392f1699559f93cbab5b0dfc47477d5bf0c1c6bd90b00",
+    "ac4430ebd145f3360333616ce76700a0f37f66caabcec1e52abedf04b82f0ba9",
+    "14d4c0c6d26ad0f3b49423d0f2843ab3c7d8b43b56f4ab55257f08483de0ae2a"
+  ]
+}

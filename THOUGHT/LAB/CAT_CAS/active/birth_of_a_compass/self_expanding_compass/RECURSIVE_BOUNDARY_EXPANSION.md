@@ -96,6 +96,23 @@ then use that change to improve a later unfamiliar decision. Retain
 the candidate ranking, both old procedures and the failed controller.
 Keep all evaluation outcomes out of subsequent fitting.
 
+## Learning to exhaust a mistaken family
+
+The [downstream decision test](value_of_a_trial/REPORT.md) put a
+learned challenge ranking and an expansion choice into EIGEN_BUDDY.
+It solved 739 of 768 later tasks versus 585 with the inherited ranking.
+Seven failed nominations missed the zero-error target. Starting in
+the larger language solved 750. The analytic control solved 768.
+The learner retained a fixed ranking and updated its decision family.
+
+Every episode with an error retained a rule consistent with all 24
+available probes. Yet the first development pool had already eliminated
+that rule. Reusing paid development results would have left three
+comparisons and solved the prior test in hindsight. Preserve that
+family and test whether the reader can design a challenge that
+distinguishes its remaining explanations on fresh data. Do not
+train on old evaluation outcomes.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
