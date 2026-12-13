@@ -1,0 +1,314 @@
+{
+  "rows": [
+    {
+      "correct": true,
+      "delta": 2.958744360626042e-12,
+      "errors": {
+        "first": 1.1024432793993455e-05,
+        "second": 1.1024451789687362e-05
+      },
+      "index": 29
+    },
+    {
+      "correct": true,
+      "delta": 2.220446049250313e-14,
+      "errors": {
+        "first": 1.6723152846370715e-05,
+        "second": 1.6723162490850374e-05
+      },
+      "index": 10
+    },
+    {
+      "correct": true,
+      "delta": 5.384581669432009e-15,
+      "errors": {
+        "first": 1.8303860120694182e-05,
+        "second": 1.8303853812795534e-05
+      },
+      "index": 9
+    },
+    {
+      "correct": true,
+      "delta": 1.1595779891848679e-11,
+      "errors": {
+        "first": 4.895900031748335e-06,
+        "second": 4.895943510163647e-06
+      },
+      "index": 18
+    },
+    {
+      "correct": true,
+      "delta": 6.343814362708144e-13,
+      "errors": {
+        "first": 2.6524712438469322e-05,
+        "second": 2.6524719797249574e-05
+      },
+      "index": 11
+    },
+    {
+      "correct": true,
+      "delta": 4.3076653355456074e-13,
+      "errors": {
+        "first": 7.004494085416368e-06,
+        "second": 7.004456989812002e-06
+      },
+      "index": 20
+    },
+    {
+      "correct": true,
+      "delta": 1.5576429035490946e-12,
+      "errors": {
+        "first": 1.6496312576885774e-05,
+        "second": 1.649631175121291e-05
+      },
+      "index": 19
+    },
+    {
+      "correct": true,
+      "delta": 3.8159475579391255e-12,
+      "errors": {
+        "first": 1.735954972614806e-05,
+        "second": 1.7359547992867874e-05
+      },
+      "index": 8
+    },
+    {
+      "correct": true,
+      "delta": 1.3233858453531866e-13,
+      "errors": {
+        "first": 1.5729471375180992e-05,
+        "second": 1.572946993766422e-05
+      },
+      "index": 21
+    },
+    {
+      "correct": true,
+      "delta": 5.802025526691068e-13,
+      "errors": {
+        "first": 1.1290325859336647e-05,
+        "second": 1.1290329542612554e-05
+      },
+      "index": 2
+    },
+    {
+      "correct": true,
+      "delta": 6.683542608243442e-14,
+      "errors": {
+        "first": 9.11277184223458e-06,
+        "second": 9.11276977322295e-06
+      },
+      "index": 30
+    },
+    {
+      "correct": true,
+      "delta": 3.5194069880617462e-12,
+      "errors": {
+        "first": 2.0248934743671843e-05,
+        "second": 2.0248934586630796e-05
+      },
+      "index": 14
+    },
+    {
+      "correct": true,
+      "delta": 2.290168055196773e-12,
+      "errors": {
+        "first": 3.313736951948698e-06,
+        "second": 3.313664419524187e-06
+      },
+      "index": 16
+    },
+    {
+      "correct": true,
+      "delta": 7.851497230149107e-13,
+      "errors": {
+        "first": 2.2029770482268063e-05,
+        "second": 2.2029783229404742e-05
+      },
+      "index": 31
+    },
+    {
+      "correct": true,
+      "delta": 2.042810365310288e-13,
+      "errors": {
+        "first": 1.1172003547554876e-05,
+        "second": 1.1172009674959016e-05
+      },
+      "index": 6
+    },
+    {
+      "correct": true,
+      "delta": 1.2525536163821016e-12,
+      "errors": {
+        "first": 2.5630320860559053e-05,
+        "second": 2.5630329854919864e-05
+      },
+      "index": 24
+    },
+    {
+      "correct": true,
+      "delta": 1.624256285026604e-13,
+      "errors": {
+        "first": 1.2325386770872804e-05,
+        "second": 1.232542517415336e-05
+      },
+      "index": 22
+    },
+    {
+      "correct": true,
+      "delta": 1.088046319708269e-12,
+      "errors": {
+        "first": 4.357537217863916e-06,
+        "second": 4.357545904498661e-06
+      },
+      "index": 26
+    },
+    {
+      "correct": true,
+      "delta": 1.9688695118702526e-12,
+      "errors": {
+        "first": 1.7247488711902292e-05,
+        "second": 1.7247507941853257e-05
+      },
+      "index": 15
+    },
+    {
+      "correct": true,
+      "delta": 4.005684672847565e-13,
+      "errors": {
+        "first": 2.5977079383565638e-05,
+        "second": 2.5976990310594417e-05
+      },
+      "index": 4
+    },
+    {
+      "correct": true,
+      "delta": 4.105382700458904e-12,
+      "errors": {
+        "first": 2.5644027346505283e-05,
+        "second": 2.5644045975381502e-05
+      },
+      "index": 23
+    },
+    {
+      "correct": true,
+      "delta": 2.6423307986078726e-14,
+      "errors": {
+        "first": 1.6022390777692408e-05,
+        "second": 1.602238771347686e-05
+      },
+      "index": 3
+    },
+    {
+      "correct": true,
+      "delta": 3.4025005035687172e-12,
+      "errors": {
+        "first": 2.00832749690516e-05,
+        "second": 2.008327800873122e-05
+      },
+      "index": 27
+    },
+    {
+      "correct": true,
+      "delta": 1.5165646516379638e-13,
+      "errors": {
+        "first": 2.3019505954735564e-06,
+        "second": 2.3019358892373276e-06
+      },
+      "index": 5
+    },
+    {
+      "correct": true,
+      "delta": 1.2434497875801753e-14,
+      "errors": {
+        "first": 1.999616813375127e-05,
+        "second": 1.9996151390477834e-05
+      },
+      "index": 25
+    },
+    {
+      "correct": true,
+      "delta": 3.9362957338084925e-13,
+      "errors": {
+        "first": 2.1514367554154035e-07,
+        "second": 2.151446320541872e-07
+      },
+      "index": 7
+    },
+    {
+      "correct": true,
+      "delta": 3.2955305151460834e-12,
+      "errors": {
+        "first": 1.4664374526796031e-05,
+        "second": 1.466438260439018e-05
+      },
+      "index": 13
+    },
+    {
+      "correct": true,
+      "delta": 5.247469125890802e-13,
+      "errors": {
+        "first": 2.8035809283954993e-05,
+        "second": 2.8035816931615276e-05
+      },
+      "index": 28
+    },
+    {
+      "correct": true,
+      "delta": 7.571721027943568e-14,
+      "errors": {
+        "first": 8.096053506156942e-06,
+        "second": 8.096023525694385e-06
+      },
+      "index": 1
+    },
+    {
+      "correct": true,
+      "delta": 3.526068326209497e-13,
+      "errors": {
+        "first": 2.3283106372229412e-05,
+        "second": 2.3283073441682234e-05
+      },
+      "index": 17
+    },
+    {
+      "correct": true,
+      "delta": 5.455635943008019e-13,
+      "errors": {
+        "first": 1.3500815087885698e-05,
+        "second": 1.3500809260658109e-05
+      },
+      "index": 12
+    }
+  ],
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "TRANSFER202.md": "ed6dc11e1db7ca2eeab93b3099aec5cabdd63013e92a94ac946d6ac5f4af657a",
+    "band194.py": "7f874065db5797fe95610aa3e1b2013d5db122fe16cb4f366ba807b0f81899c9",
+    "band196.py": "afd78fe087112d821f85fff4510c9a43b7f9bd7a9feeb814e6380db880309ee5",
+    "band198.py": "ef8cf2d11eda2b13bb43824a6f198c87d9fc8a9801d4de02f1d98a5718e31746",
+    "band200.py": "09dfb318cc498759f77b792858d5d3fe089354d4eed4048f1c108639c15674a8",
+    "band202.py": "e42651d8d88422f1a37f3cd507af6c7ed3b2756407b96a8f31f4b642517e5209",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "fixed202.py": "03a1cea6e7736143c129aefbbf3be60876db1ce06b45ea5d9f56c88b5f1e571d",
+    "placement202.py": "6dcf5fc4fc5fbc2b1924cb07c6e0d323b58bb6141df4d2a01452d8726f61493a",
+    "t202_catalogue.json": "8f06c20c8d5e83700f8216ef06716781c18c9b92a4f51ff1ce1a80f24ec969bc",
+    "t202_eleven.json": "7439e74d0b5678c47d2d7390a8c1aad6fde02fe9b1c46efe05ae2e258b8136fb",
+    "t202_fixed53.json": "149bc74a4d1e524fa59a56e579f1de4d912797b9ca724171a16d53ddb32d27a2",
+    "t202_reference53.json": "842e651a6aa05354e5ac7d804f23cd8947823661998263c9659ee6b653500b6f",
+    "t202_score53.json": "6c3cdac4a6136fef1ddd6075f2792eb86a51dc14620aacd5f5a9e9b60b02b61f",
+    "t202_site_score53.json": "c307ff55b55d68837df976efc4f53fe9011b77c26a5394ee4626bab8d114f7a6",
+    "t202_sites53.json": "a0b36007ade6a12b35a6ace0412368f4e3964c962eb5ec9d0726e6fb00a0845b"
+  },
+  "summary": {
+    "drift": 1.1595779891848679e-11,
+    "maximum": 2.8035816931615276e-05,
+    "n": 31,
+    "passed": 31
+  }
+}
