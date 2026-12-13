@@ -27,6 +27,16 @@ control in the next discovery comparison. This study included a
 development fix to preserve the old rounding decisions and is
 separate from the uninterrupted lineage.
 
+The [three inherited edit rules](learning_edits/REPORT.md) passed
+all three preregistered comparisons after cold restart. Using the
+updated rule in each packet yielded 344 discoveries across 384 fresh
+installations, using the preceding rule yielded 108. Relearning the
+votes from zero yielded 336 and an analytic rule yielded 346. The
+reference tap and the learner's feature language were supplied.
+The rules changed how instruments are sought. A further test must
+isolate a change in how the rules themselves are learned, and the
+independent fourth family remains unused.
+
 > Starting from the verified Compass, produce three successive generations
 > that each diagnose a failure, invent and validate a reusable change, and
 > pass it on through `.holo` without a human supplying the next repair.
