@@ -1,0 +1,139 @@
+{
+  "direct": {
+    "laws": {
+      "dependencies": {
+        "cancellation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "cut": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "interval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "midpoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "miss": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pass": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "supportBound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "tight": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "3de37fe4d38e653dc69ed4470a80f6cde1433d3b933ada427eaa9254a04ab63b",
+      "sha256": "5cc1a53ea5cd11dc8aa8714a981830a60b64fcc531ea0343212eb3920f2e5fab",
+      "status": "lean_kernel_verified"
+    },
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "7e9e779431daaf9fa278d6f3cda3f13b63d1e06ce04d816ab924fa0ef1e49c12",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "maass_shared_cut.mechanism.json",
+    "mechanism_id": "maass_shared_cut",
+    "mechanism_receipt_hash": "b4d9fe62ef28484a1fd989a5c7687525fd42824688b488da6c1b6b269d97521e",
+    "numerical_results": [
+      {
+        "actual": 33.0,
+        "description": "Replay of admitted",
+        "error": null,
+        "passed": true,
+        "predicted": 33.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "admitted"
+      },
+      {
+        "actual": 66.0,
+        "description": "Replay of endpoints",
+        "error": null,
+        "passed": true,
+        "predicted": 66.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "endpoints"
+      }
+    ],
+    "record_sha256": "56845772cd6087cd119f19aa43d199467b6e3c3686b2e54b720e4b0856e39a4f",
+    "upstream_receipt_hash": ""
+  },
+  "metrics": {
+    "admitted": 33,
+    "endpoints": 66
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "7e9e779431daaf9fa278d6f3cda3f13b63d1e06ce04d816ab924fa0ef1e49c12",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "maass_shared_cut.mechanism.json",
+      "mechanism_id": "maass_shared_cut",
+      "mechanism_receipt_hash": "b4d9fe62ef28484a1fd989a5c7687525fd42824688b488da6c1b6b269d97521e",
+      "numerical_tests_passed": 2,
+      "numerical_tests_run": 2,
+      "producer": "formalgen_evidence",
+      "record_sha256": "56845772cd6087cd119f19aa43d199467b6e3c3686b2e54b720e4b0856e39a4f"
+    },
+    "operation": "evidence_maass_shared_cut",
+    "parent_receipt_hash": "b4d9fe62ef28484a1fd989a5c7687525fd42824688b488da6c1b6b269d97521e",
+    "post_sha256": "2fca04a43803cda9044c4ca3956fff89a3c5bdea3d09927262deb80cc71563f7",
+    "pre_sha256": "56845772cd6087cd119f19aa43d199467b6e3c3686b2e54b720e4b0856e39a4f",
+    "pure_catalytic": false,
+    "receipt_hash": "0ef4593c982292a18f6977466d83557e7384ee99726c460871ec29bbbe7b5283",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Two attained cuts per packet under an assumed 51-coordinate shared error model.",
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../one_digit/PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "../one_digit/Shared.lean": "5cc1a53ea5cd11dc8aa8714a981830a60b64fcc531ea0343212eb3920f2e5fab",
+    "../one_digit/TRANSFER206.md": "bb2af17d4bea38c7cd182a63d1d943ff6b77bb19ad45eabb80dbf776266b33f9",
+    "../one_digit/band206.py": "a4491a32e61222e7fee90a5f8d03c08cb040afa02f9f86e3e5909d4fbb719b07",
+    "../one_digit/digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "../one_digit/forecast206.py": "2b5e151b0d7cdaa4605a25efaf6f5e3230717294905e3c48214c28b8989c2f69",
+    "../one_digit/pairbox206.py": "bde2b765fdcd322b2360267485eea2f687ecd9e4918c79623f588356d23dfda7",
+    "../one_digit/t206_predictions.json": "ec0f4e16b6e1eadbf28dcf2b6bba6df651c0418bd875b1c34dc1fe72031f7148",
+    "../one_digit/t206_search.json": "45d7b44a1540cf4d0d04ae7286ab78ac0d57b4084d18f3d5972d7177d643b507",
+    "../one_digit/theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "../one_digit/verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "bridge.py": "dfccfbe01782a39c61dcc6b9a49c44140591473e29581dc221423d232c43cb16",
+    "certify.py": "471d7478b7fc39b77656b246fe1fc4b30a8c8a0f8607f4f8a35c4e6cd176cef8",
+    "maass_shared_center.mechanism.json": "733522436b384975872d0dc6dc7e53badef1379399cc5ff999913362cef36cf5",
+    "maass_shared_cut.mechanism.json": "248372d95efebd07cd4f941edc489a23873fd5760ec0adfd8ccac44c0b0904be"
+  }
+}

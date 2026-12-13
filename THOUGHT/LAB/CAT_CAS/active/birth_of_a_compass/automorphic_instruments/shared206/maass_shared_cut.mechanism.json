@@ -1,0 +1,202 @@
+{
+  "mechanism_id": "maass_shared_cut",
+  "title": "Intersect two attained support cuts",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/Shared.lean",
+  "entry_object": "readings",
+  "exit_object": "errors",
+  "objects": [
+    {
+      "object_id": "readings",
+      "description": "Two numerical readings of 67, two multipliers and their support sums.",
+      "fields": [
+        {
+          "name": "obsA",
+          "label": "maass_shared_obsA",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "obsB",
+          "label": "maass_shared_obsB",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "leftSlope",
+          "label": "maass_shared_leftSlope",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "dimensionless"
+          },
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "leftSupport",
+          "label": "maass_shared_leftSupport",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": 0,
+          "upper": 16
+        },
+        {
+          "name": "rightSlope",
+          "label": "maass_shared_rightSlope",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "dimensionless"
+          },
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "rightSupport",
+          "label": "maass_shared_rightSupport",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": 0,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "obsA": "60349730195/137438953472",
+        "obsB": "240604005629/549755813888",
+        "leftSlope": "-8322772774290551/27793105364081033",
+        "leftSupport": "981755807812179361378549603103385321181933/4300774743284148405035257031096579783655424000",
+        "rightSlope": "-8322772774290551/27793105364081033",
+        "rightSupport": "981755807812179361378549603103385321181933/4300774743284148405035257031096579783655424000"
+      }
+    },
+    {
+      "object_id": "errors",
+      "description": "First reading and endpoints of its signed error interval.",
+      "fields": [
+        {
+          "name": "base",
+          "label": "maass_shared_base",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "low",
+          "label": "maass_shared_low",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "high",
+          "label": "maass_shared_high",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -16,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "base": "60349730195/137438953472",
+        "low": "-2843965592994637738578658747195205091037933/4300774743284148405035257031096579783655424000",
+        "high": "-880453977370279015821559540988434448674067/4300774743284148405035257031096579783655424000"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "maass_shared_cut",
+      "src": "readings",
+      "dst": "errors",
+      "law_expr": "base = obsA; low = leftSlope * (obsA - obsB) - leftSupport; high = rightSlope * (obsA - obsB) + rightSupport",
+      "provenance": "derived",
+      "domain_proof_id": "Shared.interval",
+      "assumptions": [
+        "Two linear readings share one unit box. The driver checks each support sum and endpoint separately."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

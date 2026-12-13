@@ -1,0 +1,130 @@
+{
+  "mechanism_id": "maass_shared_center",
+  "title": "Recover the minimax center and radius of a common coefficient",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/Shared.lean",
+  "entry_object": "errors",
+  "exit_object": "estimate",
+  "objects": [
+    {
+      "object_id": "errors",
+      "description": "First reading and endpoints of its signed error interval.",
+      "fields": [
+        {
+          "name": "base",
+          "label": "maass_shared_base",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "low",
+          "label": "maass_shared_low",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "high",
+          "label": "maass_shared_high",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -16,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "base": "60349730195/137438953472",
+        "low": "-2843965592994637738578658747195205091037933/4300774743284148405035257031096579783655424000",
+        "high": "-880453977370279015821559540988434448674067/4300774743284148405035257031096579783655424000"
+      }
+    },
+    {
+      "object_id": "estimate",
+      "description": "Center and sharp radius for the hidden common weight.",
+      "fields": [
+        {
+          "name": "center",
+          "label": "maass_shared_center",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "radius",
+          "label": "maass_shared_radius",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_weight"
+          },
+          "lower": 0,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "center": "6715841538190604204933603941/15279421259905306858098786304",
+        "radius": "981755807812179361378549603103385321181933/4300774743284148405035257031096579783655424000"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "maass_shared_center",
+      "src": "errors",
+      "dst": "estimate",
+      "law_expr": "center = base - (low + high) / 2; radius = (high - low) / 2",
+      "provenance": "derived",
+      "domain_proof_id": "Shared.midpoint",
+      "assumptions": [
+        "Use an ordered error interval whose endpoints were attained in the same linear model."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
