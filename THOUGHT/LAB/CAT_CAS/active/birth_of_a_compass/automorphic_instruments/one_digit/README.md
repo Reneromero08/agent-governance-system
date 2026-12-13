@@ -55,6 +55,15 @@ parameter target on 21. [Eliminating the unknown 37 direction](SEPARATION198.md)
 fixed all 21. A [local spacing comparison](SITES198.md) tested
 whether the two hidden quantities favor different observations.
 
+On [200–202](BAND200.md) the same eleven inputs gave 30/31
+on identification, the fourth zero and seven gas ratios. A
+separate retry reached 31/31 while missing a parameter target.
+A single difference estimated 41 within .05 on 30 states after
+retry. Trying to estimate 41 and 43 together passed only once.
+[Lean and FormalGen](BLEND200.md) replay the amplification of a
+small change on all 31 inputs. See the [earlier proof audit](t200_locks.json)
+for the historical source and statement checks.
+
 ## What the observer gets
 
 * Twelve labeled prime coefficients through 37, each at six

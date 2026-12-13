@@ -92,6 +92,12 @@ sufficed for the entire search and for the wave and gas tests on
 parameter misses in a simpler reader. A [local calculation](one_digit/SEPARATION198.md)
 predicted the direction of the bias in all 31 selected cases.
 
+On [200 to 202](one_digit/BAND200.md), one retry raised the
+combined wave and gas score from 30/31 to 31/31. One parameter
+miss survived. The [FormalGen replay](one_digit/BLEND200.md)
+shows how changing one fit by a millionth can move the estimate
+at prime 43 by more than the entire .10 tolerance.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
