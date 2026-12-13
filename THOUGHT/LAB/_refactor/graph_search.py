@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import sqlite3
 import subprocess
 import sys
@@ -15,6 +16,69 @@ ROOT = Path(__file__).resolve().parents[3] if __name__ != "__main__" or __file__
 PY312 = Path.home() / ".local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12"
 STATE = BASE / "state"
 CONTROL = STATE / "indexes.db"
+
+HOLO = Path("THOUGHT/LAB/EIGEN_HOLO/holo")
+COMPASS = Path("THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass")
+PMU = Path("THOUGHT/LAB/CAT_CAS/dormant_gold/d07_pmu_carrier_tomography")
+WALL_RUNS = Path("THOUGHT/LAB/CAT_CAS/active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments")
+FORMULA = Path("THOUGHT/LAB/FORMULA/data")
+QEC_SWEEP = FORMULA / "v4/qec_precision_sweep"
+TOKENIZER_DATA = {"tokenizer.json", "vocab.json"}
+COMPASS_OUTPUTS = {
+    Path(name) for name in (
+        "anonymous_memory/late.json", "arbitrary_pairs/census.json", "coordinate_invention/census.json",
+        "fault_depth/depth.json", "language_growth/census.json", "missing_link/stopping.json",
+        "missing_link/stopping.jsonl", "online_map/tape.json", "partial_trust/tape.json",
+        "phase_transfer/relay.json", "scientific_compass/census.json", "strategy_audit/fit.json",
+        "unknown_geometry/census.json", "unknown_geometry/holdout.json", "unknown_geometry/relay.json",
+    )
+}
+SPECTRAL_OUTPUTS = {"calibrated_fixed.json", "fixed.json", "predictions.json", "reference_inputs.json",
+                    "references.json", "streams.json", "waves.json"}
+PMU_OUTPUTS = {"RELATION_GRAMMAR.json", "RELATION_MARGINAL_EQUALITY_PROOF.json",
+               "RELATION_SPATIAL_BUILD_READINESS.json"}
+QEC_OUTPUTS = {"analysis.json", "combined_sweep.json", "evaluation_v2.json", "highshot_sweep.json",
+               "qec_precision_sweep.json", "qec_precision_sweep_v2.json", "sweep.json",
+               "threshold_reanalysis.json"}
+
+
+def evidence_only(path):
+    """Generated data families that AGS records as files without CBM symbols."""
+    if path.suffix not in (".json", ".jsonl"):
+        return False
+    if path.name in TOKENIZER_DATA:
+        packages = HOLO / "compression/models"
+        return path.parent == HOLO / "models" or path.parent.parent == packages
+    if path.is_relative_to(COMPASS):
+        relative = path.relative_to(COMPASS)
+        if path.name == "results.json" or relative in COMPASS_OUTPUTS:
+            return True
+        return (len(relative.parts) == 3 and relative.parts[0] == "automorphic_instruments"
+                and re.fullmatch(r"spectral_[0-9]+_[0-9]+", relative.parts[1]) is not None
+                and path.name in SPECTRAL_OUTPUTS)
+    if path.name in PMU_OUTPUTS and path.is_relative_to(PMU):
+        relative = path.relative_to(PMU)
+        return (len(relative.parts) >= 3 and relative.parts[0] in {"official", "screens"}
+                and relative.parts[1].startswith("family10h_relation_"))
+    if path.parent == WALL_RUNS:
+        return re.fullmatch(r"E[0-9]+_audio_[0-9]+\.json", path.name) is not None
+    if path.is_relative_to(QEC_SWEEP):
+        parts = path.relative_to(QEC_SWEEP).parts
+        return (len(parts) == 4 and parts[1] == "results"
+                and re.fullmatch(r"v[0-9]+", parts[0]) is not None
+                and (path.name in QEC_OUTPUTS or path.name == f"{parts[0]}_analysis.json"))
+    return (path == FORMULA / "v1/questions/high_q12_1520/results/Q12_RESULTS.json"
+            or (path.parent == FORMULA / "v1/questions/lower_q27_1220/results"
+                and re.fullmatch(r"q27_entropy_filter_[0-9]{8}_[0-9]{6}\.json", path.name) is not None))
+
+
+def index_format(name):
+    # Rerun calls on the existing checkout generation when symbol discovery changes.
+    return 3 if name == "calls" else 2
+
+
+def index_current(name, state, generation):
+    return state.get("generation") == generation and state.get("format") == index_format(name)
 
 
 def read_state():
@@ -40,19 +104,56 @@ def isolated(job):
             "--bind", str(job), "/job", "--ro-bind", str(TOOLS), "/tools", "--chdir", "/job"]
 
 
-def call_index(pins):
+def evidence_masks(paths):
+    masks = []
+    for path in sorted(map(Path, paths)):
+        file = ROOT / path
+        if evidence_only(path) and file.is_relative_to(ROOT) and file.resolve() == file and file.is_file():
+            masks.append(file)
+    return masks
+
+
+def call_policy_file():
+    return BASE / "cbm/cache/ags-symbol-policy.json"
+
+
+def write_call_policy(masks):
+    # In CBM 0.13 a file that disappears from discovery but still stats can
+    # keep its old nodes. A changed extension-config digest makes CBM rebuild
+    # through its native staged publication path. Use an isolated config with
+    # the same default language mappings and the digest of this mask set.
+    manifest = hashlib.sha256()
+    for file in masks:
+        manifest.update(os.fsencode(file.relative_to(ROOT)) + b"\0")
+    policy = dict(extra_extensions={}, ags_symbol_policy=index_format("calls"),
+                  ags_evidence_paths=manifest.hexdigest())
+    call_policy_file().write_text(json.dumps(policy) + "\n")
+
+
+def call_command(pins, masks):
     # No network or writable checkout. Mask the root instructions and all gitlinks.
     cmd = isolated(BASE / "cbm")
     for k, v in dict(CBM_CACHE_DIR="/job/db", CBM_RUNTIME_DIR="/job/run", CBM_WORKERS="3",
-                     CBM_LSP_DISABLED="1").items():
+                     CBM_LSP_DISABLED="1", XDG_CONFIG_HOME="/cbm-config").items():
         cmd.extend(["--setenv", k, v])
+    cmd.extend(["--ro-bind", str(call_policy_file()), "/cbm-config/codebase-memory-mcp/config.json"])
     cmd.extend(["--ro-bind", str(ROOT), str(ROOT), "--ro-bind", "/dev/null", str(ROOT / "AGENTS.md")])
     for p in [ROOT / ".git", *(ROOT / name for name in pins)]:
         if p.is_dir() and p.resolve() == p and p.is_relative_to(ROOT):
             cmd.extend(["--ro-bind", str(BASE / "empty"), str(p)])
+    # CBM 0.13 discovers regular files only. These mounts hide the selected
+    # artifacts from CBM's pre-extraction walk without altering their host paths.
+    for file in masks:
+        cmd.extend(["--ro-bind", "/dev/null", str(file)])
     cmd.extend(["/tools/codebase-memory-mcp", "cli", "--quiet", "index_repository",
                 "--repo-path", str(ROOT), "--name", "ags", "--mode", "fast"])
-    run = subprocess.run(cmd, capture_output=True, timeout=1800)
+    return cmd
+
+
+def call_index(pins, paths):
+    masks = evidence_masks(paths)
+    write_call_policy(masks)
+    run = subprocess.run(call_command(pins, masks), capture_output=True, timeout=1800)
     if run.returncode:
         if (BASE / "cbm/db/ags.db").is_file():
             for line in (run.stdout + b"\n" + run.stderr).splitlines():
@@ -235,13 +336,13 @@ def refresh(name):
             files = dict(db.execute("SELECT path,sha FROM files"))
             pins = dict(db.execute("SELECT * FROM gitlinks"))
         old = read_state().get(name, {})
-        if old.get("generation") == meta["generation"] and old.get("format") == 2:
+        if index_current(name, old, meta["generation"]):
             return
         if name == "calls":
             if wait_for_quiet(old, meta, time.time()):
                 print("Recent AGS changes. Waiting for a quieter timer tick before retrying.", flush=True)
                 return
-            summary = call_index(pins)
+            summary = call_index(pins, files)
             if summary is None:
                 record(name, dict(old, deferred=int(time.time()), retries=old.get("retries", 0)+1))
                 print("Codebase Memory kept the previous index. Retrying on the next timer.", flush=True)
@@ -280,7 +381,8 @@ def refresh(name):
                                                  if keep.get(p) == h))
         else:
             raise ValueError("Unknown index")
-        record(name, dict(summary, generation=meta["generation"], updated=int(time.time()), format=2))
+        record(name, dict(summary, generation=meta["generation"], updated=int(time.time()),
+                          format=index_format(name)))
         print(name, summary, flush=True)
 
 

@@ -41,7 +41,7 @@ def status(db):
             count = sum(c for _, _, c in rows)
         else:
             count = state.get("files_indexed", 0)
-        condition = "synced" if state.get("generation") == info["generation"] else "refresh pending"
+        condition = "synced" if engines.index_current(name, state, info["generation"]) else "refresh pending"
         if state.get("deferred") and condition != "synced":
             condition = "previous index retained, retry scheduled"
             if name == "calls" and engines.wait_for_quiet(state, info, time.time()):

@@ -1,5 +1,6 @@
 """Exercise live indexing in memory, without a checkout copy or background tasks."""
 import hashlib
+import json
 from pathlib import Path
 import sqlite3
 from types import SimpleNamespace
@@ -12,6 +13,70 @@ else:
     import live_graph as live
     import ags_graph as cli
     import graph_search as engines
+
+
+class SymbolPolicyTests(unittest.TestCase):
+    def test_generated_artifact_families_and_retained_project_files(self):
+        for path in (
+            engines.HOLO / "models/tokenizer.json",
+            engines.HOLO / "compression/models/new_package/vocab.json",
+            engines.COMPASS / "unknown_geometry/holdout.json",
+            engines.COMPASS / "subproject/deep/results.json",
+            engines.COMPASS / "automorphic_instruments/spectral_90_100/references.json",
+            engines.PMU / "screens/family10h_relation_more/generated_source/RELATION_GRAMMAR.json",
+            engines.WALL_RUNS / "E154_audio_1024.json",
+            engines.QEC_SWEEP / "v9/results/20260517T214104Z/sweep.json",
+            engines.FORMULA / "v1/questions/lower_q27_1220/results/q27_entropy_filter_20260115_025731.json",
+        ):
+            self.assertTrue(engines.evidence_only(path), str(path))
+        for path in (
+            Path("LAW/SCHEMAS/proof.schema.json"),
+            Path("other/tokenizer.json"),
+            Path("other/results.json"),
+            engines.COMPASS / "unrelated/holdout.json",
+            engines.COMPASS / "unknown_geometry/relay.py",
+            engines.COMPASS / "unknown_geometry/PROTOCOL.md",
+            engines.COMPASS / "unknown_geometry/protocol.json",
+            engines.COMPASS / "unknown_geometry/manifest.json",
+            engines.COMPASS / "automorphic_instruments/spectral_90_100/seeds.json",
+            engines.QEC_SWEEP / "v9/results/custom_run/config.json",
+            engines.HOLO / "compression/models/new_package/config.json",
+            engines.HOLO / "compression/models/new_package/tokenizer_config.json",
+            engines.HOLO / "compression/models/new_package/docs/tokenizer.json",
+            engines.PMU / "official/other/RELATION_GRAMMAR.json",
+        ):
+            self.assertFalse(engines.evidence_only(path), str(path))
+
+    def test_calls_masks_only_regular_local_artifacts(self):
+        included = engines.HOLO / "models/tokenizer.json"
+        linked = engines.HOLO / "models/vocab.json"
+        missing = engines.COMPASS / "trial/results.json"
+        config = engines.HOLO / "models/config.json"
+        with patch.object(Path, "resolve", lambda p: Path("/elsewhere") if p.name == "vocab.json" else p), \
+             patch.object(Path, "is_file", lambda p: p.name != "results.json"):
+            masks = engines.evidence_masks((str(config), str(linked), str(missing), str(included)))
+        self.assertEqual(masks, [engines.ROOT / included])
+        command = engines.call_command((), masks)
+        read_only_mounts = [tuple(command[i+1:i+3]) for i, arg in enumerate(command) if arg == "--ro-bind"]
+        self.assertIn(("/dev/null", str(engines.ROOT / included)), read_only_mounts)
+        self.assertNotIn(("/dev/null", str(engines.ROOT / config)), read_only_mounts)
+        self.assertIn((str(engines.call_policy_file()), "/cbm-config/codebase-memory-mcp/config.json"),
+                      read_only_mounts)
+
+    def test_only_calls_migrates_and_mask_changes_are_seen_by_cbm(self):
+        previous = {"format": 2, "generation": "same"}
+        self.assertFalse(engines.index_current("calls", previous, "same"))
+        self.assertTrue(engines.index_current("semantic", previous, "same"))
+        self.assertTrue(engines.index_current("docs", previous, "same"))
+        with patch.object(Path, "write_text") as write:
+            p = engines.ROOT / engines.HOLO / "models/tokenizer.json"
+            engines.write_call_policy([p])
+            engines.write_call_policy([p])
+            engines.write_call_policy([])
+        old, repeated, changed = [json.loads(call.args[0]) for call in write.call_args_list]
+        self.assertEqual(old, repeated)
+        self.assertNotEqual(old["ags_evidence_paths"], changed["ags_evidence_paths"])
+        self.assertEqual(old["extra_extensions"], {})
 
 
 class LiveTests(unittest.TestCase):
@@ -47,6 +112,23 @@ class LiveTests(unittest.TestCase):
         self.assertEqual(self.kinds(), {"imports"})
         self.assertEqual(dict(self.db.execute("SELECT path,cbm FROM files")),
                          {str(self.source): 1, str(self.target): 0})
+
+    def test_symbol_exclusions_retain_reports_and_hashed_evidence(self):
+        evidence = engines.COMPASS / "unknown_geometry/census.json"
+        report = evidence.with_name("REPORT.md")
+        digest = hashlib.sha256(self.data[self.target]).hexdigest()
+        self.data[evidence] = json.dumps({"sources": {"producer": digest}, "counts": [1, 2]}).encode()
+        self.data[report] = b"[The census](census.json)\n"
+        self.assertTrue(engines.evidence_only(evidence))
+        self.assertFalse(engines.evidence_only(report))
+        self.update({**self.old, evidence: (1, 1, 1, 1, 1), report: (1, 1, 1, 1, 1)})
+        row = self.db.execute("SELECT sha,tracked,cbm FROM files WHERE path=?", (str(evidence),)).fetchone()
+        self.assertEqual(row, (hashlib.sha256(self.data[evidence]).hexdigest(), 1, 0))
+        edges = self.db.execute("SELECT src,dst,kind,basis FROM edges WHERE src=? OR dst=?",
+                                (str(evidence), str(evidence))).fetchall()
+        self.assertCountEqual(edges, [(str(report), str(evidence), "links", "explicit"),
+                                      (str(evidence), str(self.target), "hash_ref", "sha256")])
+        self.assertEqual(self.kinds(), {"imports", "calls"})
 
     def test_tracking_change_retains_calls_and_content_generation(self):
         generation = live.generation(self.db)
@@ -245,8 +327,9 @@ class LiveTests(unittest.TestCase):
     def test_only_explicitly_preserved_index_can_defer(self):
         result = SimpleNamespace(returncode=1, stdout=b"", stderr=b'{"status":"aborted_previous_preserved"}')
         with patch.object(engines.subprocess, "run", return_value=result), \
+             patch.object(engines, "write_call_policy"), \
              patch.object(Path, "is_file", return_value=True), patch.object(Path, "is_dir", return_value=False):
-            self.assertIsNone(engines.call_index({}))
+            self.assertIsNone(engines.call_index({}, ()))
             result.stderr = b"engine error"
             with self.assertRaises(RuntimeError):
-                engines.call_index({})
+                engines.call_index({}, ())

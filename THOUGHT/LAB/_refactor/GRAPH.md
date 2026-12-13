@@ -76,6 +76,20 @@ of graph changes waits for the next tick. A retry is allowed regardless of
 activity after 25 minutes from the deferral. Searches still check hashes.
 Results can miss edges. Absence never proves a file is unused.
 
+The calls worker omits the EIGEN_HOLO tokenizer and vocabulary payloads and
+selected CAT_CAS and FORMULA generated tables from Codebase Memory discovery.
+The rules in `graph_search.py` use repository-relative experiment and model
+paths. The AGS file graph still fingerprints those files and follows report
+references, replay pins and recorded hashes. Semble, XERJ and the vault use
+their existing inputs.
+
+The worker masks those paths inside its read-only Bubblewrap checkout mount.
+Codebase Memory 0.13.0 can carry forward nodes for a skipped path that still
+exists. The worker supplies its mask-set digest through private Codebase Memory
+configuration, which triggers the engine's staged rebuild when the policy or
+masked path set changes. Subsequent runs can reuse the clean index.
+[Codebase Memory 0.13.0 incremental indexing](https://github.com/DeusData/codebase-memory-mcp/blob/v0.13.0/src/pipeline/pipeline_incremental.c)
+
 Private engine data and models live in `~/.local/share/ags-graph` on disk
 outside Git. Codebase Memory and XERJ run in private network namespaces.
 Semble loads local models offline. The prepared dependencies on this host
@@ -85,7 +99,10 @@ The installer configures existing engines and performs no downloads.
 
 Worker files are hash-pinned at service start. After reviewing changes to
 the workers, run `/usr/bin/python3 -IB _refactor/install_graph.py --renew`
-from the Lab to refresh the pins. Inspect health with `ags-graph status`,
+from the Lab to refresh the pins. After renewal, let the calls timer run or
+start it with `systemctl --user start ags-graph-index@calls.service`. The first
+filtered run can take as long as a full index and uses Codebase Memory's
+existing publication path. Inspect health with `ags-graph status`,
 `systemctl --user list-timers 'ags-graph*'` and
 `journalctl --user -u 'ags-graph*' -n 20`. To pause without removing data,
 stop the three timers and the file watcher with
