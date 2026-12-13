@@ -113,6 +113,21 @@ family and test whether the reader can design a challenge that
 distinguishes its remaining explanations on fresh data. Do not
 train on old evaluation outcomes.
 
+## An older failure resolves a new ambiguity
+
+The [memory experiment](remembering_evidence/REPORT.md) carried three
+comparisons forward. The Compass recovered a training failure from
+three packets back. It rejected one comparison, recognized the other
+two as equivalent and retained both in its weights. It solved 576
+fresh tasks after restart. The majority and analytic controls matched it.
+
+With older menu retrieval disabled it missed 364 potentially decisive
+orders of constructed phase products. All 114 useful products also
+had an inconclusive ordering with identical votes and search features.
+The next challenge is to recognize this conflict in paid training
+receipts and learn which order will expose a difference. The retrospective
+inventory stays outside fitting.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
