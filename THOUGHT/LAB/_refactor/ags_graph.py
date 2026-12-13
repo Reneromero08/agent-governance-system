@@ -98,21 +98,25 @@ def overview(db, limit):
                 return
 
 
-def calls(db, name, limit):
+def calls(db, name, limit, include_ambiguous=False):
     if not live.CBM.is_file():
         raise ValueError("Codebase Memory is still indexing")
     with closing(graph.readonly(live.CBM)) as cbm:
         sql = """SELECT DISTINCT a.file_path,coalesce(json_extract(e.properties,'$.line'),a.start_line),
-                 b.file_path,coalesce(json_extract(e.properties,'$.candidates'),1),x.sha256,y.sha256
+                 b.file_path,coalesce(json_extract(e.properties,'$.candidates'),1),x.sha256,y.sha256,
+                 json_extract(e.properties,'$.strategy')
                  FROM nodes b JOIN edges e ON e.target_id=b.id AND e.project=b.project
                  JOIN nodes a ON a.id=e.source_id AND a.project=b.project
                  JOIN file_hashes x ON x.project=a.project AND x.rel_path=a.file_path
                  JOIN file_hashes y ON y.project=b.project AND y.rel_path=b.file_path
                  WHERE b.name=? AND b.project='ags' AND e.type='CALLS' AND a.file_path!=b.file_path
                  ORDER BY 4,1,2"""
-        for a, line, b, candidates, x, y in cbm.execute(sql, (name,)):
+        for a, line, b, candidates, x, y, strategy in cbm.execute(sql, (name,)):
+            uncertain = graph.impact.uncertain_call(candidates, strategy)
+            if uncertain and not include_ambiguous:
+                continue
             if valid(db, a, x) and valid(db, b, y):
-                mark = "ambiguous" if candidates > 1 else "indexed"
+                mark = "ambiguous" if uncertain else "indexed"
                 yield f"{a}:{line} -> {b} · {name} ({mark})"
                 limit -= 1
                 if not limit:
@@ -133,7 +137,7 @@ def query(args, db, stack):
         yield from search(db, mode, term, args.limit)
         return
     if mode == "calls":
-        yield from calls(db, term, args.limit)
+        yield from calls(db, term, args.limit, args.include_ambiguous)
         return
     overlay = None
     if mode == "vault" or args.vault:
@@ -153,7 +157,7 @@ def query(args, db, stack):
     else:
         key = str(graph.connections.scope(db, term))
         yield from graph.trace(db, key, args.out, args.depth, [args.kind] if args.kind else None,
-                               args.limit, args.to, overlay)
+                               args.limit, args.to, overlay, include_ambiguous=args.include_ambiguous)
 
 
 def main():
@@ -164,6 +168,7 @@ def main():
     parser.add_argument("--limit", type=int, choices=range(1, 11), default=3)
     parser.add_argument("--depth", type=int, choices=range(1, 6), default=1)
     parser.add_argument("--out", action="store_true")
+    parser.add_argument("--include-ambiguous", action="store_true", help="Show uncertain trace and call matches")
     parser.add_argument("--to")
     parser.add_argument("--against")
     parser.add_argument("--kind")

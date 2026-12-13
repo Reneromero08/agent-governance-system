@@ -23,6 +23,12 @@ default to three, capped at ten and 550 characters each. Only the small
 [agent skill](ags-knowledge-graph/SKILL.md) advertises this in new sessions.
 No graph dumps, injected reports, startup prompts, or global MCP tools.
 
+The live command hides uncertain call and test matches from rankings and
+traversal. Add `--include-ambiguous` to `calls` or `trace` to inspect them.
+Test links require a resolved call between the same two symbols. Suffix
+matches alone are uncertain. Python import matches to INI, JSON, C and Rust
+source files are discarded. Separate file references remain available.
+
 ## Local live installation
 
 The user service `ags-graph.service` polls for changes about every 20 seconds

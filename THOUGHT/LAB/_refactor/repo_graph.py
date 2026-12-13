@@ -382,13 +382,33 @@ class Graph:
         valid = {p for p, sha in self.db.execute("SELECT path,sha FROM files") if hashes.get(p) == sha}
         self.db.executemany("UPDATE files SET cbm=1 WHERE path=?", ((p,) for p in valid))
         rows = cbm.execute("""
-            SELECT a.file_path,b.file_path,e.type, json_extract(e.properties,'$.candidates')
+            SELECT a.file_path,b.file_path,e.type, json_extract(e.properties,'$.candidates'),
+                   json_extract(e.properties,'$.strategy'),e.source_id,e.target_id
             FROM edges e JOIN nodes a ON e.source_id=a.id JOIN nodes b ON e.target_id=b.id
             WHERE e.project=? AND a.file_path!=b.file_path AND e.type IN
             ('CALLS','IMPORTS','SPAWNS','TESTS','TESTS_FILE','REFERENCES_FILE','INHERITS','DEPENDS_ON')
         """, (project,))
-        links = Counter((a, b, kind.lower(), "ambiguous" if isinstance(n, int) and n > 1 else "indexed")
-                        for a, b, kind, n in rows if a in valid and b in valid)
+        links = Counter()
+        calls, tests = set(), []
+        for a, b, kind, n, strategy, src, dst in rows:
+            if a not in valid or b not in valid:
+                continue
+            # A Python import cannot directly name an INI, data file or native source.
+            # Keep independently established data references and load operations.
+            if (kind == "IMPORTS" and a.endswith((".py", ".pyi"))
+                    and b.lower().endswith((".ini", ".json", ".c", ".rs"))):
+                continue
+            if kind == "TESTS":
+                tests.append((a, b, src, dst))
+                continue
+            uncertain = impact.uncertain_call(n, strategy)
+            if kind == "CALLS" and not uncertain:
+                calls.add((src, dst))
+            links[a, b, kind.lower(), "ambiguous" if uncertain else "indexed"] += 1
+        # CBM drops resolution details on derived TESTS edges. Only the same
+        # symbol pair can support one, even if another call in this file is sound.
+        for a, b, src, dst in tests:
+            links[a, b, "tests", "indexed" if (src, dst) in calls else "ambiguous"] += 1
         for (a, b, kind, basis), count in links.items():
             self.add(a, b, kind, basis, 0, str(count))
 
@@ -433,7 +453,7 @@ def changes(db):
     yield from sorted(live)
 
 
-def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None):
+def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, include_ambiguous=True):
     """One shortest path per destination. Verify the live endpoints of each hop."""
     source, other = ("src", "dst") if outward else ("dst", "src")
     sql = f"""SELECT {other},kind,basis,line,detail FROM edges WHERE {source}=?
@@ -466,6 +486,8 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None):
         if len(chain) >= depth:
             continue
         for path, kind, basis, line, detail in db.execute(sql, (item,)):
+            if basis == "ambiguous" and not include_ambiguous:
+                continue
             if path in seen or (kinds and kind not in kinds):
                 continue
             if not current(path):

@@ -388,6 +388,11 @@ def live_imports(target, depth, warnings):
         frontier = following
 
 
+def uncertain_call(candidates, strategy):
+    """A suffix alone does not establish which module owns a method."""
+    return strategy == "suffix_match" or (isinstance(candidates, int) and candidates > 1)
+
+
 def indexed_calls(db, target, symbol, depth, warnings):
     project = db.execute("SELECT name, root_path FROM projects WHERE root_path IN (?, ?)",
                          (str(LAB), str(LAB.parents[1]))).fetchall()
@@ -420,9 +425,9 @@ def indexed_calls(db, target, symbol, depth, warnings):
         node, chain = queue.popleft()
         if len(chain) >= depth:
             continue
-        for caller, filename, line, candidates in db.execute("""
+        for caller, filename, line, candidates, strategy in db.execute("""
             SELECT n.id, n.file_path, coalesce(json_extract(e.properties,'$.line'), n.start_line),
-                   json_extract(e.properties,'$.candidates')
+                   json_extract(e.properties,'$.candidates'), json_extract(e.properties,'$.strategy')
             FROM edges e JOIN nodes n ON n.id=e.source_id
             WHERE e.project=? AND e.target_id=? AND e.type='CALLS'
             ORDER BY n.file_path, n.start_line""", (project, node)):
@@ -433,7 +438,7 @@ def indexed_calls(db, target, symbol, depth, warnings):
                 warnings.add(f"stale: {path}")
                 continue
             seen.add(caller)
-            if candidates and candidates > 1:
+            if uncertain_call(candidates, strategy):
                 line = f"{line}?"
                 warnings.add("ambiguous symbol matches marked ?")
             trace = ((path, line),) + chain

@@ -149,6 +149,35 @@ def invalid():
         self.graph.memory(cbm)
         self.assertEqual(self.rows(), [(str(self.source), str(self.target), "calls", "ambiguous", 0, "1")])
 
+        # A good call between the same two files must not promote a bad
+        # symbol match. TESTS has no candidates field, and can arrive first.
+        self.db.execute("DELETE FROM edges")
+        for i, p in enumerate((self.target, Path("pytest.ini"), Path("suffix.py"), Path("orphan.py")), 4):
+            cbm.execute("INSERT INTO nodes VALUES(?,?)", (i, str(p)))
+            cbm.execute("INSERT INTO file_hashes VALUES('ags',?,?)", (str(p), "today"))
+            self.db.execute("INSERT OR IGNORE INTO files VALUES(?, 'today', 1, 1, 0)", (str(p),))
+        cbm.executescript("""
+            INSERT INTO edges VALUES('ags',1,2,'TESTS','{}'),('ags',1,4,'TESTS','{}'),
+                ('ags',1,6,'TESTS','{}'),('ags',1,7,'TESTS','{}'),
+                ('ags',1,4,'CALLS','{"strategy":"lsp_direct"}'),
+                ('ags',1,6,'CALLS','{"strategy":"suffix_match","candidates":1}'),
+                ('ags',1,5,'IMPORTS','{"local_name":"pytest"}'),('ags',1,5,'REFERENCES_FILE','{}'),
+                ('ags',1,4,'IMPORTS','{}');
+        """)
+        self.graph.memory(cbm)
+        labels = {(dst, kind, basis) for _, dst, kind, basis, _, _ in self.rows()}
+        self.assertNotIn(("pytest.ini", "imports", "indexed"), labels)
+        self.assertIn(("pytest.ini", "references_file", "indexed"), labels)
+        self.assertIn((str(self.target), "imports", "indexed"), labels)
+        for basis in ("indexed", "ambiguous"):
+            self.assertIn((str(self.target), "tests", basis), labels)
+        self.assertIn(("suffix.py", "calls", "ambiguous"), labels)
+        self.assertIn(("suffix.py", "tests", "ambiguous"), labels)
+        self.assertIn(("orphan.py", "tests", "ambiguous"), labels)
+        with patch.object(rg, "regular", return_value=True), patch.object(rg, "digest", return_value="today"):
+            rows = list(rg.trace(self.db, str(self.source), True, 1, ["tests"], 10, include_ambiguous=False))
+            self.assertEqual(rows, [f"{self.source} -[tests/indexed]-> {self.target}"])
+
 
 if __name__ == "__main__":
     unittest.main()
