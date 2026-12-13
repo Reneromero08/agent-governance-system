@@ -1,0 +1,385 @@
+{
+  "fold": {
+    "dependencies": {
+      "charge": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ratio": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "a75aa382ec725fcd6ce203f2441059137404210ffd5dad29ba5cb797c57ea61d",
+    "sha256": "1c72572173ee7947f9f088a223532e668290ccc17277bb3e36ee4091431b8e2e",
+    "status": "lean_kernel_verified"
+  },
+  "folded": {
+    "37": {
+      "bound": 5.451707388720003e-07,
+      "certified_below": "11/20000000"
+    },
+    "41": {
+      "bound": 2.1599353905978987e-13,
+      "certified_below": "11/50000000000000"
+    },
+    "48": {
+      "bound": 9.931906540831972e-26,
+      "certified_below": "1/10000000000000000000000000"
+    }
+  },
+  "modes": [
+    {
+      "bound": 0.14541240356838903,
+      "certified_below": "73/500",
+      "log_radius": "2/25",
+      "shift": "37/100"
+    },
+    {
+      "bound": 0.0036834428410438707,
+      "certified_below": "37/10000",
+      "log_radius": "1/25",
+      "shift": "23/50"
+    },
+    {
+      "bound": 4.304402690608468e-05,
+      "certified_below": "11/250000",
+      "log_radius": "0",
+      "shift": "11/20"
+    }
+  ],
+  "norms": [
+    0.015803870323617138,
+    0.0005283788927543759,
+    2.1974033705158043e-05
+  ],
+  "proof": {
+    "dependencies": {
+      "ambiguous": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "attainable": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "omitted": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "resolution": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sharp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "square": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "e2006d9195004b89fa209fa36f77831665b5eb7c6769a8eb0bc206967f764b1f",
+    "sha256": "b39e6f3e48a4e8e4c0a76259fcefbb4eb62d4733d29c78d35cf5a5ac94dde756",
+    "status": "lean_kernel_verified"
+  },
+  "rows": [
+    {
+      "cosine2": 0.0001726253785100318,
+      "independent": true,
+      "largest_minor2": 1.3545517914964545e-07,
+      "remaining": 0.41352499450365854,
+      "shift_per_unit": 3.030884553721443e-05,
+      "squared_inflation": 1.0001726551831764
+    },
+    {
+      "cosine2": 0.6227311482494681,
+      "independent": true,
+      "largest_minor2": 4.8884775326144624e-05,
+      "remaining": 4.795335585976636,
+      "shift_per_unit": 0.0014808843534788907,
+      "squared_inflation": 2.6506296381479366
+    },
+    {
+      "cosine2": 0.21085196679305138,
+      "independent": true,
+      "largest_minor2": 8.448963534318748e-06,
+      "remaining": 3.726765163361825,
+      "shift_per_unit": 0.0006955464913804521,
+      "squared_inflation": 1.2671893712212507
+    },
+    {
+      "cosine2": 0.00083607581001563,
+      "independent": true,
+      "largest_minor2": 1.7957269867381715e-06,
+      "remaining": 1.533071764230334,
+      "shift_per_unit": -5.6532818648973725e-05,
+      "squared_inflation": 1.0008367754177008
+    },
+    {
+      "cosine2": 0.16701293024943414,
+      "independent": true,
+      "largest_minor2": 6.124424717955122e-08,
+      "remaining": 0.8028684233895544,
+      "shift_per_unit": -0.0003325040018624706,
+      "squared_inflation": 1.2004988268298635
+    },
+    {
+      "cosine2": 0.12355719393123603,
+      "independent": true,
+      "largest_minor2": 1.9347074369547146e-07,
+      "remaining": 0.5473672556501639,
+      "shift_per_unit": -0.0004998408810628599,
+      "squared_inflation": 1.1409757637072122
+    },
+    {
+      "cosine2": 0.001060002761994855,
+      "independent": true,
+      "largest_minor2": 5.559676776902665e-06,
+      "remaining": 3.8498699348187815,
+      "shift_per_unit": 3.963239368334881e-05,
+      "squared_inflation": 1.0010611275601395
+    },
+    {
+      "cosine2": 0.022531890616015626,
+      "independent": true,
+      "largest_minor2": 6.850930207426455e-05,
+      "remaining": 41.043199955383656,
+      "shift_per_unit": 0.00010891798897275956,
+      "squared_inflation": 1.0230512795248283
+    },
+    {
+      "cosine2": 1.2859097241724457e-06,
+      "independent": true,
+      "largest_minor2": 3.0011857053715544e-07,
+      "remaining": 3.0945610987199252,
+      "shift_per_unit": -6.010193746207508e-07,
+      "squared_inflation": 1.0000012859113778
+    },
+    {
+      "cosine2": 0.6839395497224343,
+      "independent": true,
+      "largest_minor2": 1.8317104043572114e-08,
+      "remaining": 0.0550632376049988,
+      "shift_per_unit": 0.0022854799353802086,
+      "squared_inflation": 3.1639517032953526
+    },
+    {
+      "cosine2": 0.3676676668184644,
+      "independent": true,
+      "largest_minor2": 3.832915138537058e-06,
+      "remaining": 1.7425930422310398,
+      "shift_per_unit": -0.001378665920183579,
+      "squared_inflation": 1.581446887222373
+    },
+    {
+      "cosine2": 0.3163450962391909,
+      "independent": true,
+      "largest_minor2": 4.969389809652807e-07,
+      "remaining": 0.8389205767671588,
+      "shift_per_unit": 0.0006791532684790147,
+      "squared_inflation": 1.4627262885104249
+    },
+    {
+      "cosine2": 0.5663063899566753,
+      "independent": true,
+      "largest_minor2": 4.327744598669084e-07,
+      "remaining": 0.5326290891200516,
+      "shift_per_unit": -0.001314226821380446,
+      "squared_inflation": 2.305775268167089
+    },
+    {
+      "cosine2": 0.0018234696135803518,
+      "independent": true,
+      "largest_minor2": 1.3428327133290355e-05,
+      "remaining": 7.66084764976624,
+      "shift_per_unit": 4.140690626777901e-05,
+      "squared_inflation": 1.0018268007292002
+    },
+    {
+      "cosine2": 0.20916480707169535,
+      "independent": true,
+      "largest_minor2": 7.537471260850775e-07,
+      "remaining": 2.8049320470312877,
+      "shift_per_unit": -0.0003657533284811408,
+      "squared_inflation": 1.264485962362398
+    },
+    {
+      "cosine2": 0.03396146086534841,
+      "independent": true,
+      "largest_minor2": 5.70202121814266e-07,
+      "remaining": 1.7479685078854337,
+      "shift_per_unit": 0.0001520913635716038,
+      "squared_inflation": 1.035155389241272
+    },
+    {
+      "cosine2": 0.0924859101156213,
+      "independent": true,
+      "largest_minor2": 2.5948887299084948e-05,
+      "remaining": 6.5825052545411005,
+      "shift_per_unit": 0.0006618326322498985,
+      "squared_inflation": 1.1019112663335116
+    },
+    {
+      "cosine2": 0.5593975869094232,
+      "independent": true,
+      "largest_minor2": 1.591232447716118e-07,
+      "remaining": 1.3101856218497527,
+      "shift_per_unit": 0.000518392701169387,
+      "squared_inflation": 2.269619889245648
+    },
+    {
+      "cosine2": 0.10688494732790192,
+      "independent": true,
+      "largest_minor2": 8.20902244710605e-07,
+      "remaining": 3.703636361764967,
+      "shift_per_unit": -0.0001757691328266286,
+      "squared_inflation": 1.1196765713533932
+    },
+    {
+      "cosine2": 0.010396971111124071,
+      "independent": true,
+      "largest_minor2": 1.0003097323312559e-06,
+      "remaining": 2.654334560185274,
+      "shift_per_unit": -0.00010109126767993029,
+      "squared_inflation": 1.0105062038086097
+    },
+    {
+      "cosine2": 0.41330307702034724,
+      "independent": true,
+      "largest_minor2": 3.012822238275175e-07,
+      "remaining": 0.9262348446166043,
+      "shift_per_unit": 0.0007676953904145894,
+      "squared_inflation": 1.7044575501117483
+    },
+    {
+      "cosine2": 9.620207446633804e-05,
+      "independent": true,
+      "largest_minor2": 2.0479389622627207e-05,
+      "remaining": 21.313213263158385,
+      "shift_per_unit": 5.436290435637989e-06,
+      "squared_inflation": 1.0000962113301959
+    },
+    {
+      "cosine2": 0.14772621629073554,
+      "independent": true,
+      "largest_minor2": 5.217367497961296e-07,
+      "remaining": 1.343898132956507,
+      "shift_per_unit": -0.0005561608346824047,
+      "squared_inflation": 1.1733318789272171
+    },
+    {
+      "cosine2": 0.03786112929207908,
+      "independent": true,
+      "largest_minor2": 8.168898880274356e-07,
+      "remaining": 0.3487512427553801,
+      "shift_per_unit": 0.0015045878986787201,
+      "squared_inflation": 1.0393510026928043
+    },
+    {
+      "cosine2": 0.27657701787754146,
+      "independent": true,
+      "largest_minor2": 2.2097157757901178e-06,
+      "remaining": 1.160365596194262,
+      "shift_per_unit": -0.0012923545656972105,
+      "squared_inflation": 1.3823171570608515
+    },
+    {
+      "cosine2": 0.19498399118205442,
+      "independent": true,
+      "largest_minor2": 9.699682415634007e-07,
+      "remaining": 1.32080812791142,
+      "shift_per_unit": -0.0008280511429173849,
+      "squared_inflation": 1.2422113213231143
+    },
+    {
+      "cosine2": 0.20592036961279125,
+      "independent": true,
+      "largest_minor2": 1.1568775653477188e-06,
+      "remaining": 0.8338534363915984,
+      "shift_per_unit": 0.0013685676609381063,
+      "squared_inflation": 1.2593195464696412
+    },
+    {
+      "cosine2": 0.041738349609246515,
+      "independent": true,
+      "largest_minor2": 1.1281811849899005e-06,
+      "remaining": 2.0477108174054006,
+      "shift_per_unit": -0.00026184023324260877,
+      "squared_inflation": 1.0435563184566832
+    },
+    {
+      "cosine2": 0.039873244751173,
+      "independent": true,
+      "largest_minor2": 2.7171842634925144e-07,
+      "remaining": 1.2739170415320145,
+      "shift_per_unit": -0.00019718223982473102,
+      "squared_inflation": 1.0415291465769427
+    },
+    {
+      "cosine2": 0.07948282548953717,
+      "independent": true,
+      "largest_minor2": 1.545630005888742e-06,
+      "remaining": 1.0975806150169156,
+      "shift_per_unit": -0.0007056208143554007,
+      "squared_inflation": 1.086345836547598
+    },
+    {
+      "cosine2": 0.01906817185074056,
+      "independent": true,
+      "largest_minor2": 2.013326134266996e-06,
+      "remaining": 3.7821426491687293,
+      "shift_per_unit": -0.00012957727672547941,
+      "squared_inflation": 1.0194388348950985
+    },
+    {
+      "cosine2": 0.035247242486098104,
+      "independent": true,
+      "largest_minor2": 2.0240346217977281e-07,
+      "remaining": 0.912729681817156,
+      "shift_per_unit": -0.00026199495252626087,
+      "squared_inflation": 1.0365350005082419
+    },
+    {
+      "cosine2": 0.09875262635001336,
+      "independent": true,
+      "largest_minor2": 1.7534193043561324e-07,
+      "remaining": 0.2849473500227382,
+      "shift_per_unit": 0.0011128761694862751,
+      "squared_inflation": 1.109573275037765
+    }
+  ],
+  "scope": "Lean over rationals. Tangent tests on stored binary64 entries. Analytic assumptions on paper.",
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "FOLD196.md": "f2665f11b8ea0831e3e0fb17149d86378ab5b8469ab20aee0b2476861bac45de",
+    "Fold.lean": "1c72572173ee7947f9f088a223532e668290ccc17277bb3e36ee4091431b8e2e",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "Separation.lean": "b39e6f3e48a4e8e4c0a76259fcefbb4eb62d4733d29c78d35cf5a5ac94dde756",
+    "TRANSFER198.md": "a547ace71e47088d025937c9475867607e344ad2d44ff47ddc5b0c1a11221a2b",
+    "band194.py": "7f874065db5797fe95610aa3e1b2013d5db122fe16cb4f366ba807b0f81899c9",
+    "band196.py": "afd78fe087112d821f85fff4510c9a43b7f9bd7a9feeb814e6380db880309ee5",
+    "band198.py": "ef8cf2d11eda2b13bb43824a6f198c87d9fc8a9801d4de02f1d98a5718e31746",
+    "budget192.py": "e31219be04b544b898f6ee06d67d41cccb5ebdf7be90d557b053c82e15adbc2e",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "fold196.py": "b6d595825eb08960655fc53149d401513b527c7d8ca86d3957c310170fd3f04d",
+    "t198_warnings.json": "01e271cc9b7f1a5ca6952d6b8ee9830df9150b671c232ce9abacea54e513c0df",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "verify198.py": "0366918182d1b1084fc76e81fe0cb15d4ada1a0979a423341980234025c48d85"
+  }
+}
