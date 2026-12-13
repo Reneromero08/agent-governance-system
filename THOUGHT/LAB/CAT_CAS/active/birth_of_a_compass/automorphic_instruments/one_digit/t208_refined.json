@@ -1,0 +1,396 @@
+{
+  "competitors": [
+    {
+      "example": {
+        "index": 1,
+        "last": "97",
+        "whole": true
+      },
+      "pair": [
+        0,
+        1
+      ]
+    },
+    {
+      "example": {
+        "index": 1,
+        "last": "103",
+        "whole": true
+      },
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "example": {
+        "index": 3,
+        "last": "107",
+        "whole": true
+      },
+      "pair": [
+        0,
+        3
+      ]
+    },
+    {
+      "example": {
+        "index": 6,
+        "last": "97",
+        "whole": true
+      },
+      "pair": [
+        0,
+        4
+      ]
+    },
+    {
+      "example": {
+        "index": 11,
+        "last": "107",
+        "whole": true
+      },
+      "pair": [
+        0,
+        5
+      ]
+    },
+    {
+      "example": {
+        "index": 1,
+        "last": "97",
+        "whole": true
+      },
+      "pair": [
+        0,
+        6
+      ]
+    },
+    {
+      "example": {
+        "index": 1,
+        "last": "103",
+        "whole": true
+      },
+      "pair": [
+        1,
+        2
+      ]
+    },
+    {
+      "example": {
+        "index": 3,
+        "last": "107",
+        "whole": true
+      },
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "example": {
+        "index": 6,
+        "last": "97",
+        "whole": true
+      },
+      "pair": [
+        1,
+        4
+      ]
+    },
+    {
+      "example": {
+        "index": 11,
+        "last": "107",
+        "whole": true
+      },
+      "pair": [
+        1,
+        5
+      ]
+    },
+    {
+      "example": {
+        "index": 1,
+        "last": "97",
+        "whole": true
+      },
+      "pair": [
+        1,
+        6
+      ]
+    },
+    {
+      "example": {
+        "index": 3,
+        "last": "107",
+        "whole": true
+      },
+      "pair": [
+        2,
+        3
+      ]
+    },
+    {
+      "example": {
+        "index": 6,
+        "last": "97",
+        "whole": true
+      },
+      "pair": [
+        2,
+        4
+      ]
+    },
+    {
+      "example": {
+        "index": 11,
+        "last": "103",
+        "whole": true
+      },
+      "pair": [
+        2,
+        5
+      ]
+    },
+    {
+      "example": {
+        "index": 6,
+        "last": "97",
+        "whole": true
+      },
+      "pair": [
+        2,
+        6
+      ]
+    },
+    {
+      "example": {
+        "index": 7,
+        "last": "107",
+        "whole": true
+      },
+      "pair": [
+        3,
+        4
+      ]
+    },
+    {
+      "example": {
+        "index": 11,
+        "last": "107",
+        "whole": true
+      },
+      "pair": [
+        3,
+        5
+      ]
+    },
+    {
+      "example": {
+        "index": 11,
+        "last": "97",
+        "whole": true
+      },
+      "pair": [
+        3,
+        6
+      ]
+    },
+    {
+      "example": {
+        "index": 7,
+        "last": "107",
+        "points": [
+          864549915144132707922608460649,
+          182252182931481349070779174326,
+          -286830846699538677402330222322,
+          1901279910994209565444634790765,
+          -1635751771233239115765911719791,
+          -1202807872523471321990484739217,
+          64574115646060737805811413637,
+          889383899696495751559410791742,
+          -647392897491379017630208636547,
+          -227278795164278041296412880002,
+          162010995677457517444963741581,
+          -239544200778530849693659376953,
+          960937348907641541995161560407,
+          1224366828610388147069443220971,
+          1322288408544455617921187240426,
+          452952759025182588592528531989,
+          264027091889724230266978111103,
+          1297770037420692190721638326067,
+          1064746895407373328268363366078,
+          884950149527585994135847613506,
+          71627019396519123195510303503,
+          -1207958797709970610867458162830,
+          107494492966315378923436441027,
+          -572489340740386765116198830583,
+          656159364926186428057519606227,
+          -1187782474333097145414519637287,
+          513595306250882978509686178292,
+          -399421479293491074102462334850
+        ],
+        "tests": [
+          {
+            "denominator2": [
+              754034814430475466638206188845625776200678276107361679969325,
+              754035191808415868880074392884401767270365748882719980139066
+            ],
+            "distance2": [
+              32199780721834854784961029468255153478049276945381,
+              35332137118377614201394614473810126255601506038250
+            ],
+            "state": "inside"
+          },
+          {
+            "denominator2": [
+              754051025586878539790250011940597579573139172113958237347265,
+              754051453840603064599693876692231677141236889430610254523009
+            ],
+            "distance2": [
+              69711054036338057307177891391436816522596343515105,
+              75290010234436586272487176871497601437523498005009
+            ],
+            "state": "inside"
+          }
+        ],
+        "whole": false
+      },
+      "pair": [
+        4,
+        5
+      ]
+    },
+    {
+      "example": {
+        "index": 6,
+        "last": "97",
+        "whole": true
+      },
+      "pair": [
+        4,
+        6
+      ]
+    }
+  ],
+  "disks": [
+    {
+      "index": 19,
+      "last": "107",
+      "steps": [
+        {
+          "endpoints": [
+            399369862911787904026637719179,
+            589630528944493345122168648232
+          ],
+          "levels": [
+            [
+              9.971094664309032e-06,
+              8.951158869488873e-06
+            ]
+          ],
+          "minimum": 9.971094664309032e-06,
+          "n": 1
+        },
+        {
+          "endpoints": [
+            399369862911787904026637719179,
+            494500195928140624574403183705,
+            589630528944493345122168648232
+          ],
+          "levels": [
+            [
+              1.0831668626448855e-05,
+              1.0421565323475521e-05
+            ],
+            [
+              9.995089227163339e-06,
+              8.956627208840163e-06
+            ]
+          ],
+          "minimum": 9.995089227163339e-06,
+          "n": 2
+        },
+        {
+          "endpoints": [
+            399369862911787904026637719179,
+            446935029419964264300520451442,
+            494500195928140624574403183705,
+            542065362436316984848285915968,
+            589630528944493345122168648232
+          ],
+          "levels": [
+            [
+              1.1262549160707656e-05,
+              1.1156988502410143e-05
+            ],
+            [
+              1.0842593932307003e-05,
+              1.0423875291923263e-05
+            ],
+            [
+              1.0424280584053476e-05,
+              9.691388557800194e-06
+            ],
+            [
+              1.0007799155879988e-05,
+              8.959668878905233e-06
+            ]
+          ],
+          "minimum": 1.0007799155879988e-05,
+          "n": 4
+        }
+      ]
+    }
+  ],
+  "scope": "Follow-up on loose bounds. Disk estimates are numerical. Competing pairs get the same real weight assignment at both sites, compared with the entire target rectangles.",
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "Correction.lean": "d00b1393537bbcbc1de9c5739b6a8db1c84293056fa4f9454439b5841a747d84",
+    "GAP208.md": "93dcb32157dc0af3b53ccd50ffac0b306d913025871d5f7f708275d8e2a5fc64",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "TRANSFER206.md": "bb2af17d4bea38c7cd182a63d1d943ff6b77bb19ad45eabb80dbf776266b33f9",
+    "TRANSFER208.md": "763b2b2c998a28515e152bccf2b09233422438f7b54457f1a780e964d6a2323e",
+    "band194.py": "7f874065db5797fe95610aa3e1b2013d5db122fe16cb4f366ba807b0f81899c9",
+    "band196.py": "afd78fe087112d821f85fff4510c9a43b7f9bd7a9feeb814e6380db880309ee5",
+    "band198.py": "ef8cf2d11eda2b13bb43824a6f198c87d9fc8a9801d4de02f1d98a5718e31746",
+    "band200.py": "09dfb318cc498759f77b792858d5d3fe089354d4eed4048f1c108639c15674a8",
+    "band202.py": "e42651d8d88422f1a37f3cd507af6c7ed3b2756407b96a8f31f4b642517e5209",
+    "band204.py": "6c46d401ea7a743559be5cf730ab8849cdad7a5a4278fe80c70c964b7e0e71aa",
+    "band206.py": "a4491a32e61222e7fee90a5f8d03c08cb040afa02f9f86e3e5909d4fbb719b07",
+    "band208.py": "74ce25045195aa8e0ba10dec2fa5230c9bced524b22bccf72777bca70ad58560",
+    "check_four208.py": "ceced5647a224651b4c90a77e0333def0d8e2226ab39f2ca4df48a82af21604d",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "four208.py": "dc76e81cb128031398b7f94e17979198c161772c4928231da74ece378d7ca8d1",
+    "gas196.py": "a16fbb09fc821d18ff7024788379f93262903a5ddf9c9dcf46c63f4f60e1d1fe",
+    "gas_boxes208.py": "94ebee7d118b30c9f5883554873e72fcc07e340741dc89b43a9f8ab6b79d14e9",
+    "gas_gap208.py": "bdaab4bb81f288a9d8695e909e951f981c5600cfe19047f8c2575b29777d8cfc",
+    "gas_refine208.py": "4531a4372a5a0fa365d914d2267b8ff8452ce02a5089d0ca0ccd981d05f5a273",
+    "gas_sites208.py": "bf7dc02d3f29c2dc2e0daa0d3029c4b44c784014b0cbaae288f6c9ea36bb7dc8",
+    "predict208.py": "0a08844c423d93368f0faf81a62bf8ca643a0ba432535a12922077ddc86cdbb5",
+    "score198.py": "2a14bc72918ed19fddd9feeee1eeebb20f2af99ec6650a93ac4189dd7dc66c9b",
+    "score208.py": "04075e76924ad4862a6f2f8e76011365624a4a932c593629847d98614b9edb85",
+    "t208_base.json": "0e412551629b8d36b7218747bc24d1a001cb047d8a3f989a7d2530d650637af5",
+    "t208_catalogue.json": "b7f5ec179b38593ef1d7445dd303133219fffe54a5ab6ddd75d8bf4cd4ceb5e8",
+    "t208_checked.json": "7776f4e576108890641078bcd4c3e31d02f4ad01aaa63d9d70ed4e3e5fdbd131",
+    "t208_direct.json": "7fb03d65fdaebd5bad3a27ce02ff048914f44717d3d0f150037aa0de05230999",
+    "t208_eleven.json": "ac276483ce8970ed96cac730f14c868f8c101f69f3ad32fa31b4af7587106409",
+    "t208_extension.json": "6e8c2a4b8d4be0229adfc08f60f8d2ebbb694ea5e525f3f9b86fc397f8caad8b",
+    "t208_fifth.json": "0d6562bcf15a7181fe8a8f5f9701c1344d5fc2804fe2ff1fbe9fb1ad9b586e4b",
+    "t208_four.json": "049c5519aa13a6287223ce64882399998586587f72612e20cb516531308fab71",
+    "t208_gas_gap.json": "edfdd933850d830723c5a2094ba0f98c3b37ab53cc37844393103d230050920b",
+    "t208_high.json": "d6e0d3b757d91b327e5ec31c12483d904846af7a64241f77ccf675450da20951",
+    "t208_next.json": "6f3c1ed010e3afb94ad874a5170ee5d9ff27d45c498b9bcba91367dd1910219a",
+    "t208_predictions.json": "39a354fc56d031252c7340cfa7221a883d73d01edf0528e7284fa95e209f5c2e",
+    "t208_results.json": "5998e9e3aa1c987fbb9c35effc7bfdf38b0b55c308d78341ef103b2af025d32d",
+    "t208_sites.json": "a701979a8bcad79ff7e0e1535652b0fd8e919b2aba9bf6c3fea4690891832946",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576"
+  }
+}
