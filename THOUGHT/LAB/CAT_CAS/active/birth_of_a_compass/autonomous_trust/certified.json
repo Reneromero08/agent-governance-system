@@ -1,0 +1,18 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "dependencies": {
+    "lateMoment": [],
+    "lateProjection": [],
+    "sameMass": [],
+    "sensitivity": []
+  },
+  "generation": "FormalGen kernel verification and direct Lean",
+  "hashes": {
+    "Continuation.lean": "ddb3d5f0b06e576f26b2dc9dad6ccddc19a1ac0cbdac9f0c516aee581806e435",
+    "check_continuation.py": "374179910db9fc9fa5e30a463e14ff8331e3e1925f50e58a5df71e016b76e375",
+    "continuation.json": "4b072f764a5f9b85dcaafd9b3ade0da2eb971524716a225b3b6af3ddb8a2f372",
+    "proofs.json": "669aaed218035f417a25d25303823f3276f7651ae7b0a92fe31b59a0c6060548"
+  },
+  "lock": "0ecedcd2b8a830c40f8cf2efc046ae43cf764ff683ca2f920e6028894285ced4",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

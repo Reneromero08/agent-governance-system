@@ -21,6 +21,7 @@ from receiver import Recipient
 from run_study import OBS, HANDOFF, SCORES
 from run_trust import LOCK
 from phase_code import alphabet
+import continuation as c
 
 
 class TrustTests(unittest.TestCase):
@@ -100,6 +101,21 @@ class TrustTests(unittest.TestCase):
         for r in (0, -1, float("nan"), float("inf")):
             with self.assertRaises(ValueError):
                 m.evolve(m.UNIFORM, r)
+
+    def test_uninformative_evidence(self):
+        ratios = [c.F(1)]*19
+        with self.assertRaisesRegex(ValueError, "Uninformative"):
+            c.recover(c.responses(c.U, ratios), ratios)
+
+    def test_short_projection_is_ambiguous(self):
+        ratios = [c.F(3)]*19
+        a, b = (c.responses(c.parity(i), ratios) for i in (0, 1))
+        self.assertEqual(a[:-1], b[:-1])
+        self.assertNotEqual(a[-1], b[-1])
+        self.assertEqual([round(float(x), 12) for x in a], [round(float(x), 12) for x in b])
+        with self.assertRaisesRegex(ValueError, "twenty priors"):
+            c.recover(a[:-1], ratios[:-1])
+        self.assertEqual(c.recover(a, ratios), c.parity(0))
 
 
 if __name__ == "__main__":

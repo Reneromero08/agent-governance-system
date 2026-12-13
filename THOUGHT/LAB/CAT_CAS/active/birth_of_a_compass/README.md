@@ -367,6 +367,15 @@ equal allocation and no messages. A simpler fixed step earned less
 gain but made fewer harmful changes. Stale messages hurt both metrics
 relative to equal allocation under the learned rule.
 
+[Can a reader learn when a message helps?](autonomous_trust/README.md)
+swaps messages between streams without changing their frequencies.
+With no answer labels, online weights beat a fixed half weight in all
+16 pairs, recovering 55.77% of available gain against 54.35%. Against
+equal local sampling, online won the eight pairs with more intact
+events and lost the other eight. A [hybrid .holo handoff](autonomous_trust/HANDOFF.md)
+preserved all 111,104 subsequent priors in replay. Keeping only the
+current mean can lose a distinction needed at the very next update.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

@@ -1,0 +1,23 @@
+{
+  "agreeing_prefix": 19,
+  "coordinates": 21,
+  "exact_roundtrips": 8,
+  "gap_decimal": "1.168422809610e-15",
+  "hashes": {
+    "continuation.py": "3f4abcefb4ed8246bb77d79b6806c6c3ab4df35cc3042b4b3972048583f9e7ad",
+    "handoff.json": "3d42f76cac613baa822b480e9b41369a9003051aeace8fcdb2736b468cf41ea2"
+  },
+  "initial_sum": 1,
+  "l1_distance": "31/16",
+  "moment_gap": "460326918051/10737418240000000000000000",
+  "projection_gap": "48105632712553846854394202277481475526936484035/41171425546382160853536159839147961763053457404900433296637952",
+  "ratio": "3",
+  "readouts": 20,
+  "scope": "Exact arithmetic. Inputs are formal positive ratios, not sensor claims.",
+  "tangent_determinant_mod_1000003": 361887,
+  "updates": 19,
+  "varying": [
+    "2/5",
+    "3/2"
+  ]
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 630" width="1120" height="630" role="img">
+<title>Compass trust after a hidden change in routing</title>
+<desc>At a restored connection the mean weight rises from .22 to .76. After a swap it falls from .77 to .24. Two readings leave it close to .50.</desc>
+<rect width="1120" height="630" rx="16" fill="#f9faf7"/>
+<g font-family="DejaVu Sans" fill="#192b3e">
+<text x="44" y="53" font-size="32" fill="#192b3e" font-weight="700" text-anchor="start">How quickly does trust follow the evidence?</text>
+<text x="44" y="88" font-size="19" fill="#192b3e" font-weight="400" text-anchor="start">Mean message weight before each event. The reader gets no signal that routing changed.</text>
+<path d="M104 516.0H848" stroke="#d7dfdf"/>
+<text x="86" y="522.0" font-size="17" fill="#66748a" font-weight="400" text-anchor="end">0.2</text>
+<path d="M104 459.0H848" stroke="#d7dfdf"/>
+<text x="86" y="465.0" font-size="17" fill="#66748a" font-weight="400" text-anchor="end">0.3</text>
+<path d="M104 402.0H848" stroke="#d7dfdf"/>
+<text x="86" y="408.0" font-size="17" fill="#66748a" font-weight="400" text-anchor="end">0.4</text>
+<path d="M104 345.0H848" stroke="#d7dfdf"/>
+<text x="86" y="351.0" font-size="17" fill="#66748a" font-weight="400" text-anchor="end">0.5</text>
+<path d="M104 288.0H848" stroke="#d7dfdf"/>
+<text x="86" y="294.0" font-size="17" fill="#66748a" font-weight="400" text-anchor="end">0.6</text>
+<path d="M104 231.0H848" stroke="#d7dfdf"/>
+<text x="86" y="237.0" font-size="17" fill="#66748a" font-weight="400" text-anchor="end">0.7</text>
+<path d="M104 174.0H848" stroke="#d7dfdf"/>
+<text x="86" y="180.0" font-size="17" fill="#66748a" font-weight="400" text-anchor="end">0.8</text>
+<text x="104" y="549" font-size="17" fill="#66748a" font-weight="400" text-anchor="middle">0</text>
+<text x="200" y="549" font-size="17" fill="#66748a" font-weight="400" text-anchor="middle">4</text>
+<text x="296" y="549" font-size="17" fill="#66748a" font-weight="400" text-anchor="middle">8</text>
+<text x="392" y="549" font-size="17" fill="#66748a" font-weight="400" text-anchor="middle">12</text>
+<text x="488" y="549" font-size="17" fill="#66748a" font-weight="400" text-anchor="middle">16</text>
+<text x="584" y="549" font-size="17" fill="#66748a" font-weight="400" text-anchor="middle">20</text>
+<text x="680" y="549" font-size="17" fill="#66748a" font-weight="400" text-anchor="middle">24</text>
+<text x="776" y="549" font-size="17" fill="#66748a" font-weight="400" text-anchor="middle">28</text>
+<text x="848" y="549" font-size="17" fill="#66748a" font-weight="400" text-anchor="middle">31</text>
+<text x="476" y="581" font-size="18" fill="#192b3e" font-weight="400" text-anchor="middle">Events observed since the switch</text>
+<polygon fill="#007769" opacity=".17" points="104,497.248 128,473.874 152,451.772 176,427.975 200,404.007 224,380.101 248,359.848 272,339.576 296,322.553 320,305.399 344,289.758 368,277.597 392,265.668 416,258.970 440,250.879 464,242.928 488,237.314 512,230.862 536,225.053 560,220.616 584,217.711 608,212.132 632,210.621 656,206.896 680,204.062 704,199.629 728,197.701 752,195.740 776,195.299 800,194.296 824,193.508 848,193.373 848,198.596 824,199.169 800,199.776 776,200.060 752,200.250 728,202.705 704,205.491 680,210.278 656,213.209 632,216.603 608,217.826 584,223.513 560,226.922 536,231.996 512,238.014 488,243.116 464,248.765 440,257.979 416,266.155 392,273.862 368,285.910 344,299.352 320,316.593 296,334.398 272,351.870 248,373.085 224,394.457 200,418.585 176,441.928 152,466.070 128,488.925 104,511.429"/>
+<polyline fill="none" stroke="#66748a" stroke-width="2" stroke-dasharray="5,6" points="104,346.802 128,346.508 152,346.444 176,346.284 200,346.310 224,346.107 248,345.896 272,345.874 296,345.937 320,345.783 344,345.726 368,345.603 392,345.514 416,345.567 440,345.432 464,345.288 488,345.230 512,345.059 536,344.977 560,344.836 584,344.830 608,344.744 632,344.790 656,344.813 680,344.648 704,344.511 728,344.462 752,344.319 776,344.411 800,344.134 824,344.064 848,343.971"/>
+<polyline fill="none" stroke="#007769" stroke-width="4" points="104,504.339 128,481.399 152,458.921 176,434.952 200,411.296 224,387.279 248,366.466 272,345.723 296,328.475 320,310.996 344,294.555 368,281.753 392,269.765 416,262.563 440,254.429 464,245.846 488,240.215 512,234.438 536,228.525 560,223.769 584,220.612 608,214.979 632,213.612 656,210.052 680,207.170 704,202.560 728,200.203 752,197.995 776,197.680 800,197.036 824,196.338 848,195.984"/>
+<circle cx="104" cy="504.33867026061" r="6" fill="#007769"/>
+<circle cx="848" cy="195.98422909802997" r="6" fill="#007769"/>
+<text x="874" y="201.98422909802997" font-size="20" fill="#007769" font-weight="700" text-anchor="start">Restored  0.76</text>
+<polygon fill="#b9431e" opacity=".17" points="104,188.159 128,218.204 152,244.144 176,273.989 200,296.168 224,326.973 248,344.434 272,361.230 296,378.792 320,387.281 344,397.762 368,411.756 392,424.909 416,432.225 440,440.595 464,445.136 488,449.083 512,455.678 536,455.770 560,458.290 584,463.930 608,470.693 632,476.800 656,479.226 680,479.966 704,481.904 728,487.554 752,486.018 776,485.281 800,489.513 824,488.746 848,489.477 848,499.130 824,499.250 800,501.402 776,498.243 752,498.410 728,498.862 704,494.869 680,493.386 656,490.642 632,488.064 608,484.611 584,477.447 560,470.980 536,467.726 512,466.893 488,461.228 464,457.306 440,453.525 416,446.049 392,439.912 368,428.741 344,414.334 320,404.890 296,396.320 272,378.666 248,360.846 224,340.740 200,310.524 176,289.402 152,257.066 128,226.638 104,192.999"/>
+<polyline fill="none" stroke="#66748a" stroke-width="2" stroke-dasharray="5,6" points="104,343.127 128,343.400 152,343.399 176,343.510 200,343.672 224,343.929 248,343.993 272,344.033 296,344.158 320,344.085 344,344.127 368,344.216 392,344.467 416,344.714 440,344.922 464,345.046 488,345.118 512,345.097 536,345.244 560,345.360 584,345.675 608,345.827 632,345.717 656,345.774 680,345.720 704,345.919 728,346.282 752,346.332 776,346.271 800,346.266 824,346.278 848,346.386"/>
+<polyline fill="none" stroke="#b9431e" stroke-width="4" points="104,190.579 128,222.421 152,250.605 176,281.695 200,303.346 224,333.857 248,352.640 272,369.948 296,387.556 320,396.086 344,406.048 368,420.249 392,432.410 416,439.137 440,447.060 464,451.221 488,455.155 512,461.286 536,461.748 560,464.635 584,470.689 608,477.652 632,482.432 656,484.934 680,486.676 704,488.386 728,493.208 752,492.214 776,491.762 800,495.458 824,493.998 848,494.303"/>
+<circle cx="104" cy="190.57857164712" r="6" fill="#b9431e"/>
+<circle cx="848" cy="494.30339542308" r="6" fill="#b9431e"/>
+<text x="874" y="500.30339542308" font-size="20" fill="#b9431e" font-weight="700" text-anchor="start">Swapped  0.24</text>
+<text x="874" y="351.0" font-size="19" fill="#66748a" font-weight="700" text-anchor="start">Two readings</text>
+<text x="44" y="614" font-size="16" fill="#66748a" font-weight="400" text-anchor="start">Bands show one standard error across 16 stream pairs. Both dashed curves stay near one half.</text>
+</g>
+</svg>
