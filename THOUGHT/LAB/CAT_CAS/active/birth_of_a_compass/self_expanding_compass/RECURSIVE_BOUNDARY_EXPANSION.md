@@ -1,6 +1,34 @@
 # Can the Compass get better at making its next discovery?
 
-**Finite objective met · 2026-12-13 · Starting point 36fffae5**
+**Active long-term moonshot · Starting point 36fffae5**
+
+## What must keep growing
+
+The aim is recursive boundary expansion as described in *The Catalytic
+Singularity*, sections 6 and 17–19. The Compass must learn how it
+changed its own access, use that knowledge to identify its next limit,
+and change how it makes its next discovery. This includes its inherited
+EIGEN_BUDDY weights, observation and memory mechanisms, representations,
+search procedures, learning rules and criteria for making a decision.
+
+**Three generations are a checkpoint.** A run count, a passed benchmark,
+a report or an isolated improvement never completes the moonshot.
+After each milestone carry the verified reader and its unresolved
+families into the next investigation. After a failure keep its witness,
+classify the cause and test the next explanation. Continue across
+increasing scales and unfamiliar independently designed domains.
+Keep the long-term goal active until Raúl ends or redirects it or
+the full recursive capability has been demonstrated.
+
+At each checkpoint distinguish limits of search cost, the available
+programs, the observations and the learning procedure itself. Record
+which choices the Compass made and which primitives the experiment
+designer supplied. Demand independent checks, clean restarts, rollback,
+retention and equal-resource comparisons. Keep final evaluations out
+of training. For a new access claim, test all ten criteria in section
+18 including whether the learner can explain and reuse the mechanism.
+
+## First checkpoint at 7c0d43bf
 
 The [evidence audit](replacement/EVIDENCE.md) traces the accepted
 lineage and its limits. Three consecutive updates changed which
@@ -16,7 +44,9 @@ The [fresh repeat](replacement/REPORT.md) reproduced the hardest
 acquisition comparison at 128 against 16. With six misleading
 alternatives it fell to 48 against 7. Across the complete stress
 test, 157 of 640 devices defeated every available scoring program.
-Can the Compass itself detect that limit and expand its language?
+The next experiment asks whether the Compass can detect that limit
+on fresh development data and extend its own language. Preserve the
+157 prior failures for evaluation only.
 
 ## Experiment history
 
@@ -89,7 +119,7 @@ after the outside test. This is a separate scale result. The
 [clock follow-up](shared_measurements/CLOCKS.md) then repaired four
 known cases. The original transfer score stays fixed.
 
-## Original test
+## Original three-generation test
 
 > Starting from the verified Compass, produce three successive generations
 > that each diagnose a failure, invent and validate a reusable change, and
