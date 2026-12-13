@@ -1,0 +1,240 @@
+{
+  "arms": {
+    "equal": {
+      "gain": "14097392414971/222444396438618112",
+      "gain_se": 0.0,
+      "harm_se": 0.0,
+      "harmful": 265,
+      "losses": 0,
+      "paired_gain": "0",
+      "paired_harm": 0.0,
+      "recovered": 0.543840654,
+      "split": {
+        "correct": {
+          "events": 203,
+          "fraction": 0.544166138,
+          "harmful": 197
+        },
+        "wrong": {
+          "events": 53,
+          "fraction": 0.542614507,
+          "harmful": 68
+        }
+      },
+      "unchanged": 0,
+      "wins": 0
+    },
+    "equal_guard": {
+      "gain": "13619367461339/222444396438618112",
+      "gain_se": 1.175787e-07,
+      "harm_se": 0.001291147,
+      "harmful": 149,
+      "losses": 236,
+      "paired_gain": "-14938279801/6951387388706816",
+      "paired_harm": -0.014160156,
+      "recovered": 0.525399698,
+      "split": {
+        "correct": {
+          "events": 203,
+          "fraction": 0.525211306,
+          "harmful": 117
+        },
+        "wrong": {
+          "events": 53,
+          "fraction": 0.526109398,
+          "harmful": 32
+        }
+      },
+      "unchanged": 30,
+      "wins": 20
+    },
+    "guard": {
+      "gain": "69318448960397/1123929582005649408",
+      "gain_se": 5.80909e-07,
+      "harm_se": 0.001931811,
+      "harmful": 76,
+      "losses": 145,
+      "paired_gain": "-36299141589673/21354662058107338752",
+      "paired_harm": -0.023071289,
+      "recovered": 0.529253922,
+      "split": {
+        "correct": {
+          "events": 203,
+          "fraction": 0.548652851,
+          "harmful": 53
+        },
+        "wrong": {
+          "events": 53,
+          "fraction": 0.456175154,
+          "harmful": 23
+        }
+      },
+      "unchanged": 573,
+      "wins": 111
+    },
+    "half": {
+      "gain": "25674978591279/444888792877236224",
+      "gain_se": 3.923976e-07,
+      "harm_se": 0.002125291,
+      "harmful": 141,
+      "losses": 211,
+      "paired_gain": "-2519806238663/444888792877236224",
+      "paired_harm": -0.015136719,
+      "recovered": 0.495236876,
+      "split": {
+        "correct": {
+          "events": 203,
+          "fraction": 0.508901127,
+          "harmful": 107
+        },
+        "wrong": {
+          "events": 53,
+          "fraction": 0.443761527,
+          "harmful": 34
+        }
+      },
+      "unchanged": 0,
+      "wins": 45
+    },
+    "mixture": {
+      "gain": "25608068245589/333666594657927168",
+      "gain_se": 5.263892e-07,
+      "harm_se": 0.002747446,
+      "harmful": 412,
+      "losses": 20,
+      "paired_gain": "8923959246265/667333189315854336",
+      "paired_harm": 0.017944336,
+      "recovered": 0.658595017,
+      "split": {
+        "correct": {
+          "events": 203,
+          "fraction": 0.681413524,
+          "harmful": 319
+        },
+        "wrong": {
+          "events": 53,
+          "fraction": 0.572634169,
+          "harmful": 93
+        }
+      },
+      "unchanged": 0,
+      "wins": 236
+    },
+    "stale": {
+      "gain": "1780785081601/83416648664481792",
+      "gain_se": 1.5029136e-06,
+      "harm_se": 0.013017042,
+      "harmful": 2331,
+      "losses": 248,
+      "paired_gain": "-28045896592105/667333189315854336",
+      "paired_harm": 0.252197266,
+      "recovered": 0.183194792,
+      "split": {
+        "correct": {
+          "events": 203,
+          "fraction": 0.184107847,
+          "harmful": 1872
+        },
+        "wrong": {
+          "events": 53,
+          "fraction": 0.179755169,
+          "harmful": 459
+        }
+      },
+      "unchanged": 0,
+      "wins": 8
+    },
+    "stale_guard": {
+      "gain": "1597630056854459/42709324116214677504",
+      "gain_se": 5.498168e-07,
+      "harm_se": 0.002438808,
+      "harmful": 246,
+      "losses": 256,
+      "paired_gain": "-58372067727367/2247859164011298816",
+      "paired_harm": -0.002319336,
+      "recovered": 0.321002101,
+      "split": {
+        "correct": {
+          "events": 203,
+          "fraction": 0.32295083,
+          "harmful": 187
+        },
+        "wrong": {
+          "events": 53,
+          "fraction": 0.313660935,
+          "harmful": 59
+        }
+      },
+      "unchanged": 791,
+      "wins": 0
+    },
+    "trust": {
+      "gain": "17348024348975/222444396438618112",
+      "gain_se": 6.731392e-07,
+      "harm_se": 0.003308825,
+      "harmful": 515,
+      "losses": 23,
+      "paired_gain": "812657983501/55611099109654528",
+      "paired_harm": 0.030517578,
+      "recovered": 0.669241562,
+      "split": {
+        "correct": {
+          "events": 203,
+          "fraction": 0.700246216,
+          "harmful": 374
+        },
+        "wrong": {
+          "events": 53,
+          "fraction": 0.552442226,
+          "harmful": 141
+        }
+      },
+      "unchanged": 0,
+      "wins": 233
+    }
+  },
+  "correct": 203,
+  "direct_checks": 24064,
+  "events": 256,
+  "forecasts": 8192,
+  "hashes": {
+    "guard_lock.json": "9894f86e92a123ade0d6cd8cf07d395de57f9377933d586fe86a0c364ccad44a",
+    "proofs.json": "41d698f21f48d02c4816d32111598749ac2765f6b41cd29179575d22b3efce8c",
+    "score_guard.py": "2bf46c2ca09464cb873c6e42a71c5ad30a462b1c5be70d726722be33ee29eb45"
+  },
+  "steps": {
+    "equal": {
+      "0": 30,
+      "1": 26,
+      "2": 61,
+      "3": 128,
+      "4": 299,
+      "5": 630,
+      "6": 1141,
+      "7": 1933,
+      "8": 3944
+    },
+    "late": {
+      "0": 791,
+      "1": 446,
+      "2": 630,
+      "3": 857,
+      "4": 1136,
+      "5": 1276,
+      "6": 1136,
+      "7": 857,
+      "8": 807
+    },
+    "shared": {
+      "0": 573,
+      "1": 359,
+      "2": 486,
+      "3": 730,
+      "4": 976,
+      "5": 1125,
+      "6": 1020,
+      "7": 906,
+      "8": 1761
+    }
+  }
+}
