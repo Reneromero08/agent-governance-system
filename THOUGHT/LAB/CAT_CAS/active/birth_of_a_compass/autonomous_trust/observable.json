@@ -1,0 +1,66 @@
+{
+  "digests": {
+    "actions": "f18926cfc7a956c9be7a9e2bd1f7eea65e0d27ef52d0b1e3802b5ee192189303",
+    "reserve": "ffabe857752666366074256cb8ba58d2410d350224d976abe9e19f4690d39ace",
+    "trajectory": "c5f2e227e9cfcab54eaf4c8ca90b5777b64e5e52b265a57c300f9166b295a982"
+  },
+  "extra_training_trials": 0,
+  "full_budget": 3932160,
+  "hashes": {
+    "audit_trust.py": "48c66e8071704a6887ef6bc8a1878afaa68a21f6fd0e1b6f9bd43637f755d5ec",
+    "lock.json": "48b297c1efeb2d6cc27de15008b4c60595474cb5a2325dd53acd5aedac4bedf1",
+    "observable.py": "86e15a48e8229bbf5b45dd42afea634c45203ea4f6b2fb1d63cfa9ba7b2c08c7",
+    "replay_trust.py": "1a5b9eec6ab148e0caed9e27a2df55d55399e540ff977ba68042c159228d068c"
+  },
+  "max_mean_abs_bias": 5.689126515e-13,
+  "projected": {
+    "mean": 1.65932817046e-06,
+    "se": 8.71443963362e-08
+  },
+  "projected_pairs": [
+    1.6283483776e-06,
+    1.9884480215e-06,
+    1.3210209023e-06,
+    1.0857479849e-06,
+    1.2960429719e-06,
+    9.728916731e-07,
+    2.1096592503e-06,
+    1.8881951177e-06,
+    1.4167573798e-06,
+    1.5341764337e-06,
+    1.8966792423e-06,
+    1.8917027624e-06,
+    1.7390458084e-06,
+    1.8655742604e-06,
+    1.9582688715e-06,
+    1.9566916695e-06
+  ],
+  "relative_log_bits": {
+    "half": {
+      "mean": 0.186321230503,
+      "se": 0.0297698069471
+    },
+    "local": {
+      "mean": 0.0,
+      "se": 0.0
+    },
+    "online": {
+      "mean": 0.244587355358,
+      "se": 0.0296293871388
+    },
+    "pair": {
+      "mean": 0.186205104382,
+      "se": 0.0297525989071
+    },
+    "static": {
+      "mean": 0.187741796043,
+      "se": 0.028782069266
+    },
+    "trust": {
+      "mean": -0.12342727183,
+      "se": 0.0699308432197
+    }
+  },
+  "reserved_trials": 761856,
+  "units": "Mean gain per reader per event. Log scores in bits per recipient block."
+}
