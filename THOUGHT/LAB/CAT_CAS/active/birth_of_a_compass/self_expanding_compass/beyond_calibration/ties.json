@@ -1,0 +1,210 @@
+{
+  "development": "3c2dfe95bd6f239e66b5777391c76c11300ec04ba77833d6c5775f687a8ed1ab",
+  "procedures": [
+    {
+      "checks": 2112,
+      "equivalent": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "inputs": 12096,
+      "positions": 33,
+      "program": 85,
+      "sizes": [
+        6,
+        4,
+        4,
+        4,
+        3,
+        3,
+        5,
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "checks": 1536,
+      "equivalent": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "inputs": 8704,
+      "positions": 24,
+      "program": 87,
+      "sizes": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "checks": 2112,
+      "equivalent": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "inputs": 12096,
+      "positions": 33,
+      "program": 89,
+      "sizes": [
+        6,
+        4,
+        4,
+        4,
+        3,
+        3,
+        5,
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "checks": 1536,
+      "equivalent": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "inputs": 8704,
+      "positions": 24,
+      "program": 91,
+      "sizes": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "checks": 1536,
+      "equivalent": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "inputs": 8704,
+      "positions": 24,
+      "program": 93,
+      "sizes": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "checks": 1536,
+      "equivalent": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "inputs": 8704,
+      "positions": 24,
+      "program": 95,
+      "sizes": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "selected": 85
+}

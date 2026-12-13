@@ -223,6 +223,30 @@ by recombining its own operations, diagnose when those fail and
 retain both assignments where the source contains no distinction.
 Reserve the direct recipe and the evaluation witnesses for controls.
 
+## Beyond the calibration inputs
+
+The [continuation reader](beyond_calibration/REPORT.md) tested 96
+ways of composing earlier operations. It selected a search over
+sign products, a context balance test and a veto on collisions
+between candidate continuations. It solved 95 of 96 normal sources
+on two entirely new input panels per source. The prior procedure
+and the raw pair shortcut solved zero. Linear algebra solved 96
+with fewer bank input readings. On 32 competing pairs the learner
+preserved both assignments and avoided 64 purchases. The shared
+three-bit menu cannot serve both worlds on each of these pairs.
+
+The selection mechanism is now the limit. Six programs had the
+same development outcomes and identical circuits once intermediate
+references were expanded. They required 33 or 24 bank slots in
+total. The chosen program used 33 and later overflowed on a new
+source. Test whether the [current reader](beyond_calibration/model.holo)
+can learn which evidence about its own work predicts future
+limitations and use it to revise how it selects a procedure.
+Keep test cases and the known overflow out of learning. Separate
+a supplied preference for shorter programs from an independently
+learned comparison, and preserve alternatives when they remain
+indistinguishable.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
