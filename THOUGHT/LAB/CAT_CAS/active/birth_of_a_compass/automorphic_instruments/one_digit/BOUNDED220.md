@@ -250,6 +250,29 @@ can favor a different pair. Projecting away a variable can hide
 that discrepancy. A guaranteed error inside the truncated model
 does not bound model error.
 
+### When does the reader need 41 without knowing it?
+
+Fixing 41 at zero is exactly [the 37-only control](t220_ablation.json).
+The 39 completely free cases already worked with that control.
+They show that location and weight resolution differ. They cannot
+show a need to vary 41.
+
+On **115 other states** the location at the center failed the
+fixed threshold with 37 alone and passed after freeing 41.
+Of those, 103 still had two strictly passing weights farther
+than .06 apart. The returned weight missed .03 on 19 of them.
+Of the 34 states where freeing 41 corrected the ranking itself,
+27 still had that ambiguity. One also had a wrong fitted weight.
+
+That example is packet 30 from 214–216, catalogue index 23.
+At $r=215.401017531681$ the 37-only fit gave an error of
+$3.7000\times10^{-5}$ and preferred the higher neighbor.
+With both weights free the center won at $2.1677\times10^{-6}$.
+The fitted 41 was 1.50155. Both independent catalogue estimates
+were about 1.54962. The error .04807 exceeds .03, even though
+the reference pair itself passed. The projection at 41 extended
+from 1.37788 to 1.80847.
+
 ### What transfers
 
 Use a shared bounded fit to ask whether a location is plausible.
