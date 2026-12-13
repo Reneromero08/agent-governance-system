@@ -353,6 +353,16 @@ available prediction gain on a balanced fault, against 45.27% for
 random settings. Learning the baseline from scratch in a second study
 cost 110.5 times a full diagnosis.
 
+[When is a shared shape worth acting on?](forecast_validation/README.md)
+recovers an eleven-site cycle from overlaps in future predictions.
+For a known balanced family, a seven-bit message identifies a shape
+without any shared site names. On 256 fresh events with equal sensor
+budgets, 32 readers using a step rule trained on earlier simulator
+labels recovered 61.29% of the available gain versus 55.76% with
+equal allocation and no messages. A simpler fixed step earned less
+gain but made fewer harmful changes. Stale messages hurt both metrics
+relative to equal allocation under the learned rule.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

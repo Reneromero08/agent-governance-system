@@ -1,0 +1,134 @@
+{
+  "arms": {
+    "adaptive": {
+      "gain": "1031905778793525/14236441372071559168",
+      "harmful": 203,
+      "recovered": 0.612914683,
+      "ties": 0,
+      "versus_equal": {
+        "difference": "279634264668383/42709324116214677504",
+        "gain_se": 4.566551e-07,
+        "harm_diff": -0.004272461,
+        "harm_se": 0.002047413,
+        "losses": 39,
+        "wins": 217
+      },
+      "versus_fixed": {
+        "difference": "744823797804971/170837296464858710016",
+        "gain_se": 1.706041e-07,
+        "harm_diff": 0.003173828,
+        "harm_se": 0.000786587,
+        "losses": 2,
+        "wins": 254
+      }
+    },
+    "equal": {
+      "gain": "2315857789237/35122799437676544",
+      "harmful": 238,
+      "recovered": 0.557550472,
+      "ties": 0,
+      "versus_equal": {
+        "difference": "0",
+        "gain_se": 0.0,
+        "harm_diff": 0.0,
+        "harm_se": 0.0,
+        "losses": 0,
+        "wins": 0
+      },
+      "versus_fixed": {
+        "difference": "-124571086956187/56945765488286236672",
+        "gain_se": 3.787299e-07,
+        "harm_diff": 0.007446289,
+        "harm_se": 0.001973943,
+        "losses": 176,
+        "wins": 80
+      }
+    },
+    "fixed": {
+      "gain": "11638045547717329/170837296464858710016",
+      "harmful": 177,
+      "recovered": 0.576048151,
+      "ties": 0,
+      "versus_equal": {
+        "difference": "124571086956187/56945765488286236672",
+        "gain_se": 3.787299e-07,
+        "harm_diff": -0.007446289,
+        "harm_se": 0.001973943,
+        "losses": 80,
+        "wins": 176
+      },
+      "versus_fixed": {
+        "difference": "0",
+        "gain_se": 0.0,
+        "harm_diff": 0.0,
+        "harm_se": 0.0,
+        "losses": 0,
+        "wins": 0
+      }
+    },
+    "mixture": {
+      "gain": "51107902078379/667333189315854336",
+      "harmful": 369,
+      "recovered": 0.647599871,
+      "ties": 0,
+      "versus_equal": {
+        "difference": "1776651020719/166833297328963584",
+        "gain_se": 4.539519e-07,
+        "harm_diff": 0.015991211,
+        "harm_se": 0.002333403,
+        "losses": 18,
+        "wins": 238
+      },
+      "versus_fixed": {
+        "difference": "1445577384347695/170837296464858710016",
+        "gain_se": 1.652913e-07,
+        "harm_diff": 0.0234375,
+        "harm_se": 0.001685919,
+        "losses": 0,
+        "wins": 256
+      }
+    },
+    "stale": {
+      "gain": "2154696885428557/42709324116214677504",
+      "harmful": 325,
+      "recovered": 0.426603987,
+      "ties": 0,
+      "versus_equal": {
+        "difference": "-220462062094545/14236441372071559168",
+        "gain_se": 4.806351e-07,
+        "harm_diff": 0.010620117,
+        "harm_se": 0.002312372,
+        "losses": 246,
+        "wins": 10
+      },
+      "versus_fixed": {
+        "difference": "-1006419335334367/56945765488286236672",
+        "gain_se": 5.062931e-07,
+        "harm_diff": 0.018066406,
+        "harm_se": 0.002283087,
+        "losses": 249,
+        "wins": 7
+      }
+    }
+  },
+  "correct": 215,
+  "equal_trials": 1280,
+  "events": 256,
+  "hashes": {
+    "deploy_lock.json": "9e42b159389b64c128316c0b6fd8923cf3e505eeb71e9ccca7b18a4c8b40eae6",
+    "score_policy.py": "c0153cad8ae42f27be12a35aecf22ca46cced71f3788b9a2f9efe9ffe6403ca7"
+  },
+  "historical_trials": 589568,
+  "ideal": "73499/621502464",
+  "schedules": 735471,
+  "shared_trials": 1280,
+  "steps": {
+    "10": 1888,
+    "11": 947,
+    "12": 956,
+    "13": 1937,
+    "15": 1074,
+    "16": 1134
+  },
+  "training_prefix_trials": 391168
+}
