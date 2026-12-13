@@ -1,4 +1,4 @@
-"""Build a wormhole_v1 cassette from a flat v1 Qwen .holo file.
+"""Pack flat v1 Qwen factors or decode a packed wormhole_v1 cassette.
 
 For every repeated decoder weight type, the first U factor is retained as an
 anchor.  Later U factors are represented by a k_eff x k_eff transport matrix
@@ -9,6 +9,9 @@ The fidelity report reconstructs weights against the original safetensors
 checkpoint, not merely against the source .holo factors.  Full-row fidelity is
 the default; --fidelity-rows provides a deterministic sampled-row mode for
 quick smoke tests.
+
+Use --decode --input PACKED --output NEW_FLAT to reconstruct on CPU without
+the checkpoint. MERA .L<number> records use a separate codec.
 """
 
 from __future__ import annotations
@@ -17,7 +20,6 @@ import argparse
 import gc
 import json
 import math
-import os
 import re
 import sys
 import time
@@ -27,19 +29,20 @@ from typing import Any
 
 import torch
 import torch.nn.functional as F
-from safetensors import safe_open
 
-_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
-if str(_LAB_ROOT) not in sys.path:
-    sys.path.insert(0, str(_LAB_ROOT))
-from _lib import env_paths  # noqa: E402
+_LAB_ROOT = Path(__file__).resolve().parents[5]
+sys.path.insert(0, str(_LAB_ROOT))
+try:
+    from _lib import env_paths
+    from EIGEN_HOLO.holo.weights.lib import distillation
+finally:
+    sys.path.remove(str(_LAB_ROOT))
 
 HOLO_ROOT = env_paths.lab_root() / "EIGEN_HOLO" / "holo" / "weights"
 LAB_ROOT = env_paths.lab_root()
-DEFAULT_INPUT = HOLO_ROOT / "output" / "qwen_27b_k256.holo"
-DEFAULT_OUTPUT = HOLO_ROOT / "output" / "qwen_27b_wormhole.holo"
-DEFAULT_MODEL = env_paths.models_dir() / "Qwen3.6-27B"
+DEFAULT_INPUT = distillation.flat_qwen_input()
+DEFAULT_OUTPUT = distillation.output_dir("run_wormhole") / "qwen_27b_wormhole.holo"
+DEFAULT_MODEL = env_paths.qwen_27b_dir()
 
 LAYER_FACTOR_RE = re.compile(
     r"^(?P<prefix>.+\.layers\.)(?P<layer>\d+)\."
@@ -47,6 +50,13 @@ LAYER_FACTOR_RE = re.compile(
 )
 ANY_LAYER_RE = re.compile(r"(?:^|\.)layers\.(?P<layer>\d+)(?:\.|$)")
 QUANT_LEVELS = (-1.0, -1.0 / 3.0, 1.0 / 3.0, 1.0)
+PACKING = "four_2bit_codes_per_uint8_lsb_first"
+QUANTIZATION = {
+    "bits": 2,
+    "levels": list(QUANT_LEVELS),
+    "scale": "per_tensor_absmax",
+    "packed": True,
+}
 
 
 def tensor_nbytes(value: Any) -> int:
@@ -147,6 +157,8 @@ class OriginalWeights:
             self.weight_map = json.load(handle)["weight_map"]
 
     def load(self, key: str) -> torch.Tensor:
+        from safetensors import safe_open
+
         shard = self.weight_map.get(key)
         if shard is None:
             raise KeyError(f"original tensor is absent from index: {key}")
@@ -197,6 +209,136 @@ def source_weight_key(input_u_key: str) -> str:
     if not input_u_key.endswith(".U"):
         raise ValueError(input_u_key)
     return input_u_key[:-2]
+
+
+def _check_flat_factors(flat: dict[str, Any]) -> set[int]:
+    """Reject mixed codecs and incomplete pairs before grouping or returning data."""
+    layers = set()
+    for key, value in flat.items():
+        if not isinstance(key, str):
+            raise ValueError("expected string tensor names")
+        if key.endswith((".R", ".R_A", ".R_B", ".res_idx", ".res_max", ".res_q",
+                         ".res_shape", ".res_scale", ".skip")) or re.search(r"\.L?\d+\.U$", key):
+            raise ValueError(f"unexpected transport record in flat factors: {key}")
+        if not key.endswith((".U", ".SVh")):
+            continue
+        base = key.rsplit(".", 1)[0]
+        if key.endswith(".SVh"):
+            if base + ".U" not in flat:
+                raise ValueError(f"missing U for {key}")
+            continue
+        right = flat.get(base + ".SVh")
+        if (not all(isinstance(t, torch.Tensor) and t.is_floating_point() and
+                    t.layout == torch.strided and t.ndim == 2 and t.numel() > 0
+                    for t in (value, right)) or value.shape[1] != right.shape[0]):
+            raise ValueError(f"invalid U/SVh pair for {base}")
+        if parsed := parse_factor_key(key):
+            layers.add(parsed[0])
+    return layers
+
+
+def _layer_list(value: Any, name: str) -> list[int]:
+    if (not isinstance(value, list) or any(type(i) is not int or i < 0 for i in value)
+            or value != sorted(set(value))):
+        raise ValueError(f"expected increasing nonnegative layer IDs in {name}")
+    return value
+
+
+def _read_packed(cassette: dict[str, Any], *, expand: bool) -> dict[str, Any]:
+    """Consume precisely the declared records. Validation can skip expanding the chain."""
+    if not isinstance(cassette, dict) or cassette.get("_format") != "wormhole_v1":
+        raise ValueError("expected a packed wormhole_v1 cassette")
+    config = cassette.get("_config")
+    if (not isinstance(config, dict) or config.get("format") != "wormhole_v1"
+            or config.get("quantization") != QUANTIZATION
+            or type(cassette.get("_k")) is not int or cassette["_k"] < 0
+            or cassette["_k"] != config.get("k")
+            or not isinstance(config.get("wormhole_groups"), dict)):
+        raise ValueError("invalid wormhole_v1 metadata or quantization")
+    selected = set(_layer_list(config.get("selected_layers"), "selected_layers"))
+    remaining = cassette.copy()
+    for key in ("_format", "_k", "_config"):
+        remaining.pop(key)
+    flat = {}
+    covered = set()
+
+    def take(key, shape=None, dtype=None):
+        value = remaining.pop(key, None)
+        if (not isinstance(value, torch.Tensor) or value.device.type != "cpu"
+                or value.layout != torch.strided or (shape is not None and value.shape != shape)
+                or (dtype is not None and value.dtype != dtype)):
+            raise ValueError(f"missing or invalid tensor {key}")
+        if dtype is None and (value.ndim != 2 or not value.numel() or not value.is_floating_point()):
+            raise ValueError(f"invalid factor {key}")
+        if value.is_floating_point() and not torch.isfinite(value.float()).all():
+            raise ValueError(f"non-finite tensor {key}")
+        return value
+
+    for wt, meta in config["wormhole_groups"].items():
+        if not isinstance(wt, str) or not wt or not isinstance(meta, dict):
+            raise ValueError("invalid wormhole group")
+        layers = _layer_list(meta.get("layers"), wt)
+        names = meta.get("source_u_keys")
+        if (len(layers) < 2 or meta.get("first_layer") != layers[0]
+                or not isinstance(names, dict) or names.keys() != set(map(str, layers))
+                or meta.get("residual_packing") != PACKING):
+            raise ValueError(f"inconsistent layer metadata for {wt}")
+        covered.update(layers)
+        anchor = take(f"{wt}.{layers[0]}.U")
+        shared = take(f"{wt}.SVh")
+        shape = tuple(anchor.shape)
+        rank = shape[1]
+        if (shared.shape[0] != rank or meta.get("k_eff") != rank
+                or meta.get("u_shape") != list(shape) or meta.get("residual_shape") != list(shape)
+                or meta.get("svh_shape") != list(shared.shape)):
+            raise ValueError(f"inconsistent factor dimensions for {wt}")
+        if expand:
+            current, right = anchor.float(), shared.float()
+        for layer in layers:
+            source = names[str(layer)]
+            if not isinstance(source, str) or parse_factor_key(source) != (layer, wt, "U"):
+                raise ValueError(f"invalid source key for {wt} layer {layer}")
+            svh = source_weight_key(source) + ".SVh"
+            if source in cassette or svh in cassette:
+                raise ValueError(f"duplicate stored and decoded factors for {source}")
+            if layer != layers[0]:
+                prefix = f"{wt}.{layer}"
+                rotation = take(prefix + ".R", (rank, rank), torch.bfloat16)
+                size = take(prefix + ".res_shape", (2,), torch.int32)
+                packed = take(prefix + ".res_q", ((anchor.numel() + 3) // 4,), torch.uint8)
+                scale = take(prefix + ".res_scale", (), torch.float32)
+                if tuple(size.tolist()) != shape or scale.item() < 0:
+                    raise ValueError(f"invalid residual shape or scale for {prefix}")
+                tail = anchor.numel() % 4
+                if tail and packed[-1].item() >> (2 * tail):
+                    raise ValueError(f"nonzero padding in {prefix}.res_q")
+                if expand:
+                    codes = unpack_2bit(packed, shape, anchor.device)
+                    # Follow the preceding decoded layer, including all earlier residuals.
+                    current = current @ rotation.float() + current.new_tensor(QUANT_LEVELS)[codes.long()] * scale
+                    if not torch.isfinite(current).all():
+                        raise ValueError(f"non-finite reconstruction for {source}")
+            if expand:
+                flat[source], flat[svh] = current, right
+
+    if covered | _check_flat_factors(remaining) != selected:
+        raise ValueError("selected layer inventory differs from packed and passthrough records")
+    flat.update(remaining)
+    flat["_config"] = {key: value for key, value in config.items()
+                       if key not in {"wormhole_groups", "quantization", "selected_layers",
+                                      "source_holo", "source_model", "limit_layers"}}
+    flat["_config"]["format"] = "holo_weights_v1"
+    return flat
+
+
+def decode_packed_wormhole(cassette: dict[str, Any]) -> dict[str, Any]:
+    """Restore flat source names with FP32 decoded factors and untouched passthrough data."""
+    return _read_packed(cassette, expand=True)
+
+
+def load_packed_wormhole(path: str | Path) -> dict[str, Any]:
+    """Read a local packed file on CPU. Source paths in metadata are never opened."""
+    return decode_packed_wormhole(torch.load(path, map_location="cpu", weights_only=True, mmap=True))
 
 
 def copy_passthrough_group(
@@ -250,20 +392,28 @@ def build_wormhole(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, 
     print(f"Model:       {model_dir}")
     print(f"Device:      {device}")
     print("Loading flat v1 .holo ...", flush=True)
-    holo = torch.load(input_path, map_location="cpu", weights_only=False, mmap=True)
+    holo = torch.load(input_path, map_location="cpu", weights_only=True, mmap=True)
     if not isinstance(holo, dict):
         raise TypeError("input .holo must contain a dictionary")
+    source_config = holo.get("_config", {})
+    if (not isinstance(source_config, dict)
+            or source_config.get("format") not in (None, "holo_weights_v1")
+            or holo.get("_format") not in (None, "holo_weights_v1")):
+        raise ValueError("expected flat v1 input factors")
+    discovered_layers = _check_flat_factors(holo)
+    if not discovered_layers:
+        raise ValueError("no flat decoder layer factors found")
 
     groups: dict[str, dict[int, dict[str, tuple[str, torch.Tensor]]]] = defaultdict(
         lambda: defaultdict(dict)
     )
-    discovered_layers: set[int] = set()
     for key, value in holo.items():
         parsed = parse_factor_key(key)
         if parsed is None or not isinstance(value, torch.Tensor):
             continue
         layer, weight_type, factor = parsed
-        discovered_layers.add(layer)
+        if factor in groups[weight_type][layer]:
+            raise ValueError(f"duplicate factor for {weight_type} layer {layer}: {key}")
         groups[weight_type][layer][factor] = (key, value)
 
     selected_layers = sorted(discovered_layers)
@@ -278,8 +428,7 @@ def build_wormhole(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, 
     output: dict[str, Any] = {}
     consumed_keys: set[str] = set()
     original_reader = OriginalWeights(model_dir) if args.fidelity_samples > 0 else None
-    source_config = holo.get("_config", {})
-    source_k = int(source_config.get("k", 0)) if isinstance(source_config, dict) else 0
+    source_k = int(source_config.get("k", 0))
 
     stats: dict[str, Any] = {
         "groups_compressed": 0,
@@ -338,7 +487,7 @@ def build_wormhole(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, 
             "svh_shape": list(shared_svh.shape),
             "k_eff": k_eff,
             "residual_shape": [m, k_eff],
-            "residual_packing": "four_2bit_codes_per_uint8_lsb_first",
+            "residual_packing": PACKING,
             "source_u_keys": {str(layer): entries[layer]["U"][0] for layer in layers},
         }
 
@@ -436,6 +585,8 @@ def build_wormhole(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, 
         if args.limit_layers > 0 and layer_match is not None:
             if int(layer_match.group("layer")) not in selected_layer_set:
                 continue
+        if key in output:
+            raise ValueError(f"passthrough key collides with packed record: {key}")
         output[key] = value
 
     input_config = dict(source_config) if isinstance(source_config, dict) else {}
@@ -447,12 +598,7 @@ def build_wormhole(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, 
             "k": source_k,
             "limit_layers": args.limit_layers,
             "selected_layers": selected_layers,
-            "quantization": {
-                "bits": 2,
-                "levels": list(QUANT_LEVELS),
-                "scale": "per_tensor_absmax",
-                "packed": True,
-            },
+            "quantization": dict(QUANTIZATION, levels=list(QUANT_LEVELS)),
             "wormhole_groups": stats["group_meta"],
         }
     )
@@ -463,35 +609,16 @@ def build_wormhole(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, 
 
 
 def validate_output(output: dict[str, Any], stats: dict[str, Any]) -> None:
-    if output.get("_format") != "wormhole_v1":
-        raise ValueError("missing wormhole_v1 format marker")
-
-    residual_keys = [key for key in output if key.endswith(".res_q")]
-    if len(residual_keys) != stats["rotations"]:
+    _read_packed(output, expand=False)
+    if sum(key.endswith(".res_q") for key in output) != stats["rotations"]:
         raise ValueError("one packed residual is required per rotation")
 
-    for residual_key in residual_keys:
-        prefix = residual_key[: -len(".res_q")]
-        packed = output[residual_key]
-        shape_tensor = output[f"{prefix}.res_shape"]
-        shape = tuple(int(value) for value in shape_tensor.tolist())
-        expected_bytes = (math.prod(shape) + 3) // 4
-        if packed.dtype != torch.uint8 or packed.numel() != expected_bytes:
-            raise ValueError(
-                f"invalid packed residual {residual_key}: "
-                f"dtype={packed.dtype} bytes={packed.numel()} expected={expected_bytes}"
-            )
-        # Exercise the decoder path without retaining the unpacked tensor.
-        decoded = unpack_2bit(packed, shape, torch.device("cpu"))
-        if decoded.min().item() < 0 or decoded.max().item() > 3:
-            raise ValueError(f"out-of-range residual code in {residual_key}")
-        del decoded
 
-
-def parse_args() -> argparse.Namespace:
+def parse_args(argv=None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", default=str(DEFAULT_INPUT))
-    parser.add_argument("--output", default=str(DEFAULT_OUTPUT))
+    parser.add_argument("--decode", action="store_true", help="Expand a packed cassette into flat v1 factors")
+    parser.add_argument("--input")
+    parser.add_argument("--output", help="New file. Existing files are never overwritten.")
     parser.add_argument("--model-dir", default=str(DEFAULT_MODEL))
     parser.add_argument(
         "--limit-layers",
@@ -520,7 +647,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--fidelity-row-chunk", type=int, default=256)
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     parser.add_argument("--progress-every", type=int, default=8)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.decode and not (args.input and args.output):
+        parser.error("--decode requires --input and --output")
+    args.input = args.input or str(DEFAULT_INPUT)
+    args.output = args.output or str(DEFAULT_OUTPUT)
     for name in (
         "limit_layers",
         "fidelity_samples",
@@ -533,13 +664,22 @@ def parse_args() -> argparse.Namespace:
     return args
 
 
-def main() -> None:
-    args = parse_args()
+def main(argv=None) -> None:
+    args = parse_args(argv)
     input_path = Path(args.input)
     output_path = Path(args.output)
     if not input_path.is_file():
         raise FileNotFoundError(f"input .holo not found: {input_path}")
-    if not (Path(args.model_dir) / "model.safetensors.index.json").is_file():
+    if output_path.exists() or output_path.is_symlink():
+        raise FileExistsError(output_path)
+    if args.decode:
+        flat = load_packed_wormhole(input_path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        with output_path.open("xb") as stream:
+            torch.save(flat, stream)
+        print(f"Decoded flat v1 factors to {output_path}")
+        return
+    if args.fidelity_samples and not (Path(args.model_dir) / "model.safetensors.index.json").is_file():
         raise FileNotFoundError(f"original model index not found under: {args.model_dir}")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -548,10 +688,9 @@ def main() -> None:
     validate_output(output, stats)
 
     logical_bytes = sum(tensor_nbytes(value) for value in output.values())
-    temporary = output_path.with_name(f".{output_path.name}.tmp-{os.getpid()}")
     print(f"Saving:      {output_path}", flush=True)
-    torch.save(output, temporary)
-    os.replace(temporary, output_path)
+    with output_path.open("xb") as stream:
+        torch.save(output, stream)
 
     input_size = input_path.stat().st_size
     output_size = output_path.stat().st_size

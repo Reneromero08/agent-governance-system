@@ -27,17 +27,17 @@ from safetensors import safe_open
 from pathlib import Path
 
 # ---- Config ----
-MODEL_DIR = os.environ.get(
-    "THOUGHT_GGUF_MODEL_DIR", r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B"
-)
+_lab = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _lab)
+try:
+    from EIGEN_HOLO.holo.weights.lib import distillation as shared
+finally:
+    sys.path.remove(_lab)
+
+
+MODEL_DIR = os.environ.get("THOUGHT_GGUF_MODEL_DIR") or str(shared.env_paths.qwen_27b_dir())
 INDEX_PATH = os.path.join(MODEL_DIR, "model.safetensors.index.json")
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-_MODELS_OVERRIDE = os.environ.get("THOUGHT_MODELS_DIR")
-OUTPUT_DIR = (
-    Path(_MODELS_OVERRIDE)
-    if _MODELS_OVERRIDE
-    else REPO / "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth"
-)
+OUTPUT_DIR = shared.output_dir("distill_flash")
 OUTPUT_PATH = str(OUTPUT_DIR / "qwen_27b_catalytic_k256.holo")
 RANK_K = 256
 OVERSAMPLE_P = 10  # extra dimensions for numerical stability
@@ -45,67 +45,7 @@ GPU_BATCH = 4096   # batch rows for GPU matmul
 MAX_M_GPU = 20000  # if m > this, chunk the FJLT
 
 
-def randomized_svd(W, k, p=OVERSAMPLE_P, n_power_iter=2,
-                  device='cuda' if torch.cuda.is_available() else 'cpu'):
-    """
-    Randomized SVD with power iteration for accuracy.
-    
-    Algorithm (Halko et al., 2011, with power iteration):
-      1. Omega ~ N(0,1) [n, k+p]
-      2. Y = W @ Omega [m, k+p]
-      3. Power iter q=2: Y = (W @ W^T)^q @ Y  (converges to dominant subspace)
-      4. Q = QR(Y) [m, k+p]
-      5. B = Q^T @ W [k+p, n]
-      6. SVD(B) -> Ub, Sb, Vhb
-      7. U = Q @ Ub; truncate to k
-    
-    Returns: Uk [m,k], Sk [k], Vhk [k,n]
-    """
-    m, n = W.shape
-    kp = min(k + p, min(m, n))
-    
-    # Step 1: Random projection
-    torch.manual_seed(42)
-    Omega = torch.randn(n, kp, device=device, dtype=torch.float32)
-    
-    # Step 2: Y = W @ Omega
-    W_gpu = W.to(device)
-    Y = W_gpu @ Omega  # [m, kp]
-    del Omega
-    
-    # Step 3: Power iteration with re-orthogonalization
-    for _ in range(n_power_iter):
-        Y = W_gpu @ (W_gpu.T @ Y)  # [m, kp]
-        Y, _ = torch.linalg.qr(Y)  # re-orthogonalize to prevent mode collapse
-    
-    # Step 4: QR decomposition
-    Q, _ = torch.linalg.qr(Y)  # [m, kp]
-    del Y
-    
-    # Step 5: B = Q^T @ W
-    if m > 50000:
-        B = torch.zeros(kp, n, device=device)
-        chunk = 4096
-        for i in range(0, m, chunk):
-            end = min(i + chunk, m)
-            B += Q[i:end, :].T @ W_gpu[i:end, :]
-    else:
-        B = Q.T @ W_gpu  # [kp, n]
-    
-    # Step 6: SVD of small B
-    B_cpu = B.cpu()
-    Ub, Sb, Vhb = torch.linalg.svd(B_cpu, full_matrices=False)
-    
-    # Step 7: Project and truncate
-    Ukp = Ub[:, :kp].to(device)
-    U = (Q @ Ukp)[:, :k].cpu()
-    Sk = Sb[:k].cpu()
-    Vhk = Vhb[:k, :].cpu()
-    
-    del W_gpu, Q, Ub, Ukp, B_cpu
-    torch.cuda.empty_cache()
-    
-    return U, Sk, Vhk
+randomized_svd = shared.randomized_svd
 
 
 def compress_to_holo(W, k=RANK_K, wt_type=""):
@@ -232,6 +172,7 @@ def embed_standalone(all_holo, index_path, model_dir):
 
 
 def main():
+    shared.check_new(OUTPUT_PATH)
     DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
     print(f"Distill FLASH v7 | Rank={RANK_K} | Device={DEVICE} | Randomized SVD")
     print(f"Model: {MODEL_DIR}")
@@ -262,9 +203,8 @@ def main():
     print("\nEmbedding standalone params...")
     all_holo = embed_standalone(all_holo, INDEX_PATH, MODEL_DIR)
     
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     print(f"\nSaving {OUTPUT_PATH}...")
-    torch.save(all_holo, OUTPUT_PATH)
+    shared.save_new(all_holo, OUTPUT_PATH)
     gb = os.path.getsize(OUTPUT_PATH) / 1024**3
     holo_keys = len(all_holo)
     print(f"Done! {gb:.2f} GB | {tt:.0f}s | {holo_keys} keys | "

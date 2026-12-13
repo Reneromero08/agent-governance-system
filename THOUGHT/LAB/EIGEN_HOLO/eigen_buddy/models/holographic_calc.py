@@ -12,14 +12,19 @@ Phase signatures (locked from ROADMAP_2_2):
 Reference: HANDOFF_V2.md Track A, ROADMAP_2_UPDATE.md Track C
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time
-torch.manual_seed(42); random.seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
 import sys; from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent.parent))
-from core.engine import NativeEigenCore
+if __package__ and "." in __package__:
+    from ..core.engine import NativeEigenCore
+else:
+    sys.path.insert(0, str(Path(__file__).parent.parent))
+    from core.engine import NativeEigenCore
 
 OPS = {'+': 0.0, '-': math.pi, '*': math.pi/2, '/': -math.pi/2}
 OP_LIST = ['+', '-', '*', '/']
-DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+def _device():
+    return torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 
 def alpha_d(d):
@@ -241,6 +246,7 @@ class HoloSystemCalc(nn.Module):
 
 def test_basic_arithmetic():
     """Train HolographicCalc on +,-,*,/ with phase-encoded inputs. Test zero-shot on unseen values."""
+    DEVICE = _device()
     print("=" * 60)
     print("TRACK A: HOLOGRAPHIC ARITHMETIC — Born rule output, zero embeddings")
     print("=" * 60)
@@ -339,6 +345,7 @@ def test_modular_arithmetic():
     """Track A+B: Holographic modular arithmetic with dynamic normalization.
     Train on mod 2-8. Test on unseen mod 11, 13, 17, 19.
     """
+    DEVICE = _device()
     print("\n" + "=" * 60)
     print("TRACK A+B: MODULAR ARITHMETIC — holographic + dynamic norm + discrete mod embedding")
     print("=" * 60)
@@ -405,6 +412,7 @@ def test_modular_arithmetic():
 
 def test_system_solver():
     """Track A: 2x2 linear system with holographic encoding + classification heads."""
+    DEVICE = _device()
     print("\n" + "=" * 60)
     print("TRACK A: 2x2 LINEAR SYSTEMS — holographic encoding + classification")
     print("=" * 60)
@@ -466,6 +474,7 @@ def test_alpha_invariant():
 
 def test_phase_encoding_zero_shot():
     """Pure zero-shot: feed phase-encoded values through UNTRAINED Core."""
+    DEVICE = _device()
     print("\n" + "=" * 60)
     print("ZERO-SHOT: Untrained Core with holographic phase encoding")
     print("=" * 60)

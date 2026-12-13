@@ -31,9 +31,6 @@ try:
     HAS_TRANSFORMERS = True
 except ImportError:
     HAS_TRANSFORMERS = False
-    print("ERROR: transformers library not installed")
-    print("Run: pip install transformers accelerate")
-    sys.exit(1)
 
 # =============================================================================
 # PHRASE ANCHORS (50% words, 50% phrases)

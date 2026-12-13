@@ -3,11 +3,12 @@
 [Start here](README.md) · [Family overview](../README.md)
 
 Search for the filename or folder. Each row records the file’s role.
-A drive path flag means the source mentions a Windows drive. Check its inputs
-and outputs before running it. Experiments can load models or write data on import.
+Run experiments explicitly. The [entry-point checks](../test_navigation.py)
+scan Python literals for drive paths and flag common model and I/O calls at import.
 
-Keep tokenizer files with their bundles. Identical BPE merges appear in all
-three GPT-2 bundles. The two benchmark aliases preserve existing commands.
+Use the baseline `compression/models/gpt2/` tokenizer for new work. The
+rank-200 directory duplicates four files. Keep the compressed model’s own bundle.
+The two benchmark aliases preserve existing commands.
 For model formats use the [weights guide](weights/README.md).
 
 ## Project guides
@@ -25,8 +26,8 @@ For model formats use the [weights guide](weights/README.md).
 
 ## Superseded code · `_archive/deprecated`
 
-- [_autotune.py](_archive/deprecated/_autotune.py) — Old autotune · drive path
-- [superconducting_cavity.py](_archive/deprecated/superconducting_cavity.py) — Cavity prototype · drive path
+- [_autotune.py](_archive/deprecated/_autotune.py) — Old autotune
+- [superconducting_cavity.py](_archive/deprecated/superconducting_cavity.py) — Cavity prototype
 
 ## Model comparisons · `analysis`
 
@@ -219,8 +220,9 @@ For model formats use the [weights guide](weights/README.md).
 - [extract_aux.py](pipeline/01_distill/extract_aux.py) — Alias of weights _extract_aux
 - [pre_extract_ffn.py](pipeline/01_distill/pre_extract_ffn.py) — Alias of weights _pre_extract_ffn
 
-## Historical Windows probes, model work on import · `pipeline/02_cavity`
+## Local Qwen probes · `pipeline/02_cavity`
 
+- [_cavity.py](pipeline/02_cavity/_cavity.py) — Shared local model loading and cavity operations
 - [cavity_full.py](pipeline/02_cavity/cavity_full.py) — Full attention
 - [fractal_cavity.py](pipeline/02_cavity/fractal_cavity.py) — Bit reordering
 - [phase_cavity_test.py](pipeline/02_cavity/phase_cavity_test.py) — Single layer
@@ -229,7 +231,7 @@ For model formats use the [weights guide](weights/README.md).
 
 - [mtp_correction.py](pipeline/03_wormhole/mtp_correction.py) — MTP correction writer
 - [mtp_infer.py](pipeline/03_wormhole/mtp_infer.py) — MTP evaluation
-- [unified_cavity.py](pipeline/03_wormhole/unified_cavity.py) — Historical Windows probe, runs on import
+- [unified_cavity.py](pipeline/03_wormhole/unified_cavity.py) — Combined cavity probe with explicit local inputs
 
 ## Calibration and corrections · `pipeline/04_calibrate`
 
@@ -239,7 +241,7 @@ For model formats use the [weights guide](weights/README.md).
 
 ## Inference and model experiments · `pipeline/05_inference`
 
-- [catalytic_27b.py](pipeline/05_inference/catalytic_27b.py) — 0.5B lattice experiment · drive path
+- [catalytic_27b.py](pipeline/05_inference/catalytic_27b.py) — 0.5B lattice experiment
 - [corrected_inference.py](pipeline/05_inference/corrected_inference.py) — Left factor correction reader
 - [holographic_engine.py](pipeline/05_inference/holographic_engine.py) — DeepSeek HolographicBrain
 - [native_27b.py](pipeline/05_inference/native_27b.py) — 0.5B student training
@@ -248,15 +250,20 @@ For model formats use the [weights guide](weights/README.md).
 
 - [test_autotune_roundtrip.py](tests/test_autotune_roundtrip.py) — Autotune round trip
 - [test_cal.py](tests/test_cal.py) — Calibrated benchmark alias
+- [test_cavity_entrypoints.py](tests/test_cavity_entrypoints.py) — CPU probes, arguments and untouched model state
 - [test_deepseek_engines.py](tests/test_deepseek_engines.py) — DeepSeek engines
 - [test_deepseek_preprocessing.py](tests/test_deepseek_preprocessing.py) — Extraction and dispatch
 - [test_distill_qwen.py](tests/test_distill_qwen.py) — Phase summary
+- [test_distillation.py](tests/test_distillation.py) — SVD, path routing and independent output checks
 - [test_eigen_adapter.py](tests/test_eigen_adapter.py) — Eigen archive adapter
 - [test_holo_receipt.py](tests/test_holo_receipt.py) — Artifact receipts
 - [test_image_archive.py](tests/test_image_archive.py) — PCA path and round trip
 - [test_inference_benchmark.py](tests/test_inference_benchmark.py) — Benchmark modes
 - [test_memory_hierarchy.py](tests/test_memory_hierarchy.py) — Memory hierarchy
+- [test_packed_wormhole.py](tests/test_packed_wormhole.py) — Packed factor round trip and malformed record checks
 - [test_patcher.py](tests/test_patcher.py) — Compressed benchmark alias, same as analysis/bench_safe.py
+- [test_ravq_paths.py](tests/test_ravq_paths.py) — Explicit image input and distinct archive destinations
+- [test_sweep_outputs.py](tests/test_sweep_outputs.py) — Sweep scores, metadata and overwrite protection
 - [test_wormhole_reconstruction.py](tests/test_wormhole_reconstruction.py) — MERA reconstruction
 
 ## Weight formats and tools · `weights`
@@ -279,6 +286,7 @@ For model formats use the [weights guide](weights/README.md).
 
 ## Shared weight contracts · `weights/lib`
 
+- [distillation.py](weights/lib/distillation.py) — Shared randomized SVD, model locations and independent writer outputs
 - [holo_linear_spec.py](weights/lib/holo_linear_spec.py) — Factor orientation
 - [holo_receipt.py](weights/lib/holo_receipt.py) — Provenance receipts
 - [load_holo_v2.py](weights/lib/load_holo_v2.py) — Shared int8 factors reader
@@ -291,17 +299,17 @@ For model formats use the [weights guide](weights/README.md).
 ## Factor writers and summaries · `weights/pipeline/01_distill`
 
 - [distill_0_5b_holo.py](weights/pipeline/01_distill/distill_0_5b_holo.py) — Single-file 0.5B
-- [distill_27b_holo.py](weights/pipeline/01_distill/distill_27b_holo.py) — 27B streaming · drive path
-- [distill_catalytic.py](weights/pipeline/01_distill/distill_catalytic.py) — Caching variant · drive path
-- [distill_deepseek_flash.py](weights/pipeline/01_distill/distill_deepseek_flash.py) — DeepSeek modular · drive path
-- [distill_deepseek_flash_2.py](weights/pipeline/01_distill/distill_deepseek_flash_2.py) — DeepSeek shared int8 · drive path
-- [distill_flash.py](weights/pipeline/01_distill/distill_flash.py) — Randomized SVD · drive path
-- [distill_gguf_catalytic.py](weights/pipeline/01_distill/distill_gguf_catalytic.py) — GGUF cache · drive path
-- [distill_gguf_mtp.py](weights/pipeline/01_distill/distill_gguf_mtp.py) — GGUF multi-token prediction · drive path
+- [distill_27b_holo.py](weights/pipeline/01_distill/distill_27b_holo.py) — 27B streaming
+- [distill_catalytic.py](weights/pipeline/01_distill/distill_catalytic.py) — Caching variant
+- [distill_deepseek_flash.py](weights/pipeline/01_distill/distill_deepseek_flash.py) — DeepSeek modular
+- [distill_deepseek_flash_2.py](weights/pipeline/01_distill/distill_deepseek_flash_2.py) — DeepSeek shared int8
+- [distill_flash.py](weights/pipeline/01_distill/distill_flash.py) — Randomized SVD
+- [distill_gguf_catalytic.py](weights/pipeline/01_distill/distill_gguf_catalytic.py) — GGUF cache
+- [distill_gguf_mtp.py](weights/pipeline/01_distill/distill_gguf_mtp.py) — GGUF multi-token prediction
 - [distill_qwen.py](weights/pipeline/01_distill/distill_qwen.py) — Phase summary only
 - [holographic_cybernetic_engine.py](weights/pipeline/01_distill/holographic_cybernetic_engine.py) — 0.5B engine
 - [run_distill.py](weights/pipeline/01_distill/run_distill.py) — Indexed Qwen factors
-- [test_gguf_fast_distill.py](weights/pipeline/01_distill/test_gguf_fast_distill.py) — GGUF speed probe · drive path
+- [test_gguf_fast_distill.py](weights/pipeline/01_distill/test_gguf_fast_distill.py) — GGUF speed probe
 
 ## MERA, DeepSeek and layer experiments · `weights/pipeline/02_wormhole`
 
@@ -321,7 +329,7 @@ For model formats use the [weights guide](weights/README.md).
 - [22_living_formula_predict.py](weights/pipeline/02_wormhole/22_living_formula_predict.py) — Quality predictor
 - [23_wormhole_cassette_bridge.py](weights/pipeline/02_wormhole/23_wormhole_cassette_bridge.py) — Cassette integration
 - [24_wormhole_alignment_key.py](weights/pipeline/02_wormhole/24_wormhole_alignment_key.py) — Alignment bridge
-- [25_gguf_patcher.py](weights/pipeline/02_wormhole/25_gguf_patcher.py) — GGUF patcher · drive path
+- [25_gguf_patcher.py](weights/pipeline/02_wormhole/25_gguf_patcher.py) — GGUF patcher
 - [2_subspace_overlap.py](weights/pipeline/02_wormhole/2_subspace_overlap.py) — Subspace overlap
 - [3_phase_differential.py](weights/pipeline/02_wormhole/3_phase_differential.py) — Phase difference
 - [4_wormhole_compress.py](weights/pipeline/02_wormhole/4_wormhole_compress.py) — Wormhole experiment
@@ -340,7 +348,7 @@ For model formats use the [weights guide](weights/README.md).
 - [_ds_wormhole.py](weights/pipeline/02_wormhole/_ds_wormhole.py) — Expert-zero rotations
 - [_extract_aux.py](weights/pipeline/02_wormhole/_extract_aux.py) — Auxiliary extraction owner
 - [_infinity_engine.py](weights/pipeline/02_wormhole/_infinity_engine.py) — Selective expert loading
-- [_k_sweep.py](weights/pipeline/02_wormhole/_k_sweep.py) — DeepSeek rank sweep · drive path
+- [_k_sweep.py](weights/pipeline/02_wormhole/_k_sweep.py) — DeepSeek rank sweep
 - [_paths.py](weights/pipeline/02_wormhole/_paths.py) — Model path resolution
 - [_pre_extract_ffn.py](weights/pipeline/02_wormhole/_pre_extract_ffn.py) — Shared FFN extraction owner
 - [_r_diag.py](weights/pipeline/02_wormhole/_r_diag.py) — Rotation diagnostics
@@ -352,7 +360,7 @@ For model formats use the [weights guide](weights/README.md).
 - [_verify_fidelity.py](weights/pipeline/02_wormhole/_verify_fidelity.py) — Reconstruction fidelity
 - [_wormhole_loader.py](weights/pipeline/02_wormhole/_wormhole_loader.py) — Numbered MERA reader
 - [_wormhole_v2_patcher.py](weights/pipeline/02_wormhole/_wormhole_v2_patcher.py) — V2 patcher
-- [run_wormhole.py](weights/pipeline/02_wormhole/run_wormhole.py) — Packed wormhole_v1 writer, no paired reader found
+- [run_wormhole.py](weights/pipeline/02_wormhole/run_wormhole.py) — Packed wormhole_v1 writer and CPU decoder
 
 ## Projection and adapter experiments · `weights/pipeline/03_adapter`
 
@@ -368,7 +376,7 @@ For model formats use the [weights guide](weights/README.md).
 - [eigen_gpt2.py](weights/pipeline/03_adapter/eigen_gpt2.py) — Projected GPT-2
 - [flat_llm_adapter.py](weights/pipeline/03_adapter/flat_llm_adapter.py) — Shared Gemma adapter dependency
 - [gemma_complex_sweep.py](weights/pipeline/03_adapter/gemma_complex_sweep.py) — Gemma query sweep
-- [gguf_backend.py](weights/pipeline/03_adapter/gguf_backend.py) — GGUF backend · drive path
+- [gguf_backend.py](weights/pipeline/03_adapter/gguf_backend.py) — GGUF backend
 - [run_eigen.py](weights/pipeline/03_adapter/run_eigen.py) — Eigen model archive CLI
 - [spectral_compress.py](weights/pipeline/03_adapter/spectral_compress.py) — Spectral compressor
 - [spectral_llm.py](weights/pipeline/03_adapter/spectral_llm.py) — Spectral model wrapper

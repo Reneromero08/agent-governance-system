@@ -1,4 +1,5 @@
 """Check both file catalogs and their sources without importing experiments."""
+import ast
 from collections import Counter
 from hashlib import sha256
 import json
@@ -94,6 +95,48 @@ def test_guide_links():
     assert docs == visited, sorted(docs - visited)
 
 
+def test_experiment_entrypoints():
+    """Catch drive literals and common expensive operations during import."""
+    actions = set("""
+        from_pretrained load load_file save save_pretrained load_model open connect
+        load_dataset download snapshot_download mkdir makedirs write_text write_bytes
+        fit train Adam AdamW seed set_seed manual_seed cuda set_device to_empty
+        empty_cache set_num_threads set_num_interop_threads parse_args exit main
+    """.split())
+    errors = []
+    for path in sorted(_files()):
+        if path.suffix not in {".py", ".pyw"}:
+            continue
+        tree = ast.parse(path.read_bytes(), filename=str(path))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                if re.search(r"\b[A-Za-z]:[\\/]", node.value):
+                    errors.append((path, node.lineno, "drive path"))
+        # Keep decorators, default arguments, class bodies and '__main__' else clauses.
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                node.body = []
+            elif isinstance(node, ast.If) and ast.unparse(node.test) == "__name__ == '__main__'":
+                node.body = []
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call):
+                name = ast.unparse(node.func).rsplit(".", 1)[-1]
+                if name in actions:
+                    errors.append((path, node.lineno, name))
+    assert not errors, errors
+
+
+def test_repository_import_roots():
+    """Lab and repository imports have different roots in the same checkout."""
+    pattern = re.compile(r"^(PROJECT_ROOT|_REPO_ROOT|_LAB_ROOT|_LAB) = Path\(__file__\)\.resolve\(\)\.parents\[(\d+)\]", re.M)
+    for path in _files():
+        if path.suffix != ".py":
+            continue
+        for name, depth in pattern.findall(path.read_text(encoding="utf-8")):
+            expected = LAB if name.startswith("_LAB") else LAB.parents[1]
+            assert path.parents[int(depth)] == expected, (path, name, expected)
+
+
 def test_native_sources():
     manifest = FAMILY / "holo/weights/native/CANONICAL_POINTERS.json"
     rows = json.loads(manifest.read_text())["pointers"]
@@ -109,5 +152,7 @@ if __name__ == "__main__":
     test_catalogs()
     test_routing()
     test_guide_links()
+    test_experiment_entrypoints()
+    test_repository_import_roots()
     test_native_sources()
     print(f"Verified {len(_files())} files, project routing, Markdown links and native source hashes.")

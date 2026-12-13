@@ -9,7 +9,8 @@ Test: train on addition, corrupt 20% of memory AND computation weights.
 Target: >90% accuracy retained (vs <15% for standard model).
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time
-torch.manual_seed(42); random.seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
 
 # ---- Holographic Memory: token = sum of outer products ----
 class HolographicEmbedding(nn.Module):
@@ -91,78 +92,81 @@ class EnsembleStandardModel(nn.Module):
         votes = torch.stack([c(a_tok, op_tok, b_tok) for c in self.copies], dim=0)
         return votes.mean(dim=0)
 
-# ---- Test ----
-max_val = 30
-data = []
-for _ in range(3000):
-    a = random.randint(0, max_val); b = random.randint(0, max_val)
-    data.append((a, 0, b, a + b))
-random.shuffle(data)
-tr, te = data[:2400], data[2400:]
-max_res = max_val * 2
 
-print("=" * 60)
-print("HOLOGRAPHIC MEMORY + ENSEMBLE vs STANDARD")
-print("20% corruption of ALL weights")
-print("=" * 60)
+if __name__ == "__main__":
 
-for name, mcls, kwargs in [
-    ("ENSEMBLE x16", EnsembleStandardModel, {'n_copies': 16}),
-    ("ENSEMBLE x4", EnsembleStandardModel, {'n_copies': 4}),
-    ("standard", StandardModel, {}),
-]:
-    model = mcls(max_val=max_val, **kwargs)
-    opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
-    P = sum(p.numel() for p in model.parameters())
+    # ---- Test ----
+    max_val = 30
+    data = []
+    for _ in range(3000):
+        a = random.randint(0, max_val); b = random.randint(0, max_val)
+        data.append((a, 0, b, a + b))
+    random.shuffle(data)
+    tr, te = data[:2400], data[2400:]
+    max_res = max_val * 2
 
-    for ep in range(15):
-        tl = n = 0
-        random.shuffle(tr)
-        for i in range(0, len(tr), 128):
-            batch = tr[i:i+128]
-            if not batch: continue
-            a_t = torch.tensor([x[0] for x in batch]); o_t = torch.tensor([x[1] for x in batch])
-            b_t = torch.tensor([x[2] for x in batch])
-            tgt = torch.tensor([x[3]/max_res for x in batch], dtype=torch.float32)
-            loss = F.mse_loss(model(a_t, o_t, b_t), tgt)
-            opt.zero_grad(); loss.backward(); opt.step(); tl += loss.item(); n += 1
+    print("=" * 60)
+    print("HOLOGRAPHIC MEMORY + ENSEMBLE vs STANDARD")
+    print("20% corruption of ALL weights")
+    print("=" * 60)
 
-    with torch.no_grad():
-        a_t = torch.tensor([x[0] for x in te]); o_t = torch.tensor([x[1] for x in te])
-        b_t = torch.tensor([x[2] for x in te])
-        tgt = torch.tensor([x[3]/max_res for x in te], dtype=torch.float32)
-        pred = model(a_t, o_t, b_t)
-        th = torch.maximum(torch.tensor(1.0), (tgt*max_res).abs()*0.05)
-        clean = ((pred*max_res - tgt*max_res).abs() < th).float().mean().item()
+    for name, mcls, kwargs in [
+        ("ENSEMBLE x16", EnsembleStandardModel, {'n_copies': 16}),
+        ("ENSEMBLE x4", EnsembleStandardModel, {'n_copies': 4}),
+        ("standard", StandardModel, {}),
+    ]:
+        model = mcls(max_val=max_val, **kwargs)
+        opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+        P = sum(p.numel() for p in model.parameters())
 
-    # Corrupt 20% of ALL weights (both memory and computation)
-    # For ensemble: also test corrupting only half the copies
-    with torch.no_grad():
-        if 'ENSEMBLE' in name:
-            # Corrupt only 50% of copies — the rest stay clean
-            n_corrupt = len(model.copies) // 2
-            for c in list(model.copies)[:n_corrupt]:
-                for p in c.parameters():
+        for ep in range(15):
+            tl = n = 0
+            random.shuffle(tr)
+            for i in range(0, len(tr), 128):
+                batch = tr[i:i+128]
+                if not batch: continue
+                a_t = torch.tensor([x[0] for x in batch]); o_t = torch.tensor([x[1] for x in batch])
+                b_t = torch.tensor([x[2] for x in batch])
+                tgt = torch.tensor([x[3]/max_res for x in batch], dtype=torch.float32)
+                loss = F.mse_loss(model(a_t, o_t, b_t), tgt)
+                opt.zero_grad(); loss.backward(); opt.step(); tl += loss.item(); n += 1
+
+        with torch.no_grad():
+            a_t = torch.tensor([x[0] for x in te]); o_t = torch.tensor([x[1] for x in te])
+            b_t = torch.tensor([x[2] for x in te])
+            tgt = torch.tensor([x[3]/max_res for x in te], dtype=torch.float32)
+            pred = model(a_t, o_t, b_t)
+            th = torch.maximum(torch.tensor(1.0), (tgt*max_res).abs()*0.05)
+            clean = ((pred*max_res - tgt*max_res).abs() < th).float().mean().item()
+
+        # Corrupt 20% of ALL weights (both memory and computation)
+        # For ensemble: also test corrupting only half the copies
+        with torch.no_grad():
+            if 'ENSEMBLE' in name:
+                # Corrupt only 50% of copies — the rest stay clean
+                n_corrupt = len(model.copies) // 2
+                for c in list(model.copies)[:n_corrupt]:
+                    for p in c.parameters():
+                        if p.dim() >= 2:
+                            mask = torch.rand_like(p) < 0.2
+                            if mask.any():
+                                noise = torch.randn_like(p.data[mask]) * p.data[mask].std() * 3
+                                p.data[mask] += noise
+            else:
+                for p in model.parameters():
                     if p.dim() >= 2:
                         mask = torch.rand_like(p) < 0.2
                         if mask.any():
                             noise = torch.randn_like(p.data[mask]) * p.data[mask].std() * 3
                             p.data[mask] += noise
-        else:
-            for p in model.parameters():
-                if p.dim() >= 2:
-                    mask = torch.rand_like(p) < 0.2
-                    if mask.any():
-                        noise = torch.randn_like(p.data[mask]) * p.data[mask].std() * 3
-                        p.data[mask] += noise
 
-    with torch.no_grad():
-        pred = model(a_t, o_t, b_t)
-        corrupt = ((pred*max_res - tgt*max_res).abs() < th).float().mean().item()
+        with torch.no_grad():
+            pred = model(a_t, o_t, b_t)
+            corrupt = ((pred*max_res - tgt*max_res).abs() < th).float().mean().item()
 
-    drop = clean - corrupt
-    status = "HOLO+ENSEMBLE WORKS" if corrupt > 0.90 else \
-             "ENSEMBLE RESISTS" if drop < 0.30 else \
-             "PARTIAL" if drop < 0.60 else "COLLAPSED"
-    corrupt_type = "(50% copies)" if 'ENSEMBLE' in name else "(all weights)"
-    print(f"  {name} {corrupt_type}: P={P:>6,} clean={clean:.1%} corrupt={corrupt:.1%} drop={drop:+.1%} {status}")
+        drop = clean - corrupt
+        status = "HOLO+ENSEMBLE WORKS" if corrupt > 0.90 else \
+                 "ENSEMBLE RESISTS" if drop < 0.30 else \
+                 "PARTIAL" if drop < 0.60 else "COLLAPSED"
+        corrupt_type = "(50% copies)" if 'ENSEMBLE' in name else "(all weights)"
+        print(f"  {name} {corrupt_type}: P={P:>6,} clean={clean:.1%} corrupt={corrupt:.1%} drop={drop:+.1%} {status}")

@@ -1,8 +1,8 @@
 """Semiotic gravity — entropy as mass in C^d complex attention."""
 import torch, torch.nn as nn, torch.nn.functional as F, math
 from collections import Counter
-from datasets import load_dataset
-torch.manual_seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42)
 
 def compute_entropy(emb, window=16):
     B, S, D = emb.shape
@@ -83,6 +83,7 @@ class GravityModel(nn.Module):
         return self.out(e)
 
 def load(V=2000, seq=32, N=1000):
+    from datasets import load_dataset
     ds = load_dataset("wikitext", "wikitext-2-raw-v1", split="train")
     c = Counter()
     for ex in ds:

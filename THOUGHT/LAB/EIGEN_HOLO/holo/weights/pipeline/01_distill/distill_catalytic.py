@@ -11,15 +11,22 @@ borrowed eigenbasis, zero recomputation.
 """
 from pathlib import Path
 
-_LAB = Path(__file__).resolve().parents[5]
-
 import os, sys, math, time, json
 import torch, torch.nn.functional as F
 from safetensors import safe_open
 
-MODEL_DIR = r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B"
+_lab = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _lab)
+try:
+    from EIGEN_HOLO.holo.weights.lib import distillation as shared
+finally:
+    sys.path.remove(_lab)
+
+
+MODEL_DIR = str(shared.env_paths.qwen_27b_dir())
 INDEX_PATH = os.path.join(MODEL_DIR, "model.safetensors.index.json")
-OUTPUT_PATH = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/eigen_buddy/cybernetic_truth") / "qwen_27b_catalytic_k256.holo")
+OUTPUT_DIR = shared.output_dir("distill_catalytic")
+OUTPUT_PATH = str(OUTPUT_DIR / "qwen_27b_catalytic_k256.holo")
 RANK_K = 256
 
 # ---- Rust Hadamard (26-qubit core) ----
@@ -202,6 +209,7 @@ def embed_standalone(all_holo, index_path, model_dir):
 
 
 def main():
+    shared.check_new(OUTPUT_PATH)
     print(f"Rank: {RANK_K} | Rust: {'YES' if _RUST else 'torch'} | Mode: CATALYTIC CACHE")
     with open(INDEX_PATH) as f: ix = json.load(f)
     wm = ix.get("weight_map", {}); files = sorted(set(wm.values()))
@@ -217,9 +225,8 @@ def main():
     print("\nEmbedding standalone params (config + embed + norm + bias)...")
     all_holo = embed_standalone(all_holo, INDEX_PATH, MODEL_DIR)
     
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     print(f"\nSaving {OUTPUT_PATH}...")
-    torch.save(all_holo, OUTPUT_PATH)
+    shared.save_new(all_holo, OUTPUT_PATH)
     gb = os.path.getsize(OUTPUT_PATH)/1024**3
     print(f"Done! {gb:.2f} GB | {tt:.0f}s | misses={tm} hits={th}")
 

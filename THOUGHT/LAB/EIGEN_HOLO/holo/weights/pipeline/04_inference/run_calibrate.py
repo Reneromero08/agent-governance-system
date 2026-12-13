@@ -30,6 +30,7 @@ from qwen35_holo_engine import (
     Qwen35HoloEngine,
     load_holo,
     load_original,
+    DEFAULT_HOLO,
     DEFAULT_MODEL,
     HIDDEN,
 )
@@ -124,7 +125,7 @@ def query_exact(engine_exact, layer, cap_entries):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--holo", default="output/qwen_27b_k256.holo")
+    ap.add_argument("--holo", default=str(DEFAULT_HOLO))
     ap.add_argument("--model-dir", default=str(DEFAULT_MODEL))
     ap.add_argument("--rank", type=int, default=48)
     ap.add_argument("--rounds", type=int, default=4)

@@ -10,28 +10,17 @@ Reference: SYSTEM DIRECTIVE ITEM 3, ROADMAP_2_3 Track C
 import torch, time, math, sys, sqlite3, struct, hashlib
 from pathlib import Path
 
-_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+_LAB_ROOT = Path(__file__).resolve().parents[3]
 if str(_LAB_ROOT) not in sys.path:
     sys.path.insert(0, str(_LAB_ROOT))
 from _lib import env_paths
 
-sys.path.insert(0, str(Path(__file__).parent.parent))
-from training.thermo import (ThermodynamicDaemon, compute_phase_diversity,
-                              compute_participation_ratio)
-
-QWEN_27B = str(env_paths.models_dir() / "Qwen3.6-27B" / "Qwen3.6-27B-F16-mtp.gguf")
-LIQUID_1B = str(env_paths.models_dir() / "LFM2.5-1.2B-Instruct-GGUF"
-                / "LFM2.5-1.2B-Instruct-Q8_0.gguf")
-FERAL_DB = str(env_paths.resolve_path(
-    "THOUGHT/LAB/AGENTS/feral_resident/data/db/feral_eternal.db"))
-DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 HALF_PI = 1.0 / (2.0 * math.pi)  # 0.159 — Feral Resident empirical threshold
 
 
 def load_feral_vectors(db_path, max_vectors=None):
     """Load Feral DB vectors into complex torch tensor."""
-    conn = sqlite3.connect(db_path)
+    conn = sqlite3.connect(Path(db_path).resolve().as_uri() + "?mode=ro", uri=True)
     rows = conn.execute(
         "SELECT vector_id, vec_blob, Df FROM vectors ORDER BY rowid"
     ).fetchall()
@@ -49,8 +38,10 @@ def load_feral_vectors(db_path, max_vectors=None):
     return torch.stack(vectors), ids, dfs
 
 
-def text_to_phase(text, d=64, device=DEVICE):
+def text_to_phase(text, d=64, device=None):
     """Convert text to a unit complex phase vector via SHA-256 hash."""
+    if device is None:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     h = hashlib.sha256(text.encode()).digest()
     # Repeat 32-byte hash to fill d dimensions
     repeats = (d + 31) // 32
@@ -71,30 +62,36 @@ def trace_loss(z_student, z_teacher):
 
 
 def main():
+    from EIGEN_HOLO.eigen_buddy.training.thermo import (
+        ThermodynamicDaemon, compute_phase_diversity, compute_participation_ratio,
+    )
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    liquid_model = env_paths.models_dir() / "LFM2.5-1.2B-Instruct-GGUF" / "LFM2.5-1.2B-Instruct-Q8_0.gguf"
+    feral_db = env_paths.resolve_path("THOUGHT/LAB/AGENTS/feral_resident/data/db/feral_eternal.db")
     print("=" * 60)
     print("TRACK C+D: Liquid Inversion Distillation")
     print("=" * 60)
 
     # Phase 1: Load Feral DB vectors (ground truth phase atlas)
     print(f"\n[feral] Loading vectors...")
-    z_feral, _, feral_dfs = load_feral_vectors(FERAL_DB)
+    z_feral, _, feral_dfs = load_feral_vectors(feral_db)
     n_vectors, d_feral = z_feral.shape
     r_native = compute_phase_diversity(z_feral)
     print(f"[feral] {n_vectors} vectors, D={d_feral}, native r={r_native:.4f}")
 
     # Phase 2: Load Liquid 1.2B as both teacher and student (self-distillation)
     # Qwen 27B on CPU is too slow (~60s/inference) for interactive iteration.
-    # DeepSeek-V4-Pro (E:\Reneshizzle SG) will replace Qwen as teacher when ready.
     from llama_cpp import Llama
 
     print(f"[load] LFM2.5 1.2B Liquid (GPU — teacher + student)...")
     t0 = time.time()
-    liquid = Llama(model_path=LIQUID_1B, n_gpu_layers=-1, n_ctx=512,
+    liquid = Llama(model_path=str(liquid_model), n_gpu_layers=-1, n_ctx=512,
                    embeddings=False, verbose=False)
     print(f"[load] Ready in {time.time()-t0:.1f}s | ctx={liquid.n_ctx()}")
 
     # Phase 3: Initialize daemon with Feral vectors
-    z_daemon = z_feral[:200, :64].to(DEVICE)
+    z_daemon = z_feral[:200, :64].to(device)
     daemon = ThermodynamicDaemon(d=64, n_vectors=200, r_threshold=HALF_PI,
                                   noise_factor=2.0, thermo_enabled=True)
     daemon.vectors = z_daemon.clone()

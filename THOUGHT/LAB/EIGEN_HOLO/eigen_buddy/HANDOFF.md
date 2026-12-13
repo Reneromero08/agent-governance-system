@@ -39,7 +39,9 @@ At `--k 128` the distiller requests up to 128 singular components. It writes
 This pair summarizes singular values and omits the vectors needed for weight
 reconstruction. For a restorable model use the [Eigen adapter](../holo/weights/pipeline/03_adapter/README.md).
 The historical [code trainer](distill/train/train_code.py)
-expects local artifacts, a Windows model path and CUDA.
+still needs CUDA. Point `THOUGHT_QWEN_27B_DIR` at the local checkpoint and
+`THOUGHT_EIGEN_DISTILL_DIR` at the directory containing that pair. See the
+[distillation inputs](distill/HANDOFF.md#5-reproduction-limits-and-open-tests).
 
 ## 4. Lessons from the original runs
 

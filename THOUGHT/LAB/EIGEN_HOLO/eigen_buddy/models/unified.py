@@ -5,37 +5,14 @@ The model learns to route through the appropriate operation based on the tag.
 Meta-learner: addition, multiplication, systems, calculus — one model handles all.
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time
-torch.manual_seed(42); random.seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
 
-class CPE(nn.Module):
-    def __init__(self,d,ms=512):
-        super().__init__();p=torch.arange(ms).unsqueeze(1).float();d1=torch.arange(d).float()
-        self.register_buffer('ph',p/(10000.0**(2.0*d1/d)))
-    def forward(self,z):
-        S=z.shape[1];th=self.ph[:S];c=torch.cos(th).unsqueeze(0);s=torch.sin(th).unsqueeze(0)
-        return torch.complex(z.real*c - z.imag*s, z.real*s + z.imag*c)
-class BA(nn.Module):
-    def __init__(self,d=32,H=4):
-        super().__init__();self.H=H;self.dh=d//H;self.sc=1.0/math.sqrt(self.dh)
-        self.qr=nn.Linear(d,d,bias=False);self.qi=nn.Linear(d,d,bias=False)
-        self.kr=nn.Linear(d,d,bias=False);self.ki=nn.Linear(d,d,bias=False)
-        self.vr=nn.Linear(d,d,bias=False);self.vi=nn.Linear(d,d,bias=False)
-        self.or_=nn.Linear(d,d,bias=False);self.oi=nn.Linear(d,d,bias=False)
-        for w in [self.qr,self.qi,self.kr,self.ki,self.vr,self.vi,self.or_,self.oi]:
-            nn.init.normal_(w.weight,std=0.02)
-    def forward(self,x):
-        B,S,D=x.shape
-        qr=self.qr(x.real)-self.qi(x.imag);qi=self.qr(x.imag)+self.qi(x.real)
-        kr=self.kr(x.real)-self.ki(x.imag);ki=self.kr(x.imag)+self.ki(x.real)
-        vr=self.vr(x.real)-self.vi(x.imag);vi=self.vr(x.imag)+self.vi(x.real)
-        qr=qr.view(B,S,self.H,self.dh).transpose(1,2);qi=qi.view(B,S,self.H,self.dh).transpose(1,2)
-        kr=kr.view(B,S,self.H,self.dh).transpose(1,2);ki=ki.view(B,S,self.H,self.dh).transpose(1,2)
-        vr=vr.view(B,S,self.H,self.dh).transpose(1,2);vi=vi.view(B,S,self.H,self.dh).transpose(1,2)
-        sr=(qr@kr.transpose(-2,-1)+qi@ki.transpose(-2,-1))*self.sc
-        attn=F.softmax(sr,dim=-1);out_r=attn@vr;out_i=attn@vi
-        out_r=out_r.transpose(1,2).contiguous().view(B,S,-1)
-        out_i=out_i.transpose(1,2).contiguous().view(B,S,-1)
-        return torch.complex(self.or_(out_r)-self.oi(out_i),self.or_(out_i)+self.oi(out_r))
+if __package__:
+    from ._curriculum import BA, CPE
+else:
+    from _curriculum import BA, CPE
+
 
 class UnifiedMath(nn.Module):
     def __init__(self,n_sections=15,max_v=200,d=64,H=8,L=4,out_d=1):
@@ -107,49 +84,52 @@ def get_batch(n_per_section=500):
         data.append((6,[a,b],a&b))
     return data
 
-data=get_batch(2000)
-random.shuffle(data);n=len(data)*4//5;tr,te=data[:n],data[n:]
 
-print("="*60)
-print("UNIFIED MATH MODEL — A/B embeddings per section")
-print(f"  Train: {len(tr)}  Test: {len(te)}  (7 sections)")
-print("="*60)
+if __name__ == "__main__":
 
-max_per_sec={0:60,1:225,2:8,3:60,4:24,5:200,6:1}
+    data=get_batch(2000)
+    random.shuffle(data);n=len(data)*4//5;tr,te=data[:n],data[n:]
 
-for d,H,L in [(64,8,4)]:
-    m=UnifiedMath(7,200,d,H,L)
-    opt=torch.optim.AdamW(m.parameters(),lr=5e-3)
-    sched=torch.optim.lr_scheduler.CosineAnnealingLR(opt,T_max=80)
-    P=sum(p.numel() for p in m.parameters())
-    for ep in range(80):
-        tl=0
-        random.shuffle(tr)
-        for i in range(0,len(tr),128):
-            b=tr[i:i+128]
-            if not b:continue
-            tag_t=torch.tensor([x[0] for x in b])
-            tok_t=torch.tensor([[min(x[1][j],200) if j<len(x[1]) else 0 for j in range(6)] for x in b])
-            y_t=torch.tensor([x[2]/max_per_sec.get(t.item(),60) for x,t in zip(b,tag_t)],dtype=torch.float32)
-            pred=m(tag_t,tok_t)
-            loss=F.mse_loss(pred,y_t)
-            opt.zero_grad();loss.backward()
-            torch.nn.utils.clip_grad_norm_(m.parameters(),1.0);opt.step()
-        sched.step()
-    sec_names={0:'add',1:'mult',2:'linear',3:'seq',4:'deriv',5:'sin',6:'bool'}
-    with torch.no_grad():
-        for sec_id in range(7):
-            mask=torch.tensor([x[0] for x in te])==sec_id
-            if not mask.any():continue
-            idx=mask.nonzero(as_tuple=True)[0][:100]
-            tag_t=torch.tensor([te[i][0] for i in idx])
-            tok_t=torch.tensor([[min(te[i][1][j],200) if j<len(te[i][1]) else 0 for j in range(6)] for i in idx])
-            y_t=torch.tensor([te[i][2] for i in idx],dtype=torch.float32)
-            pred=(m(tag_t,tok_t)*max_per_sec[sec_id])
-            if sec_id in [0,1,2,3,4,6]:
-                acc=(pred.round()==y_t).float().mean().item()
-                print(f"  {sec_names[sec_id]:>6}: acc={acc:.1%}")
-            else:
-                mae=(pred-y_t).abs().mean().item()
-                print(f"  {sec_names[sec_id]:>6}: mae={mae:.1f}")
-    print(f"  params={P:>6,}")
+    print("="*60)
+    print("UNIFIED MATH MODEL — A/B embeddings per section")
+    print(f"  Train: {len(tr)}  Test: {len(te)}  (7 sections)")
+    print("="*60)
+
+    max_per_sec={0:60,1:225,2:8,3:60,4:24,5:200,6:1}
+
+    for d,H,L in [(64,8,4)]:
+        m=UnifiedMath(7,200,d,H,L)
+        opt=torch.optim.AdamW(m.parameters(),lr=5e-3)
+        sched=torch.optim.lr_scheduler.CosineAnnealingLR(opt,T_max=80)
+        P=sum(p.numel() for p in m.parameters())
+        for ep in range(80):
+            tl=0
+            random.shuffle(tr)
+            for i in range(0,len(tr),128):
+                b=tr[i:i+128]
+                if not b:continue
+                tag_t=torch.tensor([x[0] for x in b])
+                tok_t=torch.tensor([[min(x[1][j],200) if j<len(x[1]) else 0 for j in range(6)] for x in b])
+                y_t=torch.tensor([x[2]/max_per_sec.get(t.item(),60) for x,t in zip(b,tag_t)],dtype=torch.float32)
+                pred=m(tag_t,tok_t)
+                loss=F.mse_loss(pred,y_t)
+                opt.zero_grad();loss.backward()
+                torch.nn.utils.clip_grad_norm_(m.parameters(),1.0);opt.step()
+            sched.step()
+        sec_names={0:'add',1:'mult',2:'linear',3:'seq',4:'deriv',5:'sin',6:'bool'}
+        with torch.no_grad():
+            for sec_id in range(7):
+                mask=torch.tensor([x[0] for x in te])==sec_id
+                if not mask.any():continue
+                idx=mask.nonzero(as_tuple=True)[0][:100]
+                tag_t=torch.tensor([te[i][0] for i in idx])
+                tok_t=torch.tensor([[min(te[i][1][j],200) if j<len(te[i][1]) else 0 for j in range(6)] for i in idx])
+                y_t=torch.tensor([te[i][2] for i in idx],dtype=torch.float32)
+                pred=(m(tag_t,tok_t)*max_per_sec[sec_id])
+                if sec_id in [0,1,2,3,4,6]:
+                    acc=(pred.round()==y_t).float().mean().item()
+                    print(f"  {sec_names[sec_id]:>6}: acc={acc:.1%}")
+                else:
+                    mae=(pred-y_t).abs().mean().item()
+                    print(f"  {sec_names[sec_id]:>6}: mae={mae:.1f}")
+        print(f"  params={P:>6,}")

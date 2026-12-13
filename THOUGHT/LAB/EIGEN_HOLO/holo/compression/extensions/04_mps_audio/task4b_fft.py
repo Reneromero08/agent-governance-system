@@ -11,10 +11,6 @@ Usage:
 
 import numpy as np
 from scipy import signal as scipy_signal
-import quimb.tensor as qtn
-
-np.random.seed(42)
-
 
 # Audio Signal Generators (reused from Task 4)
 
@@ -123,6 +119,8 @@ def svd_param_count(k):
 
 
 def mps_compress(data, chi):
+    import quimb.tensor as qtn
+
     mps = qtn.MatrixProductState.from_dense(
         data, dims=2, max_bond=chi, method='svd'
     )
@@ -341,4 +339,5 @@ def run_benchmark():
 
 
 if __name__ == '__main__':
+    np.random.seed(42)
     results = run_benchmark()

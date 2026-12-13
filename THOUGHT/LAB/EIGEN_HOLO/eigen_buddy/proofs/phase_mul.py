@@ -5,7 +5,8 @@ real and imaginary components. A complex FFN with nonlinearity
 should learn this. If it does, complex operations are learnable.
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math, random
-torch.manual_seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42)
 
 class PhaseMultiplier(nn.Module):
     def __init__(self, hidden=16):
@@ -50,31 +51,34 @@ def gen(n=1000):
     y = torch.stack([ar*br - ai*bi, ar*bi + ai*br], dim=-1)
     return a, b, y
 
-model = PhaseMultiplier()
-opt = torch.optim.AdamW(model.parameters(), lr=1e-2)
-ta, tb, ty = gen(800)
-va, vb, vy = gen(200)
 
-print("Phase multiplication — complex FFN")
-print("=" * 45)
-for epoch in range(100):
-    model.train()
-    loss = F.mse_loss(model(ta, tb), ty)
-    opt.zero_grad(); loss.backward(); opt.step()
-    if epoch % 20 == 0:
-        model.eval()
-        with torch.no_grad():
-            vl = F.mse_loss(model(va, vb), vy)
-        print("  {:3d}: train={:.4f}  test={:.4f}".format(epoch, loss.item(), vl.item()))
+if __name__ == "__main__":
 
-model.eval()
-with torch.no_grad():
-    pred = model(va, vb)
-    acc = ((pred - vy).abs() < 0.5).all(dim=-1).float().mean().item()
-    print("\nAccuracy: {:.0%}".format(acc))
-    for i in range(4):
-        ar,ai,br,bi = float(va[i,0]),float(va[i,1]),float(vb[i,0]),float(vb[i,1])
-        pr,pi,tr,ti = float(pred[i,0]),float(pred[i,1]),float(vy[i,0]),float(vy[i,1])
-        print("  ({:+.0f}{:+.0f}i)({:+.0f}{:+.0f}i) = {:+.1f}{:+.1f}i  gt={:+.0f}{:+.0f}i  {}".format(
-            ar,ai,br,bi,pr,pi,tr,ti,'OK' if abs(pr-tr)<.5 and abs(pi-ti)<.5 else 'XX'))
-    print("Verdict: {}".format("COMPLEX OPERATIONS LEARNABLE" if acc > 0.9 else "not learned"))
+    model = PhaseMultiplier()
+    opt = torch.optim.AdamW(model.parameters(), lr=1e-2)
+    ta, tb, ty = gen(800)
+    va, vb, vy = gen(200)
+
+    print("Phase multiplication — complex FFN")
+    print("=" * 45)
+    for epoch in range(100):
+        model.train()
+        loss = F.mse_loss(model(ta, tb), ty)
+        opt.zero_grad(); loss.backward(); opt.step()
+        if epoch % 20 == 0:
+            model.eval()
+            with torch.no_grad():
+                vl = F.mse_loss(model(va, vb), vy)
+            print("  {:3d}: train={:.4f}  test={:.4f}".format(epoch, loss.item(), vl.item()))
+
+    model.eval()
+    with torch.no_grad():
+        pred = model(va, vb)
+        acc = ((pred - vy).abs() < 0.5).all(dim=-1).float().mean().item()
+        print("\nAccuracy: {:.0%}".format(acc))
+        for i in range(4):
+            ar,ai,br,bi = float(va[i,0]),float(va[i,1]),float(vb[i,0]),float(vb[i,1])
+            pr,pi,tr,ti = float(pred[i,0]),float(pred[i,1]),float(vy[i,0]),float(vy[i,1])
+            print("  ({:+.0f}{:+.0f}i)({:+.0f}{:+.0f}i) = {:+.1f}{:+.1f}i  gt={:+.0f}{:+.0f}i  {}".format(
+                ar,ai,br,bi,pr,pi,tr,ti,'OK' if abs(pr-tr)<.5 and abs(pi-ti)<.5 else 'XX'))
+        print("Verdict: {}".format("COMPLEX OPERATIONS LEARNABLE" if acc > 0.9 else "not learned"))

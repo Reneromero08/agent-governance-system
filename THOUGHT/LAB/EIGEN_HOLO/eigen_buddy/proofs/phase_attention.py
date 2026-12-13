@@ -8,7 +8,8 @@ Task: learn phase addition on unit complex numbers.
 e^(ia) * e^(ib) = e^(i(a+b)) — pure rotation, no magnitude change.
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math
-torch.manual_seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42)
 
 class TrueComplexAttention(nn.Module):
     """Q from a, K constant, V from b. Score = Q*conj(K). Output = score * V.
@@ -54,41 +55,44 @@ def gen_phase(n=1000):
     y = torch.stack([torch.cos(theta_a + theta_b), torch.sin(theta_a + theta_b)], -1)
     return a, b, y
 
-model = TrueComplexAttention()
-opt = torch.optim.AdamW(model.parameters(), lr=1e-2)
-ta, tb, ty = gen_phase(800)
-va, vb, vy = gen_phase(200)
 
-print("True complex attention — phase rotation via Q-K phase difference")
-print("=" * 60)
-for epoch in range(200):
-    model.train()
-    pred = model(ta, tb)
-    loss = F.mse_loss(pred, ty)
-    opt.zero_grad(); loss.backward(); opt.step()
-    if epoch % 40 == 0:
-        model.eval()
-        with torch.no_grad():
-            pt = model(va, vb)
-            cos = (pt * vy).sum(-1).mean()  # phase alignment
-            mse = F.mse_loss(pt, vy).item()
-        print("  {:3d}: loss={:.4f}  cos={:.3f}  mse={:.4f}".format(epoch, loss.item(), cos, mse))
+if __name__ == "__main__":
 
-model.eval()
-with torch.no_grad():
-    pt = model(va, vb)
-    cos = (pt * vy).sum(-1).mean()
-    print("\nPhase alignment (cos): {:.3f}".format(cos))
-    print("Verdict: {}".format(
-        "COMPLEX ATTENTION LEARNS PHASE ROTATION" if cos > 0.95 else
-        "WEAK" if cos > 0.5 else "phase not learned"))
+    model = TrueComplexAttention()
+    opt = torch.optim.AdamW(model.parameters(), lr=1e-2)
+    ta, tb, ty = gen_phase(800)
+    va, vb, vy = gen_phase(200)
 
-    # Show examples
-    for i in range(4):
-        a_p = math.atan2(float(va[i,1]), float(va[i,0]))
-        b_p = math.atan2(float(vb[i,1]), float(vb[i,0]))
-        p_p = math.atan2(float(pt[i,1]), float(pt[i,0]))
-        y_p = math.atan2(float(vy[i,1]), float(vy[i,0]))
-        print("  {:.1f}deg + {:.1f}deg -> pred={:.1f}deg gt={:.1f}deg {}".format(
-            a_p*180/math.pi, b_p*180/math.pi, p_p*180/math.pi, y_p*180/math.pi,
-            'OK' if abs(p_p-y_p) < 5 else 'XX'))
+    print("True complex attention — phase rotation via Q-K phase difference")
+    print("=" * 60)
+    for epoch in range(200):
+        model.train()
+        pred = model(ta, tb)
+        loss = F.mse_loss(pred, ty)
+        opt.zero_grad(); loss.backward(); opt.step()
+        if epoch % 40 == 0:
+            model.eval()
+            with torch.no_grad():
+                pt = model(va, vb)
+                cos = (pt * vy).sum(-1).mean()  # phase alignment
+                mse = F.mse_loss(pt, vy).item()
+            print("  {:3d}: loss={:.4f}  cos={:.3f}  mse={:.4f}".format(epoch, loss.item(), cos, mse))
+
+    model.eval()
+    with torch.no_grad():
+        pt = model(va, vb)
+        cos = (pt * vy).sum(-1).mean()
+        print("\nPhase alignment (cos): {:.3f}".format(cos))
+        print("Verdict: {}".format(
+            "COMPLEX ATTENTION LEARNS PHASE ROTATION" if cos > 0.95 else
+            "WEAK" if cos > 0.5 else "phase not learned"))
+
+        # Show examples
+        for i in range(4):
+            a_p = math.atan2(float(va[i,1]), float(va[i,0]))
+            b_p = math.atan2(float(vb[i,1]), float(vb[i,0]))
+            p_p = math.atan2(float(pt[i,1]), float(pt[i,0]))
+            y_p = math.atan2(float(vy[i,1]), float(vy[i,0]))
+            print("  {:.1f}deg + {:.1f}deg -> pred={:.1f}deg gt={:.1f}deg {}".format(
+                a_p*180/math.pi, b_p*180/math.pi, p_p*180/math.pi, y_p*180/math.pi,
+                'OK' if abs(p_p-y_p) < 5 else 'XX'))

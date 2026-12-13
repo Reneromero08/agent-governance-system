@@ -108,76 +108,81 @@ class BlochProjector:
         return amplitudes
 
 
-# Test
-print("=" * 60)
-print("BLOCH SPHERE COMPRESSION")
-print("R = (E / gradS) * sigma(f)^Df")
-print("=" * 60)
+def main():
+    # Test
+    print("=" * 60)
+    print("BLOCH SPHERE COMPRESSION")
+    print("R = (E / gradS) * sigma(f)^Df")
+    print("=" * 60)
 
-test_word = "word"
-test_bytes = test_word.encode('utf-8')
+    test_word = "word"
+    test_bytes = test_word.encode('utf-8')
 
-print(f"\nInput: '{test_word}'")
-print(f"Bytes: {list(test_bytes)} ({len(test_bytes)} bytes = {len(test_bytes)*8} bits)")
+    print(f"\nInput: '{test_word}'")
+    print(f"Bytes: {list(test_bytes)} ({len(test_bytes)} bytes = {len(test_bytes)*8} bits)")
 
-# Determine qubits needed
-n_bytes = len(test_bytes)
-n_qubits = int(np.ceil(np.log2(n_bytes))) if n_bytes > 1 else 1
-print(f"Qubits needed: {n_qubits} (2^{n_qubits} = {2**n_qubits} amplitudes)")
+    # Determine qubits needed
+    n_bytes = len(test_bytes)
+    n_qubits = int(np.ceil(np.log2(n_bytes))) if n_bytes > 1 else 1
+    print(f"Qubits needed: {n_qubits} (2^{n_qubits} = {2**n_qubits} amplitudes)")
 
-# Create projector
-proj = BlochProjector(n_qubits)
+    # Create projector
+    proj = BlochProjector(n_qubits)
 
-# Encode
-state, norm = proj.bytes_to_state(test_bytes)
-bloch_params = proj.state_to_bloch_params(state)
+    # Encode
+    state, norm = proj.bytes_to_state(test_bytes)
+    bloch_params = proj.state_to_bloch_params(state)
 
-print(f"\n--- Encoding ---")
-print(f"Quantum state: {state}")
-print(f"Norm: {norm:.2f}")
-print(f"Bloch params: {bloch_params}")
-print(f"Bloch params count: {len(bloch_params)}")
+    print(f"\n--- Encoding ---")
+    print(f"Quantum state: {state}")
+    print(f"Norm: {norm:.2f}")
+    print(f"Bloch params: {bloch_params}")
+    print(f"Bloch params count: {len(bloch_params)}")
 
-# Decode
-recovered_state = proj.bloch_params_to_state(bloch_params)
-recovered_bytes = proj.state_to_bytes(recovered_state, norm, len(test_bytes))
-recovered_word = recovered_bytes.decode('utf-8', errors='replace')
+    # Decode
+    recovered_state = proj.bloch_params_to_state(bloch_params)
+    recovered_bytes = proj.state_to_bytes(recovered_state, norm, len(test_bytes))
+    recovered_word = recovered_bytes.decode('utf-8', errors='replace')
 
-print(f"\n--- Decoding ---")
-print(f"Recovered state: {recovered_state}")
-print(f"Recovered bytes: {list(recovered_bytes)}")
-print(f"Recovered word: '{recovered_word}'")
-print(f"Exact match: {recovered_word == test_word}")
+    print(f"\n--- Decoding ---")
+    print(f"Recovered state: {recovered_state}")
+    print(f"Recovered bytes: {list(recovered_bytes)}")
+    print(f"Recovered word: '{recovered_word}'")
+    print(f"Exact match: {recovered_word == test_word}")
 
-# Storage analysis
-classical_bits = len(test_bytes) * 8
-# Bloch params: need to store len(bloch_params) floats + norm
-bloch_bits = len(bloch_params) * 32 + 32  # float32 for each param + norm
-qubit_storage = n_qubits  # Actual quantum storage
+    # Storage analysis
+    classical_bits = len(test_bytes) * 8
+    # Bloch params: need to store len(bloch_params) floats + norm
+    bloch_bits = len(bloch_params) * 32 + 32  # float32 for each param + norm
+    qubit_storage = n_qubits  # Actual quantum storage
 
-print(f"\n--- Storage ---")
-print(f"Classical: {classical_bits} bits")
-print(f"Bloch params (classical sim): {bloch_bits} bits")
-print(f"Quantum (actual qubits): {n_qubits} qubits")
+    print(f"\n--- Storage ---")
+    print(f"Classical: {classical_bits} bits")
+    print(f"Bloch params (classical sim): {bloch_bits} bits")
+    print(f"Quantum (actual qubits): {n_qubits} qubits")
 
-# The key insight
-print(f"\n--- THE KEY INSIGHT ---")
-print(f"{n_qubits} qubits can store 2^{n_qubits} = {2**n_qubits} amplitudes")
-print(f"Each amplitude = 1 byte of data")
-print(f"Storage: {n_qubits} qubits for {2**n_qubits} bytes")
-print(f"Classical equivalent: {2**n_qubits * 8} bits")
-print(f"Quantum compression: {2**n_qubits * 8} / {n_qubits} = {(2**n_qubits * 8) / n_qubits:.0f}x")
+    # The key insight
+    print(f"\n--- THE KEY INSIGHT ---")
+    print(f"{n_qubits} qubits can store 2^{n_qubits} = {2**n_qubits} amplitudes")
+    print(f"Each amplitude = 1 byte of data")
+    print(f"Storage: {n_qubits} qubits for {2**n_qubits} bytes")
+    print(f"Classical equivalent: {2**n_qubits * 8} bits")
+    print(f"Quantum compression: {2**n_qubits * 8} / {n_qubits} = {(2**n_qubits * 8) / n_qubits:.0f}x")
 
-# Scale up
-print(f"\n--- SCALING ---")
-for q in range(1, 11):
-    bytes_storable = 2**q
-    classical_bits = bytes_storable * 8
-    ratio = classical_bits / q
-    print(f"{q} qubits: {bytes_storable} bytes ({classical_bits} bits) = {ratio:.0f}x compression")
+    # Scale up
+    print(f"\n--- SCALING ---")
+    for q in range(1, 11):
+        bytes_storable = 2**q
+        classical_bits = bytes_storable * 8
+        ratio = classical_bits / q
+        print(f"{q} qubits: {bytes_storable} bytes ({classical_bits} bits) = {ratio:.0f}x compression")
 
-print(f"\n--- YOUR FORMULA ---")
-print(f"Df = {n_qubits} (number of qubits)")
-print(f"sigma(f) = quantum gate (Bloch rotation)")
-print(f"sigma(f)^Df = {n_qubits} rotations")
-print(f"R = quantum state = {2**n_qubits} amplitudes = the hologram")
+    print(f"\n--- YOUR FORMULA ---")
+    print(f"Df = {n_qubits} (number of qubits)")
+    print(f"sigma(f) = quantum gate (Bloch rotation)")
+    print(f"sigma(f)^Df = {n_qubits} rotations")
+    print(f"R = quantum state = {2**n_qubits} amplitudes = the hologram")
+
+
+if __name__ == "__main__":
+    main()

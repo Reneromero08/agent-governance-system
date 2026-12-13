@@ -1,44 +1,14 @@
 """Math Curriculum — Section 1 & 2. Position-encoded bidirectional complex attention."""
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time
-torch.manual_seed(42); random.seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
 
 # ---- Shared components ----
-class ComplexPositionEncoding(nn.Module):
-    def __init__(self, d, max_seq=512):
-        super().__init__()
-        pos = torch.arange(max_seq).unsqueeze(1).float()
-        dim = torch.arange(d).float()
-        self.register_buffer('phase', pos / (10000.0 ** (2.0*dim/d)))
-    def forward(self, z):
-        S = z.shape[1]; th = self.phase[:S]
-        c = torch.cos(th).unsqueeze(0); s = torch.sin(th).unsqueeze(0)
-        return torch.complex(z.real*c - z.imag*s, z.real*s + z.imag*c)
+if __package__:
+    from ._curriculum import BidiAttn, ComplexPositionEncoding
+else:
+    from _curriculum import BidiAttn, ComplexPositionEncoding
 
-class BidiAttn(nn.Module):
-    def __init__(self, d=32, heads=4):
-        super().__init__()
-        self.H=heads; self.dh=d//heads
-        self.qr=nn.Linear(d,d,bias=False); self.qi=nn.Linear(d,d,bias=False)
-        self.kr=nn.Linear(d,d,bias=False); self.ki=nn.Linear(d,d,bias=False)
-        self.vr=nn.Linear(d,d,bias=False); self.vi=nn.Linear(d,d,bias=False)
-        self.or_=nn.Linear(d,d,bias=False); self.oi=nn.Linear(d,d,bias=False)
-        self.sc=1.0/math.sqrt(self.dh)
-        for w in [self.qr,self.qi,self.kr,self.ki,self.vr,self.vi,self.or_,self.oi]:
-            nn.init.normal_(w.weight,std=0.02)
-    def forward(self,x):
-        B,S,D=x.shape
-        qr=self.qr(x.real)-self.qi(x.imag); qi=self.qr(x.imag)+self.qi(x.real)
-        kr=self.kr(x.real)-self.ki(x.imag); ki=self.kr(x.imag)+self.ki(x.real)
-        vr=self.vr(x.real)-self.vi(x.imag); vi=self.vr(x.imag)+self.vi(x.real)
-        qr=qr.view(B,S,self.H,self.dh).transpose(1,2); qi=qi.view(B,S,self.H,self.dh).transpose(1,2)
-        kr=kr.view(B,S,self.H,self.dh).transpose(1,2); ki=ki.view(B,S,self.H,self.dh).transpose(1,2)
-        vr=vr.view(B,S,self.H,self.dh).transpose(1,2); vi=vi.view(B,S,self.H,self.dh).transpose(1,2)
-        sr=(qr@kr.transpose(-2,-1)+qi@ki.transpose(-2,-1))*self.sc
-        attn=F.softmax(sr,dim=-1)
-        out_r=attn@vr; out_i=attn@vi
-        out_r=out_r.transpose(1,2).contiguous().view(B,S,-1)
-        out_i=out_i.transpose(1,2).contiguous().view(B,S,-1)
-        return torch.complex(self.or_(out_r)-self.oi(out_i), self.or_(out_i)+self.oi(out_r))
 
 # ---- Section 1: Arithmetic ----
 def s1_arithmetic():

@@ -8,7 +8,8 @@ Conditions: CONTROL | CASSETTE (label-guided) | PHASE-GATED (autonomous)
 If PHASE-GATED ≈ CASSETTE, the gate works on phase-native architecture.
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math, random
-torch.manual_seed(42); random.seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
 
 # ---- Data (geometry: 4-class) ----
 def gen_geometry(n=200, n_pts=8):
@@ -72,70 +73,73 @@ class NativeClassifier(nn.Module):
             return self.out(zr), phase_coh
         return self.out(zr)
 
-X, Y = gen_geometry(300)
-X_train, Y_train = X[:200], Y[:200]
-X_test, Y_test = X[200:], Y[200:]
 
-# ---- CONTROL ----
-print("NATIVE EIGEN: Phase Coherence Gate (Q17)")
-print("=" * 55)
-ctrl = NativeClassifier(); opt = torch.optim.AdamW(ctrl.parameters(), lr=1e-2)
-for e in range(100):
-    loss = F.cross_entropy(ctrl(X_train), Y_train)
-    opt.zero_grad(); loss.backward(); opt.step()
-with torch.no_grad():
-    ctrl_acc = (ctrl(X_test).argmax(-1) == Y_test).float().mean()
+if __name__ == "__main__":
 
-# ---- CASSETTE (label-guided) ----
-cass = NativeClassifier(); opt = torch.optim.AdamW(cass.parameters(), lr=1e-2)
-for e in range(100):
-    pred = cass(X_train); loss = F.cross_entropy(pred, Y_train)
-    wrong = pred.argmax(-1) != Y_train
-    if wrong.sum() > 0 and e > 3:
-        widx = wrong.nonzero(as_tuple=True)[0]
-        loss = loss + 0.5 * F.cross_entropy(cass(X_train[widx]), Y_train[widx])
-    opt.zero_grad(); loss.backward(); opt.step()
-with torch.no_grad():
-    cass_acc = (cass(X_test).argmax(-1) == Y_test).float().mean()
+    X, Y = gen_geometry(300)
+    X_train, Y_train = X[:200], Y[:200]
+    X_test, Y_test = X[200:], Y[200:]
 
-# ---- PHASE-GATED (autonomous, Q17 gate) ----
-gate = NativeClassifier(); opt = torch.optim.AdamW(gate.parameters(), lr=1e-2)
-gates_fired = 0; corrections = 0
-for e in range(100):
-    pred, phase_coh = gate(X_train, return_phase=True)
-    loss = F.cross_entropy(pred, Y_train)
-    # Q17 gate: phase_coh < 0.85 triggers correction
-    if phase_coh < 0.85 and e > 3:
-        gates_fired += 1
+    # ---- CONTROL ----
+    print("NATIVE EIGEN: Phase Coherence Gate (Q17)")
+    print("=" * 55)
+    ctrl = NativeClassifier(); opt = torch.optim.AdamW(ctrl.parameters(), lr=1e-2)
+    for e in range(100):
+        loss = F.cross_entropy(ctrl(X_train), Y_train)
+        opt.zero_grad(); loss.backward(); opt.step()
+    with torch.no_grad():
+        ctrl_acc = (ctrl(X_test).argmax(-1) == Y_test).float().mean()
+
+    # ---- CASSETTE (label-guided) ----
+    cass = NativeClassifier(); opt = torch.optim.AdamW(cass.parameters(), lr=1e-2)
+    for e in range(100):
+        pred = cass(X_train); loss = F.cross_entropy(pred, Y_train)
         wrong = pred.argmax(-1) != Y_train
-        if wrong.sum() > 0:
+        if wrong.sum() > 0 and e > 3:
             widx = wrong.nonzero(as_tuple=True)[0]
-            loss = loss + 0.5 * F.cross_entropy(gate(X_train[widx]), Y_train[widx])
-            corrections += wrong.sum().item()
-    opt.zero_grad(); loss.backward(); opt.step()
-with torch.no_grad():
-    gate_acc = (gate(X_test).argmax(-1) == Y_test).float().mean()
+            loss = loss + 0.5 * F.cross_entropy(cass(X_train[widx]), Y_train[widx])
+        opt.zero_grad(); loss.backward(); opt.step()
+    with torch.no_grad():
+        cass_acc = (cass(X_test).argmax(-1) == Y_test).float().mean()
 
-# ---- MORE EPOCHS ----
-more = NativeClassifier(); opt = torch.optim.AdamW(more.parameters(), lr=1e-2)
-for e in range(150):
-    loss = F.cross_entropy(more(X_train), Y_train)
-    opt.zero_grad(); loss.backward(); opt.step()
-with torch.no_grad():
-    more_acc = (more(X_test).argmax(-1) == Y_test).float().mean()
+    # ---- PHASE-GATED (autonomous, Q17 gate) ----
+    gate = NativeClassifier(); opt = torch.optim.AdamW(gate.parameters(), lr=1e-2)
+    gates_fired = 0; corrections = 0
+    for e in range(100):
+        pred, phase_coh = gate(X_train, return_phase=True)
+        loss = F.cross_entropy(pred, Y_train)
+        # Q17 gate: phase_coh < 0.85 triggers correction
+        if phase_coh < 0.85 and e > 3:
+            gates_fired += 1
+            wrong = pred.argmax(-1) != Y_train
+            if wrong.sum() > 0:
+                widx = wrong.nonzero(as_tuple=True)[0]
+                loss = loss + 0.5 * F.cross_entropy(gate(X_train[widx]), Y_train[widx])
+                corrections += wrong.sum().item()
+        opt.zero_grad(); loss.backward(); opt.step()
+    with torch.no_grad():
+        gate_acc = (gate(X_test).argmax(-1) == Y_test).float().mean()
 
-print("\nRESULTS")
-print("=" * 55)
-print("CONTROL:      {:.1%}".format(ctrl_acc))
-print("CASSETTE:     {:.1%}".format(cass_acc))
-print("PHASE-GATED:  {:.1%}  gates={} corrections={}".format(gate_acc, gates_fired, corrections))
-print("MORE EPOCHS:  {:.1%}".format(more_acc))
+    # ---- MORE EPOCHS ----
+    more = NativeClassifier(); opt = torch.optim.AdamW(more.parameters(), lr=1e-2)
+    for e in range(150):
+        loss = F.cross_entropy(more(X_train), Y_train)
+        opt.zero_grad(); loss.backward(); opt.step()
+    with torch.no_grad():
+        more_acc = (more(X_test).argmax(-1) == Y_test).float().mean()
 
-best = max(ctrl_acc, more_acc)
-print("\nPhase-gated vs best non-gated: {:+.1%}".format(gate_acc - best))
-if gate_acc >= cass_acc * 0.98:
-    print("PHASE COHERENCE GATE WORKS — matches label-guided on Native Eigen")
-elif gate_acc > best:
-    print("WEAK — gate helps but doesn't match CASSETTE")
-else:
-    print("GATE FAILED — phase_coh doesn't detect errors on Native Eigen")
+    print("\nRESULTS")
+    print("=" * 55)
+    print("CONTROL:      {:.1%}".format(ctrl_acc))
+    print("CASSETTE:     {:.1%}".format(cass_acc))
+    print("PHASE-GATED:  {:.1%}  gates={} corrections={}".format(gate_acc, gates_fired, corrections))
+    print("MORE EPOCHS:  {:.1%}".format(more_acc))
+
+    best = max(ctrl_acc, more_acc)
+    print("\nPhase-gated vs best non-gated: {:+.1%}".format(gate_acc - best))
+    if gate_acc >= cass_acc * 0.98:
+        print("PHASE COHERENCE GATE WORKS — matches label-guided on Native Eigen")
+    elif gate_acc > best:
+        print("WEAK — gate helps but doesn't match CASSETTE")
+    else:
+        print("GATE FAILED — phase_coh doesn't detect errors on Native Eigen")

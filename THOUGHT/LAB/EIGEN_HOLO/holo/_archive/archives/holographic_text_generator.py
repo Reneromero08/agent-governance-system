@@ -12,8 +12,14 @@ import torch
 import torch.nn as nn
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-REPO = Path(__file__).parent.parent.parent.parent.parent
-MODEL_DIR = str(REPO / "THOUGHT" / "LAB" / "CAT_CAS" / "3_physics_complexity" / "16_catalytic_27b_inference" / "gemini_update" / "qwen_0.5b")
+_lab = str(Path(__file__).resolve().parents[4])
+sys.path.insert(0, _lab)
+try:
+    from _lib.env_paths import qwen_05b_dir
+finally:
+    sys.path.remove(_lab)
+
+MODEL_DIR = str(qwen_05b_dir())
 
 def holographic_compress_tensor(weight_tensor, k=128):
     """

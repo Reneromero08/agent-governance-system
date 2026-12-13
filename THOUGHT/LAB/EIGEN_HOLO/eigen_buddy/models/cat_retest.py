@@ -4,17 +4,20 @@ from pathlib import Path
 _LAB = Path(__file__).resolve().parents[3]
 
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time
-torch.manual_seed(42); random.seed(42)
-import sys; sys.path.insert(0,str(_LAB / "EIGEN_HOLO/eigen_buddy"))
-from core.catalytic import CatalyticFeistel
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
+import sys
+if __package__ and "." in __package__:
+    from ..core.catalytic import CatalyticFeistel
+else:
+    sys.path.insert(0,str(_LAB / "EIGEN_HOLO/eigen_buddy"))
+    from core.catalytic import CatalyticFeistel
 
-class CPE(nn.Module):
-    def __init__(self,d,ms=512):
-        super().__init__();p=torch.arange(ms).unsqueeze(1).float();d1=torch.arange(d).float()
-        self.register_buffer('ph',p/(10000.0**(2.0*d1/d)))
-    def forward(self,z):
-        S=z.shape[1];th=self.ph[:S];c=torch.cos(th).unsqueeze(0);s=torch.sin(th).unsqueeze(0)
-        return torch.complex(z.real*c - z.imag*s, z.real*s + z.imag*c)
+if __package__:
+    from ._curriculum import CPE
+else:
+    from _curriculum import CPE
+
 
 class CatModel(nn.Module):
     def __init__(self,max_v=30,d=64,H=8,rounds=3,out_d=1):
@@ -48,33 +51,36 @@ def gen_graph(n,max_nodes=6):
         data.append((adj+[node],deg))
     return data
 
-print("="*60)
-print("CATALYTIC FEISTEL: Retest Sets + Graphs")
-print("="*60)
 
-for name,gen_fn,out_d,epochs,thresh in [
-    ("S13: set cardinality",gen_set,1,40,10),
-    ("S15: graph degree",gen_graph,1,40,10),
-]:
-    data=gen_fn(8000)
-    random.shuffle(data);tr,te=data[:6400],data[6400:]
-    max_emb=max(max(x[0]) for x in data)
-    m=CatModel(max_emb+5,64,8,3,out_d)
-    opt=torch.optim.AdamW(m.parameters(),lr=5e-3)
-    P=sum(p.numel() for p in m.parameters())
-    for ep in range(epochs):
-        for i in range(0,len(tr),128):
-            b=tr[i:i+128]
-            if not b: continue
-            x_t=torch.tensor([x[0] for x in b])
-            y_t=torch.tensor([x[1] for x in b],dtype=torch.float32)
-            loss=F.mse_loss(m(x_t),y_t/thresh)
-            opt.zero_grad();loss.backward()
-            torch.nn.utils.clip_grad_norm_(m.parameters(),1.0);opt.step()
-    with torch.no_grad():
-        x_t=torch.tensor([x[0] for x in te])
-        y_t=torch.tensor([x[1] for x in te],dtype=torch.float32)
-        pred=(m(x_t)*thresh).round()
-        acc=(pred==y_t).float().mean().item()
-    prev="(was 55.6%)" if "set" in name else "(was 33.8%)"
-    print(f"  {name}: acc={acc:.1%} {prev} P={P:>6,} {'PASS' if acc>.85 else ''}")
+if __name__ == "__main__":
+
+    print("="*60)
+    print("CATALYTIC FEISTEL: Retest Sets + Graphs")
+    print("="*60)
+
+    for name,gen_fn,out_d,epochs,thresh in [
+        ("S13: set cardinality",gen_set,1,40,10),
+        ("S15: graph degree",gen_graph,1,40,10),
+    ]:
+        data=gen_fn(8000)
+        random.shuffle(data);tr,te=data[:6400],data[6400:]
+        max_emb=max(max(x[0]) for x in data)
+        m=CatModel(max_emb+5,64,8,3,out_d)
+        opt=torch.optim.AdamW(m.parameters(),lr=5e-3)
+        P=sum(p.numel() for p in m.parameters())
+        for ep in range(epochs):
+            for i in range(0,len(tr),128):
+                b=tr[i:i+128]
+                if not b: continue
+                x_t=torch.tensor([x[0] for x in b])
+                y_t=torch.tensor([x[1] for x in b],dtype=torch.float32)
+                loss=F.mse_loss(m(x_t),y_t/thresh)
+                opt.zero_grad();loss.backward()
+                torch.nn.utils.clip_grad_norm_(m.parameters(),1.0);opt.step()
+        with torch.no_grad():
+            x_t=torch.tensor([x[0] for x in te])
+            y_t=torch.tensor([x[1] for x in te],dtype=torch.float32)
+            pred=(m(x_t)*thresh).round()
+            acc=(pred==y_t).float().mean().item()
+        prev="(was 55.6%)" if "set" in name else "(was 33.8%)"
+        print(f"  {name}: acc={acc:.1%} {prev} P={P:>6,} {'PASS' if acc>.85 else ''}")

@@ -13,10 +13,14 @@ from pathlib import Path
 _LAB = Path(__file__).resolve().parents[3]
 
 import torch, torch.nn.functional as F, math, random, time, numpy as np
-torch.manual_seed(42); random.seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
 import sys
-sys.path.insert(0, str(_LAB / "EIGEN_HOLO/eigen_buddy"))
-from core.engine import NativeEigenCore
+if __package__ and "." in __package__:
+    from ..core.engine import NativeEigenCore
+else:
+    sys.path.insert(0, str(_LAB / "EIGEN_HOLO/eigen_buddy"))
+    from core.engine import NativeEigenCore
 
 def compute_phase_diversity(vectors):
     """Kuramoto order parameter: 0 = random phases, 1 = all same phase.

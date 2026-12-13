@@ -15,9 +15,8 @@ if __package__:
 else:
     import _paths
 
-MODEL_DIR = _paths.HOLO_MODELS / "deepseek-ai" / "DeepSeek-V4-Flash"
-if os.name == "nt" and not os.environ.get("THOUGHT_MODELS_DIR") and not MODEL_DIR.is_dir():
-    MODEL_DIR = Path(r"E:\Reneshizzle SG\Models\deepseek-ai\DeepSeek-V4-Flash")
+MODEL_DIR = Path(os.environ.get("THOUGHT_DEEPSEEK_DIR") or
+                 _paths.HOLO_MODELS / "deepseek-ai/DeepSeek-V4-Flash").expanduser()
 K_VALUES = [128, 192, 256, 320, 384, 448, 512]
 LAYERS = 43
 

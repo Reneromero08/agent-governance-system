@@ -3,8 +3,8 @@
 [Start here](README.md) · [Family overview](../README.md)
 
 Search for the filename or folder. Each row records the file’s role.
-A drive path flag means the source mentions a Windows drive. Check its inputs
-and outputs before running it. Experiments can load models or write data on import.
+Run experiments explicitly. The [entry-point checks](../test_navigation.py)
+scan Python literals for drive paths and flag common model and I/O calls at import.
 
 ## Project guides and training entry points
 
@@ -135,6 +135,8 @@ and outputs before running it. Experiments can load models or write data on impo
 
 - [__init__.py](alignment/tests/__init__.py) — Package marker
 - [test_cli.py](alignment/tests/test_cli.py) — CLI fitting and failure cases
+- [test_curriculum.py](alignment/tests/test_curriculum.py) — Curriculum aliases, gradients and retrieval defaults
+- [test_distill_imports.py](alignment/tests/test_distill_imports.py) — Deferred distillation and local input checks
 - [test_eigen_compress.py](alignment/tests/test_eigen_compress.py) — Codec round trips and costs
 - [test_handshake.py](alignment/tests/test_handshake.py) — Handshake
 - [test_mds.py](alignment/tests/test_mds.py) — Distance embedding
@@ -151,7 +153,7 @@ and outputs before running it. Experiments can load models or write data on impo
 - [catalytic_inference.py](core/catalytic_inference.py) — Phase mapping experiment
 - [curvature.py](core/curvature.py) — Boundary modulation
 - [engine.py](core/engine.py) — NativeEigenCore
-- [gpu_distill.py](core/gpu_distill.py) — GPU distillation experiment · drive path
+- [gpu_distill.py](core/gpu_distill.py) — GPU distillation experiment
 - [hybrid.py](core/hybrid.py) — Bidirectional hybrid
 - [nvme_harness.py](core/nvme_harness.py) — NVMe stencil experiment
 - [phase.py](core/phase.py) — Phase accumulator
@@ -176,7 +178,9 @@ and outputs before running it. Experiments can load models or write data on impo
 ## Temporal adapter and coherence experiments · `cybernetic_truth`
 
 - [_benchmark.py](cybernetic_truth/_benchmark.py) — Prompt benchmark
+- [_cassette.py](cybernetic_truth/_cassette.py) — Validate factors against a local checkpoint before patching
 - [_cavity_calibration.py](cybernetic_truth/_cavity_calibration.py) — Cavity calibration
+- [_components.py](cybernetic_truth/_components.py) — Shared phase adapters and torus oracles
 - [_eigenbuddy_lmhead.py](cybernetic_truth/_eigenbuddy_lmhead.py) — Replacement output head
 - [_eigenbuddy_scaleup.py](cybernetic_truth/_eigenbuddy_scaleup.py) — Training pair scaling
 - [_full_adapters.py](cybernetic_truth/_full_adapters.py) — QKVO calibration
@@ -191,6 +195,7 @@ and outputs before running it. Experiments can load models or write data on impo
 - [_temporal_real.py](cybernetic_truth/_temporal_real.py) — Token sequence probe
 - [_train_oracle_adapter.py](cybernetic_truth/_train_oracle_adapter.py) — Oracle adapter training
 - [test_0_5b_cybernetic.py](cybernetic_truth/test_0_5b_cybernetic.py) — 0.5B loop probe
+- [test_cassette_loading.py](cybernetic_truth/test_cassette_loading.py) — Preservation of untouched weights, ties and rotary buffers
 
 ## Hadamard build · `cybernetic_truth/rust_hadamard`
 
@@ -207,15 +212,16 @@ and outputs before running it. Experiments can load models or write data on impo
 - [HANDOFF.md](distill/HANDOFF.md) — Evidence and training caveats
 - [catalytic_lint.py](distill/catalytic_lint.py) — AST checks
 - [eigen_agent.py](distill/eigen_agent.py) — Rejection loop
-- [eval_superradiant.py](distill/eval_superradiant.py) — Phase bounds · drive path
-- [inference.py](distill/inference.py) — Coefficient tuning · drive path
+- [eval_superradiant.py](distill/eval_superradiant.py) — Phase bounds
+- [inference.py](distill/inference.py) — Coefficient tuning
+- [paths.py](distill/paths.py) — External model, phase-pair and generated data locations
 - [test_inject.py](distill/test_inject.py) — Basis injection probe
 - [test_weights.py](distill/test_weights.py) — Weight loading probe
 - [validator.py](distill/validator.py) — Python token validator
 
 ## HumanEval history · `distill/eval`
 
-- [eval_humaneval.py](distill/eval/eval_humaneval.py) — Prototype without a working pass counter · drive path
+- [eval_humaneval.py](distill/eval/eval_humaneval.py) — Prototype without a working pass counter
 - [inference_output.txt](distill/eval/inference_output.txt) — Saved inference output
 - [run_output.txt](distill/eval/run_output.txt) — Saved run log
 
@@ -245,23 +251,23 @@ and outputs before running it. Experiments can load models or write data on impo
 ## Training experiments and preprocessing · `distill/train`
 
 - [cassette_compiler.py](distill/train/cassette_compiler.py) — AST cassette compiler
-- [catalytic_train.py](distill/train/catalytic_train.py) — Multilayer training · drive path
-- [code_ingestion.py](distill/train/code_ingestion.py) — Code ingestion · drive path
-- [corpus_ingestion.py](distill/train/corpus_ingestion.py) — Corpus ingestion · drive path
-- [crystalline_burn.py](distill/train/crystalline_burn.py) — Ancilla cassette builder · drive path
-- [hybrid_engine.py](distill/train/hybrid_engine.py) — Dual resonance · drive path
-- [hybrid_transformer.py](distill/train/hybrid_transformer.py) — Core splice · drive path
-- [hybrid_transformer_v2.py](distill/train/hybrid_transformer_v2.py) — Carrier wave · drive path
-- [hybrid_transformer_v3.py](distill/train/hybrid_transformer_v3.py) — Combined transformer · drive path
-- [kuramoto_drive.py](distill/train/kuramoto_drive.py) — Autoregression · drive path
-- [native_hologram.py](distill/train/native_hologram.py) — One-shot memory · drive path
-- [native_hologram_v2.py](distill/train/native_hologram_v2.py) — HumanEval matrix · drive path
-- [train_adapters.py](distill/train/train_adapters.py) — Adapter training · drive path
-- [train_catalytic.py](distill/train/train_catalytic.py) — Streaming objective · drive path
-- [train_code.py](distill/train/train_code.py) — Training prompts reused in generation · drive path
-- [train_humaneval.py](distill/train/train_humaneval.py) — Function-body training · drive path
-- [train_superradiant.py](distill/train/train_superradiant.py) — Error backflow · drive path
-- [train_swarm.py](distill/train/train_swarm.py) — Recurrent swarm · drive path
+- [catalytic_train.py](distill/train/catalytic_train.py) — Multilayer training
+- [code_ingestion.py](distill/train/code_ingestion.py) — Code ingestion
+- [corpus_ingestion.py](distill/train/corpus_ingestion.py) — Corpus ingestion
+- [crystalline_burn.py](distill/train/crystalline_burn.py) — Ancilla cassette builder
+- [hybrid_engine.py](distill/train/hybrid_engine.py) — Dual resonance
+- [hybrid_transformer.py](distill/train/hybrid_transformer.py) — Core splice
+- [hybrid_transformer_v2.py](distill/train/hybrid_transformer_v2.py) — Carrier wave
+- [hybrid_transformer_v3.py](distill/train/hybrid_transformer_v3.py) — Combined transformer
+- [kuramoto_drive.py](distill/train/kuramoto_drive.py) — Autoregression
+- [native_hologram.py](distill/train/native_hologram.py) — One-shot memory
+- [native_hologram_v2.py](distill/train/native_hologram_v2.py) — HumanEval matrix
+- [train_adapters.py](distill/train/train_adapters.py) — Adapter training
+- [train_catalytic.py](distill/train/train_catalytic.py) — Streaming objective
+- [train_code.py](distill/train/train_code.py) — Training prompts reused in generation
+- [train_humaneval.py](distill/train/train_humaneval.py) — Function-body training
+- [train_superradiant.py](distill/train/train_superradiant.py) — Error backflow
+- [train_swarm.py](distill/train/train_swarm.py) — Recurrent swarm
 
 ## ESAP and historical compression plans · `docs`
 
@@ -292,6 +298,7 @@ and outputs before running it. Experiments can load models or write data on impo
 
 ## Curriculum and architecture experiments · `models`
 
+- [_curriculum.py](models/_curriculum.py) — Shared position encoders, attention and equation sampling
 - [atom_sys.py](models/atom_sys.py) — Catalytic rounds
 - [c8.py](models/c8.py) — Eight complex products
 - [capstone_fixes.py](models/capstone_fixes.py) — Section-specific changes

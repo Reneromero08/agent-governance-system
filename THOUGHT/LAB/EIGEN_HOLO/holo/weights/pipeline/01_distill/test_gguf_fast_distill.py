@@ -10,14 +10,17 @@ import time
 import torch
 import numpy as np
 
-# Try to import gguf
+from pathlib import Path
+import sys
+_lab = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _lab)
 try:
-    from gguf import GGUFReader
-except ImportError:
-    print("Please run: pip install gguf")
-    GGUFReader = None
+    from EIGEN_HOLO.holo.weights.lib import distillation as shared
+finally:
+    sys.path.remove(_lab)
 
-GGUF_PATH = r"D:/Reneshizzle/Apps/LM Studio/OBLITERATUS/gemma-4-E4B-it-OBLITERATED/gemma-4-E4B-it-OBLITERATED-Q8_0.gguf"
+
+GGUF_PATH = str(shared.gemma_gguf())
 RANK_K = 256
 
 def time_method(name, func, tensor, k):
@@ -80,9 +83,7 @@ def method_random_projection(tensor, k):
     return Q, B
 
 def main():
-    if GGUFReader is None:
-        return
-        
+    from gguf import GGUFReader
     if not os.path.exists(GGUF_PATH):
         print(f"File not found: {GGUF_PATH}")
         return

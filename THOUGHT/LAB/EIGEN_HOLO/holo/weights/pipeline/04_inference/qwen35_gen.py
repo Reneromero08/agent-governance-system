@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from qwen35_holo_engine import Qwen35HoloEngine, load_holo, DEFAULT_MODEL
+from qwen35_holo_engine import Qwen35HoloEngine, load_holo, DEFAULT_HOLO, DEFAULT_MODEL
 
 try:
     from transformers import AutoTokenizer
@@ -18,7 +18,7 @@ PROMPT = "The theory of catalytic computation is"
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--holo", default="output/qwen_27b_k256.holo")
+    ap.add_argument("--holo", default=str(DEFAULT_HOLO))
     ap.add_argument("--model-dir", default=str(DEFAULT_MODEL))
     ap.add_argument("--prompt", default=PROMPT)
     ap.add_argument("--max-new", type=int, default=64)

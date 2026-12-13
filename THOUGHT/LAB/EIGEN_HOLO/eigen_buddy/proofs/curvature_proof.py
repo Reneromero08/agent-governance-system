@@ -8,7 +8,8 @@ This is the same operation Q·K^† performs between tokens in Native Eigen.
 Curvature = second derivative of phase = d²θ/ds².
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math, random
-torch.manual_seed(42); random.seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
 
 def gen_paths(n=1000, length=8):
     X, Y = [], []
@@ -18,24 +19,24 @@ def gen_paths(n=1000, length=8):
         phase = random.random() * 2 * math.pi
         r = 1.0
         pts = []
-        
+
         for i in range(length):
             z_real = r * math.cos(phase)
             z_imag = r * math.sin(phase)
             pts.extend([z_real, z_imag])
-            
+
             if path_type == 0:       # STRAIGHT: constant dθ/ds
                 dtheta = 0.3 + random.random() * 0.1
             elif path_type == 1:     # CURVED: accelerating dθ/ds
                 dtheta = 0.1 + i * 0.1
             else:                     # OSCILLATING: sinusoidal dθ/ds
                 dtheta = 0.3 * math.sin(i * 0.8)
-            
+
             phase = (phase + dtheta) % (2 * math.pi)
-        
+
         X.append(torch.tensor(pts, dtype=torch.float32))
         Y.append(path_type)
-    
+
     return torch.stack(X), torch.tensor(Y)
 
 class CurvatureDetector(nn.Module):
@@ -79,25 +80,28 @@ class CurvatureDetector(nn.Module):
         deriv_out = self.deriv_net(deriv_feats)
         return self.out(torch.cat([deriv_out, raw_out], dim=-1))
 
-model = CurvatureDetector()
-opt = torch.optim.AdamW(model.parameters(), lr=1e-2)
-X, Y = gen_paths(1000); vX, vY = gen_paths(200)
-names = ["STRAIGHT", "CURVED", "OSCILLATING"]
 
-print("Curvature: detect d^2(theta)/ds^2 from complex path")
-print("=" * 55)
-for e in range(150):
-    logits = model(X); loss = F.cross_entropy(logits, Y)
-    opt.zero_grad(); loss.backward(); opt.step()
-    if e % 30 == 0:
-        with torch.no_grad():
-            acc = (model(vX).argmax(-1) == vY).float().mean()
-        print("  {:3d}: loss={:.4f}  acc={:.1%}".format(e, loss.item(), acc))
+if __name__ == "__main__":
 
-with torch.no_grad():
-    pred = model(vX); acc = (pred.argmax(-1) == vY).float().mean()
-    print("\nAccuracy: {:.1%}".format(acc))
-    for t in range(3):
-        mask = vY == t
-        if mask.any(): print("  {}: {:.1%}".format(names[t], (pred[mask].argmax(-1)==t).float().mean()))
-    print("Verdict: {}".format("CURVATURE DETECTED VIA PHASE" if acc > 0.85 else "not learned"))
+    model = CurvatureDetector()
+    opt = torch.optim.AdamW(model.parameters(), lr=1e-2)
+    X, Y = gen_paths(1000); vX, vY = gen_paths(200)
+    names = ["STRAIGHT", "CURVED", "OSCILLATING"]
+
+    print("Curvature: detect d^2(theta)/ds^2 from complex path")
+    print("=" * 55)
+    for e in range(150):
+        logits = model(X); loss = F.cross_entropy(logits, Y)
+        opt.zero_grad(); loss.backward(); opt.step()
+        if e % 30 == 0:
+            with torch.no_grad():
+                acc = (model(vX).argmax(-1) == vY).float().mean()
+            print("  {:3d}: loss={:.4f}  acc={:.1%}".format(e, loss.item(), acc))
+
+    with torch.no_grad():
+        pred = model(vX); acc = (pred.argmax(-1) == vY).float().mean()
+        print("\nAccuracy: {:.1%}".format(acc))
+        for t in range(3):
+            mask = vY == t
+            if mask.any(): print("  {}: {:.1%}".format(names[t], (pred[mask].argmax(-1)==t).float().mean()))
+        print("Verdict: {}".format("CURVATURE DETECTED VIA PHASE" if acc > 0.85 else "not learned"))

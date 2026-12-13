@@ -30,8 +30,9 @@ import random
 import sys
 from collections import Counter
 
-torch.manual_seed(42)
-random.seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42)
+    random.seed(42)
 
 # ============================================================================
 # Layer Components

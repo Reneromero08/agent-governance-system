@@ -6,18 +6,14 @@ Complex projection layers map between them, preserving phase geometry.
 Prevents vocabulary structure from diluting phase-routing mechanics.
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time
-torch.manual_seed(42); random.seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
 
-class ComplexPositionEncoding(nn.Module):
-    def __init__(self, d, max_seq=512):
-        super().__init__()
-        pos = torch.arange(max_seq).unsqueeze(1).float()
-        dim = torch.arange(d).float()
-        self.register_buffer('phase', pos / (10000.0 ** (2.0*dim/d)))
-    def forward(self, z):
-        S = z.shape[1]; th = self.phase[:S]
-        c = torch.cos(th).unsqueeze(0); s = torch.sin(th).unsqueeze(0)
-        return torch.complex(z.real*c - z.imag*s, z.real*s + z.imag*c)
+if __package__:
+    from ._curriculum import ComplexPositionEncoding
+else:
+    from _curriculum import ComplexPositionEncoding
+
 
 class BidiAttn(nn.Module):
     def __init__(self, d=128, heads=8):
@@ -113,59 +109,62 @@ class WideFlatModel(nn.Module):
         for l in self.layers: z = z + l(z)
         return self.out(z.mean(1).real).squeeze(-1)
 
-# ---- Test: Narrow vs Wide on addition ----
-max_val = 30
-data = []
-for _ in range(12000):
-    a = random.randint(0,max_val); b = random.randint(0,max_val)
-    data.append((a, 0, b, a + b))
-random.shuffle(data); tr, te = data[:6400], data[6400:]
-max_res = max_val * 2
 
-print("=" * 60)
-print("UNLOCK 3: Narrow Boundary (d_token=16, d_model=128)")
-print("=" * 60)
+if __name__ == "__main__":
 
-for name, ModelClass, kwargs in [
-    ("narrow (16->64)", NarrowBoundaryModel, {'d_model': 64, 'heads': 4, 'layers': 3}),
-    ("wide flat (64=64)", WideFlatModel, {'d': 64, 'heads': 4, 'layers': 3}),
-]:
-    model = ModelClass(max_val=max_val, **kwargs)
-    opt = torch.optim.AdamW(model.parameters(), lr=3e-3)
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=20)
-    P = sum(p.numel() for p in model.parameters())
+    # ---- Test: Narrow vs Wide on addition ----
+    max_val = 30
+    data = []
+    for _ in range(12000):
+        a = random.randint(0,max_val); b = random.randint(0,max_val)
+        data.append((a, 0, b, a + b))
+    random.shuffle(data); tr, te = data[:6400], data[6400:]
+    max_res = max_val * 2
 
-    for ep in range(20):
-        tl = n = 0
-        random.shuffle(tr)
-        for i in range(0, len(tr), 128):
-            batch = tr[i:i+128]
-            if not batch: continue
-            a_t = torch.tensor([x[0] for x in batch]); o_t = torch.tensor([x[1] for x in batch])
-            b_t = torch.tensor([x[2] for x in batch])
-            tgt = torch.tensor([x[3]/max_res for x in batch], dtype=torch.float32)
-            loss = F.mse_loss(model(a_t, o_t, b_t), tgt)
-            opt.zero_grad(); loss.backward()
-            opt.step(); tl += loss.item(); n += 1
-        sched.step()
+    print("=" * 60)
+    print("UNLOCK 3: Narrow Boundary (d_token=16, d_model=128)")
+    print("=" * 60)
 
-    # Clean accuracy
-    with torch.no_grad():
-        a_t = torch.tensor([x[0] for x in te]); o_t = torch.tensor([x[1] for x in te])
-        b_t = torch.tensor([x[2] for x in te])
-        tgt = torch.tensor([x[3]/max_res for x in te], dtype=torch.float32)
-        pred = model(a_t, o_t, b_t)
-        th = torch.maximum(torch.tensor(1.0), (tgt*max_res).abs()*0.05)
-        clean = ((pred*max_res - tgt*max_res).abs() < th).float().mean().item()
+    for name, ModelClass, kwargs in [
+        ("narrow (16->64)", NarrowBoundaryModel, {'d_model': 64, 'heads': 4, 'layers': 3}),
+        ("wide flat (64=64)", WideFlatModel, {'d': 64, 'heads': 4, 'layers': 3}),
+    ]:
+        model = ModelClass(max_val=max_val, **kwargs)
+        opt = torch.optim.AdamW(model.parameters(), lr=3e-3)
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=20)
+        P = sum(p.numel() for p in model.parameters())
 
-    # Phase ablation: zero out imaginary embeddings (phase channel only)
-    for pname, param in model.named_parameters():
-        if 'num_im' in pname or 'op_im' in pname:
-            param.data.zero_()
+        for ep in range(20):
+            tl = n = 0
+            random.shuffle(tr)
+            for i in range(0, len(tr), 128):
+                batch = tr[i:i+128]
+                if not batch: continue
+                a_t = torch.tensor([x[0] for x in batch]); o_t = torch.tensor([x[1] for x in batch])
+                b_t = torch.tensor([x[2] for x in batch])
+                tgt = torch.tensor([x[3]/max_res for x in batch], dtype=torch.float32)
+                loss = F.mse_loss(model(a_t, o_t, b_t), tgt)
+                opt.zero_grad(); loss.backward()
+                opt.step(); tl += loss.item(); n += 1
+            sched.step()
 
-    with torch.no_grad():
-        pred = model(a_t, o_t, b_t)
-        ablated = ((pred*max_res - tgt*max_res).abs() < th).float().mean().item()
+        # Clean accuracy
+        with torch.no_grad():
+            a_t = torch.tensor([x[0] for x in te]); o_t = torch.tensor([x[1] for x in te])
+            b_t = torch.tensor([x[2] for x in te])
+            tgt = torch.tensor([x[3]/max_res for x in te], dtype=torch.float32)
+            pred = model(a_t, o_t, b_t)
+            th = torch.maximum(torch.tensor(1.0), (tgt*max_res).abs()*0.05)
+            clean = ((pred*max_res - tgt*max_res).abs() < th).float().mean().item()
 
-    delta = clean - ablated
-    print(f"  {name}: P={P:>7,} clean={clean:.1%} ablated={ablated:.1%} delta={delta:+.1%} {'SHARP PHASE' if delta>0.20 else 'WEAK' if delta>0.05 else 'FLAT'}")
+        # Phase ablation: zero out imaginary embeddings (phase channel only)
+        for pname, param in model.named_parameters():
+            if 'num_im' in pname or 'op_im' in pname:
+                param.data.zero_()
+
+        with torch.no_grad():
+            pred = model(a_t, o_t, b_t)
+            ablated = ((pred*max_res - tgt*max_res).abs() < th).float().mean().item()
+
+        delta = clean - ablated
+        print(f"  {name}: P={P:>7,} clean={clean:.1%} ablated={ablated:.1%} delta={delta:+.1%} {'SHARP PHASE' if delta>0.20 else 'WEAK' if delta>0.05 else 'FLAT'}")

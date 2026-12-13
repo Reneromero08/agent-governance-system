@@ -4,7 +4,8 @@ CONTROL: Standard training. CASSETTE: Self-correction. MORE_EPOCHS: Ablation.
 The question: does phase-structured attention learn faster than real MLP?
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math, random
-torch.manual_seed(42); random.seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
 
 # ---- Data ----
 def gen_transforms(n=200, n_pts=8):
@@ -85,10 +86,13 @@ class NativeClassifier(nn.Module):
     def params(self): return sum(p.numel() for p in self.parameters())
 
 # ---- Test both architectures ----
-def test(model_class, name):
+def test(model_class, name, data=None):
+    if data is None:
+        data = (*gen_transforms(200), *gen_transforms(200))
+    X_train, Y_train, X_test, Y_test = data
     m = model_class()
     print("\n{}: {:,} params".format(name, m.params))
-    
+
     # CONTROL
     ctrl = model_class(); opt = torch.optim.AdamW(ctrl.parameters(), lr=1e-2)
     for e in range(100):
@@ -96,7 +100,7 @@ def test(model_class, name):
         opt.zero_grad(); loss.backward(); opt.step()
     with torch.no_grad():
         ctrl_acc = (ctrl(X_test).argmax(-1) == Y_test).float().mean()
-    
+
     # CASSETTE
     cass = model_class(); opt = torch.optim.AdamW(cass.parameters(), lr=1e-2)
     for e in range(100):
@@ -109,7 +113,7 @@ def test(model_class, name):
         opt.zero_grad(); loss.backward(); opt.step()
     with torch.no_grad():
         cass_acc = (cass(X_test).argmax(-1) == Y_test).float().mean()
-    
+
     # MORE EPOCHS
     more = model_class(); opt = torch.optim.AdamW(more.parameters(), lr=1e-2)
     for e in range(150):
@@ -117,32 +121,34 @@ def test(model_class, name):
         opt.zero_grad(); loss.backward(); opt.step()
     with torch.no_grad():
         more_acc = (more(X_test).argmax(-1) == Y_test).float().mean()
-    
+
     return ctrl_acc, cass_acc, more_acc
 
-X_train, Y_train = gen_transforms(200)
-X_test, Y_test = gen_transforms(200)
 
-print("=" * 60)
-print("NATIVE EIGEN vs REAL MLP — Cybernetic Loop")
-print("=" * 60)
+if __name__ == "__main__":
 
-mlp = test(RealMLP, "Real MLP")
-ne = test(NativeClassifier, "Native Eigen")
+    data = (*gen_transforms(200), *gen_transforms(200))
 
-print("\n" + "=" * 60)
-print("RESULTS")
-print("=" * 60)
-print("              REAL MLP    NATIVE EIGEN")
-print("CONTROL:      {:.1%}       {:.1%}".format(mlp[0], ne[0]))
-print("CASSETTE:     {:.1%}       {:.1%}".format(mlp[1], ne[1]))
-print("MORE EPOCHS:  {:.1%}       {:.1%}".format(mlp[2], ne[2]))
-mlp_delta = mlp[1] - mlp[0]; ne_delta = ne[1] - ne[0]
-print("\nCassette delta: MLP={:+.1%}  Native={:+.1%}".format(mlp_delta, ne_delta))
+    print("=" * 60)
+    print("NATIVE EIGEN vs REAL MLP — Cybernetic Loop")
+    print("=" * 60)
 
-if ne[0] >= mlp[0] and NativeClassifier().params < RealMLP().params:
-    print("FEWER PARAMS, SAME ACCURACY — phase structure is efficient")
-elif ne_delta > mlp_delta:
-    print("LARGER CASSETTE DELTA — phase learns better from corrections")
-else:
-    print("Real MLP wins — phase not load-bearing at this scale")
+    mlp = test(RealMLP, "Real MLP", data)
+    ne = test(NativeClassifier, "Native Eigen", data)
+
+    print("\n" + "=" * 60)
+    print("RESULTS")
+    print("=" * 60)
+    print("              REAL MLP    NATIVE EIGEN")
+    print("CONTROL:      {:.1%}       {:.1%}".format(mlp[0], ne[0]))
+    print("CASSETTE:     {:.1%}       {:.1%}".format(mlp[1], ne[1]))
+    print("MORE EPOCHS:  {:.1%}       {:.1%}".format(mlp[2], ne[2]))
+    mlp_delta = mlp[1] - mlp[0]; ne_delta = ne[1] - ne[0]
+    print("\nCassette delta: MLP={:+.1%}  Native={:+.1%}".format(mlp_delta, ne_delta))
+
+    if ne[0] >= mlp[0] and NativeClassifier().params < RealMLP().params:
+        print("FEWER PARAMS, SAME ACCURACY — phase structure is efficient")
+    elif ne_delta > mlp_delta:
+        print("LARGER CASSETTE DELTA — phase learns better from corrections")
+    else:
+        print("Real MLP wins — phase not load-bearing at this scale")

@@ -7,10 +7,6 @@ import json, math, sys, time
 import torch, numpy as np
 
 OUT_DIR = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(_LAB / "FORMULA/baselines/v4/phase4a"))
-from phase4a_prompts import TEST_PROMPTS, verify_answer
-
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 
 def calibrate_pca_from_model(model, tokenizer, k_K=8, k_V=36, device="cuda"):
@@ -84,6 +80,15 @@ def install_native_compression(model, proj_k, proj_v, mean_k, mean_v, device="cu
 
 
 def main():
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+    prompts_dir = str(_LAB / "FORMULA/baselines/v4/phase4a")
+    sys.path.insert(0, prompts_dir)
+    try:
+        from phase4a_prompts import TEST_PROMPTS, verify_answer
+    finally:
+        sys.path.remove(prompts_dir)
+
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print("="*60)
     print("NATIVE PCA INTEGRATION — Return-Based Hooks")

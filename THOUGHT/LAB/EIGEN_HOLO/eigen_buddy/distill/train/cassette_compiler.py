@@ -14,11 +14,14 @@ import math
 import torch
 
 HALF = 512
-DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+
+def _device():
+    return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
 def generate_seed(dim=HALF):
-    angles = torch.rand(dim, device=DEV) * 2 * math.pi
+    angles = torch.rand(dim, device=_device()) * 2 * math.pi
     return torch.complex(torch.cos(angles), torch.sin(angles))
 
 
@@ -34,7 +37,7 @@ class VSAStateMachine:
     def __init__(self, concept_phases=None, resolve_cid=None):
         self.states = {}
         self.triggers = {}
-        self.cassette = torch.zeros(HALF, dtype=torch.complex64, device=DEV)
+        self.cassette = torch.zeros(HALF, dtype=torch.complex64, device=_device())
         self.cp = concept_phases
         self.resolve = resolve_cid
         self.state_tokens = {}
@@ -49,7 +52,7 @@ class VSAStateMachine:
         if self.cp is None or self.resolve is None:
             self.add_seed(name)
             return
-        phase = torch.zeros(HALF, dtype=torch.complex64, device=DEV)
+        phase = torch.zeros(HALF, dtype=torch.complex64, device=self.cassette.device)
         count = 0
         for tok in tokens:
             cid = self.resolve(tok)
@@ -88,7 +91,7 @@ class VSAStateMachine:
         return rho_inverse(result, depth + 1)
 
     def measure(self, wave, topk=3):
-        raw = torch.zeros(len(self.states), device=DEV)
+        raw = torch.zeros(len(self.states), device=self.cassette.device)
         names = list(self.states.keys())
         for i, name in enumerate(names):
             raw[i] = float(torch.abs(torch.dot(self.states[name].conj(), wave)))

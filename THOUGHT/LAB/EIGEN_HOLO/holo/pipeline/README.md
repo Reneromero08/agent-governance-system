@@ -71,14 +71,18 @@ extractor receives `--source-dir`.
 
 The historical [02 · Single-layer](02_cavity/phase_cavity_test.py),
 [full attention](02_cavity/cavity_full.py), [bit-reordered](02_cavity/fractal_cavity.py)
-and [03 · Combined cavity](03_wormhole/unified_cavity.py) probes start model
-work on import. They open `model.safetensors` with the Windows-only
-`os.O_BINARY` flag. Keep test discovery within [tests](../tests/).
+and [03 · Combined cavity](03_wormhole/unified_cavity.py) probes share a
+[local loader](02_cavity/_cavity.py). Run a probe explicitly with
+`--model-dir "$QWEN_05B"` or set `THOUGHT_QWEN_05B_DIR`. Supply a local
+`model.safetensors` and configuration. The default rank is 128.
+[Offline tests](../tests/test_cavity_entrypoints.py) use small fixtures.
 For pruning existing factors before compression, use the
 [shared mask sieve](../weights/pipeline/02_wormhole/10_cavity_sieve.py).
 
 Despite their filenames, [05 · Native](05_inference/native_27b.py) trains a
 0.5B student against 27B subspaces and [05 · Catalytic](05_inference/catalytic_27b.py)
 runs a lattice experiment using the [0.5B engine bindings](qwen_05b.py).
+The student trainer uses the [catalytic input selection](../weights/README.md#locations-and-ownership)
+and saves a new `holo/native_27b/student_distilled.pt` under the Lab output root.
 The [CAT_CAS input checks](../../../CAT_CAS/tests/test_lattice_inputs.py)
 cover the shared bindings and lattice inputs.

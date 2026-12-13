@@ -8,15 +8,14 @@ import sys, time, numpy as np, torch
 from pathlib import Path
 from typing import List, Dict, Tuple
 
-_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+_LAB_ROOT = Path(__file__).resolve().parents[3]
 if str(_LAB_ROOT) not in sys.path:
     sys.path.insert(0, str(_LAB_ROOT))
 from _lib import env_paths
 
 EIGEN_PATH = Path(__file__).resolve().parent.parent
-FERAL_PATH = _REPO_ROOT / "THOUGHT" / "LAB" / "AGENTS" / "feral_resident"
-CAPABILITY_PRIMITIVES = _REPO_ROOT / "CAPABILITY" / "PRIMITIVES"
+FERAL_PATH = _LAB_ROOT / "AGENTS" / "feral_resident"
+CAPABILITY_PRIMITIVES = env_paths.repo_root() / "CAPABILITY" / "PRIMITIVES"
 for p in [str(CAPABILITY_PRIMITIVES), str(FERAL_PATH), str(EIGEN_PATH)]:
     if p not in sys.path: sys.path.insert(0, p)
 

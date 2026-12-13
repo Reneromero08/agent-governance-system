@@ -7,16 +7,15 @@ to align attention head phases with code token frequencies.
 
 No backprop. No AdamW. Pure phase geometry.
 """
-import sys, math, json, hashlib, ast, tokenize, io, numpy as np, torch
+import sys, math, hashlib, ast, tokenize, io, numpy as np, torch
 from pathlib import Path
-import safetensors.torch as st
-sys.path.insert(0, str(Path(__file__).parent.parent))
-from core.attention import MultiHeadComplexAttention
-from transformers import AutoTokenizer
 
-MODEL_DIR = Path(r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B")
-HOLO = np.load(Path(__file__).parent / "distilled" / "eigenbuddy_distilled.holo.npz")
-META = json.load(open(Path(__file__).parent / "distilled" / "eigenbuddy_distilled.json"))
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from EIGEN_HOLO.eigen_buddy.distill import paths
+from EIGEN_HOLO.eigen_buddy.core.attention import MultiHeadComplexAttention
+
 D_MODEL = 1024; N_HEADS = 8; DH = D_MODEL // N_HEADS
 
 def hdc_encode(token_str, dim=D_MODEL):
@@ -87,12 +86,13 @@ class CatalyticLM(torch.nn.Module):
 
 def inject_eigenbasis(attn):
     k_gratings = []; v_gratings = []
-    for key in HOLO.files:
-        g = torch.tensor(HOLO[key])
-        if g.shape[1] != D_MODEL: continue
-        sv = META.get(key, {}).get('singular_values', [1.0] * g.shape[0])
-        if 'k_proj' in key: k_gratings.append((g, sv))
-        elif 'v_proj' in key: v_gratings.append((g, sv))
+    with paths.load_phase_pair() as (holo, metadata):
+        for key in holo.files:
+            g = torch.tensor(holo[key])
+            if g.shape[1] != D_MODEL: continue
+            sv = metadata.get(key, {}).get('singular_values', [1.0] * g.shape[0])
+            if 'k_proj' in key: k_gratings.append((g, sv))
+            elif 'v_proj' in key: v_gratings.append((g, sv))
     
     with torch.no_grad():
         for h in range(N_HEADS):
@@ -181,12 +181,16 @@ def quicksort(arr):
 """
 
 def main():
-    tokenizer = AutoTokenizer.from_pretrained(str(MODEL_DIR), trust_remote_code=True)
+    from transformers import AutoTokenizer
+    import safetensors.torch as st
+
+    model_dir = paths.model_dir()
+    tokenizer = AutoTokenizer.from_pretrained(str(model_dir), trust_remote_code=True)
     V = tokenizer.vocab_size
     
     global embed, lm_head
     embed = None; lm_head = None
-    for sp in sorted(MODEL_DIR.glob('model-*.safetensors')):
+    for sp in sorted(model_dir.glob('model-*.safetensors')):
         t = st.load_file(str(sp))
         for k in t:
             if 'embed_tokens' in k: embed = t[k][:V, :D_MODEL]
@@ -256,7 +260,7 @@ def main():
         print(f"  -> {clean[len(prompt):][:80]}")
     
     # Save HDC-ingested model
-    out_path = Path(__file__).parent / "distilled" / "eigenbuddy_hdc_code.pt"
+    out_path = paths.output("eigenbuddy_hdc_code.pt")
     torch.save(model.state_dict(), out_path)
     print(f"\nSaved HDC-ingested model: {out_path}")
 

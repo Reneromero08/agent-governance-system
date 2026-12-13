@@ -4,18 +4,17 @@ Eigen Buddy v2 — Multi-layer with Kuramoto + CE, scaled training
 Proof-of-concept scaled: 2 attention layers, 64 training pairs,
 temperature sampling, CurvatureModulator integration.
 """
-import sys, math, json, hashlib, numpy as np, torch
+import sys, math, hashlib, numpy as np, torch
 from pathlib import Path
-import safetensors.torch as st
-sys.path.insert(0, str(Path(__file__).parent.parent))
-from core.attention import MultiHeadComplexAttention
-from core.curvature import CurvatureModulator
-from core.phase import PhaseAccumulator
-from transformers import AutoTokenizer
 
-MODEL_DIR = Path(r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B")
-HOLO = np.load(Path(__file__).parent / "distilled" / "eigenbuddy_distilled.holo.npz")
-META = json.load(open(Path(__file__).parent / "distilled" / "eigenbuddy_distilled.json"))
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from EIGEN_HOLO.eigen_buddy.distill import paths
+from EIGEN_HOLO.eigen_buddy.core.attention import MultiHeadComplexAttention
+from EIGEN_HOLO.eigen_buddy.core.curvature import CurvatureModulator
+from EIGEN_HOLO.eigen_buddy.core.phase import PhaseAccumulator
+
 D_MODEL = 1024; N_HEADS = 8; N_LAYERS = 2; DH = D_MODEL // N_HEADS
 
 TRAINING_DATA = [
@@ -83,12 +82,13 @@ class CatalyticLM(torch.nn.Module):
 
 def inject_eigenbasis(model):
     k_gratings = []; v_gratings = []
-    for key in HOLO.files:
-        g = torch.tensor(HOLO[key])
-        if g.shape[1] != D_MODEL: continue
-        sv = META.get(key, {}).get('singular_values', [1.0] * g.shape[0])
-        if 'k_proj' in key: k_gratings.append((g, sv))
-        elif 'v_proj' in key: v_gratings.append((g, sv))
+    with paths.load_phase_pair() as (holo, metadata):
+        for key in holo.files:
+            g = torch.tensor(holo[key])
+            if g.shape[1] != D_MODEL: continue
+            sv = metadata.get(key, {}).get('singular_values', [1.0] * g.shape[0])
+            if 'k_proj' in key: k_gratings.append((g, sv))
+            elif 'v_proj' in key: v_gratings.append((g, sv))
     
     for layer in model.layers:
         attn = layer.attn
@@ -119,12 +119,16 @@ def generate(model, tokenizer, prompt, max_tokens=20, temperature=0.8):
     return ''.join(c for c in out if ord(c) < 128)
 
 def main():
-    tokenizer = AutoTokenizer.from_pretrained(str(MODEL_DIR), trust_remote_code=True)
+    from transformers import AutoTokenizer
+    import safetensors.torch as st
+
+    model_dir = paths.model_dir()
+    tokenizer = AutoTokenizer.from_pretrained(str(model_dir), trust_remote_code=True)
     V = tokenizer.vocab_size
     
     global embed, lm_head
     embed = None; lm_head = None
-    for sp in sorted(MODEL_DIR.glob('model-*.safetensors')):
+    for sp in sorted(model_dir.glob('model-*.safetensors')):
         t = st.load_file(str(sp))
         for k in t:
             if 'embed_tokens' in k: embed = t[k][:V, :D_MODEL]

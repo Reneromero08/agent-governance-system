@@ -26,10 +26,14 @@ def lab_root() -> Path:
 
 
 def repo_root() -> Path:
-    for p in Path(__file__).resolve().parents:
-        if (p / ".git").exists():
-            return p
-    raise RuntimeError("Repository root (.git) not found")
+    # An isolated Lab session may expose an empty .git mount inside THOUGHT/LAB.
+    # Only the parent of THOUGHT owns this checkout, including linked checkouts.
+    lab = lab_root()
+    if lab.name == "LAB" and lab.parent.name == "THOUGHT":
+        root = lab.parents[1]
+        if (root / ".git").exists():
+            return root
+    raise RuntimeError(f"Expected the AGS checkout above THOUGHT/LAB, got {lab}")
 
 
 def _load_env_cfg() -> Dict[str, str]:
@@ -58,6 +62,28 @@ def _configured_models_dir() -> Optional[Path]:
 def models_dir() -> Path:
     """Return external model weights root (env THOUGHT_MODELS_DIR or optional .env.paths.json)."""
     return _configured_models_dir() or lab_root() / "_models"
+
+
+def qwen_27b_dir() -> Path:
+    """Resolve Qwen3.6 shards, including older flat local model stores."""
+    override = os.environ.get("THOUGHT_QWEN_27B_DIR")
+    if override:
+        return Path(override).expanduser().absolute()
+    root = models_dir().expanduser().absolute()
+    flat = root / "Qwen3.6-27B"
+    nested = root / "Qwen" / flat.name
+    return flat if flat.is_dir() and not nested.is_dir() else nested
+
+
+def qwen_27b_gguf() -> Path:
+    """Resolve the MTP file used by both the distiller and patcher."""
+    override = os.environ.get("THOUGHT_GGUF_PATH")
+    if override:
+        return Path(override).expanduser().absolute()
+    name = "Qwen3.6-27B-F16-mtp.gguf"
+    candidate = qwen_27b_dir() / name
+    flat = models_dir().expanduser().absolute() / name
+    return flat if not candidate.exists() and flat.is_file() else candidate
 
 
 def qwen_05b_dir() -> Path:

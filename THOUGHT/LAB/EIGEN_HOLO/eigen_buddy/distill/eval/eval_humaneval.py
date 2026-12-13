@@ -5,11 +5,14 @@ Evaluates the CE+Kuramoto trained model on HumanEval coding problems.
 Measures Pass@1: fraction of problems where the first generated
 completion passes all unit tests.
 """
-import sys, json, math, numpy as np, torch
+import sys, math, numpy as np, torch
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent.parent))
-from core.attention import MultiHeadComplexAttention
-from transformers import AutoTokenizer
+
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from EIGEN_HOLO.eigen_buddy.distill import paths
+from EIGEN_HOLO.eigen_buddy.core.attention import MultiHeadComplexAttention
 
 D_MODEL = 1024; N_HEADS = 8; DH = D_MODEL // N_HEADS
 
@@ -24,14 +27,15 @@ class CatalyticLM(torch.nn.Module):
         return self.out(z.real)
 
 def main():
-    # Load tokenizer
-    MODEL_DIR = Path(r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B")
-    tokenizer = AutoTokenizer.from_pretrained(str(MODEL_DIR), trust_remote_code=True)
+    from transformers import AutoTokenizer
+
+    model_dir = paths.model_dir()
+    tokenizer = AutoTokenizer.from_pretrained(str(model_dir), trust_remote_code=True)
     V = tokenizer.vocab_size
     
     # Load trained model
     model = CatalyticLM(V, D_MODEL, N_HEADS)
-    ckpt = Path(__file__).parent / "distilled" / "eigenbuddy_code.pt"
+    ckpt = paths.artifact("eigenbuddy_code.pt")
     if ckpt.exists():
         model.load_state_dict(torch.load(ckpt, map_location='cpu'))
         print(f"Loaded: {ckpt}")

@@ -9,9 +9,14 @@ from pathlib import Path
 _LAB = Path(__file__).resolve().parents[3]
 
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time
-torch.manual_seed(42); random.seed(42)
-import sys; sys.path.insert(0,str(_LAB / "EIGEN_HOLO/eigen_buddy"))
-from core.engine import NativeEigenCore
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
+import sys
+if __package__ and "." in __package__:
+    from ..core.engine import NativeEigenCore
+else:
+    sys.path.insert(0,str(_LAB / "EIGEN_HOLO/eigen_buddy"))
+    from core.engine import NativeEigenCore
 
 # Phase signatures for each operation
 OPS = {'+': 0.0, '-': math.pi, '*': math.pi/2, '/': -math.pi/2}
@@ -42,28 +47,31 @@ def holographic_forward(core, a, b, op):
     result = z_out.abs().mean().item() * 100.0  # denormalize
     return result
 
-print("="*60)
-print("HOLOGRAPHIC CALCULATOR: zero training, phase = computation")
-print("="*60)
 
-core = NativeEigenCore(d=16, heads=4, layers=2, merge='concat', geo_init=True)
-core.eval()
+if __name__ == "__main__":
 
-tests = [
-    (3, 4, '+', 7),
-    (10, 6, '-', 4),
-    (5, 7, '*', 35),
-    (20, 5, '/', 4),
-    (15, 3, '+', 18),
-    (8, 3, '*', 24),
-]
+    print("="*60)
+    print("HOLOGRAPHIC CALCULATOR: zero training, phase = computation")
+    print("="*60)
 
-correct = 0
-for a, b, op, expected in tests:
-    result = holographic_forward(core, a, b, op)
-    ok = abs(result - expected) < 2
-    correct += ok
-    print(f"  {a} {op} {b} = {result:.1f} (expected {expected}) {'OK' if ok else 'XX'}")
+    core = NativeEigenCore(d=16, heads=4, layers=2, merge='concat', geo_init=True)
+    core.eval()
 
-print(f"\n  Accuracy: {correct}/{len(tests)} (no training, random init Core)")
-print(f"  Core params: {sum(p.numel() for p in core.parameters()):,}")
+    tests = [
+        (3, 4, '+', 7),
+        (10, 6, '-', 4),
+        (5, 7, '*', 35),
+        (20, 5, '/', 4),
+        (15, 3, '+', 18),
+        (8, 3, '*', 24),
+    ]
+
+    correct = 0
+    for a, b, op, expected in tests:
+        result = holographic_forward(core, a, b, op)
+        ok = abs(result - expected) < 2
+        correct += ok
+        print(f"  {a} {op} {b} = {result:.1f} (expected {expected}) {'OK' if ok else 'XX'}")
+
+    print(f"\n  Accuracy: {correct}/{len(tests)} (no training, random init Core)")
+    print(f"  Core params: {sum(p.numel() for p in core.parameters()):,}")

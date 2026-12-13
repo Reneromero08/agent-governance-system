@@ -8,6 +8,10 @@ The 41.71× value compares byte counts for one image. The flat 64-cluster
 control was both smaller (48.6 KB) and closer to the input (28.56 dB).
 See the [benchmark code](ravq_holonet.py) and [image guide](../../image/README.md).
 
+Run `ravq_holonet.py --image "$IMAGE" --output-dir "$OUT/ravq"` with at least
+512 complete 8×8 patches. The benchmark writes 16 distinct archives and
+refuses existing destinations. The image path below identifies the original run.
+
 ---
 
 ## Methodology

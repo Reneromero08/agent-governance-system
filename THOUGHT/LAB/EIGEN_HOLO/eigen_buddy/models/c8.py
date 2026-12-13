@@ -5,7 +5,8 @@ Each channel independently computes (a_i + i*b_i) * (c_i + i*d_i).
 The model must route 8 parallel computations through shared complex attention.
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math, random
-torch.manual_seed(42); random.seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
 
 class C8Multiplier(nn.Module):
     def __init__(self):
@@ -51,40 +52,43 @@ def gen(n=2000):
             torch.tensor(Yr, dtype=torch.float32),
             torch.tensor(Yi, dtype=torch.float32))
 
-X, Yr, Yi = gen(2000)
-X_tr, Yr_tr, Yi_tr = X[:1500], Yr[:1500], Yi[:1500]
-X_te, Yr_te, Yi_te = X[1500:], Yr[1500:], Yi[1500:]
 
-m = C8Multiplier(); opt = torch.optim.AdamW(m.parameters(), lr=1e-2)
-print("C^8 Scaling: {} params, 8 independent complex multiplications".format(
-    sum(p.numel() for p in m.parameters())))
-print("=" * 55)
+if __name__ == "__main__":
 
-for e in range(300):
-    pr, pi = m(X_tr)
-    loss = F.mse_loss(pr, Yr_tr) + F.mse_loss(pi, Yi_tr)
-    opt.zero_grad(); loss.backward(); opt.step()
-    if e % 60 == 0:
-        with torch.no_grad():
-            pr_t, pi_t = m(X_te)
-            mae = ((pr_t - Yr_te).abs().mean() + (pi_t - Yi_te).abs().mean()).item()
-        print("  {:3d}: loss={:.4f}  mae={:.3f}".format(e, loss.item(), mae))
+    X, Yr, Yi = gen(2000)
+    X_tr, Yr_tr, Yi_tr = X[:1500], Yr[:1500], Yi[:1500]
+    X_te, Yr_te, Yi_te = X[1500:], Yr[1500:], Yi[1500:]
 
-with torch.no_grad():
-    pr_t, pi_t = m(X_te)
-    mae = ((pr_t - Yr_te).abs().mean() + (pi_t - Yi_te).abs().mean()).item()
-    ok = ((pr_t - Yr_te).abs() < 1.0) & ((pi_t - Yi_te).abs() < 1.0)
-    acc = ok.float().mean().item()
-    print("\nMAE: {:.3f}  Accuracy (<1.0): {:.1%}".format(mae, acc))
-    print("Verdict: {}".format("C^8 PHASE SCALES" if acc > 0.9 else
-          "PARTIAL" if acc > 0.5 else "phase doesn't scale"))
-    for i in range(3):
-        for c in range(3):
-            idx = i*16 + c*4
-            ar, ai = X_te[i, idx], X_te[i, idx+1]
-            br, bi = X_te[i, idx+2], X_te[i, idx+3]
-            pr, pi = float(pr_t[i, c]), float(pi_t[i, c])
-            tr, ti = float(Yr_te[i, c]), float(Yi_te[i, c])
-            ok_s = abs(pr-tr) < 1.0 and abs(pi-ti) < 1.0
-            print("  ({:+.0f}{:+.0f}i)({:+.0f}{:+.0f}i) = {:+.1f}{:+.1f}i  gt={:+.0f}{:+.0f}i  {}".format(
-                ar,ai,br,bi,pr,pi,tr,ti,'OK' if ok_s else 'XX'))
+    m = C8Multiplier(); opt = torch.optim.AdamW(m.parameters(), lr=1e-2)
+    print("C^8 Scaling: {} params, 8 independent complex multiplications".format(
+        sum(p.numel() for p in m.parameters())))
+    print("=" * 55)
+
+    for e in range(300):
+        pr, pi = m(X_tr)
+        loss = F.mse_loss(pr, Yr_tr) + F.mse_loss(pi, Yi_tr)
+        opt.zero_grad(); loss.backward(); opt.step()
+        if e % 60 == 0:
+            with torch.no_grad():
+                pr_t, pi_t = m(X_te)
+                mae = ((pr_t - Yr_te).abs().mean() + (pi_t - Yi_te).abs().mean()).item()
+            print("  {:3d}: loss={:.4f}  mae={:.3f}".format(e, loss.item(), mae))
+
+    with torch.no_grad():
+        pr_t, pi_t = m(X_te)
+        mae = ((pr_t - Yr_te).abs().mean() + (pi_t - Yi_te).abs().mean()).item()
+        ok = ((pr_t - Yr_te).abs() < 1.0) & ((pi_t - Yi_te).abs() < 1.0)
+        acc = ok.float().mean().item()
+        print("\nMAE: {:.3f}  Accuracy (<1.0): {:.1%}".format(mae, acc))
+        print("Verdict: {}".format("C^8 PHASE SCALES" if acc > 0.9 else
+              "PARTIAL" if acc > 0.5 else "phase doesn't scale"))
+        for i in range(3):
+            for c in range(3):
+                idx = i*16 + c*4
+                ar, ai = X_te[i, idx], X_te[i, idx+1]
+                br, bi = X_te[i, idx+2], X_te[i, idx+3]
+                pr, pi = float(pr_t[i, c]), float(pi_t[i, c])
+                tr, ti = float(Yr_te[i, c]), float(Yi_te[i, c])
+                ok_s = abs(pr-tr) < 1.0 and abs(pi-ti) < 1.0
+                print("  ({:+.0f}{:+.0f}i)({:+.0f}{:+.0f}i) = {:+.1f}{:+.1f}i  gt={:+.0f}{:+.0f}i  {}".format(
+                    ar,ai,br,bi,pr,pi,tr,ti,'OK' if ok_s else 'XX'))

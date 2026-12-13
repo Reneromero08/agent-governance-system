@@ -5,6 +5,12 @@
 **Scope** — Eight historical adapter tests. The table labels four passes,
 three failures and one unreliable result.
 
+**Maintenance · 2026-12-13** — The original task 6–8 JSON files contain only
+`{}`. The [sweep command](../../../weights/pipeline/05_validate/sweeps/sweep.py)
+now saves per-layer comparisons for those tasks. Use `--task N --output "$NEW_JSON"`
+outside the checkout. Tasks 6 and 7 fit PCA using training and test texts,
+which limits held-out claims. No historical measurement was regenerated.
+
 Here `compression` means the ratio of input width to projection width.
 The tests measure attention output cosine. They leave full-model memory
 and generation quality open.
@@ -122,7 +128,11 @@ Zero-init with tiny noise on W2 (1e-2/sqrt(64)) to allow GELU gradient flow. vs 
 
 ## Task 8: Direct Decoder (OUT-OF-SAMPLE, CAVEATED)
 
-MLP decoder from compressed latent to full K/V, bypassing PCA entirely. Shape mismatch in training loss (decoder output [1,seq,768] vs target [seq,768]) causes incorrect gradients. Results unreliable.
+The MLP reconstructs full K/V from a PCA projection. The original run
+broadcast targets shaped `[seq, 768]` against predictions shaped
+`[1, seq, 768]`. That alone does not establish incorrect gradients for a
+single example. The historical result remains unverified. New runs require
+equal batch, sequence and feature dimensions before computing loss.
 
 ---
 

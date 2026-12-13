@@ -12,6 +12,18 @@ qualifies earlier reports. The [roadmap](ROADMAP.md) lists open tests.
 | Compress a model | [Projection code](_lib/alignment/eigen_compress.py) feeds the [HOLO adapter](../holo/weights/pipeline/03_adapter/README.md). |
 | Review training experiments | [Distillation record](distill/HANDOFF.md). Separate trained, guided and held-out outputs. |
 
+## Shared implementations
+
+- Edit [curriculum layers](models/_curriculum.py) for shared attention, position
+  encoding and equation sampling. The short and long class names preserve
+  different checkpoint keys. From the Lab use module mode, for example
+  `python -m EIGEN_HOLO.eigen_buddy.models.s7_system`, to run an experiment.
+- [Feral search](retrieval/feral_search.py) and [phase hopping](retrieval/hop.py)
+  use [the same iterative core](training/iterative.py) with four cycles by default.
+- For the 0.5B experiments use the [shared adapters](cybernetic_truth/_components.py)
+  and [cassette loader](cybernetic_truth/_cassette.py). The loader needs a local
+  checkpoint to supply weights omitted from the cassette.
+
 Use the [handoff](HANDOFF.md#7-quick-verification) for local checks.
 Earlier roadmaps in `_archive/` record former decisions. For an unfamiliar
 file, use the [file catalog](FILES.md). [Family overview](../README.md)

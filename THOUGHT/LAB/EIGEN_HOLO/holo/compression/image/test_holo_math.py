@@ -10,7 +10,10 @@ These are not image-quality tests. They test the codec math directly:
 
 import numpy as np
 
-import holo_core as holo
+if __package__:
+    from . import holo_core as holo
+else:
+    import holo_core as holo
 
 
 def make_low_rank(samples: int = 96, observed_dim: int = 24, rank: int = 4) -> np.ndarray:

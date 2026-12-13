@@ -14,7 +14,6 @@ Usage:
 
 import numpy as np
 from scipy import signal as scipy_signal
-import quimb.tensor as qtn
 
 
 # Audio Signal Generators
@@ -123,6 +122,8 @@ def svd_param_count(k):
 def mps_compress(segment, chi):
     """MPS compression: create MPS from dense data, cap bond dimension at chi."""
     assert len(segment) == 1024
+    import quimb.tensor as qtn
+
     mps = qtn.MatrixProductState.from_dense(
         segment, dims=2, max_bond=chi
     )

@@ -16,13 +16,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import sys
 
-_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+_LAB_ROOT = Path(__file__).resolve().parents[3]
 if str(_LAB_ROOT) not in sys.path:
     sys.path.insert(0, str(_LAB_ROOT))
 from _lib import env_paths
 
-from gguf import GGUFReader
 sys_path = str(Path(__file__).parent.parent)
 sys.path.insert(0, sys_path)
 from core.engine import NativeEigenCore
@@ -40,14 +38,14 @@ except ImportError:
     _HAS_RUST = False
     catalytic_ffi = None
 
-QWEN_27B = str(env_paths.models_dir() / "Qwen3.6-27B" / "Qwen3.6-27B-F16-mtp.gguf")
+QWEN_27B = str(env_paths.qwen_27b_gguf())
 FERAL_DB = str(env_paths.resolve_path(
     "THOUGHT/LAB/AGENTS/feral_resident/data/db/feral_eternal.db"))
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 
 def load_feral_vectors(db_path, n=500, d=192):
-    conn = sqlite3.connect(db_path)
+    conn = sqlite3.connect(Path(db_path).resolve().as_uri() + "?mode=ro", uri=True)
     rows = conn.execute("SELECT vec_blob FROM vectors ORDER BY rowid").fetchall()[:n]
     conn.close()
     vecs = []
@@ -140,6 +138,7 @@ def main():
     # Phase 1: Parse 27B and load Feral vectors
     print(f"\n[parse] Qwen 3.6 27B...")
     t0 = time.time()
+    from gguf import GGUFReader
     gguf = GGUFReader(QWEN_27B)
     mm = gguf.data
     tensors = {}

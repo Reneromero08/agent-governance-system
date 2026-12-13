@@ -27,15 +27,9 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 
 # Absolute path to cassette network
-_REPO_ROOT = Path(__file__).resolve().parents[5]
+_REPO_ROOT = Path(__file__).resolve().parents[7]
 _CORTEX_NETWORK = str(_REPO_ROOT / "NAVIGATION" / "CORTEX" / "network")
 _CORTEX_SEMANTIC = str(_REPO_ROOT / "NAVIGATION" / "CORTEX" / "semantic")
-if _CORTEX_NETWORK not in sys.path:
-    sys.path.insert(0, _CORTEX_NETWORK)
-if _CORTEX_SEMANTIC not in sys.path:
-    sys.path.insert(0, _CORTEX_SEMANTIC)
-if str(_REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(_REPO_ROOT))
 
 
 class CortexRecovery:
@@ -59,6 +53,18 @@ class CortexRecovery:
     def _init(self):
         if self._initialized:
             return
+        paths = (_CORTEX_NETWORK, _CORTEX_SEMANTIC, str(_REPO_ROOT))
+        added = [path for path in paths if path not in sys.path]
+        for path in added:
+            sys.path.insert(0, path)
+        try:
+            self._load_backends()
+        finally:
+            for path in added:
+                sys.path.remove(path)
+        self._initialized = True
+
+    def _load_backends(self):
         try:
             from memory_cassette import MemoryCassette
             self._memory = MemoryCassette(agent_id=self.agent_id)
@@ -71,8 +77,6 @@ class CortexRecovery:
             self._cortex = CortexQuery()
         except Exception:
             self._cortex = None
-
-        self._initialized = True
 
     # ---- Memory (fact cache) ----
 

@@ -5,12 +5,13 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
-import tkinter as tk
-from tkinter import ttk
 
-from PIL import Image, ImageTk
+from PIL import Image
 
-from catcas_holo_image import CatCasHoloImage
+if __package__:
+    from .catcas_holo_image import CatCasHoloImage
+else:
+    from catcas_holo_image import CatCasHoloImage
 
 
 class HoloNativeViewer:
@@ -21,6 +22,9 @@ class HoloNativeViewer:
         output_width: int | None = None,
         output_height: int | None = None,
     ):
+        import tkinter as tk
+        from tkinter import ttk
+
         self.holo_path = Path(holo_path)
         self.holo = CatCasHoloImage.load(self.holo_path)
         src_h, src_w, _ = self.holo.source_shape
@@ -101,6 +105,8 @@ class HoloNativeViewer:
         rendered = self.holo.illuminate(render_k=k, output_shape=(height, width))
         pil = Image.fromarray(rendered)
         pil.thumbnail((self.max_w, self.max_h), Image.LANCZOS)
+
+        from PIL import ImageTk
 
         self.photo = ImageTk.PhotoImage(pil)
         self.canvas.delete("all")

@@ -20,28 +20,38 @@ from pathlib import Path
 
 _LAB = Path(__file__).resolve().parents[4]
 
-import os, math, re, torch
+import math, re, torch
 import torch.nn as nn
 import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+import sys
+from importlib import import_module
+
+sys.path.insert(0, str(_LAB))
+try:
+    from _lib import env_paths
+    from EIGEN_HOLO.holo.weights.lib import distillation
+    _paths = import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._paths")
+finally:
+    sys.path.remove(str(_LAB))
+
+
 HD = 896     # Qwen 0.5B hidden dim
 T_HD = 5120  # Qwen 27B hidden dim
 K_T = 256    # 27B holo rank
 N_S = 24     # student layers
 N_T = 64     # teacher layers
 
-MODEL_DIR = str(REPO / "THOUGHT" / "LAB" / "CAT_CAS" / "3_physics_complexity" / "16_catalytic_27b_inference" / "gemini_update" / "qwen_0.5b")
-HOLO_27B = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/eigen_buddy/cybernetic_truth") / "qwen_27b_catalytic_k256.holo")
+MODEL_DIR = str(env_paths.qwen_05b_dir())
+HOLO_27B = str(_paths.current_model_paths()["CATALYTIC_27B"])
 
 def s_to_t(s_layer):
     return int(round(s_layer * N_T / N_S))
 
 def load_teacher_subspaces(path):
     print("[*] Loading 27B .holo teacher eigenvectors...", flush=True)
-    d = torch.load(path, map_location="cpu", weights_only=False)
+    d = torch.load(path, map_location="cpu", weights_only=True)
     registry = {}
     for k, v in d.items():
         m = re.match(r'model\.language_model\.layers\.(\d+)\.(self_attn|mlp)\.(\w+)\.weight\.U', k)
@@ -71,7 +81,7 @@ def build_subspace_map(teacher_reg):
     return smap
 
 def compute_subspace_loss(hidden, subspace_map, proj_up):
-    loss = torch.tensor(0.0, device=DEVICE)
+    loss = torch.tensor(0.0, device=proj_up.weight.device)
     n = 0
     for s_layer, u_list in subspace_map.items():
         h_s = hidden[s_layer + 1].float()
@@ -85,6 +95,9 @@ def compute_subspace_loss(hidden, subspace_map, proj_up):
     return loss / n if n > 0 else loss
 
 def main():
+    save_path = distillation.output_dir("native_27b") / "student_distilled.pt"
+    distillation.check_new(save_path)
+    DEVICE = torch.device(distillation.device())
     print(f"[*] Device: {DEVICE}", flush=True)
 
     # --- Load teacher subspaces from .holo (NEVER instantiates 27B) ---
@@ -155,10 +168,7 @@ def main():
     print(f"  Output: {tokenizer.decode(ids[0].tolist())}", flush=True)
 
     # --- Save distilled student ---
-    model_dir = Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/holo/_models")
-    model_dir.mkdir(parents=True, exist_ok=True)
-    save_path = str(model_dir / "student_distilled.pt")
-    torch.save(student.state_dict(), save_path)
+    distillation.save_new(student.state_dict(), save_path)
     print(f"\n[+] Distilled student saved to {save_path}", flush=True)
 
 if __name__ == "__main__":

@@ -12,12 +12,16 @@ vectors on S^1^(D_MODEL/2) derived entirely from the Qwen embedding.
 Retrieval: Output = M @ Phase_query, nearest neighbor via complex dot product.
 """
 import math, torch
+import sys
 from pathlib import Path
 
-MODEL_DIR = Path(r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B")
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from EIGEN_HOLO.eigen_buddy.distill import paths
+
 D_MODEL = 1024
 HALF = D_MODEL // 2
-OUT_PATH = Path(__file__).parent / "native_hologram_M.pt"
 
 
 def load_complex_embeddings(tokenizer, model_dir, d_model):
@@ -82,6 +86,8 @@ def build_hologram(phase_vectors, token_ids):
 
 def main():
     from transformers import AutoTokenizer
+
+    MODEL_DIR = paths.model_dir()
 
     tokenizer = AutoTokenizer.from_pretrained(
         str(MODEL_DIR), trust_remote_code=True
@@ -177,6 +183,7 @@ def main():
     print(f"  top1: {correct_top1}/{total} = {top1:.3f} ({top1*100:.1f}%)")
     print(f"  top5: {correct_top5}/{total} = {top5:.3f} ({top5*100:.1f}%)")
 
+    OUT_PATH = paths.output("native_hologram_M.pt")
     print(f"\nSaving M to {OUT_PATH}...")
     torch.save({"M": M.cpu(), "HALF": HALF}, OUT_PATH)
     size_mb = OUT_PATH.stat().st_size / 1e6

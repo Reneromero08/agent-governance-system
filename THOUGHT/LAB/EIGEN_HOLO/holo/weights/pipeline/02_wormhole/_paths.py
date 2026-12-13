@@ -13,7 +13,8 @@ REPO = Path(__file__).resolve().parents[7]
 _lab = str(REPO / "THOUGHT/LAB")
 sys.path.insert(0, _lab)
 try:
-    from _lib.env_paths import qwen_05b_holo
+    from _lib.env_paths import qwen_05b_holo, qwen_27b_gguf
+    from EIGEN_HOLO.holo.weights.lib.distillation import factor_input
 finally:
     sys.path.remove(_lab)
 
@@ -32,9 +33,11 @@ def _model_paths(override, student):
         _MODELS_OVERRIDE=override,
         HOLO_MODELS=models,
         _TRUTH_DIR=truth,
-        CATALYTIC_27B=truth / "qwen_27b_catalytic_k256.holo",
+        CATALYTIC_27B=factor_input(truth / "qwen_27b_catalytic_k256.holo",
+                                   "THOUGHT_CATALYTIC_27B", "distill_catalytic", "distill_flash"),
         CATALYTIC_05B=student,
-        MTP_27B=truth / "qwen_27b_mtp_k128.holo",
+        MTP_27B=factor_input(truth / "qwen_27b_mtp_k128.holo",
+                             "THOUGHT_MTP_27B", "distill_gguf_mtp"),
         CAVITATED_27B=models / "qwen_27b_cavitated.holo",
         LLM_WORMHOLE=modules["llm"],
         VISUAL_WORMHOLE=modules["visual"],
@@ -59,9 +62,10 @@ def current_model_paths():
     """Reuse the module map only while the adapter and pipeline use the same store."""
     override = os.environ.get("THOUGHT_MODELS_DIR")
     student = qwen_05b_holo()
-    if override == _initial["_MODELS_OVERRIDE"] and student == _initial["CATALYTIC_05B"]:
-        return _initial.copy()
-    return _model_paths(override, student)
+    paths = _model_paths(override, student)
+    if paths["MODULE_PATHS"] == _initial["MODULE_PATHS"]:
+        paths["MODULE_PATHS"] = _initial["MODULE_PATHS"]
+    return paths
 
 
 @contextmanager

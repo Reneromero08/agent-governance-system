@@ -3,37 +3,14 @@ Each section uses the same architecture (CPE + BA + token embeddings).
 Key learning: separate embeddings for operands that need bilinear routing.
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time
-torch.manual_seed(42); random.seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
 
-class CPE(nn.Module):
-    def __init__(self,d,ms=512):
-        super().__init__();p=torch.arange(ms).unsqueeze(1).float();d1=torch.arange(d).float()
-        self.register_buffer('ph',p/(10000.0**(2.0*d1/d)))
-    def forward(self,z):
-        S=z.shape[1];th=self.ph[:S];c=torch.cos(th).unsqueeze(0);s=torch.sin(th).unsqueeze(0)
-        return torch.complex(z.real*c - z.imag*s, z.real*s + z.imag*c)
-class BA(nn.Module):
-    def __init__(self,d=32,H=4):
-        super().__init__();self.H=H;self.dh=d//H;self.sc=1.0/math.sqrt(self.dh)
-        self.qr=nn.Linear(d,d,bias=False);self.qi=nn.Linear(d,d,bias=False)
-        self.kr=nn.Linear(d,d,bias=False);self.ki=nn.Linear(d,d,bias=False)
-        self.vr=nn.Linear(d,d,bias=False);self.vi=nn.Linear(d,d,bias=False)
-        self.or_=nn.Linear(d,d,bias=False);self.oi=nn.Linear(d,d,bias=False)
-        for w in [self.qr,self.qi,self.kr,self.ki,self.vr,self.vi,self.or_,self.oi]:
-            nn.init.normal_(w.weight,std=0.02)
-    def forward(self,x):
-        B,S,D=x.shape
-        qr=self.qr(x.real)-self.qi(x.imag);qi=self.qr(x.imag)+self.qi(x.real)
-        kr=self.kr(x.real)-self.ki(x.imag);ki=self.kr(x.imag)+self.ki(x.real)
-        vr=self.vr(x.real)-self.vi(x.imag);vi=self.vr(x.imag)+self.vi(x.real)
-        qr=qr.view(B,S,self.H,self.dh).transpose(1,2);qi=qi.view(B,S,self.H,self.dh).transpose(1,2)
-        kr=kr.view(B,S,self.H,self.dh).transpose(1,2);ki=ki.view(B,S,self.H,self.dh).transpose(1,2)
-        vr=vr.view(B,S,self.H,self.dh).transpose(1,2);vi=vi.view(B,S,self.H,self.dh).transpose(1,2)
-        sr=(qr@kr.transpose(-2,-1)+qi@ki.transpose(-2,-1))*self.sc
-        attn=F.softmax(sr,dim=-1);out_r=attn@vr;out_i=attn@vi
-        out_r=out_r.transpose(1,2).contiguous().view(B,S,-1)
-        out_i=out_i.transpose(1,2).contiguous().view(B,S,-1)
-        return torch.complex(self.or_(out_r)-self.oi(out_i),self.or_(out_i)+self.oi(out_r))
+if __package__:
+    from ._curriculum import BA, CPE
+else:
+    from _curriculum import BA, CPE
+
 
 class FlexModel(nn.Module):
     def __init__(self,max_v=30,d=32,H=4,L=3,out_d=1):
@@ -124,13 +101,16 @@ def gen_degree(n,max_nodes=6):
         data.append((adj+[node],deg))
     return data
 
-print("="*60)
-print("SECTIONS 11-15: Linear Algebra, Logic, Sets, Number Theory, Graph Theory")
-print("="*60)
 
-train_section("S11: dot product",gen_dot,8000,out_d=1,epochs=60,threshold=50,
-    acc_metric=lambda p,y:((p.squeeze()-y).abs()<torch.maximum(y.abs()*0.1,torch.tensor(3.0))).float().mean().item())
-train_section("S12: logic ops",gen_logic,5000,out_d=1,epochs=30,threshold=1)
-train_section("S13: set cardinality",gen_set,6000,out_d=1,epochs=30,threshold=8)
-train_section("S14: GCD",gen_gcd,6000,out_d=1,epochs=60,threshold=30)
-train_section("S15: graph degree",gen_degree,6000,out_d=1,epochs=30,threshold=8)
+if __name__ == "__main__":
+
+    print("="*60)
+    print("SECTIONS 11-15: Linear Algebra, Logic, Sets, Number Theory, Graph Theory")
+    print("="*60)
+
+    train_section("S11: dot product",gen_dot,8000,out_d=1,epochs=60,threshold=50,
+        acc_metric=lambda p,y:((p.squeeze()-y).abs()<torch.maximum(y.abs()*0.1,torch.tensor(3.0))).float().mean().item())
+    train_section("S12: logic ops",gen_logic,5000,out_d=1,epochs=30,threshold=1)
+    train_section("S13: set cardinality",gen_set,6000,out_d=1,epochs=30,threshold=8)
+    train_section("S14: GCD",gen_gcd,6000,out_d=1,epochs=60,threshold=30)
+    train_section("S15: graph degree",gen_degree,6000,out_d=1,epochs=30,threshold=8)

@@ -3,11 +3,9 @@
 ESAP Cassette Mixin - Eigen-Spectrum Alignment Protocol integration.
 
 Enables cross-model semantic alignment via eigenvalue spectrum invariance.
-Based on validated research: r=0.99+ correlation across embedding models.
-
-Reference:
-- THOUGHT/LAB/COMPRESSION/research/vector-substrate/01-08-2026_UNIVERSAL_SEMANTIC_ANCHOR_HYPOTHESIS.md
-- THOUGHT/LAB/EIGEN_ALIGNMENT/PROTOCOL_SPEC.md
+Spectrum similarity alone does not measure message transfer.
+See THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/docs/PROTOCOL_SPEC.md
+and the held-out controls in docs/ALIGNMENT_README.md.
 """
 
 import hashlib

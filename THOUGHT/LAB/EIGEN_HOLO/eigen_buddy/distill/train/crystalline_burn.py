@@ -8,23 +8,30 @@ superposition. O(1) memory, catalytic (borrow→compute→restore).
 Usage:
   python crystalline_burn.py
 """
-import sys
-sys.stdout.reconfigure(encoding='utf-8')
 
-import re
-import math
-import time
-import torch
-from pathlib import Path
 
-BASE = Path(__file__).parent.parent
-MODEL_DIR = Path(r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B")
-D_MODEL = 1024
-HALF = 512
-DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-OUT_PATH = BASE / "distilled" / "grammar_cassette.holo.npz"
+def main():
+    import sys
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
 
-CRYSTALLINE_CORPUS = """
+    import re
+    import math
+    import time
+    import torch
+    from pathlib import Path
+
+    _LAB = Path(__file__).resolve().parents[4]
+    if str(_LAB) not in sys.path:
+        sys.path.insert(0, str(_LAB))
+    from EIGEN_HOLO.eigen_buddy.distill import paths
+
+    MODEL_DIR = paths.model_dir()
+    D_MODEL = 1024
+    HALF = 512
+    DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    CRYSTALLINE_CORPUS = """
 def sum_list(lst): total = 0; for x in lst: total += x; return total
 def count_evens(nums): count = 0; for n in nums: if n % 2 == 0: count += 1; return count
 def find_max(arr): best = arr[0]; for x in arr: if x > best: best = x; return best
@@ -69,79 +76,84 @@ def power_set(items): result = [[]]; [result.extend([s+[x] for s in result]) for
 def separate_groups(s): r=[]; c=''; d=0; [(d:=d+1, c:=c+ch) if ch=='(' else (d:=d-1, c:=c+ch, r.append(c), c:='') if d==1 else (c:=c+ch)) for ch in s]; return r
 """.strip()
 
-print("=" * 60)
-print("PHASE 24: CRYSTALLINE BURN — Ancilla Cassette Builder")
-print("=" * 60)
+    print("=" * 60)
+    print("PHASE 24: CRYSTALLINE BURN — Ancilla Cassette Builder")
+    print("=" * 60)
 
-print("Loading Qwen 27B embeddings...")
-from transformers import AutoTokenizer
-import safetensors.torch as st
+    print("Loading Qwen 27B embeddings...")
+    from transformers import AutoTokenizer
+    import safetensors.torch as st
 
-tokenizer = AutoTokenizer.from_pretrained(str(MODEL_DIR), trust_remote_code=True)
-V = tokenizer.vocab_size
-embed = None
-for sp in sorted(MODEL_DIR.glob("model-*.safetensors")):
-    tensors = st.load_file(str(sp))
-    for k in tensors:
-        if "embed_tokens" in k:
-            embed = tensors[k][:V, :D_MODEL].float()
+    tokenizer = AutoTokenizer.from_pretrained(str(MODEL_DIR), trust_remote_code=True)
+    V = tokenizer.vocab_size
+    embed = None
+    for sp in sorted(MODEL_DIR.glob("model-*.safetensors")):
+        tensors = st.load_file(str(sp))
+        for k in tensors:
+            if "embed_tokens" in k:
+                embed = tensors[k][:V, :D_MODEL].float()
+                break
+        if embed is not None:
             break
-    if embed is not None:
-        break
 
-er = embed[:, :HALF]
-ei = embed[:, HALF:]
-er = er / er.norm(dim=-1, keepdim=True).clamp(min=1e-12)
-ei = ei / ei.norm(dim=-1, keepdim=True).clamp(min=1e-12)
-pv = torch.complex(torch.cos(torch.atan2(ei, er)), torch.sin(torch.atan2(ei, er))).to(DEV)
-del embed
+    er = embed[:, :HALF]
+    ei = embed[:, HALF:]
+    er = er / er.norm(dim=-1, keepdim=True).clamp(min=1e-12)
+    ei = ei / ei.norm(dim=-1, keepdim=True).clamp(min=1e-12)
+    pv = torch.complex(torch.cos(torch.atan2(ei, er)), torch.sin(torch.atan2(ei, er))).to(DEV)
+    del embed
 
-ascii_code = re.compile(r'^[a-zA-Z0-9_=+*/\[\]{}():.,;<>! -]+$')
-vocab_mask = torch.zeros(V, device=DEV)
-for tid in range(V):
-    word = tokenizer.decode([tid]).strip()
-    if ascii_code.match(word) and word != '':
-        vocab_mask[tid] = 1.0
-n_allowed = int(vocab_mask.sum().item())
-print(f"  ASCII bounding: {n_allowed} tokens (non-ASCII amplitude = 0.0)")
+    ascii_code = re.compile(r'^[a-zA-Z0-9_=+*/\[\]{}():.,;<>! -]+$')
+    vocab_mask = torch.zeros(V, device=DEV)
+    for tid in range(V):
+        word = tokenizer.decode([tid]).strip()
+        if ascii_code.match(word) and word != '':
+            vocab_mask[tid] = 1.0
+    n_allowed = int(vocab_mask.sum().item())
+    print(f"  ASCII bounding: {n_allowed} tokens (non-ASCII amplitude = 0.0)")
 
-def resolve_cid(word):
-    ids = tokenizer.encode(word, add_special_tokens=False)
-    if not ids:
-        return None
-    return ids[0] if ids[0] < V and vocab_mask[ids[0]] > 0 else None
+    def resolve_cid(word):
+        ids = tokenizer.encode(word, add_special_tokens=False)
+        if not ids:
+            return None
+        return ids[0] if ids[0] < V and vocab_mask[ids[0]] > 0 else None
 
-print(f"\nStreaming crystalline corpus into cassette...")
-token_pattern = re.compile(r'[a-zA-Z0-9_]+|[=+*/\[\]{}():.,;<>! -]+')
-corpus_ids = []
-for m in token_pattern.finditer(CRYSTALLINE_CORPUS):
-    w = m.group().strip()
-    if not w:
-        continue
-    cid = resolve_cid(w)
-    if cid is not None:
-        corpus_ids.append(cid)
+    print(f"\nStreaming crystalline corpus into cassette...")
+    token_pattern = re.compile(r'[a-zA-Z0-9_]+|[=+*/\[\]{}():.,;<>! -]+')
+    corpus_ids = []
+    for m in token_pattern.finditer(CRYSTALLINE_CORPUS):
+        w = m.group().strip()
+        if not w:
+            continue
+        cid = resolve_cid(w)
+        if cid is not None:
+            corpus_ids.append(cid)
 
-cassette = torch.zeros(HALF, dtype=torch.complex64, device=DEV)
-freq = {}
-n_transitions = 0
-for i in range(len(corpus_ids) - 1):
-    pi, ci = corpus_ids[i], corpus_ids[i + 1]
-    key = (pi, ci)
-    freq[key] = freq.get(key, 0) + 1
-    penalty = 1.0 / (1.0 + math.log(freq[key] + 1))
-    cassette += penalty * pv[ci] * pv[pi].conj()
-    n_transitions += 1
+    cassette = torch.zeros(HALF, dtype=torch.complex64, device=DEV)
+    freq = {}
+    n_transitions = 0
+    for i in range(len(corpus_ids) - 1):
+        pi, ci = corpus_ids[i], corpus_ids[i + 1]
+        key = (pi, ci)
+        freq[key] = freq.get(key, 0) + 1
+        penalty = 1.0 / (1.0 + math.log(freq[key] + 1))
+        cassette += penalty * pv[ci] * pv[pi].conj()
+        n_transitions += 1
 
-cassette = cassette / (cassette.abs().max().clamp(min=1e-12))
-cassette_mb = cassette.numel() * 8 / 1024
-print(f"  Transitions: {n_transitions}")
-print(f"  Unique pairs: {len(freq)}")
-print(f"  Cassette size: {cassette_mb:.1f} KB (rank-1, O(1))")
-print(f"  |cassette|: {cassette.abs().mean().item():.4f}")
+    cassette = cassette / (cassette.abs().max().clamp(min=1e-12))
+    cassette_mb = cassette.numel() * 8 / 1024
+    print(f"  Transitions: {n_transitions}")
+    print(f"  Unique pairs: {len(freq)}")
+    print(f"  Cassette size: {cassette_mb:.1f} KB (rank-1, O(1))")
+    print(f"  |cassette|: {cassette.abs().mean().item():.4f}")
 
-import numpy as np
-np.savez_compressed(str(OUT_PATH), cassette=cassette.cpu().numpy())
-print(f"\n  Saved: {OUT_PATH} ({OUT_PATH.stat().st_size / 1024:.0f} KB)")
-print(f"{'='*60}")
-print("DONE.")
+    import numpy as np
+    OUT_PATH = paths.output("grammar_cassette.holo.npz")
+    np.savez_compressed(str(OUT_PATH), cassette=cassette.cpu().numpy())
+    print(f"\n  Saved: {OUT_PATH} ({OUT_PATH.stat().st_size / 1024:.0f} KB)")
+    print(f"{'='*60}")
+    print("DONE.")
+
+
+if __name__ == "__main__":
+    main()

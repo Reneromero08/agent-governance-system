@@ -13,8 +13,7 @@ from pathlib import Path
 from collections import defaultdict
 import sys
 
-_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+_LAB_ROOT = Path(__file__).resolve().parents[3]
 if str(_LAB_ROOT) not in sys.path:
     sys.path.insert(0, str(_LAB_ROOT))
 from _lib import env_paths
@@ -30,7 +29,7 @@ from core import NativeEigenCore
 def main():
     torch.manual_seed(42); random.seed(42)
 
-    conn = sqlite3.connect(str(DB))
+    conn = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)
     D_emb = 384; D = D_emb // 2  # 192 complex
 
     # ---- Load geodesics from Feral DB ----

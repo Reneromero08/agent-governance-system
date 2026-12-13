@@ -26,6 +26,20 @@ lead directly to the relevant sections.
 - For shared code outside these two projects, follow the [Feral entry point](eigen_buddy/feral/reasoner.py)
   or [CAT_CAS source pointers](holo/weights/native/DEDUPE_REPORT.md).
 
+## What to keep together
+
+- Former `EIGEN_ALIGNMENT` work lives in Eigen Buddy’s [tools](eigen_buddy/alignment/),
+  [math](eigen_buddy/_lib/alignment/) and [vector experiments](eigen_buddy/vector_communication/).
+  The [QGT library](../_lib/qgt_lib/) is shared across the Lab.
+- Former `TINY_COMPRESS` work spans [compression](holo/compression/) and
+  [weight adapters](holo/weights/pipeline/03_adapter/). The
+  [symbol compressor](../FORMULA/_lib/spc/canon_symbol/) belongs to FORMULA.
+- Preserve the two benchmark aliases and the CAT_CAS entry points for callers.
+  The [empty sweep records](holo/compression/llm_spectral/sweeps/SWEEP_REPORT.md)
+  contain no scores. The [rank-200 tokenizer](holo/compression/models/eigen_gpt2_k200/)
+  duplicates the [baseline](holo/compression/models/gpt2/) and has no model weights.
+  Check external callers before retiring an entire tokenizer path.
+
 ## File coverage
 
 For a specific file use the [Eigen Buddy catalog](eigen_buddy/FILES.md) or

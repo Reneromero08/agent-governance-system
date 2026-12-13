@@ -14,8 +14,9 @@ from pathlib import Path
 from typing import List, Dict
 
 # Set reproducibility seeds
-torch.manual_seed(42)
-np.random.seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42)
+    np.random.seed(42)
 
 def compute_attention_output(q, k, v, num_heads, scale):
     batch, seq, hidden = q.shape

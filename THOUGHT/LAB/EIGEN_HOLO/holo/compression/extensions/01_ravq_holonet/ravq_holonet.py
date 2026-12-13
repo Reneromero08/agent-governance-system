@@ -10,23 +10,35 @@ Architecture:
     Fine level: each coarse region has its own fine_k codebook
     Rate-adaptive: high-variance patches get coarse+fine, low-variance get coarse only
 
-Usage:
+Run the comparison with an image containing at least 512 full 8×8 patches.
+
+    python ravq_holonet.py --image photo.jpg --output-dir results
+
+For one archive, supply the exact path or omit it to use the image stem.
+
     from ravq_holonet import RAVQCompressor
 
     rc = RAVQCompressor()
-    rc.compress("photo.jpg", coarse_k=32, fine_k=8, k_pca=20)
-    img = rc.render("photo.ravq.holo")
-    cr, psnr = rc.benchmark("photo.ravq.holo", "photo.jpg")
+    path = rc.compress("photo.jpg", coarse_k=32, fine_k_per_cluster=8,
+                       k_pca=20, output_path="results/photo.ravq.holo")
+    img = rc.render(path)
+    cr, psnr = rc.benchmark(path, "photo.jpg")
 """
+
+import argparse
+from pathlib import Path
+import time as time_module
 
 import numpy as np
 from PIL import Image
-from pathlib import Path
 from sklearn.cluster import MiniBatchKMeans
-from sklearn.metrics import pairwise_distances_argmin_min
-import json
-import io
-import time as time_module
+
+
+def _fresh_path(path):
+    path = Path(path)
+    if path.exists() or path.is_symlink():
+        raise FileExistsError(f"Archive already exists: {path}")
+    return path
 
 
 class RAVQCompressor:
@@ -51,7 +63,7 @@ class RAVQCompressor:
     # ------------------------------------------------------------------ #
 
     def compress(self, image_path, coarse_k=32, fine_k_per_cluster=8,
-                 k_pca=20, patch_size=8, adapt_threshold=None):
+                 k_pca=20, patch_size=8, adapt_threshold=None, *, output_path=None):
         """
         Compress an image using rate-adaptive hierarchical VQ.
 
@@ -63,10 +75,13 @@ class RAVQCompressor:
             patch_size: Patch size (default 8x8)
             adapt_threshold: Variance threshold for rate adaptation.
                 None = auto (median variance in PCA space).
+            output_path: Exact new filename. Defaults to the image stem plus .ravq.holo.
 
         Returns:
             Path to saved .ravq.holo file
         """
+        out_path = _fresh_path(Path(image_path).with_suffix('.ravq.holo')
+                               if output_path is None else output_path)
         np.random.seed(self.random_state)
 
         # 1. Load image and extract patches
@@ -173,12 +188,11 @@ class RAVQCompressor:
         }
 
         # 9. Save to .ravq.holo file
-        out_path = Path(image_path).with_suffix('.ravq.holo')
         self._save_native(out_path)
         return str(out_path)
 
     def compress_flat_vq(self, image_path, n_clusters=256, k_pca=20,
-                         patch_size=8):
+                         patch_size=8, *, output_path=None):
         """
         Flat VQ baseline (same as original VQ approach).
         Used for comparison benchmarks.
@@ -188,10 +202,13 @@ class RAVQCompressor:
             n_clusters: Number of VQ clusters
             k_pca: PCA projection dimensions
             patch_size: Patch size
+            output_path: Exact new filename. Defaults to the image stem plus .flatvqN.holo.
 
         Returns:
-            Path to saved .flatvq.holo file
+            Path to saved flat VQ file
         """
+        out_path = _fresh_path(Path(image_path).with_suffix(f'.flatvq{int(n_clusters)}.holo')
+                               if output_path is None else output_path)
         np.random.seed(self.random_state)
 
         img = Image.open(image_path).convert('RGB')
@@ -234,7 +251,6 @@ class RAVQCompressor:
             }
         }
 
-        out_path = Path(image_path).with_suffix(f'.flatvq{int(n_clusters)}.holo')
         self._save_flat_native(out_path)
         return str(out_path)
 
@@ -398,10 +414,7 @@ class RAVQCompressor:
     # ------------------------------------------------------------------ #
 
     def _save_native(self, path):
-        """Save hierarchical VQ data to .ravq.holo format.
-
-        Uses BytesIO to avoid numpy auto-appending .npz extension.
-        """
+        """Save hierarchical VQ data with the exact requested filename."""
         data = self._data
         k = data['kernel']
 
@@ -412,9 +425,8 @@ class RAVQCompressor:
         for c_str, cb in data['fine_codebooks'].items():
             fine_cb_array[int(c_str)] = cb
 
-        buf = io.BytesIO()
-        np.savez_compressed(
-            buf,
+        self._save_archive(
+            path,
             coarse_labels=data['coarse_labels'],
             fine_labels=data['fine_labels'].astype(np.int16),
             use_fine=data['use_fine'],
@@ -429,14 +441,20 @@ class RAVQCompressor:
             image_shape=np.array(k['image_shape']),
             N=np.array([k['N']]),
         )
-        with open(path, 'wb') as f:
-            f.write(buf.getvalue())
+
+    @staticmethod
+    def _save_archive(path, **arrays):
+        # A stream keeps NumPy from appending .npz. Exclusive creation also
+        # protects files created while the benchmark was running.
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("xb") as stream:
+            np.savez_compressed(stream, **arrays)
 
     def _load_native(self, path):
         """Load from .ravq.holo format."""
-        with open(path, 'rb') as f:
-            buf = io.BytesIO(f.read())
-        d = np.load(buf, allow_pickle=False)
+        with np.load(path, allow_pickle=False) as archive:
+            d = dict(archive)
 
         # Reconstruct fine_codebooks dict
         fine_cb_array = d['fine_codebooks']
@@ -472,9 +490,8 @@ class RAVQCompressor:
         d = self._flat_data
         k = d['kernel']
 
-        buf = io.BytesIO()
-        np.savez_compressed(
-            buf,
+        self._save_archive(
+            path,
             labels=d['labels'],
             codebook=d['codebook'],
             basis=d['basis'],
@@ -485,14 +502,11 @@ class RAVQCompressor:
             image_shape=np.array(k['image_shape']),
             N=np.array([k['N']]),
         )
-        with open(path, 'wb') as f:
-            f.write(buf.getvalue())
 
     def _load_flat_native(self, path):
         """Load flat VQ data."""
-        with open(path, 'rb') as f:
-            buf = io.BytesIO(f.read())
-        d = np.load(buf, allow_pickle=False)
+        with np.load(path, allow_pickle=False) as archive:
+            d = dict(archive)
 
         return {
             'labels': d['labels'],
@@ -513,26 +527,14 @@ class RAVQCompressor:
 # CLI
 # ------------------------------------------------------------------ #
 
-def run_benchmark():
-    """
-    Run full benchmark comparing hierarchical VQ vs flat VQ.
-    """
-    test_image = str(Path(__file__).parents[3] /
-                     'TINY_COMPRESS/outputs/image_3/20241010_150925.jpg')
-
-    if not Path(test_image).exists():
-        print(f"ERROR: Test image not found at {test_image}")
-        return
-
-    jpeg_size = Path(test_image).stat().st_size
-    print("=" * 72)
-    print("  RAVQ-HoloNet Benchmark")
-    print("=" * 72)
-    print(f"  Test image: {test_image}")
-    print(f"  JPEG size:  {jpeg_size / 1024:.1f} KB ({jpeg_size} bytes)")
-    print()
-
-    rc = RAVQCompressor(random_state=42)
+def run_benchmark(image, output_dir):
+    """Compare all variants, saving one new archive per configuration."""
+    test_image = Path(image)
+    output_dir = Path(output_dir).resolve()
+    if not test_image.is_file():
+        raise FileNotFoundError(f"Image not found: {test_image}")
+    if output_dir in (test_image.parent.resolve(), test_image.resolve().parent):
+        raise ValueError("Choose an output directory separate from the input image")
 
     # Configurations: (coarse_k, fine_k) for hierarchical; flat counterpart
     pairs = [
@@ -544,6 +546,27 @@ def run_benchmark():
         (64, 8, 512),   # 64*8 = 512 centroids
     ]
 
+    flat_sizes = sorted({nc for _, _, nc in pairs})
+    with Image.open(test_image) as source:
+        patches = (source.width // 8) * (source.height // 8)
+    if patches < max(flat_sizes):
+        raise ValueError(f"Benchmark needs at least {max(flat_sizes)} whole 8×8 patches, got {patches}")
+
+    # Check the entire set before starting the first fit, including late flat variants.
+    configs = [f'{mode}_ck{ck}_fk{fk}' for mode in ('hvq', 'ravq') for ck, fk, _ in pairs]
+    configs.extend(f'flat_{nc}' for nc in flat_sizes)
+    paths = {name: _fresh_path(output_dir / f'{name}.holo') for name in configs}
+    output_dir.mkdir(parents=True, exist_ok=True)
+    image_size = test_image.stat().st_size
+    print("=" * 72)
+    print("  RAVQ-HoloNet Benchmark")
+    print("=" * 72)
+    print(f"  Test image: {test_image}")
+    print(f"  Input size: {image_size / 1024:.1f} KB ({image_size} bytes)")
+    print(f"  Output:     {output_dir}")
+    print()
+
+    rc = RAVQCompressor(random_state=42)
     results = []
 
     # ------------------------------------------------------------------ #
@@ -554,15 +577,16 @@ def run_benchmark():
     print(f"  {'-'*62}")
     for ck, fk, eq_flat in pairs:
         t0 = time_module.time()
+        config = f'hvq_ck{ck}_fk{fk}'
         # adapt_threshold=-np.inf => all patches get fine encoding
         holo_path = rc.compress(test_image, coarse_k=ck, fine_k_per_cluster=fk,
-                                k_pca=20, adapt_threshold=-float('inf'))
+                                k_pca=20, adapt_threshold=-float('inf'), output_path=paths[config])
         t1 = time_module.time()
         cr, psnr = rc.benchmark(holo_path, test_image)
         holo_size = Path(holo_path).stat().st_size
         results.append({
             'method': f'HVQ ck={ck} fk={fk} (full)',
-            'config': f'hvq_ck{ck}_fk{fk}',
+            'config': config,
             'file_size_kb': holo_size / 1024,
             'compression_ratio': cr,
             'psnr': psnr,
@@ -581,8 +605,9 @@ def run_benchmark():
     print(f"  {'-'*70}")
     for ck, fk, eq_flat in pairs:
         t0 = time_module.time()
+        config = f'ravq_ck{ck}_fk{fk}'
         holo_path = rc.compress(test_image, coarse_k=ck, fine_k_per_cluster=fk,
-                                k_pca=20, adapt_threshold=None)
+                                k_pca=20, adapt_threshold=None, output_path=paths[config])
         t1 = time_module.time()
         cr, psnr = rc.benchmark(holo_path, test_image)
         holo_size = Path(holo_path).stat().st_size
@@ -594,7 +619,7 @@ def run_benchmark():
 
         results.append({
             'method': f'RAVQ ck={ck} fk={fk}',
-            'config': f'ravq_ck{ck}_fk{fk}',
+            'config': config,
             'file_size_kb': holo_size / 1024,
             'compression_ratio': cr,
             'psnr': psnr,
@@ -610,20 +635,16 @@ def run_benchmark():
     print("  --- [3] Flat VQ baseline ---")
     print(f"  {'Config':<22} {'File Size':<12} {'Ratio':<10} {'PSNR':<10} {'Time':<8}")
     print(f"  {'-'*62}")
-    seen_flat = set()
-    for ck, fk, eq_flat in pairs:
-        nc = eq_flat
-        if nc in seen_flat:
-            continue
-        seen_flat.add(nc)
+    for nc in flat_sizes:
         t0 = time_module.time()
-        holo_path = rc.compress_flat_vq(test_image, n_clusters=nc, k_pca=20)
+        config = f'flat_{nc}'
+        holo_path = rc.compress_flat_vq(test_image, n_clusters=nc, k_pca=20, output_path=paths[config])
         t1 = time_module.time()
         cr, psnr = rc.benchmark_flat(holo_path, test_image)
         holo_size = Path(holo_path).stat().st_size
         results.append({
             'method': f'Flat VQ {nc}',
-            'config': f'flat_{nc}',
+            'config': config,
             'file_size_kb': holo_size / 1024,
             'compression_ratio': cr,
             'psnr': psnr,
@@ -695,5 +716,16 @@ def run_benchmark():
     return results
 
 
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Compare hierarchical, rate-adaptive and flat VQ.")
+    parser.add_argument("--image", required=True, type=Path, help="Image with at least 512 complete 8×8 patches")
+    parser.add_argument("--output-dir", required=True, type=Path, help="Separate directory for 16 new .holo archives")
+    args = parser.parse_args(argv)
+    try:
+        return run_benchmark(args.image, args.output_dir)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+
+
 if __name__ == '__main__':
-    run_benchmark()
+    main()

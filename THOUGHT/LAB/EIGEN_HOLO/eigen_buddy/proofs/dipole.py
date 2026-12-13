@@ -5,7 +5,8 @@ This IS the dipole-dipole interaction from the microtubule Hamiltonian.
 Coupled heads form collective states that uncoupled heads can't reach.
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math, random
-torch.manual_seed(42); random.seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
 
 def gen_geometry(n=200):
     X, Y = [], []
@@ -103,18 +104,21 @@ class UncoupledAttention(nn.Module):
             final.append(zr)
         return self.out(torch.cat(final, dim=-1))
 
-# ---- Test ----
-X, Y = gen_geometry(300)
-Xtr, Ytr = X[:200], Y[:200]; Xte, Yte = X[200:], Y[200:]
 
-for name, Model in [("UNCOUPLED", UncoupledAttention), ("DIPOLE-COUPLED", DipoleAttention)]:
-    m = Model(); opt = torch.optim.AdamW(m.parameters(), lr=1e-2)
-    for e in range(150):
-        loss = F.cross_entropy(m(Xtr), Ytr); opt.zero_grad(); loss.backward(); opt.step()
-    with torch.no_grad():
-        acc = (m(Xte).argmax(-1) == Yte).float().mean()
-    params = sum(p.numel() for p in m.parameters())
-    print("{}: {:.1%}  ({:,} params)".format(name, acc, params))
-    if isinstance(m, DipoleAttention):
-        print("  Coupling matrix:\n{}".format(
-            torch.round(m.coupling.detach(), decimals=3)))
+if __name__ == "__main__":
+
+    # ---- Test ----
+    X, Y = gen_geometry(300)
+    Xtr, Ytr = X[:200], Y[:200]; Xte, Yte = X[200:], Y[200:]
+
+    for name, Model in [("UNCOUPLED", UncoupledAttention), ("DIPOLE-COUPLED", DipoleAttention)]:
+        m = Model(); opt = torch.optim.AdamW(m.parameters(), lr=1e-2)
+        for e in range(150):
+            loss = F.cross_entropy(m(Xtr), Ytr); opt.zero_grad(); loss.backward(); opt.step()
+        with torch.no_grad():
+            acc = (m(Xte).argmax(-1) == Yte).float().mean()
+        params = sum(p.numel() for p in m.parameters())
+        print("{}: {:.1%}  ({:,} params)".format(name, acc, params))
+        if isinstance(m, DipoleAttention):
+            print("  Coupling matrix:\n{}".format(
+                torch.round(m.coupling.detach(), decimals=3)))

@@ -8,8 +8,7 @@ import torch, sqlite3, struct, hashlib, math, time, numpy as np
 from pathlib import Path
 import sys
 
-_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+_LAB_ROOT = Path(__file__).resolve().parents[3]
 if str(_LAB_ROOT) not in sys.path:
     sys.path.insert(0, str(_LAB_ROOT))
 from _lib import env_paths
@@ -21,7 +20,7 @@ TAPE_FILE = Path(__file__).parent / "root_tape.pt"
 
 
 def load_feral_vectors(db_path, max_vectors=None, d=192):
-    conn = sqlite3.connect(db_path)
+    conn = sqlite3.connect(Path(db_path).resolve().as_uri() + "?mode=ro", uri=True)
     rows = conn.execute("SELECT vec_blob FROM vectors ORDER BY rowid").fetchall()
     if max_vectors: rows = rows[:max_vectors]
     conn.close()
@@ -67,7 +66,7 @@ def catalytic_infer(prompt, feral, root_tape, top_k=3):
     _, top = torch.topk(sims, min(top_k, len(sims)))
 
     # Get vector IDs
-    conn = sqlite3.connect(FERAL_DB)
+    conn = sqlite3.connect(Path(FERAL_DB).as_uri() + "?mode=ro", uri=True)
     results = []
     for idx in top:
         row = conn.execute(

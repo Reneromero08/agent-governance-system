@@ -21,15 +21,14 @@ from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 _LAB_ROOT = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(_LAB_ROOT))
 try:
+    from importlib import import_module
     from _lib import env_paths
+    _paths = import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._paths")
 finally:
     sys.path.remove(str(_LAB_ROOT))
 
-MODEL_DIR = str(env_paths.models_dir() / "Qwen3.6-27B")
-HOLO_PATH = str(env_paths.resolve_path(
-    "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth/qwen_27b_catalytic_k256.holo",
-    base=_LAB_ROOT.parents[1],
-))
+MODEL_DIR = str(env_paths.qwen_27b_dir())
+HOLO_PATH = str(_paths.current_model_paths()["CATALYTIC_27B"])
 
 def quantum_hadamard_transform_1d(h, d):
     """Applies the Walsh-Hadamard Transform to a 1D state vector."""

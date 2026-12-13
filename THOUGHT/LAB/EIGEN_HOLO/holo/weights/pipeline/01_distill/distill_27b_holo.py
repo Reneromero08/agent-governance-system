@@ -9,17 +9,24 @@ This guarantees minimal RAM usage.
 
 from pathlib import Path
 
-_LAB = Path(__file__).resolve().parents[5]
-
 import os
 import json
 import torch
 from safetensors import safe_open
 
-MODEL_DIR = r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B"
-INDEX_PATH = os.path.join(MODEL_DIR, "model.safetensors.index.json")
-OUTPUT_PATH = str(Path(os.environ.get("THOUGHT_MODELS_DIR") or _LAB / "EIGEN_HOLO/eigen_buddy/cybernetic_truth") / "qwen_27b_k256.holo")
+import sys
+_lab = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _lab)
+try:
+    from EIGEN_HOLO.holo.weights.lib import distillation as shared
+finally:
+    sys.path.remove(_lab)
 
+
+MODEL_DIR = str(shared.env_paths.qwen_27b_dir())
+INDEX_PATH = os.path.join(MODEL_DIR, "model.safetensors.index.json")
+OUTPUT_DIR = shared.output_dir("distill_27b_holo")
+OUTPUT_PATH = str(OUTPUT_DIR / "qwen_27b_k256.holo")
 RANK_K = 256  # Massive rank drop to fit in 2GB-4GB total
 
 def compress_tensor(tensor: torch.Tensor, k: int) -> tuple:
@@ -47,6 +54,7 @@ def compress_tensor(tensor: torch.Tensor, k: int) -> tuple:
     return U_k, SVh_k
 
 def main():
+    shared.check_new(OUTPUT_PATH)
     print(f"Loading index from: {INDEX_PATH}")
     with open(INDEX_PATH, 'r', encoding='utf-8') as f:
         index = json.load(f)
@@ -62,7 +70,6 @@ def main():
     # We will open one safetensor file, process all weights in it, and then close it.
     print(f"Found {len(unique_files)} safetensor files to process.")
     
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     
     for i, file_name in enumerate(unique_files):
         file_path = os.path.join(MODEL_DIR, file_name)
@@ -89,7 +96,7 @@ def main():
                     holo_state_dict[key] = tensor.clone()
                     
     print(f"Saving holographic dict to {OUTPUT_PATH}...")
-    torch.save(holo_state_dict, OUTPUT_PATH)
+    shared.save_new(holo_state_dict, OUTPUT_PATH)
     
     final_size = os.path.getsize(OUTPUT_PATH) / 1024**3
     print(f"Distillation Complete! Final Holo Size: {final_size:.2f} GB")

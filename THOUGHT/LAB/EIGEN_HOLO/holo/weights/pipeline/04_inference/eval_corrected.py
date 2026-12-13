@@ -11,7 +11,7 @@ from pathlib import Path
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from qwen35_holo_engine import Qwen35HoloEngine, load_holo, load_original, DEFAULT_MODEL
+from qwen35_holo_engine import Qwen35HoloEngine, load_holo, load_original, DEFAULT_HOLO, DEFAULT_MODEL
 
 PROMPT = "The theory of catalytic computation is"
 HELDOUT_PROMPT = "Explain how a reversible computer could exceed classical limits"
@@ -19,7 +19,7 @@ HELDOUT_PROMPT = "Explain how a reversible computer could exceed classical limit
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--holo", default="output/qwen_27b_k256.holo")
+    ap.add_argument("--holo", default=str(DEFAULT_HOLO))
     ap.add_argument("--corrections", default="")
     ap.add_argument("--adapters", default="output/qwen_adapters_proj.pt")
     ap.add_argument("--model-dir", default=str(DEFAULT_MODEL))

@@ -116,11 +116,13 @@ is unusable as a pass@1 measurement.
 
 ## 5. Reproduction limits and open tests
 
-The historical scripts assume Windows model paths. The code trainer also
-assumes CUDA, resolves `core` from an older layout and reads artifacts
-at import time from `train/distilled/`. Inference looks in `distilled/`.
-The archives and checkpoints are external inputs. Neither path is populated
-by a checkout. Some sandbox scripts fetch model weights on import.
+The [input resolver](paths.py) uses `THOUGHT_QWEN_27B_DIR` for local shards
+and `THOUGHT_EIGEN_DISTILL_DIR` for the NPZ and JSON pair. Keep both files in
+one folder. Without a pair override it checks generated files under
+`eigen_buddy/distill/` in the Lab output root, then the older `distilled/`
+folders. Missing artifacts can stay archived until you run a command that
+needs them. Imports leave them alone. The code trainer still requires CUDA
+and some sandbox commands can fetch external models when launched.
 
 A useful comparison would score unseen prompts, report the baseline with
 matched data, and remove the supplied intent, grammar and target literals

@@ -8,7 +8,6 @@ Usage:
   python eval_superradiant.py
 """
 import sys
-sys.stdout.reconfigure(encoding='utf-8')
 
 import re
 import ast
@@ -17,13 +16,13 @@ import math
 import torch
 from pathlib import Path
 
-BASE = Path(__file__).parent
-sys.path.insert(0, str(BASE))
+_LAB = Path(__file__).resolve().parents[3]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from EIGEN_HOLO.eigen_buddy.distill import paths
 
-MODEL_DIR = Path(r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B")
 D_MODEL = 1024
 HALF = 512
-DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 SYNTAX_TOKENS = {"def", "return", ":", "(", ")", ",", "=", "for", "if", "in", "else",
                  "elif", "while", "class", "import", "from", "as", "with", "try",
@@ -85,8 +84,6 @@ def separate_groups(s): r=[]; c=''; d=0; [(d:=d+1, c:=c+ch) if ch=='(' else (d:=
 def has_close(nums, t): return any(abs(nums[i]-nums[j])<t for i in range(len(nums)) for j in range(i+1,len(nums)))
 """.strip()
 
-CRYSTALLINE_FILE = BASE / "crystalline_corpus.py"
-CASSETTE_PATH = BASE / "distilled" / "grammar_cassette.holo.npz"
 
 
 class FullSpectrumEngine:
@@ -94,11 +91,14 @@ class FullSpectrumEngine:
         from transformers import AutoTokenizer
         import safetensors.torch as st
 
-        self.tokenizer = AutoTokenizer.from_pretrained(str(MODEL_DIR), trust_remote_code=True)
+        model_dir = paths.model_dir()
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+        self.tokenizer = AutoTokenizer.from_pretrained(str(model_dir), trust_remote_code=True)
         V = self.tokenizer.vocab_size
 
         embed = None
-        for sp in sorted(MODEL_DIR.glob("model-*.safetensors")):
+        for sp in sorted(model_dir.glob("model-*.safetensors")):
             tensors = st.load_file(str(sp))
             for k in tensors:
                 if "embed_tokens" in k:
@@ -112,12 +112,12 @@ class FullSpectrumEngine:
         er = er / er.norm(dim=-1, keepdim=True).clamp(min=1e-12)
         ei = ei / ei.norm(dim=-1, keepdim=True).clamp(min=1e-12)
         phase_angle = torch.atan2(ei, er)
-        self.pv = torch.complex(torch.cos(phase_angle), torch.sin(phase_angle)).to(DEV)
+        self.pv = torch.complex(torch.cos(phase_angle), torch.sin(phase_angle)).to(self.device)
         del embed
 
         ascii_code = re.compile(r'^[a-zA-Z0-9_=+*/\[\]{}():.,;<>! -]+$')
         NOISE_SYMBOLS = {'$', '^', '~', '@', '#', '`', '\\', '"', "'"}
-        self.vocab_mask = torch.zeros(V, device=DEV)
+        self.vocab_mask = torch.zeros(V, device=self.device)
         for tid in range(V):
             word = self.tokenizer.decode([tid]).strip()
             if ascii_code.match(word) and word != '' and word not in NOISE_SYMBOLS:
@@ -135,7 +135,7 @@ class FullSpectrumEngine:
         crystalline_words = set()
         for m in re.finditer(r'[a-zA-Z0-9_]+', CRYSTALLINE_CORPUS):
             crystalline_words.add(m.group().lower())
-        self.param_mask = torch.zeros(V, device=DEV)
+        self.param_mask = torch.zeros(V, device=self.device)
         for tid in range(V):
             word = self.tokenizer.decode([tid]).strip().lower()
             if param_bound.match(word) and word != '' and word in crystalline_words:
@@ -144,7 +144,7 @@ class FullSpectrumEngine:
         print(f"  Param bound:    {n_params} crystalline-corpus tokens (foreign BLOCKED)")
 
         print(f"  Precomputing concept phases for {n_allowed} words...")
-        self.cp = torch.zeros(V, HALF, dtype=torch.complex64, device=DEV)
+        self.cp = torch.zeros(V, HALF, dtype=torch.complex64, device=self.device)
         self.cw = [""] * V
         for tid in range(V):
             if self.vocab_mask[tid] == 0:
@@ -172,7 +172,7 @@ class FullSpectrumEngine:
         return ids[0] if ids[0] < len(self.cw) and self.vocab_mask[ids[0]] > 0 else None
 
     def _build_syntax_mask(self):
-        self.syntax_state = torch.zeros(HALF, dtype=torch.complex64, device=DEV)
+        self.syntax_state = torch.zeros(HALF, dtype=torch.complex64, device=self.device)
         syntax_cids = []
         for w in SYNTAX_TOKENS:
             cid = self._resolve_cid(w)
@@ -184,15 +184,15 @@ class FullSpectrumEngine:
 
     def _load_cassette(self):
         import numpy as np
-        if CASSETTE_PATH.exists():
-            data = np.load(str(CASSETTE_PATH))
-            self.cassette = torch.tensor(data["cassette"]).to(DEV)
+        cassette_path = paths.artifact("grammar_cassette.holo.npz")
+        if cassette_path.is_file():
+            with np.load(cassette_path, allow_pickle=False) as data:
+                self.cassette = torch.tensor(data["cassette"]).to(self.device)
             n_bytes = self.cassette.numel() * 8
             print(f"  Ancilla Cassette: {n_bytes/1024:.0f} KB rank-1 complex64  "
                   f"|c|={float(self.cassette.abs().mean()):.4f}")
         else:
             print(f"  Cassette not found, building fallback grammar G...")
-            self._build_crystalline_grammar()
             self.cassette = None
         token_pattern = re.compile(r'[a-zA-Z0-9_]+|[=+*/\[\]{}():.,;<>! -]+')
         crystalline_ids = []
@@ -201,7 +201,7 @@ class FullSpectrumEngine:
             if cid is not None:
                 crystalline_ids.append(cid)
 
-        self.grammar_G = torch.zeros(HALF, HALF, dtype=torch.complex64, device=DEV)
+        self.grammar_G = torch.zeros(HALF, HALF, dtype=torch.complex64, device=self.device)
         freq = {}
         for i in range(len(crystalline_ids) - 1):
             pi, ci = crystalline_ids[i], crystalline_ids[i + 1]
@@ -289,7 +289,7 @@ class FullSpectrumEngine:
             local_var_names.append(pname)
             local_var_phases.append(cp)
 
-        M_prompt = torch.zeros(HALF, dtype=torch.complex64, device=DEV)
+        M_prompt = torch.zeros(HALF, dtype=torch.complex64, device=self.device)
         cids_clean = []
         for tid in raw_ids:
             word = self.tokenizer.decode([tid]).strip()
@@ -404,101 +404,109 @@ def run_tests(code, tests, entry_point):
     return all_pass, results, "ok"
 
 
-print("=" * 60)
-print("PHASE 24: PHASE BOUNDING & CRYSTALLINE BURN")
-print("=" * 60)
+def main():
+    from EIGEN_HOLO.eigen_buddy.distill.inference import InferenceEngine
+    from EIGEN_HOLO.eigen_buddy.distill.train.cassette_compiler import compile_for_loop
 
-engine = FullSpectrumEngine()
-print(f"Engine ready. ASCII bounded. Crystalline grammar active.\n")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    print("=" * 60)
+    print("PHASE 24: PHASE BOUNDING & CRYSTALLINE BURN")
+    print("=" * 60)
 
-results = []
-total_passed = 0
+    engine = FullSpectrumEngine()
+    print(f"Engine ready. ASCII bounded. Crystalline grammar active.\n")
 
-for task_id, problem in sorted(HUMANEVAL_PROBLEMS.items()):
-    prompt = problem["prompt"]
-    original_entry = problem["entry_point"]
-    tests = problem["tests"]
+    results = []
+    total_passed = 0
 
-    result = engine.extract_intent(prompt)
-    if len(result) == 3:
-        func_name, params, n_edges = result
-        subwords = []
-        fused_phase = None
-        local_var_names = []
-        local_var_phases = []
-    elif len(result) == 5:
-        func_name, subwords, fused_phase, params, n_edges = result
-        local_var_names = []
-        local_var_phases = []
-    else:
-        func_name, subwords, fused_phase, params, n_edges, local_var_names, local_var_phases = result
+    for task_id, problem in sorted(HUMANEVAL_PROBLEMS.items()):
+        prompt = problem["prompt"]
+        original_entry = problem["entry_point"]
+        tests = problem["tests"]
 
-    func_correct = func_name == original_entry
+        result = engine.extract_intent(prompt)
+        if len(result) == 3:
+            func_name, params, n_edges = result
+            subwords = []
+            fused_phase = None
+            local_var_names = []
+            local_var_phases = []
+        elif len(result) == 5:
+            func_name, subwords, fused_phase, params, n_edges = result
+            local_var_names = []
+            local_var_phases = []
+        else:
+            func_name, subwords, fused_phase, params, n_edges, local_var_names, local_var_phases = result
 
+        func_correct = func_name == original_entry
+
+        print(f"{'='*60}")
+        print(f"TASK: {task_id}")
+        print(f"  Expected:  '{original_entry}'")
+        print(f"  Extracted: '{func_name}'  subwords={subwords}")
+        print(f"  Params:    {params[:5]}")
+        local_vars_str = ", ".join(local_var_names) if local_var_names else "none"
+        print(f"  Local vars: {local_vars_str}")
+        print(f"  Match:     {'HIT' if func_correct else 'MISS'}  fused={'YES' if fused_phase is not None else 'NO'}")
+
+        t0 = time.perf_counter()
+        ie = InferenceEngine()
+
+        vsa_fsm = compile_for_loop(engine.cp, engine._resolve_cid)
+
+        ref_phase = fused_phase if fused_phase is not None else None
+
+        tokens = ie.generate(prompt, max_tokens=MAX_GEN_TOKENS,
+                             intent_phase=fused_phase if fused_phase is not None else None,
+                             params_list=params if params else ["n"],
+                             cassette=engine.cassette,
+                             ref_phase=ref_phase,
+                             local_var_phases=local_var_phases,
+                             local_var_names=local_var_names,
+                             vsa_fsm=vsa_fsm)
+        elapsed = time.perf_counter() - t0
+
+        completion = " ".join(tokens)
+        full_code = prompt + " " + completion
+        syntax_ok, syntax_msg = check_syntax(full_code, original_entry)
+        test_ok = False
+        test_results = []
+        if syntax_ok:
+            test_ok, test_results, test_msg = run_tests(full_code, tests, original_entry)
+        else:
+            test_msg = syntax_msg
+
+        status = "PASS" if test_ok else ("SYNTAX" if syntax_ok else "FAIL")
+        if test_ok:
+            total_passed += 1
+
+        print(f"  COMPLETION: {completion[:120]}")
+        print(f"  Syntax: {'OK' if syntax_ok else 'FAIL'}  Tests: {'OK' if test_ok else 'FAIL'}  "
+              f"Status: {status}  {elapsed:.1f}s")
+        print()
+
+        results.append({
+            "task_id": task_id, "expected": original_entry, "extracted": func_name,
+            "match": func_correct, "fused": fused_phase is not None,
+            "status": status, "time": elapsed, "completion": completion,
+        })
+
+    n = len(results)
+    extract_hits = sum(1 for r in results if r['match'])
+    print(f"\n{'='*60}")
+    print(f"FINAL RESULTS")
     print(f"{'='*60}")
-    print(f"TASK: {task_id}")
-    print(f"  Expected:  '{original_entry}'")
-    print(f"  Extracted: '{func_name}'  subwords={subwords}")
-    print(f"  Params:    {params[:5]}")
-    local_vars_str = ", ".join(local_var_names) if local_var_names else "none"
-    print(f"  Local vars: {local_vars_str}")
-    print(f"  Match:     {'HIT' if func_correct else 'MISS'}  fused={'YES' if fused_phase is not None else 'NO'}")
+    for r in results:
+        print(f"  {r['task_id']}: {r['status']:>6s}  extract='{r['extracted']}' "
+              f"({'HIT' if r['match'] else 'MISS'})  {r['time']:.1f}s")
+        print(f"    completion: {r['completion'][:100]}")
 
-    t0 = time.perf_counter()
-    from inference import InferenceEngine
-    from train.cassette_compiler import compile_for_loop
-    ie = InferenceEngine()
+    print(f"\n  Extraction:  {extract_hits}/{n} ({extract_hits/n*100:.0f}%)")
+    print(f"  Pass rate:   {total_passed}/{n} ({total_passed/n*100:.0f}%)")
+    print(f"{'='*60}")
+    print("DONE.")
 
-    vsa_fsm = compile_for_loop(engine.cp, engine._resolve_cid)
 
-    ref_phase = fused_phase if fused_phase is not None else None
-
-    tokens = ie.generate(prompt, max_tokens=MAX_GEN_TOKENS,
-                         intent_phase=fused_phase if fused_phase is not None else None,
-                         params_list=params if params else ["n"],
-                         cassette=engine.cassette,
-                         ref_phase=ref_phase,
-                         local_var_phases=local_var_phases,
-                         local_var_names=local_var_names,
-                         vsa_fsm=vsa_fsm)
-    elapsed = time.perf_counter() - t0
-
-    completion = " ".join(tokens)
-    full_code = prompt + " " + completion
-    syntax_ok, syntax_msg = check_syntax(full_code, original_entry)
-    test_ok = False
-    test_results = []
-    if syntax_ok:
-        test_ok, test_results, test_msg = run_tests(full_code, tests, original_entry)
-    else:
-        test_msg = syntax_msg
-
-    status = "PASS" if test_ok else ("SYNTAX" if syntax_ok else "FAIL")
-    if test_ok:
-        total_passed += 1
-
-    print(f"  COMPLETION: {completion[:120]}")
-    print(f"  Syntax: {'OK' if syntax_ok else 'FAIL'}  Tests: {'OK' if test_ok else 'FAIL'}  "
-          f"Status: {status}  {elapsed:.1f}s")
-    print()
-
-    results.append({
-        "task_id": task_id, "expected": original_entry, "extracted": func_name,
-        "match": func_correct, "fused": fused_phase is not None,
-        "status": status, "time": elapsed, "completion": completion,
-    })
-
-n = len(results)
-extract_hits = sum(1 for r in results if r['match'])
-print(f"\n{'='*60}")
-print(f"FINAL RESULTS")
-print(f"{'='*60}")
-for r in results:
-    print(f"  {r['task_id']}: {r['status']:>6s}  extract='{r['extracted']}' "
-          f"({'HIT' if r['match'] else 'MISS'})  {r['time']:.1f}s")
-    print(f"    completion: {r['completion'][:100]}")
-
-print(f"\n  Extraction:  {extract_hits}/{n} ({extract_hits/n*100:.0f}%)")
-print(f"  Pass rate:   {total_passed}/{n} ({total_passed/n*100:.0f}%)")
-print(f"{'='*60}")
-print("DONE.")
+if __name__ == "__main__":
+    main()

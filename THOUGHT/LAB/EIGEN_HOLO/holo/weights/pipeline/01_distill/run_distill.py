@@ -6,7 +6,7 @@ via randomized SVD (torch.svd_lowrank, k=256) on GPU when possible, and
 saves a flat v1 `.holo` (key.U: m x k, key.SVh: k x n, 1D weights kept full).
 
 Output format is compatible with lib/load_holo_v2.py (non-int8_dedup path).
-Model path and output come from config/paths.json.
+Set --model-dir and --out or use the shared Lab model and output roots.
 """
 
 import argparse
@@ -17,13 +17,17 @@ import torch
 from safetensors import safe_open
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
-CONFIG = json.loads((REPO / "config" / "paths.json").read_text())
+import sys
 
-MODEL_DIR = Path(CONFIG["model"]["qwen3_6_27b"])
-DEFAULT_MODEL_DIR = MODEL_DIR
-INDEX_PATH = MODEL_DIR / "model.safetensors.index.json"
-DEFAULT_OUT = REPO / "output" / "qwen_27b_k256.holo"
+_lab = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _lab)
+try:
+    from EIGEN_HOLO.holo.weights.lib import distillation as shared
+finally:
+    sys.path.remove(_lab)
+
+DEFAULT_MODEL_DIR = shared.env_paths.qwen_27b_dir()
+DEFAULT_OUT = shared.output_dir("run_distill") / "qwen_27b_k256.holo"
 
 SKIP_PREFIXES = ("model.visual.", "mtp.")
 KEEP_1D = True
@@ -83,12 +87,11 @@ def main():
     ap.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
     ap.add_argument("--no-skip", action="store_true", help="include vision/mtp tensors")
     args = ap.parse_args()
-    global MODEL_DIR, INDEX_PATH
     MODEL_DIR = Path(args.model_dir)
     INDEX_PATH = MODEL_DIR / "model.safetensors.index.json"
 
     out_path = Path(args.out)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
+    shared.check_new(out_path)
     print(f"Model dir: {MODEL_DIR}")
     print(f"Output:    {out_path}")
     print(f"Rank k:    {args.k}  device: {args.device}")
@@ -150,7 +153,7 @@ def main():
     }
 
     print(f"Saving {out_path} ...", flush=True)
-    torch.save(holo, out_path)
+    shared.save_new(holo, out_path)
     elapsed = time.time() - t0
     final_gb = out_path.stat().st_size / 1024**3
     print(f"\nDONE in {elapsed/60:.1f} min")

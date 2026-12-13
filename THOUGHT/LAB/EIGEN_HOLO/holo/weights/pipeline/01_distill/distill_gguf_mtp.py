@@ -14,53 +14,23 @@ from pathlib import Path
 from collections import defaultdict
 
 # ---- Config ----
-GGUF_PATH = os.environ.get(
-    "THOUGHT_GGUF_PATH",
-    r"F:\LLM_Models\lmstudio-models\Qwen3.6-27B\Qwen3.6-27B-F16-mtp.gguf",
-)
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-_MODELS_OVERRIDE = os.environ.get("THOUGHT_MODELS_DIR")
-OUTPUT_DIR = (
-    Path(_MODELS_OVERRIDE)
-    if _MODELS_OVERRIDE
-    else REPO / "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/cybernetic_truth"
-)
+_lab = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _lab)
+try:
+    from EIGEN_HOLO.holo.weights.lib import distillation as shared
+finally:
+    sys.path.remove(_lab)
+
+
+GGUF_PATH = str(shared.env_paths.qwen_27b_gguf())
+OUTPUT_DIR = shared.output_dir("distill_gguf_mtp")
 OUTPUT_PATH = str(OUTPUT_DIR / "qwen_27b_mtp_k128.holo")
 RANK_K = 128
 OVERSAMPLE_P = 10
 N_POWER_ITER = 2
-DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 
 # ---- Randomized SVD (from distill_flash.py) ----
-def randomized_svd(W, k, p=OVERSAMPLE_P, n_power_iter=N_POWER_ITER):
-    m, n = W.shape
-    kp = min(k + p, min(m, n))
-    torch.manual_seed(42)
-    Omega = torch.randn(n, kp, device=DEVICE, dtype=torch.float32)
-    W_gpu = W.to(DEVICE)
-    Y = W_gpu @ Omega
-    del Omega
-    for _ in range(n_power_iter):
-        Y = W_gpu @ (W_gpu.T @ Y)
-        Y, _ = torch.linalg.qr(Y)
-    Q, _ = torch.linalg.qr(Y)
-    del Y
-    if m > 50000:
-        B = torch.zeros(kp, n, device=DEVICE)
-        for i in range(0, m, 4096):
-            end = min(i+4096, m)
-            B += Q[i:end,:].T @ W_gpu[i:end,:]
-    else:
-        B = Q.T @ W_gpu
-    B_cpu = B.cpu()
-    Ub, Sb, Vhb = torch.linalg.svd(B_cpu, full_matrices=False)
-    Ukp = Ub[:,:kp].to(DEVICE)
-    U = (Q @ Ukp)[:,:k].cpu()
-    Sk = Sb[:k].cpu()
-    Vhk = Vhb[:k,:].cpu()
-    del W_gpu, Q, Ub, Ukp, B_cpu
-    torch.cuda.empty_cache()
-    return U, Sk, Vhk
+randomized_svd = shared.randomized_svd
 
 
 def compress(W, k=RANK_K):
@@ -80,6 +50,7 @@ def extract_wt(key):
 
 
 def main():
+    shared.check_new(OUTPUT_PATH)
     from gguf import GGUFReader
     import numpy as np
     
@@ -93,7 +64,7 @@ def main():
             weight_tensors.append(t)
     
     print(f"Qwen 3.6 27B MTP — GGUF Distiller")
-    print(f"Rank: {RANK_K} | Device: {DEVICE} | Tensors: {len(weight_tensors)}")
+    print(f"Rank: {RANK_K} | Device: {shared.device()} | Tensors: {len(weight_tensors)}")
     print(f"MTP mode: eigenmodes trained for deeper temporal coherence")
     print()
     
@@ -144,8 +115,7 @@ def main():
     print(f"Cache hit rate: {100*hits/max(1,misses+hits):.1f}%")
     print(f"Time: {total_time:.0f}s")
     
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    torch.save(holo, OUTPUT_PATH)
+    shared.save_new(holo, OUTPUT_PATH)
     gb = os.path.getsize(OUTPUT_PATH) / 1024**3
     print(f"Saved: {OUTPUT_PATH} ({gb:.2f} GB)")
 

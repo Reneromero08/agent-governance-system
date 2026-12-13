@@ -6,16 +6,21 @@ Replaces fixed-depth forward with variable-depth iterative processing.
 The gate decides how many cycles to run — unbounded compute at bounded params.
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math, random, time
-torch.manual_seed(42); random.seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42); random.seed(42)
 import sys; from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent.parent))
-from core import NativeEigenCore
+if __package__ and "." in __package__:
+    from ..core import NativeEigenCore
+else:
+    sys.path.insert(0, str(Path(__file__).parent.parent))
+    from core import NativeEigenCore
 
 # ---- Data: token sequences from WikiText-2 ----
 from collections import Counter
-from datasets import load_dataset
 
 def load_data(vocab_size=2000, seq_len=32, n_seqs=1000):
+    from datasets import load_dataset
+
     ds = load_dataset("wikitext", "wikitext-2-raw-v1", split="train")
     c = Counter()
     for ex in ds:
@@ -75,6 +80,13 @@ class IterativeCore(nn.Module):
             return z_current, cycles_used
         return z_current
 
+
+class RetrievalCore(IterativeCore):
+    """Keep the four-cycle default shared by the two Feral retrieval probes."""
+
+    def __init__(self, d=16, heads=4, layers=2, max_cycles=4):
+        super().__init__(d, heads, layers, max_cycles)
+
 # ---- Language Adapter with iterative processing ----
 class IterativeLM(nn.Module):
     def __init__(self, vocab, d=16, heads=4, layers=2, max_cycles=3):
@@ -94,54 +106,57 @@ class IterativeLM(nn.Module):
         z = self.iterative(z)
         return self.out_r(z.real) + self.out_i(z.imag)
 
-# ---- Test ----
-print("=" * 55)
-print("ITERATIVE GEODESIC CORE (HRM-inspired)")
-print("=" * 55)
 
-data, V = load_data(n_seqs=1000)
+if __name__ == "__main__":
 
-for cycles in [2, 3, 4]:
-    t0 = time.time()
-    model = IterativeLM(V, d=16, heads=4, layers=2, max_cycles=cycles)
-    opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)
-    P = sum(p.numel() for p in model.parameters())
+    # ---- Test ----
+    print("=" * 55)
+    print("ITERATIVE GEODESIC CORE (HRM-inspired)")
+    print("=" * 55)
 
-    model.train()
-    for ep in range(5):
-        tl = n = 0
-        for i in range(0, len(data), 16):
-            b = data[i:i+16]
-            if not b: continue
-            x = torch.tensor([p[0] for p in b], dtype=torch.long)
-            y = torch.tensor([p[1] for p in b], dtype=torch.long)
-            logits = model(x)
-            loss = F.cross_entropy(logits.view(-1, V), y.view(-1))
-            opt.zero_grad(); loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            opt.step(); tl += loss.item(); n += 1
+    data, V = load_data(n_seqs=1000)
 
-    saved = [l['phase'].ang.data.clone() for l in model.iterative.core.layers]
-    results = {}
-    for mode in ['normal','ablated']:
-        if mode == 'ablated':
-            for l in model.iterative.core.layers: l['phase'].ang.data.zero_()
-        nll = n = 0
-        model.eval()
-        with torch.no_grad():
-            for i in range(0, min(200, len(data)), 16):
+    for cycles in [2, 3, 4]:
+        t0 = time.time()
+        model = IterativeLM(V, d=16, heads=4, layers=2, max_cycles=cycles)
+        opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)
+        P = sum(p.numel() for p in model.parameters())
+
+        model.train()
+        for ep in range(5):
+            tl = n = 0
+            for i in range(0, len(data), 16):
                 b = data[i:i+16]
                 if not b: continue
                 x = torch.tensor([p[0] for p in b], dtype=torch.long)
                 y = torch.tensor([p[1] for p in b], dtype=torch.long)
-                lo = model(x)
-                nll += F.cross_entropy(lo.view(-1, V), y.view(-1)).item() * y.numel()
-                n += y.numel()
-        results[mode] = math.exp(nll/max(n,1))
-    for l,s in zip(model.iterative.core.layers, saved): l['phase'].ang.data.copy_(s)
+                logits = model(x)
+                loss = F.cross_entropy(logits.view(-1, V), y.view(-1))
+                opt.zero_grad(); loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                opt.step(); tl += loss.item(); n += 1
 
-    delta = (results['ablated']-results['normal'])/results['normal']*100
-    t = time.time()-t0
-    print(f"cycles={cycles} P={P:>7,} norm={results['normal']:.0f} abl={results['ablated']:.0f} delta={delta:+.1f}% time={t:.0f}s")
-    print(f"  {'PHASE CARRIES' if delta>10 else 'WEAK' if delta>3 else 'NOT LOAD-BEARING'}")
-    del model, opt
+        saved = [l['phase'].ang.data.clone() for l in model.iterative.core.layers]
+        results = {}
+        for mode in ['normal','ablated']:
+            if mode == 'ablated':
+                for l in model.iterative.core.layers: l['phase'].ang.data.zero_()
+            nll = n = 0
+            model.eval()
+            with torch.no_grad():
+                for i in range(0, min(200, len(data)), 16):
+                    b = data[i:i+16]
+                    if not b: continue
+                    x = torch.tensor([p[0] for p in b], dtype=torch.long)
+                    y = torch.tensor([p[1] for p in b], dtype=torch.long)
+                    lo = model(x)
+                    nll += F.cross_entropy(lo.view(-1, V), y.view(-1)).item() * y.numel()
+                    n += y.numel()
+            results[mode] = math.exp(nll/max(n,1))
+        for l,s in zip(model.iterative.core.layers, saved): l['phase'].ang.data.copy_(s)
+
+        delta = (results['ablated']-results['normal'])/results['normal']*100
+        t = time.time()-t0
+        print(f"cycles={cycles} P={P:>7,} norm={results['normal']:.0f} abl={results['ablated']:.0f} delta={delta:+.1f}% time={t:.0f}s")
+        print(f"  {'PHASE CARRIES' if delta>10 else 'WEAK' if delta>3 else 'NOT LOAD-BEARING'}")
+        del model, opt

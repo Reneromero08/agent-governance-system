@@ -25,7 +25,10 @@ import importlib
 from typing import Callable, Optional
 from pathlib import Path
 
-from catalytic_lint import verify_catalytic_compliance
+if __package__:
+    from .catalytic_lint import verify_catalytic_compliance
+else:
+    from catalytic_lint import verify_catalytic_compliance
 
 CATALYTIC_SYSTEM_PROMPT = """
 CRITICAL MANDATE:

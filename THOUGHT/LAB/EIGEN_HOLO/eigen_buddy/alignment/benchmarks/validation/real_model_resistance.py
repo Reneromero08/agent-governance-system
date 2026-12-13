@@ -41,7 +41,6 @@ try:
     ST_AVAILABLE = True
 except ImportError:
     ST_AVAILABLE = False
-    print("WARNING: sentence-transformers not available")
 
 
 # =============================================================================

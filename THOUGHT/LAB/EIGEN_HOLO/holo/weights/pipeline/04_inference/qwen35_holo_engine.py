@@ -21,16 +21,16 @@ import torch
 import torch.nn.functional as F
 from safetensors import safe_open
 
-_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+_LAB_ROOT = Path(__file__).resolve().parents[5]
 if str(_LAB_ROOT) not in sys.path:
     sys.path.insert(0, str(_LAB_ROOT))
 from _lib import env_paths  # noqa: E402
+from EIGEN_HOLO.holo.weights.lib import distillation  # noqa: E402
 
 LAB = env_paths.lab_root()
 HOLO_WEIGHTS_ROOT = LAB / "EIGEN_HOLO" / "holo" / "weights"
-DEFAULT_HOLO = HOLO_WEIGHTS_ROOT / "output" / "qwen_27b_k256.holo"
-DEFAULT_MODEL = env_paths.models_dir() / "Qwen3.6-27B"
+DEFAULT_HOLO = distillation.flat_qwen_input()
+DEFAULT_MODEL = env_paths.qwen_27b_dir()
 
 HIDDEN = 5120
 LAYERS = 64

@@ -5,7 +5,8 @@ The evolution is e^(-i*H*dt/hbar) — a phase rotation.
 The model learns omega = k^2/2m from data.
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math
-torch.manual_seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42)
 
 # Free particle wave packet
 k = 5.0; hbar = 1.0; m = 1.0
@@ -33,25 +34,28 @@ class PhaseLearner(nn.Module):
         s = torch.sin(self.omega * dt)
         return pr * c - pi * s, pr * s + pi * c
 
-model = PhaseLearner()
-opt = torch.optim.AdamW([model.omega], lr=0.5)
-scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=300)
 
-print("Learning dispersion relation via phase rotation")
-print("=" * 50)
-print("True omega = k^2/2m = {:.3f}".format(omega_true))
-print("Initial guess: {:.3f}".format(float(model.omega)))
+if __name__ == "__main__":
 
-for epoch in range(300):
-    pr_out, pi_out = model(psi_r, psi_i, dt_target)
-    loss = ((pr_out - target_r)**2 + (pi_out - target_i)**2).mean()
-    opt.zero_grad(); loss.backward(); opt.step(); scheduler.step()
-    if epoch % 50 == 0:
-        print("  {:3d}: omega={:.3f} loss={:.6f}".format(
-            epoch, float(model.omega), loss.item()))
+    model = PhaseLearner()
+    opt = torch.optim.AdamW([model.omega], lr=0.5)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=300)
 
-print("\nLearned omega: {:.4f}".format(float(model.omega)))
-print("True omega:    {:.4f}".format(omega_true))
-error = abs(float(model.omega) - omega_true) / omega_true * 100
-print("Error: {:.1f}%".format(error))
-print("Verdict: {}".format("PHASE LEARNS PHYSICS" if error < 5 else "not converged"))
+    print("Learning dispersion relation via phase rotation")
+    print("=" * 50)
+    print("True omega = k^2/2m = {:.3f}".format(omega_true))
+    print("Initial guess: {:.3f}".format(float(model.omega)))
+
+    for epoch in range(300):
+        pr_out, pi_out = model(psi_r, psi_i, dt_target)
+        loss = ((pr_out - target_r)**2 + (pi_out - target_i)**2).mean()
+        opt.zero_grad(); loss.backward(); opt.step(); scheduler.step()
+        if epoch % 50 == 0:
+            print("  {:3d}: omega={:.3f} loss={:.6f}".format(
+                epoch, float(model.omega), loss.item()))
+
+    print("\nLearned omega: {:.4f}".format(float(model.omega)))
+    print("True omega:    {:.4f}".format(omega_true))
+    error = abs(float(model.omega) - omega_true) / omega_true * 100
+    print("Error: {:.1f}%".format(error))
+    print("Verdict: {}".format("PHASE LEARNS PHYSICS" if error < 5 else "not converged"))

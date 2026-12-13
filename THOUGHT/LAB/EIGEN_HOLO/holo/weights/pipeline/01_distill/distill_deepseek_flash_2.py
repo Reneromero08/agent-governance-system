@@ -22,14 +22,20 @@ from pathlib import Path
 from collections import defaultdict
 
 # ---- Config ----
-MODEL_DIR = r"E:\Reneshizzle SG\Models\deepseek-ai\DeepSeek-V4-Flash"
-INDEX_PATH = os.path.join(MODEL_DIR, "model.safetensors.index.json")
-OUTPUT_DIR = Path(r"E:\Reneshizzle SG\Models\deepseek-ai\_holo")
+_lab = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _lab)
+try:
+    from EIGEN_HOLO.holo.weights.lib import distillation as shared
+finally:
+    sys.path.remove(_lab)
 
+
+MODEL_DIR = str(shared.model_file("THOUGHT_DEEPSEEK_DIR", "deepseek-ai/DeepSeek-V4-Flash"))
+INDEX_PATH = os.path.join(MODEL_DIR, "model.safetensors.index.json")
+OUTPUT_DIR = shared.output_dir("distill_deepseek_flash_2")
 RANK_K = 128
 OVERSAMPLE_P = 10
 N_POWER_ITER = 2
-DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 NO_QR_BLACKLIST = {'experts'}  # QR required for experts
 INT8_BITS = 8
 
@@ -65,25 +71,7 @@ def extract_weight_type(key, module_name):
     return '.'.join(parts)
 
 # ---- Randomized SVD (FLASH) ----
-def randomized_svd(W, k):
-    m, n = W.shape; kp = min(k + OVERSAMPLE_P, min(m, n))
-    torch.manual_seed(42)
-    Omega = torch.randn(n, kp, device=DEVICE, dtype=torch.float32)
-    W_gpu = W.to(DEVICE); Y = W_gpu @ Omega; del Omega
-    for _ in range(N_POWER_ITER):
-        Y = W_gpu @ (W_gpu.T @ Y); Y, _ = torch.linalg.qr(Y)
-    Q, _ = torch.linalg.qr(Y); del Y
-    if m > 50000:
-        B = torch.zeros(kp, n, device=DEVICE)
-        for i in range(0, m, 4096):
-            B += Q[i:min(i+4096,m),:].T @ W_gpu[i:min(i+4096,m),:]
-    else:
-        B = Q.T @ W_gpu
-    B_cpu = B.cpu(); Ub, Sb, Vhb = torch.linalg.svd(B_cpu, full_matrices=False)
-    Ukp = Ub[:,:kp].to(DEVICE); U = (Q @ Ukp)[:,:k].cpu()
-    Sk = Sb[:k].cpu(); Vhk = Vhb[:k,:].cpu()
-    del W_gpu, Q, Ub, Ukp, B_cpu; torch.cuda.empty_cache()
-    return U, Sk, Vhk
+randomized_svd = shared.randomized_svd
 
 def compress_to_holo(W, k=RANK_K):
     U, S, Vh = randomized_svd(W.float(), k)
@@ -107,12 +95,12 @@ def int8_dequant(q, scale):
 
 # ---- Main Distiller ----
 def run_full_distill():
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    shared.check_new(OUTPUT_DIR / "deepseek_v4_flash_config.holo")
     torch.set_num_threads(os.cpu_count())
     torch.set_num_interop_threads(min(4, os.cpu_count()))
     
     print(f"DeepSeek V4 Flash Distiller v2 — Deduplicated SVh + INT8")
-    print(f"Model: {MODEL_DIR} | Rank: {RANK_K} | Device: {DEVICE}")
+    print(f"Model: {MODEL_DIR} | Rank: {RANK_K} | Device: {shared.device()}")
     print(f"Threads: {torch.get_num_threads()} | Quant: INT{INT8_BITS}")
     
     with open(INDEX_PATH) as f:
@@ -121,30 +109,16 @@ def run_full_distill():
     all_files = sorted(set(os.path.join(MODEL_DIR, s) for s in wm.values()))
     print(f"Shards: {len(all_files)}")
     
-    # Check existing modules
-    active_modules = {}
-    for m in MODULES:
-        existing = OUTPUT_DIR / f"deepseek_v4_flash_{m}_k{RANK_K}.holo"
-        if existing.exists():
-            try:
-                d = torch.load(str(existing), map_location='cpu', weights_only=True)
-                if '_svh' in d:
-                    print(f"  {m}: already distilled ({existing.stat().st_size/1024**2:.0f} MB) — skipping")
-                    continue
-            except: pass
-        active_modules[m] = MODULES[m]
-    
-    if not active_modules:
-        print("All modules already distilled. Done.")
-        return
-    
+    # Never replace an earlier run, including an unreadable or partial artifact.
+    shared.check_new(*(OUTPUT_DIR / f"deepseek_v4_flash_{m}_k{RANK_K}.holo" for m in MODULES))
+
     # Per-module state
-    holo_U = {m: {} for m in active_modules}      # key -> int8 U
-    holo_scales = {m: {} for m in active_modules}  # key -> scale
-    svh_shared = {m: {} for m in active_modules}   # wt -> int8 SVh
-    svh_scales = {m: {} for m in active_modules}   # wt -> scale
-    cache = {m: {} for m in active_modules}         # wt -> float32 SVh (working)
-    stats = {m: {'misses':0, 'hits':0, 'skipped':0, 'n':0} for m in active_modules}
+    holo_U = {m: {} for m in MODULES}      # key -> int8 U
+    holo_scales = {m: {} for m in MODULES}  # key -> scale
+    svh_shared = {m: {} for m in MODULES}   # wt -> int8 SVh
+    svh_scales = {m: {} for m in MODULES}   # wt -> scale
+    cache = {m: {} for m in MODULES}         # wt -> float32 SVh (working)
+    stats = {m: {'misses':0, 'hits':0, 'skipped':0, 'n':0} for m in MODULES}
     
     t0 = time.perf_counter()
     
@@ -158,7 +132,7 @@ def run_full_distill():
             for key in keys:
                 if not key.endswith('.weight'): continue
                 module_name = get_module_for_key(key)
-                if module_name not in active_modules: continue
+                if module_name not in MODULES: continue
                 
                 st = stats[module_name]; st['n'] += 1
                 ts = time.perf_counter()
@@ -261,9 +235,7 @@ def run_full_distill():
             svh_ref[key] = wt
         d['_svh_ref'] = svh_ref
         
-        tmp = str(out) + ".tmp"
-        torch.save(d, tmp)
-        os.replace(tmp, str(out))
+        shared.save_new(d, out)
         
         s = stats[m]
         gb = os.path.getsize(out) / 1024**3
@@ -274,11 +246,10 @@ def run_full_distill():
     config_path = os.path.join(MODEL_DIR, 'config.json')
     if os.path.exists(config_path):
         with open(config_path) as f:
-            torch.save({'_config': json.dumps(json.load(f)).encode('utf-8')},
+            shared.save_new({'_config': json.dumps(json.load(f)).encode('utf-8')},
                       str(OUTPUT_DIR / "deepseek_v4_flash_config.holo"))
     
-    total_gb = sum(os.path.getsize(str(OUTPUT_DIR / f)) / 1024**3
-                   for f in os.listdir(OUTPUT_DIR) if f.endswith('.holo') and '.tmp' not in f)
+    total_gb = sum(path.stat().st_size for path in OUTPUT_DIR.glob("deepseek_v4_flash_*.holo")) / 1024**3
     print(f"\n  Total: {total_gb:.2f} GB in {OUTPUT_DIR}")
 
 if __name__ == "__main__":

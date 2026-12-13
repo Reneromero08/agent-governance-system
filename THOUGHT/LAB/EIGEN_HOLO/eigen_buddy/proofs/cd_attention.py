@@ -13,7 +13,8 @@ Geometric operation on C^d:
 This is the jump from C^1 (scalar rotation) to C^d (matrix phase algebra).
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math
-torch.manual_seed(42)
+if __name__ == "__main__":
+    torch.manual_seed(42)
 
 class ComplexAttention(nn.Module):
     """Hermitian attention in C^d. Each attention weight is complex."""
@@ -144,4 +145,7 @@ def test_cd_attention():
         "C^d PHASE CARRIES INFORMATION" if delta > 5 else
         "WEAK" if delta > 1 else "phase not used"))
 
-test_cd_attention()
+
+if __name__ == "__main__":
+
+    test_cd_attention()

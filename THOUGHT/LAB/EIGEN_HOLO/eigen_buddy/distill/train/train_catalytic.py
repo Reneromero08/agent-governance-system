@@ -9,15 +9,15 @@ Complex: Hermitian Q*K^dagger, phase filter bank.
 Quantum: Kuramoto order r drives phase coherence.
 Recursive: Swarm recurrence z_{t+1} = f(z_t) with same weights.
 """
-import sys, math, json, numpy as np, torch
+import sys, math, numpy as np, torch
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent.parent))
-from core.attention import MultiHeadComplexAttention
-from transformers import AutoTokenizer
 
-MODEL_DIR = Path(r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B")
-HOLO = np.load(Path(__file__).parent / "distilled" / "eigenbuddy_distilled.holo.npz")
-META = json.load(open(Path(__file__).parent / "distilled" / "eigenbuddy_distilled.json"))
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from EIGEN_HOLO.eigen_buddy.distill import paths
+from EIGEN_HOLO.eigen_buddy.core.attention import MultiHeadComplexAttention
+
 D_MODEL = 1024; N_HEADS = 8; N_RECUR = 3; DH = D_MODEL // N_HEADS
 DIPOLE = 46.2 * math.pi / 180.0
 
@@ -44,12 +44,13 @@ class SwarmLM(torch.nn.Module):
 
 def inject(attn):
     k_gr = []; v_gr = []
-    for key in HOLO.files:
-        g = torch.tensor(HOLO[key])
-        if g.shape[1] != D_MODEL: continue
-        sv = META.get(key, {}).get('singular_values', [1.0] * g.shape[0])
-        if 'k_proj' in key: k_gr.append((g, sv))
-        elif 'v_proj' in key: v_gr.append((g, sv))
+    with paths.load_phase_pair() as (holo, metadata):
+        for key in holo.files:
+            g = torch.tensor(holo[key])
+            if g.shape[1] != D_MODEL: continue
+            sv = metadata.get(key, {}).get('singular_values', [1.0] * g.shape[0])
+            if 'k_proj' in key: k_gr.append((g, sv))
+            elif 'v_proj' in key: v_gr.append((g, sv))
     with torch.no_grad():
         for h in range(N_HEADS):
             s, e = h * DH, (h + 1) * DH
@@ -81,14 +82,17 @@ def dipole_coupling_loss(attn, x, coupling):
     return loss / (N_HEADS * (N_HEADS - 1))
 
 def main():
+    from transformers import AutoTokenizer
     import safetensors.torch as _st
     from human_eval.data import read_problems
+
+    model_dir = paths.model_dir()
     
-    tokenizer = AutoTokenizer.from_pretrained(str(MODEL_DIR), trust_remote_code=True)
+    tokenizer = AutoTokenizer.from_pretrained(str(model_dir), trust_remote_code=True)
     V = tokenizer.vocab_size
     
     embed = None; lm_h = None
-    for sp in sorted(MODEL_DIR.glob('model-*.safetensors')):
+    for sp in sorted(model_dir.glob('model-*.safetensors')):
         tensors = _st.load_file(str(sp))
         for k in tensors:
             if 'embed_tokens' in k: embed = tensors[k][:V, :D_MODEL]

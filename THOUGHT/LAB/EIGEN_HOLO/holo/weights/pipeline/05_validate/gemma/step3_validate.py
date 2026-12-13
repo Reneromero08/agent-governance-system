@@ -7,7 +7,6 @@ import json, math, sys, time
 import torch, numpy as np
 
 OUT_DIR = Path(__file__).resolve().parent
-# gemma/llm-spectral/TINY_COMPRESS/LAB/FORMULA/v4/phase4a = 5 parents up
 sys.path.insert(0, str(_LAB / "FORMULA/baselines/v4/phase4a"))
 from phase4a_prompts import TEST_PROMPTS, verify_answer
 

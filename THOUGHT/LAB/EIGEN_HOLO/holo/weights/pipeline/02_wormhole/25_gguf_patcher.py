@@ -23,12 +23,7 @@ if __package__:
 else:
     import _paths
 
-GGUF_PATH = os.environ.get(
-    "THOUGHT_GGUF_PATH",
-    r"F:\LLM_Models\lmstudio-models\Qwen3.6-27B\Qwen3.6-27B-F16-mtp.gguf"
-    if os.name == "nt" and not os.environ.get("THOUGHT_MODELS_DIR")
-    else str(_paths.HOLO_MODELS / "Qwen3.6-27B-F16-mtp.gguf"),
-)
+GGUF_PATH = str(_paths.qwen_27b_gguf())
 WORMHOLE_PATH = str(_paths.MTP_WORMHOLE)
 
 def extract_gguf_config(gguf_path):

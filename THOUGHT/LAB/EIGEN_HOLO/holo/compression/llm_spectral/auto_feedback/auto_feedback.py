@@ -39,10 +39,13 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
-RESULTS.mkdir(parents=True, exist_ok=True)
 
-sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter"))
-from flat_llm_adapter import LowRankAdapter, EigenProjector, compute_cosine_sim
+_ADAPTER_DIR = str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter")
+sys.path.insert(0, _ADAPTER_DIR)
+try:
+    from flat_llm_adapter import LowRankAdapter, EigenProjector, compute_cosine_sim
+finally:
+    sys.path.remove(_ADAPTER_DIR)
 
 
 # ============================================================================
@@ -437,7 +440,10 @@ class AutoFeedbackLoop:
         # Initialize cortex cache if available
         cache = None
         if cortex is not None:
-            from cortex_recovery import CortexFeedbackCache
+            if __package__:
+                from .cortex_recovery import CortexFeedbackCache
+            else:
+                from cortex_recovery import CortexFeedbackCache
             cache = CortexFeedbackCache(cortex)
             print(f"  Cortex cache enabled (agent={cortex.agent_id})", flush=True)
 
@@ -737,6 +743,7 @@ def main():
             "attention_cosine": round(post_eval["attention_cosine"] - pre_eval["attention_cosine"], 4),
         },
     }
+    RESULTS.mkdir(parents=True, exist_ok=True)
     out_path = RESULTS / "feedback_results_v2.json"
     out_path.write_text(json.dumps(output, indent=2))
     print(f"\nResults saved to {out_path}", flush=True)

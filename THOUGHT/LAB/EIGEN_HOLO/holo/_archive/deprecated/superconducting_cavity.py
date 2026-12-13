@@ -54,11 +54,17 @@ class SuperconductingBitTracker:
         return self.erased == 0
 
 # =====================================================================
-REPO = Path(r'D:\CCC 2.0\AI\agent-governance-system')
-MODEL_DIR = str(REPO / 'THOUGHT' / 'LAB' / 'CAT_CAS' / '3_physics_complexity' / '16_catalytic_27b_inference' / 'gemini_update' / 'qwen_0.5b')
-MODEL_FILE = MODEL_DIR + '/model.safetensors'
+import sys
+_lab = str(Path(__file__).resolve().parents[4])
+sys.path.insert(0, _lab)
+try:
+    from _lib.env_paths import qwen_05b_dir
+finally:
+    sys.path.remove(_lab)
+
+MODEL_DIR = str(qwen_05b_dir())
+MODEL_FILE = str(qwen_05b_dir() / "model.safetensors")
 K = 128
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # =====================================================================
 # Fractal SPN (lib.rs)
@@ -102,96 +108,97 @@ def load_weight(nm, tensors, mm, do):
     return torch.tensor(np.frombuffer(raw, dtype=np.float32).reshape(info["shape"]).copy())
 
 # =====================================================================
-print("=" * 78)
-print("FRACTAL PHASE CAVITY + SUPERCONDUCTING VERIFICATION")
-print("  CAT_CAS 20.10 + Q57 + Exp 12-13 + CAT_CAS 22")
-print("=" * 78)
+if __name__ == "__main__":
+    print("=" * 78)
+    print("FRACTAL PHASE CAVITY + SUPERCONDUCTING VERIFICATION")
+    print("  CAT_CAS 20.10 + Q57 + Exp 12-13 + CAT_CAS 22")
+    print("=" * 78)
 
-fd = os.open(MODEL_FILE, os.O_RDONLY | os.O_BINARY)
-mm = mmap.mmap(fd, 0, access=mmap.ACCESS_READ)
-hdr = json.loads(mm[8:8+struct.unpack("<Q", mm[:8])[0]].decode('utf-8'))
-do = 8 + struct.unpack("<Q", mm[:8])[0]
-tensors = hdr
+    fd = os.open(MODEL_FILE, os.O_RDONLY | getattr(os, "O_BINARY", 0))
+    mm = mmap.mmap(fd, 0, access=mmap.ACCESS_READ)
+    hdr = json.loads(mm[8:8+struct.unpack("<Q", mm[:8])[0]].decode('utf-8'))
+    do = 8 + struct.unpack("<Q", mm[:8])[0]
+    tensors = hdr
 
-matrices = ['q_proj', 'k_proj', 'v_proj', 'o_proj']
-N_LAYERS = 24
-master_tracker = SuperconductingBitTracker()
-all_layers = {}
-total_k = total_kept = 0
+    matrices = ['q_proj', 'k_proj', 'v_proj', 'o_proj']
+    N_LAYERS = 24
+    master_tracker = SuperconductingBitTracker()
+    all_layers = {}
+    total_k = total_kept = 0
 
-for li in range(N_LAYERS):
-    layer = {}
-    for mn in matrices:
-        nm = f"model.layers.{li}.self_attn.{mn}.weight"
-        if nm not in tensors: continue
-        W = load_weight(nm, tensors, mm, do)
-        m, n = W.shape
-        tracker = SuperconductingBitTracker()
-        
-        # Step 1: Weight->Phase (Josephson bias)
-        tracker.phase(m * n, f"L{li} {mn}: Weight->Phase (JJ bias)")
-        
-        # Step 2: SVD (SQUID)
-        U, S, Vh = torch.linalg.svd(W.float(), full_matrices=False)
-        k = min(K, U.shape[1])
-        U, S, Vh = U[:, :k], S[:k], Vh[:k, :]
-        tracker.unitary(m * n + k * k, f"L{li} {mn}: SVD (SQUID array)")
-        
-        # Step 3: Fractal reorder (KAM-stable)
-        S, U, Vh = fractal_reorder(S, U, Vh, tracker)
-        
-        # Step 4: Phase Cavity sieve
-        kept, disc = phase_cavity_sieve(U, S, Vh, W, tracker)
-        
-        # Step 5: Reconstruction (JJ summation)
-        U_k, S_k, Vh_k = U[:, kept], S[kept], Vh[kept, :]
-        W_cav = (U_k * S_k.unsqueeze(0)) @ Vh_k
-        sim = cosine_sim(W, W_cav)
-        tracker.reconstruct(m * n, f"L{li} {mn}: Reconstruct (JJ sum)")
-        
-        layer[mn] = {'U': U_k, 'S': S_k, 'Vh': Vh_k, 'kept': len(kept), 
-                      'disc': len(disc), 'sim': sim, 'tracker': tracker}
-        total_k += k; total_kept += len(kept)
-        
-        # Accumulate into master
-        master_tracker.borrowed += tracker.borrowed
-        master_tracker.restored += tracker.restored
-        master_tracker.erased += tracker.erased
-    
-    all_layers[li] = layer
-    q = layer.get('q_proj', {}); kp = layer.get('k_proj', {})
-    v = layer.get('v_proj', {}); o = layer.get('o_proj', {})
-    print(f"  L{li:>2}: Q={q.get('kept',0)}/{K} sim={q.get('sim',0):.3f} "
-          f"K={kp.get('kept',0)}/{K} sim={kp.get('sim',0):.3f} "
-          f"V={v.get('kept',0)}/{K} sim={v.get('sim',0):.3f} "
-          f"O={o.get('kept',0)}/{K} sim={o.get('sim',0):.3f} | "
-          f"borrowed={q.get('tracker',tracker).borrowed/1e6:.0f}Mb", flush=True)
+    for li in range(N_LAYERS):
+        layer = {}
+        for mn in matrices:
+            nm = f"model.layers.{li}.self_attn.{mn}.weight"
+            if nm not in tensors: continue
+            W = load_weight(nm, tensors, mm, do)
+            m, n = W.shape
+            tracker = SuperconductingBitTracker()
 
-mm.close(); os.close(fd)
+            # Step 1: Weight->Phase (Josephson bias)
+            tracker.phase(m * n, f"L{li} {mn}: Weight->Phase (JJ bias)")
 
-compression = total_k / max(total_kept, 1)
-print(f"\n  Total: {total_kept}/{total_k} modes ({total_kept/max(total_k,1)*100:.0f}%) | {compression:.1f}x")
+            # Step 2: SVD (SQUID)
+            U, S, Vh = torch.linalg.svd(W.float(), full_matrices=False)
+            k = min(K, U.shape[1])
+            U, S, Vh = U[:, :k], S[:k], Vh[:k, :]
+            tracker.unitary(m * n + k * k, f"L{li} {mn}: SVD (SQUID array)")
 
-# =====================================================================
-# MASTER SUPERCONDUCTING VERIFICATION
-# =====================================================================
-print(f"\n{'='*78}")
-print("SUPERCONDUCTING MASTER VERIFICATION — ALL 24 LAYERS")
-print("=" * 78)
-zero = master_tracker.summary()
+            # Step 3: Fractal reorder (KAM-stable)
+            S, U, Vh = fractal_reorder(S, U, Vh, tracker)
 
-print(f"\n{'='*78}")
-print("PHYSICAL CONSTANTS")
-print(f"  Josephson I_c:             1.0 uA")
-print(f"  Flux quantum Phi_0:        2.068e-15 Wb")
-print(f"  SC temperature:            4.2 K")
-print(f"  Landauer/bit @ 4.2K:      {LANDAUER_SC:.3e} J")
-print(f"  Pipeline:                  borrow -> SVD -> cavity -> reconstruct -> restore")
-print(f"  ALL OPERATIONS UNITARY ->  ZERO LANDAUER DISSIPATION")
-print(f"{'='*78}")
+            # Step 4: Phase Cavity sieve
+            kept, disc = phase_cavity_sieve(U, S, Vh, W, tracker)
 
-if zero:
-    print(f"\n  [+] VERIFIED: Holographic Brain attention is physically reversible.")
-    print(f"  [+] {master_tracker.borrowed/1e9:.1f}B bits flow through superconducting loops.")
-    print(f"  [+] When implemented on Josephson junction hardware: 0.0000e+00 J dissipated.")
-    print(f"  [+] The computation is a standing wave of phase coherence.")
+            # Step 5: Reconstruction (JJ summation)
+            U_k, S_k, Vh_k = U[:, kept], S[kept], Vh[kept, :]
+            W_cav = (U_k * S_k.unsqueeze(0)) @ Vh_k
+            sim = cosine_sim(W, W_cav)
+            tracker.reconstruct(m * n, f"L{li} {mn}: Reconstruct (JJ sum)")
+
+            layer[mn] = {'U': U_k, 'S': S_k, 'Vh': Vh_k, 'kept': len(kept),
+                          'disc': len(disc), 'sim': sim, 'tracker': tracker}
+            total_k += k; total_kept += len(kept)
+
+            # Accumulate into master
+            master_tracker.borrowed += tracker.borrowed
+            master_tracker.restored += tracker.restored
+            master_tracker.erased += tracker.erased
+
+        all_layers[li] = layer
+        q = layer.get('q_proj', {}); kp = layer.get('k_proj', {})
+        v = layer.get('v_proj', {}); o = layer.get('o_proj', {})
+        print(f"  L{li:>2}: Q={q.get('kept',0)}/{K} sim={q.get('sim',0):.3f} "
+              f"K={kp.get('kept',0)}/{K} sim={kp.get('sim',0):.3f} "
+              f"V={v.get('kept',0)}/{K} sim={v.get('sim',0):.3f} "
+              f"O={o.get('kept',0)}/{K} sim={o.get('sim',0):.3f} | "
+              f"borrowed={q.get('tracker',tracker).borrowed/1e6:.0f}Mb", flush=True)
+
+    mm.close(); os.close(fd)
+
+    compression = total_k / max(total_kept, 1)
+    print(f"\n  Total: {total_kept}/{total_k} modes ({total_kept/max(total_k,1)*100:.0f}%) | {compression:.1f}x")
+
+    # =====================================================================
+    # MASTER SUPERCONDUCTING VERIFICATION
+    # =====================================================================
+    print(f"\n{'='*78}")
+    print("SUPERCONDUCTING MASTER VERIFICATION — ALL 24 LAYERS")
+    print("=" * 78)
+    zero = master_tracker.summary()
+
+    print(f"\n{'='*78}")
+    print("PHYSICAL CONSTANTS")
+    print(f"  Josephson I_c:             1.0 uA")
+    print(f"  Flux quantum Phi_0:        2.068e-15 Wb")
+    print(f"  SC temperature:            4.2 K")
+    print(f"  Landauer/bit @ 4.2K:      {LANDAUER_SC:.3e} J")
+    print(f"  Pipeline:                  borrow -> SVD -> cavity -> reconstruct -> restore")
+    print(f"  ALL OPERATIONS UNITARY ->  ZERO LANDAUER DISSIPATION")
+    print(f"{'='*78}")
+
+    if zero:
+        print(f"\n  [+] VERIFIED: Holographic Brain attention is physically reversible.")
+        print(f"  [+] {master_tracker.borrowed/1e9:.1f}B bits flow through superconducting loops.")
+        print(f"  [+] When implemented on Josephson junction hardware: 0.0000e+00 J dissipated.")
+        print(f"  [+] The computation is a standing wave of phase coherence.")

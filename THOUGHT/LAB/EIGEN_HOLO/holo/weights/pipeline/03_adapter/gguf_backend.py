@@ -11,36 +11,23 @@ Usage:
     emb = backend.get_embedding("Hello world")
 """
 
-import os, sys, shutil, re
-from pathlib import Path
-
-# ---------------------------------------------------------------------------
-# CUDA DLL bootstrap -- must run before "import llama_cpp"
-# ---------------------------------------------------------------------------
-_CUDA_DLL_SRC = Path(
-    r"C:\Users\rene_\AppData\Local\Programs\Ollama\lib\ollama\cuda_v12"
-)
-_FAKE_CUDA = Path(os.environ.get("TEMP", ".")) / "_cuda_v12_fake"
-_BIN = _FAKE_CUDA / "bin"
-
-if not _BIN.is_dir() or not list(_BIN.glob("*.dll")):
-    _BIN.mkdir(parents=True, exist_ok=True)
-    for dll in _CUDA_DLL_SRC.glob("*.dll"):
-        shutil.copy2(dll, _BIN / dll.name)
-
-os.environ["CUDA_PATH"] = str(_FAKE_CUDA)
-if str(_BIN) not in os.environ.get("PATH", ""):
-    os.environ["PATH"] = str(_BIN) + os.pathsep + os.environ.get("PATH", "")
-# ---------------------------------------------------------------------------
-
 import numpy as np
-import llama_cpp
-from llama_cpp import Llama
+from pathlib import Path
+import sys
+_lab = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _lab)
+try:
+    from EIGEN_HOLO.holo.weights.lib import distillation as shared
+finally:
+    sys.path.remove(_lab)
 
-# Pre-configured model paths
+
+# Optional backend libraries are loaded only when constructing a model.
 MODELS = {
-    "lfm2": r"D:\Reneshizzle\Apps\LM Studio\lmstudio-community\LFM2.5-1.2B-Instruct-GGUF\LFM2.5-1.2B-Instruct-Q8_0.gguf",
-    "qwen": r"D:\Reneshizzle\Apps\LM Studio\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+    "lfm2": str(shared.model_file("THOUGHT_LFM_GGUF",
+        "lmstudio-community/LFM2.5-1.2B-Instruct-GGUF/LFM2.5-1.2B-Instruct-Q8_0.gguf")),
+    "qwen": str(shared.model_file("THOUGHT_QWEN_35B_GGUF",
+        "unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf")),
 }
 VRAM_12GB_LAYERS = {"lfm2": -1, "qwen": 18}  # full offload for lfm2, partial for qwen
 
@@ -86,7 +73,11 @@ class GgufBackend:
         self.model_key = model_key or "custom"
         self._n_gpu_layers = n_gpu_layers
         self.n_ctx = n_ctx
-        self.llm = Llama(
+        if not Path(gguf_path).is_file():
+            raise FileNotFoundError(gguf_path)
+        import llama_cpp
+
+        self.llm = llama_cpp.Llama(
             model_path=gguf_path,
             n_gpu_layers=n_gpu_layers,
             n_ctx=n_ctx,
@@ -109,6 +100,8 @@ class GgufBackend:
         Workaround for JamePeng 0.3.39 bug where eval() can't be called
         twice on the same instance (C-level state not cleared by reset()).
         """
+        from llama_cpp import Llama
+
         return Llama(
             model_path=self.model_path,
             n_gpu_layers=self._n_gpu_layers,

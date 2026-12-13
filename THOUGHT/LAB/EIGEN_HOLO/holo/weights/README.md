@@ -12,8 +12,21 @@ The [HOLO overview](../README.md) explains the two numbering schemes.
 | Flat v1 factors, one `.U` and `.SVh` pair per matrix | [01 · Indexed Qwen shards](pipeline/01_distill/run_distill.py) or [0.5B single file](pipeline/01_distill/distill_0_5b_holo.py) | [Factor shapes](lib/holo_linear_spec.py) define `W ≈ U @ SVh`. The [04 · Qwen hybrid engine](pipeline/04_inference/qwen35_holo_engine.py) also reads exact tensors from the original checkpoint. |
 | DeepSeek `int8_dedup` with `_svh`, `_svh_scales` and `_svh_ref` | [01 · Historical INT8 writer](pipeline/01_distill/distill_deepseek_flash_2.py) | [v2 loader](lib/load_holo_v2.py) expands references. [Receipt tests](../tests/test_holo_receipt.py) cover hashing and restoration. |
 | MERA cassette with `.L0.U`, `.L1.R` or `.R_A` and `.R_B`, optional `.res_idx` and `.res_max` | [02 · Modular writer](pipeline/02_wormhole/7_modular_compress.py) also supplies the [single-file writer](pipeline/02_wormhole/5_wormhole_compressor.py) | [Layer reader](pipeline/02_wormhole/_wormhole_loader.py), [module decoder](pipeline/02_wormhole/8_modular_decoder.py) and [patcher](pipeline/02_wormhole/13_patch_model.py) share the [reconstruction checks](../tests/test_wormhole_reconstruction.py). |
-| Packed `wormhole_v1` with numeric layer IDs and `.res_q`, `.res_scale`, `.res_shape` | [02 · Packed writer](pipeline/02_wormhole/run_wormhole.py) | Its own packing checks and sampled weight comparisons apply. The MERA reader expects `.L<number>` records and cannot decode this layout. |
+| Packed `wormhole_v1` with numeric layer IDs and `.res_q`, `.res_scale`, `.res_shape` | [02 · Packed codec](pipeline/02_wormhole/run_wormhole.py) | `load_packed_wormhole(path)` rebuilds flat v1 factors on CPU. [Round-trip checks](../tests/test_packed_wormhole.py) cover quantized residuals and malformed records. |
 | Eigen Buddy `model.eigen` plus config and tokenizer | [03 · Adapter commands](pipeline/03_adapter/README.md) | [Generation and training checks](../tests/test_eigen_adapter.py) rebuild dense weights. |
+
+## Decode a packed cassette
+
+From the Lab, supply a packed file and a new path in managed Scratch.
+
+```sh
+PY="$(git rev-parse --show-toplevel)/.venv-linux/bin/python"
+"$PY" -IB EIGEN_HOLO/holo/weights/pipeline/02_wormhole/run_wormhole.py --decode --input "$PACKED" --output "$NEW_FLAT"
+```
+
+Decoding uses the anchor, successive rotations, 2-bit residuals and shared
+right factor. Compression is lossy. No checkpoint is needed to decode.
+Use the separate MERA reader for `.L<number>` keys.
 
 ## Qwen phase summary
 
@@ -62,7 +75,23 @@ omit the singular vectors needed to reconstruct weights.
 Keep checkpoints external and pass fresh Scratch outputs explicitly. The
 [recorded paths](config/paths.json) include historical mount points and a
 988-byte residual stub. [MERA paths](pipeline/02_wormhole/_paths.py) use
-`THOUGHT_MODELS_DIR`. Some early scripts still hard-code Windows drives.
+`THOUGHT_MODELS_DIR`. Override individual inputs with `THOUGHT_QWEN_27B_DIR`,
+`THOUGHT_GGUF_PATH` (Qwen MTP), `THOUGHT_DEEPSEEK_DIR`, `THOUGHT_GEMMA_GGUF`,
+`THOUGHT_LFM_GGUF` or `THOUGHT_QWEN_35B_GGUF`.
+
+The [shared distillation code](lib/distillation.py) separates writers under
+`holo/<script name>/` in the Lab output root. Set `THOUGHT_OUTPUT_DIR` to the
+same fresh managed folder for related commands. Flat Qwen readers prefer
+`holo/run_distill/qwen_27b_k256.holo`, then the historical file under
+`weights/output/`. For a custom writer destination pass `--input` to the
+packer or `--holo` to the engine.
+
+For catalytic or MTP factors, set `THOUGHT_CATALYTIC_27B` or `THOUGHT_MTP_27B`
+to select a specific file. Otherwise an existing file in the configured model
+store wins. Next come generated outputs (`distill_catalytic` before
+`distill_flash` for catalytic factors), then the legacy location.
+The [path tests](../tests/test_distillation.py) cover these routes.
+
 The [GGUF prototype](pipeline/01_distill/distill_gguf_catalytic.py) casts
 quantized bytes directly, so its output cannot establish dequantized fidelity.
 

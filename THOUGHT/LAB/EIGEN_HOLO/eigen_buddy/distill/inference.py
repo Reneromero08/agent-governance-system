@@ -9,29 +9,22 @@ Usage:
   python inference.py
 """
 import sys
-sys.stdout.reconfigure(encoding='utf-8')
 
 import re
 import math
-import json
-import numpy as np
 import torch
 import torch.nn.functional as F
 from pathlib import Path
-from transformers import AutoTokenizer
 
-BASE = Path(__file__).parent
-sys.path.insert(0, str(BASE.parent))
-from core.attention import MultiHeadComplexAttention
+_LAB = Path(__file__).resolve().parents[3]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from EIGEN_HOLO.eigen_buddy.distill import paths
 
-MODEL_DIR = Path(r"F:\LLM_Models\lmstudio-models\Qwen\Qwen3.6-27B")
 D_MODEL = 1024
 N_HEADS = 8
 DH = D_MODEL // N_HEADS
 HALF = D_MODEL // 2
-DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-HOLO_NPZ = BASE / "distilled" / "eigenbuddy_distilled.holo.npz"
-HOLO_JSON = BASE / "distilled" / "eigenbuddy_distilled.json"
 EXCLUDE = {',', 'the', 'to', 'is', '?', '!', '-', ''}
 
 PYTHON_CODE_CORPUS = """
@@ -81,18 +74,21 @@ M_DEPLETE = 0.6
 
 class InferenceEngine:
     def __init__(self):
-        self.tokenizer = AutoTokenizer.from_pretrained(str(MODEL_DIR), trust_remote_code=True)
+        from transformers import AutoTokenizer
+
+        self.model_dir = paths.model_dir()
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        self.tokenizer = AutoTokenizer.from_pretrained(str(self.model_dir), trust_remote_code=True)
         V = self.tokenizer.vocab_size
         self._load_embeddings(V)
         self._build_vocabulary(V)
-        self._load_holo_matrices()
         self._build_model(V)
 
     def _load_embeddings(self, V):
         import safetensors.torch as st
         embed_weight = None
         lm_head_weight = None
-        for sp in sorted(MODEL_DIR.glob("model-*.safetensors")):
+        for sp in sorted(self.model_dir.glob("model-*.safetensors")):
             tensors = st.load_file(str(sp))
             for k in tensors:
                 if "embed_tokens" in k and embed_weight is None:
@@ -107,7 +103,7 @@ class InferenceEngine:
         er = er / er.norm(dim=-1, keepdim=True).clamp(min=1e-12)
         ei = ei / ei.norm(dim=-1, keepdim=True).clamp(min=1e-12)
         phase_angle = torch.atan2(ei, er)
-        self.phase_vectors = torch.complex(torch.cos(phase_angle), torch.sin(phase_angle)).to(DEV)
+        self.phase_vectors = torch.complex(torch.cos(phase_angle), torch.sin(phase_angle)).to(self.device)
         self.embed_weight = embed_weight
         self.lm_head_weight = lm_head_weight
 
@@ -119,13 +115,13 @@ class InferenceEngine:
         for sym in {'+', '*', '/', '-', '%', '=', '<', '>', '!', '&', '|', '^', '~', '#', '@', '$'}:
             code_words.add(sym)
 
-        self.vocab_mask = torch.zeros(V, device=DEV)
+        self.vocab_mask = torch.zeros(V, device=self.device)
         for tid in range(V):
             if self.tokenizer.decode([tid]).strip() in code_words:
                 self.vocab_mask[tid] = 1.0
 
         n_allowed = int(self.vocab_mask.sum().item())
-        self.concept_phases = torch.zeros(V, HALF, dtype=torch.complex64, device=DEV)
+        self.concept_phases = torch.zeros(V, HALF, dtype=torch.complex64, device=self.device)
         self.concept_words = [""] * V
         for tid in range(V):
             if self.vocab_mask[tid] == 0:
@@ -146,7 +142,7 @@ class InferenceEngine:
             cid = self._resolve_cid(m.group())
             if cid is not None:
                 code_token_ids.append(cid)
-        self.grammar_G = torch.zeros(HALF, HALF, dtype=torch.complex64, device=DEV)
+        self.grammar_G = torch.zeros(HALF, HALF, dtype=torch.complex64, device=self.device)
         for i in range(len(code_token_ids) - 1):
             pi, ci = code_token_ids[i], code_token_ids[i + 1]
             self.grammar_G += torch.outer(self.concept_phases[ci], self.concept_phases[pi].conj())
@@ -170,10 +166,6 @@ class InferenceEngine:
         cid = self._resolve_cid(word)
         return self.concept_phases[cid] if cid is not None else None
 
-    def _load_holo_matrices(self):
-        self.holo = np.load(str(HOLO_NPZ))
-        self.meta = json.load(open(str(HOLO_JSON)))
-
     def _build_model(self, V):
         class CatalyticTensorLM:
             def __init__(self, embed_weight, lm_head_weight, attn):
@@ -196,18 +188,19 @@ class InferenceEngine:
                 self.attn = self.attn.to(dev)
                 return self
 
-        from core.attention import MultiHeadComplexAttention
+        from EIGEN_HOLO.eigen_buddy.core.attention import MultiHeadComplexAttention
         attn = MultiHeadComplexAttention(D_MODEL, N_HEADS, geo_init=False)
 
         k_gratings, v_gratings = [], []
-        for key in self.holo.files:
-            g = torch.tensor(self.holo[key])
-            if g.shape[1] != D_MODEL:
-                continue
-            if 'k_proj' in key:
-                k_gratings.append(g.to(DEV))
-            elif 'v_proj' in key:
-                v_gratings.append(g.to(DEV))
+        with paths.load_phase_pair() as (holo, self.meta):
+            for key in holo.files:
+                g = torch.tensor(holo[key])
+                if g.shape[1] != D_MODEL:
+                    continue
+                if 'k_proj' in key:
+                    k_gratings.append(g.to(self.device))
+                elif 'v_proj' in key:
+                    v_gratings.append(g.to(self.device))
 
         with torch.no_grad():
             for h in range(N_HEADS):
@@ -229,12 +222,12 @@ class InferenceEngine:
                     rotated = em * math.cos(rot_angle)
                     w.data[s:e] = rotated.unsqueeze(0).expand(DH, -1) * 0.1
 
-        attn = attn.to(DEV)
+        attn = attn.to(self.device)
         self.model = CatalyticTensorLM(self.embed_weight, self.lm_head_weight, attn)
-        self.model.to(DEV)
+        self.model.to(self.device)
 
     def _sum_phases(self, tokens):
-        result = torch.zeros(HALF, dtype=torch.complex64, device=DEV)
+        result = torch.zeros(HALF, dtype=torch.complex64, device=self.device)
         for t in tokens:
             p = self._get_phase(t)
             if p is not None:
@@ -257,7 +250,7 @@ class InferenceEngine:
         if local_var_names is None:
             local_var_names = []
 
-        holo_m = torch.zeros(HALF, dtype=torch.complex64, device=DEV)
+        holo_m = torch.zeros(HALF, dtype=torch.complex64, device=self.device)
         lines = prompt.split('\n')
         cids = []
         for line in lines:
@@ -298,7 +291,7 @@ class InferenceEngine:
             if kw_cid is not None:
                 holo_m += 5.0 * self.concept_phases[kw_cid] * self.concept_phases[kw_cid].conj()
 
-        mass_vec = torch.zeros(HALF, dtype=torch.complex64, device=DEV)
+        mass_vec = torch.zeros(HALF, dtype=torch.complex64, device=self.device)
         for kw in semantic_keywords:
             kw_cid = self._resolve_cid(kw)
             if kw_cid is not None:
@@ -307,15 +300,15 @@ class InferenceEngine:
             mass_vec = mass_vec / (mass_vec.abs().max().clamp(min=1e-12))
 
         for var_phase in local_var_phases:
-            var_phase_dev = var_phase.to(DEV) if var_phase.device != holo_m.device else var_phase
+            var_phase_dev = var_phase.to(self.device) if var_phase.device != holo_m.device else var_phase
             holo_m += var_phase_dev * var_phase_dev.conj()
             for other_phase in local_var_phases:
                 if other_phase is var_phase:
                     continue
-                other_dev = other_phase.to(DEV) if other_phase.device != holo_m.device else other_phase
+                other_dev = other_phase.to(self.device) if other_phase.device != holo_m.device else other_phase
                 holo_m += 0.5 * var_phase_dev * other_dev.conj()
 
-        prompt_ids = self.tokenizer(prompt, return_tensors='pt')['input_ids'].to(DEV)
+        prompt_ids = self.tokenizer(prompt, return_tensors='pt')['input_ids'].to(self.device)
         ids = prompt_ids.clone()
 
         Phase_carrier = intent_phase
@@ -332,16 +325,16 @@ class InferenceEngine:
         vsa_trigger = "start"
         vsa_state = "init"
         vsa_timeout = 0
-        stack_S = torch.zeros(HALF, dtype=torch.complex64, device=DEV)
+        stack_S = torch.zeros(HALF, dtype=torch.complex64, device=self.device)
 
         for step in range(max_tokens):
             logits = self.model.forward(ids)
             last_logits = logits[0, -1, :]
             last_tid = ids[0, -1].item()
 
-            holo_scores = torch.zeros(len(self.concept_words), device=DEV)
-            gram_scores = torch.zeros(len(self.concept_words), device=DEV)
-            carrier_scores = torch.zeros(len(self.concept_words), device=DEV)
+            holo_scores = torch.zeros(len(self.concept_words), device=self.device)
+            gram_scores = torch.zeros(len(self.concept_words), device=self.device)
+            carrier_scores = torch.zeros(len(self.concept_words), device=self.device)
 
             if last_tid < len(self.concept_words) and self.vocab_mask[last_tid] > 0:
                 cp_last = self.concept_phases[last_tid]
@@ -465,9 +458,9 @@ class InferenceEngine:
                 if carrier_active:
                     Phase_carrier = self._sum_phases(carrier_active)
                 elif local_var_phases:
-                    Phase_carrier = torch.zeros(HALF, dtype=torch.complex64, device=DEV)
+                    Phase_carrier = torch.zeros(HALF, dtype=torch.complex64, device=self.device)
                     for vp in local_var_phases:
-                        Phase_carrier = Phase_carrier + vp.to(DEV)
+                        Phase_carrier = Phase_carrier + vp.to(self.device)
                     Phase_carrier = Phase_carrier / (Phase_carrier.abs().max().clamp(min=1e-12))
                 else:
                     Phase_carrier = None
@@ -492,9 +485,9 @@ class InferenceEngine:
                     GAMMA = 0.0
 
             if params_consumed and not carrier_shifted and not delay_steps and local_var_phases:
-                Phase_carrier = torch.zeros(HALF, dtype=torch.complex64, device=DEV)
+                Phase_carrier = torch.zeros(HALF, dtype=torch.complex64, device=self.device)
                 for vp in local_var_phases:
-                    Phase_carrier = Phase_carrier + vp.to(DEV)
+                    Phase_carrier = Phase_carrier + vp.to(self.device)
                 Phase_carrier = Phase_carrier / (Phase_carrier.abs().max().clamp(min=1e-12))
                 carrier_shifted = True
                 params_consumed = False
@@ -540,13 +533,15 @@ class InferenceEngine:
                                     elif vsa_state in ("done", "end"):
                                         vsa_trigger = "done"
 
-            new_tok = torch.tensor([[chosen_id]], device=DEV)
+            new_tok = torch.tensor([[chosen_id]], device=self.device)
             ids = torch.cat([ids, new_tok], dim=1)
 
         return generated
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     print("=" * 60)
     print("PHASE 17: INFERENCE ENGINE — PRODUCTION LOCK")
     print("=" * 60)

@@ -16,11 +16,15 @@ import torch
 from pathlib import Path
 
 # Load .holo spectral engine
-REPO = Path(__file__).parent.parent.parent.parent.parent
-sys.path.insert(0, str(REPO / "THOUGHT" / "LAB" / "TINY_COMPRESS" / "holographic-image"))
-from holo_core import project
+_lab = str(Path(__file__).resolve().parents[4])
+sys.path.insert(0, _lab)
+try:
+    from _lib.env_paths import qwen_05b_dir
+    from EIGEN_HOLO.holo.compression.image.holo_core import project
+finally:
+    sys.path.remove(_lab)
 
-MODEL_PATH = str(REPO / "THOUGHT" / "LAB" / "CAT_CAS" / "3_physics_complexity" / "16_catalytic_27b_inference" / "gemini_update" / "qwen_0.5b" / "model.safetensors")
+MODEL_PATH = str(qwen_05b_dir() / "model.safetensors")
 HIDDEN_DIM = 896
 
 def load_weight_matrix(mm, tensors, data_offset, name):
@@ -132,7 +136,7 @@ def main():
         return
         
     print("[1] Opening safetensors via mmap...")
-    fd = os.open(MODEL_PATH, os.O_RDONLY | os.O_BINARY)
+    fd = os.open(MODEL_PATH, os.O_RDONLY | getattr(os, "O_BINARY", 0))
     mm = mmap.mmap(fd, 0, access=mmap.ACCESS_READ)
     header_size = struct.unpack("<Q", mm[:8])[0]
     header_json = mm[8:8+header_size].decode('utf-8')

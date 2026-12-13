@@ -9,8 +9,15 @@ import torch, torch.nn as nn, torch.nn.functional as F, numpy as np
 OUT_DIR = Path(__file__).resolve().parent
 
 # Import adapter classes from GPT-2
-sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter"))
-from flat_llm_adapter import LowRankAdapter, EigenProjector, compute_attention_output, compute_cosine_sim, compute_attention_output_train
+_ADAPTER_DIR = str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter")
+sys.path.insert(0, _ADAPTER_DIR)
+try:
+    from flat_llm_adapter import (
+        LowRankAdapter, EigenProjector, compute_attention_output,
+        compute_cosine_sim, compute_attention_output_train,
+    )
+finally:
+    sys.path.remove(_ADAPTER_DIR)
 
 
 def load_gemma(device="cuda"):
