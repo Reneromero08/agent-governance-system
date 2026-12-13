@@ -1,0 +1,45 @@
+{
+  "panels": {
+    "140_150": {},
+    "150_160": {},
+    "160_170": {},
+    "170_178": {},
+    "178_180": {
+      "14": [
+        0.697604381,
+        2.191043961,
+        3.037338227,
+        3.674345128
+      ],
+      "24": [
+        0.923222963,
+        1.624244438,
+        2.51457149,
+        3.99064027
+      ],
+      "25": [
+        0.71731836,
+        1.610077793,
+        2.812160729,
+        3.533089139
+      ]
+    }
+  },
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "ENDPOINTS.md": "0efa1cff4d40606dc9809ebae4f055fdb1bfc5b0d9d7e169ad1d7aacdf315412",
+    "PROTOCOL.md": "3a6b1fdeaafa1eec14d9cb06c54c175cb1ff2c09d9828801d5881de89439df36",
+    "base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "direct37.py": "5af2382776a90986679de28e3782d19f99709ad3a90e1fdee655ae11d5817d04",
+    "endpoint_matches.json": "01ff7a7531bb74d5aaca8d56e8f2df26bc42ab5c3457845dff009e52b6df5fa5",
+    "endpoints.json": "014e8e344cfa21fd7e44a8212e46eb7fbb339dadc8275697be154fcd2b31df3f",
+    "endpoints.py": "b9c68c91edc10010503ee757def65f1a392f46b0ae085155e5fcaca00333b0c2",
+    "fit37.py": "599ed944322e696f5dd19a43e5c1db03cbb664e8fb25318b62fdc1487381ce90",
+    "fits.json": "9d0c9885bdc7a6cc0149ede64c1dfda891361d93b0224339fe7bdf25d42e3eb6",
+    "forecasts.json": "f8a863ce9ca539962f76cf094fca2814ec8738742e5c90b00735e2060ded0719",
+    "nodes37.py": "e86a54a0f50e1d4142a03a8eda8b6e4c8d307389b3208ff4832e1f03b30b3a8f",
+    "prefixes.json": "e678db8a241a7f49b39bdf9e06aa56e25ddee6520e5beecbf13f667ac9d044aa"
+  }
+}
