@@ -1,0 +1,20 @@
+{
+  "adaptive_histogram": {
+    "0": 7590,
+    "1": 8140,
+    "2": 49148,
+    "3": 86746,
+    "4": 85217,
+    "5": 65538,
+    "6": 11891,
+    "7": 5500
+  },
+  "blind": 312180,
+  "chronological_subsets_per_profile": 2048,
+  "favorable": 178200,
+  "hashes": {
+    "ideal.json": "479c692f0290e60f56011da48b6d81b9e408b4aab49829e5b5f03d8155615dd0",
+    "verify_cost.py": "813861767ffc81da78b82dd8314666695d7a02e37024e3926dee87b74bda2369"
+  },
+  "profiles": 28
+}

@@ -1,0 +1,883 @@
+{
+  "hashes": {
+    "PROTOCOL.md": "0cec7e5970c9dfdc9b1ca1469cf80e3f77f014e5567a8ab39447230055fdc17a",
+    "cadence_source.py": "a740be12580177eb31963e3df52fa2e4501fee199ca71478c60a6f69630f807f",
+    "mode_cost.py": "79994809e7bae1326ee8c9bb2d66450075fca0c6ed62ce6b1c557de6834f8319"
+  },
+  "profiles": [
+    {
+      "adaptive": [
+        0,
+        0,
+        null
+      ],
+      "blind": false,
+      "chronological": 0,
+      "each": 165,
+      "even_high": 0,
+      "full": [
+        1430,
+        10
+      ],
+      "odd_high": 8,
+      "patterns": 1,
+      "planned": [
+        0,
+        0,
+        []
+      ],
+      "weights": [
+        11,
+        0,
+        0
+      ]
+    },
+    {
+      "adaptive": [
+        0,
+        0,
+        null
+      ],
+      "blind": false,
+      "chronological": 0,
+      "each": 330,
+      "even_high": 1,
+      "full": [
+        3003,
+        10
+      ],
+      "odd_high": 7,
+      "patterns": 11,
+      "planned": [
+        0,
+        0,
+        []
+      ],
+      "weights": [
+        9,
+        2,
+        0
+      ]
+    },
+    {
+      "adaptive": [
+        1512,
+        4,
+        1
+      ],
+      "blind": true,
+      "chronological": 137564,
+      "each": 462,
+      "even_high": 2,
+      "full": [
+        4290,
+        10
+      ],
+      "odd_high": 6,
+      "patterns": 44,
+      "planned": [
+        1512,
+        4,
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "weights": [
+        7,
+        4,
+        0
+      ]
+    },
+    {
+      "adaptive": [
+        840,
+        3,
+        2
+      ],
+      "blind": true,
+      "chronological": 30447,
+      "each": 462,
+      "even_high": 2,
+      "full": [
+        4290,
+        10
+      ],
+      "odd_high": 6,
+      "patterns": 11,
+      "planned": [
+        840,
+        3,
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "weights": [
+        8,
+        2,
+        1
+      ]
+    },
+    {
+      "adaptive": [
+        1974,
+        5,
+        0
+      ],
+      "blind": true,
+      "chronological": 254606,
+      "each": 462,
+      "even_high": 3,
+      "full": [
+        4290,
+        10
+      ],
+      "odd_high": 5,
+      "patterns": 77,
+      "planned": [
+        1974,
+        5,
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "weights": [
+        5,
+        6,
+        0
+      ]
+    },
+    {
+      "adaptive": [
+        1708,
+        5,
+        1
+      ],
+      "blind": true,
+      "chronological": 245448,
+      "each": 462,
+      "even_high": 3,
+      "full": [
+        4290,
+        10
+      ],
+      "odd_high": 5,
+      "patterns": 77,
+      "planned": [
+        1708,
+        5,
+        [
+          1,
+          2,
+          1,
+          1,
+          1
+        ]
+      ],
+      "weights": [
+        6,
+        4,
+        1
+      ]
+    },
+    {
+      "adaptive": [
+        1316,
+        4,
+        2
+      ],
+      "blind": true,
+      "chronological": 31539,
+      "each": 462,
+      "even_high": 3,
+      "full": [
+        4290,
+        10
+      ],
+      "odd_high": 5,
+      "patterns": 11,
+      "planned": [
+        1316,
+        4,
+        [
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "weights": [
+        7,
+        2,
+        2
+      ]
+    },
+    {
+      "adaptive": [
+        828,
+        3,
+        0
+      ],
+      "blind": true,
+      "chronological": 119376,
+      "each": 330,
+      "even_high": 4,
+      "full": [
+        3003,
+        10
+      ],
+      "odd_high": 4,
+      "patterns": 55,
+      "planned": [
+        828,
+        3,
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "weights": [
+        3,
+        8,
+        0
+      ]
+    },
+    {
+      "adaptive": [
+        1306,
+        5,
+        0
+      ],
+      "blind": true,
+      "chronological": 379850,
+      "each": 330,
+      "even_high": 4,
+      "full": [
+        3003,
+        10
+      ],
+      "odd_high": 4,
+      "patterns": 165,
+      "planned": [
+        1362,
+        5,
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      ],
+      "weights": [
+        4,
+        6,
+        1
+      ]
+    },
+    {
+      "adaptive": [
+        1438,
+        6,
+        1
+      ],
+      "blind": true,
+      "chronological": 222344,
+      "each": 330,
+      "even_high": 4,
+      "full": [
+        3003,
+        10
+      ],
+      "odd_high": 4,
+      "patterns": 99,
+      "planned": [
+        1438,
+        6,
+        [
+          1,
+          2,
+          2,
+          1,
+          1,
+          1
+        ]
+      ],
+      "weights": [
+        5,
+        4,
+        2
+      ]
+    },
+    {
+      "adaptive": [
+        1227,
+        5,
+        2
+      ],
+      "blind": true,
+      "chronological": 22581,
+      "each": 330,
+      "even_high": 4,
+      "full": [
+        3003,
+        10
+      ],
+      "odd_high": 4,
+      "patterns": 11,
+      "planned": [
+        1227,
+        5,
+        [
+          2,
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "weights": [
+        6,
+        2,
+        3
+      ]
+    },
+    {
+      "adaptive": [
+        165,
+        1,
+        0
+      ],
+      "blind": true,
+      "chronological": 10032,
+      "each": 165,
+      "even_high": 5,
+      "full": [
+        1430,
+        10
+      ],
+      "odd_high": 3,
+      "patterns": 11,
+      "planned": [
+        165,
+        1,
+        [
+          0
+        ]
+      ],
+      "weights": [
+        1,
+        10,
+        0
+      ]
+    },
+    {
+      "adaptive": [
+        375,
+        3,
+        0
+      ],
+      "blind": true,
+      "chronological": 121877,
+      "each": 165,
+      "even_high": 5,
+      "full": [
+        1430,
+        10
+      ],
+      "odd_high": 3,
+      "patterns": 110,
+      "planned": [
+        402,
+        3,
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "weights": [
+        2,
+        8,
+        1
+      ]
+    },
+    {
+      "adaptive": [
+        610,
+        5,
+        0
+      ],
+      "blind": true,
+      "chronological": 251519,
+      "each": 165,
+      "even_high": 5,
+      "full": [
+        1430,
+        10
+      ],
+      "odd_high": 3,
+      "patterns": 220,
+      "planned": [
+        633,
+        5,
+        [
+          0,
+          0,
+          0,
+          2,
+          2
+        ]
+      ],
+      "weights": [
+        3,
+        6,
+        2
+      ]
+    },
+    {
+      "adaptive": [
+        810,
+        7,
+        0
+      ],
+      "blind": true,
+      "chronological": 122552,
+      "each": 165,
+      "even_high": 5,
+      "full": [
+        1430,
+        10
+      ],
+      "odd_high": 3,
+      "patterns": 110,
+      "planned": [
+        810,
+        7,
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2
+        ]
+      ],
+      "weights": [
+        4,
+        4,
+        3
+      ]
+    },
+    {
+      "adaptive": [
+        770,
+        6,
+        2
+      ],
+      "blind": true,
+      "chronological": 11169,
+      "each": 165,
+      "even_high": 5,
+      "full": [
+        1430,
+        10
+      ],
+      "odd_high": 3,
+      "patterns": 11,
+      "planned": [
+        770,
+        6,
+        [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "weights": [
+        5,
+        2,
+        4
+      ]
+    },
+    {
+      "adaptive": [
+        55,
+        1,
+        2
+      ],
+      "blind": true,
+      "chronological": 3123,
+      "each": 55,
+      "even_high": 6,
+      "full": [
+        429,
+        10
+      ],
+      "odd_high": 2,
+      "patterns": 11,
+      "planned": [
+        55,
+        1,
+        [
+          2
+        ]
+      ],
+      "weights": [
+        0,
+        10,
+        1
+      ]
+    },
+    {
+      "adaptive": [
+        119,
+        3,
+        2
+      ],
+      "blind": true,
+      "chronological": 37696,
+      "each": 55,
+      "even_high": 6,
+      "full": [
+        429,
+        10
+      ],
+      "odd_high": 2,
+      "patterns": 110,
+      "planned": [
+        128,
+        3,
+        [
+          2,
+          2,
+          0
+        ]
+      ],
+      "weights": [
+        1,
+        8,
+        2
+      ]
+    },
+    {
+      "adaptive": [
+        185,
+        5,
+        0
+      ],
+      "blind": true,
+      "chronological": 77204,
+      "each": 55,
+      "even_high": 6,
+      "full": [
+        429,
+        10
+      ],
+      "odd_high": 2,
+      "patterns": 220,
+      "planned": [
+        185,
+        5,
+        [
+          0,
+          0,
+          2,
+          2,
+          2
+        ]
+      ],
+      "weights": [
+        2,
+        6,
+        3
+      ]
+    },
+    {
+      "adaptive": [
+        210,
+        7,
+        0
+      ],
+      "blind": true,
+      "chronological": 37288,
+      "each": 55,
+      "even_high": 6,
+      "full": [
+        429,
+        10
+      ],
+      "odd_high": 2,
+      "patterns": 110,
+      "planned": [
+        210,
+        7,
+        [
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "weights": [
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "adaptive": [
+        191,
+        6,
+        0
+      ],
+      "blind": true,
+      "chronological": 3405,
+      "each": 55,
+      "even_high": 6,
+      "full": [
+        429,
+        10
+      ],
+      "odd_high": 2,
+      "patterns": 11,
+      "planned": [
+        191,
+        6,
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "weights": [
+        4,
+        2,
+        5
+      ]
+    },
+    {
+      "adaptive": [
+        0,
+        0,
+        null
+      ],
+      "blind": false,
+      "chronological": 0,
+      "each": 11,
+      "even_high": 7,
+      "full": [
+        65,
+        10
+      ],
+      "odd_high": 1,
+      "patterns": 55,
+      "planned": [
+        0,
+        0,
+        []
+      ],
+      "weights": [
+        0,
+        8,
+        3
+      ]
+    },
+    {
+      "adaptive": [
+        0,
+        0,
+        null
+      ],
+      "blind": false,
+      "chronological": 0,
+      "each": 11,
+      "even_high": 7,
+      "full": [
+        65,
+        10
+      ],
+      "odd_high": 1,
+      "patterns": 165,
+      "planned": [
+        0,
+        0,
+        []
+      ],
+      "weights": [
+        1,
+        6,
+        4
+      ]
+    },
+    {
+      "adaptive": [
+        0,
+        0,
+        null
+      ],
+      "blind": false,
+      "chronological": 0,
+      "each": 11,
+      "even_high": 7,
+      "full": [
+        65,
+        10
+      ],
+      "odd_high": 1,
+      "patterns": 99,
+      "planned": [
+        0,
+        0,
+        []
+      ],
+      "weights": [
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "adaptive": [
+        0,
+        0,
+        null
+      ],
+      "blind": false,
+      "chronological": 0,
+      "each": 11,
+      "even_high": 7,
+      "full": [
+        65,
+        10
+      ],
+      "odd_high": 1,
+      "patterns": 11,
+      "planned": [
+        0,
+        0,
+        []
+      ],
+      "weights": [
+        3,
+        2,
+        6
+      ]
+    },
+    {
+      "adaptive": [
+        0,
+        0,
+        null
+      ],
+      "blind": false,
+      "chronological": 0,
+      "each": 1,
+      "even_high": 8,
+      "full": [
+        0,
+        0
+      ],
+      "odd_high": 0,
+      "patterns": 77,
+      "planned": [
+        0,
+        0,
+        []
+      ],
+      "weights": [
+        0,
+        6,
+        5
+      ]
+    },
+    {
+      "adaptive": [
+        0,
+        0,
+        null
+      ],
+      "blind": false,
+      "chronological": 0,
+      "each": 1,
+      "even_high": 8,
+      "full": [
+        0,
+        0
+      ],
+      "odd_high": 0,
+      "patterns": 77,
+      "planned": [
+        0,
+        0,
+        []
+      ],
+      "weights": [
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "adaptive": [
+        0,
+        0,
+        null
+      ],
+      "blind": false,
+      "chronological": 0,
+      "each": 1,
+      "even_high": 8,
+      "full": [
+        0,
+        0
+      ],
+      "odd_high": 0,
+      "patterns": 11,
+      "planned": [
+        0,
+        0,
+        []
+      ],
+      "weights": [
+        2,
+        2,
+        7
+      ]
+    }
+  ],
+  "totals": {
+    "adaptive": 1145078,
+    "blind_patterns": 1474,
+    "blind_worlds": 312180,
+    "chronological": 2119620,
+    "feedback_worlds": 114950,
+    "learn": 2849561,
+    "patterns": 1981,
+    "planned": 1163338,
+    "worlds": 319770,
+    "worst_adaptive": 7,
+    "worst_chronological": 10,
+    "worst_learn": 10,
+    "worst_planned": 7
+  }
+}
