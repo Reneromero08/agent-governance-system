@@ -51,7 +51,7 @@
     },
     "EH-08": {
       "verdict": "SHARPENED_BOUNDARY",
-      "receipt_hash": "bd1b3b919f869baaea3b7b4d0bd5dac50f78f8f9b484a31f282c928f9b90c8b9"
+      "receipt_hash": "9986870ec9684d921380f0d9505ac7fa14714538e95247045eb83837d38a45e2"
     },
     "EH-09": {
       "verdict": "SHARPENED_BOUNDARY",
@@ -121,7 +121,7 @@
     "layer": "formula_evidence",
     "operation": "eh10_moonshot_handoff_and_decoupling",
     "pre_sha256": "d2d998d176a9bf534da894fb1c5b83401377ca6f2b71ba2ea333f04552d05dc5",
-    "post_sha256": "3fe7461c123cf815351c64ee7ed40946acc1bc689822a176a2186d87c0a024a9",
+    "post_sha256": "8df9a1e87c6e13e3c0eb4e5a5d751c9adada12187719c3de80cf7ec807ca18ff",
     "pure_catalytic": false,
     "restored": false,
     "parent_receipt_hash": "4998f18d5692f060f509f36a2726699c48317c037e7ab9cd9a15495743b40c1e",
@@ -136,6 +136,6 @@
       "numerical_tests_run": 2,
       "numerical_tests_passed": 2
     },
-    "receipt_hash": "b743ee219e5479fc609f03f0a6baf2f45b9b495a1fad05d1af3a1091848a3889"
+    "receipt_hash": "e6337a7749323e94e77e61a6281a2864aedcedaefacd966cf1ea6ba804651bd4"
   }
 }

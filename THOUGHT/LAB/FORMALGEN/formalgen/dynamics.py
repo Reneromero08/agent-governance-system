@@ -1,9 +1,47 @@
-"""Exact proposals at full bath control and on the measured ten-site lattice."""
+"""Rational checks for the finite bath, cascade and lattice experiments."""
 from __future__ import annotations
 
 from fractions import Fraction
 
 from .costs import Point, PointResult
+
+
+def cascade(src: Point, params: Point) -> PointResult:
+    depth = src["Df"]
+    if depth.denominator != 1 or not 1 <= depth <= 6:
+        raise ValueError("EH-08 needs an integer depth from 1 to 6")
+    floor = params["eps_floor"]
+    score = src["E_norm"] * src["sigma_norm"] ** int(depth) / (src["s_norm"] + floor)
+    return {"R_dimless": round(score, 12)}, (floor,)
+
+
+def _fit(x: list[Fraction], y: list[Fraction], *, intercept: bool) -> tuple[Fraction, Fraction]:
+    """Return OLS slope and R², using the centered total variation in both fits."""
+    n = len(x)
+    mx, my = (sum(x) / n, sum(y) / n) if intercept else (0, 0)
+    xx = sum((u - mx)**2 for u in x)
+    xy = sum((u - mx)*(v - my) for u, v in zip(x, y, strict=True))
+    total = sum(v*v for v in y) - sum(y)**2 / n
+    if xx <= 0 or total <= 0:
+        raise ValueError("degenerate EH-14 series")
+    slope = xy / xx
+    rss = sum((v - my - slope*(u - mx))**2 for u, v in zip(x, y))
+    return slope, 1 - rss / total
+
+
+def cft_fit(src: Point, params: Point) -> PointResult | None:
+    if src["n_sites"] != params["n_sites"]:
+        return None
+    sizes = (4, 8, 12, 16, 24, 32, 48, 64, 96, 128)
+    slope, ads = _fit([params[f"chord_log_{i}"] for i in sizes],
+                      [params[f"entropy_{i}"] for i in sizes], intercept=True)
+    _, boost = _fit([params[f"boost_{j}"] for j in range(1, 16)],
+                    [params[f"hopping_{j}"] for j in range(1, 16)], intercept=False)
+    target = params["exact_central_charge_c"]
+    if abs(3*slope - target) >= Fraction(1, 100) or ads <= Fraction(9999, 10000) or boost <= Fraction(995, 1000):
+        raise ValueError("EH-14 fit outside the declared tolerances")
+    return {"central_charge_c": round(3*slope, 6), "ads2_R2": round(ads, 8),
+            "bw_boost_R2": round(boost, 6)}, (target,)
 
 
 def full_control(src: Point, params: Point) -> PointResult | None:

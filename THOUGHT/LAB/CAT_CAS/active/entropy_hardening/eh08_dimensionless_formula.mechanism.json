@@ -10,10 +10,10 @@
         "All inputs are normalized to strict dimensionless ratios (s_norm = H/log(d), sigma_norm = I/H) invariant under log base change",
         "Restricted strictly to multi-round compounding cascades; does NOT replace E10 exact binomial majority law"
       ],
-      "description": "Dimensionless normalized resonance map R_dimless = (E / (s_norm + eps_floor)) * sigma_norm^Df; raw bits-typed form is rejected by FormalGen.",
+      "description": "Dimensionless resonance rounded to twelve decimal places for the integer depths 1 to 6 in the cascade sweep.",
       "domain_proof_id": "proof_eh08_dimensionless_cascade_normalization",
       "dst": "dimensionless_cascade_resonance",
-      "law_expr": "R_dimless = (E_norm / (s_norm + 0.05)) * sigma_norm^Df",
+      "law_expr": "R_dimless = round((E_norm / (s_norm + eps_floor)) * sigma_norm ** Df, 12)",
       "morphism_id": "dimensionless_cascade_map",
       "nonzero_guards": [
         "s_norm > 0"
@@ -93,12 +93,33 @@
           "strict_lower": false,
           "strict_upper": false,
           "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "count",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "cascade_depth",
+          "lower": 1.0,
+          "math_type": "integer",
+          "name": "Df",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 6.0
         }
       ],
       "linear_constraints": [],
       "nonlinear_constraints": [],
       "object_id": "normalized_cascade_observables",
       "witness": {
+        "Df": 2.0,
         "E_norm": 0.8,
         "s_norm": 0.4,
         "sigma_norm": 0.85
@@ -137,7 +158,7 @@
       ],
       "object_id": "dimensionless_cascade_resonance",
       "witness": {
-        "R_dimless": 1.28
+        "R_dimless": 1.284444444444
       }
     }
   ],

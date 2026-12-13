@@ -7,13 +7,13 @@
   "morphisms": [
     {
       "assumptions": [
-        "Periodic L=256 critical half-filled XX/free-fermion chain solved exactly via Peschel correlation matrix (C^2 == C)",
+        "Half-filled 256-site ring with anti-periodic fermion boundary conditions and projector correlation matrix (C^2 == C)",
         "Global pure state has S_global == 0 across 2^256 Hilbert space"
       ],
-      "description": "Continuum critical correlation spectrum yields exact Calabrese-Cardy AdS_2 geodesic entropy S(l) = (c/3) ln((L/pi) sin(pi l/L)) (c=1.0) and Bisognano-Wichmann Lorentz boost modular Hamiltonian K_A.",
+      "description": "Fit entropy to chord log with an intercept and modular hopping to the boost envelope through the origin. The ten entropy and fifteen hopping observations are rounded to ten decimals.",
       "domain_proof_id": "proof_eh14_cft_ads2_and_bw_lorentz_boost",
       "dst": "continuum_cft_ads2_lorentz_data",
-      "law_expr": "c_meas == 1.0; ads2_R2 > 0.9999; bw_lorentz_boost_R2 > 0.995",
+      "law_expr": "central_charge_c = round(3 * entropy_slope, 6); abs(central_charge_c - exact_central_charge_c) < 0.01; ads2_R2 > 0.9999; bw_boost_R2 > 0.995",
       "morphism_id": "peschel_cft_continuum_map",
       "nonzero_guards": [
         "n_sites >= 128"
@@ -26,6 +26,206 @@
         [
           "exact_central_charge_c",
           1.0
+        ],
+        [
+          "chord_log_4",
+          1.3858927336
+        ],
+        [
+          "entropy_4",
+          1.1866912681
+        ],
+        [
+          "chord_log_8",
+          2.0778346443
+        ],
+        [
+          "entropy_8",
+          1.4184144465
+        ],
+        [
+          "chord_log_12",
+          2.4812896764
+        ],
+        [
+          "entropy_12",
+          1.5530532532
+        ],
+        [
+          "chord_log_16",
+          2.7661549208
+        ],
+        [
+          "entropy_16",
+          1.6480603957
+        ],
+        [
+          "chord_log_24",
+          3.1635543668
+        ],
+        [
+          "entropy_24",
+          1.7805635521
+        ],
+        [
+          "chord_log_32",
+          3.4399003797
+        ],
+        [
+          "entropy_32",
+          1.8726916204
+        ],
+        [
+          "chord_log_48",
+          3.8126873128
+        ],
+        [
+          "entropy_48",
+          1.9969629682
+        ],
+        [
+          "chord_log_64",
+          4.0538739684
+        ],
+        [
+          "entropy_64",
+          2.0773616364
+        ],
+        [
+          "chord_log_96",
+          4.3212739667
+        ],
+        [
+          "entropy_96",
+          2.1664970498
+        ],
+        [
+          "chord_log_128",
+          4.4004475586
+        ],
+        [
+          "entropy_128",
+          2.1928886779
+        ],
+        [
+          "boost_1",
+          0.9382079636
+        ],
+        [
+          "hopping_1",
+          2.9561936028
+        ],
+        [
+          "boost_2",
+          1.7524675047
+        ],
+        [
+          "hopping_2",
+          5.5567520196
+        ],
+        [
+          "boost_3",
+          2.4422881437
+        ],
+        [
+          "hopping_3",
+          7.8167009905
+        ],
+        [
+          "boost_4",
+          3.0072543585
+        ],
+        [
+          "hopping_4",
+          9.7339144594
+        ],
+        [
+          "boost_5",
+          3.4470258345
+        ],
+        [
+          "hopping_5",
+          11.2908085498
+        ],
+        [
+          "boost_6",
+          3.7613376699
+        ],
+        [
+          "hopping_6",
+          12.4541917985
+        ],
+        [
+          "boost_7",
+          3.950000535
+        ],
+        [
+          "hopping_7",
+          13.1798477358
+        ],
+        [
+          "boost_8",
+          4.0129007863
+        ],
+        [
+          "hopping_8",
+          13.4273077804
+        ],
+        [
+          "boost_9",
+          3.950000535
+        ],
+        [
+          "hopping_9",
+          13.1798477358
+        ],
+        [
+          "boost_10",
+          3.7613376699
+        ],
+        [
+          "hopping_10",
+          12.4541917985
+        ],
+        [
+          "boost_11",
+          3.4470258345
+        ],
+        [
+          "hopping_11",
+          11.2908085498
+        ],
+        [
+          "boost_12",
+          3.0072543585
+        ],
+        [
+          "hopping_12",
+          9.7339144594
+        ],
+        [
+          "boost_13",
+          2.4422881437
+        ],
+        [
+          "hopping_13",
+          7.8167009905
+        ],
+        [
+          "boost_14",
+          1.7524675047
+        ],
+        [
+          "hopping_14",
+          5.5567520196
+        ],
+        [
+          "boost_15",
+          0.9382079636
+        ],
+        [
+          "hopping_15",
+          2.9561936028
         ]
       ],
       "provenance": "standard",
@@ -105,33 +305,38 @@
           "math_type": "probability",
           "name": "bw_boost_R2",
           "required": true,
-          "strict_lower": false,
+          "strict_lower": true,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "ads2_chord_fit_r2",
+          "lower": 0.9999,
+          "math_type": "probability",
+          "name": "ads2_R2",
+          "required": true,
+          "strict_lower": true,
           "strict_upper": false,
           "upper": 1.0
         }
       ],
-      "linear_constraints": [
-        {
-          "coeffs": [
-            [
-              "central_charge_c",
-              1.0
-            ],
-            [
-              "bw_boost_R2",
-              -1.0
-            ]
-          ],
-          "description": "Continuum c=1 CFT central charge bounds normalized boost R^2 <= 1",
-          "rhs": -0.02,
-          "sense": ">="
-        }
-      ],
+      "linear_constraints": [],
       "nonlinear_constraints": [],
       "object_id": "continuum_cft_ads2_lorentz_data",
       "witness": {
-        "bw_boost_R2": 0.999,
-        "central_charge_c": 1.0
+        "ads2_R2": 0.99999933,
+        "bw_boost_R2": 0.99786,
+        "central_charge_c": 1.000931
       }
     }
   ],

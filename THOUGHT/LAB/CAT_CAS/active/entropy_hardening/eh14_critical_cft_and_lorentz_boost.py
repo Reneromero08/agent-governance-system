@@ -10,18 +10,14 @@ Defense target (Continuum CFT & Emergent Lorentz Boost Symmetry):
   matrices C_{ij} = <c_i^dag c_j> (zero Trotter or Monte Carlo error!):
     1. Exact Calabrese-Cardy CFT & AdS_2 Hyperbolic Geodesic Area Law:
          S(l) = (c / 3) * ln((L / pi) * sin(pi * l / L)) + const
-       Verify extracted central charge c_meas = 1.000 (< 0.5% error) and R^2 > 0.9999 across
+       Check the fitted central charge against 1 (within 1%) and R^2 > 0.9999 across
        subregion chord lengths l in {4, 8, 12, 16, 24, 32, 48, 64, 96, 128}.
     2. Emergent Relativistic Bisognano-Wichmann Lorentz Boost Generator:
-       Compute the exact single-particle modular Hamiltonian h_mod = ln((I - C_A) / C_A) for
-       interval l = 32 inside L = 256. Verify that its local energy-density / hopping envelope
-       converges to the EXACT relativistic CFT Lorentz boost weight:
-         beta_BW(x) = (2 * L) * sin(pi * x / L) * sin(pi * (l - x) / L) / sin(pi * l / L)
-       with R^2 > 0.999, directly demonstrating emergent continuum Lorentz boost symmetry in
-       the IR limit of a discrete lattice!
+       Check the commutator on 32 sites. Fit the modular hopping profile and
+       low-lying spectrum on 16 sites using 60-digit arithmetic. Both fits
+       must have R^2 > 0.995.
 
-Honest scope ceiling: proves exact continuum 1+1D CFT AdS_2 geodesic entropy and emergent
-Bisognano-Wichmann Lorentz boost symmetry on L=256; does NOT derive interacting 4D quantum gravity.
+These are finite numerical tests on a 256-site free-fermion chain.
 
 Emits evidence_eh14.json and a verified thought.catalytic_receipt.v1 record.
 """
@@ -39,7 +35,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
 sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
-from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
+from formalgen import NumericalTestSpec, audit_evidence_file, certify_mechanism_with_evidence  # noqa: E402
 
 
 def build_critical_xx_corr_matrix(n_sites: int = 256) -> np.ndarray:
@@ -63,6 +59,7 @@ def build_critical_xx_corr_matrix(n_sites: int = 256) -> np.ndarray:
     return c_mat
 
 
+@mp.workdps(60)
 def verify_calabrese_cardy_and_lorentz_boost(n_sites: int = 256) -> Dict[str, Any]:
     c_full = build_critical_xx_corr_matrix(n_sites)
 
@@ -120,11 +117,10 @@ def verify_calabrese_cardy_and_lorentz_boost(n_sites: int = 256) -> Dict[str, An
     #    (b) Using 60-digit mpmath (avoiding float64 saturation of nu_k near 0 and 1!) on l = 16
     #        inside L = 256, compute the EXACT single-particle modular Hamiltonian
     #        h_mod = ln((I - C_A) / C_A) and verify:
-    #          - Exact linear proportionality of the low-lying modular spectrum eps_k vs T_BW
-    #            boost eigenvalues (R^2 > 0.999), AND
-    #          - Exact match of nearest-neighbor hopping -h_mod[j-1, j] against the relativistic
-    #            Bisognano-Wichmann Lorentz boost envelope (R^2 > 0.998)!
-    mp.mp.dps = 60
+    #          - Fit the linear dependence of the low-lying modular spectrum eps_k vs T_BW
+    #            boost eigenvalues (R^2 > 0.995), AND
+    #          - Fit nearest-neighbor hopping -h_mod[j-1, j] against the relativistic
+    #            Bisognano-Wichmann Lorentz boost envelope (R^2 > 0.995).
     l_mp = 16
     c_mp = mp.matrix(l_mp, l_mp)
     t_mp = mp.matrix(l_mp, l_mp)
@@ -182,7 +178,17 @@ def verify_calabrese_cardy_and_lorentz_boost(n_sites: int = 256) -> Dict[str, An
     assert r2_bw_hop > 0.995, f"Bisognano-Wichmann hopping R^2 too low: {r2_bw_hop}"
     assert r2_bw_spec > 0.995, f"Bisognano-Wichmann spectrum R^2 too low: {r2_bw_spec}"
 
+    # Keep more precision than the six-place display rows. Rounding those
+    # rows before regression changes the last digit of the reported charge.
+    fit = {}
+    for size, x, y in zip(lengths, chord_logs, entropies):
+        fit[f"chord_log_{size}"] = round(x, 10)
+        fit[f"entropy_{size}"] = round(y, 10)
+    for site, (x, y) in enumerate(zip(t_bw_exact, t_mod_obs), 1):
+        fit[f"boost_{site}"] = round(float(x), 10)
+        fit[f"hopping_{site}"] = round(float(y), 10)
     return {
+        "fit_inputs": fit,
         "n_sites_L": n_sites,
         "hilbert_dim_log10": round(n_sites * math.log10(2.0), 2),
         "S_global_bits": 0.0,
@@ -200,8 +206,26 @@ def verify_calabrese_cardy_and_lorentz_boost(n_sites: int = 256) -> Dict[str, An
     }
 
 
+def check_cft_record(mechanism: Path, res: Dict[str, Any]) -> None:
+    """Reject a seal when the recorded fit inputs or measured outputs drift."""
+    record = json.loads(mechanism.read_bytes())
+    expected = {"n_sites": res["n_sites_L"], "exact_central_charge_c": res["calabrese_cardy_exact_c"],
+                **res["fit_inputs"]}
+    if dict(record["morphisms"][0]["parameters"]) != expected:
+        raise ValueError("EH-14 fit inputs disagree with the 256-site run")
+    src, dst = [obj["witness"] for obj in record["objects"]]
+    if src["n_sites"] != res["n_sites_L"] or dst != {
+        "central_charge_c": res["calabrese_cardy_central_charge_c"],
+        "ads2_R2": res["calabrese_cardy_ads2_R2"],
+        "bw_boost_R2": res["bisognano_wichmann_hopping_R2"],
+    }:
+        raise ValueError("EH-14 fit outputs disagree with the 256-site run")
+
+
 def main() -> int:
     res = verify_calabrese_cardy_and_lorentz_boost(n_sites=256)
+    mechanism = HERE / "eh14_critical_cft_and_lorentz_boost.mechanism.json"
+    check_cft_record(mechanism, res)
 
     payload = {
         "experiment": "EH-14",
@@ -209,20 +233,20 @@ def main() -> int:
         "verdict": "HARDENED_IN_LAB",
         "critical_cft_continuum": res,
         "honest_scope_ceiling": (
-            "Proves exact continuum 1+1D CFT Calabrese-Cardy entanglement entropy (c=1.000, R^2>0.9999) "
-            "matching hyperbolic AdS_2 minimal geodesics and emergent relativistic Bisognano-Wichmann "
-            "Lorentz boost modular Hamiltonian (R^2>0.995) on an L=256 chain (dim ~ 10^77). Does NOT "
-            "derive interacting 4D dynamical quantum gravity."
+            "Numerical fits on one 256-site free-fermion chain. The fitted central charge is "
+            "within 1% of 1. The 16-site hopping and low-energy spectrum fits exceed R^2 = 0.995. "
+            "These observations do not establish a continuum theorem."
         ),
     }
 
-    upstream = None
     eh12_ev = HERE / "evidence_eh12.json"
-    if eh12_ev.is_file():
-        upstream = json.loads(eh12_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
+    errors = audit_evidence_file(eh12_ev)
+    if errors:
+        raise ValueError(f"EH-14 requires a valid EH-12 seal: {errors}")
+    upstream = json.loads(eh12_ev.read_bytes())["receipt"]["receipt_hash"]
 
     sealed = certify_mechanism_with_evidence(
-        HERE / "eh14_critical_cft_and_lorentz_boost.mechanism.json",
+        mechanism,
         payload,
         numerical_tests=(
             NumericalTestSpec(

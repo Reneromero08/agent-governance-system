@@ -231,6 +231,23 @@ is rejected because EH-14 requires at least 128 sites. An explicit
 256-site input can match the EH-14 interface, but has no EH-12 speed
 measurement in this experiment.
 
+### Standalone cascade and lattice checks
+
+EH-08 takes the integer depth as an explicit input, matching the one to
+six layers of the [Kraus sweep](../CAT_CAS/active/entropy_hardening/eh08_dimensionless_formula_test.py).
+The example uses two layers, the depth consistent with the old two-place
+score. At E = 0.8, s = 0.4 and σ = 0.85 the score is 289/225, reported as
+1.284444444444. The arithmetic check makes no claim about prediction quality.
+
+EH-14 distinguishes the theoretical central charge 1 from the fitted
+1.000931. The [driver](../CAT_CAS/active/entropy_hardening/eh14_critical_cft_and_lorentz_boost.py)
+checks all 25 pairs against the mechanism before sealing. The
+[finite proof](formalgen/CftPoint.lean) uses ten decimal places per
+observation, fits entropy with an intercept (R² = 0.99999933), and fits
+the 15 hopping amplitudes through the origin (R² = 0.99786). The proof
+covers the regressions on the 256-site data. The numerical eigensolver
+and any extrapolation to the continuum are outside its scope.
+
 ### Measured clock record
 
 [ClockPoint.lean](formalgen/ClockPoint.lean) checks the direct EH-07

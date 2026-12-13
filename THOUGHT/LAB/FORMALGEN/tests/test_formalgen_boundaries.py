@@ -113,6 +113,55 @@ def test_eh07_nonzero_residual_is_not_an_exact_history():
     assert not record_obligations(replace(record(7), title="other clock")).evaluated_laws
 
 
+def test_eh08_checks_all_six_depths_and_rejects_fractional_depth():
+    m = record(8)
+    src = m.object_map()[m.entry_object].witness_dict()
+    assert src["Df"] == 2
+    for depth in range(1, 7):
+        p = assemble_domain_chain_proof([m], initial_state={**src, "Df": depth})
+        assert p.scope == "equation_witness"
+        expected = Fraction(16, 9) * Fraction(17, 20)**depth
+        assert Fraction(p.exact_states[-1]["R_dimless"]) == round(expected, 12)
+    for depth in (0, 1.5, 7):
+        with pytest.raises(ValueError):
+            assemble_domain_chain_proof([m], initial_state={**src, "Df": depth})
+    assert evidence(8)["verdict"] == "SHARPENED_BOUNDARY"
+
+
+def test_eh14_recomputes_the_measured_fits_at_the_original_size():
+    driver = experiment(14)
+    dps = driver.mp.mp.dps
+    res = driver.verify_calabrese_cardy_and_lorentz_boost()
+    assert driver.mp.mp.dps == dps
+    driver.check_cft_record(mechanism_path(14), res)
+    assert res["fit_inputs"] == evidence(14)["critical_cft_continuum"]["fit_inputs"]
+    m = record(14)
+    proof = assemble_domain_chain_proof([m])
+    assert proof.scope == "equation_witness"
+    assert {k: float(Fraction(v)) for k, v in proof.exact_states[-1].items()} == {
+        "central_charge_c": res["calabrese_cardy_central_charge_c"],
+        "ads2_R2": res["calabrese_cardy_ads2_R2"],
+        "bw_boost_R2": res["bisognano_wichmann_hopping_R2"],
+    }
+    assert res["calabrese_cardy_central_charge_c"] != res["calabrese_cardy_exact_c"]
+    other = assemble_domain_chain_proof([m], initial_state={"n_sites": 128})
+    assert other.scope == "interface_witness" and "check_eh14Point" not in other.point_lean
+    with pytest.raises(ValueError, match="fit outputs"):
+        driver.check_cft_record(mechanism_path(14), {**res, "bisognano_wichmann_hopping_R2": .999})
+    res["fit_inputs"]["hopping_1"] = 0
+    with pytest.raises(ValueError, match="fit inputs"):
+        driver.check_cft_record(mechanism_path(14), res)
+
+
+@LIVE
+@pytest.mark.parametrize("n,old,wrong", [(8, "depth.num.toNat", "1"), (14, "1000931", "1000000")])
+def test_lean_checks_cascade_and_fit_equations(n, old, wrong):
+    m = record(n)
+    src = record_obligations(m).lean(m.sha256())
+    assert old in src and certify_point(src).status == "lean_kernel_verified"
+    assert not certify_point(src.replace(old, wrong)).passed
+
+
 @LIVE
 @pytest.mark.parametrize("recipient", [5, 15])
 def test_clock_costs_use_the_full_measured_record(recipient):

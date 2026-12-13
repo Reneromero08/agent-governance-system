@@ -20,7 +20,7 @@ from .cache_points import thickness, timing
 from .compass import Observation, observation
 from .costs import PointResult, energy_ledger, memory_cost
 from .custody import attest, borrow, handback, xor_point
-from .dynamics import full_control, lattice_cone
+from .dynamics import cascade, cft_fit, full_control, lattice_cone
 from .holtz import contour, cutoff, mellin, twist, volume, winding
 from .schema import MechanismRecord, MorphismSpec, ObjectSpec
 from .typing_and_feasibility import point_in_domain, rational
@@ -252,6 +252,11 @@ _FINITE_MODELS = {
              assumptions=("The completed uniform history writes all eight orthogonal labels.",),
          )},
     ),
+    "cat_cas_eh08_dimensionless_formula": _FiniteModel(
+        "ca8414449bef906a14f06991544a4b19620e9f1d799ab69b37bac5329ae16b0b",
+        "CascadePoint.lean",
+        {"dimensionless_cascade_map": _FiniteLaw("eh08Point", cascade, declared_input_only=False)},
+    ),
     "cat_cas_eh09_silicon_cache_null": _FiniteModel(
         "15a1e81a04a8b25db89b6f73f8e283ebed5600cc7ebe15732f81d1a4dd4bdd0c", "CachePoints.lean",
         {"cache_tier_clt_timing_map": _FiniteLaw(
@@ -299,6 +304,14 @@ _FINITE_MODELS = {
         _EH13_RECORD, "FirstLawPoint.lean",
         {"modular_first_law_map": _FiniteLaw("eh13Point", first_law, declared_input_only=False)},
         needs_ln2=True,
+    ),
+    "cat_cas_eh14_critical_cft_lorentz": _FiniteModel(
+        "1f60f6cac20f07f18392a30e0e945d9562cb383fa0e27f74e4a582340b8d570c",
+        "CftPoint.lean",
+        {"peschel_cft_continuum_map": _FiniteLaw(
+            "eh14Point", cft_fit, declared_input_only=False,
+            assumptions=("Inputs are the measured ten entropy and fifteen hopping pairs from the 256-site run.",),
+        )},
     ),
     "cat_cas_eh15_memory_and_cost_dominance": _FiniteModel(
         "389397711f35df95ecc293835424cc70eaed697c22b146c9f49bcec04f4eb229",
