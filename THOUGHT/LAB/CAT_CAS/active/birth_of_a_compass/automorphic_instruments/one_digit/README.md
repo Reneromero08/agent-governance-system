@@ -72,6 +72,14 @@ one extra pair at a shifted height passed 31/31. Seventeen
 interleaved pairs passed 7/31. [Replay](REPLAY202.md) includes
 the live FormalGen and Lean checks.
 
+On [204–206](BAND204.md), 30 of 32 states passed the primary
+wave, gas and withheld-weight checks. A separate runner-up
+search recovered both abstentions. Fixed heights beat the
+adaptive rule in all 14 disagreements. [Differencing estimates
+at 61](SENSITIVITY204.md) predicted 67 within .10 on 27/30
+primary outputs in a secondary check. [Reproduction](REPLAY204.md)
+includes the updated FormalGen integrity checks.
+
 ## What the observer gets
 
 * Twelve labeled prime coefficients through 37, each at six

@@ -104,6 +104,13 @@ the fitted directions improved the estimate at 47. Its remaining
 error led to [a prediction of the weight at 53](one_digit/HEIGHT202.md)
 and a test of where to spend the next reflection pair.
 
+On [204 to 206](one_digit/BAND204.md), the wave and gas
+tests passed on 30/32 with two abstentions. A separately
+frozen alternative search reached 32/32. Fixed heights beat
+the variance rule for two new weights, 59 and 61. The
+[disagreement at 61](one_digit/SENSITIVITY204.md) then
+predicted the weight at 67 on the same states.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
