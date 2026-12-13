@@ -1,0 +1,472 @@
+{
+  "alarm": {
+    "broken": {
+      "mean_bits": 1775.909091,
+      "mean_fee": 0.177590909,
+      "median_bits": 1728.0,
+      "n": 352,
+      "total": 625120
+    },
+    "delays_pairs": {
+      "112": 13,
+      "128": 12,
+      "144": 18,
+      "160": 15,
+      "176": 13,
+      "192": 28,
+      "208": 20,
+      "224": 25,
+      "240": 22,
+      "256": 17,
+      "272": 26,
+      "288": 11,
+      "304": 13,
+      "320": 18,
+      "336": 9,
+      "352": 6,
+      "368": 11,
+      "384": 10,
+      "400": 7,
+      "416": 8,
+      "432": 10,
+      "448": 6,
+      "464": 4,
+      "480": 4,
+      "496": 3,
+      "512": 2,
+      "528": 4,
+      "544": 3,
+      "560": 1,
+      "576": 1,
+      "64": 2,
+      "768": 1,
+      "800": 1,
+      "816": 1,
+      "848": 1,
+      "864": 1,
+      "928": 1,
+      "96": 2
+    },
+    "healthy": {
+      "mean_bits": 4074.727273,
+      "mean_fee": 0.407472727,
+      "median_bits": 4096.0,
+      "n": 352,
+      "total": 1434304
+    },
+    "healthy_alarms": 3,
+    "median_delay_pairs": 256.0,
+    "results": {
+      "early": 2,
+      "timely": 350
+    }
+  },
+  "composite": {
+    "count": {
+      "I": {
+        "answers": {
+          "?": 3,
+          "I": 345,
+          "R": 2,
+          "early": 2
+        },
+        "fees": {
+          "mean_bits": 5197.409091,
+          "mean_fee": 0.519740909,
+          "median_bits": 4752.0,
+          "n": 352,
+          "total": 1829488
+        },
+        "gain_counts": -7.1105023e-05,
+        "gain_full": -0.000650008034
+      },
+      "R": {
+        "answers": {
+          "?": 3,
+          "R": 347,
+          "early": 2
+        },
+        "fees": {
+          "mean_bits": 5511.659091,
+          "mean_fee": 0.551165909,
+          "median_bits": 5092.0,
+          "n": 352,
+          "total": 1940104
+        },
+        "gain_counts": 0.012336721475,
+        "gain_full": 0.112776393841
+      },
+      "perm": {
+        "answers": {
+          "?": 3,
+          "R": 347,
+          "early": 2
+        },
+        "fees": {
+          "mean_bits": 5511.659091,
+          "mean_fee": 0.551165909,
+          "median_bits": 5092.0,
+          "n": 352,
+          "total": 1940104
+        },
+        "gain_counts": 0.012336721475,
+        "gain_full": -0.088102950891
+      }
+    },
+    "matched": {
+      "I": {
+        "answers": {
+          "?": 3,
+          "I": 345,
+          "R": 2,
+          "early": 2
+        },
+        "fees": {
+          "mean_bits": 5197.409091,
+          "mean_fee": 0.519740909,
+          "median_bits": 4752.0,
+          "n": 352,
+          "total": 1829488
+        },
+        "gain_counts": -7.1105023e-05,
+        "gain_full": -0.000650008034
+      },
+      "R": {
+        "answers": {
+          "?": 3,
+          "R": 347,
+          "early": 2
+        },
+        "fees": {
+          "mean_bits": 5511.659091,
+          "mean_fee": 0.551165909,
+          "median_bits": 5092.0,
+          "n": 352,
+          "total": 1940104
+        },
+        "gain_counts": 0.012336721475,
+        "gain_full": 0.112776393841
+      },
+      "perm": {
+        "answers": {
+          "?": 3,
+          "R": 347,
+          "early": 2
+        },
+        "fees": {
+          "mean_bits": 5511.659091,
+          "mean_fee": 0.551165909,
+          "median_bits": 5092.0,
+          "n": 352,
+          "total": 1940104
+        },
+        "gain_counts": 0.012336721475,
+        "gain_full": -0.088102950891
+      }
+    },
+    "shape": {
+      "I": {
+        "answers": {
+          "I": 349,
+          "R": 1,
+          "early": 2
+        },
+        "fees": {
+          "mean_bits": 3248.159091,
+          "mean_fee": 0.324815909,
+          "median_bits": 3116.0,
+          "n": 352,
+          "total": 1143352
+        },
+        "gain_counts": -3.5552511e-05,
+        "gain_full": -0.000325004017
+      },
+      "R": {
+        "answers": {
+          "I": 2,
+          "R": 348,
+          "early": 2
+        },
+        "fees": {
+          "mean_bits": 3121.409091,
+          "mean_fee": 0.312140909,
+          "median_bits": 2880.0,
+          "n": 352,
+          "total": 1098736
+        },
+        "gain_counts": 0.012372273986,
+        "gain_full": 0.113101397857
+      },
+      "perm": {
+        "answers": {
+          "?": 1,
+          "I": 325,
+          "R": 24,
+          "early": 2
+        },
+        "fees": {
+          "mean_bits": 4229.909091,
+          "mean_fee": 0.422990909,
+          "median_bits": 3796.0,
+          "n": 352,
+          "total": 1488928
+        },
+        "gain_counts": 0.000853260275,
+        "gain_full": -0.006093575854
+      }
+    },
+    "single": {
+      "I": {
+        "answers": {
+          "?": 315,
+          "I": 34,
+          "R": 1,
+          "early": 2
+        },
+        "fees": {
+          "mean_bits": 12059.409091,
+          "mean_fee": 1.205940909,
+          "median_bits": 12224.0,
+          "n": 352,
+          "total": 4244912
+        },
+        "gain_counts": -3.5552511e-05,
+        "gain_full": -0.000325004017
+      },
+      "R": {
+        "answers": {
+          "?": 291,
+          "I": 1,
+          "R": 58,
+          "early": 2
+        },
+        "fees": {
+          "mean_bits": 11848.784091,
+          "mean_fee": 1.184878409,
+          "median_bits": 12160.0,
+          "n": 352,
+          "total": 4170772
+        },
+        "gain_counts": 0.002062045664,
+        "gain_full": 0.018850232976
+      },
+      "perm": {
+        "answers": {
+          "?": 338,
+          "I": 12,
+          "early": 2
+        },
+        "fees": {
+          "mean_bits": 12241.471591,
+          "mean_fee": 1.224147159,
+          "median_bits": 12288.0,
+          "n": 352,
+          "total": 4308998
+        },
+        "gain_counts": 0.0,
+        "gain_full": -0.0
+      }
+    }
+  },
+  "hashes": {
+    "frozen.json": "d5fac91405402fb1b0458463ea8b83a723c0ce29f46620fabbbd0e24596c88e7",
+    "score_origin.py": "0ae7b013226559c8faae5eaf687136e4c224b6995afe7863feeffef591e7255c",
+    "transfer.json": "f1e2d8316cfae2dfbb08bf1e9aeec4d78bbfc4ea76f432008b750ce96f333105"
+  },
+  "panels": 8,
+  "standalone": {
+    "count": {
+      "I": {
+        "answers": {
+          "?": 3,
+          "I": 347,
+          "R": 2
+        },
+        "fees": {
+          "mean_bits": 3441.0,
+          "mean_fee": 0.3441,
+          "median_bits": 2904.0,
+          "n": 352,
+          "total": 1211232
+        },
+        "gain_counts": -7.1105023e-05,
+        "gain_full": -0.000650008034
+      },
+      "R": {
+        "answers": {
+          "?": 3,
+          "R": 349
+        },
+        "fees": {
+          "mean_bits": 3755.25,
+          "mean_fee": 0.375525,
+          "median_bits": 3300.0,
+          "n": 352,
+          "total": 1321848
+        },
+        "gain_counts": 0.012407826498,
+        "gain_full": 0.113426401874
+      },
+      "perm": {
+        "answers": {
+          "?": 3,
+          "R": 349
+        },
+        "fees": {
+          "mean_bits": 3755.25,
+          "mean_fee": 0.375525,
+          "median_bits": 3300.0,
+          "n": 352,
+          "total": 1321848
+        },
+        "gain_counts": 0.012407826498,
+        "gain_full": -0.088610748879
+      }
+    },
+    "matched": {
+      "I": {
+        "answers": {
+          "?": 3,
+          "I": 347,
+          "R": 2
+        },
+        "fees": {
+          "mean_bits": 3441.0,
+          "mean_fee": 0.3441,
+          "median_bits": 2904.0,
+          "n": 352,
+          "total": 1211232
+        },
+        "gain_counts": -7.1105023e-05,
+        "gain_full": -0.000650008034
+      },
+      "R": {
+        "answers": {
+          "?": 3,
+          "R": 349
+        },
+        "fees": {
+          "mean_bits": 3755.25,
+          "mean_fee": 0.375525,
+          "median_bits": 3300.0,
+          "n": 352,
+          "total": 1321848
+        },
+        "gain_counts": 0.012407826498,
+        "gain_full": 0.113426401874
+      },
+      "perm": {
+        "answers": {
+          "?": 3,
+          "R": 349
+        },
+        "fees": {
+          "mean_bits": 3755.25,
+          "mean_fee": 0.375525,
+          "median_bits": 3300.0,
+          "n": 352,
+          "total": 1321848
+        },
+        "gain_counts": 0.012407826498,
+        "gain_full": -0.088610748879
+      }
+    },
+    "shape": {
+      "I": {
+        "answers": {
+          "I": 351,
+          "R": 1
+        },
+        "fees": {
+          "mean_bits": 1476.0,
+          "mean_fee": 0.1476,
+          "median_bits": 1320.0,
+          "n": 352,
+          "total": 519552
+        },
+        "gain_counts": -3.5552511e-05,
+        "gain_full": -0.000325004017
+      },
+      "R": {
+        "answers": {
+          "I": 2,
+          "R": 350
+        },
+        "fees": {
+          "mean_bits": 1353.75,
+          "mean_fee": 0.135375,
+          "median_bits": 1056.0,
+          "n": 352,
+          "total": 476520
+        },
+        "gain_counts": 0.012443379009,
+        "gain_full": 0.113751405891
+      },
+      "perm": {
+        "answers": {
+          "?": 1,
+          "I": 327,
+          "R": 24
+        },
+        "fees": {
+          "mean_bits": 2474.25,
+          "mean_fee": 0.247425,
+          "median_bits": 1848.0,
+          "n": 352,
+          "total": 870936
+        },
+        "gain_counts": 0.000853260275,
+        "gain_full": -0.006093575854
+      }
+    },
+    "single": {
+      "I": {
+        "answers": {
+          "?": 317,
+          "I": 34,
+          "R": 1
+        },
+        "fees": {
+          "mean_bits": 10343.5,
+          "mean_fee": 1.03435,
+          "median_bits": 10560.0,
+          "n": 352,
+          "total": 3640912
+        },
+        "gain_counts": -3.5552511e-05,
+        "gain_full": -0.000325004017
+      },
+      "R": {
+        "answers": {
+          "?": 293,
+          "I": 1,
+          "R": 58
+        },
+        "fees": {
+          "mean_bits": 10132.875,
+          "mean_fee": 1.0132875,
+          "median_bits": 10560.0,
+          "n": 352,
+          "total": 3566772
+        },
+        "gain_counts": 0.002062045664,
+        "gain_full": 0.018850232976
+      },
+      "perm": {
+        "answers": {
+          "?": 340,
+          "I": 12
+        },
+        "fees": {
+          "mean_bits": 10525.5625,
+          "mean_fee": 1.05255625,
+          "median_bits": 10560.0,
+          "n": 352,
+          "total": 3704998
+        },
+        "gain_counts": 0.0,
+        "gain_full": -0.0
+      }
+    }
+  }
+}
