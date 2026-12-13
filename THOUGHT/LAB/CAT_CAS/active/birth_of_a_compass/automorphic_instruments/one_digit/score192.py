@@ -15,7 +15,8 @@ from band192 import ARMS, BUYERS, P, check, finish, options, pins, require
 from forecast192 import LINKS
 from audit192 import gates, validate, wave_score
 from exchange188 import align
-from grade188 import audit, old
+from counts192 import audit
+from grade188 import old
 from loss188 import compare, dec, describe, mean2
 
 DATA = ("catalogue", "public", "choices", "replies", "predictions", "waves",
@@ -30,7 +31,7 @@ def decisions(plans, targets):
 
 
 def run(write):
-    src = pins("score192.py", "audit192.py", "grade188.py", "loss188.py", "compare190.py",
+    src = pins("score192.py", "counts192.py", "audit192.py", "grade188.py", "loss188.py", "compare190.py",
                *LINKS, "../node_guard/check_guard.py", "../node_guard/score_guard.py",
                "../hidden_47/score.py", "../hidden_47/nodes47.py", "../hidden_41/audit41.py",
                *(k+".json" for k in DATA))
