@@ -247,6 +247,30 @@ a supplied preference for shorter programs from an independently
 learned comparison, and preserve alternatives when they remain
 indistinguishable.
 
+## Revising how a procedure is chosen
+
+The [comparison learner](learning_the_comparison/REPORT.md)
+detected the old six-way tie and chose 18 fresh trials through
+disagreement. Eight of 79,158 formulas survived. They agreed that
+the candidates had to fit memory and include at least three cuts
+that are constant in each answer cell. They disagreed about the
+acceptable number of collisions. Native feedback rebuilt the family
+after a cold restart. The reader solved 96 of 96 primary cases
+against 53 for the parent, 60 for the least expensive fixed member
+and 45 when the new comparison was learned from random trials.
+It also solved 32 fourth-coordinate cases.
+
+The largest bank that fit produced exactly the same choices. A
+handwritten conditional construction used fewer readings but bought
+64 panels on competing continuations where the new reader abstained.
+The improvement concerns the procedure under the supplied language.
+The [descendant](learning_the_comparison/model.holo) still cannot
+distinguish these continuations with one fixed menu. Test whether
+it can learn what an inconclusive result implies, construct its
+next experiment from that evidence and retain the alternative
+assignments until justified. Count the extra access and compare
+against equally many fixed purchases.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
