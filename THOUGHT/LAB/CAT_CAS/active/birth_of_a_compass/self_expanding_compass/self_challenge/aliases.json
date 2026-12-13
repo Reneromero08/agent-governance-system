@@ -1,0 +1,49 @@
+{
+  "all_proposals": [
+    9,
+    2
+  ],
+  "direct": [
+    54,
+    10
+  ],
+  "first": [
+    48,
+    9
+  ],
+  "keys_after_all": [
+    [
+      0,
+      1,
+      46,
+      0
+    ],
+    [
+      0,
+      1,
+      47,
+      0
+    ]
+  ],
+  "learned": [
+    69,
+    13
+  ],
+  "minority": [
+    33,
+    7
+  ],
+  "opposition": [
+    33,
+    7
+  ],
+  "pool_remaining_by_level": [
+    69,
+    9,
+    9
+  ],
+  "union_of_arms": [
+    27,
+    6
+  ]
+}

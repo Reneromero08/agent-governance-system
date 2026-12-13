@@ -78,6 +78,24 @@ and its parent. Next, retain alternative explanations and let the
 Compass construct a test on which they disagree before trusting
 another change. Keep every old test outcome outside fitting.
 
+## When finding more mistakes stops teaching the reader
+
+The [learned challenge ranking](self_challenge/REPORT.md) exposed 67
+errors in 192 first attempts, versus 12 after random selection.
+The registered advantage failed on the smallest menus. The first
+refutation removed 240 of 309 possible explanations. The next 66
+removed no further ones. An elementary disagreement strategy found
+only 16 errors and left 33 rules, versus 69 for the learned strategy.
+An independent audit of every available challenge left nine rules.
+The ranking used a fixed family throughout, with the neural weights
+unchanged. It could repeatedly score for rediscovering a known error.
+
+The next test is whether the reader can learn the value of an
+experiment from the change it makes to the still unresolved family,
+then use that change to improve a later unfamiliar decision. Retain
+the candidate ranking, both old procedures and the failed controller.
+Keep all evaluation outcomes out of subsequent fitting.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit

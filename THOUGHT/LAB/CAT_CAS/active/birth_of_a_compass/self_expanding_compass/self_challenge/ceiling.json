@@ -1,0 +1,30 @@
+{
+  "choices": "1bbcc0a28f24eb517705f68b6d4f392eb38c0afe67305ce5e40263b445480149",
+  "counts": [
+    {
+      "any_hit": 61,
+      "hits": 178,
+      "longest_first": 4,
+      "longest_possible": 33,
+      "total": 3072,
+      "uninformative": 1954
+    },
+    {
+      "any_hit": 64,
+      "hits": 276,
+      "longest_first": 8,
+      "longest_possible": 34,
+      "total": 3072,
+      "uninformative": 2500
+    },
+    {
+      "any_hit": 64,
+      "hits": 243,
+      "longest_first": 11,
+      "longest_possible": 24,
+      "total": 3072,
+      "uninformative": 2720
+    }
+  ],
+  "results": "eb622cb2381a4879c6cffef56515eadb51ee16f025752075e17a4fe2359812cb"
+}
