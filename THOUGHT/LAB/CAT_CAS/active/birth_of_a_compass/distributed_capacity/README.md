@@ -119,8 +119,9 @@ the first costs 76 copies on the sparse panel, the second 77.
 These results assume reliable support tables. Ordinary families
 have distinct coordinate tuples with the required axis witnesses,
 alphabet sizes are even, and an observer sees another observer at
-either its baseline or its entire exterior alphabet. Partial overlaps
-between observers and incomplete sets of witnesses remain open.
+either its baseline or its entire exterior alphabet. The [partial overlap study](../partial_overlap/README.md)
+extends the rule to unions of supports and odd alphabet sizes on
+two panel families. General incomplete witness sets remain open.
 
 ## Reproduce
 

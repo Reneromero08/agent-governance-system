@@ -1,0 +1,3461 @@
+{
+  "games": [
+    {
+      "anchor": false,
+      "f": 1,
+      "levels": [
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          10,
+          3
+        ]
+      ],
+      "minimum": 14,
+      "size": 1,
+      "sizes": [
+        2,
+        2
+      ],
+      "states": 112484
+    },
+    {
+      "anchor": false,
+      "f": 1,
+      "levels": [
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          10,
+          1
+        ]
+      ],
+      "minimum": 14,
+      "size": 2,
+      "sizes": [
+        2,
+        2
+      ],
+      "states": 81860
+    },
+    {
+      "anchor": false,
+      "f": 0,
+      "levels": [
+        [
+          1,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          21,
+          0
+        ],
+        [
+          56,
+          6
+        ]
+      ],
+      "minimum": 9,
+      "size": 1,
+      "sizes": [
+        3,
+        3
+      ],
+      "states": 104102
+    },
+    {
+      "anchor": false,
+      "f": 0,
+      "levels": [
+        [
+          1,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          21,
+          0
+        ],
+        [
+          56,
+          6
+        ]
+      ],
+      "minimum": 9,
+      "size": 2,
+      "sizes": [
+        3,
+        3
+      ],
+      "states": 74772
+    },
+    {
+      "anchor": true,
+      "f": 0,
+      "levels": [
+        [
+          1,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          21,
+          0
+        ],
+        [
+          56,
+          4
+        ]
+      ],
+      "minimum": 9,
+      "size": 1,
+      "sizes": [
+        2,
+        3
+      ],
+      "states": 86352
+    },
+    {
+      "anchor": true,
+      "f": 0,
+      "levels": [
+        [
+          1,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          21,
+          0
+        ],
+        [
+          56,
+          4
+        ]
+      ],
+      "minimum": 9,
+      "size": 2,
+      "sizes": [
+        2,
+        3
+      ],
+      "states": 60781
+    },
+    {
+      "anchor": false,
+      "f": 0,
+      "levels": [
+        [
+          1,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "minimum": 7,
+      "size": 1,
+      "sizes": [
+        2,
+        3
+      ],
+      "states": 8590
+    },
+    {
+      "anchor": false,
+      "f": 0,
+      "levels": [
+        [
+          1,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "minimum": 7,
+      "size": 2,
+      "sizes": [
+        2,
+        3
+      ],
+      "states": 6226
+    }
+  ],
+  "grid": {
+    "cases": [
+      {
+        "a": 1,
+        "b": 1,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "a5300018490711cde63f3e2697608f6d395064c6b0838526d370968755df3641",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191310
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "f2da7204b069925fd2c7ebedc6fac208d6fc4b8436919850797a805a2a42a604",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191311
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "4bf76700f538f8a3dcbe1ce5bb3b3bfe76a6f142cace7df52cde8b9d5ad52324",
+              "max": 17,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "32acca41d0aca98321503e3f0e02d20450ba8dbf679a12f21ccdd2f5eb1e26db",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191410
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "f808eeb7ce8ce4b48fd7c69533593d9e7c1ae671eaee2e850a0c7c3db45213cd",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191411
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "db420ee57199dadaf2bfd0438df798fc8b7c26ad765bba04683a2c4aef96a9c2",
+              "max": 19,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "38c47525bda1f0f1d296bc22ac46aca7310fa44ad02aa104c5e531aac6953837",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191510
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "4763a78b2976e65cc3c513e89d70e38dd8fc75f4a4b69727085360d636d857ad",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191511
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "64616390d094fc580a9ab5aafc067d29833e601754e61a7b2ebc864bce52fae9",
+              "max": 19,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 1,
+        "b": 4,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "2ef7feecb5b95f22a80fe3b996fd115dfd5704ea37f6a3dd8c8626d228f4b8ee",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191610
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "cc63d1ef10b906fdb5d0d438da270d02fcb1acbe44e8b5b9ae752ec50d76d22d",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191611
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "f306b532fa0c041d9ad904732dd0f9280a800ad2d57b07e2ab9d4acc58391d23",
+              "max": 19,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 1,
+        "b": 5,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "c211ddc37707e29c3c480e3362590982488b1f0c3b3eae648673a93ba17fa1a9",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191710
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "4f0e82866f84ed46844feaf7c4dc28821d3220e9c4147aa5fbd8eab100090649",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191711
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": true
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": true,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "c9a32997ece24dcf1f1f8e6542593c2b5fe680db6abe49bf8bb83b4aee24a74d",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 1,
+        "b": 6,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "11e1e381005a5b0ab8b846cbcb6447dbdd52db5aba2d8644ec631259cdd8ccef",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191810
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "05b5e4ca0b26c1d383bda1cfc95bec765407aa07e1e7ecae198ef1980a28dfdc",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191811
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "ba0154d694cd6ba88b3694e16133a8b197d73d66b192c70ad8d701b812cee046",
+              "max": 17,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 2,
+        "b": 1,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "0fba93aff1534ddde584b5636beca67ba1a9ec83a96d7df9a604069347d70357",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191320
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "42fc2ee1a36f4afb96be6c6dc5ac02a460fa7151abbfb61e01e0de664059e8b1",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191321
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "bcf9742c0f41a099a579968841d6d3c2785bd6ff46c965ff93863ef640e320bc",
+              "max": 19,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 2,
+        "b": 2,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "b9c3a8f50beba72d5d8e9ba792b3f5a3a0d9d5bd49fc9a8fd86a05c832a2b53e",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191420
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "a7580c8c67f9382a461403defe443cd744c6664a1754af83be0fa14ffcee2b2a",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191421
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "6bbc5d6853769544abd6c22b7182812e2a97d02f5bf10d9874d8ff1e0190cd4a",
+              "max": 19,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "b9ba9c4ba5c070c4d408af09a57a440d041467fe2ca5d2a3b091adf1f6bd1164",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191520
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "44d988d9e91d29b58cb829cb636f1f7b4e67e9230ee993d39557d782ae8dcc40",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191521
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "fff9d67c30d405f03d229d4f37b331252a868dd9261dfcbe6db84ab893f6d609",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 2,
+        "b": 4,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "1f29bb3f7a1fbfc8cc0f9392353d6b1fa227eeaa99a218a80f75d9614876c419",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191620
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "1133fc056909346acbf23cd9e188c39ddb7ce7214177fa62deb12dbd71f55665",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191621
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "ecec5f717d538f56720d2cf3e19f222c21e7a3d060902f99e5de29405d6568ea",
+              "max": 17,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 2,
+        "b": 5,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "c3051c6df596361e2c66265efdd5ee960fc6833e73939464cd95c2647d9c2a51",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191720
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "4dd9f3500ec0eb35be155d99b49ca46ce309d95fa3b49a10f0c85ae5fb92efca",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191721
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": true
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": true,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "ad82bd86bf286bb1e581e891ff0846a4d2976d6a2cacd7bda6f35af065b716b9",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 2,
+        "b": 6,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "30c50f4ceb60b2cd59fd9849e93aa5e85d21d8102a6a4759cf9b77c829587624",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191820
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "7707b7709f65be53955f6a4f574b37e8a54b93932ceb2286ac09ec7f2b7c4144",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191821
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "3eb5a0026e5263533b4fe254f6d3ca0132b5625867a05095d508b6accdc70fd6",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 3,
+        "b": 1,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "2610772668cc74ed9a2a4039f9f78aac278afed2e5b9d2f47ba2121617b5f9bf",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191330
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "7bfbe9f2b4f9e75574400a64211aa5e88253e5fe9e5d4709e456f6a2205c8a54",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191331
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "aecd9701fd362588f5ca3b68c32d4fdb6209c1f8b67bb472771d9f28a6a07143",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 3,
+        "b": 2,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "b31d2cfe0aa437b3b7b824df93c4fbfafaac6c5672d7d054b87792d3d71d0a4a",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191430
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "7e71ce046c4c497faafb4f1ed8943e81fb56c88871142796f94a9efb4df4b22c",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191431
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "32d3bd6aefd783bf87b90c022740f170546b844d1f9a7179645aaa6b80ac042f",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 3,
+        "b": 3,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "bbfcd2dbd283f98ce2221472c057598e32bba01e3d06150d8853a2856b598788",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191530
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "ee28b07db76947b644f5fb690ae7007ace94d755883d2de6c3b0a7c71fb4a8d3",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191531
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "1dc0d77cb5120e428a9ee59a294e5e6e217c752d956ac647f48aac464a863355",
+              "max": 19,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 3,
+        "b": 4,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "d03592bd7b53f6bbdc50a7538f533de8d9e76f53b2b5dd5aa8407de1076a7c61",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191630
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "cd4dc40ee752844cffb4207cbebfc55806aec33c8d51b53c3b65ce9827afd18c",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191631
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "62bf14279e1a9c83fbfb66bc35b6f2a5fda6cf7d3de693b0b5bf63213be17a7d",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 3,
+        "b": 5,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "70a261f2794f3f9210f93176c6384db96c080e9c0b9f0fedaf6dc4dc06ff0cac",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191730
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "5b4fe00fc45fff259942d221edb5a45fc4c421a48ac78dda167edb62f60cc76c",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191731
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "acd65449855bc33f19b09628023a9b907874d045c09001fb55531e4293fdf76c",
+              "max": 17,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 3,
+        "b": 6,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "53c687bccff93125565daf80ff0fa1f6751f44fdc400bc3d95dd3aff1562a9dc",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191830
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "f43b2e6400eda7374089baaa884f74878ab881024286c1a41c2f264d93f4d6f1",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191831
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "86d7ed71a4332929b90664031453d5ea1dd0dec9ce49feeea8de37867403c7ee",
+              "max": 17,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 4,
+        "b": 1,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "882634dff6edfbab0b7fef4aaba8bf649218842b3fd787cc5799e92383146d43",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191340
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "e440797e8b806ed0df32ff9c57a09ab11ef3a76f3b6ac40a013e840b03c84cbb",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191341
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "6b544dad92de6e06fbb5714c7f89f9e3392e7b88d23beae3dc07288c46f8e563",
+              "max": 17,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 4,
+        "b": 2,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "016396ce400275744f75aa48f9c05aefe95d81ffb442fc7dac877d12761c4b38",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191440
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "99d83e88ba18cb61e391bf44b1bc6553ad970a8f69c035593cf9b08080a809cc",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191441
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "83f4b028c875a57ca02c8b032e12b3dc5382a6a6c056417d9629f5a175b70980",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 4,
+        "b": 3,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "fe57700ed76577dbec325436ef709e47505c2f4fc59de930d579805c299d6f89",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191540
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "0ebc726aa9f82d4479e53181776defef118bd0f1e0780814b0fa9fccfe2c71da",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191541
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "f69de22d16059cce04fc54e90c5283aac9373e75019cb59339b8ed576ed7597f",
+              "max": 19,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 4,
+        "b": 4,
+        "full": [
+          {
+            "plan": {
+              "blocks": [
+                [
+                  [
+                    3,
+                    27
+                  ],
+                  [
+                    [
+                      254,
+                      2,
+                      2
+                    ],
+                    [
+                      10,
+                      18
+                    ]
+                  ],
+                  [
+                    160,
+                    192
+                  ],
+                  0
+                ],
+                [
+                  [
+                    3,
+                    27
+                  ],
+                  [
+                    [
+                      254,
+                      2,
+                      2
+                    ],
+                    [
+                      10,
+                      18
+                    ]
+                  ],
+                  [
+                    160,
+                    96
+                  ],
+                  0
+                ]
+              ],
+              "f": 1,
+              "order": [
+                20,
+                37
+              ],
+              "peers": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36
+              ],
+              "stock": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                4
+              ],
+              "symbols": [
+                [
+                  32,
+                  128,
+                  32,
+                  64,
+                  4,
+                  16,
+                  64,
+                  128,
+                  32,
+                  16,
+                  4,
+                  8,
+                  32,
+                  4,
+                  64,
+                  16,
+                  128,
+                  4,
+                  64,
+                  128,
+                  64,
+                  16,
+                  8,
+                  8,
+                  64,
+                  8,
+                  32,
+                  4,
+                  32,
+                  128,
+                  128,
+                  16,
+                  4,
+                  16,
+                  8,
+                  8
+                ],
+                [
+                  64,
+                  8,
+                  16,
+                  32,
+                  16,
+                  8,
+                  8,
+                  64,
+                  4,
+                  128,
+                  32,
+                  16,
+                  32,
+                  8,
+                  64,
+                  64,
+                  4,
+                  64,
+                  4,
+                  32,
+                  128,
+                  32,
+                  128,
+                  8,
+                  16,
+                  32,
+                  128,
+                  128,
+                  8,
+                  128,
+                  16,
+                  16,
+                  4,
+                  4,
+                  64,
+                  4
+                ]
+              ]
+            },
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "14e9f188891ed6e739a86f9f00573021ffc264fbec95a50748a9d24ff591d429",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191640
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "7d68f7037c4a3baf5d16e579ba1bdb4aec1540a82ebbf6d4a0ff5ded448aecbe",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191641
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "7b93d46eb58b1d514ca8ef8c7bbe4cd163f5fedf65ac27eafee9410c77d0a0c5",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 4,
+        "b": 5,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "d81f4dc4f0ccfeb043536592794239ec85d63ff3ce7b6a1c872b51838339b274",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191740
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "3b5b744db7fb04584bcf339f3f61da9f15052bf9f073b1b25f49efa0c64ec49a",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191741
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": true
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": true,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "41c48df586420557aebd44f06eb6d591c2eb624c67c8c6cae2fd7c74e18b6487",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 4,
+        "b": 6,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "d9c27fe5c43019505394ee1607982392fe3280622c687c201381e42cc004a0a1",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191840
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "cb386595213185bdbf728634797207888d6e2e498c431591c1e47182cb03c964",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191841
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "7f54ef7ae83ca97197879e58210864d089831a34e6aa44e0b1b6a4e50276c1f1",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 5,
+        "b": 1,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "07821069a4e63311b2ab4e07c0006668ea65c5d59d2cf0dbb2134a94d842c859",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191350
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "eafb78a10262f98496d8e4a6fa5c8ead432d6768ea346e353d097866778646fc",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191351
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": true
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": true,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "842495b916b79f7ec167c249a35fcc20f939726cb22d0683fd2526732556b79d",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 5,
+        "b": 2,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "898346a5b3533590b577bfa80bbcb16b5fff2cbcb232d64b30b991bb3afe7a63",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191450
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "b067f132b1a35964fbb5b7909bde1b50e6ca2bcec3461c34c8e22bdac9abf488",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191451
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "96076ad2a9e8a203a8e55eca68d4003a33d5740ea4c0304048f67187c69b569d",
+              "max": 17,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 5,
+        "b": 3,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "819164a63743f0326211cca94e13a0a131076e15159770adafbe5480236e2714",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191550
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "de0de79b963fd009ca4e0f4d1c13d7c927f60a8ad951d1c10510da9c3127402a",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191551
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": true
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": true,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "f2bf1bf54e61362ba3081a635a2155d3a017b8ae26e2d8087cb4f186d919cf10",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 5,
+        "b": 4,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "112da49cdbf34c316061d9e702a45a7687c909616d5f92492c595429ec5dd243",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191650
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "0f34056d686a65842e3b929e83e5778fd1665dbb050a52baadc09194ab98e98e",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191651
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": true
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": true,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "07edcaaf9415f023b9ff8d8aa7869847af3af65ae57a20dd5425d97e95a7b77f",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 5,
+        "b": 5,
+        "full": [
+          {
+            "plan": {
+              "blocks": [
+                [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    [
+                      254,
+                      2,
+                      2,
+                      2
+                    ],
+                    [
+                      2,
+                      2,
+                      2
+                    ]
+                  ],
+                  [
+                    88,
+                    96,
+                    144
+                  ],
+                  0
+                ],
+                [
+                  [
+                    3,
+                    27
+                  ],
+                  [
+                    [
+                      254,
+                      2,
+                      2
+                    ],
+                    [
+                      10,
+                      18
+                    ]
+                  ],
+                  [
+                    160,
+                    96
+                  ],
+                  0
+                ]
+              ],
+              "f": 1,
+              "order": [
+                5,
+                35
+              ],
+              "peers": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                36,
+                37
+              ],
+              "stock": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                5,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3
+              ],
+              "symbols": [
+                [
+                  16,
+                  32,
+                  64,
+                  16,
+                  4,
+                  8,
+                  8,
+                  16,
+                  64,
+                  8,
+                  16,
+                  4,
+                  128,
+                  32,
+                  128,
+                  16,
+                  64,
+                  32,
+                  4,
+                  32,
+                  64,
+                  4,
+                  16,
+                  64,
+                  4,
+                  128,
+                  8,
+                  8,
+                  128,
+                  128,
+                  32,
+                  8,
+                  4,
+                  32,
+                  128,
+                  64
+                ],
+                [
+                  16,
+                  64,
+                  16,
+                  128,
+                  16,
+                  16,
+                  4,
+                  8,
+                  32,
+                  8,
+                  64,
+                  4,
+                  4,
+                  128,
+                  32,
+                  4,
+                  128,
+                  4,
+                  32,
+                  16,
+                  64,
+                  128,
+                  32,
+                  4,
+                  8,
+                  16,
+                  128,
+                  32,
+                  128,
+                  8,
+                  8,
+                  64,
+                  64,
+                  32,
+                  64,
+                  8
+                ]
+              ]
+            },
+            "prices": [
+              43,
+              117,
+              192
+            ],
+            "replay": {
+              "assignments": 8968,
+              "by_target": {
+                "coordinate": 472,
+                "ordinary": 8496
+              },
+              "digest": "1b954c6c6b08d4159c78425c5a71be7a00b8bfd46840d28b7827912a5ef6a2dd",
+              "max": 43,
+              "min": 5
+            },
+            "seed": 12191750
+          },
+          {
+            "prices": [
+              43,
+              117,
+              192
+            ],
+            "replay": {
+              "assignments": 8968,
+              "by_target": {
+                "coordinate": 472,
+                "ordinary": 8496
+              },
+              "digest": "9d74549e811f40015ebf5172f06c4d57227e676ec46484c6c6e9e1857a3fae56",
+              "max": 43,
+              "min": 5
+            },
+            "seed": 12191751
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": true
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": true,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "820c961d45b47d870acc94a17c74f7cb1c44f826e2f5acdc4bfcc448b0f39fe7",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 5,
+        "b": 6,
+        "full": [
+          {
+            "prices": [
+              43,
+              117,
+              192
+            ],
+            "replay": {
+              "assignments": 8968,
+              "by_target": {
+                "coordinate": 472,
+                "ordinary": 8496
+              },
+              "digest": "faa599c1b27d4b975e5a1ab5ec6e4812c8b67c55c0471121697c6188eb743bab",
+              "max": 43,
+              "min": 5
+            },
+            "seed": 12191850
+          },
+          {
+            "prices": [
+              43,
+              117,
+              192
+            ],
+            "replay": {
+              "assignments": 8968,
+              "by_target": {
+                "coordinate": 472,
+                "ordinary": 8496
+              },
+              "digest": "92a3c68256508871f45bed7be9296b47beedcb3e9d1f4d09ab848269d2b73b50",
+              "max": 43,
+              "min": 5
+            },
+            "seed": 12191851
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": true
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": true,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "5d9118bd0f36c078750eb494b6a59959df605a7bdb42ed416e7874a6c4f5c276",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 6,
+        "b": 1,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "8b8c0ef2b1fe1f2f660402be5b6fb9b424445c29cd8e9df487ffb737b8368050",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191360
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "5a3d909f27d8e3ad64a37dcf10868d196902c59ef2529805f438814f0184dde7",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191361
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "c69ee7b6f000b1e9b5ac573dd76d8f5a65dd5a48bf4759547e8a2a28f2b5be8f",
+              "max": 17,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 6,
+        "b": 2,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "337996e62afd51bd438bf9e0341dde337bb529da7532e5b5013b54733dd7d264",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191460
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "797555123de9a837c46fd9858d0021dcb162d2ecfc7bedbb8f7a95d429500a7d",
+              "max": 44,
+              "min": 4
+            },
+            "seed": 12191461
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "5817d610c10bb47ffdf08d64ab7a7fc7cbd058275b9ae5ae698a623eeaee97bc",
+              "max": 19,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 6,
+        "b": 3,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "d3634418d4908983dad691a29d0812ffb9976bdbc682c58f39587dca0c5d4383",
+              "max": 43,
+              "min": 4
+            },
+            "seed": 12191560
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "6994b1449dbc3de91a7d48ce7bbe439af68ac2d3b77bd7f205910c1c04257415",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191561
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "5edf3e627f8ef9cc06172d2a28ba9f5d341334985b1ddceaca354b35a07e98d5",
+              "max": 18,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 6,
+        "b": 4,
+        "full": [
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "4527b9b08a675fa401e82bbd3069e24d3703063f9ef5b23afde235d8f5e7896e",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191660
+          },
+          {
+            "prices": [
+              42,
+              116,
+              192
+            ],
+            "replay": {
+              "assignments": 8892,
+              "by_target": {
+                "coordinate": 468,
+                "ordinary": 8424
+              },
+              "digest": "e7904d2340edab32fc5af25fc80edde1a2fd76ff4158bca22a4d254f494b3a33",
+              "max": 45,
+              "min": 4
+            },
+            "seed": 12191661
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "534b76acf1b310fc986dbcaca202736baa813f2376d92177978bbb047f173e48",
+              "max": 17,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 6,
+        "b": 5,
+        "full": [
+          {
+            "prices": [
+              43,
+              117,
+              192
+            ],
+            "replay": {
+              "assignments": 8968,
+              "by_target": {
+                "coordinate": 472,
+                "ordinary": 8496
+              },
+              "digest": "8acb059782b73854f5acf7e9166f63cb5fb219c1eb16261689966d94aed61b13",
+              "max": 43,
+              "min": 5
+            },
+            "seed": 12191760
+          },
+          {
+            "prices": [
+              43,
+              117,
+              192
+            ],
+            "replay": {
+              "assignments": 8968,
+              "by_target": {
+                "coordinate": 472,
+                "ordinary": 8496
+              },
+              "digest": "ef742e4257d37310bff06d9c03151f043683fa0666d39c57857cba291d645f4e",
+              "max": 43,
+              "min": 5
+            },
+            "seed": 12191761
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 16,
+            "f": 0,
+            "merged": true
+          },
+          {
+            "copies": 38,
+            "f": 1,
+            "merged": true,
+            "replay": {
+              "assignments": 936,
+              "by_target": {
+                "coordinate": 156,
+                "ordinary": 780
+              },
+              "digest": "4e80ba1d9dbff12abee2a952d86eba96acd18e3ae16109430b727052d39a5912",
+              "max": 19,
+              "min": 4
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      },
+      {
+        "a": 6,
+        "b": 6,
+        "full": [
+          {
+            "prices": [
+              43,
+              117,
+              192
+            ],
+            "replay": {
+              "assignments": 8968,
+              "by_target": {
+                "coordinate": 472,
+                "ordinary": 8496
+              },
+              "digest": "e99f436ae077c6bb67bf659fe266a9f641739e7fb15159382856755bee0c918e",
+              "max": 43,
+              "min": 5
+            },
+            "seed": 12191860
+          },
+          {
+            "prices": [
+              43,
+              117,
+              192
+            ],
+            "replay": {
+              "assignments": 8968,
+              "by_target": {
+                "coordinate": 472,
+                "ordinary": 8496
+              },
+              "digest": "5a8fcf5bb3d84252a5b80bd078ff7b8a31f783e5a630d43dd80af0aedb3b177e",
+              "max": 43,
+              "min": 5
+            },
+            "seed": 12191861
+          }
+        ],
+        "sparse": [
+          {
+            "copies": 17,
+            "f": 0,
+            "merged": false
+          },
+          {
+            "copies": 39,
+            "f": 1,
+            "merged": false,
+            "replay": {
+              "assignments": 960,
+              "by_target": {
+                "coordinate": 160,
+                "ordinary": 800
+              },
+              "digest": "c2a63811c35da0f7994bdb75eaa168e6ca8726efe598f128470721416ac8b1a3",
+              "max": 17,
+              "min": 5
+            }
+          },
+          {
+            "copies": 62,
+            "f": 2,
+            "merged": false
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "assignments": 674552,
+      "branch_cells": 36072,
+      "merges": 18,
+      "panels": 108,
+      "plans": 324,
+      "receivers": 648
+    }
+  },
+  "mixed": {
+    "counts": {
+      "(0, False, False)": 9,
+      "(0, False, True)": 27,
+      "(0, True, False)": 36,
+      "(1, False, False)": 19,
+      "(1, False, True)": 17,
+      "(1, True, False)": 36,
+      "(2, False, False)": 20,
+      "(2, False, True)": 16,
+      "(2, True, False)": 36,
+      "(3, False, False)": 36,
+      "(3, True, False)": 36
+    },
+    "examples": [
+      {
+        "size": 4,
+        "sizes": [
+          5,
+          7
+        ],
+        "trial": {
+          "copies": 67,
+          "f": 2,
+          "merged": false,
+          "replay": {
+            "assignments": 59254,
+            "by_target": {
+              "coordinate": 9116,
+              "ordinary": 50138
+            },
+            "digest": "8f498cbc1228f3a18ecb7b994b9365da5e4a9bc44350a240d55ec8a46d3d295e",
+            "max": 43,
+            "min": 6
+          }
+        }
+      },
+      {
+        "size": 2,
+        "sizes": [
+          2,
+          3
+        ],
+        "trial": {
+          "copies": 44,
+          "f": 3,
+          "merged": false,
+          "replay": {
+            "assignments": 170820,
+            "by_target": {
+              "coordinate": 56940,
+              "ordinary": 113880
+            },
+            "digest": "ee26092d4b022591651ad5aa5a631a4dc33f984d5adcceaf89b228abbf19aa08",
+            "max": 36,
+            "min": 8
+          }
+        }
+      }
+    ],
+    "totals": {
+      "assignments": 230074,
+      "branch_cells": 155775,
+      "merges": 60,
+      "panels": 74,
+      "plans": 290,
+      "receivers": 1300
+    }
+  },
+  "receipt": {
+    "packets": "a5ea528cf0e1ae2768dadd4115f586e08265e7d396fc382a8dc00d641dce961d",
+    "registration": {
+      "bytes": 1488,
+      "changed": 189,
+      "ledger": "0efea79b895f1442625e2e5efbd82616eb80198f4432e2b7b11507f5cbabad1f",
+      "loans": 93
+    },
+    "tape": {
+      "bytes": 64892848,
+      "changed": 18822947,
+      "ledger": "84be2de01994adc7108677f9d7e8a3b3dc14f4f006f3aaf351b56000a4748aaf",
+      "loans": 33592
+    }
+  },
+  "refused": [
+    "disjoint",
+    "duplicate",
+    "missing",
+    "unsupported"
+  ],
+  "sources": {
+    "../distributed_capacity/comparison.json": "719aaede7b23d308207b9389a04c44a1f18c2e2d3de9cd2f8b933e23cd25d0d6",
+    "PROTOCOL.md": "a95a4fe286c0afdf1aac5ddce5c163c6f0f74ecc16693b91d9144e26d86702e8",
+    "checks.py": "f93107bc79a01cc033150b6e9ec2ead9e06507b86abc44abf1741eeeb7001e86",
+    "experiment.py": "8833e3c3eb6f0444d3481c487633a3d93f7c7e993081f559e1ed4c87d6a33b48",
+    "partial.py": "ac7787ccce6a753b6bb59272a060fc5755729a8707e3375110ea1220a63e71b3"
+  },
+  "ternary": {
+    "prices": {
+      "(False, 14, 30, 48)": 4096,
+      "(True, 16, 33, 53)": 4096
+    },
+    "totals": {
+      "branch_cells": 1105920,
+      "merges": 4096,
+      "panels": 8192,
+      "plans": 24576,
+      "receivers": 73728
+    }
+  },
+  "triples": {
+    "cases": [
+      {
+        "changed": [
+          [
+            4,
+            17
+          ],
+          [
+            13,
+            4
+          ],
+          [
+            17,
+            13
+          ]
+        ],
+        "outcomes": [
+          [
+            {
+              "copies": 25,
+              "f": 0,
+              "merged": false
+            },
+            {
+              "copies": 60,
+              "f": 1,
+              "merged": false,
+              "replay": {
+                "assignments": 2318,
+                "by_target": {
+                  "coordinate": 366,
+                  "ordinary": 1952
+                },
+                "digest": "4579741611181155928e406392b336a5ce42fe3b375bd83c215263027eb416da",
+                "max": 25,
+                "min": 4
+              }
+            },
+            {
+              "copies": 98,
+              "f": 2,
+              "merged": false
+            }
+          ],
+          [
+            {
+              "copies": 25,
+              "f": 0,
+              "merged": false
+            },
+            {
+              "copies": 60,
+              "f": 1,
+              "merged": false,
+              "replay": {
+                "assignments": 2318,
+                "by_target": {
+                  "coordinate": 366,
+                  "ordinary": 1952
+                },
+                "digest": "4482f859ade46f2ab5c6f3923e19977a4f2f6572565dee6e6023cc08e7666efe",
+                "max": 25,
+                "min": 4
+              }
+            },
+            {
+              "copies": 98,
+              "f": 2,
+              "merged": false
+            }
+          ],
+          [
+            {
+              "copies": 26,
+              "f": 0,
+              "merged": false
+            },
+            {
+              "copies": 61,
+              "f": 1,
+              "merged": false,
+              "replay": {
+                "assignments": 2356,
+                "by_target": {
+                  "coordinate": 372,
+                  "ordinary": 1984
+                },
+                "digest": "65e0cb75099d66f64dec68b7b6f3193ce7a88b11bc16809fccec9ceb40548e0e",
+                "max": 25,
+                "min": 5
+              }
+            },
+            {
+              "copies": 98,
+              "f": 2,
+              "merged": false
+            }
+          ]
+        ],
+        "seed": 12196200,
+        "transfer": "Wiring leak"
+      },
+      {
+        "changed": [
+          [
+            1,
+            4
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            13,
+            1
+          ]
+        ],
+        "outcomes": [
+          [
+            {
+              "copies": 25,
+              "f": 0,
+              "merged": false
+            },
+            {
+              "copies": 60,
+              "f": 1,
+              "merged": false,
+              "replay": {
+                "assignments": 2318,
+                "by_target": {
+                  "coordinate": 366,
+                  "ordinary": 1952
+                },
+                "digest": "795e960d1cb4a74775d5b47d2b4c841b2f73126b1b8eb0e03d690d78f90e82bb",
+                "max": 25,
+                "min": 4
+              }
+            },
+            {
+              "copies": 98,
+              "f": 2,
+              "merged": false
+            }
+          ],
+          [
+            {
+              "copies": 25,
+              "f": 0,
+              "merged": false
+            },
+            {
+              "copies": 60,
+              "f": 1,
+              "merged": false,
+              "replay": {
+                "assignments": 2318,
+                "by_target": {
+                  "coordinate": 366,
+                  "ordinary": 1952
+                },
+                "digest": "77537254f9013a68314f00b7d87c9f35c3df92d0c4c3cca027eb513085994c2d",
+                "max": 25,
+                "min": 4
+              }
+            },
+            {
+              "copies": 98,
+              "f": 2,
+              "merged": false
+            }
+          ],
+          [
+            {
+              "copies": 26,
+              "f": 0,
+              "merged": false
+            },
+            {
+              "copies": 61,
+              "f": 1,
+              "merged": false,
+              "replay": {
+                "assignments": 2356,
+                "by_target": {
+                  "coordinate": 372,
+                  "ordinary": 1984
+                },
+                "digest": "7590b3442dea5168ef72633a1205fa552dbf1f7225d42051cca02e0fa9648e4c",
+                "max": 25,
+                "min": 5
+              }
+            },
+            {
+              "copies": 98,
+              "f": 2,
+              "merged": false
+            }
+          ]
+        ],
+        "seed": 12196201,
+        "transfer": "Wiring leak"
+      }
+    ],
+    "totals": {
+      "assignments": 13984,
+      "branch_cells": 1836,
+      "merges": 0,
+      "panels": 6,
+      "plans": 18,
+      "receivers": 54
+    }
+  }
+}
