@@ -1,0 +1,15 @@
+{
+  "hashes": {
+    "TRANSFER.md": "69635a9422f4461ca8a4f8f6a653f750b37059e874095487bfe5647b2f04613f",
+    "freeze_transfer.py": "a54fecc0f9eee0c8d0592fc6c1e45191f3849b827d7f607f1873bd5e29f0c4de",
+    "gains.json": "5a42c8cd2c055d6b86a1bcbc642cca364dc3a7cfa71854d57a6c874bc315848e",
+    "packets.jsonl": "de486bdd66c9da585243fc9ef2a09344edb2a8e2819e43ee0d0e2bad7234b1c6",
+    "phase_code.py": "35358f347fcdb5468504f6f3994f15605937de20d8f57b11cee8b1e22e0035f1"
+  },
+  "sizes": {
+    "22": 16,
+    "44": 55
+  },
+  "table": "d63a0e57ceb704c38e5c6087e37a401a57af3c46691cf16815187dcc2ece4650",
+  "words": 2772
+}
