@@ -255,7 +255,6 @@ class LiveTests(unittest.TestCase):
     def add_guides(self, files):
         """Use the real index and digest checks with in-memory file contents."""
         self.data.update({Path(p): text.encode() for p, text in files.items()})
-        self.update({p: (1, 0, 0, 1, 1) for p in self.data})
         for mock in [
             patch.object(Path, "read_text", lambda p: p.read_bytes().decode()),
             patch.object(live.graph, "digest", lambda p: hashlib.sha256(self.data[p]).hexdigest()),
@@ -264,6 +263,7 @@ class LiveTests(unittest.TestCase):
         ]:
             mock.start()
             self.addCleanup(mock.stop)
+        self.update({p: (1, 0, 0, 1, 1) for p in self.data})
 
     def test_formula_current_row_precedes_prior_evidence_even_during_refresh(self):
         base = "THOUGHT/LAB/FORMULA/"
@@ -320,6 +320,45 @@ class LiveTests(unittest.TestCase):
             self.assertFalse(list(cli.navigation(self.db, name, docs=True)))
         self.data[Path(aliases)] = b"changed"
         self.assertFalse(list(cli.navigation(self.db, "OLD/sub/tool.py")))
+
+    def test_cat_moves_use_current_tables_and_return_live_paths(self):
+        cat = "THOUGHT/LAB/CAT_CAS/"
+        ledger = cat + "control/path_aliases.json"
+        redirects = cat + "_lib/family10h_schedule_aliases.json"
+        guide = cat + "active/current/README.md"
+        shared = cat + "data/shared.tsv"
+        self.add_guides({
+            ledger: json.dumps({"old": "middle", "middle": "active/current",
+                                "trial/table.tsv": "data/copy.tsv"}),
+            redirects: json.dumps({"data/copy.tsv": "data/shared.tsv"}),
+            guide: "current", shared: "input",
+        })
+        for prefix in ("", "CAT_CAS/", cat):
+            self.assertEqual(list(cli.navigation(self.db, prefix + "old/README.md", docs=True)), [guide])
+            self.assertEqual(cli.query_path(self.db, prefix + "trial/table.tsv"), shared)
+        self.assertEqual(cli.query_path(self.db, "CAT_CAS/old"), cat + "active/current")
+        self.assertFalse(list(cli.navigation(self.db, "CAT_CAS/older/README.md")))
+        self.data[Path(redirects)] = b"{}"
+        self.assertFalse(list(cli.navigation(self.db, "CAT_CAS/trial/table.tsv")))
+        self.data[Path(guide)] = b"edited"
+        self.assertFalse(list(cli.navigation(self.db, "CAT_CAS/old/README.md")))
+        self.data[Path(ledger)] = b"{}"
+        self.assertEqual(cli.query_path(self.db, "CAT_CAS/old"), "CAT_CAS/old")
+
+    def test_current_file_blocks_archive_even_during_refresh(self):
+        lab = "THOUGHT/LAB/"
+        current = lab + "project/HANDOFF.md"
+        self.add_guides({
+            lab + "_refactor/path_aliases.json": json.dumps({
+                "old": "project", "project/HANDOFF.md": "history/HANDOFF.md"}),
+            current: "today", lab + "history/HANDOFF.md": "yesterday",
+        })
+        self.assertEqual(list(cli.navigation(self.db, "old/HANDOFF.md")), [current])
+        self.assertEqual(list(cli.navigation(self.db, "old/handoff.md")), [current])
+        self.assertEqual(list(cli.navigation(self.db, "PROJECT/handoff.md")), [current])
+        self.data[Path(current)] = b"updated"
+        self.assertFalse(list(cli.navigation(self.db, "old/HANDOFF.md")))
+        self.assertFalse(list(cli.navigation(self.db, "old/handoff.md")))
 
     def test_project_guides_and_ambiguous_active_names(self):
         project = "THOUGHT/LAB/AGENTS/cat_chat/"

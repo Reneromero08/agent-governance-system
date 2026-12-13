@@ -1,7 +1,9 @@
 """Compact, read-only entry point for the whole AGS knowledge graph."""
 import argparse
+import hashlib
 import json
 from collections import Counter
+from functools import lru_cache
 from itertools import islice
 from contextlib import ExitStack, closing
 from pathlib import Path
@@ -18,6 +20,9 @@ else:
     import live_graph as live
     import graph_search as engines
     import research
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _lib.env_paths import PathAliases, lab_relative
 
 graph = live.graph
 
@@ -117,28 +122,82 @@ def metadata(db, path):
     return {}
 
 
+@lru_cache(maxsize=4)
+def _compile_moves(*sources):
+    """Cache parsed tables by their verified bytes, never by a mutable filename."""
+    tables = []
+    for source in sources:
+        table = json.loads(source)
+        if not isinstance(table, dict):
+            raise ValueError("Invalid move ledger")
+        tables.append(table)
+    return PathAliases(*tables, ignore_case=True)
+
+
+def _moves(db, *paths):
+    sources = []
+    for path in paths:
+        row = db.execute("SELECT sha FROM files WHERE path=?", (str(path),)).fetchone()
+        if not row or not graph.regular(path):
+            continue
+        data = (graph.ROOT / path).read_bytes()
+        if hashlib.sha256(data).hexdigest() == row[0]:
+            sources.append(data)
+    return _compile_moves(*sources)
+
+
+def _indexed(db, path):
+    """An exact file or a directory with indexed children. Use a literal prefix."""
+    name = str(path)
+    return db.execute("SELECT 1 FROM files WHERE path=? OR (path>=? AND path<?) LIMIT 1",
+                      (name, name + "/", name + "0")).fetchone() is not None
+
+
 def moved_path(db, path):
-    """An absorbed subproject can have a different home than its parent."""
-    aliases = graph.LAB / "_refactor/path_aliases.json"
+    """Look up old names without executing experiments or changing the writers."""
+    local = lab_relative(path)
+    if not local.parts or local.is_absolute() or ".." in local.parts:
+        return None
 
-    def relative(name):
-        return name.removeprefix("THOUGHT/LAB/").removeprefix("THOUGHT/DEPRECATED/")
+    def present(p):
+        # A changed file at an old name must also block redirects to its archive.
+        # Navigation and trace verify the destination hash before displaying it.
+        return _indexed(db, p) or graph.regular(p)
 
-    moves = {}
-    for old, new in metadata(db, aliases).items():
-        if isinstance(new, str) and new:
-            moves.setdefault(relative(old).casefold(), set()).add(relative(new))
-    local = Path(relative(str(path)))
-    for prefix in (local, *local.parents):
-        targets = moves.get(str(prefix).casefold())
-        if targets:
-            if len(targets) != 1:
+    try:
+        if local.parts[0].casefold() == "cat_cas":
+            local = Path(*local.parts[1:])
+        else:
+            lab = _moves(db, graph.LAB / "_refactor/path_aliases.json")
+            # A retired directory may still have a sibling guide. Its final
+            # file or guide must pass the normal snapshot check in navigation.
+            target = lab.resolve(local, lambda p: present(graph.LAB / p), allow_missing=True)
+            if target:
+                return graph.LAB / target
+            # A bare CAT_CAS alias is valid shorthand. Arbitrary names
+            # without a matching ledger entry remain ordinary searches.
+            if path != local or present(graph.CAT / local):
                 return None
-            result = graph.LAB / next(iter(targets)) / local.relative_to(prefix)
-            if result.is_relative_to(graph.LAB) and ".." not in result.parts:
-                return result
-            return None
+        cat = _moves(db, graph.CAT / "control/path_aliases.json",
+                     graph.CAT / "_lib/family10h_schedule_aliases.json")
+        target = cat.resolve(local, lambda p: present(graph.CAT / p))
+        if target:
+            return graph.CAT / target
+    except (OSError, ValueError):
+        return None
     return None
+
+
+def query_path(db, term):
+    """Normalize path arguments while preserving existing repository and vault scopes."""
+    if not term:
+        return term
+    path = Path(term.replace("\\", "/"))
+    if _indexed(db, path):
+        return str(path)
+    if _indexed(db, graph.LAB / path):
+        return str(graph.LAB / path)
+    return str(moved_path(db, path) or path)
 
 
 def navigation(db, term, docs=False):
@@ -417,13 +476,14 @@ def query(args, db, stack):
             yield from overlay.search(term, args.limit)
     elif mode == "discover":
         history = frozenset() if args.include_reviewed else reviewed_pairs(db)
-        for lead in graph.suggestions(db, term, args.against, args.kind, args.limit, overlay,
+        for lead in graph.suggestions(db, query_path(db, term), query_path(db, args.against),
+                                      args.kind, args.limit, overlay,
                                       reviewed=history, vault_slot=automatic and overlay is not None):
             yield graph.connections.display(lead)
     else:
-        key = str(graph.connections.scope(db, term))
+        key = str(graph.connections.scope(db, query_path(db, term)))
         yield from graph.trace(db, key, args.out, args.depth, [args.kind] if args.kind else None,
-                               args.limit, args.to, overlay, include_ambiguous=args.include_ambiguous)
+                               args.limit, query_path(db, args.to), overlay, include_ambiguous=args.include_ambiguous)
 
 
 def main():

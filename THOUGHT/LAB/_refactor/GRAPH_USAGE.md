@@ -21,8 +21,19 @@ For a known project, experiment, Formula question or moved path, try
 `ags-graph find cat_chat`, `ags-graph find autonomous_trust`,
 `ags-graph find Q34` or `ags-graph find EIGEN_ALIGNMENT/lib/handshake.py`.
 Exact matches use the [Lab index](../LAB_INDEX.md) projects, active READMEs,
-[question index](../FORMULA/active/v2_3/INDEX.md) and [path map](path_aliases.json).
-Other queries use the existing search engines.
+[question index](../FORMULA/active/v2_3/INDEX.md), [Lab moves](path_aliases.json)
+and [CAT_CAS moves](../CAT_CAS/control/path_aliases.json). Other queries use
+the existing search engines.
+
+`find`, `docs`, `trace` and `discover` understand old paths, including
+`CAT_CAS/7_decoder/49_the_decoder`. The most specific move wins. A live file
+at an old name takes priority over the archive. Use the explicit archive
+path to inspect an older version. Search accepts mixed case. Use the exact
+spelling in Python with [resolve_path](../_lib/env_paths.py).
+
+For CAT_CAS inputs the graph follows the same moves and [shared schedules](../CAT_CAS/_lib/family10h_schedule_aliases.json)
+as the [CAT_CAS reader](../CAT_CAS/_lib/paths.py). Keep experiment outputs
+local. Never use a shared input as an output destination.
 
 `overview` ranks shared files by distinct consumers
 in other areas. `trace` follows incoming dependencies or, with `--out`, inputs.

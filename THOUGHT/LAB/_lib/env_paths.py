@@ -14,10 +14,10 @@ import json
 import os
 import shutil
 import sys
-from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from pathlib import Path, PureWindowsPath
+from typing import Callable, Dict, Optional, Tuple
 
-_ALIAS_CACHE: Optional[List[Tuple[str, str]]] = None
+_ALIAS_CACHE: Optional[PathAliases] = None
 _ENV_CFG_CACHE: Optional[Dict[str, str]] = None
 
 
@@ -221,7 +221,58 @@ def lake_exe() -> Optional[str]:
     return _resolve_elan_tool("lake", ("THOUGHT_LAKE_BIN", "LAKE_BIN"))
 
 
-def _load_aliases() -> List[Tuple[str, str]]:
+def lab_relative(path: Path) -> Path:
+    """The move ledger records the same names under three different spellings."""
+    if path.parts[:2] in (("THOUGHT", "LAB"), ("THOUGHT", "DEPRECATED")):
+        return Path(*path.parts[2:])
+    return path
+
+
+class PathAliases:
+    """Match whole path components, with caller-supplied checks for live paths."""
+
+    def __init__(self, *tables: dict, ignore_case: bool = False):
+        self._key = str.casefold if ignore_case else str
+        self._moves = {}
+        for table in tables:
+            for old, new in table.items():
+                if not isinstance(old, str) or not isinstance(new, str):
+                    continue
+                src, dst = (lab_relative(Path(s.replace("\\", "/"))) for s in (old, new))
+                if any(not p.parts or ".." in p.parts or p.is_absolute() or PureWindowsPath(p).drive
+                       or "\x00" in str(p) for p in (src, dst)):
+                    continue
+                self._moves.setdefault(self._key(src.as_posix()), set()).add((src, dst))
+
+    def resolve(self, local: Path, present: Callable[[Path], bool], *, allow_missing=False) -> Optional[Path]:
+        """Stop at the first existing path, including any live replacement at the old name."""
+        if not local.parts or local.is_absolute() or ".." in local.parts:
+            return None
+        seen = set()
+        current = local
+        while True:
+            if present(current):
+                return current
+            for prefix in (current, *current.parents):
+                key = self._key(prefix.as_posix())
+                matches = self._moves.get(key)
+                if matches:
+                    if len(matches) != 1 or key in seen:
+                        return None
+                    seen.add(key)
+                    source, destination = next(iter(matches))
+                    tail = current.relative_to(prefix)
+                    # A case-insensitive search must try the ledger's original
+                    # spelling before falling through to an archived copy.
+                    if source != prefix and present(source / tail):
+                        return source / tail
+                    current = destination / tail
+                    break
+            else:
+                return current if seen and allow_missing else None
+
+
+def _load_aliases() -> PathAliases:
     global _ALIAS_CACHE
     if _ALIAS_CACHE is None:
         alias_file = lab_root() / "_refactor" / "path_aliases.json"
@@ -230,55 +281,40 @@ def _load_aliases() -> List[Tuple[str, str]]:
             data = json.loads(alias_file.read_text(encoding="utf-8"))
             if isinstance(data, dict):
                 raw = data.get("aliases", data) if isinstance(data.get("aliases"), dict) else data
-        items = [
-            (str(k).replace("\\", "/").strip("/"), str(v).replace("\\", "/").strip("/"))
-            for k, v in raw.items()
-        ]
-        _ALIAS_CACHE = sorted(items, key=lambda kv: (-len(kv[0]), kv[0]))
+        _ALIAS_CACHE = PathAliases(raw)
     return _ALIAS_CACHE
 
 
 def resolve_path(rel_path: str | Path, base: Optional[Path] = None, must_exist: bool = False) -> Path:
     """Resolve a repo-relative or THOUGHT/LAB-relative legacy path via _refactor/path_aliases.json.
 
-    When `must_exist` is False (default), returns the last rewritten alias target
-    even if the file or directory has not been created yet (safe for writers).
-    Absolute paths are returned as-is without stripping their leading separator.
+    Current files win over historical redirects. With `must_exist=False`,
+    a missing leaf under a moved directory resolves to its new location.
+    Absolute paths pass through. CAT_CAS shared input redirects are read-only
+    and deliberately stay out of this writer-capable API.
     """
     p_in = Path(rel_path)
     if p_in.is_absolute() or str(rel_path).startswith("/"):
         return p_in
 
-    root = base if base is not None else repo_root()
-    raw = str(rel_path).replace("\\", "/")
-    while raw.startswith("./"):
-        raw = raw[2:]
+    root = Path(base) if base is not None else repo_root()
+    raw = Path(str(rel_path).replace("\\", "/"))
     direct = root / raw
-    if direct.exists():
+    if direct.exists() or ".." in raw.parts or raw.is_absolute():
         return direct
 
-    cur = raw
-    seen = {cur}
-    last_rewritten: Optional[Path] = None
-    for _ in range(4):
-        rewritten = None
-        for old_p, new_p in _load_aliases():
-            if cur == old_p:
-                rewritten = new_p
-                break
-            if cur.startswith(old_p + "/"):
-                rewritten = new_p + cur[len(old_p):]
-                break
-        if rewritten is None or rewritten in seen:
-            break
-        seen.add(rewritten)
-        cand = root / rewritten
-        last_rewritten = cand
-        if cand.exists():
-            return cand
-        cur = rewritten
-    if not must_exist and last_rewritten is not None:
-        return last_rewritten
+    local = lab_relative(raw)
+    lab = lab_root()
+    # A custom base owns its relative outputs. Only a repository base needs
+    # the THOUGHT/LAB prefix added for short names.
+    anchor = root
+    if root.absolute() == lab.parents[1] or (root.absolute() != lab and local != raw):
+        anchor /= "THOUGHT/LAB"
+    target = _load_aliases().resolve(local, lambda p: (anchor / p).exists(), allow_missing=not must_exist)
+    if target is not None:
+        return anchor / target
+    if local.parts and (anchor / local.parts[0]).is_dir():
+        return anchor / local
     return direct
 
 

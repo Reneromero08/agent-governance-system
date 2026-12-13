@@ -1,0 +1,87 @@
+"""Check all registered moves offline using the actual ledgers and tracked paths."""
+import json
+from pathlib import Path
+import sqlite3
+import unittest
+
+if __package__:
+    from . import ags_graph as cli
+else:
+    import ags_graph as cli
+
+from _lib import env_paths
+
+graph = cli.graph
+LAB_MOVES = graph.LAB / "_refactor/path_aliases.json"
+CAT_MOVES = graph.CAT / "control/path_aliases.json"
+SCHEDULES = graph.CAT / "_lib/family10h_schedule_aliases.json"
+
+
+class RegisteredMoves(unittest.TestCase):
+    def test_all_routes(self):
+        # Only the ledgers need digests for query_path. Include actual tracked
+        # descendants so an empty directory cannot satisfy a graph lookup.
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.execute("PRAGMA temp_store=MEMORY")
+        db.execute("CREATE TABLE files(path TEXT PRIMARY KEY, sha TEXT)")
+        tracked = graph.git("ls-files", "-z", "--", str(graph.LAB)).decode().split("\0")
+        db.executemany("INSERT INTO files(path) VALUES(?)", ((p,) for p in tracked if p))
+        tables = []
+        for path in (LAB_MOVES, CAT_MOVES, SCHEDULES):
+            db.execute("UPDATE files SET sha=? WHERE path=?", (graph.digest(path), str(path)))
+            tables.append(json.loads((graph.ROOT / path).read_bytes()))
+        lab, cat, schedules = tables
+
+        for old, new in lab.items():
+            with self.subTest(old=old):
+                short = old.removeprefix("THOUGHT/LAB/").removeprefix("THOUGHT/DEPRECATED/")
+                dest = graph.LAB / new.removeprefix("THOUGHT/LAB/")
+                # Eigen Buddy now has live documents at both historical names.
+                if short in ("EIGEN_HOLO/eigen_buddy/HANDOFF.md", "EIGEN_HOLO/eigen_buddy/ROADMAP.md"):
+                    dest = graph.LAB / short
+                self.assertTrue((graph.ROOT / dest).exists() and cli._indexed(db, dest))
+                for name in {old, short, str(graph.LAB / short)}:
+                    self.assertEqual(env_paths.resolve_path(name), graph.ROOT / dest)
+                    self.assertEqual(cli.query_path(db, name), str(dest))
+                self.assertEqual(env_paths.resolve_path(short, base=env_paths.lab_root()), graph.ROOT / dest)
+
+        # Independently check the two documented second hops, including the
+        # read-only schedule redirects. No experiment package needs importing.
+        for old, new in [*cat.items(), *schedules.items()]:
+            with self.subTest(old=old):
+                dest = graph.CAT / schedules.get(new, cat.get(new, new))
+                self.assertTrue((graph.ROOT / dest).exists() and cli._indexed(db, dest))
+                self.assertEqual(cli.query_path(db, "CAT_CAS/" + old), str(dest))
+
+    def test_missing_inputs_and_writer_destinations(self):
+        lab = env_paths.lab_root()
+        db = "data/db/feral_eternal.db"
+        for prefix in ("", "./", "THOUGHT/LAB/"):
+            self.assertEqual(env_paths.resolve_path(prefix + "FERAL_RESIDENT/" + db),
+                             lab / "AGENTS/feral_resident" / db)
+        self.assertEqual(env_paths.resolve_path(r"EIGEN_ALIGNMENT\lib\handshake.py"),
+                         lab / "EIGEN_HOLO/eigen_buddy/_lib/alignment/handshake.py")
+        self.assertEqual(env_paths.resolve_path("CAT_CHAT/compass_agi"),
+                         lab / "AGENTS/market_bot/compass_agi")
+        for name in ("CAT_CHATTER/file", ".hidden/file"):
+            self.assertEqual(env_paths.resolve_path(name), graph.ROOT / name)
+        self.assertEqual(env_paths.resolve_path(lab / "CAT_CHAT"), lab / "CAT_CHAT")
+        base = lab / "_refactor"
+        self.assertEqual(env_paths.resolve_path("FERAL_RESIDENT/output", base=base),
+                         base / "AGENTS/feral_resident/output")
+        self.assertEqual(env_paths.resolve_path("THOUGHT/LAB/FERAL_RESIDENT/output", base=lab),
+                         lab / "AGENTS/feral_resident/output")
+        for logical in json.loads((graph.ROOT / SCHEDULES).read_bytes()):
+            # Only readers should ever receive a shared TSV.
+            self.assertEqual(env_paths.resolve_path(graph.CAT / logical), graph.ROOT / graph.CAT / logical)
+
+    def test_bad_moves_cannot_redirect_writes(self):
+        table = cli.PathAliases({"a": "b", "b": "a", "escape": "../other", "drive": "D:/other",
+                                "abs": "/other", "same": "one", "THOUGHT/LAB/same": "two",
+                                "expand": "expand/nested", "nested": "a", "nested/sub": "win"})
+        for key in ("a", "escape", "drive", "abs", "same", "expand/file", "nested/../out"):
+            self.assertIsNone(table.resolve(Path(key), lambda p: False, allow_missing=True))
+        self.assertEqual(table.resolve(Path("nested/sub/new"), lambda p: False, allow_missing=True),
+                         Path("win/new"))
+        self.assertIsNone(table.resolve(Path("nested/sub/new"), lambda p: False))

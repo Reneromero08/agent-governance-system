@@ -19,8 +19,10 @@ import numpy as np
 import pytest
 import yaml
 
-REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-LAB_ROOT = REPO_ROOT / "THOUGHT" / "LAB"
+# Lab isolation can leave an empty .git mount point under THOUGHT/LAB.
+# Derive the expected root independently of the resolver under test.
+LAB_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = LAB_ROOT.parents[1]
 
 
 def _ensure_lab_on_path() -> None:
