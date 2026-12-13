@@ -294,6 +294,30 @@ forgetting is observable. Check whether learning adds anything
 beyond immediate agreement and a simple decision-aware policy.
 Keep all earlier scored layouts out of training.
 
+## Acting with unfinished knowledge
+
+The [stopping study](learning_when_to_stop/REPORT.md) used
+counterfactual bills on the inherited tree to fit a model of
+which distinctions a decision needs. The reader selected a
+stopping rule and changed coordinates before asking questions.
+All 160 linear cost predictions were exact. On 1,024 relations
+and two wirings it saved 0.342 purchases per first answer on
+the primary tasks over simple agreement in the old coordinates.
+A direct calculation matched it. The later task needed every
+distinction. Across both sizes the reader retained both possible
+worlds on 22,380 first answers and resolved them all after
+restart. Keeping only one would have caused 11,190 later errors.
+There was no reduction in cumulative diagnostic cost.
+
+The [new reader](learning_when_to_stop/model.holo) recognized
+the supplied linear model was inapplicable to eight nonlinear
+requests. Its fallback lost to random coordinates on all four
+larger layouts. Can it construct a replacement cost model and
+test it on counterexamples of its own choosing? Preserve the
+old predictor where it succeeds. Keep the scored requests out
+of training. Compare with direct simulation, simple rules and
+an exact search before attributing gains to the learner.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
