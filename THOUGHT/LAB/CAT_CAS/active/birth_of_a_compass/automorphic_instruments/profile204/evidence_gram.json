@@ -1,0 +1,134 @@
+{
+  "direct": {
+    "laws": {
+      "dependencies": {
+        "bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparison": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "gram": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "inverse": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "optimal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "penalty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "singular": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "variance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "a707d0d873f5785be9201d792cf71dc0cf6af998355e00a09c321b66b8b33d13",
+      "sha256": "70790cc09ebe08c48168c8f37d515e36cfefe40944d47241290051fc082ae1d5",
+      "status": "lean_kernel_verified"
+    },
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "5cac252f85c71f1ed4c5cf088fc6fca2b69a559de5dfc826fd681bbfab550731",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "maass_profile_gram.mechanism.json",
+    "mechanism_id": "maass_profile_gram",
+    "mechanism_receipt_hash": "98579f33e48f88ab4f2eb6f18ea45dbea822f7cc4ffc1e6950f746712f444e1d",
+    "numerical_results": [
+      {
+        "actual": 60.0,
+        "description": "Replay of cases",
+        "error": null,
+        "passed": true,
+        "predicted": 60.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "cases"
+      },
+      {
+        "actual": 7590.0,
+        "description": "Replay of positive_designs",
+        "error": null,
+        "passed": true,
+        "predicted": 7590.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "positive_designs"
+      }
+    ],
+    "record_sha256": "29122934c3c5bff5109921bc3c78de0b67e7e184e4d1dc4a80e4676acdf32d42",
+    "upstream_receipt_hash": ""
+  },
+  "metrics": {
+    "cases": 60,
+    "positive_designs": 7590
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "5cac252f85c71f1ed4c5cf088fc6fca2b69a559de5dfc826fd681bbfab550731",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "maass_profile_gram.mechanism.json",
+      "mechanism_id": "maass_profile_gram",
+      "mechanism_receipt_hash": "98579f33e48f88ab4f2eb6f18ea45dbea822f7cc4ffc1e6950f746712f444e1d",
+      "numerical_tests_passed": 2,
+      "numerical_tests_run": 2,
+      "producer": "formalgen_evidence",
+      "record_sha256": "29122934c3c5bff5109921bc3c78de0b67e7e184e4d1dc4a80e4676acdf32d42"
+    },
+    "operation": "evidence_maass_profile_gram",
+    "parent_receipt_hash": "98579f33e48f88ab4f2eb6f18ea45dbea822f7cc4ffc1e6950f746712f444e1d",
+    "post_sha256": "457c928e750641a90ecb77eb4eff74229ea627ff78a1c2b04be903043d14f570",
+    "pre_sha256": "29122934c3c5bff5109921bc3c78de0b67e7e184e4d1dc4a80e4676acdf32d42",
+    "pure_catalytic": false,
+    "receipt_hash": "14e77e5a6f8c62069a20f626acbacd04bb59f9818b141fd011706f39e3f2635e",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Replay counts and general rational laws. The numerical QR and SVD remain external.",
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../one_digit/PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "../one_digit/Profile.lean": "70790cc09ebe08c48168c8f37d515e36cfefe40944d47241290051fc082ae1d5",
+    "../one_digit/TRANSFER204.md": "2e352d9dd412cee6acec29373f58c44f2a4367e5b1ed87085b92e7f390048dc0",
+    "../one_digit/band204.py": "6c46d401ea7a743559be5cf730ab8849cdad7a5a4278fe80c70c964b7e0e71aa",
+    "../one_digit/digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "../one_digit/forecast204.py": "41428a3b321ebe427bb42fbd6c112754476668fcb4ae443a457013151e79a5f9",
+    "../one_digit/shape204.py": "b4c1e59cb1f63460233a34c510bc4a50696fff6373c062c9529be690978fbdbe",
+    "../one_digit/t204_plans.json": "2f9b7bcf0951cbd8f0ea6ef7f55ae397b49e2cc853e72959175d1ffb9b96ef3f",
+    "../one_digit/t204_predictions.json": "0acbbbe9384b8bd2dfa7ac0d34590a270936f2b8294b92ad90ca315220077462",
+    "../one_digit/theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "../one_digit/verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "bridge.py": "44fa534bfa30bc74d096d77dafc758139dbc255c2bfcabec51fa9fdfb31a9677",
+    "certify.py": "ff90742914aaa1544b32e72c91e860b4337d6c2a9b811afb528033649afc31df",
+    "maass_profile_gram.mechanism.json": "a6d12ebc9cb374685d84c9038b2e6833cce84bcb854d55683f7a657b64a04c58",
+    "maass_profile_inverse.mechanism.json": "da108d7223a84e29d9924d0662bbf5943c4290d18713af03d5ceaa6973505e00"
+  }
+}

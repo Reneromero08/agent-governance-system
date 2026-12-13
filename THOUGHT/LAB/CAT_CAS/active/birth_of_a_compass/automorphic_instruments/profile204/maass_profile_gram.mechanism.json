@@ -1,0 +1,166 @@
+{
+  "mechanism_id": "maass_profile_gram",
+  "title": "Keep both diagonal strengths and remove the squared overlap from their product",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/Profile.lean",
+  "entry_object": "profile",
+  "exit_object": "invariants",
+  "objects": [
+    {
+      "object_id": "profile",
+      "description": "Saved Gram entries divided by 2^40.",
+      "fields": [
+        {
+          "name": "aa",
+          "label": "maass_profile_aa",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "scaled_gram"
+          },
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "cc",
+          "label": "maass_profile_cc",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "scaled_gram"
+          },
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "bb",
+          "label": "maass_profile_bb",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "scaled_gram"
+          },
+          "lower": -16,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "aa": "3335551090439405/2305843009213693952",
+        "cc": "2796171345120029/9223372036854775808",
+        "bb": "2435040832867927/36893488147419103232"
+      }
+    },
+    {
+      "object_id": "invariants",
+      "description": "Diagonal entries, product and determinant of a positive Gram matrix.",
+      "fields": [
+        {
+          "name": "left",
+          "label": "maass_profile_left",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "scaled_gram"
+          },
+          "lower": 0,
+          "upper": 256
+        },
+        {
+          "name": "right",
+          "label": "maass_profile_right",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "scaled_gram"
+          },
+          "lower": 0,
+          "upper": 256
+        },
+        {
+          "name": "product",
+          "label": "maass_profile_product",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "scaled_gram_squared"
+          },
+          "lower": 0,
+          "upper": 256
+        },
+        {
+          "name": "determinant",
+          "label": "maass_profile_determinant",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "scaled_gram_squared"
+          },
+          "lower": 0,
+          "upper": 256
+        }
+      ],
+      "witness": {
+        "left": "3335551090439405/2305843009213693952",
+        "right": "2435040832867927/36893488147419103232",
+        "product": "8122203105337090848056761463435/85070591730234615865843651857942052864",
+        "determinant": "151814457033369261152172251297/42535295865117307932921825928971026432"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "maass_profile_gram",
+      "src": "profile",
+      "dst": "invariants",
+      "law_expr": "left = aa; right = bb; product = aa * bb; determinant = (aa * bb) - (cc * cc)",
+      "provenance": "derived",
+      "domain_proof_id": "Profile.gram",
+      "assumptions": [
+        "Read positive Gram matrices from rounded residual columns as exact rationals."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
