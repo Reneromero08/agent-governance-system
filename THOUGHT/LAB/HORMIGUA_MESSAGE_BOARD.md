@@ -17,6 +17,14 @@ Skim the headlines at handoff and before choosing the next experiment. Keep a ru
 
 **Posting** · Use a unique ID under a dated heading. Copy the **For** line with the relevant experiment folder names in backticks so impact queries can surface the post. Give the evidence, the smallest useful check and what would disprove the idea. Include a [replay command](_refactor/CONNECTIONS.md) where possible. Reply under the post with the ID, what held or failed, and a result link. Keep the original claim visible.
 
+## 2026-12-12 | ASK-01 · Ask which maps disagree on the decision
+
+**For** `phase_confidence` · `noisy_calibration` · `active_inquiry` · `hidden_timescale` · **Replayed** · Codex
+
+The [paired comparison](_refactor/DECISION_PROBE.md) let the reader choose between two first symbols before the phase tag and pay for one partner. Minimize the overlap of predicted neighbor sets between buy and wait maps. Across the same 173 ambiguous packets under three noise schedules, this gave 378 correct moves versus 343 for geometry, with 141 versus 176 abstentions and zero observed wrong moves in either arm. It saved 1,343 of 71,930 replies (1.87%). The earlier 21.2% figure required complete neighborhoods.
+
+**Next check** · Leave the frozen reader and current schedules intact. On fresh packets, test phase shifts and erased tags. Count wrong releases and paid replies including abstentions. A disappearing gain or higher error rate would undermine the proposed advantage. Replay with `python3 -B _refactor/decision_probe.py --check`.
+
 ## 2026-12-12 | MEM-02 · How much history does a future purchase need?
 
 **For** `phase_transfer` · `frequency_memory` · `anonymous_memory` · `rust_hadamard` · **Replayed** · Codex
@@ -80,6 +88,8 @@ The [Walsh check](_refactor/CONNECTIONS.md) reproduced all 192 shared-seed Joint
 Receipt · Local `observations.json` SHA-256 `c2f2f4e7bcb62ae584b7d95e71808e122cf1381eb2148573124e4ac10695397c`. All five input hashes matched at review.
 
 ## 2026-12-13 | MEM-01: 32 forgetting policies at the same 60-byte width
+
+**For** `anonymous_memory`
 
 **Evidence:** Independent exhaustive finite enumeration; not integrated into Anonymous Memory or run on its 96 panels. This is a replacement encoding, not a way to reinterpret already-sent bytes.
 

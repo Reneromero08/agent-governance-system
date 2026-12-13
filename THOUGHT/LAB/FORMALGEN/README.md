@@ -32,6 +32,33 @@ applied to AGS/THOUGHT/LAB and chained to the Lab's
 
 ---
 
+### Verifying a pair of mechanisms
+
+New experiments with two linked receipts can share the [paired driver](formalgen/paired.py).
+Keep the study's Lean checks, proof IDs, replay, numerical criteria and byte
+encoding in the experiment. With the usual FormalGen imports configured,
+the experiment entry point can call the driver directly.
+
+```python
+from formalgen.paired import verify_pair
+
+verify_pair(HERE, NAMES, FILES, proof=proof, bridge=bridge,
+            replay=replay, seal=seal, encode=encode)
+```
+
+Pass two ordered receipt names and two local mechanism paths. The default
+compares both generated receipts byte for byte. Use `create=True` for the
+first issue only. A differing existing receipt stops the run. The driver
+checks the upstream hash and requires two valid receipts and one certified
+chain in the strict directory audit.
+
+From `THOUGHT/LAB`, run `python3 -B _refactor/paired_replay.py` to check the
+21 pinned Compass drivers and their evidence without running the experiments.
+Add `--replay active_inquiry` or `--replay blind_geometry` to run one of the
+two driver families with its original callbacks. Live replay needs Lean
+4.35.0 and managed disk-backed Scratch. Existing verifier files remain
+part of their recorded experiment hashes.
+
 ## 1. Why this exists
 
 THOUGHT/LAB already contains mechanisms that *should* compose: a reversible XOR

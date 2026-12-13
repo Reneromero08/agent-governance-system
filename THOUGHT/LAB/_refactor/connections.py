@@ -47,13 +47,15 @@ TERMS = {
     "matching": r"bipartite|perfect_matching", "walk": r"random_walk|markov",
     "cover": r"hitting_sets?|set_cover", "sat": r"cnf|3sat|dpll",
     "minimax": r"minimax|adversarial", "bounds": r"lower_bound|upper_bound",
+    "likelihood": r"likelihood_ratio", "threshold": r"threshold",
+    "neighborhoods": r"neighbou?rhoods?", "unanimity": r"unanimous|unanimity",
 }
 PATTERN = re.compile(r"(?<![a-z0-9])(?:" + "|".join(
     f"(?P<{name}>{regex})" for name, regex in TERMS.items()) + r")(?![a-z0-9])")
 
 
 def project(path):
-    """Group experiments, treating the many Compass children as one project."""
+    """Keep the parent project available for broad searches and wrapper detection."""
     p = path.parent
     if not p.is_relative_to(LAB):
         return Path(*p.parts[:2])
@@ -64,6 +66,14 @@ def project(path):
         if len(parts) > 1 and (parts[1] in ("active", "baselines") or parts[1][0].isdigit()):
             depth = 3
     return LAB.joinpath(*parts[:depth])
+
+
+def experiment(path):
+    """Split only the first folder below Compass. Nested files share their lane."""
+    parent = project(path)
+    if parent == COMPASS and path.parent != parent:
+        return parent / path.relative_to(parent).parts[0]
+    return parent
 
 
 def eligible(path):
@@ -99,6 +109,8 @@ def index(db, path, text, tree=None):
 # These rules join unlike vocabularies. Require all signals on each side
 # in a single file, and always suggest a falsifiable check.
 BRIDGES = (
+    ({"likelihood", "threshold"}, {"neighborhoods", "unanimity"},
+     "Check first exclusion at every prefix under the true reply law before releasing a unanimous move."),
     ({"joint", "xor", "shift"}, {"walsh"},
      "Compare XOR correlations by Walsh products against every shift and both marginals."),
     ({"pivot", "divisibility", "binary"}, {"overlap", "svd"},
@@ -161,7 +173,7 @@ def discover(db, seed, current, against=None, kind=None, limit=3):
         if not eligible(path) or (path.suffix == ".md" and size > 32768 and path.parts[0] != "vault"):
             continue
         files[name] = (path, sha, tracked)
-        projects[name] = project(path)
+        projects[name] = experiment(path)
         if path.suffix in SOURCE and size >= 512:
             terms[name]["file:" + sha] = 1
     for name, term, line in db.execute("SELECT path,name,line FROM signals"):
@@ -179,7 +191,7 @@ def discover(db, seed, current, against=None, kind=None, limit=3):
     for src, dst, line in db.execute(
             "SELECT src,dst,line FROM edges WHERE kind='imports' ORDER BY src,line"):
         if (src not in files or dst not in files or files[src][0].name != files[dst][0].name
-                or projects[src] == projects[dst]):
+                or project(files[src][0]) == project(files[dst][0])):
             continue
         if src in direct and dst not in direct:
             via.setdefault(dst, (src, line))
@@ -209,7 +221,8 @@ def discover(db, seed, current, against=None, kind=None, limit=3):
                     example_key = probe
                     check += f" {label} probe | python3 -B _refactor/connection_checks.py {probe}"
         key = (category, projects[b], example_key)
-        candidate = (not example_key, -score, a, b, left, right, check, example_key)
+        sibling = project(files[a][0]) == project(files[b][0])
+        candidate = (not example_key, -score, sibling, a, b, left, right, check, example_key)
         if key not in best or candidate < best[key]:
             best[key] = candidate
 
@@ -267,12 +280,12 @@ def discover(db, seed, current, against=None, kind=None, limit=3):
     while any(queues.values()):
         for category, queue in queues.items():
             while queue:
-                _, _, a, b, left, right, check, probe = queue.pop(0)
+                _, _, _, a, b, left, right, check, probe = queue.pop(0)
                 method = (tuple(left), tuple(right))
-                if (projects[b] in seen and not probe) or (category == "transfer" and method in methods):
+                if (projects[b] in seen and not probe) or (category in ("transfer", "reuse") and method in methods):
                     continue
                 seen.add(projects[b])
-                if category == "transfer":
+                if category in ("transfer", "reuse"):
                     methods.add(method)
                 results.append(dict(kind=category, probe=probe or None, source=evidence(a, left),
                                     target=evidence(b, right), check=check))

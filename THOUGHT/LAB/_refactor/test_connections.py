@@ -67,6 +67,28 @@ class DiscoveryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Stale discovery"):
             c.discover(self.db, wrapper, lambda p, _: p != wrapper)
 
+    def test_siblings_are_distinct_and_nested_files_share_a_lane(self):
+        sibling = c.COMPASS / "hidden_timescale/Timescale.lean"
+        nested = self.seed.parent / "bench/another.py"
+        self.assertEqual(c.project(sibling), c.project(self.seed))
+        self.assertEqual(c.experiment(nested), c.experiment(self.seed))
+        self.assertNotEqual(c.experiment(sibling), c.experiment(self.seed))
+        self.add(self.seed, "# unanimous neighborhoods")
+        self.add(nested, "# likelihood ratio threshold")
+        self.add(sibling, "-- likelihood ratio threshold")
+        lead, = self.find(against=c.COMPASS)
+        self.assertEqual(lead["target"]["path"], str(sibling))
+        self.assertEqual(lead["kind"], "transfer")
+        self.assertEqual(self.find(against=self.seed.parent), [])
+        self.assertEqual(c.discover(self.db, c.COMPASS, lambda *_: True), [])
+
+    def test_repeated_driver_is_one_suggestion(self):
+        body = "def go():\n" + "".join(f"    x = {i}\n" for i in range(20))
+        self.add(self.seed, body)
+        for i in range(4):
+            self.add(c.COMPASS / f"experiment_{i}/verify.py", f"# {i}\n" + body)
+        self.assertEqual(len(self.find(kind="reuse")), 1)
+
     def test_copy_and_function_sharing_are_distinct_and_bounded(self):
         body = "def f():\n" + "".join(f"    x = {i}\n" for i in range(50))
         self.add(self.seed, body)
@@ -128,6 +150,23 @@ Original text.
             self.assertEqual(sum(line.startswith("Lab board") for line in lines), 1)
         with patch.object(board, "read", side_effect=FileNotFoundError):
             self.assertIsNone(board.hint([seed]))
+
+    def test_routing_and_specificity(self):
+        text = "## 2026-12-12 | ALL-01 - Project\n**For** `CAT_CAS`\n" + self.SAMPLE
+        with patch.object(board, "read", return_value=text):
+            self.assertIn("SEED-01", board.hint([c.COMPASS / "buying_stability/experiment.py"]))
+        broken = text + "## 2026-12-13 | ALL-01 - Missing\n"
+        errors = list(board.problems(broken, {"CAT_CAS", "task_equivalence", "buying_stability"}))
+        for expected in ("Missing post ID", "Duplicate", "needs one", "unknown folder fault_depth"):
+            self.assertTrue(any(expected in s for s in errors))
+
+    def test_board_has_valid_routes(self):
+        text = board.read()
+        self.assertEqual(board.check_routes(text), [])
+        routes = {tag: lanes for tag, _, lanes, _ in board.posts(text)}
+        self.assertIn("anonymous_memory", routes["MEM-01"])
+        if "CAL-01" in routes:
+            self.assertIn("live_small_wall", routes["CAL-01"])
 
     def test_since_includes_replies_and_ignores_unchanged_posts(self):
         import io

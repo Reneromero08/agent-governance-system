@@ -1,0 +1,182 @@
+{
+  "aggregate": {
+    "action": {
+      "correct": 378,
+      "deferred": 141,
+      "early_correct": 348,
+      "paid": 70587,
+      "wrong": 0
+    },
+    "action_vs_geometry": {
+      "both_correct": 321,
+      "fewer": 218,
+      "more": 127,
+      "same": 174,
+      "saved": 1343,
+      "saved_both": 368
+    },
+    "first": {
+      "correct": 309,
+      "deferred": 210,
+      "early_correct": 268,
+      "paid": 76119,
+      "wrong": 0
+    },
+    "geometry": {
+      "correct": 343,
+      "deferred": 176,
+      "early_correct": 289,
+      "paid": 71930,
+      "wrong": 0
+    }
+  },
+  "cases": 173,
+  "inputs": {
+    "noisy_calibration": "ce088a9c771ccfef1e15834472ab780b8a7d5544ae55e664346ee2af472d573c",
+    "phase_confidence": "3e4b93198b0ab3d2a2a52a16a5f34a3623a7d2d5d75c20a5317b057321f04b46"
+  },
+  "oracle": {
+    "action": {
+      "counts": {
+        "1": 53,
+        "2": 74,
+        "3": 46
+      },
+      "early": 154,
+      "paid": 339
+    },
+    "fixed": {
+      "counts": {
+        "1": 25,
+        "2": 26,
+        "3": 50,
+        "4": 46,
+        "5": 15,
+        "6": 9,
+        "7": 2
+      },
+      "early": 147,
+      "paid": 554
+    },
+    "geometry": {
+      "counts": {
+        "1": 17,
+        "2": 64,
+        "3": 83,
+        "4": 9
+      },
+      "early": 114,
+      "paid": 430
+    }
+  },
+  "runs": [
+    {
+      "noisy": {
+        "action": {
+          "correct": 121,
+          "deferred": 52,
+          "early_correct": 115,
+          "paid": 23625,
+          "wrong": 0
+        },
+        "action_vs_geometry": {
+          "both_correct": 107,
+          "fewer": 69,
+          "more": 41,
+          "same": 63,
+          "saved": 201,
+          "saved_both": 147
+        },
+        "first": {
+          "correct": 107,
+          "deferred": 66,
+          "early_correct": 88,
+          "paid": 25530,
+          "wrong": 0
+        },
+        "geometry": {
+          "correct": 116,
+          "deferred": 57,
+          "early_correct": 98,
+          "paid": 23826,
+          "wrong": 0
+        }
+      },
+      "outcomes_sha256": "ccea7e25697ae1e7cc298a0be2c989b346ab9dc212e31e7701c2351b82d923b3",
+      "seed": 804291,
+      "transcript_sha256": "53152a6aa68aacc75fd98f11d6259787d7786d2fc4e8a592eabfd985cd879c44"
+    },
+    {
+      "noisy": {
+        "action": {
+          "correct": 127,
+          "deferred": 46,
+          "early_correct": 113,
+          "paid": 23863,
+          "wrong": 0
+        },
+        "action_vs_geometry": {
+          "both_correct": 102,
+          "fewer": 78,
+          "more": 42,
+          "same": 53,
+          "saved": 844,
+          "saved_both": 167
+        },
+        "first": {
+          "correct": 94,
+          "deferred": 79,
+          "early_correct": 83,
+          "paid": 26075,
+          "wrong": 0
+        },
+        "geometry": {
+          "correct": 108,
+          "deferred": 65,
+          "early_correct": 89,
+          "paid": 24707,
+          "wrong": 0
+        }
+      },
+      "outcomes_sha256": "98a2c420f56afe9bb60ee57f0bb4d412d50b3e37b5483f05532c711831b1e11b",
+      "seed": 805291,
+      "transcript_sha256": "fae4ddcd5660711558885664aeff8d805569b915b0d6fe5d771f70f6c241633d"
+    },
+    {
+      "noisy": {
+        "action": {
+          "correct": 130,
+          "deferred": 43,
+          "early_correct": 120,
+          "paid": 23099,
+          "wrong": 0
+        },
+        "action_vs_geometry": {
+          "both_correct": 112,
+          "fewer": 71,
+          "more": 44,
+          "same": 58,
+          "saved": 298,
+          "saved_both": 54
+        },
+        "first": {
+          "correct": 108,
+          "deferred": 65,
+          "early_correct": 97,
+          "paid": 24514,
+          "wrong": 0
+        },
+        "geometry": {
+          "correct": 119,
+          "deferred": 54,
+          "early_correct": 102,
+          "paid": 23397,
+          "wrong": 0
+        }
+      },
+      "outcomes_sha256": "33bb6552ae6e84ec7070c55c0ac0bf14d59de0e355dfa4fac6850be655242b3d",
+      "seed": 806291,
+      "transcript_sha256": "1042687ee0d5c97b67f8a0ef9c54072b9ebb05a69c758da1e52c125954399be8"
+    }
+  ]
+}

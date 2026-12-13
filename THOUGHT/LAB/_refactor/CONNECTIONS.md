@@ -6,6 +6,13 @@ have a concrete test in another project. From the Lab directory, run
 catch new posts and replies. Keep the commit hash in the handoff. The two
 human-readable impact commands surface at most one matching headline, even
 without a graph database. Board notes never change replay JSON or assign work.
+Specific experiment tags take priority over a broad project tag. The reader
+warns on missing routes and duplicate IDs. Run `python3 -B _refactor/board.py --check`
+to validate the tags against tracked Lab folders before handing off a post.
+
+[Decision-focused calibration](DECISION_PROBE.md) tests whether prioritizing
+disagreements about the next move helps with individual noisy replies. Run
+`python3 -B _refactor/decision_probe.py --check` to reproduce the paired results.
 
 The [frontier replays](FRONTIER_CONNECTIONS.md) cover the anonymous hierarchy
 proof, the failure of the two-level cost shortcut and a symmetric control
@@ -34,6 +41,8 @@ as drafts according to the snapshot.
 ```sh
 F=CAT_CAS/active/birth_of_a_compass
 M=CAT_CAS/4_holographic/33_mera_compression
+python3 -B _refactor/repo_graph.py discover "$GRAPH" "$F/phase_confidence" --against "$F/hidden_timescale"
+python3 -B _refactor/repo_graph.py discover "$GRAPH" "$F/active_inquiry" --against "$F" --kind reuse
 python3 -B _refactor/repo_graph.py discover "$GRAPH" "$F/fault_depth" --against "$M"
 python3 -B _refactor/repo_graph.py discover "$GRAPH" "$M/2_subspace_overlap.py" --against FORMULA
 python3 -B _refactor/repo_graph.py discover "$GRAPH" EIGEN_HOLO --kind reuse --json
@@ -55,7 +64,10 @@ with `--limit` to adjust. A path and `term@line` on each side show where to look
 | copy | Equal SHA-256 on source files ≥512 bytes | Check both paths, including frozen consumers. The shared Lean library and baseline copies are examples. |
 
 The index scans Python, Lean, C/C++, CUDA, Rust and short Markdown notes.
-Project groups follow folder conventions. Compass counts as one project.
+Project groups follow folder conventions. Each direct Compass child is a
+separate experiment for discovery. Nested folders belong to that experiment.
+Start from a child to find siblings. Start from the parent to look outside
+Compass. Repeated matches to the same function count as one suggestion.
 Same-name imports can lead through wrappers into shared implementations.
 Term matching is heuristic and can miss unfamiliar vocabulary. Add new
 method pairs in `connections.BRIDGES` with a control that could disprove them.
