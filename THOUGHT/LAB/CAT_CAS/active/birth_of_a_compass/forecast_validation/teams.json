@@ -1,0 +1,552 @@
+{
+  "correct": 206,
+  "hashes": {
+    "fleet_lock.json": "4d64b1dda65e238815a3b50ab87416a44d49aa0bc72b5a92bf7f9ec264e9f191",
+    "score_teams.py": "e6a92b1e379dee3d16abdfce60641d42e3a1f26e89ee2a10823a5691e1f883be"
+  },
+  "scores": {
+    "16": {
+      "arms": {
+        "alone": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 203,
+              "recovery": 0.513704278
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 50,
+              "recovery": 0.496985699
+            }
+          },
+          "gain": "6671690263503/111222198219309056",
+          "hurt": 177,
+          "paired_equal": {
+            "avg": "-3903200035271/333666594657927168",
+            "losses": 253,
+            "se": 3.494948e-07,
+            "ties": 0,
+            "wins": 3
+          },
+          "recovered": 0.510509463
+        },
+        "equal": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 0,
+              "recovery": 0.61085761
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 0,
+              "recovery": 0.606712318
+            }
+          },
+          "gain": "5979567706445/83416648664481792",
+          "hurt": 79,
+          "paired_equal": {
+            "avg": "0",
+            "losses": 0,
+            "se": 0.0,
+            "ties": 256,
+            "wins": 0
+          },
+          "recovered": 0.610065471
+        },
+        "extra": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 49,
+              "recovery": 0.616975566
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 10,
+              "recovery": 0.613259621
+            }
+          },
+          "gain": "2013445711953/27805549554827264",
+          "hurt": 67,
+          "paired_equal": {
+            "avg": "30384714707/41708324332240896",
+            "losses": 59,
+            "se": 7.6277e-08,
+            "ties": 0,
+            "wins": 197
+          },
+          "recovered": 0.616265473
+        },
+        "mixture": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 47,
+              "recovery": 0.667567767
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 35,
+              "recovery": 0.573194321
+            }
+          },
+          "gain": "8488553656365/111222198219309056",
+          "hurt": 170,
+          "paired_equal": {
+            "avg": "1547390143315/333666594657927168",
+            "losses": 82,
+            "se": 5.535934e-07,
+            "ties": 0,
+            "wins": 174
+          },
+          "recovered": 0.649533595
+        },
+        "shared": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 21,
+              "recovery": 0.714794494
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 31,
+              "recovery": 0.568498818
+            }
+          },
+          "gain": "4488038726739/55611099109654528",
+          "hurt": 255,
+          "paired_equal": {
+            "avg": "1504980767327/166833297328963584",
+            "losses": 52,
+            "se": 7.636313e-07,
+            "ties": 0,
+            "wins": 204
+          },
+          "recovered": 0.686838312
+        },
+        "stale": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 196,
+              "recovery": 0.231804285
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 50,
+              "recovery": 0.20709163
+            }
+          },
+          "gain": "4451493727853/166833297328963584",
+          "hurt": 1068,
+          "paired_equal": {
+            "avg": "-7507641685037/166833297328963584",
+            "losses": 246,
+            "se": 1.561539e-06,
+            "ties": 0,
+            "wins": 10
+          },
+          "recovered": 0.227081852
+        },
+        "stale_mix": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 197,
+              "recovery": 0.469153651
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 49,
+              "recovery": 0.440685382
+            }
+          },
+          "gain": "2272548329231/41708324332240896",
+          "hurt": 277,
+          "paired_equal": {
+            "avg": "-1434471047983/83416648664481792",
+            "losses": 246,
+            "se": 5.721142e-07,
+            "ties": 0,
+            "wins": 10
+          },
+          "recovered": 0.463713544
+        }
+      },
+      "broadcast_bits": 7,
+      "events": 256,
+      "extra_control_bits": 2112,
+      "ideal": "73027/621502464",
+      "initial_setup": 477954048,
+      "readers": 16,
+      "sensor_bits": 101376,
+      "total_trials": 768,
+      "unicast_bits": 105
+    },
+    "32": {
+      "arms": {
+        "alone": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 203,
+              "recovery": 0.497122852
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 50,
+              "recovery": 0.489113685
+            }
+          },
+          "gain": "809592893003/13902774777413632",
+          "hurt": 381,
+          "paired_equal": {
+            "avg": "-1441806570625/222444396438618112",
+            "losses": 253,
+            "se": 1.837191e-07,
+            "ties": 0,
+            "wins": 3
+          },
+          "recovered": 0.495592351
+        },
+        "equal": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 0,
+              "recovery": 0.550801989
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 0,
+              "recovery": 0.550555966
+            }
+          },
+          "gain": "14395292858673/222444396438618112",
+          "hurt": 228,
+          "paired_equal": {
+            "avg": "0",
+            "losses": 0,
+            "se": 0.0,
+            "ties": 256,
+            "wins": 0
+          },
+          "recovered": 0.550754976
+        },
+        "extra": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 39,
+              "recovery": 0.55890325
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 19,
+              "recovery": 0.555532844
+            }
+          },
+          "gain": "14591433272049/222444396438618112",
+          "hurt": 217,
+          "paired_equal": {
+            "avg": "3064693959/3475693694353408",
+            "losses": 58,
+            "se": 6.51757e-08,
+            "ties": 0,
+            "wins": 198
+          },
+          "recovered": 0.558259186
+        },
+        "mixture": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 0,
+              "recovery": 0.656338251
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 21,
+              "recovery": 0.562594869
+            }
+          },
+          "gain": "25030116212249/333666594657927168",
+          "hurt": 377,
+          "paired_equal": {
+            "avg": "6874353848479/667333189315854336",
+            "losses": 21,
+            "se": 4.595272e-07,
+            "ties": 0,
+            "wins": 235
+          },
+          "recovered": 0.638424481
+        },
+        "shared": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 2,
+              "recovery": 0.705859026
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 26,
+              "recovery": 0.554125585
+            }
+          },
+          "gain": "13268583915403/166833297328963584",
+          "hurt": 545,
+          "paired_equal": {
+            "avg": "9888457085593/667333189315854336",
+            "losses": 28,
+            "se": 6.742933e-07,
+            "ties": 0,
+            "wins": 228
+          },
+          "recovered": 0.676863721
+        },
+        "stale": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 193,
+              "recovery": 0.209406161
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 48,
+              "recovery": 0.191368654
+            }
+          },
+          "gain": "16149710902891/667333189315854336",
+          "hurt": 2184,
+          "paired_equal": {
+            "avg": "-3379520959141/83416648664481792",
+            "losses": 241,
+            "se": 1.5538222e-06,
+            "ties": 0,
+            "wins": 15
+          },
+          "recovered": 0.205959307
+        },
+        "stale_mix": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 189,
+              "recovery": 0.453522967
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 48,
+              "recovery": 0.433809049
+            }
+          },
+          "gain": "11755437876903/222444396438618112",
+          "hurt": 592,
+          "paired_equal": {
+            "avg": "-1319927490885/111222198219309056",
+            "losses": 237,
+            "se": 4.591353e-07,
+            "ties": 0,
+            "wins": 19
+          },
+          "recovered": 0.449755762
+        }
+      },
+      "broadcast_bits": 7,
+      "events": 256,
+      "extra_control_bits": 4224,
+      "ideal": "73027/621502464",
+      "initial_setup": 955908096,
+      "readers": 32,
+      "sensor_bits": 168960,
+      "total_trials": 1280,
+      "unicast_bits": 217
+    },
+    "8": {
+      "arms": {
+        "alone": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 201,
+              "recovery": 0.544098135
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 48,
+              "recovery": 0.514136728
+            }
+          },
+          "gain": "10553739422705/166833297328963584",
+          "hurt": 89,
+          "paired_equal": {
+            "avg": "-537458849027/27805549554827264",
+            "losses": 249,
+            "se": 6.40533e-07,
+            "ties": 0,
+            "wins": 7
+          },
+          "recovered": 0.538372699
+        },
+        "equal": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 0,
+              "recovery": 0.70689252
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 0,
+              "recovery": 0.685870983
+            }
+          },
+          "gain": "13778492516867/166833297328963584",
+          "hurt": 19,
+          "paired_equal": {
+            "avg": "0",
+            "losses": 0,
+            "se": 0.0,
+            "ties": 256,
+            "wins": 0
+          },
+          "recovered": 0.702875436
+        },
+        "extra": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 64,
+              "recovery": 0.713129041
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 20,
+              "recovery": 0.692266935
+            }
+          },
+          "gain": "121941618379/1463449976569856",
+          "hurt": 18,
+          "paired_equal": {
+            "avg": "122851978339/166833297328963584",
+            "losses": 84,
+            "se": 1.155025e-07,
+            "ties": 0,
+            "wins": 172
+          },
+          "recovered": 0.709142424
+        },
+        "mixture": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 108,
+              "recovery": 0.690181439
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 44,
+              "recovery": 0.576236199
+            }
+          },
+          "gain": "13102810837975/166833297328963584",
+          "hurt": 85,
+          "paired_equal": {
+            "avg": "-15356401793/3791665848385536",
+            "losses": 152,
+            "se": 8.120809e-07,
+            "ties": 0,
+            "wins": 104
+          },
+          "recovered": 0.668407221
+        },
+        "shared": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 83,
+              "recovery": 0.732008523
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 40,
+              "recovery": 0.568295545
+            }
+          },
+          "gain": "13736317907009/166833297328963584",
+          "hurt": 125,
+          "paired_equal": {
+            "avg": "-7029101643/27805549554827264",
+            "losses": 123,
+            "se": 1.0268825e-06,
+            "ties": 0,
+            "wins": 133
+          },
+          "recovered": 0.700724004
+        },
+        "stale": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 197,
+              "recovery": 0.284033766
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 50,
+              "recovery": 0.251425902
+            }
+          },
+          "gain": "1815258184335/55611099109654528",
+          "hurt": 511,
+          "paired_equal": {
+            "avg": "-4166358981931/83416648664481792",
+            "losses": 247,
+            "se": 1.6123998e-06,
+            "ties": 0,
+            "wins": 9
+          },
+          "recovered": 0.277802609
+        },
+        "stale_mix": {
+          "by_source": {
+            "right": {
+              "events": 206,
+              "losses": 196,
+              "recovery": 0.506247119
+            },
+            "wrong": {
+              "events": 50,
+              "losses": 49,
+              "recovery": 0.468775812
+            }
+          },
+          "gain": "3261204124931/55611099109654528",
+          "hurt": 140,
+          "paired_equal": {
+            "avg": "-1997440071037/83416648664481792",
+            "losses": 245,
+            "se": 8.005839e-07,
+            "ties": 0,
+            "wins": 11
+          },
+          "recovered": 0.499086588
+        }
+      },
+      "broadcast_bits": 7,
+      "events": 256,
+      "extra_control_bits": 1056,
+      "ideal": "73027/621502464",
+      "initial_setup": 238977024,
+      "readers": 8,
+      "sensor_bits": 67584,
+      "total_trials": 512,
+      "unicast_bits": 49
+    }
+  }
+}
