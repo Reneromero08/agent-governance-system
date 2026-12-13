@@ -15,8 +15,11 @@ _ALIAS_CACHE: Optional[List[Tuple[str, str]]] = None
 
 
 def repo_root() -> Path:
+    # A Lab session can leave an empty .git mount point under THOUGHT/LAB.
+    # A checkout has a Git directory with HEAD or a linked checkout's gitfile.
     for a in Path(__file__).resolve().parents:
-        if (a / ".git").exists():
+        marker = a / ".git"
+        if marker.is_file() or (marker / "HEAD").is_file():
             return a
     raise RuntimeError("repo root (.git) not found")
 

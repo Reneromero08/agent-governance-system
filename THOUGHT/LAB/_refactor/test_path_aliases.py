@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sqlite3
 import unittest
+from unittest.mock import patch
 
 if __package__:
     from . import ags_graph as cli
@@ -10,6 +11,7 @@ else:
     import ags_graph as cli
 
 from _lib import env_paths
+from CAT_CAS._lib import paths as cat_paths
 
 graph = cli.graph
 LAB_MOVES = graph.LAB / "_refactor/path_aliases.json"
@@ -18,6 +20,16 @@ SCHEDULES = graph.CAT / "_lib/family10h_schedule_aliases.json"
 
 
 class RegisteredMoves(unittest.TestCase):
+    def test_cat_root_ignores_empty_lab_marker(self):
+        lab = graph.ROOT / graph.LAB
+        self.assertEqual(cat_paths.repo_root(), graph.ROOT)
+        self.assertEqual(cat_paths.eigen_buddy_rust(),
+                         lab / "EIGEN_HOLO/eigen_buddy/core/rust_ffi/target/release")
+        for marker in (graph.ROOT / ".git/HEAD", graph.ROOT / ".git"):
+            with patch.object(Path, "is_file", lambda p: p == marker), \
+                 patch.object(Path, "exists", lambda p: p in (lab / ".git", graph.ROOT / ".git")):
+                self.assertEqual(cat_paths.repo_root(), graph.ROOT)
+
     def test_all_routes(self):
         # Only the ledgers need digests for query_path. Include actual tracked
         # descendants so an empty directory cannot satisfy a graph lookup.
@@ -52,6 +64,7 @@ class RegisteredMoves(unittest.TestCase):
             with self.subTest(old=old):
                 dest = graph.CAT / schedules.get(new, cat.get(new, new))
                 self.assertTrue((graph.ROOT / dest).exists() and cli._indexed(db, dest))
+                self.assertEqual(cat_paths.resolve_path(old), graph.ROOT / dest)
                 self.assertEqual(cli.query_path(db, "CAT_CAS/" + old), str(dest))
 
     def test_missing_inputs_and_writer_destinations(self):
