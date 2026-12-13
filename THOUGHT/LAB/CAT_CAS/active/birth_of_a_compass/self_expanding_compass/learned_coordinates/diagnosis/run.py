@@ -17,7 +17,7 @@ def main():
     home = Path(__file__).resolve().parent
     if sys.argv[1:] != ["check"]:
         raise SystemExit("Use python -B run.py check")
-    for script in ("diagnostic", "predict", "propose", "commission", "score", "proof"):
+    for script in ("diagnostic", "predict", "propose", "commission", "score", "proof", "bind"):
         print("Replaying", script, flush=True)
         subprocess.run([sys.executable, "-B", "-s", script+".py", "check"], check=True, cwd=home)
     subprocess.run([sys.executable, "-B", "-s", "-m", "unittest", "-v", "test_diagnosis"],

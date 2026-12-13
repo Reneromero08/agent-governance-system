@@ -1,0 +1,110 @@
+{
+  "chain": "compass_omission -> compass_width",
+  "computed_output": {
+    "alarm_calls": "78",
+    "false_splits": "0",
+    "long_learned": "0",
+    "open_alarm": "3112",
+    "open_learned": "3112",
+    "probe_calls": "78",
+    "short_fixed": "16",
+    "short_gain": "640",
+    "short_learned": "656",
+    "short_missed": "96",
+    "short_sham": "32"
+  },
+  "inputs": {
+    "edge_pairs": "42",
+    "long_panels": "48",
+    "open_presentations": "120",
+    "short_pairs": "47"
+  },
+  "observations": [
+    {
+      "evidence_sha256": "9e841e49bfd8bf22beb96740c70cc6bb52b0d9e09257a23e75e2bd5562f176a9",
+      "mechanism_id": "compass_omission",
+      "method": "sealed_table",
+      "morphism_id": "compass_omission",
+      "outputs": {
+        "blocked_ceiling": "0",
+        "blocked_skips": "48",
+        "edge_correct": "42",
+        "graph_count": "120",
+        "short_ceiling": "752",
+        "short_correct": "47",
+        "short_rank": "41"
+      },
+      "source_sha256": "a3f7b28033a23436abe1ffd6600af2e44f84bf79a03a6a1dbe9cd6448d047f8f",
+      "theorem": "Diagnosis.omission"
+    },
+    {
+      "evidence_sha256": "8695530e43c5a688bfaa7216117f6ccf2940c7239c196f67e4fe45e58a659f9b",
+      "mechanism_id": "compass_width",
+      "method": "sealed_table",
+      "morphism_id": "compass_width",
+      "outputs": {
+        "alarm_calls": "78",
+        "false_splits": "0",
+        "long_learned": "0",
+        "open_alarm": "3112",
+        "open_learned": "3112",
+        "probe_calls": "78",
+        "short_fixed": "16",
+        "short_gain": "640",
+        "short_learned": "656",
+        "short_missed": "96",
+        "short_sham": "32"
+      },
+      "source_sha256": "a3f7b28033a23436abe1ffd6600af2e44f84bf79a03a6a1dbe9cd6448d047f8f",
+      "theorem": "Diagnosis.width"
+    }
+  ],
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "bound_certificate_sha256": "e26e2f5fe0fc45ff4302d17cf0ad49f6097d3740c0ce5c77ee3d63ac60905817",
+      "chain_certificate_sha256": "fd1ca4e18c9d0f5f41f70636766dd1b3048f2e9e6abe02228c238fcaa85a64da",
+      "chain_id": "compass_omission -> compass_width",
+      "chain_parent_receipt_hashes": [
+        "3025d300a08c18c6e6f1b2b6da871d91c069866e83fcd689f3cf2bff1b5a98da",
+        "96134ac6c29892492993d842f13a7ac3d4c34471fd68d38cbeaf5702266933f4"
+      ],
+      "combined_assumptions": [
+        "Measurements apply only to the archived cohorts and paired draft streams.",
+        "The omission count determines the shortest program only under the single-relation hypothesis. Graph transfer is empirical."
+      ],
+      "lean_lock_sha256": "e085afc8f33dc3ad8823414b8c74871ae6e7d08abc4c296f67297ec60b1d78f6",
+      "lean_status": "lean_kernel_verified",
+      "mechanisms": [
+        "compass_omission",
+        "compass_width"
+      ],
+      "opaque_laws": [],
+      "pipeline": "formalgen",
+      "point_status": "lean_kernel_verified",
+      "reused_proof_count": 2,
+      "scope": "equation_witness",
+      "stage": "compose_discover",
+      "unresolved_conditions": [],
+      "zero_search_assembled": true
+    },
+    "operation": "formalgen_certify_chain",
+    "parent_receipt_hash": "96134ac6c29892492993d842f13a7ac3d4c34471fd68d38cbeaf5702266933f4",
+    "post_sha256": "26f5b2685c5b5778839c3a4a0803c05e4f5877e85f73f90c06cce490bc2bc331",
+    "pre_sha256": "3b54f880b107667a35aacc440c621928a3c4543715ef0be1c7938ac9a69bd1fc",
+    "pure_catalytic": false,
+    "receipt_hash": "4cc501304c5603209e8073b9c5b637caeae752b0d973b21b08c7e090f6ae5aa5",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "equation_witness",
+  "transferred": {
+    "blocked_ceiling": "0",
+    "blocked_skips": "48",
+    "edge_correct": "42",
+    "graph_count": "120",
+    "short_ceiling": "752",
+    "short_correct": "47",
+    "short_rank": "41"
+  }
+}

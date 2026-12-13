@@ -1,0 +1,140 @@
+{
+  "compass_files_sha256": {
+    "self_expanding_compass/SHA256SUMS": "594c2bfe53b6af956ec4c0be4a84abbe7092694b1836357841407ba0b41be40d",
+    "self_expanding_compass/learned_coordinates/Coordinate.lean": "4e2d6939554a0e57113f0c9a300f606875c052a0052d5b6dc3a387b3839d2b84",
+    "self_expanding_compass/learned_coordinates/SHA256SUMS": "e8ed2a62033d168193760ba9369477ad41e90b0026c65c4f4345a10d0785a061",
+    "self_expanding_compass/learned_coordinates/decorrelated.holo": "1779a18d132975eae6330d131d9e326e59c86dd7d0a570cfb4f256c523cb5903",
+    "self_expanding_compass/learned_coordinates/diagnosis/Omission.lean": "a3f7b28033a23436abe1ffd6600af2e44f84bf79a03a6a1dbe9cd6448d047f8f",
+    "self_expanding_compass/learned_coordinates/diagnosis/PROTOCOL.md": "0624e4012b307649a83ea30549830a6aef814fadbfeea8b8e1c6be42259b02cf",
+    "self_expanding_compass/learned_coordinates/diagnosis/diagnosis.holo": "ce3c2e487c2cb82a173ef06bed9537aff9cd3463b8a4b82add0f58cf6b4bdd70",
+    "self_expanding_compass/learned_coordinates/diagnosis/diagnostic.py": "8b8af90735548bbc49f712d89aa8e6a58fb8c1efd9a81d6685a03548c9637cf2",
+    "self_expanding_compass/learned_coordinates/diagnosis/forecasts.json": "305627e826b5035b5e06d48e33749baa11c95724169ca865fa1f324dc3945985",
+    "self_expanding_compass/learned_coordinates/diagnosis/panels.py": "44e947e635fbdbab27828f8e708a54929b990e064edca266ba18917e6f969d9a",
+    "self_expanding_compass/learned_coordinates/diagnosis/practice.json": "ddfa37380f06bc0feea9fafa4dea02885356f362994f55ce1714af34121d1dfb",
+    "self_expanding_compass/learned_coordinates/diagnosis/predict.py": "c998b92035c4993d35583f35512ce91353f5b0b2d2da6b1c5b6fc81fcc0937f1",
+    "self_expanding_compass/learned_coordinates/diagnosis/proposals.json": "aedfbf46358e018a5d2312185e5f64081c53a303ffc2389a37c8401f33d9840d",
+    "self_expanding_compass/learned_coordinates/diagnosis/propose.py": "4c57dff7179c137dc497dc4c9567113850d54865633dd5355fe4356a5e4f5daf",
+    "self_expanding_compass/learned_coordinates/diagnosis/shared.py": "8966edb763cec20f6b50bc995413ed228ec4b1fe001ad1e4a0c400172de27cc4",
+    "self_expanding_compass/learned_coordinates/independence.holo": "d6703a70ac015805db2b48bc6bb7a7e6c8aae158ab4f7db2c8667c0666142965",
+    "self_expanding_compass/student.holo": "fdaffb67435ace3af83959720c2fd2461dbe7f94d442e0d537bbca33c4aeb3f3"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "1da02e15141e0570c7f4014d5d4d3fd1664b21bc5cf94061ec1ef301caef1073",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "compass_omission.mechanism.json",
+    "mechanism_id": "compass_omission",
+    "mechanism_receipt_hash": "9555b5240d4e4d1842446d99fe115867e934f054ffe45853729a8013ff3807f8",
+    "numerical_results": [
+      {
+        "actual": 47.0,
+        "description": "Measured short_correct",
+        "error": null,
+        "passed": true,
+        "predicted": 47.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "short_correct"
+      },
+      {
+        "actual": 42.0,
+        "description": "Measured edge_correct",
+        "error": null,
+        "passed": true,
+        "predicted": 42.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "edge_correct"
+      },
+      {
+        "actual": 48.0,
+        "description": "Measured blocked_skips",
+        "error": null,
+        "passed": true,
+        "predicted": 48.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "blocked_skips"
+      },
+      {
+        "actual": 752.0,
+        "description": "Measured short_ceiling",
+        "error": null,
+        "passed": true,
+        "predicted": 752.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "short_ceiling"
+      },
+      {
+        "actual": 0.0,
+        "description": "Measured blocked_ceiling",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "blocked_ceiling"
+      },
+      {
+        "actual": 41.0,
+        "description": "Measured short_rank",
+        "error": null,
+        "passed": true,
+        "predicted": 41.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "short_rank"
+      },
+      {
+        "actual": 120.0,
+        "description": "Measured graph_count",
+        "error": null,
+        "passed": true,
+        "predicted": 120.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "graph_count"
+      }
+    ],
+    "record_sha256": "afb62224e5f40ee0a43dfd124a1f9bb96505097238c1cf271ec9664b0212eb7e",
+    "upstream_receipt_hash": ""
+  },
+  "inputs": {
+    "edge_pairs": 42,
+    "long_panels": 48,
+    "open_presentations": 120,
+    "short_pairs": 47
+  },
+  "metrics": {
+    "blocked_ceiling": 0,
+    "blocked_skips": 48,
+    "edge_correct": 42,
+    "graph_count": 120,
+    "short_ceiling": 752,
+    "short_correct": 47,
+    "short_rank": 41
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "1da02e15141e0570c7f4014d5d4d3fd1664b21bc5cf94061ec1ef301caef1073",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "compass_omission.mechanism.json",
+      "mechanism_id": "compass_omission",
+      "mechanism_receipt_hash": "9555b5240d4e4d1842446d99fe115867e934f054ffe45853729a8013ff3807f8",
+      "numerical_tests_passed": 7,
+      "numerical_tests_run": 7,
+      "producer": "formalgen_evidence",
+      "record_sha256": "afb62224e5f40ee0a43dfd124a1f9bb96505097238c1cf271ec9664b0212eb7e"
+    },
+    "operation": "evidence_compass_omission",
+    "parent_receipt_hash": "9555b5240d4e4d1842446d99fe115867e934f054ffe45853729a8013ff3807f8",
+    "post_sha256": "0c93788f8b95a32ba3941dbd2dc66a51d79f9133b10b8cb9c33f32640ad56740",
+    "pre_sha256": "afb62224e5f40ee0a43dfd124a1f9bb96505097238c1cf271ec9664b0212eb7e",
+    "pure_catalytic": false,
+    "receipt_hash": "c07beb3ad55ca1275b6f7e0d7da25621a1de2114166e7df693d31550b96d7581",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

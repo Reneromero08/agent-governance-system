@@ -1,0 +1,185 @@
+{
+  "compass_files_sha256": {
+    "self_expanding_compass/Pulses.lean": "c0e5f3a387808d7922c87dd375224ea52535df9441429188bc5dfffcd4261c0c",
+    "self_expanding_compass/evaluation.py": "ce5cf005ef219452a36717dfcc6382bfdf06c0c6d9bfc706e7f2fd1b3917b113",
+    "self_expanding_compass/learned_coordinates/diagnosis/analysis_rules.py": "7a7b2195346cfcf241ebdc145af8a41e61d05c885a1bc281ebbc3302ffb49c59",
+    "self_expanding_compass/learned_coordinates/diagnosis/bind.py": "7c2ea1aedc9f7b5874ca8e4e40d70f00f1677af0e30dc1d5c1fbcb011acc3a59",
+    "self_expanding_compass/learned_coordinates/diagnosis/certificates.json": "d53764ec537c7f30e02051f12f54b9a7867dc0558ddd7f0a93babc51848f0d64",
+    "self_expanding_compass/learned_coordinates/diagnosis/commission.py": "e4e660e26a548679cb063755d7cbb7343aa43af70d59bc677e9fc4186520ad91",
+    "self_expanding_compass/learned_coordinates/diagnosis/learned.holo": "00624ce0383fc4a7e8162af0da51b64ca964c48921da4ee4bcc453049febe424",
+    "self_expanding_compass/learned_coordinates/diagnosis/measure.py": "6fa88ad5cf38844b4de1a300ae6733c94c5b44e91e0e1acf47a70d807fe87ef1",
+    "self_expanding_compass/learned_coordinates/diagnosis/other.holo": "42cca50c5431a87426f0b96215746ee98a82394cef797058ec83623fc6088149",
+    "self_expanding_compass/learned_coordinates/diagnosis/proof.json": "69ac568bf6736c759393fd858448eaf7005717858a6b20be4f5231e9b0e03cab",
+    "self_expanding_compass/learned_coordinates/diagnosis/proof.py": "b3683817fc51b7d6a896a6f09227d27336f894ae6b3532abcee8d9560e661626",
+    "self_expanding_compass/learned_coordinates/diagnosis/score.py": "e2a94be857b45c744ffc5472e01a742c0dcd3c75af61f864bc91ecbebbd29c63",
+    "self_expanding_compass/learned_coordinates/diagnosis/scores.json": "fb5eedea14d423c0cf18a29a59dcb8ddfa5494774cf31c451cf7e27d1aa4a60f",
+    "self_expanding_compass/learned_coordinates/diagnosis/sham.holo": "518276ead5aece998c0627135d18ba6196b29088adf4aa5d37c919868d0f0235",
+    "self_expanding_compass/verifier.py": "48fd01fe6ec2bfefc73b69ea791ddfc1e7c68d0b106683cc6797caf3474f0de2"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "83e137f7896cfae74ad9fc3fd6b8aac391ef0b29f231c94b5175c8a91547f094",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "compass_width.mechanism.json",
+    "mechanism_id": "compass_width",
+    "mechanism_receipt_hash": "4fd805c2553389a00b757e992720a664bce7a193bcb5f9f9147045affae6ffdd",
+    "numerical_results": [
+      {
+        "actual": 656.0,
+        "description": "Measured short_learned",
+        "error": null,
+        "passed": true,
+        "predicted": 656.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "short_learned"
+      },
+      {
+        "actual": 16.0,
+        "description": "Measured short_fixed",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "short_fixed"
+      },
+      {
+        "actual": 32.0,
+        "description": "Measured short_sham",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "short_sham"
+      },
+      {
+        "actual": 640.0,
+        "description": "Measured short_gain",
+        "error": null,
+        "passed": true,
+        "predicted": 640.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "short_gain"
+      },
+      {
+        "actual": 96.0,
+        "description": "Measured short_missed",
+        "error": null,
+        "passed": true,
+        "predicted": 96.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "short_missed"
+      },
+      {
+        "actual": 0.0,
+        "description": "Measured long_learned",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "long_learned"
+      },
+      {
+        "actual": 3112.0,
+        "description": "Measured open_learned",
+        "error": null,
+        "passed": true,
+        "predicted": 3112.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "open_learned"
+      },
+      {
+        "actual": 3112.0,
+        "description": "Measured open_alarm",
+        "error": null,
+        "passed": true,
+        "predicted": 3112.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "open_alarm"
+      },
+      {
+        "actual": 78.0,
+        "description": "Measured probe_calls",
+        "error": null,
+        "passed": true,
+        "predicted": 78.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "probe_calls"
+      },
+      {
+        "actual": 78.0,
+        "description": "Measured alarm_calls",
+        "error": null,
+        "passed": true,
+        "predicted": 78.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "alarm_calls"
+      },
+      {
+        "actual": 0.0,
+        "description": "Measured false_splits",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "false_splits"
+      }
+    ],
+    "record_sha256": "d786744685777c70482c0c87cbee290ec34494adb294f7fa3329f404168c6062",
+    "upstream_receipt_hash": "c07beb3ad55ca1275b6f7e0d7da25621a1de2114166e7df693d31550b96d7581"
+  },
+  "inputs": {
+    "blocked_ceiling": 0,
+    "blocked_skips": 48,
+    "edge_correct": 42,
+    "graph_count": 120,
+    "short_ceiling": 752,
+    "short_correct": 47,
+    "short_rank": 41
+  },
+  "metrics": {
+    "alarm_calls": 78,
+    "false_splits": 0,
+    "long_learned": 0,
+    "open_alarm": 3112,
+    "open_learned": 3112,
+    "probe_calls": 78,
+    "short_fixed": 16,
+    "short_gain": 640,
+    "short_learned": 656,
+    "short_missed": 96,
+    "short_sham": 32
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "83e137f7896cfae74ad9fc3fd6b8aac391ef0b29f231c94b5175c8a91547f094",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "compass_width.mechanism.json",
+      "mechanism_id": "compass_width",
+      "mechanism_receipt_hash": "4fd805c2553389a00b757e992720a664bce7a193bcb5f9f9147045affae6ffdd",
+      "numerical_tests_passed": 11,
+      "numerical_tests_run": 11,
+      "producer": "formalgen_evidence",
+      "record_sha256": "d786744685777c70482c0c87cbee290ec34494adb294f7fa3329f404168c6062"
+    },
+    "operation": "evidence_compass_width",
+    "parent_receipt_hash": "4fd805c2553389a00b757e992720a664bce7a193bcb5f9f9147045affae6ffdd",
+    "post_sha256": "bccc04c344ad413e09c35bf3239cb8881d232e7849c961e432254fc4855309d3",
+    "pre_sha256": "d786744685777c70482c0c87cbee290ec34494adb294f7fa3329f404168c6062",
+    "pure_catalytic": false,
+    "receipt_hash": "1bda9d157f583ab07a3e77633a4b002bda5337c40904cbe5e8c8685c7ca155b2",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

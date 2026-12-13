@@ -9,7 +9,9 @@ BRANCH_STATUS: OPEN
 OFF_MOONSHOT: anonymous finite binary response panels, software only
 """
 from itertools import combinations
+from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from shared import HOME, digest, read
 from commission import PROPOSALS
@@ -50,6 +52,24 @@ class Diagnosis(unittest.TestCase):
         raw = (HOME/"Omission.lean").read_text()
         with self.assertRaisesRegex(ValueError, "Changed theorem"):
             certify(raw.replace("\u2264 limit", "< limit"))
+
+    def test_observation_binding(self):
+        from bind import FILES
+        from formalgen import assemble_domain_chain_proof
+        from formalgen.loader import mechanism_from_json
+        models = [mechanism_from_json(path) for path in FILES]
+        chain = assemble_domain_chain_proof(models)
+        self.assertEqual(chain.scope, "equation_witness")
+        self.assertEqual([v["theorem"] for v in chain.observations],
+                         ["Diagnosis.omission", "Diagnosis.width"])
+        original = Path.read_bytes
+        for name in ("diagnosis.holo", "forecasts.json", "scores.json", "sham.holo",
+                     "evidence_compass_width.json"):
+            def changed(path):
+                return original(path) + (b" " if path == HOME/name else b"")
+            with self.subTest(name=name), patch.object(Path, "read_bytes", changed):
+                with self.assertRaisesRegex(ValueError, "Changed Compass artifact"):
+                    assemble_domain_chain_proof(models)
 
     def test_hidden_fields(self):
         with self.assertRaisesRegex(ValueError, "Unexpected diagnostic"):

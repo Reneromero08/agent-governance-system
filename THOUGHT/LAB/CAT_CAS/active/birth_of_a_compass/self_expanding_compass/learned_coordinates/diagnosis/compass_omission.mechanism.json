@@ -1,0 +1,150 @@
+{
+  "mechanism_id": "compass_omission",
+  "title": "Omission decisions on matched panels",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learned_coordinates/diagnosis/Omission.lean",
+  "entry_object": "cohorts",
+  "exit_object": "diagnosis",
+  "objects": [
+    {
+      "object_id": "cohorts",
+      "description": "Matched devices by comparison, full-length panels and fresh open graph presentations. The two matched cohorts overlap.",
+      "fields": [
+        {
+          "name": "short_pairs",
+          "label": "short_pairs",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "matched_device_count"},
+          "lower": 47,
+          "upper": 47
+        },
+        {
+          "name": "edge_pairs",
+          "label": "edge_pairs",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "matched_device_count"},
+          "lower": 42,
+          "upper": 42
+        },
+        {
+          "name": "long_panels",
+          "label": "long_panels",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count"},
+          "lower": 48,
+          "upper": 48
+        },
+        {
+          "name": "open_presentations",
+          "label": "open_presentations",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count"},
+          "lower": 120,
+          "upper": 120
+        }
+      ],
+      "witness": {
+        "short_pairs": 47,
+        "edge_pairs": 42,
+        "long_panels": 48,
+        "open_presentations": 120
+      }
+    },
+    {
+      "object_id": "diagnosis",
+      "description": "Correct directional decisions, overlength skips, legal ceilings and stable rank on the short members. Carry the open graph count separately.",
+      "fields": [
+        {
+          "name": "short_correct",
+          "label": "short_correct",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "matched_device_count"},
+          "lower": 47,
+          "upper": 47
+        },
+        {
+          "name": "edge_correct",
+          "label": "edge_correct",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "matched_device_count"},
+          "lower": 42,
+          "upper": 42
+        },
+        {
+          "name": "blocked_skips",
+          "label": "blocked_skips",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count"},
+          "lower": 48,
+          "upper": 48
+        },
+        {
+          "name": "short_ceiling",
+          "label": "short_ceiling",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 752,
+          "upper": 752
+        },
+        {
+          "name": "blocked_ceiling",
+          "label": "blocked_ceiling",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 0,
+          "upper": 0
+        },
+        {
+          "name": "short_rank",
+          "label": "short_rank",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "stable_rank"},
+          "lower": 41,
+          "upper": 41
+        },
+        {
+          "name": "graph_count",
+          "label": "graph_count",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count"},
+          "lower": 120,
+          "upper": 120
+        }
+      ],
+      "witness": {
+        "short_correct": 47,
+        "edge_correct": 42,
+        "blocked_skips": 48,
+        "short_ceiling": 752,
+        "blocked_ceiling": 0,
+        "short_rank": 41,
+        "graph_count": 120
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "compass_omission",
+      "src": "cohorts",
+      "dst": "diagnosis",
+      "law_expr": "Compare forecast calls on paired panels and check the union of all stable subsets by exhaustive enumeration.",
+      "provenance": "assumed",
+      "domain_proof_id": "Diagnosis.omission",
+      "assumptions": [
+        "Measurements apply only to the archived cohorts and paired draft streams.",
+        "The omission count determines the shortest program only under the single-relation hypothesis. Graph transfer is empirical."
+      ],
+      "nonzero_guards": [
+        "short_correct <= short_pairs",
+        "4 * short_correct >= 3 * short_pairs",
+        "edge_correct <= edge_pairs",
+        "4 * edge_correct >= 3 * edge_pairs",
+        "blocked_skips == long_panels",
+        "short_ceiling == 16 * short_pairs",
+        "blocked_ceiling == 0",
+        "short_rank <= short_pairs",
+        "graph_count == open_presentations"
+      ]
+    }
+  ]
+}
