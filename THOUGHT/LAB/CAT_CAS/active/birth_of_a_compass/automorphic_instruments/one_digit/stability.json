@@ -1,0 +1,580 @@
+{
+  "comparisons": 756,
+  "examples": [
+    {
+      "first_three_ticks": 1242989003,
+      "indices": [
+        27,
+        28
+      ],
+      "r_gap": 0.0008540188588312958,
+      "x": [
+        786749469,
+        1336711215,
+        2713712343
+      ],
+      "y": [
+        765748626,
+        2579700218,
+        3090395431
+      ]
+    },
+    {
+      "first_three_ticks": 775405967,
+      "indices": [
+        29,
+        30
+      ],
+      "r_gap": 0.00018936434616989573,
+      "x": [
+        817341915,
+        1752905576,
+        2510786704
+      ],
+      "y": [
+        591333757,
+        1658898450,
+        3286192671
+      ]
+    },
+    {
+      "first_three_ticks": 68885300,
+      "indices": [
+        1,
+        9
+      ],
+      "r_gap": 0.8465598546433171,
+      "x": [
+        579239156,
+        2025726509,
+        2983532987
+      ],
+      "y": [
+        612984017,
+        1997551775,
+        2914647687
+      ]
+    }
+  ],
+  "panels": {
+    "extended": {
+      "joint": {
+        "competitions": 1740,
+        "complete": true,
+        "first_break": 14974452,
+        "gate": {
+          "ordered": true,
+          "pair": [
+            26,
+            27
+          ],
+          "points": [
+            [
+              817341915,
+              1752905576,
+              2525761156
+            ],
+            [
+              817355319,
+              1752916773,
+              2495761154
+            ]
+          ],
+          "ticks": 14974452
+        },
+        "n": 30,
+        "rival": {
+          "changed": 34442649,
+          "coordinate": 2,
+          "ordered": true,
+          "original": 68884983,
+          "other": 6,
+          "pair": [
+            8,
+            25
+          ],
+          "partner": 34442651,
+          "points": [
+            [
+              595763078,
+              2014772886,
+              2931869171
+            ],
+            [
+              612984017,
+              1997551775,
+              2897426520
+            ],
+            [
+              595763078,
+              2014772886,
+              2966311820
+            ]
+          ],
+          "side": 1,
+          "sign": 1,
+          "ticks": 17221167
+        },
+        "safe_ticks": 14974451
+      },
+      "refit": {
+        "competitions": 1740,
+        "complete": true,
+        "first_break": 14974456,
+        "gate": {
+          "ordered": true,
+          "pair": [
+            26,
+            27
+          ],
+          "points": [
+            [
+              817341915,
+              1752905576,
+              2525761160
+            ],
+            [
+              817355291,
+              1752916750,
+              2495761159
+            ]
+          ],
+          "ticks": 14974456
+        },
+        "n": 30,
+        "rival": {
+          "changed": 34442650,
+          "coordinate": 2,
+          "ordered": true,
+          "original": 68885040,
+          "other": 6,
+          "pair": [
+            8,
+            25
+          ],
+          "partner": 34442650,
+          "points": [
+            [
+              595763038,
+              2014772802,
+              2931869142
+            ],
+            [
+              612984017,
+              1997551775,
+              2897426492
+            ],
+            [
+              595763038,
+              2014772802,
+              2966311792
+            ]
+          ],
+          "side": 1,
+          "sign": 1,
+          "ticks": 17221195
+        },
+        "safe_ticks": 14974455
+      },
+      "two": {
+        "competitions": 1740,
+        "complete": true,
+        "first_break": 14974422,
+        "gate": {
+          "ordered": true,
+          "pair": [
+            26,
+            27
+          ],
+          "points": [
+            [
+              817341915,
+              1752905576,
+              2525761126
+            ],
+            [
+              817355309,
+              1752916787,
+              2495761125
+            ]
+          ],
+          "ticks": 14974422
+        },
+        "n": 30,
+        "rival": {
+          "changed": 34442650,
+          "coordinate": 2,
+          "ordered": true,
+          "original": 68885040,
+          "other": 6,
+          "pair": [
+            8,
+            25
+          ],
+          "partner": 34442650,
+          "points": [
+            [
+              595763038,
+              2014772802,
+              2931869142
+            ],
+            [
+              612984017,
+              1997551775,
+              2897426492
+            ],
+            [
+              595763038,
+              2014772802,
+              2966311792
+            ]
+          ],
+          "side": 1,
+          "sign": 1,
+          "ticks": 17221195
+        },
+        "safe_ticks": 14974421
+      },
+      "wide": {
+        "competitions": 1740,
+        "complete": true,
+        "first_break": 14974452,
+        "gate": {
+          "ordered": true,
+          "pair": [
+            26,
+            27
+          ],
+          "points": [
+            [
+              817341915,
+              1752905576,
+              2525761156
+            ],
+            [
+              817355319,
+              1752916773,
+              2495761154
+            ]
+          ],
+          "ticks": 14974452
+        },
+        "n": 30,
+        "rival": {
+          "changed": 34442649,
+          "coordinate": 2,
+          "ordered": true,
+          "original": 68884983,
+          "other": 6,
+          "pair": [
+            8,
+            25
+          ],
+          "partner": 34442651,
+          "points": [
+            [
+              595763078,
+              2014772886,
+              2931869171
+            ],
+            [
+              612984017,
+              1997551775,
+              2897426520
+            ],
+            [
+              595763078,
+              2014772886,
+              2966311820
+            ]
+          ],
+          "side": 1,
+          "sign": 1,
+          "ticks": 17221167
+        },
+        "safe_ticks": 14974451
+      }
+    },
+    "primary": {
+      "joint": {
+        "competitions": 1300,
+        "complete": true,
+        "first_break": 14998519,
+        "gate": {
+          "ordered": true,
+          "pair": [
+            9,
+            17
+          ],
+          "points": [
+            [
+              928352149,
+              2185159735,
+              2499089208
+            ],
+            [
+              928350626,
+              2185158823,
+              2469089207
+            ]
+          ],
+          "ticks": 14998519
+        },
+        "n": 26,
+        "rival": {
+          "changed": 34442649,
+          "coordinate": 2,
+          "ordered": true,
+          "original": 68884983,
+          "other": 6,
+          "pair": [
+            8,
+            25
+          ],
+          "partner": 34442651,
+          "points": [
+            [
+              595763078,
+              2014772886,
+              2931869171
+            ],
+            [
+              612984017,
+              1997551775,
+              2897426520
+            ],
+            [
+              595763078,
+              2014772886,
+              2966311820
+            ]
+          ],
+          "side": 1,
+          "sign": 1,
+          "ticks": 17221167
+        },
+        "safe_ticks": 14998518
+      },
+      "refit": {
+        "competitions": 1300,
+        "complete": true,
+        "first_break": 14998445,
+        "gate": {
+          "ordered": true,
+          "pair": [
+            9,
+            17
+          ],
+          "points": [
+            [
+              928352149,
+              2185159735,
+              2499089134
+            ],
+            [
+              928350665,
+              2185159050,
+              2469089133
+            ]
+          ],
+          "ticks": 14998445
+        },
+        "n": 26,
+        "rival": {
+          "changed": 34442650,
+          "coordinate": 2,
+          "ordered": true,
+          "original": 68885040,
+          "other": 6,
+          "pair": [
+            8,
+            25
+          ],
+          "partner": 34442650,
+          "points": [
+            [
+              595763038,
+              2014772802,
+              2931869142
+            ],
+            [
+              612984017,
+              1997551775,
+              2897426492
+            ],
+            [
+              595763038,
+              2014772802,
+              2966311792
+            ]
+          ],
+          "side": 1,
+          "sign": 1,
+          "ticks": 17221195
+        },
+        "safe_ticks": 14998444
+      },
+      "two": {
+        "competitions": 1300,
+        "complete": true,
+        "first_break": 14998504,
+        "gate": {
+          "ordered": true,
+          "pair": [
+            9,
+            17
+          ],
+          "points": [
+            [
+              928352149,
+              2185159735,
+              2499089193
+            ],
+            [
+              928350668,
+              2185158902,
+              2469089192
+            ]
+          ],
+          "ticks": 14998504
+        },
+        "n": 26,
+        "rival": {
+          "changed": 34442650,
+          "coordinate": 2,
+          "ordered": true,
+          "original": 68885040,
+          "other": 6,
+          "pair": [
+            8,
+            25
+          ],
+          "partner": 34442650,
+          "points": [
+            [
+              595763038,
+              2014772802,
+              2931869142
+            ],
+            [
+              612984017,
+              1997551775,
+              2897426492
+            ],
+            [
+              595763038,
+              2014772802,
+              2966311792
+            ]
+          ],
+          "side": 1,
+          "sign": 1,
+          "ticks": 17221195
+        },
+        "safe_ticks": 14998503
+      },
+      "wide": {
+        "competitions": 1300,
+        "complete": true,
+        "first_break": 14998533,
+        "gate": {
+          "ordered": true,
+          "pair": [
+            7,
+            24
+          ],
+          "points": [
+            [
+              1739719347,
+              2248717033,
+              3059126188
+            ],
+            [
+              1739720404,
+              2248717194,
+              3089126190
+            ]
+          ],
+          "ticks": 14998533
+        },
+        "n": 26,
+        "rival": {
+          "changed": 34442649,
+          "coordinate": 2,
+          "ordered": true,
+          "original": 68884983,
+          "other": 6,
+          "pair": [
+            8,
+            25
+          ],
+          "partner": 34442651,
+          "points": [
+            [
+              595763078,
+              2014772886,
+              2931869171
+            ],
+            [
+              612984017,
+              1997551775,
+              2897426520
+            ],
+            [
+              595763078,
+              2014772886,
+              2966311820
+            ]
+          ],
+          "side": 1,
+          "sign": 1,
+          "ticks": 17221167
+        },
+        "safe_ticks": 14998532
+      }
+    }
+  },
+  "proof": {
+    "dependencies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lock_sha256": "4654e4756f642b04bc6cafb2bd05dd3dee45f92803fd040bf8701fd360fea3ad",
+    "sha256": "dcb9078b383d4e62addef8ad2fd7098dee604a7d12bfce52c518ba7cf333718a",
+    "status": "lean_kernel_verified"
+  },
+  "scope": "Integer perturbations of recorded triples. Independent of physical realizability.",
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hardening/strict_match.py": "543041ccf27e86e1dcacf6f92aedd94d38f38ed4e8ac0a9a5dcc90f699e95fa5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../hidden_41/nodes41.py": "ca70303026283faf3453de600e0f63901e1b8cd04ed40ab6da59286d78468428",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_150_160/ambiguity.py": "c411deee398587d4360cf2c2021fdcdaf24b9578cbe120e08f775973c6b96a52",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "../spectral_170_178/guess170.py": "67dd9ff20770303b5ea44766cdca2dd4a0e514e3d7e2546e7a97647ff68deb33",
+    "JOINT.md": "1d6440f24e15ac160db1fad093f72779b7fd10368910dda3f3ddb1d42b70daca",
+    "NEIGHBORS.md": "3424155d47ee1ed5f6c9081a87451c9a41d1071e78528d32985cb745f0a73425",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "Rival.lean": "dcb9078b383d4e62addef8ad2fd7098dee604a7d12bfce52c518ba7cf333718a",
+    "append192.py": "48643eb180d67b27daf1ab55f941176b6bcf3ee0f87be121e2fd24931920b0f0",
+    "band192.py": "062d01b244d64b8689fb533a67fc28be6944ab04d2d42203f52ac1012505504a",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "extra192.py": "6588139ef96bc2f7521cccb00b2577bfc694fd727e382e4d4bc7ef9ca37506e1",
+    "forecast192.py": "e4bfc16a213f8a7f68499a71964f4d0244926b9ebd5b58b4f4162dc343c82788",
+    "rival.py": "1b7141100776fb39320572e643e92408ddd99cb1a797c61832de8f1b442f5c4d",
+    "stability192.py": "67f0fa731f33938382fbfe29dd3eeb2d32710566125759c81c238fd05a18da18",
+    "t192_catalogue.json": "172ce4c98369dbb9aeceed15adeb7065e5b3633a24104ec070ca5b47749e0f19",
+    "t192_matches.json": "8da2bfd0e64b5e130a72c693dc121ea0d9b3e169ba0fd7b6e1196b7525b3812a",
+    "t192_predictions.json": "bbc55c89590e472309808c74b2de542c49f59ddef5d575f827ee2512b25add49",
+    "t192_waves.json": "47cb74ae1287da90de96159f56d5a7c607876f169df25ed786c28fc83797a110",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "x192_catalogue.json": "55d3e7555274144e41b1c92117170aa465b0f2ab5d9d7c48019532edc70c0bef",
+    "x192_matches.json": "95c2ea86f98cb7897fcaabc2bca7546b2813fdcf9eecb05ccc38335de73bee30",
+    "x192_predictions.json": "2edc08e0c67ed76dc48d28c6d031c6c69449df3511e746cf99a51e4132e6c6ea",
+    "x192_waves.json": "eab5d76ee5151c53d45cce22367e6cba8433c00589c6b45ce629ca2bedf18352"
+  }
+}
