@@ -192,6 +192,17 @@ open decisions. See the [figure](one_digit/BAND218.png), [sampling
 diagnostic](one_digit/PHASE_RESULT218.md), [verification](one_digit/REPLAY218.md)
 and [next registration](one_digit/TRANSFER220.md).
 
+[The 220–222 test](one_digit/BAND220.md) matched 30 of 34 states.
+All 30 passed the independent fourth check, and 28 met all
+fit requirements. A separate search recovered all four missing
+states. In a [local test](one_digit/BOUNDED220.md) on 203 earlier states,
+a fixed cutoff separated 203 centers from 406 close neighbors.
+On 39 states [the full range at 41](one_digit/BAND220.png) was still
+possible. Under wider uncertainty [the Compass](one_digit/DISCLOSURE220.md)
+resolved 48 of 59 eligible questions against 29 for the
+equal-request control. See the [replay](one_digit/REPLAY220.md)
+and [next registration](one_digit/TRANSFER222.md).
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can

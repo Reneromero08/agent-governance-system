@@ -160,6 +160,17 @@ open decisions. See the [figure](BAND218.png), [sampling
 diagnostic](PHASE_RESULT218.md), [verification](REPLAY218.md)
 and [next registration](TRANSFER220.md).
 
+[The 220–222 test](BAND220.md) matched 30 of 34 states.
+All 30 passed the independent fourth check, and 28 met all
+fit requirements. A separate search recovered all four missing
+states. In a [local test](BOUNDED220.md) on 203 earlier states,
+a fixed cutoff separated 203 centers from 406 close neighbors.
+On 39 states [the full range at 41](BAND220.png) was still
+possible. Under wider uncertainty [the Compass](DISCLOSURE220.md)
+resolved 48 of 59 eligible questions against 29 for the
+equal-request control. See the [replay](REPLAY220.md)
+and [next registration](TRANSFER222.md).
+
 ## What the observer gets
 
 * Twelve labeled prime coefficients through 37, each at six
