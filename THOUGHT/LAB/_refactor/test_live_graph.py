@@ -16,6 +16,11 @@ else:
 
 
 class SymbolPolicyTests(unittest.TestCase):
+    def setUp(self):
+        sample = patch.object(engines, "memory_pressure", return_value=None)
+        sample.start()
+        self.addCleanup(sample.stop)
+
     def test_calls_key_excludes_only_data_and_reports(self):
         source = {"code.py": "v1", ".gitignore": "rules", "Proof.lean": "proof"}
         key = engines.call_generation(source, {})
@@ -94,6 +99,60 @@ class SymbolPolicyTests(unittest.TestCase):
             engines.refresh_calls(None, old)
         run.assert_not_called()
         record.assert_not_called()
+
+
+class MemorySchedulingTests(unittest.TestCase):
+    def test_linux_full_stalls_and_missing_telemetry(self):
+        psi = "some avg10=90 avg60=50 total=80\nfull avg10=3 avg60=2 total=40\n"
+        with patch.object(Path, "read_text", side_effect=[OSError(), psi]):
+            self.assertEqual(engines.memory_pressure(), (Path("/proc/pressure/memory"), 40, 3, 2))
+        with patch.object(Path, "read_text", side_effect=OSError):
+            self.assertIsNone(engines.memory_pressure())
+            self.assertFalse(engines.defer_index("calls", {"peak_kib": 500}, None))
+
+    def test_full_stall_requires_new_events_and_a_current_trend(self):
+        before = ("user", 10, 3, 2)
+        for sample in (before, ("user", 15, 1, 2), ("other", 15, 3, 2), ("user", 15, 0, 0)):
+            with patch.object(engines, "memory_pressure", return_value=sample):
+                self.assertFalse(engines.defer_index("docs", {}, before))
+
+    def test_measured_headroom_preserves_publication(self):
+        old = {"generation": "last", "slot": 0, "peak_kib": 2048}
+        with patch.object(engines, "record") as record, \
+             patch.object(engines, "memory_pressure", return_value=None), \
+             patch.object(Path, "read_text", side_effect=["MemAvailable: 2047 kB", "MemAvailable: 2048 kB"]):
+            self.assertTrue(engines.defer_index("semantic", old, None))
+            self.assertFalse(engines.defer_index("semantic", old, None))
+            record.assert_called_once()
+            saved = record.call_args.args[1]
+            self.assertTrue(old.items() <= saved.items())
+            self.assertIn("pressure", saved)
+
+    def test_metadata_only_refresh_keeps_previous_worker_peak(self):
+        # Boundary verification already ran a small Git subprocess.
+        with patch.object(engines, "record") as record, \
+             patch("resource.getrusage", return_value=SimpleNamespace(ru_maxrss=20)):
+            engines.publish("docs", {}, "new", {"peak_kib": 2048}, worker_ran=False)
+            self.assertEqual(record.call_args.args[1]["peak_kib"], 2048)
+
+    def test_next_timer_resumes_without_changing_call_index_during_stalls(self):
+        samples = [("user", 10, 1, 2), ("user", 11, 3, 2), ("user", 50, 1, 2), ("user", 50, 1, 2)]
+        with patch.object(engines, "memory_pressure", side_effect=samples), \
+             patch.object(engines, "call_inputs", return_value=("fresh", {}, b"")), \
+             patch.object(engines, "call_index", return_value={"nodes": 5}) as run, \
+             patch.object(engines, "record") as record, \
+             patch("resource.getrusage", return_value=SimpleNamespace(ru_maxrss=512)):
+            engines.refresh_calls(None, {"generation": "old"})
+            run.assert_not_called()
+            saved = record.call_args.args[1]
+            self.assertEqual(saved["generation"], "old")
+            self.assertIn("pressure", saved)
+            engines.refresh_calls(None, saved)
+            run.assert_called_once()
+            published = record.call_args.args[1]
+            self.assertEqual(published["generation"], "fresh")
+            self.assertEqual(published["peak_kib"], 512)
+            self.assertNotIn("pressure", published)
 
 
 class LiveTests(unittest.TestCase):

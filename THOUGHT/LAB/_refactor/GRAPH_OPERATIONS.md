@@ -27,6 +27,18 @@ ignore rules and mounted Gitlink paths. A commit alone, a Markdown edit or a
 new JSON result does not trigger a calls rebuild. The full graph, Semble and
 XERJ keep their own inputs.
 
+Before launching an optional index worker, AGS compares available memory with
+that worker's last measured peak RSS. It also checks Linux memory pressure
+before and after scanning the inputs. A new full memory stall counts when the
+10-second average is positive and at least the 60-second average. Either
+insufficient headroom or active stalls defer the build to the next timer.
+`ags-graph status` shows the reason. The published index stays in place and
+queries still check hashes. Missing measurements are skipped.
+
+CPU use alone never defers a build. The watcher, searches and running jobs
+continue normally. This admission check cannot predict a sudden allocation
+after a worker starts.
+
 Only the native calls worker overlays its read-only view of the root
 `.gitignore` with additional exclusions for `.md`, `.json` and `.jsonl`.
 This avoids interpreting result keys as calls. Native symbol counts and
@@ -65,6 +77,24 @@ existing publication path. Inspect health with `ags-graph status`,
 `journalctl --user -u 'ags-graph*' -n 20`. To pause without removing data,
 stop the three timers and the file watcher with
 `systemctl --user stop 'ags-graph-index@*.timer' ags-graph.service`.
+
+## Heavy Lab jobs
+
+On this Ubuntu host, give a long compute job its own transient scope so it
+doesn't share the desktop agent's process group. For example, from the Lab
+with the project environment and managed disk scratch already set up, run
+
+```bash
+systemd-run --user --scope --quiet --collect --slice=background.slice -- \
+  python3 -B -m pytest -p no:cacheprovider -q _refactor/test_live_graph.py
+```
+
+Replace the command after `--` with the job. This preserves the working
+directory, environment and exit status. The host's background slice can use
+idle cores and yields CPU share to apps under contention. It has no CPU or
+memory ceiling here. Check the scope in `/proc/self/cgroup` from the child.
+Linux can select the job separately under memory pressure. Other processes
+can still be affected. Already running agents stay in their original groups.
 
 ## Manual snapshots
 

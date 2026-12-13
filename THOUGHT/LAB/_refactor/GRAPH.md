@@ -38,4 +38,5 @@ document which decisions, measurements and reports were checked.
 
 - [Queries, evidence and the vault](GRAPH_USAGE.md) · [Cross-project results](CONNECTIONS.md)
 - [Installation and refresh](GRAPH_OPERATIONS.md) · [Manual snapshots](GRAPH_OPERATIONS.md#manual-snapshots)
+- [Running heavy jobs alongside the desktop](GRAPH_OPERATIONS.md#heavy-lab-jobs)
 - [Compass replay results](COMPASS_REPLAYS.md) · [Graph benchmarks and repair history](GRAPH_BENCHMARKS.md)

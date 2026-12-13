@@ -294,19 +294,72 @@ def call_inputs(live):
     return call_generation(files, pins), pins, source_rules(files)
 
 
+def memory_pressure():
+    """Read the user slice monitored by oomd, or host PSI outside systemd."""
+    if not sys.platform.startswith("linux"):
+        return None
+    uid = os.getuid()
+    group = Path(f"/sys/fs/cgroup/user.slice/user-{uid}.slice/user@{uid}.service")
+    for path in (group / "memory.pressure", Path("/proc/pressure/memory")):
+        try:
+            row = next(s for s in path.read_text().splitlines() if s.startswith("full "))
+            fields = dict(pair.split("=") for pair in row.split()[1:])
+            return path, int(fields["total"]), float(fields["avg10"]), float(fields["avg60"])
+        except (OSError, StopIteration, KeyError, ValueError):
+            continue
+    return None
+
+
+def defer_index(name, old, start):
+    """Only delay new background work. Never poll, throttle or stop a running job."""
+    reason = None
+    peak = old.get("peak_kib", 0)
+    if peak:
+        try:
+            lines = Path("/proc/meminfo").read_text().splitlines()
+            available = next(int(s.split()[1]) for s in lines if s.startswith("MemAvailable:"))
+            if available < peak:
+                reason = "available memory below previous worker peak"
+        except (OSError, StopIteration, IndexError, ValueError):
+            pass
+    now = memory_pressure()
+    if start and now and start[0] == now[0]:
+        # Demand both a new full stall during this scan and a non-falling trend.
+        _, total, recent, baseline = now
+        if total > start[1] and recent > 0 and recent >= baseline:
+            reason = "active memory stalls"
+    if reason is None:
+        return False
+    record(name, dict(old, deferred=int(time.time()), pressure=reason))
+    print(f"{name}: {reason}. Retrying on the next timer.", flush=True)
+    return True
+
+
+def publish(name, summary, generation, old, *, worker_ran=True):
+    # Each timer invokes a fresh Linux process. Keep the last child measurement
+    # across metadata-only updates that start no index worker.
+    import resource
+    peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss if worker_ran else 0
+    record(name, dict(summary, generation=generation, updated=int(time.time()),
+                      format=index_format(name), peak_kib=peak or old.get("peak_kib", 0)))
+
+
 def refresh_calls(live, old):
     """One fresh retry after a preserved publication. Never spin on a busy tree."""
+    start = memory_pressure()
     generation, pins, rules = call_inputs(live)
     for attempt in range(2):
         if index_current("calls", old, generation):
             return
+        if defer_index("calls", old, start):
+            return
         summary = call_index(pins, rules)
         if summary is not None:
-            record("calls", dict(summary, generation=generation, updated=int(time.time()),
-                                 format=index_format("calls")))
+            publish("calls", summary, generation, old)
             print("calls", summary, flush=True)
             return
         old = dict(old, deferred=int(time.time()), retries=old.get("retries", 0) + 1)
+        old.pop("pressure", None)
         record("calls", old)
         if attempt:
             break
@@ -316,6 +369,7 @@ def refresh_calls(live, old):
         for _ in range(4):
             time.sleep(25)
             previous = generation
+            start = memory_pressure()
             generation, pins, rules = call_inputs(live)
             if generation == previous:
                 break
@@ -336,10 +390,14 @@ def refresh(name):
         old = read_state().get(name, {})
         if name == "calls":
             return refresh_calls(live_graph, old)
+        start = memory_pressure()
         generation, files, _ = snapshot(live_graph)
         if index_current(name, old, generation):
             return
+        worker_ran = True
         if name == "semantic":
+            if defer_index(name, old, start):
+                return
             summary = sem_run(dict(files=files, slot=old.get("slot")))
         elif name == "docs":
             keep = {p: sha for p, sha in files.items() if p.endswith(".md") and p != "AGENTS.md"}
@@ -363,6 +421,9 @@ def refresh(name):
                     rows.append(row)
                     if indexed.get(path) != sha:
                         changed.append(row)
+                worker_ran = bool(changed)
+                if changed and defer_index(name, old, start):
+                    return
                 if changed and docs_run(dict(rows=changed)) != len(changed):
                     raise ValueError("Incomplete document update")
                 db.executemany("DELETE FROM excerpts WHERE path=?", [(p,) for p,h in cached.items()
@@ -373,8 +434,7 @@ def refresh(name):
                                                  if keep.get(p) == h))
         else:
             raise ValueError("Unknown index")
-        record(name, dict(summary, generation=generation, updated=int(time.time()),
-                          format=index_format(name)))
+        publish(name, summary, generation, old, worker_ran=worker_ran)
         print(name, summary, flush=True)
 
 

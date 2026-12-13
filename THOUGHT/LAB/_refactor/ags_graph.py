@@ -53,7 +53,7 @@ def status(db):
             count = state.get("files_indexed", 0)
         condition = "synced" if engines.index_current(name, state, generation) else "refresh pending"
         if state.get("deferred") and condition != "synced":
-            condition = "previous index retained, retry scheduled"
+            condition = state.get("pressure", "previous index retained") + ", retry scheduled"
             if state.get("retries"):
                 condition += f" ({state['retries']} deferrals)"
         yield f"{title} · {count} files · {condition}"
