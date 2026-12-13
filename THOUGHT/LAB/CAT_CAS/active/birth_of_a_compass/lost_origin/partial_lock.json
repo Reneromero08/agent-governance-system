@@ -1,0 +1,10 @@
+{
+  "hashes": {
+    "PARTIAL.md": "f44acd0c6f853d194b0cfc1970f7193774301bee7e8649b4fac30cf2cd3f2041",
+    "freeze_partial.py": "dda6fdad7afa67c84c9f14141c0787cc2debc1c9aa5c7fc75207209704f89498",
+    "new_paths.jsonl": "4ef73a25b836665bece2d3230c68eb59d00b266991f1e6f7068901a8a20d32bd",
+    "partial_observer.py": "868fb3536e9cf633a669e59886853c633433b565ddbbf1748c8afe73f6c4b763",
+    "scores.json": "db409836789d6a87d1015db653f74ce53dd45cccdae73eb882a4ec0776c21338"
+  },
+  "paths": 1056
+}
