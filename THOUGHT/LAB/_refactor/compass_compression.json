@@ -1,0 +1,1149 @@
+{
+  "fresh": {
+    "cases": {
+      "balanced": {
+        "2048": {
+          "compressed": {
+            "alarms": 128,
+            "available": "823/7062528",
+            "gain": "1196803275169/10427081083060224",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.984964019
+          },
+          "full_and_exact": {
+            "alarms": 128,
+            "available": "823/7062528",
+            "gain": "1196801136457/10427081083060224",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.984962258
+          },
+          "paired_mean": 2.05111e-10,
+          "paired_se": 6.613431e-09,
+          "ties": 0,
+          "wins": 67
+        },
+        "256": {
+          "compressed": {
+            "alarms": 128,
+            "available": "823/7062528",
+            "gain": "94970595361/947916462096384",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.859764368
+          },
+          "full_and_exact": {
+            "alarms": 128,
+            "available": "823/7062528",
+            "gain": "522627534877/5213540541530112",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.860240488
+          },
+          "paired_mean": -5.5482525e-08,
+          "paired_se": 5.1683299e-08,
+          "ties": 0,
+          "wins": 59
+        },
+        "stopped": {
+          "compressed": {
+            "alarms": 128,
+            "available": "823/7062528",
+            "gain": "912013511075/10427081083060224",
+            "mean_bits": 17292.0,
+            "mean_informative": 131.0,
+            "mean_laps": 131.0,
+            "median_laps": 128.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.750583251
+          },
+          "full_and_exact": {
+            "alarms": 128,
+            "available": "823/7062528",
+            "gain": "151539342901/1737846847176704",
+            "mean_bits": 17127.0,
+            "mean_informative": 129.75,
+            "mean_laps": 129.75,
+            "median_laps": 128.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.748297418
+          },
+          "paired_mean": 2.66369241e-07,
+          "paired_se": 2.72795063e-07,
+          "ties": 0,
+          "wins": 76
+        }
+      },
+      "even": {
+        "2048": {
+          "compressed": {
+            "alarms": 128,
+            "available": "47/441408",
+            "gain": "12418423271/118489557762048",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.984302803
+          },
+          "full_and_exact": {
+            "alarms": 128,
+            "available": "47/441408",
+            "gain": "364290450587/3475693694353408",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.984347931
+          },
+          "paired_mean": -4.805172e-09,
+          "paired_se": 5.894326e-09,
+          "ties": 0,
+          "wins": 57
+        },
+        "256": {
+          "compressed": {
+            "alarms": 128,
+            "available": "47/441408",
+            "gain": "954091933847/10427081083060224",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.859349474
+          },
+          "full_and_exact": {
+            "alarms": 128,
+            "available": "47/441408",
+            "gain": "159070400191/1737846847176704",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.859647126
+          },
+          "paired_mean": -3.1693174e-08,
+          "paired_se": 4.2701749e-08,
+          "ties": 0,
+          "wins": 69
+        },
+        "stopped": {
+          "compressed": {
+            "alarms": 128,
+            "available": "47/441408",
+            "gain": "131269247647/1737846847176704",
+            "mean_bits": 15609.0,
+            "mean_informative": 118.25,
+            "mean_laps": 118.25,
+            "median_laps": 128.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.709404335
+          },
+          "full_and_exact": {
+            "alarms": 128,
+            "available": "47/441408",
+            "gain": "395032441919/5213540541530112",
+            "mean_bits": 15675.0,
+            "mean_informative": 118.75,
+            "mean_laps": 118.75,
+            "median_laps": 128.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.711610505
+          },
+          "paired_mean": -2.34907347e-07,
+          "paired_se": 2.3351339e-07,
+          "ties": 0,
+          "wins": 72
+        }
+      },
+      "healthy": {
+        "2048": {
+          "compressed": {
+            "alarms": 0,
+            "available": "0",
+            "gain": "0",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 128,
+            "positive": 0,
+            "recovery": null
+          },
+          "full_and_exact": {
+            "alarms": 0,
+            "available": "0",
+            "gain": "0",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 128,
+            "positive": 0,
+            "recovery": null
+          },
+          "paired_mean": 0.0,
+          "paired_se": 0.0,
+          "ties": 128,
+          "wins": 0
+        },
+        "256": {
+          "compressed": {
+            "alarms": 0,
+            "available": "0",
+            "gain": "0",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 128,
+            "positive": 0,
+            "recovery": null
+          },
+          "full_and_exact": {
+            "alarms": 0,
+            "available": "0",
+            "gain": "0",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 128,
+            "positive": 0,
+            "recovery": null
+          },
+          "paired_mean": 0.0,
+          "paired_se": 0.0,
+          "ties": 128,
+          "wins": 0
+        },
+        "stopped": {
+          "compressed": {
+            "alarms": 0,
+            "available": "0",
+            "gain": "0",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 128,
+            "positive": 0,
+            "recovery": null
+          },
+          "full_and_exact": {
+            "alarms": 0,
+            "available": "0",
+            "gain": "0",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 128,
+            "positive": 0,
+            "recovery": null
+          },
+          "paired_mean": 0.0,
+          "paired_se": 0.0,
+          "ties": 128,
+          "wins": 0
+        }
+      },
+      "local": {
+        "2048": {
+          "compressed": {
+            "alarms": 104,
+            "available": "7/606936",
+            "gain": "76665210283/10427081083060224",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 128,
+            "positive": 104,
+            "recovery": 0.637500366
+          },
+          "full_and_exact": {
+            "alarms": 106,
+            "available": "7/606936",
+            "gain": "4125336977/548793741213696",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 128,
+            "positive": 106,
+            "recovery": 0.651771157
+          },
+          "paired_mean": -1.64589905e-07,
+          "paired_se": 1.03976078e-07,
+          "ties": 22,
+          "wins": 45
+        },
+        "256": {
+          "compressed": {
+            "alarms": 3,
+            "available": "7/606936",
+            "gain": "-36887003/137198435303424",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 128,
+            "positive": 0,
+            "recovery": -0.023311438
+          },
+          "full_and_exact": {
+            "alarms": 4,
+            "available": "7/606936",
+            "gain": "-1434004243/5213540541530112",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 128,
+            "positive": 0,
+            "recovery": -0.023848581
+          },
+          "paired_mean": 6.195047e-09,
+          "paired_se": 1.2898504e-08,
+          "ties": 124,
+          "wins": 2
+        },
+        "stopped": {
+          "compressed": {
+            "alarms": 104,
+            "available": "7/606936",
+            "gain": "392455685/81461570961408",
+            "mean_bits": 178662.0,
+            "mean_informative": 1353.5,
+            "mean_laps": 1353.5,
+            "median_laps": 1344.0,
+            "n": 128,
+            "positive": 93,
+            "recovery": 0.41771753
+          },
+          "full_and_exact": {
+            "alarms": 106,
+            "available": "7/606936",
+            "gain": "3146103109/651692567691264",
+            "mean_bits": 175692.0,
+            "mean_informative": 1331.0,
+            "mean_laps": 1331.0,
+            "median_laps": 1344.0,
+            "n": 128,
+            "positive": 94,
+            "recovery": 0.418576692
+          },
+          "paired_mean": -9.909011e-09,
+          "paired_se": 1.16440968e-07,
+          "ties": 22,
+          "wins": 44
+        }
+      },
+      "mild": {
+        "2048": {
+          "compressed": {
+            "alarms": 128,
+            "available": "47/1765632",
+            "gain": "15690145753/651692567691264",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.904454124
+          },
+          "full_and_exact": {
+            "alarms": 128,
+            "available": "47/1765632",
+            "gain": "251175594331/10427081083060224",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.904934241
+          },
+          "paired_mean": -1.2780402e-08,
+          "paired_se": 8.33433e-09,
+          "ties": 0,
+          "wins": 57
+        },
+        "256": {
+          "compressed": {
+            "alarms": 44,
+            "available": "47/1765632",
+            "gain": "8315896257/1737846847176704",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 128,
+            "positive": 44,
+            "recovery": 0.17976283
+          },
+          "full_and_exact": {
+            "alarms": 44,
+            "available": "47/1765632",
+            "gain": "2313658649/473958231048192",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 128,
+            "positive": 44,
+            "recovery": 0.183384045
+          },
+          "paired_mean": -9.6394449e-08,
+          "paired_se": 1.3844172e-07,
+          "ties": 83,
+          "wins": 14
+        },
+        "stopped": {
+          "compressed": {
+            "alarms": 128,
+            "available": "47/1765632",
+            "gain": "6644139967/434461711794176",
+            "mean_bits": 53295.0,
+            "mean_informative": 403.75,
+            "mean_laps": 403.75,
+            "median_laps": 352.0,
+            "n": 128,
+            "positive": 126,
+            "recovery": 0.574499423
+          },
+          "full_and_exact": {
+            "alarms": 128,
+            "available": "47/1765632",
+            "gain": "2806959415/182931247071232",
+            "mean_bits": 52899.0,
+            "mean_informative": 400.75,
+            "mean_laps": 400.75,
+            "median_laps": 352.0,
+            "n": 128,
+            "positive": 126,
+            "recovery": 0.576435304
+          },
+          "paired_mean": -5.1531914e-08,
+          "paired_se": 1.12524377e-07,
+          "ties": 0,
+          "wins": 56
+        }
+      },
+      "odd": {
+        "2048": {
+          "compressed": {
+            "alarms": 128,
+            "available": "47/441408",
+            "gain": "1094426194907/10427081083060224",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.985748377
+          },
+          "full_and_exact": {
+            "alarms": 128,
+            "available": "47/441408",
+            "gain": "1094432217883/10427081083060224",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.985753802
+          },
+          "paired_mean": -5.77628e-10,
+          "paired_se": 6.774759e-09,
+          "ties": 0,
+          "wins": 65
+        },
+        "256": {
+          "compressed": {
+            "alarms": 128,
+            "available": "47/441408",
+            "gain": "319385335793/3475693694353408",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.86300998
+          },
+          "full_and_exact": {
+            "alarms": 128,
+            "available": "47/441408",
+            "gain": "958541649683/10427081083060224",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.863357328
+          },
+          "paired_mean": -3.6984684e-08,
+          "paired_se": 4.6782218e-08,
+          "ties": 0,
+          "wins": 63
+        },
+        "stopped": {
+          "compressed": {
+            "alarms": 128,
+            "available": "47/441408",
+            "gain": "32740607371/434461711794176",
+            "mean_bits": 15246.0,
+            "mean_informative": 115.5,
+            "mean_laps": 115.5,
+            "median_laps": 128.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.70774623
+          },
+          "full_and_exact": {
+            "alarms": 128,
+            "available": "47/441408",
+            "gain": "261639093065/3475693694353408",
+            "mean_bits": 15147.0,
+            "mean_informative": 114.75,
+            "mean_laps": 114.75,
+            "median_laps": 128.0,
+            "n": 128,
+            "positive": 128,
+            "recovery": 0.706974063
+          },
+          "paired_mean": 8.2218379e-08,
+          "paired_se": 1.48089817e-07,
+          "ties": 0,
+          "wins": 77
+        }
+      }
+    },
+    "forecasts_sha256": "1f7f1cafdca88e54e83583c9e2528f0640249872614af0fff7126a2c556b4a5e",
+    "panels": [
+      1200000,
+      1200127
+    ],
+    "sessions": 768
+  },
+  "geometry": {
+    "126": {
+      "rank": 1
+    },
+    "2048": {
+      "update_bytes": 180224
+    },
+    "34": {
+      "index_plus_update_bytes": 5040,
+      "max_fisher": 0.996408927,
+      "min_fisher": 0.996208567
+    },
+    "507": {
+      "index_plus_update_bytes": 48712,
+      "max_fisher": 1.0,
+      "min_fisher": 1.0
+    }
+  },
+  "replay": {
+    "cases": {
+      "balanced": {
+        "2048": {
+          "compressed": {
+            "alarms": 32,
+            "available": "2975/25895936",
+            "gain": "73740122297/651692567691264",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.984930822
+          },
+          "full_and_exact": {
+            "alarms": 32,
+            "available": "2975/25895936",
+            "gain": "147463605103/1303385135382528",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.984819697
+          },
+          "paired_mean": 1.2766365e-08,
+          "paired_se": 1.2721751e-08,
+          "ties": 0,
+          "wins": 16
+        },
+        "256": {
+          "compressed": {
+            "alarms": 32,
+            "available": "2975/25895936",
+            "gain": "259158327169/2606770270765056",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.865380394
+          },
+          "full_and_exact": {
+            "alarms": 32,
+            "available": "2975/25895936",
+            "gain": "32427764755/325846283845632",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.866261243
+          },
+          "paired_mean": -1.01194522e-07,
+          "paired_se": 1.07566049e-07,
+          "ties": 0,
+          "wins": 14
+        },
+        "stopped": {
+          "compressed": {
+            "alarms": 32,
+            "available": "2975/25895936",
+            "gain": "72520486705/868923423588352",
+            "mean_bits": 16764.0,
+            "mean_informative": 127.0,
+            "mean_laps": 127.0,
+            "median_laps": 128.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.726480311
+          },
+          "full_and_exact": {
+            "alarms": 32,
+            "available": "2975/25895936",
+            "gain": "218313699611/2606770270765056",
+            "mean_bits": 16764.0,
+            "mean_informative": 127.0,
+            "mean_laps": 127.0,
+            "median_laps": 128.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.728992186
+          },
+          "paired_mean": -2.88571457e-07,
+          "paired_se": 2.86905368e-07,
+          "ties": 0,
+          "wins": 16
+        }
+      },
+      "even": {
+        "2048": {
+          "compressed": {
+            "alarms": 32,
+            "available": "47/441408",
+            "gain": "34153254667/325846283845632",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.984377472
+          },
+          "full_and_exact": {
+            "alarms": 32,
+            "available": "47/441408",
+            "gain": "91092389775/868923423588352",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.98456169
+          },
+          "paired_mean": -1.9615073e-08,
+          "paired_se": 1.2875231e-08,
+          "ties": 0,
+          "wins": 13
+        },
+        "256": {
+          "compressed": {
+            "alarms": 32,
+            "available": "47/441408",
+            "gain": "59650166951/651692567691264",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.859629355
+          },
+          "full_and_exact": {
+            "alarms": 32,
+            "available": "47/441408",
+            "gain": "238603776535/2606770270765056",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.859640555
+          },
+          "paired_mean": -1.19256e-09,
+          "paired_se": 8.9938822e-08,
+          "ties": 0,
+          "wins": 14
+        },
+        "stopped": {
+          "compressed": {
+            "alarms": 32,
+            "available": "47/441408",
+            "gain": "99830157607/1303385135382528",
+            "mean_bits": 15708.0,
+            "mean_informative": 119.0,
+            "mean_laps": 119.0,
+            "median_laps": 96.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.719335237
+          },
+          "full_and_exact": {
+            "alarms": 32,
+            "available": "47/441408",
+            "gain": "199123228939/2606770270765056",
+            "mean_bits": 15444.0,
+            "mean_informative": 117.0,
+            "mean_laps": 117.0,
+            "median_laps": 96.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.717400225
+          },
+          "paired_mean": 2.06035139e-07,
+          "paired_se": 4.89832514e-07,
+          "ties": 0,
+          "wins": 19
+        }
+      },
+      "healthy": {
+        "2048": {
+          "compressed": {
+            "alarms": 0,
+            "available": "0",
+            "gain": "0",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 32,
+            "positive": 0,
+            "recovery": null
+          },
+          "full_and_exact": {
+            "alarms": 0,
+            "available": "0",
+            "gain": "0",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 32,
+            "positive": 0,
+            "recovery": null
+          },
+          "paired_mean": 0.0,
+          "paired_se": 0.0,
+          "ties": 32,
+          "wins": 0
+        },
+        "256": {
+          "compressed": {
+            "alarms": 0,
+            "available": "0",
+            "gain": "0",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 32,
+            "positive": 0,
+            "recovery": null
+          },
+          "full_and_exact": {
+            "alarms": 0,
+            "available": "0",
+            "gain": "0",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 32,
+            "positive": 0,
+            "recovery": null
+          },
+          "paired_mean": 0.0,
+          "paired_se": 0.0,
+          "ties": 32,
+          "wins": 0
+        },
+        "stopped": {
+          "compressed": {
+            "alarms": 0,
+            "available": "0",
+            "gain": "0",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 32,
+            "positive": 0,
+            "recovery": null
+          },
+          "full_and_exact": {
+            "alarms": 0,
+            "available": "0",
+            "gain": "0",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 32,
+            "positive": 0,
+            "recovery": null
+          },
+          "paired_mean": 0.0,
+          "paired_se": 0.0,
+          "ties": 32,
+          "wins": 0
+        }
+      },
+      "local": {
+        "2048": {
+          "compressed": {
+            "alarms": 28,
+            "available": "7/606936",
+            "gain": "630210135/78993038508032",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 32,
+            "positive": 28,
+            "recovery": 0.691737662
+          },
+          "full_and_exact": {
+            "alarms": 29,
+            "available": "7/606936",
+            "gain": "21711138197/2606770270765056",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 32,
+            "positive": 29,
+            "recovery": 0.722145469
+          },
+          "paired_mean": -3.50703609e-07,
+          "paired_se": 3.33807073e-07,
+          "ties": 3,
+          "wins": 11
+        },
+        "256": {
+          "compressed": {
+            "alarms": 4,
+            "available": "7/606936",
+            "gain": "-748512221/651692567691264",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 32,
+            "positive": 0,
+            "recovery": -0.099586618
+          },
+          "full_and_exact": {
+            "alarms": 3,
+            "available": "7/606936",
+            "gain": "-2057623141/2606770270765056",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 32,
+            "positive": 0,
+            "recovery": -0.068439674
+          },
+          "paired_mean": -3.59228335e-07,
+          "paired_se": 3.36803863e-07,
+          "ties": 28,
+          "wins": 1
+        },
+        "stopped": {
+          "compressed": {
+            "alarms": 28,
+            "available": "7/606936",
+            "gain": "3622525633/1303385135382528",
+            "mean_bits": 145860.0,
+            "mean_informative": 1105.0,
+            "mean_laps": 1105.0,
+            "median_laps": 1152.0,
+            "n": 32,
+            "positive": 21,
+            "recovery": 0.240981421
+          },
+          "full_and_exact": {
+            "alarms": 29,
+            "available": "7/606936",
+            "gain": "5253626527/1303385135382528",
+            "mean_bits": 150084.0,
+            "mean_informative": 1137.0,
+            "mean_laps": 1137.0,
+            "median_laps": 1152.0,
+            "n": 32,
+            "positive": 24,
+            "recovery": 0.349487213
+          },
+          "paired_mean": -1.251434323e-06,
+          "paired_se": 6.9972083e-07,
+          "ties": 3,
+          "wins": 9
+        }
+      },
+      "mild": {
+        "2048": {
+          "compressed": {
+            "alarms": 32,
+            "available": "47/1765632",
+            "gain": "3946888171/162923141922816",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.91006912
+          },
+          "full_and_exact": {
+            "alarms": 32,
+            "available": "47/1765632",
+            "gain": "5264460555/217230855897088",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.91040513
+          },
+          "paired_mean": -8.944372e-09,
+          "paired_se": 1.5125663e-08,
+          "ties": 0,
+          "wins": 14
+        },
+        "256": {
+          "compressed": {
+            "alarms": 9,
+            "available": "47/1765632",
+            "gain": "4287033293/1303385135382528",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 32,
+            "positive": 9,
+            "recovery": 0.123562426
+          },
+          "full_and_exact": {
+            "alarms": 9,
+            "available": "47/1765632",
+            "gain": "2852545341/868923423588352",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 32,
+            "positive": 9,
+            "recovery": 0.123325642
+          },
+          "paired_mean": 6.303035e-09,
+          "paired_se": 3.7842845e-08,
+          "ties": 23,
+          "wins": 4
+        },
+        "stopped": {
+          "compressed": {
+            "alarms": 32,
+            "available": "47/1765632",
+            "gain": "8913428935/651692567691264",
+            "mean_bits": 59136.0,
+            "mean_informative": 448.0,
+            "mean_laps": 448.0,
+            "median_laps": 352.0,
+            "n": 32,
+            "positive": 30,
+            "recovery": 0.513812152
+          },
+          "full_and_exact": {
+            "alarms": 32,
+            "available": "47/1765632",
+            "gain": "611999243/45732811767808",
+            "mean_bits": 59136.0,
+            "mean_informative": 448.0,
+            "mean_laps": 448.0,
+            "median_laps": 352.0,
+            "n": 32,
+            "positive": 30,
+            "recovery": 0.502719018
+          },
+          "paired_mean": 2.95292185e-07,
+          "paired_se": 2.00218808e-07,
+          "ties": 0,
+          "wins": 15
+        }
+      },
+      "odd": {
+        "2048": {
+          "compressed": {
+            "alarms": 32,
+            "available": "47/441408",
+            "gain": "136730184145/1303385135382528",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.985221719
+          },
+          "full_and_exact": {
+            "alarms": 32,
+            "available": "47/441408",
+            "gain": "273504137795/2606770270765056",
+            "mean_bits": 270336.0,
+            "mean_informative": 2048.0,
+            "mean_laps": 2048.0,
+            "median_laps": 2048.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.985379411
+          },
+          "paired_mean": -1.6790703e-08,
+          "paired_se": 1.3873147e-08,
+          "ties": 0,
+          "wins": 11
+        },
+        "256": {
+          "compressed": {
+            "alarms": 32,
+            "available": "47/441408",
+            "gain": "81103519227/868923423588352",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.876598124
+          },
+          "full_and_exact": {
+            "alarms": 32,
+            "available": "47/441408",
+            "gain": "81067997705/868923423588352",
+            "mean_bits": 33792.0,
+            "mean_informative": 256.0,
+            "mean_laps": 256.0,
+            "median_laps": 256.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.876214194
+          },
+          "paired_mean": 4.0879922e-08,
+          "paired_se": 5.4643138e-08,
+          "ties": 0,
+          "wins": 20
+        },
+        "stopped": {
+          "compressed": {
+            "alarms": 32,
+            "available": "47/441408",
+            "gain": "202262270627/2606770270765056",
+            "mean_bits": 15312.0,
+            "mean_informative": 116.0,
+            "mean_laps": 116.0,
+            "median_laps": 112.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.72870955
+          },
+          "full_and_exact": {
+            "alarms": 32,
+            "available": "47/441408",
+            "gain": "6125607413/78993038508032",
+            "mean_bits": 15312.0,
+            "mean_informative": 116.0,
+            "mean_laps": 116.0,
+            "median_laps": 112.0,
+            "n": 32,
+            "positive": 32,
+            "recovery": 0.728287209
+          },
+          "paired_mean": 4.4969823e-08,
+          "paired_se": 9.8479625e-08,
+          "ties": 0,
+          "wins": 21
+        }
+      }
+    },
+    "forecasts_sha256": "aa262b90f0aa07dc8b588563dd105458ff969dcd82828addb3cb952831744332",
+    "panels": [
+      0,
+      31
+    ],
+    "sessions": 192
+  },
+  "sources": {
+    "frozen.json": "d05677e3e83445201160d1aa16d9bbdc9ccd17b66ea92a82e1ad5fbf4fd0bcc4",
+    "score_repair.py": "3a07f9818bc66453ae19db21a1440bca7b3ee040da731b5153c604d793d5d174",
+    "scores.json": "08dc6154303fae50a94b7ea21ab8ddc33d8ccb0702f4170f07235a02b323bbdc"
+  }
+}

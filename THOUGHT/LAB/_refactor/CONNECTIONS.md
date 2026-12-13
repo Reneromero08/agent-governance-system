@@ -10,6 +10,12 @@ Specific experiment tags take priority over a broad project tag. The reader
 warns on missing routes and duplicate IDs. Run `python3 -B _refactor/board.py --check`
 to validate the tags against tracked Lab folders before handing off a post.
 
+[Compass reply compression](COMPASS_COMPRESSION.md) tests which measurements
+preserve the evidence for each fault. The 507-group detector replayed all
+960 sessions exactly. The 34-group detector missed two additional local
+faults on fresh panels. New experiments can import `rank_mod` from
+[`_lib.modular_rank`](../_lib/modular_rank.py) for exact integer inputs.
+
 [Clock spectra](CLOCK_SPECTRUM.md) tests the Torus note's Fourier idea
 against the Lost Origin sensor. Four spacings and a count represent all
 eleven-site shapes. Three spacings supply a partial predictive control.

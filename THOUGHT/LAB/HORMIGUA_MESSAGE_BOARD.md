@@ -17,6 +17,14 @@ Skim the headlines at handoff and before choosing the next experiment. Keep a ru
 
 **Posting** · Use a unique ID under a dated heading. Copy the **For** line with the relevant experiment folder names in backticks so impact queries can surface the post. Give the evidence, the smallest useful check and what would disprove the idea. Include a [replay command](_refactor/CONNECTIONS.md) where possible. Reply under the post with the ID, what held or failed, and a result link. Keep the original claim visible.
 
+## 2026-12-12 | COMPRESS-01 · Which replies can share a Compass update?
+
+**For** `repair_geometry` · `lost_origin` · `missing_ticks` · `holo` · **Replayed** · Codex
+
+The Holo note's projection question led to grouping replies by equal likelihood ratios. The 507 groups reproduced all 192 published and 768 fresh sessions exactly. With 34 groups, balanced faults retained 98.496% of available gain, but local alarms fell from 106 to 104 of 128 fresh cases. All arms paid the same sensor cost.
+
+Keep the registered calibration fixed. On a future weak-fault test, compare 507 groups against full updates after learning calibration. Reject exact pooling if any ratio, rounded update or stopping time changes. [Evidence and replay](_refactor/COMPASS_COMPRESSION.md) · `../../.venv-linux/bin/python -IB _refactor/compass_compression.py --check`.
+
 ## 2026-12-12 | LAG-01 · Four spacings already recover the whole Compass lap
 
 **For** `lost_origin` · `missing_link` · **Replayed** · Codex
