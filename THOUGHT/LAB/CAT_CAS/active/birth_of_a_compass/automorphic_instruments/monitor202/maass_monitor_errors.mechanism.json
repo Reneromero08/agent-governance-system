@@ -1,0 +1,94 @@
+{
+  "mechanism_id": "maass_monitor_errors",
+  "title": "Apply the correction with either sign and compare to the catalogue",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/Monitor.lean",
+  "entry_object": "comparison",
+  "exit_object": "errors",
+  "objects": [
+    {
+      "object_id": "comparison",
+      "description": "Frozen outer estimate, independent catalogue coefficient and predicted correction at 47.",
+      "fields": [
+        {
+          "name": "outer47",
+          "label": "maass_monitor_outer47",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "grid47",
+          "label": "maass_monitor_grid47",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "delta47",
+          "label": "maass_monitor_delta47",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -16,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "outer47": "6239554430676133/4503599627370496",
+        "grid47": "779941400559299/562949953421312",
+        "delta47": "192708233438273/18446744073709551616"
+      }
+    },
+    {
+      "object_id": "errors",
+      "description": "Signed errors for the original, corrected and reversed estimates at 47.",
+      "fields": [
+        {
+          "name": "baseerr",
+          "label": "maass_monitor_baseerr",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -48,
+          "upper": 48
+        },
+        {
+          "name": "minuserr",
+          "label": "maass_monitor_minuserr",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -48,
+          "upper": 48
+        },
+        {
+          "name": "pluserr",
+          "label": "maass_monitor_pluserr",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -48,
+          "upper": 48
+        }
+      ],
+      "witness": {
+        "baseerr": "23226201741/4503599627370496",
+        "minuserr": "-97573711107137/18446744073709551616",
+        "pluserr": "287842755769409/18446744073709551616"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "maass_monitor_errors",
+      "src": "comparison",
+      "dst": "errors",
+      "law_expr": "baseerr = outer47 - grid47; minuserr = (outer47 - delta47) - grid47; pluserr = (outer47 + delta47) - grid47",
+      "provenance": "derived",
+      "domain_proof_id": "Monitor.errors",
+      "assumptions": [
+        "Read saved binary64 inputs as exact rationals. The catalogue is a numerical reference."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

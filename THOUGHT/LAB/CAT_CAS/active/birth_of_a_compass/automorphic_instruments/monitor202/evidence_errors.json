@@ -1,0 +1,130 @@
+{
+  "direct": {
+    "laws": {
+      "dependencies": {
+        "cancel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "errors": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "projection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "scale": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "squares": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threshold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "6da47b9e5d4b049e58a3a085c24ba2443ee6972452295367572bde30e5607db9",
+      "sha256": "8ca57e3f431afcae938aecc9659ff209a6745deaa3a8f415b640b46d772692a1",
+      "status": "lean_kernel_verified"
+    },
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "8b3e413a4e8297a59ff13c478dcf8bb19080842f7c30f064425243178635fda7",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "maass_monitor_errors.mechanism.json",
+    "mechanism_id": "maass_monitor_errors",
+    "mechanism_receipt_hash": "4b55040a1048ab2be63e40433f2656ef72a115b9a7ac2f5064223c482063161d",
+    "numerical_results": [
+      {
+        "actual": 62.0,
+        "description": "Replay of cases",
+        "error": null,
+        "passed": true,
+        "predicted": 62.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "cases"
+      },
+      {
+        "actual": 31.0,
+        "description": "Replay of projections",
+        "error": null,
+        "passed": true,
+        "predicted": 31.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "projections"
+      }
+    ],
+    "record_sha256": "9521cc45c500a33b3422c46d53b4860a02032e6c8a90036f6f7b5fb941ebf22c",
+    "upstream_receipt_hash": ""
+  },
+  "metrics": {
+    "cases": 62,
+    "projections": 31
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "8b3e413a4e8297a59ff13c478dcf8bb19080842f7c30f064425243178635fda7",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "maass_monitor_errors.mechanism.json",
+      "mechanism_id": "maass_monitor_errors",
+      "mechanism_receipt_hash": "4b55040a1048ab2be63e40433f2656ef72a115b9a7ac2f5064223c482063161d",
+      "numerical_tests_passed": 2,
+      "numerical_tests_run": 2,
+      "producer": "formalgen_evidence",
+      "record_sha256": "9521cc45c500a33b3422c46d53b4860a02032e6c8a90036f6f7b5fb941ebf22c"
+    },
+    "operation": "evidence_maass_monitor_errors",
+    "parent_receipt_hash": "4b55040a1048ab2be63e40433f2656ef72a115b9a7ac2f5064223c482063161d",
+    "post_sha256": "687d6b758c1bba8a26b7927454643821ba200621143f1db7e818d28b24131ad8",
+    "pre_sha256": "9521cc45c500a33b3422c46d53b4860a02032e6c8a90036f6f7b5fb941ebf22c",
+    "pure_catalytic": false,
+    "receipt_hash": "42fab38bbac437728deac97394469fd1b2fe935ae36d85733673905d8f3a91c5",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Post-run count checks and general rational laws. Numerical SVD is outside Lean.",
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../one_digit/Monitor.lean": "8ca57e3f431afcae938aecc9659ff209a6745deaa3a8f415b640b46d772692a1",
+    "../one_digit/PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "../one_digit/TRANSFER202.md": "ed6dc11e1db7ca2eeab93b3099aec5cabdd63013e92a94ac946d6ac5f4af657a",
+    "../one_digit/band202.py": "e42651d8d88422f1a37f3cd507af6c7ed3b2756407b96a8f31f4b642517e5209",
+    "../one_digit/digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "../one_digit/exact202.py": "6763323de9300a2755be3ddd7955d6ccd79d5b462b057f3b2b89323a13fb6669",
+    "../one_digit/forecast202.py": "c18bc98dea28049b3f7be4a004544bb1c5775c7a5fb488e9c69c1b91ec9766a0",
+    "../one_digit/geometry202.py": "7b3ec446ca46b00b2d976372c0099096dfeab603b9e1af4d26e05b1adfe6dff1",
+    "../one_digit/monitor202.py": "c6f3f3c2578de526478697396e079a3e2671717e8262d6d81245f49d4748d2e2",
+    "../one_digit/score198.py": "2a14bc72918ed19fddd9feeee1eeebb20f2af99ec6650a93ac4189dd7dc66c9b",
+    "../one_digit/t202_catalogue.json": "8f06c20c8d5e83700f8216ef06716781c18c9b92a4f51ff1ce1a80f24ec969bc",
+    "../one_digit/t202_eleven.json": "7439e74d0b5678c47d2d7390a8c1aad6fde02fe9b1c46efe05ae2e258b8136fb",
+    "../one_digit/t202_exact.json": "f877f674624b12e478cd9ec1ca2797db9f4977f8effe3f2a5459944ad3ee3b0f",
+    "../one_digit/t202_geometry.json": "4b6c658728d6f900aa7127ab8a4fe65afc526aa5db285b0ed0693160f4efa1b0",
+    "../one_digit/t202_predictions.json": "1f588fe7e85b03dc8315544b3acf755c7b1069f63913e3aa290f2687458d8988",
+    "../one_digit/theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "../one_digit/verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "bridge.py": "0867373fef8237de98cf813552c0d31de246a32072bf8dc523f5ea03c437c0ce",
+    "certify.py": "e97ec249a80db4f03281ec2c037157cf404b1a7db38b7d73488980bbedcb2b2e",
+    "maass_monitor_errors.mechanism.json": "1505d9e8b84239d25c37e0d861b3a71e5675a9bd15d0d74933b962e0d6ac582a",
+    "maass_monitor_losses.mechanism.json": "08d27e5746cef8e61aacc1bc737e498d59eacd5ba817acc858c43acc08ba4af8"
+  }
+}

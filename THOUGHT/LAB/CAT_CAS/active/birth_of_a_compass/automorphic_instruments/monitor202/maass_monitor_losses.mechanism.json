@@ -1,0 +1,94 @@
+{
+  "mechanism_id": "maass_monitor_losses",
+  "title": "Compute squared loss in each of three matched forecasts",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/Monitor.lean",
+  "entry_object": "errors",
+  "exit_object": "losses",
+  "objects": [
+    {
+      "object_id": "errors",
+      "description": "Signed errors for the original, corrected and reversed estimates at 47.",
+      "fields": [
+        {
+          "name": "baseerr",
+          "label": "maass_monitor_baseerr",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -48,
+          "upper": 48
+        },
+        {
+          "name": "minuserr",
+          "label": "maass_monitor_minuserr",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -48,
+          "upper": 48
+        },
+        {
+          "name": "pluserr",
+          "label": "maass_monitor_pluserr",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -48,
+          "upper": 48
+        }
+      ],
+      "witness": {
+        "baseerr": "23226201741/4503599627370496",
+        "minuserr": "-97573711107137/18446744073709551616",
+        "pluserr": "287842755769409/18446744073709551616"
+      }
+    },
+    {
+      "object_id": "losses",
+      "description": "Squared losses of the three estimates at 47.",
+      "fields": [
+        {
+          "name": "basems",
+          "label": "maass_monitor_basems",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"squared_hecke_weight"},
+          "lower": 0,
+          "upper": 2304
+        },
+        {
+          "name": "minusms",
+          "label": "maass_monitor_minusms",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"squared_hecke_weight"},
+          "lower": 0,
+          "upper": 2304
+        },
+        {
+          "name": "plusms",
+          "label": "maass_monitor_plusms",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"squared_hecke_weight"},
+          "lower": 0,
+          "upper": 2304
+        }
+      ],
+      "witness": {
+        "basems": "539456447313631431081/20282409603651670423947251286016",
+        "minusms": "9520629099219030362292336769/340282366920938463463374607431768211456",
+        "plusms": "82853452048927638155580209281/340282366920938463463374607431768211456"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "maass_monitor_losses",
+      "src": "errors",
+      "dst": "losses",
+      "law_expr": "basems = baseerr * baseerr; minusms = minuserr * minuserr; plusms = pluserr * pluserr",
+      "provenance": "derived",
+      "domain_proof_id": "Monitor.squares",
+      "assumptions": [
+        "Use unrounded intermediate errors from the preceding comparison."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
