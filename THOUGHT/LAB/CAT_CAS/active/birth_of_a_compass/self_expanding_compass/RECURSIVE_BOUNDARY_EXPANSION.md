@@ -271,6 +271,29 @@ next experiment from that evidence and retain the alternative
 assignments until justified. Count the extra access and compare
 against equally many fixed purchases.
 
+## Acting on an unsuccessful experiment
+
+The [reply learner](distinguishing_continuations/REPORT.md)
+selected two kinds of diagnostic from a census of 2,000,250
+local menus. It can now use a double failure to remove three
+possible relations and select another diagnostic. It identified
+all 256 relations and both wirings within 87 purchases on each
+of four larger devices. The best fixed sequence at that allowance
+identified 130. Full minimax made the same splits and achieved
+the same worst and mean cost. The learner compared fewer menus
+while planning. I supplied the repeatable interface, hypothetical
+replies and learning procedure. The reader retained its program
+in [the new weights](distinguishing_continuations/model.holo).
+
+The follow-up decisions used only the wiring. Can the reader
+diagnose this excess work, change its stopping and search rules
+and retain everything it still does not know? Test on fresh
+decisions where different directions of uncertainty matter.
+Include a later change of task on the same device so premature
+forgetting is observable. Check whether learning adds anything
+beyond immediate agreement and a simple decision-aware policy.
+Keep all earlier scored layouts out of training.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
