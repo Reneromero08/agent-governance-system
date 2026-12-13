@@ -60,6 +60,18 @@ the verified two-rule reader separately.
    amount of arithmetic can differ. No reader sees a planner tree
    or result before its choice.
 
+## Implementation note before any evaluation
+
+The development-only dry run required 495 bits for 72 tied predictors.
+The attempt with one bit per prompt missed the existing reconstruction
+tolerance after seven iterations. I added a supplied encoding search.
+Try widths from one to eight bits per prompt in order from the same
+parent, keeping the full amplitude span at one inherited unit. Keep
+only the first fit with maximum absolute residual under 3e−12 and
+digital residual under 0.005 of the finer step. The width is metadata.
+Report rejected fits. This changes encoding only. The rules, their
+votes, training data and test criteria are unchanged.
+
 ## Fresh evidence
 
 Use 64 independent sources per level, seed 841000000 + 10000 times
