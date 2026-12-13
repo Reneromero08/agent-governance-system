@@ -44,9 +44,25 @@ The [fresh repeat](replacement/REPORT.md) reproduced the hardest
 acquisition comparison at 128 against 16. With six misleading
 alternatives it fell to 48 against 7. Across the complete stress
 test, 157 of 640 devices defeated every available scoring program.
-The next experiment asks whether the Compass can detect that limit
-on fresh development data and extend its own language. Preserve the
-157 prior failures for evaluation only.
+Those 157 failures stay outside fitting.
+
+## The limit of a single procedure
+
+The [next experiment](growing_rules/REPORT.md) started with unseen
+development examples. All 108 scalar policies failed on a witness.
+The learner selected a rule that compares joint partitions of two
+measurements from supplied composition operators. It solved all
+384 new devices in three groups, including 197 that defeated every
+old scalar rule. The next group needed an adaptive second question.
+The new program solved zero of 128 there, while the old one solved
+128. One neural update was accepted. The second population required
+no update and the two-improvement criterion failed.
+
+The learner missed a [two-device obstruction](growing_rules/collision.json).
+Each device has thousands of solutions in the expanded language.
+Their sets of solutions are disjoint. The immediate frontier is to
+recognize this joint failure and learn to select the right procedure
+without a human naming the task or routing the reader.
 
 ## Experiment history
 
