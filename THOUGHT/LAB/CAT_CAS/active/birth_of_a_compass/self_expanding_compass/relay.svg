@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="680" viewBox="0 0 1080 680" role="img" aria-labelledby="title desc">
+<title id="title">Two discoveries across a restart</title>
+<desc id="desc">Grouping the same twelve sample handles by their readings leaves thirty, thirteen and then four indistinguishable pairs. Handles zero and two separate after the restart. Zero and one stay together.</desc>
+<rect width="1080" height="680" rx="18" fill="#f6f7f3"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="38" y="52" font-size="32" font-weight="700" fill="#142f46" text-anchor="start">What the Compass can tell apart</text>
+<text x="39" y="85" font-size="20" font-weight="400" fill="#405966" text-anchor="start">Each box groups samples with identical readings. Follow 0 and 2 through the restart.</text>
+<path d="M38 111H1042M38 610H1042" stroke="#b4c7cb" stroke-width="1.5"/>
+<text x="182" y="147" font-size="24" font-weight="700" fill="#1b3547" text-anchor="middle">Public reading</text>
+<text x="182" y="176" font-size="18" font-weight="400" fill="#375763" text-anchor="middle">2 groups  /  30 tied pairs</text>
+<text x="546" y="147" font-size="24" font-weight="700" fill="#1b3547" text-anchor="middle">First instrument</text>
+<text x="546" y="176" font-size="18" font-weight="400" fill="#375763" text-anchor="middle">4 groups  /  13 tied pairs</text>
+<path d="M327 301.75 C381.5 301.75 381.5 252.375 436 252.375" fill="none" stroke="#128077" stroke-width="3"/>
+<path d="M327 301.75 C381.5 301.75 381.5 351.125 436 351.125" fill="none" stroke="#aec0c8" stroke-width="3"/>
+<path d="M327 499.25 C381.5 499.25 381.5 449.875 436 449.875" fill="none" stroke="#aec0c8" stroke-width="3"/>
+<path d="M327 499.25 C381.5 499.25 381.5 548.625 436 548.625" fill="none" stroke="#aec0c8" stroke-width="3"/>
+<text x="904" y="147" font-size="24" font-weight="700" fill="#1b3547" text-anchor="middle">After restart</text>
+<text x="904" y="176" font-size="18" font-weight="400" fill="#375763" text-anchor="middle">8 groups  /  4 tied pairs</text>
+<path d="M656 252.375 C736 252.375 736 227.6875 816 227.6875" fill="none" stroke="#128077" stroke-width="3"/>
+<path d="M656 252.375 C736 252.375 736 277.0625 816 277.0625" fill="none" stroke="#128077" stroke-width="3"/>
+<path d="M656 351.125 C736 351.125 736 326.4375 816 326.4375" fill="none" stroke="#aec0c8" stroke-width="3"/>
+<path d="M656 351.125 C736 351.125 736 375.8125 816 375.8125" fill="none" stroke="#aec0c8" stroke-width="3"/>
+<path d="M656 449.875 C736 449.875 736 425.1875 816 425.1875" fill="none" stroke="#aec0c8" stroke-width="3"/>
+<path d="M656 449.875 C736 449.875 736 474.5625 816 474.5625" fill="none" stroke="#aec0c8" stroke-width="3"/>
+<path d="M656 548.625 C736 548.625 736 523.9375 816 523.9375" fill="none" stroke="#aec0c8" stroke-width="3"/>
+<path d="M656 548.625 C736 548.625 736 573.3125 816 573.3125" fill="none" stroke="#aec0c8" stroke-width="3"/>
+<g transform="translate(182 301.75)">
+<rect x="-145" y="-32" width="290" height="64" rx="12" fill="#ddf3eb" stroke="#128077" stroke-width="2.5"/>
+<circle cx="-107.5" cy="0" r="17" fill="#086c62"/>
+<text x="-107.5" y="7" font-size="20" font-weight="700" fill="white" text-anchor="middle">0</text>
+<text x="-64.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">1</text>
+<circle cx="-21.5" cy="0" r="17" fill="#086c62"/>
+<text x="-21.5" y="7" font-size="20" font-weight="700" fill="white" text-anchor="middle">2</text>
+<text x="21.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">3</text>
+<text x="64.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">10</text>
+<text x="107.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">11</text>
+</g>
+<g transform="translate(182 499.25)">
+<rect x="-145" y="-32" width="290" height="64" rx="12" fill="#ffffff" stroke="#bdccd2" stroke-width="1.5"/>
+<text x="-107.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">4</text>
+<text x="-64.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">5</text>
+<text x="-21.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">6</text>
+<text x="21.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">7</text>
+<text x="64.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">8</text>
+<text x="107.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">9</text>
+</g>
+<g transform="translate(546 252.375)">
+<rect x="-110" y="-26" width="220" height="52" rx="12" fill="#ddf3eb" stroke="#128077" stroke-width="2.5"/>
+<circle cx="-43" cy="0" r="17" fill="#086c62"/>
+<text x="-43" y="7" font-size="20" font-weight="700" fill="white" text-anchor="middle">0</text>
+<text x="0" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">1</text>
+<circle cx="43" cy="0" r="17" fill="#086c62"/>
+<text x="43" y="7" font-size="20" font-weight="700" fill="white" text-anchor="middle">2</text>
+</g>
+<g transform="translate(546 351.125)">
+<rect x="-110" y="-26" width="220" height="52" rx="12" fill="#ffffff" stroke="#bdccd2" stroke-width="1.5"/>
+<text x="-43" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">3</text>
+<text x="0" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">10</text>
+<text x="43" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">11</text>
+</g>
+<g transform="translate(546 449.875)">
+<rect x="-110" y="-26" width="220" height="52" rx="12" fill="#ffffff" stroke="#bdccd2" stroke-width="1.5"/>
+<text x="-64.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">4</text>
+<text x="-21.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">5</text>
+<text x="21.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">6</text>
+<text x="64.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">8</text>
+</g>
+<g transform="translate(546 548.625)">
+<rect x="-110" y="-26" width="220" height="52" rx="12" fill="#ffffff" stroke="#bdccd2" stroke-width="1.5"/>
+<text x="-21.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">7</text>
+<text x="21.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">9</text>
+</g>
+<g transform="translate(904 227.6875)">
+<rect x="-88" y="-21" width="176" height="42" rx="12" fill="#ddf3eb" stroke="#128077" stroke-width="2.5"/>
+<circle cx="-21.5" cy="0" r="17" fill="#086c62"/>
+<text x="-21.5" y="7" font-size="20" font-weight="700" fill="white" text-anchor="middle">0</text>
+<text x="21.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">1</text>
+</g>
+<g transform="translate(904 277.0625)">
+<rect x="-88" y="-21" width="176" height="42" rx="12" fill="#ddf3eb" stroke="#128077" stroke-width="2.5"/>
+<circle cx="0" cy="0" r="17" fill="#086c62"/>
+<text x="0" y="7" font-size="20" font-weight="700" fill="white" text-anchor="middle">2</text>
+</g>
+<g transform="translate(904 326.4375)">
+<rect x="-88" y="-21" width="176" height="42" rx="12" fill="#ffffff" stroke="#bdccd2" stroke-width="1.5"/>
+<text x="-21.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">3</text>
+<text x="21.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">11</text>
+</g>
+<g transform="translate(904 375.8125)">
+<rect x="-88" y="-21" width="176" height="42" rx="12" fill="#ffffff" stroke="#bdccd2" stroke-width="1.5"/>
+<text x="0" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">10</text>
+</g>
+<g transform="translate(904 425.1875)">
+<rect x="-88" y="-21" width="176" height="42" rx="12" fill="#ffffff" stroke="#bdccd2" stroke-width="1.5"/>
+<text x="-21.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">4</text>
+<text x="21.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">8</text>
+</g>
+<g transform="translate(904 474.5625)">
+<rect x="-88" y="-21" width="176" height="42" rx="12" fill="#ffffff" stroke="#bdccd2" stroke-width="1.5"/>
+<text x="-21.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">5</text>
+<text x="21.5" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">6</text>
+</g>
+<g transform="translate(904 523.9375)">
+<rect x="-88" y="-21" width="176" height="42" rx="12" fill="#ffffff" stroke="#bdccd2" stroke-width="1.5"/>
+<text x="0" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">7</text>
+</g>
+<g transform="translate(904 573.3125)">
+<rect x="-88" y="-21" width="176" height="42" rx="12" fill="#ffffff" stroke="#bdccd2" stroke-width="1.5"/>
+<text x="0" y="7" font-size="20" font-weight="400" fill="#17334d" text-anchor="middle">9</text>
+</g>
+<text x="38" y="652" font-size="20" font-weight="700" fill="#143549" text-anchor="start">Remaining ties</text>
+<text x="232" y="652" font-size="20" font-weight="400" fill="#26435b" text-anchor="start">(0, 1)      (3, 11)      (4, 8)      (5, 6)</text>
+<text x="1042" y="652" font-size="17" font-weight="400" fill="#59727e" text-anchor="end">Seed 602917</text>
+</g>
+</svg>

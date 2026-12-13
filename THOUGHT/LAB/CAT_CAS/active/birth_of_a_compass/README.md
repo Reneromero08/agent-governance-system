@@ -376,6 +376,14 @@ events and lost the other eight. A [hybrid .holo handoff](autonomous_trust/HANDO
 preserved all 111,104 subsequent priors in replay. Keeping only the
 current mean can lose a distinction needed at the very next update.
 
+[Can the Compass build a sense it can use again?](self_expanding_compass/README.md)
+An EIGEN_BUDDY reader proposed reversible measurements. FormalGen and
+Lean checked them before the reader kept them in a `.holo` record.
+After a restart a second measurement reduced 13 unresolved sample pairs
+to four. On 36 new panels a supplied change of coordinates raised
+held-out separation from 252 to 976 of 1,008 pairs. Exact elimination
+reached all 984 attainable distinctions at lower acquisition cost.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass
