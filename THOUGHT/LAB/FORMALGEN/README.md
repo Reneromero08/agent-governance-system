@@ -117,6 +117,11 @@ original simulations nor extrapolate to other inputs. Use the experiment's
 invalidate the corresponding checks. The v2 witness binds each observation
 while the v1 diagram IDs remain reproducible.
 
+Directory audits validate every nested evidence file. When a caller
+passes a subset of the mechanisms, receipt totals cover those records.
+`evidence_custody.other_verified_seals` lists valid seals for other
+experiments. Invalid files anywhere in the tree still fail strict audit.
+
 ### Exact entropy examples
 
 [EntropyPoints.lean](formalgen/EntropyPoints.lean) checks finite examples

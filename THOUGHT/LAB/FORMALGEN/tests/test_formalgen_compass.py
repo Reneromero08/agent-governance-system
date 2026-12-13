@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from formalgen import (
-    assemble_domain_chain_proof, audit_evidence_file, certify_point, compass,
+    assemble_domain_chain_proof, audit_evidence_file, audit_theory_directory, certify_point, compass,
     find_lean_binary, record_obligations, source_review,
 )
 from formalgen.equations import declared
@@ -60,6 +60,25 @@ def test_no_extrapolation_or_proof_reuse_on_unpinned_records():
     with pytest.raises(ValueError, match="law or endpoint"):
         compass.observation(record, replace(law, domain_proof_id="Wrong"), {"sites": 16}, target)
     assert record_obligations(replace(record, title="Changed model")).opaque_laws == ["map_blend"]
+
+
+def test_nested_pair_does_not_inflate_parent_counts_or_escape_validation(monkeypatch):
+    records = [read(mid)[0] for mid in ("automorphic_same", "automorphic_separate")]
+    directory = compass._ROOT / "automorphic_instruments"
+    report = audit_theory_directory(directory, records)
+    custody = report["evidence_custody"]
+    assert report["strict_passed"] and report["certified_chain_count"] == 1
+    assert custody["files_scanned"] >= 4
+    assert custody["valid_receipts"] == custody["verified_seals"] == 2
+    assert custody["resolved_upstream"] == 1
+    changed = [replace(records[0], title="Different experiment"), records[1]]
+    assert not audit_theory_directory(directory, changed)["strict_passed"]
+    nested = read("placement_lower")[1]
+    assert str(nested) in custody["other_verified_seals"]
+    read_text = Path.read_text
+    monkeypatch.setattr(Path, "read_text",
+                        lambda p, *a, **kw: "{}" if p == nested else read_text(p, *a, **kw))
+    assert not audit_theory_directory(directory, records)["strict_passed"]
 
 
 def test_distinct_measurements_and_budget_required(monkeypatch):

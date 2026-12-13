@@ -98,7 +98,7 @@ def _check_seal(ef, data, read):
     expected = evidence_receipt(mech, path, payload_sha, digest, lean, results, receipt["operation"])
     if sha256_record(receipt) != sha256_record(expected):
         raise ValueError("evidence metadata or receipt mismatch")
-    return receipt["receipt_hash"], parent
+    return receipt["receipt_hash"], parent, mech.mechanism_id, mech.sha256()
 
 
 def _inspect_evidence(ef, read, summary):
@@ -153,18 +153,33 @@ def audit_evidence_file(evidence_path: Path, *, read=_read_local) -> List[str]:
     return _inspect_evidence(Path(evidence_path), read, _summary())[0]
 
 
-def audit_evidence_paths(evidence_files: Sequence[Path], *, read=_read_local) -> Dict[str, Any]:
-    """Count seals once and resolve upstream links within the given collection."""
+def audit_evidence_paths(evidence_files: Sequence[Path], *, read=_read_local,
+                         records: Dict[str, str] | None = None) -> Dict[str, Any]:
+    """Validate the whole tree, counting seals for the requested records separately."""
     ev_summary = _summary()
     ev_summary["files_scanned"] = len(evidence_files)
     seals = {}
+    other = []
+    available = set()
     for ef in evidence_files:
+        before = ev_summary["valid_receipts"]
         _, link = _inspect_evidence(ef, read, ev_summary)
         if link is not None:
-            seals[ef] = link
+            digest, parent, mid, record_hash = link
+            available.add(digest)
+            # Nested experiments can own their own pairs. Never skip inspecting
+            # a file based on unverified metadata, or hide a broken nested seal.
+            if records is not None and mid not in records:
+                other.append(str(ef))
+                ev_summary["valid_receipts"] = before
+            elif records is not None and records[mid] != record_hash:
+                ev_summary["invalid_receipts"].append(f"{ef.name}: different record for {mid}")
+                ev_summary["valid_receipts"] = before
+            else:
+                seals[ef] = parent
+    ev_summary["other_verified_seals"] = other
     ev_summary["verified_seals"] = len(seals)
-    available = {digest for digest, _ in seals.values()}
-    for ef, (_, parent) in seals.items():
+    for ef, parent in seals.items():
         if parent:
             if parent in available:
                 ev_summary["resolved_upstream"] += 1
@@ -253,7 +268,7 @@ def audit_theory_directory(
         if dir_path.is_dir()
         else []
     )
-    ev_summary = audit_evidence_paths(evidence_files)
+    ev_summary = audit_evidence_paths(evidence_files, records={m.mechanism_id: m.sha256() for m in mech_list})
 
     advisories: List[str] = []
     strict_failures: List[str] = []
