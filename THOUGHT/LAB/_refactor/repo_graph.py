@@ -2,7 +2,7 @@
 import argparse
 import ast
 from collections import Counter, deque
-from contextlib import closing
+from contextlib import ExitStack, closing
 import hashlib
 import json
 import os
@@ -432,7 +432,7 @@ def changes(db):
     yield from sorted(live)
 
 
-def trace(db, start, outward, depth, kinds, limit, to=None):
+def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None):
     """One shortest path per destination. Verify the live endpoints of each hop."""
     source, other = ("src", "dst") if outward else ("dst", "src")
     sql = f"""SELECT {other},kind,basis,line,detail FROM edges WHERE {source}=?
@@ -447,7 +447,9 @@ def trace(db, start, outward, depth, kinds, limit, to=None):
         if name not in checked:
             row = db.execute("SELECT sha FROM files WHERE path=?", (name,)).fetchone()
             path = Path(name)
-            if row:
+            if row and overlay and name.startswith("vault/"):
+                checked[name] = overlay.current(path, row[0])
+            elif row:
                 checked[name] = regular(path) and digest(path) == row[0]
             else:
                 checked[name] = not regular(path)
@@ -483,8 +485,10 @@ def trace(db, start, outward, depth, kinds, limit, to=None):
                 return
 
 
-def suggestions(db, seed, against=None, kind=None, limit=3):
+def suggestions(db, seed, against=None, kind=None, limit=3, overlay=None):
     def current(path, sha):
+        if overlay and path.parts[0] == "vault":
+            return overlay.current(path, sha)
         return regular(path) and digest(path) == sha
     return connections.discover(db, seed, current, against, kind, limit)
 
@@ -522,6 +526,10 @@ def main():
     build_cmd.add_argument("--tracked-only", action="store_true", help="Exclude untracked work from build and check")
     audit = commands.add_parser("check", help="Check contents and Git membership against the graph")
     audit.add_argument("db", type=Path)
+    vault = commands.add_parser("vault", help="Check CAT_CAS note links or search live note metadata")
+    vault.add_argument("db", type=Path)
+    vault.add_argument("words", nargs="?")
+    vault.add_argument("--limit", type=int, default=3)
     find = commands.add_parser("discover", help="Suggest cross-project experiments, reuse and cleanup reviews")
     find.add_argument("db", type=Path)
     find.add_argument("seed", help="Repository or Lab relative file or directory")
@@ -537,6 +545,8 @@ def main():
     query.add_argument("--depth", type=int, choices=range(1, 6), default=1)
     query.add_argument("--limit", type=int, default=5)
     query.add_argument("--kind", action="append", help="Filter by edge kind. Repeat for multiple types.")
+    for command in (find, query):
+        command.add_argument("--vault", action="store_true", help="Join live CAT_CAS notes in memory")
     args = parser.parse_args()
     if git("rev-parse", "--show-toplevel").decode().strip() != str(ROOT):
         parser.error("Unexpected repository root")
@@ -549,14 +559,35 @@ def main():
                 db.execute("PRAGMA temp_store=MEMORY")
                 build(db, args.cbm, args.tracked_only)
             return
-        with closing(readonly(args.db)) as db:
+        with ExitStack() as stack:
+            db = stack.enter_context(closing(readonly(args.db)))
             meta = dict(db.execute("SELECT * FROM meta"))
             if meta.get("root") != str(ROOT):
                 parser.error("Not a completed graph of this repository")
+            overlay = None
+            if args.command == "vault" or getattr(args, "vault", False):
+                if __package__:
+                    from .vault_graph import Overlay
+                else:
+                    from vault_graph import Overlay
+                overlay = stack.enter_context(closing(Overlay(db, ROOT)))
+                db = overlay.db
+            if args.command == "vault":
+                if args.limit < 1:
+                    parser.error("Use a positive limit")
+                print(len(overlay.notes), "live notes", dict(overlay.counts),
+                      len(overlay.gaps), "file citations outside the tracked snapshot")
+                if args.words:
+                    for name in overlay.search(args.words, args.limit):
+                        print(name)
+                else:
+                    for src, line, dst in overlay.gaps[:args.limit]:
+                        print(f"{src}:{line} -> {dst}")
+                return
             if args.command == "discover":
                 if args.limit < 1:
                     parser.error("Use a positive limit")
-                leads = suggestions(db, args.seed, args.against, args.kind, args.limit)
+                leads = suggestions(db, args.seed, args.against, args.kind, args.limit, overlay)
                 tracked = meta.get("tracked_only") == "1"
                 if args.json:
                     print(json.dumps(dict(tracked_only=tracked, leads=leads), indent=2))
@@ -578,7 +609,7 @@ def main():
             if args.limit < 1:
                 parser.error("Use a positive limit")
             found = False
-            for line in trace(db, args.file, args.out, args.depth, args.kind, args.limit, args.to):
+            for line in trace(db, args.file, args.out, args.depth, args.kind, args.limit, args.to, overlay):
                 print(line)
                 found = True
             if not found:

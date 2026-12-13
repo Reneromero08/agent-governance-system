@@ -23,6 +23,52 @@ The benchmark needs that database's relationships in the graph and the history
 of `8109a042`. Running without `--cbm` still builds the file and evidence links.
 Nothing starts automatically. Keep both databases out of Git.
 
+## Follow a result between AGS and Obsidian
+
+Use the Lab Python environment with PyYAML installed. The optional overlay
+reads the current CAT_CAS index and eligible Markdown in Core, Architecture
+and Roadmap under `~/Documents/Shizzle/AGI/AGS/CAT_CAS`. It excludes chats,
+archives, raw and protected notes, linked files and files over 128 KiB.
+Each query joins notes to a temporary in-memory database. The on-disk graph
+and ordinary queries stay unchanged.
+
+```sh
+python3 -B _refactor/repo_graph.py vault "$GRAPH" "phase transfer"
+python3 -B _refactor/repo_graph.py trace "$GRAPH" \
+  THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/phase_transfer/README.md --vault --kind vault_cites
+python3 -B _refactor/repo_graph.py discover "$GRAPH" vault --vault \
+  --against CAT_CAS/active/birth_of_a_compass --limit 2
+```
+
+The `vault` command without a search term reports local file citations outside
+the tracked snapshot. Rebuild the graph after new AGS commits before repairing
+a link. Follow `wiki` for resolved Obsidian links, `vault_cites` for local file
+URLs and `vault_path` for exact paths in backticks. Treat discovery matches
+as hypotheses. Confirm any scientific claim in the cited experiment.
+
+Run `python3 -B _refactor/vault_results.py` to preview page status. Add
+`--write` to refresh only `Architecture/Live Repo/Lab Results.md`. It lists
+up to twelve recent reports from local AGS main and checks the reviewed
+Compass source revisions. Hand edits to that page stop regeneration. Review
+changed evidence before updating a research card or its pinned revisions.
+Use the vault's normal index hooks when committing the generated page.
+
+### Separate private backup
+
+The Shizzle save watcher uses the full vault, including chats, archives and
+attachments. Its [file selection](shizzle_source.py) skips protected material,
+symlinks, Git internals, workspace state and common temporary files. Inspect
+the user service `cat-cas-vault-backup.service` and its journal for the latest
+verification, retries and held files. Its name predates the expanded scope.
+The service requires the Lab drive at startup and pins both backup scripts by
+SHA-256. Review and renew those pins after editing the scripts.
+
+The [backup client](vault_backup.py) verifies the private repository ID and
+Git blob hashes. It stores file contents as regular files. Local deletions
+and renames keep the old paths on GitHub. A separate remote edit pauses
+updates. Restore selected files from a verified snapshot and recheck permissions
+before enabling any hooks. The local vault's Git history stays local.
+
 ## Reading an answer
 
 - `impact.py` checks current Lab Python imports and a subset of dynamic file loads.

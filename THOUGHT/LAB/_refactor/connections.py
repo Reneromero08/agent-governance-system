@@ -158,7 +158,7 @@ def discover(db, seed, current, against=None, kind=None, limit=3):
     postings = defaultdict(set)
     for name, sha, size, tracked in db.execute("SELECT path,sha,bytes,tracked FROM files"):
         path = Path(name)
-        if not eligible(path) or (path.suffix == ".md" and size > 32768):
+        if not eligible(path) or (path.suffix == ".md" and size > 32768 and path.parts[0] != "vault"):
             continue
         files[name] = (path, sha, tracked)
         projects[name] = project(path)
@@ -285,7 +285,7 @@ def discover(db, seed, current, against=None, kind=None, limit=3):
 def display(result):
     def point(item):
         lines = ", ".join(f"{name.split(':')[0]}@{line}" for name, line in item["lines"].items())
-        flag = "" if item["tracked"] else " draft"
+        flag = " (vault)" if item["path"].startswith("vault/") else ("" if item["tracked"] else " draft")
         prefix = point(item["via"]) + " -> " if "via" in item else ""
         return f"{prefix}{item['path']}{flag} ({lines})"
     return (f"[{result['kind']}] {point(result['source'])} <-> {point(result['target'])}\n"
