@@ -1,0 +1,77 @@
+{
+  "chain": {
+    "chain_sha256": "fbf4c039110813efcdfee2ae4426a03f20f6f683ae25e1083e0c5515010f69d7",
+    "exact_rational": true,
+    "kernel": "lean_kernel_verified",
+    "lean_lock_sha256": "fd79ff37028ec200b59644385d93bc949644ba0949e60df82ee46fe81883d5ba",
+    "proof_ids": [
+      "placement_upper:Placement.upper",
+      "placement_lower:Placement.lower"
+    ],
+    "witness": [
+      {
+        "d:designs": 523.0,
+        "d:inequalities": 151147.0
+      }
+    ]
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "905d533de75c001f645b710cf1db97d3fc84ce16771a592ab632be64e8f25359",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "placement_lower.mechanism.json",
+    "mechanism_id": "placement_lower",
+    "mechanism_receipt_hash": "daff4381587f9dbeb5940fab42612ac42e0839c14faa073e698b9db65b905e2b",
+    "numerical_results": [
+      {
+        "actual": 523.0,
+        "description": "Exact replay of sharp",
+        "error": null,
+        "passed": true,
+        "predicted": 523.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sharp"
+      },
+      {
+        "actual": 1046.0,
+        "description": "Exact replay of witnesses",
+        "error": null,
+        "passed": true,
+        "predicted": 1046.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "witnesses"
+      }
+    ],
+    "record_sha256": "ba6db9997d2a6f3a69f6f89ebe9db9a0911c801cc85aa5b37b4f42817d67b6a3",
+    "upstream_receipt_hash": "16fec5756ce2eda289cf57cb89598e88b89aada7319d873719fdb755117ca176"
+  },
+  "metrics": {
+    "sharp": 523,
+    "witnesses": 1046
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "905d533de75c001f645b710cf1db97d3fc84ce16771a592ab632be64e8f25359",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "placement_lower.mechanism.json",
+      "mechanism_id": "placement_lower",
+      "mechanism_receipt_hash": "daff4381587f9dbeb5940fab42612ac42e0839c14faa073e698b9db65b905e2b",
+      "numerical_tests_passed": 2,
+      "numerical_tests_run": 2,
+      "producer": "formalgen_evidence",
+      "record_sha256": "ba6db9997d2a6f3a69f6f89ebe9db9a0911c801cc85aa5b37b4f42817d67b6a3"
+    },
+    "operation": "evidence_placement_lower",
+    "parent_receipt_hash": "daff4381587f9dbeb5940fab42612ac42e0839c14faa073e698b9db65b905e2b",
+    "post_sha256": "5fe9f41b70f8f3cd059d117af8dbeaf976fd8bc3f5f9c441aa3b9dd10e01b744",
+    "pre_sha256": "ba6db9997d2a6f3a69f6f89ebe9db9a0911c801cc85aa5b37b4f42817d67b6a3",
+    "pure_catalytic": false,
+    "receipt_hash": "5d09c4fba1a79b178493d5064f3fd027458277e94e1cda4994432a1a47680eb9",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "solutions_sha256": "7e97b08fdfc126acb32b84c805e5b4c7ae8bfa4d8b63961be469ae62a71f0b74"
+}

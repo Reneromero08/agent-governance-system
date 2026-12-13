@@ -1,0 +1,112 @@
+{
+  "mechanism_id": "placement_upper",
+  "title": "Bound the error of a pair",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/hidden_41/Placement.lean",
+  "entry_object": "box_systems",
+  "exit_object": "active_pairs",
+  "objects": [
+    {
+      "object_id": "box_systems",
+      "description": "Normalized rational systems extracted from the saved site tables.",
+      "fields": [
+        {
+          "name": "systems",
+          "label": "systems",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "systems_count"
+          },
+          "lower": 523,
+          "upper": 523
+        },
+        {
+          "name": "sites",
+          "label": "sites",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "sites_count"
+          },
+          "lower": 17,
+          "upper": 17
+        }
+      ],
+      "witness": {
+        "systems": 523,
+        "sites": 17
+      }
+    },
+    {
+      "object_id": "active_pairs",
+      "description": "One attaining pair and all ordered inequalities per system.",
+      "fields": [
+        {
+          "name": "designs",
+          "label": "designs",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "designs_count"
+          },
+          "lower": 523,
+          "upper": 523
+        },
+        {
+          "name": "inequalities",
+          "label": "inequalities",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "inequalities_count"
+          },
+          "lower": 151147,
+          "upper": 151147
+        }
+      ],
+      "witness": {
+        "designs": 523,
+        "inequalities": 151147
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "upper",
+      "src": "box_systems",
+      "dst": "active_pairs",
+      "law_expr": "The slope of two normalized readings has worst absolute error at most the sum of the two limits divided by their positive slope gap.",
+      "provenance": "derived",
+      "domain_proof_id": "Placement.upper",
+      "assumptions": [
+        "Each admitted observation meets both site inequalities.",
+        "A normalized response has coefficient one for the nuisance variable."
+      ]
+    }
+  ]
+}

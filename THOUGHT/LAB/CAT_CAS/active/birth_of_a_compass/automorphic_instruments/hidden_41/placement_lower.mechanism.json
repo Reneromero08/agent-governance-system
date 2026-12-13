@@ -1,0 +1,113 @@
+{
+  "mechanism_id": "placement_lower",
+  "title": "Exhibit indistinguishable alternatives",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/hidden_41/Placement.lean",
+  "entry_object": "active_pairs",
+  "exit_object": "lower_witnesses",
+  "objects": [
+    {
+      "object_id": "active_pairs",
+      "description": "One attaining pair and all ordered inequalities per system.",
+      "fields": [
+        {
+          "name": "designs",
+          "label": "designs",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "designs_count"
+          },
+          "lower": 523,
+          "upper": 523
+        },
+        {
+          "name": "inequalities",
+          "label": "inequalities",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "inequalities_count"
+          },
+          "lower": 151147,
+          "upper": 151147
+        }
+      ],
+      "witness": {
+        "designs": 523,
+        "inequalities": 151147
+      }
+    },
+    {
+      "object_id": "lower_witnesses",
+      "description": "Two indistinguishable rational states per sharp radius.",
+      "fields": [
+        {
+          "name": "sharp",
+          "label": "sharp",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "sharp_count"
+          },
+          "lower": 523,
+          "upper": 523
+        },
+        {
+          "name": "witnesses",
+          "label": "witnesses",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "witnesses_count"
+          },
+          "lower": 1046,
+          "upper": 1046
+        }
+      ],
+      "witness": {
+        "sharp": 523,
+        "witnesses": 1046
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "lower",
+      "src": "active_pairs",
+      "dst": "lower_witnesses",
+      "law_expr": "At the active radius two opposite states give identical zero readings. Every uniform guarantee for every observer is at least this radius.",
+      "provenance": "derived",
+      "domain_proof_id": "Placement.lower",
+      "assumptions": [
+        "Both unknown coordinates are unrestricted rationals.",
+        "The full Cartesian product of component errors is allowed.",
+        "The bound is checked against every ordered pair."
+      ]
+    }
+  ]
+}
