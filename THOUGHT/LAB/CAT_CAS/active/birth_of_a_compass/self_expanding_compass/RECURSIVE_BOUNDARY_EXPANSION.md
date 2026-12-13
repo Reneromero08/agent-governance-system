@@ -177,6 +177,31 @@ matters even against strong simple controls. The operation space and
 the revision rule were both supplied here. The reader must eventually
 learn how to reconstruct those procedures.
 
+## A wider question reveals an unknown connection
+
+The [width learner](question_width/REPORT.md) inferred balance and
+constancy equations from its own previous development receipts.
+It projected those equations onto possible input signatures and
+selected an increasing-width search on eight new sources. A new
+two-port interface made the consequence observable. The reader
+completed both follow-up tasks under both possible assignments on
+192 of 192 primary sources versus one for its predecessor. Every
+chosen width was independently minimal. The simple score matched
+every choice with the new generator. The generator and the new
+interface were supplied. This is evidence for a new observable
+relation within that restricted experiment.
+
+On 32 controls no single extra binary question could distinguish
+the assignments at any width while all original questions remained
+available. The next issue is what happens when changing the
+experiment itself becomes necessary. Reopen the [current weights](question_width/model.holo),
+the unresolved port family and the failure history. Can the
+reader recognize a limit of appending, discover a different
+experiment from previously available operations, and retest its
+belief about which planner succeeds? Keep every evaluated menu
+and oracle witness out of training. Vary the port task and controls
+so a guessed orientation cannot receive credit.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
