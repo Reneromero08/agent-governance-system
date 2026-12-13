@@ -120,6 +120,15 @@ in the claimed uncertainty at 67 led to a separate precision
 check. [Replay instructions](one_digit/REPLAY206.md) cover the numerical
 results and the updated FormalGen verifier.
 
+On [208–210](one_digit/BAND208.md), eleven rounded prime weights and
+reflection identified 33/33 states and passed every fourth
+zero and gas test. Adding the registered weight checks through
+97 left 32/33. [One extra reading](one_digit/TAIL208.md) later raised
+the .03 score at 103 from 16 to 33. [Two gas ratios](one_digit/PROBES208.md)
+excluded all four tested partial products even with variable
+weights. The pair was selected on this panel. [Replay](one_digit/REPLAY208.md)
+includes the integration journal and Lean and FormalGen checks.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
