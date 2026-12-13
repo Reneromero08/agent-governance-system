@@ -1,0 +1,8368 @@
+{
+  "archive": {
+    "bytes": 1488,
+    "changed": 189,
+    "ledger": "0efea79b895f1442625e2e5efbd82616eb80198f4432e2b7b11507f5cbabad1f",
+    "loans": 93
+  },
+  "blocks": [
+    [
+      [
+        0,
+        15
+      ],
+      [
+        7,
+        46,
+        12,
+        41
+      ]
+    ],
+    [
+      [
+        1,
+        14
+      ],
+      [
+        27,
+        61,
+        56,
+        58
+      ]
+    ],
+    [
+      [
+        2,
+        29
+      ],
+      [
+        10,
+        55,
+        28,
+        39
+      ]
+    ],
+    [
+      [
+        3,
+        13
+      ],
+      [
+        1,
+        42,
+        8,
+        32
+      ]
+    ],
+    [
+      [
+        4,
+        11
+      ],
+      [
+        9,
+        45,
+        25,
+        49
+      ]
+    ],
+    [
+      [
+        5,
+        9
+      ],
+      [
+        0,
+        57,
+        20,
+        33
+      ]
+    ],
+    [
+      [
+        6,
+        17
+      ],
+      [
+        19,
+        43,
+        17,
+        30
+      ]
+    ],
+    [
+      [
+        7,
+        12
+      ],
+      [
+        22,
+        52,
+        13,
+        16
+      ]
+    ],
+    [
+      [
+        8,
+        20
+      ],
+      [
+        2,
+        11,
+        38,
+        48
+      ]
+    ],
+    [
+      [
+        10,
+        24
+      ],
+      [
+        35,
+        51,
+        6,
+        31
+      ]
+    ],
+    [
+      [
+        16,
+        25
+      ],
+      [
+        15,
+        37,
+        44,
+        47
+      ]
+    ],
+    [
+      [
+        18,
+        26
+      ],
+      [
+        21,
+        50,
+        23,
+        24
+      ]
+    ],
+    [
+      [
+        19,
+        30
+      ],
+      [
+        18,
+        29,
+        4,
+        53
+      ]
+    ],
+    [
+      [
+        21,
+        23
+      ],
+      [
+        34,
+        59,
+        14,
+        36
+      ]
+    ],
+    [
+      [
+        22
+      ],
+      [
+        40,
+        60
+      ]
+    ],
+    [
+      [
+        27,
+        28
+      ],
+      [
+        3,
+        54,
+        5,
+        26
+      ]
+    ]
+  ],
+  "calibration": {
+    "operation_pulses": 1065970,
+    "operation_words": 197630,
+    "ordinary_pulses": 375505,
+    "ordinary_words": 375505,
+    "replies": 5766
+  },
+  "cases": [
+    {
+      "gates": 1,
+      "index": 0,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 2012,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3195,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3195,
+        "unequal": 0
+      },
+      "sha256": "16f56e40554df788a4593ee1dd3ff19fc6071dab8f99e9b563ac68fda5065eed"
+    },
+    {
+      "gates": 1,
+      "index": 1,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 1958,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3118,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3118,
+        "unequal": 0
+      },
+      "sha256": "b3ed57829e64d7ed5a51d17ab9a69b31bbfbea56ac1f019e18bbe8f0d9d34712"
+    },
+    {
+      "gates": 1,
+      "index": 2,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 2017,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3216,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3216,
+        "unequal": 0
+      },
+      "sha256": "c8a813f1105f07e2c7b7fa297438da0c62708666ed78b0ae4427b5465f477384"
+    },
+    {
+      "gates": 1,
+      "index": 3,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 2000,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3176,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3176,
+        "unequal": 0
+      },
+      "sha256": "b7a2e92c8fd241a3133fac654df9bb634dc5d28aa7f2e82d7df69b831a8eb080"
+    },
+    {
+      "gates": 1,
+      "index": 4,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 1998,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3152,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3152,
+        "unequal": 0
+      },
+      "sha256": "aa803d661d54c15a5eccc63952eae2cd697c888af52f4416d07f4dbcdc926716"
+    },
+    {
+      "gates": 1,
+      "index": 5,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 2012,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3163,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3163,
+        "unequal": 0
+      },
+      "sha256": "1303f4766b65e6fc52ef834aa285b7ff196ba43ad9b15a32387d8573f2b1ac51"
+    },
+    {
+      "gates": 1,
+      "index": 6,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 2041,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3172,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3172,
+        "unequal": 0
+      },
+      "sha256": "e32779034161ae7225b5fb125a07f0504601f4904b40d7844d111be1816cf98c"
+    },
+    {
+      "gates": 1,
+      "index": 7,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 2023,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3153,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3153,
+        "unequal": 0
+      },
+      "sha256": "e98ba6d95a50790ba78dd0c83d43d00e0a203b8c7dcaac5e41d2c1dc850e07b7"
+    },
+    {
+      "gates": 1,
+      "index": 8,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 2022,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3152,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3152,
+        "unequal": 0
+      },
+      "sha256": "090cf68e5d7bd51c4be237fae36f1524c9ca8832759e5440893717e3b441ea5d"
+    },
+    {
+      "gates": 1,
+      "index": 9,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 2051,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3174,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3174,
+        "unequal": 0
+      },
+      "sha256": "e7e163f8bc9432ad63210d6fe1c4a629c941db70a827709f113d74f35f2c5116"
+    },
+    {
+      "gates": 1,
+      "index": 10,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 2052,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3182,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3182,
+        "unequal": 0
+      },
+      "sha256": "294e6ff8b00b48e96bf49b00463b709d0a85e2d62e5119764cc2f0a5cda97c53"
+    },
+    {
+      "gates": 1,
+      "index": 11,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 2028,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3223,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3223,
+        "unequal": 0
+      },
+      "sha256": "c9d109885b81743051a33473cac89f91737d6d84dadca39caf1cae810fa6bae1"
+    },
+    {
+      "gates": 1,
+      "index": 12,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 2067,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3204,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3204,
+        "unequal": 0
+      },
+      "sha256": "3281ecfa675be0660805536b1c5e8561382c1396f0cb1ce706b586af0cd92eff"
+    },
+    {
+      "gates": 1,
+      "index": 13,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 2021,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3181,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3181,
+        "unequal": 0
+      },
+      "sha256": "2ad46e296eb491dfd162dff31ccd496a140ee7428b74a4af1aa96c8fe0620db1"
+    },
+    {
+      "gates": 1,
+      "index": 14,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 2048,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3207,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3207,
+        "unequal": 0
+      },
+      "sha256": "eb12c12259ff7af4f6b8990ace6666a98fe91e444ac1dbd39b5c11b8ffe8dc7d"
+    },
+    {
+      "gates": 1,
+      "index": 15,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 2023,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3155,
+        "shifted_wrong": 6758,
+        "tasks": 1,
+        "training_pulses": 3155,
+        "unequal": 0
+      },
+      "sha256": "b47cda2648d3b39c171dd732409cfae42e697234247aa434b5f96c8504067291"
+    },
+    {
+      "gates": 2,
+      "index": 0,
+      "results": {
+        "added": 10,
+        "cases": 6448,
+        "conservative": 13,
+        "correct": 6448,
+        "equal_only": 15,
+        "first": 1319,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 5,
+        "paid": 2616,
+        "shifted_wrong": 6344,
+        "tasks": 1,
+        "training_pulses": 5232,
+        "unequal": 5
+      },
+      "sha256": "ab5fc845162d9f52a7a5af58db5bf65f18a018ee8411db28a74709011dc04ea4"
+    },
+    {
+      "gates": 2,
+      "index": 1,
+      "results": {
+        "added": 13,
+        "cases": 6634,
+        "conservative": 15,
+        "correct": 6634,
+        "equal_only": 15,
+        "first": 1458,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 2,
+        "paid": 3008,
+        "shifted_wrong": 6206,
+        "tasks": 1,
+        "training_pulses": 6016,
+        "unequal": 2
+      },
+      "sha256": "59e06024bef9dcc4ecfeff7fe7b5090e6f28767827fcc381cd39655143b45e4e"
+    },
+    {
+      "gates": 2,
+      "index": 2,
+      "results": {
+        "added": 15,
+        "cases": 6758,
+        "conservative": 15,
+        "correct": 6758,
+        "equal_only": 15,
+        "first": 1371,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 3163,
+        "shifted_wrong": 6213,
+        "tasks": 1,
+        "training_pulses": 6326,
+        "unequal": 0
+      },
+      "sha256": "7c521f5f4257c3753d7e1f6f84ec00784218adf315fa5110a5700fea9f9e9aaf"
+    },
+    {
+      "gates": 2,
+      "index": 3,
+      "results": {
+        "added": 14,
+        "cases": 6696,
+        "conservative": 15,
+        "correct": 6696,
+        "equal_only": 15,
+        "first": 1360,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 1,
+        "paid": 3090,
+        "shifted_wrong": 6372,
+        "tasks": 1,
+        "training_pulses": 6180,
+        "unequal": 1
+      },
+      "sha256": "9f062adb7ad4f19e3b653a79edb7d7c2de6dfe6c26a6679becfd8850c3944e22"
+    },
+    {
+      "gates": 2,
+      "index": 4,
+      "results": {
+        "added": 10,
+        "cases": 6448,
+        "conservative": 14,
+        "correct": 6448,
+        "equal_only": 15,
+        "first": 1410,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 5,
+        "paid": 2551,
+        "shifted_wrong": 6344,
+        "tasks": 1,
+        "training_pulses": 5102,
+        "unequal": 5
+      },
+      "sha256": "8ceec2cc03c295f8d7af9fdd5da8e46805e2a748be18a25d579d306255b4c8b4"
+    },
+    {
+      "gates": 2,
+      "index": 5,
+      "results": {
+        "added": 12,
+        "cases": 6572,
+        "conservative": 14,
+        "correct": 6572,
+        "equal_only": 15,
+        "first": 1375,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 3,
+        "paid": 2842,
+        "shifted_wrong": 6254,
+        "tasks": 1,
+        "training_pulses": 5684,
+        "unequal": 3
+      },
+      "sha256": "3ab854835891c86fd5bc6ea8d4d60832470b922493d455437d07f17ad237f920"
+    },
+    {
+      "gates": 2,
+      "index": 6,
+      "results": {
+        "added": 12,
+        "cases": 6572,
+        "conservative": 12,
+        "correct": 6572,
+        "equal_only": 15,
+        "first": 1251,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 0,
+        "lower": 0,
+        "merges": 3,
+        "paid": 2808,
+        "shifted_wrong": 6466,
+        "tasks": 1,
+        "training_pulses": 5616,
+        "unequal": 3
+      },
+      "sha256": "4800a02960f645a372d2cb3a80e5de9b43f3298659c510fbed96035426911c12"
+    },
+    {
+      "gates": 2,
+      "index": 7,
+      "results": {
+        "added": 12,
+        "cases": 6572,
+        "conservative": 14,
+        "correct": 6572,
+        "equal_only": 15,
+        "first": 1308,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 3,
+        "paid": 2804,
+        "shifted_wrong": 6572,
+        "tasks": 1,
+        "training_pulses": 5608,
+        "unequal": 3
+      },
+      "sha256": "d6cd72240d8b6e3a2987ab84039e520a9294c8df3ac9d4a6b8d74eb76793e9df"
+    },
+    {
+      "gates": 2,
+      "index": 8,
+      "results": {
+        "added": 12,
+        "cases": 6572,
+        "conservative": 14,
+        "correct": 6572,
+        "equal_only": 15,
+        "first": 1274,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 3,
+        "paid": 2810,
+        "shifted_wrong": 6466,
+        "tasks": 1,
+        "training_pulses": 5620,
+        "unequal": 3
+      },
+      "sha256": "694f5cad6c3ada7510834fd726470984ee83addba60e0495071e3cea4a540525"
+    },
+    {
+      "gates": 2,
+      "index": 9,
+      "results": {
+        "added": 13,
+        "cases": 6634,
+        "conservative": 15,
+        "correct": 6634,
+        "equal_only": 15,
+        "first": 1363,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 2,
+        "paid": 2868,
+        "shifted_wrong": 6634,
+        "tasks": 1,
+        "training_pulses": 5736,
+        "unequal": 2
+      },
+      "sha256": "4ccb390aeb253c77bf3cd499a50203597c09c62bfa5e0e79dacff0f881be551c"
+    },
+    {
+      "gates": 2,
+      "index": 10,
+      "results": {
+        "added": 13,
+        "cases": 6634,
+        "conservative": 14,
+        "correct": 6634,
+        "equal_only": 15,
+        "first": 1412,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 2,
+        "paid": 2925,
+        "shifted_wrong": 6313,
+        "tasks": 1,
+        "training_pulses": 5850,
+        "unequal": 2
+      },
+      "sha256": "253b5d212be9b01979c2c40da762b5ac61873ef647f54de6a47ccc1b3d80db94"
+    },
+    {
+      "gates": 2,
+      "index": 11,
+      "results": {
+        "added": 12,
+        "cases": 6572,
+        "conservative": 14,
+        "correct": 6572,
+        "equal_only": 15,
+        "first": 1451,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 3,
+        "paid": 2851,
+        "shifted_wrong": 6042,
+        "tasks": 1,
+        "training_pulses": 5702,
+        "unequal": 3
+      },
+      "sha256": "ce8397c94a5dfebd8c245cdaaa51cc1f1c7306369aeb928b50494d1f80a057d1"
+    },
+    {
+      "gates": 2,
+      "index": 12,
+      "results": {
+        "added": 11,
+        "cases": 6510,
+        "conservative": 13,
+        "correct": 6510,
+        "equal_only": 15,
+        "first": 1342,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 4,
+        "paid": 2644,
+        "shifted_wrong": 6405,
+        "tasks": 1,
+        "training_pulses": 5288,
+        "unequal": 4
+      },
+      "sha256": "4353357c37551b13190132fbeb59afcbaaff945b28e3ab9c2c790882c024475f"
+    },
+    {
+      "gates": 2,
+      "index": 13,
+      "results": {
+        "added": 12,
+        "cases": 6572,
+        "conservative": 14,
+        "correct": 6572,
+        "equal_only": 15,
+        "first": 1309,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 3,
+        "paid": 2819,
+        "shifted_wrong": 6360,
+        "tasks": 1,
+        "training_pulses": 5638,
+        "unequal": 3
+      },
+      "sha256": "48339c7526344845d40627db4651aae79d1df53f169e9577912a43c0d160faf0"
+    },
+    {
+      "gates": 2,
+      "index": 14,
+      "results": {
+        "added": 12,
+        "cases": 6572,
+        "conservative": 13,
+        "correct": 6572,
+        "equal_only": 15,
+        "first": 1311,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 3,
+        "paid": 2750,
+        "shifted_wrong": 6572,
+        "tasks": 1,
+        "training_pulses": 5500,
+        "unequal": 3
+      },
+      "sha256": "b58357794acf6f4a7b8f5e6dc1a5b0eae5fc7c3d569b1bcd305dcd8d87b02a97"
+    },
+    {
+      "gates": 2,
+      "index": 15,
+      "results": {
+        "added": 14,
+        "cases": 6696,
+        "conservative": 15,
+        "correct": 6696,
+        "equal_only": 15,
+        "first": 1403,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 1,
+        "paid": 3097,
+        "shifted_wrong": 6480,
+        "tasks": 1,
+        "training_pulses": 6194,
+        "unequal": 1
+      },
+      "sha256": "03189caef76a4e134ce767d827cec2e09c88fe9a0cbe2a14bacd819c70e15c58"
+    },
+    {
+      "gates": 3,
+      "index": 0,
+      "results": {
+        "added": 6,
+        "cases": 6200,
+        "conservative": 13,
+        "correct": 6200,
+        "equal_only": 15,
+        "first": 1018,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 9,
+        "paid": 2279,
+        "shifted_wrong": 6000,
+        "tasks": 1,
+        "training_pulses": 6837,
+        "unequal": 9
+      },
+      "sha256": "7ddc5b56b37b6e673dd0260baa141a0dfc31b534c4ffa8c53d064311980674a1"
+    },
+    {
+      "gates": 3,
+      "index": 1,
+      "results": {
+        "added": 9,
+        "cases": 6386,
+        "conservative": 14,
+        "correct": 6386,
+        "equal_only": 15,
+        "first": 985,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 6,
+        "paid": 2358,
+        "shifted_wrong": 5871,
+        "tasks": 1,
+        "training_pulses": 7074,
+        "unequal": 6
+      },
+      "sha256": "a8e344953f8ad536460aa867b41731729f136fa92ffa914f76f964e9303b6243"
+    },
+    {
+      "gates": 3,
+      "index": 2,
+      "results": {
+        "added": 10,
+        "cases": 6448,
+        "conservative": 13,
+        "correct": 6448,
+        "equal_only": 15,
+        "first": 1000,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 5,
+        "paid": 2639,
+        "shifted_wrong": 6136,
+        "tasks": 1,
+        "training_pulses": 7917,
+        "unequal": 5
+      },
+      "sha256": "c77634d56e9f75e11c55998b0d78969d71b249ebe9f5821c6aa827d280cb8cd8"
+    },
+    {
+      "gates": 3,
+      "index": 3,
+      "results": {
+        "added": 9,
+        "cases": 6386,
+        "conservative": 11,
+        "correct": 6386,
+        "equal_only": 15,
+        "first": 961,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 6,
+        "paid": 2314,
+        "shifted_wrong": 6077,
+        "tasks": 1,
+        "training_pulses": 6942,
+        "unequal": 6
+      },
+      "sha256": "f512893300fd2b7897434940607cd0c0a4bbc7db1671c2299e870928e517066d"
+    },
+    {
+      "gates": 3,
+      "index": 4,
+      "results": {
+        "added": 10,
+        "cases": 6448,
+        "conservative": 15,
+        "correct": 6448,
+        "equal_only": 15,
+        "first": 977,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 5,
+        "paid": 2860,
+        "shifted_wrong": 6448,
+        "tasks": 1,
+        "training_pulses": 8580,
+        "unequal": 5
+      },
+      "sha256": "9cf9c68adcafe6e97f8e908e4bd46f898e5dd07e59f2758116dfa63534410916"
+    },
+    {
+      "gates": 3,
+      "index": 5,
+      "results": {
+        "added": 10,
+        "cases": 6448,
+        "conservative": 15,
+        "correct": 6448,
+        "equal_only": 15,
+        "first": 1085,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 5,
+        "paid": 2685,
+        "shifted_wrong": 5928,
+        "tasks": 1,
+        "training_pulses": 8055,
+        "unequal": 5
+      },
+      "sha256": "e7b98fef314dbd484f09e6073b438d5bede051c2f01c56fa75d19bd82c2ae146"
+    },
+    {
+      "gates": 3,
+      "index": 6,
+      "results": {
+        "added": 8,
+        "cases": 6324,
+        "conservative": 12,
+        "correct": 6324,
+        "equal_only": 15,
+        "first": 951,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 7,
+        "paid": 2269,
+        "shifted_wrong": 6222,
+        "tasks": 1,
+        "training_pulses": 6807,
+        "unequal": 7
+      },
+      "sha256": "d49ddd38a8fb7b4a3365fb38bfd2da52c9a8c4f6009b64aedd130c87521010b8"
+    },
+    {
+      "gates": 3,
+      "index": 7,
+      "results": {
+        "added": 8,
+        "cases": 6324,
+        "conservative": 14,
+        "correct": 6324,
+        "equal_only": 15,
+        "first": 996,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 7,
+        "paid": 2344,
+        "shifted_wrong": 5814,
+        "tasks": 1,
+        "training_pulses": 7032,
+        "unequal": 7
+      },
+      "sha256": "ed8ad9b12ef7d6a626def335abe8feb1f941fa2bb29ea3b2ca0266e3a08bfba1"
+    },
+    {
+      "gates": 3,
+      "index": 8,
+      "results": {
+        "added": 9,
+        "cases": 6386,
+        "conservative": 10,
+        "correct": 6386,
+        "equal_only": 15,
+        "first": 954,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 6,
+        "paid": 2214,
+        "shifted_wrong": 6283,
+        "tasks": 1,
+        "training_pulses": 6642,
+        "unequal": 6
+      },
+      "sha256": "0dc17a472ceb4964efdcaf05dddd7be61bc8e873d3a7aff6b6859eb081d52578"
+    },
+    {
+      "gates": 3,
+      "index": 9,
+      "results": {
+        "added": 6,
+        "cases": 6200,
+        "conservative": 11,
+        "correct": 6200,
+        "equal_only": 15,
+        "first": 1087,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 9,
+        "paid": 2120,
+        "shifted_wrong": 5700,
+        "tasks": 1,
+        "training_pulses": 6360,
+        "unequal": 9
+      },
+      "sha256": "9c32a6c286afbf6325908bc926fde071549983b32aca57200e810062ba94e447"
+    },
+    {
+      "gates": 3,
+      "index": 10,
+      "results": {
+        "added": 10,
+        "cases": 6448,
+        "conservative": 13,
+        "correct": 6448,
+        "equal_only": 15,
+        "first": 957,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 5,
+        "paid": 2635,
+        "shifted_wrong": 6136,
+        "tasks": 1,
+        "training_pulses": 7905,
+        "unequal": 5
+      },
+      "sha256": "8e63f1602e80369671bb2442182d27e7c3c0ffd4c7afdca52f04227836431bb5"
+    },
+    {
+      "gates": 3,
+      "index": 11,
+      "results": {
+        "added": 10,
+        "cases": 6448,
+        "conservative": 14,
+        "correct": 6448,
+        "equal_only": 15,
+        "first": 1047,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 5,
+        "paid": 2750,
+        "shifted_wrong": 6032,
+        "tasks": 1,
+        "training_pulses": 8250,
+        "unequal": 5
+      },
+      "sha256": "4ac68406cdc86de6e6e2630113d2bb41fe4ea3fddcda5d99866f02dac52b75e9"
+    },
+    {
+      "gates": 3,
+      "index": 12,
+      "results": {
+        "added": 8,
+        "cases": 6324,
+        "conservative": 13,
+        "correct": 6324,
+        "equal_only": 15,
+        "first": 976,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 7,
+        "paid": 2491,
+        "shifted_wrong": 6120,
+        "tasks": 1,
+        "training_pulses": 7473,
+        "unequal": 7
+      },
+      "sha256": "522f1628152b9c5cfbe9121e6db4aa1308ede7cc09a118465aa18d9acf6be27d"
+    },
+    {
+      "gates": 3,
+      "index": 13,
+      "results": {
+        "added": 8,
+        "cases": 6324,
+        "conservative": 14,
+        "correct": 6324,
+        "equal_only": 15,
+        "first": 1027,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 7,
+        "paid": 2435,
+        "shifted_wrong": 6120,
+        "tasks": 1,
+        "training_pulses": 7305,
+        "unequal": 7
+      },
+      "sha256": "2aba705d4ffed6265443c1cb174851318db2cc11d9ec89761b289cc8092ade35"
+    },
+    {
+      "gates": 3,
+      "index": 14,
+      "results": {
+        "added": 10,
+        "cases": 6448,
+        "conservative": 14,
+        "correct": 6448,
+        "equal_only": 15,
+        "first": 996,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 5,
+        "paid": 2526,
+        "shifted_wrong": 6240,
+        "tasks": 1,
+        "training_pulses": 7578,
+        "unequal": 5
+      },
+      "sha256": "e701a57e5efa7318ac0ad9c1a4efa6deb992225cdb03f253629fa4d63a0b172e"
+    },
+    {
+      "gates": 3,
+      "index": 15,
+      "results": {
+        "added": 8,
+        "cases": 6324,
+        "conservative": 12,
+        "correct": 6324,
+        "equal_only": 15,
+        "first": 1025,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 7,
+        "paid": 2187,
+        "shifted_wrong": 6018,
+        "tasks": 1,
+        "training_pulses": 6561,
+        "unequal": 7
+      },
+      "sha256": "85e31e82d29bb5f46ed047f125b4eaa8b71959d4f9d69b5fc8539b48ad527da7"
+    },
+    {
+      "gates": 4,
+      "index": 0,
+      "results": {
+        "added": 5,
+        "cases": 6138,
+        "conservative": 14,
+        "correct": 6138,
+        "equal_only": 15,
+        "first": 885,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 10,
+        "paid": 1814,
+        "shifted_wrong": 5940,
+        "tasks": 1,
+        "training_pulses": 7256,
+        "unequal": 10
+      },
+      "sha256": "d59777627025486f9d7584e1408b07ccafccc6e2084ed0507440a4931f7e37b9"
+    },
+    {
+      "gates": 4,
+      "index": 1,
+      "results": {
+        "added": 4,
+        "cases": 6076,
+        "conservative": 13,
+        "correct": 6076,
+        "equal_only": 15,
+        "first": 826,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 11,
+        "paid": 1990,
+        "shifted_wrong": 5880,
+        "tasks": 1,
+        "training_pulses": 7960,
+        "unequal": 11
+      },
+      "sha256": "e292130a5546cb3502634bb78eee64d9690519662073349d9e07602229f328c6"
+    },
+    {
+      "gates": 4,
+      "index": 2,
+      "results": {
+        "added": 3,
+        "cases": 6014,
+        "conservative": 10,
+        "correct": 6014,
+        "equal_only": 15,
+        "first": 812,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 12,
+        "paid": 1700,
+        "shifted_wrong": 5723,
+        "tasks": 1,
+        "training_pulses": 6800,
+        "unequal": 12
+      },
+      "sha256": "aa9cf63bb5a4fbed15f5a2aa8d6fca27f71b806a54754afbde85ea73fc899440"
+    },
+    {
+      "gates": 4,
+      "index": 3,
+      "results": {
+        "added": 6,
+        "cases": 6200,
+        "conservative": 12,
+        "correct": 6200,
+        "equal_only": 15,
+        "first": 812,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 9,
+        "paid": 2026,
+        "shifted_wrong": 6100,
+        "tasks": 1,
+        "training_pulses": 8104,
+        "unequal": 9
+      },
+      "sha256": "a879e762c0d53b576ad409ff8ff368dd4a13aeeb8328295af5c0122c9730653d"
+    },
+    {
+      "gates": 4,
+      "index": 4,
+      "results": {
+        "added": 5,
+        "cases": 6138,
+        "conservative": 12,
+        "correct": 6138,
+        "equal_only": 15,
+        "first": 771,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 10,
+        "paid": 1928,
+        "shifted_wrong": 5940,
+        "tasks": 1,
+        "training_pulses": 7712,
+        "unequal": 10
+      },
+      "sha256": "9df62514649e52791cf88dc82b80d181aadc6d051ed0caa9362bead4fc8de410"
+    },
+    {
+      "gates": 4,
+      "index": 5,
+      "results": {
+        "added": 4,
+        "cases": 6076,
+        "conservative": 15,
+        "correct": 6076,
+        "equal_only": 15,
+        "first": 805,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 11,
+        "paid": 1988,
+        "shifted_wrong": 5684,
+        "tasks": 1,
+        "training_pulses": 7952,
+        "unequal": 11
+      },
+      "sha256": "8c489f755bd69b0c9e81573a9156a0f49cbaf3be0e02be31b9ee26c73ecdfd15"
+    },
+    {
+      "gates": 4,
+      "index": 6,
+      "results": {
+        "added": 5,
+        "cases": 6138,
+        "conservative": 12,
+        "correct": 6138,
+        "equal_only": 15,
+        "first": 896,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 10,
+        "paid": 1921,
+        "shifted_wrong": 5346,
+        "tasks": 1,
+        "training_pulses": 7684,
+        "unequal": 10
+      },
+      "sha256": "61d17202fa252ff8aa4f69a0df252fe01b65f3021aba674811c2c9b5aba591f6"
+    },
+    {
+      "gates": 4,
+      "index": 7,
+      "results": {
+        "added": 4,
+        "cases": 6076,
+        "conservative": 12,
+        "correct": 6076,
+        "equal_only": 15,
+        "first": 860,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 11,
+        "paid": 1874,
+        "shifted_wrong": 5586,
+        "tasks": 1,
+        "training_pulses": 7496,
+        "unequal": 11
+      },
+      "sha256": "ca279bc07a999b82053fa3ae593857e48defba10f49781cc436bce740a180883"
+    },
+    {
+      "gates": 4,
+      "index": 8,
+      "results": {
+        "added": 4,
+        "cases": 6076,
+        "conservative": 12,
+        "correct": 6076,
+        "equal_only": 15,
+        "first": 813,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 11,
+        "paid": 1731,
+        "shifted_wrong": 5782,
+        "tasks": 1,
+        "training_pulses": 6924,
+        "unequal": 11
+      },
+      "sha256": "9ca5c876f6a8fdf764532e0f5ace0d1a25361243982d5591ea2d75a1a3e64e7a"
+    },
+    {
+      "gates": 4,
+      "index": 9,
+      "results": {
+        "added": 4,
+        "cases": 6076,
+        "conservative": 15,
+        "correct": 6076,
+        "equal_only": 15,
+        "first": 847,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 11,
+        "paid": 2255,
+        "shifted_wrong": 5782,
+        "tasks": 1,
+        "training_pulses": 9020,
+        "unequal": 11
+      },
+      "sha256": "2ae471850e6adaa6cee6f7d2a409751bc82c8c89c7e2925e410cff18fef63c32"
+    },
+    {
+      "gates": 4,
+      "index": 10,
+      "results": {
+        "added": 5,
+        "cases": 6138,
+        "conservative": 14,
+        "correct": 6138,
+        "equal_only": 15,
+        "first": 773,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 10,
+        "paid": 1720,
+        "shifted_wrong": 6039,
+        "tasks": 1,
+        "training_pulses": 6880,
+        "unequal": 10
+      },
+      "sha256": "3b35971d66c39e8f98bf907b5d567d0014f561ed19881ec1e26d73f778dc07ad"
+    },
+    {
+      "gates": 4,
+      "index": 11,
+      "results": {
+        "added": 6,
+        "cases": 6200,
+        "conservative": 15,
+        "correct": 6200,
+        "equal_only": 15,
+        "first": 801,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 9,
+        "paid": 2163,
+        "shifted_wrong": 5900,
+        "tasks": 1,
+        "training_pulses": 8652,
+        "unequal": 9
+      },
+      "sha256": "b59c89d4076aba09d7d89a15f6740dde9add607490e0e5d177fe375b4b123fc0"
+    },
+    {
+      "gates": 4,
+      "index": 12,
+      "results": {
+        "added": 5,
+        "cases": 6138,
+        "conservative": 12,
+        "correct": 6138,
+        "equal_only": 15,
+        "first": 774,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 10,
+        "paid": 1923,
+        "shifted_wrong": 5841,
+        "tasks": 1,
+        "training_pulses": 7692,
+        "unequal": 10
+      },
+      "sha256": "547cd5bdb43a7c8bda7441cfc382570095383cd175a2b7c6d4e909f8d33721f9"
+    },
+    {
+      "gates": 4,
+      "index": 13,
+      "results": {
+        "added": 4,
+        "cases": 6076,
+        "conservative": 12,
+        "correct": 6076,
+        "equal_only": 15,
+        "first": 760,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 11,
+        "paid": 1664,
+        "shifted_wrong": 5978,
+        "tasks": 1,
+        "training_pulses": 6656,
+        "unequal": 11
+      },
+      "sha256": "479f2d84cc810253b1f0f7955cd4d9940604c88cc0c6e72d91ca6fee93cb4061"
+    },
+    {
+      "gates": 4,
+      "index": 14,
+      "results": {
+        "added": 2,
+        "cases": 5952,
+        "conservative": 8,
+        "correct": 5952,
+        "equal_only": 15,
+        "first": 861,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 13,
+        "paid": 1605,
+        "shifted_wrong": 5280,
+        "tasks": 1,
+        "training_pulses": 6420,
+        "unequal": 13
+      },
+      "sha256": "27f944d956b71a7339b6e8430c65b537cc9df35826736e4863e1f415e44faba7"
+    },
+    {
+      "gates": 4,
+      "index": 15,
+      "results": {
+        "added": 3,
+        "cases": 6014,
+        "conservative": 12,
+        "correct": 6014,
+        "equal_only": 15,
+        "first": 853,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 12,
+        "paid": 1798,
+        "shifted_wrong": 5723,
+        "tasks": 1,
+        "training_pulses": 7192,
+        "unequal": 12
+      },
+      "sha256": "8258571280b4238e14c04c3594689024a53da6e3d9cf1d47933f7a5ad45602a6"
+    },
+    {
+      "gates": 6,
+      "index": 0,
+      "results": {
+        "added": 1,
+        "cases": 5890,
+        "conservative": 11,
+        "correct": 5890,
+        "equal_only": 15,
+        "first": 604,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 14,
+        "paid": 1232,
+        "shifted_wrong": 5510,
+        "tasks": 1,
+        "training_pulses": 7392,
+        "unequal": 14
+      },
+      "sha256": "ec5ed19f2842224f84e099c22f3e9b4d890c93708464f25d83115839f99e3a71"
+    },
+    {
+      "gates": 6,
+      "index": 1,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 11,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 612,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 1140,
+        "shifted_wrong": 4982,
+        "tasks": 1,
+        "training_pulses": 6840,
+        "unequal": 15
+      },
+      "sha256": "f0e6d47d8e6933da5e3aa7623d0d3b4ca1d95fa2ded7b71e82fc624914b26d27"
+    },
+    {
+      "gates": 6,
+      "index": 2,
+      "results": {
+        "added": 1,
+        "cases": 5890,
+        "conservative": 12,
+        "correct": 5890,
+        "equal_only": 15,
+        "first": 603,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 14,
+        "paid": 1290,
+        "shifted_wrong": 5320,
+        "tasks": 1,
+        "training_pulses": 7740,
+        "unequal": 14
+      },
+      "sha256": "497ed2703e4d530e474e72a6b66de2f208d86e21fc48680c5be5dfe7cebf8aff"
+    },
+    {
+      "gates": 6,
+      "index": 3,
+      "results": {
+        "added": 1,
+        "cases": 5890,
+        "conservative": 9,
+        "correct": 5890,
+        "equal_only": 15,
+        "first": 593,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 14,
+        "paid": 1137,
+        "shifted_wrong": 5130,
+        "tasks": 1,
+        "training_pulses": 6822,
+        "unequal": 14
+      },
+      "sha256": "9d5ce4379a81b664b767e518f10c70107bea6255ad38aefd00e9fb2bf07967d8"
+    },
+    {
+      "gates": 6,
+      "index": 4,
+      "results": {
+        "added": 2,
+        "cases": 5952,
+        "conservative": 14,
+        "correct": 5952,
+        "equal_only": 15,
+        "first": 663,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 13,
+        "paid": 1535,
+        "shifted_wrong": 5568,
+        "tasks": 1,
+        "training_pulses": 9210,
+        "unequal": 13
+      },
+      "sha256": "98cf6e8d35144dd9c999848dcb79ae408056addb941b50380cac969dca76ea08"
+    },
+    {
+      "gates": 6,
+      "index": 5,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 12,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 630,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 812,
+        "shifted_wrong": 5170,
+        "tasks": 1,
+        "training_pulses": 4872,
+        "unequal": 15
+      },
+      "sha256": "82db3de5d6155df2260e8076145965aa8f7507433cb2784c2c9e70855c33effe"
+    },
+    {
+      "gates": 6,
+      "index": 6,
+      "results": {
+        "added": 1,
+        "cases": 5890,
+        "conservative": 13,
+        "correct": 5890,
+        "equal_only": 15,
+        "first": 557,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 14,
+        "paid": 1354,
+        "shifted_wrong": 5415,
+        "tasks": 1,
+        "training_pulses": 8124,
+        "unequal": 14
+      },
+      "sha256": "8854077a0a6c03deeee72790d97711bb8d30783a1f23f5f596cbc60ec5ff4113"
+    },
+    {
+      "gates": 6,
+      "index": 7,
+      "results": {
+        "added": 2,
+        "cases": 5952,
+        "conservative": 11,
+        "correct": 5952,
+        "equal_only": 15,
+        "first": 591,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 13,
+        "paid": 1216,
+        "shifted_wrong": 5952,
+        "tasks": 1,
+        "training_pulses": 7296,
+        "unequal": 13
+      },
+      "sha256": "3e9cc3d6609e332a601202ecdd92b63c597acbee96e5cf810459999462de1a8f"
+    },
+    {
+      "gates": 6,
+      "index": 8,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 13,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 592,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 1144,
+        "shifted_wrong": 5170,
+        "tasks": 1,
+        "training_pulses": 6864,
+        "unequal": 15
+      },
+      "sha256": "250c28fef30edff5b6c1849f9cfa13ab7d521fca00c0df2810a44ab7509e754f"
+    },
+    {
+      "gates": 6,
+      "index": 9,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 11,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 647,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 1036,
+        "shifted_wrong": 5264,
+        "tasks": 1,
+        "training_pulses": 6216,
+        "unequal": 15
+      },
+      "sha256": "55bb7f4395992824163685501175d3bb70b4f02f94f742c0498d80a0c851902a"
+    },
+    {
+      "gates": 6,
+      "index": 10,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 12,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 559,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 1110,
+        "shifted_wrong": 5546,
+        "tasks": 1,
+        "training_pulses": 6660,
+        "unequal": 15
+      },
+      "sha256": "7b5c5eb155632f290ec284138c138e55c084fe5417bbd908022ef036a5a332ea"
+    },
+    {
+      "gates": 6,
+      "index": 11,
+      "results": {
+        "added": 4,
+        "cases": 6076,
+        "conservative": 10,
+        "correct": 6076,
+        "equal_only": 15,
+        "first": 722,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 11,
+        "paid": 1580,
+        "shifted_wrong": 5292,
+        "tasks": 1,
+        "training_pulses": 9480,
+        "unequal": 11
+      },
+      "sha256": "5a5cd1d7379ae6ca03df9d477ee262529bedb79d69f3e29fd02c560cd6a44fc5"
+    },
+    {
+      "gates": 6,
+      "index": 12,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 13,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 597,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 1121,
+        "shifted_wrong": 5452,
+        "tasks": 1,
+        "training_pulses": 6726,
+        "unequal": 15
+      },
+      "sha256": "605de15080c7ba2621ec7d4966e56bebd5fc0ecf044744364c38432e06fefd48"
+    },
+    {
+      "gates": 6,
+      "index": 13,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 9,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 653,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 1047,
+        "shifted_wrong": 5264,
+        "tasks": 1,
+        "training_pulses": 6282,
+        "unequal": 15
+      },
+      "sha256": "8802a144e7cbbc194147a8657b94febd41925ad34b557ce4d8d31d780ec9ec51"
+    },
+    {
+      "gates": 6,
+      "index": 14,
+      "results": {
+        "added": 1,
+        "cases": 5890,
+        "conservative": 11,
+        "correct": 5890,
+        "equal_only": 15,
+        "first": 586,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 14,
+        "paid": 1253,
+        "shifted_wrong": 5225,
+        "tasks": 1,
+        "training_pulses": 7518,
+        "unequal": 14
+      },
+      "sha256": "67d2220c2bcd3009f4f2031749f4f8fe30d0c98e0d8414e3fb16fe73b43a7ac3"
+    },
+    {
+      "gates": 6,
+      "index": 15,
+      "results": {
+        "added": 2,
+        "cases": 5952,
+        "conservative": 12,
+        "correct": 5952,
+        "equal_only": 15,
+        "first": 628,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 13,
+        "paid": 1333,
+        "shifted_wrong": 5760,
+        "tasks": 1,
+        "training_pulses": 7998,
+        "unequal": 13
+      },
+      "sha256": "0a8ca65786e4fae2bfd3d0a86f8910cf9e8ebf822b79e110c6ab090c298d1ef9"
+    },
+    {
+      "gates": 8,
+      "index": 0,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 10,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 461,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 652,
+        "shifted_wrong": 5264,
+        "tasks": 1,
+        "training_pulses": 5216,
+        "unequal": 15
+      },
+      "sha256": "a68f1605527cb6d0c02285b1728b6fa905d4f99013719f7f5cda8a8f78e80615"
+    },
+    {
+      "gates": 8,
+      "index": 1,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 12,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 438,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 924,
+        "shifted_wrong": 5264,
+        "tasks": 1,
+        "training_pulses": 7392,
+        "unequal": 15
+      },
+      "sha256": "d3ac5e1a5d262e343f303a76fa94a9e64eff6deb897c3050cb7828b8fa13b243"
+    },
+    {
+      "gates": 8,
+      "index": 2,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 12,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 483,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 860,
+        "shifted_wrong": 5264,
+        "tasks": 1,
+        "training_pulses": 6880,
+        "unequal": 15
+      },
+      "sha256": "71f12acd5bcd19490bd3e77cb8100e82d00f02ddb9ed7573a524c0f23a94eea9"
+    },
+    {
+      "gates": 8,
+      "index": 3,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 11,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 523,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 935,
+        "shifted_wrong": 5734,
+        "tasks": 1,
+        "training_pulses": 7480,
+        "unequal": 15
+      },
+      "sha256": "4860df5b2f09120f389e5de6e40d6c004bb881cfe8e353db9a40d57af2bd4829"
+    },
+    {
+      "gates": 8,
+      "index": 4,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 13,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 535,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 768,
+        "shifted_wrong": 5076,
+        "tasks": 1,
+        "training_pulses": 6144,
+        "unequal": 15
+      },
+      "sha256": "8a36b7d3d8f7b9fe5da4ad795fbaa8db6424473ef0108e669b386a967b60e02b"
+    },
+    {
+      "gates": 8,
+      "index": 5,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 13,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 542,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 982,
+        "shifted_wrong": 5546,
+        "tasks": 1,
+        "training_pulses": 7856,
+        "unequal": 15
+      },
+      "sha256": "fc2654d51fb129b637743d3ead823e6f5dc9b4579fb8a56b65e3002bf6c982b0"
+    },
+    {
+      "gates": 8,
+      "index": 6,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 11,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 546,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 932,
+        "shifted_wrong": 4512,
+        "tasks": 1,
+        "training_pulses": 7456,
+        "unequal": 15
+      },
+      "sha256": "5154e56db56eb270518b22ab2d28b66846e55755ab09a5f9efcf198b8e7a4b01"
+    },
+    {
+      "gates": 8,
+      "index": 7,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 14,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 484,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 701,
+        "shifted_wrong": 5170,
+        "tasks": 1,
+        "training_pulses": 5608,
+        "unequal": 15
+      },
+      "sha256": "f80a482074adaf4d36a6df2f06b7c260fcc072e246f8427efd76ff599380e13d"
+    },
+    {
+      "gates": 8,
+      "index": 8,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 11,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 466,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 596,
+        "shifted_wrong": 5546,
+        "tasks": 1,
+        "training_pulses": 4768,
+        "unequal": 15
+      },
+      "sha256": "70a818797a41a688431e589a45740f905a62024d1ad8c62bd5346218431ae8ee"
+    },
+    {
+      "gates": 8,
+      "index": 9,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 10,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 479,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 710,
+        "shifted_wrong": 5358,
+        "tasks": 1,
+        "training_pulses": 5680,
+        "unequal": 15
+      },
+      "sha256": "715dd5358276cf0dc4f59a3a0b6e1de20c9abeaf98638500b8e4096974151ef7"
+    },
+    {
+      "gates": 8,
+      "index": 10,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 9,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 461,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 682,
+        "shifted_wrong": 5358,
+        "tasks": 1,
+        "training_pulses": 5456,
+        "unequal": 15
+      },
+      "sha256": "9e88eeab81ee9b58cba8add58f640152cd5cb0db5ec2cc7c37389a5c1c063b27"
+    },
+    {
+      "gates": 8,
+      "index": 11,
+      "results": {
+        "added": 1,
+        "cases": 5890,
+        "conservative": 10,
+        "correct": 5890,
+        "equal_only": 15,
+        "first": 524,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 14,
+        "paid": 1072,
+        "shifted_wrong": 5320,
+        "tasks": 1,
+        "training_pulses": 8576,
+        "unequal": 14
+      },
+      "sha256": "23ab4ef5d1037acbdfeca5c6ba87cf06accb846066fb1e5ab2ac8187703fbff9"
+    },
+    {
+      "gates": 8,
+      "index": 12,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 11,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 485,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 998,
+        "shifted_wrong": 4888,
+        "tasks": 1,
+        "training_pulses": 7984,
+        "unequal": 15
+      },
+      "sha256": "75ad628f8b1b002c7d71997575375b37df7d01afbb8a22d98d55a2773f3efb7c"
+    },
+    {
+      "gates": 8,
+      "index": 13,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 7,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 449,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 616,
+        "shifted_wrong": 5076,
+        "tasks": 1,
+        "training_pulses": 4928,
+        "unequal": 15
+      },
+      "sha256": "a029e669975c99a621d7f13cb92f5ad7b140d3487a81ddcc53195fe0babdf5ad"
+    },
+    {
+      "gates": 8,
+      "index": 14,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 10,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 444,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 738,
+        "shifted_wrong": 5170,
+        "tasks": 1,
+        "training_pulses": 5904,
+        "unequal": 15
+      },
+      "sha256": "6851bcc6aa5f3746e4920cf8d1b6a03a0c1b8588097b374e8fe15637b94b7849"
+    },
+    {
+      "gates": 8,
+      "index": 15,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 13,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 478,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 812,
+        "shifted_wrong": 5264,
+        "tasks": 1,
+        "training_pulses": 6496,
+        "unequal": 15
+      },
+      "sha256": "dbdd8b98587cc54b51126b163b4fcf21fc23bd03c37af08b2fce6254cd9fc89d"
+    },
+    {
+      "gates": 12,
+      "index": 0,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 8,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 348,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 512,
+        "shifted_wrong": 4324,
+        "tasks": 1,
+        "training_pulses": 6144,
+        "unequal": 15
+      },
+      "sha256": "ebda8d712de5a8a23ebbf798a2aacfe2b61d86866fbabc85b0b27dd83bf43961"
+    },
+    {
+      "gates": 12,
+      "index": 1,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 10,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 357,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 588,
+        "shifted_wrong": 4794,
+        "tasks": 1,
+        "training_pulses": 7056,
+        "unequal": 15
+      },
+      "sha256": "599b6c62c5a8157d48ce16afde8ea2f7df4521b1f1704b2d2d25589179eea96a"
+    },
+    {
+      "gates": 12,
+      "index": 2,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 10,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 332,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 494,
+        "shifted_wrong": 4982,
+        "tasks": 1,
+        "training_pulses": 5928,
+        "unequal": 15
+      },
+      "sha256": "c55c882adcff58a065b823f026face0c394ae474c360ef4226f2f5e6a02585c7"
+    },
+    {
+      "gates": 12,
+      "index": 3,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 6,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 303,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 349,
+        "shifted_wrong": 4794,
+        "tasks": 1,
+        "training_pulses": 4188,
+        "unequal": 15
+      },
+      "sha256": "5ac8a66522a0ba5e3ebd6acc90db1b49a64e8d462f9fa66c5caa92b683703c77"
+    },
+    {
+      "gates": 12,
+      "index": 4,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 7,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 325,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 453,
+        "shifted_wrong": 4888,
+        "tasks": 1,
+        "training_pulses": 5436,
+        "unequal": 15
+      },
+      "sha256": "424d9b46ca909d75006e5b3f1dc64a302ed9dc3609f24dcd4d04c0531c55c471"
+    },
+    {
+      "gates": 12,
+      "index": 5,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 5,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 309,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 328,
+        "shifted_wrong": 4982,
+        "tasks": 1,
+        "training_pulses": 3936,
+        "unequal": 15
+      },
+      "sha256": "30ba89095975d47a0ff36eb06ebfe2564bd00cbb1c85999b9ae5696c75679825"
+    },
+    {
+      "gates": 12,
+      "index": 6,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 7,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 376,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 493,
+        "shifted_wrong": 4418,
+        "tasks": 1,
+        "training_pulses": 5916,
+        "unequal": 15
+      },
+      "sha256": "e3d82b268105d264cbb80ddc4448c4b55348597192712f7cfb949e8d3770e335"
+    },
+    {
+      "gates": 12,
+      "index": 7,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 6,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 375,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 471,
+        "shifted_wrong": 4606,
+        "tasks": 1,
+        "training_pulses": 5652,
+        "unequal": 15
+      },
+      "sha256": "43f45295de77c4d5cc4178187703f4c4ea03daf07070df8b13266148ef8ff350"
+    },
+    {
+      "gates": 12,
+      "index": 8,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 10,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 324,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 437,
+        "shifted_wrong": 4700,
+        "tasks": 1,
+        "training_pulses": 5244,
+        "unequal": 15
+      },
+      "sha256": "b7df6ba0f07ac8a59a78d133e6cd7a52f3d092b4c2f304e97a88c886ed4345fb"
+    },
+    {
+      "gates": 12,
+      "index": 9,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 7,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 325,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 402,
+        "shifted_wrong": 5170,
+        "tasks": 1,
+        "training_pulses": 4824,
+        "unequal": 15
+      },
+      "sha256": "992902e507f1d1dd44f199763da79c9032812e73c719ebcb23e76bbc55817332"
+    },
+    {
+      "gates": 12,
+      "index": 10,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 12,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 365,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 557,
+        "shifted_wrong": 4888,
+        "tasks": 1,
+        "training_pulses": 6684,
+        "unequal": 15
+      },
+      "sha256": "bcb3c719b12dcb2c05e60c737a5a1367e8cb8a82fea08b0200fc3da8a028cd24"
+    },
+    {
+      "gates": 12,
+      "index": 11,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 5,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 357,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 417,
+        "shifted_wrong": 4606,
+        "tasks": 1,
+        "training_pulses": 5004,
+        "unequal": 15
+      },
+      "sha256": "f854e2e56180106d17b50566a5d5199c4f2375b9cce05bfa3ab6e67e5b3e1822"
+    },
+    {
+      "gates": 12,
+      "index": 12,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 7,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 359,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 453,
+        "shifted_wrong": 4512,
+        "tasks": 1,
+        "training_pulses": 5436,
+        "unequal": 15
+      },
+      "sha256": "5f93a6bb0c04452926bde5da2b41f871ab4ab41d0ab7287433ee54bd703f561c"
+    },
+    {
+      "gates": 12,
+      "index": 13,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 8,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 340,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 433,
+        "shifted_wrong": 4606,
+        "tasks": 1,
+        "training_pulses": 5196,
+        "unequal": 15
+      },
+      "sha256": "8e34ea3e7ad756de80f112445ab3adbb2a103a2bfb9a8f7f5765daebbbc5f9a6"
+    },
+    {
+      "gates": 12,
+      "index": 14,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 8,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 339,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 427,
+        "shifted_wrong": 5076,
+        "tasks": 1,
+        "training_pulses": 5124,
+        "unequal": 15
+      },
+      "sha256": "0d827dcd5ef329e371962c46d2ba8f07ff5f0bfc6ec4b7c5ab04e601ae6fc61f"
+    },
+    {
+      "gates": 12,
+      "index": 15,
+      "results": {
+        "added": 0,
+        "cases": 5828,
+        "conservative": 6,
+        "correct": 5828,
+        "equal_only": 15,
+        "first": 345,
+        "full_address": 15,
+        "full_sweep": 3968,
+        "improved": 1,
+        "lower": 0,
+        "merges": 15,
+        "paid": 405,
+        "shifted_wrong": 5076,
+        "tasks": 1,
+        "training_pulses": 4860,
+        "unequal": 15
+      },
+      "sha256": "553c1048b8f0f7da52260f682ed6859f3f72562809613399f736bdd226a14206"
+    }
+  ],
+  "details": {
+    "1": {
+      "first": {
+        "answers": [
+          17,
+          25,
+          60,
+          31,
+          53,
+          57,
+          51,
+          48,
+          33,
+          13,
+          49,
+          7,
+          56,
+          29,
+          11,
+          36,
+          34,
+          43,
+          39,
+          37,
+          4,
+          42,
+          5,
+          14,
+          27,
+          52,
+          62,
+          26,
+          44,
+          32,
+          3,
+          2,
+          23,
+          40,
+          59,
+          10,
+          55,
+          24,
+          12,
+          50,
+          20,
+          63,
+          41,
+          30,
+          16,
+          61,
+          58,
+          46,
+          38,
+          28,
+          9,
+          0,
+          18,
+          21,
+          45,
+          35,
+          1,
+          8,
+          22,
+          15,
+          6,
+          54
+        ],
+        "groups": [
+          [
+            42,
+            1,
+            8,
+            32
+          ],
+          [
+            5,
+            26,
+            3,
+            54
+          ],
+          [
+            61,
+            27,
+            58,
+            56
+          ],
+          [
+            35,
+            51,
+            31,
+            6
+          ],
+          [
+            14,
+            36,
+            59,
+            34
+          ],
+          [
+            24,
+            23,
+            50,
+            21
+          ],
+          [
+            38,
+            48,
+            11,
+            2
+          ],
+          [
+            47,
+            44,
+            37,
+            15
+          ],
+          [
+            9,
+            45,
+            49,
+            25
+          ],
+          [
+            30,
+            17,
+            43,
+            19
+          ],
+          [
+            12,
+            41,
+            46,
+            7
+          ],
+          [
+            55,
+            10,
+            28,
+            39
+          ],
+          [
+            4,
+            53,
+            29,
+            18
+          ],
+          [
+            16,
+            13,
+            22,
+            52
+          ],
+          [
+            33,
+            20,
+            57,
+            0
+          ]
+        ],
+        "merges": [],
+        "physical": {
+          "clean": {
+            "operation_pulses": 534909,
+            "operation_words": 155431,
+            "ordinary_pulses": 434484,
+            "ordinary_words": 434484,
+            "replies": 6696
+          },
+          "inverted": {
+            "operation_pulses": 535439,
+            "operation_words": 154690,
+            "ordinary_pulses": 434484,
+            "ordinary_words": 434484,
+            "replies": 6696
+          },
+          "registrations": {
+            "added": [
+              [
+                0,
+                11,
+                203,
+                0
+              ],
+              [
+                1,
+                -13,
+                371,
+                0
+              ],
+              [
+                2,
+                -4,
+                636,
+                0
+              ],
+              [
+                3,
+                -15,
+                945,
+                0
+              ],
+              [
+                4,
+                -7,
+                441,
+                0
+              ],
+              [
+                5,
+                15,
+                143,
+                0
+              ],
+              [
+                6,
+                10,
+                714,
+                0
+              ],
+              [
+                7,
+                14,
+                1550,
+                0
+              ],
+              [
+                8,
+                7,
+                455,
+                0
+              ],
+              [
+                10,
+                -12,
+                3380,
+                0
+              ],
+              [
+                16,
+                8,
+                840,
+                0
+              ],
+              [
+                18,
+                6,
+                902,
+                0
+              ],
+              [
+                19,
+                13,
+                845,
+                0
+              ],
+              [
+                21,
+                5,
+                645,
+                0
+              ],
+              [
+                27,
+                2,
+                450,
+                0
+              ]
+            ],
+            "setup": {
+              "ordinary_pulses": 611,
+              "ordinary_words": 566
+            }
+          }
+        },
+        "probes": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            15,
+            0,
+            5
+          ],
+          [
+            0,
+            1,
+            8
+          ],
+          [
+            1,
+            0,
+            16
+          ],
+          [
+            14,
+            0,
+            36
+          ],
+          [
+            1,
+            1,
+            32
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            29,
+            0,
+            5
+          ],
+          [
+            2,
+            1,
+            4
+          ],
+          [
+            3,
+            0,
+            4
+          ],
+          [
+            13,
+            0,
+            3
+          ],
+          [
+            3,
+            1,
+            16
+          ],
+          [
+            4,
+            0,
+            2
+          ],
+          [
+            11,
+            0,
+            18
+          ],
+          [
+            4,
+            1,
+            8
+          ],
+          [
+            5,
+            0,
+            4
+          ],
+          [
+            9,
+            0,
+            5
+          ],
+          [
+            5,
+            1,
+            8
+          ],
+          [
+            6,
+            0,
+            1
+          ],
+          [
+            17,
+            0,
+            3
+          ],
+          [
+            6,
+            1,
+            2
+          ],
+          [
+            7,
+            0,
+            1
+          ],
+          [
+            12,
+            0,
+            3
+          ],
+          [
+            7,
+            1,
+            4
+          ],
+          [
+            8,
+            0,
+            1
+          ],
+          [
+            20,
+            0,
+            33
+          ],
+          [
+            8,
+            1,
+            8
+          ],
+          [
+            10,
+            0,
+            1
+          ],
+          [
+            24,
+            0,
+            10
+          ],
+          [
+            10,
+            1,
+            4
+          ],
+          [
+            16,
+            0,
+            4
+          ],
+          [
+            25,
+            0,
+            33
+          ],
+          [
+            16,
+            1,
+            16
+          ],
+          [
+            18,
+            0,
+            4
+          ],
+          [
+            26,
+            0,
+            20
+          ],
+          [
+            18,
+            1,
+            8
+          ],
+          [
+            19,
+            0,
+            1
+          ],
+          [
+            30,
+            0,
+            20
+          ],
+          [
+            19,
+            1,
+            32
+          ],
+          [
+            21,
+            0,
+            1
+          ],
+          [
+            23,
+            0,
+            17
+          ],
+          [
+            21,
+            1,
+            32
+          ],
+          [
+            22,
+            0,
+            1
+          ],
+          [
+            27,
+            0,
+            2
+          ],
+          [
+            28,
+            0,
+            66
+          ],
+          [
+            27,
+            1,
+            4
+          ],
+          [
+            0,
+            2,
+            16
+          ],
+          [
+            0,
+            3,
+            8
+          ],
+          [
+            1,
+            2,
+            64
+          ],
+          [
+            1,
+            3,
+            16
+          ],
+          [
+            2,
+            2,
+            4
+          ],
+          [
+            2,
+            3,
+            32
+          ],
+          [
+            3,
+            2,
+            16
+          ],
+          [
+            3,
+            3,
+            64
+          ],
+          [
+            4,
+            2,
+            32
+          ],
+          [
+            4,
+            3,
+            8
+          ],
+          [
+            5,
+            2,
+            8
+          ],
+          [
+            5,
+            3,
+            64
+          ],
+          [
+            6,
+            2,
+            1
+          ],
+          [
+            6,
+            3,
+            16
+          ],
+          [
+            7,
+            2,
+            1
+          ],
+          [
+            7,
+            3,
+            32
+          ],
+          [
+            8,
+            2,
+            32
+          ],
+          [
+            8,
+            3,
+            1
+          ],
+          [
+            9,
+            1,
+            1
+          ],
+          [
+            9,
+            2,
+            2
+          ],
+          [
+            10,
+            2,
+            1
+          ],
+          [
+            10,
+            3,
+            64
+          ],
+          [
+            11,
+            1,
+            2
+          ],
+          [
+            11,
+            2,
+            32
+          ],
+          [
+            12,
+            1,
+            1
+          ],
+          [
+            12,
+            2,
+            4
+          ],
+          [
+            13,
+            1,
+            16
+          ],
+          [
+            13,
+            2,
+            2
+          ],
+          [
+            14,
+            1,
+            32
+          ],
+          [
+            14,
+            2,
+            64
+          ],
+          [
+            15,
+            1,
+            64
+          ],
+          [
+            15,
+            2,
+            4
+          ],
+          [
+            16,
+            2,
+            4
+          ],
+          [
+            16,
+            3,
+            8
+          ],
+          [
+            17,
+            1,
+            2
+          ],
+          [
+            17,
+            2,
+            32
+          ],
+          [
+            18,
+            2,
+            8
+          ],
+          [
+            18,
+            3,
+            64
+          ],
+          [
+            19,
+            2,
+            1
+          ],
+          [
+            19,
+            3,
+            8
+          ],
+          [
+            20,
+            1,
+            1
+          ],
+          [
+            20,
+            2,
+            64
+          ],
+          [
+            21,
+            2,
+            4
+          ],
+          [
+            21,
+            3,
+            1
+          ],
+          [
+            22,
+            1,
+            1
+          ],
+          [
+            22,
+            2,
+            64
+          ],
+          [
+            23,
+            1,
+            1
+          ],
+          [
+            23,
+            2,
+            32
+          ],
+          [
+            24,
+            1,
+            64
+          ],
+          [
+            24,
+            2,
+            8
+          ],
+          [
+            25,
+            1,
+            32
+          ],
+          [
+            25,
+            2,
+            64
+          ],
+          [
+            26,
+            1,
+            4
+          ],
+          [
+            26,
+            2,
+            64
+          ],
+          [
+            27,
+            2,
+            8
+          ],
+          [
+            27,
+            3,
+            2
+          ],
+          [
+            28,
+            1,
+            4
+          ],
+          [
+            28,
+            2,
+            2
+          ],
+          [
+            29,
+            1,
+            1
+          ],
+          [
+            29,
+            2,
+            16
+          ],
+          [
+            30,
+            1,
+            16
+          ],
+          [
+            30,
+            2,
+            64
+          ]
+        ],
+        "record": {
+          "before": [
+            0,
+            15
+          ],
+          "final": 15,
+          "first": 2012,
+          "paid": 3195
+        }
+      },
+      "total": {
+        "added": 240,
+        "cases": 108128,
+        "conservative": 240,
+        "correct": 108128,
+        "equal_only": 240,
+        "first": 32373,
+        "full_address": 240,
+        "full_sweep": 63488,
+        "improved": 0,
+        "lower": 0,
+        "merges": 0,
+        "paid": 50823,
+        "shifted_wrong": 108128,
+        "tasks": 16,
+        "training_pulses": 50823,
+        "unequal": 0
+      }
+    },
+    "2": {
+      "first": {
+        "answers": [
+          12,
+          21,
+          1,
+          0,
+          25,
+          6,
+          40,
+          2,
+          48,
+          42,
+          7,
+          18,
+          23,
+          4,
+          7,
+          5,
+          2,
+          3,
+          27,
+          45,
+          33,
+          1,
+          28,
+          3,
+          38,
+          17,
+          0,
+          8,
+          35,
+          60,
+          32,
+          9,
+          26,
+          16,
+          51,
+          6,
+          51,
+          4,
+          21,
+          34,
+          20,
+          34,
+          13,
+          31,
+          44,
+          30,
+          16,
+          30,
+          18,
+          29,
+          10,
+          40,
+          11,
+          14,
+          27,
+          15,
+          20,
+          19,
+          41,
+          29,
+          13,
+          8
+        ],
+        "groups": [
+          [
+            42,
+            1,
+            8,
+            32
+          ],
+          [
+            5,
+            26,
+            3,
+            54
+          ],
+          [
+            61,
+            27,
+            58,
+            56
+          ],
+          [
+            35,
+            51,
+            31,
+            6
+          ],
+          [
+            14,
+            36,
+            59,
+            34
+          ],
+          [
+            24,
+            23,
+            50,
+            21
+          ],
+          [
+            38,
+            48,
+            11,
+            2
+          ],
+          [
+            47,
+            44,
+            37,
+            15
+          ],
+          [
+            9,
+            45,
+            49,
+            25
+          ],
+          [
+            30,
+            17,
+            43,
+            19
+          ],
+          [
+            12,
+            41,
+            46,
+            7
+          ],
+          [
+            55,
+            10,
+            28,
+            39
+          ],
+          [
+            4,
+            53,
+            29,
+            18
+          ],
+          [
+            16,
+            13,
+            22,
+            52
+          ],
+          [
+            33,
+            20,
+            57,
+            0
+          ]
+        ],
+        "merges": [
+          [
+            27,
+            61
+          ],
+          [
+            11,
+            48
+          ],
+          [
+            51,
+            6
+          ],
+          [
+            34,
+            36
+          ],
+          [
+            3,
+            26
+          ]
+        ],
+        "physical": {
+          "clean": {
+            "operation_pulses": 508104,
+            "operation_words": 148872,
+            "ordinary_pulses": 418485,
+            "ordinary_words": 418485,
+            "replies": 6386
+          },
+          "inverted": {
+            "operation_pulses": 511632,
+            "operation_words": 152472,
+            "ordinary_pulses": 418485,
+            "ordinary_words": 418485,
+            "replies": 6386
+          },
+          "registrations": {
+            "added": [
+              [
+                0,
+                11,
+                203,
+                0
+              ],
+              [
+                2,
+                -4,
+                636,
+                0
+              ],
+              [
+                3,
+                -15,
+                945,
+                0
+              ],
+              [
+                4,
+                -7,
+                441,
+                0
+              ],
+              [
+                5,
+                15,
+                143,
+                0
+              ],
+              [
+                6,
+                10,
+                714,
+                0
+              ],
+              [
+                7,
+                14,
+                1550,
+                0
+              ],
+              [
+                16,
+                8,
+                840,
+                0
+              ],
+              [
+                18,
+                6,
+                902,
+                0
+              ],
+              [
+                19,
+                13,
+                845,
+                0
+              ]
+            ],
+            "setup": {
+              "ordinary_pulses": 327,
+              "ordinary_words": 297
+            }
+          }
+        },
+        "probes": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            15,
+            0,
+            5
+          ],
+          [
+            0,
+            1,
+            8
+          ],
+          [
+            1,
+            0,
+            32
+          ],
+          [
+            14,
+            0,
+            36
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            29,
+            0,
+            5
+          ],
+          [
+            2,
+            1,
+            4
+          ],
+          [
+            3,
+            0,
+            4
+          ],
+          [
+            13,
+            0,
+            3
+          ],
+          [
+            3,
+            1,
+            16
+          ],
+          [
+            4,
+            0,
+            2
+          ],
+          [
+            11,
+            0,
+            18
+          ],
+          [
+            4,
+            1,
+            8
+          ],
+          [
+            5,
+            0,
+            4
+          ],
+          [
+            9,
+            0,
+            5
+          ],
+          [
+            5,
+            1,
+            8
+          ],
+          [
+            6,
+            0,
+            1
+          ],
+          [
+            17,
+            0,
+            3
+          ],
+          [
+            6,
+            1,
+            2
+          ],
+          [
+            7,
+            0,
+            1
+          ],
+          [
+            12,
+            0,
+            3
+          ],
+          [
+            7,
+            1,
+            4
+          ],
+          [
+            8,
+            0,
+            9
+          ],
+          [
+            20,
+            0,
+            96
+          ],
+          [
+            10,
+            0,
+            68
+          ],
+          [
+            24,
+            0,
+            66
+          ],
+          [
+            16,
+            0,
+            4
+          ],
+          [
+            25,
+            0,
+            33
+          ],
+          [
+            16,
+            1,
+            16
+          ],
+          [
+            18,
+            0,
+            4
+          ],
+          [
+            26,
+            0,
+            20
+          ],
+          [
+            18,
+            1,
+            8
+          ],
+          [
+            19,
+            0,
+            1
+          ],
+          [
+            30,
+            0,
+            20
+          ],
+          [
+            19,
+            1,
+            32
+          ],
+          [
+            21,
+            0,
+            36
+          ],
+          [
+            23,
+            0,
+            48
+          ],
+          [
+            22,
+            0,
+            1
+          ],
+          [
+            27,
+            0,
+            12
+          ],
+          [
+            28,
+            0,
+            66
+          ],
+          [
+            0,
+            2,
+            16
+          ],
+          [
+            0,
+            3,
+            8
+          ],
+          [
+            1,
+            1,
+            64
+          ],
+          [
+            1,
+            2,
+            16
+          ],
+          [
+            2,
+            2,
+            4
+          ],
+          [
+            2,
+            3,
+            32
+          ],
+          [
+            3,
+            2,
+            16
+          ],
+          [
+            3,
+            3,
+            64
+          ],
+          [
+            4,
+            2,
+            32
+          ],
+          [
+            4,
+            3,
+            8
+          ],
+          [
+            5,
+            2,
+            8
+          ],
+          [
+            5,
+            3,
+            64
+          ],
+          [
+            6,
+            2,
+            1
+          ],
+          [
+            6,
+            3,
+            16
+          ],
+          [
+            7,
+            2,
+            1
+          ],
+          [
+            7,
+            3,
+            32
+          ],
+          [
+            8,
+            1,
+            32
+          ],
+          [
+            8,
+            2,
+            1
+          ],
+          [
+            9,
+            1,
+            1
+          ],
+          [
+            9,
+            2,
+            2
+          ],
+          [
+            10,
+            1,
+            1
+          ],
+          [
+            10,
+            2,
+            64
+          ],
+          [
+            11,
+            1,
+            2
+          ],
+          [
+            11,
+            2,
+            32
+          ],
+          [
+            12,
+            1,
+            1
+          ],
+          [
+            12,
+            2,
+            4
+          ],
+          [
+            13,
+            1,
+            16
+          ],
+          [
+            13,
+            2,
+            2
+          ],
+          [
+            14,
+            1,
+            32
+          ],
+          [
+            14,
+            2,
+            64
+          ],
+          [
+            15,
+            1,
+            64
+          ],
+          [
+            15,
+            2,
+            4
+          ],
+          [
+            16,
+            2,
+            4
+          ],
+          [
+            16,
+            3,
+            8
+          ],
+          [
+            17,
+            1,
+            2
+          ],
+          [
+            17,
+            2,
+            32
+          ],
+          [
+            18,
+            2,
+            8
+          ],
+          [
+            18,
+            3,
+            64
+          ],
+          [
+            19,
+            2,
+            1
+          ],
+          [
+            19,
+            3,
+            8
+          ],
+          [
+            20,
+            1,
+            1
+          ],
+          [
+            20,
+            2,
+            64
+          ],
+          [
+            21,
+            1,
+            4
+          ],
+          [
+            21,
+            2,
+            1
+          ],
+          [
+            22,
+            1,
+            1
+          ],
+          [
+            22,
+            2,
+            64
+          ],
+          [
+            23,
+            1,
+            1
+          ],
+          [
+            23,
+            2,
+            32
+          ],
+          [
+            24,
+            1,
+            64
+          ],
+          [
+            24,
+            2,
+            8
+          ],
+          [
+            25,
+            1,
+            32
+          ],
+          [
+            25,
+            2,
+            64
+          ],
+          [
+            26,
+            1,
+            4
+          ],
+          [
+            26,
+            2,
+            64
+          ],
+          [
+            27,
+            1,
+            8
+          ],
+          [
+            27,
+            2,
+            2
+          ],
+          [
+            28,
+            1,
+            4
+          ],
+          [
+            28,
+            2,
+            2
+          ],
+          [
+            29,
+            1,
+            1
+          ],
+          [
+            29,
+            2,
+            16
+          ],
+          [
+            30,
+            1,
+            16
+          ],
+          [
+            30,
+            2,
+            64
+          ]
+        ],
+        "record": {
+          "before": [
+            0,
+            13
+          ],
+          "final": 10,
+          "first": 1319,
+          "paid": 2616
+        }
+      },
+      "total": {
+        "added": 197,
+        "cases": 105462,
+        "conservative": 224,
+        "correct": 105462,
+        "equal_only": 240,
+        "first": 21717,
+        "full_address": 240,
+        "full_sweep": 63488,
+        "improved": 14,
+        "lower": 0,
+        "merges": 43,
+        "paid": 45646,
+        "shifted_wrong": 102043,
+        "tasks": 16,
+        "training_pulses": 91292,
+        "unequal": 43
+      }
+    },
+    "3": {
+      "first": {
+        "answers": [
+          0,
+          45,
+          51,
+          10,
+          6,
+          26,
+          21,
+          41,
+          4,
+          28,
+          7,
+          5,
+          36,
+          20,
+          2,
+          13,
+          24,
+          9,
+          39,
+          15,
+          29,
+          21,
+          24,
+          0,
+          24,
+          13,
+          6,
+          14,
+          46,
+          25,
+          15,
+          17,
+          45,
+          10,
+          1,
+          0,
+          49,
+          52,
+          3,
+          41,
+          27,
+          41,
+          23,
+          1,
+          13,
+          6,
+          21,
+          19,
+          4,
+          4,
+          11,
+          17,
+          12,
+          25,
+          23,
+          46,
+          12,
+          7,
+          33,
+          49,
+          22,
+          16
+        ],
+        "groups": [
+          [
+            42,
+            1,
+            8,
+            32
+          ],
+          [
+            5,
+            26,
+            3,
+            54
+          ],
+          [
+            61,
+            27,
+            58,
+            56
+          ],
+          [
+            35,
+            51,
+            31,
+            6
+          ],
+          [
+            14,
+            36,
+            59,
+            34
+          ],
+          [
+            24,
+            23,
+            50,
+            21
+          ],
+          [
+            38,
+            48,
+            11,
+            2
+          ],
+          [
+            47,
+            44,
+            37,
+            15
+          ],
+          [
+            9,
+            45,
+            49,
+            25
+          ],
+          [
+            30,
+            17,
+            43,
+            19
+          ],
+          [
+            12,
+            41,
+            46,
+            7
+          ],
+          [
+            55,
+            10,
+            28,
+            39
+          ],
+          [
+            4,
+            53,
+            29,
+            18
+          ],
+          [
+            16,
+            13,
+            22,
+            52
+          ],
+          [
+            33,
+            20,
+            57,
+            0
+          ]
+        ],
+        "merges": [
+          [
+            7,
+            41
+          ],
+          [
+            55,
+            28
+          ],
+          [
+            1,
+            32
+          ],
+          [
+            19,
+            30
+          ],
+          [
+            22,
+            16
+          ],
+          [
+            51,
+            31
+          ],
+          [
+            15,
+            44
+          ],
+          [
+            29,
+            53
+          ],
+          [
+            59,
+            36
+          ]
+        ],
+        "physical": {
+          "clean": {
+            "operation_pulses": 482441,
+            "operation_words": 143453,
+            "ordinary_pulses": 398171,
+            "ordinary_words": 398171,
+            "replies": 6138
+          },
+          "inverted": {
+            "operation_pulses": 480808,
+            "operation_words": 145180,
+            "ordinary_pulses": 398171,
+            "ordinary_words": 398171,
+            "replies": 6138
+          },
+          "registrations": {
+            "added": [
+              [
+                1,
+                -13,
+                371,
+                0
+              ],
+              [
+                4,
+                -7,
+                441,
+                0
+              ],
+              [
+                5,
+                15,
+                143,
+                0
+              ],
+              [
+                8,
+                7,
+                455,
+                0
+              ],
+              [
+                18,
+                6,
+                902,
+                0
+              ],
+              [
+                27,
+                2,
+                450,
+                0
+              ]
+            ],
+            "setup": {
+              "ordinary_pulses": 225,
+              "ordinary_words": 207
+            }
+          }
+        },
+        "probes": [
+          [
+            0,
+            0,
+            20
+          ],
+          [
+            15,
+            0,
+            5
+          ],
+          [
+            1,
+            0,
+            16
+          ],
+          [
+            14,
+            0,
+            36
+          ],
+          [
+            1,
+            1,
+            32
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            29,
+            0,
+            5
+          ],
+          [
+            3,
+            0,
+            20
+          ],
+          [
+            13,
+            0,
+            3
+          ],
+          [
+            4,
+            0,
+            2
+          ],
+          [
+            11,
+            0,
+            18
+          ],
+          [
+            4,
+            1,
+            8
+          ],
+          [
+            5,
+            0,
+            4
+          ],
+          [
+            9,
+            0,
+            5
+          ],
+          [
+            5,
+            1,
+            8
+          ],
+          [
+            6,
+            0,
+            3
+          ],
+          [
+            17,
+            0,
+            33
+          ],
+          [
+            7,
+            0,
+            5
+          ],
+          [
+            12,
+            0,
+            6
+          ],
+          [
+            8,
+            0,
+            1
+          ],
+          [
+            20,
+            0,
+            33
+          ],
+          [
+            8,
+            1,
+            8
+          ],
+          [
+            10,
+            0,
+            68
+          ],
+          [
+            24,
+            0,
+            10
+          ],
+          [
+            16,
+            0,
+            20
+          ],
+          [
+            25,
+            0,
+            33
+          ],
+          [
+            18,
+            0,
+            4
+          ],
+          [
+            26,
+            0,
+            20
+          ],
+          [
+            18,
+            1,
+            8
+          ],
+          [
+            19,
+            0,
+            40
+          ],
+          [
+            30,
+            0,
+            68
+          ],
+          [
+            21,
+            0,
+            33
+          ],
+          [
+            23,
+            0,
+            48
+          ],
+          [
+            22,
+            0,
+            1
+          ],
+          [
+            27,
+            0,
+            2
+          ],
+          [
+            28,
+            0,
+            66
+          ],
+          [
+            27,
+            1,
+            4
+          ],
+          [
+            0,
+            1,
+            16
+          ],
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            1,
+            2,
+            64
+          ],
+          [
+            1,
+            3,
+            16
+          ],
+          [
+            2,
+            1,
+            4
+          ],
+          [
+            2,
+            2,
+            32
+          ],
+          [
+            3,
+            1,
+            16
+          ],
+          [
+            3,
+            2,
+            64
+          ],
+          [
+            4,
+            2,
+            32
+          ],
+          [
+            4,
+            3,
+            8
+          ],
+          [
+            5,
+            2,
+            8
+          ],
+          [
+            5,
+            3,
+            64
+          ],
+          [
+            6,
+            1,
+            1
+          ],
+          [
+            6,
+            2,
+            16
+          ],
+          [
+            7,
+            1,
+            1
+          ],
+          [
+            7,
+            2,
+            32
+          ],
+          [
+            8,
+            2,
+            32
+          ],
+          [
+            8,
+            3,
+            1
+          ],
+          [
+            9,
+            1,
+            1
+          ],
+          [
+            9,
+            2,
+            2
+          ],
+          [
+            10,
+            1,
+            1
+          ],
+          [
+            10,
+            2,
+            64
+          ],
+          [
+            11,
+            1,
+            2
+          ],
+          [
+            11,
+            2,
+            32
+          ],
+          [
+            12,
+            1,
+            1
+          ],
+          [
+            12,
+            2,
+            4
+          ],
+          [
+            13,
+            1,
+            16
+          ],
+          [
+            13,
+            2,
+            2
+          ],
+          [
+            14,
+            1,
+            32
+          ],
+          [
+            14,
+            2,
+            64
+          ],
+          [
+            15,
+            1,
+            64
+          ],
+          [
+            15,
+            2,
+            4
+          ],
+          [
+            16,
+            1,
+            4
+          ],
+          [
+            16,
+            2,
+            8
+          ],
+          [
+            17,
+            1,
+            2
+          ],
+          [
+            17,
+            2,
+            32
+          ],
+          [
+            18,
+            2,
+            8
+          ],
+          [
+            18,
+            3,
+            64
+          ],
+          [
+            19,
+            1,
+            1
+          ],
+          [
+            19,
+            2,
+            8
+          ],
+          [
+            20,
+            1,
+            1
+          ],
+          [
+            20,
+            2,
+            64
+          ],
+          [
+            21,
+            1,
+            4
+          ],
+          [
+            21,
+            2,
+            1
+          ],
+          [
+            22,
+            1,
+            1
+          ],
+          [
+            22,
+            2,
+            64
+          ],
+          [
+            23,
+            1,
+            1
+          ],
+          [
+            23,
+            2,
+            32
+          ],
+          [
+            24,
+            1,
+            64
+          ],
+          [
+            24,
+            2,
+            8
+          ],
+          [
+            25,
+            1,
+            32
+          ],
+          [
+            25,
+            2,
+            64
+          ],
+          [
+            26,
+            1,
+            4
+          ],
+          [
+            26,
+            2,
+            64
+          ],
+          [
+            27,
+            2,
+            8
+          ],
+          [
+            27,
+            3,
+            2
+          ],
+          [
+            28,
+            1,
+            4
+          ],
+          [
+            28,
+            2,
+            2
+          ],
+          [
+            29,
+            1,
+            1
+          ],
+          [
+            29,
+            2,
+            16
+          ],
+          [
+            30,
+            1,
+            16
+          ],
+          [
+            30,
+            2,
+            64
+          ]
+        ],
+        "record": {
+          "before": [
+            0,
+            13
+          ],
+          "final": 6,
+          "first": 1018,
+          "paid": 2279
+        }
+      },
+      "total": {
+        "added": 139,
+        "cases": 101866,
+        "conservative": 208,
+        "correct": 101866,
+        "equal_only": 240,
+        "first": 16042,
+        "full_address": 240,
+        "full_sweep": 63488,
+        "improved": 16,
+        "lower": 0,
+        "merges": 101,
+        "paid": 39106,
+        "shifted_wrong": 97145,
+        "tasks": 16,
+        "training_pulses": 117318,
+        "unequal": 101
+      }
+    },
+    "4": {
+      "first": {
+        "answers": [
+          12,
+          34,
+          8,
+          0,
+          11,
+          16,
+          9,
+          24,
+          18,
+          31,
+          27,
+          2,
+          5,
+          17,
+          10,
+          0,
+          30,
+          28,
+          13,
+          28,
+          23,
+          22,
+          30,
+          22,
+          15,
+          12,
+          35,
+          54,
+          7,
+          8,
+          20,
+          14,
+          2,
+          23,
+          26,
+          27,
+          2,
+          3,
+          19,
+          38,
+          10,
+          45,
+          33,
+          13,
+          3,
+          8,
+          45,
+          2,
+          28,
+          6,
+          12,
+          9,
+          1,
+          16,
+          35,
+          38,
+          6,
+          4,
+          1,
+          15,
+          3,
+          54
+        ],
+        "groups": [
+          [
+            42,
+            1,
+            8,
+            32
+          ],
+          [
+            5,
+            26,
+            3,
+            54
+          ],
+          [
+            61,
+            27,
+            58,
+            56
+          ],
+          [
+            35,
+            51,
+            31,
+            6
+          ],
+          [
+            14,
+            36,
+            59,
+            34
+          ],
+          [
+            24,
+            23,
+            50,
+            21
+          ],
+          [
+            38,
+            48,
+            11,
+            2
+          ],
+          [
+            47,
+            44,
+            37,
+            15
+          ],
+          [
+            9,
+            45,
+            49,
+            25
+          ],
+          [
+            30,
+            17,
+            43,
+            19
+          ],
+          [
+            12,
+            41,
+            46,
+            7
+          ],
+          [
+            55,
+            10,
+            28,
+            39
+          ],
+          [
+            4,
+            53,
+            29,
+            18
+          ],
+          [
+            16,
+            13,
+            22,
+            52
+          ],
+          [
+            33,
+            20,
+            57,
+            0
+          ]
+        ],
+        "merges": [
+          [
+            46,
+            41
+          ],
+          [
+            27,
+            61
+          ],
+          [
+            55,
+            39
+          ],
+          [
+            20,
+            33
+          ],
+          [
+            19,
+            17
+          ],
+          [
+            22,
+            16
+          ],
+          [
+            51,
+            6
+          ],
+          [
+            37,
+            44
+          ],
+          [
+            21,
+            23
+          ],
+          [
+            54,
+            26
+          ]
+        ],
+        "physical": {
+          "clean": {
+            "operation_pulses": 461265,
+            "operation_words": 138321,
+            "ordinary_pulses": 392103,
+            "ordinary_words": 392103,
+            "replies": 6076
+          },
+          "inverted": {
+            "operation_pulses": 460600,
+            "operation_words": 138330,
+            "ordinary_pulses": 392103,
+            "ordinary_words": 392103,
+            "replies": 6076
+          },
+          "registrations": {
+            "added": [
+              [
+                3,
+                -15,
+                945,
+                0
+              ],
+              [
+                4,
+                -7,
+                441,
+                0
+              ],
+              [
+                8,
+                7,
+                455,
+                0
+              ],
+              [
+                19,
+                13,
+                845,
+                0
+              ],
+              [
+                21,
+                5,
+                645,
+                0
+              ]
+            ],
+            "setup": {
+              "ordinary_pulses": 260,
+              "ordinary_words": 245
+            }
+          }
+        },
+        "probes": [
+          [
+            0,
+            0,
+            12
+          ],
+          [
+            15,
+            0,
+            5
+          ],
+          [
+            1,
+            0,
+            32
+          ],
+          [
+            14,
+            0,
+            36
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            29,
+            0,
+            20
+          ],
+          [
+            3,
+            0,
+            4
+          ],
+          [
+            13,
+            0,
+            3
+          ],
+          [
+            3,
+            1,
+            16
+          ],
+          [
+            4,
+            0,
+            2
+          ],
+          [
+            11,
+            0,
+            18
+          ],
+          [
+            4,
+            1,
+            8
+          ],
+          [
+            5,
+            0,
+            12
+          ],
+          [
+            9,
+            0,
+            4
+          ],
+          [
+            6,
+            0,
+            3
+          ],
+          [
+            17,
+            0,
+            3
+          ],
+          [
+            7,
+            0,
+            5
+          ],
+          [
+            12,
+            0,
+            6
+          ],
+          [
+            8,
+            0,
+            1
+          ],
+          [
+            20,
+            0,
+            33
+          ],
+          [
+            8,
+            1,
+            8
+          ],
+          [
+            10,
+            0,
+            68
+          ],
+          [
+            24,
+            0,
+            66
+          ],
+          [
+            16,
+            0,
+            24
+          ],
+          [
+            25,
+            0,
+            33
+          ],
+          [
+            18,
+            0,
+            12
+          ],
+          [
+            26,
+            0,
+            20
+          ],
+          [
+            19,
+            0,
+            1
+          ],
+          [
+            30,
+            0,
+            20
+          ],
+          [
+            19,
+            1,
+            32
+          ],
+          [
+            21,
+            0,
+            1
+          ],
+          [
+            23,
+            0,
+            17
+          ],
+          [
+            21,
+            1,
+            32
+          ],
+          [
+            22,
+            0,
+            1
+          ],
+          [
+            27,
+            0,
+            6
+          ],
+          [
+            28,
+            0,
+            66
+          ],
+          [
+            0,
+            1,
+            16
+          ],
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            1,
+            1,
+            64
+          ],
+          [
+            1,
+            2,
+            16
+          ],
+          [
+            2,
+            1,
+            4
+          ],
+          [
+            2,
+            2,
+            32
+          ],
+          [
+            3,
+            2,
+            16
+          ],
+          [
+            3,
+            3,
+            64
+          ],
+          [
+            4,
+            2,
+            32
+          ],
+          [
+            4,
+            3,
+            8
+          ],
+          [
+            5,
+            1,
+            8
+          ],
+          [
+            5,
+            2,
+            64
+          ],
+          [
+            6,
+            1,
+            1
+          ],
+          [
+            6,
+            2,
+            16
+          ],
+          [
+            7,
+            1,
+            1
+          ],
+          [
+            7,
+            2,
+            32
+          ],
+          [
+            8,
+            2,
+            32
+          ],
+          [
+            8,
+            3,
+            1
+          ],
+          [
+            9,
+            1,
+            1
+          ],
+          [
+            9,
+            2,
+            2
+          ],
+          [
+            10,
+            1,
+            1
+          ],
+          [
+            10,
+            2,
+            64
+          ],
+          [
+            11,
+            1,
+            2
+          ],
+          [
+            11,
+            2,
+            32
+          ],
+          [
+            12,
+            1,
+            1
+          ],
+          [
+            12,
+            2,
+            4
+          ],
+          [
+            13,
+            1,
+            16
+          ],
+          [
+            13,
+            2,
+            2
+          ],
+          [
+            14,
+            1,
+            32
+          ],
+          [
+            14,
+            2,
+            64
+          ],
+          [
+            15,
+            1,
+            64
+          ],
+          [
+            15,
+            2,
+            4
+          ],
+          [
+            16,
+            1,
+            4
+          ],
+          [
+            16,
+            2,
+            8
+          ],
+          [
+            17,
+            1,
+            2
+          ],
+          [
+            17,
+            2,
+            32
+          ],
+          [
+            18,
+            1,
+            8
+          ],
+          [
+            18,
+            2,
+            64
+          ],
+          [
+            19,
+            2,
+            1
+          ],
+          [
+            19,
+            3,
+            8
+          ],
+          [
+            20,
+            1,
+            1
+          ],
+          [
+            20,
+            2,
+            64
+          ],
+          [
+            21,
+            2,
+            4
+          ],
+          [
+            21,
+            3,
+            1
+          ],
+          [
+            22,
+            1,
+            1
+          ],
+          [
+            22,
+            2,
+            64
+          ],
+          [
+            23,
+            1,
+            1
+          ],
+          [
+            23,
+            2,
+            32
+          ],
+          [
+            24,
+            1,
+            64
+          ],
+          [
+            24,
+            2,
+            8
+          ],
+          [
+            25,
+            1,
+            32
+          ],
+          [
+            25,
+            2,
+            64
+          ],
+          [
+            26,
+            1,
+            4
+          ],
+          [
+            26,
+            2,
+            64
+          ],
+          [
+            27,
+            1,
+            8
+          ],
+          [
+            27,
+            2,
+            2
+          ],
+          [
+            28,
+            1,
+            4
+          ],
+          [
+            28,
+            2,
+            2
+          ],
+          [
+            29,
+            1,
+            1
+          ],
+          [
+            29,
+            2,
+            16
+          ],
+          [
+            30,
+            1,
+            16
+          ],
+          [
+            30,
+            2,
+            64
+          ]
+        ],
+        "record": {
+          "before": [
+            0,
+            14
+          ],
+          "final": 5,
+          "first": 885,
+          "paid": 1814
+        }
+      },
+      "total": {
+        "added": 69,
+        "cases": 97526,
+        "conservative": 200,
+        "correct": 97526,
+        "equal_only": 240,
+        "first": 13149,
+        "full_address": 240,
+        "full_sweep": 63488,
+        "improved": 16,
+        "lower": 0,
+        "merges": 171,
+        "paid": 30100,
+        "shifted_wrong": 92524,
+        "tasks": 16,
+        "training_pulses": 120400,
+        "unequal": 171
+      }
+    },
+    "6": {
+      "first": {
+        "answers": [
+          5,
+          8,
+          47,
+          0,
+          5,
+          7,
+          10,
+          3,
+          7,
+          0,
+          17,
+          4,
+          3,
+          1,
+          5,
+          3,
+          7,
+          7,
+          21,
+          52,
+          40,
+          14,
+          6,
+          12,
+          14,
+          31,
+          7,
+          34,
+          4,
+          48,
+          2,
+          16,
+          14,
+          40,
+          9,
+          2,
+          33,
+          19,
+          1,
+          29,
+          11,
+          13,
+          8,
+          52,
+          18,
+          13,
+          15,
+          19,
+          47,
+          26,
+          6,
+          2,
+          7,
+          48,
+          3,
+          29,
+          0,
+          6,
+          34,
+          9,
+          1,
+          15
+        ],
+        "groups": [
+          [
+            42,
+            1,
+            8,
+            32
+          ],
+          [
+            5,
+            26,
+            3,
+            54
+          ],
+          [
+            61,
+            27,
+            58,
+            56
+          ],
+          [
+            35,
+            51,
+            31,
+            6
+          ],
+          [
+            14,
+            36,
+            59,
+            34
+          ],
+          [
+            24,
+            23,
+            50,
+            21
+          ],
+          [
+            38,
+            48,
+            11,
+            2
+          ],
+          [
+            47,
+            44,
+            37,
+            15
+          ],
+          [
+            9,
+            45,
+            49,
+            25
+          ],
+          [
+            30,
+            17,
+            43,
+            19
+          ],
+          [
+            12,
+            41,
+            46,
+            7
+          ],
+          [
+            55,
+            10,
+            28,
+            39
+          ],
+          [
+            4,
+            53,
+            29,
+            18
+          ],
+          [
+            16,
+            13,
+            22,
+            52
+          ],
+          [
+            33,
+            20,
+            57,
+            0
+          ]
+        ],
+        "merges": [
+          [
+            7,
+            12
+          ],
+          [
+            27,
+            58
+          ],
+          [
+            55,
+            39
+          ],
+          [
+            1,
+            42
+          ],
+          [
+            20,
+            33
+          ],
+          [
+            19,
+            43
+          ],
+          [
+            52,
+            16
+          ],
+          [
+            2,
+            48
+          ],
+          [
+            35,
+            51
+          ],
+          [
+            37,
+            47
+          ],
+          [
+            21,
+            24
+          ],
+          [
+            29,
+            53
+          ],
+          [
+            34,
+            59
+          ],
+          [
+            5,
+            26
+          ]
+        ],
+        "physical": {
+          "clean": {
+            "operation_pulses": 471876,
+            "operation_words": 137412,
+            "ordinary_pulses": 378585,
+            "ordinary_words": 378585,
+            "replies": 5828
+          },
+          "inverted": {
+            "operation_pulses": 466610,
+            "operation_words": 137245,
+            "ordinary_pulses": 378585,
+            "ordinary_words": 378585,
+            "replies": 5828
+          },
+          "registrations": {
+            "added": [
+              [
+                4,
+                -7,
+                441,
+                0
+              ]
+            ],
+            "setup": {
+              "ordinary_pulses": 26,
+              "ordinary_words": 23
+            }
+          }
+        },
+        "probes": [
+          [
+            0,
+            0,
+            20
+          ],
+          [
+            15,
+            0,
+            65
+          ],
+          [
+            1,
+            0,
+            96
+          ],
+          [
+            14,
+            0,
+            68
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            29,
+            0,
+            20
+          ],
+          [
+            3,
+            0,
+            4
+          ],
+          [
+            13,
+            0,
+            3
+          ],
+          [
+            4,
+            0,
+            2
+          ],
+          [
+            11,
+            0,
+            18
+          ],
+          [
+            4,
+            1,
+            8
+          ],
+          [
+            5,
+            0,
+            12
+          ],
+          [
+            9,
+            0,
+            4
+          ],
+          [
+            6,
+            0,
+            2
+          ],
+          [
+            17,
+            0,
+            3
+          ],
+          [
+            7,
+            0,
+            36
+          ],
+          [
+            12,
+            0,
+            6
+          ],
+          [
+            8,
+            0,
+            40
+          ],
+          [
+            20,
+            0,
+            96
+          ],
+          [
+            10,
+            0,
+            4
+          ],
+          [
+            24,
+            0,
+            10
+          ],
+          [
+            16,
+            0,
+            24
+          ],
+          [
+            25,
+            0,
+            65
+          ],
+          [
+            18,
+            0,
+            12
+          ],
+          [
+            26,
+            0,
+            80
+          ],
+          [
+            19,
+            0,
+            40
+          ],
+          [
+            30,
+            0,
+            68
+          ],
+          [
+            21,
+            0,
+            32
+          ],
+          [
+            23,
+            0,
+            17
+          ],
+          [
+            22,
+            0,
+            1
+          ],
+          [
+            27,
+            0,
+            6
+          ],
+          [
+            28,
+            0,
+            64
+          ],
+          [
+            0,
+            1,
+            16
+          ],
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            1,
+            1,
+            64
+          ],
+          [
+            1,
+            2,
+            16
+          ],
+          [
+            2,
+            1,
+            4
+          ],
+          [
+            2,
+            2,
+            32
+          ],
+          [
+            3,
+            1,
+            16
+          ],
+          [
+            3,
+            2,
+            64
+          ],
+          [
+            4,
+            2,
+            32
+          ],
+          [
+            4,
+            3,
+            8
+          ],
+          [
+            5,
+            1,
+            8
+          ],
+          [
+            5,
+            2,
+            64
+          ],
+          [
+            6,
+            1,
+            1
+          ],
+          [
+            6,
+            2,
+            16
+          ],
+          [
+            7,
+            1,
+            1
+          ],
+          [
+            7,
+            2,
+            32
+          ],
+          [
+            8,
+            1,
+            32
+          ],
+          [
+            8,
+            2,
+            1
+          ],
+          [
+            9,
+            1,
+            1
+          ],
+          [
+            9,
+            2,
+            2
+          ],
+          [
+            10,
+            1,
+            1
+          ],
+          [
+            10,
+            2,
+            64
+          ],
+          [
+            11,
+            1,
+            2
+          ],
+          [
+            11,
+            2,
+            32
+          ],
+          [
+            12,
+            1,
+            1
+          ],
+          [
+            12,
+            2,
+            4
+          ],
+          [
+            13,
+            1,
+            16
+          ],
+          [
+            13,
+            2,
+            2
+          ],
+          [
+            14,
+            1,
+            32
+          ],
+          [
+            14,
+            2,
+            64
+          ],
+          [
+            15,
+            1,
+            64
+          ],
+          [
+            15,
+            2,
+            4
+          ],
+          [
+            16,
+            1,
+            4
+          ],
+          [
+            16,
+            2,
+            8
+          ],
+          [
+            17,
+            1,
+            2
+          ],
+          [
+            17,
+            2,
+            32
+          ],
+          [
+            18,
+            1,
+            8
+          ],
+          [
+            18,
+            2,
+            64
+          ],
+          [
+            19,
+            1,
+            1
+          ],
+          [
+            19,
+            2,
+            8
+          ],
+          [
+            20,
+            1,
+            1
+          ],
+          [
+            20,
+            2,
+            64
+          ],
+          [
+            21,
+            1,
+            4
+          ],
+          [
+            21,
+            2,
+            1
+          ],
+          [
+            22,
+            1,
+            1
+          ],
+          [
+            22,
+            2,
+            64
+          ],
+          [
+            23,
+            1,
+            1
+          ],
+          [
+            23,
+            2,
+            32
+          ],
+          [
+            24,
+            1,
+            64
+          ],
+          [
+            24,
+            2,
+            8
+          ],
+          [
+            25,
+            1,
+            32
+          ],
+          [
+            25,
+            2,
+            64
+          ],
+          [
+            26,
+            1,
+            4
+          ],
+          [
+            26,
+            2,
+            64
+          ],
+          [
+            27,
+            1,
+            8
+          ],
+          [
+            27,
+            2,
+            2
+          ],
+          [
+            28,
+            1,
+            4
+          ],
+          [
+            28,
+            2,
+            2
+          ],
+          [
+            29,
+            1,
+            1
+          ],
+          [
+            29,
+            2,
+            16
+          ],
+          [
+            30,
+            1,
+            16
+          ],
+          [
+            30,
+            2,
+            64
+          ]
+        ],
+        "record": {
+          "before": [
+            0,
+            11
+          ],
+          "final": 1,
+          "first": 604,
+          "paid": 1232
+        }
+      },
+      "total": {
+        "added": 15,
+        "cases": 94178,
+        "conservative": 184,
+        "correct": 94178,
+        "equal_only": 240,
+        "first": 9837,
+        "full_address": 240,
+        "full_sweep": 63488,
+        "improved": 16,
+        "lower": 0,
+        "merges": 225,
+        "paid": 19340,
+        "shifted_wrong": 86020,
+        "tasks": 16,
+        "training_pulses": 116040,
+        "unequal": 225
+      }
+    },
+    "8": {
+      "first": {
+        "answers": [
+          14,
+          6,
+          4,
+          0,
+          11,
+          3,
+          17,
+          1,
+          0,
+          12,
+          0,
+          7,
+          13,
+          13,
+          22,
+          6,
+          4,
+          33,
+          11,
+          1,
+          7,
+          2,
+          4,
+          30,
+          30,
+          1,
+          3,
+          32,
+          2,
+          6,
+          17,
+          5,
+          16,
+          7,
+          22,
+          17,
+          8,
+          4,
+          5,
+          22,
+          10,
+          2,
+          16,
+          33,
+          4,
+          3,
+          13,
+          1,
+          5,
+          12,
+          11,
+          6,
+          8,
+          5,
+          18,
+          22,
+          32,
+          1,
+          7,
+          2,
+          0,
+          3
+        ],
+        "groups": [
+          [
+            42,
+            1,
+            8,
+            32
+          ],
+          [
+            5,
+            26,
+            3,
+            54
+          ],
+          [
+            61,
+            27,
+            58,
+            56
+          ],
+          [
+            35,
+            51,
+            31,
+            6
+          ],
+          [
+            14,
+            36,
+            59,
+            34
+          ],
+          [
+            24,
+            23,
+            50,
+            21
+          ],
+          [
+            38,
+            48,
+            11,
+            2
+          ],
+          [
+            47,
+            44,
+            37,
+            15
+          ],
+          [
+            9,
+            45,
+            49,
+            25
+          ],
+          [
+            30,
+            17,
+            43,
+            19
+          ],
+          [
+            12,
+            41,
+            46,
+            7
+          ],
+          [
+            55,
+            10,
+            28,
+            39
+          ],
+          [
+            4,
+            53,
+            29,
+            18
+          ],
+          [
+            16,
+            13,
+            22,
+            52
+          ],
+          [
+            33,
+            20,
+            57,
+            0
+          ]
+        ],
+        "merges": [
+          [
+            46,
+            12
+          ],
+          [
+            27,
+            56
+          ],
+          [
+            55,
+            39
+          ],
+          [
+            42,
+            32
+          ],
+          [
+            9,
+            49
+          ],
+          [
+            20,
+            33
+          ],
+          [
+            43,
+            17
+          ],
+          [
+            22,
+            16
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            35,
+            6
+          ],
+          [
+            37,
+            44
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            18,
+            4
+          ],
+          [
+            34,
+            14
+          ],
+          [
+            5,
+            26
+          ]
+        ],
+        "physical": {
+          "clean": {
+            "operation_pulses": 463615,
+            "operation_words": 133233,
+            "ordinary_pulses": 370556,
+            "ordinary_words": 370556,
+            "replies": 5766
+          },
+          "inverted": {
+            "operation_pulses": 456419,
+            "operation_words": 134290,
+            "ordinary_pulses": 370556,
+            "ordinary_words": 370556,
+            "replies": 5766
+          },
+          "registrations": {
+            "added": [],
+            "setup": {}
+          }
+        },
+        "probes": [
+          [
+            0,
+            0,
+            12
+          ],
+          [
+            15,
+            0,
+            65
+          ],
+          [
+            1,
+            0,
+            96
+          ],
+          [
+            14,
+            0,
+            36
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            29,
+            0,
+            20
+          ],
+          [
+            3,
+            0,
+            68
+          ],
+          [
+            13,
+            0,
+            3
+          ],
+          [
+            4,
+            0,
+            34
+          ],
+          [
+            11,
+            0,
+            48
+          ],
+          [
+            5,
+            0,
+            12
+          ],
+          [
+            9,
+            0,
+            4
+          ],
+          [
+            6,
+            0,
+            18
+          ],
+          [
+            17,
+            0,
+            3
+          ],
+          [
+            7,
+            0,
+            5
+          ],
+          [
+            12,
+            0,
+            6
+          ],
+          [
+            8,
+            0,
+            9
+          ],
+          [
+            20,
+            0,
+            32
+          ],
+          [
+            10,
+            0,
+            5
+          ],
+          [
+            24,
+            0,
+            66
+          ],
+          [
+            16,
+            0,
+            24
+          ],
+          [
+            25,
+            0,
+            33
+          ],
+          [
+            18,
+            0,
+            12
+          ],
+          [
+            26,
+            0,
+            16
+          ],
+          [
+            19,
+            0,
+            33
+          ],
+          [
+            30,
+            0,
+            20
+          ],
+          [
+            21,
+            0,
+            36
+          ],
+          [
+            23,
+            0,
+            17
+          ],
+          [
+            22,
+            0,
+            1
+          ],
+          [
+            27,
+            0,
+            6
+          ],
+          [
+            28,
+            0,
+            64
+          ],
+          [
+            0,
+            1,
+            16
+          ],
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            1,
+            1,
+            64
+          ],
+          [
+            1,
+            2,
+            16
+          ],
+          [
+            2,
+            1,
+            4
+          ],
+          [
+            2,
+            2,
+            32
+          ],
+          [
+            3,
+            1,
+            16
+          ],
+          [
+            3,
+            2,
+            64
+          ],
+          [
+            4,
+            1,
+            32
+          ],
+          [
+            4,
+            2,
+            8
+          ],
+          [
+            5,
+            1,
+            8
+          ],
+          [
+            5,
+            2,
+            64
+          ],
+          [
+            6,
+            1,
+            1
+          ],
+          [
+            6,
+            2,
+            16
+          ],
+          [
+            7,
+            1,
+            1
+          ],
+          [
+            7,
+            2,
+            32
+          ],
+          [
+            8,
+            1,
+            32
+          ],
+          [
+            8,
+            2,
+            1
+          ],
+          [
+            9,
+            1,
+            1
+          ],
+          [
+            9,
+            2,
+            2
+          ],
+          [
+            10,
+            1,
+            1
+          ],
+          [
+            10,
+            2,
+            64
+          ],
+          [
+            11,
+            1,
+            2
+          ],
+          [
+            11,
+            2,
+            32
+          ],
+          [
+            12,
+            1,
+            1
+          ],
+          [
+            12,
+            2,
+            4
+          ],
+          [
+            13,
+            1,
+            16
+          ],
+          [
+            13,
+            2,
+            2
+          ],
+          [
+            14,
+            1,
+            32
+          ],
+          [
+            14,
+            2,
+            64
+          ],
+          [
+            15,
+            1,
+            64
+          ],
+          [
+            15,
+            2,
+            4
+          ],
+          [
+            16,
+            1,
+            4
+          ],
+          [
+            16,
+            2,
+            8
+          ],
+          [
+            17,
+            1,
+            2
+          ],
+          [
+            17,
+            2,
+            32
+          ],
+          [
+            18,
+            1,
+            8
+          ],
+          [
+            18,
+            2,
+            64
+          ],
+          [
+            19,
+            1,
+            1
+          ],
+          [
+            19,
+            2,
+            8
+          ],
+          [
+            20,
+            1,
+            1
+          ],
+          [
+            20,
+            2,
+            64
+          ],
+          [
+            21,
+            1,
+            4
+          ],
+          [
+            21,
+            2,
+            1
+          ],
+          [
+            22,
+            1,
+            1
+          ],
+          [
+            22,
+            2,
+            64
+          ],
+          [
+            23,
+            1,
+            1
+          ],
+          [
+            23,
+            2,
+            32
+          ],
+          [
+            24,
+            1,
+            64
+          ],
+          [
+            24,
+            2,
+            8
+          ],
+          [
+            25,
+            1,
+            32
+          ],
+          [
+            25,
+            2,
+            64
+          ],
+          [
+            26,
+            1,
+            4
+          ],
+          [
+            26,
+            2,
+            64
+          ],
+          [
+            27,
+            1,
+            8
+          ],
+          [
+            27,
+            2,
+            2
+          ],
+          [
+            28,
+            1,
+            4
+          ],
+          [
+            28,
+            2,
+            2
+          ],
+          [
+            29,
+            1,
+            1
+          ],
+          [
+            29,
+            2,
+            16
+          ],
+          [
+            30,
+            1,
+            16
+          ],
+          [
+            30,
+            2,
+            64
+          ]
+        ],
+        "record": {
+          "before": [
+            0,
+            10
+          ],
+          "final": 0,
+          "first": 461,
+          "paid": 652
+        }
+      },
+      "total": {
+        "added": 1,
+        "cases": 93310,
+        "conservative": 177,
+        "correct": 93310,
+        "equal_only": 240,
+        "first": 7798,
+        "full_address": 240,
+        "full_sweep": 63488,
+        "improved": 16,
+        "lower": 0,
+        "merges": 239,
+        "paid": 12978,
+        "shifted_wrong": 83810,
+        "tasks": 16,
+        "training_pulses": 103824,
+        "unequal": 239
+      }
+    },
+    "12": {
+      "first": {
+        "answers": [
+          14,
+          4,
+          29,
+          8,
+          5,
+          15,
+          8,
+          27,
+          9,
+          18,
+          0,
+          3,
+          27,
+          9,
+          0,
+          5,
+          2,
+          0,
+          11,
+          7,
+          2,
+          0,
+          2,
+          12,
+          17,
+          3,
+          15,
+          20,
+          6,
+          1,
+          2,
+          7,
+          3,
+          2,
+          0,
+          8,
+          5,
+          2,
+          29,
+          6,
+          0,
+          3,
+          9,
+          0,
+          5,
+          18,
+          2,
+          0,
+          15,
+          0,
+          17,
+          6,
+          1,
+          1,
+          5,
+          1,
+          10,
+          0,
+          10,
+          3,
+          1,
+          3
+        ],
+        "groups": [
+          [
+            42,
+            1,
+            8,
+            32
+          ],
+          [
+            5,
+            26,
+            3,
+            54
+          ],
+          [
+            61,
+            27,
+            58,
+            56
+          ],
+          [
+            35,
+            51,
+            31,
+            6
+          ],
+          [
+            14,
+            36,
+            59,
+            34
+          ],
+          [
+            24,
+            23,
+            50,
+            21
+          ],
+          [
+            38,
+            48,
+            11,
+            2
+          ],
+          [
+            47,
+            44,
+            37,
+            15
+          ],
+          [
+            9,
+            45,
+            49,
+            25
+          ],
+          [
+            30,
+            17,
+            43,
+            19
+          ],
+          [
+            12,
+            41,
+            46,
+            7
+          ],
+          [
+            55,
+            10,
+            28,
+            39
+          ],
+          [
+            4,
+            53,
+            29,
+            18
+          ],
+          [
+            16,
+            13,
+            22,
+            52
+          ],
+          [
+            33,
+            20,
+            57,
+            0
+          ]
+        ],
+        "merges": [
+          [
+            7,
+            12
+          ],
+          [
+            56,
+            58
+          ],
+          [
+            28,
+            39
+          ],
+          [
+            42,
+            8
+          ],
+          [
+            9,
+            45
+          ],
+          [
+            20,
+            33
+          ],
+          [
+            43,
+            17
+          ],
+          [
+            22,
+            16
+          ],
+          [
+            2,
+            38
+          ],
+          [
+            35,
+            6
+          ],
+          [
+            15,
+            44
+          ],
+          [
+            50,
+            24
+          ],
+          [
+            29,
+            53
+          ],
+          [
+            34,
+            14
+          ],
+          [
+            5,
+            26
+          ]
+        ],
+        "physical": {
+          "clean": {
+            "operation_pulses": 456570,
+            "operation_words": 134118,
+            "ordinary_pulses": 372694,
+            "ordinary_words": 372694,
+            "replies": 5766
+          },
+          "inverted": {
+            "operation_pulses": 452752,
+            "operation_words": 135735,
+            "ordinary_pulses": 372694,
+            "ordinary_words": 372694,
+            "replies": 5766
+          },
+          "registrations": {
+            "added": [],
+            "setup": {}
+          }
+        },
+        "probes": [
+          [
+            0,
+            0,
+            20
+          ],
+          [
+            15,
+            0,
+            65
+          ],
+          [
+            1,
+            0,
+            48
+          ],
+          [
+            14,
+            0,
+            4
+          ],
+          [
+            2,
+            0,
+            6
+          ],
+          [
+            29,
+            0,
+            4
+          ],
+          [
+            3,
+            0,
+            68
+          ],
+          [
+            13,
+            0,
+            17
+          ],
+          [
+            4,
+            0,
+            2
+          ],
+          [
+            11,
+            0,
+            18
+          ],
+          [
+            5,
+            0,
+            12
+          ],
+          [
+            9,
+            0,
+            4
+          ],
+          [
+            6,
+            0,
+            18
+          ],
+          [
+            17,
+            0,
+            3
+          ],
+          [
+            7,
+            0,
+            5
+          ],
+          [
+            12,
+            0,
+            6
+          ],
+          [
+            8,
+            0,
+            40
+          ],
+          [
+            20,
+            0,
+            33
+          ],
+          [
+            10,
+            0,
+            5
+          ],
+          [
+            24,
+            0,
+            66
+          ],
+          [
+            16,
+            0,
+            20
+          ],
+          [
+            25,
+            0,
+            33
+          ],
+          [
+            18,
+            0,
+            68
+          ],
+          [
+            26,
+            0,
+            80
+          ],
+          [
+            19,
+            0,
+            40
+          ],
+          [
+            30,
+            0,
+            68
+          ],
+          [
+            21,
+            0,
+            36
+          ],
+          [
+            23,
+            0,
+            17
+          ],
+          [
+            22,
+            0,
+            1
+          ],
+          [
+            27,
+            0,
+            6
+          ],
+          [
+            28,
+            0,
+            64
+          ],
+          [
+            0,
+            1,
+            16
+          ],
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            1,
+            1,
+            64
+          ],
+          [
+            1,
+            2,
+            16
+          ],
+          [
+            2,
+            1,
+            4
+          ],
+          [
+            2,
+            2,
+            32
+          ],
+          [
+            3,
+            1,
+            16
+          ],
+          [
+            3,
+            2,
+            64
+          ],
+          [
+            4,
+            1,
+            32
+          ],
+          [
+            4,
+            2,
+            8
+          ],
+          [
+            5,
+            1,
+            8
+          ],
+          [
+            5,
+            2,
+            64
+          ],
+          [
+            6,
+            1,
+            1
+          ],
+          [
+            6,
+            2,
+            16
+          ],
+          [
+            7,
+            1,
+            1
+          ],
+          [
+            7,
+            2,
+            32
+          ],
+          [
+            8,
+            1,
+            32
+          ],
+          [
+            8,
+            2,
+            1
+          ],
+          [
+            9,
+            1,
+            1
+          ],
+          [
+            9,
+            2,
+            2
+          ],
+          [
+            10,
+            1,
+            1
+          ],
+          [
+            10,
+            2,
+            64
+          ],
+          [
+            11,
+            1,
+            2
+          ],
+          [
+            11,
+            2,
+            32
+          ],
+          [
+            12,
+            1,
+            1
+          ],
+          [
+            12,
+            2,
+            4
+          ],
+          [
+            13,
+            1,
+            16
+          ],
+          [
+            13,
+            2,
+            2
+          ],
+          [
+            14,
+            1,
+            32
+          ],
+          [
+            14,
+            2,
+            64
+          ],
+          [
+            15,
+            1,
+            64
+          ],
+          [
+            15,
+            2,
+            4
+          ],
+          [
+            16,
+            1,
+            4
+          ],
+          [
+            16,
+            2,
+            8
+          ],
+          [
+            17,
+            1,
+            2
+          ],
+          [
+            17,
+            2,
+            32
+          ],
+          [
+            18,
+            1,
+            8
+          ],
+          [
+            18,
+            2,
+            64
+          ],
+          [
+            19,
+            1,
+            1
+          ],
+          [
+            19,
+            2,
+            8
+          ],
+          [
+            20,
+            1,
+            1
+          ],
+          [
+            20,
+            2,
+            64
+          ],
+          [
+            21,
+            1,
+            4
+          ],
+          [
+            21,
+            2,
+            1
+          ],
+          [
+            22,
+            1,
+            1
+          ],
+          [
+            22,
+            2,
+            64
+          ],
+          [
+            23,
+            1,
+            1
+          ],
+          [
+            23,
+            2,
+            32
+          ],
+          [
+            24,
+            1,
+            64
+          ],
+          [
+            24,
+            2,
+            8
+          ],
+          [
+            25,
+            1,
+            32
+          ],
+          [
+            25,
+            2,
+            64
+          ],
+          [
+            26,
+            1,
+            4
+          ],
+          [
+            26,
+            2,
+            64
+          ],
+          [
+            27,
+            1,
+            8
+          ],
+          [
+            27,
+            2,
+            2
+          ],
+          [
+            28,
+            1,
+            4
+          ],
+          [
+            28,
+            2,
+            2
+          ],
+          [
+            29,
+            1,
+            1
+          ],
+          [
+            29,
+            2,
+            16
+          ],
+          [
+            30,
+            1,
+            16
+          ],
+          [
+            30,
+            2,
+            64
+          ]
+        ],
+        "record": {
+          "before": [
+            0,
+            8
+          ],
+          "final": 0,
+          "first": 348,
+          "paid": 512
+        }
+      },
+      "total": {
+        "added": 0,
+        "cases": 93248,
+        "conservative": 122,
+        "correct": 93248,
+        "equal_only": 240,
+        "first": 5479,
+        "full_address": 240,
+        "full_sweep": 63488,
+        "improved": 16,
+        "lower": 0,
+        "merges": 240,
+        "paid": 7219,
+        "shifted_wrong": 76422,
+        "tasks": 16,
+        "training_pulses": 86628,
+        "unequal": 240
+      }
+    }
+  },
+  "graphs": {
+    "graphs": 64,
+    "nontransitive_control": 1,
+    "plans": 256
+  },
+  "history_sha256": "f0cfc058f0199a622ace89d3f0d8d17135f3e6f3ddcc69bfd79d1bef188a37a7",
+  "lean": {
+    "code": "f7b3f9b3e3e97798eb06e130d93ae31364ecd9cbf0a81fe9d9b78ed96513d5ed",
+    "dependencies": {
+      "agreement": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "billLength": [
+        "propext",
+        "Quot.sound"
+      ],
+      "choosePair": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "design": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elsewhere": [
+        "propext",
+        "Quot.sound"
+      ],
+      "extraNeeded": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "implement": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inside": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "interval": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lower": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "margin": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "minimumStock": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "monotone": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "onGroup": [],
+      "present": [
+        "propext",
+        "Quot.sound"
+      ],
+      "restrict": [
+        "propext",
+        "Quot.sound"
+      ],
+      "sharedAnswer": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sixPairs": [
+        "propext",
+        "Quot.sound"
+      ],
+      "stock": [
+        "propext",
+        "Quot.sound"
+      ],
+      "tight": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unambiguous": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "validFamily": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "inherited": 18,
+    "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "lock": "4f0cf8835389715f381382248bd1aa1a8446b96a1ffd6b2a4176bb3aeb5b6576",
+    "status": "lean_kernel_verified"
+  },
+  "primary": true,
+  "probes_sha256": "eb0780f111d2e04f6e1d110537271d54edccbc2d4cd4705a9834a8d3c32ff7cf",
+  "sources": {
+    "../fault_depth/adaptive.json": "7629b9a915928742b0cd7f02adce727c369cc925d2501e40abb91020698fe3df",
+    "CommonAction.lean": "8b0d52c86c38d2ef9e0d3109caaed945e227f028de2cef9d21b7380d5f2a7744",
+    "PROTOCOL.md": "fe035a48ac4e65e87abfce1249878531dd4dcae9f2e1e95e6606ec6f88345c86",
+    "apparatus_tasks.py": "3d2e985b3d2c2264ae8d210d07eafb70cb28a1774167b35658db3b4bc2155353",
+    "discovery.py": "e97058ff0f2dd48714eac8a89942e20a6b9825bdcf4fa6a20edf3213b5e8bf6f",
+    "experiment.py": "24e9403348221ca27ff6ce674724b420ca05b5d4caac555d68b208e054cf2ba9",
+    "proof_check.py": "3dda0aa485bf43ea477282394b229be6daef58cee379da9326c4142c4d9b9194",
+    "selection.py": "1a34ffdb077543312c060787404a7b92c88e7690e49b1281bc91739fec394f8e",
+    "task_audit.py": "0f7cb9c2ae67ac556dad809f7b7b7572b191b295f9ba9aa18bfd7d326d09bcd4"
+  },
+  "symbols_sha256": "ed23408c65cf025d91e7c752205b5b2f0349a94c9d4d20bb790ff4a7146d9547",
+  "tape": {
+    "bytes": 4941056,
+    "changed": 914734,
+    "ledger": "2d999a80dce89d818289bc9e8c7e93c702007344d0b812a4a4286b3ded6d70a2",
+    "loans": 150
+  },
+  "totals": {
+    "added": 661,
+    "cases": 693718,
+    "conservative": 1355,
+    "correct": 693718,
+    "equal_only": 1680,
+    "first": 106395,
+    "full_address": 1680,
+    "full_sweep": 444416,
+    "improved": 94,
+    "lower": 0,
+    "merges": 1019,
+    "paid": 205212,
+    "shifted_wrong": 646092,
+    "tasks": 112,
+    "training_pulses": 686325,
+    "unequal": 1019
+  }
+}
