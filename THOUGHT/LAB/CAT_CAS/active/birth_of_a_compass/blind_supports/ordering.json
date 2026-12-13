@@ -1,0 +1,81 @@
+{
+  "receipt": {
+    "packets": "e98204d3cf0ebf8a18aada6ad1e80605d92a96dd8019d057d73d779e48e6b943",
+    "registration": {
+      "bytes": 1488,
+      "changed": 189,
+      "ledger": "0efea79b895f1442625e2e5efbd82616eb80198f4432e2b7b11507f5cbabad1f",
+      "loans": 93
+    },
+    "tape": {
+      "bytes": 8542672,
+      "changed": 2569086,
+      "ledger": "d0b890da43fd117b08c1d805f449e90432289b97d3458a41f5b11276d8b73e11",
+      "loans": 251652
+    }
+  },
+  "results": {
+    "fresh": {
+      "by_policy": {
+        "all": {
+          "after_minimum": 3090,
+          "calls": 41838,
+          "detected": 192,
+          "detection_sum": 11935,
+          "encountered": 192,
+          "short_of_minimum": 0
+        },
+        "cycle": {
+          "after_minimum": 3089,
+          "calls": 41641,
+          "detected": 191,
+          "detection_sum": 11897,
+          "encountered": 192,
+          "short_of_minimum": 196
+        },
+        "focus": {
+          "after_minimum": 3133,
+          "calls": 41707,
+          "detected": 191,
+          "detection_sum": 11950,
+          "encountered": 192,
+          "short_of_minimum": 174
+        }
+      },
+      "digest": "2269118d3f7f1f6cf8d2141c684ad53f1331918cb6b57b97eedc14d9bddfa164"
+    },
+    "original": {
+      "by_policy": {
+        "all": {
+          "after_minimum": 2711,
+          "calls": 41898,
+          "detected": 192,
+          "detection_sum": 11366,
+          "encountered": 192,
+          "short_of_minimum": 0
+        },
+        "cycle": {
+          "after_minimum": 2711,
+          "calls": 41747,
+          "detected": 192,
+          "detection_sum": 11366,
+          "encountered": 192,
+          "short_of_minimum": 151
+        },
+        "focus": {
+          "after_minimum": 2674,
+          "calls": 41669,
+          "detected": 192,
+          "detection_sum": 11318,
+          "encountered": 192,
+          "short_of_minimum": 192
+        }
+      },
+      "digest": "322d29c085d2cf932a1671a9ea996e6905b9d26b7553ce1a144da1650c26d3d9"
+    }
+  },
+  "sources": {
+    "ordering.py": "202f340d9f801aebaff168b9b5ce3cd97c31865021eb4164ec35520ed5b605f0",
+    "results.json": "d18adf8aedec80bc3ff4fb874b42cccccf476d48acd1e6b1c1399c1fb87f9367"
+  }
+}

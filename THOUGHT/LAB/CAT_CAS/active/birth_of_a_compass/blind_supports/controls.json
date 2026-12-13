@@ -1,0 +1,246 @@
+{
+  "controls": [
+    {
+      "calls": 45,
+      "cost": 21,
+      "depth": 2,
+      "direct": {
+        "minimum": 21,
+        "states": 768693
+      },
+      "kind": "path",
+      "m": 4,
+      "replay": {
+        "cases": 264,
+        "digest": "0f37495e83cc1404eb907b42250bbb3f67c489547a590c75b7d909c0114a6ef4"
+      },
+      "unresolved": 0
+    },
+    {
+      "calls": 28,
+      "cost": 21,
+      "depth": 2,
+      "kind": "cycle",
+      "m": 4,
+      "replay": {
+        "cases": 264,
+        "digest": "1abaffd5f7eae0b33c430ce80642a5a83cd4be70f8ce89a2c207aa3d6ca93e6b"
+      },
+      "unresolved": 2
+    },
+    {
+      "calls": 37,
+      "cost": 21,
+      "depth": 2,
+      "kind": "cliques",
+      "m": 4,
+      "replay": {
+        "cases": 264,
+        "digest": "62ecbb7046cf6609e2713a70dec75581cfd6578091d617e297c3a8e06f28b9ca"
+      },
+      "unresolved": 1
+    },
+    {
+      "calls": 39,
+      "cost": 20,
+      "depth": 2,
+      "direct": {
+        "minimum": 20,
+        "states": 843
+      },
+      "kind": "disjoint",
+      "m": 4,
+      "replay": {
+        "cases": 252,
+        "digest": "372e3ca92aaf97116dfd74b79b491cce0c5b63608503c459bd6232b028323dbb"
+      },
+      "unresolved": 1
+    },
+    {
+      "calls": 60,
+      "cost": 43,
+      "depth": 3,
+      "kind": "path",
+      "m": 6,
+      "replay": {
+        "cases": 15152,
+        "digest": "ba6f048164faec077efd860b3413ae4eceaa06e177ae1a96d4a04cd17a0b6222"
+      },
+      "unresolved": 1
+    },
+    {
+      "calls": 50,
+      "cost": 43,
+      "depth": 3,
+      "kind": "cycle",
+      "m": 6,
+      "replay": {
+        "cases": 15152,
+        "digest": "a8dc86671c661f7afc597acb949af2c75504d485ef2ace6cd86d4c4ba16a985b"
+      },
+      "unresolved": 1
+    },
+    {
+      "calls": 49,
+      "cost": 42,
+      "depth": 3,
+      "kind": "cliques",
+      "m": 6,
+      "replay": {
+        "cases": 14464,
+        "digest": "851e8556352661e61583ce3146dc94498daa1ec9c3d5295743dca84da1e4110c"
+      },
+      "unresolved": 1
+    },
+    {
+      "calls": 60,
+      "cost": 42,
+      "depth": 3,
+      "kind": "disjoint",
+      "m": 6,
+      "replay": {
+        "cases": 14464,
+        "digest": "d69f4daa7d53aa12c643e3d0fa2ea06efc8bdba2a017ec82a6becf849b6bb6a8"
+      },
+      "unresolved": 1
+    },
+    {
+      "calls": 78,
+      "cost": 53,
+      "depth": 3,
+      "kind": "path",
+      "m": 8,
+      "replay": {
+        "cases": 28640,
+        "digest": "99e69c0b41e617b0199789d7839c95062d4e435e145ca56c59bdae9604733ef6"
+      },
+      "unresolved": 0
+    },
+    {
+      "calls": 88,
+      "cost": 53,
+      "depth": 4,
+      "kind": "cycle",
+      "m": 8,
+      "replay": {
+        "cases": 28640,
+        "digest": "f1c8fdad1deb0d8aad79d7112d69a4886a3cbd89ced0e1b89f9d12b88a036a8f"
+      },
+      "unresolved": 2
+    },
+    {
+      "calls": 64,
+      "cost": 52,
+      "depth": 4,
+      "kind": "cliques",
+      "m": 8,
+      "replay": {
+        "cases": 27580,
+        "digest": "6dbf1e3a6f475f1d54fb988277463ee817d574957b8b16e1ba4781ba3566b7c0"
+      },
+      "unresolved": 1
+    },
+    {
+      "calls": 65,
+      "cost": 52,
+      "depth": 4,
+      "kind": "disjoint",
+      "m": 8,
+      "replay": {
+        "cases": 27580,
+        "digest": "05814569a6fc38c8042fad40ffe80110e24c9776c3f925bfcc78132dc26f01e3"
+      },
+      "unresolved": 1
+    }
+  ],
+  "negatives": {
+    "naive": {
+      "bad": [],
+      "failure": "Split a possible support",
+      "target": 4,
+      "trace": [
+        [
+          0,
+          73786976294838206460,
+          12,
+          1
+        ],
+        [
+          1,
+          73786976294838206460,
+          12,
+          1
+        ],
+        [
+          4,
+          14,
+          12,
+          1
+        ],
+        [
+          14,
+          3,
+          4,
+          0
+        ],
+        [
+          17,
+          3,
+          4,
+          0
+        ],
+        [
+          5,
+          12,
+          12,
+          1
+        ],
+        [
+          6,
+          4,
+          12,
+          null
+        ]
+      ]
+    },
+    "nevershown": {
+      "calls": 512,
+      "reason": "insufficient evidence"
+    },
+    "wrong_budget": {
+      "conservative": 73786976294838206460,
+      "peer": 2,
+      "true": 260,
+      "underspecified": 12
+    }
+  },
+  "receipt": {
+    "packets": "8a7e6c4687e6e1ebd05272eae2eafb8e563ee6f95f457c36c815132d7bff096e",
+    "registration": {
+      "bytes": 1488,
+      "changed": 189,
+      "ledger": "0efea79b895f1442625e2e5efbd82616eb80198f4432e2b7b11507f5cbabad1f",
+      "loans": 93
+    },
+    "tape": {
+      "bytes": 258464,
+      "changed": 78535,
+      "ledger": "91e0db787d5396525845dd3df082db8663fc060ef0253dc863d7bc8b8a80166a",
+      "loans": 1202
+    }
+  },
+  "sources": {
+    "../ambiguous_peers/direct.py": "da4bc6e4ddd3dab6f4817d777fa58d29a376311d70467dd66cfb6cca3bb642a3",
+    "controls.py": "1143477c85e8f132b21b9e745d98f88781e1de4f608aede1eab7b663e9489ef8",
+    "results.json": "d18adf8aedec80bc3ff4fb874b42cccccf476d48acd1e6b1c1399c1fb87f9367"
+  },
+  "witness": {
+    "calls": 37,
+    "cost": 54,
+    "replay": {
+      "cases": 29720,
+      "digest": "05f16ed7566d62c31a51923ef240dfb1a30c020d929a10963f325fccced4195b"
+    },
+    "worlds": 4096
+  }
+}

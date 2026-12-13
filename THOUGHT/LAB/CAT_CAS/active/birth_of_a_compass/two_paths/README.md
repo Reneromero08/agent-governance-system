@@ -92,6 +92,12 @@ claim for a different schedule. The experiment assumes accurate sets
 of possible letters, distinct private markers and identical transcripts
 across wirings at fixed target and faults.
 
+## Follow-up
+
+[Faulty observations](../blind_supports/README.md) removes the
+supplied support table and checks when a controller can certify a
+minimum purchase before it knows every signal.
+
 ## Reproduce
 
 * [Registration](PROTOCOL.md) at `d8686b66` and [earlier equivalence](../ambiguous_peers/README.md).
