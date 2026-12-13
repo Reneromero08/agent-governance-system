@@ -1,0 +1,964 @@
+{
+  "changes": 0,
+  "development": {
+    "fixed": {
+      "maximum": 0.0028780159547642293,
+      "rmse": 0.0006936118536427666
+    },
+    "refit": {
+      "maximum": 1.6840221925190635e-05,
+      "rmse": 5.369359606187648e-06
+    },
+    "zero": {
+      "maximum": 0.005040350378700209,
+      "rmse": 0.0013485091144500383
+    }
+  },
+  "development_rows": [
+    {
+      "actual": 9.083240963264627e-05,
+      "estimate": {
+        "fixed": 0.00019610520311598155,
+        "refit": 9.069457099885049e-05,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": -0.001015712774962485,
+      "estimate": {
+        "fixed": -0.00013784321778372304,
+        "refit": -0.0010031749705324612,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": -0.0007882215413779203,
+      "estimate": {
+        "fixed": -0.0009167835944434266,
+        "refit": -0.0007871894399043344,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": -0.0008207368313215557,
+      "estimate": {
+        "fixed": -0.000724638601520411,
+        "refit": -0.000820690789975953,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": -0.0014178526907988598,
+      "estimate": {
+        "fixed": -0.0015382201242985422,
+        "refit": -0.0014192109534667346,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": 0.00017951739708355063,
+      "estimate": {
+        "fixed": -0.00012057503829049353,
+        "refit": 0.00017995476437022151,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": 0.0005679527545421059,
+      "estimate": {
+        "fixed": 0.0001476168215295115,
+        "refit": 0.0005652511807306735,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": 0.0005531221216920068,
+      "estimate": {
+        "fixed": -0.0008834568502722962,
+        "refit": 0.0005533631928370142,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": 0.00038686579734698023,
+      "estimate": {
+        "fixed": 0.00030455882958887456,
+        "refit": 0.00038589167368667797,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": -0.0004940476920508585,
+      "estimate": {
+        "fixed": -4.7391503969390614e-05,
+        "refit": -0.0004930738797742085,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": 0.001269148989167801,
+      "estimate": {
+        "fixed": 0.0011254482310000813,
+        "refit": 0.0012690431640345473,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": 0.0007642586068911106,
+      "estimate": {
+        "fixed": 0.0007055186083285536,
+        "refit": 0.0007646004403772888,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": 0.005040350378700209,
+      "estimate": {
+        "fixed": 0.004324443233571528,
+        "refit": 0.0050350389726398275,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": 0.00045471864501209214,
+      "estimate": {
+        "fixed": 0.0008315738632696544,
+        "refit": 0.0004493768254549016,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": -3.0197879647531067e-05,
+      "estimate": {
+        "fixed": -3.310396684632621e-05,
+        "refit": -3.0201128718054794e-05,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": -0.0017479387681513803,
+      "estimate": {
+        "fixed": -0.0008726316763598807,
+        "refit": -0.0017459484443312022,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": -0.0017721713703717779,
+      "estimate": {
+        "fixed": -0.0021554817464920274,
+        "refit": -0.001770522875776659,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": 6.162548691923675e-05,
+      "estimate": {
+        "fixed": 0.0003338610439326817,
+        "refit": 6.112092895925739e-05,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": -0.00038965930412615535,
+      "estimate": {
+        "fixed": -0.00011752119632030822,
+        "refit": -0.00039195262525293926,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": -0.00045546963495701753,
+      "estimate": {
+        "fixed": -0.0004567250244643217,
+        "refit": -0.00045547215047044844,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": 0.0011060259139121786,
+      "estimate": {
+        "fixed": 0.0004009779753249176,
+        "refit": 0.0011228661358373693,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": -0.000658006335535477,
+      "estimate": {
+        "fixed": -0.000625437167847892,
+        "refit": -0.000659284229062973,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": -8.140001051848422e-05,
+      "estimate": {
+        "fixed": -0.0001857707468856759,
+        "refit": -7.792922640258297e-05,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": 0.00031295052254595723,
+      "estimate": {
+        "fixed": 0.000240145740144649,
+        "refit": 0.00031740230720296234,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": 0.00014990014297677767,
+      "estimate": {
+        "fixed": 0.00013881299802266376,
+        "refit": 0.0001498291027622556,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": -0.0011649036283484793,
+      "estimate": {
+        "fixed": -0.0011669425670765982,
+        "refit": -0.0011671955699935621,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": 0.00027200077817735036,
+      "estimate": {
+        "fixed": 5.9129095034249305e-05,
+        "refit": 0.00027173656870916886,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": -0.0009450885293594835,
+      "estimate": {
+        "fixed": -0.0008431837709814288,
+        "refit": -0.0009457140269555353,
+        "zero": 0.0
+      }
+    },
+    {
+      "actual": 0.0029769315447664146,
+      "estimate": {
+        "fixed": 9.891559000218544e-05,
+        "refit": 0.00296035985571238,
+        "zero": 0.0
+      }
+    }
+  ],
+  "rows": [
+    {
+      "actual": -0.0009209058888379612,
+      "estimate": {
+        "base": 0.08638256473703565,
+        "fixed": -0.0009058862391149509,
+        "initial_restart": false,
+        "refit": -0.0009223327547372421,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 190.76712203395277,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "06ab92fcff96ea749302e17900adbe90973e2285da7597d3115f931440001628"
+        },
+        "residual": 4.3164949981742554e-14,
+        "triggered": false,
+        "weight": 0.08546165884819769
+      }
+    },
+    {
+      "actual": -0.0009813669197566988,
+      "estimate": {
+        "base": 0.928284120594822,
+        "fixed": -0.0008683080102593666,
+        "initial_restart": true,
+        "refit": -0.0009938666315220113,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 190.3829924994158,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "144c652e8b272983a7f40eb3eadc97ba2630e4ab8bf765f39f7ee8f4ce7913a1"
+        },
+        "residual": 1.2728460961242466e-14,
+        "triggered": true,
+        "weight": 0.9273027536750653
+      }
+    },
+    {
+      "actual": -6.651729950135632e-05,
+      "estimate": {
+        "base": -519.9597852157565,
+        "fixed": -5.096415046068614e-05,
+        "initial_restart": false,
+        "refit": -6.652500712220898e-05,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 23.270865053271333,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 95,
+          "readout": "0e49eeee83ce05cabf1e53e8902a7156f31c77383a0dcd37346d3faabe46879e"
+        },
+        "residual": 3.1951921109085767e-07,
+        "triggered": false,
+        "weight": -519.959851733056
+      }
+    },
+    {
+      "actual": -0.00023538810377410346,
+      "estimate": {
+        "base": -0.6836798808737139,
+        "fixed": -0.0002570364117752688,
+        "initial_restart": true,
+        "refit": -0.0002356081343681038,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 191.55403106341447,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "a97e0b7d25ad2760e681f65d2198abafd422c7fafc100f08f6b60769e65131a4"
+        },
+        "residual": 5.671891492315244e-14,
+        "triggered": true,
+        "weight": -0.683915268977488
+      }
+    },
+    {
+      "actual": -0.0009702289854879587,
+      "estimate": {
+        "base": -0.09364013392182598,
+        "fixed": -0.0009781200362764004,
+        "initial_restart": true,
+        "refit": -0.0009690813945910384,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 190.2941044070731,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "33e4fb4b105711eec8f92ed20bb99bc24e9a2f759e342a9e306d5e9b78bc36e9"
+        },
+        "residual": 5.656576722440218e-15,
+        "triggered": true,
+        "weight": -0.09461036290731394
+      }
+    },
+    {
+      "actual": -2.632732009610894e-05,
+      "estimate": {
+        "base": -0.7362409471691889,
+        "fixed": 0.00012841539169910487,
+        "initial_restart": true,
+        "refit": -2.6427311505883272e-05,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 190.33707727787677,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 95,
+          "readout": "ecc55d6e1a76b2bcb34ed7d927c85edf783d9f7a4f9fa538d8b7c3eb6069ec86"
+        },
+        "residual": 8.15729174982615e-15,
+        "triggered": true,
+        "weight": -0.736267274489285
+      }
+    },
+    {
+      "actual": 0.0023159710511420073,
+      "estimate": {
+        "base": 0.9895427401374776,
+        "fixed": 0.0021256924340934957,
+        "initial_restart": true,
+        "refit": 0.0023171840786663624,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 191.85816147065495,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 95,
+          "readout": "738700feb335b6d89339cf4e0631dd82fb6f0e3d38fa2820d5edb0bdc637ddf7"
+        },
+        "residual": 9.922015094850103e-15,
+        "triggered": true,
+        "weight": 0.9918587111886196
+      }
+    },
+    {
+      "actual": -0.0002469955511040789,
+      "estimate": {
+        "base": 0.7140015289559748,
+        "fixed": -0.00025578086638621266,
+        "initial_restart": false,
+        "refit": -0.0002469183308637879,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 191.16110012860653,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "7afb3b8cba71d2ed423fbb2d4ed6e4fbdc4b528e0729c06b59058a8500eb9aaa"
+        },
+        "residual": 6.0794378707509644e-15,
+        "triggered": false,
+        "weight": 0.7137545334048707
+      }
+    },
+    {
+      "actual": -0.0011539352690197457,
+      "estimate": {
+        "base": -0.8334013081012415,
+        "fixed": -0.000716734090691351,
+        "initial_restart": false,
+        "refit": -0.0011542637185940785,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 191.01397508967457,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 95,
+          "readout": "26d5445b1460987167f2e4a893ebd8d1aa577c9fc77c0986c46b797ae0f6223c"
+        },
+        "residual": 2.425722736055423e-15,
+        "triggered": false,
+        "weight": -0.8345552433702612
+      }
+    },
+    {
+      "actual": -0.0013061462441599225,
+      "estimate": {
+        "base": 1.6080289112288875,
+        "fixed": -0.00046238845521028303,
+        "initial_restart": true,
+        "refit": -0.0013215978559597886,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 191.69673496321892,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "9fb82ef7495d11964e464a94045172d2d22258ab3407d47806bbbc7ecd78776b"
+        },
+        "residual": 2.9353211960350793e-15,
+        "triggered": true,
+        "weight": 1.6067227649847275
+      }
+    },
+    {
+      "actual": 0.00253975139734286,
+      "estimate": {
+        "base": 1.2082272256482118,
+        "fixed": 0.0029426221148610597,
+        "initial_restart": false,
+        "refit": 0.002546544029135667,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 190.44051446294432,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "319bd7c88778badf3e91171a768a3b12482db06031d580644dcd8db40ee9614f"
+        },
+        "residual": 1.6929260114121968e-14,
+        "triggered": false,
+        "weight": 1.2107669770455547
+      }
+    },
+    {
+      "actual": 3.771854790102225e-05,
+      "estimate": {
+        "base": 1.2876807302023434,
+        "fixed": 3.341096849032165e-05,
+        "initial_restart": false,
+        "refit": 3.778283381573599e-05,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 190.09451124731214,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "0dc0b47325458a802f1fdd245211458bf9c5af741cdcdd6492002d475def3fd8"
+        },
+        "residual": 6.7756654969559735e-15,
+        "triggered": false,
+        "weight": 1.2877184487502444
+      }
+    },
+    {
+      "actual": 0.00023897272505069012,
+      "estimate": {
+        "base": -0.49813454940611224,
+        "fixed": 0.00035253675196281474,
+        "initial_restart": true,
+        "refit": 0.00026754319828923293,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 191.6100793553966,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "0d6c9ab5fc4b0cf6f42e6f8867d4aa96fed457956daa0c06f2ef0f48293be1c5"
+        },
+        "residual": 1.5311761714918834e-15,
+        "triggered": true,
+        "weight": -0.49789557668106155
+      }
+    },
+    {
+      "actual": -0.001268222392445395,
+      "estimate": {
+        "base": -1.1306135439351563,
+        "fixed": -0.0011274055773433322,
+        "initial_restart": false,
+        "refit": -0.0012697218049362413,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 191.95017337593458,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "22803e3547e762e073129630bb83dbd4a6b6aa196a48b14fc551333131c73bdb"
+        },
+        "residual": 8.422216710978824e-15,
+        "triggered": false,
+        "weight": -1.1318817663276017
+      }
+    },
+    {
+      "actual": 0.0018015092862206927,
+      "estimate": {
+        "base": 1.268314822869542,
+        "fixed": 0.0019631050559058448,
+        "initial_restart": false,
+        "refit": 0.0018029275522686518,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 190.58769700006826,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "d5e6cfe084501a09e87ba1beb1e43cf703552981a34c12b28c867c1f7af31462"
+        },
+        "residual": 1.0131322498801402e-14,
+        "triggered": false,
+        "weight": 1.2701163321557627
+      }
+    },
+    {
+      "actual": 0.0005846757094682409,
+      "estimate": {
+        "base": 0.4034263801791425,
+        "fixed": 0.0005055533101329279,
+        "initial_restart": false,
+        "refit": 0.0005855337807228467,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 190.80504460190025,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "0ef4ea33225e6123af7abd16f42acf6899113a4e81362cf52f8174a9bf8ce889"
+        },
+        "residual": 2.380774346151251e-15,
+        "triggered": false,
+        "weight": 0.40401105588861075
+      }
+    },
+    {
+      "actual": -0.0006370463814807659,
+      "estimate": {
+        "base": -0.9462219783164658,
+        "fixed": -0.0006231398456427561,
+        "initial_restart": true,
+        "refit": -0.0006135874583259205,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 191.50495236109734,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 95,
+          "readout": "cded93b812fb0964e28e45160d43cfb308139e1b277d847b8975bfd6a0ce3843"
+        },
+        "residual": 2.6599699927655824e-15,
+        "triggered": true,
+        "weight": -0.9468590246979466
+      }
+    },
+    {
+      "actual": -0.00592572837790617,
+      "estimate": {
+        "base": 1.0443336430367909,
+        "fixed": -0.0014968937296156227,
+        "initial_restart": true,
+        "refit": -0.005927990984585896,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 190.4047437968163,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "431d744142bcbf8f944cf0ae94d7cf610d4cd26f057bf8da183daa00f71fd840"
+        },
+        "residual": 1.5143363340650939e-15,
+        "triggered": true,
+        "weight": 1.0384079146588847
+      }
+    },
+    {
+      "actual": 0.004002333446448236,
+      "estimate": {
+        "base": 0.42603410066076414,
+        "fixed": 0.004131811657286688,
+        "initial_restart": false,
+        "refit": 0.00400400433246984,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 191.08559432379138,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "7b9966ef5e85efb878a810ff3187856c483cdc6226d6721f7fe3e10c70c55b37"
+        },
+        "residual": 9.418530563302759e-14,
+        "triggered": false,
+        "weight": 0.4300364341072124
+      }
+    },
+    {
+      "actual": 0.00020742494182979243,
+      "estimate": {
+        "base": -1.654596319691433,
+        "fixed": 0.0001915922930222247,
+        "initial_restart": true,
+        "refit": 0.00020866115535280727,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 190.65717982882177,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "e4255b5d839a3bda6df0f2a4c7f1fff246a117c3df0003fd2602b6ab7e8c273b"
+        },
+        "residual": 9.13791995765866e-16,
+        "triggered": true,
+        "weight": -1.6543888947496033
+      }
+    },
+    {
+      "actual": 0.0004100097094310584,
+      "estimate": {
+        "base": 1.5936865012970112,
+        "fixed": 0.0004508534731239799,
+        "initial_restart": false,
+        "refit": 0.0004101332052448226,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 190.85831252910276,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "47d906199c993e074b617c220ab9f7556c247200338bd3d1f07a1fde0fdeb25d"
+        },
+        "residual": 2.912434340627399e-16,
+        "triggered": false,
+        "weight": 1.5940965110064422
+      }
+    },
+    {
+      "actual": 0.0010357267037322537,
+      "estimate": {
+        "base": -0.16405496096936842,
+        "fixed": 0.0010094651625825498,
+        "initial_restart": true,
+        "refit": 0.001035682553464659,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 191.6672697319984,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "7b41ce221592c50dfd10fff1bb8623cafbcbef4c61ba78d535b4b9cc5a1a9dab"
+        },
+        "residual": 4.693299370595182e-15,
+        "triggered": true,
+        "weight": -0.16301923426563616
+      }
+    },
+    {
+      "actual": -0.000296591930703638,
+      "estimate": {
+        "base": -1.3616639680199194,
+        "fixed": -0.0004708458673064686,
+        "initial_restart": false,
+        "refit": -0.00030014858278365475,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 190.21229098694184,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 95,
+          "readout": "bb0ba65304cb94a9db1809e4cbda622350a54be1405d2c5c2c63c2ce1b182c6f"
+        },
+        "residual": 1.5429141359044816e-14,
+        "triggered": false,
+        "weight": -1.361960559950623
+      }
+    },
+    {
+      "actual": 0.0003959436060143595,
+      "estimate": {
+        "base": -0.7427074275316745,
+        "fixed": 0.0013101301548470667,
+        "initial_restart": true,
+        "refit": 0.0005887882878547801,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 191.9691567466266,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 96,
+          "readout": "99d2668e240deddadc100416304fd015036e111a59c3f70aa16c84b5e401e569"
+        },
+        "residual": 4.22308483855158e-15,
+        "triggered": true,
+        "weight": -0.7423114839256602
+      }
+    },
+    {
+      "actual": 0.0015095050802045318,
+      "estimate": {
+        "base": -1.883343000248102,
+        "fixed": 0.0015225245818484944,
+        "initial_restart": false,
+        "refit": 0.0015095515915598545,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 190.59548890922773,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 92,
+          "readout": "025369dddc6775250b7bcfaf8533dc56ab32efc30c93213924cc08fab221303a"
+        },
+        "residual": 2.5495151289344585e-15,
+        "triggered": false,
+        "weight": -1.8818334951678974
+      }
+    },
+    {
+      "actual": -0.0010277527844899659,
+      "estimate": {
+        "base": -0.6383277410504273,
+        "fixed": -0.000796636803654427,
+        "initial_restart": false,
+        "refit": -0.0010275586791107238,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 191.3739548484151,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 94,
+          "readout": "13afaec8a94eb27f212ce078055dd868844036ca2ceb7a7a67177b42ba90fd1b"
+        },
+        "residual": 1.5982953574132228e-13,
+        "triggered": false,
+        "weight": -0.6393554938349173
+      }
+    },
+    {
+      "actual": -0.0005068721148959732,
+      "estimate": {
+        "base": 1.0845881334299428,
+        "fixed": -0.0005047068668019517,
+        "initial_restart": true,
+        "refit": -0.0005068573566153978,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 191.14587787549303,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 95,
+          "readout": "794130cfc9a506d9b48c56729077d0c6d284c304d847d109a9330838c0a950c3"
+        },
+        "residual": 5.2245739042575735e-15,
+        "triggered": true,
+        "weight": 1.0840812613150468
+      }
+    },
+    {
+      "actual": 0.00038583579989739936,
+      "estimate": {
+        "base": -0.21733943347134754,
+        "fixed": 6.549678309248079e-05,
+        "initial_restart": false,
+        "refit": 0.00038533923647872945,
+        "zero": 0.0
+      },
+      "full": {
+        "radius": 191.24941255708436,
+        "receipt": {
+          "after": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "before": "931a3404d04629caca2fc883dbd3df5ef70401ac186d592d6baa07407a3cbfc3",
+          "bytes": 96,
+          "changed": 95,
+          "readout": "4ed37dcc370c7c7b0ac8a7c87f57153750ad2c73a59af9a8d4db947cb9d0fbcc"
+        },
+        "residual": 2.435164474084446e-14,
+        "triggered": false,
+        "weight": -0.21695359767145014
+      }
+    }
+  ],
+  "sources": {
+    "../apparatus.py": "b419201c6f717ee7080466319902387b368985f826d60af43cc27ff2168ae955",
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hardening/collocation.py": "55397188967ebf2b22b15c366ddda1eae8e3f9a405c6f516666500f29cbe3e57",
+    "../hardening/instruments.py": "65ffd1c97efb8e79938541f6151cb77df87935512eda92a7f946238bbf03e09b",
+    "../hardening/strict_match.py": "543041ccf27e86e1dcacf6f92aedd94d38f38ed4e8ac0a9a5dcc90f699e95fa5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../hidden_41/design.py": "42a482500c6243293fc56e480b42bd87de140e8bee23ed2ea15c719e9bd7e326",
+    "../hidden_41/diagnosis.py": "f6362459a280d633cc13a134c7c990c10d47fecb17ea71b6b811d0344d2c9080",
+    "../hidden_41/fit41.py": "cfa316194cd45bf92ff537048f77f5c345503e09929a736ec1d069588fccf8fd",
+    "../hidden_41/nodes41.py": "ca70303026283faf3453de600e0f63901e1b8cd04ed40ab6da59286d78468428",
+    "../hidden_41/score.py": "c8ba6d9b9ea206d67fa5871afe3e665772352303d8a78353072e29005eccd8cb",
+    "../hidden_41/third.py": "3785302bec53254bce24debad26b59d3e45868b1d4222e31bc8133df9aed6b83",
+    "../hidden_47/base47.py": "e79031a15bfe1e9830d9a71d8f49cd3a5948df8b30a6196d26b66e06f5ca6462",
+    "../hidden_47/fit47.py": "2d1e49c92ee54eecc4a526a2be7a2d1d9efb44446808dd8a292c91a2e56ff4cc",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../node_guard/profiles.py": "f8f7dbe4f56238e98a5f3fdd4afe360d84eb22653573c927f084ba077ff5c1fe",
+    "../node_guard/window.py": "e560a43e19a2e88c2be4c1b3e6824d7a3b481a67c7e628c2a29dba2e218fdbe2",
+    "../prime_observer.py": "17dbd72bbdc0fc6280ea95a389a8a3d5c276635898e8b2a4f3a0288c0f05001f",
+    "../spectral_140_150/acquire.py": "353b22f46c6b61caa8f0a198112a17f5898101851af568b0b5ec43cc441a073d",
+    "../spectral_140_150/adaptive.py": "94197029873edb32f81afbe0812236699bc00bba29c0d973418684aad1852e54",
+    "../spectral_140_150/calibrated.py": "20091487c7327a7b9baea1bfa90ee6bf635e3663eab60b450df060b9b8c84bad",
+    "../spectral_150_160/ambiguity.py": "c411deee398587d4360cf2c2021fdcdaf24b9578cbe120e08f775973c6b96a52",
+    "../spectral_150_160/transfer_policy.py": "c95c92b76d04282de94b804f27782a91c7f62c21d0fe0f6488a054faaac6d4b4",
+    "../spectral_160_170/panel160.py": "475fe8af18102f497fb2812d39ad54a47694238a8459ffe96f760f19b1859a31",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "../spectral_170_178/guess170.py": "67dd9ff20770303b5ea44766cdca2dd4a0e514e3d7e2546e7a97647ff68deb33",
+    "../spectral_170_178/observe170.py": "0b8ee9ffba6fdde0de97b34028da64e6da42fd19f59815dacd51b80546ccadcc",
+    "../spectral_60_70/accurate_wave.py": "88835003a171b938f81a99864d6701c624ba3b118357c31ef4425bfba5047232",
+    "ADDITION.md": "a0bc6fed0e799b3f052a8011c8eeb20f9ae507ba6d415073a2419ea61d34a76d",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "RESTART.md": "df54f3706209b9dbc3900b6db9f21acf5f4d2db51dce708522c0636d8f6a23dd",
+    "add188.py": "7241993742a20ba865e93fd818f2f4cf2f65146643b7a72e5ba42f0e1e1861a8",
+    "alternatives.json": "b56a05a7b7539b5c1e0829de348d84546e6f29497bbe4318353b3a2ebb939180",
+    "choices.json": "52202a8430321582f284cd64fef97e0fcd9fa86c86698e86d6c1d13765a5d755",
+    "choose188.py": "05cc19908c70e27c0eba1facea6012f09992694f84b7f37b5acacb897775ee73",
+    "choose190.py": "78bfb2cec0f5bb9e6a46bac74aac14814781f1e24fe5c2866d0c6f2627bb22e2",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "exchange188.py": "c57848c716f3897d9ada21d94097d21b130693f2ec9591dc0361d94e0d7e76bd",
+    "public.json": "c871ff2310bea978674b3014a3974abafdbd60184792267a11a4e0b43d2cc500",
+    "reopen.py": "cf097a2ee5af8c87614802ebc4ca7fb61f17e7aa7ae2553c56dd3182c4502d33",
+    "results.json": "ce4d7bc6bcdc6548a5e95b27454672ce3650f99d9d2b73545a83d6ef6d3c503d",
+    "t190_catalogue.json": "7d69ba07573f7a18eb933c45a2aee5a08a51bafee74220f33d2d22b5f2cd1c08",
+    "t190_choices.json": "6e449c33a0a035cda107dd327e0230fab9d204f0c79c5c05a058f1f71d0bb315",
+    "t190_predictions.json": "92782709d489c935cb074811b3af2b919b70bb65c449a21ae858b392c49a9fae",
+    "t190_public.json": "12c2d52ec6c9f4c91c72f988742dbc2b3b62a27ae3a1dd3a85740993119d5f21"
+  },
+  "tests": {
+    "improves": true,
+    "threshold": true
+  },
+  "transfer": {
+    "fixed": {
+      "maximum": 0.0044288346482905475,
+      "rmse": 0.0008835996705248464
+    },
+    "refit": {
+      "maximum": 0.00019284468184042056,
+      "rmse": 3.733496501514908e-05
+    },
+    "zero": {
+      "maximum": 0.00592572837790617,
+      "rmse": 0.0016880662823656751
+    }
+  }
+}
