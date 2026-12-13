@@ -256,6 +256,7 @@ def test_graph_checks_beyond_sample_and_fails_without_lean(monkeypatch):
     assert report["checked"] == report["failed"] == 36 and not report["certified"]
     assert len({r["chain_id"] for r in report["chains"]}) == 36
     assert all("live Lean" in r["reason"] for r in report["chains"])
+    assert all(r["computed_output"] is None for r in report["chains"])
     assert report["verified_witnesses_sha256"] == sha256_record({})
 
 
@@ -273,6 +274,12 @@ def test_graph_verifies_long_paths_and_distinguishes_opaque_steps(monkeypatch, c
     assert report["checked"] == report["certified"] == 6 and not report["failed"]
     assert report["equation_witness"] == 1 and report["interface_witness"] == 5
     assert [r["mechanisms"] for r in report["chains"] if r["equation_witness_verified"]] == [["b", "c"]]
+    for row in report["chains"]:
+        if row["opaque_steps"]:
+            assert row["computed_output"] is None
+            assert row["interface_steps"][0]["independent_fields"] == ["x"]
+        else:
+            assert row["computed_output"] == {"x": "0"}
     assert report["opaque_steps"] == [
         {"mechanism_id": name, "morphism_id": "step", "affected_chains": 3, "only_gap_chains": 2}
         for name in "ad"

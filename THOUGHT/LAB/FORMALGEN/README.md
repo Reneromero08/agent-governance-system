@@ -43,6 +43,8 @@ python3 -B FORMALGEN/cli.py chain q25_sigma q07_multiscale --require-equations
 python3 -B FORMALGEN/cli.py chain q25_sigma q07_multiscale q57_mera_holography --require-equations
 python3 -B FORMALGEN/cli.py chain eigen_mds_spectrum eigen_procrustes_align --require-equations
 python3 -B FORMALGEN/cli.py chain cat_cas_eh04_entanglement_boundary q25_sigma q07_multiscale q57_mera_holography --require-equations
+python3 -B FORMALGEN/cli.py chain cat_cas_eh10_runtime_readout_decoupling cat_cas_eh05_landauer_si_bridge --require-equations
+python3 -B FORMALGEN/cli.py chain cat_cas_eh10_runtime_readout_decoupling cat_cas_eh15_memory_and_cost_dominance --require-equations
 python3 -B FORMALGEN/cli.py audit FORMULA/active/v2_3 --strict
 python3 -B FORMALGEN/cli.py check
 ```
@@ -60,6 +62,14 @@ For a chain, require `certified` and inspect `scope`. Use `--require-equations` 
 `linear_screen` result with unresolved domain conditions fails certification.
 A static audit cannot certify a chain. Numerical tests have their own
 `numerical_status`, including `not_run` when no evaluator was supplied.
+
+Use `computed_output` to consume a chain result. It is populated only after
+live verification of all selected equations. Interface checks and failed
+paths leave it null. Values in `chain_proof.exact_states` can be independent
+domain examples. See `chain_proof.interface_steps` for which fields came
+from an example or solver, which were checked against the input, and
+whether that input matches the example. Graph verification exposes the same
+information in each row of `verification.chains`.
 
 ### Verify a graph
 
@@ -114,6 +124,35 @@ the parity of a and b for the sign of the Zₐ Zᵦ observation. This checks
 payload width, independent of the number of repetitions needed to estimate
 a correlator. Registration checks both routes. The graph selects the
 shorter standalone route.
+
+### Costs at the transferred input
+
+[The cost models](formalgen/costs.py) use the current temperature, erasure
+count, bulk volume and query size. A mechanism's recorded output is checked
+at its recorded input. Other inputs get a fresh calculation.
+
+- **EH-05** reports the ideal reset cost in joules, rounded upward to eight
+  significant digits. One erased bit at 1 K gives 9.5699297 × 10⁻²⁴ J.
+  Zero erasures give zero. The bound describes the model. Measuring heat
+  dissipation requires a separate experiment.
+- **EH-15** reports √(V / log₂ V) to two decimal places, matching the
+  [experiment](../CAT_CAS/active/entropy_hardening/eh15_memory_arrow_and_cost_dominance.py).
+  The result is 10.02 for V = 1,000 and 158,385.08 for V = 10¹². The model
+  checks the energy ratio with the actual query width and verifies the
+  ready and saturated memory distributions for a controlled XOR.
+
+[CostPoints.lean](formalgen/CostPoints.lean) checks rational bounds using
+16 terms of the odd series for 2 atanh((x−1)/(x+1)). It proves a tail
+bound for every longer partial sum and checks that both ends imply the
+reported rounding. The model uses the standard logarithm series and
+change of base. The checks establish finite arithmetic results at the
+stated precision. A rounding interval spanning a boundary fails closed.
+
+EH-11 and EH-13 still report interface witnesses. The EH-11 area uses the
+record's approximate area-per-bit coefficient and the transferred cut.
+Recovery fidelity remains independent. At zero perturbation EH-13 carries
+the input entropy through and sets both changes to zero. This point cannot
+establish the perturbation law for nonzero amplitudes.
 
 ### Transfers through Q25, Q07 and Q57
 
@@ -223,6 +262,8 @@ FORMALGEN/
     composer.py                stage 3  composition, tensor, diagonal, exact transfers
     compositional_graph.py     stage 3  directed connections and path enumeration
     equations.py               stage 3  arithmetic evaluation and Lean propositions
+    costs.py                   stage 3  input-dependent reset and memory costs
+    CostPoints.lean            stage 4  series bounds, rounding and memory tables
     EntropyPoints.lean         stage 4  finite entropy and reversible cycle checks
     RuntimePoint.lean          stage 4  catalytic gate and one-bit readout checks
     Q57Point.lean              stage 4  finite graph minimum and capacity transfer

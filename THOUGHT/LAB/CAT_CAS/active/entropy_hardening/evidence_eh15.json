@@ -360,10 +360,10 @@
     "mechanism_id": "cat_cas_eh15_memory_and_cost_dominance",
     "mechanism_file": "eh15_memory_arrow_and_cost_dominance.mechanism.json",
     "accepted": true,
-    "record_sha256": "b8aa1adf67d8e3acb7bb05035b2ea0888b86d6adf4f4f6fb6b8e0bab59574a3d",
+    "record_sha256": "389397711f35df95ecc293835424cc70eaed697c22b146c9f49bcec04f4eb229",
     "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "7c500248b057159b1c22ff9d193a48aac023e9ca565a82bc6504aab87394f807",
-    "mechanism_receipt_hash": "0a98392b65a5961b1c0ce974974d9614e7c91a77e9ae45abce32067ba766f09c",
+    "lean_lock_sha256": "9c4b9fada428ff807f5307c46e57e3de1063941bed6c5f79b5fd742fc7184bc4",
+    "mechanism_receipt_hash": "7bca5d9d9da7e234ba038c41f5dec053024def186846e9b9bb1adcc63194139f",
     "upstream_receipt_hash": "1e3d0f595aab1db0635a2a1fdd3cc3a5b6512d09a04ddc2cec462a539588bbda",
     "numerical_results": [
       {
@@ -442,22 +442,22 @@
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh15_memory_arrow_and_cost_dominance",
-    "pre_sha256": "b8aa1adf67d8e3acb7bb05035b2ea0888b86d6adf4f4f6fb6b8e0bab59574a3d",
+    "pre_sha256": "389397711f35df95ecc293835424cc70eaed697c22b146c9f49bcec04f4eb229",
     "post_sha256": "3faf57e29d95b72a045a8e5c18210b496755915c4337cdb4c03794a20fa21019",
     "pure_catalytic": false,
     "restored": false,
-    "parent_receipt_hash": "0a98392b65a5961b1c0ce974974d9614e7c91a77e9ae45abce32067ba766f09c",
+    "parent_receipt_hash": "7bca5d9d9da7e234ba038c41f5dec053024def186846e9b9bb1adcc63194139f",
     "metadata": {
       "producer": "formalgen_evidence",
       "mechanism_id": "cat_cas_eh15_memory_and_cost_dominance",
       "mechanism_file": "eh15_memory_arrow_and_cost_dominance.mechanism.json",
-      "record_sha256": "b8aa1adf67d8e3acb7bb05035b2ea0888b86d6adf4f4f6fb6b8e0bab59574a3d",
-      "mechanism_receipt_hash": "0a98392b65a5961b1c0ce974974d9614e7c91a77e9ae45abce32067ba766f09c",
+      "record_sha256": "389397711f35df95ecc293835424cc70eaed697c22b146c9f49bcec04f4eb229",
+      "mechanism_receipt_hash": "7bca5d9d9da7e234ba038c41f5dec053024def186846e9b9bb1adcc63194139f",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "7c500248b057159b1c22ff9d193a48aac023e9ca565a82bc6504aab87394f807",
+      "lean_lock_sha256": "9c4b9fada428ff807f5307c46e57e3de1063941bed6c5f79b5fd742fc7184bc4",
       "numerical_tests_run": 7,
       "numerical_tests_passed": 7
     },
-    "receipt_hash": "1de78c8603bf64eb8cfc77bc0785f0fc22f849c8b36e539edcbfdeb51abdcdd7"
+    "receipt_hash": "188328ee859544fc8f4760a35bab46e34f7629dacc41a75d1d9962986fdfce8b"
   }
 }

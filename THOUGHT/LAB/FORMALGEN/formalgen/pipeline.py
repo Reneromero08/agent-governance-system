@@ -506,6 +506,8 @@ class FormalGenPipeline:
                 "certified": bool(certification_ok),
                 "reason": reason,
                 "equation_witness_verified": certification_ok and proof.scope == "equation_witness",
+                "computed_output": (dict(proof.exact_states[-1]) if certification_ok
+                                    and proof.scope == "equation_witness" else None),
                 "chain_certificate_sha256": proof.certificate_sha256,
                 "chain_proof": {
                     "morphism_steps": list(proof.morphism_steps),
@@ -513,6 +515,7 @@ class FormalGenPipeline:
                     "transfer_witnesses": [dict(w) for w in proof.transfer_witnesses],
                     "exact_transfers": list(proof.exact_transfers),
                     "exact_states": list(proof.exact_states),
+                    "interface_steps": list(proof.interface_steps),
                     "bindings": list(proof.bindings),
                     "combined_assumptions": list(proof.combined_assumptions),
                     "final_object": proof.final_object,

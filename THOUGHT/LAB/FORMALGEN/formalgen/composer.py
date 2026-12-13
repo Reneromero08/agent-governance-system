@@ -170,6 +170,7 @@ class CertifiedChainProof:
     evaluated_laws: Tuple[str, ...]
     point_lean: str
     opaque_steps: Tuple[Tuple[str, str], ...] = ()
+    interface_steps: Tuple[dict, ...] = ()
 
 
 def validate_mechanism_diagram(mech: MechanismRecord) -> List[str]:
@@ -257,6 +258,7 @@ def assemble_domain_chain_proof(
     states = []
     obligations = Obligations()
     opaque_steps = []
+    interface_steps = []
     incoming = None if initial_state is None else {k: rational(v) for k, v in initial_state.items()}
 
     for idx, mech in enumerate(mechanisms):
@@ -327,8 +329,18 @@ def assemble_domain_chain_proof(
                 # that an opaque law takes the preceding input to this point.
                 if proposal and i == len(composed.path) - 1 and not dst.nonlinear_constraints:
                     computed = {f.name: proposal["d:" + f.name] for f in dst.fields}
+                    source = "solver"
                 else:
                     computed = declared(dst) or _domain_point(dst)
+                    source = "declared" if dst.witness is not None else "solver"
+                computed, checked = obligations.constrain_interface(mech, law, state, computed)
+                interface_steps.append({
+                    "mechanism_id": mech.mechanism_id, "morphism_id": step,
+                    "input_matches_example": state == declared(objects[law.src]),
+                    "checked_fields": checked,
+                    "independent_fields": [f.name for f in dst.fields if f.name not in checked],
+                    "independent_source": source if len(checked) < len(dst.fields) else None,
+                })
                 obligations.domain(dst, computed, state)
             obligations.guards(law, state, computed)
             state = computed
@@ -406,6 +418,7 @@ def assemble_domain_chain_proof(
         evaluated_laws=tuple(obligations.evaluated_laws),
         point_lean=obligations.lean(bound),
         opaque_steps=tuple(opaque_steps),
+        interface_steps=tuple(interface_steps),
     )
 
 

@@ -315,6 +315,8 @@ def _verify_graph(
             "receipt_hash": (result["canonical_receipt"] or {}).get("receipt_hash"),
             "receipt_errors": result["receipt_errors"],
             "opaque_steps": steps,
+            "interface_steps": (result["chain_proof"] or {}).get("interface_steps", []),
+            "computed_output": result.get("computed_output"),
             "unresolved_conditions": result.get("unresolved_conditions", []),
         })
     if require_equations and not all(row["equation_witness_verified"] for row in rows):
@@ -998,8 +1000,15 @@ def _print_chain(payload: Dict[str, Any]) -> None:
     proof = payload.get("chain_proof") or {}
     for transfer in proof.get("exact_transfers", []):
         print("[formalgen] transfer", " ".join(f"{k}={v}" for k, v in transfer.items()))
-    if proof.get("exact_states"):
-        print("[formalgen] final point", " ".join(f"{k}={v}" for k, v in proof["exact_states"][-1].items()))
+    for step in proof.get("interface_steps", []):
+        if step["independent_fields"]:
+            print(f"[formalgen] {step['mechanism_id']}.{step['morphism_id']} "
+                  f"independent {step['independent_source']} fields={step['independent_fields']} "
+                  f"input_matches_example={step['input_matches_example']}")
+    if payload.get("computed_output") is not None:
+        print("[formalgen] computed output", " ".join(f"{k}={v}" for k, v in payload["computed_output"].items()))
+    elif proof.get("exact_states"):
+        print("[formalgen] final domain witness", " ".join(f"{k}={v}" for k, v in proof["exact_states"][-1].items()))
     for assumption in proof.get("combined_assumptions", []):
         print(f"[formalgen] assumption: {assumption}")
     for field in ("opaque_laws", "unresolved_conditions", "failures"):

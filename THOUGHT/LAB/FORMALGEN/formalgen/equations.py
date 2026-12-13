@@ -9,10 +9,12 @@ from __future__ import annotations
 import ast
 import math
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from fractions import Fraction
 from pathlib import Path
 
+from .costs import CostResult, energy_ledger, memory_cost
 from .schema import MechanismRecord, MorphismSpec, ObjectSpec
 from .typing_and_feasibility import point_in_domain, rational
 
@@ -22,6 +24,8 @@ Environment = dict[str | tuple[str, str], Fraction]
 # The original FORMULA record is receipt-bound. Bind the graph proof to that
 # exact record, including its topology, capacities, assumptions and endpoints.
 _Q57_RECORD = "01287222e4b771b9f2ae5b124afde95c99f92472d5c4ca4b084f60ba68d2b756"
+_EH11_RECORD = "ce73680deaff15703bf12a241ba531f0ba14a47ae70746a8aaad10c3361806f3"
+_EH13_RECORD = "33401650d8ab6a05c92d69333dd6b6830833afc821e2a142e66e631b979e5914"
 
 
 @dataclass(frozen=True)
@@ -29,7 +33,7 @@ class _FiniteLaw:
     """A trusted translation paired with a Lean predicate on every input and output."""
 
     predicate: str
-    expression: str
+    expression: str | Callable[[Point], CostResult]
     declared_input_only: bool = True
 
 
@@ -68,6 +72,11 @@ _FINITE_MODELS = {
             "S_A_bits = S_B_bits; S_A_given_B_bits = S_AB_bits - S_B_bits; H_min_A_bits = boundary_qubits_k",
         )},
     ),
+    "cat_cas_eh05_landauer_si_bridge": _FiniteModel(
+        "4b2aaee1278db8f32e65e966288c7ab68abf7e95a6b7a3671abe065c3ccd8d56",
+        "CostPoints.lean",
+        {"si_landauer_energy_bridge": _FiniteLaw("eh05Point", energy_ledger, declared_input_only=False)},
+    ),
     "cat_cas_eh10_runtime_readout_decoupling": _FiniteModel(
         "d2d998d176a9bf534da894fb1c5b83401377ca6f2b71ba2ea333f04552d05dc5",
         "RuntimePoint.lean",
@@ -84,6 +93,11 @@ _FINITE_MODELS = {
                 "eh10Query", "runtime_fid_ok = fine_corr_fid; query_bits = macro_invariant_out",
             ),
         },
+    ),
+    "cat_cas_eh15_memory_and_cost_dominance": _FiniteModel(
+        "389397711f35df95ecc293835424cc70eaed697c22b146c9f49bcec04f4eb229",
+        "CostPoints.lean",
+        {"memory_and_asymptotic_cost_map": _FiniteLaw("eh15Point", memory_cost, declared_input_only=False)},
     ),
 }
 
@@ -247,6 +261,53 @@ class Obligations:
             predicate = guard if re.search("[=<>]", guard) else f"{guard} != 0"
             self.condition(law.morphism_id, predicate, env)
 
+    def constrain_interface(self, record: MechanismRecord, law: MorphismSpec,
+                            src: Point, candidate: Point) -> tuple[Point, list[str]]:
+        """Constrain individual fields without certifying the entire opaque law."""
+        if (record.mechanism_id == "cat_cas_eh11_holographic_rt_geometry"
+                and record.sha256() == _EH11_RECORD):
+            # Use the declared SI coefficient. The wedge recovery fidelity
+            # remains an independent observation from the tensor experiment.
+            scale = rational(dict(law.parameters)["area_per_bit_m2"])
+            area = src["rt_mincut_bits"] * scale
+            self.condition(law.morphism_id, "area == scale * bits",
+                           {"area": area, "scale": scale, "bits": src["rt_mincut_bits"]})
+            return {**candidate, "A_RT_m2": area}, ["A_RT_m2"]
+        if (record.mechanism_id == "cat_cas_eh13_entanglement_first_law"
+                and record.sha256() == _EH13_RECORD and src["eps_amp"] == 0):
+            # exp(-i eps V) is the identity here. This says nothing about
+            # the order of the remainder for nonzero perturbations.
+            point = {"delta_S_A": Fraction(0), "delta_K_A": Fraction(0),
+                     "S_A_post_bits": src["S_A0_bits"]}
+            for condition in ("eps_amp == 0", "delta_S_A == 0", "delta_K_A == 0",
+                              "S_A_post_bits == S_A0_bits", "delta_K_A - delta_S_A == 0"):
+                self.condition(law.morphism_id, condition, {**src, **point})
+            return point, list(point)
+        return candidate, []
+
+    @staticmethod
+    def _assignments(law: MorphismSpec, expression: str, src: Point,
+                     target: ObjectSpec, checks: list[str]) -> Point:
+        fields = target.field_map()
+        env: Environment = {k: rational(v) for k, v in law.parameters}
+        env.update(src)
+        env.update({("source", k): v for k, v in src.items()})
+        result: Point = {}
+        for statement in expression.split(";"):
+            match = re.fullmatch(r"\s*(?:out\.)?([A-Za-z_]\w*)\s*=(?!=)\s*(.+?)\s*", statement)
+            if not match or match[1] not in fields or match[1] in result:
+                raise Unsupported
+            name, expr = match.groups()
+            value, body = _expression(expr, env, checks)
+            env["out", name] = value
+            result[name] = value
+            checks.append(f"{literal(value)} = {body}")
+        for name in fields.keys() - result.keys():
+            if name not in src:
+                raise Unsupported
+            result[name] = src[name]
+        return result
+
     def evaluate(self, law: MorphismSpec, src: Point, target: ObjectSpec,
                  *, record: MechanismRecord) -> Point | None:
         """Bare names and in.x are inputs. out.x must have been assigned earlier."""
@@ -274,26 +335,14 @@ class Obligations:
                 expression = "graph_mincut_bits = 1; global_bulk_bits = 32"
             else:
                 expression = "rt_mincut_bits = graph_mincut_bits; global_bulk_bits = global_bulk_bits"
-        fields = target.field_map()
-        env: Environment = {k: rational(v) for k, v in law.parameters}
-        env.update(src)
-        env.update({("source", k): v for k, v in src.items()})
-        result: Point = {}
         checks: list[str] = []
+        extra: tuple[Fraction, ...] = ()
         try:
-            for statement in expression.split(";"):
-                match = re.fullmatch(r"\s*(?:out\.)?([A-Za-z_]\w*)\s*=(?!=)\s*(.+?)\s*", statement)
-                if not match or match[1] not in fields or match[1] in result:
-                    raise Unsupported
-                name, expr = match.groups()
-                value, body = _expression(expr, env, checks)
-                env["out", name] = value
-                result[name] = value
-                checks.append(f"{literal(value)} = {body}")
-            for name in fields.keys() - result.keys():
-                if name not in src:
-                    raise Unsupported
-                result[name] = src[name]
+            if model and callable(translation.expression):
+                # Only local, digest-bound models can supply evaluators.
+                result, extra = translation.expression(src)
+            else:
+                result = self._assignments(law, expression, src, target, checks)
         except Unsupported as exc:
             if model or q57:
                 raise ValueError(f"{law.morphism_id}: unsupported finite model expression") from exc
@@ -305,7 +354,7 @@ class Obligations:
         self.checks.extend(checks)
         self.domain(target, result, src)
         if model:
-            if result != declared(target):
+            if src == declared(record.object_map()[law.src]) and result != declared(target):
                 raise ValueError(f"{law.morphism_id}: finite model disagrees with the recorded output")
             if model.source not in self.supplements:
                 source = Path(__file__).with_name(model.source).read_text(encoding="utf-8")
@@ -314,6 +363,7 @@ class Obligations:
             # output in that order, regardless of the incoming mapping order.
             args = [literal(src[f.name]) for f in record.object_map()[law.src].fields]
             args.extend(literal(result[f.name]) for f in target.fields)
+            args.extend(literal(x) for x in extra)
             name = "check_" + translation.predicate
             self.supplements[name] = (
                 f"namespace FormalGen.Point\ntheorem {name} : {translation.predicate} {' '.join(args)} := by\n"
