@@ -5,7 +5,7 @@ This report first appeared in Git on 2026-05-22 (`84a5c0d1`). Subphase
 4.5 tested whether low-rank adapters could reduce repetition after replacing
 standard attention with a phase-interference calculation
 ($\cos(\theta_Q - \theta_K)$). The [Phase 4 roadmap](ROADMAP_PHASE4.md)
-records the hypothesis. See [later tests](../HOLO_HISTORY.md#dated-evidence)
+records the hypothesis. See [later tests](../EVIDENCE.md#dated-evidence)
 for a separate evaluation of token predictions.
 
 ## Technical Execution

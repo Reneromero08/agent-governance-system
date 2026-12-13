@@ -2,7 +2,7 @@
 
 The original proposal has no date. It recommends an experiment. For measured
 results, check the [August 2026 run log](LAB_HISTORY.md) and
-[later comparisons](../../HOLO_HISTORY.md#dated-evidence).
+[later comparisons](../../EVIDENCE.md#dated-evidence).
 
 The proposed choice (c) combines an exact shell with rank-32 projection adapters trained end-to-end by teacher distillation.
 

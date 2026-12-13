@@ -1,6 +1,6 @@
 """
 Complex-Phase KV Cache Compression on GPT-2
-Packs 12 attention heads into 1 complex-valued head (6x compression, 83.3% VRAM savings).
+Packs 12 heads into one complex-valued head. The 6x width ratio excludes model memory.
 Optimizes phase alignments and MLP correction adapters to maximize attention similarity.
 """
 
@@ -13,30 +13,22 @@ import time
 from pathlib import Path
 from typing import List, Dict
 
+# The complex adapter backpropagates through this path. Keep the gradient-enabled helper.
+if __package__:
+    from .flat_llm_adapter import compute_attention_output_train as compute_attention_output, compute_cosine_sim
+else:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        from flat_llm_adapter import compute_attention_output_train as compute_attention_output, compute_cosine_sim
+    finally:
+        sys.path.pop(0)
+
+
 # Set reproducibility seeds
 if __name__ == "__main__":
     torch.manual_seed(42)
     np.random.seed(42)
-
-def compute_attention_output(q, k, v, num_heads, scale):
-    batch, seq, hidden = q.shape
-    head_dim = hidden // num_heads
-    q_r = q.view(batch, -1, num_heads, head_dim).transpose(1, 2)
-    k_r = k.view(batch, -1, num_heads, head_dim).transpose(1, 2)
-    v_r = v.view(batch, -1, num_heads, head_dim).transpose(1, 2)
-    
-    attn = torch.matmul(q_r, k_r.transpose(-2, -1)) * scale
-    causal = torch.triu(torch.ones(seq, seq, device=q.device) * float('-inf'), diagonal=1)
-    attn = attn + causal
-    attn = F.softmax(attn, dim=-1)
-    out = torch.matmul(attn, v_r)
-    return out.transpose(1, 2).contiguous().view(batch, -1, hidden)
-
-def compute_cosine_sim(a: torch.Tensor, b: torch.Tensor) -> float:
-    a_flat = a.reshape(-1, a.shape[-1])
-    b_flat = b.reshape(-1, b.shape[-1])
-    cos = F.cosine_similarity(a_flat, b_flat, dim=-1)
-    return cos.mean().item()
 
 class ComplexPhaseKVCompressor(nn.Module):
     def __init__(self, num_heads, head_dim):

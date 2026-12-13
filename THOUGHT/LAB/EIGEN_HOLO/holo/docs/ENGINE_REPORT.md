@@ -7,7 +7,7 @@ It omitted routed experts. Its speed and token counts leave full-model
 fidelity untested. The [engine](../pipeline/05_inference/holographic_engine.py)
 uses a dense fallback for `wo_a` and requires external model files.
 See the [engine tests](../tests/test_deepseek_engines.py) and
-[dated evidence](../HOLO_HISTORY.md#dated-evidence) for later checks.
+[dated evidence](../EVIDENCE.md#dated-evidence) for later checks.
 
 ---
 

@@ -1,7 +1,7 @@
 # TINY_COMPRESS research guide
 
 The [May 2026 report](FINAL_REPORT.md) describes three experiments. The
-[dated HOLO evidence](../../HOLO_HISTORY.md#dated-evidence) follows their
+[dated HOLO evidence](../../EVIDENCE.md#dated-evidence) follows their
 results into later tests. Use the paths below for this checkout.
 
 | Question | Current sources | What was measured |

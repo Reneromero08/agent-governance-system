@@ -38,7 +38,7 @@ a local indexed Qwen3.5-4B checkpoint and its flat v1 factors. Pass
 
 B8 extracts after layer 3 and tests mixer and MLP stages 08–15. The first
 prompt borrows from the last. Short donors repeat their final token.
-See the [dated evidence](../HOLO_HISTORY.md#dated-evidence) before citing old scores.
+See the [dated evidence](../EVIDENCE.md#dated-evidence) before citing old scores.
 
 ## Decode a packed cassette
 
@@ -73,7 +73,7 @@ omit the singular vectors needed to reconstruct weights.
 
 - **MERA.** The [27B report](pipeline/02_wormhole/REPORT.md) gives 0.862 for
   `gate_proj` and 0.889 for `q_proj` after residual correction. These scores
-  measure the left factor `U`. The [dated evidence](../HOLO_HISTORY.md#dated-evidence)
+  measure the left factor `U`. The [dated evidence](../EVIDENCE.md#dated-evidence)
   separates factor, weight and next-token scores. Use the
   [benchmark](../analysis/bench_compare.py) with an independent `--teacher`
   for projection error alongside held-out token scores. The
@@ -93,7 +93,10 @@ omit the singular vectors needed to reconstruct weights.
   [GPT-2 phase report](pipeline/05_validate/phase/PHASE_REPORT.md),
   [adapter sweeps](pipeline/05_validate/sweeps/sweep.py) or
   [Gemma cache trials](pipeline/05_validate/gemma/FINAL_REPORT.md) for those
-  models. Some scripts fetch checkpoints or write beside the source.
+  models. The [Gemma loader](lib/gemma.py) can fetch the checkpoint when
+  launched. New Gemma reports go to fresh files under `holo/gemma/` in
+  the Lab output root. The [adapter summary](../compression/llm_spectral/gemma/adapters/test_generation.py)
+  accepts a report path and defaults to the historical May results.
 
 ## Locations and ownership
 

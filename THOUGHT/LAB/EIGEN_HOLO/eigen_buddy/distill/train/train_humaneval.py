@@ -6,16 +6,17 @@ function signatures into full implementations.
 4-layer attention, 500+ epochs on 100+ functions.
 Manual SGD + Kuramoto coherence. No Adam.
 """
-import sys, math, numpy as np, torch
+import sys, torch
 from pathlib import Path
 
 _LAB = Path(__file__).resolve().parents[4]
 if str(_LAB) not in sys.path:
     sys.path.insert(0, str(_LAB))
 from EIGEN_HOLO.eigen_buddy.distill import paths
+from EIGEN_HOLO.eigen_buddy.distill.eigenbasis import inject_layers
 from EIGEN_HOLO.eigen_buddy.core.attention import MultiHeadComplexAttention
 
-D_MODEL = 1024; N_HEADS = 8; N_LAYERS = 2; DH = D_MODEL // N_HEADS
+D_MODEL = 1024; N_HEADS = 8; N_LAYERS = 2
 
 class CatalyticLM(torch.nn.Module):
     def __init__(self, V, D, H, L):
@@ -30,27 +31,8 @@ class CatalyticLM(torch.nn.Module):
         return self.out(x.real)
 
 def inject_eigenbasis(model):
-    k_gr = []; v_gr = []
-    with paths.load_phase_pair() as (holo, metadata):
-        for key in holo.files:
-            g = torch.tensor(holo[key])
-            if g.shape[1] != D_MODEL: continue
-            sv = metadata.get(key, {}).get('singular_values', [1.0] * g.shape[0])
-            if 'k_proj' in key: k_gr.append((g, sv))
-            elif 'v_proj' in key: v_gr.append((g, sv))
-    for layer in model.layers:
-        with torch.no_grad():
-            for h in range(N_HEADS):
-                s, e = h * DH, (h + 1) * DH
-                ki = h % len(k_gr); vi = h % len(v_gr)
-                kg, ks = k_gr[ki]; vg, vs = v_gr[vi]
-                for pn in ['qr', 'qi', 'kr', 'ki', 'vr', 'vi']:
-                    w = getattr(layer, pn).weight
-                    gr, svs = (kg, ks) if 'v' not in pn else (vg, vs)
-                    em = gr[h % gr.shape[0], :].numpy()
-                    scale = math.sqrt(float(svs[h % len(svs)]) / max(sum(svs), 1e-12) + 1e-8)
-                    rot = em * np.exp(1j * 2 * math.pi * h / N_HEADS)
-                    w.data[s:e] = torch.tensor(rot.real.astype(np.float32) * scale).unsqueeze(0).expand(DH, -1)
+    inject_layers(model.layers)
+
 
 def main():
     from transformers import AutoTokenizer

@@ -46,20 +46,19 @@ Tested PCA-compressed generation via forward hooks that replace k_proj/v_proj ou
 
 ---
 
-## Key Finding
+## Interpretation reviewed 2026-12-13
 
-**PCA alone works for reconstruction but not for generation.** This is the same pattern discovered in GPT-2 Phase 3.5: PCA provides a baseline, but trained adapters are required to correct the residual structure that attention actually uses. The adapters learn what PCA discards from the nonlinear attention manifold.
+The calibration cosine measures reconstruction on the calibration data.
+The generation check measured accuracy on ten prompts with in-place hooks.
+May's report proposed adapter training as a fix. That remains an open
+hypothesis. The [subsequent adapter scores](../../../../compression/llm_spectral/gemma/adapters/ADAPTER_REPORT.md)
+have a query alignment issue and give no end-to-end generation result.
+The [separate eight-prompt report](FINAL_REPORT.md) describes the historical
+counter error in the return-based hook test.
 
-Gemma 4B needs adapter training at k_K=8, k_V=36 (or k_K=16, k_V=72 for higher quality) before compressed generation is viable.
+## Current entry points
 
----
-
-## Files
-
-```
-THOUGHT/LAB/TINY_COMPRESS/llm-spectral/gemma/
-  calibrate_gemma.py          — PCA calibration (20 texts, 24 layers)
-  step3_validate.py           — Compressed generation validation
-  gemma_pca_calibration.json  — PCA quality metrics
-  step3_results.json          — Baseline vs compressed accuracy
-```
+| Question | Program | Historical scores |
+| --- | --- | --- |
+| How closely did PCA reconstruct the inputs? | [Calibration](calibrate_gemma.py) | [PCA results](../../../../compression/llm_spectral/gemma/gemma_pca_calibration.json) |
+| How did answers change? | [In-place hooks](step3_validate.py) | [Generation results](../../../../compression/llm_spectral/gemma/step3_results.json) |

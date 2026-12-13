@@ -195,3 +195,18 @@ def test_preflight_protects_prior_evidence(modules, tmp_path, monkeypatch):
     assert target.read_text() == "prior evidence"
     with pytest.raises(ValueError, match="outside"):
         r.run(3, output=Path(r.__file__).parent / "new-report.json")
+
+
+@pytest.mark.parametrize("name", ["complex_gpt2_compress", "task3_diagnostics"])
+def test_legacy_probes_share_differentiable_attention(modules, name):
+    probe = import_module(ROOT + ".03_adapter." + name)
+    assert probe.compute_cosine_sim is modules.adapter.compute_cosine_sim
+    q, k, v = [x.clone().requires_grad_() for x in torch.linspace(-1, 1, 72).reshape(3, 1, 3, 8)]
+    actual = probe.compute_attention_output(q, k, v, 2, .5)
+    heads = [x.view(1, 3, 2, 4).transpose(1, 2) for x in (q, k, v)]
+    expected = torch.nn.functional.scaled_dot_product_attention(*heads, is_causal=True)
+    expected = expected.transpose(1, 2).reshape_as(actual)
+    torch.testing.assert_close(actual, expected)
+    for result, reference in zip(torch.autograd.grad(actual.sum(), (q, k, v)),
+                                 torch.autograd.grad(expected.sum(), (q, k, v)), strict=True):
+        torch.testing.assert_close(result, reference)

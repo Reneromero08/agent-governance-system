@@ -1,25 +1,22 @@
 """Summarize saved Gemma adapter scores. This entry point runs no generation."""
-import json
 from pathlib import Path
+import sys
+import argparse
+import json
 
-OUT_DIR = Path(__file__).resolve().parent
-
-
-def load_gemma():
-    import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
-    quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=True)
-    model = AutoModelForCausalLM.from_pretrained(
-        "google/gemma-4-E4B-it", quantization_config=quant, device_map="auto",
-        dtype=torch.float16, trust_remote_code=True)
-    tokenizer = AutoTokenizer.from_pretrained("google/gemma-4-E4B-it", trust_remote_code=True)
-    if tokenizer.pad_token_id is None: tokenizer.pad_token_id = tokenizer.eos_token_id
-    model.eval()
-    return model, tokenizer
+_LAB = Path(__file__).resolve().parents[6]
+sys.path.insert(0, str(_LAB))
+try:
+    from EIGEN_HOLO.holo.weights.lib.gemma import load_gemma
+finally:
+    sys.path.pop(0)
 
 
-def main():
-    with (OUT_DIR / "adapter_results.json").open() as stream:
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("report", nargs="?", type=Path,
+                        default=Path(__file__).with_name("adapter_results.json"))
+    with parser.parse_args(argv).report.open(encoding="utf-8") as stream:
         res = json.load(stream)
     print(f"Saved attention cosine over {len(res['results'])} reported layers "
           f"(K={res['k_K']}, V={res['k_V']})")

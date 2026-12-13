@@ -25,7 +25,7 @@ and student independent and use the experiment guide.
 
 On 2026-12-12 the [Qwen2.5-0.5B evaluation](analysis/qwen_05b_rank128.json)
 recorded 192 correct next tokens out of 494 for the original and zero for each
-of three rank-128 variants. The [dated evidence](HOLO_HISTORY.md#dated-evidence)
+of three rank-128 variants. The [dated evidence](EVIDENCE.md#dated-evidence)
 separates that result from layer reconstruction and image quality.
 [Offline tests](tests/) cover individual implementations.
 

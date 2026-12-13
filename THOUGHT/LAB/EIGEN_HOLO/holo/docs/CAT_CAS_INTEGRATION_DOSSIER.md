@@ -3,7 +3,7 @@
 > This proposal first appeared in Git on 2026-05-22 (`f01e0768`).
 > The snippets illustrate ideas for transferring periodic-signal methods
 > to neural weights. See the [cavity experiments](../pipeline/02_cavity/)
-> and [later model tests](../HOLO_HISTORY.md#dated-evidence) for evidence.
+> and [later model tests](../EVIDENCE.md#dated-evidence) for evidence.
 
 ## What transfers from Subphases 20-21
 

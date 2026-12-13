@@ -14,8 +14,9 @@ For model formats use the [weights guide](weights/README.md).
 ## Project guides
 
 - [CHANGELOG.md](CHANGELOG.md) — Change record
+- [EVIDENCE.md](EVIDENCE.md) — Current measurements, limits and reproduction links
 - [FILES.md](FILES.md) — File catalog
-- [HOLO_HISTORY.md](HOLO_HISTORY.md) — Dated evidence and original research log
+- [HOLO_HISTORY.md](HOLO_HISTORY.md) — June 2026 design essay and historical terminology
 - [PROJECT_CARD.json](PROJECT_CARD.json) — Graph routing and scope
 - [README.md](README.md) — Start here
 
@@ -127,7 +128,7 @@ For model formats use the [weights guide](weights/README.md).
 ## Gemma measurements · `compression/llm_spectral/gemma`
 
 - [gemma_pca_calibration.json](compression/llm_spectral/gemma/gemma_pca_calibration.json) — PCA calibration
-- [native_test.json](compression/llm_spectral/gemma/native_test.json) — Native integration
+- [native_test.json](compression/llm_spectral/gemma/native_test.json) — Historical counter error, retained to audit the original report
 - [step3_results.json](compression/llm_spectral/gemma/step3_results.json) — Step 3 validation
 
 ## Gemma attention adapters · `compression/llm_spectral/gemma/adapters`
@@ -250,6 +251,7 @@ For model formats use the [weights guide](weights/README.md).
 - [test_distill_qwen.py](tests/test_distill_qwen.py) — Phase summary
 - [test_distillation.py](tests/test_distillation.py) — SVD, path routing and independent output checks
 - [test_eigen_adapter.py](tests/test_eigen_adapter.py) — Eigen archive adapter
+- [test_gemma.py](tests/test_gemma.py) — Offline projection pairing, score and output checks
 - [test_gpt2_generation.py](tests/test_gpt2_generation.py) — Compare compressed GPT-2 generation against independent full-width attention
 - [test_holo_receipt.py](tests/test_holo_receipt.py) — Artifact receipts
 - [test_image_archive.py](tests/test_image_archive.py) — PCA path and round trip
@@ -284,6 +286,7 @@ For model formats use the [weights guide](weights/README.md).
 ## Shared weight contracts · `weights/lib`
 
 - [distillation.py](weights/lib/distillation.py) — Shared randomized SVD, model locations and independent writer outputs
+- [gemma.py](weights/lib/gemma.py) — Shared 4-bit loading, aligned projections, generation scoring and new reports
 - [holo_linear_spec.py](weights/lib/holo_linear_spec.py) — Factor orientation
 - [holo_receipt.py](weights/lib/holo_receipt.py) — Provenance receipts
 - [load_holo_v2.py](weights/lib/load_holo_v2.py) — Shared int8 factors reader

@@ -7,6 +7,14 @@
 describe the reported layers. [Generation accuracy](../step3_results.json)
 dropped from 40% to 0% in a separate hook-based test.
 
+**Source check · 2026-12-13.** The original trainer registered its query
+hook twice, then zipped queries with keys and values captured once. This
+could pair a query with another prompt. Keep the 22 scores as historical
+observations. They cannot settle whether adapters help. The [shared
+collector](../../../../weights/lib/gemma.py) now checks one aligned Q/K/V
+triple per prompt. New reports separate attempted and scored layers.
+A fresh run would be needed to replace the May figures.
+
 ---
 
 ## Per-Layer Results (k_K=8, k_V=36, bn=64, 10 epochs)

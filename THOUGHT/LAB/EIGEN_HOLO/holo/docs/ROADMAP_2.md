@@ -1,7 +1,7 @@
 > **HISTORICAL_SUPERSEDED** · The [HOLO guide](../README.md) covers the
 > current pipeline. These May 2026 estimates use different component lists.
 > The 197 MB language and 14 MB visual modules exclude the 124 MB head.
-> The [later tests](../HOLO_HISTORY.md#dated-evidence) separate basis
+> The [later tests](../EVIDENCE.md#dated-evidence) separate basis
 > reconstruction from generation quality.
 
 # ROADMAP_2: Catalytic Wormhole Compression + Formula V4

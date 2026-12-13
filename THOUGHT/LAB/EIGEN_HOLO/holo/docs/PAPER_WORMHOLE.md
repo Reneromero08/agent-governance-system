@@ -12,7 +12,7 @@
 > generation. The abstract's 282× figure cannot stand as an end-to-end
 > result. The [later weight tests](../weights/docs/LAB_HISTORY.md) distinguish
 > basis fidelity from weight accuracy. The physical interpretations below
-> go beyond the software measurements. See the [dated evidence](../HOLO_HISTORY.md#dated-evidence).
+> go beyond the software measurements. See the [dated evidence](../EVIDENCE.md#dated-evidence).
 
 ---
 

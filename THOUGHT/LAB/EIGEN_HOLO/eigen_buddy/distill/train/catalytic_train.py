@@ -4,18 +4,19 @@ Eigen Buddy v2 — Multi-layer with Kuramoto + CE, scaled training
 Proof-of-concept scaled: 2 attention layers, 64 training pairs,
 temperature sampling, CurvatureModulator integration.
 """
-import sys, math, hashlib, numpy as np, torch
+import sys, hashlib, torch
 from pathlib import Path
 
 _LAB = Path(__file__).resolve().parents[4]
 if str(_LAB) not in sys.path:
     sys.path.insert(0, str(_LAB))
 from EIGEN_HOLO.eigen_buddy.distill import paths
+from EIGEN_HOLO.eigen_buddy.distill.eigenbasis import inject_layers
 from EIGEN_HOLO.eigen_buddy.core.attention import MultiHeadComplexAttention
 from EIGEN_HOLO.eigen_buddy.core.curvature import CurvatureModulator
 from EIGEN_HOLO.eigen_buddy.core.phase import PhaseAccumulator
 
-D_MODEL = 1024; N_HEADS = 8; N_LAYERS = 2; DH = D_MODEL // N_HEADS
+D_MODEL = 1024; N_HEADS = 8; N_LAYERS = 2
 
 TRAINING_DATA = [
     ("The capital of France is", " Paris"),
@@ -81,30 +82,8 @@ class CatalyticLM(torch.nn.Module):
         return self.out(x.real)
 
 def inject_eigenbasis(model):
-    k_gratings = []; v_gratings = []
-    with paths.load_phase_pair() as (holo, metadata):
-        for key in holo.files:
-            g = torch.tensor(holo[key])
-            if g.shape[1] != D_MODEL: continue
-            sv = metadata.get(key, {}).get('singular_values', [1.0] * g.shape[0])
-            if 'k_proj' in key: k_gratings.append((g, sv))
-            elif 'v_proj' in key: v_gratings.append((g, sv))
-    
-    for layer in model.layers:
-        attn = layer.attn
-        with torch.no_grad():
-            for h in range(N_HEADS):
-                s, e = h * DH, (h + 1) * DH
-                k_idx = h % len(k_gratings); v_idx = h % len(v_gratings)
-                k_gr, k_sv = k_gratings[k_idx]; v_gr, v_sv = v_gratings[v_idx]
-                for pn in ['qr', 'qi', 'kr', 'ki', 'vr', 'vi']:
-                    w = getattr(attn, pn).weight
-                    gr, sv_vals = (k_gr, k_sv) if 'v' not in pn else (v_gr, v_sv)
-                    k_dim = gr.shape[0]; em = gr[h % k_dim, :].numpy()
-                    sv_scale = math.sqrt(float(sv_vals[h % len(sv_vals)]) / max(sum(sv_vals), 1e-12) + 1e-8)
-                    ha = 2 * math.pi * h / N_HEADS; rot = em * np.exp(1j * ha)
-                    val = rot.real.astype(np.float32) * sv_scale
-                    w.data[s:e] = torch.tensor(val).unsqueeze(0).expand(DH, -1)
+    inject_layers(layer.attn for layer in model.layers)
+
 
 def generate(model, tokenizer, prompt, max_tokens=20, temperature=0.8):
     ids = tokenizer(prompt, return_tensors='pt')['input_ids'].to(DEV)

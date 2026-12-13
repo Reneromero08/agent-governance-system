@@ -14,6 +14,7 @@ _LAB = Path(__file__).resolve().parents[4]
 if str(_LAB) not in sys.path:
     sys.path.insert(0, str(_LAB))
 from EIGEN_HOLO.eigen_buddy.distill import paths
+from EIGEN_HOLO.eigen_buddy.distill.eigenbasis import inject_eigenbasis
 from EIGEN_HOLO.eigen_buddy.core.attention import MultiHeadComplexAttention
 
 D_MODEL = 1024; N_HEADS = 8; DH = D_MODEL // N_HEADS
@@ -83,30 +84,6 @@ class CatalyticLM(torch.nn.Module):
         x = torch.complex(self.embed_r(ids), self.embed_i(ids))
         z, _ = self.attn(x)
         return self.out(z.real)
-
-def inject_eigenbasis(attn):
-    k_gratings = []; v_gratings = []
-    with paths.load_phase_pair() as (holo, metadata):
-        for key in holo.files:
-            g = torch.tensor(holo[key])
-            if g.shape[1] != D_MODEL: continue
-            sv = metadata.get(key, {}).get('singular_values', [1.0] * g.shape[0])
-            if 'k_proj' in key: k_gratings.append((g, sv))
-            elif 'v_proj' in key: v_gratings.append((g, sv))
-    
-    with torch.no_grad():
-        for h in range(N_HEADS):
-            s, e = h * DH, (h + 1) * DH
-            k_idx = h % len(k_gratings); v_idx = h % len(v_gratings)
-            k_gr, k_sv = k_gratings[k_idx]; v_gr, v_sv = v_gratings[v_idx]
-            for pn in ['qr', 'qi', 'kr', 'ki', 'vr', 'vi']:
-                w = getattr(attn, pn).weight
-                gr, sv_vals = (k_gr, k_sv) if 'v' not in pn else (v_gr, v_sv)
-                k_dim = gr.shape[0]; em = gr[h % k_dim, :].numpy()
-                sv_scale = math.sqrt(float(sv_vals[h % len(sv_vals)]) / max(sum(sv_vals), 1e-12) + 1e-8)
-                ha = 2 * math.pi * h / N_HEADS; rot = em * np.exp(1j * ha)
-                val = rot.real.astype(np.float32) * sv_scale
-                w.data[s:e] = torch.tensor(val).unsqueeze(0).expand(DH, -1)
 
 # Python code corpus for HDC ingestion
 PYTHON_CODE = """

@@ -2,7 +2,7 @@
 
 This August 2026 log preserves the order of hypotheses and corrections.
 For the final expert audit, see the 2026-08-05 close below. The
-[dated comparison](../../HOLO_HISTORY.md#dated-evidence) separates the
+[dated comparison](../../EVIDENCE.md#dated-evidence) separates the
 27B results from the December 0.5B evaluation.
 
 Started 2026-08-03. Recorded live as the work happens. If this works, this is

@@ -31,6 +31,27 @@ for an archive with a reconstruction path.
 
 ## 2. Training and evaluation
 
+### Which trainer to change
+
+As of 2026-12-13, seven trainers share the [phase initializer](eigenbasis.py).
+It uses the same rotated real row for both components of Q and K, and the
+value grating for V. Change that rule once and check [all seven entry
+points](../alignment/tests/test_eigenbasis.py). The training objectives
+and checkpoint layouts remain separate.
+
+- Start with [train_code](train/train_code.py) for the single-pass baseline
+  or [train_swarm](train/train_swarm.py) for three passes with tied weights.
+- [train_catalytic](train/train_catalytic.py) adds dipole coupling to recurrence.
+  [catalytic_train](train/catalytic_train.py) stacks distinct layers with
+  curvature and phase accumulation. The names hide different architectures.
+  [train_humaneval](train/train_humaneval.py) uses two plain attention layers.
+- [train_adapters](train/train_adapters.py) updates low-rank matrices.
+  [code_ingestion](train/code_ingestion.py) uses associative memory.
+  [train_superradiant](train/train_superradiant.py) has a separate phase-error
+  update. The historical error sum covered at most 200 pairs but was
+  divided by the full corpus pair count. The corrected mean uses the
+  evaluated pairs. The threshold count measures signal magnitude only.
+
 [Attention](../core/attention.py) rotates values with the signed imaginary
 score. The [synthetic torus test](sandbox/physics/torus_proof.py) checked
 normalization, carrier coupling and a curvature gate. Saved runs report

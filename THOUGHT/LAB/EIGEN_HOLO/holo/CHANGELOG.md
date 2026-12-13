@@ -3,7 +3,7 @@
 **Holographic Brain, 2026-05-20 through 2026-05-23**
 
 This release log preserves the original paths, measurements and research
-claims. The [current guide](README.md) and [dated evidence](HOLO_HISTORY.md#dated-evidence)
+claims. The [current guide](README.md) and [dated evidence](EVIDENCE.md#dated-evidence)
 cover subsequent work. Timing and token diversity describe a shared-expert
 prototype. The physics language records interpretations of software experiments.
 

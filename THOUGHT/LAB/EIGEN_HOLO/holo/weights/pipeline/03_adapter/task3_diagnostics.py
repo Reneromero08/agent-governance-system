@@ -23,30 +23,15 @@ import torch
 import torch.nn.functional as F
 import numpy as np
 
-
-# ============================================================================
-# Utility functions (same as flat_llm_adapter.py)
-# ============================================================================
-
-def compute_cosine_sim(a: torch.Tensor, b: torch.Tensor) -> float:
-    a_flat = a.reshape(-1, a.shape[-1])
-    b_flat = b.reshape(-1, b.shape[-1])
-    cos = F.cosine_similarity(a_flat, b_flat, dim=-1)
-    return cos.mean().item()
-
-
-def compute_attention_output(q, k, v, num_heads, scale):
-    batch, seq, hidden = q.shape
-    head_dim = hidden // num_heads
-    q_r = q.view(batch, -1, num_heads, head_dim).transpose(1, 2)
-    k_r = k.view(batch, -1, num_heads, head_dim).transpose(1, 2)
-    v_r = v.view(batch, -1, num_heads, head_dim).transpose(1, 2)
-    attn = torch.matmul(q_r, k_r.transpose(-2, -1)) * scale
-    causal = torch.triu(torch.ones(seq, seq, device=q.device) * float('-inf'), diagonal=1)
-    attn = attn + causal
-    attn = F.softmax(attn, dim=-1)
-    out = torch.matmul(attn, v_r)
-    return out.transpose(1, 2).contiguous().view(batch, -1, hidden)
+if __package__:
+    from .flat_llm_adapter import compute_attention_output_train as compute_attention_output, compute_cosine_sim
+else:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        from flat_llm_adapter import compute_attention_output_train as compute_attention_output, compute_cosine_sim
+    finally:
+        sys.path.pop(0)
 
 
 @torch.no_grad()

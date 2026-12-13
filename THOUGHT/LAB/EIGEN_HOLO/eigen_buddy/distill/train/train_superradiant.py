@@ -2,14 +2,14 @@
 Phase 30: UNITARY ERROR BACKFLOW — Catalytic Training
 =======================================================
 Trains Superradiant Adapters via pure phase-geometric Hebbian updates.
-No backpropagation. No Adam. No CrossEntropyLoss. Zero Landauer dissipation.
+The update uses no backpropagation. This script measures no physical energy.
 
 Algorithm:
   1. Forward pass: predict next token phase from M + G + Attention
   2. Phase error: Phase_Error = Phase_Target * Phase_Predicted.conj()
   3. Hebbian shift: Adapter += lr * outer(Phase_Error, Input_State.conj())
   4. Torus constraint: normalize adapter rows to |z|=1 (S^1)
-  5. Tape restored to exact pre-computation state (0.0 J)
+  Exact restoration of borrowed state requires a separate check.
 
 Usage: python train_superradiant.py
 """
@@ -97,19 +97,6 @@ x = 1; y = x + 2; z = y * 3
     print(f"  Corpus: {len(corpus_ids)} tokens")
 
     class LowRankPhaseAdapter:
-        def __init__(self, dh, d_model, rank):
-            self.A = torch.randn(dh, rank, dtype=torch.float32) * 0.01
-            self.B = torch.randn(rank, d_model, dtype=torch.float32) * 0.01
-
-        def forward_weight(self, base_weight):
-            return base_weight + self.A @ self.B
-
-        def to_device(self, dev):
-            self.A = self.A.to(dev)
-            self.B = self.B.to(dev)
-
-
-    class LowRankPhaseAdapter:
         def __init__(self, d_model, rank):
             self.A = torch.randn(d_model, rank) * 0.01
             self.B = torch.randn(rank, d_model) * 0.01
@@ -147,8 +134,9 @@ x = 1; y = x + 2; z = y * 3
 
 
     model = CatalyticForwardPass(phase_vectors, vocab_mask)
-    n_adapters = 4 * HALF * ADAPTER_RANK
-    print(f"  Adapters: {n_adapters} params (4 proj x rank={ADAPTER_RANK})")
+    updated = sum(adapter.A.numel() for adapter in adapters.values())
+    fixed = sum(adapter.B.numel() for adapter in adapters.values())
+    print(f"  Adapters: {updated} updated, {fixed} fixed (4 proj x rank={ADAPTER_RANK})")
     print(f"  LR: {LR}  Epochs: {N_EPOCHS}")
 
     print(f"\n{'='*60}")
@@ -158,7 +146,7 @@ x = 1; y = x + 2; z = y * 3
     n_pairs = len(corpus_ids) - 1
     for epoch in range(N_EPOCHS):
         total_phase_err = 0.0
-        correct = 0
+        below_threshold = evaluated = 0
         t0 = time.perf_counter()
 
         for i in range(min(n_pairs, 200)):
@@ -175,6 +163,7 @@ x = 1; y = x + 2; z = y * 3
             phase_error = target_phase * pred_phase.conj()
             phase_err_mag = float(phase_error.abs().mean())
             total_phase_err += phase_err_mag
+            evaluated += 1
 
             inp_real = phase_vectors[tid].real.float()
             inp_imag = phase_vectors[tid].imag.float()
@@ -191,11 +180,14 @@ x = 1; y = x + 2; z = y * 3
                 ad.A /= row_norms
 
             if phase_err_mag < 0.1:
-                correct += 1
+                below_threshold += 1
 
         dt = time.perf_counter() - t0
-        avg_err = total_phase_err / max(n_pairs, 1)
-        print(f"  Epoch {epoch+1:>3}: err={avg_err:.4f}  correct(signal)={correct}  {dt:.1f}s")
+        if not evaluated:
+            raise ValueError("No usable token pairs in the training sample")
+        avg_err = total_phase_err / evaluated
+        print(f"  Epoch {epoch+1:>3}: mean magnitude={avg_err:.4f}  "
+              f"below 0.1={below_threshold}/{evaluated}  {dt:.1f}s")
 
     print(f"\n{'='*60}")
     print(f"INFERENCE TEST")

@@ -138,6 +138,7 @@ scan Python literals for drive paths and flag common model and I/O calls at impo
 - [test_curriculum.py](alignment/tests/test_curriculum.py) — Curriculum aliases, gradients and retrieval defaults
 - [test_phase_attention.py](alignment/tests/test_phase_attention.py) — Checkpoint shapes, causal masking, value rotation and gradients
 - [test_distill_imports.py](alignment/tests/test_distill_imports.py) — Deferred distillation and local input checks
+- [test_eigenbasis.py](alignment/tests/test_eigenbasis.py) — All seven phase initialization paths and missing-input handling
 - [test_eigen_compress.py](alignment/tests/test_eigen_compress.py) — Codec round trips and costs
 - [test_handshake.py](alignment/tests/test_handshake.py) — Handshake
 - [test_mds.py](alignment/tests/test_mds.py) — Distance embedding
@@ -212,6 +213,7 @@ scan Python literals for drive paths and flag common model and I/O calls at impo
 - [CHANGELOG.md](distill/CHANGELOG.md) — Historical phase log
 - [HANDOFF.md](distill/HANDOFF.md) — Evidence and training caveats
 - [catalytic_lint.py](distill/catalytic_lint.py) — AST checks
+- [eigenbasis.py](distill/eigenbasis.py) — Shared phase initialization for single and stacked attention layers
 - [eigen_agent.py](distill/eigen_agent.py) — Rejection loop
 - [eval_superradiant.py](distill/eval_superradiant.py) — Phase bounds
 - [inference.py](distill/inference.py) — Coefficient tuning
@@ -252,7 +254,7 @@ scan Python literals for drive paths and flag common model and I/O calls at impo
 ## Training experiments and preprocessing · `distill/train`
 
 - [cassette_compiler.py](distill/train/cassette_compiler.py) — AST cassette compiler
-- [catalytic_train.py](distill/train/catalytic_train.py) — Multilayer training
+- [catalytic_train.py](distill/train/catalytic_train.py) — Stacked attention, curvature and phase accumulation
 - [code_ingestion.py](distill/train/code_ingestion.py) — Code ingestion
 - [corpus_ingestion.py](distill/train/corpus_ingestion.py) — Corpus ingestion
 - [crystalline_burn.py](distill/train/crystalline_burn.py) — Ancilla cassette builder
@@ -263,8 +265,8 @@ scan Python literals for drive paths and flag common model and I/O calls at impo
 - [kuramoto_drive.py](distill/train/kuramoto_drive.py) — Autoregression
 - [native_hologram.py](distill/train/native_hologram.py) — One-shot memory
 - [native_hologram_v2.py](distill/train/native_hologram_v2.py) — HumanEval matrix
-- [train_adapters.py](distill/train/train_adapters.py) — Adapter training
-- [train_catalytic.py](distill/train/train_catalytic.py) — Streaming objective
+- [train_adapters.py](distill/train/train_adapters.py) — Manual updates to low-rank adapters
+- [train_catalytic.py](distill/train/train_catalytic.py) — Recurrent attention with dipole coupling
 - [train_code.py](distill/train/train_code.py) — Training prompts reused in generation
 - [train_humaneval.py](distill/train/train_humaneval.py) — Function-body training
 - [train_superradiant.py](distill/train/train_superradiant.py) — Error backflow

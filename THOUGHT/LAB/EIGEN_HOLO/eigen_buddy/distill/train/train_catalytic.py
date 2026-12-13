@@ -1,21 +1,16 @@
+"""Tied recurrence with cross-entropy, Kuramoto and dipole losses.
+
+The model stays on the selected device during training. The small fitting
+result in the May notes belongs to train_code.py. See distill/HANDOFF.md.
 """
-Catalytic CE+Kuramoto Training — Chunked Streaming, No VRAM Bloat
-==================================================================
-Single-layer, CE+Kuramoto manual SGD (proven: CE 12.4→0.003).
-Catalytic: streams data in small batches, accumulates gradients
-on CPU, applies updates incrementally. No full model in GPU memory.
-Superradiant: 46.2deg correlated dipole coupling between heads.
-Complex: Hermitian Q*K^dagger, phase filter bank.
-Quantum: Kuramoto order r drives phase coherence.
-Recursive: Swarm recurrence z_{t+1} = f(z_t) with same weights.
-"""
-import sys, math, numpy as np, torch
+import sys, math, torch
 from pathlib import Path
 
 _LAB = Path(__file__).resolve().parents[4]
 if str(_LAB) not in sys.path:
     sys.path.insert(0, str(_LAB))
 from EIGEN_HOLO.eigen_buddy.distill import paths
+from EIGEN_HOLO.eigen_buddy.distill.eigenbasis import inject_eigenbasis as inject
 from EIGEN_HOLO.eigen_buddy.core.attention import MultiHeadComplexAttention
 
 D_MODEL = 1024; N_HEADS = 8; N_RECUR = 3; DH = D_MODEL // N_HEADS
@@ -41,28 +36,6 @@ class SwarmLM(torch.nn.Module):
         for _ in range(self.recur):
             z, si = self.attn(x); x = z
         return self.out(x.real)
-
-def inject(attn):
-    k_gr = []; v_gr = []
-    with paths.load_phase_pair() as (holo, metadata):
-        for key in holo.files:
-            g = torch.tensor(holo[key])
-            if g.shape[1] != D_MODEL: continue
-            sv = metadata.get(key, {}).get('singular_values', [1.0] * g.shape[0])
-            if 'k_proj' in key: k_gr.append((g, sv))
-            elif 'v_proj' in key: v_gr.append((g, sv))
-    with torch.no_grad():
-        for h in range(N_HEADS):
-            s, e = h * DH, (h + 1) * DH
-            ki = h % len(k_gr); vi = h % len(v_gr)
-            kg, ks = k_gr[ki]; vg, vs = v_gr[vi]
-            for pn in ['qr', 'qi', 'kr', 'ki', 'vr', 'vi']:
-                w = getattr(attn, pn).weight
-                gr, svs = (kg, ks) if 'v' not in pn else (vg, vs)
-                em = gr[h % gr.shape[0], :].numpy()
-                scale = math.sqrt(float(svs[h % len(svs)]) / max(sum(svs), 1e-12) + 1e-8)
-                rot = em * np.exp(1j * 2 * math.pi * h / N_HEADS)
-                w.data[s:e] = torch.tensor(rot.real.astype(np.float32) * scale).unsqueeze(0).expand(DH, -1)
 
 def dipole_coupling_loss(attn, x, coupling):
     """46.2deg correlated dipole coupling: sin(theta_j - theta_i - phi_ij)^2."""
@@ -116,7 +89,7 @@ def main():
     n_par = int(sum(p.numel() for p in model.parameters()) / 1e6)
     print(f"Catalytic CE+Kuramoto+Superradiant: {n_par}M  recur={N_RECUR}x  {len(training)} problems")
     
-    # CATALYTIC: train in small chunks, move to GPU only for forward/backward
+    # Train one prompt at a time on the selected device.
     model = model.to(DEV); model.train()
     coupling = coupling.to(DEV)
     

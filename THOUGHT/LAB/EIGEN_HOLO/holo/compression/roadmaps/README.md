@@ -1,8 +1,13 @@
 # Roadmaps
 
-These January 2026 proposals predate the [HOLO measurements](../../HOLO_HISTORY.md#dated-evidence).
+These January 2026 proposals predate the [HOLO measurements](../../EVIDENCE.md#dated-evidence).
 Their examples describe the proposed experiments. Use the [current guide](../../README.md)
 for available workflows.
+
+**Archive review · 2026-12-13** — Both proposals below are candidates for
+historical storage. They document original targets and have no runnable role.
+Keep the links intact if the proposals move. The current symbol implementation
+lives in [FORMULA](../../../../FORMULA/_lib/spc/canon_symbol/).
 
 | File | Scope |
 |------|-------|
