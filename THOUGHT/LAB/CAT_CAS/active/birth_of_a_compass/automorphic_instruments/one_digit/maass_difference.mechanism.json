@@ -1,0 +1,175 @@
+{
+  "mechanism_id": "maass_difference",
+  "title": "Subtract the shared fit at spacing .025 from two observations",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/Contrast.lean",
+  "entry_object": "fits",
+  "exit_object": "differences",
+  "objects": [
+    {
+      "object_id": "fits",
+      "description": "Three fitted weights at 37 (w) and their responses to 41 (u) and 43 (v). Suffixes denote spacing in thousandths.",
+      "fields": [
+        {
+          "name": "w25",
+          "label": "maass_fit_w25",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "u25",
+          "label": "maass_fit_u25",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight_response"},
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "v25",
+          "label": "maass_fit_v25",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight_response"},
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "w35",
+          "label": "maass_fit_w35",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "u35",
+          "label": "maass_fit_u35",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight_response"},
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "v35",
+          "label": "maass_fit_v35",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight_response"},
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "w40",
+          "label": "maass_fit_w40",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "u40",
+          "label": "maass_fit_u40",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight_response"},
+          "lower": -16,
+          "upper": 16
+        },
+        {
+          "name": "v40",
+          "label": "maass_fit_v40",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight_response"},
+          "lower": -16,
+          "upper": 16
+        }
+      ],
+      "witness": {
+        "w25": "4137171967829543/4503599627370496",
+        "u25": "5593118482613947/73786976294838206464",
+        "v25": "796966169304681/4722366482869645213696",
+        "w35": "4137399346562389/4503599627370496",
+        "u35": "927139129682211/1152921504606846976",
+        "v35": "5024554202165103/1180591620717411303424",
+        "w40": "8277782117438017/9007199254740992",
+        "u40": "7619759998142689/2305843009213693952",
+        "v40": "2040220737600741/73786976294838206464"
+      }
+    },
+    {
+      "object_id": "differences",
+      "description": "Contrasts relative to .025. Rows are .035 (dx, a41, b43) and .040 (dy, c41, d43).",
+      "fields": [
+        {
+          "name": "dx",
+          "label": "maass_contrast_dx",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "dy",
+          "label": "maass_contrast_dy",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "a41",
+          "label": "maass_contrast_a41",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight_response"},
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "b43",
+          "label": "maass_contrast_b43",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight_response"},
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "c41",
+          "label": "maass_contrast_c41",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight_response"},
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "d43",
+          "label": "maass_contrast_d43",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight_response"},
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "dx": "113689366423/2251799813685248",
+        "dy": "3438181778931/9007199254740992",
+        "a41": "53743785817047557/73786976294838206464",
+        "b43": "19301250639355731/4722366482869645213696",
+        "c41": "238239201457952101/73786976294838206464",
+        "d43": "129777161037142743/4722366482869645213696"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "maass_difference",
+      "src": "fits",
+      "dst": "differences",
+      "law_expr": "dx = w35 - w25; dy = w40 - w25; a41 = u35 - u25; b43 = v35 - v25; c41 = u40 - u25; d43 = v40 - v25",
+      "provenance": "derived",
+      "domain_proof_id": "Contrast.difference",
+      "assumptions": [
+        "Read the saved binary64 fits and sensitivities as exact rationals."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

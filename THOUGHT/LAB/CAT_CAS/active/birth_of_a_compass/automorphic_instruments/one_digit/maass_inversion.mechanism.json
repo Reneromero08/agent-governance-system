@@ -1,0 +1,124 @@
+{
+  "mechanism_id": "maass_inversion",
+  "title": "Estimate missing weights at 41 and 43 from the same two differences",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/Contrast.lean",
+  "entry_object": "differences",
+  "exit_object": "estimates",
+  "objects": [
+    {
+      "object_id": "differences",
+      "description": "Contrasts relative to .025. Rows are .035 (dx, a41, b43) and .040 (dy, c41, d43).",
+      "fields": [
+        {
+          "name": "dx",
+          "label": "maass_contrast_dx",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "dy",
+          "label": "maass_contrast_dy",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "a41",
+          "label": "maass_contrast_a41",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight_response"},
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "b43",
+          "label": "maass_contrast_b43",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight_response"},
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "c41",
+          "label": "maass_contrast_c41",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight_response"},
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "d43",
+          "label": "maass_contrast_d43",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight_response"},
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "dx": "113689366423/2251799813685248",
+        "dy": "3438181778931/9007199254740992",
+        "a41": "53743785817047557/73786976294838206464",
+        "b43": "19301250639355731/4722366482869645213696",
+        "c41": "238239201457952101/73786976294838206464",
+        "d43": "129777161037142743/4722366482869645213696"
+      }
+    },
+    {
+      "object_id": "estimates",
+      "description": "Three inferred Hecke weights before rounding. The domain is a numerical recording range, with no physical bound assumed.",
+      "fields": [
+        {
+          "name": "single41",
+          "label": "maass_estimate_single41",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -1000000,
+          "upper": 1000000
+        },
+        {
+          "name": "joint41",
+          "label": "maass_estimate_joint41",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -1000000,
+          "upper": 1000000
+        },
+        {
+          "name": "joint43",
+          "label": "maass_estimate_joint43",
+          "math_type": "scalar",
+          "dim": {"length":0,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0,"domain_unit":"hecke_weight"},
+          "lower": -1000000,
+          "upper": 1000000
+        }
+      ],
+      "witness": {
+        "single41": "28165585133002752/238239201457952101",
+        "joint41": "-334237031576898593759260690432/13202230040359956574799100725489",
+        "joint43": "182165890408451784123472109240320/10801824578476328106653809684491"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "maass_inversion",
+      "src": "differences",
+      "dst": "estimates",
+      "law_expr": "single41 = dy / c41; joint41 = (d43*dx - b43*dy) / (a41*d43 - b43*c41); joint43 = (a41*dy - c41*dx) / (a41*d43 - b43*c41)",
+      "provenance": "derived",
+      "domain_proof_id": "Contrast.solve",
+      "assumptions": [
+        "A nonzero slope and determinant give algebraic estimates. Accuracy depends on the residuals in the linear approximation."
+      ],
+      "nonzero_guards": [
+        "c41",
+        "a41*d43 - b43*c41"
+      ]
+    }
+  ]
+}
