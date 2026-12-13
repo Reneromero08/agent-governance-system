@@ -1,0 +1,474 @@
+{
+  "hashes": {
+    "prediction_lock.json": "cacd2bc2ef7ab65b09a1fa05ad800d4311192c0bdae29170402f9ca4dbcda89e",
+    "score_order.py": "d910f1aa0ef385279f03a996b31f592913f90c50a6d0cab0a1804770febfefce"
+  },
+  "settings": [
+    {
+      "counts": {
+        "broken_abstain": 8,
+        "broken_separated_halves": 0,
+        "charts": 8,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_abstain": 8,
+        "three_separated_halves": 0,
+        "two_abstain": 8,
+        "two_separated_halves": 0
+      },
+      "setting": 0,
+      "size": 1024
+    },
+    {
+      "counts": {
+        "broken_abstain": 8,
+        "broken_separated_halves": 0,
+        "charts": 8,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_abstain": 8,
+        "three_separated_halves": 0,
+        "two_abstain": 8,
+        "two_separated_halves": 0
+      },
+      "setting": 1,
+      "size": 1024
+    },
+    {
+      "counts": {
+        "broken_abstain": 8,
+        "broken_separated_halves": 0,
+        "charts": 8,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_abstain": 8,
+        "three_separated_halves": 0,
+        "two_abstain": 8,
+        "two_separated_halves": 0
+      },
+      "setting": 2,
+      "size": 1024
+    },
+    {
+      "counts": {
+        "broken_abstain": 8,
+        "broken_separated_halves": 0,
+        "charts": 8,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_abstain": 8,
+        "three_separated_halves": 0,
+        "two_abstain": 8,
+        "two_separated_halves": 0
+      },
+      "setting": 3,
+      "size": 1024
+    },
+    {
+      "counts": {
+        "broken_abstain": 8,
+        "broken_separated_halves": 0,
+        "charts": 8,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_abstain": 8,
+        "three_separated_halves": 0,
+        "two_abstain": 8,
+        "two_separated_halves": 0
+      },
+      "setting": 0,
+      "size": 4096
+    },
+    {
+      "counts": {
+        "broken_abstain": 8,
+        "broken_separated_halves": 0,
+        "charts": 8,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_abstain": 8,
+        "three_separated_halves": 0,
+        "two_abstain": 8,
+        "two_separated_halves": 0
+      },
+      "setting": 1,
+      "size": 4096
+    },
+    {
+      "counts": {
+        "broken_abstain": 8,
+        "broken_separated_halves": 0,
+        "charts": 8,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_abstain": 8,
+        "three_separated_halves": 0,
+        "two_abstain": 8,
+        "two_separated_halves": 0
+      },
+      "setting": 2,
+      "size": 4096
+    },
+    {
+      "counts": {
+        "broken_abstain": 8,
+        "broken_separated_halves": 0,
+        "charts": 8,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_abstain": 8,
+        "three_separated_halves": 0,
+        "two_abstain": 8,
+        "two_separated_halves": 0
+      },
+      "setting": 3,
+      "size": 4096
+    },
+    {
+      "counts": {
+        "broken_abstain": 7,
+        "broken_exact": 1,
+        "broken_separated_halves": 13,
+        "charts": 8,
+        "includes_true_one": 1,
+        "irregular_rejected": 1,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_abstain": 8,
+        "three_separated_halves": 14,
+        "two_abstain": 7,
+        "two_exact": 1,
+        "two_separated_halves": 12
+      },
+      "setting": 0,
+      "size": 16384
+    },
+    {
+      "counts": {
+        "all_lags": 6,
+        "broken_abstain": 3,
+        "broken_exact": 5,
+        "broken_separated_halves": 16,
+        "charts": 8,
+        "includes_true_one": 7,
+        "irregular_rejected": 5,
+        "lag_one": 6,
+        "matched_pairs": 1386,
+        "naive_one": 0,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_abstain": 2,
+        "three_exact": 6,
+        "three_separated_halves": 16,
+        "two_abstain": 1,
+        "two_exact": 7,
+        "two_separated_halves": 16,
+        "wrong_clock": 0
+      },
+      "setting": 1,
+      "size": 16384
+    },
+    {
+      "counts": {
+        "broken_abstain": 8,
+        "broken_separated_halves": 9,
+        "charts": 8,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_abstain": 8,
+        "three_separated_halves": 7,
+        "two_abstain": 8,
+        "two_separated_halves": 7
+      },
+      "setting": 2,
+      "size": 16384
+    },
+    {
+      "counts": {
+        "broken_abstain": 8,
+        "broken_separated_halves": 1,
+        "charts": 8,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_abstain": 8,
+        "three_separated_halves": 0,
+        "two_abstain": 8,
+        "two_separated_halves": 0
+      },
+      "setting": 3,
+      "size": 16384
+    },
+    {
+      "counts": {
+        "all_lags": 8,
+        "broken_exact": 8,
+        "broken_separated_halves": 16,
+        "charts": 8,
+        "includes_true_one": 8,
+        "irregular_rejected": 8,
+        "lag_one": 8,
+        "matched_pairs": 1848,
+        "naive_one": 0,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_exact": 8,
+        "three_separated_halves": 16,
+        "two_exact": 8,
+        "two_separated_halves": 16,
+        "wrong_clock": 0
+      },
+      "setting": 0,
+      "size": 65536
+    },
+    {
+      "counts": {
+        "all_lags": 8,
+        "broken_exact": 8,
+        "broken_separated_halves": 16,
+        "charts": 8,
+        "includes_true_one": 8,
+        "irregular_rejected": 8,
+        "lag_one": 8,
+        "matched_pairs": 1848,
+        "naive_one": 0,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_exact": 8,
+        "three_separated_halves": 16,
+        "two_exact": 8,
+        "two_separated_halves": 16,
+        "wrong_clock": 0
+      },
+      "setting": 1,
+      "size": 65536
+    },
+    {
+      "counts": {
+        "all_lags": 8,
+        "broken_exact": 8,
+        "broken_separated_halves": 16,
+        "charts": 8,
+        "includes_true_one": 8,
+        "irregular_rejected": 8,
+        "lag_one": 8,
+        "matched_pairs": 1848,
+        "naive_one": 0,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_exact": 8,
+        "three_separated_halves": 16,
+        "two_exact": 8,
+        "two_separated_halves": 16,
+        "wrong_clock": 0
+      },
+      "setting": 2,
+      "size": 65536
+    },
+    {
+      "counts": {
+        "all_lags": 8,
+        "broken_exact": 8,
+        "broken_separated_halves": 16,
+        "charts": 8,
+        "includes_true_one": 8,
+        "irregular_rejected": 8,
+        "lag_one": 8,
+        "matched_pairs": 1848,
+        "naive_one": 0,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_exact": 8,
+        "three_separated_halves": 16,
+        "two_exact": 8,
+        "two_separated_halves": 16,
+        "wrong_clock": 0
+      },
+      "setting": 3,
+      "size": 65536
+    },
+    {
+      "counts": {
+        "all_lags": 8,
+        "broken_exact": 8,
+        "broken_separated_halves": 16,
+        "charts": 8,
+        "includes_true_one": 8,
+        "irregular_rejected": 8,
+        "lag_one": 8,
+        "matched_pairs": 1848,
+        "naive_one": 0,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_exact": 8,
+        "three_separated_halves": 16,
+        "two_exact": 8,
+        "two_separated_halves": 16,
+        "wrong_clock": 0
+      },
+      "setting": 0,
+      "size": 131072
+    },
+    {
+      "counts": {
+        "all_lags": 8,
+        "broken_exact": 8,
+        "broken_separated_halves": 16,
+        "charts": 8,
+        "includes_true_one": 8,
+        "irregular_rejected": 8,
+        "lag_one": 8,
+        "matched_pairs": 1848,
+        "naive_one": 0,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_exact": 8,
+        "three_separated_halves": 16,
+        "two_exact": 8,
+        "two_separated_halves": 16,
+        "wrong_clock": 0
+      },
+      "setting": 1,
+      "size": 131072
+    },
+    {
+      "counts": {
+        "all_lags": 8,
+        "broken_exact": 8,
+        "broken_separated_halves": 16,
+        "charts": 8,
+        "includes_true_one": 8,
+        "irregular_rejected": 8,
+        "lag_one": 8,
+        "matched_pairs": 1848,
+        "naive_one": 0,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_exact": 8,
+        "three_separated_halves": 16,
+        "two_exact": 8,
+        "two_separated_halves": 16,
+        "wrong_clock": 0
+      },
+      "setting": 2,
+      "size": 131072
+    },
+    {
+      "counts": {
+        "all_lags": 8,
+        "broken_exact": 8,
+        "broken_separated_halves": 16,
+        "charts": 8,
+        "includes_true_one": 8,
+        "irregular_rejected": 8,
+        "lag_one": 8,
+        "matched_pairs": 1848,
+        "naive_one": 0,
+        "readings_abstain": 8,
+        "shifted_abstain": 8,
+        "three_exact": 8,
+        "three_separated_halves": 16,
+        "two_exact": 8,
+        "two_separated_halves": 16,
+        "wrong_clock": 0
+      },
+      "setting": 3,
+      "size": 131072
+    }
+  ],
+  "totals": [
+    {
+      "counts": {
+        "broken_abstain": 32,
+        "broken_separated_halves": 0,
+        "charts": 32,
+        "readings_abstain": 32,
+        "shifted_abstain": 32,
+        "three_abstain": 32,
+        "three_separated_halves": 0,
+        "two_abstain": 32,
+        "two_separated_halves": 0
+      },
+      "size": 1024
+    },
+    {
+      "counts": {
+        "broken_abstain": 32,
+        "broken_separated_halves": 0,
+        "charts": 32,
+        "readings_abstain": 32,
+        "shifted_abstain": 32,
+        "three_abstain": 32,
+        "three_separated_halves": 0,
+        "two_abstain": 32,
+        "two_separated_halves": 0
+      },
+      "size": 4096
+    },
+    {
+      "counts": {
+        "all_lags": 6,
+        "broken_abstain": 26,
+        "broken_exact": 6,
+        "broken_separated_halves": 39,
+        "charts": 32,
+        "includes_true_one": 8,
+        "irregular_rejected": 6,
+        "lag_one": 6,
+        "matched_pairs": 1386,
+        "naive_one": 0,
+        "readings_abstain": 32,
+        "shifted_abstain": 32,
+        "three_abstain": 26,
+        "three_exact": 6,
+        "three_separated_halves": 37,
+        "two_abstain": 24,
+        "two_exact": 8,
+        "two_separated_halves": 35,
+        "wrong_clock": 0
+      },
+      "size": 16384
+    },
+    {
+      "counts": {
+        "all_lags": 32,
+        "broken_exact": 32,
+        "broken_separated_halves": 64,
+        "charts": 32,
+        "includes_true_one": 32,
+        "irregular_rejected": 32,
+        "lag_one": 32,
+        "matched_pairs": 7392,
+        "naive_one": 0,
+        "readings_abstain": 32,
+        "shifted_abstain": 32,
+        "three_exact": 32,
+        "three_separated_halves": 64,
+        "two_exact": 32,
+        "two_separated_halves": 64,
+        "wrong_clock": 0
+      },
+      "size": 65536
+    },
+    {
+      "counts": {
+        "all_lags": 32,
+        "broken_exact": 32,
+        "broken_separated_halves": 64,
+        "charts": 32,
+        "includes_true_one": 32,
+        "irregular_rejected": 32,
+        "lag_one": 32,
+        "matched_pairs": 7392,
+        "naive_one": 0,
+        "readings_abstain": 32,
+        "shifted_abstain": 32,
+        "three_exact": 32,
+        "three_separated_halves": 64,
+        "two_exact": 32,
+        "two_separated_halves": 64,
+        "wrong_clock": 0
+      },
+      "size": 131072
+    }
+  ]
+}
