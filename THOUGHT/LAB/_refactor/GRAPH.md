@@ -1,4 +1,65 @@
-# AGS dependency queries
+# The AGS knowledge graph
+
+“The knowledge graph” means the whole AGS repository. FormalGen is one
+project inside it. Use the installed command from any directory.
+
+```sh
+ags-graph status
+ags-graph overview
+ags-graph discover CAT_CAS/active/birth_of_a_compass/joint_sampling --against EIGEN_HOLO
+ags-graph trace _lib/env_paths.py
+ags-graph calls resolve_path --limit 2
+ags-graph find "subspace overlap"
+ags-graph docs "replay manifest"
+ags-graph vault "phase transfer"
+```
+
+Start with the question. `overview` ranks shared files by distinct consumers
+in other areas. `trace` follows incoming dependencies or, with `--out`, inputs.
+`discover` proposes research transfers and duplicate implementations. Omit
+`--against` to search all eligible projects. Add `--vault` to join active notes
+at query time. Check evidence in the source before making changes. Results
+default to three, capped at ten and 550 characters each. Only the small
+[agent skill](ags-knowledge-graph/SKILL.md) advertises this in new sessions.
+No graph dumps, injected reports, startup prompts, or global MCP tools.
+
+## Local live installation
+
+The user service `ags-graph.service` polls for changes about every 20 seconds
+while the user manager runs and the drive is mounted. It resumes after login.
+The graph covers tracked files and Git-visible drafts across the checkout.
+It skips ignored output, symlinks, submodule contents and the protected root
+instruction file. Gitlinks are recorded separately. It fingerprints regular
+files, updates changed files and dependents, and reconciles the whole graph
+every six hours if needed. A newly resolvable reference from an untouched
+file can wait for reconciliation. A failed scan keeps the last published
+snapshot. A changed file may be temporarily unavailable for queries.
+
+The `ags-graph-index@semantic.timer` and `@docs.timer` units check every two
+minutes after completion. `@calls.timer` checks every ten minutes. Unchanged
+generations skip the expensive step. Semble searches supported code and
+text types. XERJ searches Markdown titles and the first 3,000 bytes per
+document, embedding up to 512 characters. Restricted callers fall back to
+SQLite text search. Codebase Memory contributes symbol calls and verified
+file links. A moving input can delay a refresh until the next timer. Search
+checks file hashes. Missing edges do not prove that a file is unused.
+
+Private engine data and models live in `~/.local/share/ags-graph` on disk
+outside Git. Codebase Memory and XERJ run in private network namespaces.
+Semble loads local models offline. The prepared dependencies on this host
+are Codebase Memory 0.13.0, Semble 0.9.0 with Blink and Shimmer, XERJ
+1.0.0-rc.106 with MiniLM, Bubblewrap, system Python and uv Python 3.12.
+The installer configures existing engines and performs no downloads.
+
+Worker files are hash-pinned at service start. After reviewing changes to
+the workers, run `/usr/bin/python3 -IB _refactor/install_graph.py --renew`
+from the Lab to refresh the pins. Inspect health with `ags-graph status`,
+`systemctl --user list-timers 'ags-graph*'` and
+`journalctl --user -u 'ags-graph*' -n 20`. To pause without removing data,
+stop the three timers and the file watcher with
+`systemctl --user stop 'ags-graph-index@*.timer' ags-graph.service`.
+
+## Manual snapshots
 
 **Looking for an idea from another project?** Start with
 [cross-project discovery](CONNECTIONS.md). Run
@@ -21,7 +82,7 @@ Use a fresh filename in managed disk-backed Scratch for `GRAPH`. The optional
 `CBM` input is a local Codebase Memory SQLite database indexed at the Git root.
 The benchmark needs that database's relationships in the graph and the history
 of `8109a042`. Running without `--cbm` still builds the file and evidence links.
-Nothing starts automatically. Keep both databases out of Git.
+Manual builds are independent of the user service. Keep both databases out of Git.
 
 ## Follow a result between AGS and Obsidian
 

@@ -114,14 +114,15 @@ def relative(source, text, files):
 
 
 class Graph:
-    def __init__(self, db, paths):
+    def __init__(self, db, paths, *, resume=False):
         self.db = db
         self.paths = paths
         self.python = {p for p in paths if p.suffix == ".py"}
         self.resolver = impact.ScriptImports(self.python, ROOT)
         self.pins = {}
         self.replays = []
-        self.db.executescript(SCHEMA + connections.SCHEMA)
+        if not resume:
+            self.db.executescript(SCHEMA + connections.SCHEMA)
 
     def add(self, src, dst, kind, basis, line=0, detail=""):
         if dst and src != dst and PROTECTED not in (src, dst):
@@ -339,8 +340,8 @@ class Graph:
             self.add(receipt, retained, "verifies", "sha256", 0, str(logical))
             self.add(logical, retained, "alias", "sha256", 0, str(receipt))
 
-    def scan(self, tracked):
-        for src in sorted(self.paths):
+    def scan(self, tracked, *, only=None):
+        for src in sorted(self.paths if only is None else only):
             if not regular(src):
                 self.gap(src, 0, "not regular or missing")
                 continue

@@ -1,0 +1,188 @@
+"""Compact, read-only entry point for the whole AGS knowledge graph."""
+import argparse
+from collections import Counter
+from contextlib import ExitStack, closing
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+import time
+
+if __package__:
+    from . import live_graph as live, graph_search as engines
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import live_graph as live
+    import graph_search as engines
+
+graph = live.graph
+
+
+def area(name):
+    path = Path(name)
+    parts = path.relative_to(graph.LAB).parts if path.is_relative_to(graph.LAB) else path.parts
+    return parts[0] if len(parts) > 1 else "root"
+
+
+def status(db):
+    info = dict(db.execute("SELECT * FROM meta"))
+    rows = db.execute("SELECT path,tracked,cbm FROM files").fetchall()
+    areas = Counter(area(p) for p, _, _ in rows)
+    current = graph.git("rev-parse", "--short=8", "HEAD").decode().strip()
+    links, ambiguous = db.execute("SELECT count(*),sum(basis='ambiguous') FROM edges").fetchone()
+    yield f"AGS {info['head'][:8]} (checkout {current}) | {len(rows)} files, {sum(not t for _,t,_ in rows)} drafts | {links} links, {ambiguous} ambiguous"
+    yield " · ".join(f"{name} {n}" for name, n in areas.most_common(10))
+    indexed = engines.read_state()
+    for name, title in (("calls", "Codebase Memory"), ("semantic", "Semble"), ("docs", "XERJ")):
+        state = indexed.get(name, {})
+        if name == "calls":
+            count = sum(c for _, _, c in rows)
+        else:
+            count = state.get("files_indexed", 0)
+        condition = "synced" if state.get("generation") == info["generation"] else "refresh pending"
+        yield f"{title} · {count} files · {condition}"
+    heartbeat = live.STATE / "heartbeat"
+    age = int(time.time() - heartbeat.stat().st_mtime) if heartbeat.is_file() else None
+    yield f"Last poll {age}s ago" if age is not None else "Watcher has not checked in"
+
+
+def valid(db, name, expected=None):
+    row = db.execute("SELECT sha FROM files WHERE path=?", (name,)).fetchone()
+    if not row or (expected and row[0] != expected):
+        return False
+    p = Path(name)
+    return graph.regular(p) and row[0] == graph.digest(p)
+
+
+def search(db, mode, query, limit):
+    if mode == "find":
+        slot = engines.read_state().get("semantic", {}).get("slot")
+        if slot is None:
+            raise ValueError("Semble has not published its first snapshot")
+        hits = engines.sem_run(dict(query=query, slot=slot))
+    else:
+        try:
+            docs = engines.docs_run(dict(query=query))
+        except (OSError, subprocess.SubprocessError):
+            print("XERJ unavailable here. Using the local text index.", file=sys.stderr)
+            docs = engines.lexical(query)
+        hits = [(name, None, sha) for name, sha in docs]
+    seen = set()
+    for name, mark, sha in hits:
+        if name in seen or not valid(db, name, sha):
+            continue
+        seen.add(name)
+        yield f"{name}:{mark}" if mode == "find" else name
+        if len(seen) == limit:
+            return
+
+
+def overview(db, limit):
+    """Rank distinct consumers across the whole checkout, counting each pair once."""
+    callers = {}
+    sql = """SELECT DISTINCT src,dst FROM edges WHERE basis!='ambiguous' AND
+             kind IN ('calls','imports','loads','depends_on','spawns','invokes','tests','inherits')"""
+    for a, b in db.execute(sql):
+        if area(a) != area(b):
+            callers.setdefault(b, []).append(a)
+    for b in sorted(callers, key=lambda p: (-len(callers[p]), p)):
+        if not valid(db, b):
+            continue
+        groups = Counter(area(a) for a in callers[b] if valid(db, a))
+        if groups:
+            yield f"{b} <- " + ", ".join(f"{k} ({v})" for k, v in groups.most_common(4))
+            limit -= 1
+            if not limit:
+                return
+
+
+def calls(db, name, limit):
+    if not live.CBM.is_file():
+        raise ValueError("Codebase Memory is still indexing")
+    with closing(graph.readonly(live.CBM)) as cbm:
+        sql = """SELECT DISTINCT a.file_path,coalesce(json_extract(e.properties,'$.line'),a.start_line),
+                 b.file_path,coalesce(json_extract(e.properties,'$.candidates'),1),x.sha256,y.sha256
+                 FROM nodes b JOIN edges e ON e.target_id=b.id AND e.project=b.project
+                 JOIN nodes a ON a.id=e.source_id AND a.project=b.project
+                 JOIN file_hashes x ON x.project=a.project AND x.rel_path=a.file_path
+                 JOIN file_hashes y ON y.project=b.project AND y.rel_path=b.file_path
+                 WHERE b.name=? AND b.project='ags' AND e.type='CALLS' AND a.file_path!=b.file_path
+                 ORDER BY 4,1,2"""
+        for a, line, b, candidates, x, y in cbm.execute(sql, (name,)):
+            if valid(db, a, x) and valid(db, b, y):
+                mark = "ambiguous" if candidates > 1 else "indexed"
+                yield f"{a}:{line} -> {b} · {name} ({mark})"
+                limit -= 1
+                if not limit:
+                    return
+
+
+def query(args, db, stack):
+    mode, term = args.command, args.term
+    if mode == "status":
+        yield from status(db)
+        return
+    if mode == "overview":
+        yield from overview(db, args.limit)
+        return
+    if not term and mode != "vault":
+        raise ValueError("Supply a path, symbol or query")
+    if mode in ("find", "docs"):
+        yield from search(db, mode, term, args.limit)
+        return
+    if mode == "calls":
+        yield from calls(db, term, args.limit)
+        return
+    overlay = None
+    if mode == "vault" or args.vault:
+        if __package__:
+            from .vault_graph import Overlay
+        else:
+            from vault_graph import Overlay
+        overlay = stack.enter_context(closing(Overlay(db, graph.ROOT)))
+        db = overlay.db
+    if mode == "vault":
+        yield f"{len(overlay.notes)} active notes · {sum(overlay.counts.values())} links · {len(overlay.gaps)} unresolved repo citations"
+        if term:
+            yield from overlay.search(term, args.limit)
+    elif mode == "discover":
+        for lead in graph.suggestions(db, term, args.against, args.kind, args.limit, overlay):
+            yield graph.connections.display(lead)
+    else:
+        key = str(graph.connections.scope(db, term))
+        yield from graph.trace(db, key, args.out, args.depth, [args.kind] if args.kind else None,
+                               args.limit, args.to, overlay)
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="ags-graph", description=__doc__)
+    parser.add_argument("command", nargs="?", default="status",
+                        choices=("status", "overview", "find", "docs", "calls", "trace", "discover", "vault"))
+    parser.add_argument("term", nargs="?", help="AGS or Lab-relative path, symbol or quoted question")
+    parser.add_argument("--limit", type=int, choices=range(1, 11), default=3)
+    parser.add_argument("--depth", type=int, choices=range(1, 6), default=1)
+    parser.add_argument("--out", action="store_true")
+    parser.add_argument("--to")
+    parser.add_argument("--against")
+    parser.add_argument("--kind")
+    parser.add_argument("--vault", action="store_true")
+    args = parser.parse_args()
+    try:
+        live.boundary()
+        with ExitStack() as stack:
+            db = stack.enter_context(closing(graph.readonly(live.DB)))
+            if dict(db.execute("SELECT * FROM meta")).get("root") != str(graph.ROOT):
+                raise ValueError("Unexpected graph root")
+            lines = list(query(args, db, stack))
+        if not lines:
+            print("No current match. Check ags-graph status before inferring absence.")
+        for line in lines:
+            print(line[:550] if len(line) <= 550 else line[:547]+"...")
+    except (OSError, ValueError, sqlite3.Error, subprocess.SubprocessError) as exc:
+        if isinstance(exc, subprocess.SubprocessError):
+            parser.error("Local worker unavailable. Check the graph service and namespace access.")
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()
