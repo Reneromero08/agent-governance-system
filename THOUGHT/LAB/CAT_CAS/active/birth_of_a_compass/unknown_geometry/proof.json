@@ -1,0 +1,111 @@
+{
+  "code": "e29f6ace562cb2680d13893d5486994e704c9de1b894e71ea1e8df51daf3f206",
+  "dependencies": {
+    "base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "countLower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "distinct": [],
+    "doubleWorks": [
+      "propext"
+    ],
+    "enumerate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "exterior": [],
+    "glueGood": [
+      "propext",
+      "Quot.sound"
+    ],
+    "grow": [
+      "propext",
+      "Quot.sound"
+    ],
+    "implement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "installCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "isolated": [
+      "propext"
+    ],
+    "lineWorks": [
+      "propext",
+      "Quot.sound"
+    ],
+    "lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "markers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "minimumStock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "nearby": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "privateBit": [],
+    "projL": [
+      "Quot.sound"
+    ],
+    "projR": [
+      "Quot.sound"
+    ],
+    "rowL": [
+      "propext",
+      "Quot.sound"
+    ],
+    "rowR": [
+      "propext",
+      "Quot.sound"
+    ],
+    "survive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "twoWords": [],
+    "zeroCost": [
+      "propext"
+    ]
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "ade35e6108bf9682dcf0822f679f7bdbb0b2c8b11670841e945be4361c1373da",
+  "sources": {
+    "Hierarchy.lean": "e29f6ace562cb2680d13893d5486994e704c9de1b894e71ea1e8df51daf3f206",
+    "census.json": "cb7e30603814efe54f0283a4a43a575c8d0316da0d83ab5c088d0b5305c5366b",
+    "proof.py": "10cbe443cc6d298cc7bb97206332de5d144662d6339f96cd8f0df36de7f64170"
+  },
+  "status": "lean_kernel_verified"
+}
