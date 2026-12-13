@@ -1,5 +1,8 @@
 # An extra question can make a shorter message possible
 
+The [return to the original clocks](CLOCKS.md) tests the learned
+rule on the cases that motivated this study.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 REPRO: python -B run.py check
