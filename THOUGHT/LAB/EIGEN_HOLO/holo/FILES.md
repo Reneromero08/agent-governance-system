@@ -143,6 +143,7 @@ For model formats use the [weights guide](weights/README.md).
 
 ## Phase measurements · `compression/llm_spectral/phase`
 
+- [gpt2_generation_2026-12-13.json](compression/llm_spectral/phase/gpt2_generation_2026-12-13.json) — Full-model perplexity, cache sizes and greedy output checks by layer group and seed
 - [gpt2_phase_validation_2026-12-13.json](compression/llm_spectral/phase/gpt2_phase_validation_2026-12-13.json) — Paired GPT-2 measurements, controls and checkpoint hash
 - [plv_matrix.json](compression/llm_spectral/phase/plv_matrix.json) — Locking matrix
 - [task2_dispersion_k3.json](compression/llm_spectral/phase/task2_dispersion_k3.json) — Dispersion at k=3
@@ -249,6 +250,7 @@ For model formats use the [weights guide](weights/README.md).
 - [test_distill_qwen.py](tests/test_distill_qwen.py) — Phase summary
 - [test_distillation.py](tests/test_distillation.py) — SVD, path routing and independent output checks
 - [test_eigen_adapter.py](tests/test_eigen_adapter.py) — Eigen archive adapter
+- [test_gpt2_generation.py](tests/test_gpt2_generation.py) — Compare compressed GPT-2 generation against independent full-width attention
 - [test_holo_receipt.py](tests/test_holo_receipt.py) — Artifact receipts
 - [test_image_archive.py](tests/test_image_archive.py) — PCA path and round trip
 - [test_inference_benchmark.py](tests/test_inference_benchmark.py) — Benchmark modes
@@ -421,6 +423,7 @@ For model formats use the [weights guide](weights/README.md).
 ## Phase probes · `weights/pipeline/05_validate/phase`
 
 - [PHASE_REPORT.md](weights/pipeline/05_validate/phase/PHASE_REPORT.md) — Phase report
+- [gpt2_generation.py](weights/pipeline/05_validate/phase/gpt2_generation.py) — Score held-out tokens and generate text with compressed K/V caches
 - [task1_plv.py](weights/pipeline/05_validate/phase/task1_plv.py) — Prompt-local analytic phases and phase-locking matrix
 - [task2_dispersion.py](weights/pipeline/05_validate/phase/task2_dispersion.py) — Causal dispersion, lag correlations and independent calibration
 - [tasks_345.py](weights/pipeline/05_validate/phase/tasks_345.py) — Run all five GPT-2 phase checks, including matched loss and capacity tests

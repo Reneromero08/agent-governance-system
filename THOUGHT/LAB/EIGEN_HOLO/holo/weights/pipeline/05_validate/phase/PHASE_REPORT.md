@@ -1,5 +1,49 @@
 # GPT-2 phase checks and KV compression
 
+## Full model generation
+
+**2026-12-13 · Keep the first six GPT-2 layers at full width for the next
+experiment.** Compressing only layers 6–11 beat compressing only layers 0–5
+on all three seeds at the same cache size. Compressing every layer at rank
+9 or 3 made trained adapters generate almost nothing but blank lines.
+
+| Compressed layers and loss | K/V bytes per position | Perplexity ↓ | Next token correct ↑ | Only newlines ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| Original GPT-2 | 73,728 | 145.55 | 21.84% | 0/118 |
+| Last six, rank 9 MSE | 37,296 | 201.64 | 20.55% | 0/354 |
+| First six, rank 9 MSE | 37,296 | 337.74 | 15.45% | 166/354 |
+| All, rank 9 PCA only | 864 | 1,439.99 | 10.09% | 15/118 |
+| All, rank 9 MSE | 864 | 746.48 | 11.46% | 349/354 |
+| All, rank 9 MSE + phase | 864 | 746.73 | 11.35% | 348/354 |
+| All, rank 3 PCA only | 288 | 3,147.40 | 4.43% | 0/118 |
+| All, rank 3 MSE | 288 | 1,554.52 | 6.10% | 354/354 |
+| All, rank 3 MSE + phase | 288 | 1,546.38 | 6.10% | 354/354 |
+
+The [runner](gpt2_generation.py) scores 902 natural next tokens across 118
+held-out snippets, then starts fresh caches for 12 greedy tokens per prompt.
+The frozen 124M model uses native GPT-2 attention and generation. We
+train every adapter for ten epochs on the same eight prompts. We average
+token log loss over seeds 42, 77 and 121 before exponentiating. Original and
+PCA run once each. The [measurements](../../../../compression/llm_spectral/phase/gpt2_generation_2026-12-13.json)
+separate the eight initial evaluation prompts from the 118 reported here.
+`early` and `late` identify which half was compressed.
+
+- **Phase.** Higher rank-9 layer cosine did not improve whole-model predictions.
+  Adding λ = 0.001 increased perplexity on every seed and changed only
+  2 of 354 continuations. At rank 3 it lowered perplexity by 0.52% and
+  changed none. Keep plain mean squared error (MSE) as the control.
+- **Generation.** Original GPT-2 started 94 of 118 continuations with a
+  newline. Always predicting a newline can therefore match 80% of first
+  tokens. The table counts runs of twelve newlines (token 198).
+  Compressing the last six layers gave 46–74 distinct continuations per
+  seed versus 109 originally. No compressed run reproduced a full original
+  continuation on this corpus. Test longer, unseen text before adopting it.
+- **Memory.** The last-six variant cuts persistent FP32 K/V tensor bytes by
+  49.4%. Its fitted tensors add 3,087,408 bytes, offset after 85 stored
+  positions across the batch. All-layer rank 9 adds 6,174,816 bytes and
+  rank 3 adds 5,253,216 bytes with trained adapters. Attention still decodes
+  full-width K/V for the current layer. Peak memory and speed remain unmeasured.
+
 ## 2026-12-13 · Corrected evaluation
 
 **Use uniform adapters trained on attention output error as the baseline.**
@@ -9,8 +53,8 @@ and 114 of 118 prompts improved after averaging seeds. Rank 3 fell by
 0.000117. Larger penalties reduced attention cosine at both ranks.
 The [measurements](../../../../compression/llm_spectral/phase/gpt2_phase_validation_2026-12-13.json)
 record the checkpoint hash, seed differences, prompt wins and controls.
-All results here measure individual layers with original model inputs.
-Generation quality, total cache size and downstream task accuracy remain open.
+These layer scores use original model inputs. The [full model test](#full-model-generation)
+lets compression errors propagate from one layer to the next.
 
 | Attention cosine on 118 separate prompts | Rank 9 | Rank 3 |
 | --- | ---: | ---: |
@@ -64,6 +108,11 @@ The tokenizer files in this checkout alone cannot run the model.
 PY="$(git rev-parse --show-toplevel)/.venv-linux/bin/python"
 PHASE=EIGEN_HOLO/holo/weights/pipeline/05_validate/phase
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+# Full model and equal-budget comparison
+"$PY" -IB "$PHASE/gpt2_generation.py"
+"$PY" -IB "$PHASE/gpt2_generation.py" --halves --ranks 9
+
+# Isolated layer checks
 "$PY" -IB "$PHASE/task1_plv.py"
 for task in 2 5; do
     "$PY" -IB "$PHASE/tasks_345.py" --task "$task" --corpus
@@ -75,7 +124,12 @@ for seed in 42 77 121; do
 done
 ```
 
-Omit `--corpus` for the first eight evaluation prompts. The [offline controls](../../../../tests/test_phase_validation.py)
+Both generation commands evaluate both splits. Add `--details` for per-prompt
+token IDs and summed negative log probabilities. The [generation tests](../../../../tests/test_gpt2_generation.py)
+compare incremental decoding against an independent full-width calculation
+with the cache disabled.
+
+For the isolated checks, omit `--corpus` for the first eight evaluation prompts. The [offline controls](../../../../tests/test_phase_validation.py)
 use a tiny local model and require no external weights.
 
 ---

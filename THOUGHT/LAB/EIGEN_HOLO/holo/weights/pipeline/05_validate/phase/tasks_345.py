@@ -71,8 +71,8 @@ def attention(q, k, v, heads):
     return compute_attention_output_train(q, k, v, heads, 1 / math.sqrt(q.shape[-1] // heads))
 
 
-def prepare(train, calibration, test, rank, heads):
-    """Fit K and V once, using only training rows. Cache identical inputs across variants."""
+def fit_projectors(train, rank):
+    """Fit both PCA bases on original training activations only."""
     data = activation_rows(train)
     width = data["k"].size(-1)
     if not 0 < rank <= min(data["k"].size(0) - 1, width - 1):
@@ -83,7 +83,10 @@ def prepare(train, calibration, test, rank, heads):
         projector.init_from_pca(data[name])
         projector.requires_grad_(False)
         projectors.append(projector)
+    return projectors
 
+
+def encode_rows(projectors, rows, heads):
     def encode(row):
         q, k, v = row
         source = attention(q, k, v, heads)
@@ -93,13 +96,23 @@ def prepare(train, calibration, test, rank, heads):
             codes.append((z, p.decompress(z)))
         return q, source, codes
 
-    batches = [[encode(row) for row in group] for group in (train, calibration, test)]
+    return [encode(row) for row in rows]
+
+
+def prepare(train, calibration, test, rank, heads):
+    """Cache identical inputs across matched layer comparisons."""
+    projectors = fit_projectors(train, rank)
+    batches = [encode_rows(projectors, group, heads) for group in (train, calibration, test)]
     return [p.get_pca_vectors() for p in projectors], batches
 
 
-def train_adapter(prepared, heads, width, epochs, phase_lambda=0., seed=42, *, trace=False):
-    """Start every matched arm from the same weights and in the same prompt order."""
-    bases, (train, calibration, test) = prepared
+def predict(adapters, q, codes, heads):
+    k, v = (a(z, x) for a, (z, x) in zip(adapters, codes))
+    return attention(q, k, v, heads)
+
+
+def fit_adapters(bases, train, heads, width, epochs, phase_lambda, seed):
+    """Use the same training loop for isolated layers and end-to-end generation."""
     adapters = []
     for i, basis in enumerate(bases):
         rank, hidden = basis.shape
@@ -109,14 +122,10 @@ def train_adapter(prepared, heads, width, epochs, phase_lambda=0., seed=42, *, t
     parameters = [p for adapter in adapters for p in adapter.parameters()]
     opt = torch.optim.Adam(parameters, lr=1e-3)
 
-    def predict(q, codes):
-        k, v = (a(z, x) for a, (z, x) in zip(adapters, codes))
-        return attention(q, k, v, heads)
-
     for _ in range(epochs):
         for q, target, codes in train:
             opt.zero_grad(set_to_none=True)
-            prediction = predict(q, codes)
+            prediction = predict(adapters, q, codes, heads)
             loss = F.mse_loss(prediction, target)
             if phase_lambda:
                 loss = loss + phase_lambda * phase_loss(prediction, target, heads)
@@ -125,14 +134,20 @@ def train_adapter(prepared, heads, width, epochs, phase_lambda=0., seed=42, *, t
             loss.backward()
             opt.step()
 
+    return adapters
+
+
+def train_adapter(prepared, heads, width, epochs, phase_lambda=0., seed=42, *, trace=False):
+    bases, (train, calibration, test) = prepared
+    adapters = fit_adapters(bases, train, heads, width, epochs, phase_lambda, seed)
     with torch.no_grad():
         if trace:
-            return [[prefix_trace(predict(q, codes), target, heads) for q, target, codes in rows]
+            return [[prefix_trace(predict(adapters, q, codes, heads), target, heads) for q, target, codes in rows]
                     for rows in (calibration, test)]
         scores = []
         for q, target, codes in test:
             baseline = attention(q, codes[0][1], codes[1][1], heads)
-            candidate = predict(q, codes)
+            candidate = predict(adapters, q, codes, heads)
             scores.append([compute_cosine_sim(target, baseline), compute_cosine_sim(target, candidate),
                            phase_loss(candidate, target, heads).item()])
     return scores
@@ -162,6 +177,18 @@ def compare(train, test, heads, rank, epochs, seed, arms):
     return result
 
 
+def split_prompts(corpus):
+    train_texts, cal_texts, test_texts = prompts()
+    if corpus:
+        path_to_texts = Path(__file__).resolve().parents[3] / "config/corpus.txt"
+        other = [line.strip() for line in path_to_texts.read_text(encoding="utf-8").splitlines()
+                 if line.strip()]
+        if not other or len(set(other)) != len(other) or set(other) & set(train_texts + cal_texts + test_texts):
+            raise ValueError("The follow-up corpus must be distinct from the original splits")
+        test_texts = other
+    return train_texts, cal_texts, test_texts
+
+
 def run(task, device="cpu", *, epochs=10, ranks=(9, 3), seed=42, output=None, layer=None, corpus=False):
     path = sweep._output_path(task, output, phase=True)
     if task not in range(1, 6) or epochs < 1 or not ranks or min(ranks) < 1:
@@ -171,14 +198,7 @@ def run(task, device="cpu", *, epochs=10, ranks=(9, 3), seed=42, output=None, la
     layer = min(5, layers - 1) if layer is None else layer
     if not 0 <= layer < layers:
         raise ValueError("Monitor layer is outside the checkpoint")
-    train_texts, cal_texts, test_texts = prompts()
-    if corpus:
-        path_to_texts = Path(__file__).resolve().parents[3] / "config/corpus.txt"
-        other = [line.strip() for line in path_to_texts.read_text(encoding="utf-8").splitlines()
-                 if line.strip()]
-        if not other or len(set(other)) != len(other) or set(other) & set(train_texts + cal_texts + test_texts):
-            raise ValueError("The follow-up corpus must be distinct from the original splits")
-        test_texts = other
+    train_texts, cal_texts, test_texts = split_prompts(corpus)
     if task == 1:
         test_texts = []
     if task != 5:
