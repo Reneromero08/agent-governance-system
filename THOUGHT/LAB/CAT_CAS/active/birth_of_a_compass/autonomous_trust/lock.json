@@ -1,0 +1,29 @@
+{
+  "arms": [
+    "equal",
+    "local",
+    "trust",
+    "half",
+    "fixed",
+    "supervised",
+    "online",
+    "static",
+    "pair"
+  ],
+  "calibration_bits": 955908096,
+  "first": 4000,
+  "hashes": {
+    "../forecast_validation/fleet.jsonl": "da70128e4f3142a81d56569e3990e1ba057c0a623a2330a3e8fab84b988ab877",
+    "../forecast_validation/policy.json": "807dccdc2cde417237e9550f33ec8bd82010c1cd2e9c06d984accf17db167dd7",
+    "LEARNING.md": "1c97d66761e500873e13c55c9a10fb6eb6f00e4f397832cc3cdd016cdf8b412e",
+    "decisions.jsonl": "5ce152a76d64003046d646731f659cae541ab01839254678e91aaa81cb4c8ade",
+    "freeze_trust.py": "dad1c6be412ef04150fdd9e2cf9599b8df393e3c6fb8cd7a85983a143630c8da",
+    "receiver.py": "076d52004ed25b35226ed8245fc18a8bcc2e7e5341beb4bb417822c5e4c08b48",
+    "spectrum.json": "41fd13afb43495d807dc6ab6ebe9841e88908f689190dde2b5dc3e24aaf3548f"
+  },
+  "length": 96,
+  "message_bits": 21504,
+  "pairs": 16,
+  "tape_bytes": 619610112,
+  "trials": 3932160
+}
