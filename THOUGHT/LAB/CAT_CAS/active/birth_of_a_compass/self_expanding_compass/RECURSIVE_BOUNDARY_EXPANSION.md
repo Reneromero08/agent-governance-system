@@ -54,6 +54,16 @@ with inheritance. The audit attributes the savings to starting near
 the last rule. Neural tie ordering stayed unchanged. A simple
 decision-conflict count per price matched the final policy.
 
+The [outside handoff test](outside_handoff/REPORT.md) used all 15
+problems published independently at `c28bc245`. The starting and final
+policies in the same packet solved 3 and 6 with no losses at the
+original read and symbol limits. The problem descriptions and ceilings
+were known before training. Seven more final trees acquired sufficient
+evidence but could not fit the message budget. The next challenge
+must distinguish the value of a query for communication from its
+value for resolving a local decision. The larger fresh scale remains
+open.
+
 > Starting from the verified Compass, produce three successive generations
 > that each diagnose a failure, invent and validate a reusable change, and
 > pass it on through `.holo` without a human supplying the next repair.
