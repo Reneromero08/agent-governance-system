@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from pathlib import Path
 
-from .boundaries import clock_projection, first_law, planck_area
+from .boundaries import clock_projection, first_law, observer, planck_area, readout
 from .costs import PointResult, energy_ledger, memory_cost
 from .dynamics import full_control, lattice_cone
 from .schema import MechanismRecord, MorphismSpec, ObjectSpec
@@ -47,11 +47,29 @@ class _FiniteModel:
     source: str
     laws: dict[str, _FiniteLaw]
     needs_ln2: bool = False
+    dependencies: tuple[str, ...] = ()
+    auxiliary_inputs: tuple[str, ...] = ()
 
 
 # The record hash fixes the ordered fields, parameters and hypotheses.
 # Neither Lean source paths nor predicate names come from the JSON.
 _FINITE_MODELS = {
+    "cat_cas_grok_boundary_catalysis_screen": _FiniteModel(
+        "79b2bece748389e350de0e0dd1d7d2f7101ec1e1af75964076e0259e23ec9612",
+        "ObserverPoint.lean",
+        {
+            "quantum_catalytic_observer_embedding": _FiniteLaw(
+                "observerPoint", observer, declared_input_only=False,
+                assumptions=("EH-04 supplies the four-qubit Bell boundary independently of the six-bit tape.",),
+            ),
+            "boundary_readout_thermo_split": _FiniteLaw(
+                "readoutPoint", readout, declared_input_only=False,
+                assumptions=("Winding survival is the empirical EH-02 fraction across three noise levels.",),
+            ),
+        },
+        dependencies=("EntropyPoints.lean", "ClockPoint.lean", "CostPoints.lean"),
+        auxiliary_inputs=("S_A_given_B_bits",),
+    ),
     "cat_cas_eh01_dual_regime_entropy": _FiniteModel(
         "8e1628cfd2e48136ba84226d3f229c56740b5ecda576393ba6df2de6fa4ff634",
         "EntropyPoints.lean",
@@ -247,6 +265,16 @@ def declared(obj: ObjectSpec) -> Point:
     return {key: rational(value) for key, value in obj.witness or ()}
 
 
+def auxiliary_inputs(record: MechanismRecord) -> Point:
+    """Only explicitly modeled independent measurements can replace free solver variables."""
+    model = _FINITE_MODELS.get(record.mechanism_id)
+    if not model or not model.auxiliary_inputs or model.digest != record.sha256():
+        return {}
+    obj = record.object_map()[record.entry_object]
+    point = declared(obj)
+    return {k: point[k] for k in model.auxiliary_inputs if not obj.field_map()[k].required}
+
+
 @dataclass
 class Obligations:
     """Ground propositions only. Never infer a universal theorem from one point."""
@@ -431,7 +459,7 @@ class Obligations:
                 raise ValueError(f"{law.morphism_id}: finite model disagrees with the recorded output")
             self.model_assumptions.extend(translation.assumptions)
             sources = ("CostPoints.lean", model.source) if model.needs_ln2 else (model.source,)
-            for filename in sources:
+            for filename in (*model.dependencies, *sources):
                 if filename not in self.supplements:
                     source = Path(__file__).with_name(filename).read_text(encoding="utf-8")
                     self.supplements[filename] = source.removeprefix("import Std\n")

@@ -22,7 +22,7 @@ from .schema import (
     ObjectSpec,
     sha256_record,
 )
-from .equations import Obligations, declared, literal
+from .equations import Obligations, auxiliary_inputs, declared, literal
 from .typing_and_feasibility import check_joint_feasibility, match_object_interfaces, point_in_domain, rational
 
 
@@ -368,6 +368,12 @@ def assemble_domain_chain_proof(
                 incoming = {f.name: (shared[f.name] if f.name in shared
                                      else rational(fit.exact_witness["r:" + f.name]))
                             for f in recip_obj.fields}
+            for key, value in auxiliary_inputs(nxt).items():
+                if key not in shared:
+                    incoming[key] = value
+                    obligations.model_assumptions.append(
+                        f"{nxt.mechanism_id} uses its recorded {key} = {value} as an independent input."
+                    )
             for d, r in bindings[-1]:
                 obligations.checks.append(f"{literal(state[d])} = {literal(incoming[r])}")
             exact = {f"d:{k}": str(v) for k, v in state.items()}

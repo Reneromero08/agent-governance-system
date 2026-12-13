@@ -36,18 +36,46 @@ from typing import Any, Dict
 
 HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
-sys.path.insert(0, str(LAB_ROOT / "_lib"))
 sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
 
-import receipt as lab_receipt  # noqa: E402
-from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
+from formalgen import NumericalTestSpec, audit_evidence_file, certify_mechanism_with_evidence  # noqa: E402
 from formalgen.schema import DimensionVec, FieldSpec, ObjectSpec  # noqa: E402
 from formalgen.typing_and_feasibility import match_object_interfaces  # noqa: E402
+
+
+def check_measured_inputs(record: Dict[str, Any], evidence: Dict[int, Any]) -> None:
+    """Compare the finite inputs with the experiments that actually supply them."""
+    observer, readout = [dict(step["parameters"]) for step in record["morphisms"]]
+    bulk, state, ledger = [obj["witness"] for obj in record["objects"]]
+    tape = evidence[1]["arm_b_active_catalytic_boundary"]["c=6"]["entropy_sweep"][-1]
+    boundary = evidence[4]["quantum_pure_bulk_boundaries"]["maximally_entangled_rows"][-1]
+    bath = evidence[6]["quantum_unitary_control_sweep"]
+    sample, = [r for r in bath["control_sweep_rows"]
+               if r["k_controlled_bath_qubits"] == observer["controlled_bath_qubits"]]
+    clock = evidence[7]["arm_b_page_wootters_clock"]
+    if not (tape["H_min_bits"] == bulk["H_min_C_bits"] == observer["catalytic_tape_qubits_c"]
+            and boundary["S_A_given_B_pre_bits"] == bulk["S_A_given_B_bits"] < 0
+            and bath["n_bath_qubits"] == observer["bath_qubits"]
+            and sample["control_fraction_f_ctrl"] == state["f_ctrl"]
+            and clock["clock_ticks_T"] == observer["clock_ticks"]
+            and clock["S_global_bits"] == sample["S_global_bits"] == state["S_global_bits"] == 0
+            and clock["wheeler_dewitt_residual_norm"] < 1e-13):
+        raise ValueError("Grok observer parameters disagree with the source experiments")
+    thermal, = [r for r in evidence[5]["landauer_temperature_bridge"]["temperature_rows"]
+                if r["T_kelvin"] == readout["temperature_K"]]
+    noise = evidence[2]["universal_noise_survival"]
+    if not (thermal["catalytic_uncompute_heat_J"] == ledger["Q_unitary_J"] == 0
+            and thermal["landauer_1bit_min_heat_J"] > 0 and readout["erased_bits_per_cycle"] == 0
+            and [r["sigma_over_r_min"] for r in noise] == [0.05, 0.15, 0.3]
+            and all(r["catalytic_tape_survival"] == ledger["winding_survival_prob"] == 1 for r in noise)
+            and readout["surviving_tape_trials"] == readout["tape_trials"] == 200 * len(noise)):
+        raise ValueError("Grok readout parameters disagree with the source experiments")
 
 
 def verify_prior_receipts() -> Dict[str, Any]:
     """Load and cryptographically verify evidence_eh01..eh07 receipts."""
     summary: Dict[str, Any] = {}
+    evidence = {}
     for idx in range(1, 8):
         path = HERE / f"evidence_eh0{idx}.json"
         assert path.exists(), f"Missing prerequisite evidence file: {path.name}"
@@ -55,12 +83,16 @@ def verify_prior_receipts() -> Dict[str, Any]:
         assert data.get("verdict") == "HARDENED_IN_LAB", f"{path.name} not HARDENED_IN_LAB"
         rcpt = data.get("receipt")
         assert isinstance(rcpt, dict), f"{path.name} missing receipt"
-        errs = lab_receipt.verify_receipt(rcpt)
-        assert not errs, f"{path.name} invalid receipt: {errs}"
+        errors = audit_evidence_file(path)
+        if errors:
+            raise ValueError(f"{path.name} failed evidence audit: {errors}")
+        evidence[idx] = data
         summary[f"EH-0{idx}"] = {
             "verdict": data["verdict"],
             "receipt_hash_prefix": rcpt["receipt_hash"][:16],
         }
+    mechanism = HERE / "grok_ads_catalysis_screen.mechanism.json"
+    check_measured_inputs(json.loads(mechanism.read_text(encoding="utf-8")), evidence)
     return summary
 
 
@@ -74,16 +106,16 @@ def run_formalgen_screens() -> Dict[str, Any]:
     q_donor = ObjectSpec(
         object_id="eh01_eh04_quantum_dirty_substrate",
         fields=(
-            FieldSpec(name="H_min_C_bits", label="min_entropy_bits", dim=dim_bits, math_type="scalar", lower=0.0, upper=16.0),
-            FieldSpec(name="S_A_given_B_bits", label="quantum_conditional_entropy", dim=dim_bits, math_type="scalar", lower=-16.0, upper=0.0),
+            FieldSpec(name="H_min_C_bits", label="min_entropy_bits", dim=dim_bits, math_type="scalar", lower=6.0, upper=6.0),
+            FieldSpec(name="S_A_given_B_bits", label="quantum_conditional_entropy", dim=dim_bits, math_type="scalar", lower=-16.0, upper=0.0, strict_upper=True),
         ),
         witness=(("H_min_C_bits", 6.0), ("S_A_given_B_bits", -4.0)),
     )
     q_recipient = ObjectSpec(
         object_id="n19_quantum_catalytic_boundary",
         fields=(
-            FieldSpec(name="tape_H_min", label="min_entropy_bits", dim=dim_bits, math_type="scalar", lower=0.0, upper=16.0),
-            FieldSpec(name="bulk_entanglement_neg_S", label="quantum_conditional_entropy", dim=dim_bits, math_type="scalar", lower=-16.0, upper=0.0),
+            FieldSpec(name="tape_H_min", label="min_entropy_bits", dim=dim_bits, math_type="scalar", lower=6.0, upper=6.0),
+            FieldSpec(name="bulk_entanglement_neg_S", label="quantum_conditional_entropy", dim=dim_bits, math_type="scalar", lower=-16.0, upper=0.0, strict_upper=True),
         ),
         witness=(("tape_H_min", 6.0), ("bulk_entanglement_neg_S", -4.0)),
     )

@@ -10,16 +10,31 @@
         "Quantum dirty tape carries H_min(rho_C) = c bits and pure bulk has S(A|B) < 0 (non-classical)",
         "Global evolution is unitary (S_global == 0) with internal Page-Wootters record R and bath control f_ctrl"
       ],
-      "description": "Quantum catalytic boundary dynamics support internal observers and bath-control decoherence strictly inside global zero-entropy unitarity (refuting classical-TM-only and decoherence-breaks-unitarity objections).",
+      "description": "Combine the EH-01 tape with the EH-04 conditional entropy measurement and check the EH-06 half-control example and EH-07 uniform clock. These experiments supply separate inputs.",
       "domain_proof_id": "proof_grok_quantum_observer_unitarity",
       "dst": "internal_observer_boundary",
       "law_expr": "S_global == 0; S_A_given_B < 0; f_ctrl in [0, 1]; H_FK |Psi>> == 0",
       "morphism_id": "quantum_catalytic_observer_embedding",
-      "nonzero_guards": [],
+      "nonzero_guards": [
+        "H_min_C_bits == catalytic_tape_qubits_c",
+        "S_A_given_B_bits < 0"
+      ],
       "parameters": [
         [
           "catalytic_tape_qubits_c",
           6.0
+        ],
+        [
+          "controlled_bath_qubits",
+          3.0
+        ],
+        [
+          "bath_qubits",
+          6.0
+        ],
+        [
+          "clock_ticks",
+          8.0
         ]
       ],
       "provenance": "assumed",
@@ -31,13 +46,30 @@
         "Closed catalytic cycles erase zero bits (Q_diss == 0 J) while projective erasure obeys Q_diss >= k_B T ln 2",
         "Global pi_1(C\\{0}) winding invariants read in O(L) shots without decoding exponential bulk microstates"
       ],
-      "description": "Boundary readout separates zero-Joule unitary cycles and O(L) topological invariants from k_B T ln 2 erasure while pruning untyped leaps to gravitational AdS/CFT metrics (length=2, m2).",
+      "description": "Compare ideal uncomputation and one-bit reset at 300 K. Report measured EH-02 tape survival over three noise levels with 200 trials each.",
       "domain_proof_id": "proof_grok_readout_thermo_boundary",
       "dst": "thermodynamic_observer_readout",
       "law_expr": "Q_unitary_J == 0; Q_erase_J >= k_B T ln 2; pi_1_survival == 1.0",
       "morphism_id": "boundary_readout_thermo_split",
       "nonzero_guards": [],
-      "parameters": [],
+      "parameters": [
+        [
+          "temperature_K",
+          300.0
+        ],
+        [
+          "erased_bits_per_cycle",
+          0.0
+        ],
+        [
+          "surviving_tape_trials",
+          600.0
+        ],
+        [
+          "tape_trials",
+          600.0
+        ]
+      ],
       "provenance": "derived",
       "retained_from": null,
       "src": "internal_observer_boundary"
@@ -60,13 +92,13 @@
             "time": 0
           },
           "label": "catalytic_min_entropy_bits",
-          "lower": 0.0,
+          "lower": 6.0,
           "math_type": "scalar",
           "name": "H_min_C_bits",
           "required": true,
           "strict_lower": false,
           "strict_upper": false,
-          "upper": 16.0
+          "upper": 6.0
         },
         {
           "dim": {
@@ -85,7 +117,7 @@
           "name": "S_A_given_B_bits",
           "required": false,
           "strict_lower": false,
-          "strict_upper": false,
+          "strict_upper": true,
           "upper": 0.0
         }
       ],
@@ -204,6 +236,7 @@
   ],
   "parent_mechanisms": [
     "cat_cas_eh01_dual_regime_entropy",
+    "cat_cas_eh02_zero_puncture_functor",
     "cat_cas_eh04_entanglement_boundary",
     "cat_cas_eh05_landauer_si_bridge",
     "cat_cas_eh06_operational_arrow",

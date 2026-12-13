@@ -127,6 +127,22 @@ payload width, independent of the number of repetitions needed to estimate
 a correlator. Registration checks both routes. The graph selects the
 shorter standalone route.
 
+### Combined observer screen
+
+The [Grok screen](../CAT_CAS/active/entropy_hardening/grok_ads_catalysis_screen.py)
+requires six bits of min-entropy and strictly negative conditional entropy.
+If a donor carries only the tape, the other input is the separately measured
+EH-04 Bell boundary (−4 bits). The transfer and assumptions identify this
+input. An incoming value always takes precedence. Four-bit tapes and zero
+conditional entropy fail the domain check. Other negative values do not
+inherit the four-qubit proof.
+
+[ObserverPoint.lean](formalgen/ObserverPoint.lean) checks the selected
+Bell, clock and heat examples together with the half-control input. The
+measured tape winding fraction covers 600 EH-02 trials at three noise
+levels. This checks the finite example under the listed assumptions.
+It leaves general physical claims and the cost of arbitrary decoding open.
+
 ### Inputs to the clock
 
 The [EH-06 check](formalgen/BathPoint.lean) covers full control of the

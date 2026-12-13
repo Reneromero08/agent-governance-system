@@ -7,10 +7,33 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-from .costs import LN2_HI, LN2_LO, Point, PointResult
+from .costs import LN2_HI, LN2_LO, Point, PointResult, energy_ledger
 
 _HALF_NAT_STEP = Fraction(1, 2 * 10**12)
 _HALF_BIT_STEP = Fraction(1, 2 * 10**9)
+
+
+def observer(src: Point, params: Point) -> PointResult | None:
+    """Combine the separately measured tape, Bell boundary and observer examples."""
+    if src["H_min_C_bits"] != params["catalytic_tape_qubits_c"] or src["S_A_given_B_bits"] != -4:
+        return None
+    tracked, bath = params["controlled_bath_qubits"], params["bath_qubits"]
+    return {"S_global_bits": Fraction(0), "f_ctrl": tracked / bath}, (
+        params["catalytic_tape_qubits_c"], tracked, bath, params["clock_ticks"],
+    )
+
+
+def readout(src: Point, params: Point) -> PointResult | None:
+    """Check the measured survival rate independently of the ideal reset calculation."""
+    if src["S_global_bits"] != 0 or src["f_ctrl"] != Fraction(1, 2):
+        return None
+    temp, erased = params["temperature_K"], params["erased_bits_per_cycle"]
+    survived, trials = params["surviving_tape_trials"], params["tape_trials"]
+    cycle, _ = energy_ledger({"erased_bits": erased, "bath_temp_K": temp})
+    reset, (places,) = energy_ledger({"erased_bits": Fraction(1), "bath_temp_K": temp})
+    return {"Q_unitary_J": cycle["Q_diss_J"], "winding_survival_prob": survived / trials}, (
+        temp, erased, survived, trials, reset["Q_diss_J"], places,
+    )
 
 
 def clock_projection(src: Point, params: Point) -> PointResult | None:
