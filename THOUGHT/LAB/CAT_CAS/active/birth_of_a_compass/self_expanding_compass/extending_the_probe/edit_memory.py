@@ -11,7 +11,7 @@ OFF_MOONSHOT: finite software stopping trees under an aggregate price interface
 from functools import lru_cache
 from random import Random
 
-from revision import (PARENT,POLICIES,ROOT,check,choose,decode_parent,eligible,ident,
+from probe_revision import (PARENT,POLICIES,ROOT,check,choose,decode_parent,eligible,ident,
                       incumbent,prior,repeat)
 from probe_memory import (Aperture,UNIT,bank,baseline,cli,context,digits,
                           encode,fields,new_prompts,old_prompts,open_record,original,pack,
@@ -25,7 +25,7 @@ FIRST = "compass.extension_one.v1"
 NEXT = "compass.extension_two.v1"
 MEASURE = "compass.conditional_extensions.v1"
 DECISIONS = "compass.after_extensions.v1"
-SOURCE = ("PROTOCOL.md","repair_question.py","revision.py","edit_memory.py",
+SOURCE = ("PROTOCOL.md","repair_question.py","probe_revision.py","edit_memory.py",
           "Revision.lean","../discovering_a_cost_probe/build_questions.py")
 
 
