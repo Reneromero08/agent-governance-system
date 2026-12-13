@@ -1,0 +1,199 @@
+"""Cross-check the finite EH-11 and EH-13 claims against the original simulations."""
+from __future__ import annotations
+
+import importlib.util
+import itertools
+import json
+import sys
+from dataclasses import replace
+from decimal import Decimal, localcontext
+from fractions import Fraction
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from formalgen import (
+    assemble_domain_chain_proof, audit_evidence_file, certify_point, find_lean_binary,
+    record_obligations,
+)
+from formalgen.loader import mechanism_from_json
+
+ENTROPY = ROOT.parent / "CAT_CAS/active/entropy_hardening"
+LIVE = pytest.mark.skipif(not find_lean_binary(), reason="live Lean required")
+
+
+def mechanism_path(n):
+    path, = ENTROPY.glob(f"eh{n}_*.mechanism.json")
+    return path
+
+
+def record(n):
+    return mechanism_from_json(mechanism_path(n))
+
+
+def experiment(n):
+    path, = ENTROPY.glob(f"eh{n}_*.py")
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def evidence(n):
+    path = ENTROPY / f"evidence_eh{n}.json"
+    assert not audit_evidence_file(path)
+    return json.loads(path.read_bytes())
+
+
+def test_eh11_basis_and_all_erased_pairs():
+    driver = experiment(11)
+    result = driver.verify_five_qubit_perfect_tensor_rt()
+    assert result["perfect_tensor_cuts_verified"] == 41
+    assert result["rt_boundary_regions_verified"] == 30
+    assert result["two_qubit_erasures_verified"] == 10
+    assert result["min_entanglement_wedge_recovery_fidelity"] == 1
+    sealed = evidence(11)
+    assert sealed["formalgen_certification"]["upstream_receipt_hash"] == evidence(13)["receipt"]["receipt_hash"]
+    assert sealed["formalgen_planck_si_bridge"] == driver.check_formalgen_planck_area_bridge()
+
+    # Independently construct four times |0_L> with the unnormalized projector.
+    zero = np.eye(32)[0]
+    for word in ("XZZXI", "IXZZX", "XIXZZ", "ZXIXZ"):
+        zero = zero + driver.pauli_string(word) @ zero
+    proof = assemble_domain_chain_proof([record(11)])
+    table = proof.point_lean.split("def zeroCode : List Int :=", 1)[1].split("def codeSign", 1)[0]
+    np.testing.assert_array_equal(json.loads(table), zero)
+    code = np.stack([zero, driver.pauli_string("XXXXX") @ zero]).reshape([2] * 6)
+    for pair in itertools.combinations(range(1, 6), 2):
+        survivors = [i for i in range(1, 6) if i not in pair]
+        cols = code.transpose([*survivors, 0, *pair]).reshape(8, 8)
+        np.testing.assert_array_equal(cols.conj().T @ cols, 4 * np.eye(8))
+
+
+@pytest.mark.parametrize("bits", [0, 1, 1.5, 2, 3, 4, 5])
+def test_eh11_only_nontrivial_cuts_have_recovery(bits):
+    proof = assemble_domain_chain_proof([record(11)], initial_state={"rt_mincut_bits": bits})
+    with localcontext() as ctx:
+        ctx.prec = 60
+        scale = (4 * Decimal("2.61228e-70") * Decimal(2).ln()).quantize(Decimal("1e-81"))
+    assert Fraction(proof.exact_states[-1]["A_RT_m2"]) == Fraction(bits) * Fraction(scale)
+    if bits in (1, 2):
+        assert proof.scope == "equation_witness"
+        assert proof.exact_states[-1]["wedge_recovery_fid"] == "1"
+    else:
+        assert proof.scope == "interface_witness"
+        step, = proof.interface_steps
+        assert step["independent_fields"] == ["wedge_recovery_fid"]
+        assert step["checked_fields"] == ["A_RT_m2"]
+
+
+def test_eh13_seeded_direction_and_measured_bounds():
+    driver = experiment(13)
+    result = driver.verify_entanglement_first_law(np.random.default_rng(1313))
+    sealed = evidence(13)["entanglement_first_law"]
+    assert result["total_perturbation_checks"] == 120
+    assert result["relative_entropy_negative_violations"] == 0
+    assert 0 < result["max_sampled_S_rel_over_eps_squared"] <= 1
+    assert result["first_direction"] == sealed["first_direction"]
+    assert result["reference_S_A0_nats_12dp"] == sealed["reference_S_A0_nats_12dp"]
+    driver.check_recorded_samples(mechanism_path(13), result)
+    result["first_direction"][0]["delta_K_nats"] += 1e-9
+    with pytest.raises(ValueError, match="disagree"):
+        driver.check_recorded_samples(mechanism_path(13), result)
+
+
+def measured_proofs():
+    model = record(13)
+    data = evidence(13)["entanglement_first_law"]
+    ref = Decimal(str(data["reference_S_A0_nats_12dp"]))
+    bit = Decimal(2).ln()
+    precision = Decimal("1e-9")
+    initial = Fraction((ref / bit).quantize(precision))
+    assert len(data["first_direction"]) == 6
+    for row in data["first_direction"]:
+        state = {"eps_amp": row["eps"], "S_A0_bits": initial}
+        proof = assemble_domain_chain_proof([model], initial_state=state)
+        assert proof.scope == "equation_witness"
+        dst = {k: Fraction(v) for k, v in proof.exact_states[-1].items()}
+        post = Decimal(str(row["S_post_nats"]))
+        assert dst["S_A_post_bits"] == Fraction((post / bit).quantize(precision))
+        assert dst["delta_S_A"] == Fraction(post - ref)
+        assert dst["delta_K_A"] == Fraction(str(row["delta_K_nats"]))
+        residual = dst["delta_K_A"] - dst["delta_S_A"]
+        assert 0 <= residual <= Fraction(str(row["eps"])) ** 2
+        assert abs(residual - Fraction(str(row["S_rel_nats"]))) <= Fraction("2e-12")
+        yield proof
+
+
+def test_eh13_all_measured_amplitudes():
+    assert len(list(measured_proofs())) == 6
+
+
+@pytest.mark.parametrize("initial,eps", [(0, 0), (4, 0), (1, 0.001), (1.602406193, 0.002)])
+def test_eh13_never_extrapolates_a_sample(initial, eps):
+    state = {"S_A0_bits": initial, "eps_amp": eps}
+    proof = assemble_domain_chain_proof([record(13)], initial_state=state)
+    assert proof.scope == "interface_witness"
+    step, = proof.interface_steps
+    assert bool(step["independent_fields"]) == bool(eps)
+    assert "check_eh13Point" not in proof.point_lean
+
+
+@pytest.mark.parametrize("n", [11, 13])
+def test_edited_record_does_not_inherit_boundary_proof(n):
+    model = record(n)
+    assert not record_obligations(model).opaque_laws
+    assert record_obligations(replace(model, title="different record")).opaque_laws
+
+
+@LIVE
+def test_real_boundary_chain_uses_zero_perturbation_and_actual_cut():
+    study = ROOT.parent / "FORMULA/active/v2_3/q57_mera_holography"
+    q57 = mechanism_from_json(study / "q57_mera_holography.mechanism.json")
+    proof = assemble_domain_chain_proof([q57, record(13), record(11)])
+    assert proof.scope == "equation_witness" and not proof.interface_steps
+    assert proof.exact_states[-4] == {"S_A0_bits": "1", "eps_amp": "0"}
+    assert proof.exact_states[-3] == {"delta_S_A": "0", "delta_K_A": "0", "S_A_post_bits": "1"}
+    assert Fraction(proof.exact_states[-1]["A_RT_m2"]) == Fraction("7.24277806733e-70")
+    assert proof.point_lean.count("def lnBounds") == 1
+    assert certify_point(proof.point_lean).passed
+
+
+@LIVE
+def test_repeated_law_keeps_both_input_specific_theorems():
+    model = record(13)
+    proof = assemble_domain_chain_proof([model, model])
+    assert proof.scope == "equation_witness"
+    src = proof.point_lean
+    first, second = [line for line in src.splitlines() if line.startswith("theorem check_eh13Point")]
+    assert "(1 / 1000 : Rat)" in first and "(0 / 1 : Rat)" in second
+    assert certify_point(src).passed
+    for claim in (first, second):
+        wrong = claim.replace("(400641647 / 250000000 : Rat)", "(2 / 1 : Rat)", 1)
+        assert wrong != claim
+        assert not certify_point(src.replace(claim, wrong)).passed
+
+
+@LIVE
+def test_kernel_verifies_each_measured_ledger():
+    for proof in measured_proofs():
+        assert certify_point(proof.point_lean).passed
+
+
+@LIVE
+@pytest.mark.parametrize("n,old,wrong", [
+    (11, "[1,0,0,-1", "[1,0,0,1"),
+    (11, "4 * (gain : Int)", "3 * (gain : Int)"),
+    (11, "724277806733 /", "724276000000 /"),
+    (13, "(1 / 1000 : Rat)", "(1 / 200 : Rat)"),
+    (13, "(400641647 / 250000000 : Rat)", "(1110814512401 / 1000000000000 : Rat)"),
+    (13, "(541 / 1562500000 : Rat)", "(0 / 1 : Rat)"),
+])
+def test_kernel_rejects_corrupted_code_scale_or_ledger(n, old, wrong):
+    src = assemble_domain_chain_proof([record(n)]).point_lean
+    assert old in src
+    assert not certify_point(src.replace(old, wrong)).passed

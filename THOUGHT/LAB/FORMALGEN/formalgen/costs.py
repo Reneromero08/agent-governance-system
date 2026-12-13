@@ -10,7 +10,8 @@ import math
 from fractions import Fraction
 
 Point = dict[str, Fraction]
-CostResult = tuple[Point, tuple[Fraction, ...]]
+PointResult = tuple[Point, tuple[Fraction, ...]]
+CostResult = PointResult
 
 
 def _ln_bounds(m: Fraction) -> tuple[Fraction, Fraction]:
@@ -26,7 +27,7 @@ def _ln_bounds(m: Fraction) -> tuple[Fraction, Fraction]:
     return total, total + 2 * term
 
 
-_LN2_LO, _LN2_HI = _ln_bounds(Fraction(2))
+LN2_LO, LN2_HI = _ln_bounds(Fraction(2))
 _KB = Fraction(1380649, 10**29)
 
 
@@ -38,7 +39,7 @@ def energy_ledger(src: Point) -> CostResult:
     factor = _KB * temp * bits
     heat, places = Fraction(0), 0
     if factor:
-        lower, upper = factor * _LN2_LO, factor * _LN2_HI
+        lower, upper = factor * LN2_LO, factor * LN2_HI
         # All permitted energies are below one joule. Scale to eight digits.
         places = len(str(upper.denominator)) - len(str(upper.numerator)) + 7
         if upper * 10**places < 10**7:
@@ -59,8 +60,8 @@ def memory_cost(src: Point) -> CostResult:
     if volume < 2**exponent:
         exponent -= 1
     lo, hi = _ln_bounds(volume / 2**exponent)
-    log_lo = exponent + lo / _LN2_HI
-    log_hi = exponent + hi / _LN2_LO
+    log_lo = exponent + lo / LN2_HI
+    log_hi = exponent + hi / LN2_LO
     # Work in hundredths with integer square roots. Check both open
     # half-unit boundaries to exclude ties and ambiguous rounding.
     floor = math.isqrt((10000 * volume) // log_hi)

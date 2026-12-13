@@ -14,7 +14,8 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from pathlib import Path
 
-from .costs import CostResult, energy_ledger, memory_cost
+from .boundaries import first_law, planck_area
+from .costs import PointResult, energy_ledger, memory_cost
 from .schema import MechanismRecord, MorphismSpec, ObjectSpec
 from .typing_and_feasibility import point_in_domain, rational
 
@@ -24,8 +25,8 @@ Environment = dict[str | tuple[str, str], Fraction]
 # The original FORMULA record is receipt-bound. Bind the graph proof to that
 # exact record, including its topology, capacities, assumptions and endpoints.
 _Q57_RECORD = "01287222e4b771b9f2ae5b124afde95c99f92472d5c4ca4b084f60ba68d2b756"
-_EH11_RECORD = "ce73680deaff15703bf12a241ba531f0ba14a47ae70746a8aaad10c3361806f3"
-_EH13_RECORD = "33401650d8ab6a05c92d69333dd6b6830833afc821e2a142e66e631b979e5914"
+_EH11_RECORD = "e765e84cc37a7e2e27d126b88f4f2557c3048444824d32411d751e86e1fa035f"
+_EH13_RECORD = "4f3716d64a92fe54960b0ee6de441a95687682368f6592d23132eb174a9ab1d7"
 
 
 @dataclass(frozen=True)
@@ -33,7 +34,7 @@ class _FiniteLaw:
     """A trusted translation paired with a Lean predicate on every input and output."""
 
     predicate: str
-    expression: str | Callable[[Point], CostResult]
+    expression: str | Callable[[Point, Point], PointResult | None]
     declared_input_only: bool = True
 
 
@@ -42,6 +43,7 @@ class _FiniteModel:
     digest: str
     source: str
     laws: dict[str, _FiniteLaw]
+    needs_ln2: bool = False
 
 
 # The record hash fixes the ordered fields, parameters and hypotheses.
@@ -75,7 +77,9 @@ _FINITE_MODELS = {
     "cat_cas_eh05_landauer_si_bridge": _FiniteModel(
         "4b2aaee1278db8f32e65e966288c7ab68abf7e95a6b7a3671abe065c3ccd8d56",
         "CostPoints.lean",
-        {"si_landauer_energy_bridge": _FiniteLaw("eh05Point", energy_ledger, declared_input_only=False)},
+        {"si_landauer_energy_bridge": _FiniteLaw(
+            "eh05Point", lambda src, _: energy_ledger(src), declared_input_only=False,
+        )},
     ),
     "cat_cas_eh10_runtime_readout_decoupling": _FiniteModel(
         "d2d998d176a9bf534da894fb1c5b83401377ca6f2b71ba2ea333f04552d05dc5",
@@ -94,10 +98,22 @@ _FINITE_MODELS = {
             ),
         },
     ),
+    "cat_cas_eh11_holographic_rt_geometry": _FiniteModel(
+        _EH11_RECORD, "ErasurePoint.lean",
+        {"planck_area_rt_bridge": _FiniteLaw("eh11Point", planck_area, declared_input_only=False)},
+        needs_ln2=True,
+    ),
+    "cat_cas_eh13_entanglement_first_law": _FiniteModel(
+        _EH13_RECORD, "FirstLawPoint.lean",
+        {"modular_first_law_map": _FiniteLaw("eh13Point", first_law, declared_input_only=False)},
+        needs_ln2=True,
+    ),
     "cat_cas_eh15_memory_and_cost_dominance": _FiniteModel(
         "389397711f35df95ecc293835424cc70eaed697c22b146c9f49bcec04f4eb229",
         "CostPoints.lean",
-        {"memory_and_asymptotic_cost_map": _FiniteLaw("eh15Point", memory_cost, declared_input_only=False)},
+        {"memory_and_asymptotic_cost_map": _FiniteLaw(
+            "eh15Point", lambda src, _: memory_cost(src), declared_input_only=False,
+        )},
     ),
 }
 
@@ -211,6 +227,19 @@ class Obligations:
     opaque_laws: list[str] = field(default_factory=list)
     evaluated_laws: list[str] = field(default_factory=list)
     supplements: dict[str, str] = field(default_factory=dict)
+
+    def _claim(self, base: str, statement: str, proof: str) -> None:
+        """Reuse an identical claim, but keep every distinct instantiation of a law."""
+        index = 1
+        while True:
+            name = base if index == 1 else f"{base}_{index}"
+            source = (
+                f"namespace FormalGen.Point\ntheorem {name} : {statement} := {proof}\n"
+                f"#print axioms {name}\nend FormalGen.Point"
+            )
+            if self.supplements.setdefault(name, source) == source:
+                return
+            index += 1
 
     def condition(self, name: str, expr: str, point: Environment) -> None:
         parts = re.fullmatch(r"(.+?)\s*(==|!=|<=|>=|=|<|>)\s*(.+)", expr)
@@ -340,7 +369,11 @@ class Obligations:
         try:
             if model and callable(translation.expression):
                 # Only local, digest-bound models can supply evaluators.
-                result, extra = translation.expression(src)
+                evaluated = translation.expression(src, {k: rational(v) for k, v in law.parameters})
+                if evaluated is None:
+                    self.opaque_laws.append(law.morphism_id)
+                    return None
+                result, extra = evaluated
             else:
                 result = self._assignments(law, expression, src, target, checks)
         except Unsupported as exc:
@@ -356,20 +389,21 @@ class Obligations:
         if model:
             if src == declared(record.object_map()[law.src]) and result != declared(target):
                 raise ValueError(f"{law.morphism_id}: finite model disagrees with the recorded output")
-            if model.source not in self.supplements:
-                source = Path(__file__).with_name(model.source).read_text(encoding="utf-8")
-                self.supplements[model.source] = source.removeprefix("import Std\n")
+            sources = ("CostPoints.lean", model.source) if model.needs_ln2 else (model.source,)
+            for filename in sources:
+                if filename not in self.supplements:
+                    source = Path(__file__).with_name(filename).read_text(encoding="utf-8")
+                    self.supplements[filename] = source.removeprefix("import Std\n")
             # The digest fixes the ordered fields. Bind every actual input and
             # output in that order, regardless of the incoming mapping order.
             args = [literal(src[f.name]) for f in record.object_map()[law.src].fields]
+            if model.needs_ln2:
+                args.insert(0, "(lnBounds 2)")
             args.extend(literal(result[f.name]) for f in target.fields)
             args.extend(literal(x) for x in extra)
-            name = "check_" + translation.predicate
-            self.supplements[name] = (
-                f"namespace FormalGen.Point\ntheorem {name} : {translation.predicate} {' '.join(args)} := by\n"
-                f"  unfold {translation.predicate}\n  decide +kernel\n"
-                f"#print axioms {name}\nend FormalGen.Point"
-            )
+            predicate = translation.predicate
+            self._claim("check_" + predicate, f"{predicate} {' '.join(args)}",
+                        f"by\n  unfold {predicate}\n  decide +kernel")
         if q57:
             # Instantiate the checked claims with the exact state values used
             # by the chain. Changing a transfer must also change the theorem.
@@ -383,10 +417,7 @@ class Obligations:
                 statement = (f"rtWire {literal(src['graph_mincut_bits'])} {literal(src['global_bulk_bits'])} "
                              f"= ({literal(result['rt_mincut_bits'])}, {literal(result['global_bulk_bits'])})")
                 proof = "by rfl"
-            self.supplements[name] = (
-                f"namespace FormalGen.Point\ntheorem {name} : {statement} := {proof}\n"
-                f"#print axioms {name}\nend FormalGen.Point"
-            )
+            self._claim(name, statement, proof)
         return result
 
     def lean(self, digest: str) -> str:

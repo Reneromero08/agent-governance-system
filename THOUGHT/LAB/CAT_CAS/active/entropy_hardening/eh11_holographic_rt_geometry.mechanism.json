@@ -13,7 +13,7 @@
       "description": "Explicit Planck-area bridge maps exact discrete Ryu-Takayanagi entanglement bits to SI extremal surface area (m^2), whereas raw untyped bits->m^2 leaps remain mechanically pruned.",
       "domain_proof_id": "proof_eh11_perfect_tensor_rt_planck_bridge",
       "dst": "planck_scaled_rt_surface",
-      "law_expr": "A_RT_m2 = 4 * l_P^2 * ln(2) * S_RT_bits; wedge_fidelity == 1.0",
+      "law_expr": "area_per_bit_m2 = round_significant(4 * l_P^2 * ln(2), 12); A_RT_m2 = area_per_bit_m2 * rt_mincut_bits; wedge_recovery_fid == 1.0",
       "morphism_id": "planck_area_rt_bridge",
       "nonzero_guards": [
         "rt_mincut_bits >= 0"
@@ -21,7 +21,11 @@
       "parameters": [
         [
           "area_per_bit_m2",
-          7.24276e-70
+          7.24277806733e-70
+        ],
+        [
+          "planck_length_squared_m2",
+          2.61228e-70
         ]
       ],
       "provenance": "assumed",
@@ -110,7 +114,7 @@
       "nonlinear_constraints": [],
       "object_id": "planck_scaled_rt_surface",
       "witness": {
-        "A_RT_m2": 1.44855e-69,
+        "A_RT_m2": 1.448555613466e-69,
         "wedge_recovery_fid": 1.0
       }
     }

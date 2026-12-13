@@ -1,0 +1,58 @@
+"""Finite boundary observations for the sealed CAT_CAS EH-11 and EH-13 records.
+
+None means the input is outside the experiment. The caller may still check
+an interface, but cannot promote it to an equation witness.
+"""
+from __future__ import annotations
+
+from fractions import Fraction
+
+from .costs import LN2_HI, LN2_LO, Point, PointResult
+
+_HALF_NAT_STEP = Fraction(1, 2 * 10**12)
+_HALF_BIT_STEP = Fraction(1, 2 * 10**9)
+
+
+def planck_area(src: Point, params: Point) -> PointResult | None:
+    """Only one and two bits occur on nontrivial cuts of the five-qubit code."""
+    bits = src["rt_mincut_bits"]
+    if bits not in (1, 2):
+        return None
+    scale = params["area_per_bit_m2"]
+    sq = params["planck_length_squared_m2"]
+    if not round(4 * sq * LN2_LO, 81) == scale == round(4 * sq * LN2_HI, 81):
+        raise ValueError("area scale disagrees with the Planck conversion")
+    return {"A_RT_m2": bits * scale, "wedge_recovery_fid": Fraction(1)}, (scale, sq)
+
+
+def _bits(nats: Fraction) -> Fraction:
+    """Convert a positive twelve-place measurement only if nine bit decimals are unique."""
+    bits = round(nats / LN2_LO, 9)
+    if not ((bits - _HALF_BIT_STEP) * LN2_HI < nats - _HALF_NAT_STEP
+            and nats + _HALF_NAT_STEP < (bits + _HALF_BIT_STEP) * LN2_LO):
+        raise ValueError("ambiguous entropy rounding")
+    return bits
+
+
+def first_law(src: Point, params: Point) -> PointResult | None:
+    """Check the identity at zero or the fixed direction at a measured amplitude."""
+    initial, eps = src["S_A0_bits"], src["eps_amp"]
+    if not 0 < initial <= 3:  # full-rank three-qubit reference
+        return None
+    if eps == 0:
+        zero = Fraction(0)
+        return {"delta_S_A": zero, "delta_K_A": zero, "S_A_post_bits": initial}, (zero,) * 3
+
+    key = eps * 10**6
+    ref = params["S0_nats"]
+    if key not in (100, 500, 1000, 5000, 10000, 50000) or initial != _bits(ref):
+        return None
+    post = params[f"S_post_nats_{key}"]
+    ds = post - ref
+    dk = params[f"delta_K_nats_{key}"]
+    direct = params[f"S_rel_nats_{key}"]
+    # The residual combines four independently rounded measurements.
+    if not (0 <= dk - ds <= eps**2 and 0 <= direct <= eps**2
+            and abs(dk - ds - direct) <= 4 * _HALF_NAT_STEP):
+        raise ValueError("inconsistent relative entropy observations")
+    return {"delta_S_A": ds, "delta_K_A": dk, "S_A_post_bits": _bits(post)}, (ref, post, direct)

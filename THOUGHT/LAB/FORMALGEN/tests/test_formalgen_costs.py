@@ -128,7 +128,7 @@ def test_partial_interface_checks_never_report_a_computed_result():
     proof = report["chain_proof"]
     assert proof["exact_states"][-3] == {"delta_S_A": "0", "delta_K_A": "0", "S_A_post_bits": "4"}
     assert proof["exact_states"][-2] == {"rt_mincut_bits": "4"}
-    assert Fraction(proof["exact_states"][-1]["A_RT_m2"]) == 4 * Fraction("7.24276e-70")
+    assert Fraction(proof["exact_states"][-1]["A_RT_m2"]) == 4 * Fraction("7.24277806733e-70")
     first, second = proof["interface_steps"]
     assert not first["independent_fields"] and not first["input_matches_example"]
     assert second["independent_fields"] == ["wedge_recovery_fid"]

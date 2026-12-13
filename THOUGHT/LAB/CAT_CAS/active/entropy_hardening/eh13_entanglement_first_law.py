@@ -10,7 +10,7 @@ Defense target (Linearized Gravity Bridge: EH-05 dQ=TdS <-> EH-11 RT <-> GR_DERI
     1. First-Order Entanglement First Law:
          delta S_A == delta <K_A> + O(eps^2),   where K_A = -ln(rho_A^(0))
        verified across 20 independent global state perturbations on a 6-qubit entangled spin-chain
-       ground state (dim = 64, 3-qubit subsystem A) with exact quadratic residual scaling (slope = 2.0)
+       ground state (dim = 64, 3-qubit subsystem A) with measured quadratic residual scaling (slope = 2.0)
        and ratio delta S_A / delta <K_A> -> 1.000000 as eps -> 0.
     2. Second-Order Holographic Positive Energy Theorem (Relative Entropy Positivity):
          S_rel(rho_A || rho_A^(0)) == delta <K_A> - delta S_A >= 0
@@ -20,8 +20,7 @@ Defense target (Linearized Gravity Bridge: EH-05 dQ=TdS <-> EH-11 RT <-> GR_DERI
        For a Gibbs reference state rho_A^(0) = exp(-beta H_A) / Z, K_A = beta H_A + ln Z, so
        delta S_A = delta <K_A> collapses identically to beta * delta E (err < 1e-13).
 
-Honest scope ceiling: proves the exact QIT identity that generates linearized Einstein equations in
-holographic CFTs; does NOT derive full nonlinear 4D dynamical quantum gravity from scratch.
+The numerical results describe the sampled directions and amplitudes.
 
 Emits evidence_eh13.json and a verified thought.catalytic_receipt.v1 record.
 """
@@ -123,11 +122,14 @@ def verify_entanglement_first_law(rng: np.random.Generator) -> Dict[str, Any]:
     total_checks = 0
     neg_violations = 0
     max_identity_err = 0.0
+    # Record one fixed direction separately from the 20-direction statistics.
+    first_direction = []
+    max_quadratic_coefficient = 0.0
 
     for eps in eps_list:
         s_rels = []
         rel_ratios = []
-        for v in perturb_mats:
+        for direction, v in enumerate(perturb_mats):
             psi_eps = expm(-1j * eps * v) @ psi_0
             rho_ae = partial_trace_b(psi_eps, d_a, d_b)
             s_ae = vn_nats(rho_ae)
@@ -137,6 +139,16 @@ def verify_entanglement_first_law(rng: np.random.Generator) -> Dict[str, Any]:
             # == delta <K_A> - delta S_A >= 0!
             s_rel_direct = -s_ae + float(np.real(np.trace(rho_ae @ k_a)))
             s_rel_diff = delta_k - delta_s
+            if not (0 <= s_rel_direct <= eps**2 and 0 <= s_rel_diff <= eps**2):
+                raise ValueError(f"Invalid sampled relative entropy at eps={eps}, direction={direction}")
+            max_quadratic_coefficient = max(max_quadratic_coefficient, s_rel_direct / eps**2)
+            if direction == 0:
+                first_direction.append({
+                    "eps": eps,
+                    "S_post_nats": round(s_ae, 12),
+                    "delta_K_nats": round(delta_k, 12),
+                    "S_rel_nats": round(s_rel_direct, 12),
+                })
             max_identity_err = max(max_identity_err, abs(s_rel_direct - s_rel_diff))
             min_s_rel = min(min_s_rel, s_rel_diff)
             total_checks += 1
@@ -160,7 +172,7 @@ def verify_entanglement_first_law(rng: np.random.Generator) -> Dict[str, Any]:
             "std_first_law_rel_err": float(f"{std_rel_err:.6e}"),
         })
 
-    # Fit log-log slope of mean S_rel vs eps (must be exact quadratic 2.00 -> first law holds to O(eps^2)!)
+    # Fit the empirical log-log slope of mean S_rel on the five smallest amplitudes.
     log_e = np.log([r["eps"] for r in eps_summary[:5]])
     log_sr = np.log([r["mean_S_rel_nats"] for r in eps_summary[:5]])
     quad_slope = float(np.polyfit(log_e, log_sr, 1)[0])
@@ -191,6 +203,9 @@ def verify_entanglement_first_law(rng: np.random.Generator) -> Dict[str, Any]:
         "n_qubits": n_qubits,
         "subsystem_A_qubits": 3,
         "reference_S_A0_nats": round(s_a0, 6),
+        "reference_S_A0_nats_12dp": round(s_a0, 12),
+        "first_direction": first_direction,
+        "max_sampled_S_rel_over_eps_squared": round(max_quadratic_coefficient, 6),
         "total_perturbation_checks": total_checks,
         "relative_entropy_negative_violations": neg_violations,
         "min_S_rel_observed": min_s_rel,
@@ -206,9 +221,28 @@ def verify_entanglement_first_law(rng: np.random.Generator) -> Dict[str, Any]:
     }
 
 
+def check_recorded_samples(mechanism: Path, measurements: Dict[str, Any]) -> None:
+    """Refuse to seal a parameter table that differs from the seeded experiment."""
+    record = json.loads(mechanism.read_text(encoding="utf-8"))
+    parameters = dict(record["morphisms"][0]["parameters"])
+    expected = {
+        "n_perturbations": measurements["total_perturbation_checks"],
+        "direction": 0,
+        "S0_nats": measurements["reference_S_A0_nats_12dp"],
+    }
+    for row in measurements["first_direction"]:
+        key = round(row["eps"] * 1_000_000)
+        for name in ("S_post_nats", "delta_K_nats", "S_rel_nats"):
+            expected[f"{name}_{key}"] = row[name]
+    if parameters != expected:
+        raise ValueError("EH-13 mechanism and measured first-direction samples disagree")
+
+
 def main() -> int:
     rng = np.random.default_rng(1313)
     res = verify_entanglement_first_law(rng)
+    mechanism = HERE / "eh13_entanglement_first_law.mechanism.json"
+    check_recorded_samples(mechanism, res)
 
     payload = {
         "experiment": "EH-13",
@@ -216,11 +250,9 @@ def main() -> int:
         "verdict": "HARDENED_IN_LAB",
         "entanglement_first_law": res,
         "honest_scope_ceiling": (
-            "Verifies the exact QIT Entanglement First Law delta S_A = delta <K_A> + O(eps^2) "
-            "(quadratic slope = 2.00) and 2nd-order relative entropy positivity S_rel >= 0 across "
-            "120/120 finite perturbations, plus exact reduction to EH-05 dE = T dS. In holographic "
-            "CFTs this identity is equivalent to the linearized Einstein equations; does NOT derive "
-            "nonlinear 4D dynamical quantum gravity from scratch."
+            "Checks the first-law identity and 0 <= S_rel <= eps^2 over 120 sampled "
+            "perturbations and compares the thermal reduction with EH-05. The fitted "
+            "quadratic slope is empirical. No claim is made for unsampled perturbations."
         ),
     }
 
@@ -230,7 +262,7 @@ def main() -> int:
         upstream = json.loads(eh04_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
 
     sealed = certify_mechanism_with_evidence(
-        HERE / "eh13_entanglement_first_law.mechanism.json",
+        mechanism,
         payload,
         numerical_tests=(
             NumericalTestSpec(

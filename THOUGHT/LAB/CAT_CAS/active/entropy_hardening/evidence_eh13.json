@@ -6,15 +6,55 @@
     "n_qubits": 6,
     "subsystem_A_qubits": 3,
     "reference_S_A0_nats": 1.110703,
+    "reference_S_A0_nats_12dp": 1.110703335041,
+    "first_direction": [
+      {
+        "eps": 0.0001,
+        "S_post_nats": 1.110714419511,
+        "delta_K_nats": 1.1087932e-05,
+        "S_rel_nats": 3.462e-09
+      },
+      {
+        "eps": 0.0005,
+        "S_post_nats": 1.11075883132,
+        "delta_K_nats": 5.5582835e-05,
+        "S_rel_nats": 8.6555e-08
+      },
+      {
+        "eps": 0.001,
+        "S_post_nats": 1.110814512401,
+        "delta_K_nats": 0.0001115236,
+        "S_rel_nats": 3.4624e-07
+      },
+      {
+        "eps": 0.005,
+        "S_post_nats": 1.111266609052,
+        "delta_K_nats": 0.000571934117,
+        "S_rel_nats": 8.660105e-06
+      },
+      {
+        "eps": 0.01,
+        "S_post_nats": 1.111848326934,
+        "delta_K_nats": 0.001179652551,
+        "S_rel_nats": 3.4660658e-05
+      },
+      {
+        "eps": 0.05,
+        "S_post_nats": 1.11716108336,
+        "delta_K_nats": 0.007328036541,
+        "S_rel_nats": 0.000870288222
+      }
+    ],
+    "max_sampled_S_rel_over_eps_squared": 0.518677,
     "total_perturbation_checks": 120,
     "relative_entropy_negative_violations": 0,
-    "min_S_rel_observed": 2.29303798245743e-09,
-    "exact_identity_max_err": 3.9985376121265404e-16,
+    "min_S_rel_observed": 2.293037760419601e-09,
+    "exact_identity_max_err": 3.9164092975607634e-16,
     "second_order_log_log_slope": 2.000075,
     "eps_1e_4_max_first_law_rel_err": 0.002934495,
-    "eps_1e_4_first_law_rel_err_std": 0.0006482308,
+    "eps_1e_4_first_law_rel_err_std": 0.0006482307,
     "eps_1e_4_S_rel_mean_nats": 3.81135e-09,
-    "eps_1e_4_S_rel_std_nats": 7.239895e-10,
+    "eps_1e_4_S_rel_std_nats": 7.239894e-10,
     "eps_1e_4_S_rel_ci95_nats": 3.173024e-10,
     "eh05_thermal_dE_TdS_reduction_err": 2.710505431213761e-20,
     "scaling_rows": [
@@ -22,10 +62,10 @@
         "eps": 0.0001,
         "n_directions": 20,
         "mean_S_rel_nats": 3.81135e-09,
-        "std_S_rel_nats": 7.239895e-10,
+        "std_S_rel_nats": 7.239894e-10,
         "ci95_S_rel_nats": 3.173024e-10,
         "max_first_law_rel_err": 0.002934495,
-        "std_first_law_rel_err": 0.0006482308
+        "std_first_law_rel_err": 0.0006482307
       },
       {
         "eps": 0.0005,
@@ -74,15 +114,15 @@
       }
     ]
   },
-  "honest_scope_ceiling": "Verifies the exact QIT Entanglement First Law delta S_A = delta <K_A> + O(eps^2) (quadratic slope = 2.00) and 2nd-order relative entropy positivity S_rel >= 0 across 120/120 finite perturbations, plus exact reduction to EH-05 dE = T dS. In holographic CFTs this identity is equivalent to the linearized Einstein equations; does NOT derive nonlinear 4D dynamical quantum gravity from scratch.",
+  "honest_scope_ceiling": "Checks the first-law identity and 0 <= S_rel <= eps^2 over 120 sampled perturbations and compares the thermal reduction with EH-05. The fitted quadratic slope is empirical. No claim is made for unsampled perturbations.",
   "formalgen_certification": {
     "mechanism_id": "cat_cas_eh13_entanglement_first_law",
     "mechanism_file": "eh13_entanglement_first_law.mechanism.json",
     "accepted": true,
-    "record_sha256": "33401650d8ab6a05c92d69333dd6b6830833afc821e2a142e66e631b979e5914",
+    "record_sha256": "4f3716d64a92fe54960b0ee6de441a95687682368f6592d23132eb174a9ab1d7",
     "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "0c3e502c49c6fa8d6cd65cb9755e3c94c0b44b9ee3d73393d6ab7d20218dea54",
-    "mechanism_receipt_hash": "af0df2ea49b8d6db0c5b04557e0b5c07f10344fdd483350ec2f1ef285dc035a2",
+    "lean_lock_sha256": "85b78e653664b68b7b5b4d3e8587ffb3c0b99e238fc8f264c7e4764e775c742c",
+    "mechanism_receipt_hash": "d93ad080b196c7fea679129b3c3ef611b7e74802e6d692b93d36c6602f26baa7",
     "upstream_receipt_hash": "b9e4c1a505e201b61fe472de98321ca87c1cedfcba5ce559280de8d5879b0a89",
     "numerical_results": [
       {
@@ -100,8 +140,8 @@
         "description": "Exact relative entropy identity S_rel == delta<K_A> - delta S_A holds to machine precision",
         "predicted": 0.0,
         "rel_tol": 1e-13,
-        "actual": 3.9985376121265404e-16,
-        "relative_error": 3.9985376121265404e-16,
+        "actual": 3.9164092975607634e-16,
+        "relative_error": 3.9164092975607634e-16,
         "passed": true,
         "error": null
       },
@@ -121,22 +161,22 @@
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh13_entanglement_first_law",
-    "pre_sha256": "33401650d8ab6a05c92d69333dd6b6830833afc821e2a142e66e631b979e5914",
-    "post_sha256": "5223699e5beb814bcf7f5cf6f96894870b815dc87ad51ff1a4cf1e257fc07836",
+    "pre_sha256": "4f3716d64a92fe54960b0ee6de441a95687682368f6592d23132eb174a9ab1d7",
+    "post_sha256": "f53279cab9da5c0dc44d313d8a3dc13ca31d707a6f60306a19295528620de238",
     "pure_catalytic": false,
     "restored": false,
-    "parent_receipt_hash": "af0df2ea49b8d6db0c5b04557e0b5c07f10344fdd483350ec2f1ef285dc035a2",
+    "parent_receipt_hash": "d93ad080b196c7fea679129b3c3ef611b7e74802e6d692b93d36c6602f26baa7",
     "metadata": {
       "producer": "formalgen_evidence",
       "mechanism_id": "cat_cas_eh13_entanglement_first_law",
       "mechanism_file": "eh13_entanglement_first_law.mechanism.json",
-      "record_sha256": "33401650d8ab6a05c92d69333dd6b6830833afc821e2a142e66e631b979e5914",
-      "mechanism_receipt_hash": "af0df2ea49b8d6db0c5b04557e0b5c07f10344fdd483350ec2f1ef285dc035a2",
+      "record_sha256": "4f3716d64a92fe54960b0ee6de441a95687682368f6592d23132eb174a9ab1d7",
+      "mechanism_receipt_hash": "d93ad080b196c7fea679129b3c3ef611b7e74802e6d692b93d36c6602f26baa7",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "0c3e502c49c6fa8d6cd65cb9755e3c94c0b44b9ee3d73393d6ab7d20218dea54",
+      "lean_lock_sha256": "85b78e653664b68b7b5b4d3e8587ffb3c0b99e238fc8f264c7e4764e775c742c",
       "numerical_tests_run": 3,
       "numerical_tests_passed": 3
     },
-    "receipt_hash": "bf1686d974d205e70891556a4cf11eb1837351905d9cdd299fe00d3510c59dd3"
+    "receipt_hash": "eff0353b7059f7ec19aa0f70bda2c187b4ba0f84efdc07b17734fbdb815fafee"
   }
 }

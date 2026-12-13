@@ -306,6 +306,12 @@ def main() -> int:
     pt = verify_five_qubit_perfect_tensor_rt()
     q57 = verify_q57_multiscale_feistel_rt(n_sites=256, n_rounds=8)
     fg = check_formalgen_planck_area_bridge()
+    mechanism = HERE / "eh11_holographic_rt_geometry.mechanism.json"
+    record = json.loads(mechanism.read_text(encoding="utf-8"))
+    parameters = dict(record["morphisms"][0]["parameters"])
+    if (parameters["planck_length_squared_m2"] != L_P_SQ_M2
+            or parameters["area_per_bit_m2"] != float(format(fg["area_per_bit_m2"], ".12g"))):
+        raise ValueError("EH-11 mechanism and measured Planck-area bridge disagree")
 
     payload = {
         "experiment": "EH-11",
@@ -328,7 +334,7 @@ def main() -> int:
         upstream = json.loads(eh13_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
 
     sealed = certify_mechanism_with_evidence(
-        HERE / "eh11_holographic_rt_geometry.mechanism.json",
+        mechanism,
         payload,
         numerical_tests=(
             NumericalTestSpec(

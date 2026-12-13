@@ -148,11 +148,29 @@ reported rounding. The model uses the standard logarithm series and
 change of base. The checks establish finite arithmetic results at the
 stated precision. A rounding interval spanning a boundary fails closed.
 
-EH-11 and EH-13 still report interface witnesses. The EH-11 area uses the
-record's approximate area-per-bit coefficient and the transferred cut.
-Recovery fidelity remains independent. At zero perturbation EH-13 carries
-the input entropy through and sets both changes to zero. This point cannot
-establish the perturbation law for nonzero amplitudes.
+### Boundary entropy and recovery
+
+[EH-11](formalgen/ErasurePoint.lean) uses the experiment's squared Planck
+length and rounds 4 ℓₚ² ln 2 to 7.24277806733 × 10⁻⁷⁰ m² per bit. The
+30 nontrivial regions of the five-qubit code have cuts of one or two bits.
+Lean checks the two codewords against four stabilizers and computes all
+ten erasure matrices. For the integer columns C of the scaled codewords,
+CᵀC = 4I. Thus C/2 is orthogonal and its transpose recovers the logical
+bit and the erasure label. Outside these cuts only the area is checked.
+
+[EH-13](formalgen/FirstLawPoint.lean) keeps changes in nats and transfers
+entropy in bits. At zero amplitude the evolution is the identity for
+any allowed full-rank three-qubit entropy (0 < S ≤ 3 bits). At nonzero
+amplitude the model accepts only the measured reference and six samples
+from the first seeded direction. Each sample binds its amplitude, final
+entropy, modular energy change and direct relative entropy. Lean checks
+the conversion to nine bit decimals and agreement of ΔK − ΔS with the
+direct measurement within 2 × 10⁻¹² nats, allowing for rounding of four
+inputs. The quadratic bound applies to the sampled points. The underlying
+eigensolver and the general first law remain outside this arithmetic proof.
+
+When a path repeats a finite law at different points, each point gets
+its own theorem and axiom report.
 
 ### Transfers through Q25, Q07 and Q57
 

@@ -10,16 +10,96 @@
         "Reference reduced density matrix rho_A^(0) is full-rank with modular Hamiltonian K_A = -ln(rho_A^(0))",
         "Perturbations |psi(eps)> = exp(-i eps V)|psi_0> remain globally pure and unitary"
       ],
-      "description": "Exact Entanglement First Law maps perturbed subsystem states to delta S_A == delta <K_A> + O(eps^2) and strictly non-negative relative entropy S_rel = delta <K_A> - delta S_A >= 0 (linearized Einstein / positive energy QIT identity).",
+      "description": "Check the modular first-law ledger at zero perturbation and on the first seeded direction at the six measured amplitudes. Parameter suffixes give eps in millionths. Entropy changes use nats, with wire values converted to bits.",
       "domain_proof_id": "proof_eh13_entanglement_first_law_and_srel",
       "dst": "entanglement_first_law_ledger",
-      "law_expr": "delta_K_A - delta_S_A == S_rel >= 0; S_rel == O(eps^2)",
+      "law_expr": "delta_K_A - delta_S_A == S_rel >= 0; S_rel == O(eps^2); S_A_post_bits = round(S_post_nats / ln(2), 9)",
       "morphism_id": "modular_first_law_map",
       "nonzero_guards": [],
       "parameters": [
         [
           "n_perturbations",
           120.0
+        ],
+        [
+          "direction",
+          0.0
+        ],
+        [
+          "S0_nats",
+          1.110703335041
+        ],
+        [
+          "S_post_nats_100",
+          1.110714419511
+        ],
+        [
+          "delta_K_nats_100",
+          1.1087932e-05
+        ],
+        [
+          "S_rel_nats_100",
+          3.462e-09
+        ],
+        [
+          "S_post_nats_500",
+          1.11075883132
+        ],
+        [
+          "delta_K_nats_500",
+          5.5582835e-05
+        ],
+        [
+          "S_rel_nats_500",
+          8.6555e-08
+        ],
+        [
+          "S_post_nats_1000",
+          1.110814512401
+        ],
+        [
+          "delta_K_nats_1000",
+          0.0001115236
+        ],
+        [
+          "S_rel_nats_1000",
+          3.4624e-07
+        ],
+        [
+          "S_post_nats_5000",
+          1.111266609052
+        ],
+        [
+          "delta_K_nats_5000",
+          0.000571934117
+        ],
+        [
+          "S_rel_nats_5000",
+          8.660105e-06
+        ],
+        [
+          "S_post_nats_10000",
+          1.111848326934
+        ],
+        [
+          "delta_K_nats_10000",
+          0.001179652551
+        ],
+        [
+          "S_rel_nats_10000",
+          3.4660658e-05
+        ],
+        [
+          "S_post_nats_50000",
+          1.11716108336
+        ],
+        [
+          "delta_K_nats_50000",
+          0.007328036541
+        ],
+        [
+          "S_rel_nats_50000",
+          0.000870288222
         ]
       ],
       "provenance": "standard",
@@ -77,7 +157,7 @@
       "nonlinear_constraints": [],
       "object_id": "perturbed_subsystem_density",
       "witness": {
-        "S_A0_bits": 2.0,
+        "S_A0_bits": 1.602406193,
         "eps_amp": 0.001
       }
     },
@@ -165,9 +245,9 @@
       "nonlinear_constraints": [],
       "object_id": "entanglement_first_law_ledger",
       "witness": {
-        "S_A_post_bits": 2.01,
-        "delta_K_A": 0.01,
-        "delta_S_A": 0.00999
+        "S_A_post_bits": 1.602566588,
+        "delta_K_A": 0.0001115236,
+        "delta_S_A": 0.00011117736
       }
     }
   ],

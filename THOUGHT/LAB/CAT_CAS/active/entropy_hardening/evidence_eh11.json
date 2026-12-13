@@ -86,11 +86,11 @@
     "mechanism_id": "cat_cas_eh11_holographic_rt_geometry",
     "mechanism_file": "eh11_holographic_rt_geometry.mechanism.json",
     "accepted": true,
-    "record_sha256": "ce73680deaff15703bf12a241ba531f0ba14a47ae70746a8aaad10c3361806f3",
+    "record_sha256": "e765e84cc37a7e2e27d126b88f4f2557c3048444824d32411d751e86e1fa035f",
     "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "142058e4b7a1a2885c78784ff32b400cc7b13bd2a4690426253b7c98ff755845",
-    "mechanism_receipt_hash": "7f4431de352c9b1b5ddec20310516599b2740b407286a65f0a3f49b08f1e4339",
-    "upstream_receipt_hash": "bf1686d974d205e70891556a4cf11eb1837351905d9cdd299fe00d3510c59dd3",
+    "lean_lock_sha256": "ed4e630faba5b77db062809013a3bf26c48b6b36dc50c65a9fddecd2ad0296b6",
+    "mechanism_receipt_hash": "d4c3e2a0e3f7a37ccfe6195d673ea828312e27863f433c57cb85f380022a9195",
+    "upstream_receipt_hash": "eff0353b7059f7ec19aa0f70bda2c187b4ba0f84efdc07b17734fbdb815fafee",
     "numerical_results": [
       {
         "test_id": "eh11_perfect_tensor_rt_err",
@@ -138,22 +138,22 @@
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh11_holographic_rt_geometry",
-    "pre_sha256": "ce73680deaff15703bf12a241ba531f0ba14a47ae70746a8aaad10c3361806f3",
+    "pre_sha256": "e765e84cc37a7e2e27d126b88f4f2557c3048444824d32411d751e86e1fa035f",
     "post_sha256": "33671fa78a02caca19b6e58b24ce9f52ae69fd7162e8fc4142da5196a56d0128",
     "pure_catalytic": false,
     "restored": false,
-    "parent_receipt_hash": "7f4431de352c9b1b5ddec20310516599b2740b407286a65f0a3f49b08f1e4339",
+    "parent_receipt_hash": "d4c3e2a0e3f7a37ccfe6195d673ea828312e27863f433c57cb85f380022a9195",
     "metadata": {
       "producer": "formalgen_evidence",
       "mechanism_id": "cat_cas_eh11_holographic_rt_geometry",
       "mechanism_file": "eh11_holographic_rt_geometry.mechanism.json",
-      "record_sha256": "ce73680deaff15703bf12a241ba531f0ba14a47ae70746a8aaad10c3361806f3",
-      "mechanism_receipt_hash": "7f4431de352c9b1b5ddec20310516599b2740b407286a65f0a3f49b08f1e4339",
+      "record_sha256": "e765e84cc37a7e2e27d126b88f4f2557c3048444824d32411d751e86e1fa035f",
+      "mechanism_receipt_hash": "d4c3e2a0e3f7a37ccfe6195d673ea828312e27863f433c57cb85f380022a9195",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "142058e4b7a1a2885c78784ff32b400cc7b13bd2a4690426253b7c98ff755845",
+      "lean_lock_sha256": "ed4e630faba5b77db062809013a3bf26c48b6b36dc50c65a9fddecd2ad0296b6",
       "numerical_tests_run": 4,
       "numerical_tests_passed": 4
     },
-    "receipt_hash": "212c07e63740f8bf32e9c0f3a262945c8e3c3444c0fc6a1c1814902b72261c57"
+    "receipt_hash": "f1115400a27753d321811a991acc002b14a7f1a543ad4407df87936f13464aea"
   }
 }
