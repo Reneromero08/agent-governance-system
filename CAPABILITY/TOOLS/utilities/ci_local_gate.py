@@ -151,23 +151,6 @@ def _run_stage(name: str, args: Sequence[str], *, env: dict[str, str] | None = N
     return int(result.returncode)
 
 
-def _restore_generated_indexes() -> None:
-    subprocess.run(
-        [
-            "git",
-            "restore",
-            "--source=HEAD",
-            "--",
-            "NAVIGATION/CORTEX/meta/FILE_INDEX.json",
-            "NAVIGATION/CORTEX/meta/SECTION_INDEX.json",
-        ],
-        cwd=str(PROJECT_ROOT),
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        check=False,
-    )
-
-
 def _write_receipt(*, head: str, base_ref: str | None, base_sha: str | None, payload: dict) -> None:
     receipt = {
         "type": "CI_OK",
@@ -278,30 +261,25 @@ def main(argv: Sequence[str] | None = None) -> int:
             flush=True,
         )
 
-    try:
+    rc = _run_stage(
+        "contracts",
+        [repo_python(), "-u", "LAW/CONTRACTS/runner.py"],
+        env={"CI": "true"},
+    )
+    formalgen_cli = PROJECT_ROOT / "THOUGHT" / "LAB" / "FORMALGEN" / "cli.py"
+    if rc == 0 and _has_science_changes(paths) and formalgen_cli.is_file():
         rc = _run_stage(
-            "contracts",
-            [repo_python(), "-u", "LAW/CONTRACTS/runner.py"],
-            env={"CI": "true"},
+            "formalgen-science",
+            [repo_python(), "THOUGHT/LAB/FORMALGEN/cli.py", "check"],
         )
-        formalgen_cli = PROJECT_ROOT / "THOUGHT" / "LAB" / "FORMALGEN" / "cli.py"
-        if rc == 0 and _has_science_changes(paths) and formalgen_cli.is_file():
-            rc = _run_stage(
-                "formalgen-science",
-                [repo_python(), "THOUGHT/LAB/FORMALGEN/cli.py", "check"],
-            )
-        if rc == 0:
-            previous_env = os.environ.copy()
-            os.environ.update(test_env)
-            try:
-                rc = run_plan(payload)
-            finally:
-                os.environ.clear()
-                os.environ.update(previous_env)
-    finally:
-        # Preflight cleanliness guarantees these files had no user edits, so
-        # restoring test-generated index churn is safe even on failed checks.
-        _restore_generated_indexes()
+    if rc == 0:
+        previous_env = os.environ.copy()
+        os.environ.update(test_env)
+        try:
+            rc = run_plan(payload)
+        finally:
+            os.environ.clear()
+            os.environ.update(previous_env)
 
     head_stable = _ensure_head_unchanged(head)
     tree_clean = _ensure_clean_tree("after checks")

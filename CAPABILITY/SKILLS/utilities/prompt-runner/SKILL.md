@@ -36,7 +36,7 @@ Optional fields:
 
 ## Behavior
 
-- Verifies prompt path exists in cortex SECTION_INDEX.
+- Reads and hashes the selected prompt directly. Prompt pack receipts record `direct-prompt-pack`.
 - Parses YAML frontmatter and enforces required header fields.
 - Enforces required sections and SCOPE allowlists.
 - Stops if any FILL_ME__ tokens remain (BLOCKED_UNKNOWN).

@@ -26,10 +26,6 @@ except ImportError:
 ALLOWED_OUTPUT_ROOT = (PROJECT_ROOT / "LAW" / "CONTRACTS" / "_runs").resolve()
 POLICY_CANON_PATH = PROJECT_ROOT / "NAVIGATION" / "PROMPTS" / "1_PROMPT_POLICY_CANON.md"
 GUIDE_CANON_PATH = PROJECT_ROOT / "NAVIGATION" / "PROMPTS" / "2_PROMPT_GENERATOR_GUIDE_FINAL.md"
-SECTION_INDEX_PATHS = [
-    PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "meta" / "SECTION_INDEX.json",
-    PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "_generated" / "SECTION_INDEX.json",
-]
 LINT_COMMAND = "builtin:prompt-policy-efg"
 
 NON_PLANNER_MODELS = {
@@ -316,28 +312,6 @@ def _timestamp_utc() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-def _load_section_index(path: Path) -> List[Dict[str, Any]]:
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def _find_section_index(prompt_path: str) -> Optional[Path]:
-    normalized = _normalize_path(prompt_path)
-    for index_path in SECTION_INDEX_PATHS:
-        if not index_path.exists():
-            continue
-        try:
-            sections = _load_section_index(index_path)
-        except json.JSONDecodeError:
-            continue
-        for record in sections:
-            record_path = str(record.get("path", "")) if "path" in record else ""
-            anchor = str(record.get("anchor", "")) if "anchor" in record else ""
-            anchor_path = anchor.split("#", 1)[0] if anchor else ""
-            if _normalize_path(record_path) == normalized or _normalize_path(anchor_path) == normalized:
-                return index_path
-    return None
-
-
 def _match_required_sections(headings: List[str]) -> List[str]:
     missing = []
     for required in REQUIRED_SECTIONS:
@@ -515,11 +489,7 @@ def main() -> int:
             else:
                 in_prompt_pack = _normalize_path(prompt_path).startswith("NAVIGATION/PROMPTS/")
                 if in_prompt_pack:
-                    index_path = _find_section_index(prompt_path)
-                    if index_path:
-                        cortex_index_used = _normalize_path(str(index_path.relative_to(PROJECT_ROOT)))
-                    else:
-                        cortex_index_used = "direct-prompt-pack"
+                    cortex_index_used = "direct-prompt-pack"
                 prompt_text = prompt_file.read_text(encoding="utf-8")
                 prompt_sha256 = _sha256_text(prompt_text)
                 lines = prompt_text.splitlines()

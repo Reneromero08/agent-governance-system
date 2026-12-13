@@ -1,47 +1,14 @@
 # Cortex Toolkit
 
-Unified toolkit for CORTEX operations. Consolidates 5 formerly separate skills into a single multi-operation skill.
+Run `python run.py input.json output.json` from this skill directory. The
+dispatcher accepts two local operations. Both use GuardedWriter for JSON
+output. Use an approved output location under `LAW/CONTRACTS/_runs`.
 
-## Operations
+## Check CAS integrity
 
-| Operation | Description | Source Skill |
-|-----------|-------------|--------------|
-| `build` | Rebuild CORTEX index and SECTION_INDEX | `cortex-build` |
-| `verify_cas` | Check CAS directory integrity | `cas-integrity-check` |
-| `verify_system1` | Ensure system1.db is in sync | `system1-verify` |
-| `summarize` | Generate section summaries | `cortex-summaries` |
+Supply the directory containing SHA-256 named blobs. The response reports the
+total checked and the paths of any corrupt blobs.
 
-## Usage
-
-### CLI
-
-```bash
-python run.py input.json output.json
-```
-
-### Input JSON Format
-
-All operations require an `operation` field:
-
-```json
-{
-  "operation": "build|verify_cas|verify_system1|summarize|smoke_test",
-  ...operation-specific fields...
-}
-```
-
-### Examples
-
-**Build CORTEX index:**
-```json
-{
-  "operation": "build",
-  "expected_paths": ["AGENTS.md", "README.md"],
-  "timeout_sec": 120
-}
-```
-
-**Verify CAS integrity:**
 ```json
 {
   "operation": "verify_cas",
@@ -49,19 +16,16 @@ All operations require an `operation` field:
 }
 ```
 
-**Verify System1 database:**
-```json
-{
-  "operation": "verify_system1"
-}
-```
+## Summarize a section
 
-**Generate summary:**
+Supply the section metadata and exact text. The formatter returns a safe
+filename, Markdown summary and its SHA-256. No index build is needed.
+
 ```json
 {
   "operation": "summarize",
   "record": {
-    "section_id": "AGENTS.md::overview",
+    "section_id": "README.md::overview",
     "heading": "## Overview",
     "start_line": 10,
     "end_line": 25,
@@ -71,30 +35,5 @@ All operations require an `operation` field:
 }
 ```
 
-**LLM Packer smoke test:**
-```json
-{
-  "operation": "smoke_test",
-  "scope": "ags",
-  "mode": "full",
-  "profile": "full"
-}
-```
-
-## Permissions
-
-- **Read:** All operations can read from any repo path
-- **Write:** All operations write via GuardedWriter to approved durable roots:
-  - `LAW/CONTRACTS/_runs`
-  - `NAVIGATION/CORTEX/_generated`
-  - `BUILD`
-
-## Migration from Legacy Skills
-
-This toolkit replaces the following individual skills:
-- `cortex/cortex-build` → Use `operation: "build"`
-- `cortex/cas-integrity-check` → Use `operation: "verify_cas"`
-- `cortex/system1-verify` → Use `operation: "verify_system1"`
-- `cortex/cortex-summaries` → Use `operation: "summarize"`
-
-Legacy skills are deprecated and will be removed in a future version.
+For live Markdown fingerprints and symbol expansion, see the
+[CORTEX guide](../../../NAVIGATION/CORTEX/README.md).

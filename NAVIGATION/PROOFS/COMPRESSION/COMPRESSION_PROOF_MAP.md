@@ -1,6 +1,11 @@
 # Compression Proof Map
 Repo: agent-governance-system (snapshot from uploaded `agent-governance-system.zip`)
 
+> **Historical snapshot.** The index and token-count examples below describe
+> the uploaded ZIP. Current [v2 corpus verification](../../CORTEX/README.md#current-markdown-sources)
+> uses tracked Markdown and hashes the selected files and sections. Measuring
+> token savings still requires a tokenizer and a retrieval experiment.
+
 ## What “compression rate” means here
 You are measuring **chat bandwidth reduction**: how many tokens a model would need to receive in the “old way” (paste and scan lots of text) versus the “new way” (ask for a query and receive only the most relevant, pre-chunked sections plus verifiable hashes).
 

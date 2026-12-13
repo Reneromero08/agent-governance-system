@@ -2,6 +2,16 @@
 
 # Changelog
 
+## 2026-12-12 — Current Markdown sources for CORTEX
+
+- Compression proofs now verify a versioned manifest of the selected tracked
+  Markdown. Symbol expansion reads only requested documents and sections.
+- The prompt runner hashes its input directly. The inbox ledger includes new
+  reports. Local CI leaves the historical CORTEX indexes alone.
+- The toolkit retains CAS integrity checks and deterministic summaries.
+  Regression tests cover section boundaries, stale aliases, changed sources,
+  prompt receipts and the summary format.
+
 ## 2026-12-08: Per-commit Lab scope validation for multi-commit pushes and CI ranges (`lab_scope.py`)
 
 - **Per-commit push/range classification (`CAPABILITY/TOOLS/utilities/lab_scope.py`):** Added `classify_commits()` and routed both `classify_push()` (`.githooks/pre-push`) and `classify_range()` (`.github/workflows/contracts.yml`) through per-commit `classify_paths()` checks instead of flattening paths across commits. Any single commit mixing `LAB_PAYLOAD` with `MAIN` or `LAB_BOUNDARY_CONTROL` still fails closed with `ScopeViolation` naming the offending commit, while multi-commit batches of individually pure `LAB_PAYLOAD` and `MAIN`/`LAB_BOUNDARY_CONTROL` commits route conservatively to the strictest governance class (`LAB_BOUNDARY_CONTROL` > `MAIN` > `LAB_PAYLOAD`).

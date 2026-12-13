@@ -3,7 +3,6 @@
 INBOX Ledger Generator
 Scans INBOX directory and generates a YAML ledger with metadata for all files.
 """
-import json
 import sys
 from pathlib import Path
 from datetime import datetime
@@ -19,12 +18,6 @@ try:
     from CAPABILITY.PRIMITIVES.write_firewall import FirewallViolation
 except ImportError:
     GuardedWriter = None
-
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
-SECTION_INDEX_PATHS = [
-    PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "_generated" / "SECTION_INDEX.json",
-    PROJECT_ROOT / "NAVIGATION" / "CORTEX" / "meta" / "SECTION_INDEX.json",
-]
 
 
 def extract_frontmatter(content: str) -> dict:
@@ -43,47 +36,14 @@ def extract_frontmatter(content: str) -> dict:
         return {}
 
 
-def _normalize_path(value: str) -> str:
-    return value.replace("\\", "/").strip()
-
-
-def _load_section_index() -> List[dict]:
-    for index_path in SECTION_INDEX_PATHS:
-        if index_path.exists():
-            return json.loads(index_path.read_text(encoding="utf-8"))
-    # In CI environments, SECTION_INDEX.json may not exist (gitignored)
-    # Return empty list to allow fallback to filesystem scanning
-    return []
-
-
 def list_inbox_markdown_files(inbox_root: Path) -> List[Path]:
-    """List INBOX markdown files using the cortex index, with filesystem fallback."""
-    records = _load_section_index()
-    paths = set()
-    for record in records:
-        record_path = str(record.get("path", "")) if "path" in record else ""
-        anchor = str(record.get("anchor", "")) if "anchor" in record else ""
-        anchor_path = anchor.split("#", 1)[0] if anchor else ""
-        candidate = record_path or anchor_path
-        normalized = _normalize_path(candidate)
-        if not normalized.startswith("INBOX/") or not normalized.endswith(".md"):
-            continue
-        paths.add(normalized)
-
-    results: List[Path] = []
-    for rel_path in sorted(paths):
-        full_path = PROJECT_ROOT / rel_path
-        if full_path.exists() and full_path.is_file():
-            results.append(full_path)
-
-    # Fallback to filesystem scan if index returned no results
-    if not results and inbox_root.exists():
-        for md_file in inbox_root.rglob("*.md"):
-            if md_file.is_file():
-                results.append(md_file)
-        results.sort()
-
-    return results
+    """Include new reports in the requested inbox and skip symbolic links."""
+    if inbox_root.is_symlink():
+        raise ValueError("Expected a regular inbox directory")
+    return sorted(
+        path for path in inbox_root.rglob("*.md")
+        if not path.is_symlink() and path.is_file()
+    )
 
 
 def get_file_metadata(filepath: Path, inbox_root: Path) -> dict:

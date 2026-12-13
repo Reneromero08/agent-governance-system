@@ -9,24 +9,15 @@ Implements CMP-01 (Catalytic Mutation Protocol) by:
 3. Verifying restoration of catalytic domains
 4. Recording run ledger with proof
 
-Usage (single command):
-  python catalytic_runtime.py \
-    --run-id cortex-build-2025-12-23 \
-    --catalytic-domains CORTEX/_generated/_tmp \
-    --durable-outputs CORTEX/_generated/cortex.json \
-    --intent "Build cortex index" \
-    -- python CORTEX/cortex.build.py
+Example from the repository root:
+  python CAPABILITY/TOOLS/catalytic/catalytic_runtime.py \
+    --run-id cortex-snapshot \
+    --catalytic-domains LAW/CONTRACTS/_runs/_tmp \
+    --durable-outputs LAW/CONTRACTS/_runs/cortex-snapshot \
+    --intent "Check current Markdown fingerprints" \
+    -- python -B NAVIGATION/CORTEX/semantic/indexer.py --dir NAVIGATION
 
-Usage (multi-step pipeline):
-  python catalytic_runtime.py \
-    --run-id pipeline-2025-12-23 \
-    --catalytic-domains CORTEX/_generated/_tmp \
-    --durable-outputs CORTEX/_generated/cortex.json \
-    --step "Build scratch index::python build_index.py" \
-    --step "Transform data::python transform.py" \
-    --step "Validate output::python validate.py"
-
-The run ledger is stored in CONTRACTS/_runs/<run_id>/
+The run ledger is stored in LAW/CONTRACTS/_runs/<run_id>/
 """
 
 import json

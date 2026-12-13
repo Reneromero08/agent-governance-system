@@ -43,9 +43,6 @@ ALLOWED_RELATIVE_FILES = {
     "CAPABILITY/SKILLS/utilities/skill-creator/scripts/init_skill.py",
     "CAPABILITY/SKILLS/utilities/skill-creator/scripts/package_skill.py",
     "NAVIGATION/CORTEX/network/memory_cassette.py",
-    # Legacy paused semantic indexer contains an embedded NUL byte from old tooling;
-    # keep explicit so syntax errors in active skills still fail closed.
-    "NAVIGATION/CORTEX/semantic/indexer.py",
 }
 
 GUARDED_WRITER_NAMES = {"writer", "guarded_writer", "gw"}

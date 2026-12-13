@@ -119,7 +119,6 @@ def test_full_mode_runs_canon_governance_and_critic_with_frozen_range(monkeypatc
     monkeypatch.setattr(ci_local_gate, "_git_stdout", lambda args, required=False: head)
     monkeypatch.setattr(ci_local_gate, "_ensure_clean_tree", lambda phase: True)
     monkeypatch.setattr(ci_local_gate, "_ensure_head_unchanged", lambda expected: True)
-    monkeypatch.setattr(ci_local_gate, "_restore_generated_indexes", lambda: None)
     monkeypatch.setattr(ci_local_gate, "_freeze_base", lambda explicit=None: ("origin/main", base, base))
     monkeypatch.setattr(ci_local_gate, "changed_paths", lambda frozen: (["AGENTS.md"], False, False))
     monkeypatch.setattr(
@@ -154,7 +153,6 @@ def test_full_mode_runs_formalgen_science_stage_on_science_changes(monkeypatch):
     monkeypatch.setattr(ci_local_gate, "_git_stdout", lambda args, required=False: head)
     monkeypatch.setattr(ci_local_gate, "_ensure_clean_tree", lambda phase: True)
     monkeypatch.setattr(ci_local_gate, "_ensure_head_unchanged", lambda expected: True)
-    monkeypatch.setattr(ci_local_gate, "_restore_generated_indexes", lambda: None)
     monkeypatch.setattr(ci_local_gate, "_freeze_base", lambda explicit=None: ("origin/main", base, base))
     monkeypatch.setattr(
         ci_local_gate,

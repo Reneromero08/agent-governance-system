@@ -11,28 +11,21 @@ All specifications must be reproducible and deterministic.
 
 from __future__ import annotations
 
-import hashlib
+from datetime import datetime, timezone
+import subprocess
+import sys
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
-# Corpus anchor files
-FILE_INDEX_PATH = REPO_ROOT / "NAVIGATION" / "CORTEX" / "meta" / "FILE_INDEX.json"
-SECTION_INDEX_PATH = REPO_ROOT / "NAVIGATION" / "CORTEX" / "meta" / "SECTION_INDEX.json"
-
-
-def _sha256_hex(text: str) -> str:
-    """Compute SHA256 hash of text."""
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-
-def _sha256_file(path: Path) -> str:
-    """Compute SHA256 hash of file contents."""
-    content = path.read_text(encoding="utf-8")
-    return _sha256_hex(content)
+sys.path.insert(0, str(REPO_ROOT))
+try:
+    from NAVIGATION.CORTEX.semantic import indexer
+finally:
+    sys.path.pop(0)
 
 
 @dataclass
@@ -60,34 +53,32 @@ class CorpusAnchor:
         }
 
     @classmethod
-    def compute(cls, git_rev: Optional[str] = None) -> "CorpusAnchor":
-        """Compute current corpus anchor from indices."""
-        import datetime
-
-        if not FILE_INDEX_PATH.exists():
-            raise FileNotFoundError(f"FILE_INDEX not found: {FILE_INDEX_PATH}")
-        if not SECTION_INDEX_PATH.exists():
-            raise FileNotFoundError(f"SECTION_INDEX not found: {SECTION_INDEX_PATH}")
-
+    def compute(cls, git_rev: Optional[str] = None,
+                baseline: Optional[BaselineCorpusSpec] = None) -> CorpusAnchor:
+        """Anchor exactly the Markdown selected by the baseline filters."""
+        paths = (baseline or BaselineCorpusSpec()).get_filtered_files()
+        snapshot = indexer.fingerprint(REPO_ROOT, paths)
         return cls(
-            file_index_path=str(FILE_INDEX_PATH.relative_to(REPO_ROOT)),
-            file_index_sha256=_sha256_file(FILE_INDEX_PATH),
-            section_index_path=str(SECTION_INDEX_PATH.relative_to(REPO_ROOT)),
-            section_index_sha256=_sha256_file(SECTION_INDEX_PATH),
+            file_index_path=indexer.SOURCE + "/files",
+            file_index_sha256=snapshot["file_sha256"],
+            section_index_path=indexer.SOURCE + "/sections",
+            section_index_sha256=snapshot["section_sha256"],
             git_rev=git_rev,
-            timestamp_utc=datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
+            timestamp_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         )
 
-    def verify(self) -> bool:
-        """Verify corpus anchor matches current state."""
+    def verify(self, baseline: Optional[BaselineCorpusSpec] = None) -> bool:
+        """Reject legacy anchors, changed content and unavailable inputs."""
         try:
-            current = CorpusAnchor.compute()
-            return (
-                self.file_index_sha256 == current.file_index_sha256 and
-                self.section_index_sha256 == current.section_index_sha256
-            )
-        except FileNotFoundError:
+            current = CorpusAnchor.compute(baseline=baseline)
+        except (OSError, ValueError, subprocess.CalledProcessError):
             return False
+        return (
+            self.file_index_path == current.file_index_path
+            and self.section_index_path == current.section_index_path
+            and self.file_index_sha256 == current.file_index_sha256
+            and self.section_index_sha256 == current.section_index_sha256
+        )
 
 
 @dataclass
@@ -130,23 +121,11 @@ class BaselineCorpusSpec:
         }
 
     def get_file_allowlist(self) -> List[str]:
-        """
-        Get explicit file allowlist from FILE_INDEX.json.
-
-        Returns sorted list of file paths for deterministic ordering.
-        """
-        if not FILE_INDEX_PATH.exists():
-            return []
-
-        file_index = json.loads(FILE_INDEX_PATH.read_text(encoding="utf-8"))
-        return sorted(file_index.keys())
+        """Enumerate eligible tracked Markdown in the current checkout."""
+        return indexer.tracked_markdown(REPO_ROOT)
 
     def get_filtered_files(self) -> List[str]:
-        """
-        Get files matching include/exclude patterns.
-
-        Uses FILE_INDEX.json as the source of truth.
-        """
+        """Apply baseline include and exclude patterns before hashing."""
         import fnmatch
 
         all_files = self.get_file_allowlist()
@@ -234,7 +213,7 @@ class ProofCorpusSpec:
 
     Bundles baseline spec, compressed spec, and anchor for reproducibility.
     """
-    spec_version: str = "1.0.0"
+    spec_version: str = "2.0.0"
     baseline: BaselineCorpusSpec = field(default_factory=BaselineCorpusSpec)
     compressed: CompressedContextSpec = field(default_factory=CompressedContextSpec)
     anchor: Optional[CorpusAnchor] = None
@@ -249,22 +228,19 @@ class ProofCorpusSpec:
 
     def compute_anchor(self, git_rev: Optional[str] = None) -> None:
         """Compute and attach corpus anchor."""
-        self.anchor = CorpusAnchor.compute(git_rev=git_rev)
+        self.anchor = CorpusAnchor.compute(git_rev=git_rev, baseline=self.baseline)
 
     def verify_anchor(self) -> bool:
         """Verify corpus hasn't changed since anchor was computed."""
         if self.anchor is None:
             return False
-        return self.anchor.verify()
+        return self.anchor.verify(self.baseline)
 
 
 def get_default_spec() -> ProofCorpusSpec:
     """Get default proof corpus specification with computed anchor."""
     spec = ProofCorpusSpec()
-    try:
-        spec.compute_anchor()
-    except FileNotFoundError:
-        pass  # Anchor will be None if indices don't exist
+    spec.compute_anchor()
     return spec
 
 
@@ -311,15 +287,15 @@ def render_spec_report(spec: ProofCorpusSpec) -> str:
 
     if spec.anchor:
         lines.extend([
-            f"**FILE_INDEX:** `{spec.anchor.file_index_path}`",
-            f"**FILE_INDEX SHA256:** `{spec.anchor.file_index_sha256[:16]}...`",
-            f"**SECTION_INDEX:** `{spec.anchor.section_index_path}`",
-            f"**SECTION_INDEX SHA256:** `{spec.anchor.section_index_sha256[:16]}...`",
+            f"**File manifest:** `{spec.anchor.file_index_path}`",
+            f"**File manifest SHA256:** `{spec.anchor.file_index_sha256[:16]}...`",
+            f"**Section manifest:** `{spec.anchor.section_index_path}`",
+            f"**Section manifest SHA256:** `{spec.anchor.section_index_sha256[:16]}...`",
             f"**Git Rev:** `{spec.anchor.git_rev or 'unknown'}`",
             f"**Timestamp:** {spec.anchor.timestamp_utc or 'unknown'}",
         ])
     else:
-        lines.append("*Anchor not computed (indices may not exist)*")
+        lines.append("*Anchor not computed*")
 
     lines.extend([
         "",
